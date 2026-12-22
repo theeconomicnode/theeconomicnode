@@ -1,78 +1,94 @@
 # Translation review: /es/research/small-bitcoin-coins-are-spent-more-often/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `3fa913f5f3ab09a06d9504ed165b82147341964bff9bc8f00664900426d2df82`; 45320 tokens in, 10712 out; about $0.10.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-22; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `a8895e9d5ff5289e8aeee15eaf830096be31a677b92f5dbd99e16c1f674c4bcc`; 45469 tokens in, 10750 out; about $0.10.
 
 ## Verdict
 
-Only after the fixes below. The search description blurs spending frequency and amount, several chart descriptions obscure or change what was measured, and some of the limitations need more precise wording.
+Only after the fixes below. The translation needs to distinguish more clearly between how often coins were spent and how much bitcoin was spent, correct the description of the chart scale, and make the standalone descriptions intelligible without the article.
 
 ## Findings
 
-- **F1** (critical, segment 2): «Se gastan más» can mean a greater amount rather than more frequent spending. «Las monedas pequeñas» does not name bitcoin, and «cuánto es envejecimiento» does not say what remains unresolved.  
-  Proposed fix: En Bitcoin, las monedas de menor importe (menos de 0.01 BTC) se gastan con más frecuencia que las de la misma edad en 2013–16. El bitcoin en total se gasta menos; no está zanjado qué parte de esa caída se debe solo a que las monedas son más antiguas. Aquí, gastar significa mover, no necesariamente pagar.
-- **F2** (major, segment 5): The first use of «moneda» in the article body leaves readers to infer whether it means a currency, a whole bitcoin, or a separate piece of bitcoin.  
-  Proposed fix: Con Bitcoin se puede comprobar: cada movimiento de cada moneda de bitcoin, es decir, de cada pieza separada de bitcoin, consta en un registro público.
-- **F3** (major, segment 6): «Lo que se gastó […] se desaceleró» makes the amount spent, rather than the rate of spending, what slowed. The first statement of the finding also leaves «gasto» open to being read as purchases.  
-  Proposed fix: Así que lo comprobamos. El gasto del bitcoin que ya existía sí se desaceleró, pero no se detuvo. Aquí, gastar significa mover, no necesariamente pagar a alguien. Y las monedas pequeñas se gastaron más a menudo.
-- **F4** (major, segment 11): In the standalone finding, «el bitcoin existente» can be read as all bitcoin in existence, and «cuánto se debe solo a monedas más viejas» leaves the reader to infer that the unresolved quantity is a share of the decline.  
-  Proposed fix: <b>En Bitcoin, las monedas de menor importe se gastaron más a menudo en 2023–25 que las de la misma edad en 2013–16, mientras que se gastó menos del bitcoin que ya existía al inicio de cada periodo; no está zanjado qué parte de esa caída se debe solo a que las monedas eran más antiguas.</b>
-- **F5** (major, segment 14): «Unas 18 más de ellas se gastaron en un año que entre» does not clearly express the annual difference of about 18 coins per 100 in the same-age comparison.  
-  Proposed fix: En 2023–25, por cada 100 monedas pequeñas se gastaron al año unas 18 más que entre las monedas pequeñas de la misma edad en 2013–16.
-- **F6** (major, segment 22): «No siempre es dinero que cambia de manos» equates the event of spending a coin with money itself, obscuring the distinction between movement and transfer to another owner.  
-  Proposed fix: Que se gaste una moneda no siempre significa que el dinero cambie de manos.
-- **F7** (major, segment 23): In «una moneda movida entre sus propias billeteras», «sus propias billeteras» can attach to the coin rather than to the reader who owns both wallets.  
-  Proposed fix: (Esto trata de monedas, no de personas: si usted mueve una moneda entre sus propias billeteras, la edad de esa moneda vuelve a cero.)
-- **F8** (major, segment 25): «Se gastó una moneda cada año» can read as tracking the same coin through repeated spends, rather than comparing annual spending frequencies across comparable coins. The chart subtitle also leaves «moneda» unqualified when reused on its own.  
-  Proposed fix: Diferencia en la frecuencia anual de gasto de las monedas de bitcoin frente a las de la misma edad en 2013–16, por tamaño de moneda, de 2014 a 2026
-- **F9** (major, segment 26): «Monedas gastadas» makes the chart sound like a tally restricted to spent coins. «Residuo del recuento» leaves the standalone reader without a clear reference for zero or +0.18.  
-  Proposed fix: Gráfico de líneas de la frecuencia anual de gasto de las monedas de bitcoin, por tamaño, de 2014 a 2026, comparada con la de monedas de la misma edad en 2013–16. Para las monedas de menos de 0.01 BTC, la diferencia es positiva desde 2018 y ronda +0.18 por moneda al año en 2023–25; para las monedas más grandes, es cercana a cero o negativa.
-- **F10** (major, segment 31): The repeated alt text uses «monedas gastadas» and «residuo del recuento» without making clear that the chart shows a difference in annual spending frequency against a same-age reference.  
-  Proposed fix: Gráfico de líneas de la frecuencia anual de gasto de las monedas de bitcoin, por tamaño, de 2014 a 2026, comparada con la de monedas de la misma edad en 2013–16. Para las monedas de menos de 0.01 BTC, la diferencia es positiva desde 2018 y ronda +0.18 por moneda al año en 2023–25; para las monedas más grandes, es cercana a cero o negativa.
-- **F11** (major, segment 43): «Monedas gastadas […] por cada moneda, real menos lo que hicieron las monedas» obscures both the unit and the subtraction: the observed annual spending frequency minus the same-age reference frequency.  
-  Proposed fix: Diferencia, en movimientos por moneda y año, entre la frecuencia de gasto observada y la de las monedas de la misma edad en 2013–16.
-- **F12** (critical, segment 50): «Velocidad en valor real» can mean inflation-adjusted value. “Actual” distinguishes the observed rate from the two comparison lines, and the rate is measured by amount of bitcoin.  
-  Proposed fix: Gráfico de tres líneas sobre el gasto anual de las monedas de bitcoin ya existentes, de 2012 a 2026, medido como proporción de la cantidad de bitcoin que contenían. La tasa observada bajó de cerca de 0.99 (2016–17) a 0.63 (2023–25); la estimada si solo cambiaba la composición por edades bajó de 0.79 a 0.60; la línea que mantiene fija esa composición bajó menos.
-- **F13** (critical, segment 55): The repeated «velocidad en valor real» again suggests an inflation-adjusted series rather than the observed rate by amount of bitcoin.  
-  Proposed fix: Gráfico de tres líneas sobre el gasto anual de las monedas de bitcoin ya existentes, de 2012 a 2026, medido como proporción de la cantidad de bitcoin que contenían. La tasa observada bajó de cerca de 0.99 (2016–17) a 0.63 (2023–25); la estimada si solo cambiaba la composición por edades bajó de 0.79 a 0.60; la línea que mantiene fija esa composición bajó menos.
-- **F14** (major, segment 60): «Lo que habrían producido solo las monedas más viejas» can suggest that younger coins were excluded. «Solo las monedas más viejas explicarían» can likewise sound as if the analysis ruled out other explanations. The comparison changes the age mix while keeping the rate at each age fixed.  
-  Proposed fix: La línea gris discontinua muestra lo que habría ocurrido si solo hubiera cambiado la composición por edades y las monedas de cada edad se hubieran gastado tan a menudo como en 2013–16. Ese cambio en la composición por edades explicaría por sí solo alrededor de la mitad de la caída (rango del 39 % al 96 %).
-- **F15** (major, segment 78): «La reunión de varias monedas en una sola» adds a requirement that consolidation result in a single coin. The English does not specify how many coins result.  
-  Proposed fix: Cuentan los movimientos entre billeteras de un mismo dueño, el cambio (vuelto) y la consolidación de monedas.
-- **F16** (major, segment 79): «Cuánto tiempo la tuvo alguien» narrows the limitation to possession of that particular coin. The point is that the record does not reveal how long a person held bitcoin, even if a transfer resets the recorded coin age. This is also the first unglossed use of «la cadena».  
-  Proposed fix: Una moneda movida entre billeteras de un mismo dueño vuelve a tener edad cero, y la cadena de bloques, el registro público de Bitcoin, no muestra cuánto tiempo una persona ha tenido bitcoin en su poder.
-- **F17** (critical, segment 119): «Salidas posteriores al inicio del trimestre» leaves out the event that determines eligibility: the outputs were created after the start, not merely spent or recorded after it.  
-  Proposed fix: una revisión externa (hallazgo 11) mostró que la aproximación incluía en el stock inicial salidas creadas después del inicio del trimestre, y los archivos exactos sustituyeron esa aproximación.
-- **F18** (critical, segment 132): «+0.18 veces al año más a menudo» can be read as a relative multiplier. The finding is an additive difference of +0.18 in the annual spending rate per output.  
-  Proposed fix: En 2023–25, la frecuencia anual de gasto de las salidas de menos de 0.01 BTC fue superior en +0.18 por salida a la de las salidas de la misma edad en 2013–16 (+0.10 a +0.28); la diferencia respecto al mayor de los residuos de las otras dos clases de tamaño fue +0.22 (+0.14 a +0.33).
-- **F19** (major, segment 186): «Cada moneda se sigue gastando una sola vez» can imply that every coin is eventually spent. The point is that a coin cannot be spent more than once, not that every coin in the starting stock is spent.  
-  Proposed fix: La tasa mide cuánto bitcoin se gasta; cada moneda solo puede gastarse una vez.
-- **F20** (major, segment 187): «Las monedas pequeñas» in the heading leaves the subject as generic small coins or currencies rather than pieces of bitcoin.  
-  Proposed fix: Las monedas de bitcoin de menor importe se gastan más a menudo que antes
-- **F21** (critical, segment 190): «Al menos 0.05 veces al año más a menudo» can be read as a relative increase. The threshold is an additive gap of at least 0.05 per coin per year above the rate predicted by age alone.  
-  Proposed fix: La prueba también exigía que, al contar una a una las monedas de todos los tamaños en conjunto, la frecuencia anual de gasto superara en al menos 0.05 por moneda la que predecirían sus edades por sí solas.
-- **F22** (critical, segment 195): «Monedas gastadas en Bitcoin» identifies the chart as showing spent coins, but the chart shows how the bitcoin in existing coins is distributed by age.  
-  Proposed fix: Gráfico de áreas apiladas de la proporción de bitcoin en monedas existentes, por edad, de 2012 a 2026. En cada inicio de trimestre se incluyen las monedas de 1000 sats o más. A las monedas de cuatro o más años les correspondía el 21 % del bitcoin de esas monedas en 2016 y el 39 % en 2025.
-- **F23** (critical, segment 203): The repeated alt text again labels the chart «Monedas gastadas», changing the population from all eligible existing coins to coins that were spent.  
-  Proposed fix: Gráfico de áreas apiladas de la proporción de bitcoin en monedas existentes, por edad, de 2012 a 2026. En cada inicio de trimestre se incluyen las monedas de 1000 sats o más. A las monedas de cuatro o más años les correspondía el 21 % del bitcoin de esas monedas en 2016 y el 39 % en 2025.
-- **F24** (major, segment 230): The standalone alt text drops the explicit bitcoin unit in «proporción del valor total» and leaves «los tres primeros meses» and «los seis primeros meses» open to being read as calendar windows rather than coin-age groups.  
-  Proposed fix: Gráfico de puntos: proporción de la caída de 2016–17 a 2023–25 que explica por sí solo el aumento de la edad de las monedas de bitcoin, según 27 formas de ejecutar la prueba. La caída se mide en la proporción del bitcoin de las monedas existentes que se gasta cada año. Hay tres filas: 53–60 % al separar las monedas de menos de tres meses, 47–51 % al separar las de menos de seis meses y 37–43 % al agrupar todas las de menos de un año. Una línea discontinua marca el umbral de la mitad.
-- **F25** (major, segment 236): The repeated alt text does not specify that the slowdown is measured by amount of bitcoin and can make the age cutoffs sound like calendar windows.  
-  Proposed fix: Gráfico de puntos: proporción de la caída de 2016–17 a 2023–25 que explica por sí solo el aumento de la edad de las monedas de bitcoin, según 27 formas de ejecutar la prueba. La caída se mide en la proporción del bitcoin de las monedas existentes que se gasta cada año. Hay tres filas: 53–60 % al separar las monedas de menos de tres meses, 47–51 % al separar las de menos de seis meses y 37–43 % al agrupar todas las de menos de un año. Una línea discontinua marca el umbral de la mitad.
-- **F26** (major, segment 258): «Las monedas viejas se gastan más» can read as an increase in the number or frequency of coins spent. The section compares the share of the bitcoin contained in those coins that was spent each year, and the standalone heading does not name bitcoin.  
-  Proposed fix: Se gasta una mayor proporción del bitcoin contenido en las monedas antiguas que antes
-- **F27** (major, segment 260): «Se gastan más […] pero mucho menos» leaves the chart title open to a count-based reading. Both comparisons are shares of the bitcoin contained in coins of the relevant age.  
-  Proposed fix: De las monedas antiguas se gasta una mayor proporción de bitcoin que antes, pero mucho menor que de las jóvenes
-- **F28** (critical, segment 262): «Valor gastado al año dividido entre el valor» drops the denominator's defining reference: the amount of bitcoin contained in the coins of that age, not an unspecified value.  
-  Proposed fix: Gráfico de líneas en escala logarítmica: proporción del bitcoin contenido en las monedas de cada edad que se gastó al año, en 2013–16, 2017–21 y 2022–25. En las monedas de cuatro a ocho años, la proporción fue de cerca del 2 % al año en 2013–16 y del 22 % en 2022–25.
-- **F29** (critical, segment 270): The repeated «dividido entre el valor» again fails to identify the denominator of the annual rate.  
-  Proposed fix: Gráfico de líneas en escala logarítmica: proporción del bitcoin contenido en las monedas de cada edad que se gastó al año, en 2013–16, 2017–21 y 2022–25. En las monedas de cuatro a ocho años, la proporción fue de cerca del 2 % al año en 2013–16 y del 22 % en 2022–25.
-- **F30** (major, segment 302): «La reunión de varias monedas en una sola» again restricts consolidation to a single resulting coin, which the English does not do.  
-  Proposed fix: Mover monedas no es lo mismo que pagar a alguien: cuentan los movimientos entre billeteras de un mismo dueño, el cambio (vuelto) y la consolidación de monedas.
-- **F31** (major, segment 303): «Cuánto tiempo la tuvo alguien» again limits the disclosure to possession of the particular coin, rather than how long anyone held bitcoin.  
-  Proposed fix: Una moneda movida entre billeteras de un mismo dueño vuelve a tener edad cero, y la cadena no muestra cuánto tiempo una persona ha tenido bitcoin en su poder.
-- **F32** (major, segment 337): «Los gastos de 2009» reads as expenses incurred in 2009. The error was that already-spent bitcoin had not been deducted from the starting totals.  
-  Proposed fix: ambas detectaron que el cargador no había restado el bitcoin gastado en 2009
+- **F1** (major, segment 2): In the standalone description, «las monedas pequeñas» does not identify the coins as pieces of bitcoin, and «se gastaron más» can mean that a larger amount was spent rather than that the coins were spent more often.  
+  Proposed fix: Últimamente, las monedas pequeñas de bitcoin se gastaron con más frecuencia que las monedas de la misma edad en 2013–16. Se gastó menos bitcoin; no está zanjado cuánto explica la edad de las monedas.
+- **F2** (major, segment 5): At the first explanation of the measure, «cada gasto de cada moneda» reads like an expenditure. Saying that an expenditure is not always a payment does not tell readers that the study counts movements.  
+  Proposed fix: Probablemente haya visto la afirmación de alguna forma: nadie gasta ya bitcoin, simplemente se queda quieto. Con Bitcoin se puede comprobar parte de esa afirmación: cada vez que se gasta una moneda (una pieza separada de bitcoin), queda constancia en un registro público. Aquí, gastar una moneda significa moverla, no necesariamente hacer un pago.
+- **F3** (major, segment 6): «Lo que se gastó […] se desaceleró» makes the bitcoin already spent, rather than the spending of existing bitcoin, the thing that slowed.  
+  Proposed fix: Así que examinamos los datos. El gasto del bitcoin que ya existía sí se desaceleró, pero no se detuvo. Y las monedas pequeñas se gastaron más a menudo.
+- **F4** (critical, segment 12): «Se gastan más» can mean that more bitcoin was spent, obscuring the finding about frequency and its contrast with the decline in total bitcoin spent.  
+  Proposed fix: Últimamente, las monedas pequeñas de bitcoin se gastan más a menudo que las monedas de la misma edad en 2013–16, aunque en total se gasta menos bitcoin; el motivo no está zanjado.
+- **F5** (major, segment 14): «Quizá en cerca de la mitad» leaves it unclear what the half refers to. It is the share of the decline that older coins might explain.  
+  Proposed fix: ¿La caída del gasto se debe simplemente a que las monedas tienen más edad? Quizá eso explique alrededor de la mitad de la caída. Es una pista, no una prueba.
+- **F6** (critical, segment 15): «El resultado […] es ajustado» does not convey that the evidence is thin. A close pass is the reason for the qualification, not a substitute for it.  
+  Proposed fix: El resultado sobre las monedas pequeñas tiene un respaldo débil: superó por poco nuestra comprobación para descartar el azar.
+- **F7** (critical, segment 16): «No necesariamente pagada» can mean that the coin itself was not paid for, and «una persona […] también cuenta» suggests that the person is counted. The limitation is that a movement counts even when no one is paid.  
+  Proposed fix: <b>Lo que no muestra:</b> quién movió las monedas, ni por qué. Que una moneda se gaste significa que se movió, <a href="/methods/notes/when-a-transaction-is-not-a-payment/">no necesariamente que se usó para pagar</a>. También cuenta el movimiento cuando alguien mueve sus propias monedas.
+- **F8** (critical, segment 23): In the chart title, «se gastan más» can be read as a larger amount spent. The chart compares spending frequency.  
+  Proposed fix: Las monedas pequeñas de bitcoin de dos años se gastan ahora más a menudo que en 2013–16
+- **F9** (major, segment 24): «Por tamaño de moneda» and «las monedas» leave the standalone chart text open to being read as a comparison of physical coin denominations.  
+  Proposed fix: Cuánto más a menudo se gastan las monedas de bitcoin que en 2013–16, según el tamaño de cada moneda
+- **F10** (critical, segment 25): «Cuántas veces más al año» can describe a multiplicative comparison. The plotted quantity is an additive difference in spends per coin per year.  
+  Proposed fix: Gráfico de líneas, de 2014 a 2026, que muestra, por tamaño de moneda de bitcoin, la diferencia entre el número anual de veces que se gastó cada moneda y el correspondiente a las monedas de la misma edad en 2013–16. Para las monedas de menos de 0.01 bitcoin, la diferencia es positiva desde 2018 y ronda las +0.18 veces al año por moneda en 2023–25. Para las monedas más grandes, se mantiene cerca de cero o por debajo.
+- **F11** (critical, segment 30): «Cuántas veces más al año» can describe a multiplicative comparison. The plotted quantity is an additive difference in spends per coin per year.  
+  Proposed fix: Gráfico de líneas, de 2014 a 2026, que muestra, por tamaño de moneda de bitcoin, la diferencia entre el número anual de veces que se gastó cada moneda y el correspondiente a las monedas de la misma edad en 2013–16. Para las monedas de menos de 0.01 bitcoin, la diferencia es positiva desde 2018 y ronda las +0.18 veces al año por moneda en 2023–25. Para las monedas más grandes, se mantiene cerca de cero o por debajo.
+- **F12** (critical, segment 42): «Monedas gastadas al año por cada moneda» substitutes a count of coins for a rate of spends per coin. «Real menos lo que hicieron las monedas» also obscures which reference rate is subtracted.  
+  Proposed fix: Número anual de veces que se gastaron las monedas, por moneda: tasa observada menos la tasa de las monedas de la misma edad en 2013–16.
+- **F13** (critical, segment 45): «Unas 60 monedas gastadas al año por cada 100» presents the annual rate as an annual count of distinct coins. The numerator is spends, not the number of distinct coins followed over a year.  
+  Proposed fix: Al contar las monedas una por una, las que ya existían se gastaron con menos frecuencia que antes: por cada 100 monedas, se registraron unas 60 veces en que se gastó una moneda al año en 2016–17 y unas 47 en 2023–25.
+- **F14** (major, segment 58): «Huecos: 2026» can refer to gaps in the data, not to the unfilled markers that identify the partial year.  
+  Proposed fix: Marcadores sin relleno: 2026, un año incompleto. Sombreado: años comparados.
+- **F15** (major, segment 69): «Podría deberse a […] y no a» can be read as ruling out faster spending. The English offers a change in the types of coins created as a possible alternative, without excluding faster spending.  
+  Proposed fix: El resultado sobre las monedas pequeñas podría deberse a los tipos de monedas pequeñas que se están creando, en vez de deberse a que monedas de esos tipos se gasten más rápido.
+- **F16** (major, segment 70): «Distinguir entre ambas cosas» restricts the comparison to two things, but the English refers back to the possible explanations under discussion, including explanations of the small-coin result.  
+  Proposed fix: Distinguir entre estas explicaciones exigiría examinar qué tipos de transacciones gastan monedas pequeñas y analizar un periodo posterior que no se usó aquí.
+- **F17** (major, segment 78): At the first use of «la cadena», the translation leaves the reader to guess what record cannot show how long anyone held bitcoin.  
+  Proposed fix: <b>La edad de una moneda no es un periodo de tenencia.</b> Si se mueve una moneda entre billeteras de un mismo dueño, su edad vuelve a cero. La cadena (el registro público de Bitcoin) no muestra durante cuánto tiempo alguien tuvo bitcoin en su poder.
+- **F18** (major, segment 79): «Un resultado por poco» does not say what happened by a narrow margin. The heading states that the result passed the test, but only just.  
+  Proposed fix: <b>La prueba se superó por poco y no fue a ciegas.</b>
+- **F19** (major, segment 94): In «bajó la proporción […] y la dejó sin resolver», «la» refers to the numerical share. It is the result about the share, not the availability of a numerical estimate, that became unresolved.  
+  Proposed fix: Contar exactamente qué monedas existían al comienzo de cada periodo redujo, de unas tres cuartas partes a aproximadamente la mitad, la proporción atribuible a la mayor edad de las monedas, y dejó el resultado sin resolver.
+- **F20** (major, segment 105): «El aumento de cuánto se mueven los tamaños de moneda» makes sizes, not coins in those size groups, the things that move. This obscures the distinction between the two measures in the question.  
+  Proposed fix: ¿El aumento, después de 2022, del movimiento de las monedas de menor tamaño refleja el mismo cambio que el hecho de que las monedas pequeñas se gasten más a menudo de lo que cabría esperar por su edad? <span class="muted">Con <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins are spent more, but the gap shrank</a> [Las monedas grandes de bitcoin se gastan más, pero la brecha se redujo].</span>
+- **F21** (major, segment 118): The first use of «1000 sats» leaves the size cutoff unexplained. The definition in segment 197 comes after several uses of the unit.  
+  Proposed fix: El protocolo P016c (congelado el 12 de diciembre de 2026) comparó 2016–17 con 2023–25 para salidas de 1000 sats o más (un sat es la cienmillonésima parte de un bitcoin).
+- **F22** (major, segment 120): «Un sustituto del inicio del intervalo» makes the start of the interval sound like the thing being replaced. The first run used that start as a proxy for deciding which outputs were already present at the start of the quarter.  
+  Proposed fix: Una prueba congelada (P016c), no ciega; su primera ejecución, que usó el inicio de cada intervalo de creación como aproximación, queda sustituida por un registro de corrección basado en datos exactos del inicio de cada trimestre. Ambos se publican.
+- **F23** (major, segment 120): «Las salidas más grandes no se distinguieron de cero» leaves it unclear what was compared with zero. It was the difference from the frequency predicted by the reference rates, not the outputs or their spending frequency itself.  
+  Proposed fix: para las salidas más grandes, la diferencia respecto de esa predicción no se pudo distinguir de cero
+- **F24** (major, segment 121): «Lo real menos el envejecimiento solo» sounds like subtracting aging itself. The residual subtracts the rate predicted by the aging-only comparison from the observed rate.  
+  Proposed fix: el «residuo» es la tasa observada menos la tasa que predice el envejecimiento por sí solo
+- **F25** (major, segment 184): «Pertenencia al inicio de trimestre» does not tell the reader what belonged to what. The review point concerned which outputs were counted in the quarter's starting stock.  
+  Proposed fix: 13 de diciembre de 2026: revisión externa study-16-v1-r1 (17 hallazgos; hallazgo 11: qué salidas se incluyeron en el stock al inicio del trimestre).
+- **F26** (major, segment 187): «Junto con su gasto rápido» is unclear about what was counted. The first run counted both the newly created coins as already existing and their subsequent movements.  
+  Proposed fix: Algunas monedas creadas justo después del inicio de un periodo de tres meses se contaron como si ya existieran al comienzo, y también se contabilizó que se gastaron poco después de crearse.
+- **F27** (major, segment 194): «¿Menos gasto, o monedas más viejas?» can read as a heading about ordinary spending and physical coins. The glossary requires headings that use «monedas» in this sense to identify bitcoin.  
+  Proposed fix: ¿Menos gasto de bitcoin o monedas de bitcoin de más edad?
+- **F28** (major, segment 198): «Las monedas pequeñas» does not identify bitcoin in the heading and can be read as referring to small denominations of ordinary currency.  
+  Proposed fix: Las monedas pequeñas de bitcoin se gastan más a menudo que antes
+- **F29** (critical, segment 199): «Se gastaron unas 60 monedas al año por cada 100 monedas» recasts an annual rate of spends as a count of distinct coins spent over a year.  
+  Proposed fix: Por cada 100 monedas, hubo unas 60 ocasiones al año en que se gastó una moneda en 2016–17 y unas 47 en 2023–25 (tasas de recuento 0.60 y 0.47, los promedios de la serie anual «count_all» de outputs/yearly.csv).
+- **F30** (major, segment 235): «¿Cuánto se debe solo a monedas más viejas?» leaves both the decline and bitcoin unnamed. It also uses the outcome label «sin resolver» where the English uses the plain-language qualification «Not settled».  
+  Proposed fix: ¿Cuánto de la caída del gasto de bitcoin se debe solo a que las monedas tienen más edad? No está zanjado
+- **F31** (major, segment 239): In the standalone chart title, «las monedas» and «la caída del gasto» can be read as a claim about ordinary money rather than about bitcoin.  
+  Proposed fix: La mayor edad de las monedas de bitcoin puede explicar del 37 % al 60 % de la caída del gasto
+- **F32** (major, segment 240): «La caída» and «las monedas» leave the standalone chart text dependent on the title to identify what declined and what was grouped.  
+  Proposed fix: Proporción de la caída del gasto de bitcoin que podría explicar la mayor edad de las monedas, en 27 agrupaciones
+- **F33** (major, segment 266): «Las monedas viejas» in the heading can refer to old physical coins rather than pieces of bitcoin.  
+  Proposed fix: Las monedas de bitcoin de más edad se gastan más que antes
+- **F34** (critical, segment 269): «Proporción del bitcoin gastada […] para monedas» does not clearly identify the denominator as the bitcoin in the specified age group. «Monedas que habían esperado» also turns time without movement into an action by the coins.  
+  Proposed fix: Proporción gastada en un año del bitcoin contenido en monedas que llevaban de cuatro a ocho años sin gastarse
+- **F35** (critical, segment 270): «Sube de diez en diez» describes adding ten at each gridline. The scale multiplies by ten at each gridline, as the chart explanation in segment 286 makes explicit.  
+  Proposed fix: en una escala en la que el valor se multiplica por diez de una línea de la cuadrícula a la siguiente
+- **F36** (critical, segment 278): «Sube de diez en diez» describes adding ten at each gridline. The scale multiplies by ten at each gridline, as the chart explanation in segment 286 makes explicit.  
+  Proposed fix: en una escala en la que el valor se multiplica por diez de una línea de la cuadrícula a la siguiente
+- **F37** (critical, segment 299): The repeated chart title «se gastan más ahora» can be read as a larger amount spent, although the following explanation makes clear that the chart compares frequency.  
+  Proposed fix: <b>Las monedas pequeñas de bitcoin de dos años se gastan ahora más a menudo que en 2013–16.</b>
+- **F38** (major, segment 303): «Podría deberse a […] y no a» can be read as excluding faster spending, whereas the source presents a change in the types of coins created as an alternative explanation.  
+  Proposed fix: El resultado sobre las monedas pequeñas podría deberse a los tipos de monedas pequeñas que se están creando (por ejemplo, a variaciones en cómo las billeteras devuelven el cambio (vuelto), o a monedas que llevan datos), en vez de deberse a que monedas de esos tipos se gasten más rápido.
+- **F39** (major, segment 319): «Protocolo y pruebas» can send readers looking for statistical tests. Here «proofs» refers to the evidence accompanying the protocol in the timestamp materials.  
+  Proposed fix: <a href="/research/small-bitcoin-coins-are-spent-more-often/materials/#protocol">Protocolo y comprobantes</a> · <a href="/methods/timestamps/">Registro de sellos de tiempo</a>
+- **F40** (critical, segment 352): «Los gastos de 2009» reads as expenses made in 2009. The loader error was a failure to deduct bitcoin from outputs already spent in that year.  
+  Proposed fix: Hecho (13 de diciembre de 2026): ambas detectaron que el cargador no había restado el bitcoin de las salidas gastadas en 2009; 9 y 6 hallazgos; respuestas publicadas; corregido en la versión 2.1.
 
 ## Could not verify
 
-- The supplied segments do not show the rendered charts, which chart text is reused on its own, or the published Spanish titles and headings on linked pages.
+- The exact Spanish title of the chart cited in segment 234: the supplied segments do not show a chart headed “Older coins explain part of the slowdown.”

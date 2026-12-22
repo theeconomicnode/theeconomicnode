@@ -1,77 +1,104 @@
 # Translation review: /pt/research/small-bitcoin-coins-are-spent-more-often/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `d81bcf56c774a1417c2ee43fad5d167f5a878be88d9110c7a2fc71656de4d500`; 45001 tokens in, 10974 out; about $0.10.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-22; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `0ef20a385271b86c865e5a38a6e72c043dde8b5a34458d5be0997079d9f3ba23`; 45146 tokens in, 12291 out; about $0.11.
 
 ## Verdict
 
-Only after the fixes below. The description and several standalone chart texts do not clearly distinguish how often individual bitcoin coins were moved from how much bitcoin was moved. The technical text also needs to preserve a conditional comparison and clarify which outputs counted toward the starting stock.
+Only after the fixes below. Several standalone texts blur the distinction between how often coins moved and how much bitcoin moved. The translation also needs to make the denominators, the conditional comparison, and the limits of the validation clear before publication as a labelled translation.
 
 ## Findings
 
-- **F1** (critical, segment 2): “Moedas pequenas” drops the explicit Bitcoin context, “gastas mais” can mean a greater amount rather than more often, and “quanto é só envelhecimento” does not say what the unresolved share is a share of.  
-  Proposed fix: Na rede Bitcoin, moedas de bitcoin de pequeno valor (menos de 0,01 BTC) são gastas, isto é, movidas sem que haja necessariamente um pagamento, com mais frequência do que moedas da mesma idade em 2013–16. O bitcoin no total é gasto menos; está em aberto quanto dessa redução se deve apenas à maior presença de moedas mais antigas.
-- **F2** (major, segment 5): “Cada moeda” is the first use in the article but does not explain that a moeda is a separate piece of bitcoin, not a currency or one whole bitcoin.  
-  Proposed fix: Com o Bitcoin, é possível conferir, porque todo movimento de cada moeda — um pedaço separado de bitcoin — fica em um registro público.
-- **F3** (major, segment 6): “O gasto a partir do bitcoin” begins reporting the study's result before explaining that “gasto” includes moves that are not payments. The explanation only arrives in segment 17.  
-  Proposed fix: Então fomos conferir. A movimentação do bitcoin que já existia desacelerou, mas não parou. E as moedas pequenas foram gastas com mais frequência. Aqui, “gastar” uma moeda significa movê-la, sem necessariamente pagar a alguém.
-- **F4** (major, segment 11): In the standalone finding, “No Bitcoin, as moedas pequenas” names the network but leaves “moedas pequenas” open to a reading as currencies rather than separate pieces of bitcoin.  
-  Proposed fix: <b>Na rede Bitcoin, as moedas de bitcoin de pequeno valor foram gastas com mais frequência em 2023–25 do que moedas da mesma idade em 2013–16, enquanto o bitcoin que já existia foi gasto menos. Está em aberto quanto dessa redução se deve apenas à maior presença de moedas mais antigas.</b>
-- **F5** (major, segment 23): “Virasse economia antiga” reads like a reference to an old economy, not to a larger share of someone's money becoming savings that have gone untouched for years.  
-  Proposed fix: Se uma parte maior do seu dinheiro passasse a ficar guardada por anos sem ser tocada, seu dinheiro como um todo circularia mais devagar, mesmo que você gastasse o dinheiro da carteira exatamente como antes.
-- **F6** (major, segment 24): The standalone chart title “No Bitcoin, as moedas pequenas” does not identify the pieces measured as “moedas de bitcoin,” leaving “moedas pequenas” open to a currency reading.  
-  Proposed fix: As moedas de bitcoin de pequeno valor são gastas com mais frequência do que antes
-- **F7** (major, segment 26): In standalone alt text, “resíduo da contagem” sounds like a leftover count or a counting discrepancy. It does not tell readers that zero is the spending frequency for coins of the same age in the reference period.  
-  Proposed fix: Gráfico de linhas do gasto de moedas de bitcoin por tamanho, de 2014 a 2026: número de gastos por moeda por ano acima ou abaixo da taxa para moedas da mesma idade em 2013–16. Moedas com menos de 0,01 BTC ficaram acima de zero a partir de 2018, em cerca de +0,18 em 2023–25; as maiores ficaram perto de zero ou abaixo.
-- **F8** (major, segment 31): The duplicated alt text also uses “resíduo da contagem” without identifying the reference rate, leaving the meaning of zero and +0,18 unclear.  
-  Proposed fix: Gráfico de linhas do gasto de moedas de bitcoin por tamanho, de 2014 a 2026: número de gastos por moeda por ano acima ou abaixo da taxa para moedas da mesma idade em 2013–16. Moedas com menos de 0,01 BTC ficaram acima de zero a partir de 2018, em cerca de +0,18 em 2023–25; as maiores ficaram perto de zero ou abaixo.
-- **F9** (critical, segment 43): “O valor real menos o que moedas da mesma idade fizeram” makes a difference between count rates sound like a difference in monetary value, and never names the reference rate.  
-  Proposed fix: Número de gastos por moeda por ano: taxa observada menos a taxa para moedas da mesma idade em 2013–16.
-- **F10** (major, segment 48): In the standalone title, “as moedas são gastas menos” can be read as saying that fewer individual coins were moved. The chart measures the share of the existing bitcoin amount moved, not the number of coins.  
-  Proposed fix: Uma parcela menor do bitcoin que já existia é gasta, em parte porque aumentou a participação das moedas mais antigas
-- **F11** (critical, segment 50): “Velocidade em valor real” suggests inflation-adjusted value. “Actual” distinguishes the observed rate from the two comparisons; it does not qualify the unit of value.  
-  Proposed fix: Gráfico de linhas do gasto de moedas de bitcoin, de 2012 a 2026: a proporção anual observada do valor das moedas existentes que foi gasto caiu de cerca de 0,99 (2016–17) para 0,63 (2023–25). Se só a composição por idade tivesse mudado, a taxa teria caído de 0,79 para 0,60; com a composição por idade mantida fixa, teria caído menos.
-- **F12** (critical, segment 55): The duplicated alt text also uses “velocidade em valor real,” suggesting an inflation adjustment instead of the observed rate measured by amount of bitcoin.  
-  Proposed fix: Gráfico de linhas do gasto de moedas de bitcoin, de 2012 a 2026: a proporção anual observada do valor das moedas existentes que foi gasto caiu de cerca de 0,99 (2016–17) para 0,63 (2023–25). Se só a composição por idade tivesse mudado, a taxa teria caído de 0,79 para 0,60; com a composição por idade mantida fixa, teria caído menos.
-- **F13** (critical, segment 79): “Por quanto tempo alguém ficou com as moedas” points back to the specific recorded pieces. The limitation concerns how long a person held bitcoin, which can continue even if those pieces are moved. This is also the first use of “cadeia,” without its required gloss.  
-  Proposed fix: <b>A idade de uma moeda não é um período de posse.</b> Uma moeda movida entre carteiras de um mesmo dono volta à idade zero, e a cadeia (o registro público do Bitcoin) não mostra por quanto tempo alguém manteve seu bitcoin.
-- **F14** (critical, segment 122): “Preveem” turns “would predict” into a plain present-tense statement. The definition describes a counterfactual: what the reference rates would predict if applied to a later age mix.  
-  Proposed fix: “Só envelhecimento” é o que as taxas de gasto por idade de 2013–16 preveriam se fossem aplicadas a uma composição de idades posterior.
-- **F15** (major, segment 161): “Pode estar até cerca de 1% alta demais” is a calque that obscures what the 1% refers to: the possible relative overstatement of the last quarter's rate.  
-  Proposed fix: O bloco 979.718 veio mais tarde naquele dia, por isso a taxa do último trimestre pode estar superestimada em até cerca de 1%.
-- **F16** (major, segment 181): “Pertencimento ao início do trimestre” does not identify what belonged to what. The review finding was about which outputs counted toward the stock at the start of the quarter.  
-  Proposed fix: 13 de dezembro de 2026: revisão externa study-16-v1-r1 (17 achados; achado 11: quais saídas integravam o estoque no início do trimestre).
-- **F17** (major, segment 182): “Não estabelece o pertencimento a cada trimestre” leaves the object of the validation limitation unstated: the snapshot check cannot establish the quarter to which each output was assigned.  
-  Proposed fix: As revisões também mostraram que H3 passa por pouco e depende do comprimento dos blocos do bootstrap, que a comparação com o instantâneo não permite verificar a qual trimestre cada saída foi atribuída e que o período de exposição do último trimestre terminava três dias antes da data até a qual seus gastos foram contados.
-- **F18** (major, segment 186): “Um centésimo de milionésimo” is mathematically equivalent, but it replaces the fixed sat definition used in segment 73 with a different, harder-to-parse fraction. The same unit needs the same definition on the page.  
-  Proposed fix: Cobrimos todas as moedas de 1.000 sats ou mais (um sat é um cem milionésimo de um bitcoin) desde o início do Bitcoin.
-- **F19** (major, segment 187): The bare heading “Moedas pequenas” can be read as small-denomination currency and omits the required identification as pieces of bitcoin.  
-  Proposed fix: Moedas de bitcoin de pequeno valor são gastas com mais frequência do que antes
-- **F20** (major, segment 193): “As moedas envelheceram” can read as the trivial passage of time for individual coins. The chart title needs to identify the change shown: a larger share of bitcoin was in older coins.  
-  Proposed fix: Aumentou a parcela do bitcoin em moedas mais antigas
-- **F21** (major, segment 221): “Mantida em moedas” can suggest that someone chose to hold the bitcoin. The chart reports where the existing value fell by coin age, not anyone's holding behavior.  
-  Proposed fix: Parcela do valor do bitcoin existente contida nas moedas de cada faixa de idade.
-- **F22** (major, segment 235): “Três períodos iniciais” can be mistaken for three variants of the study's early comparison window, also called “período inicial.” The dots vary the reference period.  
-  Proposed fix: Pontos: três períodos-base. Faixa sombreada: intervalo de 95% para o agrupamento principal.
-- **F23** (major, segment 241): The duplicated note also uses “três períodos iniciais” for the three reference periods, making them easy to confuse with the earlier comparison window.  
-  Proposed fix: Pontos: três períodos-base. Faixa sombreada: intervalo de 95% para o agrupamento principal.
-- **F24** (major, segment 258): “Moedas antigas são gastas mais” leaves both the subject and the measure ambiguous: it can suggest old currency or more frequent moves. The passage describes a greater share of the bitcoin value in those coins being moved.  
-  Proposed fix: A parcela gasta do valor das moedas de bitcoin mais antigas é maior do que antes
-- **F25** (major, segment 260): The standalone chart title “as moedas antigas são gastas mais [...] muito menos do que as novas” can be read as a comparison of movement frequency. The chart compares the shares of bitcoin value moved in each age group.  
-  Proposed fix: A parcela gasta do valor das moedas de bitcoin mais antigas aumentou, mas ainda é bem menor que a das mais novas
-- **F26** (critical, segment 261): “Proporção do bitcoin gasto a cada ano, pela idade da sua moeda” can mean the age breakdown of all bitcoin spent. The denominator is instead the value of the coins in each age group.  
-  Proposed fix: Parcela do valor das moedas de bitcoin de cada faixa de idade que é gasta por ano, em três períodos
-- **F27** (major, segment 262): “Valor mantido” does not name the denominator in the standalone alt text and can suggest an amount that people chose to hold. The denominator is the total value of the coins in each age group.  
-  Proposed fix: Gasto de moedas de bitcoin por idade: linhas em escala logarítmica da parcela do valor total das moedas de cada faixa de idade que foi gasta por ano, em 2013–16, 2017–21 e 2022–25. Para moedas de quatro a oito anos, cerca de 2% ao ano em 2013–16 e 22% em 2022–25.
-- **F28** (major, segment 270): The duplicated alt text also calls the denominator “valor mantido,” rather than the total value of the coins in the relevant age group.  
-  Proposed fix: Gasto de moedas de bitcoin por idade: linhas em escala logarítmica da parcela do valor total das moedas de cada faixa de idade que foi gasta por ano, em 2013–16, 2017–21 e 2022–25. Para moedas de quatro a oito anos, cerca de 2% ao ano em 2013–16 e 22% em 2022–25.
-- **F29** (major, segment 288): “Dividido pelo valor mantido” can imply that the denominator is the value people kept or the value left unspent. It is the total value of the coins in the age group.  
-  Proposed fix: Para cada faixa de idade, valor gasto por ano dividido pelo valor total das moedas da faixa.
-- **F30** (major, segment 291): The reusable chart note opens with “As moedas pequenas” and never identifies them as pieces of bitcoin. Without the page, readers can mistake the chart for one about small-denomination currency.  
-  Proposed fix: <b>As moedas de bitcoin de pequeno valor são gastas com mais frequência do que moedas da mesma idade eram antes.</b>
-- **F31** (critical, segment 303): “Por quanto tempo alguém a manteve” explicitly refers to holding the particular coin. The source's limitation is that coin age does not reveal how long a person held bitcoin.  
-  Proposed fix: <b>A idade de uma moeda não é um período de posse.</b> Uma moeda movida entre carteiras de um mesmo dono volta à idade zero, e a cadeia não mostra por quanto tempo alguém manteve seu bitcoin.
+- **F1** (critical, segment 2): “Foram mais gastas” can mean that a greater amount was spent, rather than that small coins moved more often. “Menos bitcoin é gasto” also turns the source’s past observation into a present claim.  
+  Proposed fix: Recentemente, moedas pequenas de bitcoin foram gastas com mais frequência do que moedas da mesma idade em 2013–16. No total, menos bitcoin foi gasto; ainda não se sabe quanto dessa queda a idade das moedas explica.
+- **F2** (major, segment 5): “Cada gasto de cada moeda” reads like a record of expenditures. The first body use defines “moeda” but does not explain that a spend is a recorded movement, not necessarily an expenditure.  
+  Proposed fix: Com o Bitcoin, dá para verificar parte dessa afirmação: o registro público mostra cada vez que uma moeda (um pedaço separado de bitcoin) é gasta, ou seja, movimentada. Essa movimentação nem sempre é um pagamento.
+- **F3** (critical, segment 12): “São gastas mais” can refer to a larger amount spent, obscuring the contrast between higher spending frequency for small coins and less bitcoin spent overall.  
+  Proposed fix: Recentemente, moedas pequenas de bitcoin são gastas com mais frequência do que moedas da mesma idade em 2013–16, embora menos bitcoin seja gasto no total; o motivo não está estabelecido.
+- **F4** (major, segment 16): “Não necessariamente paga” makes the coin sound like the thing being paid for, and “uma pessoa [...] também conta” suggests the study counts the person rather than the movement.  
+  Proposed fix: <b>O que não mostra:</b> quem moveu as moedas, nem por quê. Uma moeda gasta foi movimentada, <a href="/methods/notes/when-a-transaction-is-not-a-payment/">não necessariamente usada para pagar alguém</a>. Movimentar as próprias moedas também entra na contagem.
+- **F5** (critical, segment 23): In this standalone chart title, “são gastas mais” can mean that a larger amount of bitcoin is spent. The chart compares frequency.  
+  Proposed fix: Moedas pequenas de bitcoin com dois anos são gastas com mais frequência agora do que em 2013–16
+- **F6** (major, segment 24): “Por tamanho da moeda de bitcoin, quanto mais frequentemente [...] do que” is hard to parse as a standalone subtitle. It does not clearly identify that the groups are defined by the amount of bitcoin in each coin.  
+  Proposed fix: Quanto aumentou a frequência com que as moedas de bitcoin foram gastas em relação a 2013–16, por faixa de valor
+- **F7** (major, segment 25): “Quantas vezes a mais por ano cada moeda foi gasta do que moedas” is hard to parse and can suggest repeated spends of a single coin. The alt text needs to make the per-coin rate and the same-age comparison clear.  
+  Proposed fix: Gráfico de linhas de 2014 a 2026. Por faixa de valor das moedas de bitcoin, mostra a diferença no número anual de gastos por moeda em relação a moedas da mesma idade em 2013–16. Para moedas de menos de 0,01 bitcoin, a diferença fica acima de zero a partir de 2018 e é de cerca de +0,18 gasto por moeda por ano em 2023–25. Para as moedas maiores, fica perto de zero ou abaixo.
+- **F8** (major, segment 30): “Quantas vezes a mais por ano cada moeda foi gasta do que moedas” is hard to parse and can suggest repeated spends of a single coin. The alt text needs to make the per-coin rate and the same-age comparison clear.  
+  Proposed fix: Gráfico de linhas de 2014 a 2026. Por faixa de valor das moedas de bitcoin, mostra a diferença no número anual de gastos por moeda em relação a moedas da mesma idade em 2013–16. Para moedas de menos de 0,01 bitcoin, a diferença fica acima de zero a partir de 2018 e é de cerca de +0,18 gasto por moeda por ano em 2023–25. Para as moedas maiores, fica perto de zero ou abaixo.
+- **F9** (critical, segment 42): “Gastos por moeda [...] o valor real menos o que moedas [...] fizeram” can be read as a subtraction of monetary amounts. Both terms are spending counts expressed per coin per year.  
+  Proposed fix: Número de gastos por moeda a cada ano: taxa observada menos a taxa de moedas da mesma idade em 2013–16.
+- **F10** (major, segment 49): “Apenas moedas” in standalone alt text does not clearly identify the units of observation and can be read as a reference to currencies.  
+  Proposed fix: A análise observa apenas moedas de bitcoin, não pessoas.
+- **F11** (major, segment 54): “Apenas moedas” in standalone alt text does not clearly identify the units of observation and can be read as a reference to currencies.  
+  Proposed fix: A análise observa apenas moedas de bitcoin, não pessoas.
+- **F12** (major, segment 69): “Poderia vir de quais tipos [...] e não de moedas como elas serem gastas” obscures the distinction between a change in the kinds of coins created and faster spending of comparable coins.  
+  Proposed fix: O resultado para as moedas pequenas poderia se dever aos tipos de moedas pequenas que estão sendo criadas, em vez de refletir um gasto mais rápido de moedas dos mesmos tipos.
+- **F13** (major, segment 78): “A cadeia” is introduced without the required first-use gloss. “Ficou com as moedas” can also suggest that the limitation is only about keeping those particular coins, rather than about how long anyone held bitcoin.  
+  Proposed fix: Uma moeda movida entre carteiras de um mesmo dono recomeça com idade zero, e o registro público do Bitcoin, chamado de cadeia, não mostra por quanto tempo alguém manteve bitcoin.
+- **F14** (major, segment 84): “Para os meses seguintes” can mean immediately after the first weeks. The question contrasts the first weeks with later months within the coin’s first year.  
+  Proposed fix: No primeiro ano de uma moeda, o gasto se deslocou das primeiras semanas para meses mais adiante nesse mesmo ano?
+- **F15** (major, segment 87): “O que é uma moeda aqui?” leaves the subject unidentified when the heading is read on its own. The glossary requires headings that use “moeda” in this sense to name bitcoin.  
+  Proposed fix: O que é uma moeda de bitcoin neste estudo?
+- **F16** (major, segment 89): “O bitcoin muda de mãos” uses the prohibited wording that makes bitcoin the subject of a change of hands. The parenthesis is describing transfers between holders as understood by the other measure.  
+  Proposed fix: Isso é o mesmo que os números de <dfn>velocidade</dfn> (a rapidez das transferências de bitcoin entre detentores) que vejo em outros lugares?
+- **F17** (major, segment 101): “Mede quanto cada tamanho de moeda se move” makes the size category itself the thing that moves. The other study measures movement of coins in each size group.  
+  Proposed fix: Aquele estudo mede quanto se movimentam as moedas de cada faixa de valor;
+- **F18** (major, segment 105): “O aumento de quanto se movem os menores tamanhos de moeda” makes the size categories the things being moved and obscures what rose after 2022.  
+  Proposed fix: O aumento, depois de 2022, na movimentação das moedas de menor valor é a mesma mudança observada quando as moedas pequenas são gastas com mais frequência do que seria de esperar pela idade delas?
+- **F19** (major, segment 118): “1.000 sats ou mais” is the first use of “sats” on the page, but the unit is not explained here.  
+  Proposed fix: para saídas de 1.000 sats ou mais (um sat é um cem milionésimo de um bitcoin).
+- **F20** (critical, segment 120): “Saídas maiores não se distinguiam de zero” attaches the comparison with zero to the outputs themselves. The statistical qualification applies to the difference between observed and predicted spending rates for larger outputs.  
+  Proposed fix: para as saídas maiores, a diferença em relação às taxas previstas não era distinguível de zero
+- **F21** (critical, segment 121): “Preveem” drops the conditional in “would predict.” In the same definition, “o real menos o envelhecimento sozinho” also obscures that the subtracted quantity is the rate predicted under the aging-only comparison, not age itself.  
+  Proposed fix: "Só envelhecimento" é o que as taxas de gasto por idade de 2013–16 preveriam para uma composição de idades posterior; "composição fixa" é o inverso, com taxas posteriores aplicadas à composição de idades de 2013–16; o "resíduo" é a taxa observada menos a taxa prevista considerando apenas o envelhecimento.
+- **F22** (major, segment 133): “O critério [...] não é atingido nem contrariado” can sound like a rule was neither satisfied nor violated. The result is that the evidence neither meets the threshold nor rules out the hypothesis.  
+  Proposed fix: o limite inferior não atinge o limiar de 0,5, mas o intervalo também não descarta que o envelhecimento explique pelo menos metade da queda
+- **F23** (major, segment 138): “Por quanto tempo alguém a manteve” explicitly refers to the particular coin. The limitation is that the chain does not reveal how long anyone held bitcoin.  
+  Proposed fix: e a cadeia não mostra por quanto tempo alguém manteve bitcoin.
+- **F24** (major, segment 184): “Pertencimento ao início do trimestre” does not say what belonged to what. The review finding concerned which outputs belonged in the stock at the start of a quarter.  
+  Proposed fix: achado 11: quais saídas faziam parte do estoque no início do trimestre
+- **F25** (major, segment 185): “Não estabelece o pertencimento a cada trimestre” leaves the object of the validation limit unclear. The snapshot comparison cannot verify which quarter an output was assigned to.  
+  Proposed fix: que a comparação com o instantâneo não permite verificar a qual trimestre cada saída foi atribuída
+- **F26** (major, segment 192): “Ligaram a cadeia do Bitcoin a corretoras” can read as connecting the blockchain itself to exchanges, rather than linking blockchain activity to these intermediaries in an analysis. “Volume real” can also be read as inflation-adjusted volume rather than economically meaningful volume.  
+  Proposed fix: associaram movimentações registradas na cadeia do Bitcoin a corretoras e outros intermediários: cerca de 90% do volume na cadeia não está ligado a transações economicamente significativas, cerca de 75% do volume economicamente significativo está ligado a corretoras ou intermediários semelhantes
+- **F27** (major, segment 194): “Menos gasto, ou moedas mais velhas?” can be read as a question about spending or currencies in general. The glossary requires headings that use “moedas” in this sense to name bitcoin.  
+  Proposed fix: Menos gasto de bitcoin ou moedas mais velhas?
+- **F28** (major, segment 195): “O bitcoin troca de mãos” uses the prohibited wording that makes bitcoin the subject of a change of hands. This is a reported claim about transfers, not the study’s measure of movement.  
+  Proposed fix: Talvez você tenha lido que as transferências de bitcoin entre detentores estão cada vez menos frequentes.
+- **F29** (critical, segment 197): “Um décimo dessas moedas” and “40% delas” can be read as fractions of the coin count, rather than fractions of the total bitcoin in those coins. “Cada moeda continua sendo gasta uma única vez” can imply every coin is eventually spent. The sat definition also does not use the required “cem milionésimo” wording.  
+  Proposed fix: Por exemplo, se a quantidade de bitcoin gasta no trimestre corresponder a um décimo do total de bitcoin contido nessas moedas, a taxa anual é de 0,4. Nesse ritmo, em um ano seria gasta uma quantidade de bitcoin equivalente a 40% desse total. A taxa mede quanto bitcoin é gasto; cada moeda só pode ser gasta uma vez. Cobrimos todas as moedas de 1.000 sats ou mais (um sat é um cem milionésimo de um bitcoin) desde o início do Bitcoin.
+- **F30** (major, segment 198): The standalone heading “Moedas pequenas” can refer to physical coins or currencies. The glossary requires the heading to name bitcoin.  
+  Proposed fix: Moedas pequenas de bitcoin são gastas com mais frequência do que antes
+- **F31** (major, segment 204): “Moedas sem gasto” can refer to a lack of expenditures associated with the coins rather than to the coins themselves not having been moved.  
+  Proposed fix: Moedas de bitcoin que não foram gastas por quatro anos ou mais agora contêm mais bitcoin
+- **F32** (major, segment 206): “A proporção de todo o bitcoin em moedas sem gasto” obscures what the share is taken of and makes “sem gasto” sound like a lack of expenditures.  
+  Proposed fix: Gráfico de faixas em camadas, de 2012 a 2026. A parcela de todo o bitcoin que estava em moedas que não haviam sido gastas por quatro anos ou mais subiu de 21% em 2016 para 39% em 2025. São moedas de bitcoin, não pessoas.
+- **F33** (major, segment 214): “A proporção de todo o bitcoin em moedas sem gasto” obscures what the share is taken of and makes “sem gasto” sound like a lack of expenditures.  
+  Proposed fix: Gráfico de faixas em camadas, de 2012 a 2026. A parcela de todo o bitcoin que estava em moedas que não haviam sido gastas por quatro anos ou mais subiu de 21% em 2016 para 39% em 2025. São moedas de bitcoin, não pessoas.
+- **F34** (major, segment 241): “A proporção da queda do bitcoin gasto que o fato de” is hard to parse in standalone alt text. It can sound like a fall in bitcoin itself rather than a fall in the amount moved.  
+  Proposed fix: Gráfico com um ponto para cada uma das 27 maneiras de classificar as moedas de bitcoin por idade. Todos os pontos ficam entre 37% e 60% e mostram que parcela da redução na quantidade de bitcoin gasto poderia ser explicada pelo fato de as moedas passarem mais tempo sem ser gastas.
+- **F35** (major, segment 246): “Três períodos iniciais” can be confused with the early test window. The dots vary the reference period, as segment 253 explains.  
+  Proposed fix: Pontos: três períodos-base. Sombreado: intervalo de 95% do agrupamento principal.
+- **F36** (major, segment 247): “A proporção da queda do bitcoin gasto que o fato de” is hard to parse in standalone alt text. It can sound like a fall in bitcoin itself rather than a fall in the amount moved.  
+  Proposed fix: Gráfico com um ponto para cada uma das 27 maneiras de classificar as moedas de bitcoin por idade. Todos os pontos ficam entre 37% e 60% e mostram que parcela da redução na quantidade de bitcoin gasto poderia ser explicada pelo fato de as moedas passarem mais tempo sem ser gastas.
+- **F37** (major, segment 252): “Três períodos iniciais” can be confused with the early test window. The dots vary the reference period, as segment 253 explains.  
+  Proposed fix: Pontos: três períodos-base. Sombreado: intervalo de 95% do agrupamento principal.
+- **F38** (major, segment 266): “Moedas antigas são gastas mais” neither identifies bitcoin nor makes clear that the result is about the share of bitcoin spent, not the number of coins spent.  
+  Proposed fix: Gasta-se uma parcela maior do bitcoin contido em moedas mais velhas do que antes
+- **F39** (major, segment 268): “O bitcoin sem gasto há anos é gasto mais” can be read as an increase in absolute spending. The chart compares the share of bitcoin spent within each age group.  
+  Proposed fix: A parcela gasta do bitcoin que passou anos sem ser gasto aumentou, mas ainda é menor que a do bitcoin novo
+- **F40** (critical, segment 269): “Proporção do bitcoin gasto em um ano, para moedas” can make all bitcoin spent in a year the denominator. The denominator is the bitcoin contained in the specified coins.  
+  Proposed fix: Parcela gasta em um ano do bitcoin contido em moedas que passaram de quatro a oito anos sem ser gastas.
+- **F41** (critical, segment 270): “Avança de dez em dez” specifies additive steps of ten, whereas the chart explanation in segment 286 describes a factor of ten. These descriptions cannot both apply to the same scale.  
+  Proposed fix: em uma escala em que cada linha de grade representa um valor dez vezes maior que o da linha anterior
+- **F42** (critical, segment 278): “Avança de dez em dez” specifies additive steps of ten, whereas the chart explanation in segment 286 describes a factor of ten. These descriptions cannot both apply to the same scale.  
+  Proposed fix: em uma escala em que cada linha de grade representa um valor dez vezes maior que o da linha anterior
+- **F43** (critical, segment 296): “Dividido pelo valor mantido” can be read as dividing by what was kept unspent. The denominator is the value contained in the coins of that age, not the amount remaining after spending.  
+  Proposed fix: Para as moedas de cada idade, valor gasto por ano dividido pelo valor total contido nessas moedas.
+- **F44** (critical, segment 299): The repeated chart title “são gastas mais” can refer to a larger amount of bitcoin spent rather than to higher spending frequency.  
+  Proposed fix: <b>Moedas pequenas de bitcoin com dois anos são gastas com mais frequência agora do que em 2013–16.</b>
 
 ## Could not verify
 
-- Whether the bracketed Portuguese title in segments 102 and 106 matches the title on the linked study, or whether the table title quoted in segment 179 matches the actual table heading. Those target texts were not supplied.
-- Which chart label segment 223 is meant to quote: the English wording matches the note in segment 292, but not the chart heading in segment 48.
+- The rendered chart axes were not supplied. The proposed scale wording in segments 270 and 278 follows the factor-of-ten reading in segment 286; the English phrase “jumps by ten” does not by itself distinguish an additive step from a multiplicative one.
+- Segment 135’s English “instead of” construction is unclear about the direction of the method change. Segments 161–163 give 0.74 for the first-run proxy and 0.54 for the exact quarter-start method, but the intended wording of segment 135 could not be verified.
+- Exact heading matches could not be checked for references whose destination text was not supplied, including “What survives the alternatives” in segment 182 and “Older coins explain part of the slowdown” in segment 234.

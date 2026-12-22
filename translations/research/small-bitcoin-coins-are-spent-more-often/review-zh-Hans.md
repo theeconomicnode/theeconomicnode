@@ -1,153 +1,152 @@
 # Translation review: /zh/research/small-bitcoin-coins-are-spent-more-often/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `4b18c629d1b513536542d8087821e70d234c4ce9d7af9834410c1ad793515ff3`; 45081 tokens in, 13277 out; about $0.11.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-22; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `89ece07edbc9f37e3d69f5c5fefb93cfa8b2bd935c3accab5f773269a2aab11b`; 45141 tokens in, 14176 out; about $0.12.
 
 ## Verdict
 
-Only after the fixes below. The translation can be published as a labelled translation once it distinguishes spending frequency from the amount of bitcoin moved, makes the standalone summaries and charts clear about what was measured, and preserves the study’s formal outcome labels and disclosures.
+Only after the fixes below. Several standalone texts blur the difference between how often coins were spent and how much bitcoin was spent. The translation also needs to distinguish measured results from the study’s outcome labels, preserve what the correction did and did not establish, and fix the description of the chart scale.
 
 ## Findings
 
-- **F1** (critical, segment 1): “被花费的频率” narrows the title to frequency. The English asks about spending generally, and the study distinguishes frequency from the amount of bitcoin spent.  
-  Proposed fix: 和过去相比，比特币被花费得更多了，还是更少了？
-- **F2** (major, segment 2): The standalone description introduces “小额币” and “花费” without explaining that a coin is a separate piece of bitcoin and spending means movement, not necessarily payment. “只是币变老” also leaves the reader guessing that this is about a shift in the age mix.  
-  Proposed fix: 比特币的小额币（每枚是独立的一份比特币，金额低于 0.01 BTC）被花费的频率高于2013–16年同币龄的币。这里的花费指移动，不一定是支付。比特币整体被花费得更少；其中有多少仅仅是因为币的整体币龄变长，尚未弄清。
-- **F3** (critical, segment 4): The repeated headline again adds “频率,” making the economic question narrower than in English.  
-  Proposed fix: 和过去相比，比特币被花费得更多了，还是更少了？
-- **F4** (major, segment 5): “每一枚币” is the first use in the article body, before the text explains that a 币 is an individual piece of bitcoin, not a whole bitcoin or a type of currency.  
-  Proposed fix: 在比特币网络中，这一点可以核实：每一枚币，也就是独立的一份比特币，每一次移动都有公开记录。
-- **F5** (major, segment 6): “花费的部分确实放缓了” makes a portion of bitcoin what slowed, rather than the spending of bitcoin already in existence. This is also the first analytical use of “花费” in the article body, but the movement-versus-payment distinction comes later.  
-  Proposed fix: 所以我们查了一下。已有比特币的花费确实放缓了，但并未停止。这里的“花费”指比特币被移动，不一定是支付。而小额币被花费得更频繁。
-- **F6** (major, segment 11): As a standalone finding, “频率高于2013–16年同龄的币” compares a frequency to coins rather than to their spending frequency. “有多少只是币变老” does not clearly say what share is unresolved.  
-  Proposed fix: <b>2023–25年，比特币小额币被移动（即被花费，不一定是支付）的频率高于2013–16年同币龄的币；同期，已有比特币的花费减少了，但降幅中有多少仅由币龄构成变化解释，尚未弄清。</b>
-- **F7** (critical, segment 14): “比2013–16年同龄的小额币约多 18 枚” compares the number spent with the earlier coins themselves, rather than with the number spent among 100 comparable coins. The added “并不等于一个比特币” can also be read as ruling out a coin of exactly one bitcoin.  
-  Proposed fix: <b>比特币的小额币被花费得更频繁。</b>比特币以一份份独立的金额存在，每一份称为一枚币。设想 100 枚已经存在的小额币，每枚都低于 0.01 比特币，不计低于 0.00001 比特币的最小额币。2023–25年，这些币中一年内被花费的枚数，比2013–16年同样多、同币龄的小额币中一年内被花费的枚数约多 18 枚。金额较大的币没有显示出明确变化。这一结果通过了我们设定的检验，但只是勉强通过。
-- **F8** (critical, segment 16): “币龄越大的币被花费得越少” turns the comparison into a claim that spending falls progressively with age and leaves open whether it means frequency or amount. The English says older coins were spent less often.  
-  Proposed fix: 币龄较长的币被花费的频率较低，而比特币的币龄构成也逐渐偏向币龄较长的币。如果只有币龄构成发生变化，按估算，这会解释放缓幅度的约一半。
-- **F9** (critical, segment 18): “为何能……还有什么可以解释” promises a reason for the observed pattern and reads more definitively than the English, which says the two measurements can coexist and asks what else could explain the result.  
-  Proposed fix: 下文说明：小额币被花费得更频繁，如何能与比特币整体移动减少同时发生；以及除了花费频率上升，还有哪些因素可能解释小额币的结果。
-- **F10** (major, segment 25): “每年每枚币……频率……多多少” sounds as though the chart tracks repeated spends of each individual coin. It shows an annual difference in the rate per coin, by amount category, relative to a same-age baseline.  
-  Proposed fix: 2014年至2026年，按币额分组：每枚比特币币平均每年的花费次数，比2013–16年同币龄的币多多少
-- **F11** (major, segment 26): The alt text leaves “计数残差” unexplained and then says the coins themselves were “高于零.” The plotted difference, not the coins, is above zero.  
-  Proposed fix: 比特币花费频率折线图，2014年至2026年，按币额分组：每枚币每年的花费次数减去2013–16年同币龄的水平。低于 0.01 BTC 的币自2018年起差值为正，2023–25年约为每枚每年 +0.18 次；金额较大的币差值接近零或低于零。
-- **F12** (major, segment 31): The repeated alt text again leaves “计数残差” unexplained and attaches “高于零” to the coins rather than to their rate difference.  
-  Proposed fix: 比特币花费频率折线图，2014年至2026年，按币额分组：每枚币每年的花费次数减去2013–16年同币龄的水平。低于 0.01 BTC 的币自2018年起差值为正，2023–25年约为每枚每年 +0.18 次；金额较大的币差值接近零或低于零。
-- **F13** (critical, segment 47): “其价值约相当于所有这些币的总和” can be read as a market-value comparison. The measure compares the amount of bitcoin spent with the amount of bitcoin contained in the starting coins.  
-  Proposed fix: 现在不再按币的枚数计，而改按比特币数额衡量。2016–17年，每年从已有币中花费的比特币数额，约等于这些币所含的比特币总量。2023–25年，每年花费的数额约为同期这些币所含总量的三分之二。
-- **F14** (critical, segment 49): “现有币的价值每年被花费的次数” reads as a count of spend events. The plotted unit is a multiple of the starting amount of bitcoin per year.  
-  Proposed fix: 每年从已有币中花费的比特币，相当于这些币所含比特币总量的多少倍：实际值和两种对照
-- **F15** (major, segment 50): “实际价值流通速度” and “仅按币龄变老的预测值” do not tell a reader encountering the alt text alone what the lines measure or what changes in the first comparison.  
-  Proposed fix: 比特币花费折线图，2012年至2026年：每年从已有币中花费的比特币，占这些币所含比特币总量的比例。实际值从约 0.99（2016–17年）降至 0.63（2023–25年）；若只改变币龄构成，估算值从 0.79 降至 0.60；币龄构成固定时，降幅较小。
-- **F16** (major, segment 55): The repeated alt text again leaves the measure “实际价值流通速度” and the comparison “仅按币龄变老” unexplained.  
-  Proposed fix: 比特币花费折线图，2012年至2026年：每年从已有币中花费的比特币，占这些币所含比特币总量的比例。实际值从约 0.99（2016–17年）降至 0.63（2023–25年）；若只改变币龄构成，估算值从 0.79 降至 0.60；币龄构成固定时，降幅较小。
-- **F17** (critical, segment 67): “花费的价值，除以这些币的价值” does not name the measured unit and can suggest prices or market values. Both sides of the ratio are amounts of bitcoin.  
-  Proposed fix: 每年从已有币中花费的比特币数额，除以这些币所含的比特币总量。
-- **F18** (major, segment 70): “小额币种类” can be read as types of currency, and “被花得更快” can suggest purchases. The alternative explanation is about the mix of newly created small pieces of bitcoin, not faster spending of comparable pieces.  
-  Proposed fix: 小额币的结果可能来自新创建的小额比特币输出在类型上的变化，而不是同类输出更快被花费。
-- **F19** (major, segment 79): The first use of “链上” does not identify the chain as Bitcoin’s public blockchain.  
-  Proposed fix: <b>币龄不是持有时间。</b>在同一所有者自己的钱包之间移动的币，币龄会重新从零开始。比特币的公开区块链（简称“链”）并不显示任何人持有比特币的时间。
-- **F20** (critical, segment 80): “盲目预测” means a rash or uninformed prediction. The limitation is the opposite: this was not a blind prediction because the researchers had already seen rough estimates.  
-  Proposed fix: 我们是在看过粗略估计之后才确定这项检验的门槛，所以这不是一次在未看过初步结果的情况下作出的预测。
-- **F21** (major, segment 85): “币的第一年” can mean the first year of a currency’s existence. The window is the first year after each individual coin was created.  
-  Proposed fix: 在一枚比特币币创建后的第一年内，花费是否从最初几周转移到了随后几个月？
-- **F22** (critical, segment 95): “具体占多少仍无定论” implies that the result was already unresolved and stayed that way. The correction changed its status to unresolved.  
-  Proposed fix: 精确确定每个三个月期间开始时已经存在哪些币后，币龄变老所能解释的占比从约四分之三降至约一半，结果也变为无定论。
-- **F23** (major, segment 106): “最小币种” means a type of currency, not the lowest amount categories of individual bitcoin coins.  
-  Proposed fix: 2022年之后，金额最小的几组比特币币周转加快，与小额币被花费的频率高于按币龄预测的水平，是同一种变化吗？
-- **F24** (major, segment 119): “季度区块自助法” and “每块四个季度的自助法区块” can be confused with blockchain blocks in a paragraph that discusses both. The resampling units are groups of quarters.  
-  Proposed fix: Use “按季度分组进行分块自助重抽样所得的 95% 区间为 0.39–0.96” and “若改为每四个季度一组进行分块自助重抽样，下限会降至 0.042（无定论）”.
-- **F25** (major, segment 119): “未解决” is not the glossary’s outcome label; here it can read as an outstanding problem rather than an evidentiary classification. “外部审查的第 11 项发现” also risks confusing a reviewer’s point with a study finding.  
-  Proposed fix: Use “无定论” for all three unresolved classifications and “外部审查指出的第 11 个问题” for the review point.
-- **F26** (major, segment 121): “两项价值结果均未解决” does not use the glossary’s formal outcome label and can read as an unfinished analysis.  
-  Proposed fix: 按比特币数额衡量的两项结果均为无定论
-- **F27** (major, segment 122): The definition of the outcome classes introduces “未解决” as the formal label instead of the glossary’s “无定论.”  
-  Proposed fix: “得到支持”“无定论”和“不支持”是方案在运行前设定的结果类别。
-- **F28** (critical, segment 123): “各自独立的 95% 区间” asserts statistical independence. The English says that each interval is 95% on its own, not that the intervals are independent or jointly cover at 95%.  
-  Proposed fix: 没有做多重检验校正；95% 的覆盖水平只针对单个区间。
-- **F29** (major, segment 125): “区块长度 2” does not name the unit and can suggest Bitcoin blocks. “外部审查的第 3 项发现” is a review point, and “未解决” is the wrong formal classification.  
-  Proposed fix: Use “对季度采用循环移动分块自助法（每组 2 个季度）”, “见外部审查指出的第 3 个问题”, and “采用四季度一组时下限为 0.042，按此结果会判为无定论”.
-- **F30** (major, segment 126): “创币（coinbase）标记” can suggest any creation of coins. Here the flag identifies outputs from coinbase transactions, the special first transaction in a block.  
-  Proposed fix: 扫描的最终余额与区块 979,718 处的 UTXO 快照按创建区段、输出金额以及是否来自 coinbase 交易（区块中的首笔交易）进行了比较。
-- **F31** (critical, segment 133): “输出……持有其价值” makes outputs holders and leaves “其” unclear. The percentages are the shares of all bitcoin in the existing stock contained in outputs aged four years or more.  
-  Proposed fix: 币龄四年及以上的输出所含比特币占现有存量中比特币总量的比重，2016 年为 21%，2025 年为 39%。
-- **F32** (major, segment 134): “未解决” is used as the formal classification instead of “无定论.”  
+- **F1** (critical, segment 1): “被花费的频率” narrows the title to frequency. The English leaves open whether the comparison is by coin count or by amount of bitcoin.  
+  Proposed fix: 如今，比特币被花费得比过去更多，还是更少？
+- **F2** (major, segment 2): The standalone description opens with “小额币” without identifying Bitcoin, and “币龄能解释多少” leaves out what the age of the coins might explain.  
+  Proposed fix: 近来，比特币的小额币比2013–16年币龄相同的币更常被花费。被花费的比特币总量却减少了；币龄变长能解释多少降幅，尚未弄清。
+- **F3** (critical, segment 4): “被花费的频率” narrows the headline to frequency, although the English does not choose between frequency and amount.  
+  Proposed fix: 如今，比特币被花费得比过去更多，还是更少？
+- **F4** (major, segment 5): At the first body use, “每一枚币的每一次花费” leaves both terms open to their everyday readings: whole bitcoins or payments. The final caveat does not say what a coin is or what the record counts as a spend.  
+  Proposed fix: 你很可能见过类似的说法：没人再花比特币了，它只是放在那里。这种说法有一部分可以用比特币的公开账本来核查：比特币中每个独立的部分称为一枚币，每枚币每次被花费，也就是在链上被移动，都会留下公开记录，但这样的移动不一定是支付。
+- **F5** (major, segment 6): “花费的部分确实放缓了” makes a portion of bitcoin, rather than the spending of existing bitcoin, the thing that slowed.  
+  Proposed fix: 所以我们查了一下。已经存在的比特币被花费的速度确实放缓了，但花费并没有停止。小额币却被花费得更频繁了。
+- **F6** (major, segment 13): “其三分之二” can refer back to the amount of bitcoin in 2016–17. The recent rate is relative to the amount of bitcoin that existed in the recent period.  
+  Proposed fix: 2016–17年，一年内被花费的比特币数额几乎相当于当时的比特币总量；近来则约相当于同期比特币总量的三分之二。
+- **F7** (major, segment 14): “也许约占一半” does not say what accounts for half of what. In this standalone summary bullet, it can be read as a share of spending instead of a share of the decline.  
+  Proposed fix: 比特币花费减少，只是因为币变老了吗？币变老也许能解释约一半的降幅。这是线索，不是证明。
+- **F8** (major, segment 22): In “整体上就会变慢,” what slows is left unstated. The analogy is about the overall movement of the reader’s money, not the amount of savings or the speed at which savings grow.  
+  Proposed fix: 如果你的钱有更大一部分成了多年未动的积蓄，那么即使你花钱包里现金的方式与过去完全一样，你的钱整体流动也会放缓。
+- **F9** (critical, segment 23): “被花费得更多” can mean a larger amount of bitcoin. This chart title refers to how often coins were spent.  
+  Proposed fix: 币龄两年的比特币小额币，如今比2013–16年更常被花费
+- **F10** (major, segment 24): “按币的大小分，比特币的币” is hard to parse on its own and does not make clear that size means the amount of bitcoin in each coin.  
+  Proposed fix: 按每枚币所含的比特币数额分组：各组的币比2013–16年更常被花费多少
+- **F11** (major, segment 25): The standalone alt text starts with bare “币,” and “每枚币每年约 +0.18” omits the unit of the plotted difference: additional spends per coin per year.  
+  Proposed fix: 折线图，2014至2026年。按每枚币所含的比特币数额分组，显示各组每枚币每年的花费次数比2013–16年同龄的币多多少。所含比特币低于 0.01 的币自2018年起高于零，2023–25年平均每枚每年约多 +0.18 次；金额较大的币保持在零附近或以下。
+- **F12** (major, segment 30): The standalone alt text starts with bare “币,” and “每枚币每年约 +0.18” omits the unit of the plotted difference: additional spends per coin per year.  
+  Proposed fix: 折线图，2014至2026年。按每枚币所含的比特币数额分组，显示各组每枚币每年的花费次数比2013–16年同龄的币多多少。所含比特币低于 0.01 的币自2018年起高于零，2023–25年平均每枚每年约多 +0.18 次；金额较大的币保持在零附近或以下。
+- **F13** (major, segment 47): “早年产生” suggests bitcoin from Bitcoin’s early years. “Made in earlier years” refers to bitcoin created in prior years, not just the network’s early years.  
+  Proposed fix: 在较早年份产生的比特币，近来不及2016–17年那样常被花费
+- **F14** (critical, segment 48): “每一个比特币” suggests counting individual coins. The subtitle describes a ratio of two amounts of bitcoin, with the amount already in existence as the denominator.  
+  Proposed fix: 2012–26年：一年内被花费的比特币数额与期初已有比特币数额的比率，另列两项比较。
+- **F15** (critical, segment 49): “每 100 个比特币中……有 100 个被花费” reads as a count of individual coins spent. The chart shows an amount spent relative to the amount already in existence.  
+  Proposed fix: 折线图，2012至2026年，走势向下。以已有比特币的数额为基准，每已有 100 比特币，2016–17年一年内被花费的数额接近 100 比特币，2023–25年约为 67 比特币。币龄变长解释了部分降幅。只统计币，不统计人。
+- **F16** (critical, segment 54): “每 100 个比特币中……有 100 个被花费” reads as a count of individual coins spent. The chart shows an amount spent relative to the amount already in existence.  
+  Proposed fix: 折线图，2012至2026年，走势向下。以已有比特币的数额为基准，每已有 100 比特币，2016–17年一年内被花费的数额接近 100 比特币，2023–25年约为 67 比特币。币龄变长解释了部分降幅。只统计币，不统计人。
+- **F17** (major, segment 66): “花费的价值，除以这些币的价值” can be read as a ratio of market values. Both quantities are amounts of bitcoin, and the denominator comes from the existing coins.  
+  Proposed fix: 每年从已有币中花费的比特币数额，除以这些币所含的比特币总额。
+- **F18** (major, segment 78): “链上” is not glossed at its first use, and “任何人持有了多久” leaves the object implicit in a key distinction between coin age and how long someone held bitcoin.  
+  Proposed fix: <b>币龄不是持有时间。</b>一枚币在同一所有者自己的钱包之间移动后，币龄会从零重新计算；从链上记录（即比特币的公开区块链记录）无法看出任何人持有比特币多久。
+- **F19** (major, segment 83): After “哪些类型的交易,” “它们移动时” can refer to the transactions. The English asks whether fee conditions change when the small coins move.  
+  Proposed fix: 哪些类型的交易比过去更常花费小额币？小额币被移动时，手续费条件是否发生变化？
+- **F20** (critical, segment 94): “具体占多少仍无定论” implies that the result was already unresolved and only the exact share remained unknown. The correction changed the outcome from supported to unresolved.  
+  Proposed fix: 精确确定每个期初已经存在哪些币后，币龄变老所能解释的占比从约四分之三降至约一半，结果由得到支持变为无定论。
+- **F21** (major, segment 98): “更正记录说明了原因” says the record explains why the run differed from the plan. The English says it explains how it differed.  
+  Proposed fix: 确定币创建时间的方法和运行的时间确实与计划不同，更正记录说明了具体有哪些不同。如日后有修订，将发布注明日期的新版本，并保留本版本。
+- **F22** (major, segment 101): The translated title “大额的币被花费得更多” drops “bitcoin.” The last clause also leaves it easy to read “同一币龄下” as a comparison with larger coins, rather than with same-age coins in the earlier period.  
+  Proposed fix: <b>提供背景：</b><a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins are spent more, but the gap shrank</a> [比特币的大额币被花费得更多，但差距缩小了]。该研究测量各金额档的币移动了多少；本研究把已有币的币龄构成与各币龄的花费情况分开，发现小额币比过去相同币龄的币更常被花费。
+- **F23** (major, segment 105): The cited title drops “bitcoin” in “大额的币,” and “其币龄所预期的” makes the age itself sound like the predictor rather than the rates used to make the comparison.  
+  Proposed fix: 2022年之后，金额最小的几档币移动得更多，这与小额币被花费的频率高于按币龄推算的频率，是同一种变化吗？<span class="muted">结合 <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">Big bitcoin coins are spent more, but the gap shrank</a> [比特币的大额币被花费得更多，但差距缩小了]。</span>
+- **F24** (major, segment 118): “1,000 sats” is not glossed at first use. “季度区块自助法” can be mistaken for resampling blockchain blocks, rather than groups of quarters. The result label “未解决” also departs from the fixed “无定论.”  
+  Proposed fix: At first use write “1,000 sats（一个 sat 是一亿分之一个比特币）及以上的输出”; use “按季度成块重抽样的自助法得到的 95% 区间” and “以四个季度为一块进行自助重抽样”; replace each outcome label “未解决” in this segment with “无定论.”
+- **F25** (critical, segment 120): “较大的输出与零无法区分” compares the outputs themselves with zero. The quantity not distinguishable from zero is the difference between observed spending frequency and the prediction for the larger size classes.  
+  Proposed fix: 低于 0.01 BTC 的输出被花费的频率高于按2013–16年各币龄花费率推算的频率；金额较大的输出，其实际花费频率与预测频率之差无法与零区分
+- **F26** (major, segment 121): The glossary assigns “无定论” to the formal outcome label. This definition instead assigns it “未解决,” which can read as unfinished work rather than an evidentiary classification.  
+  Proposed fix: 我们的用词：“得到支持”“无定论”和“不支持”是方案在运行前设定的结果类别。
+- **F27** (critical, segment 122): “各自独立的 95% 区间” can assert statistical independence. “On its own” means each interval has 95% coverage individually, without a multiple-test adjustment.  
+  Proposed fix: 没有做多重检验校正；95% 的置信水平适用于每个单独的区间。
+- **F28** (major, segment 124): “区块长度 2” can mean two blockchain blocks; here the blocks are groups of quarters. The four-quarter outcome is also labeled “未解决” instead of “无定论.”  
+  Proposed fix: Use “以季度为单位的循环移动块自助法（每个重抽样块含 2 个季度），2,000 次重抽样，采用百分位区间”; call the resampling blocks “重抽样块” throughout; write “后者会被判为无定论.”
+- **F29** (major, segment 125): “创币（coinbase）标记” can be read as a flag for newly created bitcoin generally. It identifies outputs from a block’s coinbase transaction.  
+  Proposed fix: 扫描的最终余额与区块 979,718 处的 UTXO 快照按创建区段、金额档和 coinbase 标记（表示输出是否来自区块中发放挖矿奖励的交易）进行了比较。
+- **F30** (major, segment 132): “输出……持有其价值” makes outputs act as holders and leaves “其” unclear. The percentages are shares of the amount of bitcoin in the existing stock.  
+  Proposed fix: 币龄四年及以上的输出所含的比特币，占现有存量中比特币总额的比例在2016年为 21%，在2025年为 39%。
+- **F31** (major, segment 133): “未解决” is not the fixed result label, and “价值流通速度” can suggest economic circulation rather than the study’s measure of output spending by bitcoin amount.  
+  Proposed fix: Use “<b>无定论</b>” and “从2016–17年到2023–25年，按比特币数额计的花费速度降幅中，仅由币龄变老预测的占比为 0.54（0.39–0.96）.”
+- **F32** (major, segment 134): “未解决” is not the fixed result label, and “价值流通速度” can be mistaken for economic circulation rather than the defined spending measure.  
+  Proposed fix: Use “<b>无定论</b>” and “按2013–16年的币龄构成计算，2023–25年按比特币数额计的花费速度为2016–17年水平的 0.82（0.68–0.99）.”
+- **F33** (major, segment 135): “0.54（未解决）” uses the wrong glossary label for the corrected outcome.  
+  Proposed fix: 0.54（无定论）
+- **F34** (major, segment 140): “第二层（如闪电网络）” gives a name but does not gloss it at first use. It also leaves unstated where the excluded payments do not appear.  
+  Proposed fix: <b>未涵盖的部分。</b>低于 1,000 sats 的币不在范围内；通过闪电网络等建立在比特币区块链之上的第二层网络进行的支付，也不会出现在链上记录中。
+- **F35** (major, segment 157): “协议 P016c” sounds like a Bitcoin network protocol and is inconsistent with “方案” for the same research plan elsewhere.  
+  Proposed fix: 在研究文件中，这项检验对应方案 P016c。
+- **F36** (major, segment 161): “价值流通速度” can point to the separate concept of economic circulation, “95% 下限” does not name the interval, and the formal result label is “无定论.”  
+  Proposed fix: H1：2016–17年 → 2023–25年按比特币数额计的花费速度降幅中，仅由币龄变老预测的占比。若 95% 区间的下限 ≥ 0.5，则得到支持；若上限 &lt; 0.5，则不支持；否则无定论。若在 27 种设定中至少有 18 种的点估计 ≥ 0.5，则为稳健
+- **F37** (major, segment 162): “未解决” is not the fixed name of the outcome class.  
+  Proposed fix: <b>无定论</b>，不稳健
+- **F38** (major, segment 164): “价值流通速度” can be mistaken for economic circulation, and “未解决” does not match the fixed outcome label.  
+  Proposed fix: H2：固定币龄构成时，按比特币数额计的花费速度之比，2023–25年 ÷ 2016–17年。若下限 ≥ 0.75，则为“没有实质性下降”；若上限 &lt; 0.75，则为“实质性下降”；否则无定论
+- **F39** (major, segment 165): “未解决” is not the fixed name of the outcome class.  
   Proposed fix: <b>无定论</b>
-- **F33** (major, segment 135): “未解决” is used as the formal classification instead of “无定论.”  
-  Proposed fix: <b>无定论</b>
-- **F34** (major, segment 136): The status attached to 0.54 is labelled “未解决” instead of “无定论.”  
-  Proposed fix: 该占比降至 0.54（无定论）
-- **F35** (major, segment 138): “协议 P016c” suggests a technical or network protocol rather than the study’s test plan, which this page calls “方案” elsewhere.  
-  Proposed fix: 这项检验在研究文件中对应方案 P016c。
-- **F36** (major, segment 142): “95% 下限” does not say explicitly that this is the lower bound of a 95% interval. The fallback outcome is also mislabelled “未解决.”  
-  Proposed fix: 若 95% 区间的下限 ≥ 0.5，则得到支持；若该区间的上限 &lt; 0.5，则不支持；其余情况为无定论。
-- **F37** (major, segment 143): The table uses “未解决” instead of the fixed outcome label.  
-  Proposed fix: 0.54（0.39–0.96）；12/27；<b>无定论</b>，不稳健
-- **F38** (major, segment 145): The fallback outcome “未解决” does not match the defined label.  
-  Proposed fix: 否则为无定论
-- **F39** (major, segment 146): The table uses “未解决” instead of the fixed outcome label.  
-  Proposed fix: 0.82（0.68–0.99）；27/27（仅点估计）；<b>无定论</b>
-- **F40** (major, segment 148): The fallback outcome “未解决” does not match the defined label.  
-  Proposed fix: 否则为无定论
-- **F41** (major, segment 152): “抽取四个区块” can be read as sampling four Bitcoin blocks. Each draw selects four groups of two quarters.  
-  Proposed fix: 区间来自对季度进行分块自助重抽样，每两个季度为一组（2,000 次重抽样），说明估计值在多大程度上取决于纳入哪些季度。前期时间段只有 8 个季度，因此每次重抽样抽取四组。
-- **F42** (critical, segment 181): “验证结果与原扫描相同” adds that the validation results were identical. The English does not distinguish results from procedure in “validation identical to the original scan,” and the context does not establish identical results. “季度起点归属” also obscures that the issue was which outputs counted in the starting stock.  
-  Proposed fix: Use “外部审查 study-16-v1-r1（指出 17 个问题；第 11 个涉及哪些输出计入季度期初存量）”, “每个区段都在各季度起点切分，沿用原扫描的验证方式”, and “结果：H1 和 H2 均为无定论，H3 得到支持”.
-- **F43** (major, segment 183): The heading “花费减少了，还是币变老了？” does not name Bitcoin. In isolation, “币” can be read as ordinary currency rather than separate pieces of bitcoin.  
-  Proposed fix: 比特币花费减少：是花费频率降低，还是整体币龄变长？
-- **F44** (critical, segment 186): “一年内花费的比特币将相当于” presents the annualisation example in the future tense. The English gives a conditional calculation, not a prediction.  
-  Proposed fix: 按这个速度折算，一年的花费会相当于这些币所含比特币总量的 40%。
-- **F45** (major, segment 187): The heading uses “小额币” without naming Bitcoin, so on its own it can be read as a statement about low-denomination currency.  
+- **F40** (major, segment 167): The decision rule calls the remaining outcome “未解决” instead of the fixed “无定论.”  
+  Proposed fix: 若两个下限均 ≥ 0.05，则得到支持；若任一上限 &lt; 0.05，则不支持；否则无定论
+- **F41** (major, segment 171): “按每两个一块” and “抽取四个区块” can be read as sampling blockchain blocks. Each resampling block consists of two quarters.  
+  Proposed fix: 区间来自对这些季度进行的成块重抽样，每块含两个季度（2,000 次重抽样），说明某个数字在多大程度上取决于特定季度。前期只有 8 个季度，因此每次重抽样抽取四组，每组两个季度。
+- **F42** (major, segment 172): The table heading “价值流通速度” can be mistaken for economic circulation, even though the table measures spending from outputs by bitcoin amount.  
+  Proposed fix: 各时间段按比特币数额计的花费速度（精确的季度起点）
+- **F43** (major, segment 184): “预先检查” can make the check that dropped the straddling bin sound like an advance part of the protocol. It was a preliminary check after the review. The formal results also use “未解决” instead of “无定论.”  
+  Proposed fix: Use “初步核查时剔除了跨越季度起点的区段，使 H1 变为 0.52” and “结果：H1 和 H2 无定论，H3 得到支持.”
+- **F44** (critical, segment 187): “究竟占多少已无法确定” substitutes an inability to determine the exact share for a change in the study’s formal outcome. The corrected estimate still exists; the result became unresolved.  
+  Proposed fix: 当我们精确确定每个期间开始时存在哪些币之后，这一占比的估计降至约一半，结果由得到支持变为无定论。
+- **F45** (critical, segment 188): “352,633 个已经被花费的比特币” reads as a count of whole coins. The figures “0.99” through “0.64” are also presented as amounts of value rather than annual spending relative to existing stock.  
+  Proposed fix: 因此，2010年起的每个存量总额都多计了已经被花费的 352,633 比特币，因而超过了当时已发行的比特币总量。扣除这部分后，币龄变老所能解释的占比从 0.539 变为 0.542；一年内被花费的比特币数额相对于已有存量的比率，在2016–17年从 0.99 变为 1.01，在2023–25年从 0.63 变为 0.64。
+- **F46** (major, segment 194): The heading uses bare “币” without identifying Bitcoin, so “花费减少” can read as an ordinary spending question.  
+  Proposed fix: 比特币花费减少了，还是币变老了？
+- **F47** (critical, segment 197): “每枚币仍然只被花费一次” can imply that every coin does get spent. The limitation is that a coin can be spent at most once. “将” also makes the illustrative annualized calculation sound like a forecast.  
+  Proposed fix: 按这个速度推算，一年内被花费的比特币数额会相当于这些币所含比特币总额的 40%。这个比率统计的是被花费的比特币数额；每枚币仍然最多只能被花费一次。
+- **F48** (major, segment 198): The heading uses bare “小额币” and does not identify Bitcoin.  
   Proposed fix: 比特币的小额币比以前更常被花费
-- **F46** (major, segment 190): “小额币的行为不同” makes the coins the actors and obscures that the observed difference is in their spending pattern, not anyone’s behaviour or motives.  
-  Proposed fix: 这表明小额币被花费的模式不同，但不能说明原因。
-- **F47** (major, segment 195): The standalone alt text says “在2016年占价值的 21%” without naming the denominator, and “价值占比” can suggest a market valuation. The chart shows shares of the bitcoin amount in the starting stock.  
-  Proposed fix: 2012年至2026年比特币堆叠面积图：按币龄显示各组所含比特币占期初存量的比例。每个季度开始时统计金额为 1,000 sats 及以上的币。币龄四年及以上的币所含比特币占比，2016年为 21%，2025年为 39%。
-- **F48** (major, segment 203): The repeated alt text again leaves the denominator of “占价值的 21%” unclear.  
-  Proposed fix: 2012年至2026年比特币堆叠面积图：按币龄显示各组所含比特币占期初存量的比例。每个季度开始时统计金额为 1,000 sats 及以上的币。币龄四年及以上的币所含比特币占比，2016年为 21%，2025年为 39%。
-- **F49** (critical, segment 210): “币所含比特币占比” does not say what the 21% and 39% are shares of. They are shares of the bitcoin amount in existing coins, not shares of all coins by count.  
-  Proposed fix: 币龄 4 年及以上的币所含比特币占已有币所含比特币总量的比例：21%（2016），39%（2025）。
-- **F50** (major, segment 223): The quoted chart name “币变老解释了放缓的一部分” does not match either the chart heading in segment 48 or the corresponding chart-note heading in segment 292. The reference should identify the actual destination.  
-  Proposed fix: If the reference points to the article chart in segment 48, use: 文章中的图表“在比特币上，币被花费得更少，部分原因是币变老了”展示了这两种对照。 If it points to the chart-note heading in segment 292, copy that heading instead.
-- **F51** (major, segment 224): The standalone heading “有多少只是因为币变老？” does not say what changed or that the coins are pieces of bitcoin.  
-  Proposed fix: 比特币花费放缓，有多少只是因为整体币龄变长？还没有确定
-- **F52** (major, segment 225): “答案是未解决” uses the wrong formal result label and reads as though the analysis is unfinished.  
-  Proposed fix: 这个区间的下端远低于一半，所以结果为<b>无定论</b>。
-- **F53** (major, segment 226): “这一项也是未解决” uses the wrong formal result label.  
-  Proposed fix: 这个区间从超过门槛的降幅一直延伸到几乎没有下降，所以这一项也为<b>无定论</b>。
-- **F54** (critical, segment 235): “三个起始时间段” can be read as three early comparison windows. The dots vary the reference period used to calculate the estimate, as segment 242 clarifies.  
-  Proposed fix: 圆点对应三个不同的基期。阴影表示币龄不足三个月单独成组时的 95% 区间。
-- **F55** (critical, segment 241): The repeated legend again says “三个起始时间段,” rather than three reference periods.  
-  Proposed fix: 圆点对应三个不同的基期。阴影表示币龄不足三个月单独成组时的 95% 区间。
-- **F56** (critical, segment 256): “究竟占多少已无法确定” suggests that the correction made the exact share unknowable. The source says the estimate fell and its formal status changed to unresolved.  
-  Proposed fix: 精确确定每个期间开始时已经存在哪些币后，估计占比降至约一半，结果也变为无定论。
-- **F57** (major, segment 258): “老币” in the heading can mean an older currency or an older cryptocurrency. The source is referring to pieces of bitcoin grouped by time since creation.  
-  Proposed fix: 币龄较长的比特币币，其所含比特币被花费的比例比过去高
-- **F58** (critical, segment 260): “老币……被花费得更多，但远少于年轻的币” can mean more or fewer individual coins or spend events. The chart compares annual shares of the bitcoin amount in each age group.  
-  Proposed fix: 比特币中，币龄较长的币每年被花费的比特币占比比以前高，但仍远低于币龄较短的币
-- **F59** (major, segment 262): “每年花费价值除以其价值” does not identify the denominator, and the wording is hard to parse as standalone alt text. The ratio is the annual amount spent divided by the amount of bitcoin in the corresponding age group.  
-  Proposed fix: 比特币花费折线图，使用对数刻度，对比2013–16年、2017–21年和2022–25年：按币龄显示每年花费的比特币占该组比特币总量的比例。币龄四至八年的币，2013–16年每年约为 2%，2022–25年为 22%。
-- **F60** (major, segment 270): The repeated alt text again leaves “其价值” without a clear referent.  
-  Proposed fix: 比特币花费折线图，使用对数刻度，对比2013–16年、2017–21年和2022–25年：按币龄显示每年花费的比特币占该组比特币总量的比例。币龄四至八年的币，2013–16年每年约为 2%，2022–25年为 22%。
-- **F61** (critical, segment 277): “每年被花费 2%” can be taken as the percentage of coins spent. The percentages refer to the bitcoin amount contained in those coins.  
-  Proposed fix: 币龄 4–8 年的币所含比特币中，每年被花费的比例为 2%（2013–16）和 22%（2022–25）。
-- **F62** (critical, segment 288): “币每年花费的价值，除以所持有的价值” makes coins the agents spending and holding value, and obscures the two amounts used in the ratio.  
-  Proposed fix: 按币龄分组：每组每年被花费的比特币数额，除以该组币所含的比特币总量。
-- **F63** (major, segment 291): The chart-note heading uses “小额币” without naming Bitcoin, and “频率高于过去同龄的币” compares a frequency to coins rather than to their frequency.  
-  Proposed fix: <b>比特币的小额币被花费的频率，比过去同币龄的币更高。</b>
-- **F64** (critical, segment 308): “具体占多少仍无定论” again implies the result was unresolved before the correction. The first run supported the claim that ageing explained most of the slowdown.  
-  Proposed fix: 第一次运行显示，放缓主要来自整体币龄变长；精确确定各期初已存在的币后，估计占比降至约一半，结果也变为无定论。
-- **F65** (critical, segment 318): “在……加载程序修正版配套结果……上运行” says the rebuild runs the test on corrected results rather than corrected input data. “与已公布的输出核对” also fails to specify that each run is checked against its own published output.  
-  Proposed fix: 脚本分别使用已公布的汇总数据、修正加载程序后生成的配套数据，以及首次运行的数据来运行冻结的检验，并将每次运行的结果与各自已公布的输出核对。
-- **F66** (major, segment 333): “17 项发现” can be mistaken for 17 research findings. The count is of issues or points raised in the AI review.  
-  Proposed fix: 已完成（2026年12月13日）：“仅限于范围更窄的表述”；审查提出 17 个问题，回应已公布
-- **F67** (major, segment 335): The result summary uses “未解决” instead of the fixed outcome label.  
-  Proposed fix: 已完成（2026年12月13日）：H1、H2 均为无定论；H3 得到支持
-- **F68** (major, segment 337): “9 项和 6 项发现” can be mistaken for findings of the study. These are counts of points raised by the two checks.  
-  Proposed fix: 已完成（2026年12月13日）：两项审查都发现加载程序漏扣了 2009 年的花费；分别指出 9 个和 6 个问题；回应已公布；已在版本 2.1 中更正
+- **F49** (major, segment 206): “分层区带图” is not a readily recognizable chart description in standalone alt text.  
+  Proposed fix: 由多条色带叠成的图，2012至2026年。四年或更久未被花费的币所含的比特币，占全部比特币的比例从2016年的 21% 升至2025年的 39%。这里统计的是币，不是人。
+- **F50** (major, segment 214): “分层区带图” is not a readily recognizable chart description in standalone alt text.  
+  Proposed fix: 由多条色带叠成的图，2012至2026年。四年或更久未被花费的币所含的比特币，占全部比特币的比例从2016年的 21% 升至2025年的 39%。这里统计的是币，不是人。
+- **F51** (major, segment 235): The heading names neither Bitcoin nor the slowdown whose share is in question. “有多少只是因为币变老” leaves the reader to supply both.  
+  Proposed fix: 比特币花费放缓，有多少只是因为币变老？还没有确定
+- **F52** (major, segment 236): The bold formal result “未解决” does not match the fixed label.  
+  Proposed fix: 这个区间的下端远低于一半，所以结果是<b>无定论</b>。
+- **F53** (major, segment 237): The bold formal result “未解决” does not match the fixed label.  
+  Proposed fix: 所以这一项也是<b>无定论</b>。
+- **F54** (major, segment 239): “比特币中的币变老，可能解释了花费下降的……” is hard to parse as a chart title and leaves the reader to infer that the percentage is a share of the decline in bitcoin spent.  
+  Proposed fix: 币龄变长可能解释比特币花费降幅的 37% 至 60%
+- **F55** (major, segment 240): “币变老可能解释的下降所占份额” does not make clear that the plotted share is a fraction of the decline in bitcoin spent.  
+  Proposed fix: 按 27 种分组方式估算：比特币花费降幅中，币龄变长可能解释的比例
+- **F56** (major, segment 241): “币停留更久” does not say what the coins are staying in or what duration is measured. In standalone alt text it can suggest a holder keeping the coins longer.  
+  Proposed fix: 点图，每个点代表 27 种按币龄分组的方式之一。所有点都落在 37% 至 60% 之间，表示比特币花费降幅中，币自创建以来未被花费的时间变长可能解释的比例。
+- **F57** (major, segment 247): “币停留更久” does not say what the coins are staying in or what duration is measured. In standalone alt text it can suggest a holder keeping the coins longer.  
+  Proposed fix: 点图，每个点代表 27 种按币龄分组的方式之一。所有点都落在 37% 至 60% 之间，表示比特币花费降幅中，币自创建以来未被花费的时间变长可能解释的比例。
+- **F58** (major, segment 268): “比新比特币少” can compare quantities of old and new bitcoin rather than the proportions spent.  
+  Proposed fix: 多年未动的比特币，花费比例比过去高，但仍低于新形成的币
+- **F59** (critical, segment 270): “纵轴每条网格线增加十” describes an additive scale. The chart-reading note establishes that each gridline represents a factor of ten.  
+  Proposed fix: 折线图，对比三个时期。按币在花费前已经存在的时间分组，显示各组一年内被花费的比特币占比。纵轴上，相邻网格线的数值相差十倍。四至八年未被花费的币：2013–16年每年约 2%，2022–25年为 22%。
+- **F60** (critical, segment 278): “纵轴每条网格线增加十” describes an additive scale. The chart-reading note establishes that each gridline represents a factor of ten.  
+  Proposed fix: 折线图，对比三个时期。按币在花费前已经存在的时间分组，显示各组一年内被花费的比特币占比。纵轴上，相邻网格线的数值相差十倍。四至八年未被花费的币：2013–16年每年约 2%，2022–25年为 22%。
+- **F61** (critical, segment 285): “币龄 4–8 年：每年被花费 2%” is readily read as a percentage of the number of coins. The percentages refer to the amount of bitcoin in those coins.  
+  Proposed fix: 币龄 4–8 年的币所含比特币，每年被花费的比例为 2%（2013–16）、22%（2022–25）。
+- **F62** (critical, segment 296): “币每年花费的价值，除以所持有的价值” makes coins the spenders and leaves the denominator open to a reading about holders or market value.  
+  Proposed fix: 按币龄分组：每年被花费的比特币数额，除以该组币所含的比特币总额。
+- **F63** (critical, segment 299): In the repeated title, “被花费得更多” can indicate a larger bitcoin amount, whereas this chart compares spending frequency.  
+  Proposed fix: <b>币龄两年的比特币小额币，如今比2013–16年更常被花费。</b>
+- **F64** (major, segment 300): “早年产生的比特币” suggests bitcoin from the early years of the network. The comparison refers to bitcoin created in prior years.  
+  Proposed fix: <b>在较早年份产生的比特币，近来不及2016–17年那样常被花费。</b>
+- **F65** (critical, segment 310): “具体占多少仍无定论” implies the result had already been unresolved and only the exact share was in doubt. The first run indicated most of the slowdown; the correction brought the estimate to about half and changed the result to unresolved.  
+  Proposed fix: 第一次运行显示放缓主要来自币变老；精确确定每个期初存在哪些币后，币龄变老所能解释的占比估计降至约一半，结果变为无定论。
+- **F66** (major, segment 333): “在……加载程序修正版配套结果……上运行” says the frozen test takes the corrected results as input. It takes the corrected companion data and checks each run against its own published output.  
+  Proposed fix: <b>重新运行：</b>下载本研究的文件，然后运行 <code>python3 code/rebuild.py out</code>（Python 3，仅用标准库）。脚本用已公布的汇总数据、加载程序修正后的配套数据和首次运行的数据分别运行冻结的检验，并将每次运行的结果与各自已公布的运行输出核对。
+- **F67** (major, segment 348): “仅限于范围更窄的表述” makes the review condition sound like a wording edit. “Only in narrower form” does not limit the requested narrowing to wording.  
+  Proposed fix: 已完成（2026年12月13日）：“仅可采用范围更窄的版本”，17 项发现；回应已公布
+- **F68** (major, segment 350): “H1、H2 未解决” does not use the fixed outcome label for the corrected results.  
+  Proposed fix: 已完成（2026年12月13日）：H1、H2 无定论；H3 得到支持
 
 ## Could not verify
 
-- Segment 136’s English wording, “Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts moved … from 0.74 … to 0.54,” appears to reverse the direction established by the surrounding segments. The translation follows those surrounding segments: 0.74 for the proxy and 0.54 for the correction.
-- In segment 181, the material does not establish whether “validation identical to the original scan” refers to the procedure, the results, or both. The proposed fix avoids asserting identical results; the authors should confirm the intended reading.
-- The rendered chart destination for segment 223 and the exact translated heading of the table cited in segment 179 were not supplied. The available text gives different chart headings in segments 48 and 292.
-- For the captions of the two cited Economic Node pages and the linked measure names, only the link text is available; the published headings on the destination pages could not be checked.
+- The wording of headings outside the supplied segments, including the table title quoted in segment 182 and the chart title quoted in segment 234, could not be checked against the headings they point to.
+- Segment 135’s English syntax can be read as attributing the change from 0.74 to 0.54 to the use of the bin-start proxy rather than to its replacement. The translation follows the direction given in the supplied correction history.
+- The supplied segments do not identify what “retention” denotes in the exploration checklist in segment 339, so its precise technical referent could not be verified.
