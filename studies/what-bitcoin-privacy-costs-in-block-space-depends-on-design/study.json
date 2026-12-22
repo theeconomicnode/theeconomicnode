@@ -2,13 +2,13 @@
  "id": "48",
  "slug": "what-bitcoin-privacy-costs-in-block-space-depends-on-design",
  "kind": "study",
- "title": "How much space do privacy-style Bitcoin transactions fill?",
+ "title": "How much space do privacy-style Bitcoin transactions take?",
  "version": "1.0",
  "date": "2027-01-07",
  "reader_question": "How much room do Bitcoin's privacy-style transactions take, and does the design matter?",
  "question": "Do three privacy-associated equal-output transaction designs (Whirlpool-like, JoinMarket-like, Wasabi-2-like) differ in block space per most-common-value output relative to a same-year ordinary-payment benchmark, and did the JoinMarket-like share of transactions double from 2022 to 2024?",
- "short_answer": "From 2019 to 2026, three privacy-style Bitcoin transaction designs used from about half to about seven simple transactions' room per equal coin. We sorted them by shape, not by who built them or why.",
- "finding_sentence": "How much space a privacy-style Bitcoin transaction took from 2019 to 2026 depended on its design: per equal coin, from about half a simple transaction to about seven.",
+ "short_answer": "Privacy-style Bitcoin transactions make several coins of one amount; from 2019 to 2026 each took about half a simple transaction's space to about seven times it, depending on design.",
+ "finding_sentence": "Privacy-style Bitcoin transactions make several coins of one amount; from 2019 to 2026 each took about half a simple transaction's space to about seven times it, depending on design.",
  "does_not_show": "We sorted transactions by shape, so some may be look-alikes never built for privacy.",
  "why_it_matters": "Room in Bitcoin's record is limited and shared, and at the same price for room, a design that takes more room costs more in fees.",
  "for_you": "If you have heard that privacy on Bitcoin costs extra, here is the part we could check: room. We did not measure what anyone paid, or how much privacy anyone got.",
@@ -47,6 +47,22 @@
  },
  "reviews": [
   {
+   "reviewer": "Outside AI review, editorial, round e3",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-22",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-editorial-openai-2026-12-22-e3.md"
+  },
+  {
+   "reviewer": "Outside AI review, methods, round r2",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-22",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-methods-openai-2026-12-22-r2.md"
+  },
+  {
    "reviewer": "outside methods review (OpenAI)",
    "model": "gpt-6.2-sol",
    "date": "2026-12-17",
@@ -81,8 +97,8 @@
  ],
  "limitations": [
   "Shapes, not people: no claim about intent, software used, participants or privacy achieved.",
-  "The unit is the output at a transaction's single most common value; in Wasabi-2-like rounds that is not every standard-denomination payout.",
-  "Allocation A charges a round's whole size to its most-common-value outputs, including any consolidation or change it may carry; allocations B and C are reported beside it.",
+  "The unit is the output at a transaction's single most common value; in Wasabi-2-like transactions that is not every standard-denomination output.",
+  "Allocation A charges a transaction's whole size to its most-common-value outputs, including any consolidation or change it may carry; allocations B and C are reported beside it.",
   "No false-positive or false-negative rates are estimated for the classification rules; intervals reflect month-to-month variation only.",
   "Two classification sensitivities empty the Whirlpool-like group, so the three-way order cannot be tested under them.",
   "The 2024 share result depends on the classification rule (8.94 under the two-input-type rule); it is reported as inconclusive and never as migration, demand or an enforcement effect.",
@@ -277,8 +293,8 @@
   {
    "file": "room_by_year.svg",
    "figure": "chart-room-year",
-   "caption": "In each year compared, the same privacy-style Bitcoin design took the least space per same-amount coin, and the same one took the most.",
-   "alt": "Three lines show how much space each Bitcoin design took per same-amount coin, year by year. The bulkiest design stays far above the other two in every year it was tested, and the order never changes."
+   "caption": "In every year compared from 2019 to 2026, three privacy-style Bitcoin designs kept the same order of space per same-amount coin.",
+   "alt": "Line chart, 2019 to 2026, comparing three privacy-style Bitcoin designs. A higher line means more space used for every same-size coin made. The bulkiest design is always well above the rest where tested, and the order stays the same."
   },
   {
    "file": "cost.svg",
@@ -290,8 +306,8 @@
   {
    "file": "by_year.svg",
    "figure": "chart-year",
-   "caption": "Year by year, the same privacy-style Bitcoin design took the most space per same-amount coin, wherever we could compare them.",
-   "alt": "Year-by-year chart of three privacy-style Bitcoin designs. The design that took the most space for each same-amount coin stayed the biggest, and the smallest stayed the smallest, in every year we could compare them.",
+   "caption": "Three privacy-style Bitcoin designs each make several coins of one amount. In every year we could compare them, they ranked the same on space used per such coin.",
+   "alt": "Line chart of three privacy-style Bitcoin designs, 2019 to 2026. The lines never cross. In every year with two or more designs tested, they kept the same order of space for each same-amount coin.",
    "page_only": true
   },
   {
@@ -304,7 +320,7 @@
   {
    "file": "share_2024.svg",
    "figure": "chart-share",
-   "caption": "Between 2022 and 2024, one privacy-style kind of Bitcoin transaction became a larger part of the total. We could not tell whether its share doubled.",
+   "caption": "One privacy-style kind of Bitcoin transaction had a larger share in 2024 than in 2022, leaving out ones that look like stored data. We could not tell whether it doubled.",
    "alt": "Chart comparing one privacy-style Bitcoin design's share of transactions in 2024 with 2022. Our main test gives about 1.7 times as large, but anything from 1.3 to 2.3 is likely, so we cannot say it doubled.",
    "page_only": true
   }
@@ -396,7 +412,7 @@
   }
  ],
  "quote_line": {
-  "finding": "How much space a privacy-style Bitcoin transaction took from 2019 to 2026 depended on its design: per equal coin, from about half a simple transaction to about seven.",
+  "finding": "Privacy-style Bitcoin transactions make several coins of one amount; from 2019 to 2026 each took about half a simple transaction's space to about seven times it, depending on design.",
   "limit": "We sorted transactions by shape, so some may be look-alikes never built for privacy."
  },
  "at_a_glance": {
