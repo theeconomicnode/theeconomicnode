@@ -1,0 +1,43 @@
+{
+ "post": "2026-12-25-small-bitcoin-coins-are-spent-more-often-short-finding",
+ "post_sha256": "84d3ebeacf0fe67f7b6ed0f63927eae775887857be4523e1e78ab0b1388c2399",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "29261f67bbebc7538841ea4afa2c533cfae599e54357ecb7d2e1da669273e12f",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0249,
+ "usage": {
+  "prompt_tokens": 33125,
+  "completion_tokens": 3342,
+  "total_tokens": 36467,
+  "prompt_tokens_details": {
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3072,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for a chart check. The description of the study’s main chart does not match the published key chart.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 5,
+   "where": "YouTube video alt and chart",
+   "problem": "The alt describes the “study’s main chart of how often existing bitcoin was spent each year.” The published key chart instead compares spending of coins by size with earlier coins of similar ages. It does not plot the overall slowdown described in the narration.",
+   "fix": "Use the study’s chart “Bitcoin that already existed is spent less each year, partly as its coins age” and match the alt text to that chart."
+  }
+ ],
+ "could_not_verify": [
+  "Which chart appears in the video, or whether its source, units, date range and caption are visible."
+ ],
+ "responses": {}
+}
