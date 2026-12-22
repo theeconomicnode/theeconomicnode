@@ -1,0 +1,89 @@
+From The Economic Node: a study, read by an AI-generated voice. Apart from this introduction and a closing note, what follows is the published text, version 1, without additions.
+
+# Would new Bitcoin signatures cost more than tiny coins hold?
+
+A model of what bigger signatures would add to the cost of including each Bitcoin coin in a transaction, set against what the coin holds, for the coins that existed on December 10, 2026.
+
+Picture a Bitcoin coin that holds about 45 cents. In our model, adding it to a transaction costs about 13 cents in fees with a Taproot signature (the newest type Bitcoin has adopted). With the lightest of the new, bigger signatures it costs about 45 cents. Cents use the December 10, 2026 bitcoin price. A coin here is a separately spendable piece of bitcoin, and a signature is the proof that you may spend it. Bitcoin charges fees by the room a transaction takes up, not by the amount it holds. Developers are drafting new signatures meant to resist future quantum computers. We asked: how many coins would then cost more to add than they hold? We held the fee price fixed at 5 sats (a sat is one hundred-millionth of a bitcoin) per unit of size.
+
+## The finding in one sentence
+
+In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature, yet they hold almost no bitcoin.
+
+## In 30 seconds
+
+Many coins: today about 1 in 10 would cost more to add to a transaction than they hold. With the lightest new signature, nearly half would.
+
+Almost none of the money: the many coins affected together hold only about 0.002% of all bitcoin.
+
+Small amounts: in a model, the fee on a small recorded amount is about 3% with the current signature type and about 23% with the larger ML-DSA signature.
+
+What it doesn't show: what anyone would do, who owns the coins, or how fees would react.
+
+Below: what this means for fees, which coins are involved, the strongest counterargument, and what the study cannot tell.
+
+## What this means for you
+
+If you hold bitcoin, this study cannot tell you what your next transaction would cost: it holds the fee price fixed and prices one coin at a time, against what that coin holds.
+
+Think of postage. A parcel is priced by its weight, so a $10 parcel and a $10,000 parcel of the same weight cost the same to send. A signature adds weight to a transaction in the same way, whatever the coin holds. A bigger signature adds more weight, so it matters most for coins that hold little.
+
+In the model, the lightest new signature adds about 965 sats to the cost of one coin, around 45 cents at the December 10, 2026 price. Taproot adds about 290 sats. A coin that holds less than the added cost would cost more to include than it holds. Combining many coins in one transaction shares some fixed costs, but each coin still carries its own signature.
+
+The second calculation looks at small amounts recorded on Bitcoin's network. Take a standard transaction with one coin in and two amounts out. Its fee would be about 3% of the middle amount under $100 with a Taproot input, and about 23% with ML-DSA, one of the larger drafts. These are model fees on recorded amounts, not bills: a recorded amount is not necessarily a payment.
+
+## The surprising part: the coins that cross the line hold almost no money
+
+About 1 in 10 coins already cost more to add to a transaction than they hold, counting each at its own current type. With the lightest new signature it would be nearly half. The added coins are small. About 74 million of the 161 million coins on December 10, 2026 hold under 1,000 sats, and together they hold about 0.002% of all bitcoin.
+
+That is why counting coins and counting money disagree. The cost follows the room a signature takes, not what a coin holds. So a cost that is small against a large coin can exceed a tiny coin's whole value.
+
+Among coins of 1,000 sats or more, the lightest new signature newly crosses none in the model. ML-DSA would newly cross about 17 in 100 of them.
+
+The fee price matters too. At 20 sats per unit, many more coins already cross the line today, so the lightest new signature newly adds about 3 in 100 instead of about 37.
+
+We chose 5 sats as the main case. In a sample of transactions, most paid at least that each year from 2017 to 2024. Only about 7 in 100 did in 2026 so far (table in the methods).
+
+## The strongest counterargument: tiny coins do not count
+
+A reader might object: "Coins under 1,000 sats are not worth counting. Counting them makes the effect look large, and leaving them out makes it look like nothing." Both are fair, which is why the study shows both: the count, and the value those coins hold. A second objection is that an owner could combine many small coins in one transaction. That shares the fixed part of a transaction, but each coin still adds its own signature, so the per-coin cost stays. Whether combining would pay, and whether anyone would do it, is not something the study can say. The open question is whether the tiny coins belong to owners who would ever try to move them; the record does not show that.
+
+## How we measured, in short
+
+Take a coin holding 700 sats. With a Taproot signature, adding it costs about 290 sats, less than it holds. With the lightest new signature it costs about 965 sats, more than it holds, so the model counts it as newly past the line. We did this for every coin on December 10, 2026. We used seven signature types and four fee prices, with the tests set in advance (our methods). How we measured, in full.
+
+## What we can't tell
+
+The model holds the fee price fixed and does not estimate how fees, or transaction sizes, would respond to bigger signatures.
+
+Coins are not owners. The study says nothing about who holds small coins, what they would do, or whether they would combine them.
+
+The sizes come from draft proposals (the SHRINCS draft of December 2026 gives the same sizes) and may change. The lightest case assumes a wallet keeps its signing state; without it, a much larger fallback signature applies.
+
+All limits.
+
+## What comes next
+
+The next questions are how fees would respond if transactions carried bigger signatures, and what moving old coins into new signatures would cost. That is a separate one-time cost this study does not measure. If the draft signature sizes change, we will publish a dated revision.
+
+Next questions (these feed our list of future studies):
+
+If transactions carried bigger signatures, how would fees and the way transactions are built respond?
+
+What would moving old coins into new signatures cost, coin by coin, as a one-time cost?
+
+## Questions
+
+## Would new Bitcoin signatures make small coins cost more to add to a transaction than they hold?
+
+In the model, many small coins would. At a fixed fee of 5 sats per unit of size, about 9 in 100 Bitcoin coins on December 10, 2026 already cost more to add to a transaction than they hold, counting each at its own current type. With the lightest new signature about 46 in 100 would, 37 of them newly. Among coins of 1,000 sats or more, the lightest signature newly crossed none, while ML-DSA, one of the larger drafts, newly crossed about 17 in 100. This prices one coin at a fixed fee price; it does not say what anyone would do.
+
+## How can nearly half of Bitcoin's coins hold almost none of its bitcoin?
+
+On December 10, 2026, about 74 million of 161 million Bitcoin coins held under 1,000 sats (about 47 cents), and together they held about 0.002% of all bitcoin. The study counts them. It does not say how they came to exist or who holds them.
+
+## Would these Bitcoin signature cost figures change?
+
+They would if the draft signature sizes change, because the model uses the August 2026 drafts, and they depend on the fee price, which the model holds fixed. We would publish a dated revision.
+
+That was "Would new Bitcoin signatures cost more than tiny coins hold?", a study published by The Economic Node on December 26, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.
