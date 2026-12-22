@@ -1,43 +1,43 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-narrated",
- "post_sha256": "479fd40b327705a62f177796c5608cb422e7c428481e51ccc38b8626e4373884",
+ "post_sha256": "57a3cdcbc92d65216fca65ed72d78fe5938aa94288b7424af63017a01b8d0b27",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "d596d2f615f06ee7a314857f7107f9b54f0aff65eea19a817665da2920cc5656",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0152,
+ "reviewed_with": 1,
+ "cost_usd": 0.0385,
  "usage": {
-  "prompt_tokens": 29091,
-  "completion_tokens": 6305,
-  "total_tokens": 35396,
+  "prompt_tokens": 27125,
+  "completion_tokens": 2283,
+  "total_tokens": 29408,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 9396,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5139,
+   "reasoning_tokens": 2048,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication: the figures are presented as applying to all spent amounts, but the study counted coins spent alone.",
+ "verdict": "The description’s figures and scope match the study. The video title asks a less precise question than the study measured.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "YouTube part 1",
-   "problem": "“24 of every 100 mid-sized amounts” and “4 of every 100 tiny amounts” omit that the figures are for coins spent alone. Coins spent together showed a different pattern.",
-   "fix": "Say “mid-sized coins spent alone” and “tiny coins spent alone.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "video title",
+   "problem": "“Do bigger Bitcoin coins have locks with more keys?” asks about the number of keys in locks. The study’s main comparison is how often locks name several keys.",
+   "fix": "Do bigger Bitcoin coins more often have a lock that names several keys?"
   }
  ],
  "could_not_verify": [
-  "The supplied text does not establish the video's exact narration or whether the chart as displayed retains its source, dates, units and caption."
+  "Without the video, the narration, subtitles and displayed chart cannot be checked, including whether the chart retains its source, units, dates and caption."
  ],
  "responses": {}
 }
