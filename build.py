@@ -1089,9 +1089,7 @@ def timestamps_body():
     return ('<p class="kicker"><a href="/methods/">Methods</a></p><h1>Protocol timestamp record</h1>'
             '<p><b>In short:</b> before we run a test we write the plan down. A timestamp on Bitcoin proves the plan existed by a certain date. When that date is before the test ran, the plan cannot have been written after seeing the results. '
             'It does not prove the plan was a good one or that the result is true. This table shows, for every plan, whether its timestamp came before or after the test ran, including the cases where it came after.</p>'
-            '<p class="lede">Every protocol we have frozen, from our own record: when it was frozen by an internal commit (our own claim), '
-            'when its first run started, and the Bitcoin block that timestamps it (the independent date). The "Bitcoin timestamp" column says whether '
-            'that timestamp came before or after the run. The full fingerprints are in the downloadable file below. No date here has been changed to look earlier.</p>'
+            '<p class="lede">Each test plan we locked in, with three dates: when we locked it, when its first run started, and the date Bitcoin\'s record proves it existed. No date has been changed to look earlier.</p>'
             f'<p>{len(rows)} freezes. {e(tally[0].upper() + tally[1:]) if tally else ""}.</p>'
             '<div class="tblwrap" tabindex="0"><table><thead><tr><th>SHA-256</th><th>Frozen (internal, UTC)</th><th>First run (UTC)</th>'
             '<th>Bitcoin block</th><th>Block time (UTC)</th><th>Bitcoin timestamp</th><th>Proof</th><th>Note</th></tr></thead>'
@@ -1357,8 +1355,7 @@ def measures_body():
     e = html.escape
     out = ['<h1>Measures</h1><p><b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. '
            'For the same words in plain language, use the <a href="/glossary/">glossary</a>.</p>'
-           '<p class="lede">The measures our studies use, each with a stable name and definition. When a definition '
-           'changes, it gets a new dated version and the earlier one stays listed, so a published number always points to the definition behind it.</p>'
+           '<p class="lede">Here is every measure our studies use, with its name and definition. Old definitions stay listed when new ones replace them.</p>'
            '<p>Plain-language versions, with how to cite each one: <a href="/glossary/">TEN operational definitions</a>.</p>']
     for m in MEASURES['measures']:
         users = measure_users(m['id'])
@@ -2282,8 +2279,7 @@ def chart_pages():
                 blocks.append(f'<div class="chart-study"><h3><a href="/research/{st["slug"]}/">{e(st["title"])}</a></h3>'
                               f'<ul class="chart-grid chart-key">{card(*first)}</ul>{more}</div>')
             sections.append(f'<section class="chart-topic" id="{tid}" data-topic="{tid}" data-legacy="{legacy}"><h2>{e(topic_label(name))}</h2>{"".join(blocks)}</section>')
-        body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, by topic. Each has its own page '
-                'with its caption, what it doesn\'t show, its data and how to reuse it.</p>'
+        body = ('<h1>Charts</h1><p class="lede">Our Bitcoin charts, by topic. Each page explains one chart and gives its numbers. You can use any of them for free with credit.</p>'
                 f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
                 'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us.</p>'
                 + chartbook_box() +
@@ -2537,8 +2533,7 @@ def data_page():
             + f'<pre><code>pip install theeconomicnode\nimport theeconomicnode\ndf = theeconomicnode.load("{slug}")</code></pre>'
             + f'<pre><code>df &lt;- read.csv("{b}/research/{slug}/data/{first}")</code></pre></section>')
         items.append((f'{b}/research/{slug}/#dataset', st['title']))
-    body = ('<h1>Data for teaching and research</h1><p class="lede">The data behind every published study, ready to load in a class '
-            'or a project. Each dataset answers one plain economic question about Bitcoin, with every column explained.</p>'
+    body = ('<h1>Data for teaching and research</h1><p class="lede">Every study\'s numbers are here to download for free. Each set answers one plain question about Bitcoin, with every column explained.</p>'
             '<p>All of it is <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: use it in lectures, assignments, '
             'exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built '
             'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
@@ -2633,8 +2628,7 @@ def media_kit_body():
     charts = [{k: rel(v) for k, v in c.items()} for c in REUSE.charts_index(ROOT, S, REG, CORPUS.embed_charts, CORPUS.chart_stem)['charts']]
     mail = S.get('contact_email')
     out = [MEDIA_KIT_CSS, '<h1>Media kit</h1>',
-           '<p class="lede">For journalists, writers and editors covering Bitcoin, money and economics: our published findings, '
-           'charts you are free to use, and how to credit us and reach us.</p>',
+           '<p class="lede">Reporters and writers: find our findings with their limits, charts you may use, and how to credit and contact us.</p>',
            '<p>Everything here comes from our published studies and is quoted word for word. Each finding links to its study, '
            'which carries the full method, data and limitations.</p>',
            '<h2 id="boilerplate">Copy and paste</h2>',
