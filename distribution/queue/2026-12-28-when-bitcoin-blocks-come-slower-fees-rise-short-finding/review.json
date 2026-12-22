@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-28-when-bitcoin-blocks-come-slower-fees-rise-short-finding",
+ "post_sha256": "1b60bdc44bbc949f0c5acef68c882ef99ed93127a72fcbaebd07dfc43df1389e",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "24d4dd533b43ae4231a65f955dc93fd7f7366109fccfaa4bcddc556bae6d7e82",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0194,
+ "usage": {
+  "prompt_tokens": 27196,
+  "completion_tokens": 2331,
+  "total_tokens": 29527,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2046,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding and its qualification match the study. The title and chart description need clearer wording for a newcomer.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“Bitcoin sometimes ran slow” does not tell a cold reader that batches of transactions arrived less often.",
+   "fix": "Bitcoin: fewer batches of transactions, higher fees?"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Video alt text",
+   "problem": "“Bitcoin ran 10% slower” does not say what slowed, making the chart’s comparison unclear.",
+   "fix": "Replace it with “Bitcoin added batches of transactions 10% less often.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart as displayed includes its source line, labels and caption; the supplied alt text summarizes the image but does not show those elements."
+ ],
+ "responses": {}
+}
