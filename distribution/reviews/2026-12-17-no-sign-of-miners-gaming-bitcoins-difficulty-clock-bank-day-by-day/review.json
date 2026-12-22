@@ -1,0 +1,41 @@
+{
+ "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-bank-day-by-day",
+ "post_sha256": "63eca7346ac079646a104c17431a47d5143b9d671ea69d3b15a54152b886523f",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "98b88864148da7c104ac24dd5f54419457485b3d51d4d072b848bc3090108e23",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0246,
+ "usage": {
+  "prompt_tokens": 26084,
+  "completion_tokens": 4633,
+  "total_tokens": 30717,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4096,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise before publication: the finding uses Bitcoin terms the intended reader is not expected to know.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin’s blocks” and “mining difficulty” are unexplained terms that a newcomer needs to understand the finding.",
+   "fix": "Replace the post text with: “Like a heartbeat, batches of Bitcoin transactions kept a nearly steady beat before changes in how hard computers must work to add them, from 2009 to 2026. An average can hide what individual miners did.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

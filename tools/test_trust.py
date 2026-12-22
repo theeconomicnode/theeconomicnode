@@ -193,6 +193,25 @@ class Zenodo(unittest.TestCase):
         self.assertIn('arXiv:2605.21316. https://doi.org/10.48550/arXiv.2605.21316', m['references'][1])
         self.assertIn('not peer review', m['notes'])
 
+    def test_plain_deposit_applies_only_to_versions_revised_from_the_cutoff(self):
+        prior = dict(STUDY, date='2026-12-11')
+        old = json.loads(zenodo_meta.zenodo(prior))
+        self.assertFalse(zenodo_meta.plain_deposit(prior))
+        self.assertIn('frozen protocol with its timestamp proof', old['description'])
+        sj = dict(STUDY, finding_sentence='Small on-chain amounts were round in dollars far more often than in bitcoin.',
+                  reader_question='Are small amounts round in dollars?', does_not_show='It does not show what anyone priced.',
+                  limitations=['Spends, not people.', 'Percentile fee rates are not what users paid.'], period='2016-2024',
+                  changelog=[{'date': zenodo_meta.PLAIN_DEPOSIT_FROM, 'version': '1.1', 'type': 'revision', 'text': 'x'}])
+        self.assertTrue(zenodo_meta.plain_deposit(sj))
+        m = json.loads(zenodo_meta.zenodo(sj))
+        self.assertTrue(m['description'].startswith('<p>Small on-chain amounts were round in dollars'))
+        for bad in ('frozen protocol', 'timestamp proof'):
+            self.assertNotIn(bad, m['description'])
+        self.assertNotIn('Percentile', m['description'])      # jargon limitations stay in the full study
+        self.assertIn('Spends, not people.', m['description'])
+        self.assertIn('not peer review', m['notes'])
+        self.assertIn('Small on-chain amounts', zenodo_meta.cff(sj))
+
     def test_description_and_abstract_lead_with_the_finding(self):
         # Founder, Dec 19, 2026: from FINDING_LED_FROM the deposit and citation lead with the standalone finding sentence
         sj = dict(STUDY, finding_sentence='Small on-chain amounts were round in dollars far more often than in bitcoin.')
