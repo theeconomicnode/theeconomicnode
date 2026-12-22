@@ -226,6 +226,16 @@ def main(argv):
             log(f'[{post.id}] scheduled for {post.scheduled.isoformat()}: not yet due')
             continue
         targets = post.platforms + q.mirror_platforms(post)
+        if post.data.get('pin') and not dry:
+            for p in post.platforms:       # a pin that failed or was added later is retried until it holds
+                rec = state.get(post.id, p) or {}
+                if p in P.PINNERS and rec.get('status') == 'posted' and not rec.get('pinned') and rec.get('ids'):
+                    try:
+                        P.PINNERS[p]({'id': rec['ids'][0]})
+                        state.put(post.id, p, {**rec, 'pinned': True})
+                        log(f'[{post.id}] {p}: pinned')
+                    except Exception as e:
+                        log(f'::error title=Pin failed::[{post.id}] {p}: {type(e).__name__}: {e}')
         pending = [p for p in targets if needs_send(state.get(post.id, p), p)]
         if not pending:
             continue
@@ -238,6 +248,18 @@ def main(argv):
             pending = [p for p in pending if p in q.MIRRORS]
             if not pending:
                 continue
+        # founder, Dec 21, 2026: nothing goes public in the old voice, in any format, and no video unless it matches the
+        # live page. Applied to whatever is still unsent, whenever it was slotted and wherever else it already went.
+        import check as _check
+        hold = _check.media_mismatch(post)
+        hold = (f'its video no longer matches the live page ({hold[:120]})' if hold else
+                'old voice in its first part (' + ', '.join(_check.voice_trips(post, always=True)) + ')'
+                if _check.voice_trips(post, always=True) else '')
+        if hold:
+            log(f'[{post.id}] held for {", ".join(pending)}: {hold}; rewrite or rebuild it before release')
+            if not post.expired(now):
+                overdue_alert(post, now, 'held: ' + hold[:60])
+            continue
         if q.needs_review(post) and q.current_review(post)[1] is None:
             # never sent unreviewed (founder, Dec 17, 2026: reviews run nightly once a post is within a week of its slot)
             log(f'[{post.id}] due, but its current text has no outside review yet: waiting for the nightly review '
@@ -279,6 +301,13 @@ def main(argv):
                                        'scheduled': post.scheduled.isoformat(), 'kind': post.kind,
                                        **({'thumbnail': sent[0]['thumbnail']} if 'thumbnail' in sent[0] else {})})
                 log(f'[{post.id}] {p}: posted {sent[0]["url"]}')
+                if post.data.get('pin') and p in P.PINNERS:
+                    try:
+                        P.PINNERS[p](sent[0])
+                        state.put(post.id, p, {**state.get(post.id, p), 'pinned': True})
+                        log(f'[{post.id}] {p}: pinned')
+                    except Exception as e:      # the post stands; a pin that failed is retried by hand
+                        log(f'::error title=Pin failed::[{post.id}] {p}: {type(e).__name__}: {e}')
             except P.Partial as e:
                 state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent],
                                        'ids': [x['id'] for x in e.sent], 'labels': post.labels,

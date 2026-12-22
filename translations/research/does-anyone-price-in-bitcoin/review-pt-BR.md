@@ -35,3 +35,20 @@ Only after the fixes below. The translation needs to distinguish amounts recorde
 
 - Segment 73: “them” does not explicitly distinguish the protocols from their associated outputs. The proposed wording preserves the limitation without specifying which level of identification was attempted.
 - Segment 291: The supplied text does not establish whether “challenger and edit” names reviewer roles or parts of the second review round.
+
+## Minimal-diff review, 2026-12-20
+
+Segments [5, 8, 11, 12, 16, 18, 25, 73, 84, 100, 106, 108, 130, 133, 263] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation changes the main comparison, blurs the definition of a simple transaction, and adds a claim that the dollar lead lasted.
+
+- **F12** (critical, segment 8): “Mais frequência do que valores redondos em bitcoin pelo critério principal” makes the sentence compare small amounts with a separate group of bitcoin-round amounts. The English compares how often the same small amounts were round in dollars versus in bitcoin’s main round units. “Critério principal” also introduces an unexplained study label.  
+  Proposed fix: <b>Hoje, os pequenos valores registrados na rede do Bitcoin são redondos com mais frequência em dólares do que nas principais unidades em que se expressam valores redondos em bitcoin, sobretudo porque os valores redondos em bitcoin ficaram muito mais raros.</b>
+- **F13** (major, segment 11): “As que pagam um ou dois valores” can be read as defining simple transactions by the number of payments. The English defines them by the number of output amounts, which can also include change or transfers between a person’s own wallets.  
+  Proposed fix: transações simples (as que geram uma ou duas saídas)
+- **F14** (major, segment 25): In this standalone title, “saídas grandes” and “as pequenas” can be read as referring to the size of the outputs or to large and small outflows. The comparison is between Bitcoin transaction outputs grouped by their monetary value.  
+  Proposed fix: Nas saídas de transações do Bitcoin, valores altos são redondos em bitcoin com mais frequência; entre os valores baixos, é mais comum que sejam redondos em dólares
+- **F15** (critical, segment 73): “Não permitem identificar essa atividade” shifts the limitation from identifying the token protocols, the antecedent of “them,” to identifying token activity in general.  
+  Proposed fix: O momento é compatível com protocolos de tokens, mas estes dados não permitem identificá-los.
+- **F16** (critical, segment 130): “A liderança duradoura dos dólares começa em 2025” adds persistence and replaces the stated result: 2025 was the first year the dollars were ahead in both comparisons. “Foi classificado como ‘empate’” also adds a classification step where the English simply reports a tie.  
+  Proposed fix: <span class="fmeta"><a href="#finding-I4">Achado 6</a> · Inferência · <b>Sustentado</b></span><br>2025 foi o primeiro ano em que os dólares ficaram à frente tanto na análise de todos os dias quanto na análise apenas dos dias calmos; nos dias calmos, os dólares também estiveram à frente em 2020–22, e houve empate em 2023–24.
