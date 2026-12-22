@@ -1,0 +1,21 @@
+--- validate_dec14.py	2026-12-14 20:12:28.089236405 +0000
++++ validate_dec14_a1.py	2026-12-15 09:09:26.009332749 +0000
+@@ -1,5 +1,8 @@
+ #!/usr/bin/env python3
+-"""validate_dec14.py: mechanical validation of the shared confirmation scan (scan_dec14.py) BEFORE any analysis runs,
++"""validate_dec14_a1.py (Amendment A1, protocols/pdec14/AMENDMENT-A1.md): identical to the frozen validate_dec14.py except that
++the known merge classes include 'multi', the fourth class that scan_dec14.py writes and study154.py reads.
++
++validate_dec14.py: mechanical validation of the shared confirmation scan (scan_dec14.py) BEFORE any analysis runs,
+ separately for each study (founder review Dec 14 14:39Z). It opens no outcome measure: every check is a count identity,
+ a coverage check, a label check or a reconciliation against the node's own getblockstats (an independent code path in
+ Bitcoin Core, computed from undo data rather than from our parser). A study whose checks fail is NOT analysed.
+@@ -25,7 +28,7 @@
+                      --kraken F --cpi F --cookie F --out F   (--no-rpc only for the synthetic test)"""
+ import argparse, base64, collections, csv, datetime as dt, glob, gzip, json, os, random, re, urllib.request
+ 
+-CLASSES = {'strict', 'probable', 'ambiguous'}
++CLASSES = {'strict', 'probable', 'ambiguous', 'multi'}   # Amendment A1: 'multi' was omitted; scan_dec14.py and study154.py both define it
+ IBINS = {'3_9', '10_49', '50_99', '100_499', '500p'}
+ VBANDS = {'lt1k', '1k_10k', '10k_100k', '100k_1m', '1m_10m', '10m_plus'}
+ RBANDS = {'lt0.5', '0.5_1', '1_5', '5_20', '20_50', '50p'}
