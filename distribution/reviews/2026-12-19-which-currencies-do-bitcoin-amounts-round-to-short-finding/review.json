@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-finding",
+ "post_sha256": "f4e00ecd92627f73c95b4884a5a599c0280f7bf02a458f8990739a5a4b1a5381",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "36b758372ecb8fe28d808cf1533fa5712aeaaa25606556ef598cb26b57e1cdc0",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.01,
+ "usage": {
+  "prompt_tokens": 30244,
+  "completion_tokens": 5978,
+  "total_tokens": 36222,
+  "prompt_tokens_details": {
+   "cached_tokens": 8285,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4758,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The main finding is supported. The title, outcome label and chart description need more context for a reader seeing them alone.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube video title",
+   "problem": "“The finding” points outside the title, and “which shows up most in Bitcoin?” does not say that the comparison concerns round transaction amounts.",
+   "fix": "Use “Which currencies do Bitcoin amounts round to?”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“Result: Confirmed” uses the study’s outcome label without explaining what the classification means.",
+   "fix": "Remove “Result: Confirmed: dollar-led, concentrated in small amounts.” The preceding paragraphs already state the finding."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube video alt",
+   "problem": "“The study’s key chart” does not say what the chart shows or its period.",
+   "fix": "Describe it as the chart of Bitcoin amounts round in each currency, under $10,000, from 2023 to November 2026."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1",
+   "problem": "The explanation that amounts 3% to 5% from a round number estimate chance is repeated almost verbatim.",
+   "fix": "Keep the explanation once."
+  }
+ ],
+ "could_not_verify": [
+  "The spoken text, voice model, video duration, subtitles, and the chart as actually displayed were not provided."
+ ],
+ "responses": {}
+}
