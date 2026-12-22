@@ -140,7 +140,9 @@ def main():
             st, details = T.status(path, doc, lang)
             if st == 'missing': continue
             word = {'ready': 'PASS', 'unreviewed': 'WAIT', 'blocked': 'WAIT'}.get(st, 'FAIL')
-            if st == 'incomplete' and (path, lang) in stale:
+            if st == 'incomplete' and is_held(path, lang):
+                word = 'WAIT'; details = [held_note(path, lang)] + list(details)
+            elif st == 'incomplete' and (path, lang) in stale:
                 word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
@@ -154,6 +156,23 @@ def main():
         print('WAIT a review batch is pending (translations/_batch.json); the hourly workflow collects it'); soft = 1
     if fail: print('Mechanical check failed: fix the translations above (numbers, links, formatting or missing text).')
     sys.exit(1 if fail or (a.strict and soft) else 0)
+
+def held_rules():
+    """translations/held.json: languages whose study pages are held on purpose (founder, audit item T3, Dec 20, 2026, kept
+    Dec 22, 2026). {"study_pages": {"langs": [...], "reason": "..."}}. Returns ({lang}, reason)."""
+    import json
+    try: d = json.load(open(os.path.join(T.TDIR, 'held.json'), encoding='utf-8')).get('study_pages', {})
+    except (OSError, ValueError): return set(), ''
+    return set(d.get('langs', [])), d.get('reason', '')
+
+def is_held(path, lang):
+    """True for an incomplete study-page translation in a held language: it stays offline (build.py refuses incomplete
+    pages) but is reported as WAIT, not FAIL, so the held languages never turn the check red on other languages' pull requests."""
+    langs, _ = held_rules()
+    return lang in langs and path.startswith('/research/') and path != '/research/'
+
+def held_note(path, lang):
+    return 'held on purpose, not a failure: ' + (held_rules()[1] or 'study pages in this language wait for the founder')
 
 def settle(path, note):
     """Checks what a tool can check before a page's first translation (published; for a study, its reusable texts pass
