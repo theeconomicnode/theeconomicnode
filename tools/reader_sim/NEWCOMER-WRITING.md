@@ -60,3 +60,16 @@ The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write man
 5. Each exact text is read once. A failed variant is never re-read; write a new one.
 6. `brief_rubric.txt` is a single-rater screen to fill by hand ({ITEMS}, {OUT}); it gives only a prior and never replaces the six-reader read.
 7. A floor post is released only after its outside review has no critical and the founder has approved it (check.py reports the review; the approval is the founder's, recorded by adding the id to voice-released.txt).
+
+## Round cap and simplification rule (founder approved Dec 22, 2026)
+
+Wording work has a limit, so a sentence cannot loop for hours. It applies to every writer of reader-facing text.
+
+1. **At most 3 newcomer-read rounds per sentence** (about 6 variants a round, one batch of reads each). After round 3, use the best text that is true and has no misread, even if it is only borderline (4 of 6), and flag it; do not start a 4th round.
+2. **At most 2 outside-review rounds on settled wording.** Rebuild posts once per round, only after the page wording is settled. A critical that survives round 2 goes to the founder with the two best candidates; the best text readers pass goes out meanwhile, with the remaining critical flagged.
+3. **Simplify before rewording.** Headline sentences (title, finding, discovery card, 30-second bullets) carry no year ranges and few figures; the exact figures stay in the short answer, charts and tables. Define at most one term per sentence.
+4. **A repeated stop phrase is removed**, not reworded around, when two rounds in a row show the same one.
+5. Write subject first, past tense with the years measured, and name the periods compared in any "highest" or "most" claim.
+6. Budget: about 40 texts read per study for page wording; ask before going past it.
+
+Why: F12 used 23 texts (138 reads) in four rounds on Dec 22, with the same stop phrases ("miners", "5.3 times", year ranges, "bitcoin moving") coming back each round. The table is in project files research/study-F12/F12-page-wording-attempts-2026-12-22.md.
