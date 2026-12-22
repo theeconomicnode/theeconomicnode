@@ -11,8 +11,8 @@ Credentials come only from environment variables, which the GitHub Action fills 
   X         X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN, X_TOKEN_KEY (and X_ENABLED=true, since X charges per post).
             OAuth 2.0 user context: X refresh tokens are single-use, so each refresh's new token is saved, encrypted
             with X_TOKEN_KEY, in the state folder (distribution-log branch). See x_access_token().
-  YouTube   YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (and YOUTUBE_ENABLED=true). Uploads stay
-            private until Google's API audit passes (distribution/SETUP.md, "YouTube").
+  YouTube   YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN (and YOUTUBE_ENABLED=true). Privacy is set on each
+            upload (not automatic); 1 quota unit each, 100 a day (distribution/SETUP.md, "YouTube").
   Email     BUTTONDOWN_API_KEY (and EMAIL_ENABLED=true): the weekly digest (digest.py), and a correction post's [article].
   Buffer    BUFFER_API_KEY, plus TIKTOK_ENABLED / INSTAGRAM_ENABLED / THREADS_ENABLED / FACEBOOK_ENABLED = true for each
             account connected in Buffer (founder decision, December 12, 2026). These four are mirrors: they receive the
@@ -565,8 +565,8 @@ def video_size(path):
 # ---- YouTube ------------------------------------------------------------------------------------------------------
 
 def youtube(post, parts):
-    """Uploads [video] with the YouTube Data API (resumable upload). Until the project passes Google's API audit,
-    YouTube locks API uploads to private; the record notes the requested privacy, not what YouTube applied."""
+    """Uploads [video] with the YouTube Data API (resumable upload). Privacy is set explicitly below (API uploads are not
+    private by default; Google's review closed Dec 21, 2026); an upload costs 1 quota unit, the limit is 100 a day."""
     import requests
     tok = _check(requests.post('https://oauth2.googleapis.com/token', timeout=TIMEOUT, data={
         'client_id': _env('YOUTUBE_CLIENT_ID'), 'client_secret': _env('YOUTUBE_CLIENT_SECRET'),
@@ -809,6 +809,45 @@ def _mirror(platform):
 
 
 tiktok, instagram, threads, facebook = (_mirror(m) for m in q.MIRRORS)
+
+
+# ---- Pinning (post.toml `pin = true`; founder Dec 21, 2026) ------------------------------------------------------------
+# Bluesky: the profile record's pinnedPost. Nostr: the NIP-51 pin list (kind 10001, replaceable). X, TikTok, Instagram and
+# Threads offer no API to pin, so those pins are one tap in the app. A failed pin never undoes the post.
+
+def bluesky_pin(item):
+    """Pins the post (item['id'] is its {uri, cid}) on the Bluesky profile, keeping every other profile field and
+    swapping on the record's current version."""
+    import requests
+    service = os.environ.get('BLUESKY_SERVICE', '').strip() or 'https://bsky.social'
+    s = requests.Session()
+    sess = _check(s.post(f'{service}/xrpc/com.atproto.server.createSession', timeout=TIMEOUT,
+                         json={'identifier': _env('BLUESKY_HANDLE'), 'password': _env('BLUESKY_APP_PASSWORD')})).json()
+    s.headers['Authorization'] = f'Bearer {sess["accessJwt"]}'
+    did = sess['did']
+    r = s.get(f'{service}/xrpc/com.atproto.repo.getRecord', timeout=TIMEOUT,
+              params={'repo': did, 'collection': 'app.bsky.actor.profile', 'rkey': 'self'})
+    cur = _check(r).json() if r.status_code != 400 else {}
+    rec = dict(cur.get('value') or {'$type': 'app.bsky.actor.profile'})
+    uri = item['id']['uri'] if isinstance(item['id'], dict) else item['id']      # the send records the at-uri only
+    _, _, collection_rkey = uri.partition(f'{did}/')
+    collection, _, rkey = collection_rkey.partition('/')
+    post = _check(s.get(f'{service}/xrpc/com.atproto.repo.getRecord', timeout=TIMEOUT,
+                        params={'repo': did, 'collection': collection, 'rkey': rkey})).json()
+    rec['pinnedPost'] = {'uri': uri, 'cid': post['cid']}
+    body = {'repo': did, 'collection': 'app.bsky.actor.profile', 'rkey': 'self', 'record': rec}
+    if cur.get('cid'):
+        body['swapRecord'] = cur['cid']
+    _check(s.post(f'{service}/xrpc/com.atproto.repo.putRecord', timeout=TIMEOUT, json=body))
+
+
+def nostr_pin(item):
+    """Publishes the NIP-51 pin list (kind 10001) holding this note, replacing any earlier pin list."""
+    key, pubkey = nostr_keys()
+    nostr_send(nostr_event(key, pubkey, 10001, '', [['e', item['id']]]))
+
+
+PINNERS = {'bluesky': bluesky_pin, 'nostr': nostr_pin}
 
 
 PUBLISHERS = {'bluesky': bluesky, 'mastodon': mastodon, 'nostr': nostr, 'x': x, 'youtube': youtube, 'email': email,

@@ -43,4 +43,7 @@ EMAIL_TRIP_RE = re.compile('|'.join(EMAIL_TRIP_PHRASES), re.I)
 # page may use them where it explains them).
 POST_FIRST_TRIPS = ['than luck would give', 'beyond chance', 'beyond what chance', 'typical fee rate', 'less room than usual',
                     'two-week periods', 'each reset', 'coins (separate pieces of bitcoin)', 'per unit of block space',
-                    'per bitcoin held', 'of the same age']
+                    'per bitcoin held', 'of the same age',
+                    # added December 21, 2026 from the test of the eight held posts (founder: block, not warn)
+                    'for the amount held', 'for what they held', 'multiples of 1,000', 'on an average day',
+                    '144 blocks a day', 'per 100 expected', 'net of chance', 'more than chance']

@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-calm-day-test",
+ "post_sha256": "62878cf0f9946eb7c8cef161d2949f001ad8922650737d3e8ae53092d1d12a6f",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "5a91d725f756422c16a1f691bc594ad8de2131fc0279e5d6e298f81d4bc27479",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0307,
+ "usage": {
+  "prompt_tokens": 34025,
+  "completion_tokens": 5494,
+  "total_tokens": 39519,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4969,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for revision. The opening presents an explanation more strongly than the study supports, and the card description widens the finding.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 3,
+   "where": "bluesky, nostr, x — part 1",
+   "problem": "“Round figures are easier to hit when a price holds still” suggests that a steady price makes round amounts easier to achieve. The study says price swings can make round-dollar amounts harder to detect; it cannot separate that effect from differences in activity.",
+   "fix": "Replace the opening with: “Round amounts in dollars can go uncounted when bitcoin swings within a day.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "bluesky and nostr — part 1 image alt",
+   "problem": "“Round dollar amounts in Bitcoin were most common on days when the price barely moved” extends the comparison beyond the small amounts and 2025 period for which it is reported.",
+   "fix": "Replace the card statement with: “In 2025, the dollar share of small Bitcoin amounts was much higher on calm days.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
