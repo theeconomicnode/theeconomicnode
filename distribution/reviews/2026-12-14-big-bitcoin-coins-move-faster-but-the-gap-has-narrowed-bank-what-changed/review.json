@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-what-changed",
+ "post_sha256": "a2c35288dd58336e1a805003e2d2423f5035d835f069f32db64820712241118d",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "345223f1e19e00b1fc5fdfbb14aa62d7c6ee7840e3f20fbe3fbdb5782a6f65e7",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0263,
+ "usage": {
+  "prompt_tokens": 32854,
+  "completion_tokens": 3945,
+  "total_tokens": 36799,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8285,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3066,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publication is blocked: the first thread parts use a study-specific term without explaining it and omit a material qualification about what counts as spending.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Big bitcoin coins” uses “coin” in the study’s special sense without explaining it where it first appears. The definition in part 2 cannot be assumed to accompany part 1.",
+   "fix": "Explain in part 1 that a coin is a separate piece of bitcoin, created by one transaction and used up whole by a later one."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The bitcoin spent” is presented without saying that the measure includes transfers to the sender’s own wallet. Read alone, part 1 can suggest money changing hands or people spending.",
+   "fix": "Add to part 1: “A coin counts as spent whenever a transaction uses it up, even if the bitcoin goes to the sender’s own wallet.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The comparison of “2020–22” with “2023–25” uses periods chosen after a first look had shown the 2020–22 peak. That context matters when interpreting the highlighted decline.",
+   "fix": "Add: “We chose the periods after a first look at yearly figures had shown the 2020–22 peak.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“Bitcoin spending by coin size, in times a year” does not explain that the figures compare bitcoin spent with the amount held. A reader could mistake them for how often individual coins moved.",
+   "fix": "Say the chart shows the bitcoin spent from each coin size in a year divided by the bitcoin that size held on an average day."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“The fitted top-to-bottom gap is 54 times, 38 times, then 6.5 times” does not explain “fitted.” The direct largest-to-smallest comparison was widest, not smaller, in 2020–22.",
+   "fix": "Explain that the figures draw one line through all eight sizes; add that comparing only the biggest with the smallest gives about 66, 115 and 9 times."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“A coin here” points to an unstated context. Read on its own, this part defines a coin but does not identify the study’s observation or period.",
+   "fix": "Replace “A coin here” with “A bitcoin coin” and add that bitcoin in coins of 100 BTC or more was spent less often, for the amount held, in 2023–25 than in 2020–22."
+  }
+ ],
+ "could_not_verify": [
+  "The actual Bluesky and Nostr chart images were not supplied, so their visible source line, title, labels, units, date range and caption cannot be checked."
+ ],
+ "responses": {}
+}
