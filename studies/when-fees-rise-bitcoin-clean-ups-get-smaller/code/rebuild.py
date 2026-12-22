@@ -123,14 +123,14 @@ def range_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
         y = top + len(sub_rows) * RH
     for v in range(0, vmax + 1, 10):
         s.append(f'<text x="{x(v):.1f}" y="{y + z(20)}" text-anchor="middle" {FONT} font-size="{z(13)}" fill="{th["muted"]}">{v}%</text>')
-    return foot(s, H, note or 'Bar: lower to upper bound; tick: central estimate. ' + SRC, th, z, bare)
+    return foot(s, H, note or 'Bar: narrow to wide count; line: a count in between. ' + SRC, th, z, bare)
 
 
 GREY = '#9aa3ad'   # tools/chart_palette.py GREY: shown for comparison, not the point of the chart
 BARS_T = ('Groups of coins combined into one were smaller on days with high Bitcoin fees',
-          'Size and number of tidy-up transactions on days with twice the usual fee, since 2020')
+          "How many coins were combined at a time, and how often, on days when Bitcoin's usual fee was double, since 2020")
 BARS_READ = ('How to read: a merge is a transaction with three or more coins in and one coin out. '
-             'Orange: coins gathered per merge. Gray: number of merges, which changed little.')
+             'Orange: coins gathered per merge. Gray: number of merges, only slightly lower.')
 BARS_NOTE = 'Bitcoin, 2020 to December 13, 2026. This counts transactions, not people. Source: theeconomicnode.com'
 BAR_ERAS = (('2020_22', '2020–22'), ('2023_end', '2023–26'))
 
@@ -208,7 +208,7 @@ def page_svg(name, W, cls):
 
 
 MARGINS_T = ('Clean-ups got smaller, not clearly fewer', 'Change when fees double, other things held fixed, by era')
-SHARES_T = ('Combining pieces of bitcoin took about a fifth of the space used on Bitcoin', 'How much space tidy-up transactions took, on a strict count to a loose one, by period')
+SHARES_T = ('Combining pieces of bitcoin took about a fifth of the space used on Bitcoin', 'Share of space and fees that went to transactions combining coins, from a strict count to a loose one, 2015 to 2026')
 SMALL_T = ('Small coins: the test fell short', 'Change in the share of merged coins under 10,000 sats when fees double')
 
 

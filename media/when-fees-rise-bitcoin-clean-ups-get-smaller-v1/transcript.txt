@@ -2,9 +2,9 @@ From The Economic Node: a study, read by an AI-generated voice. Apart from this 
 
 # When Bitcoin fees rose, fewer coins were combined at a time
 
-A Bitcoin wallet is a little like a jar of loose change. It holds coins: separate pieces of bitcoin, each used up whole when spent. Every coin a transaction takes in fills some room, and Bitcoin charges for room. So when room got expensive, was there less tidying up, or were fewer coins tidied at a time?
+A Bitcoin wallet is a little like a jar of loose change. It holds coins: separate pieces of bitcoin, each of which can only be spent whole. Spending is recorded as a transaction. Each coin it takes in fills some room, and Bitcoin charges for room. So when room got expensive, was there less tidying up, or were fewer coins tidied at a time?
 
-One way to tidy up is a transaction that takes in three or more coins and gives back one. We call that shape a merge, or a clean-up. The record shows the shape, not the reason. It can also be a payment.
+One way to tidy up is a transaction that takes in three or more coins and creates one new one. We call that shape a merge. The record shows the shape, not the reason. It can also be a payment.
 
 We compared days from 2015 to 2026. By a day's usual fee we mean the typical price for the same amount of room, not the total a transaction pays. Since 2020, merges were smaller on days when that price was high. Smaller means fewer pieces, not less bitcoin.
 
@@ -16,13 +16,13 @@ Since 2020, on days when Bitcoin's usual fee was higher, transactions merging se
 
 Merges were smaller: since 2020, transactions turning several coins (separate pieces of bitcoin) into one gathered about a tenth fewer on days with twice the usual fee.
 
-Whether merges were also rarer is not settled: since 2020 their number changed little, but the years before that were too uncertain to call.
+Whether coin merges were also rarer is not settled: since 2020 there were about as many on high-fee days, but earlier years were too uncertain to call.
 
-Combining several coins into one took about a fifth of the space Bitcoin transactions used. Our widest count gives over a third to over a half, by period.
+Turning three or more coins into one took about a fifth of the space Bitcoin transactions used since 2015. A looser count, which includes other activity, gives more.
 
-What it doesn't show: Fewer coins were combined at a time on high-fee days. We can't see who combined them, why, or whether fees caused it.
+What it doesn't show: Since 2020, fewer coins were combined at a time on high-fee days. We can't see who combined them, why, or whether fees caused it.
 
-Below: both results as a chart, how much of Bitcoin's traffic has this shape, and what else could explain the pattern.
+Below: how the size and number of merges differed with the fee, how much of Bitcoin's traffic has this shape, and what else could explain the pattern.
 
 ## What this means for you
 
@@ -30,23 +30,23 @@ If you hold bitcoin, your wallet may hold many small coins, and each one adds to
 
 Picture a machine that charges for every loose coin you tip in, and charges more on some days. You could stay home, or go and tip in fewer coins. On Bitcoin since 2020, the loads were smaller on expensive days. Whether the trips were also fewer is not settled. And the record cannot say whether the same senders brought less, or different senders came.
 
-Economists have long asked a question like this about trips to the bank. But a trip costs about the same however much you carry, while a merge costs more for each coin it takes in. The old question prompted this study, which does not test the theory.
+Economists have long asked a question like this about trips to the bank. That comparison assumes a trip costs about the same however much you carry. A merge takes more room, and so costs more, for each coin it takes in. The old question prompted this study, which does not test the theory.
 
 ## The surprising part: smaller, but not clearly fewer
 
-You might expect fewer merges on an expensive day. The estimates since 2020 did not show that. Since 2020, on days with twice the usual fee, the estimated number of merges on Bitcoin was close to unchanged. Yet merges gathered about a tenth fewer coins on average.
+Since 2020, on days with twice the usual fee, the estimated number of merges on Bitcoin was close to unchanged. Yet merges gathered about a tenth fewer coins on average. You might have expected fewer merges on an expensive day.
 
 That matters for anyone who counts transactions. Counting merges alone would miss part of the change: a count can stay flat while the number of coins merged falls.
 
-Before 2020 the picture is unclear. For 2015 to 2019 our estimate for merge size was close to zero, and could be a small drop or a small rise. We reported it but did not test it, so we can't say when the pattern began.
+Before 2020 the picture is unclear. For 2015 to 2019 our estimate for merge size was close to zero, and could be a drop or a rise. We reported it but did not test it, so we can't say when the pattern began.
 
-How much of Bitcoin's traffic has this shape? That depends on how you count. The narrow count takes only transactions with one coin out. The wide count adds others that take in three or more coins, and some of those are other activity.
+How much of Bitcoin's traffic has this shape? That depends on how you count. The narrow count takes only transactions with three or more coins in and one out. The wide count adds others that take in three or more coins, and some of those are other activity.
 
 ## The strongest counterargument: a different mix of senders
 
-On Bitcoin, the merges recorded on high-fee days may come from different senders than those on cheap days. Large services may merge on a fixed schedule, while occasional, bigger clean-ups wait for cheap days. Then the average merge on a high-fee day is smaller, even if no sender makes its own merges smaller.
+On Bitcoin, the merges recorded on high-fee days may come from different senders than those on cheap days. Large services may merge on a fixed schedule, while occasional, bigger merges may wait for cheap days. Then the average merge on a high-fee day would be smaller, even if no sender makes its own merges smaller.
 
-We adjusted for how busy the network was. We could not compare the same senders. A day's usual fee also comes from the same recorded transactions, merges included.
+We adjusted for how busy the network was. We could not compare the same senders. A day's usual fee also comes from the same recorded transactions, merges included. So it may not be the price a wallet faced when it built a transaction.
 
 Comparing merges from one source over time would help. So the open question is this: were merges made smaller, or were different ones recorded?
 
@@ -62,7 +62,7 @@ What was never recorded. We see only transactions that made it into Bitcoin's re
 
 Causes and people. We compared days. That shows what went with a high fee, not what the fee caused, and not who merged or why.
 
-The tiniest coins. We also tested whether coins worth under 0.0001 bitcoin made up a smaller share of merges on high-fee days. The test fell short. It had little chance of spotting a modest shift, so it does not rule one out.
+The tiniest coins. We also tested whether coins worth under 0.0001 bitcoin made up a smaller share of the coins merged on high-fee days. The test fell short. It had little chance of spotting a modest shift, so it does not rule one out.
 
 The full list of limits is in Methods and full results.
 
@@ -78,7 +78,7 @@ Were Bitcoin merges also smaller on high-fee days from 2015 to 2019? A test of t
 
 ## What is a coin here?
 
-A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one. A wallet balance is usually several coins. A merge leaves fewer, bigger coins. The new coin holds what went in, minus the fee. The total amount of bitcoin in existence does not change.
+A separate piece of bitcoin: an amount created by one transaction and spent whole by a later one. A wallet balance can be made up of many coins. A merge turns several coins into one new one. The new coin holds everything that went in, minus the fee. The total amount of bitcoin in existence does not change.
 
 ## Is merging coins good or bad for privacy?
 
