@@ -1,55 +1,55 @@
 {
  "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-discovery",
- "post_sha256": "17658f1344383a0cbfcf22eb88c9fa2f16975f0d6ab619501d2c0e8e6c904469",
+ "post_sha256": "a1abd5d970533364f3404fb2eeb6f8133d68e496bedc5745fca198aa4095c34c",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "aac5187948622ace11547c15eb81ea3687713ffd1c9957a01ca0e536dab00f09",
+ "source_sha256": "4d7df411932ad24ee3389fc0bec3a47034e6bad82bbf602c55162098a9e2eb8f",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0212,
+ "reviewed_with": 2,
+ "cost_usd": 0.0141,
  "usage": {
-  "prompt_tokens": 27288,
-  "completion_tokens": 3031,
-  "total_tokens": 30319,
+  "prompt_tokens": 27847,
+  "completion_tokens": 5696,
+  "total_tokens": 33543,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9396,
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2560,
+   "reasoning_tokens": 4805,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The finding does not say what links the amounts in each pair, and the separate caveat does not stand alone.",
+ "verdict": "Hold for revision. The first part does not identify what makes the amounts a pair, and the qualification is separated from the finding.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 2,
-   "where": "Bluesky and Nostr part 1 and discovery cards; X part 1",
-   "problem": "“100 pairs of repeated amounts” leaves out that the amounts were received at the same Bitcoin address. The 9-in-100 figure can read as applying to arbitrary pairs of repeated Bitcoin amounts.",
-   "fix": "Use: “In 2024–26, about 9 in 100 pairs of amounts received again and again at the same Bitcoin address kept their dollar value through big price swings.” Update the discovery cards too."
+   "where": "Bluesky and Nostr part 1 and cards; X part 1",
+   "problem": "“100 pairs of repeated amounts” does not say that each pair consists of amounts recorded for the same Bitcoin address. The 9-in-100 figure is not a finding about arbitrary pairs of repeated amounts.",
+   "fix": "Say: “Of 100 pairs of amounts, each pair recorded for the same code bitcoin is sent to, about 9 kept their dollar value through big price swings in 2024–26.” Update the cards to match."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“What it doesn't show” points back to part 1, while “Keeping a dollar value” does not identify Bitcoin. The caveat cannot be understood on its own.",
-   "fix": "Move “Keeping a dollar value does not show that anyone thinks in dollars” into part 1. Make part 2 a study-link pointer on Bluesky and Nostr; cut part 2 on X."
+   "where": "Bluesky, Nostr and X parts 1–2",
+   "problem": "Part 1 has no limit sentence. Part 2 opens “What it doesn't show” without naming what “it” refers to and does not name Bitcoin. It is a substantive second part, not just a pointer.",
+   "fix": "Move “Keeping a dollar value does not show that anyone thinks in dollars” into part 1. On Bluesky and Nostr, leave part 2 as “The study, with its data and limits:” and the link. Delete X part 2."
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Repeated bitcoin amounts” and “Picture 100 pairs” do not open with an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “A bill can stay put while the exchange rate moves.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“Picture 100 pairs” introduces the measurement but does not open with an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “A bill set in another currency can stay put while the exchange rate moves.”"
   }
  ],
  "could_not_verify": [],

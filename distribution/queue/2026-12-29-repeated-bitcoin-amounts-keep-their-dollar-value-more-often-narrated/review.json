@@ -1,69 +1,53 @@
 {
  "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-narrated",
- "post_sha256": "5f8fd8125bbc7e0376659c3d27cd75854eca7c1ec8dbee09225db1375ea327df",
+ "post_sha256": "c68f7deb7aa9d8c9a99b290cc7df65081a35d7f6ee6d8088e1631848db4d3604",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "aac5187948622ace11547c15eb81ea3687713ffd1c9957a01ca0e536dab00f09",
+ "source_sha256": "4d7df411932ad24ee3389fc0bec3a47034e6bad82bbf602c55162098a9e2eb8f",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0249,
+ "reviewed_with": 2,
+ "cost_usd": 0.0141,
  "usage": {
-  "prompt_tokens": 27095,
-  "completion_tokens": 4546,
-  "total_tokens": 31641,
+  "prompt_tokens": 27847,
+  "completion_tokens": 5696,
+  "total_tokens": 33543,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9396,
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4005,
+   "reasoning_tokens": 4805,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for plain-language changes to the title and description. The video and its chart also need checking against the actual assets.",
+ "verdict": "Revise the Bitcoin-address wording for newcomers before publication. The description's finding and limitation otherwise match the page.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 8,
-   "where": "YouTube part 1",
-   "problem": "“The same Bitcoin address” uses a Bitcoin term without explaining it for a newcomer.",
-   "fix": "Replace “Repeated amounts to the same Bitcoin address” with “Repeated bitcoin amounts sent to the same code”."
+   "where": "YouTube part 1 and video title",
+   "problem": "“the same Bitcoin address” and “An address gets bitcoin twice” use a Bitcoin-specific term without explaining that it is a code bitcoin is sent to. A newcomer could read “address” as a physical location.",
+   "fix": "In the finding, say “amounts recorded for the same code bitcoin is sent to.” For the title, use: “Bitcoin sent twice to the same code: do the dollar values match?”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Video title",
-   "problem": "“An address gets bitcoin twice” uses “address” without explaining what it means in Bitcoin.",
-   "fix": "Use “Bitcoin goes to the same code twice: do the dollar values match?”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "Video alt",
-   "problem": "“The study's key chart” points outside the description without saying what the chart shows.",
-   "fix": "Replace “the study's key chart” with “a chart showing repeated bitcoin amounts keeping their dollar value more often through price swings”."
-  },
-  {
-   "id": "F4",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1, opening",
-   "problem": "The opening question does not use an everyday comparison or an expectation and its turn.",
-   "fix": "Open with the study's comparison: “If you pay a bill set in another currency, the amount you send moves with the exchange rate while the bill stays put.”"
+   "where": "YouTube part 1",
+   "problem": "“When bitcoin's price swings, do repeated bitcoin amounts keep their dollar value or their bitcoin amount?” opens with a research question rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “If you pay a bill set in another currency, the amount you send moves with the exchange rate while the bill stays put.”"
   }
  ],
  "could_not_verify": [
-  "The video itself was not supplied, so its narration, exact wording, voice model, subtitles, duration and chapter timings cannot be checked.",
-  "The supplied text does not establish whether the chart as shown in the video retains its source, units, date range and caption.",
-  "The source does not establish whether every narrated word was approved by a human editor."
+  "Whether the narration is verbatim, uses Phonon, and matches the stated duration and chapters; the video is not supplied.",
+  "Whether the chart as shown in the video retains its source, units, date range and caption.",
+  "Whether the podcast contains the full study."
  ],
  "responses": {}
 }
