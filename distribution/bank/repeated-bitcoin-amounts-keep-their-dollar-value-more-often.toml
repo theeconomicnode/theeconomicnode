@@ -5,23 +5,24 @@
 # "priced in dollars" or "thinks in dollars"; the bitcoin side is "did not follow the dollar", never "priced in bitcoin";
 # held-out check, never "replication". Every figure is on the page.
 slug = "repeated-bitcoin-amounts-keep-their-dollar-value-more-often"
-standard = "8a90ac264501"   # writing rules this bank was last read against (bank.py stamp)
+standard = "3f41e43b0126"   # writing rules this bank was last read against (bank.py stamp)
 
 [announcement]
 [[announcement.part]]
 chart = "dollar.svg"
-text = """On Bitcoin, you might expect repeated amounts to stay fixed in bitcoin. More of them kept their dollar value through price swings in 2024–26 than in 2011–15. An address is not a person.
+text = """Do repeated amounts to one Bitcoin address (a receiving code) keep their dollar value when the price swings? More often in 2024–26 than 2011–15, though most don't. The record shows amounts, not people.
 
 https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""
-x_text = """On Bitcoin, you might expect repeated amounts to stay fixed in bitcoin. More of them kept their dollar value through price swings in 2024–26 than in 2011–15, and fewer kept their bitcoin amount.
-
-An address is not a person, and the record shows amounts, not who sent them or why."""
+x_text = """Say an address gets $100 of bitcoin, the price swings, and the next amount is worth about $100 again. Matches like that were more common in 2024–26 than in 2011–15. Most repeated amounts still didn't match in dollars. The record shows amounts, not who sent them or why."""
 [[announcement.claims]]
 claim = "Repeated amounts to the same Bitcoin address kept their dollar value through price swings more often in 2024-26 than in 2011-15"
 support = "Page, 'The finding in one sentence': 'Repeated amounts to the same Bitcoin address kept their dollar value through price swings more often in 2024–26 than in 2011–15, and their bitcoin amount less often.'"
 [[announcement.claims]]
-claim = "An address is not a person; the record shows amounts and dates, not who sent them or why"
-support = "Page, 'In 30 seconds': 'An address is not a person, and keeping a dollar value does not show that anyone thinks in dollars.' Page, opening: 'The record shows amounts and dates, not who sent them or why.'"
+claim = "In 2024-26 most of these pairs still did not keep their dollar value; an address is the code that bitcoin is sent to"
+support = "Page, 'Keeping the dollar value, in full': 'About 6 in 100 is not much. Most of these pairs did not keep their dollar value.' Page, opening: 'Say a Bitcoin address, the code that bitcoin is sent to, gets an amount every few weeks.'"
+[[announcement.claims]]
+claim = "The record shows amounts, not people"
+support = "Page, opening: 'The record shows amounts and dates, not who sent them or why.' Page, 'What we can't tell': 'Amounts, not people or payments.'"
 
 [[post]]
 id = "nine-in-a-hundred"
@@ -29,12 +30,10 @@ type = "main-finding"
 priority = "essential"
 status = "initial"
 chart = "dollar.svg"
-text = """Most repeated amounts to one Bitcoin address did not keep their dollar value through a big price swing. About 9 in every 100 pairs did in 2024–26. That is small, and up from almost none in 2011–15.
+text = """Most repeated amounts to one Bitcoin address (a receiving code) did not keep their dollar value in a big price swing. About 9 in 100 pairs did in 2024–26. That doesn't show anyone thinks in dollars.
 
 https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""
-x_text = """Most repeated amounts to one Bitcoin address did not keep their dollar value through a big price swing. About 9 in every 100 pairs did in 2024–26.
-
-That is small, and up from almost none in 2011–15. Keeping a dollar value does not show that anyone thinks in dollars."""
+x_text = """An address gets bitcoin twice, with a big price swing in between. In 2024–26, both amounts were worth about the same in dollars about 9 times in 100. That is small, but in 2011–15 it almost never happened. It doesn't show that anyone thinks in dollars."""
 [[post.claims]]
 claim = "About 9 in 100 pairs of repeated amounts with a big price swing kept their dollar value in 2024-26; almost none in 2011-15; most of these pairs did not keep their dollar value"
 support = "Page, 'In 30 seconds': 'In 2024–26, about 9 in 100 second amounts were worth about the same in dollars as the first. Luck alone would give about 3. In 2011–15, under 1.' Page, 'Keeping the dollar value, in full': 'About 6 in 100 is not much. Most of these pairs did not keep their dollar value.'"
@@ -45,12 +44,10 @@ type = "historical-change"
 priority = "essential"
 status = "initial"
 chart = "bitcoin.svg"
-text = """Fixed in bitcoin is the old habit. About 45 in 100 pairs of repeated amounts did it through a big price swing in 2011–15. By 2024–26 it was about 20.
+text = """After a big price swing, was the next amount to the same Bitcoin address the same number of bitcoin as the last? In 2011–15, about 45 times in 100. In 2024–26, about 20 times in 100.
 
 https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""
-x_text = """Fixed in bitcoin is the old habit. About 45 in 100 pairs of repeated amounts did it through a big price swing in 2011–15. By 2024–26 it was about 20.
-
-Some stayed the same only because nothing changed them."""
+x_text = """A Bitcoin address (the code bitcoin is sent to) gets bitcoin twice, with a big price swing in between. The second amount was the same number of bitcoin as the first about 45 times in 100 in 2011–15, and about 20 in 2024–26. Some matched only because nothing changed them."""
 [[post.claims]]
 claim = "About 45 in 100 pairs kept their bitcoin amount through a big swing in 2011-15, about 20 by 2024-26; an unchanged amount can be one nothing changed"
 support = "Page, 'In 30 seconds': 'after a big price swing between two amounts to one address, the second was the same number of bitcoin as the first about 45 times in 100 in 2011–15, and about 20 in 2024–26. Luck alone would give about 2.' Page, 'What we measured, and how': 'An amount can stay the same in bitcoin simply because nothing changed it, such as a fixed setting nobody touched.'"
@@ -61,12 +58,10 @@ type = "unexpected"
 priority = "essential"
 status = "initial"
 chart = "moves.svg"
-text = """You'd expect amounts to follow the dollar most after huge moves. In 2024–26, repeated Bitcoin amounts kept their dollar value more often after 20–30% swings than after the price doubled or halved.
+text = """Say a Bitcoin address (like an account number) gets $100, then about $100 again. In 2024–26, such dollar matches were more common after 20–30% price swings than after the price doubled or halved.
 
 https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""
-x_text = """You'd expect amounts to follow the dollar most after a dramatic price move. In 2024–26 the plain shares went the other way.
-
-Repeated Bitcoin amounts kept their dollar value more often after 20–30% swings than after the price doubled or halved. Plain shares, not a test."""
+x_text = """Say a Bitcoin address, which works like an account number, gets $100 of bitcoin and later about $100 again. In 2024–26, dollar matches like that were more common when the price had moved 20–30% in between than when it had doubled or halved. You might expect the reverse."""
 [[post.claims]]
 claim = "In 2024-26 dollar-keeping was more common after 20-30% swings than after the price doubled or halved; plain shares, not a test"
 support = "Page, 'The surprising part': 'You might expect amounts to follow the dollar mostly after a dramatic move, when someone notices and adjusts. The plain shares went the other way. In 2024–26, dollar-keeping was more common after 20–30% swings than after the price doubled or halved.' and 'These are plain shares, not a test'"
@@ -76,7 +71,7 @@ id = "two-jobs"
 type = "implication"
 priority = "high"
 status = "initial"
-text = """Money does two jobs: you pay with it, and you count in it. One currency can do the first while another does the second. Repeated amounts on Bitcoin give one narrow clue to which. No more than a clue.
+text = """We pay with money, and we also use it to say what things cost. Those can be two different currencies. Bitcoin's record of amounts gives a small hint about which one does which job. It is only a hint.
 
 https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""
 x_text = """Money does two jobs: you pay with it, and you count in it. One currency can do the first while another does the second.
@@ -92,10 +87,10 @@ type = "secondary-finding"
 priority = "high"
 status = "reserve"
 chart = "dollar.svg"
-text = """Did the amounts change, or only the addresses? We shuffled price swings only within each Bitcoin address. The rise in repeated amounts keeping their dollar value held. Other changes are still possible.
+text = """Did the amounts change, or only the addresses? We shuffled price swings within each Bitcoin address (a receiving code). The rise in amounts keeping their dollar value held. Other changes are possible.
 
 https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""
-x_text = """Maybe the amounts did not change and the addresses did. So we shuffled price swings only within each Bitcoin address.
+x_text = """Maybe the amounts did not change and the addresses did. So we shuffled price swings only within each Bitcoin address (a receiving code).
 
 The rise in repeated amounts keeping their dollar value held. A change in the kinds of services behind them is still possible."""
 [[post.claims]]
@@ -108,14 +103,10 @@ type = "historical-change"
 priority = "high"
 status = "reserve"
 chart = "dollar.svg"
-text = """The rise came in steps. Repeated Bitcoin amounts that kept their dollar value through a big price swing, per 100, beyond chance:
-• 2011–15: 0.2
-• 2016–20: 1.8
-• 2021–23: 2.9
-• 2024–26: 5.8
+text = """After big price swings, more bitcoin amounts to an address matched the last one in dollars than luck would give. The extra was about 0.2 in 100 in 2011–15. It rose each period, to about 5.8 in 2024–26.
 
 https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""
-x_text = """The rise came in steps, not in one jump. Repeated Bitcoin amounts that kept their dollar value through a big price swing, per 100, beyond chance:
+x_text = """Bitcoin amounts that stayed worth the same in dollars after a big price swing grew more common in each period. Matches per 100, not counting luck:
 
 • 2011–15: 0.2
 • 2016–20: 1.8
@@ -132,12 +123,10 @@ id = "settling"
 type = "open-question"
 priority = "optional"
 status = "reserve"
-text = """When Bitcoin's price doubled or halved, a larger share of repeated amounts kept neither their dollar value nor their bitcoin amount. How long do they take to settle? We don't know yet.
+text = """After bitcoin's price doubled or halved, more amounts to an address changed in both dollars and bitcoin than after smaller swings (2024–26). How long until they hold steady again? We don't know yet.
 
 https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""
-x_text = """When Bitcoin's price doubled or halved, a larger share of repeated amounts kept neither their dollar value nor their bitcoin amount.
-
-How long do they take to settle? We don't know yet. The record shows the next amount, never why."""
+x_text = """When the price doubled or halved in 2024–26, an address's next bitcoin amount more often matched the last in neither dollars nor bitcoin than after 20–30% swings. How long until amounts settle? We don't know yet. The record shows the next amount, never the reason."""
 [[post.claims]]
 claim = "After doubling-or-halving moves (2024-26) a larger share kept neither; how long they take to settle is an open question; the record shows the next amount, never why"
 support = "Page, 'The surprising part': 'After those biggest moves, a larger share fell outside both ranges.' and 'The record shows what the next amount was, never why.' Page, 'What comes next': 'After a very large price swing, how long do repeated amounts take to settle at a new level, and does that differ when the price rises or falls?'"

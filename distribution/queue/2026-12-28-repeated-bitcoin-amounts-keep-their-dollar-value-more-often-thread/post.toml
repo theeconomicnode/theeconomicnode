@@ -18,11 +18,15 @@ claim = """Repeated amounts to the same Bitcoin address kept their dollar value 
 support = """Page, 'The finding in one sentence': 'Repeated amounts to the same Bitcoin address kept their dollar value through price swings more often in 2024–26 than in 2011–15, and their bitcoin amount less often.'"""
 
 [[claims]]
-claim = """An address is not a person; the record shows amounts and dates, not who sent them or why"""
-support = """Page, 'In 30 seconds': 'An address is not a person, and keeping a dollar value does not show that anyone thinks in dollars.' Page, opening: 'The record shows amounts and dates, not who sent them or why.'"""
+claim = """In 2024-26 most of these pairs still did not keep their dollar value; an address is the code that bitcoin is sent to"""
+support = """Page, 'Keeping the dollar value, in full': 'About 6 in 100 is not much. Most of these pairs did not keep their dollar value.' Page, opening: 'Say a Bitcoin address, the code that bitcoin is sent to, gets an amount every few weeks.'"""
+
+[[claims]]
+claim = """The record shows amounts, not people"""
+support = """Page, opening: 'The record shows amounts and dates, not who sent them or why.' Page, 'What we can't tell': 'Amounts, not people or payments.'"""
 
 [[parts]]
-text = """On Bitcoin, you might expect repeated amounts to stay fixed in bitcoin. More of them kept their dollar value through price swings in 2024–26 than in 2011–15. An address is not a person.
+text = """Do repeated amounts to one Bitcoin address (a receiving code) keep their dollar value when the price swings? More often in 2024–26 than 2011–15, though most don't. The record shows amounts, not people.
 
 https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/"""
 [[parts.images]]
@@ -31,9 +35,7 @@ alt = """Repeated amounts to one Bitcoin address kept their dollar value through
 url = "https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/cards/dollar.png"
 
 [[variants.x.parts]]
-text = """On Bitcoin, you might expect repeated amounts to stay fixed in bitcoin. More of them kept their dollar value through price swings in 2024–26 than in 2011–15, and fewer kept their bitcoin amount.
-
-An address is not a person, and the record shows amounts, not who sent them or why."""
+text = """Say an address gets $100 of bitcoin, the price swings, and the next amount is worth about $100 again. Matches like that were more common in 2024–26 than in 2011–15. Most repeated amounts still didn't match in dollars. The record shows amounts, not who sent them or why."""
 [[variants.x.parts.images]]
 file = "dollar.png"
 alt = """Repeated amounts to one Bitcoin address kept their dollar value through big price swings more often over time. Per 100 pairs, more than luck alone would give: about 0.2 in 2011–15, 1.8 in 2016–20, 3.0 in 2021–23 and 5.8 in 2024–26. A dashed line at 1 marks the smallest size judged in advance to matter."""
@@ -41,12 +43,12 @@ url = "https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-
 
 [article]
 title = """An address gets bitcoin twice: do the dollar values match?"""
-summary = """Repeated amounts to the same Bitcoin address kept their dollar value through price swings more often in 2024–26 than in 2011–15, and their bitcoin amount less often. What it doesn't show: An address is not a person, and keeping a dollar value does not show that anyone thinks in dollars."""
+summary = """Repeated amounts to the same Bitcoin address kept their dollar value through price swings more often in 2024–26 than in 2011–15, and their bitcoin amount less often. What it doesn't show: Keeping a dollar value does not show that anyone thinks in dollars."""
 body = """**Question.** Did recurring receiving-script output series ("payment-like amounts") increasingly keep their dollar value rather than their amount in sats through bitcoin price rises of 20% or more or falls of a sixth or more, 2011 to 2026, measured as excess over a stratified permutation baseline on the held-out half of scripts?
 
 **Short answer.** Bitcoin sent twice to one address matches in dollars more often; three tests set beforehand passed. An address is not a person, and keeping a dollar value does not show that anyone thinks in dollars.
 
-**What it doesn't show.** An address is not a person, and keeping a dollar value does not show that anyone thinks in dollars.
+**What it doesn't show.** Keeping a dollar value does not show that anyone thinks in dollars.
 
 **Result.** Confirmed (version 1.0, 2026-12-28).
 
@@ -67,4 +69,4 @@ body = """**Question.** Did recurring receiving-script output series ("payment-l
 The full study, with its frozen, timestamped protocol, aggregate data, code, reviews and our responses: https://theeconomicnode.com/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/
 
 Text and charts: CC BY 4.0. Not financial advice."""
-# generated-sha256 = 01d4a7105b30e0d9fb5ab10fa2086fa0e49b0013d39715fe7959dfb7312e8ba5
+# generated-sha256 = 65e1d1c2816f1c11739ed4f577f8cbb5eed899b220034c678fcef4cdf60a4adb
