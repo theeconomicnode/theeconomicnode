@@ -1,0 +1,479 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.360
+From The Economic Node: a study, read by an AI-generated voice.
+
+00:00:05.680 --> 00:00:09.437
+Apart from this introduction and a closing note, what follows
+
+00:00:09.437 --> 00:00:12.640
+is the published text, version 1, without additions.
+
+00:00:13.540 --> 00:00:17.620
+How much space do privacy-style Bitcoin transactions take?
+
+00:00:18.720 --> 00:00:21.840
+Bitcoin's record of transactions is public.
+
+00:00:22.160 --> 00:00:24.872
+Anyone can follow coins (separate pieces of
+
+00:00:24.872 --> 00:00:27.520
+bitcoin) from one transaction to the next.
+
+00:00:27.840 --> 00:00:30.480
+Some transactions can make that harder.
+
+00:00:30.800 --> 00:00:34.616
+They create several coins of exactly the same amount, so the amount
+
+00:00:34.616 --> 00:00:37.920
+alone no longer tells which old coin became which new one.
+
+00:00:38.240 --> 00:00:41.760
+We call transactions with these shapes privacy-style.
+
+00:00:42.080 --> 00:00:45.120
+They take up room too, and room is limited.
+
+00:00:45.440 --> 00:00:49.440
+How much room does each design use for each equal coin it makes?
+
+00:00:50.590 --> 00:00:52.670
+The finding in one sentence
+
+00:00:53.470 --> 00:00:57.671
+Privacy-style Bitcoin transactions make several coins of one amount;
+
+00:00:57.671 --> 00:01:01.439
+from 2019 to 2026 each took about half a simple transaction's
+
+00:01:01.439 --> 00:01:04.590
+space to about seven times it, depending on design.
+
+00:01:05.740 --> 00:01:07.580
+In 30 seconds
+
+00:01:08.380 --> 00:01:13.015
+The bulkiest privacy-style Bitcoin design used about seven simple transactions'
+
+00:01:13.015 --> 00:01:17.180
+room per equal coin (a new coin at a transaction's most common amount).
+
+00:01:17.500 --> 00:01:19.660
+The leanest used about half.
+
+00:01:20.310 --> 00:01:25.524
+The order held: these three privacy-style Bitcoin designs ranked the same in every
+
+00:01:25.524 --> 00:01:30.230
+year compared, though all three were tested together only in 2022 to 2024.
+
+00:01:30.880 --> 00:01:34.505
+Compared with 2022, one privacy-style design was a
+
+00:01:34.505 --> 00:01:37.840
+larger part of Bitcoin's transactions in 2024.
+
+00:01:38.160 --> 00:01:40.160
+We can't tell if it doubled.
+
+00:01:40.480 --> 00:01:43.840
+Transactions that probably store data are excluded.
+
+00:01:44.490 --> 00:01:48.410
+What it doesn't show: how much privacy any design gives.
+
+00:01:48.730 --> 00:01:53.930
+We sorted transactions by shape, so some may be look-alikes never built for privacy.
+
+00:01:54.580 --> 00:01:58.412
+Below: why the bulkiest design looks lean by another count, how
+
+00:01:58.412 --> 00:02:01.940
+look-alikes could change the picture, and how we measured.
+
+00:02:03.090 --> 00:02:04.930
+What this means for you
+
+00:02:05.730 --> 00:02:08.427
+If you have heard that privacy on Bitcoin costs
+
+00:02:08.427 --> 00:02:11.010
+extra, here is the part we could check: room.
+
+00:02:11.330 --> 00:02:15.970
+We did not measure what anyone paid, or how much privacy anyone got.
+
+00:02:16.620 --> 00:02:19.260
+Think of a parcel priced by its size.
+
+00:02:19.580 --> 00:02:23.820
+The price depends on how big it is, not on what the contents are worth.
+
+00:02:24.140 --> 00:02:28.333
+Bitcoin's network fees work in a similar way: a fee pays for the room
+
+00:02:28.333 --> 00:02:31.980
+a transaction takes, not for the amount of bitcoin it moves.
+
+00:02:32.630 --> 00:02:36.727
+Room in Bitcoin's record is limited and shared, and at the same price
+
+00:02:36.727 --> 00:02:40.230
+for room, a design that takes more room costs more in fees.
+
+00:02:40.550 --> 00:02:44.037
+Transactions join the record in blocks (batches added about
+
+00:02:44.037 --> 00:02:47.110
+every ten minutes), and each block has limited room.
+
+00:02:47.430 --> 00:02:50.470
+The usual name for that room is block space.
+
+00:02:51.120 --> 00:02:57.040
+A jump in privacy-style transactions is not, by itself, a jump in privacy use.
+
+00:02:57.360 --> 00:03:00.000
+Other activity can take the same shapes.
+
+00:03:00.650 --> 00:03:02.410
+Here is what we found.
+
+00:03:02.730 --> 00:03:06.686
+From 2019 to 2026, the bulkiest of three privacy-style Bitcoin
+
+00:03:06.686 --> 00:03:10.515
+designs used the room of about seven simple transactions per
+
+00:03:10.515 --> 00:03:13.450
+equal coin, and the leanest about half of one.
+
+00:03:14.600 --> 00:03:18.840
+The surprising part: the bulkiest design looks lean by another count
+
+00:03:19.640 --> 00:03:23.694
+So far we counted room for each equal coin: a transaction's whole
+
+00:03:23.694 --> 00:03:27.560
+size, divided by its coins at one amount, the most common one.
+
+00:03:27.880 --> 00:03:32.280
+A very large transaction can have many other coins going in and out.
+
+00:03:32.600 --> 00:03:36.280
+Our count charges all of that room to the coins at one amount.
+
+00:03:36.930 --> 00:03:39.330
+Take the Whirlpool-like design.
+
+00:03:39.650 --> 00:03:43.059
+Five coins go in, five equal coins come out, and each
+
+00:03:43.059 --> 00:03:45.890
+used about half a simple transaction's room.
+
+00:03:46.210 --> 00:03:50.770
+The JoinMarket-like design used about a third more than one simple transaction.
+
+00:03:51.090 --> 00:03:55.010
+The very large Wasabi-2-like design used about seven.
+
+00:03:55.660 --> 00:03:57.740
+Now ask a different question.
+
+00:03:58.060 --> 00:04:02.620
+How much room is there for each coin going in or out, whatever its amount?
+
+00:04:02.940 --> 00:04:07.100
+On that count, the same very large transactions look compact.
+
+00:04:07.420 --> 00:04:12.045
+In an average tested year, a coin going in or out of one used about 0.84
+
+00:04:12.045 --> 00:04:16.220
+times the room of a coin going in or out of a simple transaction.
+
+00:04:16.870 --> 00:04:19.510
+Neither count is the price of privacy.
+
+00:04:19.830 --> 00:04:22.150
+They answer different questions.
+
+00:04:22.800 --> 00:04:26.160
+The order on the first count was not a one-year accident.
+
+00:04:26.480 --> 00:04:30.720
+It was the same in every year in which we tested two or more designs.
+
+00:04:31.870 --> 00:04:35.470
+The strongest counterargument: some may be look-alikes
+
+00:04:36.270 --> 00:04:40.350
+Some of these transactions may not be privacy transactions at all.
+
+00:04:40.670 --> 00:04:44.830
+Exchanges and services sometimes pay out batches of equal amounts.
+
+00:04:45.150 --> 00:04:50.110
+Transactions that store data, such as images, can take the same shapes.
+
+00:04:50.430 --> 00:04:54.082
+If many look-alikes sit in a group, its figure describes
+
+00:04:54.082 --> 00:04:56.430
+them too, not only privacy software.
+
+00:04:57.080 --> 00:04:59.550
+Our rules leave transactions with round equal
+
+00:04:59.550 --> 00:05:01.800
+amounts out of the JoinMarket-like group.
+
+00:05:02.120 --> 00:05:05.190
+They also leave out of the simple group any transaction
+
+00:05:05.190 --> 00:05:06.920
+that looks like it stores data.
+
+00:05:07.240 --> 00:05:10.722
+When we changed the sorting rules, the order of the three designs
+
+00:05:10.722 --> 00:05:13.400
+stayed the same wherever it could still be tested.
+
+00:05:13.720 --> 00:05:16.535
+Two changes emptied the Whirlpool-like group, so the
+
+00:05:16.535 --> 00:05:19.080
+three-way order could not be tested under them.
+
+00:05:19.730 --> 00:05:22.290
+A sample of transactions labeled by the software
+
+00:05:22.290 --> 00:05:24.690
+that built them would help check our sorting.
+
+00:05:25.010 --> 00:05:26.850
+We did not use one.
+
+00:05:27.170 --> 00:05:31.650
+So the open question is how many of these transactions are what they look like.
+
+00:05:32.800 --> 00:05:35.120
+How we measured, in short
+
+00:05:35.920 --> 00:05:38.480
+We sorted transactions by shape.
+
+00:05:38.800 --> 00:05:43.760
+Take the Whirlpool-like design: five coins in, five equal coins out.
+
+00:05:44.080 --> 00:05:47.046
+For each year, we added up the room its transactions
+
+00:05:47.046 --> 00:05:49.840
+took and divided by the equal coins they created.
+
+00:05:50.160 --> 00:05:54.480
+Equal coins are the ones at a transaction's single most common amount.
+
+00:05:55.130 --> 00:05:59.610
+Then we divided by the room an average simple transaction took that year.
+
+00:05:59.930 --> 00:06:04.890
+A result of 1 means one equal coin took as much room as one simple transaction.
+
+00:06:05.210 --> 00:06:07.690
+Last, we averaged the years.
+
+00:06:08.010 --> 00:06:12.170
+A year counted for more when that design had more transactions in it.
+
+00:06:12.820 --> 00:06:15.670
+We fixed how to sort and test before looking
+
+00:06:15.670 --> 00:06:18.260
+at the transactions the test was run on.
+
+00:06:18.910 --> 00:06:21.950
+The full method is in Methods and full results.
+
+00:06:23.100 --> 00:06:24.940
+What we can't tell
+
+00:06:25.740 --> 00:06:27.900
+Three limits matter most:
+
+00:06:28.550 --> 00:06:31.110
+Shapes, not people or tools.
+
+00:06:31.430 --> 00:06:34.390
+We picked transactions out by how they look.
+
+00:06:34.710 --> 00:06:39.190
+The record does not show who built them, which software they used, or why.
+
+00:06:39.840 --> 00:06:42.720
+Not privacy, and not anyone's bill.
+
+00:06:43.040 --> 00:06:47.280
+We measured the room each design took, not the privacy it gave.
+
+00:06:47.600 --> 00:06:52.800
+Fees paid outside Bitcoin's record, such as a service's own charge, are not counted.
+
+00:06:53.450 --> 00:06:55.850
+What happened in 2024.
+
+00:06:56.170 --> 00:06:59.930
+We left out transactions our rule flagged as storing data.
+
+00:07:00.250 --> 00:07:05.770
+The JoinMarket-like share was then about 1.68 times its 2022 share.
+
+00:07:06.090 --> 00:07:08.760
+Our test asked for a clear doubling, and the
+
+00:07:08.760 --> 00:07:11.370
+result neither shows one nor rules one out.
+
+00:07:11.690 --> 00:07:15.558
+We cannot tell whether the change came from people moving between
+
+00:07:15.558 --> 00:07:18.890
+tools, new users, or other activity with the same shape.
+
+00:07:19.540 --> 00:07:24.420
+The 2024 test and the full list of limits are in Methods and full results.
+
+00:07:25.570 --> 00:07:27.410
+What comes next
+
+00:07:28.210 --> 00:07:33.010
+The very large design leaves one question open: what are its other coins doing?
+
+00:07:33.330 --> 00:07:37.090
+It has many more coins going in and out than equal coins.
+
+00:07:37.410 --> 00:07:40.342
+Combining many small coins would look like that, but the
+
+00:07:40.342 --> 00:07:43.170
+record alone does not show that this is what happened.
+
+00:07:43.820 --> 00:07:47.420
+Next questions (these feed our list of future studies):
+
+00:07:48.070 --> 00:07:52.250
+What are the many other coins in very large privacy-style transactions doing,
+
+00:07:52.250 --> 00:07:55.670
+and can the record show whether small coins are being combined?
+
+00:07:56.320 --> 00:07:59.988
+Do privacy-style transactions become rarer or change shape
+
+00:07:59.988 --> 00:08:02.960
+when fees rise, and does that differ by design?
+
+00:08:04.110 --> 00:08:05.550
+Questions
+
+00:08:06.850 --> 00:08:08.610
+What is a coin here?
+
+00:08:09.410 --> 00:08:14.290
+A separate piece of bitcoin, of any size, not one whole bitcoin.
+
+00:08:14.610 --> 00:08:18.290
+A transaction uses up some coins and creates new ones.
+
+00:08:18.610 --> 00:08:21.387
+An equal coin is one of the coins a transaction
+
+00:08:21.387 --> 00:08:23.810
+creates at its single most common amount.
+
+00:08:24.130 --> 00:08:28.210
+If a transaction repeats several amounts, only that one counts.
+
+00:08:29.360 --> 00:08:31.680
+What is a simple transaction?
+
+00:08:32.480 --> 00:08:36.602
+Our yardstick: a transaction with one or two coins in and one or two out,
+
+00:08:36.602 --> 00:08:40.160
+leaving out ones that look like they store data such as images.
+
+00:08:40.480 --> 00:08:44.400
+We used the average room such transactions took in the same year.
+
+00:08:44.720 --> 00:08:48.320
+It is a group picked by shape, not a verified payment.
+
+00:08:49.470 --> 00:08:51.550
+What do the three names mean?
+
+00:08:52.350 --> 00:08:57.306
+Each design is named after software known for that shape: Whirlpool, JoinMarket
+
+00:08:57.306 --> 00:09:01.070
+and Wasabi 2 (the links go to research that describes them).
+
+00:09:01.390 --> 00:09:02.990
+"Like" matters.
+
+00:09:03.310 --> 00:09:06.310
+Other software can make the same shapes, so a name
+
+00:09:06.310 --> 00:09:08.830
+is not proof of which program anyone used.
+
+00:09:09.980 --> 00:09:12.940
+Does this say which privacy tool is best?
+
+00:09:13.740 --> 00:09:19.740
+No. It measures how much block space each shape uses, not how much privacy it gives.
+
+00:09:20.890 --> 00:09:24.090
+Does this say who used these tools, or why?
+
+00:09:24.890 --> 00:09:30.410
+No. We count shapes in Bitcoin's record, never people, wallets or services.
+
+00:09:31.560 --> 00:09:33.720
+Will these numbers change?
+
+00:09:34.520 --> 00:09:37.960
+The results through mid-December 2026 are fixed.
+
+00:09:38.280 --> 00:09:42.832
+A later rerun with newer blocks would be reported separately as a dated update,
+
+00:09:42.832 --> 00:09:46.520
+and a changed result would be a new version, with this one kept.
+
+00:09:47.170 --> 00:09:51.851
+That was "How much space do privacy-style Bitcoin transactions take?",
+
+00:09:51.851 --> 00:09:55.730
+a study published by The Economic Node on January 7, 2027.
+
+00:09:56.050 --> 00:09:59.194
+You heard an AI-generated voice reading the published
+
+00:09:59.194 --> 00:10:01.330
+text, which a human editor approved.
+
+00:10:01.650 --> 00:10:05.493
+The full study, with its frozen protocol, data,
+
+00:10:05.493 --> 00:10:09.090
+code and reviews, is at theeconomicnode.com.
+
+00:10:09.410 --> 00:10:12.370
+Research, not financial advice.
+

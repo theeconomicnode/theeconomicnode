@@ -1,0 +1,440 @@
+{
+ "id": "48",
+ "slug": "what-bitcoin-privacy-costs-in-block-space-depends-on-design",
+ "kind": "study",
+ "title": "How much space do privacy-style Bitcoin transactions take?",
+ "version": "1.0",
+ "date": "2027-01-07",
+ "reader_question": "How much room do Bitcoin's privacy-style transactions take, and does the design matter?",
+ "question": "Do three privacy-associated equal-output transaction designs (Whirlpool-like, JoinMarket-like, Wasabi-2-like) differ in block space per most-common-value output relative to a same-year ordinary-payment benchmark, and did the JoinMarket-like share of transactions double from 2022 to 2024?",
+ "short_answer": "Privacy-style Bitcoin transactions make several coins of one amount; from 2019 to 2026 each took about half a simple transaction's space to about seven times it, depending on design.",
+ "finding_sentence": "Privacy-style Bitcoin transactions make several coins of one amount; from 2019 to 2026 each took about half a simple transaction's space to about seven times it, depending on design.",
+ "does_not_show": "We sorted transactions by shape, so some may be look-alikes never built for privacy.",
+ "why_it_matters": "Room in Bitcoin's record is limited and shared, and at the same price for room, a design that takes more room costs more in fees.",
+ "for_you": "If you have heard that privacy on Bitcoin costs extra, here is the part we could check: room. We did not measure what anyone paid, or how much privacy anyone got.",
+ "discovery": {
+  "number": "about 7 times",
+  "sentence": "From 2019 to 2026, the bulkiest of three privacy-style Bitcoin designs used the room of about seven simple transactions per equal coin, and the leanest about half of one."
+ },
+ "surprise": {
+  "text": "So far we counted room for each equal coin: a transaction's whole size, divided by its coins at one amount, the most common one. A very large transaction can have many other coins going in and out. Our count charges all of that room to the coins at one amount.",
+  "chart": "room.svg"
+ },
+ "counterargument": "Some of these transactions may not be privacy transactions at all. Exchanges and services sometimes pay out batches of equal amounts. Transactions that store data, such as images, can take the same shapes. If many look-alikes sit in a group, its figure describes them too, not only privacy software. Our rules leave transactions with round equal amounts out of the JoinMarket-like group. They also leave out of the simple group any transaction that looks like it stores data. When we changed the sorting rules, the order of the three designs stayed the same wherever it could still be tested. Two changes emptied the Whirlpool-like group, so the three-way order could not be tested under them. A sample of transactions labeled by the software that built them would help check our sorting. We did not use one. So the open question is how many of these transactions are what they look like.",
+ "finding_type": "confirmed",
+ "outcome": "H1 supported; H3 inconclusive; H4 inconclusive",
+ "unit": "transaction shapes classified by frozen rules; block space per output at the transaction's most common value, relative to the same-year mean of 1-2 input, 1-2 output non-inscription transactions",
+ "population": "Non-coinbase transactions outside the 1-in-100 discovery sample, blocks 336,000 to 980,300",
+ "period": "2014-12 to 2026-12",
+ "claim_type": "descriptive",
+ "territory": "Economic constraints",
+ "provenance": {
+  "block_range": [
+   336000,
+   980300
+  ],
+  "test_code_sha256": "0f95b4520ca9ee2d836ec9267a83b1791e9fb3e8ace7e2d1703c4c117e48c4cb",
+  "scan_code_sha256": "70caeeba66ea50643467cdb41e29b45af77771bf0409c3835bb7a3ef491a0575",
+  "results_sha256": "949e1c2eccd6d7534e8f642293e114bf5d2b26921ec98faf382580247b214ac8",
+  "run_utc": "2026-12-17T06:03Z"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "69cdbc7b85b75ceba0c19808bc5ef23cd06a8c24da394ce3f64e386001d552d8",
+  "manifest": "protocol/MANIFEST-P048.txt",
+  "manifest_sha256": "4db5053057dd5fb2a91c693ab647de9ac2e183735db904fdb6ec1389f518f6ff",
+  "attested_block": 980333
+ },
+ "reviews": [
+  {
+   "reviewer": "Outside AI review, editorial, round e3",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-22",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-editorial-openai-2026-12-22-e3.md"
+  },
+  {
+   "reviewer": "Outside AI review, methods, round r2",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-22",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-methods-openai-2026-12-22-r2.md"
+  },
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-17",
+   "brief_sha256": null,
+   "cost_usd": 0.1808,
+   "file": "reviews/outside-methods-openai-2026-12-17.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-17",
+   "brief_sha256": null,
+   "cost_usd": 0.0688,
+   "file": "reviews/outside-editorial-openai-2026-12-17.md"
+  },
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-21",
+   "brief_sha256": null,
+   "cost_usd": 0.0497,
+   "file": "reviews/outside-methods-openai-2026-12-21.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-21",
+   "brief_sha256": null,
+   "cost_usd": 0.0552,
+   "file": "reviews/outside-editorial-openai-2026-12-21.md"
+  }
+ ],
+ "limitations": [
+  "Shapes, not people: no claim about intent, software used, participants or privacy achieved.",
+  "The unit is the output at a transaction's single most common value; in Wasabi-2-like transactions that is not every standard-denomination output.",
+  "Allocation A charges a transaction's whole size to its most-common-value outputs, including any consolidation or change it may carry; allocations B and C are reported beside it.",
+  "No false-positive or false-negative rates are estimated for the classification rules; intervals reflect month-to-month variation only.",
+  "Two classification sensitivities empty the Whirlpool-like group, so the three-way order cannot be tested under them.",
+  "The 2024 share result depends on the classification rule (8.94 under the two-input-type rule); it is reported as inconclusive and never as migration, demand or an enforcement effect.",
+  "Network fees only; coordinator and participant fees paid off the chain are not counted, and no participant's bill is estimated.",
+  "Held-out confirmation on the same chain and years as the exploration, not an independent replication."
+ ],
+ "references": [],
+ "prior_work": [
+  {
+   "citation": "Möser and Böhme (2017), The price of anonymity: empirical evidence from a market for Bitcoin anonymization (Journal of Cybersecurity 3(2))",
+   "status": "read",
+   "how": "full text, read December 17, 2026",
+   "url": "https://academic.oup.com/cybersecurity/article/3/2/127/4057584",
+   "data": "JoinMarket order book, June 2015 to June 2016",
+   "period": "2015-2016",
+   "finding": "About 66,288 BTC of turnover; most liquidity offered at maker fees below 0.01%, far below central mixers; mining fees discussed, not measured.",
+   "comparison": "They price the maker fee in one market for one year; we measure the block space of the construction itself, across three designs and 2015 to 2026.",
+   "note": "Extends; no overlap in result.",
+   "relation": "context"
+  },
+  {
+   "citation": "Stütz, Stockinger, Moreno-Sanchez, Haslhofer and Maffei (2022), Adoption and Actual Privacy of Decentralized CoinJoin Implementations in Bitcoin (AFT 2022; arXiv 2109.10229)",
+   "status": "read",
+   "how": "full text (arXiv version), read December 17, 2026",
+   "url": "https://arxiv.org/abs/2109.10229",
+   "data": "Wasabi 1 and Whirlpool CoinJoins, July 2018 to February 2022",
+   "period": "2018-2022",
+   "finding": "About 30,251 Wasabi 1 and 223,597 Whirlpool CoinJoins detected by known structure; typical shapes 76 x 121 and 5 x 5; no fees, sizes or block space.",
+   "comparison": "Detection by known structure, as our Whirlpool-like rule; we add block space per mixed output and the JoinMarket-like and Wasabi-2-like shapes.",
+   "note": "Method neighbour.",
+   "relation": "method"
+  },
+  {
+   "citation": "Svenda, Gavenda, Mavroudis and Hicks (2026), CoinJoin ecosystem insights for Wasabi 1.x, Wasabi 2.x and Whirlpool coordinator-based privacy mixers (PoPETs 2026(2))",
+   "status": "read",
+   "how": "full text, read December 17, 2026",
+   "url": "https://www.petsymposium.org/popets/2026/popets-2026-0061.pdf",
+   "data": "Coordinator-attributed CoinJoins, July 2018 to November 10, 2025",
+   "period": "2018-2025",
+   "finding": "Over 500,000 CoinJoins; the April and June 2024 coordinator shutdowns and the successor coordinators that followed; fees only in their own experiments; no block space per design.",
+   "comparison": "Source of the 2024 chronology; successor coordinators mean the 2024 change is not one simple shift. Our cost comparison is not in it.",
+   "note": "Context for the 2024 section.",
+   "relation": "context"
+  },
+  {
+   "citation": "Hawkins, Levett and Shahandashti (2026), No Country for Old Privacy: The Evolving Challenges of Anonymity in Bitcoin (ICDLT 2026; arXiv 2607.00772)",
+   "status": "read",
+   "how": "full text (author version), read December 17, 2026",
+   "url": "https://arxiv.org/abs/2607.00772",
+   "data": "Blocks 430,000 to 891,000, heuristic counts of privacy-related transaction patterns",
+   "period": "2016-2025",
+   "finding": "Equal-output heuristics over-count ordinary batches; detectable Whirlpool and Wasabi activity ended abruptly around April 2024; no per-design cost.",
+   "comparison": "Supports our caution that equal-output rules catch look-alikes; their timing is correlation only, as is ours.",
+   "note": "Context.",
+   "relation": "context"
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-17",
+  "where": [
+   "web search across academic indexes, working papers and research blogs (prior research check, stage A, December 14, 2026)",
+   "stage B check on the confirmed result (December 17, 2026)"
+  ],
+  "terms": [
+   "CoinJoin block space cost comparison Whirlpool Wasabi JoinMarket transaction size fees empirical",
+   "Stütz adoption and actual privacy decentralized CoinJoin",
+   "JoinMarket fees price of anonymity",
+   "Whirlpool Samourai shutdown 2024 CoinJoin activity"
+  ],
+  "not_included": []
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Drop equal values that are multiples of 100,000 sats",
+   "result": "not tested",
+   "note": "Empties the Whirlpool-like group, so the three-way order cannot be tested; JoinMarket-like 1.335, Wasabi-2-like 7.017, order of those two unchanged."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Require at least two input script types",
+   "result": "not tested",
+   "note": "Empties the Whirlpool-like group; JoinMarket-like 1.258, Wasabi-2-like 7.687, order of those two unchanged."
+  },
+  {
+   "finding": "F1",
+   "alternative": "JoinMarket-like group counted at any equal value",
+   "result": "holds",
+   "note": "JoinMarket-like 1.296; H1 supported."
+  },
+  {
+   "finding": "F1",
+   "alternative": "JoinMarket-like group counted above 1,000 sats",
+   "result": "holds",
+   "note": "JoinMarket-like 1.322; H1 supported."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Space per coin going in or out (allocation B) instead of per mixed output",
+   "result": "weakens",
+   "note": "Wasabi-2-like rounds average 0.84 of the benchmark per input or output: the large gap is mostly in how many inputs and outputs each mixed output carries."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Other populations or comparison bases for the 2024 share",
+   "result": "weakens",
+   "note": "Ratios 2.34 to 5.71 under four sensitivities; none decides."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Require at least two input script types",
+   "result": "fails",
+   "note": "Ratio 8.94; H3 would be supported: the 2024 result depends on the classification rule."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Strict majority of inputs instead of plurality",
+   "result": "holds",
+   "note": "46%; still neither above 50% nor below 30%."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Inputs weighted by value",
+   "result": "holds",
+   "note": "33%; reported, no decision."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Inscription-like transactions included",
+   "result": "weakens",
+   "note": "70%: Taproot dominance in the raw 2024 group comes largely from inscription-like transactions."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Misclassified look-alikes (batches, token or inscription activity, wallet defaults)",
+   "result": "not tested",
+   "note": "No false-positive or false-negative rates are estimated; the interval does not cover classification error."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Block space per output at the most common value, in same-year ordinary payments, pooled over each design's tested years: Whirlpool-like 0.554 (0.54 to 0.56), JoinMarket-like 1.335 (1.29 to 1.38), Wasabi-2-like 7.066 (6.86 to 7.28).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P048 H1",
+    "note": "held-out confirmation (99 in 100 transactions not used in exploration)"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "unresolved",
+   "text": "The non-inscription JoinMarket-like share of transactions in 2024 was 1.675 times its 2022 share (1.295 to 2.328); the preset doubling is neither shown nor ruled out.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P048 H3",
+    "note": "inconclusive; not evidence of migration or demand"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "unresolved",
+   "text": "Taproot-dominant share of the 2024 tested JoinMarket-like group: 47% (34% to 60%).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P048 H4",
+    "note": "inconclusive"
+   }
+  }
+ ],
+ "keywords": [
+  "CoinJoin",
+  "privacy",
+  "block space",
+  "transaction design",
+  "fees",
+  "Whirlpool",
+  "JoinMarket",
+  "Wasabi"
+ ],
+ "charts": [
+  {
+   "file": "room.svg",
+   "figure": "chart-room",
+   "caption": "From 2019 to 2026, the bulkiest of three privacy-style Bitcoin designs used the room of about seven simple transactions per equal coin, and the leanest about half of one.",
+   "alt": "Bar chart of three privacy-style Bitcoin designs, 2019 to 2026. The longest bar shows a design that took about seven simple transactions' space for each same-amount coin. The shortest shows one that took about half of one."
+  },
+  {
+   "file": "room_by_year.svg",
+   "figure": "chart-room-year",
+   "caption": "In every year compared from 2019 to 2026, three privacy-style Bitcoin designs kept the same order of space per same-amount coin.",
+   "alt": "Line chart, 2019 to 2026, comparing three privacy-style Bitcoin designs. A higher line means more space used for every same-size coin made. The bulkiest design is always well above the rest where tested, and the order stays the same."
+  },
+  {
+   "file": "cost.svg",
+   "figure": "chart-cost",
+   "caption": "Three privacy-style Bitcoin designs used very different room for each equal coin: about half, one and a third, and seven times a simple transaction's.",
+   "alt": "Dot chart: three privacy-style kinds of Bitcoin transaction took very different space for each same-amount coin. The dots sit at about half a simple transaction's space, about one and a third, and about seven times.",
+   "page_only": true
+  },
+  {
+   "file": "by_year.svg",
+   "figure": "chart-year",
+   "caption": "Three privacy-style Bitcoin designs each make several coins of one amount. In every year we could compare them, they ranked the same on space used per such coin.",
+   "alt": "Line chart of three privacy-style Bitcoin designs, 2019 to 2026. The lines never cross. In every year with two or more designs tested, they kept the same order of space for each same-amount coin.",
+   "page_only": true
+  },
+  {
+   "file": "t1j_counts.svg",
+   "figure": "chart-counts",
+   "caption": "Bitcoin transactions that look like one privacy-style design jumped in 2024 and fell back in 2025. Some were probably made for other reasons.",
+   "alt": "Column chart of how many Bitcoin transactions matched one privacy-style design each year, 2015 to 2026. The tallest column is 2024, at about 116,000; 2025 drops to about 35,000. Look-alikes are included.",
+   "page_only": true
+  },
+  {
+   "file": "share_2024.svg",
+   "figure": "chart-share",
+   "caption": "One privacy-style kind of Bitcoin transaction had a larger share in 2024 than in 2022, leaving out ones that look like stored data. We could not tell whether it doubled.",
+   "alt": "Chart comparing one privacy-style Bitcoin design's share of transactions in 2024 with 2022. Our main test gives about 1.7 times as large, but anything from 1.3 to 2.3 is likely, so we cannot say it doubled.",
+   "page_only": true
+  }
+ ],
+ "key_chart": {
+  "file": "room.svg",
+  "figure": "chart-room",
+  "caption": "From 2019 to 2026, the bulkiest of three privacy-style Bitcoin designs used the room of about seven simple transactions per equal coin, and the leanest about half of one.",
+  "alt": "Bar chart of three privacy-style Bitcoin designs, 2019 to 2026. The longest bar shows a design that took about seven simple transactions' space for each same-amount coin. The shortest shows one that took about half of one."
+ },
+ "measures": [
+  "privacy-design-block-space"
+ ],
+ "open_questions": [
+  {
+   "id": "what-other-coins-do",
+   "text": "What are the many other coins in very large privacy-style transactions doing, and can the record show whether small coins are being combined?",
+   "origin": {
+    "type": "unexpected_finding",
+    "ref": "F1: Wasabi-2-like rounds are compact per input or output (B) but costly per mixed output (A)"
+   }
+  },
+  {
+   "id": "fee-pressure-response",
+   "text": "Do privacy-style transactions become rarer or change shape when fees rise, and does that differ by design?",
+   "origin": {
+    "type": "reused_dataset",
+    "ref": "P048 yearly fee and size aggregates"
+   }
+  }
+ ],
+ "what_it_adds": "This study adds a comparison of eligible transactions in blocks 336,000 to 980,300, held back from exploration, of the room each design uses per output at its most common amount, in units of an average simple transaction, with the 2024 change tested in advance and reported as unsettled.",
+ "changelog": [
+  {
+   "date": "2027-01-07",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "search_title": "How much space do privacy-style Bitcoin transactions take?",
+ "search_description": "From 2019 to 2026, three privacy-style Bitcoin transaction designs used from about half to about seven simple transactions of room per equal coin.",
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "cost of privacy",
+   "transaction design",
+   "block space as a scarce resource"
+  ],
+  "measurement": [
+   "block space per most-common-value output",
+   "share of a transaction shape among all transactions"
+  ]
+ },
+ "related": [],
+ "connections": [],
+ "depends_on": [],
+ "mentions": [
+  {
+   "name": "Möser and Böhme (2017)",
+   "text": [
+    "Möser and Böhme"
+   ],
+   "url": "https://academic.oup.com/cybersecurity/article/3/2/127/4057584"
+  },
+  {
+   "name": "Stütz and co-authors (2022)",
+   "text": [
+    "Stütz and co-authors"
+   ],
+   "url": "https://arxiv.org/abs/2109.10229"
+  },
+  {
+   "name": "Svenda and co-authors (2026)",
+   "text": [
+    "Svenda and co-authors"
+   ],
+   "url": "https://www.petsymposium.org/popets/2026/popets-2026-0061.pdf"
+  },
+  {
+   "name": "Hawkins, Levett and Shahandashti (2026)",
+   "text": [
+    "Hawkins, Levett and Shahandashti"
+   ],
+   "url": "https://arxiv.org/abs/2607.00772"
+  }
+ ],
+ "quote_line": {
+  "finding": "Privacy-style Bitcoin transactions make several coins of one amount; from 2019 to 2026 each took about half a simple transaction's space to about seven times it, depending on design.",
+  "limit": "We sorted transactions by shape, so some may be look-alikes never built for privacy."
+ },
+ "at_a_glance": {
+  "question": "Do three privacy-style transaction shapes differ in the block space they use per output at their most common amount, and did one shape's share of transactions double from 2022 to 2024?",
+  "data": "Bitcoin's public blockchain, read from our own full node, blocks 336,000 to 980,300 (December 26, 2014 to December 15, 2026)",
+  "sample": "One unit is a transaction matching a frozen shape rule, outside the 1-in-100 discovery sample. In the tested years: 448,064 Whirlpool-like (2019 to 2024), 249,473 JoinMarket-like above 10,000 sats (2019 to 2026) and 63,633 Wasabi-2-like (2022 to 2026)",
+  "measure": "R = weighted average over years of (total vsize ÷ outputs at the most common amount) ÷ (mean vsize of transactions with 1 to 2 inputs and 1 to 2 outputs); weights are the shape's transactions each year",
+  "result": "Whirlpool-like 0.554 (95% month-block bootstrap interval 0.54 to 0.56), JoinMarket-like 1.335 (1.29 to 1.38), Wasabi-2-like 7.066 (6.86 to 7.28). 2024 share ÷ 2022 share: 1.675 (1.295 to 2.328)",
+  "set_in_advance": "Shape rules, tests and decision thresholds, frozen and timestamped on Bitcoin on December 15, 2026, after exploration on a separate 1-in-100 sample of the same chain and years. Held-out check, not an independent replication",
+  "verdicts": [
+   "H1, the designs differ in room, in the predicted order: supported",
+   "H3, the JoinMarket-like share doubled from 2022 to 2024: inconclusive",
+   "H4, most of the 2024 group was Taproot-dominant: inconclusive"
+  ],
+  "main_threat": "Wrong classification: look-alike transactions may sit in any group, and no error rates are estimated. The intervals cover month-to-month variation only"
+ },
+ "search_card": {
+  "queries": [
+   "how much bigger is a coinjoin transaction than a normal bitcoin transaction",
+   "coinjoin block space whirlpool vs wasabi vs joinmarket",
+   "does bitcoin privacy cost more in fees"
+  ],
+  "nearest_answers": []
+ }
+}

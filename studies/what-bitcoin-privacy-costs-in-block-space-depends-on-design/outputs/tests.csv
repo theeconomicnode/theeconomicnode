@@ -1,0 +1,8 @@
+test,outcome,detail
+H1,supported,"allocation A pooled: Whirlpool-like 0.554 [0.544, 0.562]; JoinMarket-like 1.335 [1.292, 1.380]; Wasabi-2-like 7.066 [6.856, 7.278]"
+H3,inconclusive,"share ratio 2024/2022 1.675 [1.295, 2.328]"
+H4,inconclusive,"Taproot-dominant share 2024 0.467 [0.344, 0.600]"
+sensitivity a_drop_100k_round,"H1 inconclusive, H3 inconclusive, H4 inconclusive","class changes {""H1"": true, ""H3"": false, ""H4"": false}"
+sensitivity b_two_input_types,"H1 inconclusive, H3 supported, H4 supported","class changes {""H1"": true, ""H3"": true, ""H4"": true}"
+sensitivity c_original_T1j,"H1 supported, H3 supported, H4 inconclusive","class changes {""H1"": false, ""H3"": true, ""H4"": false}"
+sensitivity c_token_sensitive_T1j,"H1 supported, H3 inconclusive, H4 inconclusive","class changes {""H1"": false, ""H3"": false, ""H4"": false}"
