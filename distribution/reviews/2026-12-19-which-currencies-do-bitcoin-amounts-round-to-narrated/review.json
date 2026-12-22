@@ -1,51 +1,76 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "7eceef0a839b0b30bbfebe3de806b8d5a62fb816a8d70969d90a055f87de6855",
+ "post_sha256": "9549324b2274e60f6325eb71d28fe4ae660846e31f96cfc36e48061553447288",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "36b758372ecb8fe28d808cf1533fa5712aeaaa25606556ef598cb26b57e1cdc0",
+ "source_sha256": "b15065277d3752d1926341df5dd6246534a01e07f8dfac2dbd070f59030b08f4",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.01,
+ "reviewed_with": 1,
+ "cost_usd": 0.0288,
  "usage": {
-  "prompt_tokens": 30244,
-  "completion_tokens": 5978,
-  "total_tokens": 36222,
+  "prompt_tokens": 30581,
+  "completion_tokens": 5384,
+  "total_tokens": 35965,
   "prompt_tokens_details": {
-   "cached_tokens": 8285,
+   "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4758,
+   "reasoning_tokens": 4636,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The numerical claims match the study, but the video alt text needs correction.",
+ "verdict": "Hold publication. The title and opening can be read as a ranking of currency use, and the described narration would repeat a misleading reference to payments.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
-   "where": "YouTube video alt",
-   "problem": "The alt text calls the study “Which currencies do Bitcoin amounts round to?” That is not its published title.",
-   "fix": "Name the study “Dollars, euros or yen: which shows up most in Bitcoin?”"
+   "rule": 2,
+   "where": "YouTube part 1 and video title",
+   "problem": "“Which shows up most in Bitcoin? The dollar, by far” can read as a ranking of currency use. The study compares patterns in round amounts, not how much each currency is used.",
+   "fix": "Use “Do Bitcoin amounts match round dollar figures, like $50?” as the title. Open with “Say a friend sends you ‘$100 of bitcoin’. Round dollar amounts stood out far more than round euro, yen, pound or yuan amounts.”"
   },
   {
    "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Video narration, as described in YouTube part 1",
+   "problem": "The description says the video reads the published “In 30 seconds” verbatim. The current summary says “Round dollar amounts stood out in Bitcoin payments”, but the study counts amounts, including change, not payments. The video itself was not supplied to confirm the narration.",
+   "fix": "Replace that narrated sentence with “Round dollar amounts stood out in Bitcoin amounts under $10,000 since 2020.” Update the description’s verbatim-reading claim."
+  },
+  {
+   "id": "F3",
    "severity": "major",
+   "rule": 4,
+   "where": "YouTube part 1",
+   "problem": "“By pure luck, a few would land on a round dollar figure” gives a frequency for the expected count that the supplied results do not establish.",
+   "fix": "Replace it with “By chance alone, some amounts would land on a round dollar figure like $50 or $100.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube part 1",
+   "problem": "“Most amounts did not land on a round dollar figure” is not established by the reported excess. The source does not give the total share of amounts that were round.",
+   "fix": "Cut this sentence."
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
    "rule": 8,
-   "where": "YouTube video alt",
-   "problem": "“The study’s key chart” does not say what the chart shows or its period.",
-   "fix": "Describe it as the chart of Bitcoin amounts round in each currency, under $10,000, from 2023 to November 2026."
+   "where": "Video alt text",
+   "problem": "The alt text names the study as “Dollars, euros or yen: which shows up most in Bitcoin?” That was its earlier headline, not the title of the supplied published page.",
+   "fix": "Identify the study by its current title, “Do Bitcoin amounts match round dollar figures, like $50?”, while keeping the description faithful to the video."
   }
  ],
  "could_not_verify": [
-  "The narration, its exact wording and voice model, the video duration, subtitles, and the chart as actually displayed were not provided."
+  "The total share of amounts that landed on a round dollar figure, or the expected count described as “a few”.",
+  "The actual narration, voice model, subtitles, chapter timings and chart presentation: the video itself was not supplied."
  ],
  "responses": {}
 }
