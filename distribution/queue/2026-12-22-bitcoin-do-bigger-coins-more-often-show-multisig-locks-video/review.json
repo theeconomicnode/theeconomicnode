@@ -1,59 +1,59 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-video",
- "post_sha256": "33955a7ea392edc9adc9013bc57d5a94f67fccb0fd0d89e2c6cad1405cb9294f",
+ "post_sha256": "e02d79ce535e7c636b65fee9b4c88be4fa24b94593121ee5c55d09f0890cac26",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "abb4302dc2ee1554e51c09c907e6c8c1ac90ba20851183f8cf4166342a947d2c",
+ "source_sha256": "d596d2f615f06ee7a314857f7107f9b54f0aff65eea19a817665da2920cc5656",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0197,
+ "reviewed_with": 4,
+ "cost_usd": 0.0152,
  "usage": {
-  "prompt_tokens": 28390,
-  "completion_tokens": 6140,
-  "total_tokens": 34530,
+  "prompt_tokens": 29091,
+  "completion_tokens": 6305,
+  "total_tokens": 35396,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4957,
+   "reasoning_tokens": 5139,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise for newcomer comprehension and a self-contained title. The stated finding matches the source.",
+ "verdict": "The finding is supported, but the limit needs a clearer subject and the openings do not follow the social voice rules. The video alt text also labels the chart description as its caption.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "“a lock naming several keys” does not explain to a newcomer how keys relate to Bitcoin coins.",
-   "fix": "Before the finding, add: “Bitcoin coins are opened with digital keys.”"
+   "where": "Bluesky part 1, X part 1 and YouTube part 1",
+   "problem": "In “some may be hidden,” a newcomer may not know whether “some” means coins or locks.",
+   "fix": "Say “some locks on a newer coin type may be hidden.”"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "Video title",
-   "problem": "“Bitcoin coins and locks that name several keys, by size” names a topic but gives neither a finding nor a question.",
-   "fix": "Use: “Do bigger Bitcoin coins more often have a lock that names several keys?”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1, X part 1 and YouTube part 1",
+   "problem": "“On Bitcoin, mid-sized coins spent alone” starts with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “Many businesses ask for two signatures on a large check but only one on a small check.”"
   },
   {
    "id": "F3",
    "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, X and YouTube, part 1",
-   "problem": "The posts do not open with an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “Many businesses ask for two signatures on a large check but only one on a small check.”"
+   "rule": 5,
+   "where": "Video alt text",
+   "problem": "“Each with its published caption: Two bars for each of three periods” presents the study's chart alt text as its caption.",
+   "fix": "Cut “each with its published caption.”"
   }
  ],
  "could_not_verify": [
-  "Whether the chart as rendered in the video retains its source, labels, period and caption; only a description of the video is supplied."
+  "The supplied text does not establish the video's exact narration or whether the chart as displayed retains its source, dates, units and caption."
  ],
  "responses": {}
 }
