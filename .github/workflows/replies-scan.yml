@@ -1,0 +1,71 @@
+name: "Replies: daily scan of replies, mentions and quotes"
+# Step 1 of the reply desk agent (founder request, Dec 21, 2026; tools/replies/scan.py). Reads replies, mentions and quote
+# posts sent to our Bluesky and Nostr accounts and saves them to the PRIVATE research repository (replies/inbox/). A
+# fresh scheduled session then drafts paste-ready replies into one spreadsheet for the founder. NOTHING IS POSTED, followed,
+# liked or marked as seen. Commenter handles are saved only in the private repository; this log prints counts only.
+# Started by the founder's PC dispatcher (GitHub's cron drops runs).
+on:
+  schedule:
+    - cron: '17 21 * * *'    # daily 21:17 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: fetch and count, save nothing'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: replies-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: distribution
+    env:
+      HAS_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY != '' }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet -r tools/distribute/requirements.txt
+      - run: python3 -m unittest tools/replies/test_scan.py
+      - name: Load the private replies store
+        if: env.HAS_KEY == 'true'
+        env:
+          RESEARCH_DEPLOY_KEY: ${{ secrets.RESEARCH_DEPLOY_KEY }}
+        run: tools/distribute/research_checkout.sh private replies
+      - name: Scan
+        env:
+          BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
+          BLUESKY_SERVICE: ${{ vars.BLUESKY_SERVICE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          NOSTR_RELAYS: ${{ vars.NOSTR_RELAYS }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}            # optional: free read-only key
+          X_REPLIES_ENABLED: ${{ vars.X_REPLIES_ENABLED }}          # optional and paid per post read: unset = off
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: |
+          if [ "$HAS_KEY" != "true" ] || [ "$DRY_RUN" = "true" ]; then
+            python3 tools/replies/scan.py --store "$RUNNER_TEMP/replies" --dry-run
+          else
+            python3 tools/replies/scan.py --store private/replies
+          fi
+      - name: Save to the private repository
+        if: always() && env.HAS_KEY == 'true' && env.DRY_RUN != 'true'
+        run: |
+          [ -d private/.git ] || exit 0
+          cd private
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add replies
+          if ! git diff --cached --quiet; then
+            git commit --quiet -m "Replies: daily scan, run ${{ github.run_id }}"
+            for i in 1 2 3 4; do
+              git pull --quiet --rebase --depth 20 origin main && git push --quiet origin HEAD:main && break
+              sleep $((i * 5))
+            done
+          fi
