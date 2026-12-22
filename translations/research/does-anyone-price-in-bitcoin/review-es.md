@@ -30,3 +30,20 @@ Only after the fixes below. The translation needs corrections to the search desc
 ## Could not verify
 
 - The rendered charts and any labels or other text not included in the numbered segments.
+
+## Minimal-diff review, 2026-12-20
+
+Segments [2, 5, 11, 12, 18, 33, 70, 84, 100, 106, 108, 266] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The search description loses the subject of the amounts, and several passages need to clarify what was counted or compared.
+
+- **F10** (major, segment 2): «Los importes pequeños» drops the fact that these are bitcoin amounts. Read on its own, the description could be asking about small amounts in general. «Predicciones congeladas» also obscures the plain point that the predictions were fixed before anyone opened the data.  
+  Proposed fix: ¿En qué unidad son redondos hoy los importes pequeños de bitcoin: en dólares o en bitcoin? Usamos todos los bloques de Bitcoin desde 2010 para poner a prueba predicciones que habíamos fijado antes de abrir los datos.
+- **F11** (major, segment 11): «Las que pagan uno o dos importes» can be read as defining simple transactions by the number of payments they make. The English defines them by the number of amounts they pay out, whether or not those amounts are payments.  
+  Proposed fix: en transacciones simples (las que tienen uno o dos importes de salida)
+- **F12** (major, segment 18): «Los importes de las salidas pequeñas» introduces an unexplained technical term in standalone alt text. Without the page, a reader may take «salidas» to mean outflows rather than amounts recorded as part of Bitcoin transactions.  
+  Proposed fix: Gráfico de líneas en escala logarítmica sobre los importes pequeños que salen de las transacciones de Bitcoin. La proporción de importes que eran múltiplos exactos de 1000 sats bajó del 37 % en 2014 al 2.5 % en 2026. La de múltiplos exactos de 10 000 sats bajó del 31 % al 0.9 %. La proporción de importes redondos en dólares se mantuvo entre el 1.7 % y el 5.1 % sin una tendencia clara. Superó a la de múltiplos de 10 000 sats en 2021–22, quedó por detrás en 2023–24 y volvió a superarla en 2025 y 2026.
+- **F13** (major, segment 70): «Cuenta solo los días tranquilos» makes it sound as though the second bar tallies days rather than restricting the comparison to outputs recorded on those days. «2023–24 quedaron demasiado igualados» makes the years themselves sound tied; it was the two proportions that were too close to tell which was ahead. «Sitúa la ventaja duradera en 2025» should specify that 2025 marks the start of that lead.  
+  Proposed fix: La segunda barra de cada año incluye solo las salidas registradas en días tranquilos. En esos días, la proporción de salidas con importes redondos en dólares ya iba por delante en 2020–22, pero en 2023–24 las dos proporciones fueron demasiado parecidas para determinar cuál iba por delante. Por eso, la regla que fijamos de antemano sitúa en 2025 el inicio de la ventaja duradera.
+- **F14** (major, segment 84): «Un dinero nuevo» can suggest newly issued money, and «la unidad en la que la gente cuenta» can suggest counting objects rather than expressing monetary amounts. «El propio registro de Bitcoin» also drops the accounting sense of «ledger», for which the glossary specifies «registro contable».  
+  Proposed fix: Si no usas Bitcoin, la pregunta más amplia es cómo una nueva forma de dinero llega a ser la unidad que la gente usa para expresar importes. Este estudio sigue un rastro de ese proceso en el propio registro contable de Bitcoin.
