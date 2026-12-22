@@ -136,7 +136,7 @@ def line_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
     return foot(s, H, note or 'Points above the placebo depths, deciding baseline. Descriptive. ' + SRC, th, z, bare)
 
 GREY = '#9aa3ad'   # tools/chart_palette.py GREY: years shown for context, not compared
-BARS_T = ('Bitcoin: one hour after arriving, coins were spent far less unusually by 2022–25',
+BARS_T = ('By 2025, Bitcoin spending hardly rose at the one-hour mark, unlike in 2015',
           'Coins spent about an hour (6 confirmations) after arriving, above the number expected from neighbouring ages, by year')
 BARS_READ = ('How to read: +25 means about a quarter more coins spent at that age than expected from neighbouring ages. '
              'Bars: percentage points. Orange: the years compared.')

@@ -1,52 +1,69 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
- "post_sha256": "d709ff21e9253e716ce337422675fd1c485699faa6cb7083dbf3dd8857b21de6",
+ "post_sha256": "e09fbfe7481df313674e37f19c3b1aa1ce6ca095d882c4f5e18a5581fabe5108",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
+ "source_sha256": "1f1b6d338394ea3428b4988cddf8a4745730f090fdc185d2ef4463dfa58a1716",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0292,
+ "reviewed_with": 1,
+ "cost_usd": 0.0248,
  "usage": {
-  "prompt_tokens": 29930,
-  "completion_tokens": 5678,
-  "total_tokens": 35608,
+  "prompt_tokens": 30178,
+  "completion_tokens": 3888,
+  "total_tokens": 34066,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5078,
+   "reasoning_tokens": 3308,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The numerical claims are supported, but the title is vague for a cold reader and the description does not use the prescribed opening.",
+ "verdict": "Hold for revision. The opening and title imply a broader currency-use finding than the study supports, and one claim about most amounts is not established by the source.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "Video title",
-   "problem": "“Which shows up most in Bitcoin?” does not tell a cold reader that the question concerns the currencies in which Bitcoin amounts are round.",
-   "fix": "Use: “Which currency are Bitcoin amounts round in?”"
+   "severity": "critical",
+   "rule": 1,
+   "where": "YouTube part 1 opening and video title",
+   "problem": "“Which shows up most in Bitcoin? The dollar, by far” reads as a ranking of currency use in Bitcoin. The study compares round-amount patterns, not how much each currency is used.",
+   "fix": "Use the current study title: “Do Bitcoin amounts match round dollar figures, like $50?”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
+   "severity": "critical",
+   "rule": 1,
    "where": "YouTube part 1",
-   "problem": "“Dollars, euros or yen: which shows up most in Bitcoin? The dollar, by far” opens with a question and answer rather than an everyday comparison or an expectation and turn.",
-   "fix": "Open with the page’s example: “A friend sends you ‘$100 of bitcoin’. What landed on Bitcoin’s public record was an awkward-looking number of bitcoin.” Then give the finding."
+   "problem": "“Most amounts did not land on a round dollar figure” is not established by the reported excess. The source does not give the total share of amounts that were round in dollars.",
+   "fix": "Cut this sentence."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Claim table",
+   "problem": "The text presented as a quotation from the “page summary” is not a verbatim quotation from the supplied current page. This also warrants checking the narration, which is described as published text read word for word.",
+   "fix": "Replace the quotation with exact excerpts from the current page and check the narration against that page."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 8,
+   "where": "Video alt",
+   "problem": "The alt text identifies “Dollars, euros or yen: which shows up most in Bitcoin?” as the study title, but the published page has since changed its title.",
+   "fix": "Use “Do Bitcoin amounts match round dollar figures, like $50?”"
   }
  ],
  "could_not_verify": [
-  "The video and audio were not supplied, so the runtime, chapter timing, visuals, subtitles, voice attribution and word-for-word narration cannot be checked.",
-  "The supplied source does not establish the podcast’s availability or the video’s CC BY 4.0 license."
+  "Whether most measured amounts did not land on a round dollar figure.",
+  "Whether the narration reproduces the current page verbatim, uses the named voice, or matches the stated duration and chapters; the video and transcript were not supplied.",
+  "Whether the chart as displayed retains its source, labels, units, date range and caption; the image itself was not supplied."
  ],
  "responses": {}
 }
