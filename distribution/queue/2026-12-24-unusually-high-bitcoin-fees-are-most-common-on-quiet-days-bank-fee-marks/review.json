@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-24-unusually-high-bitcoin-fees-are-most-common-on-quiet-days-bank-fee-marks",
+ "post_sha256": "7931bd6cae0885573390939680a89de6cb1a82ab7db452e03628c588204dc666",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "6a000f5f3f53ebb823a3620028b1fb19cd5d869101d2b4ab696b4698554c5468",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0528,
+ "usage": {
+  "prompt_tokens": 29014,
+  "completion_tokens": 4753,
+  "total_tokens": 33767,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4095,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for correction. The post presents the one-third figure as applying to a wider set of fees than the study measured, and key wording needs clarification.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“About a third of Bitcoin fee money above the day's typical rate” omits that the figure concerns the money above the benchmark from unusually high fees, not all fees above the typical rate.",
+   "fix": "Replace the finding sentence with: “On quiet days, about a third of the money paid above the day's typical rate by unusually high Bitcoin fees came from fees with round amounts or whole-number prices for space.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The day's typical rate” assumes a newcomer knows that Bitcoin fees are compared by the space a transaction takes up.",
+   "fix": "Replace “the day's typical rate” with “the day's usual price for the space a transaction takes up.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“A mark, not a cause” does not explain what the round-number mark cannot establish.",
+   "fix": "Replace it with: “The mark does not show why the fees were paid.”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“The 20 most repeated fee and size pairs: 4.1%” implies the pairs were the most repeated in the full study. They were selected from the exploration sample; the full-data top 20 was not computed.",
+   "fix": "Replace it with: “The 20 fee and size pairs most repeated in the exploration sample: 4.1%.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "The alt text gives neither the chart's study period nor its source.",
+   "fix": "Hold the post."
+  }
+ ],
+ "could_not_verify": [
+  "The chart image itself was not supplied, so its visible source, date range, labels and caption cannot be checked."
+ ],
+ "responses": {}
+}
