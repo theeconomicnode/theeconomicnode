@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Between 2016 and 2024, Bitcoin fee rates rose when blocks arrived more slowly and fell when they arrived faster, most at the cheap end. Fullness and pool concentration: unresolved.">
+<meta name="description" content="In 2016–2024, Bitcoin fees per unit of space rose when transaction batches (blocks) came more slowly and fell when they came faster, most for the cheapest space. Whether full blocks or big miners matter was not settled.">
 <title>Bitcoin sometimes ran slow. Did its fees go up when it did? | The Economic Node</title>
 <link rel="canonical" href="https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/">
 <style>
@@ -168,51 +168,50 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <main id="main">
 <p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.1 · Published December 15, 2026</span></p>
 <h1>Bitcoin sometimes ran slow. Did its fees go up when it did?</h1>
-<p class="lede">Think of a ferry that aims for a set number of sailings a day but does not always manage it. Is the going price of a place on board higher when it sails less often? Bitcoin has something like that ferry.</p>
+<p class="lede">Think of a ferry that aims for a set number of sailings a day but does not always manage it. Fewer sailings mean fewer seats a day. Bitcoin has something like that ferry: room in its blocks, bought with a fee.</p>
 <p>Bitcoin handles transactions in batches, called blocks. Each block has a size limit. Bitcoin aims for 144 blocks a day, about one every ten minutes, but it does not always manage it. In some two-week periods it makes more, in others fewer. Fewer blocks mean less room arrives each day.</p>
 <p>So we asked a simple thing. When blocks came slower, what happened to the going rate for getting in?</p>
 
 <div id="article">
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer blocks a day, and the cheap end of the fee market rose most.</b></p>
+<p><b>From 2016 to 2024, when Bitcoin added fewer batches of transactions (blocks) a day, the fee per unit of space was higher, most for the cheapest space.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li><b>From 2016 to 2024, Bitcoin's fee rates were higher when blocks came slower.</b> Picture two weeks in which Bitcoin produces 9 blocks for every 10 it produced in the two weeks before. That is what we mean by 10% slower. On average, a typical fee rate of 100 in the first two weeks went with about 136 in the second. A fee rate is the fee offered for each unit of room. It is not what anyone paid in total.</li>
-<li><b>The cheapest rates rose most.</b> From 2016 to 2024, when blocks came 10% slower, fee rates for the cheapest tenth of each block's room were about 79% higher. For the dearest tenth, about 16%.</li>
-<li><b>Two things we could not settle.</b> Is the effect stronger when blocks are already full? Is it stronger when a few large groups of miners produce most of the blocks? The data did not settle either.</li>
-<li><b>What it doesn't show:</b> why. This cannot say what any miner intended, and it does not rule out that some miners hold back room.</li>
+<li>Fewer blocks (batches of transactions) a day meant a higher fee per unit of space in Bitcoin, 2016 to 2024, with the biggest rise for the cheapest space.</li>
+<li><b>Cheap fees rose most:</b> about 79% higher for a block's cheapest tenth of room, 16% for the dearest. Even each <a href="#evidence">range's</a> low end is above zero.</li>
+<li>Did fees rise more when blocks (batches of transactions) were fuller? Or when a few big miners made most of them? We could not tell.</li>
+<li><b>What it doesn't show:</b> why. Miners, who add Bitcoin's blocks of transactions, might have held back space to push fees up. This study cannot tell if any did.</li>
 </ul>
-<p>These are estimates. Each has a range, which shows how far the figure shifts when we redo the sum on different stretches of those years. No range for these three figures reaches zero. The ranges are in the table under the first chart. <a href="#evidence">How these ranges were made</a>.</p>
-<p>Below: one possible reason the cheap end rose most, and why the data cannot yet tell ordinary competition from miners holding back room.</p>
+<p>Below: why the cheap end may have moved most, and what the data cannot tell.</p>
 </section>
 
 <nav class="layers" aria-label="Layers of this study"><span>This study has three parts:</span><a href="#article">1 · The article</a><a href="#evidence">2 · Methods and full results</a><a href="#materials">3 · Research materials, code and data</a></nav>
 
 <h2>What this means for you</h2>
-<p>In the years we studied, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern from 2016 to 2024. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends.</p>
-<p>It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. The size of each block is capped by rule, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.</p>
+<p>If you have ever wondered why a Bitcoin fee moves, this is a pattern from the past, not a full answer. In the years we studied, 2016 to 2024, fee rates rose in periods when blocks came slower than in the period before, and the cheap end moved most. That is a pattern, not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends.</p>
+<p>It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Bitcoin offers one way to look. Each <a href="/glossary/#block">block</a> is capped in size, so fewer blocks a day means less room a day. This shows one market over one period, not a rule for other markets and not how room changes in the long run.</p>
 
 <figure class="fig" id="chart-ends">
-<p class="ctitle">With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher</p>
-<p class="csub">How much higher fee rates were in two-week periods with 10% fewer blocks a day than the period before, 2016–2024</p>
+<p class="ctitle">When Bitcoin ran 10% slower, its typical fee was about 36% higher</p>
+<p class="csub">Payments wait for the next bundle, called a block. When bundles came slower, the usual fee was higher.</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 262" width="600" height="262" role="img">
-<text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheap end</text>
+<text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheapest 10%</text>
 <rect x="16" y="40" width="365.6" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
 <line x1="228.7" y1="55" x2="495.7" y2="55" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="228.7" y1="49" x2="228.7" y2="61" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="495.7" y1="49" x2="495.7" y2="61" stroke="var(--ink3)" stroke-width="2"/>
 <text x="505.7" y="61" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">+79%</text>
-<text x="16" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle: the typical fee rate</text>
+<text x="16" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle: the typical fee</text>
 <rect x="16" y="118" width="164.4" height="30" rx="3" fill="var(--btc)"/>
 <line x1="113.4" y1="133" x2="230.3" y2="133" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="113.4" y1="127" x2="113.4" y2="139" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="230.3" y1="127" x2="230.3" y2="139" stroke="var(--ink3)" stroke-width="2"/>
 <text x="240.3" y="139" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--ink)">+36%</text>
-<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dear end</text>
+<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dearest 10%</text>
 <rect x="16" y="196" width="75.5" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
 <line x1="52.4" y1="211" x2="125.8" y2="211" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="52.4" y1="205" x2="52.4" y2="217" stroke="var(--ink3)" stroke-width="2"/>
@@ -221,19 +220,19 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Bars start at zero. Thin lines: the range the data leave open (95%).</text>
 </svg>
 <svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 262" width="420" height="262" role="img">
-<text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheap end</text>
+<text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheapest 10%</text>
 <rect x="16" y="40" width="236.1" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
 <line x1="153.4" y1="55" x2="325.7" y2="55" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="153.4" y1="49" x2="153.4" y2="61" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="325.7" y1="49" x2="325.7" y2="61" stroke="var(--ink3)" stroke-width="2"/>
 <text x="335.7" y="61" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="650" fill="var(--ink)">+79%</text>
-<text x="16" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle: the typical fee rate</text>
+<text x="16" y="108" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Middle: the typical fee</text>
 <rect x="16" y="118" width="106.1" height="30" rx="3" fill="var(--btc)"/>
 <line x1="78.9" y1="133" x2="154.3" y2="133" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="78.9" y1="127" x2="78.9" y2="139" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="154.3" y1="127" x2="154.3" y2="139" stroke="var(--ink3)" stroke-width="2"/>
 <text x="164.3" y="139" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="650" fill="var(--ink)">+36%</text>
-<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dear end</text>
+<text x="16" y="186" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Dearest 10%</text>
 <rect x="16" y="196" width="48.7" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
 <line x1="39.5" y1="211" x2="86.9" y2="211" stroke="var(--ink3)" stroke-width="2"/>
 <line x1="39.5" y1="205" x2="39.5" y2="217" stroke="var(--ink3)" stroke-width="2"/>
@@ -242,19 +241,19 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="256" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Thin lines: the range left open (95%).</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> in two-week periods with 10% fewer blocks a day than the period before, the typical fee rate was about 36% higher. At the cheap end it was about 79% higher, at the dear end about 16%. The thin lines show each figure's range.</p>
+<p class="read"><b>How to read this:</b> in two-week periods with 10% fewer blocks a day than the period before, the typical fee rate was about 36% higher. At the cheap end it was about 79% higher, at the dear end about 16%. The figures are fitted estimates, after allowing for price moves. The thin lines show the range we are 95% sure of.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Part of the fee market</th><th scope="col">How much higher the fee rate was when blocks came 10% slower</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Cheapest tenth</th><td>+79%</td><td>+46% to +104%</td></tr><tr><th scope="row">Middle (median)</th><td>+36%</td><td>+21% to +46%</td></tr><tr><th scope="row">Dearest tenth</th><td>+16%</td><td>+8% to +24%</td></tr></tbody></table></div></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 
 <h2>The surprising part</h2>
-<p>The fee market is not one price. Some transactions pay little and can wait. Others pay a lot to get in quickly. The cheap end moved far more: about 79% higher when blocks came 10% slower, against about 16% at the dear end. The cheap end is the fee rate at the cheapest-tenth point of each block.</p>
-<p>Why would that be? One possible reason: when room is short, the lowest bids may be the first left out, so those senders may bid up. Higher bidders may have got in anyway. We did not test that.</p>
+<p>The fee market is not one price. Some transactions offer little per unit of room; others offer a lot. The cheap end moved far more: about 79% higher when blocks came 10% slower, against about 16% at the dear end. By the cheap end we mean the fee rate marking the cheapest tenth of a block's room (a cutoff, not an average), taken as the typical value across blocks.</p>
+<p>Why would that be? One possibility: when room is short, the lowest offers may be the first left out, which lifts the fee rate of those that remain even if nobody changes a bid. Another: some senders may have raised their offers. We did not test either.</p>
 <p>Careful, though. This pattern does not tell us whether ordinary competition or something else is at work. Miners holding back room could also hit the cheap end first.</p>
 
 <figure class="fig" id="chart-scatter">
-<p class="ctitle">When bitcoin blocks came slower, fees were higher</p>
-<p class="csub">How blocks per day changed (across) and how the typical fee rate changed (up) between two-week periods, 2016–2024</p>
+<p class="ctitle">Bitcoin's typical fee rose in 78 of 124 two-week periods when it ran slower</p>
+<p class="csub">Each dot compares two weeks of Bitcoin with the two weeks before, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 406" width="600" height="406" role="img">
 <line x1="487.7" y1="24" x2="487.7" y2="322" stroke="var(--line)" stroke-width="1"/>
 <text x="487.7" y="342" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="middle" fill="var(--ink3)">20% fewer</text>
@@ -518,7 +517,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <circle cx="349.7" cy="224.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
 <circle cx="330.7" cy="199.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
 <line x1="487.7" y1="114.1" x2="137.5" y2="244.0" stroke="var(--btc)" stroke-width="3"/>
-<text x="90" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fee rate higher ↑</text>
+<text x="90" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fee per unit of space higher ↑</text>
 <text x="84" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">← More blocks a day (faster)</text>
 <text x="584" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" text-anchor="end" fill="var(--ink)">Fewer blocks a day (slower) →</text>
 <text x="16" y="384" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Each dot: one two-week period against the one before. Up: the typical fee rate.</text>
@@ -783,48 +782,48 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <circle cx="254.0" cy="224.8" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
 <circle cx="241.9" cy="199.6" r="3.2" fill="var(--ink3)" fill-opacity="0.6"/>
 <line x1="342.4" y1="114.1" x2="118.2" y2="244.0" stroke="var(--btc)" stroke-width="3"/>
-<text x="90" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fee rate higher ↑</text>
+<text x="90" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fee per unit of space higher ↑</text>
 <text x="84" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">← More blocks</text>
 <text x="404" y="362" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" text-anchor="end" fill="var(--ink)">Fewer blocks a day →</text>
 <text x="16" y="384" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Each dot: one period against the one before.</text>
 <text x="16" y="402" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Orange line: the average pattern. 3 pairs drawn at the edge.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> the dots lean up to the right: with fewer blocks a day, the typical fee rate was usually higher. Each dot compares one two-week period with the one before. The orange line is the average pattern, after allowing for price moves: about 36% higher with 10% fewer blocks a day.</p>
+<p class="read"><b>How to read this:</b> farther right means blocks came slower (fewer a day) than in the period before. The dots lean up to the right. Counting dots alone, without allowing for price moves, the typical fee rate rose in 78 of the 124 pairs where blocks came slower (fell in 34, unchanged in 12) and fell in 65 of the 117 where they came faster (rose in 35, unchanged in 17). Each dot compares one two-week period with the one before. The orange line is a separate estimate, after allowing for price moves: about 36% higher with 10% fewer blocks a day. These counts describe the data; they are not a separate test.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><p class="src">The chart has 241 points. They are in the file <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv">pairs.csv</a>: for each pair of periods, the change in blocks per day and in the fee rate at the cheapest tenth, the median and the dearest tenth, in logs.</p></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 
 <h2>The strongest counterargument</h2>
-<p>The simplest reading is ordinary scarcity: when blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least. But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.</p>
-<p>To tell ordinary scarcity from held-back space, we tested two predictions. Was the effect stronger when blocks were already full? Was it stronger when a few large mining pools found most of the blocks? The data did not settle either. So the open question is whether any miner restricted space, and why.</p>
+<p>One reading is ordinary scarcity: when blocks are scarce, fee rates rise, most at the cheap end. Bidding, selection of who gets in and holding back of space are all possible mechanisms here; none is observed. But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.</p>
+<p>To tell ordinary scarcity from held-back space, we tested two predictions. Was the effect stronger when blocks were fuller (a larger share of full blocks than the middle of the years studied)? Was it stronger when a few large mining pools found most of the blocks? The data did not settle either. So the open question is whether any miner restricted space, and why.</p>
 
 <h2>How we measured, in short</h2>
 <p>Bitcoin aims for 144 blocks a day and adjusts how hard a block is to find about every two weeks to keep to that pace. Between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower.</p>
-<p>Take two two-week periods in a row. If the second had fewer blocks a day than the first, was its typical fee rate higher? We asked that for 241 such pairs from 2016 to 2024. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact. Dropping any one year from 2016 to 2024 still leaves a strong relationship.</p>
+<p>Take two two-week periods in a row. If the second had fewer blocks a day than the first, was its typical fee rate higher? We asked that for 241 such pairs from 2016 to 2024. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact. Dropping each year from 2016 to 2024 in turn still left fee rates higher when blocks came slower; this checks the combined estimate and is not an estimate for each year.</p>
 <p>The full method, the extra checks, and why 2025 and 2026 are reported separately are in <a href="#how-we-measured">Methods and full results</a>.</p>
 
 <h2>What we can't tell</h2>
 <p>Three limits matter most:</p>
 <ul>
-<li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.</li>
+<li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">why a transaction is not a payment</a>).</li>
 <li><b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.</li>
-<li><b>Not a blind test.</b> We explored these same years before setting the final test. The only test on data nobody has seen will come from the periods of 2027.</li>
+<li><b>Not a blind test.</b> We explored these same years before setting the final test, so it is not an independent check on new data. A planned check on 2027, which nobody has seen, has not been run; its rules will be fixed before we look.</li>
 </ul>
 <p>The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
 
 <h2>What comes next</h2>
 <div class="next-q"><p><b>Next questions</b> (these feed our list of future studies):</p>
 <!-- next-questions -->
-<ul><li>Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?</li><li>When the fee floor binds, how much block space goes unused, and who pays above the floor?</li><li>Do fees rise while blocks are left partly empty, once the passage of time is allowed for?</li></ul>
+<ul><li>Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?</li><li>When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?</li><li>Do fees rise while blocks are left partly empty, once the passage of time is allowed for?</li></ul>
 <!-- /next-questions --></div>
 
 <h2>Questions</h2>
-<div class="qa"><h3>What is a fee rate?</h3><p>The fee a transaction offers for each unit of block space it uses, in sats per virtual byte. A larger transaction pays more in total for the same fee rate.</p></div>
+<div class="qa"><h3>What is a fee rate?</h3><p>The fee a transaction offers for each unit of room it takes in a block. A larger transaction pays more in total at the same fee rate. We measure it inside each block, over all transactions.</p></div>
 <div class="qa"><h3>Why does the pace of blocks change at all?</h3><p>Blocks are found by chance, at a pace set by how much computing power is mining. Difficulty adjusts every 2,016 blocks to bring the pace back towards 144 a day, but in between, miners joining or leaving speed it up or slow it down.</p></div>
 <div class="qa"><h3>Does this show that miners hold back space?</h3><p>No. It also does not show that they don't. Our test of the prediction that restriction would make fees more sensitive when mining is concentrated was unresolved, and nothing here measures anyone's intentions.</p></div>
-<div class="qa"><h3>Why leave out 2025 and 2026?</h3><p>Fees in the middle of the market mostly sat at the floor, where they may have had little room to respond to supply. We show those years separately and do not count them as evidence either way.</p></div>
-<div class="qa"><h3>Do you identify anyone?</h3><p>No. We publish totals for each two-week period. No address, transaction or person is identified, and we do not name mining pools.</p></div>
+<div class="qa"><h3>Why leave out 2025 and 2026?</h3><p>Fees in the middle of the market mostly sat at the floor (the lowest rate seen in the data), where they may have had little room to respond to supply. We show those years separately and do not count them as evidence either way.</p></div>
+<div class="qa"><h3>Do you identify anyone?</h3><p>No. We publish summaries for each two-week period. No address, transaction or person is identified, and we do not name mining pools.</p></div>
 <div class="qa"><h3>Will these numbers change?</h3><p>The test was fixed shortly before it was run, after we had already explored the same years, and it will not be changed. So it was a check set in advance, not a blind test. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.</p></div>
 </div>
 
@@ -843,12 +842,12 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="muted" style="font-size:var(--t-small)">Territory: Fee market · Study · Every complete difficulty period, blocks to 979,892 (December 2026); test window 2016–2024; 2025–26 descriptive · Data from our own full node</p>
 <ul class="notes">
 <li><b>Order of the freeze, the run and the timestamp:</b> on December 13, 2026 the protocol was frozen by an internal commit (our own record), then run once about a minute later. Its Bitcoin timestamp was submitted about three and a half hours <b>after the run</b>. The timestamp therefore does not prove the protocol existed before the result; the commit is our own record. The exact times and the commit are in <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol">the protocol folder</a> and in study.json.</li>
-<li><b>Not blind, not held out:</b> the point estimates of H1, H1b, the fullness split and both concentration interactions had been seen in exploration session 3 on the same blocks. New in the run were the bootstrap intervals, the fixed fullness split, the cheap-minus-dear and relative-fullness intervals, and the sensitivities. These are pre-specified checks on explored data, not held-out confirmation. The only out-of-sample test is the planned 2027 check. Its single-year runner, minimum eligible sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined; the frozen script cannot run a one-year window as written.</li>
+<li><b>Not blind, not held out:</b> the point estimates of H1, H1b, the fullness split and both concentration interactions had been seen in exploration session 3 on the same blocks. New in the run were the bootstrap intervals, the fixed fullness split, the cheap-minus-dear and relative-fullness intervals, and the sensitivities. These are pre-specified checks on explored data, not held-out confirmation. The only out-of-sample test is the planned 2027 check, a planned check and not a guaranteed conclusive test; one year gives about 26 pairs, far fewer than these 241. Its single-year runner, minimum eligible sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined; the frozen script cannot run a one-year window as written.</li>
 <li><b>Bars set after exploration:</b> the materiality bars (−0.5 for H1; 25% of the slope for H2 and H3) were set after sessions 1–3 had been seen. They follow from what would change the economic reading, but they were not set blind.</li>
 <li><b>No multiplicity adjustment:</b> each hypothesis is judged on its own 95% interval; the intervals are not a simultaneous 95% guarantee across all findings together.</li>
-<li><b>What the cheap-end contrast means:</b> H1b compares p10 with p90 on the same log scale and pairs, so the proportional slopes are comparable; a larger percentage at a lower base need not be a larger change in sat/vB or in total fees. Lower-fee transactions dropping out of confirmed blocks can raise the block's p10 even if nobody changes a bid, so bidding and selection are both possible mechanisms.</li>
+<li><b>What the cheap-end contrast means:</b> H1b tests only p10 against p90 (any p10 versus median ordering is a comparison of point estimates). It compares p10 with p90 on the same log scale and pairs, so the proportional slopes are comparable; a larger percentage at a lower base need not be a larger change in sat/vB or in total fees. Lower-fee transactions dropping out of confirmed blocks can raise the block's p10 even if nobody changes a bid, so bidding and selection are both possible mechanisms.</li>
 <li><b>Scales of H2 and H3:</b> H2 and H3 are shares of the median slope. The two H3 figures use different HHI interquartile ranges and model-specific slopes, so they do not measure the same increase in concentration and are not the two ends of one effect. H2's rule is one-sided (material strengthening when fuller).</li>
-<li><b>Untested alternatives:</b> wallet fee defaults and repricing, exchange batching and service demand, fee-bumping and package selection, and protocol changes such as SegWit can change the mix of confirmed fee rates or how much a block holds, some of them mostly at the cheap end. Fullness itself tracks demand. The second period's bitcoin price return does not control for transaction demand, volatility or regime changes. None of these is tested here.</li>
+<li><b>Untested alternatives:</b> wallet fee defaults and repricing, exchange batching and service demand, fee-bumping and package selection, and protocol changes such as SegWit can change the mix of confirmed fee rates or how much a block holds, some of them mostly at the cheap end. Fullness itself tracks demand. The second period's bitcoin price return does not control for transaction demand, volatility or regime changes, shared demand shocks or differences between eras. None of these is tested here.</li>
 <li><b>How to read the intervals:</b> a 95% interval here does not mean a 95% chance that the true value lies inside it. The intervals show how much the estimates depend on particular stretches of history (blocks of about 16 weeks); every eligible period is included, so they are not population sampling intervals. Resampling also does not correct for choosing the model and thresholds after exploring the same history. An audit replaying the 2,000 resamples (and the block-length and fullness variants) found no undefined or rank-deficient draws, so the protocol's 2.5% undefined-draw rule was not triggered and no class changes.</li>
 <li><b>Fullness, exploratory direction only:</b> the point estimates (fuller -3.39, slacker -1.98) lean the way ordinary competition predicts, as they did in exploration, but H2 is unresolved and the 3,990,000-WU definition reverses the sign (+31%, -16% to +114%). This direction is not a finding.</li>
 </ul>
@@ -887,10 +886,10 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h3 id="data-source">Data source and extraction</h3>
 <ul class="notes">
 <li><b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), every block from 1 to 979,892 (December 2026). Nothing here depends on a data vendor for chain data.</li>
-<li><b>Extraction:</b> one standard call per block, <code>getblockstats</code>, which returns the block's fee-rate percentiles (taken over block weight, coinbase excluded, in sats per virtual byte), its weight, its transaction count and its time. The mining-pool label comes from the text a pool writes into the block's first (coinbase) transaction. The collection code was frozen before the test.</li>
+<li><b>Extraction:</b> one standard call per block, <code>getblockstats</code>, which returns the block's fee-rate percentiles (taken over block weight, coinbase excluded, in sats per virtual byte), its weight, its transaction count and its time. The mining-pool label comes from the text a pool writes into the block's first (coinbase) transaction, read separately from this call. The rebuild runs from the period table, not from per-block data; extraction and period building are separate steps. The collection code was frozen before the test.</li>
 <li><b>What is left out:</b> blocks with fewer than two transactions (no fee market to measure); periods with a non-positive time span or fewer than 100 usable blocks; pairs with a missing price return or a zero fee percentile.</li>
-<li><b>Price:</b> the daily BTC/USD close, used only for the price-return control.</li>
-<li><b>What is published:</b> one row per difficulty period (462 periods; <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data">the period table</a>), which reproduces the frozen output exactly with the published script.</li>
+<li><b>Price:</b> the daily BTC/USD close, used only for the price-return control; the file is named in study.json (provenance).</li>
+<li><b>What is published:</b> one row per retained difficulty period (462 rows, after the exclusions above; <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data">the period table</a>), which reproduces the frozen output exactly with the published script.</li>
 <li><b>What is not published, and why:</b> the per-block file, because it carries the pool labels and we do not publish pool names. Anyone with a full node can rebuild it: the call above on each block gives the same fields.</li>
 <li><b>A check you can make without our files:</b> a period's blocks per day is 2,015 divided by the days between the timestamps of its first and last block, which any block explorer shows.</li>
 </ul>
@@ -898,8 +897,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the <b>fee rate</b> (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.</p>
 <p>The space on offer changes in a way few markets allow us to see. Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it. They let us ask a simple economic question: when the supply of block space falls, do prices rise, and by how much?</p>
 <figure class="fig" id="chart-supply">
-<p class="ctitle">Bitcoin's pace of blocks drifted from one two-week period to the next</p>
-<p class="csub">Blocks per day in each two-week period, 2016–2024</p>
+<p class="ctitle">Bitcoin's blocks per day rose and fell between two-week periods</p>
+<p class="csub">Blocks, the batches of transactions Bitcoin adds about every ten minutes, per day in each two-week period, 2016–2024</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img">
 <line x1="46" y1="240.0" x2="584" y2="240.0" stroke="var(--line)" stroke-width="1"/>
 <text x="40" y="244.0" font-family="Inter, system-ui, sans-serif" font-size="13" text-anchor="end" fill="var(--ink3)">110</text>
@@ -943,24 +942,24 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="312" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Dashed line: the 144 blocks a day the rules aim for.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> the pace of blocks wandered above and below the 144 a day the rules aim for (the dashed line). Each point on the line is one two-week period. Above the dashed line, blocks came faster than intended; below it, slower.</p>
-<details class="tbl-d"><summary>Show the numbers</summary><p class="src">The chart has 241 points, one for each two-week period that began in 2016 to 2024. Each of them is also the later period of one of the 241 pairs. They are in the file <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/series.json">series.json</a>, under "periods": the year and blocks per day of each period.</p></details>
+<p class="read"><b>How to read this:</b> the pace of blocks wandered above and below the 144 a day the rules aim for (the dashed line). Each point on the line is one two-week period's average rate (placed by the year that period started), not a limit on any single day. Above the dashed line, blocks came faster than intended; below it, slower.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><p class="src">The chart has 241 points, one for each two-week period that began in 2016 to 2024. Each of them is also the later period of one of the 241 pairs; the earlier period of the first pair (from 2015) is not drawn. They are in the file <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/series.json">series.json</a>, under "periods": the year and blocks per day of each period.</p></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 <p>We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024, and asked how the typical fee rate changed when the pace of blocks changed. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact.</p>
-<p>The answer is clear. From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping any one year from 2016 to 2024 still leaves a strong relationship.</p>
-<p>A rise of about a third in price for a tenth less supply is a large response. It means that, over these years, fee rates responded strongly to changes in the supply of block space.</p>
+<p>The answer is clear. From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping each year from 2016 to 2024 in turn still left fee rates higher when blocks came slower; this checks the combined estimate and is not an estimate for each year.</p>
+<p>A rise of about a third in the fee rate with a tenth fewer blocks a day is large. Over these years, fee rates were much higher in periods when blocks came slower; this is an association, not proof that slower blocks caused it.</p>
 <h3 id="three-points">The cheapest transactions moved most</h3>
-<p>The fee market is not one price. Some transactions pay little and can wait; others pay a lot to get in quickly. We measured the response at three points: the cheap end (the fee rate paid for the cheapest tenth of each block's space), the middle, and the dear end (the fee rate for the dearest tenth).</p>
-<p>The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in every way we ran the test.</p>
-<p>Why would that be? When space is short, the transactions that pay least are the first to be pushed out, so they have to bid up to get in. Those already paying a lot were getting in anyway. But this pattern does not tell us whether ordinary competition or something else is at work: a market in which miners hold back space would also hit the cheapest transactions first. We come back to that below.</p>
+<p>The fee market is not one price. Some transactions offer little per unit of space; others offer a lot. We measured the response at three points: the cheap end (the fee rate marking the cheapest tenth of each block's space, a cutoff rather than an average), the middle, and the dear end (the fee rate for the dearest tenth).</p>
+<p>The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in each extra check listed under Sensitivities.</p>
+<p>Why would that be? One possibility: when space is short, the transactions that offer least may be the first pushed out, which lifts the fee rate of those that remain even if nobody changes a bid. Another: some senders may bid up to get in. We did not observe bids, waiting transactions or delays, so these are possibilities, not findings, and wallet defaults, service batching and other alternatives (see Untested alternatives in the methods) could also matter. This pattern does not tell us whether ordinary competition or something else is at work: a market in which miners hold back space would also hit the cheapest transactions first. We come back to that below.</p>
 <h3 id="open-questions">Two questions the data did not settle</h3>
-<p>Ordinary competition and deliberate restriction of space by miners can produce the same broad pattern. To tell them apart, we tested two predictions. We had already explored these same years before setting the final test rules. The final run checked those rules against the same history; it was not an independent test on unseen data. The first genuinely out-of-sample check will use 2027.</p>
+<p>Ordinary competition and deliberate restriction of space by miners can produce the same broad pattern. To tell them apart, we tested two predictions. We had already explored these same years before setting the final test rules. The final run checked those rules against the same history; it was not an independent test on unseen data. The first genuinely out-of-sample check is planned for 2027; it has not been run, and one year gives only about 26 two-week pairs, so it may not be conclusive.</p>
 <p><b>Do full blocks make the effect stronger?</b> If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a "full" block reverses its direction, so we do not report a direction here: <b>not established</b>.</p>
 <p><b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration changed over the years along with much else, so its part cannot be separated from the rest. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.</p>
 <figure class="fig" id="chart-open">
-<p class="ctitle">Fuller blocks, mining concentration: effect on bitcoin fees not settled</p>
-<p class="csub">Change in how strongly fees respond, as a share of the usual response, 2016–2024</p>
+<p class="ctitle">Fuller Bitcoin blocks did not clearly raise fees more</p>
+<p class="csub">Blocks are Bitcoin's payment batches. Fuller ones did not clearly mean higher fees</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
 <rect x="330.7" y="30" width="52.3" height="170" fill="var(--line)" fill-opacity="0.45"/>
 <text x="356.9" y="24" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">too small to matter (±25%)</text>
@@ -983,10 +982,10 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="61" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Fuller blocks</text>
 <line x1="206.5" y1="56" x2="371.8" y2="56" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="306.0" cy="56" r="6" fill="var(--btc)"/>
-<text x="16" y="121" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Concentration (low)</text>
+<text x="16" y="121" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Big miner groups (lower bound)</text>
 <line x1="343.7" y1="116" x2="511.1" y2="116" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="402.5" cy="116" r="6" fill="var(--usd)"/>
-<text x="16" y="181" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Concentration (high)</text>
+<text x="16" y="181" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Big miner groups (upper bound)</text>
 <line x1="369.5" y1="176" x2="564.5" y2="176" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="385.8" cy="176" r="6" fill="var(--usd)"/>
 <text x="16" y="242" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Left of zero: a stronger fee response. Right: a weaker one.</text>
@@ -1009,41 +1008,41 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="16" y="60" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Fuller blocks</text>
 <line x1="22.6" y1="72" x2="189.7" y2="72" stroke="var(--btc)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="123.2" cy="72" r="6" fill="var(--btc)"/>
-<text x="16" y="120" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Concentration (low)</text>
+<text x="16" y="120" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Big miner groups (lower bound)</text>
 <line x1="161.3" y1="132" x2="330.5" y2="132" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="220.7" cy="132" r="6" fill="var(--usd)"/>
-<text x="16" y="180" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Concentration (high)</text>
+<text x="16" y="180" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="650" fill="var(--ink)">Big miner groups (upper bound)</text>
 <line x1="187.3" y1="192" x2="384.4" y2="192" stroke="var(--usd)" stroke-width="8" stroke-opacity="0.3" stroke-linecap="round"/>
 <circle cx="203.9" cy="192" r="6" fill="var(--usd)"/>
 <text x="16" y="242" font-family="Inter, system-ui, sans-serif" font-size="13" fill="var(--ink3)">Left of zero: a stronger fee response. Right: a weaker one.</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> each dot is how much the usual fee response changes, with its range. Left of zero means a stronger response, right of zero a weaker one. The shaded zone, from −25% to +25%, is the size we judged too small to matter. For fullness, the range crosses zero, so it is open. For concentration, our rule needed both measures to agree: the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.</p>
-<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Question</th><th scope="col">Change in the fee response, as a share of the usual response</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Fuller blocks</th><td>−49%</td><td>−144% to +14%</td></tr><tr><th scope="row">Concentration (low)</th><td>+44%</td><td>−13% to +148%</td></tr><tr><th scope="row">Concentration (high)</th><td>+28%</td><td>+12% to +199%</td></tr></tbody></table></div><p class="src">Below zero: a stronger fee response. Above zero: a weaker one.</p></details>
+<p class="read"><b>How to read this:</b> each dot is how much the usual fee response changes, with its range. Left of zero means a stronger response, right of zero a weaker one. The shaded zone, from −25% to +25%, is the size we judged too small to matter. For fullness, the range crosses zero, so it is open. For concentration, our rule needed both measures to agree, and the effect to be large enough and in the predicted direction: the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Question</th><th scope="col">Change in the fee response, as a share of the usual response</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Fuller blocks</th><td>−49%</td><td>−144% to +14%</td></tr><tr><th scope="row">Big miner groups (lower bound)</th><td>+44%</td><td>−13% to +148%</td></tr><tr><th scope="row">Big miner groups (upper bound)</th><td>+28%</td><td>+12% to +199%</td></tr></tbody></table></div><p class="src">Below zero: a stronger fee response. Above zero: a weaker one.</p></details>
 <p class="src">Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.</p>
 </figure>
 <p>None of this tells us what any miner intended. It cannot show that pools never hold back space, and a single pool doing so would not necessarily show up in these totals.</p>
 <h3 id="fee-floor">After 2024: a fee floor</h3>
-<p>In 2025 and 2026, fees in the middle of the market mostly sat at the lowest level wallets commonly pay. With prices pinned to that floor, the median fee showed no clear response to the pace of blocks (26 pairs of periods; a response of about 0% per 1% change). The estimate is uncertain (roughly −1 to +1), and 24 of the 26 pairs are from 2025. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.</p>
+<p>In 2025 and 2026, the typical fee rate was at the lowest rate in the data (1 sat per unit of space) in 35 of 50 periods. With fees close to that floor, the typical fee showed a near-zero, uncertain response to the pace of blocks (26 pairs of periods; about 0% per 1% change, roughly −1 to +1), and 24 of the 26 pairs are from 2025. Neither count shows that a floor was binding. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.</p>
 <h3 id="chart-notes">Chart notes in full</h3>
-<p class="read"><b>Slower blocks, higher fees.</b> each dot is one pair of consecutive periods. Left to right, blocks came slower (fewer a day) than in the period before; up, the median fee rate rose. Dots lean from bottom left to top right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price.</p>
+<p class="read"><b>Slower blocks, higher fees.</b> each dot is one pair of consecutive periods. Left to right, blocks came slower (fewer a day) than in the period before; up, the median fee rate rose. Dots lean from bottom left to top right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price. The raw counts were added after the frozen run as descriptions, not new tests.</p>
 <h3 id="interpretation">What it means, in full</h3>
-<p>Block space behaves like a scarce good with a price that responds sharply to supply. A modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. For anyone thinking about Bitcoin's capacity, this is a measure of how tight the market was in these years: small changes in supply mattered a lot. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.</p>
-<p>The simplest reading is ordinary scarcity: when blocks are scarce, bidders compete for less space and prices rise, most for those who were paying least.</p>
+<p>Over these years, a modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. That fits block space being scarce, but the study shows an association, not a cause or a measured price response. For anyone thinking about Bitcoin's capacity, it describes how the rate of blocks and fee rates moved together; it does not measure room actually used or offered. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.</p>
+<p>One reading is ordinary scarcity: when blocks are scarce, fee rates rise, most at the cheap end. Bidding, selection of who gets in and holding back of space are all possible mechanisms here; none is observed.</p>
 <p>But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.</p>
-<p>Telling these apart would need two kinds of evidence: whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved, and an extra check that allowed for the passage of time pointed the other way from restriction. So the open question is whether any miner restricted space, and why.</p>
+<p>Telling these apart could draw on evidence such as whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved, and an extra check that added a supply-by-year term (which does not remove time effects) pointed the other way from restriction. So the open question is whether any miner restricted space, and why.</p>
 <h3 id="limits">All four limits</h3>
 <ul>
-<li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why.</li>
+<li><b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">why a transaction is not a payment</a>).</li>
 <li><b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.</li>
-<li><b>Which pool found a block.</b> That comes from labels that pools write themselves, and some blocks carry none. We bound that uncertainty rather than guess.</li>
-<li><b>Not a blind test.</b> We explored these same years before setting the final test. The only test on data nobody has seen will come from the periods of 2027.</li>
+<li><b>Which pool found a block.</b> That comes from labels that pools write themselves, and some blocks carry none. We counted untagged blocks two ways, as separate miners or as one; these are assignment scenarios, not true bounds.</li>
+<li><b>Not a blind test.</b> We explored these same years before setting the final test, so it is not an independent check on new data. A planned check on 2027, which nobody has seen, has not been run; its rules will be fixed before we look.</li>
 </ul>
 <h3 id="what-changed">What changed in our understanding</h3>
-<p>We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship came out strong and stable across nine years. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.</p>
+<p>We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship kept its direction when each year was left out in turn. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.</p>
 <h3>What this adds to earlier work</h3>
-<p><a href="https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330">Buterin (2018)</a> used the block-rate drops of August and November 2017 as natural experiments and put Bitcoin's transaction demand elasticity at about 0.4–0.7, from roughly week-long episodes; read the other way round, that is a fee response of about 1.4–2.5% per 1% change in capacity. Our median slope of 2.9 (equivalent to an elasticity of about 0.35) is steeper than that range, measured over every difficulty period of nine years rather than two episodes, and with the cheap and dear ends measured separately. <a href="https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/">Brown, Chiu and Koeppl (Bank of Canada, 2022)</a> estimate daily fee rates against congestion, price and SegWit adoption for 2016–2021 and find about 7.7% lower fees per 1% more effective block size; that is a long-run shift in capacity, not the short swings in block arrival we use, and a different fee measure (USD per KB). <a href="https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf">Lehar and Parlour</a> show blocks left partly empty while transactions wait, priority violations, and fee spreads and "excess fees" that rise with pool concentration, and model miners delaying low-fee transactions; they do not estimate how fees respond to block supply. We test one prediction of their mechanism, that the supply–fee response strengthens with concentration, and that test was unresolved. This is not a first estimate of the supply–fee relationship.</p>
-<p><a href="https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href="https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.</p>
+<p><a href="https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330">Buterin (2018)</a> used the block-rate drops of August and November 2017 as natural experiments and put Bitcoin's transaction demand elasticity at about 0.4–0.7, from two short episodes; read the other way round, that is a fee response of about 1.4–2.5% per 1% change in capacity. Our median slope of 2.9 is larger than that range (its reciprocal, about 0.35, is arithmetic, not an identified demand elasticity), but the designs differ: ours covers the eligible pairs of periods across nine years rather than two episodes, and measures the cheap and dear ends separately. <a href="https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/">Brown, Chiu and Koeppl (Bank of Canada, 2022)</a> estimate daily fee rates against congestion, price and SegWit adoption for 2016–2021 and find about 7.7% lower fees per 1% more effective block size; that is a long-run shift in capacity, not the short swings in block arrival we use, and a different fee measure (USD per KB). <a href="https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf">Lehar and Parlour</a> show blocks left partly empty while transactions wait, priority violations, and fee spreads and "excess fees" that rise with pool concentration, and model miners delaying low-fee transactions; they do not estimate how fees respond to block supply. We test one prediction of their mechanism, that the supply–fee response strengthens with concentration, and that test was unresolved. This is not a first estimate of the supply–fee relationship.</p>
+<p><a href="https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href="https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over the eligible two-week pairs from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.</p>
 </section>
 </details>
 
