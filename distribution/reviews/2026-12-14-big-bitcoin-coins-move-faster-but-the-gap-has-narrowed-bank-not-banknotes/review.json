@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-not-banknotes",
+ "post_sha256": "3ccaf237d465b0975fea43985124dbfc288ff732fe72d74e4c07d37f4ed22137",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "345223f1e19e00b1fc5fdfbb14aa62d7c6ee7840e3f20fbe3fbdb5782a6f65e7",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0125,
+ "usage": {
+  "prompt_tokens": 36838,
+  "completion_tokens": 7661,
+  "total_tokens": 44499,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5742,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold the card and clarify the comparison: the study cannot determine whether Bitcoin’s large coins were saved.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1 and image alt",
+   "problem": "After saying large notes “get saved”, “Bitcoin did not work that way” and the card’s “Bitcoin’s coins did not work that way” imply a finding about whether large bitcoin coins were saved. The record cannot establish that, even though large coins were often the busiest.",
+   "fix": "Replace the Bitcoin comparison with: “On Bitcoin, the biggest coins often moved the most from 2014 to 2025. Coin size can’t tell us whether anyone was saving.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "X, part 1",
+   "problem": "In “it kept changing”, “it” has no clear named subject for a cold reader.",
+   "fix": "Replace “it kept changing” with “the pattern kept changing”."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
