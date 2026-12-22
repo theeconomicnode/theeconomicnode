@@ -21,14 +21,14 @@ THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', grid='#d0d7
 FONT = 'font-family="Inter, system-ui, sans-serif"'
 MINUS = '\u2212'
 
-SHARE_T = ('Three in four small Bitcoin transactions paid 1% or more in fees in 2021',
-           'Share of transactions that paid at least 1% of their value in fees in 2021, by size')
+SHARE_T = ('Three in four Bitcoin transactions under $100 paid 1% or more in fees',
+           'Share of Bitcoin transactions that paid at least 1% of their recorded value in fees in 2021, by size')
 SHARE_READ = 'How to read: each bar is one size of transaction. A longer bar means a larger share paid at least 1% of value in fees.'
 SHARE_NOTE = 'Bitcoin, 2021. Transactions by recorded value, not people or payments. Source: theeconomicnode.com'
 SIZES = (('small', 'Under $100'), ('mid', '$100 to under $10,000'), ('large', '$10,000 or more'))
 
-YARD_T = ('Did small Bitcoin transactions fade after fee surges? Two counts disagree',
-          'Small transactions compared with large ones a year after Bitcoin fees jumped, measured in dollars and in bitcoin')
+YARD_T = ('After fee jumps, small Bitcoin transactions got rarer in dollars, not in bitcoin',
+          'Small transactions for each large one, a year after the 2020 and 2023 fee surges, compared with just before')
 YARD_READ = 'How to read: left of the line, small transactions lost ground to large ones. Right of it, they gained.'
 YARD_NOTE = 'Bitcoin. Small against large transactions, not people or payments. Source: theeconomicnode.com'
 SURGES = (('2020-07', 'After the 2020–21 fee surge'), ('2023-24', 'After the 2023–24 fee surge'))
