@@ -1,14 +1,14 @@
 # Outside review of 2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-video
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.02 (one call shared by 3 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.02 (one call shared by 4 posts on the same source).
 
-Revise for newcomer comprehension and a self-contained title. The stated finding matches the source.
+The finding is supported, but the limit needs a clearer subject and the openings do not follow the social voice rules. The video alt text also labels the chart description as its caption.
 
 ## Findings
 
-- **F1** (major, rule 8, Bluesky, X and YouTube, part 1): “a lock naming several keys” does not explain to a newcomer how keys relate to Bitcoin coins.  
-  Fix: Before the finding, add: “Bitcoin coins are opened with digital keys.”
-- **F2** (major, rule 8, Video title): “Bitcoin coins and locks that name several keys, by size” names a topic but gives neither a finding nor a question.  
-  Fix: Use: “Do bigger Bitcoin coins more often have a lock that names several keys?”
-- **F3** (minor, rule 0, Bluesky, X and YouTube, part 1): The posts do not open with an everyday comparison or an expectation and its turn.  
-  Fix: Open with: “Many businesses ask for two signatures on a large check but only one on a small check.”
+- **F1** (major, rule 8, Bluesky part 1, X part 1 and YouTube part 1): In “some may be hidden,” a newcomer may not know whether “some” means coins or locks.  
+  Fix: Say “some locks on a newer coin type may be hidden.”
+- **F2** (minor, rule 0, Bluesky part 1, X part 1 and YouTube part 1): “On Bitcoin, mid-sized coins spent alone” starts with the finding rather than an everyday comparison or an expectation and its turn.  
+  Fix: Open: “Many businesses ask for two signatures on a large check but only one on a small check.”
+- **F3** (minor, rule 5, Video alt text): “Each with its published caption: Two bars for each of three periods” presents the study's chart alt text as its caption.  
+  Fix: Cut “each with its published caption.”
