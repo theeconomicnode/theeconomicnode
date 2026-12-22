@@ -13,3 +13,5 @@
   Not evidence; shown for comparison.
 
 No transaction-level records or addresses: block heights and times only.
+
+Units: in `resultsf19.json` the H1 estimate and interval are log ratios (0.0155, −0.0074 to 0.0386). As percent time they are 1.56% (−0.735% to +3.94%). The figures −0.74% and +3.86% in the run record are the log values times 100, not percent-time bounds. The frozen output is unchanged.
