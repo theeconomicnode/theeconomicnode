@@ -589,6 +589,30 @@ class TestFlaggedScope(Base):
         self.rec([{'id': f'F{n}', 'severity': 'major', 'segment': n} for n in range(1, 8)])
         self.assertIsNone(self.scope())                                          # 7 of 9 segments: no saving
 
+class HeldLanguages(unittest.TestCase):
+    """translations/held.json: held languages' incomplete study pages are WAIT, never FAIL; everything else is unchanged."""
+    def setUp(self):
+        import translate as TR
+        self.TR, self.old = TR, T.TDIR
+        self.tmp = tempfile.mkdtemp(); T.TDIR = self.tmp
+        json.dump({'study_pages': {'langs': ['hi'], 'reason': 'test reason'}}, open(os.path.join(self.tmp, 'held.json'), 'w'))
+
+    def tearDown(self):
+        T.TDIR = self.old
+
+    def test_study_page_in_held_language(self):
+        self.assertTrue(self.TR.is_held('/research/t/', 'hi'))
+        self.assertIn('test reason', self.TR.held_note('/research/t/', 'hi'))
+
+    def test_other_language_notes_and_index_are_not_held(self):
+        self.assertFalse(self.TR.is_held('/research/t/', 'es'))
+        self.assertFalse(self.TR.is_held('/methods/notes/n/', 'hi'))
+        self.assertFalse(self.TR.is_held('/research/', 'hi'))
+
+    def test_no_file_holds_nothing(self):
+        os.remove(os.path.join(self.tmp, 'held.json'))
+        self.assertFalse(self.TR.is_held('/research/t/', 'hi'))
+
 
 if __name__ == '__main__':
     unittest.main()
