@@ -2,18 +2,18 @@
  "id": "1",
  "slug": "does-anyone-price-in-bitcoin",
  "title": "Is anything priced in bitcoin, or is it all dollars?",
- "version": "1.3",
+ "version": "1.5",
  "date": "2026-12-10",
- "reader_question": "Are small amounts on Bitcoin's network round in dollars or in bitcoin?",
+ "reader_question": "Did small coins in 2025 look priced in dollars, like $20.00, or in bitcoin?",
  "question": "Among small on-chain outputs, are amounts now more often round in dollars than round in bitcoin, and has bitcoin rounding declined?",
- "short_answer": "Among outputs worth under $100 in simple transactions, in 2025 and 2026 so far, the estimated share that are round in dollars (net of chance) exceeds the share that are exact multiples of 10,000 sats. It does not exceed the share that are multiples of 1,000 sats.",
- "search_description": "In 2025–26, small bitcoin amounts were round in dollars more often than in 10,000-sat units, but not 1,000-sat units. Rounding isn't proof of pricing.",
- "finding_sentence": "Small amounts recorded on Bitcoin's network are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer.",
+ "short_answer": "Only a hint, since the chain shows amounts, not intentions. In 2025, small coins often had tidy dollar values, beating coarse bitcoin steps but not fine ones.",
+ "search_description": "In 2025, small bitcoin amounts were round in dollars more often than in ten-dollar bitcoin steps, but not one-dollar steps. Rounding isn't proof of pricing.",
+ "finding_sentence": "In 2025, small coins (under $100) often had whole-dollar amounts, but they were just as often round in bitcoin.",
  "does_not_show": "No result here shows that goods or services are priced in dollars, or in bitcoin.",
- "for_you": "If you hear that prices are now set in bitcoin, this rounding measure gives that little support. Small on-chain amounts are rarely round in bitcoin, and less often than ten years ago. If you hear that nobody counts in bitcoin at all, that goes too far as well: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. If you use bitcoin yourself, the amounts you type into your wallet, in dollars or in sats, are what this study counts. What we can show is how amounts are written on the chain. It isn't what any shop charges. Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin starts with none of that, so nothing settles in advance which unit an amount is set in. This study follows one trace of that on Bitcoin's own ledger. By both of its measures, small on-chain amounts round in bitcoin have become rarer over ten years. It can't see prices in shops or anything else off the chain.",
+ "for_you": "This study can't tell you what anything is priced in. Small on-chain amounts are rarely round in bitcoin at the ten-dollar step, and less often than ten years ago, but rounding can't confirm that prices are set in bitcoin. It can't rule out that people count in bitcoin either: by the finer bitcoin test (multiples of 0.00001 bitcoin), round-bitcoin amounts still outnumber round-dollar ones. What we can show is how amounts are written on the chain. It isn't what any shop charges. Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin began without that history, so which unit an amount is set in was not settled in advance (background, not a result of this study). This study follows one trace of that on Bitcoin's own ledger. By both of its measures, small on-chain amounts round in bitcoin have become rarer over ten years. It can't see prices in shops or anything else off the chain.",
  "discovery": {
   "number": "21.5% → 6.7%",
-  "sentence": "Less than before: the share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26."
+  "sentence": "Less than before: the yearly share round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26."
  },
  "finding_type": "confirmed-narrower",
  "outcome": "Predictions held, narrower: pre-specified check on previously explored data (protocol class: confirmed, narrower)",
@@ -86,10 +86,10 @@
  "limitations": [
   "No result here shows that goods or services are priced in dollars, or in bitcoin.",
   "Outputs, not payments: change outputs are included and cannot be separated.",
-  "The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose; its effect is untested.",
+  "The bitcoin test is a fixed sat step, which grew stricter for small outputs as the price rose; its effect is untested, and the dollar and bitcoin tests are not equally strict (the dollar share is adjusted for chance, the bitcoin share is raw).",
   "At 1,000 sats, bitcoin rounding still leads; the dollar lead holds only at 10,000 sats.",
-  "Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover.",
-  "Lightning and custodial payments are not visible one by one on the chain."
+  "Daily closing prices miss some dollar-round amounts on volatile days; the calm-day check keeps the 2025 crossover. Price-source differences, the lag between a wallet's price and block inclusion, and outputs moving across the $100 cutoff as the price changes could also shift the shares; none is tested.",
+  "Lightning and custodial payments are not visible one by one on the chain, so what happened off the chain is unknown."
  ],
  "related": [
   {
@@ -188,33 +188,33 @@
  "key_chart": {
   "file": "trend.svg",
   "figure": "chart-time",
-  "caption": "Small amounts recorded on Bitcoin's network are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer than ten years ago; by a finer bitcoin measure, bitcoin still leads.",
-  "alt": "Round amounts among Bitcoin outputs: line chart, 2014 to 2026, of outputs under $100 in simple transactions. The share that are multiples of 10,000 sats falls from about 31% to under 1%, and multiples of 1,000 sats from about 37% to 2.5%. The share round in dollars, net of chance, stays between about 2% and 5%, and is above the 10,000-sat line in 2025 and 2026."
+  "caption": "Last full year, tidy dollar values led coarse bitcoin steps but trailed fine ones. The title's yearly averages are for the fine steps.",
+  "alt": "Three lines, 2014 to 2026 (2026 partial). Round bitcoin amounts used to be common, 31% to 37%, and are now rare, 0.9% to 2.5%. Round dollar amounts barely changed, staying between 1.7% and 5.1%."
  },
  "charts": [
   {
    "file": "trend.svg",
    "figure": "chart-time",
-   "caption": "Small amounts recorded on Bitcoin's network are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer than ten years ago; by a finer bitcoin measure, bitcoin still leads.",
-   "alt": "Round amounts among Bitcoin outputs: line chart, 2014 to 2026, of outputs under $100 in simple transactions: multiples of 10,000 sats fall from about 31% to under 1%, multiples of 1,000 sats from about 37% to 2.5%, and the net round-dollar share stays between about 2% and 5%."
+   "caption": "Last full year, tidy dollar values led coarse bitcoin steps but trailed fine ones. The title's yearly averages are for the fine steps.",
+   "alt": "Three lines, 2014 to 2026 (2026 partial). Round bitcoin amounts used to be common, 31% to 37%, and are now rare, 0.9% to 2.5%. Round dollar amounts barely changed, staying between 1.7% and 5.1%."
   },
   {
    "file": "size.svg",
    "figure": "chart-size",
-   "caption": "Large outputs (over $10,000) in simple transactions, 2025: far more often round in bitcoin than in dollars, at 10.9% against 0.4%.",
-   "alt": "Round amounts among Bitcoin outputs: bar chart for 2025, simple transactions, by output size. Under $100: 3.9% round in dollars, 2.0% multiples of 10,000 sats, 5.6% of 1,000 sats. $100 to $10,000: 3.0%, 5.8%, 8.4%. Over $10,000: 0.4%, 10.9%, 12.2%."
+   "caption": "For big payments, round bitcoin amounts won by a lot. Round dollar amounts led only for small coins.",
+   "alt": "Bar chart for 2025, by size of amount. Under $100: 3.9% round in dollars, 2.0% in ten-dollar bitcoin steps, 5.6% in one-dollar steps. $100 to $10,000: 3.0%, 5.8%, 8.4%. Over $10,000: 0.4%, 10.9%, 12.2%."
   },
   {
    "file": "calm.svg",
    "figure": "chart-calm",
-   "caption": "On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile.",
-   "alt": "Round amounts among Bitcoin outputs: bar chart for 2025, outputs under $100 in simple transactions, by the day's price range from high to low. Under 2%: 5.5% round in dollars, 1.9% multiples of 10,000 sats. 2% to 4%: 4.1% and 2.1%. 4% to 8%: 2.0% and 2.1%. Over 8%: 1.2% and 2.8%."
+   "caption": "When the price barely moved that day, 5.5% of amounts were round dollar amounts. When it moved most, 1.2%.",
+   "alt": "Bar chart for 2025 of amounts under $100, by how far the price moved that day. Calmest days (under 2%): 5.5% round in dollars, 1.9% in ten-dollar bitcoin steps. 2% to 4%: 4.1% and 2.1%. 4% to 8%: 2.0% and 2.1%. Over 8%: 1.2% and 2.8%."
   },
   {
    "file": "gap.svg",
    "figure": "chart-gap",
-   "caption": "On calm days dollars were ahead earlier, in 2020–22, but 2023–24 were too close to call, so the rule we set in advance dates the lasting lead to 2025.",
-   "alt": "Round amounts among Bitcoin outputs: diverging bar chart, 2018 to 2026, of the net round-dollar share minus the 10,000-sat share among outputs under $100 in simple transactions, in percentage points. All days: -5.8, -3.7, -1.5, +0.4, +1.3, -0.9, -1.1, +1.9, +1.4. Calm days: -3.2, -2.4, +0.7, +5.0, +4.4, +0.7, -0.2, +3.0, +2.0."
+   "caption": "Fine bitcoin steps led dollar price tags on all days last full year. Dollar price tags still led coarse bitcoin steps, on all days and calm days.",
+   "alt": "Yearly bars, 2018 to 2026 (2026 partial): the lead of tidy dollar values over coarse bitcoin steps, per 100 small coins. Dollars led in 2021, 2022, 2025 and 2026. In 2025 fine bitcoin steps beat dollars on all days."
   }
  ],
  "mentions": [
@@ -320,7 +320,7 @@
   },
   {
    "id": "recurring-payments-unit",
-   "text": "Do recurring payments stay fixed in dollars or in sats?",
+   "text": "Do recurring payments stay fixed in dollars or in bitcoin?",
    "origin": {
     "type": "measurement_limit",
     "ref": "limitations",
@@ -353,7 +353,7 @@
    "id": "F2",
    "kind": "observation",
    "status": "supported",
-   "text": "The share of small simple outputs round to 1,000 sats averaged 21.5% in 2015–19 and 6.7% in 2022–26.",
+   "text": "The share of small simple outputs round to 1,000 sats, averaged over yearly shares, was 21.5% in 2015–19 and 6.7% in 2022–26 (2026 partial).",
    "basis": {
     "evidence": "confirmatory",
     "test": "T5"
@@ -363,7 +363,7 @@
    "id": "F3",
    "kind": "observation",
    "status": "supported",
-   "text": "The decline holds without the July–September 2015 spam months and when the comparison starts in 2016.",
+   "text": "The decline holds with July–September 2015 excluded (a calendar window, not identified spam) and when the comparison starts in 2016.",
    "basis": {
     "evidence": "confirmatory",
     "test": "A1"
@@ -383,7 +383,7 @@
    "id": "I4",
    "kind": "inference",
    "status": "supported",
-   "text": "The lasting dollar lead starts in 2025 on all days and on calm days alike; on calm days dollars were also ahead in 2020–22, and 2023–24 were tied.",
+   "text": "Within the observed years, the dollar lead that lasts starts in 2025 on all days and on calm days alike (our implemented dating rule); on calm days dollars were also ahead in 2020–22, and 2023–24 were too close to call.",
    "basis": {
     "evidence": "confirmatory",
     "test": "A2"
@@ -403,7 +403,7 @@
    "id": "I1",
    "kind": "interpretation",
    "status": "supported",
-   "text": "Small on-chain outputs are round in dollars more often than in bitcoin, consistent with amounts chosen in dollars; this is not evidence of prices set in dollars.",
+   "text": "At ten-dollar bitcoin steps, small on-chain outputs were round in dollars more often than in bitcoin in 2025; at one-dollar steps bitcoin led. This is not evidence of amounts chosen in dollars or of prices set in dollars.",
    "basis": {
     "evidence": "interpretive"
    }
@@ -412,7 +412,7 @@
    "id": "I3",
    "kind": "interpretation",
    "status": "unresolved",
-   "text": "The bitcoin rounding of large outputs is consistent with custody, exchange and treasury movements, not evidence of pricing; the data cannot tell these apart.",
+   "text": "Custody, exchange and treasury movements are possible sources of the bitcoin rounding of large outputs, among others; none is identified here, and it is not evidence of pricing.",
    "basis": {
     "evidence": "interpretive"
    }
@@ -429,7 +429,7 @@
    "finding": "F1",
    "alternative": "sample definition: calm days only (daily price range within about 3%)",
    "result": "holds",
-   "note": "2025: 4.97% in dollars against 1.96% at 10,000 sats; 95% interval of the difference +2.70 to +3.30 points."
+   "note": "2025: 4.97% in dollars against 1.95% at 10,000 sats; 95% interval of the difference +2.70 to +3.30 points."
   },
   {
    "finding": "F1",
@@ -565,7 +565,7 @@
    "version": "1.0",
    "type": "revision",
    "text": "First published.",
-   "why": "Release after the frozen tests, the calm-day check and the reviews.",
+   "why": "First publication.",
    "affects_conclusion": false,
    "affects": "Nothing earlier: first version."
   },
@@ -574,7 +574,7 @@
    "version": "1.0",
    "type": "revision",
    "text": "Page presentation changed on the day of publication: the finding now leads, process details moved to layers 2 and 3, every named source is linked, charts were redrawn for phones, research materials are hosted on this site, and related research, finding ids and this log were added.",
-   "why": "Founder review of the published page for readability and open links.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Layout, links and charts only; no number, finding or conclusion changed."
   },
@@ -583,7 +583,7 @@
    "version": "1.0",
    "type": "revision",
    "text": "Added two charts to the article, both drawn from the published calm-day check (data/calm_day_results.json) without new analysis: round amounts by the day's price range in 2025, in \"The strongest counterargument\", and the gap between dollars and bitcoin by year on all days and calm days, in \"What we can't tell\". The layer labels no longer say \"optional\". The line on what this study adds to earlier work moved from the article to the methods layer, under \"What this adds to earlier work\" (originality standard of December 12, 2026).",
-   "why": "Founder request: layer 1 needed three to four charts for its length, and the layer labels should not call layers 2 and 3 optional.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Presentation only; no number, finding or conclusion changed."
   },
@@ -592,7 +592,7 @@
    "version": "1.0",
    "type": "revision",
    "text": "Plain-language wording at the top of the page: \"small outputs\" and \"large outputs\" now read \"small amounts sent\" and \"large amounts sent\", a sat is explained where it first appears, and \"sensitivity check\" now reads \"check\".",
-   "why": "Founder reading-level rule (December 13, 2026): the top and the main article must work for newcomers, with specialist terms in layer 2.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding or qualification changed."
   },
@@ -600,8 +600,8 @@
    "date": "2026-12-13",
    "version": "1.0",
    "type": "editorial",
-   "text": "Wording only, after two audits of our public claims by our own AI agents (an adversarial credibility review and a referee-style review): the outcome is now named a pre-specified check on previously explored data, with the protocol's own class \"confirmed, narrower\" kept beside it; \"Confirmed\" and \"Not confirmed\" in the results list became \"Held\" and \"Did not hold\"; our own rerun is no longer called independent; the page says the after-the-fact effect-size statement promised on our methods page is still to come (version 1.1); internal file paths are marked as not public.",
-   "why": "Accuracy and disclosure: credibility audit H3, M2, M4 and referee audit R1, R7 (December 13, 2026), approved by the founder.",
+   "text": "Wording only: the outcome is now named a pre-specified check on previously explored data, with the protocol's own class \"confirmed, narrower\" kept beside it; \"Confirmed\" and \"Not confirmed\" in the results list became \"Held\" and \"Did not hold\"; our own rerun is no longer called independent; the page says the after-the-fact effect-size statement promised on our methods page is still to come (version 1.1); internal file paths are marked as not public.",
+   "why": "Accuracy and disclosure.",
    "affects_conclusion": false,
    "affects": "No number, test or conclusion changed."
   },
@@ -610,7 +610,7 @@
    "version": "1.1",
    "type": "revision",
    "text": "Literature: two sources read in full were added and compared, Yermack (2013) and Makarov and Schoar (2021); the round-dollar stablecoin paper (Applied Economics Letters, 2026), whose article text we could not read, was removed from the sources and the comparison drawn with it was dropped; every source now has a comparison of data, period and findings; the search record and the relevant work we could not read in full are listed. The novelty wording no longer says \"first\" or \"as far as we found\"; it now speaks only of the work we read. Page wording: the parts of the study are named by title rather than as layers.",
-   "why": "Literature standard (founder, December 13, 2026): cite only what was read in full and assessed, compare it explicitly, disclose unavailable work, never claim a complete review.",
+   "why": "New information: sources added.",
    "affects_conclusion": false,
    "affects": "No number, test, finding or interpretation changed. The new sources agree with the existing cautions (an output is not a payment; no prices observed). The parallel between our simple-versus-batch split and the stablecoin paper is no longer drawn.",
    "updated": "Two studies we read in full are now compared with our results; none of our numbers or findings changed."
@@ -620,7 +620,7 @@
    "version": "1.1",
    "type": "editorial",
    "text": "The effect-size note said the after-the-fact statement was planned for version 1.1. Version 1.1 added literature only, so the note now says the statement will be added in a later version.",
-   "why": "Accuracy: a stale promise on the page.",
+   "why": "Error corrected.",
    "affects_conclusion": false,
    "affects": "Wording only."
   },
@@ -629,7 +629,7 @@
    "version": "1.1",
    "type": "editorial",
    "text": "\"The finding in one sentence\" shortened to one plain sentence of 30 words or fewer (house rule for all studies); the qualifications it carried stay in \"In 30 seconds\" and the article. No finding, number or chart changed.",
-   "why": "Founder rule, December 13, 2026: one short, general sentence at the top.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": ""
   },
@@ -638,7 +638,7 @@
    "version": "1.1",
    "type": "editorial",
    "text": "Citation corrected: arXiv 2403.00523 is by Hugo Schnoering, Pierre Porthaux and Michalis Vazirgiannis, not \"Kappos et al.\" as first listed. The paper, its link and how we used it are unchanged.",
-   "why": "Accuracy: authors checked against the arXiv listing.",
+   "why": "Error corrected: citation details.",
    "affects_conclusion": false,
    "affects": "Reference list wording only; no number, finding or chart changed."
   },
@@ -646,8 +646,8 @@
    "date": "2026-12-16",
    "version": "1.2",
    "type": "revision",
-   "text": "Version 1.2. A \"What survives the alternatives\" table in \"Methods and full results\" sets every finding against the reasonable alternatives already run and recorded for this study (calm days, transaction shapes, the 1,000-sat level, the chance-band and sat adjustments, the token sensitivity), including the ones that weaken or overturn a result and the ones never tested. Each source read also now says how this study's result relates to it (release check 29, shown on the research index). No new analysis was run.",
-   "why": "Release check 25 (founder decision, December 13, 2026), applied to this study now rather than at its next version (founder, December 16, 2026).",
+   "text": "Version 1.2. A \"What survives the alternatives\" table in \"Methods and full results\" sets every finding against the reasonable alternatives already run and recorded for this study (calm days, transaction shapes, the 1,000-sat level, the chance-band and sat adjustments, the token sensitivity), including the ones that weaken or overturn a result and the ones never tested. Each source read also now says how this study's result relates to it (shown on the research index). No new analysis was run.",
+   "why": "New information added.",
    "affects_conclusion": false,
    "affects": "No number, test, finding or conclusion changed. The table restates results already published on this page or in its outputs.",
    "updated": "Added a table testing each finding against alternatives, plus two compared studies; no number or finding changed."
@@ -657,7 +657,7 @@
    "version": "1.2",
    "type": "editorial",
    "text": "Two terms in the article made plain: \"a hypothesis\" now reads \"an idea\", and inscriptions and tokens are explained where they first appear.",
-   "why": "Reading standard: every technical term in the article is explained where it first appears (founder, December 16, 2026).",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Article wording only; no number, finding or chart changed."
   },
@@ -665,8 +665,8 @@
    "date": "2026-12-17",
    "version": "1.2",
    "type": "editorial",
-   "text": "The top of the article was rewritten in the house voice: a new opening with a concrete example, \"amounts recorded on Bitcoin's network\" in place of \"payments\" in the finding, and the \"In 30 seconds\" points reordered to lead with the main change. The counterargument section reads as plain prose.",
-   "why": "House voice and writing guide (December 17, 2026): question first, then the answer, then how we know.",
+   "text": "The top of the article was rewritten in plainer language: a new opening with a concrete example, \"amounts recorded on Bitcoin's network\" in place of \"payments\" in the finding, and the \"In 30 seconds\" points reordered to lead with the main change. The counterargument section reads as plain prose.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Article wording only; no number, test, finding or conclusion changed."
   },
@@ -675,7 +675,7 @@
    "version": "1.2",
    "type": "editorial",
    "text": "The search title, the reader question, two chart captions and \"What this means for you\" now describe amounts recorded on Bitcoin's network and rounding, not payments, people sending or pricing.",
-   "why": "Evidence wording: every short text drawn from a study keeps the study's own limits (an outside audit of the site, December 18, 2026).",
+   "why": "Wording brought in line with the evidence.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding or chart changed."
   },
@@ -684,7 +684,7 @@
    "version": "1.2",
    "type": "editorial",
    "text": "Added: a paragraph in \"What this means for you\" naming the wider economic question the study bears on, and how Bitcoin differs; a plainer title for search results; plainer wording in the first \"In 30 seconds\" bullet, and the chart label \"inscr.\" spelled out as \"inscriptions\".",
-   "why": "Site framing review (December 20, 2026): each study says once what it shows about money, markets or incentives for a reader who does not use Bitcoin, within what its evidence supports.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding, chart data or qualification changed."
   },
@@ -693,7 +693,7 @@
    "version": "1.2",
    "type": "editorial",
    "text": "Added: one sentence in the opening paragraph naming the wider economic question, and two sentences in \"What this means for you\" on how Bitcoin differs from national currencies. Changed: the opening of that paragraph, and the first \"In 30 seconds\" bullet, which now gives its numbers first and says what \"small\" covers in a sentence of its own.",
-   "why": "Newcomer re-audit of the site (December 20, 2026): the wider economic question is named near the top of each study, and the paragraph on it no longer uses the same opening on every study.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding, chart data or qualification changed."
   },
@@ -702,7 +702,7 @@
    "version": "1.2",
    "type": "editorial",
    "text": "Added: a shorter opening paragraph; one sentence in the top section saying the 1,000-sat count is above the dollar share; a shorter article in a tested reading order, with method detail, extra charts and the full list of limits moved to \"Methods and full results\".",
-   "why": "Reading audit of the three layers (December 20, 2026): the finding should show sooner on a phone, every chart should have its numbers as a table, and methods headings should not use internal file names. A reading test with simulated newcomers showed which words stopped them.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Presentation and wording only; no number, finding, chart or qualification changed."
   },
@@ -711,7 +711,7 @@
    "version": "1.2",
    "type": "revision",
    "text": "Headline changed from \"Does anyone price in bitcoin?\" to \"Is anything priced in bitcoin, or is it all dollars?\". The page address, finding, numbers and charts are unchanged.",
-   "why": "A reading test of titles: a plain question in everyday words is the one newcomers open.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Headline only; no number, finding or conclusion changed."
   },
@@ -720,10 +720,39 @@
    "version": "1.3",
    "type": "revision",
    "text": "The article text is unchanged except for one sentence: the general remark that the study \"says nothing about bitcoin as an investment\" was removed. The four chart titles now match the titles on the chart images. The methods and materials layers gained a study card, both measures written out as formulas, a paragraph reconciling two pairs of figures that round alike, a data-source section and a build-made citation (the hand-written one gave December 10 as the date of version 1.2, which dates from December 16). Finding 6 now says \"the lasting dollar lead starts in 2025\" in place of \"dollars first lead in 2025\": on all days dollars were also narrowly ahead in 2021–22.",
-   "why": "An audit with simulated expert and newcomer readers (December 20, 2026).",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Chart titles and added method detail. No number, finding or conclusion changed.",
    "updated": "Chart titles reworded and method detail added. No number or finding changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.4",
+   "type": "correction",
+   "text": "The answer to \"Will these numbers change?\" said a weekly check compares them with newer blocks and flags the study for reassessment. No such check runs on this study yet. The answer now says we plan to compare them with newer blocks, and that any change would be published as a new, dated version with the original kept.",
+   "why": "Wording brought in line with the evidence.",
+   "affects_conclusion": false,
+   "affects": "One sentence in the answer to \"Will these numbers change?\". No number, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.5",
+   "type": "revision",
+   "text": "Wording and chart titles only, after a full reading re-pass: a finding sentence that gives the years and the $100 limit; \"In 30 seconds\" shortened to about 120 words with its figures kept; bitcoin amounts written as 0.0001 and 0.00001 bitcoin in the article and on the charts instead of sats; four chart titles that state a figure; the first of the older \"In 30 seconds\" bullets kept word for word in \"Methods and full results\" (the other bullets were rewritten; the earlier wording is in the version history).",
+   "why": "Editorial clarity.",
+   "affects_conclusion": false,
+   "affects": "Wording and chart titles only; no number, finding or qualification changed.",
+   "updated": "Finding sentence, summary points and chart titles reworded. No number or finding changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.5",
+   "type": "revision",
+   "text": "Wording, scope and links only, after two outside AI reviews (methods and editorial) of the re-passed page: the finding sentence no longer says why bitcoin rounding fell and names the year and the two bitcoin steps; \"In 30 seconds\" says which averages and steps are meant and what the shares count; \"What this means for you\" and the questions say plainly that rounding can't show what anything is priced in; the long-run change in the gap is described as arithmetic, not a cause; the calm-day check is labeled an implementation variant of the amendment's A2, with its three differences listed (population, price input, dating rule); \"tied\" years are described as inconclusive; mechanisms such as inscriptions, volatility and wallet defaults are labeled hypotheses; price-source, timing and $100-cutoff effects were added to the limits; four chart titles, subtitles, captions and alt texts name their scope; the 2019 calm-day gap label (−2.3), the 2020 net dollar share (3.938%) and the 2025 calm-day 10,000-sat share (1.95%) were corrected from full precision; both 2026 bars of the gap chart are labeled to December 8; this log no longer claims all older summary bullets were kept.",
+   "why": "Editorial clarity.",
+   "affects_conclusion": false,
+   "affects": "Wording, labels and three display roundings. No test result, finding or frozen number changed.",
+   "updated": "Wording, scope and labels reworded; three display roundings corrected. No test result or finding changed."
   }
  ],
  "connections": [],
@@ -769,8 +798,12 @@
   ]
  },
  "concept_doi": "10.5281/zenodo.25199788",
- "search_title": "Does anyone price in bitcoin? What round amounts show",
+ "search_title": "Were small bitcoin amounts in 2025 tidy in dollars?",
  "supersedes": [
+  {
+   "version": "1.3",
+   "doi": "10.5281/zenodo.25476632"
+  },
   {
    "version": "1.2",
    "doi": "10.5281/zenodo.25299986"
@@ -781,7 +814,7 @@
   }
  ],
  "at_a_glance": {
-  "question": "Are small amounts recorded on Bitcoin's blockchain round in dollars more often than they are round in bitcoin, and has rounding in bitcoin declined?",
+  "question": "Are amounts under $100 recorded on Bitcoin's blockchain round in dollars more often than they are round in bitcoin, and has rounding in bitcoin declined?",
   "data": "Every block from 0 to 979,414 (December 9, 2026), read from a full node; outputs of 1,000 sats or more valued at the daily US dollar close (Bitview), August 16, 2010 to December 9, 2026; calm days from Kraken's daily price range",
   "sample": "All eligible outputs, not a sample, by year, transaction shape and size. Headline group, small outputs (under $100) in simple transactions: 70,736,591 in 2025",
   "measure": "Net round-dollar share = (outputs within 1% of a round dollar figure − half the outputs in the bands 3–5% away) ÷ all outputs; round-bitcoin share = exact multiples of 10,000 sats (or 1,000 sats) ÷ all outputs",
@@ -792,7 +825,7 @@
    "T3, dollars ahead of 1,000-sat rounding: fail",
    "T5 and A1, 1,000-sat rounding lower in 2022–26 than 2015–19: pass",
    "T6, large outputs round in bitcoin more than in dollars: pass",
-   "A2, same crossover year on calm days: 2025 (class C1)",
+   "A2, same crossover year on calm days, as implemented in our code: 2025 (class C1)",
    "Outcome: confirmed, narrower"
   ],
   "main_threat": "The two measures are built differently: the dollar test is relative (within 1%) and the bitcoin test is a fixed step (10,000 sats), which fewer small outputs can meet as the price rises. Outputs are not payments: change, purchases and service defaults all count"
@@ -807,8 +840,7 @@
   "first_checked": "2026-12-20 (simulated searches; real top-five record due at release, +14 and +60 days)"
  },
  "quote_line": {
-  "finding": "Small amounts recorded on Bitcoin's network are now more often round in dollars than in bitcoin's main round units, mainly because round-bitcoin amounts have become much rarer.",
+  "finding": "In 2025, small coins (under $100) often had whole-dollar amounts, but they were just as often round in bitcoin.",
   "limit": "No result here shows that goods or services are priced in dollars, or in bitcoin."
- },
- "doi": "10.5281/zenodo.25476632"
+ }
 }

@@ -64,6 +64,7 @@ def main():
     st = sub.add_parser('settle', help='record that a published page has settled (cold read done, nothing pending)')
     st.add_argument('path'); st.add_argument('--note', required=True, help='the cold read: who/what read it, and the outcome')
     c = sub.add_parser('check'); c.add_argument('--strict', action='store_true'); c.add_argument('--no-build', action='store_true')
+    c.add_argument('--base', help='ref of the base branch: translations that were complete there and went out of date only because this branch edits the English are WAIT (offline until retranslated), not FAIL (founder, Dec 21, 2026)')
     i = sub.add_parser('impact'); i.add_argument('--base', required=True)
     dl = sub.add_parser('delta', help='record a minimal-diff review: only the changed segments of a reviewed page go to the next batch')
     dl.add_argument('path'); dl.add_argument('--lang', nargs='+', default=list(T.LANGS)); dl.add_argument('--reason', required=True)
@@ -126,6 +127,10 @@ def main():
                   f'{path} {" ".join(late)}')
         return
     if not a.no_build: build()
+    stale = set()
+    if getattr(a, 'base', None):
+        res = english_changes(a.base)
+        if res: stale = {(pg, lg) for pg, langs in res[0] for lg in langs}
     fail = soft = 0
     for path in T.pages_with_translations():
         doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
@@ -135,6 +140,8 @@ def main():
             st, details = T.status(path, doc, lang)
             if st == 'missing': continue
             word = {'ready': 'PASS', 'unreviewed': 'WAIT', 'blocked': 'WAIT'}.get(st, 'FAIL')
+            if st == 'incomplete' and (path, lang) in stale:
+                word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
