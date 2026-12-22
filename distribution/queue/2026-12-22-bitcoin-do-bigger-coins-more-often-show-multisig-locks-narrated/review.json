@@ -1,51 +1,43 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-narrated",
- "post_sha256": "2e5eff592ce9959306ed4687fe5d3cfe419adb8075ba9753760ddba5208157e2",
+ "post_sha256": "479fd40b327705a62f177796c5608cb422e7c428481e51ccc38b8626e4373884",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d95f0fe70267376fd18dce440b6d70494bd98ed1472064583911d7724c2e14b4",
+ "source_sha256": "d596d2f615f06ee7a314857f7107f9b54f0aff65eea19a817665da2920cc5656",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0242,
+ "reviewed_with": 4,
+ "cost_usd": 0.0152,
  "usage": {
-  "prompt_tokens": 27419,
-  "completion_tokens": 4210,
-  "total_tokens": 31629,
+  "prompt_tokens": 29091,
+  "completion_tokens": 6305,
+  "total_tokens": 35396,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3584,
+   "reasoning_tokens": 5139,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding is supported. Revise the title so it gives a standalone question or finding, and add the everyday comparison to the description.",
+ "verdict": "Block publication: the figures are presented as applying to all spent amounts, but the study counted coins spent alone.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
-   "where": "Video title",
-   "problem": "“Bitcoin coins and locks that name several keys, by size” names a topic but gives neither a finding nor the question being studied.",
-   "fix": "Use: “Do bigger Bitcoin coins show several-key locks more often?”"
-  },
-  {
-   "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "YouTube, part 1",
-   "problem": "The description opens with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “Many businesses ask for two signatures on a large check but only one on a small check.”"
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube part 1",
+   "problem": "“24 of every 100 mid-sized amounts” and “4 of every 100 tiny amounts” omit that the figures are for coins spent alone. Coins spent together showed a different pattern.",
+   "fix": "Say “mid-sized coins spent alone” and “tiny coins spent alone.”"
   }
  ],
  "could_not_verify": [
-  "The video was not supplied, so its narration, AI voice, duration, chapters, subtitles and chart presentation cannot be checked."
+  "The supplied text does not establish the video's exact narration or whether the chart as displayed retains its source, dates, units and caption."
  ],
  "responses": {}
 }
