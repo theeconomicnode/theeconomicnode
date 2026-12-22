@@ -82,7 +82,24 @@ def restate(svg, title, subtitle, note):
 # What each chart says inside the image (founder, December 19, 2026; distribution/WRITING-STANDARD.md section 3b):
 # short and plain, enough to stand alone; the article carries the detail. Text only: no number, mark or colour changes.
 # file: (title, subtitle, note, [(label as drawn, plain label)])
-SPEC = {'trend.svg': ('Round bitcoin amounts became much rarer among small amounts', "Share of amounts under $100 on Bitcoin's network that are round, by year", '*2026 to December 9. A sat is a hundred-millionth of a bitcoin. This counts amounts, not people or purchases. Source: The Economic Node.', []), 'size.svg': ('Large bitcoin amounts are more often round in bitcoin than in dollars', "Share of amounts on Bitcoin's network that are round, by size, 2025", 'A sat is a hundred-millionth of a bitcoin. This counts amounts, not people or purchases. Source: The Economic Node.', []), 'calm.svg': ('Round-dollar bitcoin amounts show up most on calm price days', "Share of amounts under $100 that are round, by the day's price move, 2025", 'A sat is a hundred-millionth of a bitcoin. This counts amounts, not people or purchases. Source: The Economic Node; prices from Kraken.', []), 'gap.svg': ('Since 2025, round dollars lead round bitcoin among small amounts', 'Round in dollars minus multiples of 10,000 sats, amounts under $100, percentage points', '*2026 to December 9. A sat is a hundred-millionth of a bitcoin. This counts amounts, not people or purchases. Source: The Economic Node; prices from Kraken.', [])}
+SPEC = {
+    'trend.svg': ('Round bitcoin amounts fell from 21.5% to 6.7% of small amounts',
+                  'Yearly share of small coins that fit fine bitcoin steps, plus early-years and recent-years averages',
+                  '*2026 partial. One- or two-amount transactions, not people. Title numbers: yearly averages, 2015–19 and 2022–26, at 0.00001 bitcoin (about $1). Source: The Economic Node.',
+                  [('Round in bitcoin, to 1,000 sats', 'Round to 0.00001 bitcoin'), ('Round in bitcoin, to 10,000 sats', 'Round to 0.0001 bitcoin')]),
+    'size.svg': ('Of large amounts, 10.9% were round in ten-dollar bitcoin steps, 0.4% in dollars',
+                 'Share round in dollars or in bitcoin in 2025, by amount size, with one-dollar steps at 12.2% for large amounts',
+                 'Large: over $10,000. One- or two-amount transactions, not people. Ten-dollar steps: 0.0001 bitcoin; one-dollar: 0.00001. Source: The Economic Node.',
+                 [('Bitcoin, to 10,000 sats', 'To 0.0001 bitcoin'), ('>to 1,000 sats<', '>To 0.00001 bitcoin<')]),
+    'calm.svg': ('Small amounts were round in dollars 5.5% on calm days, 1.2% on wildest days',
+                 'Share of amounts under $100 in 2025 that are round, by how far the price moved that day',
+                 'One- or two-amount transactions, not people. Calm: price moved under 2% (tables use 3%). Ten-dollar steps: 0.0001 bitcoin. Prices: Kraken. Source: The Economic Node.',
+                 [('Bitcoin, to 10,000 sats', 'To 0.0001 bitcoin')]),
+    'gap.svg': ('In 2025, small payments were round in dollars more often than round in bitcoin',
+                'How many more of every 100 small coins had tidy dollar values than coarse bitcoin steps, each year',
+                '*2026 partial, both bars to December 8. Ten-dollar steps: 0.0001 bitcoin; at one-dollar steps bitcoin led on all days in 2025. Source: The Economic Node; Kraken.',
+                []),
+}
 
 def apply(out):
     import os

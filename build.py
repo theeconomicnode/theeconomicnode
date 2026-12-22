@@ -1089,9 +1089,7 @@ def timestamps_body():
     return ('<p class="kicker"><a href="/methods/">Methods</a></p><h1>Protocol timestamp record</h1>'
             '<p><b>In short:</b> before we run a test we write the plan down. A timestamp on Bitcoin proves the plan existed by a certain date. When that date is before the test ran, the plan cannot have been written after seeing the results. '
             'It does not prove the plan was a good one or that the result is true. This table shows, for every plan, whether its timestamp came before or after the test ran, including the cases where it came after.</p>'
-            '<p class="lede">Every protocol we have frozen, from our own record: when it was frozen by an internal commit (our own claim), '
-            'when its first run started, and the Bitcoin block that timestamps it (the independent date). The "Bitcoin timestamp" column says whether '
-            'that timestamp came before or after the run. The full fingerprints are in the downloadable file below. No date here has been changed to look earlier.</p>'
+            '<p class="lede">Each test plan we locked in, with three dates: when we locked it, when its first run started, and the date Bitcoin\'s record proves it existed. No date has been changed to look earlier.</p>'
             f'<p>{len(rows)} freezes. {e(tally[0].upper() + tally[1:]) if tally else ""}.</p>'
             '<div class="tblwrap" tabindex="0"><table><thead><tr><th>SHA-256</th><th>Frozen (internal, UTC)</th><th>First run (UTC)</th>'
             '<th>Bitcoin block</th><th>Block time (UTC)</th><th>Bitcoin timestamp</th><th>Proof</th><th>Note</th></tr></thead>'
@@ -1357,8 +1355,7 @@ def measures_body():
     e = html.escape
     out = ['<h1>Measures</h1><p><b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. '
            'For the same words in plain language, use the <a href="/glossary/">glossary</a>.</p>'
-           '<p class="lede">The measures our studies use, each with a stable name and definition. When a definition '
-           'changes, it gets a new dated version and the earlier one stays listed, so a published number always points to the definition behind it.</p>'
+           '<p class="lede">Here is every measure our studies use, with its name and definition. Old definitions stay listed when new ones replace them.</p>'
            '<p>Plain-language versions, with how to cite each one: <a href="/glossary/">TEN operational definitions</a>.</p>']
     for m in MEASURES['measures']:
         users = measure_users(m['id'])
@@ -2537,8 +2534,7 @@ def data_page():
             + f'<pre><code>pip install theeconomicnode\nimport theeconomicnode\ndf = theeconomicnode.load("{slug}")</code></pre>'
             + f'<pre><code>df &lt;- read.csv("{b}/research/{slug}/data/{first}")</code></pre></section>')
         items.append((f'{b}/research/{slug}/#dataset', st['title']))
-    body = ('<h1>Data for teaching and research</h1><p class="lede">The data behind every published study, ready to load in a class '
-            'or a project. Each dataset answers one plain economic question about Bitcoin, with every column explained.</p>'
+    body = ('<h1>Data for teaching and research</h1><p class="lede">Every study\'s numbers are here to download for free. Each set answers one plain question about Bitcoin, with every column explained.</p>'
             '<p>All of it is <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: use it in lectures, assignments, '
             'exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built '
             'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
@@ -2633,8 +2629,7 @@ def media_kit_body():
     charts = [{k: rel(v) for k, v in c.items()} for c in REUSE.charts_index(ROOT, S, REG, CORPUS.embed_charts, CORPUS.chart_stem)['charts']]
     mail = S.get('contact_email')
     out = [MEDIA_KIT_CSS, '<h1>Media kit</h1>',
-           '<p class="lede">For journalists, writers and editors covering Bitcoin, money and economics: our published findings, '
-           'charts you are free to use, and how to credit us and reach us.</p>',
+           '<p class="lede">Reporters and writers: find our findings with their limits, charts you may use, and how to credit and contact us.</p>',
            '<p>Everything here comes from our published studies and is quoted word for word. Each finding links to its study, '
            'which carries the full method, data and limitations.</p>',
            '<h2 id="boilerplate">Copy and paste</h2>',
@@ -3181,7 +3176,7 @@ TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
               '.topbar{position:relative;font-family:var(--sans);'
               'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
               '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
-              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}.topbar .spec{margin:6px 0 0;color:var(--ink2)}.glance{font-family:var(--sans);font-size:var(--t-small);margin:8px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:6px}.glance dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.glance dt{font-weight:600;color:var(--ink2)}.glance dd{margin:0}.glance p{margin:10px 0 0}@media (max-width:600px){.glance dl{grid-template-columns:1fr;gap:2px}.glance dd{margin-bottom:8px}}.layer-toc{font-family:var(--sans);font-size:var(--t-small);margin:10px 0 18px}.layer-toc ol{margin:6px 0;padding-left:20px;line-height:1.8;columns:2 240px}.layer-back{font-family:var(--sans);font-size:var(--t-small)}.layer-toc ul{margin:6px 0;padding-left:20px;line-height:1.8}.layer-toc .m{color:var(--ink3)}.fold{border-top:1px solid var(--line);font-family:var(--sans)}.fold>summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}.fold>summary::-webkit-details-marker{display:none}.fold>summary .ft{font-weight:650;font-size:1.05rem;color:var(--ink)}.fold>summary .ft::after{content:" +";color:var(--ink3);font-weight:400}.fold[open]>summary .ft::after{content:" \\2212"}.fold>summary .fm{font-size:var(--t-label);color:var(--ink3);white-space:nowrap}.fold>summary .fd{grid-column:1/-1;font-size:var(--t-small);color:var(--ink2);max-width:62ch}.fold .fold-body{padding:0 0 18px}.fold.sub{border:1px solid var(--line);border-radius:6px;padding:0 14px;margin:10px 0 22px}.fold.sub>summary{padding:10px 0}.fold.one>.fold-body>h3:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (max-width:600px){main>p.lede{font-size:var(--t-body);margin-bottom:12px}}</style>')
+              '.topbar ol{margin:8px 0;padding-left:20px;line-height:1.8}.topbar .deeper{margin:4px 0}.topbar .acts{color:var(--ink3)}.topbar .spec{margin:6px 0 0;color:var(--ink2)}.glance{font-family:var(--sans);font-size:var(--t-small);margin:8px 0 22px;padding:12px 14px;border:1px solid var(--line);border-radius:6px}.glance dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.glance dt{font-weight:600;color:var(--ink2)}.glance dd{margin:0}.glance p{margin:10px 0 0}@media (max-width:600px){.glance dl{grid-template-columns:1fr;gap:2px}.glance dd{margin-bottom:8px}}.layer-toc{font-family:var(--sans);font-size:var(--t-small);margin:10px 0 18px}.layer-toc ol{margin:6px 0;padding-left:20px;line-height:1.8;columns:2 240px}.layer-back{font-family:var(--sans);font-size:var(--t-small)}.layer-toc ul{margin:6px 0;padding-left:20px;line-height:1.8}.layer-toc .m{color:var(--ink3)}.fold{border-top:1px solid var(--line);font-family:var(--sans)}.fold>summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline}.fold>summary::-webkit-details-marker{display:none}.fold>summary .ft{font-weight:650;font-size:1.05rem;color:var(--ink)}.fold>summary .ft::after{content:" +";color:var(--ink3);font-weight:400}.fold[open]>summary .ft::after{content:" \\2212"}.fold>summary .fm{font-size:var(--t-label);color:var(--ink3);white-space:nowrap}.fold>summary .fd{grid-column:1/-1;font-size:var(--t-small);color:var(--ink2);max-width:62ch}.fold .fold-body{padding:0 0 18px}.fold.sub{border:1px solid var(--line);border-radius:6px;padding:0 14px;margin:10px 0 22px}.fold.sub>summary{padding:10px 0}.layer-lead{font-family:var(--sans);font-size:var(--t-body);color:var(--ink2);max-width:62ch;margin:6px 0 14px}.fold.one>.fold-body>h3:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (max-width:600px){main>p.lede{font-size:var(--t-body);margin-bottom:12px}}</style>')
 
 def glossary_terms(doc, slug, most=8):
     """Glossary entries (tools/glossary.py) for the words a study's article uses: entries first used in this study, then
@@ -3592,6 +3587,10 @@ _EV_ROBUST = re.compile(r'sensitiv|volatil|alternativ|robust|construction check|
 _EV_DEFS = re.compile(r'^(definitions|data source|how we (measured|counted)|what we measured|can the two measures|where .six confirmations|why round amounts)', re.I)
 _EV_TESTS = re.compile(r'\bresults?\b|fixed before|tested, before|we tested|^full results|results by|by (year|era|period|band)|each currency|uncertain|checked after|value velocity|turnover by|measured two ways|correction history|why the numbers changed', re.I)
 
+# The plain lead at the top of each opened layer (founder, Dec 21, 2026: what the section is for, who it is for, and that a reader
+# can skip it; chosen from 10 variants per section by the newcomer gate, English only so no translation changes).
+LAYER_LEAD = S.get('layer_leads') or {}   # site.json layer_leads: evidence, materials
+
 # A link to a block inside a closed fold opens the folds around it (browsers that do not do it themselves).
 FOLD_JS = ('<!--en-only--><script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var e=document.getElementById(h);'
            'for(var d=e&&e.closest("details");d;d=d.parentElement&&d.parentElement.closest("details"))d.open=true;if(e)e.scrollIntoView()}'
@@ -3699,7 +3698,7 @@ def regroup_layers(doc, entry=None):
         nav = ('<!--en-only--><nav class="layer-toc" aria-label="Sections of this layer" data-audio="skip"><b>In this section</b><ul>'
                + ''.join(f'<li><a href="#{html.escape(i)}">{html.escape(t)}</a>' + (f' <span class="m">· {html.escape(w)}</span>' if w else '') + '</li>' for i, t, w in toc)
                + '</ul></nav><!--/en-only-->')
-        out.append(nav); out.append(pre); out += [x[1] for x in opened]; out.append(tail); out.append('</section>')
+        out.append((f'<!--en-only--><p class="layer-lead">{html.escape(LAYER_LEAD[lid])}</p><!--/en-only-->' if LAYER_LEAD.get(lid) else '')); out.append(nav); out.append(pre); out += [x[1] for x in opened]; out.append(tail); out.append('</section>')
         if lid == 'materials': out.append(FOLD_JS)
         out.append('<!--en-only--><p class="layer-back" data-audio="skip"><a href="#article">Back to the article</a></p><!--/en-only-->')
         doc = doc[:m.end()] + '\n' + ''.join(out) + doc[end:]

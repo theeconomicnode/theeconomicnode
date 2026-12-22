@@ -38,3 +38,26 @@ Only after the fixes below. The translation can be published as a labelled trans
 ## Could not verify
 
 - Segment 129 says dollars «first lead in 2025» but also says they led on calm days in 2020–22. The translation reads «first» as the start of the lasting lead, consistent with the rule described in segments 65 and 243; the English sentence alone does not make that distinction explicit.
+
+## Minimal-diff review, 2026-12-20
+
+Segments [2, 5, 11, 14, 21, 29, 39, 66, 72, 83, 84, 86, 100, 106, 108, 133, 144] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The changed segments need corrections to the description of the test, the transaction sample, the calm-day result, and the distinction between recorded amounts and how people use bitcoin as a unit of account.
+
+- **F14** (major, segment 2): 「予測を検定しました」 introduces a formal statistical-test claim. The English says the blocks were examined against predictions that had been fixed before the data was opened.  
+  Proposed fix: 2010 年以降の全ブロックを対象に、データを開く前に固定した予測に照らして調べました。
+- **F15** (critical, segment 11): 「支払われる金額が一つか二つ」 can be read as a count of payments. The sample is defined by the number of outputs, which can include change or transfers between the same person's wallets.  
+  Proposed fix: シンプルなトランザクション（出力が一つか二つのもの）
+- **F16** (critical, segment 39): 「価格変動が最も小さい日」 narrows the result to the days with the very smallest price swings. The English says calm days; “most” describes how apparent dollar rounding was, not how calm the days were.  
+  Proposed fix: ビットコインの価格変動が小さかった日には、記録された金額の中でドルで切りのいいものが最も目立ちました
+- **F17** (major, segment 66): 「ドルで切りのいい金額の割合が上回っています」 leaves the comparison unstated. On its own, the chart title does not tell the reader that the dollar-round share led the bitcoin-round share.  
+  Proposed fix: 2025年以降、全日をまとめた集計でも、ビットコインの価格変動が小さい日に限った集計でも、ドルで切りのいい金額の割合がビットコインで切りのいい金額の割合を上回っています
+- **F18** (critical, segment 72): In 「2026年12月10日の主分析と、価格変動の小さい日に限ったチェック」, the date reads as modifying only the main run. The English dates the calm-day check as well.  
+  Proposed fix: 出典：The Economic Node、主分析と価格変動の小さい日に限ったチェック（いずれも2026年12月10日）。*2026年のデータは通年ではありません（1月1日から12月9日まで）。
+- **F19** (critical, segment 83): 「ビットコインを基準に金額を考えていない」 changes counting in bitcoin into thinking in bitcoin, making the rounding evidence sound as though it rebuts a claim about people's mental habits.  
+  Proposed fix: ビットコインを単位に金額を数える人は誰もいないという話を聞いたなら、それも言い過ぎです。
+- **F20** (critical, segment 84): 「ビットコインで切りのいい金額はこの十年で少なくなりました」 can mean that the number of such amounts fell. The finding is that they became less common as a share of small on-chain amounts.  
+  Proposed fix: どちらの指標で見ても、オンチェーンの少額のうちビットコインで切りのいい金額が占める割合は、この十年で低下しました。
+- **F21** (major, segment 86): 「物やサービスの価値を表す単位」 narrows the standalone question to goods and services. The English asks about bitcoin's use as a unit of account generally, including for amounts such as balances and debts.  
+  Proposed fix: ビットコインは、金額を表す基準となる単位として使われていますか？

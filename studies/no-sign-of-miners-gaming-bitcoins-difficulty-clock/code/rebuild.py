@@ -143,8 +143,8 @@ def era_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fals
 
 
 # Chart titles and subtitles, shared with the page generator.
-GAUGE_T = ('Both tests land well short of the bar', 'Each estimate as a share of the smallest effect worth reporting')
-PHASE_T = ('No meaningful slowdown before the reset', 'Block times on each day of the two-week period, against its trend')
+GAUGE_T = ('Both tests land well short of the bar', 'Each estimate as a share of its own bar, the smallest effect we set in advance as mattering')
+PHASE_T = ('No meaningful slowdown before the reset', 'Block times on each day of the two-week period, against a line fitted through all 14 days')
 ERA_T = ('The timestamp shift by era, against the bar', 'Average forward shift of the period\'s last timestamp, seconds')
 ERA_SHORT = {'Before 2013 (CPU/GPU)': 'To 2012', '2013-2017': '2013–17', '2018-2021': '2018–21', '2022-2026': '2022–26'}
 

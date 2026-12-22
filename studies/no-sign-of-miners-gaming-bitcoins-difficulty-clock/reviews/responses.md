@@ -32,3 +32,27 @@ Recorded for assessment in a later version (none changes v1.0): disjoint or buff
 - **E6 materials; last block vs next first block.** Data, code, protocol and reviews link to the materials page directly. Applied: windows and the last-12 check now say they include the gap into the next period's first block.
 - **E7 inline links.** Checked in the rendered HTML: every named source (Goren and Spiegelman, Kim and Seo, Kılıç and Akar, BIP 54) is linked inline; the review's text version had links stripped. No change.
 - **E8 counterargument scaffolding; founder wording.** "Approved by our founder" removed from the timeline. Kept: the four counterargument labels are our standard structure for every study, and the audit table's "Founder approval to publish" row is our standard audit-trail row.
+
+## Second round: outside methods and editorial reviews (December 21, 2026)
+
+Two further outside AI reviews of the revised page (methods; editorial). Nothing below changes a number, a finding or the frozen protocol and code.
+
+**Applied (wording, facts, links, limits, layers):**
+- Methods 1: the page now says the first run attempt had computed its results in memory before failing to open the output file, that there were two identical runs and one recorded output, and that the recorded order does not show that nobody looked at the confirmation data. "Before the confirmation data were opened" became "before the confirmation results were computed".
+- Methods 2 and editorial 10: the era, day-by-day and last-12-block comparisons are labelled descriptive (robustness rows now read "not tested", with the reason); the exploration half is a counterfactual label only; "too consistent to be chance" and "most likely somewhere between" are gone; the exploration half's different sign is stated beside the interval that excludes zero.
+- Methods 3: the other-era range is now −0.7% to +1.9%. The run record's −0.74% to +3.86% are log points times 100; the page already gives the time-scale 3.94% and layer 2 says so. The frozen output is unchanged.
+- Methods 4: the 1.6% and −0.8% are named as figures after subtracting the same comparison from mid-period, in the short answer, the first "In 30 seconds" bullet and "The surprising part". The 0.36% difficulty figure is labelled an illustration, not the measured effect.
+- Methods 5 and editorial 1, 2, 3, 8: the lede, finding, short answer, reader question, search title, bullets and "What this means for you" are bounded to the network-wide average timing in the tested half. "Temptation" became "incentive"; "bent it" and "one group acting alone would not show" were replaced by the narrower limit (a group can affect the average, but these data cannot identify its contribution); the flat-heating comparison is called loose, with the difference named.
+- Methods 7: BIP 54 is described as proposed, conditional on adoption, and as untested here, in the page, FAQ, prior-work notes and limits.
+- Methods 8, 9, 10: "day" is defined as 144 block intervals by recorded time; the clock test is said to compare gaps in recorded times; the last-12 result is a placebo-adjusted contrast with a bootstrap interval; the profile's line absorbs part of an end-only rise and unrelated shifts can move the measures; the block-explorer check no longer claims three times reproduce the measure (it also uses the first block time and blocks 1 to 2,013 of the period, counted from 0), and the ratio is described as computed, not verified against header targets.
+- Methods 11: scopes are now the input blocks 1 to 979,892, the eligible periods 16 to 485 (to December 12) and the 235 tested even periods 16 to 484 (blocks to 977,759, November 27); claims of confirmation over every eligible reset and "half of all there have been" are removed.
+- Methods 12, editorial 4, 5, 6: chart titles, subtitles, captions, alt texts and notes carry the tested-half scope, say the 1.4% comes from a line through all 14 days and the 5% line is for scale, say era values are descriptive, say "later than expected" is against nearby recorded times, and say each share is of its own bar.
+- Methods 13: the effect of period dependence on interval coverage is called unknown; the 2.8-standard-error benchmark is labelled in the table; the two-hour allowance is not presented as a measured error.
+- Editorial 9 and 11: first-use glosses for mining and the reset, a result-led heading for "The surprising part", and added links to the fees study, Goren and Spiegelman, and BIP 54 where they are named.
+
+**Declined, with the rule:**
+- Editorial 1, headline: the reviewer's suggested headline is the current one, which passed the newcomer check (NEWCOMER-WRITING.md); a title change would restart every translation for no tested gain.
+- Editorial 3, fourth bullet and 7, 9 (partly): the "What it doesn't show" bullet already passes the newcomer check; the site's boilerplate, audio controls and fixed reading order belong to the page template (tools/test_reading_order.py), not this study; moving the 144-block window to layer 2 would drop the plain comparison the article needs.
+- Editorial 7: the missing metadata fields were absent only from the reviewer's extract; they exist in study.json and are updated.
+- Methods 1 (second half) and 3 (editing the frozen run record), and any request to re-run, re-split or add a buffered holdout: these change the signed protocol or code, so they are listed as design changes for a later version.
+
