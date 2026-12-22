@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-short-limits",
+ "post_sha256": "c62ce708697113e24c785ec48c92ed7829eb712a8cc971159f42f032df62cf3d",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
+ "source_sent": true,
+ "reviewed_with": 8,
+ "cost_usd": 0.0086,
+ "usage": {
+  "prompt_tokens": 31947,
+  "completion_tokens": 7391,
+  "total_tokens": 39338,
+  "prompt_tokens_details": {
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5240,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for unexplained technical language. The description and narration also need to identify the finding whose limits they discuss.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube, part 1 and video narration",
+   "problem": "“1, 5, 20 and 100 sats per unit of size” uses an unexplained Bitcoin unit and fee measure a newcomer is not expected to know.",
+   "fix": "Replace the sentence with: “The study holds the fee price fixed and does not estimate how fees would respond to bigger signatures.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube, part 1 and video narration",
+   "problem": "“What this study can't tell us” points outside the text, which never states the modeled finding.",
+   "fix": "Open: “In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature.” Follow with the sentence about how fees would respond."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-thread",
+ "post_sha256": "0c88af49ca2bf8f2d2417799d5600e89bb161ce0232def848d753c5b1f1ce2aa",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
+ "source_sent": true,
+ "reviewed_with": 8,
+ "cost_usd": 0.0086,
+ "usage": {
+  "prompt_tokens": 31947,
+  "completion_tokens": 7391,
+  "total_tokens": 39338,
+  "prompt_tokens_details": {
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5240,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold: the figures need to be tied to the lightest signature, and the cost needs to be attributed to adding a coin.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A heavier new signature would cost more than the tiniest coins hold. That is nearly half of all coins, but only about 0.002% of all bitcoin” does not identify the lightest signature. Other modeled signatures produce different shares. It also describes the signature itself, rather than adding the coin, as the cost.",
+   "fix": "Use: “In a model, with the lightest new signature, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold. Together they hold about 0.002% of all bitcoin.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“Bars for six new signature types” does not identify Bitcoin or the date of the coin set.",
+   "fix": "Use: “For Bitcoin coins on December 10, 2026, a model shows that 46% to 67% would cost more to spend than they hold, depending on the new signature type. Source: The Economic Node.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The finding has no sentence saying what it does not show.",
+   "fix": "Add: “This counts coins, not people.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered charts retain their source, units, date and caption; only their alt text was supplied."
+ ],
+ "responses": {}
+}

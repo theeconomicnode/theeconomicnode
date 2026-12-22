@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-video",
+ "post_sha256": "192bb7a937441d82388903d0035c7b74c329c95446d4ae30f9c7d473a5f84a36",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
+ "source_sent": true,
+ "reviewed_with": 8,
+ "cost_usd": 0.0086,
+ "usage": {
+  "prompt_tokens": 31947,
+  "completion_tokens": 7391,
+  "total_tokens": 39338,
+  "prompt_tokens_details": {
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5240,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding is supported. The social versions need a limit, and the video alt text misidentifies the supplied chart text as captions.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X, part 1",
+   "problem": "The first part gives no sentence saying what the modeled finding does not show.",
+   "fix": "Add: “The study does not show how fees would react.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X, part 1; YouTube, part 1",
+   "problem": "The text opens with the model rather than an everyday comparison or expectation and turn.",
+   "fix": "Open: “Think of postage: a bigger signature adds more weight.” Then give the existing finding."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Video alt",
+   "problem": "“Each with its published caption” introduces the two chart alt texts, not the captions listed in study.json.",
+   "fix": "Replace “each with its published caption” with “described as follows”."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered charts retain their source, units, periods and captions; the video itself was not supplied."
+ ],
+ "responses": {}
+}

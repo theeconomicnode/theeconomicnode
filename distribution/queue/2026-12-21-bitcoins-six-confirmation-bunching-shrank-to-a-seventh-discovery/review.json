@@ -1,39 +1,47 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery",
- "post_sha256": "d86aef56cf67cbabe71822e8942674e8962ce259e3a2a5cb6b4b94e3cd0b0b22",
+ "post_sha256": "79d5e9c4579cbdcbdec65aa598726718de16bf02889f7f293c57354c13197d6a",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "2284cfe242e8b5dfd2184c4e0784bcc4fdeac91b9445971c0278c5c6978b2ae9",
+ "source_sha256": "392f8834d55e45ee98b2a6f1bd22b67df1bd8062b53fc13d81eb239717216c46",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0426,
+ "cost_usd": 0.0422,
  "usage": {
-  "prompt_tokens": 25122,
-  "completion_tokens": 3503,
-  "total_tokens": 28625,
+  "prompt_tokens": 25099,
+  "completion_tokens": 3424,
+  "total_tokens": 28523,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3218,
+   "reasoning_tokens": 3072,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and its qualification match the study. The opening needs the everyday comparison or expectation-and-turn required by the social voice rules.",
+ "verdict": "The finding and its main limitation are supported. The opening needs a voice adjustment, and one claim-table citation misquotes its source field.",
  "findings": [
   {
    "id": "F1",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“In 2015–18, bitcoin that had just arrived was moved again about an hour later unusually often” opens directly with the finding, without an everyday comparison or an expectation and its turn.",
-   "fix": "Picture parcels leaving a warehouse. More leave three days after arriving than on nearby days. Then the bump fades. On Bitcoin, coins about an hour old were spent unusually often in 2015–18. By 2022–25 that pattern had mostly faded. The record can't show who spent them or why."
+   "problem": "“In 2015–18, bitcoin that had just arrived…” opens directly on the finding, without an everyday comparison or an expectation and its turn.",
+   "fix": "Picture parcels leaving a warehouse. On Bitcoin, coins about an hour old were spent unusually often in 2015–18. By 2022–25, the pattern had mostly faded. The record can't show whether anyone waited an hour, or waits less now."
+  },
+  {
+   "id": "F2",
+   "severity": "note",
+   "rule": 4,
+   "where": "Claim table",
+   "problem": "The quoted “study.json discovery.sentence” is not the text in that field. The figures and second-measure qualification are supported elsewhere on the page.",
+   "fix": "Cite the page's “In 30 seconds” section for the figures and the second way of working them out."
   }
  ],
  "could_not_verify": [],
