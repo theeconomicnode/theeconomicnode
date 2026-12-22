@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-largest-coins",
+ "post_sha256": "48e49b47a131f82febeeb006fd3e4cc4b269bb1b03a277aeed73562df9f9b73f",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "345223f1e19e00b1fc5fdfbb14aa62d7c6ee7840e3f20fbe3fbdb5782a6f65e7",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0125,
+ "usage": {
+  "prompt_tokens": 36838,
+  "completion_tokens": 7661,
+  "total_tokens": 44499,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5742,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold. The post turns a bound on the spending rate into a conclusion about the whole spike.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X, part 1 and image alt",
+   "problem": "“Taking them out lowers the spike by less than half” and “they don’t explain the whole spike” go beyond the study. Removing the very biggest coins lowers the 2020–22 spending rate by at most 47%; whether that period remained exceptional without them is unresolved.",
+   "fix": "Replace the post’s second sentence with: “In 2020–22 the very biggest Bitcoin coins made up 54% of the bitcoin spent from big coins. Taking them out could reduce how often big coins moved, but by less than half.” In the card, cut “but they don’t explain the whole spike”."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The comparison with a “tip” and the reference to “spending” can make the finding sound like payments by people, but there is no limit sentence. The measure includes moves between an owner’s own wallets.",
+   "fix": "Add: “Coins can move without changing owner.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
