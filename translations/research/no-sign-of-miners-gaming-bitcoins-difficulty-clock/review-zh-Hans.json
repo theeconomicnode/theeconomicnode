@@ -1,354 +1,361 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "zh-Hans",
- "translation_sha256": "1d327196bea37a563d1018c27ae5421c5492d79240b7aa270a50958b28c62146",
- "source_sha256": "081c52f9e48b7bd85e934d378c0a1ecd718814b4a888c330d662bf49bbcf2d9c",
+ "translation_sha256": "146e1709cad6609199469529c09caacabea6b34d0fd729720a42b1023ecc6dc5",
+ "source_sha256": "722638b7292a5770a863e9165d242fbb7ae44cdb4aea024e2278e64576f7d707",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 138999,
- "tokens_in": 37187,
- "tokens_out": 13338,
- "cost_usd": 0.1039,
+ "bytes_sent": 147963,
+ "tokens_in": 39272,
+ "tokens_out": 12955,
+ "cost_usd": 0.104,
  "usage": {
-  "prompt_tokens": 37187,
-  "completion_tokens": 13338,
-  "total_tokens": 50525,
+  "prompt_tokens": 39272,
+  "completion_tokens": 12955,
+  "total_tokens": 52227,
   "prompt_tokens_details": {
-   "cached_tokens": 10370,
+   "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 8227,
+   "reasoning_tokens": 7514,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation preserves the study’s broad conclusion, but several passages change the scope of the no-effect finding, obscure what was measured, or blur the distinction between a descriptive result and a formal test.",
+ "verdict": "Only after the fixes below. The translation currently changes the force of the headline, blurs the distinction between block intervals and recorded timestamps, and misstates several comparisons and limitations. In particular, the chart percentages and the disclosure about access to the confirmation data need correction before publication.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "segment": 5,
-   "problem": "“也没有发现对记录时间的推动” says no timestamp shift was found at all. In English, “big enough to matter” qualifies both the slowdown and the timestamp shift. “重置前” also drops “just before.”",
-   "fix": "比特币矿工一直面临一种诱惑：如果他们都在每两周一次的难度重置即将到来时放慢挖矿，之后挖矿对他们每个人都会更容易。我们检验了他们是否这样做。无论是出块放慢，还是区块记录时间推后，我们都没有发现幅度大到足以产生实质影响的情况。"
+   "segment": 1,
+   "problem": "“可能会联手” suggests that miners might take the action; the English first states that they had the ability to do so, then asks whether they did. “让它变慢” also leaves the standalone title unclear about what would slow down.",
+   "fix": "比特币矿工可以联手放慢出块。他们这样做了吗？"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 6,
-   "problem": "“上一个两周用了多长时间” sounds like measuring how long a fixed two weeks lasted. “让区块看起来更慢” also obscures that blocks appear to have been produced more slowly.",
-   "fix": "大约每两周，比特币就会根据上一轮出块实际用了多长时间，调高或调低挖矿难度。矿工可以关掉机器来拉长这段时间，也可以在最后一个区块里写入较晚的时间，让出块看起来更慢。"
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“可能会联手让它变慢” shifts from the miners’ ability to slow block production to the possibility that they might act together.",
+   "fix": "比特币矿工可以联手放慢出块。他们这样做了吗？"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 11,
-   "problem": "In the standalone finding, “推动了记录的时间” does not say which records are meant or that the recorded times were moved later.",
-   "fix": "<b>在比特币 2009 年至 2026 年的两周难度周期中，我们检验了其中一半，没有发现实质性迹象表明矿工曾集体放慢出块或推后区块记录的时间，以降低挖矿难度。</b>"
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“在每两周一次的调整之前一起放慢” drops both “all” and “just before.” The English example assumes that all miners slow down shortly before the adjustment.",
+   "fix": "如果所有矿工都在每两周一次的难度调整即将到来时放慢出块，那么调整后，每位矿工挖矿都会变得更容易。"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 14,
-   "problem": "“把长 5% 定为有意义的最小放慢幅度” leaves the reference for 5% unclear. The threshold is 5% longer in elapsed time than expected, not a 5% drop in the block production rate.",
-   "fix": "我们事先设定，用时比预期长 5%，才达到有实质意义的最小放慢幅度。"
+   "segment": 12,
+   "problem": "“区块时间和区块上所写的时间” can read as two names for the same timestamps. The standalone finding distinguishes the time between blocks from the times written on them.",
+   "fix": "<b>在比特币的 235 个两周周期中，从全网平均来看，无论是出块间隔还是区块所标的时间，都没有呈现出幅度大到足以产生实际影响的规律。</b>"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 15,
-   "problem": "“2018 年至 2021 年在受检周期中慢了 5.1%” makes the span of years, rather than last-day block production within that span, the thing that was slower.",
-   "fix": "单看 2018 年至 2021 年，在受检的周期中，重置前最后一天的出块比趋势慢了 5.1%。"
+   "segment": 25,
+   "problem": "“比特币的区块……慢了” replaces the English title’s plain description of transaction batches with an unexplained term and does not say what was slower: the rate at which new batches appeared.",
+   "fix": "比特币记录成批交易的间隔，在 14 天周期的最后一天比平常长 1.4%"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 16,
-   "problem": "“时钟推动” and “它本来应有的位置” obscure the measured comparison: the time written in the final block versus the estimated timestamp without the shift.",
-   "fix": "<b>我们没有发现幅度大到足以产生实质影响的时间戳推后。</b>各周期最后一个区块记载的时间，平均比我们估计的无此偏移时的时间晚 74 秒，约为有实质意义的 600 秒的八分之一。"
+   "segment": 26,
+   "problem": "“新区块变慢了吗” does not make clear that the question is whether new blocks came less frequently, rather than whether processing the blocks took longer.",
+   "fix": "两周周期临近结束时，新区块出得更慢吗？按天展示 235 个两周周期的平均值"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 19,
-   "problem": "“对所有矿工取平均” can be read as averaging measurements for individual miners. The study uses an aggregate for the whole network.",
-   "fix": "下文解释为什么这么小的痕迹出人意料，以及全网平均值可能掩盖什么。"
+   "segment": 27,
+   "problem": "“比特币从未比平常慢超过 1.4%” reads as a claim about Bitcoin generally. The limit applies to the average block-production times plotted for the 14 days.",
+   "fix": "折线图，14 天中每天一个点，每个点代表 235 个两周周期的平均值。按这些日均值，比特币出块最慢的是第 14 天，比平常慢 1.4%；其他各天的放慢幅度都没有超过这个数值。5% 处的虚线仅用于提供尺度参照。"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 23,
-   "problem": "In “放慢了出块，或把记录的时间推后到有意义的程度,” the threshold reads as applying only to the timestamp shift. The English applies it to both measured effects.",
-   "fix": "在我们检验的两周周期中，从全网平均结果来看，没有迹象表明矿工集体放慢了出块或推后了区块记录的时间，且幅度大到足以产生实质影响。"
+   "severity": "major",
+   "segment": 33,
+   "problem": "“比特币从未比平常慢超过 1.4%” reads as a claim about Bitcoin generally. The limit applies to the average block-production times plotted for the 14 days.",
+   "fix": "折线图，14 天中每天一个点，每个点代表 235 个两周周期的平均值。按这些日均值，比特币出块最慢的是第 14 天，比平常慢 1.4%；其他各天的放慢幅度都没有超过这个数值。5% 处的虚线仅用于提供尺度参照。"
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“比特币矿工整体上有所克制” frames the finding in terms of self-restraint and loses the specific action and collective comparison: whether miners slowed their mining together.",
-   "fix": "在横跨十七年的受检周期中，从全网平均结果来看，我们没有发现比特币矿工集体放慢挖矿的实质性迹象。"
+   "severity": "critical",
+   "segment": 48,
+   "problem": "“所标时间落后” can mean the recorded time lagged behind the reference and was therefore earlier. The chart shows timestamps that were later than expected.",
+   "fix": "比特币两周周期最后一个区块的所标时间，按年份分组平均比预期晚 32 至 131 秒"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 25,
-   "problem": "The standalone title “比特币区块……放慢” does not clearly identify what was slower: the rate at which blocks were produced.",
-   "fix": "比特币在挖矿难度重置前并未出块慢到足以产生实质影响"
+   "segment": 72,
+   "problem": "“一段年份的平均值，没有单独检验” does not identify what was averaged and can make the column, rather than the subgroup, sound like the unit of testing.",
+   "fix": "每根柱子表示用于检验的那一半数据中某一组年份的平均时间戳偏移。研究没有单独检验各年份组；另一半数据给出的数值不同（2022–26 年为 −12 秒）。"
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 39,
-   "problem": "“矿工整体上放慢，会把这个点抬向” does not clearly mark the slowdown as hypothetical. The English explains what the point would look like if miners slowed together, not what they did.",
-   "fix": "如果矿工集体放慢出块，最后一个点就会更接近 5% 处的虚线；虚线仅供比较幅度。"
+   "severity": "major",
+   "segment": 84,
+   "problem": "“给最后一天的 144 个区块计时” can imply direct timing of arrivals. “减去……同一比较” also leaves unclear that a value calculated using the same comparison is subtracted.",
+   "fix": "检验出块是否放慢时，我们根据区块所标的时间算出最后一天 144 个区块的用时，并与此前五天的出块节奏作比较。然后减去在周期中段按同样方法算出的差值；周期中段并不临近重置（<a href=\"/glossary/#last-day-slowdown\">定义</a>）。"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 47,
-   "problem": "In the standalone chart title, “每个时代” sounds like a claim about historical eras rather than the time groups displayed, and “重置” leaves what was reset unstated.",
-   "fix": "各时段内，比特币难度重置前最后一个区块的记录时间都只略微偏晚"
+   "segment": 85,
+   "problem": "“进入最后一个区块的间隔” and “离开它的间隔” do not clearly identify the two timestamp differences. “不读取” also obscures the limitation: recorded timestamps do not measure actual arrival times or clock changes.",
+   "fix": "在时钟检验中，我们比较前一个区块到最后一个区块、最后一个区块到后一个区块的两个时间间隔。最后一个区块的时间标得过晚，会使前一个间隔变长、后一个变短（<a href=\"/glossary/#timestamp-shift\">定义</a>）。这里比较的是区块所标时间之间的间隔，并不测量区块实际何时到达，也不测量时钟被调动了多少。"
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“按时代分列” gives the standalone chart text an unexplained period label. “被往后推了多少秒” also reads as a measured act of changing the timestamp rather than the amount by which the recorded time was later.",
-   "fix": "按时段分组，显示比特币各难度周期最后一个区块的记录时间平均偏晚多少秒。虚线标出 600 秒，也就是我们事先设定的最小有实质意义的偏晚幅度。"
+   "severity": "critical",
+   "segment": 91,
+   "problem": "“最多提前约两小时设定” can mean setting the timestamp two hours in advance or setting it earlier than the network clock. The English means the recorded time may be later than the network clock by up to about two hours, and may also be earlier.",
+   "fix": "区块所标的时间最多可比网络时钟晚约两小时，也可能比网络时钟早。"
   },
   {
    "id": "F14",
-   "severity": "major",
-   "segment": 49,
-   "problem": "“各时代最后一个时间戳” can mean the single last timestamp of each era. Each column actually averages the last-block timestamps’ shifts across the difficulty periods in that group.",
-   "fix": "开头改为：比特币难度重置：柱状图，按时段显示各难度周期最后一个区块的时间戳平均偏晚多少秒："
+   "severity": "critical",
+   "segment": 99,
+   "problem": "“不一定” means “not necessarily,” rather than saying that profitability is not clear. “放弃了自己的区块” can also imply surrendering blocks already mined, rather than forgoing blocks the miners might have found during the shutdown.",
+   "fix": "Opening: “是否划算并不明显。” Shutdown sentence: “矿工关掉机器后，就放弃了停机期间本可挖到的区块，而大部分好处归其他矿工。”"
   },
   {
    "id": "F15",
-   "severity": "major",
-   "segment": 60,
-   "problem": "“各时代最后一个时间戳” can mean the single last timestamp of each era, rather than the final timestamp of each difficulty period, averaged by time group.",
-   "fix": "开头改为：比特币难度重置：柱状图，按时段显示各难度周期最后一个区块的时间戳平均偏晚多少秒："
+   "severity": "critical",
+   "segment": 101,
+   "problem": "“没有发现有意义的平均推动” does not identify the measured result. In this answer, “push” refers to recorded block times being later, not an unspecified influence on the network.",
+   "fix": "我们考察了受检周期中全网的平均时间数据，没有发现区块所标时间的平均偏晚幅度大到足以产生实际影响。"
   },
   {
    "id": "F16",
-   "severity": "major",
-   "segment": 75,
-   "problem": "“受检半” is an opaque column label. It should identify the half of the difficulty periods used for the test.",
-   "fix": "受检的那一半周期：时间戳偏移（秒）"
+   "severity": "critical",
+   "segment": 103,
+   "problem": "“以后用更新的区块重新运行，会……” can read as an announcement that a rerun will take place. The English says how a rerun would be reported if it took place.",
+   "fix": "如果以后用较新的区块重新运行分析，我们会另行发布注明日期的更新；如果结果有变，就会发布新版本，同时保留本版本。"
   },
   {
    "id": "F17",
-   "severity": "major",
-   "segment": 76,
-   "problem": "“探索半” is an opaque column label. The figures in seconds come from the half of the difficulty periods used for exploration.",
-   "fix": "用于探索的那一半周期（秒；48、68、50 和 69 个周期）"
+   "severity": "critical",
+   "segment": 107,
+   "problem": "In the cited title, “比特币有时会变慢” turns a question about episodes in the past into a habitual or prospective claim and leaves the reader to guess that it refers to block production.",
+   "fix": "Replace the bracketed translation only: [比特币曾有过出块较慢的时候。那些时候手续费上涨了吗？]"
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 84,
-   "problem": "“进入……最后一个区块的间隔” and “离开它的间隔” do not identify the endpoints of the two measured time gaps.",
-   "fix": "在时钟检验中，我们比较了两个时间间隔：从前一个区块到周期最后一个区块，以及从最后一个区块到后一个区块。"
+   "severity": "critical",
+   "segment": 121,
+   "problem": "“用时的对数” omits the explicit natural logarithm in the H1 definition. “向前偏移” can be read as an earlier timestamp, but positive H2 denotes a shift toward a later time.",
+   "fix": "For H1: “最后一个窗口用时的自然对数（ln）”. For H2, replace “即 t<sub>h</sub> 的向前偏移” with “即对 t<sub>h</sub> 偏晚幅度的估计”."
   },
   {
    "id": "F19",
    "severity": "critical",
-   "segment": 89,
-   "problem": "“低于……5% 和 600 秒的影响” leaves the two thresholds attached to a single unspecified effect. The percentage applies to the slowdown measure and the seconds to the timestamp shift.",
-   "fix": "<b>小幅或孤立的影响。</b>这项检验无法排除单个矿工或矿池的孤立操纵，也无法排除低于相应预设门槛的影响：出块用时增幅小于 5%，或时间戳平均偏晚不到 600 秒。"
+   "segment": 123,
+   "problem": "“不利于所设定的平均影响的证据” can sound as if the evidence has an adverse effect on the phenomenon. “都能检测到” also risks promising detection rather than describing the tests’ detection capability.",
+   "fix": "按方案，这构成了反对“存在所设定的平均影响”这一判断的证据，而不只是“没有检测到影响”，因为每项检验可检出的影响幅度都远低于该门槛。"
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 102,
-   "problem": "“以后用更新的区块重新运行，会……” can read as a promise to rerun the study. The English states what would happen if there were a later rerun.",
-   "fix": "如果今后用更新的区块重新运行分析，结果会以注明日期的更新另行报告；如果结果有变，则会发布新版本，并保留本版本。"
+   "severity": "major",
+   "segment": 127,
+   "problem": "“同一数字” implies that the numerical values are identical. The protocol uses the same measure of detection capability on each half and obtains different values.",
+   "fix": "冻结的分析还根据用于确认的那一半数据自身的离散程度，按同样方法算出了检测能力：3.4%（对数为 0.033）和 80 秒。"
   },
   {
    "id": "F21",
-   "severity": "major",
-   "segment": 106,
-   "problem": "“当区块……变慢” obscures the block production rate. In the cited title, “比特币有时会变慢” also turns the historical “sometimes ran slow” into a general tendency.",
-   "fix": "当周期末的出块因矿工无法控制的原因而放慢时，手续费是否会像其他出块放慢之后那样上升？<span class=\"muted\">参见 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [比特币曾有出块较慢的时候。那时手续费上涨了吗？]。</span>"
+   "severity": "critical",
+   "segment": 133,
+   "problem": "“最后一天超额减去安慰剂 0.0155” can be read as saying that 0.0155 is the value to subtract. It is the result after subtraction.",
+   "fix": "最后一天的超额减去安慰剂对照值后，结果为 0.0155"
   },
   {
    "id": "F22",
    "severity": "critical",
-   "segment": 119,
-   "problem": "“两者都会判为已排除” can read as a formal classification of the exploration results. “Both would read ruled out” says what the classification would be if the same rule were applied to that half.",
-   "fix": "探索数据：H1 −0.0080，H2 −48 秒；如果套用同一判定规则，两项结果均对应“已排除”。"
+   "segment": 136,
+   "problem": "“各个矿池的相互抵消行为” can presuppose that offsetting behavior by the pools occurred. The English leaves the entire explanation unresolved, including whether there was offsetting behavior that hid an effect.",
+   "fix": "尚未弄清是否有个别矿池的行为相互抵消，从而掩盖了较小或孤立的影响。"
   },
   {
    "id": "F23",
-   "severity": "major",
-   "segment": 130,
-   "problem": "“链上显示的情况” uses the abbreviated term without identifying the chain. This is the first use of the short form in the supplied segments, and the glossary requires a first-use gloss.",
-   "fix": "观察是对比特币区块链（由区块相连而成的公开记录，简称“链”）上显示的情况进行计数"
+   "severity": "critical",
+   "segment": 141,
+   "problem": "“最多提前约两小时设定” can reverse the direction of the permitted difference or imply that the act of setting the timestamp takes place in advance.",
+   "fix": "区块所标的时间最多可比网络时钟晚约两小时，也可能比网络时钟早。"
   },
   {
    "id": "F24",
-   "severity": "critical",
-   "segment": 133,
-   "problem": "“对……不成立的证据” presents the result as evidence that the effects do not exist. The English refers to evidence against effects of the specified economically meaningful sizes.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-N1\">发现 3</a> · 分类 · <b>得到支持</b></span><br>研究结果：H1 已排除；H2 已排除（有证据表明，平均影响未达到各自预先设定的经济意义门槛）。"
+   "severity": "major",
+   "segment": 144,
+   "problem": "“包含进入以新难度挖出的第一个区块的间隔” obscures exactly which gap the last window includes. It spans the last block of one period and the first block mined at the new difficulty.",
+   "fix": "窗口 14 到下一个周期的第一个区块为止，因此包含从本周期最后一个区块到下一个周期第一个按新难度挖出的区块之间的间隔。"
   },
   {
    "id": "F25",
    "severity": "critical",
-   "segment": 134,
-   "problem": "“不存在” reads as a categorical claim of absence rather than the study’s interpretation of what it found. The status “未解决” also does not use the glossary label for “Unresolved,” and the prose should describe the question as not yet settled.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-I1\">发现 4</a> · 解读 · <b>无定论</b></span><br>未见围绕难度时钟的、具有经济意义的系统性协调；各矿池的行为是否相互抵消，从而掩盖了更小或孤立的影响，尚未弄清。"
+   "segment": 150,
+   "problem": "“高度可被 2,016 整除再减一” can be read as first taking the height of the last block to be divisible by 2,016. The last block’s height is one less than a multiple of 2,016.",
+   "fix": "一个周期最后一个区块（区块高度等于 2,016 的某个整数倍减一）"
   },
   {
    "id": "F26",
-   "severity": "major",
-   "segment": 136,
-   "problem": "“进入以新难度挖出的第一个区块的间隔” obscures the boundary gap included in window 14.",
-   "fix": "窗口 14 结束于下一个周期的第一个区块，因此包含从本周期最后一个区块到下一个周期首个以新难度挖出的区块之间的时间间隔。"
+   "severity": "critical",
+   "segment": 152,
+   "problem": "“查看确认数据之前” makes an explicit claim that the confirmation data had not been viewed. The English heading leaves the object of “looking” unstated, and the documented sequence establishes only that the tests were fixed before the confirmation results were computed.",
+   "fix": "在看到确认结果前，我们定下了哪些检验"
   },
   {
    "id": "F27",
    "severity": "major",
-   "segment": 139,
-   "problem": "“这个问题提出之前” changes the documented milestone from filing the research question to first asking it.",
-   "fix": "区块表是在这个研究问题登记之前，为我们关于手续费和区块供应的研究收集的。"
+   "segment": 153,
+   "problem": "“提出” dates the posing of the question, not its formal recording. The date in the English is the filing date.",
+   "fix": "这个研究问题于 2026 年 12 月 14 日登记。按时间顺序："
   },
   {
    "id": "F28",
    "severity": "critical",
-   "segment": 142,
-   "problem": "“高度能被 2,016 整除再减一” can be read as saying the last block’s own height is divisible by 2,016. Its height is one less than a multiple of 2,016.",
-   "fix": "一个周期最后一个区块（其区块高度比 2,016 的整数倍少一）"
+   "segment": 207,
+   "problem": "“排除零并不是一项单独冻结的决定” makes the caveat sound like a decision about whether zero was excluded. The caveat is that exclusion of zero was not a separate pre-specified decision criterion.",
+   "fix": "但冻结的方案并未把区间是否排除零另列为一项判定标准"
   },
   {
    "id": "F29",
    "severity": "major",
-   "segment": 145,
-   "problem": "“提出” dates when the question was raised, not when it was filed, which is the event in the English timeline.",
-   "fix": "这个研究问题于 2026 年 12 月 14 日登记。按时间顺序："
+   "segment": 209,
+   "problem": "“进入下一个周期第一个区块的间隔” does not say where that interval starts. The included interval crosses the boundary between periods.",
+   "fix": "与最后一个窗口一样，这项比较也包括从本周期最后一个区块到下一个周期第一个区块的时间间隔。"
   },
   {
    "id": "F30",
    "severity": "critical",
-   "segment": 201,
-   "problem": "“比最后一天的其余部分快 0.6%，这是与周期中段同一度量相比的结果” first states 0.6% as a direct within-day difference. The comparison with the middle of the period is part of what that number measures.",
-   "fix": "<b>最后两小时：</b>以周期中段按同样方式得出的差异为基准，周期最后 12 个区块相对于最后一天的其余区块，出块快 0.6%（范围 −5.7% 至 +4.8%；描述性）。"
+   "segment": 213,
+   "problem": "“两半都给出相同的结果” can mean the two halves agree with each other. The English says the rerun reproduces each half’s own original results.",
+   "fix": "我们发布其中的区块高度和时间两列，分析只读取这两列。仅用这两列重新运行，就能分别复现两半数据各自的原始结果。"
   },
   {
    "id": "F31",
-   "severity": "critical",
-   "segment": 217,
-   "problem": "“两项检验……没有达到有意义的程度” says the tests themselves failed to reach a meaningful level. The chart’s finding is that the measured effects fell well short of their thresholds.",
-   "fix": "比特币难度重置的两项检验结果都远低于各自有实质意义的门槛"
+   "severity": "major",
+   "segment": 215,
+   "problem": "“延迟开工的矿工（‘挖矿空档’）” attaches the term to the miners, but “mining gaps” names the gaps created by delaying the start of mining.",
+   "fix": "<a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> 对矿工延迟开始挖矿所形成的“挖矿空档”进行了建模"
   },
   {
    "id": "F32",
-   "severity": "major",
-   "segment": 219,
-   "problem": "In the alt text, “最后一天变慢” does not name block production as the measured quantity, and “时间戳被推后” reads as an observed action rather than an estimate of how late the timestamp was.",
-   "fix": "确认数据的结果：最后一天出块慢 +1.6%（−0.7% 至 +3.9%）；最后一个区块的时间戳估计偏晚 +74 秒（+18 至 +132 秒）。"
+   "severity": "critical",
+   "segment": 215,
+   "problem": "“据提议这可以堵上” presents the proposed change’s ability to stop the attack as part of the claim. The English states the proposal’s purpose and says this study did not test whether it would work.",
+   "fix": "Replace “据提议这可以堵上由多数算力发动的时间扭曲攻击；我们不检验它是否能做到” with “这项提案旨在防范掌握多数算力的矿工发动的时间扭曲攻击；本研究没有检验该提案能否奏效”."
   },
   {
    "id": "F33",
    "severity": "major",
    "segment": 221,
-   "problem": "“最后一天的区块变慢” does not name the measured quantity: the time required to produce blocks on the last day.",
-   "fix": "<tspan font-weight=\"650\">最后一天出块放慢幅度（主检验）：</tspan> +1.6%（−0.7% 至 +3.9%）"
+   "problem": "“放弃了自己的区块” can suggest surrendering existing blocks, and “变容易的挖矿……属于每一位矿工” does not say clearly that every miner shares the benefit of the lower difficulty.",
+   "fix": "关掉机器的矿工会放弃在停机期间本可挖到的区块。之后挖矿变容易，所有矿工都能从中受益，包括继续挖矿的矿工。"
   },
   {
    "id": "F34",
-   "severity": "major",
-   "segment": 223,
-   "problem": "“最后一天的区块变慢” reads as a finding of a slowdown, although the negative estimate in this row is for the same signed measure and points in the other direction.",
-   "fix": "<tspan font-weight=\"650\">最后一天出块放慢幅度（数据的另一半）：</tspan> −0.8%（−3.0% 至 +1.5%）"
+   "severity": "critical",
+   "segment": 226,
+   "problem": "In the description of the proposed rule, “早两个多小时” can mean a little over two hours. The English specifies a strict limit: no more than two hours earlier.",
+   "fix": "按这项提案，一个周期的第一个区块所标的时间，最多只能比前一个区块所标的时间早两小时。"
   },
   {
    "id": "F35",
    "severity": "major",
-   "segment": 225,
-   "problem": "The repeated alt text leaves block production unstated in “最后一天变慢” and presents the estimated timestamp shift as an observed action in “时间戳被推后.”",
-   "fix": "确认数据的结果：最后一天出块慢 +1.6%（−0.7% 至 +3.9%）；最后一个区块的时间戳估计偏晚 +74 秒（+18 至 +132 秒）。"
+   "segment": 228,
+   "problem": "“比特币的放慢” does not tell a standalone reader what slowed down. The chart compares a slowdown in block production and a delay in the times written on blocks with their respective thresholds.",
+   "fix": "比特币出块放慢和区块所标时间偏晚的幅度，都远低于各自具有实际意义的门槛"
   },
   {
    "id": "F36",
-   "severity": "major",
-   "segment": 227,
-   "problem": "“最后一天的区块变慢” describes blocks as slowing instead of naming the block production measure.",
-   "fix": "最后一天出块放慢幅度"
+   "severity": "critical",
+   "segment": 230,
+   "problem": "“区块变慢达到 32%。区块上的时间标晚达到 12%” can be read as a 32% slowdown and a 12% delay. These percentages are shares of two different thresholds, not the measured changes themselves.",
+   "fix": "每根柱子表示一项结果占其各自门槛的比例。100% 处的虚线表示事先设定的最小有实际意义的幅度。出块放慢的幅度为其门槛的 32%，区块所标时间偏晚的幅度为其门槛的 12%。两项指标的单位不同，不能直接比较。"
   },
   {
    "id": "F37",
-   "severity": "major",
-   "segment": 231,
-   "problem": "“最后一天的区块变慢” reads as asserting a slowdown, rather than labeling the signed block production measure for the exploration half.",
-   "fix": "最后一天出块放慢幅度"
+   "severity": "critical",
+   "segment": 236,
+   "problem": "“区块变慢达到 32%。区块上的时间标晚达到 12%” can be read as a 32% slowdown and a 12% delay. These percentages are shares of two different thresholds, not the measured changes themselves.",
+   "fix": "每根柱子表示一项结果占其各自门槛的比例。100% 处的虚线表示事先设定的最小有实际意义的幅度。出块放慢的幅度为其门槛的 32%，区块所标时间偏晚的幅度为其门槛的 12%。两项指标的单位不同，不能直接比较。"
   },
   {
    "id": "F38",
-   "severity": "major",
-   "segment": 235,
-   "problem": "“该检验为‘已排除’” can mean the test itself was excluded. “Ruled out” is the outcome assigned to the specified effect.",
-   "fix": "当整个区间都在虚线左侧时，该项检验的结果归为“已排除”。"
+   "severity": "critical",
+   "segment": 246,
+   "problem": "“与它自己的那一条线比较” can direct readers to compare a point with its own 95% interval, since the preceding sentences call the interval a line. The English directs readers to compare each result with its own threshold.",
+   "fix": "所以每个点只能与该指标各自的门槛比较。"
   },
   {
    "id": "F39",
-   "severity": "major",
-   "segment": 242,
-   "problem": "The table label “最后一天变慢” leaves out what was measured and can read as the day itself becoming slower.",
-   "fix": "最后一天出块放慢幅度"
+   "severity": "critical",
+   "segment": 270,
+   "problem": "“排除零并不是一项单独冻结的决定” obscures the distinction between an observed interval excluding zero and a decision criterion fixed before the test.",
+   "fix": "该区间不含零，但冻结的方案并未把区间是否排除零另列为一项判定标准，而且先探索的那一半数据没有显示同样的规律（−48 秒，区间含零）。"
   },
   {
    "id": "F40",
-   "severity": "major",
-   "segment": 248,
-   "problem": "The repeated label “最后一天变慢” neither identifies block production nor makes clear that it names a measure that can be negative.",
-   "fix": "最后一天出块放慢幅度"
+   "severity": "critical",
+   "segment": 273,
+   "problem": "“把这条直线拉高（+1.4%）” assigns +1.4% to the amount by which the fitted line was pulled up. It is the last day’s measured deviation from that line. “考虑了周期内算力的增长” also makes growth sound observed rather than something the fit allows for.",
+   "fix": "Replace the first phrase about the line with “与用全部十四天的数据拟合的直线比较（这种拟合允许周期内算力增长反映在趋势中）”. Replace the comparison with “这里用全部十四天的数据拟合一条直线；最后一天的出块用时相对这条线的偏差为 +1.4%，而该天的数据本身也会拉高这条线”."
   },
   {
    "id": "F41",
    "severity": "critical",
-   "segment": 262,
-   "problem": "“已考虑到周期内算力的增长” suggests growth was observed and accounted for, whereas the trend line allows for possible growth. The placement of “+1.4%” also makes it look like the amount by which the fitted line was pulled up, rather than the last day’s deviation from that line.",
-   "fix": "用全部十四天的数据拟合一条趋势线，以容纳周期内算力可能出现的增长。……这条曲线是描述性的，衡量的不是检验中的同一指标：图中，最后一天的用时比按全部十四天拟合的趋势线高 1.4%，而最后一天的数据本身也会拉高这条线；检验则先将最后一天与此前五天的趋势相比，再减去在周期中段用同样方法得到的差值，结果为 +1.6%。"
+   "segment": 274,
+   "problem": "“较早的那一半” reads as the chronologically earlier half of the observation period. The figures come from the interleaved half that was explored first.",
+   "fix": "而先探索的那一半数据给出的各时期数值不同。"
   },
   {
    "id": "F42",
-   "severity": "critical",
-   "segment": 263,
-   "problem": "“较早的那一半” can be read as the chronologically earlier periods. The comparison is with the alternating half explored first, not with an earlier historical sample.",
-   "fix": "这些时段的划分事先已有说明，但并未分别做检验；先用于探索的那一半周期，在各时段得出了不同的数值。"
+   "severity": "major",
+   "segment": 281,
+   "problem": "“向每位矿工提供了……共同回报” can imply that the rule directly pays a reward for coordinated slowing. The English describes a shared benefit of easier mining alongside a cost borne by miners who slow down.",
+   "fix": "按比特币的难度规则，如果矿工一起放慢出块，所有矿工都能从随后的难度降低中受益，但参与放慢的矿工要自行承担成本。"
   },
   {
    "id": "F43",
-   "severity": "critical",
-   "segment": 268,
-   "problem": "“能把这些解释区分开的是” states the ability as a fact and drops the hypothetical framing of the proposed comparison.",
-   "fix": "如果把每个矿池在每次重置前后的出块数量和时间戳，同其他节点独立记录的区块到达时间作比较，就有办法区分这些解释。这可能发现全网平均值掩盖的行为，但不能证明矿工的意图。"
+   "severity": "major",
+   "segment": 283,
+   "problem": "“针对的就是它，而本研究不检验它” leaves two consecutive pronouns with different referents and can make it sound as though BIP 54 targets the difficulty rule itself.",
+   "fix": "拟议中的 <a href=\"https://bips.dev/54\">BIP 54</a> 旨在防范时间扭曲攻击，本研究并未检验这项修正方案。"
   },
   {
    "id": "F44",
    "severity": "major",
-   "segment": 273,
-   "problem": "“比特币矿工整体上有所克制” substitutes self-restraint for the measured question of whether miners collectively slowed their mining.",
-   "fix": "在横跨十七年的受检周期中，从全网平均结果来看，我们没有发现比特币矿工集体放慢挖矿的实质性迹象。"
+   "segment": 286,
+   "problem": "“在那里，时间是原因” turns block timing into time in the abstract. “全网没有发现” then makes the network, rather than the researchers, the subject of the finding.",
+   "fix": "在那项研究中，出块节奏是影响手续费的原因。本研究问的是，矿工自身是否影响了出块节奏或区块所标的时间。从全网平均来看，我们没有发现幅度大到足以产生实际影响的出块放慢或所标时间偏晚。"
   },
   {
    "id": "F45",
    "severity": "major",
-   "segment": 284,
-   "problem": "“使币面临被攻击的风险” leaves “币” unglossed on its first supplied use. A reader can take it to mean a currency, rather than separate pieces of bitcoin.",
-   "fix": "这种策略会使币（即一份份独立的比特币，大小不限）面临被攻击的风险"
+   "segment": 327,
+   "problem": "“外部 AI 审查，方法与编辑” can be read as listing editing among the activities performed by AI. The English identifies the two kinds of review: methods review and editorial review.",
+   "fix": "外部 AI 审查：方法审查与编辑审查（AI 审查，不是同行评审）"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 328,
+   "problem": "“方法与编辑” does not clearly say that both kinds of review were completed and accompanied by the authors’ responses.",
+   "fix": "已完成（2026 年 12 月 15 日）：方法审查与编辑审查，附我们的回应"
   }
  ],
  "could_not_verify": [
-  "The rendered page order and which charts are shared outside the article were not supplied. First-use and standalone checks are based on the numbered segments and their labels.",
-  "The approved Chinese title of the linked study in segment 106 and the published Chinese labels on the linked measures page were not supplied, so exact cross-page matches could not be checked."
+  "Whether the translated title of the linked fees study in segment 107 matches the title on its published Simplified Chinese page.",
+  "How chart text appears in the rendered graphics, including whether any supplied labels are clipped."
  ],
  "responses": {}
 }
