@@ -1,13 +1,25 @@
 # Research MCP server
 
-A read-only [Model Context Protocol](https://modelcontextprotocol.io) server that lets AI tools search and cite our
-published research. It runs as a Cloudflare Worker (free plan) at
+A read-only [Model Context Protocol](https://modelcontextprotocol.io) server that lets an AI tool search our
+published research and cite it correctly. It runs as a Cloudflare Worker (free plan) at
 `https://ten-research-mcp.theeconomicnode.workers.dev/mcp` and reads only the public website's machine-readable files
 (`/research/catalogue.json`, `/methods/measures/measures.json`, `/data/…`, `/research-index.json`, `cite.bib`, `cite.ris`),
-so it can never show anything that is not already published there. No keys, accounts, state or query logs.
+so it can never show anything that is not already published there. No keys, no accounts, and no record of what you ask on our side.
 
-Tools: `search_research`, `get_study`, `list_findings`, `get_measure`, `get_dataset`, `read_data`, `get_citation`,
-`search_research_index`. Transport: Streamable HTTP, stateless JSON, protocol 2026-07-28 (per-request metadata,
+Tools, and what each returns:
+
+- `search_research`: matching studies and methods notes, each with its question, finding and what it does not show.
+- `get_study`: one study in full: findings with evidence labels, limits, data, code and how to cite it.
+- `list_findings`: single findings across studies, filtered by study, evidence label or words.
+- `get_measure`: how a published number is defined, with its limits.
+- `get_dataset`: the open data behind a study: files, columns, download links and starter code.
+- `read_data`: rows from one data file, 200 at a time.
+- `get_citation`: the citation, DOI, BibTeX or RIS for a study.
+- `search_research_index`: our reading list of outside research, each work with a plain note on what it found and how solid it is.
+
+Evidence labels: confirmatory means tested against a rule written down before the test was run; exploratory means found while looking; interpretive means our reading of what the results mean.
+
+Technical details. Transport: Streamable HTTP, stateless JSON, protocol 2026-07-28 (per-request metadata,
 `server/discover`) and the earlier initialize-based versions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05.
 
 - Run over stdio (for clients and directories that start a local process): `node tools/mcp/stdio.mjs`; container: `docker build -t ten-research-mcp . && docker run -i --rm ten-research-mcp` from the repository root (`Dockerfile`).

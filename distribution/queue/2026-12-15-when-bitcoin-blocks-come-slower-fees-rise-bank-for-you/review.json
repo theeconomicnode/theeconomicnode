@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-for-you",
+ "post_sha256": "e5e33556a5aea0ade572ef6894ad250945d3e01a4015a2bcebceea18ba77c703",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "3ed819be7c48b951dd73a912a03ce1ee9e859bdd5176cce814fedadcf0cba724",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0277,
+ "usage": {
+  "prompt_tokens": 27151,
+  "completion_tokens": 5635,
+  "total_tokens": 32786,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5121,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The figures match the study, but the comparison and the price being measured need clearer context.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A tenth fewer batches” and “79% higher” do not say what the periods are compared with. The study compares each period with the one before it.",
+   "fix": "Replace the finding sentence with: “When Bitcoin made a tenth fewer batches a day than before, the cheapest prices were about 79% higher, far more than the dearest.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“The price of room on Bitcoin” does not explain what the room is for.",
+   "fix": "Replace the opening with: “Would cheap and dear prices for Bitcoin transaction space move alike?”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

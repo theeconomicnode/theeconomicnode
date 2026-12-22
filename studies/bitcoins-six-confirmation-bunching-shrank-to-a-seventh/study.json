@@ -1,0 +1,306 @@
+{
+ "id": "F17",
+ "slug": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
+ "kind": "study",
+ "title": "After an hour, was bitcoin spent more often than usual?",
+ "version": "1.1",
+ "date": "2026-12-21",
+ "reader_question": "Do Bitcoin transactions still need 6 confirmations to finalize?",
+ "question": "From January 2015 to November 2026, how strongly do coin spends on Bitcoin bunch at six to seven blocks of age relative to neighboring ages, did that bunching exist in 2015-18, fade by 2022-25, and differ by coin value?",
+ "short_answer": "From 2015 to 2018, coins on Bitcoin were spent more often at about an hour old than slightly sooner or later. That bump then mostly faded. The record cannot show whether anyone ever waited.",
+ "finding_sentence": "More coins than expected were spent on Bitcoin about an hour after arriving in the four years from 2015; by 2025 only a small part of that bump was left.",
+ "does_not_show": "Bitcoin's record shows coins, not people, so this finding cannot show that anyone ever waited an hour, or waits less now.",
+ "why_it_matters": "When a payment counts as final is a question for any money, and on Bitcoin no rule answers it: each service picks its own wait.",
+ "for_you": "Bitcoin's record lists coins and the blocks they moved in, not what anyone decided. This finding is about reading that record, not how long to wait. When a payment counts as final is a question for any money, and on Bitcoin no rule answers it: each service picks its own wait. Picture parcels leaving a warehouse. For years, more leave three days after they arrive than after two days or four. Then that bump fades. The shipping dates alone cannot say why. Sellers may ship sooner, later, or from somewhere you cannot see.",
+ "discovery": {
+  "number": "26 → 4 per 100",
+  "sentence": "More coins than expected were spent on Bitcoin about an hour after arriving in the four years from 2015; by 2025 only a small part of that bump was left."
+ },
+ "surprise": {
+  "text": "On Bitcoin in 2015–18, coins of 1 bitcoin or more showed a smaller one-hour bump than mid-size coins, not a bigger one."
+ },
+ "counterargument": "Services may simply have changed their own rules. If large exchanges moved from an hour's wait to a shorter one, the one-hour bump would shrink without any one person changing anything.",
+ "finding_type": "supported (existed 2015–18; shrank by 2022–25; largest coins not stronger); contradicted (faded by 2022)",
+ "outcome": "H1 supported; H2 contradicted; H2b supported; H3 supported",
+ "unit": "calendar months x value band x spend age in blocks",
+ "population": "Every transaction input spending an earlier output, outside the 1-in-100 discovery sample (ages 0 to 24 blocks)",
+ "period": "2015-01 to 2026-11",
+ "claim_type": "descriptive",
+ "territory": "Human economic behavior",
+ "provenance": {
+  "block_range": [
+   336000,
+   980170
+  ],
+  "test_code_sha256": "75a9bf9646e7cad55c502318723bcb1d2fa0f4c4eb93debd020e42469368c4a2",
+  "scan_code_sha256": "dcfc675b7505140319afd28381c7755b4b434a0c1e63107e80ea726bbd5d954b",
+  "results_sha256": "d853ad0445a64d44915b2c9781a7e6281f42804200948bfb57431a9fe4ddf2ca",
+  "run_utc": "2026-12-15T11:34Z"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "4891107a2e077ab66069ce667e5104c7076a58e3fe0c703f00e3c349be36a82d",
+  "manifest": "protocol/MANIFEST-PDEC14.txt",
+  "manifest_sha256": "6c35be6afda4a8d0af340bbce60b2722d759b4c366f4e62bdb4b2d5a0178813c",
+  "attested_block": 980169
+ },
+ "limitations": [
+  "Spends, not decisions: no claim that anyone waited deliberately or stopped waiting.",
+  "Custodial and exchange-internal waiting is invisible on chain.",
+  "One automated spender can create bunching; placebo ages and value bands guard against it imperfectly.",
+  "H2 is decided by the B1 baseline; B2 sits 3 to 4 points lower in 2022-25 and would make H2 inconclusive.",
+  "Coin value is not payment value; H3 says nothing about waits deeper than six blocks.",
+  "The public chronology of service confirmation policies (descriptive context in the protocol, deciding nothing) is not included in v1.0; recorded as follow-up."
+ ],
+ "references": [
+  {
+   "citation": "Hicks, Oglio, Nesterenko and Sharma (2025), When can you trust Bitcoin? Value-dependent block confirmation to determine transaction finality, arXiv 2511.15421",
+   "url": "https://arxiv.org/abs/2511.15421"
+  }
+ ],
+ "keywords": [
+  "confirmations",
+  "finality",
+  "settlement",
+  "conventions",
+  "six blocks"
+ ],
+ "charts": [
+  {
+   "file": "bars.svg",
+   "figure": "chart-bars",
+   "caption": "From 2015 to 2018, more coins on Bitcoin were spent about an hour after arriving than just before or after that point. Several years later, the difference had mostly gone.",
+   "alt": "One bar per year, 2015 to 2025. Tall bars mean many more coins on Bitcoin were spent an hour after arriving than just before or after. The first four bars are tall. The last three are very short, so that difference had mostly gone."
+  },
+  {
+   "file": "monthly.svg",
+   "figure": "chart-monthly",
+   "caption": "Month by month, the extra spending of coins six to seven blocks old faded on Bitcoin from 2015 to 2026, with the best-fitting single step down in November 2018.",
+   "alt": "Bitcoin spending used to rise one hour after coins arrived. The monthly line shows this rise fading from 2015 until almost nothing is left. It is mostly lower after November 2018, where a dashed line is drawn."
+  },
+  {
+   "file": "years.svg",
+   "figure": "chart-years",
+   "caption": "Coins on Bitcoin (separate pieces of bitcoin) were spent unusually often at about an hour old every year from 2015 to 2018. That bump later shrank to about a seventh.",
+   "alt": "Yearly dots for Bitcoin fall from high in 2015 to near zero in 2026. They measure the jump in spending of coins about an hour old. In 2022 to 2025 the jump was about a seventh of its size in 2015 to 2018.",
+   "page_only": true
+  },
+  {
+   "file": "bands.svg",
+   "figure": "chart-bands",
+   "caption": "On Bitcoin from 2015 to 2018, coins were spent more often an hour after arriving than just before or after. This was less true of the largest coins than of medium ones.",
+   "alt": "On Bitcoin from 2015 to 2018, medium coins were spent more often an hour after arriving than just before or after. The largest coins showed a smaller difference. Two dots left of zero show how much smaller, measured in two ways.",
+   "page_only": true
+  }
+ ],
+ "key_chart": {
+  "file": "bars.svg",
+  "figure": "chart-bars",
+  "caption": "From 2015 to 2018, more coins on Bitcoin were spent about an hour after arriving than just before or after that point. Several years later, the difference had mostly gone.",
+  "alt": "One bar per year, 2015 to 2025. Tall bars mean many more coins on Bitcoin were spent an hour after arriving than just before or after. The first four bars are tall. The last three are very short, so that difference had mostly gone."
+ },
+ "measures": [
+  "six-confirmation-bunching"
+ ],
+ "open_questions": [
+  {
+   "id": "six-confirmations-services",
+   "text": "Did the published waiting rules of exchanges and payment services change at the same time as Bitcoin's extra spending of hour-old coins shrank?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "PF17 sees spends only; the policy chronology is descriptive context."
+   }
+  },
+  {
+   "id": "six-confirmations-large-coins",
+   "text": "Were Bitcoin's largest coins spent unusually often at ages beyond an hour, which this study did not test?",
+   "origin": {
+    "type": "unexpected_finding",
+    "note": "H3: 1 BTC+ minus mid -15.5 points, interval wholly below 0."
+   }
+  }
+ ],
+ "what_it_adds": "Among the work we reviewed, we found no measurement of how strongly Bitcoin spending bunches at six confirmations, or how that changed over time and by coin value; this study adds one for every spend from 2015 to November 2026, with its tests fixed in advance.",
+ "changelog": [
+  {
+   "date": "2026-12-21",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.1",
+   "type": "revision",
+   "text": "Headline changed from \"On Bitcoin, coins an hour old were spent unusually often, then far less so\" to \"After an hour, was bitcoin spent more often than usual?\". The finding sentence changed from \"Extra spending of coins at six blocks old, clear in 2015 to 2018, had shrunk to about a seventh by 2022 to 2025 on our main measure.\" to \"From 2015 to 2018, more coins on Bitcoin were spent about an hour after arriving than just before or after that point. Several years later, the difference had mostly gone.\" The article was rewritten in shorter sentences and a new order. The earlier article text, the yearly chart with its intervals and the full list of limits moved word for word to \"Methods and full results\". A new main chart draws the same yearly values as plain bars, with the averages of the four early and the four late years. The page address is unchanged.",
+   "why": "Plainer wording and layout",
+   "affects_conclusion": false,
+   "affects": "Wording, order and chart presentation. No number, finding, period or limit changed."
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-15",
+   "brief_sha256": null,
+   "cost_usd": 0.1299,
+   "file": "reviews/outside-methods-openai-2026-12-15.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-15",
+   "brief_sha256": null,
+   "cost_usd": 0.0674,
+   "file": "reviews/outside-editorial-openai-2026-12-15.md"
+  }
+ ],
+ "prior_work": [
+  {
+   "citation": "Hicks, Oglio, Nesterenko and Sharma (2025), When can you trust Bitcoin? Value-dependent block confirmation to determine transaction finality, arXiv 2511.15421",
+   "status": "read",
+   "how": "full text (arXiv v1), read December 14, 2026",
+   "url": "https://arxiv.org/abs/2511.15421",
+   "data": "simulated fork rates (100 miners) and pool shares over the latest 1,000 blocks (June 2025)",
+   "period": "2025",
+   "finding": "Normative model: the minimum confirmation depth rises with transaction value and network delay; about 6 blocks for a $100 transaction at 1 second of delay.",
+   "comparison": "A model of how deep a transaction should be; we measure when coins were actually spent, by age in blocks and by coin value, 2015 to 2026. It does not observe waiting or service policies.",
+   "note": "Our largest coins showed less six-block bunching, which does not contradict the model: it says nothing about waits beyond six blocks."
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-14",
+  "where": [
+   "web search across academic indexes and arXiv (December 12, 2026, prior research check)",
+   "stage B reading before the freeze (December 14, 2026)"
+  ],
+  "terms": [
+   "bitcoin confirmation depth payment value empirical",
+   "how many confirmations users wait before spending",
+   "bitcoin finality confirmations exchanges"
+  ],
+  "not_included": []
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Second baseline (smooth curve over ages 3 to 14) instead of the deciding one",
+   "result": "holds",
+   "note": "D interval wholly above 0 in every year 2015 to 2018 under both baselines."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Second baseline",
+   "result": "holds",
+   "note": "Ratio 0.009: the decline is larger, close to nothing left."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Independent recount of ages and value bands (four 2,000-block stretches)",
+   "result": "holds",
+   "note": "749 of 749 cells equal; no change to any input."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Second baseline",
+   "result": "weakens",
+   "note": "B2 sits 3 to 4 points lower in 2022 to 2025; the fading test would be inconclusive rather than contradicted."
+  },
+  {
+   "finding": "F4",
+   "alternative": "Second baseline",
+   "result": "holds",
+   "note": "1 BTC+ minus mid-size -13.3 points (point estimate)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In every year 2015 to 2018, coin spends at ages six to seven blocks exceeded what neighboring ages predict, net of placebo ages (W 21.0 to 30.0 points).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF17 H1"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The 2022 to 2025 bunching was 0.14 of its 2015 to 2018 size (0.11 to 0.17).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF17 H2b"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "contradicted",
+   "text": "The bunching had not fallen inside +-5 points by 2022 (+7.7 points).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF17 H2"
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Coins of 1 BTC or more showed 15.5 points less six-block bunching than 100,000 to 10 million sat coins, 2015 to 2018.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF17 H3",
+    "note": "frozen rule: supported unless the interval lies wholly above 0; the negative direction is an observation, not a tested claim"
+   }
+  }
+ ],
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "settlement conventions",
+   "waiting for confirmations"
+  ],
+  "measurement": [
+   "spend age in blocks",
+   "bunching against neighboring ages"
+  ]
+ },
+ "related": [],
+ "connections": [],
+ "depends_on": [],
+ "mentions": [
+  {
+   "name": "Bitcoin: A Peer-to-Peer Electronic Cash System (Nakamoto, 2008)",
+   "text": [
+    "original Bitcoin paper"
+   ],
+   "url": "https://bitcoin.org/bitcoin.pdf"
+  },
+  {
+   "name": "Bitcoin Wiki: Confirmation",
+   "text": [
+    "classic Bitcoin client showed a transaction as unconfirmed until it was six blocks deep"
+   ],
+   "url": "https://en.bitcoin.it/wiki/Confirmation"
+  },
+  {
+   "name": "Hicks, Oglio, Nesterenko and Sharma (2025)",
+   "text": [
+    "Hicks and co-authors"
+   ],
+   "url": "https://arxiv.org/abs/2511.15421"
+  }
+ ],
+ "search_title": "After an hour, was bitcoin spent more often than usual?",
+ "search_description": "No rule of Bitcoin ever required 6 confirmations. Coins about an hour old were spent unusually often in 2015–18, far less by 2022–25. Not a safety finding.",
+ "quote_line": {
+  "finding": "More coins than expected were spent on Bitcoin about an hour after arriving in the four years from 2015; by 2025 only a small part of that bump was left.",
+  "limit": "Bitcoin's record shows coins, not people, so this finding cannot show that anyone ever waited an hour, or waits less now."
+ }
+}
