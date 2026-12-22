@@ -282,6 +282,14 @@ def main(argv):
                     log(f'[{post.id}] {p}: spacing mirror posts; next one after {wait:%Y-%m-%d %H:%M} UTC')
                     continue
             parts = q.mirror_parts(post, p) if p in q.MIRRORS else post.parts(p)
+            if p == 'nostr' and post.data.get('video'):
+                # Nostr has no video upload: the note links the YouTube upload, so it waits until that is out.
+                yt = state.get(post.id, 'youtube') or {}
+                if yt.get('status') != 'posted' or not yt.get('urls'):
+                    log(f'[{post.id}] nostr: waiting for the YouTube upload, which its note links')
+                    continue
+                parts = [dict(x) for x in parts]
+                parts[0]['text'] = parts[0].get('text', '').rstrip() + f'\n\nWatch the video: {yt["urls"][0]}'
             if p in q.MIRRORS and not q.mirror_fits(post, p):
                 log(f'[{post.id}] {p}: too long to mirror; recorded as skipped')
                 if not dry:
