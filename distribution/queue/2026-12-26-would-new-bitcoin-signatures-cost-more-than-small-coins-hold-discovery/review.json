@@ -1,57 +1,43 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-discovery",
- "post_sha256": "51c9f25a254456385469273d9b74c5cd18d894af1f83439a8fa2cf168ec7a203",
+ "post_sha256": "86f5058b2c09786ae6f2eeefbb24a5b80f7c171223adb4ad3755b4d9d13132b1",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
  "source_sent": true,
- "reviewed_with": 8,
- "cost_usd": 0.0086,
+ "reviewed_with": 7,
+ "cost_usd": 0.0099,
  "usage": {
-  "prompt_tokens": 31947,
-  "completion_tokens": 7391,
-  "total_tokens": 39338,
+  "prompt_tokens": 31639,
+  "completion_tokens": 7544,
+  "total_tokens": 39183,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5240,
+   "reasoning_tokens": 5521,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for the bare-number opening. The separate limits part also needs to stand alone.",
+ "verdict": "Hold for a plain-language fix. The finding and its value comparison are supported.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post opens with “46 in 100” without saying on that line what the number counts.",
-   "fix": "Cut “46 in 100” and open with the following finding sentence."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“What it doesn't show” refers back to the first part. This part gives a substantive limit, rather than only a pointer and link, so it must stand alone.",
-   "fix": "Use: “The study does not estimate how fees would respond to bigger Bitcoin signatures.” Retain the study link on Bluesky and Nostr."
-  },
-  {
-   "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The first part has no sentence saying what the finding does not show.",
-   "fix": "Add: “This counts coins, not people.”"
+   "problem": "“The lightest new signature” is not explained for a newcomer, although it is central to the finding.",
+   "fix": "Replace the post with: “Picture a Bitcoin coin that holds about 45 cents. A signature is the proof that you may spend it. In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature. Coins, not people.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The discovery card artwork was not provided; only its alt text can be checked."
+ ],
  "responses": {}
 }

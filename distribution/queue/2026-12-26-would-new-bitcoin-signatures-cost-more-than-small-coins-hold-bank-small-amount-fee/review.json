@@ -1,43 +1,43 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-bank-small-amount-fee",
- "post_sha256": "3838cc0a2e642f050eb7878daa958ea12a86cc4ac01c2d57700d826cd6dc4c9b",
+ "post_sha256": "931281e919b7fc53c4b58d3df5a34fbc62b697af60c21bfb072afc29a88bfed1",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
  "source_sent": true,
- "reviewed_with": 8,
- "cost_usd": 0.0086,
+ "reviewed_with": 7,
+ "cost_usd": 0.0099,
  "usage": {
-  "prompt_tokens": 31947,
-  "completion_tokens": 7391,
-  "total_tokens": 39338,
+  "prompt_tokens": 31639,
+  "completion_tokens": 7544,
+  "total_tokens": 39183,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5240,
+   "reasoning_tokens": 5521,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The modeled figures are supported. The chart alt text needs enough context to stand alone.",
+ "verdict": "Hold for a plain-language fix. The modeled figures are supported.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“Bar chart of seven signature types” does not identify Bitcoin or when the recorded amounts were measured.",
-   "fix": "Use: “Modeled Bitcoin transaction fees as a share of a small recorded amount through December 10, 2026: 3% with the current type, 23% with ML-DSA and 96% with the heaviest. Source: The Economic Node.”"
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“A bigger signature weighs more” does not explain what a Bitcoin signature is. The finding depends on this unfamiliar term.",
+   "fix": "Replace the post with: “Postage is priced by weight. Bitcoin fees go by size. A signature is proof that you may spend a coin. In a model, the fee on an amount of about $10.82 goes from about 3% with today's signature to about 23% with a larger draft. Modeled fees, not real bills.”"
   }
  ],
  "could_not_verify": [
-  "Whether the rendered charts retain their source, units, period and caption; only their alt text was supplied."
+  "The chart artwork was not provided; only its alt text can be checked."
  ],
  "responses": {}
 }

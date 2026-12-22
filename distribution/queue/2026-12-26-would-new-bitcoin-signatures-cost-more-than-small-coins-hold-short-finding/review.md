@@ -1,10 +1,10 @@
 # Outside review of 2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-short-finding
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.01 (one call shared by 8 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.01 (one call shared by 7 posts on the same source).
 
-The finding and limit are supported. The description could use the required everyday opening.
+Hold for a plain-language fix to the description and title. The finding and stated limit are supported.
 
 ## Findings
 
-- **F1** (minor, rule 0, YouTube, part 1): The description opens with the model rather than an everyday comparison or expectation and turn.  
-  Fix: Open: “Think of postage: a bigger signature adds more weight.” Then give the existing finding and limit.
+- **F1** (critical, rule 8, YouTube description and video title): “Bigger signatures” and “new Bitcoin signatures” do not explain what a signature is, either in the description or the standalone title.  
+  Fix: In the description, add: “A signature is the proof that you may spend a coin.” Change the title to: “Would new proof that you may spend a Bitcoin coin cost more than it holds?”

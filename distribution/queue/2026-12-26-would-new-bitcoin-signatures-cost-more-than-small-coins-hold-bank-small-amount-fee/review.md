@@ -1,10 +1,10 @@
 # Outside review of 2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-bank-small-amount-fee
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.01 (one call shared by 8 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.01 (one call shared by 7 posts on the same source).
 
-The modeled figures are supported. The chart alt text needs enough context to stand alone.
+Hold for a plain-language fix. The modeled figures are supported.
 
 ## Findings
 
-- **F1** (major, rule 5, Bluesky and Nostr, part 1 image alt): “Bar chart of seven signature types” does not identify Bitcoin or when the recorded amounts were measured.  
-  Fix: Use: “Modeled Bitcoin transaction fees as a share of a small recorded amount through December 10, 2026: 3% with the current type, 23% with ML-DSA and 96% with the heaviest. Source: The Economic Node.”
+- **F1** (critical, rule 8, Bluesky, Nostr and X, part 1): “A bigger signature weighs more” does not explain what a Bitcoin signature is. The finding depends on this unfamiliar term.  
+  Fix: Replace the post with: “Postage is priced by weight. Bitcoin fees go by size. A signature is proof that you may spend a coin. In a model, the fee on an amount of about $10.82 goes from about 3% with today's signature to about 23% with a larger draft. Modeled fees, not real bills.”

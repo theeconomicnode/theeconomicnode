@@ -1,49 +1,51 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-short-limits",
- "post_sha256": "c62ce708697113e24c785ec48c92ed7829eb712a8cc971159f42f032df62cf3d",
+ "post_sha256": "327a89cb5a7153a5370002340ecfa559c188488e13ed1666469a2edb697ba781",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
  "source_sent": true,
- "reviewed_with": 8,
- "cost_usd": 0.0086,
+ "reviewed_with": 7,
+ "cost_usd": 0.0099,
  "usage": {
-  "prompt_tokens": 31947,
-  "completion_tokens": 7391,
-  "total_tokens": 39338,
+  "prompt_tokens": 31639,
+  "completion_tokens": 7544,
+  "total_tokens": 39183,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5240,
+   "reasoning_tokens": 5521,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for unexplained technical language. The description and narration also need to identify the finding whose limits they discuss.",
+ "verdict": "Hold for a plain-language title and description. The description also needs the finding so its limits make sense on their own.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "rule": 8,
-   "where": "YouTube, part 1 and video narration",
-   "problem": "“1, 5, 20 and 100 sats per unit of size” uses an unexplained Bitcoin unit and fee measure a newcomer is not expected to know.",
-   "fix": "Replace the sentence with: “The study holds the fee price fixed and does not estimate how fees would respond to bigger signatures.”"
+   "where": "YouTube description and video title",
+   "problem": "“If signatures got bigger” and “new Bitcoin signatures” leave the central term unexplained.",
+   "fix": "In the description, add: “A signature is the proof that you may spend a coin.” Change the title to: “Would new proof that you may spend a Bitcoin coin cost more than it holds?”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "YouTube, part 1 and video narration",
-   "problem": "“What this study can't tell us” points outside the text, which never states the modeled finding.",
-   "fix": "Open: “In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature.” Follow with the sentence about how fees would respond."
+   "where": "YouTube description, opening",
+   "problem": "“What this study can't tell us” and “The model” refer to a study and finding the description has not identified.",
+   "fix": "Replace the opening with: “In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature, yet they hold almost no bitcoin.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The Short's audio and subtitles were not provided."
+ ],
  "responses": {}
 }
