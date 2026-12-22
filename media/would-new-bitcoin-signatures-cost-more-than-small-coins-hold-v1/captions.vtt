@@ -294,144 +294,153 @@ How we measured, in full.
 00:06:37.290 --> 00:06:39.130
 What we can't tell
 
-00:06:39.930 --> 00:06:43.993
+00:06:39.930 --> 00:06:42.720
+These six signature types are reference sizes,
+
+00:06:42.720 --> 00:06:45.450
+not a forecast of which one Bitcoin will use.
+
+00:06:45.770 --> 00:06:49.690
+A follow-up study looks at the designs now proposed for Bitcoin.
+
+00:06:50.340 --> 00:06:54.403
 The model holds the fee price fixed and does not estimate how fees,
 
-00:06:43.993 --> 00:06:47.450
+00:06:54.403 --> 00:06:57.860
 or transaction sizes, would respond to bigger signatures.
 
-00:06:48.100 --> 00:06:50.020
+00:06:58.510 --> 00:07:00.430
 Coins are not owners.
 
-00:06:50.340 --> 00:06:53.425
+00:07:00.750 --> 00:07:03.835
 The study says nothing about who holds small coins, what
 
-00:06:53.425 --> 00:06:56.180
+00:07:03.835 --> 00:07:06.590
 they would do, or whether they would combine them.
 
-00:06:56.830 --> 00:07:00.672
+00:07:07.240 --> 00:07:11.082
 The sizes come from draft proposals (the SHRINCS draft of
 
-00:07:00.672 --> 00:07:04.110
+00:07:11.082 --> 00:07:14.520
 December 2026 gives the same sizes) and may change.
 
-00:07:04.430 --> 00:07:07.928
+00:07:14.840 --> 00:07:18.338
 The lightest case assumes a wallet keeps its signing state;
 
-00:07:07.928 --> 00:07:11.070
+00:07:18.338 --> 00:07:21.480
 without it, a much larger fallback signature applies.
 
-00:07:11.720 --> 00:07:13.240
+00:07:22.130 --> 00:07:23.650
 All limits.
 
-00:07:14.390 --> 00:07:16.230
+00:07:24.800 --> 00:07:26.640
 What comes next
 
-00:07:17.030 --> 00:07:21.265
+00:07:27.440 --> 00:07:31.675
 The next questions are how fees would respond if transactions carried bigger
 
-00:07:21.265 --> 00:07:25.110
+00:07:31.675 --> 00:07:35.520
 signatures, and what moving old coins into new signatures would cost.
 
-00:07:25.430 --> 00:07:29.270
+00:07:35.840 --> 00:07:39.680
 That is a separate one-time cost this study does not measure.
 
-00:07:29.590 --> 00:07:33.990
+00:07:40.000 --> 00:07:44.400
 If the draft signature sizes change, we will publish a dated revision.
 
-00:07:34.640 --> 00:07:38.240
+00:07:45.050 --> 00:07:48.650
 Next questions (these feed our list of future studies):
 
-00:07:38.890 --> 00:07:41.885
+00:07:49.300 --> 00:07:52.295
 If transactions carried bigger signatures, how would
 
-00:07:41.885 --> 00:07:44.650
+00:07:52.295 --> 00:07:55.060
 fees and the way transactions are built respond?
 
-00:07:45.300 --> 00:07:48.535
+00:07:55.710 --> 00:07:58.945
 What would moving old coins into new signatures
 
-00:07:48.535 --> 00:07:51.220
+00:07:58.945 --> 00:08:01.630
 cost, coin by coin, as a one-time cost?
 
-00:07:52.370 --> 00:07:53.810
+00:08:02.780 --> 00:08:04.220
 Questions
 
-00:07:55.110 --> 00:07:58.004
+00:08:05.520 --> 00:08:08.414
 Would new Bitcoin signatures make small coins cost
 
-00:07:58.004 --> 00:08:00.550
+00:08:08.414 --> 00:08:10.960
 more to add to a transaction than they hold?
 
-00:08:01.350 --> 00:08:04.230
+00:08:11.760 --> 00:08:14.640
 In the model, many small coins would.
 
-00:08:04.550 --> 00:08:08.832
+00:08:14.960 --> 00:08:19.242
 At a fixed fee of 5 sats per unit of size, about 9 in 100 Bitcoin
 
-00:08:08.832 --> 00:08:13.312
+00:08:19.242 --> 00:08:23.722
 coins on December 10, 2026 already cost more to add to a transaction
 
-00:08:13.312 --> 00:08:16.870
+00:08:23.722 --> 00:08:27.280
 than they hold, counting each at its own current type.
 
-00:08:17.190 --> 00:08:22.790
+00:08:27.600 --> 00:08:33.200
 With the lightest new signature about 46 in 100 would, 37 of them newly.
 
-00:08:23.110 --> 00:08:28.641
+00:08:33.520 --> 00:08:39.051
 Among coins of 1,000 sats or more, the lightest signature newly crossed none,
 
-00:08:28.641 --> 00:08:33.670
+00:08:39.051 --> 00:08:44.080
 while ML-DSA, one of the larger drafts, newly crossed about 17 in 100.
 
-00:08:33.990 --> 00:08:39.110
+00:08:44.400 --> 00:08:49.520
 This prices one coin at a fixed fee price; it does not say what anyone would do.
 
-00:08:40.260 --> 00:08:44.820
+00:08:50.670 --> 00:08:55.230
 How can nearly half of Bitcoin's coins hold almost none of its bitcoin?
 
-00:08:45.620 --> 00:08:53.361
+00:08:56.030 --> 00:09:03.771
 On December 10, 2026, about 74 million of 161 million Bitcoin coins held under 1,000
 
-00:08:53.361 --> 00:09:00.180
+00:09:03.771 --> 00:09:10.590
 sats (about 47 cents), and together they held about 0.002% of all bitcoin.
 
-00:09:00.500 --> 00:09:02.420
+00:09:10.910 --> 00:09:12.830
 The study counts them.
 
-00:09:02.740 --> 00:09:06.340
+00:09:13.150 --> 00:09:16.750
 It does not say how they came to exist or who holds them.
 
-00:09:07.490 --> 00:09:10.770
+00:09:17.900 --> 00:09:21.180
 Would these Bitcoin signature cost figures change?
 
-00:09:11.570 --> 00:09:16.347
+00:09:21.980 --> 00:09:26.757
 They would if the draft signature sizes change, because the model uses the August
 
-00:09:16.347 --> 00:09:20.770
+00:09:26.757 --> 00:09:31.180
 2026 drafts, and they depend on the fee price, which the model holds fixed.
 
-00:09:21.090 --> 00:09:23.410
+00:09:31.500 --> 00:09:33.820
 We would publish a dated revision.
 
-00:09:24.060 --> 00:09:29.078
+00:09:34.470 --> 00:09:39.488
 That was "Would new Bitcoin signatures cost more than tiny coins hold?",
 
-00:09:29.078 --> 00:09:33.260
+00:09:39.488 --> 00:09:43.670
 a study published by The Economic Node on December 26, 2026.
 
-00:09:33.580 --> 00:09:36.724
+00:09:43.990 --> 00:09:47.134
 You heard an AI-generated voice reading the published
 
-00:09:36.724 --> 00:09:38.860
+00:09:47.134 --> 00:09:49.270
 text, which a human editor approved.
 
-00:09:39.180 --> 00:09:43.023
+00:09:49.590 --> 00:09:53.433
 The full study, with its frozen protocol, data,
 
-00:09:43.023 --> 00:09:46.620
+00:09:53.433 --> 00:09:57.030
 code and reviews, is at theeconomicnode.com.
 
-00:09:46.940 --> 00:09:49.900
+00:09:57.350 --> 00:10:00.310
 Research, not financial advice.
 
