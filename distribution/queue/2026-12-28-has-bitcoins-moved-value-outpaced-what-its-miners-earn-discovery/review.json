@@ -1,68 +1,49 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-discovery",
- "post_sha256": "ffb032e2bbf7c16d433d249fffd72f6376c83e6f399a9bf5fd0c2243f88b4c32",
+ "post_sha256": "55a64f1ccb9c9fe25a602d01be242e7c87fd9ac8be1fa39f3cb48c1c84667c8c",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "8de34232e472d69311156d07aa5acb36166e5c59a94222090c94d61c7376c2e3",
+ "source_sha256": "d43d2b921ec494f6b43a297bfdd55a8736cd8afa508bb25f0b7f8e8f29c1caff",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0137,
+ "cost_usd": 0.013,
  "usage": {
-  "prompt_tokens": 25598,
-  "completion_tokens": 5877,
-  "total_tokens": 31475,
+  "prompt_tokens": 25115,
+  "completion_tokens": 5398,
+  "total_tokens": 30513,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4915,
+   "reasoning_tokens": 4811,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Blocks publication: the opening label can misstate what the 5.3 compares. The first part also needs its own limit.",
+ "verdict": "Hold for revision. The opening figure does not say what it counts, and the second part does not stand alone.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky, Nostr and X part 1; Bluesky and Nostr card alt text",
-   "problem": "“Moved vs paid: 5.3 times” reads as though the bitcoin moved was 5.3 times miners’ pay. The 5.3 compares the moved-to-pay figures in two periods.",
-   "fix": "Cut “Moved vs paid: 5.3 times” from the post and card."
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“38 → 200 moved per paid” opens with figures but does not say what moved or was paid.",
+   "fix": "Replace the heading with: “Did bitcoin moving keep up with miners’ pay? It pulled ahead.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "The first part gives the finding without a limit; the limit appears only in a separate part. A reader seeing part 1 alone could take the movement as economic activity.",
-   "fix": "Add: “Bitcoin can move without changing owners.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X part 2",
-   "problem": "“What it doesn't show” and “A figure 5.3 times as high” do not identify the study or the comparison when this part appears alone.",
-   "fix": "On Bluesky and Nostr, replace part 2 with “Methods and full results:” and the study link. Cut X part 2."
-  },
-  {
-   "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X part 1",
-   "problem": "The post does not open with an everyday comparison or an expectation and its turn.",
-   "fix": "Open with the study’s delivery-company comparison, and cut “2020–24 was higher still” if needed for space."
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“What it doesn’t show” and “A figure 5.3 times as high” depend on the first part. This is a caveat, not a link-only pointer.",
+   "fix": "Move the limit into part 1: “The figure is not a measure of economic activity.” Make part 2 on Bluesky and Nostr a pointer and the study link; cut part 2 on X."
   }
  ],
- "could_not_verify": [
-  "The card image itself was not supplied, so its visual text and layout cannot be checked against the alt text."
- ],
- "responses": {},
- "reused_from": "c4463c65c636"
+ "could_not_verify": [],
+ "responses": {}
 }
