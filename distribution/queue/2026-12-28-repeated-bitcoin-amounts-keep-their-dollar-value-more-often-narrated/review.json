@@ -1,0 +1,68 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-narrated",
+ "post_sha256": "f4000222f10f354d30ba1ad0ab9753b35a77221fae3cc6a80e2b7ceadbf6323e",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "5a9523a52ef5b55d4609e26d821e9ef8393721e72bc1a69a0506e63c2304b871",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0232,
+ "usage": {
+  "prompt_tokens": 28484,
+  "completion_tokens": 8222,
+  "total_tokens": 36706,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6783,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold publication until the unexplained terms in the title and description are removed or explained. The narration itself was not supplied for review.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“An address gets bitcoin twice” uses “address” without explaining what it means in Bitcoin.",
+   "fix": "Use: “Do repeated Bitcoin amounts keep their dollar value?”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube, part 1",
+   "problem": "“Repeated amounts to the same Bitcoin address” and “An address is not a person” use “address” without explaining it.",
+   "fix": "Say “Repeated bitcoin amounts sent to the same code” in the finding, and retain the limit: “Keeping a dollar value does not show that anyone thinks in dollars.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 8,
+   "where": "YouTube, part 1",
+   "problem": "“Its frozen protocol” is unexplained research jargon.",
+   "fix": "Use: “The study, its data, code and reviews:”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube, part 1",
+   "problem": "The opening question does not use an everyday comparison or an expectation and its turn.",
+   "fix": "Open with the page’s comparison: “If you pay a bill set in another currency, the amount you send moves with the exchange rate while the bill stays put.”"
+  }
+ ],
+ "could_not_verify": [
+  "The video, audio and transcript were not supplied, so the narration, duration, subtitles and visible chart cannot be checked.",
+  "The supplied source does not verify the Phonon model description or the stated human approval of the narration."
+ ],
+ "responses": {}
+}

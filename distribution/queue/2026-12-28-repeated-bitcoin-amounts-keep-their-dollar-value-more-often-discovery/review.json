@@ -1,0 +1,73 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-discovery",
+ "post_sha256": "b84493c87b67a33dce58166d5d63427214d2e108f7b5bf58bbeccc3649e99a46",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "5a9523a52ef5b55d4609e26d821e9ef8393721e72bc1a69a0506e63c2304b871",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0232,
+ "usage": {
+  "prompt_tokens": 28484,
+  "completion_tokens": 8222,
+  "total_tokens": 36706,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6783,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold publication. Each first part opens with unexplained numbers, and each second part depends on the first.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“0.2 → 5.8” opens with bare numbers. It does not say what either number counts or when the first applies.",
+   "fix": "Cut the numbers and use a plain finding and limit: “After a big price swing, about 9 in 100 repeated bitcoin amounts kept their dollar value in 2024–26. That does not show that anyone thinks in dollars.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“About 6 more kept their dollar value … than luck alone would give” relies on an unexplained comparison that is difficult for a newcomer to follow.",
+   "fix": "Use the plain finding in the preceding fix."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The first part has no limit sentence. The source says that keeping a dollar value does not show that anyone thinks in dollars.",
+   "fix": "Include “That does not show that anyone thinks in dollars” in part 1."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“An address is not a person” uses an unexplained Bitcoin term, and “What it doesn't show” points back to the first part. This is not a link-only pointer, so it must stand alone.",
+   "fix": "Move the dollar-thinking limit into part 1. On Bluesky and Nostr, make part 2 a pointer and the study link; on X, cut part 2."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, discovery-card alt text",
+   "problem": "The card’s “0.2 → 5.8” does not identify the first period or explain both numbers on its own.",
+   "fix": "Cut “0.2 → 5.8” from the card."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
