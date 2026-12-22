@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-bigger-coins-less",
+ "post_sha256": "4ba24e41c51080fdbefb082d316cb60e2adaf1eb13b71cf5874c83afbe873b3a",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "392f8834d55e45ee98b2a6f1bd22b67df1bd8062b53fc13d81eb239717216c46",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0076,
+ "usage": {
+  "prompt_tokens": 27220,
+  "completion_tokens": 6746,
+  "total_tokens": 33966,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5382,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The findings are supported. The openings need the house’s expectation-and-turn structure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "Each version opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Replace the first two sentences with: “You might expect the biggest Bitcoin coins to show the biggest rise in spending an hour after arriving. In 2015–18, the rise was smaller than for mid-size coins.” Keep each version’s existing limit."
+  },
+  {
+   "id": "F2",
+   "severity": "note",
+   "rule": 3,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“The biggest coins showed this less than mid-size ones” is an observation; the direction of the difference was not separately tested. The posts give a different limit about longer waits.",
+   "fix": "No change required."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
