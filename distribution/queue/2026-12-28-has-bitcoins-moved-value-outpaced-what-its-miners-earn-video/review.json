@@ -1,60 +1,67 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-video",
- "post_sha256": "ce17306f7934d4e296e23080712fc5167518af64a4f37650449324af0a10cc31",
+ "post_sha256": "6472179b7a52b5b80e2e62f187a6288bda6dec554ae0c3beeb7e8026ebafaf98",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d43d2b921ec494f6b43a297bfdd55a8736cd8afa508bb25f0b7f8e8f29c1caff",
+ "source_sha256": "5c5c003b19dcb3240bea880787eae690a92574c290ba8635355842b4a40f0cb9",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0063,
+ "reviewed_with": 4,
+ "cost_usd": 0.0074,
  "usage": {
-  "prompt_tokens": 27707,
-  "completion_tokens": 7094,
-  "total_tokens": 34801,
+  "prompt_tokens": 26965,
+  "completion_tokens": 6401,
+  "total_tokens": 33366,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5452,
+   "reasoning_tokens": 4733,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding is supported, but the social versions need a limit in their first part. The video title also needs more context for a newcomer.",
+ "verdict": "Hold. The posts and described video present a historical finding as current; the standalone social posts also lack a limit sentence.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "rule": 2,
-   "where": "Bluesky and X, part 1",
-   "problem": "“5.3 times as much bitcoin moved” has no limit. The movement can include bitcoin changing places without changing owners.",
-   "fix": "Add: “Bitcoin can move without changing owners.”"
+   "where": "Bluesky, X and YouTube, part 1; video as described",
+   "problem": "“More bitcoin now moves” applies the figure to the present, although the measured period ended in 2025.",
+   "fix": "Replace the finding with: “In the study’s latest period, ending in 2025, bitcoin recorded as moving for each bitcoin paid to miners was about 5 times the first period’s figure.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 8,
-   "where": "Video title",
-   "problem": "“Miners’ pay” does not tell a newcomer what Bitcoin miners do.",
-   "fix": "Replace the title with: “Has the amount of bitcoin moving outgrown the pay for Bitcoin’s record-keeping?”"
+   "rule": 2,
+   "where": "Bluesky and X, part 1",
+   "problem": "The standalone finding has no sentence explaining a limit on interpreting bitcoin moving.",
+   "fix": "Add: “Bitcoin can move without changing owners.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, X and YouTube, part 1",
-   "problem": "The finding is not preceded by an everyday comparison or an expectation and its turn.",
-   "fix": "Open with the study’s delivery-company comparison, then give the finding and its limit."
+   "problem": "The posts open with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “Think of a delivery company and the value of the parcels it carries.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 5,
+   "where": "Video alt",
+   "problem": "“With its published caption: Four periods…” labels the chart’s published alt text as its caption; the study lists a different caption.",
+   "fix": "Use the published caption: “On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to Bitcoin’s miners, up from 38 in 2013–16.”"
   }
  ],
  "could_not_verify": [
-  "The video audio and on-screen text are not supplied, so the narration and whether the video itself includes a limit cannot be checked.",
-  "The rendered chart’s source line, labels, units and caption cannot be checked from the video alt text."
+  "The video itself is not supplied, so its narration, any spoken limit, and the chart’s displayed source, labels and caption cannot be checked."
  ],
  "responses": {}
 }

@@ -1,44 +1,51 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-narrated",
- "post_sha256": "dc46faad5079b2d6f32a4ba6a68c72992d86a934081f8689604d75cfa2273a5b",
+ "post_sha256": "ddc681c478edb40303f912e81bfdd01caeda9e5aa33b0bf657265a6e13d48e4b",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d43d2b921ec494f6b43a297bfdd55a8736cd8afa508bb25f0b7f8e8f29c1caff",
+ "source_sha256": "5c5c003b19dcb3240bea880787eae690a92574c290ba8635355842b4a40f0cb9",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.013,
+ "reviewed_with": 4,
+ "cost_usd": 0.0074,
  "usage": {
-  "prompt_tokens": 25115,
-  "completion_tokens": 5398,
-  "total_tokens": 30513,
+  "prompt_tokens": 26965,
+  "completion_tokens": 6401,
+  "total_tokens": 33366,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4811,
+   "reasoning_tokens": 4733,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a plain-language revision. The description and title use “miners” without explaining the Bitcoin role.",
+ "verdict": "Hold. The description presents a figure from a period ending in 2025 as a current finding.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
-   "where": "YouTube description and video title",
-   "problem": "“Bitcoin’s miners” and “miners’ pay” assume that a newcomer knows what miners do.",
-   "fix": "In the description, say “Bitcoin’s miners, who add transactions to Bitcoin’s public record.” Retitle: “Has bitcoin moving outgrown pay for keeping the record?”"
+   "rule": 2,
+   "where": "YouTube, part 1",
+   "problem": "“More bitcoin now moves” applies the historical comparison to the present, which the study did not measure.",
+   "fix": "Replace the finding with: “In the study’s latest period, ending in 2025, bitcoin recorded as moving for each bitcoin paid to miners was about 5 times the first period’s figure.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube, part 1",
+   "problem": "The description opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “Think of a delivery company and the value of the parcels it carries.”"
   }
  ],
  "could_not_verify": [
-  "The narration’s exact wording, AI voice and model, runtime, chapter timings, subtitles and visual content.",
-  "Whether the chart as displayed in the video retains its source, units, period and caption."
+  "The actual narration and the chart’s displayed source, labels and caption are not supplied."
  ],
  "responses": {}
 }
