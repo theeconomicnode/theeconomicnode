@@ -14,7 +14,7 @@
  "for_you": "If you move bitcoin on its main network, two things set the fee. One is the room your transaction takes. The other is the price offered for that room. This study cannot tell you what you will pay. It describes past transactions, and it is not a forecast. Back to the stamp. Two letters of the same weight, sent at the same rate, cost the same to post. For the one holding $20, the stamp is a real part of the total. For the one holding $20,000, it hardly shows. Two Bitcoin transactions that take the same room, at the same price for it, work the same way. A price for room puts a bigger percentage cost on small amounts, even with no rule that says so. That is how a market for scarce room can work. It is not a judgment that the fee is unfair. The stamp only explains the rule. It is not evidence about other ways of paying.",
  "discovery": {
   "number": "Three in four",
-  "sentence": "In 2021, one percent or more went to fees in about three in four under $100."
+  "sentence": "In 2021, three in four Bitcoin transactions under $100 paid one percent or more in fees."
  },
  "surprise": {
   "text": "Counted in fixed amounts of bitcoin, small transactions had gained on large ones after both surges.",
@@ -22,7 +22,7 @@
  },
  "counterargument": "The gap in the dollar count may have little to do with fees. Bitcoin's price rose sharply after both surges, which can move unchanged transactions out of the under-$20 group.",
  "finding_type": "confirmed",
- "outcome": "Part 1 (P008b): SUPPORTED, all four hypotheses. Part 2 (P022): 2020-07 SHORTFALL; 2023-24 MATERIAL SHORTFALL (fixed-sat control: no shortfall detected)",
+ "outcome": "Part 1 (P008b): SUPPORTED, all four hypotheses. Part 2 (P022): 2020-07 SHORTFALL; 2023-24 MATERIAL SHORTFALL (fixed-sat small-to-large ratio, reported and not deciding: rose after both)",
  "unit": "Part 1: transactions (daily aggregates by value class); Part 2: weeks of payment-shaped transactions",
  "population": "Every eligible non-coinbase transaction outside each part's 1-in-100 discovery sample",
  "period": "2015-01-01 to 2026-12-13 (Part 1 confirmation 2017-01-01 to 2026-12-06; first measurement 2012-2025)",
@@ -84,6 +84,22 @@
   "attested_block": 980169
  },
  "reviews": [
+  {
+   "reviewer": "Outside AI review, editorial, round e4",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-22",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-editorial-openai-2026-12-22-e4.md"
+  },
+  {
+   "reviewer": "Outside AI review, methods, round r4",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-22",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-methods-openai-2026-12-22-r4.md"
+  },
   {
    "reviewer": "Part 1: outside AI review, methods, version 2, r1",
    "model": "gpt-6.2-sol",
@@ -207,9 +223,9 @@
  ],
  "limitations": [
   "These are transactions, not people or purchases: one transaction can carry many payments, and one person can make many transactions.",
-  "Value is the total of qualifying outputs, change included; it is not the amount of any one payment.",
-  "Same history, not held out: the confirmation uses nearly every transaction outside the 1-in-100 exploration sample over the same years; the bars were set after exploration estimates were seen. Only the 2027 check is out of sample.",
-  "Intervals reflect day-to-day variation within each year only.",
+  "Part 1 values a transaction by the total of its qualifying outputs, change included; Part 2 by its smallest output that is not OP_RETURN, which may be change. Neither is the amount of any one payment.",
+  "Same history, not held out: the confirmation uses nearly every transaction outside the 1-in-100 exploration sample over the same years; the bars were set after exploration estimates were seen. A check on 2027’s transactions is planned and has not been run.",
+  "Part 1 intervals reflect day-to-day variation within each year only. Part 2 intervals resample blocks of weeks and depend on the trend and residual models; they use the same weeks and shocks as the exploration sample.",
   "The data-carrying classification is a pattern rule (OP_RETURN output, inscription pattern); it flags transactions and does not identify their purpose; 10,000-sat inscription postage outputs are not caught.",
   "H2b is an operational comparison of log mean gaps, not an exact decomposition.",
   "The 2026 figures run to December 6; the fee floor and data-carrying traffic are context for 2026, not tested causes.",
@@ -380,14 +396,14 @@
   {
    "file": "burden.svg",
    "figure": "chart-burden",
-   "caption": "In every year from 2014 to 2025, small Bitcoin transactions paid at least a cent of every dollar of their value in fees far more often than large ones did.",
+   "caption": "Picture a fee of $1 or more on every $100. In every year we checked, small Bitcoin transactions paid that much far more often than large ones did.",
    "alt": "Line chart for 2014 to 2025. Each year, far more small Bitcoin transactions than large ones paid 1% or more of their value in fees. In 2025 it was about 42 in 100 of those under $100, and almost none of those of $10,000 or more."
   },
   {
    "file": "elasticity.svg",
    "figure": "chart-elasticity",
    "caption": "In every year from 2017 to 2026, Bitcoin transactions with more value tended to pay higher fees, but the fee rose far less than the value did.",
-   "alt": "Dot chart, 2017 to 2026. If Bitcoin fees grew in step with the amount moved, the dots would sit at the top line. They all sit in the bottom third. Larger transactions tended to pay more, but far less than in proportion.",
+   "alt": "Dot chart with marks for each year from 2017 to 2026. All the marks are low. That means Bitcoin transactions worth much more tended to pay higher fees, but the fee went up far less than the value did.",
    "page_only": true
   },
   {
@@ -421,7 +437,7 @@
   {
    "file": "pricecheck.svg",
    "figure": "chart-price",
-   "caption": "A year after two fee surges, small Bitcoin transactions had lost ground to large ones with size set in dollars, and gained ground with size set in fixed amounts of bitcoin.",
+   "caption": "Were small Bitcoin transactions rarer next to large ones a year after two jumps in fees? By dollar value, they were. By the amount of bitcoin in them, they were more common instead.",
    "alt": "Dot chart. The answer changes with the measure. A year after two fee surges, small Bitcoin transactions had become rarer next to large ones when measured in dollars. When measured in bitcoin, they had become more common next to large ones.",
    "page_only": true
   }
@@ -831,7 +847,7 @@
  "open_questions": [
   {
    "id": "why-higher-value-bids-more-per-byte",
-   "text": "Why do higher-value transactions bid slightly more per byte, and does it change between busy and quiet fee markets?",
+   "text": "Why did higher-value transactions offer slightly more for the same room on Bitcoin's record, and does that change at busy times?",
    "origin": {
     "type": "unexpected_finding",
     "note": "H2a: the rate part dominates the elasticity."
@@ -839,7 +855,7 @@
   },
   {
    "id": "patterns-separate-payments-from-other-uses",
-   "text": "How far can transaction patterns tell economic payments apart from other uses of block space?",
+   "text": "How far can transaction patterns tell payments apart from other uses of the limited room on Bitcoin's record?",
    "origin": {
     "type": "measurement_limit",
     "note": "H3: the small-transaction picture depends on the data-carrying classification."
@@ -847,7 +863,7 @@
   },
   {
    "id": "small-transactions-where-did-they-go",
-   "text": "Did small-value use of Lightning or custodial platforms change after each surge, and does any change line up with the main-chain gap?",
+   "text": "After each surge, did small transfers grow off the main record, such as inside exchanges or on separate networks like Lightning?",
    "origin": {
     "type": "measurement_limit",
     "note": "P022 sees the main chain only."

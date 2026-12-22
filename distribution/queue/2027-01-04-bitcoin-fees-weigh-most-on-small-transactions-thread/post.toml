@@ -15,22 +15,22 @@ visual = "chart"
 
 [[claims]]
 claim = """A stamp comparison: the fee pays for room, not value"""
-support = """Opening: 'Think of a stamp. It costs the same whether the envelope holds a $20 note or a $20,000 check. A Bitcoin fee works much the same way. It pays for the room a transaction takes on Bitcoin's public record, not for the amount inside.'"""
+support = """Opening: 'Think of a stamp. For the same weight, it costs the same whether the envelope holds a $20 note or a $20,000 check. A Bitcoin fee works much the same way. It pays for the room a transaction takes on Bitcoin's public record, not for the amount inside.'"""
 
 [[claims]]
 claim = """In 2021 about three in four Bitcoin transactions under $100 gave at least one cent of every dollar to fees"""
-support = """In 30 seconds: 'In 2021, one percent or more went to fees in about three in four under $100.' Table: 75.9% in 2021."""
+support = """In 30 seconds: 'In 2021, three in four Bitcoin transactions under $100 paid one percent or more in fees.' Table: 75.9% in 2021."""
 
 [[claims]]
 claim = """A year after two fee surges the small-to-large ratio fell with sizes in dollars and rose with sizes in fixed bitcoin amounts"""
-support = """In 30 seconds: 'A year on, small transactions had fallen against large ones when sized in dollars, but grown when sized in bitcoin.' The surprising part: 'Counted in fixed amounts of bitcoin, small transactions had gained on large ones after both surges.'"""
+support = """In 30 seconds: 'Small transactions had lost ground to large ones if sized in dollars, but gained if sized in bitcoin.' The surprising part: 'Counted in fixed amounts of bitcoin, small transactions had gained on large ones after both surges.'"""
 
 [[claims]]
 claim = """Cannot say whether fees drove anyone away"""
 support = """What it doesn't show: 'Bitcoin's record shows transactions, not people, so this study cannot say whether fees drove anyone away.'"""
 
 [[parts]]
-text = """A stamp costs the same whatever is in the envelope. Bitcoin fees work much like that: they pay for room, not value. In 2021, one percent or more went to fees in about three in four under $100."""
+text = """A stamp costs the same whatever is in the envelope. Bitcoin fees work much like that: they pay for room, not value. In 2021, three in four Bitcoin transactions under $100 paid one percent or more in fees."""
 [[parts.images]]
 file = "share2021.png"
 alt = """Bar chart of Bitcoin transactions in 2021 that paid at least 1% of their value in fees. Under $100: 76 in 100. From $100 to under $10,000: 27 in 100. $10,000 or more: fewer than 1 in 100."""
@@ -49,7 +49,7 @@ text = """What our study of Bitcoin fees can't say: whether fees drove anyone aw
 https://theeconomicnode.com/research/bitcoin-fees-weigh-most-on-small-transactions/"""
 
 [[variants.x.parts]]
-text = """A stamp costs the same whatever is in the envelope. Bitcoin fees work much like that: they pay for room, not value. In 2021, one percent or more went to fees in about three in four under $100."""
+text = """A stamp costs the same whatever is in the envelope. Bitcoin fees work much like that: they pay for room, not value. In 2021, three in four Bitcoin transactions under $100 paid one percent or more in fees."""
 [[variants.x.parts.images]]
 file = "share2021.png"
 alt = """Bar chart of Bitcoin transactions in 2021 that paid at least 1% of their value in fees. Under $100: 76 in 100. From $100 to under $10,000: 27 in 100. $10,000 or more: fewer than 1 in 100."""
@@ -81,9 +81,9 @@ body = """**Question.** How far were Bitcoin fees from value-based pricing (2017
 **What this evidence cannot tell us.**
 
 - These are transactions, not people or purchases: one transaction can carry many payments, and one person can make many transactions.
-- Value is the total of qualifying outputs, change included; it is not the amount of any one payment.
-- Same history, not held out: the confirmation uses nearly every transaction outside the 1-in-100 exploration sample over the same years; the bars were set after exploration estimates were seen. Only the 2027 check is out of sample.
-- Intervals reflect day-to-day variation within each year only.
+- Part 1 values a transaction by the total of its qualifying outputs, change included; Part 2 by its smallest output that is not OP_RETURN, which may be change. Neither is the amount of any one payment.
+- Same history, not held out: the confirmation uses nearly every transaction outside the 1-in-100 exploration sample over the same years; the bars were set after exploration estimates were seen. A check on 2027’s transactions is planned and has not been run.
+- Part 1 intervals reflect day-to-day variation within each year only. Part 2 intervals resample blocks of weeks and depend on the trend and residual models; they use the same weeks and shocks as the exploration sample.
 - The data-carrying classification is a pattern rule (OP_RETURN output, inscription pattern); it flags transactions and does not identify their purpose; 10,000-sat inscription postage outputs are not caught.
 - H2b is an operational comparison of log mean gaps, not an exact decomposition.
 - The 2026 figures run to December 6; the fee floor and data-carrying traffic are context for 2026, not tested causes.
@@ -98,4 +98,4 @@ body = """**Question.** How far were Bitcoin fees from value-based pricing (2017
 The full study, with its frozen, timestamped protocol, aggregate data, code, reviews and our responses: https://theeconomicnode.com/research/bitcoin-fees-weigh-most-on-small-transactions/
 
 Text and charts: CC BY 4.0. Not financial advice."""
-# generated-sha256 = d1c7bef83857055535fe33a71c6e2bb81422e9d47f2b4de73bbf638a52682a3c
+# generated-sha256 = e76111181c3800bfdc6bf0a202acb742695f3a92f03cebd024133bae573031fa

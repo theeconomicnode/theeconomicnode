@@ -5,26 +5,26 @@
  "title": "Bitcoin's miners could slow it down together. Did they?",
  "version": "1.1",
  "date": "2026-12-17",
- "reader_question": "Do Bitcoin miners slow down or bend the clock to make mining easier after each difficulty reset?",
- "question": "Across Bitcoin difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
- "short_answer": "In the 235 tested periods, no economically meaningful slowdown or timestamp push on average: the last day before a reset was 1.6% slower than trend (95% interval −0.7% to +3.9%, bar 5%), and the last timestamp 74 s later than expected (18 to 132 s, bar 600 s).",
- "finding_sentence": "In half of Bitcoin's two-week periods from 2009 to 2026, we found no meaningful sign that miners together slowed blocks or pushed recorded times to make mining easier.",
+ "reader_question": "Do blocks near the end of two weeks carry later times than they should?",
+ "question": "In the 235 even-numbered Bitcoin difficulty periods 16 to 484 (December 30, 2009 to November 27, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
+ "short_answer": "Bitcoin resets its mining pace every two weeks. In 235 of these stretches, we found no slowdown or late timestamps big enough to matter, on average.",
+ "finding_sentence": "In 235 of Bitcoin's two-week periods, the network-wide average showed no pattern in block times, or in the times written on blocks, big enough to matter.",
  "does_not_show": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering.",
- "why_it_matters": "Miners could all gain by slowing down together, yet in the periods we tested we found no meaningful sign, on average, that they did.",
- "for_you": "If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. In the two-week periods we tested, we found no sign, on average, that miners together slowed blocks or pushed recorded times enough to matter. That does not say an attack on the rule is impossible. A proposed rule change would close one such attack, in which miners with most of the computing power misdate blocks to drive difficulty down. This study does not test that attack. The question behind this is much older than Bitcoin. Think of a shared flat where everyone's bill would fall if people turned the heating down, but each person is warmer leaving theirs on. Economists call that a collective-action problem: the gain is shared by all, and the cost falls on whoever acts. Do people hold back anyway? In the periods we tested, across seventeen years, we found no meaningful sign, on average, that Bitcoin's miners held back together. This study looked only at figures for the whole network, not at single miners or groups of miners. This is one case, not evidence about other markets.",
+ "why_it_matters": "Slowing down together could ease mining for all miners, yet the tested periods showed no slowdown or late recorded times big enough to matter, on average.",
+ "for_you": "If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. Across the network, on average, we found no slowdown or timestamp push big enough to matter. A group of miners could still have moved the average, but these data cannot say what any group did. Nor does this say an attack on the rule is impossible. A proposed rule change, BIP 54, aims to close one, where miners with most of the computing power misdate blocks. This study does not test that attack, or whether the change would work. The question is older than Bitcoin. In a shared flat, everyone's bill falls if all turn the heating down, but each person is warmer leaving theirs on. Economists call it a collective-action problem. The comparison is loose: a miner who holds back gives up a reward now for a gain that comes later and is shared. In the periods we tested, the network-wide average showed no sign big enough to matter. This is one case, not evidence about other markets.",
  "discovery": {
   "number": "Within 2%",
-  "sentence": "The temptation is shared and repeats every two weeks, yet across 470 periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other)."
+  "sentence": "The incentive is shared and repeats every two weeks, yet across the 470 eligible periods since December 2009 the last day before the reset was, on average, within 2% of its trend in both halves of the data, after subtracting the same comparison from mid-period (−0.8% in one, +1.6% in the other)."
  },
  "surprise": {
-  "text": "The temptation is shared and comes back every two weeks. Yet across 470 periods since December 2009, the last day before the reset was, on average, within 2% of its trend in both halves of the data (−0.8% in one, +1.6% in the other).",
+  "text": "The incentive is shared and comes back every two weeks. Yet across the 470 eligible periods since December 2009, the last day before the reset stayed close to its trend in both halves of the data. After subtracting the same comparison from mid-period, it was −0.8% in one half and +1.6% in the other, both within 2%.",
   "chart": "phase.svg"
  },
- "counterargument": "An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small.",
+ "counterargument": "An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. A group could move the average in ways these data cannot trace.",
  "finding_type": "confirmed",
  "outcome": "H1 ruled out; H2 ruled out",
  "unit": "difficulty periods (2,016 blocks); block header times",
- "population": "Even-numbered difficulty periods 16 to 484 (235 periods, blocks 32,256 to 979,776); odd periods used for exploration",
+ "population": "Even-numbered difficulty periods 16 to 484 (235 periods, blocks 32,256 to 977,759, closed by block 977,760; December 30, 2009 to November 27, 2026); odd periods used for exploration",
  "period": "2009-12-30 to 2026-12-12 (difficulty periods 16 to 485)",
  "claim_type": "descriptive",
  "territory": "Emergence and coordination",
@@ -72,14 +72,14 @@
   }
  ],
  "limitations": [
-  "Network-wide averages: a slowdown or timestamp push by some miners offset by others cannot be seen; pools are not identified.",
+  "Network-wide averages: a slowdown or timestamp push by some miners offset by others cannot be seen; pools are not identified, and a group's contribution to the average cannot be separated.",
   "Isolated manipulation and effects below the pre-registered thresholds (5% slower last day; 600 s timestamp push) are not ruled out.",
   "Computing power is inferred from random block times, not observed; outages, price crashes and seasonal shutdowns add noise.",
-  "Header timestamps can be off by up to about two hours, and errors at the two ends of a window need not cancel; H2 is a gap contrast, not a measured clock change.",
-  "Intervals resample periods as independent units; serial dependence is not modelled, so true uncertainty may be somewhat wider.",
-  "The timestamp shift is statistically distinguishable from zero in the confirmation half (74 s, 18 to 132) but not in the exploration half (-48 s); its source is unknown.",
+  "Rules allow a block's time to be set up to about two hours ahead of the network's clock, and it may run behind; that allowance is not a measured error, and errors at the two ends of a window need not cancel. H2 is a gap contrast, not a measured clock change.",
+  "Intervals resample periods as independent units; serial dependence is not modeled, so how far it affects how often the intervals cover the true value is unknown, and both verdicts depend on that assumption.",
+  "The timestamp shift's interval excludes zero in the confirmation half (74 s, 18 to 132) but not in the exploration half (-48 s); excluding zero was not a separate frozen decision, and its source is unknown.",
   "Era figures are descriptive, single-half and without intervals; one era (2018 to 2021) averages above 5% on the H1 measure in the tested half but not in the exploration half.",
-  "A majority-hashrate time-warp attack, which BIP 54 addresses, is outside what this study tests."
+  "A majority-hashrate time-warp attack, which BIP 54 proposes to address, is outside what this study tests, and so is whether BIP 54 would work."
  ],
  "related": [],
  "references": [
@@ -125,7 +125,7 @@
    "citation": "Kim and Seo (2026), Mind the Gap in the Mining Game, Quantitative Finance 26(2), 213–233 (arXiv 2606.03153)",
    "status": "read",
    "how": "full text (arXiv HTML), December 15, 2026",
-   "note": "Differential game of miners who delay starting to mine (\"mining gaps\"), with a stylised difficulty rule.",
+   "note": "Differential game of miners who delay starting to mine (\"mining gaps\"), with a stylized difficulty rule.",
    "data": "Bitcoin block times and hash rates; fees from mempool.observer",
    "period": "2022 to 2023",
    "finding": "No strategic or intentional mining gaps in 2022 to 2023; block times consistent with exponential arrivals.",
@@ -150,8 +150,8 @@
    "note": "Soft-fork proposal; among other fixes, the first block of a difficulty period may not be dated more than 7,200 s before the previous block.",
    "data": "n/a",
    "period": "n/a",
-   "finding": "The time-warp bug lets a majority-hashrate attacker lower difficulty arbitrarily; the rule closes it.",
-   "comparison": "Addresses a majority attack; we measure ordinary miners' average timestamp at the period boundary.",
+   "finding": "The time-warp bug lets a majority-hashrate attacker lower difficulty arbitrarily; the proposal would close it if adopted.",
+   "comparison": "Addresses a majority attack; we measure the network-wide average timestamp at the period boundary.",
    "url": "https://bips.dev/54"
   }
  ],
@@ -204,28 +204,28 @@
   {
    "file": "thresholds.svg",
    "figure": "chart-thresholds",
-   "caption": "Both tests land well short of the smallest effects we set in advance as worth reporting: the timestamp shift is 12.3% of its bar.",
-   "alt": "Bitcoin difficulty resets: dot-and-interval chart, each estimate as a share of the smallest meaningful effect. Confirmation: slower last day +1.6% (−0.7% to +3.9%); last timestamp pushed +74 s (+18 to +132 s). Exploration half: −0.8% and −48 s. A dashed line marks 100%.",
+   "caption": "Both results stopped short of mattering: the slowdown got 32% of the way to the size we chose, the lateness in written times 12%. The two use different units, so these shares can't be compared.",
+   "alt": "Each bar is a share of its own finish line, a dashed line at 100% that we set in advance as mattering. Slower blocks reached 32%. Late times on blocks reached 12%. The units differ, so compare neither.",
    "page_only": true
   },
   {
    "file": "phase.svg",
    "figure": "chart-phase",
-   "caption": "Across 235 two-week periods since 2009, Bitcoin blocks came at an even pace on every day of the period, within about 1.5% of its trend, the last day before a difficulty reset included.",
-   "alt": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower."
+   "caption": "Averaged over the tested periods, Bitcoin's blocks ran 1.4% slower than usual on each two-week period's last day. The dashed 5% line is for scale.",
+   "alt": "Line chart, one point per day for 14 days. Each point is the average of 235 two-week stretches. Bitcoin never ran more than 1.4% slower than usual, and day 14 was the slowest. The dashed line at 5% is only for scale."
   },
   {
    "file": "eras.svg",
    "figure": "chart-eras",
-   "caption": "In every era since 2009, the last Bitcoin block before a difficulty reset was dated on average far less than 600 seconds later than expected, the shift that would matter.",
-   "alt": "Bitcoin difficulty resets: column chart of the average forward shift of the last timestamp by era: To 2012 35 seconds (48 periods); 2013–17 73 seconds (69 periods); 2018–21 32 seconds (49 periods); 2022–26 131 seconds (69 periods). A dashed line marks 600 seconds."
+   "caption": "Each bar is a group of years. A block is a batch of payments, and the one closing each two weeks was dated 32 to 131 seconds late, on average. Too small to matter.",
+   "alt": "Bar chart. The block that closes each two weeks was dated late by an average of 35 seconds up to 2012, 73 in 2013 to 2017, 32 in 2018 to 2021 and 131 in 2022 to 2026. A dashed line at 600 seconds shows what would matter. Every bar is far under it."
   }
  ],
  "key_chart": {
   "file": "phase.svg",
   "figure": "chart-phase",
-  "caption": "Across 235 two-week periods since 2009, Bitcoin blocks came at an even pace on every day of the period, within about 1.5% of its trend, the last day before a difficulty reset included.",
-  "alt": "Bitcoin difficulty resets: line chart of how much slower or faster each of the 14 days of a difficulty period came than the period trend, averaged over 235 periods: day 1 +1.2%, day 2 -0.3%, day 3 -0.1%, day 4 +1.0%, day 5 -0.4%, day 6 -0.7%, day 7 -0.6%, day 8 -0.4%, day 9 -0.5%, day 10 +0.0%, day 11 -0.1%, day 12 +0.1%, day 13 -0.3%, day 14 +1.4%. A dashed line marks 5% slower."
+  "caption": "Averaged over the tested periods, Bitcoin's blocks ran 1.4% slower than usual on each two-week period's last day. The dashed 5% line is for scale.",
+  "alt": "Line chart, one point per day for 14 days. Each point is the average of 235 two-week stretches. Bitcoin never ran more than 1.4% slower than usual, and day 14 was the slowest. The dashed line at 5% is only for scale."
  },
  "themes": {
   "question": "Understanding what the blockchain reveals",
@@ -249,7 +249,7 @@
    "text": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
    "origin": {
     "type": "measurement_limit",
-    "note": "PF19 sees the network as a whole; offsetting behaviour by pools cannot be seen."
+    "note": "PF19 sees the network as a whole; offsetting behavior by pools cannot be seen."
    }
   },
   {
@@ -308,7 +308,7 @@
    "id": "I1",
    "kind": "interpretation",
    "status": "unresolved",
-   "text": "No economically meaningful, systematic coordination around the difficulty clock; whether offsetting behaviour by individual pools hides smaller or isolated effects is unresolved.",
+   "text": "The two network-wide average timing measures showed no economically meaningful slowdown or timestamp push in the tested half; whether offsetting behavior by individual pools hides smaller or isolated effects is unresolved.",
    "basis": {
     "evidence": "interpretive",
     "test": "reading of F1, F2"
@@ -320,25 +320,25 @@
    "finding": "F1",
    "alternative": "Exploration half (odd periods, run before the freeze)",
    "result": "holds",
-   "note": "−0.8% (−3.0% to +1.5%); also ruled out."
+   "note": "−0.8% (−3.0% to +1.5%); would also read as ruled out. A counterfactual label only: the exploration half is not a second test."
   },
   {
    "finding": "F1",
-   "alternative": "Last 12 blocks (about two hours) instead of the last day",
-   "result": "holds",
-   "note": "−0.6% (−5.7% to +4.8%); descriptive."
+   "alternative": "Last 12 blocks (about two hours) instead of the last day (descriptive contrast, no decision rule)",
+   "result": "not tested",
+   "note": "−0.6% (−5.7% to +4.8%) as a contrast against the same measure mid-period, with a bootstrap interval; not a raw speed difference, and it includes the gap into the next period's first block."
   },
   {
    "finding": "F1",
    "alternative": "Each era separately (descriptive, no interval)",
    "result": "weakens",
-   "note": "2018 to 2021: 5.1% slower (49 periods), above 5%; same era in the exploration half 0.8%; other eras 0.8% to 1.9%."
+   "note": "2018 to 2021: 5.1% slower (49 periods), above 5%; same era in the exploration half 0.8%; other eras −0.7% to +1.9%."
   },
   {
    "finding": "F1",
-   "alternative": "Day-by-day profile against a line through all 14 days",
-   "result": "holds",
-   "note": "Every day within 1.4% of trend; last day +1.4%."
+   "alternative": "Day-by-day profile against a line through all 14 days (descriptive)",
+   "result": "not tested",
+   "note": "Every day within 1.4% of the line; last day +1.4%. The line includes the last day, so it absorbs part of an end-only deviation; the 5% line is for scale, not a decision rule."
   },
   {
    "finding": "F2",
@@ -348,9 +348,9 @@
   },
   {
    "finding": "F2",
-   "alternative": "Each era separately (descriptive)",
-   "result": "holds",
-   "note": "32 to 131 s, all far below 600 s."
+   "alternative": "Each era separately (descriptive means, no decision rule)",
+   "result": "not tested",
+   "note": "32 to 131 s in the tested half, far below 600 s; not tested one by one."
   },
   {
    "finding": "F2",
@@ -366,15 +366,15 @@
   },
   {
    "finding": "I1",
-   "alternative": "Pool-level offsetting behaviour",
+   "alternative": "Pool-level offsetting behavior",
    "result": "not tested",
    "note": "Pools are not identified in this study; listed as a next question."
   },
   {
    "finding": "F1",
-   "alternative": "Serial dependence between neighbouring periods",
+   "alternative": "Serial dependence between neighboring periods",
    "result": "not tested",
-   "note": "Not tested. The bootstrap resamples periods as independent units, so the interval could be too narrow if neighbouring periods move together."
+   "note": "Not tested. The bootstrap resamples periods as independent units, so the interval could be too narrow if neighboring periods move together."
   },
   {
    "finding": "F1",
@@ -390,12 +390,12 @@
   },
   {
    "finding": "F2",
-   "alternative": "Pool or block-template timing conventions, and errors in neighbouring timestamps",
+   "alternative": "Pool or block-template timing conventions, and errors in neighboring timestamps",
    "result": "not tested",
    "note": "Not tested. Either can move the measure without any deliberate clock change."
   }
  ],
- "what_it_adds": "Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for every eligible reset from December 30, 2009 to December 12, 2026, with the smallest meaningful effects fixed in advance.",
+ "what_it_adds": "Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for the 235 even-numbered eligible periods, December 30, 2009 to November 27, 2026, with the smallest meaningful effects fixed in advance.",
  "changelog": [
   {
    "date": "2026-12-17",
@@ -496,9 +496,27 @@
    "why": "Wording brought in line with the evidence.",
    "affects_conclusion": false,
    "affects": "Headline only; no number, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.1",
+   "type": "revision",
+   "text": "The article was shortened and reordered into the fixed reading order. \"In 30 seconds\" is shorter, with the same figures and limits. Chart titles now say the number, and the question used in the study email is in plainer words.",
+   "why": "Editorial clarity.",
+   "affects_conclusion": false,
+   "affects": "Wording and chart titles only; no number, finding or conclusion changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.1",
+   "type": "revision",
+   "text": "Two outside reviews were applied. The finding, short answer, reader question, search title, \"In 30 seconds\" bullets and chart texts now say they are about the network-wide average in the tested half, that the 1.6% figure is after subtracting a mid-period comparison, and that the study cannot say what any miner or group did or intended. The page now says the first run attempt computed its results before failing to save them, that the recorded order does not prove nobody looked at the data, and that the era, day-by-day and last-12-block comparisons are descriptive. Corrected: the range for other eras, the check anyone can make with a block explorer, and the scope of the tested periods.",
+   "why": "Wording and scope brought in line with the evidence.",
+   "affects_conclusion": false,
+   "affects": "Wording, descriptive labels and scope statements only; no number, test, finding or conclusion changed."
   }
  ],
- "search_title": "Do Bitcoin miners slow down to make mining easier?",
+ "search_title": "Do Bitcoin's blocks slow on the last day of each two weeks?",
  "search_description": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
  "supersedes": [
   {
@@ -508,20 +526,20 @@
  ],
  "concept_doi": "10.5281/zenodo.25328528",
  "at_a_glance": {
-  "question": "Do miners, on average, slow down before Bitcoin's two-weekly difficulty reset, or push the last block's timestamp forward, by an amount that would matter economically?",
+  "question": "Do Bitcoin's blocks, on average, run slower before the two-weekly difficulty reset, or the last block's recorded time run later, by an amount that would matter economically?",
   "data": "Height and header time of every block from 1 to 979,892, read from a full node; difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026)",
   "sample": "470 difficulty periods of 2,016 blocks, split before any look: 235 odd periods explored, 235 even periods tested once",
   "measure": "H1: ln duration of the last day of a period minus the trend of the five days before it, minus the same measure mid-period. H2: forward shift of the last block's timestamp, in seconds, minus the same measure on the period's other blocks",
   "result": "H1: 0.0155 in logs, 1.6% slower (95% bootstrap interval -0.0074 to 0.0386), against a bar of ln 1.05 = 0.0488. H2: 74 seconds (95% interval 18 to 132), against a bar of 600 seconds",
-  "set_in_advance": "Both tests, their bars and decision rules, frozen in a manifest attested on Bitcoin before the tested half was run. The split, the exploration and the freeze took about a quarter of an hour; the two halves share their boundary timestamps",
+  "set_in_advance": "Both tests, their bars and decision rules, frozen in a manifest attested on Bitcoin before the tested half was run. The split, the exploration and the freeze took about a quarter of an hour; the two halves share their boundary timestamps. The recorded order does not show that nobody looked at the confirmation data",
   "verdicts": [
    "H1, a slowdown of 5% or more before the reset: ruled out",
    "H2, a timestamp push of 600 seconds or more: ruled out"
   ],
-  "main_threat": "An average over all miners and 17 years: offsetting behaviour by single pools or in single eras can hide inside it. One era (2018–2021) averaged 5.1% on the H1 measure, above the bar, with no interval and no test"
+  "main_threat": "An average over all miners and 17 years: offsetting behavior by single pools or in single eras can hide inside it. One era (2018–2021) averaged 5.1% on the H1 measure, above the bar, with no interval and no test"
  },
  "quote_line": {
-  "finding": "In half of Bitcoin's two-week periods from 2009 to 2026, we found no meaningful sign that miners together slowed blocks or pushed recorded times to make mining easier.",
+  "finding": "In 235 of Bitcoin's two-week periods, the network-wide average showed no pattern in block times, or in the times written on blocks, big enough to matter.",
   "limit": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering."
  },
  "doi": "10.5281/zenodo.25475286"
