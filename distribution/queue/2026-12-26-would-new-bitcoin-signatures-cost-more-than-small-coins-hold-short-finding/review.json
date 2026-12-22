@@ -1,43 +1,44 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-short-finding",
- "post_sha256": "12cfee5194cb78dcda9f081851e2efd54932c245fdf1fb11d4a632b75e6c8ef8",
+ "post_sha256": "ef1a4b9787d3cc2a03b1a4500c3fe724773286a1812dcdb2afe9250e95a362ae",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0099,
+ "reviewed_with": 6,
+ "cost_usd": 0.0123,
  "usage": {
-  "prompt_tokens": 31639,
-  "completion_tokens": 7544,
-  "total_tokens": 39183,
+  "prompt_tokens": 30842,
+  "completion_tokens": 8540,
+  "total_tokens": 39382,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5521,
+   "reasoning_tokens": 6521,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a plain-language fix to the description and title. The finding and stated limit are supported.",
+ "verdict": "Hold for the ownership claim. The modeled finding and stated limits are otherwise supported.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
-   "where": "YouTube description and video title",
-   "problem": "“Bigger signatures” and “new Bitcoin signatures” do not explain what a signature is, either in the description or the standalone title.",
-   "fix": "In the description, add: “A signature is the proof that you may spend a coin.” Change the title to: “Would new proof that you may spend a Bitcoin coin cost more than it holds?”"
+   "rule": 2,
+   "where": "YouTube, part 1",
+   "problem": "\"The proof it is yours\" says a signature proves ownership. The study says it is proof that the coin may be spent and does not identify owners.",
+   "fix": "Replace \"the proof it is yours\" with \"the proof that you may spend it\"."
   }
  ],
  "could_not_verify": [
-  "The Short's audio, subtitles and chart artwork were not provided."
+  "Whether the narration uses only published sentences; no audio or full script was supplied.",
+  "Whether the chart shown in the video retains its source, units, date and caption."
  ],
  "responses": {}
 }

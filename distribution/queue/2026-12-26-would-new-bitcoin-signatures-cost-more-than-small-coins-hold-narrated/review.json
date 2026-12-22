@@ -1,51 +1,52 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-narrated",
- "post_sha256": "21437e310006361ccabe5f6f6e1033e8acd93ac5e8bbf0f94fa61183bd491098",
+ "post_sha256": "4d2a9ec89e626c85e5f339ecfa01ba344dbac8b5159cd3ed3f75a11023c53c1e",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0099,
+ "reviewed_with": 6,
+ "cost_usd": 0.0123,
  "usage": {
-  "prompt_tokens": 31639,
-  "completion_tokens": 7544,
-  "total_tokens": 39183,
+  "prompt_tokens": 30842,
+  "completion_tokens": 8540,
+  "total_tokens": 39382,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5521,
+   "reasoning_tokens": 6521,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a plain-language fix to the description and title. Add a sentence stating what the model cannot show.",
+ "verdict": "Hold for the ownership claim. The description also needs a sentence saying what the model does not show.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 8,
-   "where": "YouTube description and video title",
-   "problem": "“Bigger signatures” and “new Bitcoin signatures” do not explain what a signature is, either in the description or the standalone title.",
-   "fix": "In the description, add: “A signature is the proof that you may spend a coin.” Change the title to: “Would new proof that you may spend a Bitcoin coin cost more than it holds?”"
+   "rule": 2,
+   "where": "YouTube, part 1",
+   "problem": "\"The proof it is yours\" says a signature proves ownership. The study says it is proof that the coin may be spent and does not identify owners.",
+   "fix": "Replace \"the proof it is yours\" with \"the proof that you may spend it\"."
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube description",
-   "problem": "The description gives the modeled finding but has no sentence saying what it cannot show.",
-   "fix": "Add: “It does not say how fees would change if signatures got bigger.”"
+   "where": "YouTube, part 1",
+   "problem": "\"All tiny: 0.002% of all bitcoin\" qualifies the amount affected, but the description does not say what the model cannot show.",
+   "fix": "Add: \"The study does not say how fees would change.\""
   }
  ],
  "could_not_verify": [
-  "The video audio, subtitles and chart artwork were not provided."
+  "Whether the narration uses only the study's words; no audio or full script was supplied.",
+  "Whether the chart shown in the video retains its source, units, date and caption."
  ],
  "responses": {}
 }

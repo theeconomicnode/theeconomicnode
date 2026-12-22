@@ -1,43 +1,43 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-bank-small-amount-fee",
- "post_sha256": "931281e919b7fc53c4b58d3df5a34fbc62b697af60c21bfb072afc29a88bfed1",
+ "post_sha256": "0d653c83117be981bce2e837586103c51a2fffd94b46141212c0628c577661e1",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0099,
+ "reviewed_with": 6,
+ "cost_usd": 0.0123,
  "usage": {
-  "prompt_tokens": 31639,
-  "completion_tokens": 7544,
-  "total_tokens": 39183,
+  "prompt_tokens": 30842,
+  "completion_tokens": 8540,
+  "total_tokens": 39382,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5521,
+   "reasoning_tokens": 6521,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a plain-language fix. The modeled figures are supported.",
+ "verdict": "The modeled comparison is supported. A small voice edit would bring the first part within the house limit of one or two numbers.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 8,
+   "severity": "minor",
+   "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“A bigger signature weighs more” does not explain what a Bitcoin signature is. The finding depends on this unfamiliar term.",
-   "fix": "Replace the post with: “Postage is priced by weight. Bitcoin fees go by size. A signature is proof that you may spend a coin. In a model, the fee on an amount of about $10.82 goes from about 3% with today's signature to about 23% with a larger draft. Modeled fees, not real bills.”"
+   "problem": "The finding uses three numbers: \"$10.82\", \"3%\" and \"23%\".",
+   "fix": "Replace \"an amount of about $10.82\" with \"a small recorded amount\"."
   }
  ],
  "could_not_verify": [
-  "The chart artwork was not provided; only its alt text can be checked."
+  "Whether the attached charts themselves retain the source, units, date range and caption; only their alt text was supplied."
  ],
  "responses": {}
 }

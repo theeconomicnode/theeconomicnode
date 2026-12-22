@@ -1,51 +1,51 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-short-limits",
- "post_sha256": "327a89cb5a7153a5370002340ecfa559c188488e13ed1666469a2edb697ba781",
+ "post_sha256": "e57b62ac08a3e5ba26358bc14ab1367545f9bc9b6e57bdbce69ad05c410f1822",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "ee54c13f9931d7c487387f0b6ae84fe9328986119f5a3685b74d238d6be03d1c",
  "source_sent": true,
- "reviewed_with": 7,
- "cost_usd": 0.0099,
+ "reviewed_with": 6,
+ "cost_usd": 0.0123,
  "usage": {
-  "prompt_tokens": 31639,
-  "completion_tokens": 7544,
-  "total_tokens": 39183,
+  "prompt_tokens": 30842,
+  "completion_tokens": 8540,
+  "total_tokens": 39382,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5521,
+   "reasoning_tokens": 6521,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for a plain-language title and description. The description also needs the finding so its limits make sense on their own.",
+ "verdict": "The limits are supported, but the description needs the finding to make the study meaningful to a cold reader. The title's reference to the study is also unclear.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 8,
-   "where": "YouTube description and video title",
-   "problem": "“If signatures got bigger” and “new Bitcoin signatures” leave the central term unexplained.",
-   "fix": "In the description, add: “A signature is the proof that you may spend a coin.” Change the title to: “Would new proof that you may spend a Bitcoin coin cost more than it holds?”"
+   "where": "YouTube, part 1",
+   "problem": "\"What this study can't tell us\" introduces limits without stating the study's question or finding. The reader is left with a model of bigger signatures but not what it found.",
+   "fix": "Replace the opening two paragraphs with: \"Think of postage. A signature is the proof that you may spend a coin. In a model, nearly half of Bitcoin's coins would cost more to spend than they hold with the lightest new signature.\""
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "YouTube description, opening",
-   "problem": "“What this study can't tell us” and “The model” refer to a study and finding the description has not identified.",
-   "fix": "Replace the opening with: “In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature, yet they hold almost no bitcoin.”"
+   "where": "Video title",
+   "problem": "\"What this study does not establish: Would new Bitcoin signatures cost more than tiny coins hold?\" leads with \"this study\" and can make the question after the colon look like something the study did not answer even in its model.",
+   "fix": "Use the study title: \"Would new Bitcoin signatures cost more than tiny coins hold?\""
   }
  ],
  "could_not_verify": [
-  "The Short's audio and subtitles were not provided."
+  "Whether the narration uses only published sentences; no audio or full script was supplied."
  ],
  "responses": {}
 }
