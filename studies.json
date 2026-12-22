@@ -12,7 +12,7 @@
       "status": "published",
       "version": "1.0",
       "date": "2026-12-10",
-      "doi": "10.5281/zenodo.25476632",
+      "doi": "",
       "finding_type": "confirmed-narrower",
       "summary": "Small amounts recorded on Bitcoin's network are now more often round in dollars than in bitcoin's main round units, mainly because those round-bitcoin amounts have become much rarer.",
       "plain": "Small bitcoin amounts (under $100) are now more often round dollar figures, like $20 or $50, than the main round bitcoin figures.",
@@ -40,7 +40,7 @@
       "slug": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
       "short": "big-coins",
       "kind": "study",
-      "title": "On Bitcoin, big coins move faster, but the gap has narrowed",
+      "title": "Big bitcoin coins are spent more, but the gap shrank",
       "territory": "Monetary structure",
       "published": true,
       "status": "published",
@@ -48,7 +48,7 @@
       "date": "2026-12-14",
       "doi": "10.5281/zenodo.25474402",
       "finding_type": "supported-qualified",
-      "summary": "From 2014 to 2025, bitcoin in the biggest coins was moved far more often than bitcoin in the smallest, but in 2023–25 the difference was much smaller than in 2014–19.",
+      "summary": "Per bitcoin held, big coins were spent more often than small coins over twelve years, but lately the gap shrank.",
       "plain": "From 2014 to 2025, bitcoin in big coins was spent far more often than bitcoin in small ones, but by 2023–25 the difference had shrunk a lot.",
       "held_out": "H4 only (2026)"
     },
@@ -81,15 +81,31 @@
       "date": "2026-12-17",
       "doi": "10.5281/zenodo.25475286",
       "finding_type": "confirmed",
-      "summary": "In half of Bitcoin's two-week periods from 2009 to 2026, we found no meaningful sign that miners together slowed blocks or pushed recorded times to make mining easier.",
-      "plain": "One rule could reward miners for slowing down together. In the periods we tested, we found no meaningful sign that they did.",
+      "summary": "In 235 of Bitcoin's two-week periods, the network-wide average showed no pattern in block times, or in the times written on blocks, big enough to matter.",
+      "plain": "One rule could reward miners for slowing down together. In the periods we tested, the network-wide average showed no slowdown or timestamp push big enough to matter.",
       "held_out": true
+    },
+    {
+      "id": "F17",
+      "slug": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
+      "kind": "study",
+      "title": "After an hour, was bitcoin spent more often than usual?",
+      "territory": "Human economic behavior",
+      "published": true,
+      "status": "published",
+      "version": "1",
+      "date": "2026-12-21",
+      "doi": null,
+      "finding_type": "confirmed",
+      "summary": "More coins than expected were spent on Bitcoin about an hour after arriving in the four years from 2015; by 2025 only a small part of that bump was left.",
+      "held_out": true,
+      "plain": "On Bitcoin in 2015–18, coins were spent more often an hour after arriving than just before or after. By 2022–25 that extra had mostly gone."
     },
     {
       "id": "6",
       "slug": "which-currencies-do-bitcoin-amounts-round-to",
       "kind": "study",
-      "title": "Dollars, euros or yen: which shows up most in Bitcoin?",
+      "title": "Do Bitcoin amounts match round dollar figures, like $50?",
       "territory": "Human economic behavior",
       "published": true,
       "status": "published",
@@ -97,9 +113,25 @@
       "date": "2026-12-19",
       "doi": "10.5281/zenodo.25474897",
       "finding_type": "confirmed",
-      "summary": "From 2020 to November 2026, Bitcoin amounts under $10,000 landed on round US dollar figures more often than luck gives, far more than on euro, yen, pound or yuan figures.",
+      "summary": "Since 2020, Bitcoin's record has extra amounts under $10,000 at round dollar figures, beyond what amounts beside them predict; euro, yen, pound and yuan figures had far less.",
       "plain": "From 2020 to November 2026, the dollar, by far. The euro left a faint trace; for the yen, pound and yuan we could pick out no pattern.",
       "held_out": false
+    },
+    {
+      "id": "F96",
+      "slug": "bitcoin-do-bigger-coins-more-often-show-multisig-locks",
+      "kind": "study",
+      "title": "Do bigger Bitcoin coins have locks with more keys?",
+      "territory": "Human economic behavior",
+      "published": true,
+      "status": "published",
+      "version": "1",
+      "date": "2026-12-22",
+      "doi": null,
+      "finding_type": "confirmed-narrower",
+      "summary": "On Bitcoin, coins of mid size needed several keys to spend 4 times as often as tiny ones; for a newer coin type the keys are not visible.",
+      "held_out": true,
+      "plain": "On Bitcoin from 2017 to 2025, mid-sized coins spent alone showed several-key locks over four times as often as tiny coins; a newer format may hide some."
     }
   ],
   "corrections": [
@@ -120,8 +152,18 @@
     },
     {
       "date": "2026-12-21",
+      "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+      "text": "Two rounded cells in our coin-size study's table by period were wrong: the 2020–22 turnover of the smallest coins is 0.6, not 0.7, and the 2023–25 mean age of coins of 1–10 BTC at spending is 27 days, not 28. Both had been rounded twice. The page also now says its main bars are estimates drawn from all eight sizes, names the December 8 cutoff for the 2026 check, and no longer says transaction construction explains part of the turnover gap (it was tested for age at spending only). No finding or other number changed."
+    },
+    {
+      "date": "2026-12-21",
       "study": "which-currencies-do-bitcoin-amounts-round-to",
       "text": "The note under the main chart of our currencies study said the yuan's 0.15% \"can't be told apart from chance\". Its interval lies above zero; we do not read it as a pattern because 3 of its 16 made-up exchange rates gave as much. The note now says so. The study's files also said the program that read the blockchain was not published; it has been since December 20, 2026. No number or finding changed. Version 1.0 is kept."
+    },
+    {
+      "date": "2026-12-21",
+      "study": "does-anyone-price-in-bitcoin",
+      "text": "Our pricing study said a weekly check compares its numbers with newer blocks and flags the study for reassessment. No such check runs on this study yet. The page now says we plan to compare them with newer blocks. No number or finding changed. Version 1.3 is kept."
     }
   ]
 }
