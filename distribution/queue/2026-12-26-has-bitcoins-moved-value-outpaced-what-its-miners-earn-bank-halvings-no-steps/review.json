@@ -1,0 +1,57 @@
+{
+ "post": "2026-12-26-has-bitcoins-moved-value-outpaced-what-its-miners-earn-bank-halvings-no-steps",
+ "post_sha256": "312e91b8d0ce99e1364e1506a4f04407d42a84027bed8b3e2d5faea58ccc2228",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "d5d5c6ab0293698e9b2631aca0fa466bf2c653d70496df6a3137176c7257ec32",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0524,
+ "usage": {
+  "prompt_tokens": 23255,
+  "completion_tokens": 5820,
+  "total_tokens": 29075,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8999,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5321,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold publication. The post implies causation, obscures what rose after each cut, and uses terms a newcomer is not expected to know.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 3,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Did each Bitcoin halving push ... up in a step? Not consistently” implies that a halving caused at least one rise. The study says the comparison cannot establish a cause.",
+   "fix": "Replace the text with: “Bitcoin cuts new bitcoin for miners, who record transactions. Bitcoin moving for each bitcoin they earned rose after the 2016, 2020 and 2024 cuts, unusually so only in 2020. This cannot show why.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Not consistently” can read as saying the figure did not rise after every cut. It rose after all three; only the 2020 rise was unusually large.",
+   "fix": "Use the rewrite above, which distinguishes a rise from an unusually large rise."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin halving” is unexplained, and “moved value per bitcoin of miner pay up in a step” relies on study language a newcomer cannot readily interpret.",
+   "fix": "Use the rewrite above, which explains the cut and miners and states the comparison in plain words."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
