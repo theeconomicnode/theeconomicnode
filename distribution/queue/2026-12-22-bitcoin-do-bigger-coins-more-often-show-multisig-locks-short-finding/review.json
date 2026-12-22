@@ -1,43 +1,51 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-short-finding",
- "post_sha256": "4383ff6a327675a636fe5e16c63d99e65e1eec9bc77d61a38965bb04abc0b276",
+ "post_sha256": "14596c790ce44e1b3f6dbea16e6e12ef282b7bda6800ad340f570fdaf9fbbcfe",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "0ab5a103e26188fa2e94e9a63a3d2b3569782f9cea391a0f54150e2a71a9c3c5",
+ "source_sha256": "d596d2f615f06ee7a314857f7107f9b54f0aff65eea19a817665da2920cc5656",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0232,
+ "reviewed_with": 4,
+ "cost_usd": 0.0152,
  "usage": {
-  "prompt_tokens": 27807,
-  "completion_tokens": 8358,
-  "total_tokens": 36165,
+  "prompt_tokens": 29091,
+  "completion_tokens": 6305,
+  "total_tokens": 35396,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 8999,
+   "cache_write_tokens": 9396,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7401,
+   "reasoning_tokens": 5139,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding is supported. The description needs the house-style opening comparison.",
+ "verdict": "The finding is supported, but the limit needs a clearer subject and the opening does not follow the social voice rules.",
  "findings": [
   {
    "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "In “some may be hidden,” a newcomer may not know whether “some” means coins or locks.",
+   "fix": "Say “some locks on a newer coin type may be hidden.”"
+  },
+  {
+   "id": "F2",
    "severity": "minor",
    "rule": 0,
    "where": "YouTube part 1",
-   "problem": "“On Bitcoin, mid-sized coins spent alone” opens with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “Many businesses ask for two signatures on a large check but only one on a small check.”"
+   "problem": "“On Bitcoin, mid-sized coins spent alone” starts with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “Many businesses ask for two signatures on a large check but only one on a small check.”"
   }
  ],
  "could_not_verify": [
-  "The narration, subtitles and appearance of the chart in the finished Short."
+  "The supplied text does not establish the Short's exact narration or whether the chart as displayed retains its source, dates, units and caption."
  ],
  "responses": {}
 }
