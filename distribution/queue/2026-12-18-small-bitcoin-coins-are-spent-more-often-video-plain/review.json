@@ -1,83 +1,60 @@
 {
  "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
- "post_sha256": "a15a1d70cb4baae22b6a6116692fbca387ff98c307c30731541e567871249c95",
+ "post_sha256": "0798d028bb4b341d48ad9510aa3b934a28761ff27c56967741b9e848ff6760a6",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "beb4c55ea7782a8877324dea99d26217127d1473d37bf32e4d23f6535d644a7e",
+ "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0307,
+ "cost_usd": 0.0537,
  "usage": {
-  "prompt_tokens": 31607,
-  "completion_tokens": 5941,
-  "total_tokens": 37548,
+  "prompt_tokens": 33586,
+  "completion_tokens": 4023,
+  "total_tokens": 37609,
   "prompt_tokens_details": {
-   "cached_tokens": 8301,
+   "cached_tokens": 8999,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5120,
+   "reasoning_tokens": 3547,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publish with warnings. The comparison and the narrow test result need clearer context, and the video title should name the period studied.",
+ "verdict": "No critical finding. The video alt text needs clarification, and the YouTube opening differs from the house social voice.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 2,
-   "where": "Bluesky part 1; X part 1; YouTube part 1",
-   "problem": "“Same-age pieces in 2013–16” does not say that the comparison is with small pieces in that period, rather than pieces of all sizes.",
-   "fix": "Say “small pieces of the same age in 2013–16.”"
+   "rule": 8,
+   "where": "video alt, first chart",
+   "problem": "“Actual value velocity” and the figures “0.99” and “0.63” do not tell a newcomer what the numbers measure.",
+   "fix": "Replace the first-chart description with: “Line chart: On Bitcoin, coins were spent less often in 2023–25 than in 2016–17, partly because the coins had got older. Older coins alone would explain about half of the fall.”"
   },
   {
    "id": "F2",
    "severity": "major",
-   "rule": 10,
-   "where": "Bluesky part 1; X part 1",
-   "problem": "“It only just holds up” signals a narrow result but leaves out that the test threshold was chosen after rough estimates had been seen. That matters when interpreting the pass.",
-   "fix": "Say the result passed only narrowly and that we chose what would count as a pass after seeing rough estimates."
+   "rule": 5,
+   "where": "video alt, second chart",
+   "problem": "“Spending of coins on Bitcoin, by age” mislabels a chart showing the age distribution of existing coins, not spending by age.",
+   "fix": "Replace that heading with “On Bitcoin, the coins got older”."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "rule": 10,
-   "where": "YouTube part 1",
-   "problem": "The description does not mention the study’s main counterargument: “what kinds of small coins are being created” could have changed, rather than coins like them being spent faster.",
-   "fix": "Add that the small-coin result could come from changes in what kinds of small coins are being created."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 8,
-   "where": "YouTube part 1",
-   "problem": "“The difference between small coins and the other sizes passed the bar we set” uses the private label “the bar” without explaining the requirement for that difference. The later numerical requirement concerns coins of all sizes together.",
-   "fix": "Say the difference passed the test set before the final run, and explain that we chose what would count as a pass after seeing rough estimates."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "rule": 8,
-   "where": "Video title",
-   "problem": "“Do small pieces of a given age move more often now?” leaves the comparison period unstated and suggests a current-period test, while the main comparison is 2023–25 against 2013–16.",
-   "fix": "Use “Bitcoin: Were small pieces spent more often in 2023–25 than same-age small pieces in 2013–16?”"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "rule": 10,
-   "where": "YouTube part 1; video",
-   "problem": "The description says coins were “already there at the start of each three-month period,” but the source says quarter boundaries and full snapshot membership have not yet been reconciled at node level. The published stocks also include coins already spent in 2009, although the correction changes no verdict.",
-   "fix": "For human approval, consider disclosing the outstanding reconciliation and that the correction for 2009 spends changes no verdict."
+   "severity": "minor",
+   "rule": 0,
+   "where": "youtube part 1",
+   "problem": "“Is bitcoin spent more or less than it used to be?” opens with a question rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Replace the opening question with: “You have probably seen the claim in some form: nobody spends bitcoin any more, it just sits there.”"
   }
  ],
  "could_not_verify": [
-  "The actual video and its full spoken and on-screen text were not supplied. Chart labels, captions and narration can be checked only against the video alt text provided."
+  "Whether the rendered video charts retain their source lines, units, date ranges and captions.",
+  "Whether every sentence shown on screen is from the published page, and whether the narration uses the stated open-source model."
  ],
  "responses": {}
 }

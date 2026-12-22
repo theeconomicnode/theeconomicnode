@@ -48,3 +48,32 @@ Only after the fixes below. Several passages confuse amounts that look round wit
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-20
+
+Segments [5, 11, 17, 21, 24, 29, 39, 66, 72, 81, 83, 84, 87, 100, 106, 108, 121, 275, 289, 291, 293, 302] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation changes how the study sample and low-volatility days are defined, and makes the protocol’s reason for assigning the narrower outcome more specific than the English does.
+
+- **F19** (critical, segment 11): “只支付一到两笔金额” defines simple transactions by the number of payments. The English counts amounts paid out, including amounts that are not payments, such as change.  
+  Proposed fix: 简单交易（只转出一笔或两笔金额的交易）
+- **F20** (critical, segment 39): “比特币价格波动最小的日子” narrows the finding to the days with the very lowest volatility. The English says “calm days,” not the least volatile days.  
+  Proposed fix: 在比特币价格波动较小的日子，链上金额按美元计为整额的占比最高
+- **F21** (major, segment 72): “平静日检验” reads like an unexplained study label. In a chart source note read on its own, it does not tell readers what was calm.  
+  Proposed fix: 来源：The Economic Node，2026年12月10日的主要分析及针对比特币价格波动较小日期的检验。*2026 年数据仅涵盖1月1日至12月9日。
+- **F22** (major, segment 84): “人们用来计数的单位” suggests a unit for counting things. The English asks how a new currency becomes the unit people use to reckon monetary amounts.  
+  Proposed fix: 如果你不使用比特币，更大的问题是：一种新货币怎样成为人们算账时使用的单位？
+- **F23** (major, segment 87): “多少比特币被用作记账单位” can be read as asking how much bitcoin was used. “多少” should qualify the evidence, not the quantity of bitcoin.  
+  Proposed fix: 单看这一项指标，比特币账本中的小额链上输出很少显现出以比特币为记账单位的迹象。
+- **F24** (critical, segment 121): “美元领先的预测未通过检验” adds a specific prediction to the protocol’s outcome criterion. The English says only that the finer bitcoin test did not hold. “美元领先的结论” also replaces the source’s broader reference to “the claim.”  
+  Proposed fix: <b>为什么是“范围更窄”：</b>当主要比较中的反超和占比下降均成立，但采用更细的比特币整额判据的检验未得到预期结果时，方案的结果表给出这一标签。该主张仅限于以 10,000 sats 整数倍判定比特币整额时的比较，且每次陈述这一主张时都同时列出 1,000 sats 判据的结果。
+- **F25** (major, segment 275): “审查提出的每个问题” can be read as every question or problem raised, rather than every review finding. That changes the scope of what readers are told is in the folder.  
+  Proposed fix: 每项审查发现及我们的回应都在 reviews 文件夹中。
+- **F26** (major, segment 289): “审查提出 25 个问题” can be read as a count of questions posed or problems raised. The 25 are review findings.  
+  Proposed fix: 已完成（2026年12月10日）：共 25 项审查发现，均已逐项回应（见“研究材料、代码和数据”）
+- **F27** (major, segment 291): “审查提出 15 个问题” can be read as a count of questions posed or problems raised. The 15 are review findings.  
+  Proposed fix: 已完成（2026年12月10日）：共 15 项审查发现，均已逐项回应（见“研究材料、代码和数据”）
+- **F28** (major, segment 293): “审查提出 12 个问题” can be read as a count of questions posed or problems raised. The 12 are review findings.  
+  Proposed fix: 已完成（2026年12月10日）：共 12 项审查发现，均已逐项回应（见“研究材料、代码和数据”）
+- **F29** (major, segment 302): “提出 25 个问题” and “审查提出的每个问题” refer to questions or problems, while the English counts 25 red-team findings and states that a response is included for every finding.  
+  Proposed fix: <b>审查：</b><a href="/research/does-anyone-price-in-bitcoin/materials/#reviews">技术材料审查、AI 红队审查（25 项发现）和两轮外部 AI 审查</a>，均未经编辑，并附有我们对每项审查发现的回应。
