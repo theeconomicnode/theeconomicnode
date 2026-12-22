@@ -17,13 +17,15 @@ const CACHE_SECONDS = 900;
 const MAX_BODY = 64 * 1024;
 
 export const INSTRUCTIONS = [
-  'The Economic Node (TEN) is independent research into Bitcoin as an economic system. This server gives read-only access to',
-  'its PUBLISHED research only: studies, findings, measure definitions, CC0 datasets, citations and its index of outside',
-  'Bitcoin economics research. Start with search_research (an empty query lists everything), then get_study.',
-  'When you use a finding: quote it with its qualifications, say what the study does not show, keep its evidence label',
-  '(confirmatory, exploratory or interpretive), and cite it with the citation the tools return, linking the study page.',
-  'On-chain outputs are not payments, transactions or people; do not restate results in those terms. AI review of a study is',
-  'not peer review. Nothing here is financial advice or a price prediction.',
+  'The Economic Node is independent research into Bitcoin as an economic system. This server reads its published research only:',
+  'studies and their findings, definitions of the measures, open CC0 datasets, citations, and a reading list of outside Bitcoin economics research.',
+  'Start with search_research (an empty query lists everything), then get_study.',
+  'Every finding carries an evidence label. Confirmatory means we tested a rule written down before the test was run.',
+  'Exploratory means we found it while looking. Interpretive means it is our reading of what the results mean.',
+  'When you use a finding, quote it with its qualifications, say what the study does not show, keep its evidence label,',
+  'and cite it with the citation the tools return, linking the study page.',
+  'The chain records coins, amounts and addresses, not people or payments, so do not restate results as being about people or payments.',
+  'An AI check of a study is not peer review. Nothing here is financial advice or a price prediction.',
 ].join(' ');
 
 // ---------------------------------------------------------------------------------------------------------------- data
@@ -124,7 +126,7 @@ export const TOOLS = [
   {
     name: 'search_research', title: 'Search published research',
     description: 'Search The Economic Node\'s published studies and methods notes on Bitcoin as an economic system. Returns each match '
-      + 'with its question, one-sentence finding, result type and what it does not show. An empty query lists everything, newest first.',
+      + 'with its question, a one-sentence finding, what kind of result it is and what it does not show. An empty query lists everything, newest first.',
     inputSchema: { type: 'object', properties: {
       query: str('Words to search for, for example "fees", "unit of account" or "do people spend small coins". Empty lists all.'),
       kind: { type: 'string', enum: ['any', 'study', 'methods_note'], description: 'Limit to studies or methods notes. Default any.' },
@@ -132,16 +134,16 @@ export const TOOLS = [
   },
   {
     name: 'get_study', title: 'Get a study',
-    description: 'The full public record of one published study: question, finding, short answer, every finding with its evidence label '
-      + '(confirmatory, exploratory or interpretive), what it does not show, limitations, the strongest alternative explanation, the '
-      + 'measure and period, open questions, links to related studies, the timestamped protocol, code, data and the citation.',
+    description: 'The full public record of one published study: question, finding, short answer and every finding with its evidence label '
+      + '(confirmatory: tested against a rule written down before the test was run; exploratory: found while looking; interpretive: our reading). Also what the study does not show, '
+      + 'its limits, the strongest competing explanation, what was measured and over what period, open questions, related studies, the rule we set in advance, code, data and how to cite it.',
     inputSchema: { type: 'object', required: ['study'], properties: {
       study: str('The study\'s address, its slug, or words from its title.') } },
   },
   {
     name: 'list_findings', title: 'List findings',
-    description: 'Individual findings across published studies, each with its status, evidence label and a link to it on the page. '
-      + 'Filter by study, by evidence label or by words.',
+    description: 'Single findings from across our published studies, each with its status, its evidence label (confirmatory, exploratory or interpretive) and a link to it on the study page. '
+      + 'Filter by study, evidence label or words.',
     inputSchema: { type: 'object', properties: {
       study: str('Optional: a study address, slug or title words.'),
       evidence: { type: 'string', enum: ['any', 'confirmatory', 'exploratory', 'interpretive'], description: 'Default any.' },
@@ -149,22 +151,21 @@ export const TOOLS = [
   },
   {
     name: 'get_measure', title: 'Get measure definitions',
-    description: 'The operational definitions behind published numbers: each shared measure\'s current versioned definition, formula, '
-      + 'denominator, coverage, limitations, known sensitivities, alternative definitions and the studies that use it. Without a '
-      + 'measure, lists them all.',
+    description: 'How each number we publish is defined: the measure\'s current definition, formula, what it is divided by, what it covers, '
+      + 'its limits, how sensitive it is to the choices made, other ways to define it and the studies that use it. With no measure named, lists them all.',
     inputSchema: { type: 'object', properties: {
       measure: str('Optional: a measure id (for example "round-usd-net") or words from its name.') } },
   },
   {
     name: 'get_dataset', title: 'Get a study\'s dataset',
-    description: 'The open data behind a published study (CC0 1.0, no key): files with row counts and CSV and JSON addresses, every column '
-      + 'with its type, the zip download, the update policy, ready-to-use Python, R and DuckDB examples and the dataset citation.',
+    description: 'The open data behind a published study (CC0 1.0, free to reuse, no key): each file with its row count and CSV and JSON links, every column '
+      + 'with its type, the zip download, whether the data is updated, starter code in Python, R and DuckDB, and how to cite the data.',
     inputSchema: { type: 'object', required: ['study'], properties: { study: str('The study\'s address, slug or title words.') } },
   },
   {
     name: 'read_data', title: 'Read data rows',
-    description: 'Read rows of a study\'s CSV data file, optionally only rows where columns equal given values. Returns at most 200 rows '
-      + 'a call; pass next_cursor back to read on (null means the end of the file). For whole files, download the CSV address from get_dataset instead.',
+    description: 'Read rows from one of a study\'s CSV data files, optionally only rows where columns equal given values. Returns at most 200 rows '
+      + 'a call; pass next_cursor back to read on (null means the end of the file). To get a whole file, download the CSV link from get_dataset instead.',
     inputSchema: { type: 'object', required: ['study'], properties: {
       study: str('The study\'s address, slug or title words.'),
       file: str('The data file name from get_dataset. Default: the study\'s first file.'),
@@ -174,16 +175,16 @@ export const TOOLS = [
   },
   {
     name: 'get_citation', title: 'Cite a study',
-    description: 'How to cite a published study: the citation text, the DOI, and BibTeX or RIS records for the study and its dataset.',
+    description: 'How to cite a published study: the citation text, its DOI (a permanent link), and BibTeX or RIS records for the study and its dataset.',
     inputSchema: { type: 'object', required: ['study'], properties: {
       study: str('The study\'s address, slug or title words.'),
       format: { type: 'string', enum: ['text', 'bibtex', 'ris'], description: 'Default text.' } } },
   },
   {
     name: 'search_research_index', title: 'Search the Bitcoin economics research index',
-    description: 'Search The Economic Node\'s index of outside research on Bitcoin economics: each work credited (authors, title, year, link) '
-      + 'with a plain note on its finding, method, data and how solid the evidence is, written only after reading it in full, plus how '
-      + 'our studies respond to it. Notes describe evidence, never verdicts. Also lists open datasets and gaps by topic.',
+    description: 'Search our reading list of outside research on Bitcoin economics. Each work is credited (authors, title, year, link) '
+      + 'with a plain note on what it found, how, on what data and how solid the evidence is, written only after we read it in full, plus how '
+      + 'our studies respond to it. Notes describe the evidence and give no verdicts. Also lists open datasets and the questions our index does not yet cover, by topic.',
     inputSchema: { type: 'object', properties: {
       query: str('Words to search for. Empty lists the topics with their coverage and gaps.'),
       topic: str('Optional topic id, for example "fees", "money" or "mining".'),
