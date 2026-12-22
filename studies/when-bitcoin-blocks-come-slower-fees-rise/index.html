@@ -197,7 +197,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <figure class="fig" id="chart-ends">
 <p class="ctitle">When Bitcoin ran 10% slower, its typical fee was about 36% higher</p>
-<p class="csub">Payments wait for the next bundle, called a block. When bundles came slower, the usual fee was higher.</p>
+<p class="csub">Transactions wait for the next block, a batch of transactions. When blocks came slower, the usual fee was higher.</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 262" width="600" height="262" role="img">
 <text x="16" y="30" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="650" fill="var(--ink)">Cheapest 10%</text>
 <rect x="16" y="40" width="365.6" height="30" rx="3" fill="var(--btc)" fill-opacity="0.45"/>
@@ -959,7 +959,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p><b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration changed over the years along with much else, so its part cannot be separated from the rest. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.</p>
 <figure class="fig" id="chart-open">
 <p class="ctitle">Fuller Bitcoin blocks did not clearly raise fees more</p>
-<p class="csub">Blocks are Bitcoin's payment batches. Fuller ones did not clearly mean higher fees</p>
+<p class="csub">Blocks are Bitcoin's batches of transactions. Fuller ones did not clearly mean higher fees.</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
 <rect x="330.7" y="30" width="52.3" height="170" fill="var(--line)" fill-opacity="0.45"/>
 <text x="356.9" y="24" font-family="Inter, system-ui, sans-serif" font-size="12" text-anchor="middle" fill="var(--ink3)">too small to matter (±25%)</text>
