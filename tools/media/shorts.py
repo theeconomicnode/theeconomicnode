@@ -69,7 +69,7 @@ def scripts(sj, page_text):
     unknown = set(custom) - set(ANGLES)
     if unknown:
         sys.exit(f'shorts (distribution/media/<slug>.toml): unknown angle(s) {", ".join(sorted(unknown))}; use {", ".join(ANGLES)}')
-    chart = sj.get('key_chart') or next((c for c in sj.get('charts', []) if c.get('file')), None)
+    chart = sj.get('key_chart') or next((c for c in sj.get('charts', []) if c.get('file') and not c.get('page_only')), None)
     hook = (sj.get('hook') or '').strip()
     v2 = bool(hook and page_text and hook in page_text)   # video/audio audit Dec 20, 2026 (rules 1 to 4); other studies keep the older Shorts
     outro, target = (OUTRO_HOOK, TARGET_S_HOOK) if v2 else (OUTRO, TARGET_S)
@@ -137,6 +137,8 @@ def scripts(sj, page_text):
             sys.exit(f'{angle} Short refused: ' + '; '.join(bad))
         shown = chart
         want = (custom.get(angle) or {}).get('chart')   # [[shorts]] chart = "<file>": another of the study's published charts, when the chosen lines are about that one
+        if want and angle != 'finding':
+            sys.exit(f'{angle} Short: chart = "{want}" is set, but only the finding Short shows a chart.')
         if want:
             shown = next((c for c in sj.get('charts', []) if c.get('file') == want and not c.get('page_only')), None)
             if not shown:
