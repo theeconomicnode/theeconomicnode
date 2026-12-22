@@ -1,51 +1,51 @@
 {
  "post": "2026-12-24-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-short-finding",
- "post_sha256": "149492245da6aa8e66b227f027b288e6cd043cf028176a4dda83d35e1145d8a1",
+ "post_sha256": "e0591142c1554509c563a4d7750bf3ddcdf1149a36f8f42d2357c8fd51a25c7d",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "1a3aa10bad99f75f4b3974033594e32034e1784705ecf3c328109a954bae787c",
+ "source_sha256": "d777dd467175c3cf9ee71a5e5931fcc4adc1719c03a70607df6afc9abe7b106a",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.025,
+ "reviewed_with": 2,
+ "cost_usd": 0.0257,
  "usage": {
-  "prompt_tokens": 34537,
-  "completion_tokens": 3087,
-  "total_tokens": 37624,
+  "prompt_tokens": 35449,
+  "completion_tokens": 3190,
+  "total_tokens": 38639,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2733,
+   "reasoning_tokens": 2519,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding is supported, but the opening and video title need clearer context for a newcomer. The chart’s visible labels could not be checked from the description alone.",
+ "verdict": "Revise the opening and title for a reader encountering them alone. The finding and its limit are supported.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
    "where": "youtube part 1",
-   "problem": "“The size of a note is a clue” does not say what it is a clue to. The source connects note size with saving, but the post leaves that context out.",
-   "fix": "With cash, the size of a note is a clue to saving. Is bitcoin the same?"
+   "problem": "“With cash, the size of a note is a clue. Is bitcoin the same?” does not say what the note’s size is a clue to.",
+   "fix": "Replace those sentences with: “With cash, big banknotes are often kept as savings. Is bitcoin the same?”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
    "where": "video title",
-   "problem": "“Big bitcoin coins are spent more, but the gap has narrowed” states the finding in the present tense and leaves the comparison behind “the gap” unstated.",
-   "fix": "Bitcoin's big coins were spent more often than small coins, but the gap narrowed by 2025"
+   "problem": "“Big coins were spent more, but less so lately” does not name Bitcoin or say what the big coins are compared with.",
+   "fix": "“Bitcoin’s big coins were spent more often than small ones in 2014–25; the difference shrank.”"
   }
  ],
  "could_not_verify": [
-  "Whether the chart itself displays its source, units, dates and caption; the supplied video description does not establish all of its visible labels."
+  "The video itself was not provided, so its duration, narration and chart presentation—including the chart’s source, labels and caption—cannot be checked."
  ],
  "responses": {}
 }

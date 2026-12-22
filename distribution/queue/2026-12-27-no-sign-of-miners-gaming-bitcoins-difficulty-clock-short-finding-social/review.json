@@ -1,0 +1,60 @@
+{
+ "post": "2026-12-27-no-sign-of-miners-gaming-bitcoins-difficulty-clock-short-finding-social",
+ "post_sha256": "ed34329ba9df087b4f877ace7f18a1921be6045ea451d1508fc7816fc03ae2a5",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "9966256fa568c3c37c840f6dfa80628c315ac7cf40a77e4ddbd1b42df454eaf4",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0528,
+ "usage": {
+  "prompt_tokens": 27212,
+  "completion_tokens": 5125,
+  "total_tokens": 32337,
+  "prompt_tokens_details": {
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4609,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for revision: the social text and video title leave mining unexplained for newcomers. The chart’s alt text also lacks the period needed to understand it on its own.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "bluesky part 1; x part 1; nostr part 1",
+   "problem": "“Bitcoin resets how hard mining is. Miners could gain” relies on an unexplained Bitcoin term. A newcomer is not told that computers compete for rewards.",
+   "fix": "Replace part 1 with: “Computers compete for Bitcoin rewards. Slowing them before Bitcoin changes how hard the work is could make the work easier. But from 2009 to 2026, there was no network-wide average slowdown big enough to matter before the change. Some could still have slowed down.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "video title",
+   "problem": "“Bitcoin’s miners could slow it down together. Did they?” leaves “miners” unexplained and does not make clear what would slow down.",
+   "fix": "Replace with: “Could switching computers off together make Bitcoin easier to earn?”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "video alt",
+   "problem": "“On average across the periods tested” does not tell a cold reader which years the chart covers. “The dashed line is for scale” also does not say what the line represents.",
+   "fix": "Hold the post."
+  }
+ ],
+ "could_not_verify": [
+  "The complete narration and subtitles were not supplied, so they cannot be checked against the claim table.",
+  "The video itself was not supplied, so the chart’s visible source, units, date range and caption, and the end-card link, cannot be checked."
+ ],
+ "responses": {}
+}
