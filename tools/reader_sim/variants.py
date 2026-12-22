@@ -24,7 +24,7 @@ def build(spec, folder, size=20):
     items, dropped = [], []
     for s in spec:
         for n, t in enumerate(s['variants'], 1):
-            p = npc.problems(t, s['kind'])
+            p = [] if s['kind'] in ('glossary', 'page_lede') else npc.problems(t, s['kind'])   # definitions and ledes use the very words they explain (same exemption as comprehension_gate.py)
             if p: dropped.append((s['id'], n, p)); continue
             c = si.clean(t)
             items.append({'id': f'{s["id"]}~v{n}', 'kind': s['kind'], 'text': c, 'intended_meaning': si.clean(s.get('intended_meaning') or c), 'sha256': si.sha(c)})
