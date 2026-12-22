@@ -1,6 +1,6 @@
 {
  "post": "2026-12-27-no-sign-of-miners-gaming-bitcoins-difficulty-clock-short-finding",
- "post_sha256": "9872bb8ffcf7dd44cf37a8c27bca7b5e44cfa22c734db72dfa443aa96544003d",
+ "post_sha256": "e2d7acb30bfce4f38dc2a16c081837e445e971d5fcea8c6a93a7d5dbe9ccb688",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-22",
@@ -8,60 +8,69 @@
  "source_sha256": "9966256fa568c3c37c840f6dfa80628c315ac7cf40a77e4ddbd1b42df454eaf4",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0606,
+ "cost_usd": 0.0291,
  "usage": {
-  "prompt_tokens": 27380,
-  "completion_tokens": 6646,
-  "total_tokens": 34026,
+  "prompt_tokens": 27083,
+  "completion_tokens": 6239,
+  "total_tokens": 33322,
   "prompt_tokens_details": {
    "cached_tokens": 9396,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6052,
+   "reasoning_tokens": 5618,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for revision. The short versions leave out the average that limits the finding, and the video text needs clearer context.",
+ "verdict": "The finding and its limit are supported, but the title asks a question the study cannot settle. The post and chart description also need historical context.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "bluesky part 1, x part 1, nostr part 1",
-   "problem": "“We found no slowdown big enough to matter. A small one could be missed” omits that the finding is an average. A large slowdown by a group could be hidden in that average.",
-   "fix": "Replace the last two sentences with: “We found no slowdown big enough to matter on average. A group of miners could still have slowed down.”"
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube video title",
+   "problem": "“Did they?” asks whether miners slowed Bitcoin down together. The study measured network-wide timing; it cannot say whether miners acted together.",
+   "fix": "Use: “Bitcoin's miners could slow it down together. No slowdown big enough to matter, on average.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "youtube part 1",
-   "problem": "“Across the network, on average, we found no slowdown or timestamp push big enough to matter” does not say when the study looked.",
-   "fix": "Replace it with: “Across the network, on average, we found no slowdown or late times big enough to matter in the periods tested since 2009.”"
+   "where": "YouTube part 1",
+   "problem": "“Across the network, on average, we found” gives no indication of when the observations were made.",
+   "fix": "Add “in the periods we tested since December 2009” to the finding."
   },
   {
    "id": "F3",
-   "severity": "minor",
-   "rule": 0,
-   "where": "youtube part 1",
-   "problem": "The description opens with block and mining mechanics rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “Bitcoin's rules give its miners a shared incentive: slowing down together could make mining easier for every one of them.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube video alt",
+   "problem": "“On average across the periods tested” does not identify when the chart's observations were made.",
+   "fix": "Use “on average across the periods tested since December 2009.”"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "rule": 8,
-   "where": "video alt",
-   "problem": "“Each day … across the periods tested” does not tell a reader when the periods were or what the days precede.",
-   "fix": "Replace the chart description with: “Bitcoin's blocks came faster or slower on each day before Bitcoin adjusted how hard mining was, on average in the periods tested since 2009.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1",
+   "problem": "The post opens with block mechanics rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Lead with the shared incentive and its turn: “If they all slowed down, mining would get easier for every one of them. Yet across the network, on average, we found no slowdown or late recorded times big enough to matter.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1",
+   "problem": "“Timestamp push” is less accessible than the preceding explanation about writing a later time into a block.",
+   "fix": "Replace “timestamp push” with “late recorded times.”"
   }
  ],
  "could_not_verify": [
-  "The supplied alt text does not allow verification of the actual narration, subtitles, chart labels, source line or end card."
+  "Whether the rendered chart retains a readable source, units, date range and caption, or whether subtitles obscure it.",
+  "Whether the finished video has the stated duration, AI voice, subtitles and end card."
  ],
  "responses": {}
 }
