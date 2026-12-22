@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-thread",
+ "post_sha256": "e8aa793632507ef6f4a05e15c95e989dd05de49afe96937044ba1a87211a538d",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "392f8834d55e45ee98b2a6f1bd22b67df1bd8062b53fc13d81eb239717216c46",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0076,
+ "usage": {
+  "prompt_tokens": 27505,
+  "completion_tokens": 6641,
+  "total_tokens": 34146,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5433,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The first part needs a limit on what the record can show about waiting. The comparison period also needs to be named in that part.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The post moves from “wait an hour before trusting a Bitcoin transaction” to a spending pattern without saying in the first part that the record cannot show whether anyone waited. The caveat appears only in part 2.",
+   "fix": "Replace part 1 with: “An old rule of thumb: wait an hour before trusting a Bitcoin transaction. In 2015–18, coins were spent unusually often at about an hour old. By 2022–25, that pattern had mostly faded. The record can't show whether anyone waited.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Once” and “shrunk to about a seventh” do not name the earlier period against which 2022–25 was compared.",
+   "fix": "Name 2015–18 as the earlier period, as in the replacement for part 1."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Waits less now” refers to a comparison not given in this part. It is not solely a pointer, so it must stand alone.",
+   "fix": "After adding the limit to part 1, replace part 2 with “The study, with its data and limits:” and the study link. Cut part 2 on X."
+  }
+ ],
+ "could_not_verify": [
+  "Only the chart's alt text was supplied, so whether the shared image retains its source, units, date range and caption cannot be checked."
+ ],
+ "responses": {}
+}
