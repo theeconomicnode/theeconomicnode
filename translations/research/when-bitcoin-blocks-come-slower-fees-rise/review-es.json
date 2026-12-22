@@ -1,164 +1,221 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "es",
- "translation_sha256": "3fef80e4c354fa6871184aed8109d973a3701dd5e994ef6fbb3c296c84ad1aaa",
- "source_sha256": "91cfa637d25820456c4589a041a01dd2931fb8b91d3295c8187e9681f1d0d757",
+ "translation_sha256": "5eda218638feaf5ff03cf78f672d2feb27c24d6acaef2be59ff127faf3131717",
+ "source_sha256": "869bfd5de29211fcb4b19b7c2ce10ddd6132a5894d3a7bcee1858ff229be91bb",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 154694,
- "tokens_in": 38517,
- "tokens_out": 9397,
- "cost_usd": 0.0855,
+ "bytes_sent": 161958,
+ "tokens_in": 40291,
+ "tokens_out": 8714,
+ "cost_usd": 0.0839,
  "usage": {
-  "prompt_tokens": 38517,
-  "completion_tokens": 9397,
-  "total_tokens": 47914,
+  "prompt_tokens": 40291,
+  "completion_tokens": 8714,
+  "total_tokens": 49005,
   "prompt_tokens_details": {
-   "cached_tokens": 10517,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 10838,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7038,
+   "reasoning_tokens": 5386,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Solo después de las correcciones indicadas. La descripción independiente no identifica bien qué quedó sin resolver, algunos textos de los gráficos se prestan a interpretar mal lo medido y dos pasajes confunden la falta del dato de rendimiento del precio con un rendimiento nulo.",
+ "verdict": "Only after the fixes below. The Spanish description omits the finding for faster block production, and several passages obscure what was measured, how periods were compared, or what the evidence can establish.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "«Ocupación y pools: sin resolver» omite la concentración de la minería y no dice qué papel de la ocupación y la concentración quedó sin resolver. Además, «bajaron con más, sobre todo las baratas» no deja claro que los mayores cambios se observaron en las tasas más bajas.",
-   "fix": "Entre 2016 y 2024, las tasas de comisión de Bitcoin subieron cuando los bloques llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Las tasas más bajas fueron las que más cambiaron. Quedó sin resolver si la ocupación de los bloques o la concentración de la minería en unos pocos grupos modificaban esa relación."
+   "problem": "“La comisión por espacio subió con bloques más lentos” omits the fall when blocks came faster, drops “per unit,” and removes the explanation that blocks are batches of transactions. “Más en el espacio barato” also loses the superlative: the largest changes were for the cheapest space.",
+   "fix": "De 2016 a 2024, las comisiones de Bitcoin por unidad de espacio subieron cuando los lotes de transacciones (bloques) llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Los cambios fueron mayores en el espacio más barato. No se determinó si los bloques llenos o los grandes mineros influyeron en esa relación."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 18,
-   "problem": "«Distinguir la competencia ordinaria de unos mineros que retienen espacio» contrapone un mecanismo a unas personas y da a entender que ya se observó a mineros reteniendo espacio. El original contrapone dos posibles explicaciones.",
-   "fix": "A continuación: una posible razón por la que más subieron las tasas más bajas y por qué los datos todavía no permiten distinguir la competencia ordinaria de una posible restricción de espacio por parte de los mineros."
+   "segment": 25,
+   "problem": "The standalone alt text uses the calques “extremo barato,” “medio” and “extremo caro” without making clear that these labels refer to levels of the fee rate.",
+   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: gráfico de barras que muestra cuánto aumentó la tasa de comisión en periodos de dos semanas con un 10 % menos de bloques al día, de 2016 a 2024. Cada estimación lleva su intervalo del 95 %: tasas de comisión más bajas, +79 % (46 % a 104 %); nivel intermedio, la tasa típica, +36 % (21 % a 46 %); tasas más altas, +16 % (8 % a 24 %)."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 26,
-   "problem": "«Cada una con su intervalo del 95 %» remite a la tasa de comisión, pero los intervalos corresponden a los aumentos estimados, no a los niveles de las tasas.",
-   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: gráfico de barras que muestra cuánto más altas fueron las tasas de comisión en periodos de dos semanas con un 10 % menos de bloques al día, de 2016 a 2024, con un intervalo del 95 % para cada aumento estimado: tasas más bajas +79 % (46 % a 104 %), tasa típica +36 % (21 % a 46 %), tasas más altas +16 % (8 % a 24 %)."
+   "segment": 30,
+   "problem": "The repeated standalone alt text uses “extremo barato,” “medio” and “extremo caro” without tying those labels clearly to levels of the fee rate.",
+   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: gráfico de barras que muestra cuánto aumentó la tasa de comisión en periodos de dos semanas con un 10 % menos de bloques al día, de 2016 a 2024. Cada estimación lleva su intervalo del 95 %: tasas de comisión más bajas, +79 % (46 % a 104 %); nivel intermedio, la tasa típica, +36 % (21 % a 46 %); tasas más altas, +16 % (8 % a 24 %)."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 31,
-   "problem": "«Cada una con su intervalo del 95 %» remite a la tasa de comisión, pero los intervalos corresponden a los aumentos estimados, no a los niveles de las tasas.",
-   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: gráfico de barras que muestra cuánto más altas fueron las tasas de comisión en periodos de dos semanas con un 10 % menos de bloques al día, de 2016 a 2024, con un intervalo del 95 % para cada aumento estimado: tasas más bajas +79 % (46 % a 104 %), tasa típica +36 % (21 % a 46 %), tasas más altas +16 % (8 % a 24 %)."
+   "segment": 87,
+   "problem": "“La selección de quién entra” suggests that people are selected. The proposed mechanism is selection of transactions for inclusion in blocks.",
+   "fix": "Las pujas, la selección de las transacciones que entran en los bloques y la retención de espacio son mecanismos posibles; no se observó ninguno."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 52,
-   "problem": "Leído por sí solo, «Con bloques de Bitcoin más lentos» puede sugerir que cada bloque tardaba más en procesarse. El original se refiere a la frecuencia con que llegaban los bloques y presenta un hallazgo pasado, no una regla general.",
-   "fix": "Cuando los bloques de Bitcoin llegaron con menor frecuencia, las comisiones fueron más altas"
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Mayor que la mediana de los años estudiados” can refer to the median year or to a median of annual figures. The comparison is with the median share of full blocks across the periods in the study window.",
+   "fix": "¿Fue el efecto más fuerte cuando los bloques estaban más llenos (es decir, cuando la proporción de bloques llenos del periodo superaba la mediana de esa proporción en los periodos estudiados)?"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 107,
-   "problem": "«Sats por byte virtual» deja sin explicar la unidad monetaria en su primera aparición. La definición de sat que exige el glosario no aparece hasta el segmento 210.",
-   "fix": "La comisión que ofrece una transacción por cada unidad de espacio de bloque que usa, en sats por byte virtual (un sat es la cienmillonésima parte de un bitcoin). Una transacción más grande paga más en total con la misma tasa de comisión."
+   "segment": 97,
+   "problem": "“Una comprobación planificada con 2027, que nadie ha visto” makes the unseen item the year itself, and “antes de que miremos” leaves unstated what will not be examined until the rules are fixed. The disclosure is about the 2027 data.",
+   "fix": "Aún no se ha realizado la comprobación prevista con los datos de 2027, que nadie ha visto; sus reglas se fijarán antes de examinar esos datos."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 131,
-   "problem": "«Excluyendo la coinbase» usa el término por primera vez sin explicar que se excluye una transacción. La explicación no aparece hasta el segmento 203.",
-   "fix": "percentiles de la tasa de comisión de getblockstats, que Bitcoin Core calcula sobre el peso del bloque tras excluir la transacción coinbase (la primera transacción del bloque); peso del bloque; etiqueta de la coinbase"
+   "severity": "critical",
+   "segment": 112,
+   "problem": "“Las comisiones … se situaron en su mayoría en el piso” suggests that most individual fees were at the minimum. The statistic is about the middle of the fee market being at the minimum in most periods.",
+   "fix": "En la mayoría de los periodos, las comisiones en la parte media del mercado se situaron en el mínimo (la tasa más baja observada en los datos), donde quizá tuvieron poco margen para responder a la oferta."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 142,
-   "problem": "«La agrupación de varios pagos en una sola transacción» explica el mecanismo, pero sustituye «pagos por lotes», el término obligatorio del glosario para «batching».",
-   "fix": "los pagos por lotes de las plataformas de intercambio (varios pagos en una sola transacción) y la demanda de servicios"
+   "segment": 130,
+   "problem": "“Excluyendo la coinbase” leaves “coinbase” unexplained at its first use; the later extraction paragraph supplies the meaning.",
+   "fix": "que Bitcoin Core calcula sobre el peso del bloque excluyendo la transacción coinbase (la primera transacción del bloque)"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 146,
-   "problem": "En «lo que muestra la cadena», la primera mención de «cadena» no identifica el registro del que salen las observaciones. El glosario exige explicarlo en la primera aparición.",
-   "fix": "una observación cuenta lo que muestra la cadena de bloques de Bitcoin"
+   "segment": 136,
+   "problem": "“Su ejecutor de un solo año” does not clearly identify the script, and “se sellarán en el tiempo” obscures the commitment to apply a timestamp before any 2027 period is examined.",
+   "fix": "El script de ejecución para un solo año, la muestra mínima elegible y las reglas de interpretación se registrarán en una versión, se pondrán a prueba y recibirán un sello de tiempo antes de que se examine cualquier periodo de 2027; tal como está escrito, el script congelado no puede analizar un intervalo de un solo año."
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 197,
-   "problem": "«Pares sin rendimiento del precio» puede leerse como pares cuyo rendimiento fue cero. El criterio del original es que falte el dato, no que su valor sea cero.",
-   "fix": "Se descartan los pares para los que falta el dato del rendimiento del precio o cuyo percentil de la tasa de comisión es igual a cero."
+   "severity": "major",
+   "segment": 141,
+   "problem": "“Tasas de comisión confirmadas” makes it sound as though the rates themselves were confirmed. These are the rates of transactions included in blocks. Also, “algunos” can attach only to the immediately preceding protocol changes, whereas the cheap-end qualification applies to some of the alternatives across the list.",
+   "fix": "pueden cambiar la composición de las tasas de comisión de las transacciones incluidas en los bloques o cuánto cabe en un bloque. Algunos de estos factores pueden afectar sobre todo a las tasas más bajas."
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 203,
-   "problem": "«Que crea las monedas nuevas del bloque» añade una afirmación que no está en el original y emplea «monedas» como si lo que se emitiera fuera un conjunto de piezas separadas. Aquí el original solo identifica la transacción de la que procede la etiqueta.",
-   "fix": "La etiqueta del pool de minería sale del texto que un pool escribe en la primera transacción del bloque (la transacción coinbase)."
+   "segment": 154,
+   "problem": "“Con 2027, que nadie ha visto” makes the year itself the unseen item. The limitation concerns access to the 2027 data before the rules are fixed.",
+   "fix": "Aún no se ha realizado la comprobación prevista con los datos de 2027, que nadie ha visto; sus reglas se fijarán antes de examinar esos datos."
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 204,
-   "problem": "«Pares sin rendimiento del precio» vuelve a dejar abierta la lectura de que se excluyeron los rendimientos nulos. El original excluye los pares para los que falta ese dato.",
-   "fix": "pares para los que falta el dato del rendimiento del precio o cuyo percentil de la tasa de comisión es igual a cero."
+   "severity": "major",
+   "segment": 164,
+   "problem": "“Su hora” can mean only the time of day, although the extraction records the block timestamp. This is also the first use of “sats” in words, without the required gloss.",
+   "fix": "<b>Extracción:</b> una llamada estándar por bloque, <code>getblockstats</code>, que devuelve los percentiles de la tasa de comisión del bloque (calculados sobre el peso del bloque, sin la coinbase, en sats por byte virtual; un sat es una cienmillonésima parte de un bitcoin), su peso, su número de transacciones y su sello de tiempo."
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 212,
-   "problem": "«Se desvió de un periodo de dos semanas al siguiente» deja sin identificar de qué se desvió el ritmo. Como título independiente, no comunica con claridad que el ritmo varió entre periodos.",
-   "fix": "El ritmo de producción de bloques de Bitcoin varió de un periodo de dos semanas al siguiente"
+   "segment": 166,
+   "problem": "“Usado solo para el control del rendimiento del precio” reads as monitoring or controlling the price return. The price return is a statistical control.",
+   "fix": "<b>Precio:</b> el cierre diario de BTC/USD, que se usa únicamente para calcular la variación del precio incluida como variable de control; el nombre del archivo figura en study.json (procedencia)."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 235,
-   "problem": "«Límite inferior y límite superior de concentración», junto a «intervalos del 95 %», puede hacer que se confundan los dos escenarios de asignación con los extremos de un intervalo. «Ningún intervalo resuelve su pregunta» tampoco identifica la pregunta en este texto alternativo.",
-   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: gráfico de puntos con intervalos del 95 % y una zona sombreada de -25 % a +25 %. Muestra cuánto cambió la respuesta de las comisiones respecto a su respuesta habitual con bloques más llenos y bajo dos escenarios de concentración de la minería (inferior y superior). Los intervalos no permiten zanjar ninguna de las dos preguntas."
+   "segment": 167,
+   "problem": "In “una fila …, que reproduce exactamente el resultado”, the relative clause can attach to “una fila.” It is the full period table, used with the published script, that reproduces the result.",
+   "fix": "<b>Qué se publica:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">la tabla de periodos</a>, con una fila por cada periodo de dificultad conservado (462 filas tras las exclusiones anteriores). El script publicado reproduce exactamente el resultado congelado a partir de esa tabla."
   },
   {
    "id": "F15",
-   "severity": "major",
-   "segment": 241,
-   "problem": "«Límite inferior y límite superior de concentración», junto a «intervalos del 95 %», puede hacer que se confundan los dos escenarios de asignación con los extremos de un intervalo. «Ningún intervalo resuelve su pregunta» tampoco identifica la pregunta en este texto alternativo.",
-   "fix": "Oferta de bloques de Bitcoin y tasas de comisión: gráfico de puntos con intervalos del 95 % y una zona sombreada de -25 % a +25 %. Muestra cuánto cambió la respuesta de las comisiones respecto a su respuesta habitual con bloques más llenos y bajo dos escenarios de concentración de la minería (inferior y superior). Los intervalos no permiten zanjar ninguna de las dos preguntas."
+   "severity": "critical",
+   "segment": 191,
+   "problem": "“Diferencia por ocupación de -2.82 a 0.01 (absoluta)” can be read as an interval for an absolute value, even though it has a negative endpoint. The interval is for the signed difference in slope units, not the difference expressed as a share.",
+   "fix": "diferencia por ocupación de -2.82 a 0.01 (en unidades de la pendiente, no como proporción)"
   },
   {
    "id": "F16",
    "severity": "critical",
-   "segment": 254,
-   "problem": "«Concentración (baja)» presenta el intervalo de la fila como resultado de periodos con baja concentración observada. La fila corresponde al escenario de asignación del límite inferior.",
-   "fix": "Concentración (escenario del límite inferior)"
+   "segment": 197,
+   "problem": "“Nuestra pendiente mediana de 2.9” makes 2.9 sound like the median of a set of slopes. It is the slope for the median fee rate.",
+   "fix": "La pendiente de 2.9 que estimamos para la tasa de comisión mediana es mayor que ese rango"
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 256,
-   "problem": "«Concentración (alta)» presenta el intervalo de la fila como resultado de periodos con alta concentración observada. La fila corresponde al escenario de asignación del límite superior.",
-   "fix": "Concentración (escenario del límite superior)"
+   "severity": "major",
+   "segment": 198,
+   "problem": "“Pares de dos semanas elegibles” can be read as pairs spanning two weeks in total. Each pair consists of two periods of two weeks each.",
+   "fix": "en los pares elegibles de periodos de dos semanas de 2016 a 2024"
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 264,
-   "problem": "«Bloques más lentos» puede referirse al tiempo de procesamiento de cada bloque. La nota describe un ritmo de llegada menor, es decir, menos bloques al día.",
-   "fix": "Cambiar el encabezado a «<b>Menos bloques al día, comisiones más altas.</b>» y «los bloques más lentos fueron acompañados de comisiones más altas» a «cuando llegaron menos bloques al día, las comisiones fueron más altas»."
+   "segment": 221,
+   "problem": "“144 bloques … estables al día” attaches stability to the blocks rather than to the target pace, making the standalone alt text misleading.",
+   "fix": "Las reglas de Bitcoin tienen como objetivo un ritmo constante de 144 bloques (lotes de transacciones) al día. La línea muestra periodos de dos semanas en los que el ritmo real estuvo muy por encima o muy por debajo de ese objetivo."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 223,
+   "problem": "The repeated alt text says “bloques … estables,” but it is the target rate of block production that is steady.",
+   "fix": "Las reglas de Bitcoin tienen como objetivo un ritmo constante de 144 bloques (lotes de transacciones) al día. La línea muestra periodos de dos semanas en los que el ritmo real estuvo muy por encima o muy por debajo de ese objetivo."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 225,
+   "problem": "“Los 144 al día que fijan las reglas” presents the figure as a rate the rules set, rather than one they aim for and can miss.",
+   "fix": "<b>Cómo leer esto:</b> el ritmo de producción de bloques osciló por encima y por debajo del objetivo de 144 bloques al día que marcan las reglas de Bitcoin (la línea discontinua)."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 237,
+   "problem": "“Unos 26 pares de dos semanas” can be read as roughly 26 pairs spanning two weeks each, rather than pairs formed from two two-week periods. This is the sample-size limitation of the planned check.",
+   "fix": "un año solo aporta unos 26 pares de periodos de dos semanas, así que la comprobación podría no ser concluyente"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 240,
+   "problem": "“No hicieron subir claramente más” can imply that fuller blocks did cause fees to rise and that only the size of the extra rise is unclear. The chart title needs to leave open whether fees rose more at all.",
+   "fix": "No quedó claro si las comisiones de Bitcoin subieron más cuando los bloques estaban más llenos"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 254,
+   "problem": "“La medida alta” and “la medida baja” can be read as the larger and smaller estimates. They refer to the two concentration scenarios, and it is their intervals—not their point estimates—that lie to the right of zero or cross it.",
+   "fix": "El intervalo del escenario de concentración del límite superior queda por completo a la derecha de cero (una respuesta más débil, lo contrario de lo que predice la restricción), pero el del escenario del límite inferior cruza el cero, así que esa cuestión también queda abierta."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 274,
+   "problem": "“La selección de quién entra” can be read as selection of people, rather than selection of transactions for inclusion in blocks.",
+   "fix": "Las pujas, la selección de las transacciones que entran en los bloques y la retención de espacio son mecanismos posibles; no se observó ninguno."
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 276,
+   "problem": "“Un término de oferta por año” can mean annual supply or supply divided by year. The sensitivity check added a supply-by-year interaction, as segment 193 specifies. The opening “evidencia como si” also reads as “evidence as if,” instead of identifying questions whose answers could distinguish the mechanisms.",
+   "fix": "Para distinguirlas, se podría examinar si las comisiones suben cuando los bloques quedan en parte vacíos pese a que hay transacciones en espera —algo que este estudio no puso a prueba— y si el efecto se intensifica al aumentar la concentración de los pools de minería. Nuestra prueba de concentración quedó sin resolver, y una comprobación adicional que añadió un término de interacción entre la oferta y el año (que no elimina los efectos del tiempo) apuntó en sentido contrario a la predicción de la hipótesis de restricción. Así que la pregunta abierta es si algún minero restringió el espacio, y por qué."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 287,
+   "problem": "“Protocolo y pruebas” can send readers looking for statistical tests. In this materials link, “proofs” refers to documentary records associated with the protocol.",
+   "fix": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">Protocolo y comprobantes</a> · <a href=\"/methods/timestamps/\">Registro de sellos de tiempo</a>"
   }
  ],
  "could_not_verify": [
-  "En el segmento 167, el inglés «both are opposite or no material interaction» no aclara si los dos escenarios deben caer en la misma clase o si basta con que cada uno caiga en cualquiera de esas dos clases. La traducción adopta esta segunda lectura; habría que cotejarla con el protocolo P020."
+  "In segment 186, the supplied English does not settle whether a mixed pair of concentration classifications (one opposite, one with no material interaction) qualifies as “not supported.” The full P020 protocol is needed to verify that reading.",
+  "The exact published titles and headings on linked pages not included in the supplied segments could not be checked against the glossary’s cross-reference rule."
  ],
  "responses": {}
 }

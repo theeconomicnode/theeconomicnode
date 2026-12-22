@@ -1,249 +1,305 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "pt-BR",
- "translation_sha256": "9325c968ce66f2a3035a161c66d9c1eff09449ca23ac08dbc3abf49644c5683a",
- "source_sha256": "91cfa637d25820456c4589a041a01dd2931fb8b91d3295c8187e9681f1d0d757",
+ "translation_sha256": "8d7cd6c907ded514c7631f4cca1bc99298c9b2d826dd5d33d201b7bc40f9eced",
+ "source_sha256": "869bfd5de29211fcb4b19b7c2ce10ddd6132a5894d3a7bcee1858ff229be91bb",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 151770,
- "tokens_in": 38242,
- "tokens_out": 10904,
- "cost_usd": 0.0928,
+ "bytes_sent": 159137,
+ "tokens_in": 40046,
+ "tokens_out": 10683,
+ "cost_usd": 0.0935,
  "usage": {
-  "prompt_tokens": 38242,
-  "completion_tokens": 10904,
-  "total_tokens": 49146,
+  "prompt_tokens": 40046,
+  "completion_tokens": 10683,
+  "total_tokens": 50729,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 10517,
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7281,
+   "reasoning_tokens": 6494,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Portuguese needs to preserve the title’s conditional comparison, distinguish fee rates from total fees where that distinction affects interpretation, and clarify several chart labels and methodological statements.",
+ "verdict": "Only after the fixes below. The translation drops the title’s comparison, obscures what several chart numbers refer to, and misstates parts of the methods and limitations.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 1,
-   "problem": "“As taxas subiram?” drops “when it did.” The title asks whether fees rose at all, rather than whether they rose when Bitcoin slowed down.",
-   "fix": "Às vezes, o Bitcoin ficou mais lento. As taxas subiram quando isso aconteceu?"
+   "problem": "“As taxas subiram?” omits “when it did,” turning a question about fees during slowdowns into a question about whether fees rose at all.",
+   "fix": "Às vezes, o Bitcoin funcionou mais devagar. As taxas subiram nessas ocasiões?"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“As taxas” replaces the measured fee rates with an expression that can mean total fees, and “caíram com mais” leaves the faster-block comparison unfinished. “Ocupação e concentração de pools” also leaves a standalone reader guessing what was unresolved.",
-   "fix": "Entre 2016 e 2024, as taxas por byte do Bitcoin subiram quando os blocos chegaram com menos frequência e caíram quando chegaram com mais frequência. As taxas por byte mais baixas foram as que mais variaram. Ainda não se sabe se blocos mais cheios ou a concentração da mineração em poucos grupos alteram essa relação."
+   "problem": "“Blocos cheios, mineradores: em aberto” drops “big” and does not say what remains unsettled. “Por espaço” omits the per-unit basis, and “blocos mais lentos” drops the explanation that blocks are batches of transactions and obscures that they arrived less often.",
+   "fix": "De 2016 a 2024, as taxas do Bitcoin por unidade de espaço subiram quando os lotes de transações (blocos) chegaram com menor frequência e caíram quando chegaram com maior frequência. A variação foi maior no espaço mais barato. Não ficou estabelecido se blocos cheios ou grandes mineradores influenciaram essa relação."
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "segment": 4,
-   "problem": "“As taxas subiram?” again omits the condition that the question concerns periods when Bitcoin slowed down.",
-   "fix": "Às vezes, o Bitcoin ficou mais lento. As taxas subiram quando isso aconteceu?"
+   "problem": "“As taxas subiram?” omits the condition “when it did.”",
+   "fix": "Às vezes, o Bitcoin funcionou mais devagar. As taxas subiram nessas ocasiões?"
   },
   {
    "id": "F4",
    "severity": "major",
    "segment": 10,
-   "problem": "“A ponta barata do mercado de taxas foi a que mais subiu” makes a market segment, rather than the fee rates in that segment, the thing that rose. The literal label obscures the result in a sentence reused on its own.",
-   "fix": "<b>De 2016 a 2024, as taxas por byte foram mais altas nos períodos em que o Bitcoin produziu menos blocos por dia, e as taxas por byte mais baixas foram as que mais subiram.</b>"
+   "problem": "In the standalone finding, “blocos mais lentos andaram junto com taxas mais altas” does not make clear whether blocks arrived less often or took longer to process. It also drops the subject, Bitcoin, from the text as reused on its own.",
+   "fix": "<b>De 2016 a 2024, na comparação entre períodos de duas semanas, as taxas do Bitcoin foram mais altas quando os blocos chegaram com menor frequência, e as taxas mais baixas foram as que mais subiram.</b>"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 18,
-   "problem": "“Distinguir a concorrência comum de mineradores que retêm espaço” contrasts competition with a group of miners, rather than with miners withholding space as a possible explanation.",
-   "fix": "A seguir: uma possível razão para as taxas por byte mais baixas terem subido mais e por que os dados ainda não permitem distinguir a concorrência comum de uma possível restrição de espaço por parte dos mineradores."
+   "segment": 13,
+   "problem": "“Taxa por byte” replaces the standalone explanation “fee per unit of space” and can be read as a fee per ordinary byte rather than per unit of space in a block.",
+   "fix": "Menos blocos (lotes de transações) por dia significaram uma taxa mais alta por unidade de espaço no Bitcoin, de 2016 a 2024, com a maior alta para o espaço mais barato."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "“Cada um com seu intervalo de 95%” can refer to the two-week periods; the intervals belong to the three estimates. “Ponta barata” and “ponta cara” do not clearly identify the fee-rate categories in standalone alt text.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de barras que mostra quanto as taxas por byte foram mais altas em períodos de duas semanas com 10% menos blocos por dia, de 2016 a 2024. Cada estimativa tem um intervalo de 95%: taxas por byte mais baixas, +79% (46% a 104%); taxa por byte típica, +36% (21% a 46%); taxas por byte mais altas, +16% (8% a 24%)."
+   "severity": "major",
+   "segment": 23,
+   "problem": "Read on its own, “o Bitcoin andou 10% mais devagar” can suggest slower transaction processing rather than 10% fewer blocks per day.",
+   "fix": "Com 10% menos blocos por dia, a taxa típica do Bitcoin foi cerca de 36% mais alta"
   },
   {
    "id": "F7",
    "severity": "critical",
-   "segment": 31,
-   "problem": "“Cada um com seu intervalo de 95%” again can assign the intervals to the two-week periods rather than to the three fee-rate estimates. “Ponta barata” and “ponta cara” leave the categories unclear when the text is read alone.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de barras que mostra quanto as taxas por byte foram mais altas em períodos de duas semanas com 10% menos blocos por dia, de 2016 a 2024. Cada estimativa tem um intervalo de 95%: taxas por byte mais baixas, +79% (46% a 104%); taxa por byte típica, +36% (21% a 46%); taxas por byte mais altas, +16% (8% a 24%)."
+   "segment": 25,
+   "problem": "“Cada um com seu intervalo de 95%” reads as though each two-week period has an interval. The intervals belong to the three bar estimates.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de barras que mostra quanto as taxas foram mais altas em períodos de duas semanas com 10% menos blocos por dia, de 2016 a 2024. Cada estimativa tem seu intervalo de 95%: na faixa mais barata, +79% (46% a 104%); no meio do mercado, onde está a taxa típica, +36% (21% a 46%); na faixa mais cara, +16% (8% a 24%)."
   },
   {
    "id": "F8",
    "severity": "critical",
-   "segment": 36,
-   "problem": "“10% menos blocos por dia do que o período anterior” grammatically compares a number of blocks with a period. The 10% is a comparison between the daily block counts in consecutive periods.",
-   "fix": "<b>Como ler:</b> nos períodos de duas semanas em que o número de blocos por dia foi 10% menor que no período anterior, a taxa por byte típica foi cerca de 36% mais alta. Entre as taxas por byte mais baixas, a diferença foi de cerca de 79%; entre as mais altas, de cerca de 16%. As linhas finas mostram o intervalo de cada estimativa."
+   "segment": 26,
+   "problem": "The feminine “10% mais baratas” points to the cheapest 10% of fees or transactions, not to the cheapest tenth of block space.",
+   "fix": "10% do espaço do bloco com as menores taxas"
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 49,
-   "problem": "“No ponto da décima parte mais barata de cada bloco” does not clearly identify the cutoff. The study uses the fee rate at the point that marks off the lowest tenth of block space, not a rate averaged over that tenth.",
-   "fix": "Na faixa das taxas por byte mais baixas, a medida é a taxa no ponto que delimita a décima parte mais barata do espaço de cada bloco."
+   "severity": "critical",
+   "segment": 28,
+   "problem": "The feminine “10% mais caras” points to the most expensive 10% of fees or transactions, not to the most expensive tenth of block space.",
+   "fix": "10% do espaço do bloco com as maiores taxas"
   },
   {
    "id": "F10",
-   "severity": "major",
-   "segment": 52,
-   "problem": "“Blocos do Bitcoin mais lentos” can mean that individual blocks took longer to process. The chart title refers to how often blocks arrived.",
-   "fix": "Quando os blocos do Bitcoin chegaram com menos frequência, as taxas foram mais altas"
+   "severity": "critical",
+   "segment": 30,
+   "problem": "“Cada um com seu intervalo de 95%” attaches the intervals to the two-week periods rather than to the three bar estimates.",
+   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de barras que mostra quanto as taxas foram mais altas em períodos de duas semanas com 10% menos blocos por dia, de 2016 a 2024. Cada estimativa tem seu intervalo de 95%: na faixa mais barata, +79% (46% a 104%); no meio do mercado, onde está a taxa típica, +36% (21% a 46%); na faixa mais cara, +16% (8% a 24%)."
   },
   {
    "id": "F11",
    "severity": "critical",
-   "segment": 97,
-   "problem": "“Não podemos descartar toda outra influência” can be read as ruling out no individual alternative at all. The English says the study cannot rule out all other influences, not that it cannot rule out any.",
-   "fix": "Levamos em conta as variações do preço, mas não podemos descartar todas as outras influências sobre ambos."
+   "segment": 31,
+   "problem": "“10% mais baratas” points to fees or transactions, not to the share of block space.",
+   "fix": "10% do espaço do bloco com as menores taxas"
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 103,
-   "problem": "“Quando o piso de taxas se impõe” is an opaque rendering of “when the fee floor binds.” The question is specifically about periods when the floor prevents rates from falling further.",
-   "fix": "Quando o piso impede que as taxas caiam ainda mais, quanto espaço de bloco fica sem uso e quem paga acima do piso?"
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“10% mais caras” points to fees or transactions, not to the share of block space.",
+   "fix": "10% do espaço do bloco com as maiores taxas"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 107,
-   "problem": "“Sats por byte virtual” introduces the numerator of the unit without the required first-use gloss. The definition later on the page does not explain the unit here.",
-   "fix": "A taxa que uma transação oferece por unidade de espaço de bloco que usa, em sats por byte virtual (um sat é um cem milionésimo de um bitcoin). Uma transação maior paga mais no total com a mesma taxa por byte."
+   "segment": 35,
+   "problem": "“Estimativas ajustadas” can read as estimates that were corrected afterward. “Fitted estimates” says that the figures come from a fitted model that accounts for price changes.",
+   "fix": "Os números são estimativas de um modelo que leva em conta as variações no preço. As linhas finas mostram o intervalo de confiança de 95%."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 142,
-   "problem": "“Agrupamento de operações” obscures the specific practice of exchanges batching payments and omits the glossary term “lote.” “A capacidade de um bloco” can also be read as the protocol’s size limit, rather than how much a block holds in practice.",
-   "fix": "<b>Alternativas não testadas:</b> taxas padrão e reajustes nas carteiras, pagamentos em lote pelas corretoras e demanda por serviços, aumentos de taxa para acelerar a confirmação (fee-bumping) e seleção de pacotes, além de mudanças no protocolo como o SegWit, podem alterar a composição das taxas por byte das transações confirmadas ou quanto um bloco comporta na prática. Algumas dessas alternativas afetam sobretudo a faixa das taxas por byte mais baixas."
+   "segment": 51,
+   "problem": "“Em que ele andou mais devagar” leaves the standalone chart title open to a reading about transaction speed instead of daily block production.",
+   "fix": "A taxa típica do Bitcoin subiu em 78 de 124 períodos de duas semanas com menos blocos por dia"
   },
   {
    "id": "F15",
-   "severity": "major",
-   "segment": 143,
-   "problem": "“Variantes de comprimento de bloco” can refer to Bitcoin blocks. The audit varied the length of the bootstrap blocks of consecutive period pairs.",
-   "fix": "e as variantes do comprimento dos blocos de reamostragem e da definição de ocupação"
+   "severity": "critical",
+   "segment": 82,
+   "problem": "“Os pontos sobem para a direita” presents the rise as uniform. “Lean up to the right” describes the overall tendency of the point cloud.",
+   "fix": "Os pontos tendem a subir da esquerda para a direita."
   },
   {
    "id": "F16",
-   "severity": "major",
-   "segment": 146,
-   "problem": "“O que a cadeia mostra” introduces “cadeia” without the required first-use gloss identifying it as Bitcoin’s blockchain.",
-   "fix": "uma observação conta o que a cadeia (a blockchain do Bitcoin) mostra"
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Do que a do meio dos anos estudados” suggests a comparison with the middle year or years. The split is at the median share of full blocks across the study window.",
+   "fix": "O efeito foi mais forte quando os blocos estavam mais cheios (quando a proporção de blocos cheios ficou acima da mediana do período estudado)?"
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 150,
-   "problem": "“Oposto à previsão de restrição” can mean contrary to a prediction that restriction would occur. The estimate instead points in the opposite direction to the effect predicted if miners were restricting space.",
-   "fix": "limite superior +28% (de +12% a +199%, na direção oposta à prevista pela hipótese de restrição de espaço)"
+   "severity": "major",
+   "segment": 97,
+   "problem": "“Uma verificação planejada com 2027, que ninguém viu” makes 2027 itself the thing nobody has seen and leaves unclear what will remain unexamined until the rules are fixed.",
+   "fix": "A verificação planejada com dados de 2027, que ninguém viu, ainda não foi executada; as regras serão fixadas antes de examinarmos esses dados."
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 167,
-   "problem": "“Negativo = a previsão de restrição” does not say that a negative value is the direction predicted by the restriction hypothesis. It can be read as classifying a negative value as a prediction that restriction occurs.",
-   "fix": "(um valor negativo indica a direção prevista pela hipótese de restrição de espaço)"
+   "severity": "critical",
+   "segment": 112,
+   "problem": "“As taxas ... ficaram em sua maioria no piso” can mean that most individual fees were at the floor. The English describes how often the middle-of-market rate was at the floor across periods.",
+   "fix": "Na maioria dos períodos, as taxas no meio do mercado ficaram no piso (a menor taxa observada nos dados), onde podem ter tido pouca margem para responder à oferta."
   },
   {
    "id": "F19",
-   "severity": "critical",
-   "segment": 191,
-   "problem": "“A direção oposta à da previsão de restrição” can imply that the intervals contradict a prediction that miners restrict space. They are opposite to the direction predicted under that hypothesis.",
-   "fix": "Os dois intervalos ficam acima de zero, na direção oposta à prevista pela hipótese de restrição de espaço; como análise de sensibilidade, isso não muda a classe congelada."
+   "severity": "major",
+   "segment": 136,
+   "problem": "“Não reservado” can mean that the test was not private or restricted. “Not held out” says that the data were not set aside from exploration.",
+   "fix": "<b>Não foi um teste às cegas nem usou dados reservados:</b>"
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 197,
-   "problem": "“Um percentil de taxa igual a zero” leaves it unclear whether the exclusion checks a percentile of total fees or of fee rates. It checks the fee-rate percentile defined immediately above.",
-   "fix": "Pares com retorno de preço ausente ou com um percentil da taxa por byte igual a zero são descartados."
+   "severity": "major",
+   "segment": 139,
+   "problem": "“Transações ... que saem dos blocos confirmados” suggests transactions were removed after confirmation. The proposed mechanism is that lower-fee transactions are left out in the first place.",
+   "fix": "Se transações com taxas mais baixas ficarem de fora dos blocos confirmados, o p10 do bloco pode subir mesmo que ninguém altere seu lance; tanto os lances quanto a seleção são mecanismos possíveis."
   },
   {
    "id": "F21",
-   "severity": "critical",
-   "segment": 204,
-   "problem": "“Um percentil de taxa igual a zero” again obscures which measure determines whether a pair is excluded.",
-   "fix": "pares com retorno de preço ausente ou com um percentil da taxa por byte igual a zero."
+   "severity": "major",
+   "segment": 141,
+   "problem": "“Padrões ... das carteiras” can mean observed wallet behavior rather than default fee settings. “Lotes de exchanges” suggests groups of exchanges rather than transactions batched by exchanges.",
+   "fix": "<b>Alternativas não testadas:</b> configurações padrão e reajustes de taxas das carteiras, transações em lote das corretoras e demanda por serviços, aumentos de taxa e seleção de pacotes, e mudanças de protocolo como o SegWit podem alterar a composição das taxas por byte das transações confirmadas ou o quanto cabe em um bloco; algumas dessas alternativas afetam sobretudo a ponta barata."
   },
   {
    "id": "F22",
-   "severity": "critical",
-   "segment": 205,
-   "problem": "“Usado apenas como controle do retorno do preço” says the daily close controls for the price return. The return is itself the control variable, calculated using the daily close.",
-   "fix": "<b>Preço:</b> o fechamento diário da cotação BTC/USD, usado apenas para calcular o retorno do preço empregado como variável de controle."
+   "severity": "major",
+   "segment": 142,
+   "problem": "“Variantes de comprimento de bloco” can be read as variants in Bitcoin block size. Here the length is that of the time blocks used for bootstrap resampling.",
+   "fix": "Uma auditoria que reexecutou as 2.000 reamostragens (e as variantes do tamanho dos blocos de reamostragem e da definição de ocupação) não encontrou reamostragens indefinidas nem com deficiência de posto, de modo que a regra do protocolo de 2,5% de reamostragens indefinidas não foi acionada e nenhuma classe mudou."
   },
   {
    "id": "F23",
-   "severity": "critical",
-   "segment": 232,
-   "problem": "“A resposta foi, se tanto, mais fraca” reads like an upper limit on how much weaker the response was. The English gives a tentative direction, not a limit on magnitude. “Previsão de restrição” also obscures that the comparison is with the effect predicted under the restriction hypothesis.",
-   "fix": "Nas duas medidas, as estimativas apontaram na direção oposta à prevista pela hipótese de restrição de espaço: se houve alguma diferença, a resposta foi mais fraca quando a mineração era mais concentrada."
+   "severity": "major",
+   "segment": 145,
+   "problem": "At first use, “a cadeia” is left unexplained, so a reader unfamiliar with Bitcoin may not know what record the observation counts from.",
+   "fix": "uma observação conta o que aparece na cadeia do Bitcoin (a blockchain, seu registro público de transações)"
   },
   {
    "id": "F24",
    "severity": "major",
-   "segment": 235,
-   "problem": "In standalone alt text, “limite inferior e limite superior de concentração” can look like two endpoints of a confidence interval rather than two scenarios. “Nenhum intervalo resolve a sua pergunta” leaves the reader guessing which questions the chart addresses.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de pontos com intervalos de 95% para blocos mais cheios e para dois cenários de concentração da mineração, baixo e alto. As mudanças são expressas como fração da resposta habitual das taxas por byte, com uma faixa sombreada de -25% a +25%. Nenhum intervalo permite determinar se blocos mais cheios ou a concentração da mineração alteram essa resposta."
+   "segment": 154,
+   "problem": "“Uma verificação planejada com 2027, que ninguém viu” does not clearly identify the 2027 data as what nobody has seen and what will not be examined until the rules are fixed.",
+   "fix": "A verificação planejada com dados de 2027, que ninguém viu, ainda não foi executada; as regras serão fixadas antes de examinarmos esses dados."
   },
   {
    "id": "F25",
    "severity": "major",
-   "segment": 241,
-   "problem": "“Limite inferior e limite superior de concentração” again makes the two scenarios look like interval endpoints, and “a sua pergunta” does not identify the unresolved questions in standalone alt text.",
-   "fix": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de pontos com intervalos de 95% para blocos mais cheios e para dois cenários de concentração da mineração, baixo e alto. As mudanças são expressas como fração da resposta habitual das taxas por byte, com uma faixa sombreada de -25% a +25%. Nenhum intervalo permite determinar se blocos mais cheios ou a concentração da mineração alteram essa resposta."
+   "segment": 164,
+   "problem": "“Em sats por byte virtual” gives no gloss for “sats” at its first use. The later definition does not help readers place the unit here.",
+   "fix": "(calculados sobre o peso do bloco, excluída a coinbase, em sats por byte virtual; um sat é a cem milionésima parte de um bitcoin)"
   },
   {
    "id": "F26",
-   "severity": "major",
-   "segment": 264,
-   "problem": "“Blocos mais lentos” can mean slower individual blocks. Also, “Da esquerda para a direita, os blocos vieram mais devagar ... do que no período anterior” can imply a decline at every point, rather than explaining that moving right means fewer blocks per day relative to the preceding period.",
-   "fix": "<b>Blocos menos frequentes, taxas mais altas.</b> Cada ponto representa um par de períodos consecutivos. Quanto mais à direita, menos blocos por dia em relação ao período anterior; quanto mais acima, mais alta a taxa por byte mediana em relação ao período anterior. Os pontos seguem uma tendência ascendente da esquerda para a direita: períodos com menos blocos por dia tiveram taxas mais altas. A linha é a relação ajustada, levando em conta o preço do bitcoin."
+   "severity": "critical",
+   "segment": 197,
+   "problem": "“Taxas por byte diárias” uses this study’s label for a measure the cited paper reports in USD per KB. “7,7% menos taxas” can also be read as fewer fees rather than lower fee levels.",
+   "fix": "<a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu e Koeppl (Bank of Canada, 2022)</a> estimam as taxas diárias em função do congestionamento, do preço e da adoção do SegWit de 2016 a 2021 e encontram taxas cerca de 7,7% menores para cada aumento de 1% no tamanho efetivo dos blocos; isso é uma mudança de capacidade de longo prazo, não as oscilações de curto prazo na chegada dos blocos que usamos, e a medida de taxa é diferente (USD por KB)."
   },
   {
    "id": "F27",
    "severity": "critical",
-   "segment": 269,
-   "problem": "“Apontou no sentido contrário ao da restrição” can be read as evidence against miners restricting space at all. The extra check pointed in the opposite direction to the predicted effect; it did not resolve whether anyone restricted space.",
-   "fix": "Nosso teste de concentração ficou em aberto, e uma verificação adicional que levou em conta a passagem do tempo apontou na direção oposta à prevista pela hipótese de restrição de espaço."
+   "segment": 198,
+   "problem": "“Pares elegíveis de duas semanas” can mean that each pair spans two weeks. The two weeks refer to each period in the pair.",
+   "fix": "nos pares elegíveis de períodos de duas semanas de 2016 a 2024"
   },
   {
    "id": "F28",
-   "severity": "critical",
-   "segment": 272,
-   "problem": "“Não podemos descartar toda outra influência” repeats the ambiguity between not ruling out all other influences and not ruling out any other influence.",
-   "fix": "Levamos em conta as variações do preço, mas não podemos descartar todas as outras influências sobre ambos."
+   "severity": "major",
+   "segment": 219,
+   "problem": "“Os blocos por dia do Bitcoin subiram e caíram” sounds as though the blocks themselves moved. The standalone chart title should name the daily count as the measure.",
+   "fix": "O número diário de blocos do Bitcoin subiu e caiu entre períodos de duas semanas"
   },
   {
    "id": "F29",
    "severity": "major",
-   "segment": 278,
-   "problem": "“Lido ao contrário” may be read as reversing the sign or reading the range backward. The passage is expressing the inverse relationship: the fee response per change in capacity.",
-   "fix": "Em termos da relação inversa, isso equivale a uma resposta das taxas de cerca de 1,4–2,5% por 1% de mudança na capacidade."
+   "segment": 220,
+   "problem": "In “a cada dez minutos, em média, por dia em cada período,” the placement of “por dia” obscures what the chart counts, and “em média” turns an approximate interval into an asserted average.",
+   "fix": "Número de blocos por dia em cada período de duas semanas, 2016–2024. Blocos são os lotes de transações que o Bitcoin acrescenta aproximadamente a cada dez minutos."
   },
   {
    "id": "F30",
    "severity": "major",
-   "segment": 284,
-   "problem": "“Percentis de taxa” can describe percentiles of total fees. In the published period table they are fee-rate percentiles, as defined in the methods.",
-   "fix": "percentis da taxa por byte"
+   "segment": 234,
+   "problem": "“Sensibilidades” does not match the heading “Análises de sensibilidade” in segment 189, making the referenced checks harder to locate.",
+   "fix": "A diferença entre a ponta barata e a ponta cara se manteve em cada verificação extra listada em Análises de sensibilidade."
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 235,
+   "problem": "“Os padrões das carteiras” can mean behavioral patterns, not default fee settings. “O agrupamento em lotes dos serviços” sounds as if the services themselves are grouped rather than their transactions.",
+   "fix": "Não observamos lances, transações em espera nem atrasos, então estas são possibilidades, não achados. As configurações padrão de taxas das carteiras, as transações em lote feitas por serviços e outras alternativas (veja Alternativas não testadas nos métodos) também poderiam influir."
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 237,
+   "problem": "“Cerca de 26 pares de duas semanas” can mean 26 pairs lasting two weeks each. Each member of a pair is a two-week period; that is the unit behind the sample-size limitation.",
+   "fix": "A primeira verificação realmente fora da amostra está planejada para 2027; ainda não foi executada, e um ano fornece apenas cerca de 26 pares de períodos de duas semanas, então a verificação pode não ser conclusiva."
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 239,
+   "problem": "“A resposta foi, se tanto, mais fraca” is an unclear rendering of “if anything” and can sound like a bound on the actual response. The English is qualifying the direction suggested by the estimates, not ruling out a stronger response.",
+   "fix": "Nas duas medidas, as estimativas foram no sentido contrário ao previsto pela hipótese de restrição: se sugerem alguma direção, é a de uma resposta mais fraca quando a mineração era mais concentrada."
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 240,
+   "problem": "“Não elevaram claramente mais as taxas” leaves the scope of “claramente” hard to parse in the standalone title. The English reports a lack of clear evidence for a greater rise, not clear evidence that no greater rise occurred.",
+   "fix": "Não ficou claro se as taxas do Bitcoin subiram mais quando os blocos estavam mais cheios"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 254,
+   "problem": "“A medida alta” and “a medida baixa” can mean the numerically larger and smaller estimates. They refer to the two concentration-assignment scenarios, not to the ordering of the estimated responses.",
+   "fix": "O intervalo do cenário do limite superior fica todo à direita de zero (uma resposta mais fraca, o oposto do que a restrição prevê), mas o intervalo do cenário do limite inferior cruza o zero, então essa questão também continua em aberto."
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 269,
+   "problem": "“Um piso estava limitando” leaves out what the floor would constrain, obscuring the distinction between observing rates near the floor and showing that the floor limited their response.",
+   "fix": "Nenhuma das duas contagens mostra que o piso limitava a resposta das taxas. Isso não mostra que as taxas não pudessem reagir nem que o piso tenha causado a resposta quase nula."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 276,
+   "problem": "“Um termo de oferta por ano” can mean a yearly supply measure. “Supply-by-year term” refers to an interaction between supply and year, as described in segment 193.",
+   "fix": "Nosso teste de concentração ficou em aberto, e uma verificação extra que acrescentou um termo de interação entre oferta e ano (o que não elimina os efeitos do tempo) apontou no sentido oposto ao previsto pela hipótese de restrição."
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 278,
+   "problem": "“Apontou respostas” can read as saying the exploratory work produced answers. “Pointed to answers” describes tentative indications the final test did not establish.",
+   "fix": "Nossa exploração inicial indicava possíveis respostas sobre a ocupação dos blocos e a concentração da mineração; o teste final não estabeleceu nenhuma delas."
   }
  ],
  "could_not_verify": [
-  "The exact referents of “both” in segments 97 and 272 are not explicit in the English; the fixes preserve that reference rather than choosing a pair.",
-  "The wording of headings or measure names on linked pages not supplied here, and the placement and legibility of translated labels in the rendered charts."
+  "The exact titles and headings at linked destinations not supplied in the segments, including whether the methods-note link text is a formal page title or a descriptive label.",
+  "How the translated chart text is placed and rendered in the published graphics, or whether any labels are clipped."
  ],
  "responses": {}
 }
