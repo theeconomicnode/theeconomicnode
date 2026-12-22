@@ -135,7 +135,13 @@ def scripts(sj, page_text):
         bad = N.forbidden(' '.join(x for x, _ in lines))
         if bad:
             sys.exit(f'{angle} Short refused: ' + '; '.join(bad))
-        out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': chart if angle == 'finding' else None,
+        shown = chart
+        want = (custom.get(angle) or {}).get('chart')   # [[shorts]] chart = "<file>": another of the study's published charts, when the chosen lines are about that one
+        if want:
+            shown = next((c for c in sj.get('charts', []) if c.get('file') == want and not c.get('page_only')), None)
+            if not shown:
+                sys.exit(f'{angle} Short: chart "{want}" is not one of the study\'s shareable charts (study.json charts).')
+        out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': shown if angle == 'finding' else None,
                       'estimate_s': round(est, 1), 'outro': outro,
                       'opens_plain': (angle == 'finding' and angle not in custom and lines[0][1].startswith('studies.json plain')) or (v2 and angle not in custom)
                                      or (v2 and angle in custom and lines[0][0] == hook)}   # chosen lines that open on the page's comparison get the same large first words
