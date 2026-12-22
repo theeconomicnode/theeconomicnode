@@ -1,8 +1,8 @@
 # Licensing
 
-Decided by the founder on December 9, 2026 (decision log, Record tab). Applies to everything in this repository and on theeconomicnode.com unless a file says otherwise.
+Decided on December 9, 2026. This applies to everything in this repository and on theeconomicnode.com unless a file says otherwise.
 
-| Material | Licence | Where |
+| Material | License | Where |
 |---|---|---|
 | Research text and charts (study pages, `outputs/`, site content) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) | `content/`, `studies/*/index.html`, `studies/*/outputs/` |
 | Code (site build, tools, study `code/`) | MIT, see [`LICENSE`](LICENSE) | `build.py`, `tools/`, `studies/*/code/` |
