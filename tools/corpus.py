@@ -121,7 +121,7 @@ def json_feed(root, site, reg, notes):
                       '_economicnode': {'type': kind, 'record': rec['@id'], 'catalogue': b + '/research/catalogue.json'}})
         if rec.get('dataset'):
             items.append({'id': f'{url}#data-v{rec.get("version", "")}', 'url': url + '#data', 'title': f'Dataset: {s["title"]}',
-                          'summary': f'{len(rec["dataset"])} aggregate CSV file(s), CC0 1.0: ' + ', '.join(d['name'] for d in rec['dataset']),
+                          'summary': f'Free data files (CC0 1.0, no sign-up) behind the study "{s["title"]}": ' + ', '.join(d['name'] for d in rec['dataset']),
                           'date_published': s['date'] + 'T00:00:00Z', 'tags': ['Dataset'],
                           'attachments': [{'url': d['contentUrl'], 'mime_type': 'text/csv'} for d in rec['dataset']],
                           '_economicnode': {'type': 'dataset', 'study': url}})
@@ -130,8 +130,7 @@ def json_feed(root, site, reg, notes):
             d = json.load(open(st, encoding='utf-8'))
             items.append({'id': f'{url}#data-through-{d.get("data_through")}', 'url': url + '#data-through',
                           'title': f'Data through {d.get("data_through")}: {s["title"]}',
-                          'summary': 'Latest-data figures from the same frozen code; the tested result is unchanged unless a '
-                                     'reviewed new version says otherwise.', 'date_published': f'{d.get("data_through")}T00:00:00Z',
+                          'summary': f'Newer data run through the same code as the published study "{s["title"]}". The published result stays as it was unless a reviewed new version of the study says otherwise.', 'date_published': f'{d.get("data_through")}T00:00:00Z',
                           'tags': ['Reassessment'], '_economicnode': {'type': 'data-through', 'study': url}})
     for m in notes:
         items.append({'id': b + m['path'], 'url': b + m['path'], 'title': f'Methods note: {m["title"]}', 'summary': m['description'],
@@ -139,7 +138,7 @@ def json_feed(root, site, reg, notes):
                       '_economicnode': {'type': 'methods-note'}})
     for i, c in enumerate(reg.get('corrections', [])):
         if c.get('date'):
-            items.append({'id': f'{b}/research/#correction-{i}', 'url': f'{b}/research/', 'title': f'Correction: {c["text"][:80]}',
+            items.append({'id': f'{b}/research/#correction-{i}', 'url': f'{b}/research/', 'title': 'Correction to a published study',
                           'content_text': c['text'], 'date_published': c['date'] + 'T00:00:00Z', 'tags': ['Correction'],
                           '_economicnode': {'type': 'correction'}})
     items.sort(key=lambda x: x['date_published'], reverse=True)
