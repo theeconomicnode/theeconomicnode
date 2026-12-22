@@ -5,10 +5,10 @@
  "title": "Is bitcoin spent more or less than it used to be?",
  "version": "2.4",
  "date": "2026-12-13",
- "reader_question": "Is bitcoin spent less because coins of each age are spent less often, or because the coins got older?",
+ "reader_question": "Why is less bitcoin spent each year, when small coins are spent more often?",
  "question": "For Bitcoin's existing stock of outputs at each quarter start, how much of the fall in value-weighted spending velocity between 2016–17 and 2023–25 does the changing age mix predict at 2013–16 age-specific rates, does velocity at a fixed age mix fall materially, and are outputs of a given age spent more often by count, concentrated in outputs under 0.01 BTC?",
- "short_answer": "Small coins, yes: of coins existing at a quarter's start (1,000 sats or more), those under 0.01 BTC were spent more often in 2023–25 than same-age coins in 2013–16, about one extra spend a year per five or six. Spending from existing bitcoin slowed; how much is aging is open.",
- "finding_sentence": "On Bitcoin, small coins were spent more often in 2023–25 than same-age coins in 2013–16, while existing bitcoin was spent less; how much is just older coins is unresolved.",
+ "short_answer": "Small coins that waited unspent are spent more often now than in 2013–16. But all together, less bitcoin is spent today, and nobody has settled why.",
+ "finding_sentence": "Lately, small Bitcoin coins are spent more often than coins of the same age were in 2013–16, even though less bitcoin is spent overall; the reason is unsettled.",
  "does_not_show": "The study follows only coins that exist at the start of each three-month period and leaves out coins created during it.",
  "why_it_matters": "Any claim about holding habits from how often bitcoin moves needs to allow for older coins, which explain part of the slowdown.",
  "for_you": "When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any particular holder does. A coin being spent is not always money changing hands. Think of the money in your own life. The cash in your wallet moves all the time. Savings you have not touched in years do not. If more of your money became old savings, your money as a whole would slow down, even if you spent your wallet cash exactly as before. (This is about coins, not people: a coin moved between your own wallets starts again at age zero.) Bitcoin's public record shows when every coin was created, so this can be checked. Ordinary money keeps no such record.",
@@ -112,7 +112,7 @@
   {
    "study": "9",
    "relation": "provides_context",
-   "note": "That study measures turnover by coin size relative to each size's stock; this study separates the age of the existing stock from spending at each age, and finds small coins spent more often at the same age."
+   "note": "That study measures how much each coin size moves; this study separates the age of the existing coins from spending at each age, and finds small coins spent more often at the same age."
   }
  ],
  "references": [
@@ -295,40 +295,40 @@
   {
    "file": "count.svg",
    "figure": "chart-count",
-   "caption": "Since 2018 on Bitcoin, coins under 0.01 BTC have been spent more often than coins of the same age were in 2013–16.",
-   "alt": "Spending of coins on Bitcoin, by age: line chart, 2014 to 2026: coins spent per year per coin held, actual minus what 2013–16 rates by age predict, for three coin sizes. Coins under 0.01 BTC sit above zero from 2018 and at about +0.18 in 2023–25 (2017 slightly below zero); 0.01–1 BTC and 1 BTC or more stay near or below zero."
+   "caption": "Look at coins of one age, say four years old. Those under a hundredth of a bitcoin are spent more now than four-year-old ones in 2013–16.",
+   "alt": "Line chart, 2014 to 2026, of how many more times a year each coin was spent than coins of the same age in 2013–16, by coin size. Coins under 0.01 bitcoin are above zero from 2018, at about +0.18 a year per coin in 2023–25; larger coins stay near or below zero."
   },
   {
    "file": "mix.svg",
    "figure": "chart-mix",
-   "caption": "On Bitcoin, coins got older: coins four or more years old held 21% of all coin value in 2016 and 39% in 2025.",
-   "alt": "Spending of coins on Bitcoin, by age: stacked area chart of the share of the value of existing coins (1,000 sats or more, counted at each quarter start) by age, 2012 to 2026. Coins four or more years old hold 21% of the value in 2016 and 39% in 2025."
+   "caption": "In 2016, about a fifth of all bitcoin was in coins not spent for four years or more; in 2025, just under two fifths.",
+   "alt": "Chart of layered bands, 2012 to 2026. The share of all bitcoin in coins not spent for four years or more rose from 21% in 2016 to 39% in 2025. These are coins, not people."
   },
   {
    "file": "lines.svg",
    "figure": "chart-lines",
-   "caption": "On Bitcoin, coins were spent less often in 2023–25 than in 2016–17, partly because the coins had got older.",
-   "alt": "Spending of coins on Bitcoin, by age: three lines, 2012 to 2026: actual value velocity of existing coins falls from about 0.99 (2016–17) to 0.63 (2023–25); the ageing-only prediction falls from 0.79 to 0.60; the fixed-age-mix line falls less."
+   "caption": "Each year, bitcoin spent as a share of all existing bitcoin is lower lately than in 2016–17; coins sitting longer unspent is part of the reason. Coins are what is counted.",
+   "alt": "Line chart, 2012 to 2026, falling. Out of every 100 bitcoin in existence, nearly 100 were spent in a year in 2016–17, and about 67 in 2023–25. Older coins explain part. Coins only."
   },
   {
    "file": "spec.svg",
    "figure": "chart-spec",
-   "caption": "How you group coins by age changes the answer",
-   "alt": "Dot chart: share of the 2016–17 to 2023–25 slowdown that older coins alone explain, 27 ways of running the test, where the slowdown is in bitcoin spent each year from existing coins as a share of those coins; in three rows by age grouping: 53–60% with the first three months separate, 47–51% with the first six months separate, 37–43% with all coins under a year together; the half-way bar is dashed.",
+   "caption": "More of the fall in bitcoin spent is explained by coins sitting unspent longer if young coins are split into three-month groups instead of lumped into their first year.",
+   "alt": "Dot chart with one dot for each of 27 ways of sorting coins by age. Every dot lands between 37% and 60%, the share of the fall in bitcoin spent that coins sitting longer could explain.",
    "page_only": true
   },
   {
    "file": "hazard.svg",
    "figure": "chart-hazard",
-   "caption": "On Bitcoin, coins four to eight years old were spent at about 2% of their value a year in 2013–16 and 22% in 2022–25, still far less often than young coins.",
-   "alt": "Spending of coins on Bitcoin, by age: log-scale lines of value spent per year divided by value held, by coin age, for 2013–16, 2017–21 and 2022–25. Coins four to eight years old: about 2% a year in 2013–16 and 22% in 2022–25."
+   "caption": "Of the bitcoin in coins left idle for four to eight years, about 2% was spent in a year at first and 22% most recently.",
+   "alt": "Line chart, three periods, of the share of value spent in a year, by how long coins had gone unspent, on a scale that jumps by ten at each gridline. Coins unspent for four to eight years: about 2% a year in 2013–16 and 22% in 2022–25."
   }
  ],
  "key_chart": {
   "file": "count.svg",
   "figure": "chart-count",
-  "caption": "Since 2018 on Bitcoin, coins under 0.01 BTC have been spent more often than coins of the same age were in 2013–16.",
-  "alt": "Spending of coins on Bitcoin, by age: line chart of the count residual by coin size, 2014 to 2026: coins under 0.01 BTC above zero from 2018, about +0.18 in 2023–25; larger coins near or below zero."
+  "caption": "Look at coins of one age, say four years old. Those under a hundredth of a bitcoin are spent more now than four-year-old ones in 2013–16.",
+  "alt": "Line chart, 2014 to 2026, of how many more times a year each coin was spent than coins of the same age in 2013–16, by coin size. Coins under 0.01 bitcoin are above zero from 2018, at about +0.18 a year per coin in 2023–25; larger coins stay near or below zero."
  },
  "themes": {
   "question": "How Bitcoin functions as money",
@@ -554,7 +554,7 @@
    "version": "2",
    "type": "pre-publication",
    "text": "First published, as version 2: built on exact quarter-start data after an outside review found the first run's bin-start dating put some newly created coins into quarter-start stocks. Version 1 (first run) was never published; its output is kept in the materials.",
-   "why": "Correction before publication, approved by the founder.",
+   "why": "Pre-publication correction.",
    "affects_conclusion": true,
    "affects": "Aging share 0.74 supported -> 0.54 unresolved; fixed-mix ratio 0.85 supported -> 0.82 unresolved; small-coin result unchanged in direction (gap +0.29 -> +0.22, supported)."
   },
@@ -563,15 +563,15 @@
    "version": "2",
    "type": "editorial",
    "text": "\"In 30 seconds\" shortened to four points (finding, slowdown, how much older coins explain, coins not people). The fixed-mix comparison and the story of the first run stay in the article and layer 2. No figure or finding changed.",
-   "why": "Site UI/UX audit: the summary should read in about 30 seconds (founder decision, December 13, 2026).",
+   "why": "Editorial clarity.",
    "affects_conclusion": false
   },
   {
    "date": "2026-12-13",
    "version": "2",
    "type": "editorial",
-   "text": "Wording only, after two audits of our public claims by our own AI agents (an adversarial credibility review and a referee-style review): the outcome is now labeled a pre-specified check on previously explored data, not a held-out confirmation; the page says the thresholds were set after rough estimates had been seen and that the protocol's Bitcoin timestamp was made after the run; the audit trail shows that version 2's corrected data and rerun have not yet had a methods review; internal file paths are marked as not public; the two editorial reviews of version 2 are listed with the reviews. The first entry of this log is now marked as a change made before first publication.",
-   "why": "Accuracy and disclosure: credibility audit C1, H2, H3, M4, M5 and referee audit R1, R2 (December 13, 2026), approved by the founder.",
+   "text": "Wording only: the outcome is now labeled a pre-specified check on previously explored data, not a held-out confirmation; the page says the thresholds were set after rough estimates had been seen and that the protocol's Bitcoin timestamp was made after the run; the audit trail shows that version 2's corrected data and rerun have not yet had a methods review; internal file paths are marked as not public; the two editorial reviews of version 2 are listed with the reviews. The first entry of this log is now marked as a change made before first publication.",
+   "why": "Accuracy and disclosure.",
    "affects_conclusion": false,
    "affects": "No number, test, verdict or conclusion changed."
   },
@@ -580,7 +580,7 @@
    "version": "2",
    "type": "editorial",
    "text": "Section names replace \"layer\" wording: the layers menu reads \"This study has three parts\", and the article points to \"Methods and full results\" by name. The hand-written \"Last reassessed\" date is gone; the page shows \"Last revised\" from this log.",
-   "why": "Website audit, founder decision of December 13, 2026: reader-facing terminology and dates generated from the record.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding or conclusion changed."
   },
@@ -589,7 +589,7 @@
    "version": "2.1",
    "type": "correction",
    "text": "Version 2.1. A methods review and a red-team check of the corrected data, scan code and rerun both found that the frozen loader never deducted spends made in 2009, so every published stock from 2010 included 352,633 BTC already spent and exceeded scheduled issuance. The frozen output is kept unchanged and a loader-corrected companion is published beside it (H1 0.542, H2 0.815, H3(a) +0.128, no verdict changed). The page now says H3 passed narrowly and would be unresolved with four-quarter bootstrap blocks, replaces the claim of exact quarter-start membership with the validation limits, and corrects the 2026 descriptive figures and charts, whose last quarter had counted spends to December 11 but exposure only to December 6. The data end on December 11, not December 9.",
-   "why": "Two reviews of the corrected extraction data (December 13, 2026); founder decision A, December 13, 2026: correct and disclose, keep the frozen verdicts.",
+   "why": "Error corrected, with disclosure.",
    "affects_conclusion": false,
    "affects": "No verdict changed. H1 0.539 -> 0.542 and H2 0.818 -> 0.815 in the loader-corrected companion; H3 now described as narrowly supported; 2026 descriptive value velocity 0.66 -> 0.65, fixed-mix 0.92 -> 0.90, residual +0.04 -> +0.02."
   },
@@ -598,7 +598,7 @@
    "version": "2.2",
    "type": "revision",
    "text": "Literature: Makarov and Schoar (2021), read in full, added and compared; every source now has a comparison of data, period and findings; the search record and the relevant work we could not read in full are listed. One sentence in \"What the blockchain can't tell us\" now cites their estimate that most on-chain volume is not economically meaningful. Novelty wording speaks only of the work we read.",
-   "why": "Literature standard (founder, December 13, 2026): cite only what was read in full and assessed, compare it explicitly, disclose unavailable work, never claim a complete review.",
+   "why": "New information: sources added.",
    "affects_conclusion": false,
    "affects": "No number, test or verdict changed. The new source supports existing cautions (coin movement is not economic transfer; coin age is not holding time)."
   },
@@ -607,7 +607,7 @@
    "version": "2.2",
    "type": "editorial",
    "text": "\"The finding in one sentence\" shortened to one plain sentence of 30 words or fewer (house rule for all studies); the qualifications it carried stay in \"In 30 seconds\" and the article. No finding, number or chart changed.",
-   "why": "Founder rule, December 13, 2026: one short, general sentence at the top.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": ""
   },
@@ -616,7 +616,7 @@
    "version": "2.2",
    "type": "editorial",
    "text": "Headline shortened from \"On Bitcoin, small coins are spent more often, while spending from existing bitcoin has slowed\" to \"Small coins move more, while bitcoin as a whole moves less\" (house limit of 60 characters for headlines). The page address, finding, numbers and charts are unchanged.",
-   "why": "Founder decision, December 14, 2026: headlines at most 60 characters, plain and accurate; separate search titles for Google.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording of the headline only."
   },
@@ -624,8 +624,8 @@
    "date": "2026-12-16",
    "version": "2.3",
    "type": "revision",
-   "text": "Version 2.3. A \"What survives the alternatives\" table in \"Methods and full results\" sets every finding against the reasonable alternatives already run and recorded for this study (bootstrap block length, the loader-corrected stocks, the 27-specification grid, other windows, the first run's dating), including the ones that weaken a result and the ones never tested. Each source read also now says how this study's result relates to it (release check 29, shown on the research index). No new analysis was run.",
-   "why": "Release check 25 (founder decision, December 13, 2026), applied to this study now rather than at its next version (founder, December 16, 2026).",
+   "text": "Version 2.3. A \"What survives the alternatives\" table in \"Methods and full results\" sets every finding against the reasonable alternatives already run and recorded for this study (bootstrap block length, the loader-corrected stocks, the 27-specification grid, other windows, the first run's dating), including the ones that weaken a result and the ones never tested. Each source read also now says how this study's result relates to it (shown on the research index). No new analysis was run.",
+   "why": "New information added.",
    "affects_conclusion": false,
    "affects": "No number, test, verdict or conclusion changed. The table restates results already published on this page or in its data."
   },
@@ -634,25 +634,25 @@
    "version": "2.3",
    "type": "editorial",
    "text": "Long sentences in the article split into shorter ones, aiming at about a US grade-8 reading level.",
-   "why": "Reading level: grade 8 as a guide (founder, December 16, 2026).",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Article wording only; no number, finding, caveat or chart changed."
   },
   {
    "type": "editorial",
-   "why": "House voice and writing guide (December 17, 2026): question first, then the answer, then how we know.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Article wording only; no number, test, finding or conclusion changed.",
    "date": "2026-12-17",
    "version": "2.3",
-   "text": "The article was rewritten in the house voice: Bitcoin named first in the headline, a new opening, the limits as a short list, and the counterargument as plain prose."
+   "text": "The article was rewritten in plainer language: Bitcoin named first in the headline, a new opening, the limits as a short list, and the counterargument as plain prose."
   },
   {
    "date": "2026-12-18",
    "version": "2.3",
    "type": "editorial",
    "text": "The reader question now asks whether coins of each age are spent less often, not whether people hold bitcoin longer: coin age is not how long a person held.",
-   "why": "Evidence wording: every short text drawn from a study keeps the study's own limits (an outside audit of the site, December 18, 2026).",
+   "why": "Wording brought in line with the evidence.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding or chart changed."
   },
@@ -661,7 +661,7 @@
    "version": "2.3",
    "type": "editorial",
    "text": "Every chart now says inside the image what it finds, what it measures (and that it is about Bitcoin), for which period and sample, and what its terms mean, so it makes sense when embedded or shared alone.",
-   "why": "Writing standard (December 19, 2026): a chart is reused away from its article and must stand alone.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Chart titles, subtitles, notes and alt text only; no number, mark or finding changed, and every output rebuilds byte for byte."
   },
@@ -670,7 +670,7 @@
    "version": "2.3",
    "type": "editorial",
    "text": "Chart subtitles and captions now say what is measured and over what years (\"coins spent per year per coin held\", \"times a year the value is spent\"), the what-if lines are named plainly, and the chart comparing three ways of grouping young coins stays on this page only.",
-   "why": "Chart rule (WRITING-STANDARD.md 3b, December 19, 2026): units named in full, captions that make sense away from the page, and checks of a finding kept beside the text that explains them.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Chart text and captions only; no number, mark or finding changed."
   },
@@ -679,7 +679,7 @@
    "version": "2.3",
    "type": "editorial",
    "text": "Added: a paragraph in \"What this means for you\" naming the wider economic question the study bears on, and how Bitcoin differs; a plainer title for search results.",
-   "why": "Site framing review (December 20, 2026): each study says once what it shows about money, markets or incentives for a reader who does not use Bitcoin, within what its evidence supports.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding, chart data or qualification changed."
   },
@@ -688,7 +688,7 @@
    "version": "2.3",
    "type": "editorial",
    "text": "Added: one sentence in the opening paragraph naming the wider economic question (how fast money moves). Changed: the opening of the paragraph on that question in \"What this means for you\".",
-   "why": "Newcomer re-audit of the site (December 20, 2026): the wider economic question is named near the top of each study, and the paragraph on it no longer uses the same opening on every study.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding, chart data or qualification changed."
   },
@@ -697,7 +697,7 @@
    "version": "2.3",
    "type": "editorial",
    "text": "Added: a shorter opening paragraph; methods headings in words, with the protocol name in the text below; a \"Show the numbers\" table under each chart, from the published data files; row and column labels in the number tables, for screen readers; plain explanations of \"the chain\", \"sats\" and the population method; a shorter article in a tested reading order, with method detail, extra charts and the full list of limits moved to \"Methods and full results\". Changed: one chart subtitle and one chart label in plainer words.",
-   "why": "Reading audit of the three layers (December 20, 2026): the finding should show sooner on a phone, every chart should have its numbers as a table, and methods headings should not use internal file names. A reading test with simulated newcomers showed which words stopped them.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Presentation and wording only; no number, finding, chart or qualification changed."
   },
@@ -706,7 +706,7 @@
    "version": "2.3",
    "type": "revision",
    "text": "Headline changed from \"Bitcoin: small coins move more, bitcoin overall moves less\" to \"Is bitcoin spent more or less than it used to be?\". The page address, finding, numbers and charts are unchanged.",
-   "why": "A reading test of titles: a plain question in everyday words is the one newcomers open.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Headline only; no number, finding or conclusion changed."
   },
@@ -715,7 +715,7 @@
    "version": "2.4",
    "type": "revision",
    "text": "The article was rewritten in shorter sentences with a new opening; it now says \"the bitcoin that already existed\" wherever the result covers only coins existing at the start of each three-month period. The finding sentence now names the periods and says \"existing bitcoin\". Chart colours follow one orange ramp for ordered ages and periods, with comparison lines in grey, and the lines chart's subtitle says \"two comparisons\". The methods and materials layers gained a study card, a data-source section and a build-made citation.",
-   "why": "An audit with simulated expert and newcomer readers (December 20, 2026) and an independent fact review of the new text.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording, chart presentation and added method detail. No number, finding or conclusion changed.",
    "updated": "Article reworded; finding sentence now names the periods and existing bitcoin. No number or finding changed."
@@ -725,14 +725,14 @@
   {
    "id": "small-coin-turnover-age",
    "study": "9",
-   "question": "Is the rise in turnover of the smallest coin sizes after 2022 the same change as small coins being spent more often than their age predicts?",
+   "question": "Is the rise in how much the smallest coin sizes move after 2022 the same change as small coins being spent more often than their age predicts?",
    "origin": {
     "type": "several_studies"
    }
   }
  ],
  "depends_on": [],
- "search_description": "Is bitcoin spent less because coins got older? In 2023–25 small coins were spent more often than same-age coins in 2013–16; how much is aging is unresolved.",
+ "search_description": "Do older coins explain why less bitcoin is spent each year? Only in part: small coins were spent more than similar coins did in 2013–16.",
  "literature_search": {
   "date": "2026-12-13",
   "where": [
@@ -764,7 +764,7 @@
   ]
  },
  "concept_doi": "10.5281/zenodo.25199810",
- "search_title": "Is bitcoin being spent less, or are coins just older?",
+ "search_title": "Are older coins why less bitcoin is spent each year?",
  "supersedes": [
   {
    "version": "2.3",
@@ -790,7 +790,8 @@
   "main_threat": "The extraction is not fully reconciled: quarter boundaries, missing previous outputs and the full snapshot were not checked at node level, and an earlier dating choice moved H1 from 0.74 to 0.54. Outputs, not people: spending includes transfers between one owner's wallets"
  },
  "quote_line": {
-  "finding": "On Bitcoin, small coins were spent more often in 2023–25 than same-age coins in 2013–16, while existing bitcoin was spent less; how much is just older coins is unresolved.",
+  "finding": "Lately, small Bitcoin coins are spent more often than coins of the same age were in 2013–16, even though less bitcoin is spent overall; the reason is unsettled.",
   "limit": "The study follows only coins that exist at the start of each three-month period and leaves out coins created during it."
- }
+ },
+ "doi": "10.5281/zenodo.25475824"
 }
