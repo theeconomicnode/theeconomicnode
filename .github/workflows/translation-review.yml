@@ -118,6 +118,6 @@ jobs:
               fi
             fi
             git add translations
-            if ! git diff --cached --quiet; then git commit -q -m "Translation review: results collected or batch submitted" && git push -q origin "$br"; fi
+            if ! git diff --cached --quiet; then git commit -q -m "Translation review: results collected or batch submitted" && { for t in 1 2 3 4 5; do git push -q origin "$br" && break; echo "push failed (try $t), retrying"; sleep $((t * 30)); done; }; fi
             echo "::endgroup::"
           done
