@@ -200,7 +200,9 @@ def question_items(root=ROOT):
         # them; the card stays alone because it is shared alone
         page = (f"{e.get('ask')} What the study found. {e.get('found')} What it does not establish. {e.get('not_established')} "
                 f"How to interpret this finding. {e.get('interpret')}")
-        _item(items, f'{qid}:page', 'answer_page', page, f'{finding} {both} {limit}')
+        _item(items, f'{qid}:page', 'answer_page', page,
+              'The reader should be able to say what was measured, what was found, what cannot be concluded and what practical reading is justified. '
+              f'Source: {finding} {both} {limit}')
     _item(items, 'page:/questions/:lede', 'page_lede',
           "We answer only from our own published tests of Bitcoin's public record. Each answer says what the study found, what it does not establish, and how to interpret it.",
           'A page of plain questions about Bitcoin, each answered only from our own studies, with what the study found and its limits.')
