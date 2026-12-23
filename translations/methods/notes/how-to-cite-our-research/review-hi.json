@@ -1,0 +1,88 @@
+{
+ "page": "/methods/notes/how-to-cite-our-research/",
+ "lang": "hi",
+ "translation_sha256": "905304d8834d20e67149f8dd53f550ccbbf7fa496b8fb61d8ca01c2d91f4be50",
+ "source_sha256": "48cb51a3ce21e7fa1b02677f09867a78d01a1cfa6dc98727424fa8c14945cb19",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 67299,
+ "tokens_in": 13571,
+ "tokens_out": 4351,
+ "cost_usd": 0.0353,
+ "usage": {
+  "prompt_tokens": 13571,
+  "completion_tokens": 4351,
+  "total_tokens": 17922,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3335,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi version needs to distinguish a finding tested for confirmation from a finding that confirms a prediction, preserve the disclosure about journal peer review, and make the comparison between dollar rounding and sat multiples unambiguous.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “निष्कर्ष लिंक” is an opaque label. It does not plainly tell readers that the links take them directly to individual findings.",
+   "fix": "बिटकॉइन पर किसी अध्ययन के बारे में लिख रहे हैं? उस अध्ययन, उसके डेटा या उसके किसी एक क्रमांकित निष्कर्ष का हवाला देने के लिए यहाँ तैयार उद्धरण, BibTeX और RIS फ़ाइलें, और सीधे निष्कर्षों तक ले जाने वाले लिंक हैं।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“शिक्षाविद” can mean an education specialist. The English tells readers that they do not need to be part of academia at all.",
+   "fix": "<b>इसके लिए आपका अकादमिक जगत से होना ज़रूरी नहीं है।</b>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“उपनाम” can mean a nickname or alias. BibTeX would try to split the organization’s name into a first name and a family name.",
+   "fix": "BibTeX में <code>{{The Economic Node}}</code> के दोहरे ब्रेस नाम को पहले नाम और पारिवारिक नाम में बाँटने से रोकते हैं।"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“पुष्टिकारक” describes a finding that corroborates something. The English label says how the finding was tested, not whether it supported the prediction.",
+   "fix": "जिस निष्कर्ष को <b>पुष्टि के लिए जाँचा गया</b> है, उसकी जाँच एक पूर्वानुमान और निर्णय-नियमों के आधार पर की गई थी। पूर्वानुमान और निर्णय-नियम, दोनों पुष्टि-परीक्षण चलाने से पहले तय किए गए थे।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“उसका डेटा डाउनलोड” can read as the act of downloading, rather than the downloadable data that the Internet Archive preserves.",
+   "fix": "DOI से अलग, हर प्रकाशित अध्ययन का पृष्ठ, उसकी शोध सामग्री का पृष्ठ, डाउनलोड के लिए उपलब्ध उसका डेटा और उसकी कोड फ़ाइलें प्रकाशन के बाद <a href=\"https://web.archive.org/\">Internet Archive</a> में सहेजी जाती हैं, और सार्वजनिक रिपॉज़िटरी <a href=\"https://www.softwareheritage.org/\">Software Heritage</a> को भेजी जाती है।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“10,000 sat के गुणजों की तुलना में डॉलर में अधिक बार गोल होती हैं” compares dollar roundness with multiples themselves. The English compares how often the same group of small outputs meets each criterion.",
+   "fix": "अध्ययन में पाया गया कि छोटे आउटपुट की राशियों में डॉलर में गोल राशियाँ 10,000 sat के गुणज वाली राशियों से अधिक बार मिलीं, लेकिन 1,000 sat के गुणज वाली राशियों से अधिक बार नहीं मिलीं।"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“ये समीक्षाएँ पत्रिका की peer review नहीं हैं” distinguishes the review processes, but “उद्धरण से ऐसा आभास नहीं मिलना चाहिए” then refers only to that distinction. The warning is that the citation must not suggest that the studies underwent journal peer review.",
+   "fix": "ये समीक्षाएँ किसी शोध पत्रिका की सहकर्मी समीक्षा नहीं हैं, और उद्धरण से यह आभास नहीं होना चाहिए कि अध्ययनों की ऐसी समीक्षा हुई है।"
+  }
+ ],
+ "could_not_verify": [
+  "The BibTeX and dataset entries introduced in segments 16 and 20, and the Python example and output introduced in segments 26–27, were not supplied.",
+  "The live Hindi interface was not supplied, so I could not verify whether the “Cite this study” label in segments 8 and 13 matches the label readers see."
+ ],
+ "responses": {}
+}

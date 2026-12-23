@@ -1,0 +1,193 @@
+{
+ "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "lang": "hi",
+ "translation_sha256": "5f2c230d806492f8c221c8a0cb3f833dae6b99764bbae2df275564b3d0a08e29",
+ "source_sha256": "4763ca2f3c2156cd1a1b4dc5ed3f95797cfb4ff6f6cb2a31f5480e6530770c78",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 162741,
+ "tokens_in": 32779,
+ "tokens_out": 9836,
+ "cost_usd": 0.082,
+ "usage": {
+  "prompt_tokens": 32779,
+  "completion_tokens": 9836,
+  "total_tokens": 42615,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7156,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes what the headline says the study found no sign of, drops a limitation from the search description, and changes or obscures several comparisons and result labels.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 1,
+   "problem": "“फ़ायदे का संकेत नहीं” says there was no sign of a benefit. The English says there was no sign that miners acted on the incentive. “बिटकॉइन कठिनाई-रीसेट” also leaves the standalone title's subject less clear in Hindi.",
+   "fix": "बिटकॉइन में माइनिंग की कठिनाई फिर से तय होने का नियम माइनरों को लुभाता है। उन्होंने इसका फ़ायदा उठाने के लिए कोई कदम उठाया हो, इसका कोई संकेत नहीं मिला।"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“छोटे प्रभाव संभव” drops isolated effects and replaces the study's inability to rule effects out with a statement of possibility. The date range should also clearly bound the finding rather than leave it in the generic present.",
+   "fix": "2009 से 2026 के दौरान ऐसा कोई प्रमाण नहीं मिला कि बिटकॉइन माइनरों ने काम धीमा किया या ब्लॉकों का दर्ज समय बदला ताकि कठिनाई के अगले समायोजन से माइनिंग आसान हो जाए। छोटे या इक्का-दुक्का प्रभावों को खारिज नहीं किया जा सकता।"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“उसका फ़ायदा उठाने का कोई संकेत नहीं” can mean that miners were not seen to succeed in taking advantage of the reset. The English says there was no sign that they acted on the incentive, whether or not they succeeded.",
+   "fix": "बिटकॉइन में माइनिंग की कठिनाई फिर से तय होने का नियम माइनरों को लुभाता है। उन्होंने इसका फ़ायदा उठाने के लिए कोई कदम उठाया हो, इसका कोई संकेत नहीं मिला।"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“उल्लेखनीय कमी नहीं हुई” can be read as saying the slowdown was not statistically significant. “Did not meaningfully slow” is about the size of the slowdown that would matter.",
+   "fix": "Replace “ब्लॉक आने की रफ़्तार में उल्लेखनीय कमी नहीं हुई” with “ब्लॉक आने की रफ़्तार इतनी नहीं घटी कि उसका असर मायने रखे”."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“दोनों अनुमानित प्रभाव” narrows the chart title from the results of both tests to their point estimates. The chart shows intervals as well as estimates.",
+   "fix": "दोनों परीक्षणों के नतीजे मायने रखने वाले सबसे छोटे असर से भी काफ़ी नीचे रहे"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“खिसकाव” omits the forward direction of the measure, so the label does not tell readers what a positive value means.",
+   "fix": "<tspan font-weight=\"650\">आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव, पुष्टि वाला आधा हिस्सा:</tspan> +74 सेकंड (+18 से +132 सेकंड)"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“खिसकाव” omits the measure's forward direction. The negative estimate means a shift opposite to that direction.",
+   "fix": "<tspan font-weight=\"650\">आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव, अन्वेषण वाला आधा हिस्सा:</tspan> −48 सेकंड (−103 से +5 सेकंड)"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“खिसकाव” omits the forward direction of the measure, so the label does not tell readers what a positive value means.",
+   "fix": "<tspan font-weight=\"650\">आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव, पुष्टि वाला आधा हिस्सा:</tspan> +74 सेकंड (+18 से +132 सेकंड)"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“खिसकाव” omits the measure's forward direction. The negative estimate means a shift opposite to that direction.",
+   "fix": "<tspan font-weight=\"650\">आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव, अन्वेषण वाला आधा हिस्सा:</tspan> −48 सेकंड (−103 से +5 सेकंड)"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“कोई परीक्षण तब ‘खारिज’ माना जाता है” can mean that the test itself is rejected or invalid. The English shorthand refers to the test's outcome. “अपने पैमाने” also obscures that each estimate is compared with its own threshold, not merely its scale.",
+   "fix": "Replace the decision sentence with “किसी परीक्षण का नतीजा ‘खारिज’ की श्रेणी में तब आता है जब उसके अंतराल की पूरी रेखा इस डैश वाली रेखा के बाईं ओर रहे।” In the last sentence, use “इसलिए हर बिंदु की तुलना केवल उसी माप के लिए तय सीमा से करें।”"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“आखिरी टाइमस्टैम्प का खिसकाव” does not identify forward movement as the positive direction of the signed quantity in this row.",
+   "fix": "आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव (सेकंड)"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 58,
+   "problem": "“आखिरी टाइमस्टैम्प का खिसकाव” does not identify forward movement as the positive direction of the signed quantity in this row.",
+   "fix": "आखिरी टाइमस्टैम्प का आगे की ओर खिसकाव (सेकंड)"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 67,
+   "problem": "In standalone alt text, “बिटकॉइन कठिनाई रीसेट” and “कठिनाई अवधि” do not clearly tell a Hindi reader that the chart covers the days between adjustments to Bitcoin's mining difficulty.",
+   "fix": "Replace the opening through “235 अवधियों का औसत:” with “बिटकॉइन में माइनिंग की कठिनाई के दो समायोजनों के बीच के 14 दिनों का रेखा-चार्ट: हर दिन ब्लॉक उस अवधि के रुझान से कितने धीमे या तेज़ आए, इसका 235 अवधियों का औसत:”"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 68,
+   "problem": "“परीक्षण का पैमाना” can be read as the test's measurement scale. The 5% line is the test's threshold; it is shown on this descriptive chart only for comparison.",
+   "fix": "5% = परीक्षण की तय सीमा, यहाँ केवल तुलना के लिए"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 73,
+   "problem": "In standalone alt text, “बिटकॉइन कठिनाई रीसेट” and “कठिनाई अवधि” do not clearly tell a Hindi reader that the chart covers the days between adjustments to Bitcoin's mining difficulty.",
+   "fix": "Replace the opening through “235 अवधियों का औसत:” with “बिटकॉइन में माइनिंग की कठिनाई के दो समायोजनों के बीच के 14 दिनों का रेखा-चार्ट: हर दिन ब्लॉक उस अवधि के रुझान से कितने धीमे या तेज़ आए, इसका 235 अवधियों का औसत:”"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 74,
+   "problem": "“परीक्षण का पैमाना” can be read as the test's measurement scale. The 5% line is the test's threshold; it is shown on this descriptive chart only for comparison.",
+   "fix": "5% = परीक्षण की तय सीमा, यहाँ केवल तुलना के लिए"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 79,
+   "problem": "“परीक्षण का पैमाना” obscures the distinction between the test's threshold and the scale of the descriptive chart.",
+   "fix": "5% पर डैश वाली रेखा परीक्षण की तय सीमा दिखाती है; यहाँ यह केवल तुलना के लिए है।"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 120,
+   "problem": "In “आखिरी दिन ... अपने रुझान के 2% के भीतर,” the Hindi makes “अपने” refer to the last day. The comparison is with the period's trend, not a trend calculated for the last day itself.",
+   "fix": "फिर भी दिसंबर 2009 से अब तक की 470 अवधियों में, रीसेट से पहले के आखिरी दिन ब्लॉक आने में लगा समय डेटा के दोनों हिस्सों में औसतन अवधि के रुझान के 2% के भीतर रहा (एक में −0.8%, दूसरे में +1.6%)।"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 177,
+   "problem": "“उसके लागू होने की सीमा या शर्तें तय करें” says later evidence must establish the limits or conditions under which a finding applies. “Qualifies” also covers evidence that calls for a caveat without definitively setting those limits.",
+   "fix": "स्थिति तभी बदलती है जब बाद के प्रमाण किसी निष्कर्ष को दोहराएँ, उसमें कोई सीमा या शर्त जोड़ने का आधार दें, या उसका खंडन करें; यह रिपोर्ट कभी दोबारा नहीं लिखी जाती।"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 181,
+   "problem": "“अध्ययन की अवधियों में ... नहीं दिखा” turns the stated interpretation into a report of what was observed. The English states the interpretation itself and separately leaves open whether offsetting behaviour hides smaller or isolated effects.",
+   "fix": "Replace the clause before the semicolon with “कठिनाई-घड़ी के संबंध में आर्थिक रूप से मायने रखने वाला कोई व्यवस्थित समन्वय नहीं था”. Keep the “अनसुलझा” label and the clause after the semicolon."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 237,
+   "problem": "“आखिरी दिन ब्लॉक औसतन 5.1% धीमे आए (अधिकता का माप)” leaves the comparison behind 5.1% unclear. The number is the subgroup average for last-day excess relative to the preceding trend.",
+   "fix": "Replace the wording after the block-height parenthesis with “परीक्षण किए गए हिस्से में आखिरी दिन ब्लॉक आने में उससे पहले के दिनों के रुझान से औसतन 5.1% ज़्यादा समय लगा (49 अवधियाँ)।”"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 270,
+   "problem": "“कृत्रिम परीक्षणों” can suggest that the tests themselves were fabricated. “Synthetic tests” refers to tests using deliberately constructed cases.",
+   "fix": "Replace “कृत्रिम परीक्षणों” with “परीक्षण के लिए बनाए गए उदाहरणों पर की गई जाँचों”."
+  }
+ ],
+ "could_not_verify": [
+  "The rendered charts, whether any chart is marked page-only, and the placement of labels in the published layout.",
+  "Any table cells or page text not included in the supplied segments."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,43 @@
+{
+ "post": "2026-12-25-small-bitcoin-coins-are-spent-more-often-short-finding",
+ "post_sha256": "8a4f971a3066b2d30fbbc4efdb00a2868f699dce2df9f6b7e59cc9aef3c524a3",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "57cf970c248612397753c8a5b2617564d91951f547cf83b9e03d917d413c8a94",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0475,
+ "usage": {
+  "prompt_tokens": 33509,
+  "completion_tokens": 2805,
+  "total_tokens": 36314,
+  "prompt_tokens_details": {
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2559,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The slowdown claim is supported, but the YouTube description and narration do not say when the comparison was made.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1 and video narration",
+   "problem": "“Spending from the bitcoin that already existed did slow” gives a slowdown without saying which periods were compared.",
+   "fix": "Replace the sentence with: “In 2025, spending from the bitcoin that already existed was lower than in 2016, but it did not stop.”"
+  }
+ ],
+ "could_not_verify": [
+  "The supplied source does not verify the Short’s runtime, AI voice, or whether the chart and end card appear as described."
+ ],
+ "responses": {}
+}

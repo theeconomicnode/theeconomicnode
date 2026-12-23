@@ -24,6 +24,10 @@
   {
    "id": "reading",
    "label": "Reading results"
+  },
+  {
+   "id": "labels",
+   "label": "How our studies are labeled"
   }
  ],
  "entries": [
@@ -113,8 +117,8 @@
    "id": "frozen-protocol",
    "term": "Frozen protocol",
    "topic": "reading",
-   "plain": "The test, written down and locked before it is run.",
-   "how": "The tests, definitions and pass/fail rules are fixed before the confirming run, together with the smallest effect that would matter. Where possible, the record is timestamped on Bitcoin.",
+   "plain": "The plan for a test, written down and locked before we run the test that counts.",
+   "how": "The tests, definitions and pass/fail rules are fixed before the confirming run, together with the smallest effect that would matter. Where possible, we also record a proof of the plan on Bitcoin's public record, which shows the plan existed by that date (a timestamp).",
    "limits": "If the data had already been explored, the study says so, and the result is weaker.",
    "first_used": "no-sign-of-miners-gaming-bitcoins-difficulty-clock"
   },
@@ -316,6 +320,68 @@
    "how": "Wallets do not appear in Bitcoin's record. We see only the coins and amounts that transactions create and use up.",
    "limits": "We cannot tell which coins belong to the same wallet or person, so a move between someone's own wallets looks like any other transaction.",
    "first_used": "does-anyone-price-in-bitcoin"
+  },
+  {
+   "id": "research-outcome",
+   "term": "Research outcome",
+   "topic": "labels",
+   "plain": "The label on a study's result, taken from the plan that was locked before the run.",
+   "how": "The line \"Research outcome\" in a study's \"Methods and full results\" gives the protocol's outcome class, word for word. Each protocol has its own table of classes, so the words differ between studies: for example \"Confirmed, narrower\", \"Mixed\", or \"H1 ruled out; H2 ruled out\".",
+   "limits": "A class says which pre-set rule the result met. It is not a grade of the study, and two studies' classes cannot be compared.",
+   "first_used": "does-anyone-price-in-bitcoin"
+  },
+  {
+   "id": "confirmed-narrower",
+   "term": "Confirmed, narrower",
+   "topic": "labels",
+   "plain": "A result label from our first study: what we predicted turned out true, but only part of it, so the study claims less.",
+   "how": "From the protocol's table \"How the result is classified\": \"Confirmed, narrower\" applies when \"T2, T5 pass; T3 fails\". Its consequence, as written there: \"The dollar lead holds only when bitcoin rounding is counted at 10,000 sats or above; the 1,000-sat result is stated next to the headline. The trend stands.\"",
+   "limits": "In that study the data had already been explored, so the page reads the class as a pre-specified check on previously explored data, not a held-out confirmation.",
+   "first_used": "does-anyone-price-in-bitcoin"
+  },
+  {
+   "id": "class-c1",
+   "term": "Class C1 (calm-day check)",
+   "topic": "labels",
+   "plain": "A label from our first study. We redid the count using only days when bitcoin's price was steady. C1 means the answer came out the same year as before.",
+   "how": "From the protocol amendment's \"Rule for the page\": \"C1: Y_calm equals Y_frozen\" means \"The crossover year may be stated, as confirmed on calm days\". Y_frozen is the crossover year the frozen tests report; Y_calm is the first year from which every later year is \"dollars ahead\" on calm days. The other classes are C2 (earlier on calm days), C3 (later, or no crossover on calm days) and C4 (not identifiable).",
+   "first_used": "does-anyone-price-in-bitcoin"
+  },
+  {
+   "id": "territory",
+   "term": "Territory",
+   "topic": "labels",
+   "plain": "One of the five research areas we sort every study into.",
+   "how": "The five territories and their descriptions: Monetary structure: \"What Bitcoin money is actually made of, and what it can do.\" Human economic behavior: \"What the ledger's coins, amounts and timing can show about saving, spending and pricing.\" Economic constraints: \"Costs, limits and trade-offs built into the system.\" Emergence and coordination: \"Order that arises without a central authority.\" Monetary evolution: \"Transitions, shocks, layers and regimes over time.\"",
+   "limits": "A territory is our own grouping for the research register. It is not a field of economics and says nothing about a study's result.",
+   "first_used": "does-anyone-price-in-bitcoin"
+  },
+  {
+   "id": "matched-rate-nulls",
+   "term": "Matched-rate nulls (placebo currencies)",
+   "topic": "labels",
+   "plain": "Pretend currencies we invent as a comparison. Each one rises and falls exactly like a real currency, but nobody uses it, so any round amounts in it are luck.",
+   "how": "From the protocol: \"its 16 matched-rate nulls (the currency's own rate × fixed constants chosen so no round number maps near another)\". A currency's excess of round amounts is compared with the same measure under each of its 16 nulls.",
+   "limits": "Beating all 16 placebos is not by itself a significance test, because the placebos are not guaranteed to behave like the real currency.",
+   "first_used": "which-currencies-do-bitcoin-amounts-round-to"
+  },
+  {
+   "id": "bin-start-proxy",
+   "term": "Bin-start proxy",
+   "topic": "labels",
+   "plain": "A shortcut for dating coins that our spending study first used and then replaced.",
+   "how": "The first scan \"dated every output at the start of its 1,000-block bin (the bin straddling a quarter start put outputs created just after it into that quarter's starting stock)\". The published version splits every bin exactly at each quarter start instead.",
+   "limits": "Results from the first run are kept in the study's materials and are not the published result.",
+   "first_used": "small-bitcoin-coins-are-spent-more-often"
+  },
+  {
+   "id": "fixed-mix-velocity",
+   "term": "Fixed-mix velocity",
+   "topic": "labels",
+   "plain": "How often bitcoin was spent, worked out as if the shares of old and new coins had stayed the same as in 2013–16.",
+   "how": "From the protocol: \"fixed-mix F (base mix × this quarter's hazards)\", beside \"actual A\" and \"ageing-only M (this quarter's age mix × H)\", with \"base-period hazards H and base age mix\". A hazard is the spending rate of one age band.",
+   "limits": "It is a what-if calculation relative to the base period, not a measure of behavior.",
+   "first_used": "small-bitcoin-coins-are-spent-more-often"
   }
  ]
 }
