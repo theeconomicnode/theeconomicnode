@@ -1,32 +1,67 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "c1d14d7eca75656d76446139f9dfcb5b1699983418fab64eea8133d8a3961310",
+ "post_sha256": "b6038977c58e37f8bfa23e4f6ecf143fe13e1e1ca6268dea8eb3eab85da403e0",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "98b88864148da7c104ac24dd5f54419457485b3d51d4d072b848bc3090108e23",
+ "source_sha256": "9966256fa568c3c37c840f6dfa80628c315ac7cf40a77e4ddbd1b42df454eaf4",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0443,
+ "cost_usd": 0.0629,
  "usage": {
-  "prompt_tokens": 25872,
-  "completion_tokens": 3684,
-  "total_tokens": 29556,
+  "prompt_tokens": 27552,
+  "completion_tokens": 7066,
+  "total_tokens": 34618,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3585,
+   "reasoning_tokens": 6401,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post is consistent with the source and may be published.",
- "findings": [],
- "could_not_verify": [],
+ "verdict": "Hold the Bluesky and Nostr versions: their card presents a figure from the tested periods as if it covered every period. The post text also needs a clearer statement of what was measured.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“The last block of each two-week period” and “74 seconds late, on average” present the figure as covering every period from 2009 to 2026. The 74-second result is for the tested half; the other half averaged −48 seconds.",
+   "fix": "Change “each two-week period” to “the periods tested from 2009 to 2026.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“No sign that miners together slowed down enough to matter” does not say that the result is an average or that the slowdown was measured just before the adjustment.",
+   "fix": "Say: “From 2009 to 2026, we found no slowdown big enough to matter, on average, just before Bitcoin adjusted how hard mining was.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“How late the last block ... was dated” leaves “block” unexplained and can suggest a measured error against the true time. The study compares nearby recorded times.",
+   "fix": "Say: “How much later than expected the last batch of Bitcoin transactions was dated, on average, in the periods tested from 2009 to 2026.” Use “later than expected” on both bars."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "The card compares “74 seconds” with the “600 seconds” set in advance. Under the chart standard, a chart comparing a result with a threshold is page-only.",
+   "fix": "Replace the card with the study’s shared chart."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Bluesky and Nostr cards themselves match their alt text and display the source, units, date range and caption; only the alt text was supplied."
+ ],
  "responses": {}
 }
