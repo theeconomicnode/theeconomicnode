@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Explore our data yourself, with free tools",
-   "tr": "Explore você mesmo os nossos dados, com ferramentas gratuitas"
+   "en": "Can you download the numbers behind a study?",
+   "tr": "Dá para baixar os números por trás de um estudo?"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Explore our data yourself, with free tools",
-   "tr": "Explore você mesmo os nossos dados, com ferramentas gratuitas"
+   "en": "Can you download the numbers behind a study?",
+   "tr": "Dá para baixar os números por trás de um estudo?"
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "Quer ver você mesmo os números por trás de um estudo, ou testar uma pergunta sua? Cada estudo que publicamos vem com os dados em que se baseia, de uso livre para qualquer finalidade e sem cadastro. Esta nota mostra como carregá-los, como reconstruir um achado publicado em poucas linhas e como ir além, usando como exemplo o nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?]. Todas as ferramentas mostradas são gratuitas e de código aberto (Python, DuckDB e R), e cada exemplo foi executado no arquivo publicado."
+   "en": "Want to work with the numbers yourself? They are free to download for any use. A spreadsheet like Excel or Google Sheets can open them.",
+   "tr": "Quer trabalhar você mesmo com os números? Eles podem ser baixados gratuitamente, para qualquer finalidade. Uma planilha como Excel ou Google Sheets consegue abri-los."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> the file behind <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> has one row for each day. In a spreadsheet, pick out the 2025 rows for small amounts, add up three columns, do one small sum, and you arrive at 3.9%, the same figure the study reports.",
+   "tr": "<b>Por exemplo:</b> o arquivo por trás de <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?] tem uma linha para cada dia. Em uma planilha, separe as linhas de 2025 com valores pequenos, some três colunas, faça uma pequena conta e você chega a 3,9%, o mesmo número que o estudo informa."
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Guide: how to use our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>Guia: como usar nossa pesquisa, não um achado empírico.</b> Mostra como usar o que publicamos. Não relata nenhum resultado, não tem tipo de resultado e não conta como estudo."
+   "en": "<b>About this page:</b> it shows how to use what we publish. It is not one of our studies and reports no new finding.",
+   "tr": "<b>Sobre esta página:</b> ela mostra como usar o que publicamos. Não é um dos nossos estudos e não relata nenhum achado novo."
+  },
+  {
+   "kind": "text",
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "Quer ver você mesmo os números por trás de um estudo, ou testar uma pergunta sua? Cada estudo que publicamos vem com os dados em que se baseia, de uso livre para qualquer finalidade e sem cadastro. Esta nota mostra como carregá-los, como reconstruir um achado publicado em poucas linhas e como ir além, usando como exemplo o nosso estudo <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?]. Todas as ferramentas mostradas são gratuitas e de código aberto (Python, DuckDB e R), e cada exemplo foi executado no arquivo publicado."
   },
   {
    "kind": "text",
@@ -69,8 +79,8 @@
   },
   {
    "kind": "text",
-   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
-   "tr": "Os dados de cada estudo ficam em um endereço fixo e versionado: <code>/data/&lt;study&gt;/v1/</code>. Para <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [Alguém define preços em bitcoin?], essa pasta contém:"
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> that folder holds:",
+   "tr": "Os dados de cada estudo ficam em um endereço fixo e versionado: <code>/data/&lt;study&gt;/v1/</code>. Para <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?], essa pasta contém:"
   },
   {
    "kind": "text",
@@ -209,8 +219,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>Os limites acompanham os dados.</b> A tabela conta saídas, inclusive o troco, avalia-as a um preço de fechamento diário e não consegue ver pagamentos pela Lightning nem custodiais. Cada limitação da seção \"O que não mostra\" do estudo se aplica a tudo o que você construir a partir desses dados."
+   "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see payments made over Lightning or inside custodial accounts. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
+   "tr": "<b>Os limites acompanham os dados.</b> A tabela conta saídas, incluindo o troco, as valoriza pelo preço de fechamento diário e não enxerga pagamentos feitos pela Lightning (rede de pagamentos fora da cadeia) ou dentro de contas de custódia. Cada limitação da seção \"O que não mostra\" do estudo vale para tudo o que você construir a partir dela."
   },
   {
    "kind": "text",
@@ -221,6 +231,11 @@
    "kind": "text",
    "en": "CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href=\"/challenge/\">tell us</a>: a confirmed error is corrected in a new, dated version.",
    "tr": "CC0 significa que a citação não é obrigatória. Se você publicar algo construído com os dados, citar o conjunto de dados e sua versão permite que seus leitores encontrem exatamente o que você usou; os arquivos de citação de cada página de estudo incluem uma entrada separada para o conjunto de dados. Se encontrar um problema nos dados, ou reconstruir um resultado e obtiver uma resposta diferente, <a href=\"/challenge/\">avise-nos</a>: um erro confirmado é corrigido em uma nova versão datada."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> Its data file is the one used in every example on this page.",
+   "tr": "<b>Leia a seguir:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Algo tem preço em bitcoin, ou tudo é em dólares?] O arquivo de dados dele é o usado em todos os exemplos desta página."
   },
   {
    "kind": "text",
@@ -246,6 +261,16 @@
    "kind": "text",
    "en": "December 12, 2026",
    "tr": "12 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "Atualizada em"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "20 de dezembro de 2026"
   },
   {
    "kind": "text",
@@ -284,8 +309,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
-   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [Explore você mesmo os nossos dados, com ferramentas gratuitas]. Guia. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+   "en": "The Economic Node (2026). Can you download the numbers behind a study?. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). Can you download the numbers behind a study? [Dá para baixar os números por trás de um estudo?]. Guia. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
   }
  ]
 }

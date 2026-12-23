@@ -4,7 +4,7 @@
   "short_name": "TEN",
   "identity": "The Economic Node (TEN), independent Bitcoin economics research",
   "_identity_note": "Name disambiguation (founder approval, December 16, 2026): \"economic node\" is an existing Bitcoin term (a full node that validates the payments its owner receives), so AI tools confuse the two. This line opens llms.txt and llms-full.txt, the home page description and the Organization JSON-LD; disambiguation is the matching JSON-LD disambiguatingDescription.",
-  "disambiguation": "The Economic Node (TEN) is an independent research project publishing empirical studies of Bitcoin's economy at theeconomicnode.com. It is not the Bitcoin term \"economic node\" (a full node that validates the payments its owner receives), and it is not a node, wallet, exchange or software product.",
+  "disambiguation": "The Economic Node (TEN) is an independent research project publishing studies of Bitcoin's economy at theeconomicnode.com. It is not the Bitcoin term \"economic node\" (a full node that validates the payments its owner receives), and it is not a node, wallet, exchange or software product.",
   "promise": "Understanding money through Bitcoin, one finding at a time.",
   "_promise_note": "Reader-facing promise line (founder decision, December 20, 2026, replacing the December 10 wording \"Understanding Bitcoin's economy, one finding at a time.\"): bios, podcast, newsletter, video descriptions, feeds and the subscribe box. It sits beside the Charter tagline and never replaces it. Voice rules: distribution/VOICE.md.",
   "domain": "theeconomicnode.com",
@@ -29,16 +29,15 @@
     "github": "https://github.com/theeconomicnode",
     "kaggle": "https://www.kaggle.com/theeconomicnode",
     "huggingface": "https://huggingface.co/theeconomicnode",
-    "substack": "https://theeconomicnode.substack.com",
     "zenodo_community": null
   },
   "newsletter": {
     "buttondown_username": "theeconomicnode",
     "welcome_email": true,
     "email_promise": "One short email on Mondays, only in weeks with a new study.",
-    "box_events": false,
-    "_box_events_note": "Counts taps on the guess buttons of the sign-up box inside a study article as no-cookie events (return, sign-up and trust audit, founder approval December 20, 2026: four-week trial). Off until the Privacy page says that such taps are counted; that sentence is translated text and goes in a Monday site pull request. While off, no guess buttons are shown. Sign-ups by box position need no event: Buttondown's utm_campaign already ends in #mid for the box inside the article.",
-    "_email_promise_note": "What a subscriber is promised, in one sentence (founder approval Dec 20, 2026). The weekly email footer reads it (tools/distribute/digest.py EMAIL_PROMISE) and the welcome email must say the same (welcome.py check). The sign-up box wording follows in the Monday site pull request, because it is translated text.",
+    "box_events": true,
+    "_box_events_note": "Counts taps on the guess buttons of the sign-up box inside a study article as no-cookie events (return, sign-up and trust audit, founder approval December 20, 2026: four-week trial). On since December 21, 2026, when the Privacy page began to say that such taps are counted (\"Guess buttons\"); keep the two in step. While off, no guess buttons are shown. Sign-ups by box position need no event: Buttondown's utm_campaign already ends in #mid for the box inside the article.",
+    "_email_promise_note": "What a subscriber is promised, in one sentence (founder approval Dec 20, 2026). The weekly email footer reads it (tools/distribute/digest.py EMAIL_PROMISE) and the welcome email must say the same (welcome.py check). Every sign-up form shows it as its last line (build.py email_promise).",
     "_welcome_email_note": "Send the founder-approved welcome email to new subscribers (tools/distribute/welcome.py; founder yes Dec 17, 2026). A file switch, because agents cannot set GitHub variables."
   },
   "indexnow_key": "5d8373e48123d8018cdb095b31ff0a77",
@@ -72,10 +71,6 @@
   "repec": {
     "archive_code": null,
     "note": "Three-letter code RePEc assigns on registration (RUNBOOK.md, RePEc). Until set, no RePEc files are built."
-  },
-  "study_series": {
-    "_note": "The series line over every study headline (return, sign-up and trust audit, founder approval December 20, 2026). {n} is the study's place in the order of publication, a public number of its own, never the internal study number. English pages only; build.py adds it. Empty text turns it off.",
-    "text": "Money question No. {n} · one plain question about money every Monday"
   },
   "study_standfirst": {
     "_note": "Who is talking, in two sentences under every study headline (voice audit, founder approval December 20, 2026: simulated professionals' main reason not to return was not knowing who is behind a study, and newcomers could not place the writer). No personal name, no claim about review or approval. English pages only; build.py adds it.",
@@ -143,10 +138,10 @@
       "Understanding what the blockchain reveals": "Do the rules hold when breaking them pays?"
     },
     "blurb": {
-      "_note": "One plain line under each topic question on the homepage cards (reader simulation, December 20, 2026: the theme names 'Velocity of money · Unit of account' were the phrases newcomers stopped at).",
-      "How Bitcoin functions as money": "Is bitcoin spent or saved? Do people count in bitcoin or in dollars?",
-      "The economics of Bitcoin transactions": "What a payment costs when the network has less room.",
-      "Understanding what the blockchain reveals": "Whether miners, who keep Bitcoin running, follow a rule when breaking it would pay."
+      "_note": "One plain line under each topic question on the homepage cards. Each starts \"Studies of\" and names an area of the whole research programme, never a single study or result, so it stays true as studies publish (reader simulation, December 21, 2026, founder-approved wording L: 92% of card readings took the card for a group of studies; project files audits/home-topic-cards-sim-2026-12-21/).",
+      "How Bitcoin functions as money": "Studies of how coins move, are priced, held and lost, and how Bitcoin changes through booms, crashes and time.",
+      "The economics of Bitcoin transactions": "Studies of fees, mining costs, and who pays for Bitcoin's security and upkeep.",
+      "Understanding what the blockchain reveals": "Studies of miners, upgrades, bans and the shared rules, and what happens when bending them would pay."
     }
   },
   "research_relations_inverse": {
@@ -188,6 +183,11 @@
     "public_question": "A question found by weekly research-question discovery.",
     "literature": "Prior or new published work (literature review or watch).",
     "founder": "The founder's own idea."
+  },
+  "layer_leads": {
+    "_note": "Plain lead at the top of the two closed study sections (Dec 21 2026). English only (en-only in build.py), so no translation changes. Read-tested by the newcomer gate as site:layer-lead:evidence and :materials; change the text only through the gate.",
+    "evidence": "This is the working behind the article: how we measured, what we tested and what could be wrong. It is written for people who want to check the study, and you can skip it without missing the answer.",
+    "materials": "These are the files and records behind the study, open to anyone: the data, the code, the citation and the history of changes. They are for people who want to check or reuse the work. The article above is complete without them."
   },
   "not_yet_in_place": [
     "a methods review of our second study's corrected version"

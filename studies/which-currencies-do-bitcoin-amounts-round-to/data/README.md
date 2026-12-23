@@ -1,8 +1,8 @@
-# Data for "Which currencies do Bitcoin amounts round to?"
+# Data for "Do Bitcoin amounts match round dollar figures, like $50?"
 
 Aggregates only: counts per UTC day, currency (or placebo) and size bin. No addresses, transaction ids or amounts of individual outputs. CC0 1.0.
 
-Both files were exported from the confirmation run (every transaction in blocks 610,000 to 979,414 outside our 1-in-100 discovery sample, read from our own full node by the frozen collector `p006_scan.py` (not published, because it holds details of our machine; its SHA-256 is in the protocol manifest), then binned by the frozen `code/study006.py`). Reloading them and running the frozen analysis reproduces the confirmatory results exactly (SHA-256 of both files in study.json `provenance.data_sha256`). Period 2020-01-01 to 2026-11-30, 2,526 UTC days.
+Both files were exported from the confirmation run (every transaction in blocks 610,000 to 979,414 outside our 1-in-100 discovery sample, read from our own full node by the frozen collector `p006_scan.py` (published unchanged since December 20, 2026 with our other extraction code, at theeconomicnode.com/research/extraction/; its SHA-256 is in the protocol manifest), then binned by the frozen `code/study006.py`). Reloading them and running the frozen analysis reproduces the confirmatory results exactly (SHA-256 of both files in study.json `provenance.data_sha256`). Period 2020-01-01 to 2026-11-30, 2,526 UTC days.
 
 ## daily006_x.csv
 

@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Why we timestamp our tests before looking at the results",
-   "tr": "結果を見る前に検定にタイムスタンプを付ける理由"
+   "en": "Why do we fix our tests before we see the results?",
+   "tr": "結果を見る前に検定を固定するのはなぜか？"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Why we timestamp our tests before looking at the results",
-   "tr": "結果を見る前に検定にタイムスタンプを付ける理由"
+   "en": "Why do we fix our tests before we see the results?",
+   "tr": "結果を見る前に検定を固定するのはなぜか？"
   },
   {
    "kind": "text",
-   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
-   "tr": "データの中に見つかったパターンには、ほとんどの場合、後から説明をつけることができます。そこで、結果を確認または否定する検定を実行する前に、その結果をどのような手順と基準で判定するのかを明確に定めて書き留め、その文書の指紋（フィンガープリント）をビットコインのブロックチェーンに記録しています。"
+   "en": "To show we did not change the rules after seeing results, we write down our plan first and save a proof of it in Bitcoin's public record. Nobody can edit that proof.",
+   "tr": "結果を見たあとでルールを変えなかったことを示すため、私たちはまず計画を書き留め、その証明をビットコインの公開記録に残します。この証明は、だれにも書き換えられません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> think of sealing your prediction in an envelope, with the date stamped by someone neither side controls, before the match is played. The plans for our first studies were recorded this way in December 2026, before their final tests were run.",
+   "tr": "<b>たとえば：</b>試合が行われる前に、自分の予想を封筒に入れて封をし、どちらの側も管理していない第三者に日付の消印を押してもらう場面を考えてください。私たちの最初の研究の計画は、2026年12月に、最終的な検定を実行する前に、この方法で記録しました。"
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの作業方法を説明するもので、結果を報告せず、結果の種類も割り当てられず、研究としては数えません。"
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>このページについて：</b>私たちのやり方を説明するページです。研究ではなく、新しい知見は報告しません。"
+  },
+  {
+   "kind": "text",
+   "en": "A pattern found in data can almost always be explained afterwards. So before we run the test that confirms or rejects a result, we write down exactly how it will be judged, and put a fingerprint of that document on the Bitcoin blockchain.",
+   "tr": "データの中に見つかったパターンには、ほとんどの場合、後から説明をつけることができます。そこで、結果を確認または否定する検定を実行する前に、その結果をどのような手順と基準で判定するのかを明確に定めて書き留め、その文書の指紋（フィンガープリント）をビットコインのブロックチェーンに記録しています。"
   },
   {
    "kind": "text",
@@ -109,8 +119,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof is complete.",
-   "tr": "<b>証明。</b>小さな証明ファイル（<code>.ots</code>）が、私たちのハッシュからそのトランザクションまでの経路を記録します。トランザクションがブロックに入れば、証明は完成です。"
+   "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof file is updated with the path to that block, and the proof is complete.",
+   "tr": "<b>証明。</b>小さな証明ファイル（<code>.ots</code>）に、私たちのハッシュからそのトランザクションまでの経路が記録されます。トランザクションがブロックに入ると、証明ファイルがそのブロックまでの経路で更新され、証明が完成します。"
   },
   {
    "kind": "text",
@@ -179,13 +189,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Now open to checking:</b> every published study includes its protocol, the proof file and a statement of whether the protocol was followed exactly, listing any deviation, so anyone can check them against Bitcoin. The first, <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, was published on December 10, 2026 with its confirmation protocol, its amendment and both proof files. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
-   "tr": "<b>検証可能になりました：</b>公開済みの各研究には、プロトコル、証明ファイル、そしてプロトコルが正確に守られたかどうかと逸脱の一覧が含まれ、誰でもビットコインに照らして確認できます。最初の研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> は2026年12月10日に、確認プロトコル、その修正、二つの証明ファイルとともに公開されました。各研究がたどる全過程は<a href=\"/methods/\">私たちの手法の仕組み</a>をご覧ください。"
+   "en": "<b>Now open to checking:</b> every published study includes its protocol, the proof file and a statement of whether the protocol was followed exactly, listing any deviation, so anyone can check them against Bitcoin. The first, <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, was published on December 10, 2026 with its confirmation protocol, its amendment and both proof files. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
+   "tr": "<b>今は確認できます：</b>公開済みの研究にはすべて、そのプロトコル、証明ファイル、そしてプロトコルを厳密に守ったかどうかの記述（逸脱があればその一覧）が付いており、だれでもビットコインと照らし合わせて確かめられます。最初の研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか] は、2026年12月10日に、その確認プロトコル、修正、二つの証明ファイルとともに公開しました。どの研究もたどる全体の道筋は、<a href=\"/methods/\">私たちの方法の仕組み</a>をご覧ください。"
   },
   {
    "kind": "text",
-   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
-   "tr": "<b>2026年12月13日の更新：</b>二つ目の研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">On Bitcoin, small coins are spent more often</a> [ビットコインでは、小さなコインほど頻繁に使われる]は、この基準を満たしていませんでした。そのプロトコルは実行の十秒前に、内部記録の日付付きコミットによって凍結されましたが、その時点ではタイムスタンプを付けられなかったため、ビットコイン上のタイムスタンプは実行の後に付けられました。その証明が示すのは、実行後に付けられたビットコイン上のタイムスタンプの日付までに、プロトコルが存在していたことだけです。12月10日以降に凍結された他のいくつかのプロトコルも、実行の後になってからタイムスタンプが付けられました。12月13日、これまでに凍結したすべてのプロトコルを、実際の日付と、タイムスタンプが実行の前か後かとともに公開プロトコル台帳に加えました。日付は一切変更していません。その日以降、新しいプロトコルには自動でタイムスタンプが付けられ、プロトコルのタイムスタンプがビットコインのブロックで確認されるまで、実行を開始できません。各研究は、どの種類の証拠があるかを記しています。"
+   "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we have frozen to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
+   "tr": "<b>更新（2026年12月13日）：</b>私たちの二つ目の研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [ビットコインは、以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか] は、この基準を満たしていませんでした。そのプロトコルは、実行の十秒前に、内部記録の日付入りコミットによって凍結されましたが、その時点ではタイムスタンプを付けることができず、ビットコインのタイムスタンプは実行のあとに付けました。その証明が示すのは、プロトコルがそのあとの日付までに存在していたことだけです。12月10日以降に凍結した他のいくつかのプロトコルも、タイムスタンプを付けたのは実行のあとでした。12月13日に、凍結した全プロトコルを、実際の日付と、タイムスタンプが実行の前だったか後だったかとともに、公開のプロトコル台帳に追加しました。日付は何も変更していません。その日から、新しいプロトコルには自動でタイムスタンプが付き、プロトコルのタイムスタンプがビットコインのブロックで確認されるまで、実行は開始できません。各研究は、どの種類の証拠を持っているかを明記しています。"
   },
   {
    "kind": "text",
@@ -214,6 +224,11 @@
   },
   {
    "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> It was the first study published together with its plan and the proof of when that plan existed.",
+   "tr": "<b>次に読む：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか] 計画と、その計画がいつ存在したかの証明を併せて公開した、最初の研究です。"
+  },
+  {
+   "kind": "text",
    "en": "About this note",
    "tr": "このノートについて"
   },
@@ -236,6 +251,16 @@
    "kind": "text",
    "en": "December 9, 2026",
    "tr": "2026年12月9日"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "更新日"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "2026年12月20日"
   },
   {
    "kind": "text",
@@ -274,8 +299,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Why we timestamp our tests before looking at the results. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
-   "tr": "The Economic Node (2026). Why we timestamp our tests before looking at the results [結果を見る前に検定にタイムスタンプを付ける理由]. 方法ノート. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+   "en": "The Economic Node (2026). Why do we fix our tests before we see the results?. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
+   "tr": "The Economic Node (2026). Why do we fix our tests before we see the results? [結果を見る前に検定を固定するのはなぜか]. 方法ノート. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
   }
  ]
 }

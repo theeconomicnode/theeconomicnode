@@ -1,6 +1,8 @@
-<!--{"title":"What Bitcoin's own records can and can't tell us","description":"What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.","path":"/methods/notes/what-a-full-node-can-and-cannot-tell-us/","nav":"methods","kind":"methods-note","date":"2026-12-14","seo_title":"What Bitcoin's records can't tell us | The Economic Node"}-->
-<h1>What Bitcoin's own records can and can't tell us</h1>
-<p class="lede">Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.</p>
+<!--{"title":"Where does our data come from, and what can't it show?","description":"What a Bitcoin full node records exactly, what can only be inferred, and what it can never observe, and how our studies label each kind of evidence.","path":"/methods/notes/what-a-full-node-can-and-cannot-tell-us/","nav":"methods","kind":"methods-note","date":"2026-12-14","seo_title":"What Bitcoin's records can't tell us | The Economic Node","updated":"2026-12-20"}-->
+<h1>Where does our data come from, and what can't it show?</h1>
+<p class="lede">Bitcoin's public record tells us how much bitcoin moved, what fee was paid, and about when. It does not tell us who moved it or why. So we write about coins and transactions, not people.</p>
+<p class="eg"><b>For example:</b> the record shows that an amount of bitcoin moved on a certain day, and what fee was paid for it. It does not show whether that was a purchase, a gift, or someone moving their own bitcoin from one wallet to another.</p>
+<p>Every one of our studies starts from data read from our own Bitcoin full node: a complete copy of the blockchain, checked against Bitcoin's rules. That gives an unusually complete record of an economy. It is also an unusually narrow one. This note sets out what the node records exactly, what can only be inferred from it, and what it can never see.</p>
 
 <h2>What the node records exactly</h2>
 <p>A full node downloads every block since the first one, in 2009, and checks every transaction in it against the protocol's rules. Nothing is sampled and nothing is estimated. For each transaction it knows:</p>
@@ -23,12 +25,12 @@
 <ul>
 <li><b>Payments.</b> An output is not a payment. Change, batching, consolidation and transfers between one's own wallets all create outputs that pay nobody (<a href="/methods/notes/when-a-transaction-is-not-a-payment/">when a transaction is not a payment</a>).</li>
 <li><b>Ownership.</b> Rules of thumb can group coins that are probably controlled together, but they are guesses, wallet software works to defeat them, and their accuracy changes over time. Our studies describe coins and transactions, never people, and we do not try to identify anyone.</li>
-<li><b>Holding.</b> The age of a coin when it is spent is exact. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.</li>
+<li><b>Holding.</b> The age of a coin when it is spent is known exactly in blocks. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.</li>
 </ul>
 <p>Where a study uses a measure of this kind, it is labeled a <b>proxy</b>: an indirect measure used to infer an economic behavior, kept apart from what was observed directly.</p>
 
 <h2>What needs evidence from outside the chain</h2>
-<p>Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.</p>
+<p>Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.</p>
 <p>Our studies label each material claim by what it rests on: <b>node data</b>, a <b>proxy</b> or an <b>external dataset</b> (<a href="/methods/">how our methods work</a>). The article never presents a proxy or an outside result as something observed directly.</p>
 
 <h2>What it can never see</h2>
@@ -40,7 +42,9 @@
 <p>These are limits of the data, not gaps in effort, so we state them rather than estimate around them. Each study's "What it doesn't show" section names the ones that matter for its result.</p>
 
 <h2>What we publish from the node</h2>
-<p>Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href="/research/does-anyone-price-in-bitcoin/">Does anyone price in bitcoin?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href="/data/does-anyone-price-in-bitcoin/v1/README.md">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.</p>
+<p>Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href="/data/does-anyone-price-in-bitcoin/v1/README.md">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.</p>
 
 <h2>What this note does not cover</h2>
 <p>It describes the kinds of evidence a full node provides. It does not describe how our data extraction works in detail, and it never describes the machine it runs on.</p>
+
+<p class="next"><b>Read this next:</b> <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">On Bitcoin, big coins move faster, but the gap has narrowed</a> It rebuilt every unspent amount of bitcoin from this record, and says what the record could not tell it.</p>

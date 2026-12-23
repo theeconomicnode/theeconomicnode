@@ -24,8 +24,13 @@
   },
   {
    "kind": "text",
-   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
-   "tr": "面对数亿笔交易，两组之间几乎任何差异都是“统计显著”的。这说明数据很难与完全没有差异的情况相容。它并不说明这个差异是否大到足以改变人们应当如何理解比特币。因此，在运行检验之前，我们的每个方案现在都会再固定两个数字：有意义的最小效应，以及检验能够发现的最小效应。"
+   "en": "A result can be real and still too small to matter. With millions of transactions, tiny differences pass the test. So we set, before testing, how big a difference must be to count.",
+   "tr": "一个结果可能是真实的，却仍小到不重要。面对数百万笔交易，极小的差异也能通过检验。所以在检验之前，我们先定下差异要多大才算数。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> one study decided in advance that a gap had to change at least twofold to count. The measured change was about eightfold, so it counted. In another test the bar was a cut of at least 50%, and the result was at most 47.2%. That near miss was reported as not met.",
+   "tr": "<b>例如：</b>一项研究事先规定，一个差距至少要变化两倍才算数。测得的变化约为八倍，所以算数。在另一次检验中，门槛是降幅至少 50%，而结果至多为 47.2%。这次差一点没达到，被报告为未达到。"
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Methods note: a methodological explanation, not an empirical finding.</b> It explains how we work. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>方法说明：方法层面的解释，而非实证发现。</b>它说明我们如何工作，不报告任何结果，也没有结果类型，不计作一项研究。"
+   "en": "<b>About this page:</b> it explains how we work. It is not one of our studies and reports no new finding.",
+   "tr": "<b>关于本页：</b>它说明我们如何工作。它不是我们的研究之一，也没有报告新的发现。"
+  },
+  {
+   "kind": "text",
+   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
+   "tr": "面对数亿笔交易，两组之间几乎任何差异都是“统计显著”的。这说明数据很难与完全没有差异的情况相容。它并不说明这个差异是否大到足以改变人们应当如何理解比特币。因此，在运行检验之前，我们的每个方案现在都会再固定两个数字：有意义的最小效应，以及检验能够发现的最小效应。"
   },
   {
    "kind": "text",
@@ -74,8 +84,8 @@
   },
   {
    "kind": "text",
-   "en": "Fixing these in advance matters for the same reason fixing the tests does (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, did not state these two numbers.",
-   "tr": "事先确定这两个数字和事先确定检验，理由是一样的（<a href=\"/methods/notes/why-we-timestamp-protocols/\">我们为什么为所用的检验加盖时间戳</a>）：一旦答案可见，就太容易认定我们碰巧找到的效应恰好就是重要的那个大小。在那个日期之前冻结的方案，包括 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [有人用比特币定价吗？] 的方案，都没有说明这两个数字。"
+   "en": "Fixing these in advance matters for the same reason fixing the tests does (<a href=\"/methods/notes/why-we-timestamp-protocols/\">why we timestamp our tests</a>): once the answer is visible, it is too easy to decide that the effect we happened to find is exactly the size that matters. Protocols frozen before that date, including that of <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, did not state these two numbers.",
+   "tr": "事先确定这两个数字和事先确定检验，理由是一样的（<a href=\"/methods/notes/why-we-timestamp-protocols/\">我们为什么为所用的检验加盖时间戳</a>）：一旦答案可见，就太容易认定我们碰巧找到的效应恰好就是重要的那个大小。在那个日期之前冻结的方案，包括 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]的方案，都没有说明这两个数字。"
   },
   {
    "kind": "text",
@@ -119,13 +129,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Population counts.</b> That study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
-   "tr": "<b>总体计数。</b>该研究统计每一枚币。它的区间来自对月份的重抽样，描述的是一个数字在多大程度上取决于特定的月份，而不是抽样带来的不确定性。方案指出，探索中观察到的效应（不同金额档之间的周转比值，范围从约 8 到超过 100）远高于 2 倍的门槛。因此，假如检验未得到肯定结果，这样的结果本来也会提供有用信息。"
+   "en": "<b>Population counts.</b> The coin-size study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
+   "tr": "<b>总体计数。</b>币大小研究统计每一枚币。它的区间来自对月份的重抽样，描述的是一个数字在多大程度上取决于特定的月份，而不是抽样带来的不确定性。方案指出，探索中观察到的效应（大小比值约为 8 到 100 以上）远远超过 2 倍，因此即使检验失败，这个结果本来也会提供信息。"
   },
   {
    "kind": "text",
-   "en": "<b>Bounds.</b> Some quantities are known only within limits. In that study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
-   "tr": "<b>界限。</b>有些数量只能在一定范围内知道。在该研究中，金额最大的那些币的存量只能确定上下界，无法确定确切数值，所以它的检验依据这些界限来判定，而“受界限所限无法判定”事先就作为可能的结果写进了方案。落在界限之间的结果报告为未决，而不是被强行给出结论。"
+   "en": "<b>Bounds.</b> Some quantities are known only within limits. In the same study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
+   "tr": "<b>界限。</b>有些数量只能在一定范围内知道。在同一项研究中，金额最大的那些币的存量只能确定界限，无法确定确切数值，所以它的检验依据这些界限来判定，而“因界限而无定论”事先就作为可能的结果写进了方案。落在界限之间的结果报告为无定论，而不是被强行给出结论。"
   },
   {
    "kind": "text",
@@ -146,6 +156,11 @@
    "kind": "text",
    "en": "It explains how the size of an effect is judged. It does not explain how each study chooses its particular threshold; each protocol gives its own reason, in its own terms, and it can be read with the study's materials. Thresholds are judgment calls made in advance, not universal constants, and a reader may reasonably prefer a different one. Because the data and code are published, anyone can apply their own.",
    "tr": "本说明解释如何评判效应的大小。它不解释每项研究如何选择自己的具体门槛；每个方案都会以自己的方式给出自己的理由，并可与该研究的材料一起阅读。门槛是事先作出的判断，而不是普遍常数，读者完全可以合理地偏好另一个门槛。由于数据和代码都已公开，任何人都可以采用自己的门槛。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> Both examples on this page come from it.",
+   "tr": "<b>接下来请读：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [在比特币上，大额币周转更快，但差距已缩小]本页的两个例子都来自这项研究。"
   },
   {
    "kind": "text",
@@ -171,6 +186,16 @@
    "kind": "text",
    "en": "December 14, 2026",
    "tr": "2026年12月14日"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "更新"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "2026年12月20日"
   },
   {
    "kind": "text",

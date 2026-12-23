@@ -417,6 +417,25 @@
    "alternatives": []
   },
   {
+   "id": "six-confirmation-bunching",
+   "name": "Six-confirmation bunching (W)",
+   "unit": "percentage points",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-29",
+     "definition": "For each year (or month): the excess of coin spends at ages six and seven blocks over the counts the neighbouring ages five and eight predict, E67 = (n6 + n7) / (e6 + e7) - 1 with e6 = n5^(2/3) n8^(1/3) and e7 = n5^(1/3) n8^(2/3), minus the mean of the same single-age excess at placebo ages 4, 9, 10 and 11 (W), in percentage points.",
+     "sha256": "bdedb1ea8215b102f2a4be706d5d08801b61b92b3d320e7472c04a18597be37b",
+     "formula": "W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]",
+     "denominator": "Counts the neighbouring ages predict (geometric interpolation between ages 5 and 8)",
+     "spec_sha256": "6535bf08a50c960c4fadf01c69ed47838f1d94c3a986a602ba9247f901b11a69"
+    }
+   ],
+   "introduced_by": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
+   "coverage": "Monthly and yearly, January 2015 to November 2026, every spend of an earlier output outside the 1-in-100 discovery sample, ages 0 to 24 blocks.",
+   "limitations": "Spends, not decisions; depends on the baseline (a second baseline sits 3 to 4 points lower in 2022-25); one large automated spender can create bunching; coin value is not payment value."
+  },
+  {
    "id": "round-currency-net-masked",
    "name": "Round in a currency, net of chance (mask-aware)",
    "unit": "percentage points of eligible outputs",
@@ -439,7 +458,7 @@
     "Unmasked estimators inflate currencies near round ratios to the dollar (euro, Swiss franc, pound)."
    ],
    "alternatives": [
-    "round-usd-net (dollars only, unmasked; Does anyone price in bitcoin?)"
+    "round-usd-net (dollars only, unmasked; Is anything priced in bitcoin, or is it all dollars?)"
    ]
   },
   {
@@ -463,6 +482,34 @@
    "alternatives": [
     "size-class-output-usd"
    ]
+  },
+  {
+   "id": "revealed-multisig-share-by-coin-size",
+   "name": "Revealed multisig share by coin size",
+   "unit": "share of spends",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-29",
+     "definition": "For each period and coin-size band: the share of inputs of single-input (one-coin) transactions whose revealed spending script is classified as multisig (2-of-2, 2-of-3 or other m-of-n patterns) by the frozen spend classifier. Bands by the input's value in bitcoin: under 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+. Count-weighted.",
+     "sha256": "bc5e9fe398d8bb657c76e73bf8d6d39de8f614322ef9c5845af16cd00b8fa4c9",
+     "formula": "share(b, era) = #single-input spends in band b revealing multisig / #single-input spends in band b",
+     "denominator": "Single-input spends (inputs of one-coin transactions) in that coin-size band and period",
+     "spec_sha256": "f865143487c6493c470a9bf9777d4fc8ae4c2af99727beddd23e63bf0ce8aa6b"
+    }
+   ],
+   "introduced_by": "bitcoin-do-bigger-coins-more-often-show-multisig-locks",
+   "coverage": "Spends from 2013-01-01 to 2025-12-17, about 99 in 100 transactions (those outside the 1-in-100 discovery sample); four periods.",
+   "limitations": "Reads the written lock pattern, not how many keys signed; Taproot can hide multisig spends (most in 2023–25); a coin is not a holding and only spent coins are seen.",
+   "sensitivities": [
+    "2-of-2 not counted",
+    "value-weighted",
+    "Taproot ceiling",
+    "dollar bands",
+    "spends of several coins",
+    "P2WSH only"
+   ],
+   "alternatives": []
   }
  ]
 }

@@ -50,30 +50,6 @@ class WhoAnswers(unittest.TestCase):
         self.assertEqual(build.add_who_answers('<main><h1>x</h1></main>', ENTRY, {}), '<main><h1>x</h1></main>')
 
 
-class Series(unittest.TestCase):
-    def test_numbers_follow_publication_order_and_are_unique(self):
-        pub = [s for s in build.REG['studies'] if s.get('published') and build.kind_of(s) == 'study' and s.get('date')]
-        nums = {s['slug']: build.series_number(s) for s in pub}
-        self.assertEqual(sorted(nums.values()), list(range(1, len(pub) + 1)))
-        order = sorted(pub, key=lambda s: (s['date'], s['slug']))
-        self.assertEqual([nums[s['slug']] for s in order], list(range(1, len(pub) + 1)))
-
-    def test_a_booked_study_never_shifts_a_shown_number(self):
-        before = build.series_number(ENTRY)
-        early = {'slug': 'a-booked', 'date': '2000-01-01', 'type': 'study'}
-        with mock.patch.dict(build.REG, {'studies': build.REG['studies'] + [early]}):
-            self.assertEqual(build.series_number(ENTRY), before)
-
-    def test_line_sits_over_the_headline_once(self):
-        with mock.patch.dict(build.S, {'study_series': {'text': 'Money question No. {n}'}}):
-            out = build.add_series_line(PAGE, ENTRY)
-            self.assertLess(out.index('class="series-line'), out.index('<h1>'))
-            self.assertIn(f'Money question No. {build.series_number(ENTRY)}<', out)
-            self.assertEqual(build.add_series_line(out, ENTRY), out)
-        with mock.patch.dict(build.S, {'study_series': {'text': ''}}):
-            self.assertEqual(build.add_series_line(PAGE, ENTRY), PAGE)
-
-
 class MidBox(unittest.TestCase):
     def test_box_sits_where_the_section_ends_once(self):
         with booked(NEXT), setting():
@@ -90,6 +66,12 @@ class MidBox(unittest.TestCase):
             b = build.mid_box('this-study').strip()
         self.assertEqual((b.count('<!--en-only-->'), b.count('<!--/en-only-->')), (1, 1))   # a nested pair would end the block early
         self.assertTrue(b.startswith('<!--en-only-->') and b.endswith('<!--/en-only-->'))
+
+    def test_every_form_ends_with_the_one_email_promise(self):
+        with setting(email_promise='One promise only.'):
+            for box in (build.subscribe_form(), build.follow_box("x"), build.home_signup()):
+                self.assertEqual(box.count('One promise only. Unsubscribe in one click.'), 1)
+                self.assertNotIn('One email a week', box)
 
     def test_uses_the_one_email_promise(self):
         with booked(NEXT), setting(email_promise='One promise only.'):

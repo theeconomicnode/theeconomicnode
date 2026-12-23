@@ -4,8 +4,8 @@
  "segments": [
   {
    "kind": "title",
-   "en": "Explore our data yourself, with free tools",
-   "tr": "無料のツールで私たちのデータを自分で調べる"
+   "en": "Can you download the numbers behind a study?",
+   "tr": "研究の背後にある数字をダウンロードできますか？"
   },
   {
    "kind": "description",
@@ -19,13 +19,18 @@
   },
   {
    "kind": "text",
-   "en": "Explore our data yourself, with free tools",
-   "tr": "無料のツールで私たちのデータを自分で調べる"
+   "en": "Can you download the numbers behind a study?",
+   "tr": "研究の背後にある数字をダウンロードできますか？"
   },
   {
    "kind": "text",
-   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
-   "tr": "研究の背後にある数字を自分で確かめたい、あるいは自分の問いを試してみたいと思いませんか。私たちが公開するすべての研究には、その根拠となったデータが付いており、登録なしで、どのような目的にも無料で使えます。このノートでは、そのデータの読み込み方、公開された知見を数行で再現する方法、さらに先へ進む方法を、私たちの研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]を例に示します。紹介するツールはすべて無料のオープンソース（Python、DuckDB、R）で、各例は公開済みのファイルで実行しています。"
+   "en": "Want to work with the numbers yourself? They are free to download for any use. A spreadsheet like Excel or Google Sheets can open them.",
+   "tr": "数字を自分で扱ってみたいですか。数字は、どんな目的にも無料でダウンロードできます。Excel や Google スプレッドシートのような表計算ソフトで開けます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>For example:</b> the file behind <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> has one row for each day. In a spreadsheet, pick out the 2025 rows for small amounts, add up three columns, do one small sum, and you arrive at 3.9%, the same figure the study reports.",
+   "tr": "<b>たとえば：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか] の裏付けとなるファイルには、一日につき一行あります。表計算ソフトで、2025年の少額の行を選び、三つの列を足し合わせ、簡単な計算を一つ行うと、3.9%になります。研究が報告している値と同じです。"
   },
   {
    "kind": "attr",
@@ -34,8 +39,13 @@
   },
   {
    "kind": "text",
-   "en": "<b>Guide: how to use our research, not an empirical finding.</b> It shows how to use what we publish. It reports no result, carries no result type and is not counted as a study.",
-   "tr": "<b>ガイド：私たちの研究の使い方を示すもので、実証的な知見ではありません。</b>公開しているものの使い方を示すものです。結果は報告せず、結果の種類を示すラベルも付かず、研究としても数えません。"
+   "en": "<b>About this page:</b> it shows how to use what we publish. It is not one of our studies and reports no new finding.",
+   "tr": "<b>このページについて：</b>私たちが公開しているものの使い方を示すページです。研究ではなく、新しい知見は報告しません。"
+  },
+  {
+   "kind": "text",
+   "en": "Want to look at the numbers behind a study yourself, or try a question of your own? Every study we publish comes with the data behind it, free to use for any purpose, with no sign-up. This note shows how to load it, how to rebuild a published finding in a few lines, and how to take it further, using our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, as the example. All the tools shown are free and open source (Python, DuckDB and R), and each example was run on the published file.",
+   "tr": "研究の背後にある数字を自分で見てみたい、あるいは自分の問いを試したいと思いませんか。私たちが公開するどの研究にも、その背後にあるデータが付いており、登録なしで、どんな目的にも無料で使えます。このノートでは、私たちの研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか] を例に、データの読み込み方、公開された知見を数行で再現する方法、さらに先へ進める方法を示します。紹介するツールはすべて無料のオープンソース（Python、DuckDB、R）で、各例は公開されたファイルで実行しました。"
   },
   {
    "kind": "text",
@@ -69,8 +79,8 @@
   },
   {
    "kind": "text",
-   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> that folder holds:",
-   "tr": "各研究のデータは、固定されたバージョン付きのアドレス <code>/data/&lt;study&gt;/v1/</code> にあります。<a href=\"/research/does-anyone-price-in-bitcoin/\">Does anyone price in bitcoin?</a> [ビットコイン建てで価格を付ける人はいるのか？]の場合、このフォルダには次のものがあります。"
+   "en": "Each study's data sits at a fixed, versioned address: <code>/data/&lt;study&gt;/v1/</code>. For <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> that folder holds:",
+   "tr": "各研究のデータは、バージョン付きの固定アドレス <code>/data/&lt;study&gt;/v1/</code> にあります。<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか] の場合、そのフォルダにあるもの："
   },
   {
    "kind": "text",
@@ -209,8 +219,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see Lightning or custodial payments. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>限界はデータとともについて回ります。</b>このテーブルはお釣り用の出力も含めて出力を数え、日次の終値で評価しており、Lightning での支払いやカストディアルサービスを介した支払いは見えません。研究の「示していないこと」の節にある限界はすべて、このデータを基に作るものにも当てはまります。"
+   "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see payments made over Lightning or inside custodial accounts. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
+   "tr": "<b>限界はデータとともにあります。</b>このテーブルは、おつりを含む出力を数え、日次の終値でドル額に換算しており、Lightning（ビットコインの上に作られた決済ネットワーク）での支払いや、預かり型（カストディ）の口座内での支払いは見えません。研究の「示していないこと」の節にある限界はすべて、このテーブルから作るものにも当てはまります。"
   },
   {
    "kind": "text",
@@ -221,6 +231,11 @@
    "kind": "text",
    "en": "CC0 means no citation is required. If you publish something built on the data, citing the dataset and its version lets your readers find exactly what you used; the citation files on each study page include a separate dataset entry. If you find a problem in the data, or rebuild a result and get a different answer, <a href=\"/challenge/\">tell us</a>: a confirmed error is corrected in a new, dated version.",
    "tr": "CC0 なので出典の明記は必須ではありません。データを基に作ったものを公開する場合、データセットとそのバージョンを出典として明記すれば、読者は使用したデータを正確に特定できます。各研究ページの引用ファイルには、データセット用の別項目が含まれています。データに問題を見つけた場合や、ある結果を再現しようとして異なる答えが出た場合は、<a href=\"/challenge/\">お知らせください</a>。確認された誤りは、日付入りの新しいバージョンで訂正します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> Its data file is the one used in every example on this page.",
+   "tr": "<b>次に読む：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか] このページのすべての例で使っているのは、この研究のデータファイルです。"
   },
   {
    "kind": "text",
@@ -246,6 +261,16 @@
    "kind": "text",
    "en": "December 12, 2026",
    "tr": "2026年12月12日"
+  },
+  {
+   "kind": "text",
+   "en": "Updated",
+   "tr": "更新日"
+  },
+  {
+   "kind": "text",
+   "en": "December 20, 2026",
+   "tr": "2026年12月20日"
   },
   {
    "kind": "text",
@@ -284,8 +309,8 @@
   },
   {
    "kind": "text",
-   "en": "The Economic Node (2026). Explore our data yourself, with free tools. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
-   "tr": "The Economic Node (2026). Explore our data yourself, with free tools [無料のツールで私たちのデータを自分で調べる]. ガイド. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+   "en": "The Economic Node (2026). Can you download the numbers behind a study?. Guide. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "tr": "The Economic Node (2026). Can you download the numbers behind a study? [研究の背後にある数字をダウンロードできますか]. ガイド. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
   }
  ]
 }

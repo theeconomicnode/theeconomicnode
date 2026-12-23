@@ -1,8 +1,8 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "de",
- "translation_sha256": "0dda4c5354abc3214bf513fe0a1ad02629506f0e049f75fde0621e911cad4749",
- "source_sha256": "96df2cd461bfe64453ccc5f5e343fd92421bc73b9b913026e47c26c8a11da1a8",
+ "translation_sha256": "226f9b7e572c2443371d6b36598a6091cc1350e3e5243d3f4dcc52f6d3c3c14a",
+ "source_sha256": "5d45784438aacde74eb5cf1aa64b91ed80215489b89cbffc84936e358e842311",
  "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -51,5 +51,35 @@
  "responses": {
   "F1": "rejected: description is at the length limit; 'unser Umgang damit' is faithful enough; round 3.",
   "F2": "rejected: the translation keeps the stated trade-off (precision lost) and the following sentence says the share describes outputs; no factual or number error, so not critical; round 3."
- }
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "0dda4c5354abc3214bf513fe0a1ad02629506f0e049f75fde0621e911cad4749",
+   "date": "2026-12-21",
+   "segments": 11,
+   "delta": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    9,
+    19,
+    43,
+    49,
+    50,
+    58
+   ],
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+  },
+  {
+   "from_translation_sha256": "b45f5e0aa7d897f42365c044b212b65a87306f98eb6a70cb444e619bdfb9fae0",
+   "date": "2026-12-22",
+   "segments": 1,
+   "delta": [
+    5
+   ],
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+  }
+ ]
 }

@@ -35,7 +35,7 @@ test('legacy initialize, ping, tools/list', async () => {
   const i = await post({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } } });
   assert.equal(i.body.result.protocolVersion, '2025-06-18');
   assert.ok(i.body.result.capabilities.tools);
-  assert.match(i.body.result.instructions, /PUBLISHED research only/);
+  assert.match(i.body.result.instructions, /published research only/);
   const odd = await post({ jsonrpc: '2.0', id: 2, method: 'initialize', params: { protocolVersion: '2099-01-01' } });
   assert.equal(odd.body.result.protocolVersion, '2025-11-25');
   assert.equal((await post({ jsonrpc: '2.0', method: 'notifications/initialized' })).status, 202);

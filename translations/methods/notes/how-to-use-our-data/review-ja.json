@@ -1,8 +1,8 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "ja",
- "translation_sha256": "57e5c4320ec479f7b4c7174b0c44243a43dd17dd35bd2a73d2c378a72b557f87",
- "source_sha256": "7d7468ec130c53a3bf207a5826d22bdb8312a7c1744dba962708e036630a8a37",
+ "translation_sha256": "e2362224015eccc4a0a9c17bae14c21ef9fb051b067c4d2087397169bbc6a09a",
+ "source_sha256": "3d305c4107dd316d299a745f7d3e58db0804401b827509f9ce1dc07c545eff5a",
  "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -52,5 +52,36 @@
  "responses": {
   "F1": "rejected: the translation says the column for the largest unit that divides the amount, which is the English meaning (columns are mutually exclusive, each output counted once in the largest unit it divides); the reviewer's fix restates the same rule in longer words.",
   "F2": "rejected: 'first lead' is rendered as the year the dollar side first leads, which matches the English; the sentence is about the study's own rule in the protocol and the proposed wording changes only style."
- }
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "57e5c4320ec479f7b4c7174b0c44243a43dd17dd35bd2a73d2c378a72b557f87",
+   "date": "2026-12-21",
+   "segments": 12,
+   "delta": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    9,
+    16,
+    44,
+    47,
+    53,
+    54,
+    62
+   ],
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+  },
+  {
+   "from_translation_sha256": "56ac78ce9c0a7cb6ced05533c2d62aa3871410c91df060de3284db292724e40a",
+   "date": "2026-12-22",
+   "segments": 1,
+   "delta": [
+    5
+   ],
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+  }
+ ]
 }
