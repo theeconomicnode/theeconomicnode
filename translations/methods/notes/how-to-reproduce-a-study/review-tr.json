@@ -1,0 +1,59 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "tr",
+ "translation_sha256": "427ae9497702b06f6a4894eca87bfc227cdcf0b43cd064d933d11e1869c6d5db",
+ "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 52849,
+ "tokens_in": 12447,
+ "tokens_out": 3253,
+ "cost_usd": 0.0287,
+ "usage": {
+  "prompt_tokens": 12447,
+  "completion_tokens": 3253,
+  "total_tokens": 15700,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2787,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description should explain what the guide covers rather than direct readers to run the check, and the body should distinguish inspecting how a study was produced from installing software, and an optional reader check from the publisher’s automatic check.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Körü körüne” adds an accusation of blind trust that the English does not make. “Yeniden oluşturup karşılaştırın” turns the standalone description of what the guide teaches into a command to do it.",
+   "fix": "Rakamlarımızı doğrulamadan kabul etmek zorunda değilsiniz. Bu rehber, bir Bitcoin çalışmasının her tablosunu ve grafiğini, çalışmanın yayımlanmış verilerini ve kodunu kullanarak nasıl yeniden oluşturacağınızı ve yayımlananlarla nasıl karşılaştıracağınızı gösterir."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Bir çalışmanın nasıl kurulduğunu” can read as how to set up or install the study in this command-line context. The English says readers can inspect how the study was produced without running anything.",
+   "fix": "Bir çalışmanın nasıl hazırlandığını görmek için hiçbir şey çalıştırmanız gerekmez:"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Bu yalnızca okurun seçebileceği bir şey değildir” puts the emphasis on who can choose to run the check. The English contrasts a check readers can run if they wish with one the publisher runs automatically.",
+   "fix": "Okurlar isterlerse bu kontrolü kendileri yapabilir; biz de aynı kontrolü otomatik olarak yapıyoruz."
+  }
+ ],
+ "could_not_verify": [
+  "The script and sample terminal output introduced in segments 18 and 19 were not included, so their preservation in the translation could not be checked."
+ ],
+ "responses": {}
+}
