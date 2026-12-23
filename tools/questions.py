@@ -182,6 +182,14 @@ def list_body(S, root, REG):
 INTRO = 'Two words used below: a block is a batch of Bitcoin transactions, added about every ten minutes. A coin is one piece of bitcoin waiting to be spent.'
 
 
+def _us_date(iso):
+    """2026-12-17 -> December 17, 2026 (U.S. format; founder, Dec 23, 2026). No version number on question pages: versions appear only on study pages."""
+    import datetime
+    try: d = datetime.date.fromisoformat(str(iso)[:10])
+    except ValueError: return str(iso or '')
+    return f'{d.strftime("%B")} {d.day}, {d.year}'
+
+
 def answer_body(S, root, REG, slug):
     data = load(root)
     e = data['studies'][slug]
@@ -193,7 +201,7 @@ def answer_body(S, root, REG, slug):
             f'<h2>What the study found</h2><p>{_e(e["found"])}</p>'
             f'<h2>What it does not establish</h2><p>{_e(e["not_established"])}</p>'
             f'<h2>How to interpret this finding</h2><p>{_e(e["interpret"])}</p>'
-            f'<p class="qsrc">Written from the study <a href="{base}">{_e(j.get("title"))}</a>, version {_e(str(j.get("version")))}, {_e(j.get("date"))}. Reviewed by AI, not peer reviewed.</p>'
+            f'<p class="qsrc">Written from the study <a href="{base}">{_e(j.get("title"))}</a>, {_e(_us_date(j.get("date")))}.</p>'
             f'<p><a class="btn" href="{base}">Read the full study</a></p></div>')
 
 
