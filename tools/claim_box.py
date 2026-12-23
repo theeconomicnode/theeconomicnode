@@ -87,11 +87,11 @@ function show(cls,paras,link,n){out.textContent='';paras.forEach(function(p){out
 if(link){var a=el('a',null,'Where this is in the study');a.href=link;var p=el('p');p.appendChild(a);out.appendChild(p)}
 gc('result-'+cls);rate.hidden=false;rate.querySelector('.cb-thanks').hidden=true;rated=false;
 rate.querySelectorAll('button').forEach(function(b){b.disabled=false});out.setAttribute('tabindex','-1');out.focus()}
-function lab(c){var m=D.labels[c.label];return 'It is '+c.label+' evidence: '+m+'.'}
+function lab(c){return 'Kind of evidence: '+D.labels[c.label]+'.'}
 function answer(c,typed){var head=typed?(c.cls==='not'?'The closest claim we have on file: \u201c'+c.text+'\u201d.':'The closest thing this study looked at: \u201c'+c.text+'\u201d.'):'\u201c'+c.text+'\u201d';var P=[];
-if(c.cls==='tested'){P.push(head+(typed?'':': this study looked at that.')+' '+c.found);P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
-else if(c.cls==='partial'){P.push(head+(typed?'':':')+' This study covers part of that. It looked at '+c.scope+'. It did not look at '+c.gap+', so it says nothing about that part.');P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
-else{P.push(head+(typed?'':': this study did not test that,')+(typed?' This study did not test that, so it cannot say.':' so it cannot say.')+' What it did test: '+D.tested+'.')}
+if(c.cls==='tested'){P.push(head+(typed?'':' This study looked at that.')+' '+c.found);P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
+else if(c.cls==='partial'){P.push(head+' This study covers part of that. It looked at '+c.scope+'. It did not look at '+c.gap+', so it says nothing about that part.');P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
+else{P.push(head+' This study did not test that, so it cannot say. What it did test: '+D.tested+'.')}
 return P}
 R.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){open1();var c=D.claims[+b.getAttribute('data-pick')];gc('pick/'+c.id);
 show(c.cls==='not'?'not-tested':c.cls,answer(c,false),c.cls==='not'?null:D.link)})});
