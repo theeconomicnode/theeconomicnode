@@ -200,4 +200,5 @@ def plain_entry(slug, k, entry):
 
 def _no_version(text):
     """Version numbers show only on study pages (founder, Dec 23, 2026): the register drops "Version 1.1 is kept." sentences."""
-    return re.sub(r'\s*Versions? \d+(?:\.\d+)* (?:is|are) kept\.', '', text)
+    text = re.sub(r'\s*Versions? \d+(?:\.\d+)* (?:is|are) kept\.', '', text)
+    return re.sub(r'^Versions? \d+(?:\.\d+)*\.\s*', '', text)

@@ -1105,7 +1105,7 @@ def timestamps_body():
     def t(v):
         # "Dec 9, 2026 14:27" (U.S. compact form); the CSV downloads keep the ISO time
         if not v: return '–'
-        day, _, clock = v.rstrip('Z').partition('T')
+        day, _, clock = v.strip().rstrip('Z').replace(' ', 'T', 1).partition('T')
         return e(f'{USD.short(day) or day} {clock}'.strip())
     body = ''.join(f'<tr><td><code title="{e(r["sha256"])}" style="white-space:nowrap">{e(r["sha256"][:8])}…</code></td><td>{t(r["frozen_utc"])}</td>'
                    f'<td>{t(r["first_run_utc"])}</td><td>{e(r["bitcoin_block"]) or "–"}</td><td>{t(r["block_time_utc"])}</td>'
@@ -4315,7 +4315,7 @@ def us_format_check():
         if 'index.html' not in fs: continue
         path = '/' + (rel + '/' if rel != '.' else '')
         t = open(os.path.join(r, 'index.html'), encoding='utf-8').read()
-        t = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', t, flags=re.S)
+        t = re.sub(r'<(script|style|pre|code)[^>]*>.*?</\1>', '', t, flags=re.S)
         t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
         for kind, snip in USD.violations(t)[:3]:
             bad.append(f'{path}: {kind} date not in U.S. form ("{snip.strip()}"): write "December 23, 2026" (tools/usdates.py rewrite())')

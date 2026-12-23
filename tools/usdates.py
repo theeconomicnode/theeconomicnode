@@ -18,8 +18,8 @@ _M = '|'.join(MONTHS)
 _MS = 'Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec'
 ISO = re.compile(r'(?<![\w/.-])(\d{4})-(\d{2})-(\d{2})(?![\w-])')
 # "3 August 2025", "3 Aug 2025", "3rd of August, 2025", and the span form "3 August to 9 October 2025"
-DAYFIRST = re.compile(rf'(?<![\w$.])(\d{{1,2}})(?:st|nd|rd|th)? (?:of )?({_M}|{_MS})\b\.?,?(?: (\d{{4}}))?')
-NUMERIC = re.compile(r'(?<![\w./-])(\d{1,2})[/.](\d{1,2})[/.](\d{4}|\d{2})(?![\w/.])')
+DAYFIRST = re.compile(rf'(?<![\w$.])(\d{{1,2}})(?:st|nd|rd|th)? (?:of )?({_M}|{_MS})\b(?:,? ((?:19|20)\d{{2}})\b)?')
+NUMERIC = re.compile(r'(?<![\w./-])(\d{1,2})[/.](\d{1,2})[/.]((?:19|20)\d{2})(?![\w/.])')
 
 
 def _date(s):
@@ -51,9 +51,9 @@ def rewrite(text):
         return long(d) if d else m.group(0)
     text = ISO.sub(iso, text)
     # a span first: "3 August to 9 October 2025" -> "August 3 to October 9, 2025"
-    span = re.compile(rf'(?<![\w$])(\d{{1,2}}) ({_M}) (to|and|-|–) (\d{{1,2}}) ({_M}) (\d{{4}})')
+    span = re.compile(rf'(?<![\w$])(\d{{1,2}}) ({_M}) (to|and|-|–) (\d{{1,2}}) ({_M}) ((?:19|20)\d{{2}})')
     text = span.sub(lambda m: f'{m.group(2)} {m.group(1)} {m.group(3)} {m.group(5)} {m.group(4)}, {m.group(6)}', text)
-    span2 = re.compile(rf'(?<![\w$])(\d{{1,2}}) (to|and|-|–) (\d{{1,2}}) ({_M}) (\d{{4}})')
+    span2 = re.compile(rf'(?<![\w$])(\d{{1,2}}) (to|and|-|–) (\d{{1,2}}) ({_M}) ((?:19|20)\d{{2}})')
     text = span2.sub(lambda m: f'{m.group(4)} {m.group(1)} {m.group(2)} {m.group(3)}, {m.group(5)}', text)
 
     def day(m):

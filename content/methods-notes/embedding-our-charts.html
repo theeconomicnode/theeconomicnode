@@ -18,7 +18,7 @@
 <h2>The easiest option: download the image</h2>
 <p>An SVG is an open, plain-text image format supported by current browsers and many publishing tools. It scales to any size without blurring. Because the credit is part of the picture, not a caption beside it, it survives being copied, cropped from a web page, pasted into a document or screenshotted. The study's main chart is at <a href="/research/does-anyone-price-in-bitcoin/embed/trend.svg">embed/trend.svg</a>; its credit band reads:</p>
 <pre><code>Source: The Economic Node, "Is anything priced in bitcoin, or is it all dollars?"
-(August 16, 2010 to December 9, 2026 (blocks 0 to 979,414; 2026 partial)). CC BY 4.0
+(2010-08-16 to 2026-12-09 (blocks 0 to 979,414; 2026 partial)). CC BY 4.0
 theeconomicnode.com/research/does-anyone-price-in-bitcoin/</code></pre>
 <p>Please don't crop the band off. It is the attribution the license asks for, and it points readers to the limitations that go with the chart.</p>
 
@@ -44,7 +44,7 @@ for c in json.load(urllib.request.urlopen(URL))["charts"]:
     print(f'*{c["credit"]}*\n')</code></pre>
 <p>Its first block, shortened at the "…":</p>
 <pre><code>[![Line chart, 2014 to 2026, of outputs under $100 in simple transactions: …](https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/embed/trend.svg)](https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/)
-*Source: The Economic Node, "Is anything priced in bitcoin, or is it all dollars?" (August 16, 2010 to December 9, 2026 (blocks 0 to 979,414; 2026 partial)). CC BY 4.0*</code></pre>
+*Source: The Economic Node, "Is anything priced in bitcoin, or is it all dollars?" (2010-08-16 to 2026-12-09 (blocks 0 to 979,414; 2026 partial)). CC BY 4.0*</code></pre>
 
 <h2>In slides and print</h2>
 <p>Many presentation programs, including the open-source <a href="https://www.libreoffice.org/discover/impress/">LibreOffice Impress</a>, accept SVG directly. Where a picture file is needed, convert it with a free, open-source tool such as <a href="https://gitlab.gnome.org/GNOME/librsvg">rsvg-convert</a>; <code>--zoom 2</code> doubles the resolution for sharp printing:</p>
