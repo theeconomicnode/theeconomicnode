@@ -1,43 +1,43 @@
 {
  "post": "2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-thread",
- "post_sha256": "a7add28b05c57d1a197232ebdaf96000d3a789525a7b45c0697ef221f5fdde4f",
+ "post_sha256": "d944cf74eb664464689a814ef7731a891c4b0ba5e3ba45255f0ca2295cabddb6",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "7dbd6bc2bfae0bd8947a2640457223e1c9441258f68f3321e891e42eaf98bb84",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0179,
+ "reviewed_with": 4,
+ "cost_usd": 0.0146,
  "usage": {
-  "prompt_tokens": 21784,
-  "completion_tokens": 2816,
-  "total_tokens": 24600,
+  "prompt_tokens": 24814,
+  "completion_tokens": 6757,
+  "total_tokens": 31571,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2559,
+   "reasoning_tokens": 5584,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and figures are supported. The opening needs a small voice adjustment.",
+ "verdict": "The finding is supported. The first parts should explain what the fees are for.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“On Bitcoin in 2025, coins under 0.01 bitcoin held about 4 of every 1,000 bitcoin” opens with the result rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “A charge for recording transactions does not have to fall in proportion to the value being recorded.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "“Paid in fees” does not say what the fees are for.",
+   "fix": "Use “paid in fees for moving bitcoin.”"
   }
  ],
  "could_not_verify": [
-  "The source line, units, date range and caption displayed in the Bluesky and Nostr images; only their alt text was supplied."
+  "The bluesky and nostr images themselves are not provided, so their visible source, units, dates and captions cannot be checked."
  ],
  "responses": {}
 }
