@@ -617,7 +617,7 @@ class InterimLandingPages(unittest.TestCase):
     def test_interim_list_covers_landing_pages_with_notice_text(self):
         self.assertEqual(T.interim_langs('/_home/'), set(T.LANGS))
         self.assertEqual(set(T.INTERIM), set(T.LANGS))
-        self.assertEqual(T.interim_langs('/about/'), set())
+        self.assertEqual(T.interim_langs('/about/'), set(T.LANGS))   # '*' covers every page (founder, Dec 23)
 
     def test_stub_forwards_to_english_page(self):
         html_ = T.landing_stub('https://example.org', 'es', '/about/')
