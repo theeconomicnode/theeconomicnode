@@ -1,0 +1,67 @@
+{
+ "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
+ "lang": "pt-BR",
+ "translation_sha256": "25d7c262a7a0a99f6f9ea534ef85b032ede858d93d73506a5523838797bfed23",
+ "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 54749,
+ "tokens_in": 12743,
+ "tokens_out": 3611,
+ "cost_usd": 0.0616,
+ "usage": {
+  "prompt_tokens": 12743,
+  "completion_tokens": 3611,
+  "total_tokens": 16354,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 10838,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3072,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The search description needs to state the finding and its limitation in terms that make sense on their own. Two passages also need to make clearer how the evidence is interpreted.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“taxa do Bitcoin por espaço” does not clearly say the fees were measured per unit of space, and “blocos (lotes) mais lentos” can describe slower blocks rather than blocks arriving less frequently. “Mais no barato” does not identify the cheapest block space as the category with the largest changes. “Blocos cheios, grandes mineradores: em aberto” names the two factors without saying what remains unsettled: whether they mattered to the relationship.",
+   "fix": "Em 2016–2024, as taxas do Bitcoin por unidade de espaço subiram quando os lotes de transações (blocos) chegaram mais devagar e caíram quando chegaram mais rápido. As maiores variações ocorreram no espaço mais barato. Não ficou estabelecido se blocos cheios ou grandes mineradores influenciaram essa relação."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 197,
+   "problem": "“lido ao contrário” does not clearly convey that the fee response is obtained by taking the reciprocal of the elasticity. It can sound like an instruction to reverse the direction of the claim rather than to express the relationship in reciprocal terms.",
+   "fix": "tomando o inverso dessa elasticidade, obtém-se uma resposta das taxas de cerca de 1,4–2,5% para cada 1% de mudança na capacidade."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 276,
+   "problem": "“os blocos ficam parcialmente vazios” describes only how full the blocks are. The English identifies the evidence to look for as block space being left unused while transactions are waiting, without claiming it was left unused deliberately.",
+   "fix": "quando parte do espaço dos blocos é deixada sem uso enquanto há transações em espera"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the glossary-required explanations of “sats” and “coinbase” appear at their first occurrence on the page, because the intervening segments were not supplied."
+ ],
+ "responses": {},
+ "scope_segments": [
+  1,
+  2,
+  164,
+  197,
+  217,
+  276
+ ]
+}

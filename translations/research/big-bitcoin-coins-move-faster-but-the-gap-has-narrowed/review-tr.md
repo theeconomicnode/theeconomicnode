@@ -1,99 +1,259 @@
 # Translation review: /tr/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `f61cc5eb414bfaf7ce6758e9d5a966d396de7ef7a6ab1b0f9ab0be7623cc0b47`; 40332 tokens in, 12783 out; about $0.10.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `a6bc85f00b7c6bb99e99f53cec9759c363dc24e5f4b782018cce302f143ed47a`; 52792 tokens in, 18325 out; about $0.29.
 
 ## Verdict
 
-Only after the fixes below. The Turkish translation needs to distinguish coin size from the measured difference in turnover, make several standalone texts intelligible without the article, and correct wording that changes a limitation or obscures a test statistic.
+Only after the fixes below. The Turkish sometimes changes what was measured, confuses the frequency of coin movement with the amount spent or with the size of the coins, and misstates several statistical and methodological details. The titles, descriptions and chart texts also need the specific fixes below before they can be reused on their own.
 
 ## Findings
 
-- **F1** (major, segment 1): In a standalone title, “bitcoin koinleri” does not tell a newcomer that these are separate amounts of bitcoin, not different kinds of cryptocurrency. The comma also leaves the contrast in “but” implicit.  
-  Proposed fix: Daha büyük bitcoin parçaları daha sık hareket ediyor, ancak aradaki fark daraldı
-- **F2** (major, segment 2): “Bitcoin koininin boyutu” is unexplained in the search description, and “daha sık harcandı” can read as more frequent payments rather than faster turnover of the bitcoin held.  
-  Proposed fix: Bir bitcoin parçasının içerdiği tutar, ne sıklıkla hareket edeceğini öngörmeye yarar mı? 2014–2025 döneminde büyük parçalar, elde tutulan bitcoin tutarına göre çok daha sık hareket etti; yaklaşık 54 kat olan oran 2023–25’te 6,5 kata düştü.
-- **F3** (major, segment 4): The page heading repeats the unexplained “bitcoin koinleri,” which can be read as referring to kinds of cryptocurrency rather than pieces of bitcoin.  
-  Proposed fix: Daha büyük bitcoin parçaları daha sık hareket ediyor, ancak aradaki fark daraldı
-- **F4** (major, segment 5): “Küçük koinlerin ise dolaştığını” loses the everyday small-change analogy, and “Zincirde durum geniş bir farkla bunun tersi oldu” leaves an unexplained “zincir” as the source of the observation.  
-  Proposed fix: Çok büyük parçaların yerinde duracağını, küçük parçaların ise bozuk para gibi dolaşacağını düşünebilirsiniz. Bitcoin blokzincirindeki kayıtlar bunun tam tersini gösterdi; üstelik aradaki fark büyüktü.
-- **F5** (major, segment 8): “Büyük koinlerdeki bitcoin” requires the article’s definition of “koin” to make sense on its own. The standalone finding should retain both the separate pieces and the normalization by the amount held.  
-  Proposed fix: <b>Elde tutulan tutara göre, büyük parçalar hâlindeki bitcoin, küçük parçalar hâlindeki bitcoine kıyasla çok daha sık harcanıyor; ancak aradaki fark 2014–19 döneminden bu yana keskin biçimde daraldı.</b>
-- **F6** (major, segment 11): “Büyük koinler daha sık harcanıyor” leaves “koin” unexplained in the reusable bullet and replaces the comparative “bigger” with a label for large coins.  
-  Proposed fix: <b>Daha büyük bitcoin parçaları daha sık harcanıyor:</b> 2014–2025 döneminde, elde tutulan tutara göre, 100 BTC veya üzerindeki parçalarda bulunan bitcoin, 1.000–10.000 sats aralığındaki parçalarda bulunan bitcoinin yaklaşık 39 katı sıklıkta harcandı. (Bir sat, bir bitcoinin yüz milyonda biridir.)
-- **F7** (major, segment 12): “Sekiz boyutun tamamından tek bir doğru geçirdiğimizde” can imply that the line passes through all eight observed values. The 54-fold figure comes from fitting a line using all eight groups, not from exact alignment of the observations.  
-  Proposed fix: Sekiz tutar grubunun tümünü kullanarak tek bir eğilim çizgisi hesapladığımızda, en büyük parçalardaki bitcoinin 2014–19’da en küçük parçalardakinin yaklaşık 54 katı sıklıkta harcandığını görüyoruz.
-- **F8** (major, segment 13): “Yıllık harcanma hızı 18 oldu” leaves the reader to infer what 18 measures. The heading “Eski yüksek düzeye dönüş yok” also omits the explicit “so far” qualification.  
-  Proposed fix: <b>Şimdiye dek eski yüksek düzeye dönüş olmadı:</b> 2026’nın 8 Aralık’a kadarki verilerine göre, 100 BTC ve üzerindeki bitcoin parçalarından harcanan tutar, yıllık bazda elde tutulan tutarın 18 katıydı. Bu oran 2023–25’teki 17 kata yakın, 2020–22’deki 74 katın ise çok altındaydı.
-- **F9** (major, segment 17): “Büyük koinler daha çok hareket eder” can mean that more bitcoin moves from large coins. The heading compares how frequently coins move as their size increases.  
-  Proposed fix: Görünen kural: daha büyük bitcoin parçaları daha sık hareket ediyor
-- **F10** (major, segment 20): “Sekiz bant boyut sırasına dizildi” reads as if the authors merely sorted the bands by size. The result is that the turnover ranking matched the size ranking.  
-  Proposed fix: Dönemin tamamında sekiz bandın devir hızı boyutla birlikte arttı; en büyük banttaki bitcoin, en küçük banttakinin yaklaşık 39 katı sıklıkta harcandı.
-- **F11** (major, segment 23): The standalone chart heading introduces “orta boyutlu koinler” without making clear that it concerns pieces of bitcoin grouped by the amount they contain.  
-  Proposed fix: Bitcoin’de yıldan yıla: orta tutardaki parçalar daha seyrek harcandı, fark daraldı
-- **F12** (critical, segment 24): “Yıl içinde harcanan bitcoin miktarının ... oranı” can describe an unadjusted year-to-date ratio for 2026. The English labels an annual rate even though the 2026 observations end on December 8.  
-  Proposed fix: Her bitcoin tutarı grubunda, yıllık bazda harcanan tutarın elde tutulan tutara oranı: 2014–2025 ve 2026’nın 8 Aralık’a kadarki bölümü; daha koyu hücreler daha yüksek oranı gösterir.
-- **F13** (major, segment 25): “Bitcoin koin harcaması ... yıllık devir hızının ısı haritası” does not explain what the color measures for a reader encountering the alt text alone.  
-  Proposed fix: Isı haritası, sekiz bitcoin tutarı grubu için harcanan tutarın elde tutulan tutara yıllık oranını gösterir: 2014–2025 ve 2026’nın 8 Aralık’a kadarki verileri (2026 için yıllıklandırılmış). Koyu hücreler daha yüksek oranları gösterir. 100 BTC ve üzerindeki grup, 12 tam yılın 8’inde ilk sıradaydı ve hiç üçüncü sıranın altına düşmedi. 2020’den itibaren orta grupların (0,01 ile 1 BTC) hücreleri açılırken en küçük grupların hücreleri biraz koyulaştı. 100 BTC ve üzerindeki grubun oranı 2022’de 106,8 ile zirveye ulaştı ve 2023’ten itibaren 12,7 ile 19,1 arasında kaldı.
-- **F14** (major, segment 37): The duplicate alt text again uses “bitcoin koin harcaması” and “yıllık devir hızı” without explaining what is plotted.  
-  Proposed fix: Isı haritası, sekiz bitcoin tutarı grubu için harcanan tutarın elde tutulan tutara yıllık oranını gösterir: 2014–2025 ve 2026’nın 8 Aralık’a kadarki verileri (2026 için yıllıklandırılmış). Koyu hücreler daha yüksek oranları gösterir. 100 BTC ve üzerindeki grup, 12 tam yılın 8’inde ilk sıradaydı ve hiç üçüncü sıranın altına düşmedi. 2020’den itibaren orta grupların (0,01 ile 1 BTC) hücreleri açılırken en küçük grupların hücreleri biraz koyulaştı. 100 BTC ve üzerindeki grubun oranı 2022’de 106,8 ile zirveye ulaştı ve 2023’ten itibaren 12,7 ile 19,1 arasında kaldı.
-- **F15** (major, segment 53): “Boyut farkı sonda keskin biçimde küçülür” says the difference in coin sizes shrank. The finding is that the turnover gap between sizes shrank.  
-  Proposed fix: On iki yılı üç döneme ayırdığımızda, boyut grupları arasındaki devir hızı farkının son dönemde keskin biçimde daraldığını görüyoruz.
-- **F16** (major, segment 54): “Koin boyutlarına göre” leaves the subject of the standalone chart title unclear to a reader who has not seen the article’s definition of a coin.  
-  Proposed fix: Bitcoin parçaları arasındaki harcanma sıklığı farkı 2022’den sonra daraldı
-- **F17** (major, segment 56): “Bitcoin koin harcaması ... yıllık devir hızının nokta grafiği” does not say in plain Turkish what each dot measures. “Tüm boyutlara ait noktalar” also leaves the reader to infer what came closer together.  
-  Proposed fix: Nokta grafiği, üç dönemde her bitcoin tutarı grubu için yılda harcanan tutarın elde tutulan tutara oranını gösterir. Tüm grupların noktaları 2023–25’te birbirine çok daha yakındır.
-- **F18** (major, segment 65): The duplicate alt text likewise leaves “yıllık devir hızı” unexplained as the quantity shown by the dots.  
-  Proposed fix: Nokta grafiği, üç dönemde her bitcoin tutarı grubu için yılda harcanan tutarın elde tutulan tutara oranını gösterir. Tüm grupların noktaları 2023–25’te birbirine çok daha yakındır.
-- **F19** (major, segment 76): “Boyut farkı sistemin sabit bir özelliği değildir” makes the conclusion about a difference in coin sizes, rather than about how much more frequently larger coins were spent.  
-  Proposed fix: Ancak ne kadar daha sık harcandıkları dönemden döneme çok değişti; dolayısıyla boyut grupları arasındaki devir hızı farkı sistemin sabit bir özelliği değildir.
-- **F20** (major, segment 79): “En iri koinler” does not identify the subject of the standalone chart title in plain Turkish, and “harcanmada ani artış” obscures that the burst was in spending soon after creation.  
-  Proposed fix: En büyük bitcoin parçaları: oluşturulduktan kısa süre sonra harcananlarda ani artış
-- **F21** (major, segment 81): “100+ BTC koinlerinden yapılan tüm harcamanın ... gelen payı” can read as a share of spending events or payments. The chart compares bitcoin amounts, and the ages refer to the 10,000 BTC and above group.  
-  Proposed fix: Sütunlar, 100 BTC ve üzerindeki bitcoin parçalarından harcanan toplam tutarın ne kadarının 10.000 BTC ve üzerindeki parçalardan geldiğini gösterir: 2014-19’da %5, 2020-22’de %54, 2023-25’te %14. Bu çok büyük parçaların harcandıkları andaki ortalama yaşı sırasıyla 31 gün, 0,7 gün ve 19 gündü.
-- **F22** (major, segment 86): The duplicate alt text again leaves the reader to infer that the percentages are shares of bitcoin value, not shares of spending events, and that the ages are for the largest pieces.  
-  Proposed fix: Sütunlar, 100 BTC ve üzerindeki bitcoin parçalarından harcanan toplam tutarın ne kadarının 10.000 BTC ve üzerindeki parçalardan geldiğini gösterir: 2014-19’da %5, 2020-22’de %54, 2023-25’te %14. Bu çok büyük parçaların harcandıkları andaki ortalama yaşı sırasıyla 31 gün, 0,7 gün ve 19 gündü.
-- **F23** (major, segment 95): “Bu yalnızca üstte olmadı” can refer to the top of the preceding chart. “At the top” means among the largest size groups.  
-  Proposed fix: 2022’den sonra farklı boyut gruplarının devir hızları birbirine yaklaştı; bu yakınlaşma yalnızca en büyük tutar gruplarıyla sınırlı değildi.
-- **F24** (major, segment 96): “Büyük ve küçük koinler” leaves the subject of the standalone chart heading dependent on the article’s terminology.  
-  Proposed fix: Büyük ve küçük bitcoin parçalarının harcanma sıklıkları birbirine yaklaştı
-- **F25** (major, segment 98): “Bitcoin koin harcaması ... devir hızının eğim grafiği” does not explain what the lines measure, and “uyum doğrusu” leaves the fitted 54-, 38- and 6.5-fold ratios hard to distinguish from ratios of the displayed values.  
-  Proposed fix: Çizgiler, üç dönemde her bitcoin tutarı grubu için yılda harcanan tutarın elde tutulan tutara oranını logaritmik ölçekte gösterir. 100 BTC ve üzerindeki grupta oran sırasıyla 43,7, 74,4 ve 16,8; en küçük grupta 0,66, 0,65 ve 1,95’ti. Çizgiler 2023-25’te birbirine yaklaştı. Tüm tutar grupları için hesaplanan eğilim çizgisine göre en büyük grubun oranı, en küçük grubunkinin sırasıyla 54, 38 ve 6,5 katıydı.
-- **F26** (major, segment 108): The duplicate alt text likewise does not explain the plotted rate or distinguish the ratios calculated from the fitted line from ratios of the displayed observations.  
-  Proposed fix: Çizgiler, üç dönemde her bitcoin tutarı grubu için yılda harcanan tutarın elde tutulan tutara oranını logaritmik ölçekte gösterir. 100 BTC ve üzerindeki grupta oran sırasıyla 43,7, 74,4 ve 16,8; en küçük grupta 0,66, 0,65 ve 1,95’ti. Çizgiler 2023-25’te birbirine yaklaştı. Tüm tutar grupları için hesaplanan eğilim çizgisine göre en büyük grubun oranı, en küçük grubunkinin sırasıyla 54, 38 ve 6,5 katıydı.
-- **F27** (major, segment 125): “Yıllık devir hızının lolipop grafiği” leaves the reader with a literal chart name and four values but no plain explanation of what the values measure.  
-  Proposed fix: Çizgilerin ucundaki noktalar, 100 BTC ve üzerindeki bitcoin parçalarından yıllık bazda harcanan tutarın elde tutulan tutara oranını gösterir: 2014-19’da 43,7, 2020-22’de 74,4, 2023-25’te 16,8 ve 2026’nın 8 Aralık’a kadarki bölümünde 18,0. Bu son dönemin verileri teste kadar ayrı tutuldu.
-- **F28** (major, segment 128): The duplicate alt text also uses “lolipop grafiği” without explaining the plotted measure in plain Turkish.  
-  Proposed fix: Çizgilerin ucundaki noktalar, 100 BTC ve üzerindeki bitcoin parçalarından yıllık bazda harcanan tutarın elde tutulan tutara oranını gösterir: 2014-19’da 43,7, 2020-22’de 74,4, 2023-25’te 16,8 ve 2026’nın 8 Aralık’a kadarki bölümünde 18,0. Bu son dönemin verileri teste kadar ayrı tutuldu.
-- **F29** (major, segment 146): “Boyut farkını” makes the original estimate sound like a comparison of coin sizes themselves. The broken construction “en hareketli dönem, ... artış da vardı” also obscures that the burst occurred within the busiest period.  
-  Proposed fix: Boyut grupları arasındaki devir hızı farkını önce 2014–2025 için tek bir rakamla bildirdik. Dönemleri ayrı ayrı incelemek, farkın değiştiğini gösterdi. Fark 2023’ten önce çok büyüktü; o tarihten bu yana çok daha küçük. En büyük koinler için en hareketli dönemde, çok büyük koinlerin oluşturulduktan kısa süre sonra harcanmasında da ani bir artış oldu.
-- **F30** (major, segment 147): “Boyut farkının ... daraldığını” attributes the narrowing to coin sizes rather than to the difference in turnover across sizes.  
-  Proposed fix: Boyut grupları arasındaki devir hızı farkının 2023–25’te keskin biçimde daraldığını gösteriyor.
-- **F31** (critical, segment 160): “Mutlaka öyle değil” can mean “definitely not.” “Not necessarily” leaves open whether large holders were spending and says that the study does not establish it.  
-  Proposed fix: Bundan mutlaka o sonuç çıkmaz.
-- **F32** (critical, segment 164): “Hiçbir adres, işlem veya sahip tespit edilmez” can assert that no addresses or transactions are detected at all. In context, the disclosure concerns identifying particular addresses, transactions or holders alongside the published aggregates.  
-  Proposed fix: Hayır. Yalnızca boyut bandına göre günlük toplamlar yayımlanır. Yayımlanan verilerde tek tek adresler, işlemler veya koin sahipleri belirtilmez.
-- **F33** (major, segment 169): “Daha çok hareket eder” can mean a larger volume moves, and “hareket azalır” describes a decline rather than stating the comparative “moves less.”  
-  Proposed fix: <b>Bağlam sağlar:</b> <a href="/research/small-bitcoin-coins-are-spent-more-often/">Small bitcoin coins move more; bitcoin overall moves less</a> [Küçük bitcoin parçaları daha sık hareket eder; bitcoinin geneli ise daha seyrek hareket eder].
-- **F34** (critical, segment 182): In H2, “7 katının üstel değeri” does not specify the natural exponential function denoted by “exp,” which is part of the definition of the test statistic.  
-  Proposed fix: H2’deki parantezi şöyle düzeltin: (b1–b8 boyunca ln(devir hızı) eğiminin 7 katına doğal üstel fonksiyon exp uygulanarak)
-- **F35** (major, segment 182): In H3, “10.000 BTC veya daha büyük oluşturulmuş koinler” does not attach the threshold clearly to the amount of each coin at creation.  
-  Proposed fix: oluşturuldukları andaki tutarı 10.000 BTC veya üzerinde olan koinleri çıkarmak
-- **F36** (critical, segment 199): “En büyük–en küçük devir hızı oranı” can refer to the highest and lowest observed turnover rates. The fitted ratio compares the largest and smallest coin-size groups; “maks ÷ min” is a separate comparison across periods.  
-  Proposed fix: Eğilim çizgisinden hesaplanan en büyük tutar grubunun devir hızının en küçük tutar grubununkine oranı 53,9 (2014–19), 38,5 (2020–22) ve 6,5 (2023–25) idi; bu üç oranın en yükseğinin en düşüğüne bölümü 8,3’tü (5,9–11,3).
-- **F37** (major, segment 200): “10.000 BTC veya daha büyük oluşturulmuş koinler” obscures the definition of the group whose spending accounts for 54%: the threshold is applied to each coin’s amount at creation.  
-  Proposed fix: Oluşturuldukları andaki tutarı 10.000 BTC veya üzerinde olan koinler
-- **F38** (critical, segment 230): “7 katının üstel değeri” leaves the exponential function unspecified, and the main clause makes the twofold criterion sound like it applies to the point estimate. The test applies the threshold to the lower 95% bound of the ratio of the highest and lowest period estimates.  
-  Proposed fix: H2 döneme bağımlılık: Her dönem için, b1–b8 boyunca ln(devir hızı) eğiminin 7 katına doğal üstel fonksiyon exp uygulanarak en büyük tutar grubunun en küçük tutar grubuna devir hızı oranı hesaplanır. Dönemler arasındaki en yüksek oranın en düşük orana bölümüne ait %95 aralığının alt sınırı ≥ 2 olmalıdır.
-- **F39** (major, segment 233): “10.000 BTC veya daha büyük oluşturulmuş koinler” obscures the threshold that defines which coins are removed in H3.  
-  Proposed fix: oluşturuldukları andaki tutarı 10.000 BTC veya üzerinde olan koinleri çıkarmak
-- **F40** (critical, segment 241): “Gün sonu varlıklarını sayar” can make the denominator sound like a count of coins. The denominator uses the amount of bitcoin held at the end of each day.  
-  Proposed fix: Özgün sınırlar günün kesirlerini de hesaba katar; 100+ BTC bandının paydasında ise gün sonunda elde tutulan bitcoin tutarları kullanılır.
-- **F41** (major, segment 243): “Yalnızca en büyük koinlerin stokuna sınır koymak için” adds a restriction to stock bounds. The English says the cohort records are used only for bounds concerning the largest coins, without limiting that statement to stock.  
-  Proposed fix: Çalışma, devir hızı için günlük tabloyu, kohort kayıtlarını ise yalnızca en büyük koinlere ilişkin sınırları belirlemek için kullanır.
-- **F42** (major, segment 297): “Boyut farkının ... daraldığını” again makes the study’s contribution sound like a change in coin sizes rather than a change in the turnover gap.  
-  Proposed fix: Boyut grupları arasındaki devir hızı farkının 2023–25’te keskin biçimde daraldığını gösteriyor.
+- **F1** (critical, segment 1): “Çok harcandı” states a high level of spending, not a higher frequency relative to smaller coins. “Fark azaldı” drops the recent timing.  
+  Proposed fix: 2014–25’te büyük bitcoin coin'leri daha sık harcandı; son dönemde fark daraldı
+- **F2** (critical, segment 2): “54 kattan” drops “about.” The standalone question also uses “coin” without explaining what it means and replaces the plain “moves” with “harcandığını,” which can suggest purchases.  
+  Proposed fix: Bitcoin'de bir coin'in (ayrı bir bitcoin parçasının) büyüklüğü, ne sıklıkla hareket ettiğini öngörür mü? Büyük coin'ler 2014–2025'te çok daha sık hareket etti; aradaki oran 2023–25'te yaklaşık 54 kattan 6,5 kata indi.
+- **F3** (critical, segment 4): “Son dönemde daha az” can mean that large coins themselves were spent less in absolute terms. The headline refers to a narrowing of their advantage over small coins.  
+  Proposed fix: 2014–25’te büyük bitcoin coin'leri daha sık harcandı; son dönemde fark daraldı
+- **F4** (major, segment 5): “Bir banknotun büyüklüğü” and “büyük euro banknotları” suggest physical dimensions, not denomination.  
+  Proposed fix: Use “Nakit parada banknotun değeri bir ipucudur.” and “yüksek değerli euro banknotlarının”.
+- **F5** (major, segment 6): “Bir sonraki işlemde” implies the immediately following transaction, not any later transaction that uses the coin. The added first use of “zincir” also lacks its required gloss.  
+  Proposed fix: Coin, henüz harcanmamış bitcoin'dir (burada harcanmak, blokzincir üzerinde daha sonraki bir işlemde kullanılmak demektir; ödeme olması şart değildir): bir işlem onu oluşturur, daha sonraki bir işlem de tamamını kullanır.
+- **F6** (major, segment 7): “Büyük banknotlar” can refer to banknotes' physical size rather than their denomination.  
+  Proposed fix: Yüksek değerli banknotlar çoğu zaman tasarruf amacıyla saklanır. Bitcoin'in herkese açık kaydına bakıp şunu sorduk: Büyük coin'ler de böyle hareketsiz mi kalıyor?
+- **F7** (critical, segment 14): “Bitcoin başına ... en küçüklerden 39 kat daha sık” does not clearly say that the comparison uses equal amounts of bitcoin rather than equal numbers of coins. The standalone bullet also leaves the borrowed term unexplained.  
+  Proposed fix: <b>Büyük bitcoin coin'leri çok daha sık harcandı.</b> Coin, henüz harcanmamış ayrı bir bitcoin parçasıdır. Eşit bitcoin miktarları karşılaştırıldığında, en büyük coin'lerin harcanma sıklığı en küçüklerinkinin 39 katıydı.
+- **F8** (major, segment 16): “Büyük coin'ler artık daha sakin” does not say what became less frequent and leaves the subject of this standalone bullet implicit. “Bitcoin başına ... harcandılar” can be read as an individual coin count.  
+  Proposed fix: Büyük bitcoin coin'leri son dönemde daha seyrek harcandı. 2026'nın Aralık ayı başına kadarki verilerde, bu coin'lerde bulunan bitcoin miktarına göre hesaplanan harcanma sıklığı son yıllardaki gibi yılda yaklaşık 18 kezdi.
+- **F9** (major, segment 18): “Onu saymanın iki yolu” reads as counting an unspecified object; the link refers to two ways to measure the gap.  
+  Proposed fix: Aşağıda farkın iki uçtan nasıl daraldığını (<a href="#gap-two-ways">farkı ölçmenin iki yolu</a>) ve bundan coin'leri elinde tutanlar hakkında neyi öğrenemediğimizi açıklıyoruz.
+- **F10** (major, segment 22): “Büyük sahipler” does not identify holders with large holdings; it can suggest large or prominent owners.  
+  Proposed fix: Büyük coin'lerin hareket etmesi, elinde çok miktarda bitcoin bulunduranların harcama yaptığı anlamına gelmez. Bir dönemdeki örüntü bir sonrakinde geçerli olmayabilir. Bu gözlem, belirli bir kişinin elindeki bitcoin'le ne yaptığı hakkında hiçbir şey söylemez.
+- **F11** (major, segment 23): “Bir banknotun büyüklüğü basıldığında sabitlenir” suggests that the analogy concerns the dimensions of the paper, rather than its monetary denomination. “Büyük banknotlar” repeats that ambiguity.  
+  Proposed fix: Use “Bir banknotun üzerinde yazan değer basıldığı anda belirlenir.” and “yüksek değerli banknotların”.
+- **F12** (major, segment 24): “Büyük coin'ler” leaves the subject of the standalone chart title unnamed and omits the required reference to Bitcoin.  
+  Proposed fix: Büyük bitcoin coin'leri küçüklerden daha sık harcandı, ancak fark daraldı
+- **F13** (critical, segment 26): “Doğru uydurularak” can suggest invented figures rather than an estimate from a fitted line. “2020–22 yılları ... bağlıdır” attaches the qualification to the years, not to the result for those years.  
+  Proposed fix: İki çubuk, Bitcoin'de en büyük coin'lerin en küçükler kadar kaç kat sık harcandığını gösteriyor. Sekiz büyüklük grubunun verilerine bir eğilim çizgisi oturtularak tahmin edilen oran 2014–19'da yaklaşık 54 kat, 2023–25'te 6,5 kattı. 2020–22'nin sonucu, farkın nasıl ölçüldüğüne göre değişiyor.
+- **F14** (critical, segment 29): “Doğru uydurularak” can suggest fabrication, and “2020–22 yılları ... bağlıdır” does not convey that the result for that period depends on the measure.  
+  Proposed fix: İki çubuk, Bitcoin'de en büyük coin'lerin en küçükler kadar kaç kat sık harcandığını gösteriyor. Sekiz büyüklük grubunun verilerine bir eğilim çizgisi oturtularak tahmin edilen oran 2014–19'da yaklaşık 54 kat, 2023–25'te 6,5 kattı. 2020–22'nin sonucu, farkın nasıl ölçüldüğüne göre değişiyor.
+- **F15** (major, segment 32): “Sekiz büyüklüğün tamamından geçen bir doğru” implies a line passing exactly through all eight data points, not a line fitted using all eight groups.  
+  Proposed fix: Bu tahminler yalnızca uçtaki iki gruba değil, sekiz büyüklük grubunun tamamının verilerine oturtulan bir doğruya dayanır.
+- **F16** (major, segment 35): “Uydurulan fark” can be read as a made-up result. The label needs to identify the estimated frequency ratio and what it is normalized by.  
+  Proposed fix: Tahmini fark: eşit bitcoin miktarları için en büyük coin'lerin harcanma sıklığı en küçüklerinkinin kaç katı?
+- **F17** (critical, segment 38): “Coin büyüklükleri birbirine yaklaştı” says the coin sizes converged, not that their spending rates converged.  
+  Proposed fix: 2022'den sonra farklı büyüklüklerdeki coin'lerin harcanma sıklıkları birbirine yaklaştı; değişim yalnızca en büyük coin'lerde görülmedi. 2014–19 ile 2023–25 karşılaştırıldığında üç değişiklik göze çarpıyor.
+- **F18** (major, segment 43): “Büyük coin'ler” leaves the subject unnamed in a standalone chart title. “Son dönemdeki” can be read as part of 2026 rather than the preceding reference period.  
+  Proposed fix: 8 Aralık’a kadarki 2026 verilerinde büyük bitcoin coin'leri 2023–25’teki kadar sık harcandı
+- **F19** (major, segment 45): “2026'yı ... ayrı tuttuk” does not identify what was withheld. In standalone alt text it can mean only that the year was analyzed separately.  
+  Proposed fix: 2026 verilerini çalışmamızın sonuna kadar incelemeden ayrı tuttuk.
+- **F20** (major, segment 48): “2026'yı ... ayrı tuttuk” does not identify the data as withheld from examination.  
+  Proposed fix: 2026 verilerini çalışmamızın sonuna kadar incelemeden ayrı tuttuk.
+- **F21** (major, segment 51): “Tam bir yıla ölçeklenmiş 2026'nın ... kısmı” makes the calendar period itself sound scaled, rather than the rate estimated from those data.  
+  Proposed fix: İçi boş nokta, 2026'nın 8 Aralık'a kadarki verilerinden hesaplanıp yıllık orana çevrilen değeri gösteriyor.
+- **F22** (major, segment 57): “8 Aralık'a kadar 2026, 2023–25 ile uyumludur” compares calendar periods rather than the measured rates.  
+  Proposed fix: 100 bitcoin veya daha büyük coin'lerin 2026'nın 8 Aralık'a kadarki verilerinden hesaplanan harcanma sıklığı, 2023–25'teki sıklıkla uyumludur. Tamamlanmamış tek bir yıl, örüntünün sürdüğünü gösteremez.
+- **F23** (critical, segment 59): “Orta büyüklükteki coin'lerde birikmiş olabilir” omits “that are held.” The proposed mechanism concerns an increase in the stock, without a change in how often anyone spends.  
+  Proposed fix: Ya da kimsenin harcama sıklığı değişmeden, elde tutulan orta büyüklükteki coin'lerde daha fazla bitcoin birikmiş olabilir.
+- **F24** (major, segment 60): “İçerilen bitcoin” does not name what contains it, and “ikisini kimin yaptığını” has no clear antecedent for the two actions.  
+  Proposed fix: Her büyüklük grubunda 2016 ile 2025 arasında görülen değişimin, harcanan bitcoin miktarı ile gruptaki coin'lerde bulunan bitcoin miktarına göre basit dökümü <a href="#alternatives">Yöntemler ve tam sonuçlar</a> bölümündedir. Bu döküm iki yılı karşılaştırdığı için değişimin ne zaman gerçekleştiğini ya da bitcoin'i kimin harcadığını veya elinde tuttuğunu söyleyemez.
+- **F25** (critical, segment 63): “Çoğu hiç hareket etmez” changes “many” into a claim about a majority. “İçerilen miktar” also fails to name the reference stock for the factor of 45.  
+  Proposed fix: Yani ortalama bir yılda harcanan bitcoin miktarı, ilgili büyüklük grubundaki coin'lerde bulunan ortalama bitcoin miktarının yaklaşık 45 katıydı. Bu, her coin'in 45 kez hareket ettiği anlamına gelmez: bir coin yalnızca bir kez harcanabilir ve birçok coin hiç hareket etmez.
+- **F26** (major, segment 67): “Bir boyut bandını kimin elinde tuttuğunu ya da neden hareket ettiğini” makes the band itself the thing held and moved, rather than the coins in the band.  
+  Proposed fix: Bir büyüklük grubundaki coin'leri kimin elinde tuttuğunu ya da bu coin'lerin neden hareket ettiğini söyleyemeyiz; kimsenin kimliğini belirlemeye de çalışmıyoruz.
+- **F27** (critical, segment 69): “Coin'ler (0,00001 bitcoin)” attaches the conversion to the excluded coins rather than to the cutoff of 1.000 sats.  
+  Proposed fix: 1.000 sats (0,00001 bitcoin) tutarının altındaki coin'ler önceden belirlenmiş bir kuralla dışarıda bırakıldı. Bir sat, bitcoin'in yüz milyonda biridir.
+- **F28** (critical, segment 73): “Bu kadar çok bitcoin” omits the comparison in “so much more bitcoin.”  
+  Proposed fix: 2020'den sonra neden 0,001 ile 1 BTC arasındaki coin'lerde öncekine göre çok daha fazla bitcoin birikti?
+- **F29** (major, segment 74): “Coin'ler ... hızlandı” can suggest faster transfers rather than more frequent spending.  
+  Proposed fix: 2022'den sonra en küçük bitcoin coin'leri, ücret koşulları hareket etmelerine olanak tanıdığı için mi, yoksa oluşturulma biçimleri nedeniyle mi daha sık harcandı?
+- **F30** (major, segment 76): “Burada coin nedir?” depends on the surrounding page and omits Bitcoin from a heading that uses the glossary term “coin.”  
+  Proposed fix: Bu çalışmada bitcoin coin'i ne demektir?
+- **F31** (major, segment 77): “Bir cüzdan bakiyesi genellikle birkaç coin'dir” can be read as a balance of several whole currency units rather than a balance made up of several distinct pieces.  
+  Proposed fix: Bir cüzdan bakiyesi genellikle birkaç ayrı coin'den oluşur.
+- **F32** (major, segment 79): “Onları yargılama kurallarıyla birlikte sabitledik” obscures what was fixed and what was evaluated, a distinction relevant to the protocol chronology.  
+  Proposed fix: Dönem testini çalıştırmadan önce hem dönemleri hem de sonuçları değerlendirmede kullanılacak kuralları sabitledik.
+- **F33** (major, segment 80): “Büyük sahipler” does not say that “big” refers to the amount of bitcoin they hold.  
+  Proposed fix: Bu, elinde çok miktarda bitcoin bulunduranların harcama yaptığı anlamına mı geliyor?
+- **F34** (major, segment 81): “Coin'lerin tüketildiğini ölçüyoruz” can suggest measuring destruction of bitcoin rather than recording the use of an output in a transaction.  
+  Proposed fix: Ölçtüğümüz şey, coin'lerin işlemlerde kullanılmasıdır; onları kimin, neden harcadığı değil.
+- **F35** (major, segment 85): “Sahip tanımlanmaz” does not clearly convey that holders are not identified, and replaces the glossary term for holder.  
+  Proposed fix: Hiçbir adres, işlem veya bitcoin'i elinde tutan kişi ya da kuruluşun kimliği belirtilmez.
+- **F36** (critical, segment 87): “Herhangi bir revizyon ... yayımlanır” renders the conditional publication policy as a plain statement. The English states what would happen if there were a revision.  
+  Proposed fix: Bir revizyon yapılırsa bu sürüm korunur, revizyon ise tarihli yeni bir sürüm olarak yayımlanır.
+- **F37** (critical, segment 103): “Uydurulan uçtan uca oran” can imply fabrication, and “eğiminin 7 katının üssü” fails to specify the exponential function in H2.  
+  Proposed fix: H2 b1–b8 verilerine oturtulan doğruya göre en büyük bandın devir oranının en küçük bandınkine oranı (exp(7 × ln(devir oranı) eğimi))
+- **F38** (critical, segment 103): “Aynı gün içindeki hareket” replaces same-day churn with any intraday movement, broadening the mechanism that raises turnover.  
+  Proposed fix: Stoklar gün sonu toplamlarıdır; bu nedenle aynı gün içinde oluşturulup yeniden harcanan tutarlar devir oranını yükseltir, uzun süredir hareket etmeyen coin'ler ise düşürür.
+- **F39** (major, segment 105): “Aşırı coin duyarlılığı” can mean that the coins are unusually sensitive, rather than that the turnover result is sensitive to the very largest coins. “İnşa, eğim korunuyor” leaves the subject of P009b unclear.  
+  Proposed fix: Use “çok büyük coin'lere duyarlılık desteklenmedi” and “P009b (işlem yapısı kontrolü: işlem yapısı hesaba katıldığında da büyüklüğe göre görülen eğilim sürüyor)”.
+- **F40** (major, segment 107): “Üç protokol boyunca dokuz hipotez (iki, üç ve dört)” leaves it unclear what the three parenthetical numbers count.  
+  Proposed fix: Çoklu testler: üç protokolde sırasıyla iki, üç ve dört olmak üzere toplam dokuz hipotez ve ayrıca bir ikincil kontrol.
+- **F41** (critical, segment 108): “1.000 sats veya daha büyük bantlarda” attaches the size cutoff to the bands themselves rather than to the coin amounts included in the tests.  
+  Proposed fix: testler, tutarı 1.000 sats veya daha fazla olan coin'lerin büyüklük grupları için 2014–2025 verileriyle yapıldı; 2026'nın 8 Aralık'a kadarki verileri ayrı tutuldu
+- **F42** (critical, segment 117): “Kesin biçimde artandı” reads as a claim of certainty rather than the mathematical condition of a strictly increasing order.  
+  Proposed fix: Devir oranı ancak 2016, 2017 ve 2019'da her büyüklük grubundan bir sonraki daha büyük gruba geçildiğinde arttı (keşifsel).
+- **F43** (major, segment 119): “İnşaya göre düzeltilmiş” does not identify the adjustment for transaction construction.  
+  Proposed fix: İşlem yapısına göre düzeltilmiş yaş farkı, 2014–2022'de 9,63 kattan 2023–2025'te 1,98 kata daraldı (oran 0,21, %95 aralığı 0,15–0,30).
+- **F44** (major, segment 120): “Hizmet aktarımları” can mean transfers of services; the mechanisms include transfers made by service providers.  
+  Proposed fix: Hizmet sağlayıcılarının yaptığı aktarımlar, para üstü, coin seçimi ve ücretler olası mekanizmalardır; bunların hiçbiri devir oranı açısından test edilmedi.
+- **F45** (critical, segment 122): “Uydurulan uçtan uca devir oranı” can imply fabrication and reads as a single turnover rate, not a fitted ratio of two turnover rates.  
+  Proposed fix: Verilere oturtulan doğruya göre en büyük bandın devir oranının en küçük bandınkine oranı 53,9 (2014–19), 38,5 (2020–22) ve 6,5 (2023–25) idi; en büyük oranın en küçüğe bölümü 8,3’tü (5,9–11,3).
+- **F46** (critical, segment 123): “Harcanan 100+ BTC değerinin %54'ü” makes 100+ BTC sound like the value spent rather than the size threshold of the coins from which bitcoin was spent.  
+  Proposed fix: Oluşturulduğunda 10.000 BTC veya daha fazla tutar içeren coin'ler, 2020–22'de 100 BTC veya daha büyük coin'lerden harcanan bitcoin miktarının %54'ünü oluşturdu (coin başına ortalama yaş 0,7 gün).
+- **F47** (major, segment 126): “Bir boyut bandını kimin elinde tuttuğunu ya da neden hareket ettiğini” makes the size range rather than the coins the thing held and moved.  
+  Proposed fix: Bir büyüklük grubundaki coin'leri kimin elinde tuttuğunu ya da bu coin'lerin neden hareket ettiğini söyleyemeyiz; kimsenin kimliğini belirlemeye de çalışmıyoruz.
+- **F48** (critical, segment 128): “Coin'ler (0,00001 bitcoin)” misattaches the conversion to the excluded coins rather than to the cutoff.  
+  Proposed fix: 1.000 sats (0,00001 bitcoin) tutarının altındaki coin'ler önceden belirlenmiş bir kuralla dışarıda bırakıldı.
+- **F49** (major, segment 129): “Zıt yönlerde iki çekim” and “hangi çekimin ... daha güçlü olduğu” obscure that the limitation concerns two effects on the rate working in opposite directions.  
+  Proposed fix: Use “<b>Zıt yönlerde işleyen iki etki.</b>” and “Her büyüklük grubunda hangi etkinin daha güçlü olduğu ve dolayısıyla fark üzerindeki net etki belirlenmiş değildir.”
+- **F50** (critical, segment 131): “On iki yıllık ortalama günlük stokunun ortalaması” can be read as one daily average computed across twelve years. The denominator is the mean of twelve separately computed annual daily-stock averages.  
+  Proposed fix: <b>Değer devir oranı V:</b> 2014–2025'te banttan harcanan toplam sats miktarı önce 12'ye, sonra bandın her yıl için ayrı ayrı hesaplanan ortalama günlük stoklarının ortalamasına bölünür (ortalamaların oranıdır; dolayısıyla aşağıdaki tablodaki yıllık oranların basit ortalaması değildir: b8 için 44,70'e karşı 44,57; b1 için 1,14'e karşı 1,03).
+- **F51** (major, segment 131): “Betik türü nulldata” does not retain the fixed Bitcoin term “script” for the output type.  
+  Proposed fix: OP_RETURN veri çıktıları (script türü nulldata, taşıdıkları tutar ne olursa olsun)
+- **F52** (critical, segment 133): “Sürüm 31,1” treats a software version identifier as a localizable decimal. The version identifier is 31.1.  
+  Proposed fix: Bitcoin Core (sürüm 31.1)
+- **F53** (major, segment 134): “Oluşturulan coin ve sats, harcanan coin ve sats” does not clearly distinguish the number of outputs from the bitcoin amounts expressed in sats.  
+  Proposed fix: Sonuç, her UTC günü ve büyüklük grubu için bir satırdır (oluşturulan ve harcanan coin'lerin sayıları, bunlara karşılık gelen sats cinsinden tutarlar ve harcanan coin'lerin yaşlarının toplamı).
+- **F54** (major, segment 137): “İnşa kontrolü” does not identify transaction structure. “Oluşturmayı ... bir dilime, harcamayı ... bir aya tarihleyen” obscures the different time resolutions on which the bounds rely.  
+  Proposed fix: Use “işlem yapısı kontrolü” and “oluşturulma zamanını 1.000 blokluk dilimler, harcanma zamanını ise aylar düzeyinde kaydeden ayrı bir tam zincir taramasından (979.718. bloğa kadar)”.
+- **F55** (major, segment 138): “İnşa kontrolünün” does not identify which check produced the published frozen results.  
+  Proposed fix: işlem yapısı kontrolünün
+- **F56** (major, segment 140): “İnşa kontrolünün arkasındaki” obscures which result lacks the published monthly inputs needed for reproduction.  
+  Proposed fix: işlem yapısı kontrolüne temel oluşturan aylık toplulaştırılmış veriler
+- **F57** (major, segment 142): “Her birinin” can refer to individual coins rather than size groups, and the heading uses “coin'ler” without naming Bitcoin.  
+  Proposed fix: Nasıl ölçtük: Bitcoin'de coin büyüklüğüne göre harcanma sıklığı
+- **F58** (critical, segment 143): “Her coin'i ... sekiz boyut bandına ayırdık” can mean each coin was divided among eight bands. “Para üstü ... geri döner” also drops the qualification that there may be no change.  
+  Proposed fix: Use “Varsa para üstü, göndericiye yeni bir coin olarak döner.” and “Bu yüzden 1.000 sats veya daha fazla tutar içeren her coin'i, 1.000–10.000 sats aralığından 100 BTC ve üzeri aralığa uzanan sekiz büyüklük grubundan birine yerleştirdik.”
+- **F59** (critical, segment 144): “Bandın ... harcadığı” makes the band the spender, and “çoğu hiç hareket etmez” turns “many” into a majority.  
+  Proposed fix: 10'luk bir devir oranı, bir yılda o gruptaki coin'lerden harcanan bitcoin miktarının, gruptaki ortalama bitcoin miktarının on katı olduğu anlamına gelir. Bu, her coin'in on kez hareket ettiği anlamına gelmez: bir coin yalnızca bir kez harcanabilir ve birçok coin hiç hareket etmez.
+- **F60** (critical, segment 145): “Tüm dönem boyunca sekiz bant büyüklük sırasına dizildi” can imply that the strict ordering held throughout the period, rather than in the pooled result for the full period.  
+  Proposed fix: Dönemin tamamı bir arada değerlendirildiğinde, harcanma sıklığı sekiz bantta da büyüklükle birlikte arttı; en büyük bandın sıklığı en küçük bandınkinin yaklaşık 39 katıydı.
+- **F61** (critical, segment 169): “2023–25'te daraldı” locates the process of narrowing within those years; “by 2023–25” describes the gap reached by that period. The chart title also omits Bitcoin.  
+  Proposed fix: 2023–25'e gelindiğinde büyük ve küçük bitcoin coin'lerinin harcanma sıklıkları arasındaki fark daralmıştı
+- **F62** (critical, segment 171): “Büyük ve küçük coin'ler ... birbirine çok daha yakın” can describe the sizes or proximity of the coins themselves rather than their annual rates.  
+  Proposed fix: Nokta grafiği, Bitcoin'de sekiz coin büyüklüğü için üç dönemdeki yıllık harcanma sıklığını gösteriyor. Büyük ve küçük coin'lerin harcanma sıklıkları 2023–25'te birbirine çok daha yakındı.
+- **F63** (critical, segment 181): “Büyük ve küçük coin'ler ... birbirine çok daha yakın” does not identify the rates as what converged.  
+  Proposed fix: Nokta grafiği, Bitcoin'de sekiz coin büyüklüğü için üç dönemdeki yıllık harcanma sıklığını gösteriyor. Büyük ve küçük coin'lerin harcanma sıklıkları 2023–25'te birbirine çok daha yakındı.
+- **F64** (major, segment 191): “Sekiz büyüklük ... daha yakın durur” points to sizes rather than plotted rates. “Uydurulduğunda” suggests invention, and “6,5'e” leaves the unit implicit in the second value.  
+  Proposed fix: <b>Nasıl okunur:</b> 2023–25'te (en koyu noktalar) sekiz büyüklük grubunun harcanma sıklıkları öncekinden çok daha yakındı. Her satır bir coin büyüklüğünü, her nokta bir dönemi gösterir; daha sağdaki noktalar, eşit bitcoin miktarları için daha sık harcanmayı gösterir. Sekiz grubun tamamının verilerine oturtulan eğilim çizgisine göre fark 2014–19'da yaklaşık 54 kattan 2023–25'te 6,5 kata indi.
+- **F65** (major, segment 205): “Uydurulan oran” implies a made-up ratio. “Aşağıdan yukarıya” does not explain that the comparison is between the smallest and largest bands on a line fitted to log turnover.  
+  Proposed fix: Test edilen istatistik, büyüklük sırasına dizilmiş sekiz bandın (1'den 8'e) ln(devir oranı) değerlerine bir doğru oturtularak tahmin edilen en büyük bant ile en küçük bant arasındaki orandır.
+- **F66** (major, segment 211): “Uydurulan oran” can suggest fabrication rather than a ratio estimated from a fitted line.  
+  Proposed fix: Eğilim çizgisinden tahmin edilen oran (sekiz bandın tamamı; test edilen ölçü)
+- **F67** (major, segment 212): “Uydurulan oran” suggests invention, and “sekiz bandın tamamından geçen” implies that a line passes through every point rather than being fitted to them.  
+  Proposed fix: Use “eğilim çizgisinden tahmin edilen oran”, “sekiz bandın tamamının verilerine oturtulan doğrunun eğimi daha küçüktür”, and “tahmin edilen en büyük oranın en küçüğe bölümü”.
+- **F68** (critical, segment 221): “≥ 2 farklıdır” can mean an absolute difference of 2. The criterion is multiplicative, based on max ÷ min. “Eğiminin 7 katının üssü” also fails to specify the exponential function.  
+  Proposed fix: H2 döneme bağlılık: b1–b8 verilerine oturtulan doğrudan hesaplanan en büyük bant/en küçük bant oranı (exp(7 × ln(devir oranı) eğimi)) dönemler arasında en az 2 kat değişir (en büyük oranın en küçüğe bölümünün %95 aralığındaki alt sınırı).
+- **F69** (major, segment 224): “Aşırı coin duyarlılığı” can read as a property of the coins. H3 is about the result's sensitivity to excluding the very largest coins.  
+  Proposed fix: H3 çok büyük coin'lere duyarlılık
+- **F70** (critical, segment 228): “18,0'a karşı 74,4” reverses the presentation of the comparison and leaves 0,24 open to being read as 74,4 divided by 18,0.  
+  Proposed fix: 2026: 18,0; 2020–22: 74,4 (2026'nın 2020–22'ye oranı 0,24); 2023–25: 16,8
+- **F71** (major, segment 230): “Coin'lerin harcaması aylık olarak kesindir” makes coins the spenders and does not specify that the exact quantity is the bitcoin spent from those coins each month.  
+  Proposed fix: 10.000 BTC veya daha fazla tutarla oluşturulan coin'lerden her ay harcanan bitcoin miktarı kesin olarak bilinir.
+- **F72** (critical, segment 231): “Negatif değil, sonlu bir üst devir oranı olmadığı” is hard to parse and obscures the correction: a non-positive residual stock means there is no finite upper bound, not a negative turnover rate.  
+  Proposed fix: data/p009c_correction.json düzeltilmiş makine tarafından okunabilir değerleri kaydeder ve kalan stok sıfır ya da negatif olduğunda sonucun negatif bir devir oranı değil, devir oranı için sonlu bir üst sınırın bulunmaması olduğunu belirtir.
+- **F73** (critical, segment 233): “On iki yıllık ortalama stokları” can read as multi-year averages rather than twelve separate annual means. “İnşa kontrolü” also leaves the check unnamed in substantive terms.  
+  Proposed fix: Use “P09, on iki yılın her biri için hesaplanan ortalama stoka eşit ağırlık verir; P009c ise stokları takvim günlerine göre ağırlıklandırır.” and “işlem yapısı kontrolü”.
+- **F74** (critical, segment 234): “En büyük coin'lerin sınırları” can refer to limits on the coins' size. The records are used to bound the stock of the largest coins.  
+  Proposed fix: Çalışma, devir oranı için günlük tabloyu, kohort kayıtlarını ise yalnızca en büyük coin'lerin stokuna ilişkin sınırları hesaplamak için kullanır.
+- **F75** (critical, segment 239): “979.414. blokta yeniden kurulan stok çıkarımın ...” can attach the block height to the reconstruction and “çıkarım” can mean inference. The denominator is cumulative bitcoin issuance through that block.  
+  Proposed fix: T0: Yeniden oluşturulan stok, 979.414. bloğa kadar çıkarılmış toplam bitcoin miktarının %99,9'u ile %100'ü arasında olmalı ve b1–b8'de hiçbir gün coin sayısı negatif olmamalıydı; aksi hâlde test duracaktı. Kontrol geçildi (%99,9996).
+- **F76** (major, segment 272): “Büyüklük farkı” and “2023–25 çok daha küçüktür” leave unclear that what shrank was the gap in spending frequency, not the coin sizes or the period itself.  
+  Proposed fix: Use “On iki yıl üç döneme ayrıldığında, coin büyüklükleri arasındaki harcanma sıklığı farkı son dönemde belirgin biçimde daralır.” and “önceki iki dönemin sıralaması değişir, ancak her iki ölçüye göre de fark 2023–25'te çok daha küçüktür.”
+- **F77** (major, segment 273): “Büyüklük farkı sistemin sabit bir özelliği değildir” can be read as a conclusion about differences in coin sizes themselves.  
+  Proposed fix: Ancak ne kadar daha sık harcandıkları çok değişti; dolayısıyla farklı büyüklüklerdeki coin'lerin harcanma sıklıkları arasındaki fark sistemin sabit bir özelliği değildir.
+- **F78** (major, segment 274): “İnşa kontrolü” does not identify what was constructed or checked.  
+  Proposed fix: İşlem yapısı kontrolü
+- **F79** (major, segment 276): Placing the list beginning “basit tek girdili” after “yaş (gün)” makes it unclear that the list defines the transaction classes used for standardization. “Toplu” alone does not name the batching class.  
+  Proposed fix: Ölçü: büyüklük grubuna göre değer ağırlıklı ortalama harcanma yaşı (gün). Ölçü, 2014–2025 verilerinin tamamındaki işlem türü dağılımına göre standartlaştırıldı: basit tek girdili (bir girdi ve bir ya da iki çıktı), basit, çok girdili, birden çok gönderimin tek işlemde toplandığı işlemler, birleştirme, inscription ve diğer.
+- **F80** (major, segment 289): “Eğim inşaya rağmen sürüyor” does not name the transaction-structure adjustment or the age gradient that survives it.  
+  Proposed fix: Önceden belirlenen sonuç sınıfı: <b>İşlem yapısı hesaba katıldığında da harcanma yaşının büyüklüğe göre değişimi sürüyor</b>.
+- **F81** (critical, segment 291): “Orta büyüklükteki coin'lerde birikmiş olabilir” omits that the hypothesized increase is in middle-sized coins that are held.  
+  Proposed fix: Ya da kimsenin harcama sıklığı değişmeden, elde tutulan orta büyüklükteki coin'lerde daha fazla bitcoin birikmiş olabilir.
+- **F82** (major, segment 292): “Toplu işleme” could mean batch processing in general. “Bir araya getirme” omits that consolidation merges many small coins into one.  
+  Proposed fix: Cüzdanların coin seçimi ve para üstü için kullandığı varsayılan ayarlar, birden çok gönderimin tek işlemde toplanması, birleştirme (çok sayıda küçük coin'in tek bir coin'de birleştirilmesi) ve sabit bitcoin bantlarına hangi tutarların düştüğünü değiştiren fiyat hareketleri de aynı etkiyi yaratabilir.
+- **F83** (major, segment 293): “Orta büyüklükler ... yavaşladı” can imply slower transfers; “daha az harcandığı” leaves unclear whether the decrease concerns coin count or the amount of bitcoin spent.  
+  Proposed fix: Dökümümüz bunu kısmen açıklıyor: orta büyüklükteki coin'lerin harcanma sıklığındaki düşüş büyük ölçüde bu gruplarda daha fazla bitcoin bulunmasından, en büyük coin'lerdeki düşüş ise çoğunlukla bu gruplardan daha az bitcoin harcanmasından kaynaklandı.
+- **F84** (major, segment 297): “Toplu işleme” is generic batch processing, not specifically batching multiple sends in one transaction.  
+  Proposed fix: İşlem türlerinin dağılımı (birden çok gönderimin tek işlemde toplanması, coin'lerin birleştirilmesi, basit gönderimler)
+- **F85** (major, segment 298): “İnşa kontrolü” leaves unclear that the age result was checked by adjusting for transaction structure.  
+  Proposed fix: Harcanma anındaki yaş için test edildi (işlem yapısı kontrolü): fark 13,9 kattan 4,78 kata iner, ancak ortadan kalkmaz
+- **F86** (major, segment 302): “En büyük coin'lerin harcaması” makes coins the spenders rather than the source of the spent bitcoin.  
+  Proposed fix: En büyük coin'lerden harcanan bitcoin miktarı
+- **F87** (major, segment 305): “En küçük coin'lerin harcaması” makes coins the spenders.  
+  Proposed fix: En küçük coin'lerden harcanan bitcoin miktarı
+- **F88** (major, segment 308): “Harcama hem içerilen miktar” does not clearly name the flow and stock quantities that the proposed mechanism would affect.  
+  Proposed fix: Herhangi bir bantta hem harcanan bitcoin miktarı hem de coin'lerde bulunan bitcoin miktarı
+- **F89** (major, segment 314): “Uydurulan oranlar” suggests fabricated ratios, not ratios estimated by fitting the data.  
+  Proposed fix: Eğilim çizgisinden tahmin edilen oranların büyüklüğü
+- **F90** (major, segment 316): “Her büyüklüğün stokuna oranla devir oranı” can mean that an already calculated turnover rate was divided by stock a second time. “Büyüklük farkı” then leaves the measured gap unnamed.  
+  Proposed fix: İncelediğimiz çalışmalar arasında 2014'ten 2025'e kadar coin büyüklüğüne göre devir oranını, yani harcanan bitcoin miktarının o büyüklük grubundaki bitcoin stokuna oranını ölçen bir çalışma bulamadık. Bu çalışma o yıllar için böyle bir ölçüm sunuyor. Farklı büyüklüklerdeki coin'lerin harcanma sıklıkları arasındaki farkın 2023–25'te belirgin biçimde daraldığını gösteriyor.
+- **F91** (major, segment 317): “Ham zincir üzerindeki harcama” makes the chain rather than the measure raw. “Kendi kendine çevrim” obscures that Coin Metrics treats the re-sending as internal movement.  
+  Proposed fix: Use “Zincir üzerindeki ham harcama verileri, işletmecilerin kendi iç aktarımlarını da içerir” and “yaklaşık bir saat içinde yeniden gönderilen coin'leri aynı aktörün kendi iç hareketi olarak sınıflandırır”.
+- **F92** (critical, segment 317): “Daha yüksek bir hıza” changes the cited economic finding about monetary velocity into an unspecified claim about speed. “Ücretli duvarlı panolar aranmadı” also obscures a limitation on the literature search.  
+  Proposed fix: Use “daha varlıklı kümelenmiş aktörlerde para dolaşım hızının daha yüksek olduğunu buldu” and “Ücretli erişim gerektiren gösterge panoları taranmadı.”
+- **F93** (major, segment 318): “Güçlü bir büyüklük farkı” describes a difference in size rather than in spending frequency by size.  
+  Proposed fix: Coin büyüklüğüne göre harcanma sıklığında yıldan yıla belirgin fark
+- **F94** (major, segment 319): “İnşanın ... farkın herhangi bir kısmına neden olduğu” does not name transaction construction and makes the limit on causal interpretation hard to follow.  
+  Proposed fix: Bu, coin'lerin harcanma sıklıkları arasındaki farkın herhangi bir bölümüne işlemlerin oluşturulma biçiminin neden olduğunu göstermez.
+- **F95** (major, segment 320): The standalone chart title says only “Büyük coin'ler,” omitting the required reference to Bitcoin.  
+  Proposed fix: Büyük bitcoin coin'leri 12 yılın 8'inde en sık harcandı
+- **F96** (major, segment 342): “Her koyu adım ... aynı çarpanda daha hızlı” does not intelligibly convey that each step to a darker shade represents approximately the same multiplicative increase in spending frequency.  
+  Proposed fix: Her bir ton koyulaşma, harcanma sıklığının yaklaşık aynı katsayıyla artması demektir.
+- **F97** (critical, segment 358): “Harcananlar ortalama 0,7 gündür vardı” does not clearly anchor the age to the time of spending. In “borsaların ve saklama kuruluşlarının cüzdanlarında anlattığı,” the wallets appear to be where the authors described the activity rather than where it occurred.  
+  Proposed fix: Use “Harcanan coin'ler, harcandıkları anda ortalama 0,7 günlüktü. Bu, coin başına alınan basit ortalamadır; kaç coin'in bir gün içinde harcandığını söylemez.” and “borsa ve saklama kuruluşlarının cüzdanları arasındaki, Coin Metrics ve başka kaynakların anlattığı türden iç aktarımlara benzeyebilir” with the existing Coin Metrics link retained.
+- **F98** (critical, segment 359): “Büyük Bitcoin coin'lerinin harcaması” makes the coins the spenders and does not name the measured amount of bitcoin.  
+  Proposed fix: 2020–22'de büyük bitcoin coin'lerinden harcanan bitcoin'in yarısından fazlası en büyük coin'lerden geldi
+- **F99** (critical, segment 360): “Coin'lerin harcadığı her şey” makes coins spenders, while “coin'ler sayılıyor” can make the share sound like a count of coins. It is a share of the bitcoin amount spent.  
+  Proposed fix: Büyük bitcoin coin'lerinden harcanan bitcoin miktarında en büyük coin'lerin payı; ölçüm kişileri değil, coin'leri esas alır
+- **F100** (critical, segment 361): “Büyük coin'lerin tüm harcamasının yarısından fazlası” presents coins as spenders and leaves the denominator unclear in standalone alt text.  
+  Proposed fix: Üç sütun, büyük bitcoin coin'lerinden harcanan bitcoin miktarında en büyük coin'lerin payını karşılaştırıyor. Bu pay 2020–22'de yarıdan fazlaydı; diğer iki dönemde çok daha düşüktü. Ölçüm kişileri değil, coin'leri esas alır.
+- **F101** (critical, segment 366): “Büyük coin'lerin tüm harcaması” makes the output group the spender and does not identify the denominator as an amount of bitcoin.  
+  Proposed fix: Üç sütun, büyük bitcoin coin'lerinden harcanan bitcoin miktarında en büyük coin'lerin payını karşılaştırıyor. Bu pay 2020–22'de yarıdan fazlaydı; diğer iki dönemde çok daha düşüktü. Ölçüm kişileri değil, coin'leri esas alır.
+- **F102** (major, segment 374): “Coin'lerinden harcamanın ... payı” does not stand clearly as a label for a share of the amount spent.  
+  Proposed fix: 100+ BTC büyüklüğündeki coin'lerden harcanan bitcoin miktarının 10.000+ BTC büyüklüğündeki coin'lerden gelen payı
+- **F103** (major, segment 380): “Hem harcamaları,” “harcamanın yarısından fazlasını taşıdı” and “onların sorumlu olduğunu” make coins act as spenders or responsible parties. They also blur the distinction between share of bitcoin spent and share of the spending rate.  
+  Proposed fix: Use “Bu coin'leri, onlardan harcanan bitcoin ile içerdikleri bitcoin'i birlikte hesaptan çıkararak değerlendirelim.” and “Dolayısıyla harcanan bitcoin miktarının yarısından fazlası bu coin'lerden geldi; ancak veriler, bu coin'lerin o dönemin harcanma sıklığının en az yarısını açıkladığını ortaya koyamaz.”
+- **F104** (critical, segment 382): “Coin büyüklükleri birbirine yaklaştı” changes convergence in spending frequency into convergence in the sizes themselves.  
+  Proposed fix: 2022'den sonra farklı büyüklüklerdeki coin'lerin harcanma sıklıkları birbirine yaklaştı; değişim yalnızca en büyük coin'lerde görülmedi.
+- **F105** (major, segment 394): “Uydurulmuş” suggests fabrication; the estimates use a line fitted to all eight sizes.  
+  Proposed fix: Sekiz büyüklük grubunun tamamının verilerine oturtulan eğilim çizgisine göre, en büyük coin'lerin harcanma sıklığı en küçüklerinkinin önce 54, sonra 38, ardından 6,5 katıydı.
+- **F106** (major, segment 404): “Uydurulan fark” suggests a made-up gap and leaves the comparison unclear.  
+  Proposed fix: Eğilim çizgisinden tahmin edilen harcanma sıklığı oranı, en büyük coin'ler ile en küçükler arasında: 54 kat, 38 kat, ardından 6,5 kat.
+- **F107** (major, segment 405): “Büyüklüklerin daha benzer davrandığı” and “Ölçekteki her adım çarpar” obscure what the lines and scale show.  
+  Proposed fix: Çizgilerin birbirine yaklaşması, farklı büyüklüklerdeki coin'lerin harcanma sıklıklarının birbirine yaklaşması demektir. Ölçekte her adım, toplamsal değil çarpanla ifade edilen bir artışı gösterir.
+- **F108** (critical, segment 418): “2,7 ile 4,6 kat arasında büyüdü” can be read as an increase by that multiple rather than growth to that multiple of the original stock. “Coin'lerin harcaması” also blurs that the measured flow is an amount of bitcoin, not actions by coins.  
+  Proposed fix: Use “0,001 ile 1 BTC arasındaki coin'lerde bulunan bitcoin miktarı yaklaşık 2,7 ila 4,6 katına çıktı”, “0,01 ile 1 BTC arasındaki coin'lerden harcanan bitcoin miktarı da düştü”, and “En küçük coin'lerden harcanan bitcoin miktarı, bu coin'lerde bulunan miktardan daha hızlı arttığı için harcanma sıklıkları yükseldi.”
+- **F109** (major, segment 422): “O büyüklüğün çok değiştiği” and “büyüklükler ... daha yakın” describe changes in the size groups themselves. “Ölçekteki her adım çarpar” leaves the multiplicative scale unexplained.  
+  Proposed fix: <b>Harcanma sıklıkları arasındaki fark 2022'den sonra daraldı.</b> Her satır bir coin büyüklüğünü, her nokta o büyüklükteki coin'lerin bir dönemde ne sıklıkla harcandığını gösterir. Noktaların birbirinden uzak olması, o grubun harcanma sıklığının çok değiştiğini gösterir. Ölçekteki artışlar çarpanla ifade edilir: 1, 3, 10, 30, 100. 2023–25'te (koyu noktalar) grupların harcanma sıklıkları öncekinden çok daha yakındı.
+- **F110** (major, segment 423): “Tam bir yıla ölçeklenmiş 2026'nın ... kısmı” suggests the observation period was extended; it was the rate that was annualized.  
+  Proposed fix: İçi boş nokta, 2026'nın 8 Aralık'a kadarki verilerinden hesaplanan yıllık oranı gösterir. Test sabitlendiğinde 2026 verilerini henüz incelememiştik.
+- **F111** (major, segment 425): “Bu biçimde sıralanmaz” suggests literal ordering rather than the absence of the same denomination/use pattern. “Çalışma bakiyeleri” is a misleading calque for balances kept to make payments.  
+  Proposed fix: Use “Bitcoin'de coin büyüklüğü aynı örüntüyü izlemiyor.” and “Dolayısıyla coin büyüklüğü tek başına ödeme yapmak için ayrılan bakiyeleri tasarruf için ayrılanlardan ayırmaya yetmez; sabit bir ilişki varsayan bir analiz yanıltıcı olurdu.”
+- **F112** (critical, segment 425): “Tahmini aktörler” can mean hypothetical actors. The cited finding concerns entities inferred from data, and more coins means a greater number of coins, not necessarily a greater bitcoin amount.  
+  Proposed fix: Dört başka blokzinciri inceleyen <a href="https://arxiv.org/abs/2201.13416">Campajola, D'Errico ve Tessone</a>, verilerden tahmin yoluyla belirlenen aktörler arasında elinde daha fazla sayıda coin bulunduranların bu coin'leri daha hızlı hareket ettirdiğini buldu.
+- **F113** (critical, segment 426): “Tasarruf mu yoksa harcama mı olduğunu” makes the coin itself a saving or an expenditure instead of asking how it is used. “Kayıt bir coin'in hangisi olduğunu göstermez” then obscures the limitation.  
+  Proposed fix: Use “Bir coin'in büyüklüğü, onun tasarruf amacıyla elde tutulduğunu mu yoksa harcandığını mı gösterir?” and “Bitcoin'in kaydı bu iki durumu birbirinden ayırmaya yetmez; coin büyüklüğü ile harcanma sıklığı arasındaki bağ da zamanla değişmiştir.”
+- **F114** (major, segment 428): “Çok büyük coin'lerden oluşan bir patlama” implies a burst consisting of coins; the observation was a burst of spending shortly after those coins were created.  
+  Proposed fix: En büyük coin'lerin en hareketli döneminde, çok büyük coin'lerin oluşturulduktan kısa süre sonra yoğun biçimde harcandığı bir kesit vardı.
+- **F115** (major, segment 429): “Her coin büyüklüğünün ... ne sıklıkla harcandığı” makes the size itself the thing spent. “Büyüklük farkı” leaves the study's claimed contribution open to being read as a change in sizes.  
+  Proposed fix: Use “2014'ten 2025'e kadar her büyüklük grubundaki coin'lerin, o grupta bulunan bitcoin miktarına göre ne sıklıkla harcandığını ölçen bir çalışma bulamadık” and “Farklı büyüklüklerdeki coin'lerin harcanma sıklıkları arasındaki farkın 2023–25'te belirgin biçimde daraldığını gösteriyor.”
+- **F116** (major, segment 449): “Oluşturulan ve harcanan coin ve sats” does not clearly identify the two fields: counts of coins and amounts in sats.  
+  Proposed fix: (oluşturulan ve harcanan coin'lerin sayıları, bunlara karşılık gelen sats cinsinden tutarlar ve harcanan coin'lerin yaşlarının toplamı, 2009-01-03 ile 2026-12-09 arası)
+- **F117** (major, segment 453): “İnşa kontrolü” obscures the nature of P009b; “bildirimleri” suggests notifications rather than the protocol manifest files.  
+  Proposed fix: Use “işlem yapısı kontrolü (P009b)” and “manifest dosyaları ve zaman damgası kanıtlarıyla birlikte”.
+- **F118** (critical, segment 454): “Neyi gösterdiği” weakens the source's explicit “what each timestamp proves.” “Bildirimine” also misidentifies the document that received the later timestamp, and “İnşa kontrolü” leaves the check unclear.  
+  Proposed fix: Use “<b>Her zaman damgasının neyi kanıtladığı:</b>”, “İşlem yapısı kontrolü”, and “manifest dosyasına”. Keep the qualification that the later Bitcoin timestamp does not prove the order.
+- **F119** (major, segment 460): “İnşa kontrolü” does not identify the check being described in the chronology.  
+  Proposed fix: İşlem yapısı kontrolü
+- **F120** (major, segment 461): “Eğim inşaya rağmen sürüyor” obscures the result and the adjustment under which it held.  
+  Proposed fix: Tamamlandı (12 Aralık 2026): işlem yapısı hesaba katıldığında da harcanma yaşının büyüklüğe göre değişimi sürüyor
+- **F121** (major, segment 464): “Önceki araştırma kontrolleri” can mean the project's earlier checks, rather than checks of prior research.  
+  Proposed fix: Önceki çalışmaların taranması: çalışmanın başında A aşaması, dönem testinden önce B aşaması ve çalışmanın katkısına ilişkin son kontrol
+- **F122** (major, segment 468): “Dönem testinin bildirimi” suggests a notice, not the particular manifest file that was timestamped after the run.  
+  Proposed fix: Dönem testinin manifest dosyasına test çalıştırıldıktan sonra Bitcoin üzerinde vurulan zaman damgası
 
 ## Could not verify
 
-- The rendered charts were not supplied, so the correspondence between the translated text and the displayed colors, markers and placement could not be checked.
-- In segment 241, “outside review” could refer to an external review or mean that the check was outside the review. The supplied English does not establish which sense is intended; “harici inceleme” selects the former.
+- Segment 456: the supplied text does not identify what “its batch” refers to, so I could not verify whether “grubuyla” names the intended group.
+- The complete linked Turkish pages and rendered charts were not supplied. I could check the supplied link labels, headings and alt text, but not their rendering or their exact match to headings on other pages.
