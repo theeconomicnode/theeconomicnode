@@ -1,78 +1,56 @@
 {
  "page": "/about/",
  "lang": "id",
- "translation_sha256": "ecd7b5e9faf805da16a6c6cbf62f000196e4746cf89be59ddd625de523dce999",
+ "translation_sha256": "ad4f08e57b146f1e923359c156e35cc265990781461b109b1699fa5f2bd7ecee",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 52947,
- "tokens_in": 12156,
- "tokens_out": 4808,
- "cost_usd": 0.0724,
+ "bytes_sent": 48585,
+ "tokens_in": 11187,
+ "tokens_out": 1537,
+ "cost_usd": 0.0377,
  "usage": {
-  "prompt_tokens": 12156,
-  "completion_tokens": 4808,
-  "total_tokens": 16964,
+  "prompt_tokens": 11187,
+  "completion_tokens": 1537,
+  "total_tokens": 12724,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4276,
+   "reasoning_tokens": 1283,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publish as a labelled translation only after the fixes below and clarification of the investment wording in segment 18.",
+ "verdict": "Only after the fixes below. The heading should state what The Economic Node is not, and the methods summary should make clear that separate AI reviewers actively challenged the tests.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 16,
-   "problem": "“Persoalan rancangan studi” limits the director’s decision-making role to study design. The English says “design decisions” without that restriction.",
-   "fix": "Pendiri dan Direktur Riset bertanggung jawab atas apa yang kami terbitkan dan juga mengambil keputusan atas persoalan rancangan yang diajukan kepadanya."
+   "segment": 29,
+   "problem": "“Apa yang tidak menggambarkan kami” asks what does not describe the organization, rather than introducing categories that the organization explicitly says it does not belong to.",
+   "fix": "Kami bukan …"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Untuk keperluan organisasi yang memintanya” identifies the requester and its needs but drops the restriction that the extracts are for the organization’s own use.",
-   "fix": "serta, sebagai layanan satu kali, cuplikan dari hasil pengukuran yang telah diterbitkannya untuk digunakan sendiri oleh suatu organisasi."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 29,
-   "problem": "“Yang tidak kami lakukan” means “What we do not do.” The English heading identifies what kind of organization or service The Economic Node is not, rather than just what activities it does not undertake.",
-   "fix": "Apa yang tidak menggambarkan kami"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
    "segment": 44,
-   "problem": "“Ditelaah secara kritis” says the tests were critically reviewed, but it does not convey that the separate AI reviewers challenged them.",
-   "fix": "<b>Metode yang dapat diperiksa</b><span>Uji ditetapkan sebelum proses konfirmasi dijalankan, lalu dipertanyakan oleh peninjau AI yang terpisah.</span>"
+   "problem": "“Dipertanyakan” can mean that the tests were merely queried or that their validity was doubted. It does not clearly convey the active critical review in “challenged by separate AI reviewers.”",
+   "fix": "<b>Metode yang dapat diperiksa</b><span>Uji ditetapkan sebelum proses konfirmasi dijalankan, lalu dikritisi oleh peninjau AI yang terpisah.</span>"
   }
  ],
- "could_not_verify": [
-  "Segment 18: “investor in Bitcoin and technology companies” can mean investment in Bitcoin itself and in technology companies, or investment in Bitcoin companies and technology companies. “Di perusahaan Bitcoin dan teknologi” chooses the latter. If the former is intended, use “serta pengalaman sebagai investor tahap awal pada Bitcoin itu sendiri dan pada perusahaan teknologi.”"
- ],
+ "could_not_verify": [],
  "responses": {},
  "scope_segments": [
   16,
-  18,
   21,
   29,
-  31,
-  34,
-  35,
-  39,
-  44,
-  47
+  44
  ]
 }
