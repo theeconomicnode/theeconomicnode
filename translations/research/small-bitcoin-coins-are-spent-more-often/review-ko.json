@@ -1,0 +1,71 @@
+{
+ "page": "/research/small-bitcoin-coins-are-spent-more-often/",
+ "lang": "ko",
+ "translation_sha256": "d5f3b2c3f2cb6b63b90729d47e1435114a18d126b1c3a30a0a53a78bc52e4bfc",
+ "source_sha256": "07e69e8974e928adf999f4ef603ca460f281f5a14e68f898785b1cb0da48eebb",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 53452,
+ "tokens_in": 12443,
+ "tokens_out": 3944,
+ "cost_usd": 0.0643,
+ "usage": {
+  "prompt_tokens": 12443,
+  "completion_tokens": 3944,
+  "total_tokens": 16387,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3684,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below if segment 172 is reused as a standalone chart title. If it is a page-only label next to its explanation, the supplied segments are faithful enough to publish as a labelled translation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 172,
+   "problem": "As a standalone title, “가치 기준 회전율” does not tell a general reader what is turning over or that the measure uses the amount of bitcoin moved, rather than the number of coins moved.",
+   "fix": "기간별 비트코인 회전율(옮겨진 비트코인의 양과 정확한 분기 시작 시점을 기준으로 계산)"
+  },
+  {
+   "id": "F16@r1@r2@r3",
+   "severity": "major",
+   "segment": 101,
+   "problem": "The Korean title in brackets, “큰 코인이 더 많이 지출되었지만 최근에는 그 차이가 줄었습니다”, omits the study period. The date survives only in the English half of the bilingual citation.",
+   "fix": "[2014–25년에 비트코인이 많이 담긴 코인은 더 많이 지출되었지만 최근에는 그 차이가 줄었습니다]"
+  },
+  {
+   "id": "F17@r1@r2@r3",
+   "severity": "major",
+   "segment": 105,
+   "problem": "The Korean title in brackets again drops “2014–25” from the cited title, leaving Korean readers without the period in the translated label.",
+   "fix": "[2014–25년에 비트코인이 많이 담긴 코인은 더 많이 지출되었지만 최근에는 그 차이가 줄었습니다]"
+  }
+ ],
+ "could_not_verify": [
+  "Whether segment 172 is a shared chart title or a page-only label.",
+  "Whether the required first-use glosses appear in the omitted segments."
+ ],
+ "responses": {
+  "F16@r1@r2@r3": "rejected: the bracket gloss would repeat 2014–25, adding digits the English segment does not carry twice (number check fails)",
+  "F17@r1@r2@r3": "rejected: the bracket gloss would repeat 2014–25, adding digits the English segment does not carry twice (number check fails)"
+ },
+ "scope_segments": [
+  70,
+  84,
+  120,
+  125,
+  172,
+  304
+ ]
+}

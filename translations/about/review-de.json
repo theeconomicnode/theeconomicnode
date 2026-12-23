@@ -1,0 +1,68 @@
+{
+ "page": "/about/",
+ "lang": "de",
+ "translation_sha256": "824a638f31e2dcca7b773b0b54c173e078341d66affc7f173d139f4a18f002fb",
+ "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50332,
+ "tokens_in": 11532,
+ "tokens_out": 2525,
+ "cost_usd": 0.0483,
+ "usage": {
+  "prompt_tokens": 11532,
+  "completion_tokens": 2525,
+  "total_tokens": 14057,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1922,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The disclosure in segment 19 narrows the type of investment the founder reports, and segments 24 and 44 do not clearly identify the confirming run as the point before which the protocol or tests were fixed.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 19,
+   "problem": "«ist außerdem an Unternehmen mit Bitcoin-Bezug beteiligt» suggests an ownership stake. «Holds investments in» discloses current investments without specifying that they are equity holdings.",
+   "fix": "Der Gründer hält Bitcoin; außerdem ist ein Teil seines Vermögens in Unternehmen mit Bitcoin-Bezug angelegt."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "«bevor die Tests zur Überprüfung der Ergebnisse durchgeführt werden» can mean that the protocol was fixed before checks of results already obtained. The English sets the cutoff at the study’s confirming run itself and compares the timestamp with that same run, not with subsequent checks.",
+   "fix": "<b>Tests vor der Durchführung festgelegt.</b> Das Protokoll jeder Studie wird vor dem Bestätigungslauf festgelegt und mit der Studie veröffentlicht. Wenn das Protokoll zusätzlich auf der Bitcoin-Blockchain mit einem Zeitstempel versehen wurde, zeigt der Nachweis, wann das geschah; die <a href=\"/methods/timestamps/\">Zeitstempel-Übersicht</a> führt alle Protokolle auf, die wir eingefroren haben, und gibt an, ob der jeweilige Zeitstempel vor oder nach dem Bestätigungslauf gesetzt wurde. <a href=\"/methods/\">Unsere Methoden</a> erklären, wie sich ein solcher Zeitstempel überprüfen lässt."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 44,
+   "problem": "«bevor sie zur Überprüfung der Ergebnisse durchgeführt werden» reduces the confirming run to a check of results. This obscures the timing claim: the tests were fixed before the run intended to confirm the findings.",
+   "fix": "<b>Überprüfbare Methoden</b><span>Die Tests werden vor dem Durchlauf zur Bestätigung der Ergebnisse festgelegt und anschließend von separaten KI-Systemen kritisch hinterfragt.</span>"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 18: «an early-stage investor in Bitcoin and technology companies» can refer to investments in Bitcoin companies and technology companies, or to investments in Bitcoin itself and in technology companies. The German selects the first reading.",
+  "Segment 24: «verify one» does not specify whether «one» refers to a timestamp or to a timestamped protocol. The German selects the timestamp."
+ ],
+ "responses": {},
+ "scope_segments": [
+  16,
+  18,
+  19,
+  24,
+  44,
+  47
+ ]
+}

@@ -1,0 +1,1881 @@
+{
+ "lang": "tr",
+ "source": "/research/does-anyone-price-in-bitcoin/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Is anything priced in bitcoin, or is it all dollars?",
+   "tr": "Bitcoin cinsinden fiyatlanan bir şey var mı, hepsi dolar mı?"
+  },
+  {
+   "kind": "description",
+   "en": "Are small bitcoin amounts now round in dollars or in bitcoin? Every block since 2010, tested with predictions frozen before the data was opened.",
+   "tr": "Küçük bitcoin tutarları artık hangi birimde yuvarlak: dolar mı, bitcoin mi? 2010'dan beri her blok, veriler açılmadan önce dondurulmuş tahminlerle sınandı."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.5 · Published December 10, 2026</span>",
+   "tr": "<span class=\"badge b-study\">Çalışma</span> <span class=\"muted\">Sürüm 1.5 · Yayımlanma: 10 Aralık 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Is anything priced in bitcoin, or is it all dollars?",
+   "tr": "Bitcoin cinsinden fiyatlanan bir şey var mı, hepsi dolar mı?"
+  },
+  {
+   "kind": "text",
+   "en": "$50 is a familiar round amount in dollars. At one example exchange rate, it becomes an awkward-looking number in bitcoin, like 0.00052381 bitcoin. Bitcoin's public record lists every amount its transactions create, whether a payment, change sent back to the sender, or a move between someone's own wallets. It doesn't say which, or what anything cost. So which unit do those amounts look round in today: dollars or bitcoin? Round amounts are one clue, not proof, about an old question in economics: how a new money comes to be a unit people count in.",
+   "tr": "50 $, dolar cinsinden alışıldık bir yuvarlak tutardır. Örnek bir döviz kurunda bitcoin cinsinden 0,00052381 bitcoin gibi garip görünen bir sayıya dönüşür. Bitcoin'in kamuya açık kaydı, işlemlerinin oluşturduğu her tutarı listeler: ister bir ödeme olsun, ister göndericiye geri dönen para üstü, ister birinin kendi cüzdanları arasındaki bir aktarım. Bunlardan hangisi olduğunu ve bir şeyin neye mal olduğunu söylemez. Peki bugün bu tutarlar hangi birimde yuvarlak görünüyor: dolarda mı, bitcoin'de mi? Yuvarlak tutarlar, ekonomide eski bir soruya dair bir ipucudur, kanıt değil: yeni bir para, insanların saydığı bir birim nasıl olur?"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "Özet"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "Bulgu tek cümlede"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In 2025, small coins (under $100) often had whole-dollar amounts, but they were just as often round in bitcoin.</b>",
+   "tr": "<b>2025'te küçük coin'ler (100 $ altı) çoğunlukla tam dolar tutarlarıydı, ancak bitcoin cinsinden de aynı sıklıkta yuvarlaktı.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "Temel bulgular"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30 saniyede"
+  },
+  {
+   "kind": "text",
+   "en": "Small coins in 2025 (under $100) often had tidy dollar values. That beat coarse bitcoin steps, but fine bitcoin steps did just as well.",
+   "tr": "2025'te küçük coin'lerin (100 $ altı) değerleri sıklıkla düzgün dolar tutarlarıydı. Bu, kaba bitcoin adımlarını geride bıraktı, ancak ince bitcoin adımları da aynı derecede iyi sonuç verdi."
+  },
+  {
+   "kind": "text",
+   "en": "Among small coins last year, a tidy dollar value turned up about twice as often as a coarse bitcoin step. A fine bitcoin step did not trail.",
+   "tr": "Geçen yılın küçük coin'leri arasında düzgün bir dolar değeri, kaba bir bitcoin adımından yaklaşık iki kat daha sık görüldü. İnce bir bitcoin adımı geride kalmadı."
+  },
+  {
+   "kind": "text",
+   "en": "Dollars beat bitcoin at ten dollars' worth in 2025. Bitcoin rounded to one dollar's worth, at 5.6% of small amounts, was not beaten by dollars.",
+   "tr": "2025'te on dolar değerindeki adımda dolar, bitcoin'in önüne geçti. Bir dolar değerine yuvarlanan bitcoin, küçük tutarların %5,6'sında, dolar tarafından geçilmedi."
+  },
+  {
+   "kind": "text",
+   "en": "Big coins went the other way. Small coins (under $100) in 2025 had tidy dollar values more than coarse bitcoin steps, but not fine ones.",
+   "tr": "Büyük coin'lerde durum tersiydi. 2025'te küçük coin'lerde (100 $ altı) düzgün dolar değerleri kaba bitcoin adımlarından daha sık görüldü, ince adımlardan değil."
+  },
+  {
+   "kind": "text",
+   "en": "A hint, not proof. Small coins (under $100) in 2025 had tidy dollar values more than coarse bitcoin steps. Fine bitcoin steps matched them.",
+   "tr": "Bir ipucu, kanıt değil. 2025'te küçük coin'lerde (100 $ altı) düzgün dolar değerleri kaba bitcoin adımlarından daha sık görüldü. İnce bitcoin adımları onlarla başa baş gitti."
+  },
+  {
+   "kind": "text",
+   "en": "Below: why the answer depends on how round a bitcoin amount must be, and what a round $50 can't tell us.",
+   "tr": "Aşağıda: yanıtın neden bir bitcoin tutarının ne kadar yuvarlak olması gerektiğine bağlı olduğu ve yuvarlak bir 50 $'ın bize neyi söyleyemediği."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "Bu çalışmanın katmanları"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>Bu çalışma üç bölümden oluşur:</span><a href=\"#article\">1 · Makale</a><a href=\"#evidence\">2 · Yöntemler ve tüm sonuçlar</a><a href=\"#materials\">3 · Araştırma materyalleri, kod ve veriler</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "Bu sizin için ne anlama geliyor"
+  },
+  {
+   "kind": "text",
+   "en": "Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin began without that history, so which unit an amount is set in was not settled in advance (background, not a result of this study). This study follows one trace of that on Bitcoin's public record, called the chain.",
+   "tr": "Bitcoin'in dışından bakıldığında soru, yeni bir paranın insanların saydığı birim hâline nasıl geldiğidir. Dolar, euro ve yen, kullanıldıkları yerlerde fiyatların, ücretlerin ve vergilerin zaten birimidir. Bitcoin böyle bir geçmişle başlamadı; bu yüzden bir tutarın hangi birimde belirlendiği önceden belli değildi (arka plan, bu çalışmanın bir sonucu değil). Bu çalışma, bunun Bitcoin'in zincir adı verilen kamuya açık kaydındaki tek bir izini izler."
+  },
+  {
+   "kind": "text",
+   "en": "This study can't tell you what anything is priced in. It shows how recorded amounts are written: a round $50 could be a price, a purchase of $50 of bitcoin, change or a wallet default. So if you hear that prices are now set in bitcoin, rounding can't confirm it. If you hear that nobody counts in bitcoin, rounding can't settle that either: at one-dollar steps, round-bitcoin amounts still outnumber round-dollar ones. It isn't what any shop charges.",
+   "tr": "Bu çalışma, herhangi bir şeyin hangi birimde fiyatlandığını söyleyemez. Kaydedilen tutarların nasıl yazıldığını gösterir: yuvarlak bir 50 $ bir fiyat, 50 $'lık bir bitcoin alımı, para üstü ya da bir cüzdan varsayılanı olabilir. Dolayısıyla fiyatların artık bitcoin cinsinden belirlendiği söyleniyorsa, yuvarlaklık bunu doğrulayamaz. Kimsenin bitcoin cinsinden saymadığı söyleniyorsa, yuvarlaklık bunu da sonuca bağlayamaz: bir dolarlık adımlarda yuvarlak bitcoin tutarları yine de yuvarlak dolar tutarlarından fazladır. Bu, hiçbir dükkânın istediği bedel değildir."
+  },
+  {
+   "kind": "text",
+   "en": "Round bitcoin amounts fell from 21.5% to 6.7% of small amounts",
+   "tr": "Yuvarlak bitcoin tutarları, küçük tutarların %21,5'inden %6,7'sine geriledi"
+  },
+  {
+   "kind": "text",
+   "en": "Yearly share of small coins that fit fine bitcoin steps, plus early-years and recent-years averages",
+   "tr": "Küçük coin'lerin ince bitcoin adımlarına uyan yıllık payı, ayrıca ilk yıllar ve son yıllar ortalamaları"
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, log scale. Round to 0.00001 bitcoin falls from 37% in 2014 to 2.5% in 2026. Round to 0.0001 bitcoin falls from 31% to 0.9%. Round in dollars stays between 1.7% and 5.1% with no clear trend. It passes the 0.0001 line in 2021–22, falls behind in 2023–24, and is ahead again in 2025 and 2026.",
+   "tr": "Çizgi grafik, logaritmik ölçek. 0,00001 bitcoin'e yuvarlak olanlar 2014'te %37'den 2026'da %2,5'e düşüyor. 0,0001 bitcoin'e yuvarlak olanlar %31'den %0,9'a düşüyor. Dolar cinsinden yuvarlak olanlar belirgin bir eğilim olmadan %1,7 ile %5,1 arasında kalıyor. 2021–22'de 0,0001 çizgisini geçiyor, 2023–24'te geride kalıyor, 2025 ve 2026'da yeniden önde."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> both orange lines, bitcoin amounts round to about $10 (solid) and about $1 (dashed), end far below where they began. In 2025 the blue line, round in dollars (3.9%), is above solid orange (2.0%) and below dashed (5.6%). The 21.5% and 6.7% are averages of yearly shares on the dashed line. 2026 is partial.",
+   "tr": "<b>Nasıl okunur:</b> her iki turuncu çizgi, yani yaklaşık 10 $'a yuvarlak (düz) ve yaklaşık 1 $'a yuvarlak (kesikli) bitcoin tutarları, başladıkları yerin çok altında bitiyor. 2025'te dolar cinsinden yuvarlak olanları gösteren mavi çizgi (%3,9), düz turuncunun (%2,0) üzerinde, kesikli olanın (%5,6) altında. %21,5 ve %6,7, kesikli çizgideki yıllık payların ortalamalarıdır. 2026 kısmidir."
+  },
+  {
+   "kind": "text",
+   "en": "<button class=\"cbtn\" data-t=\"t1\">Show the numbers</button><button class=\"cbtn\" data-copy=\"csv1\">Copy data (CSV)</button>",
+   "tr": "<button class=\"cbtn\" data-t=\"t1\">Sayıları göster</button><button class=\"cbtn\" data-copy=\"csv1\">Veriyi kopyala (CSV)</button>"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, main run of December 10, 2026. Amounts under $100 in simple transactions (one or two amounts). 2026 is partial (January 1 to December 9).",
+   "tr": "Kaynak: The Economic Node, 10 Aralık 2026 ana çalıştırması. Basit işlemlerde (bir ya da iki tutar) 100 $ altı tutarlar. 2026 kısmidir (1 Ocak'tan 9 Aralık'a kadar)."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "Şaşırtıcı kısım"
+  },
+  {
+   "kind": "text",
+   "en": "Whether dollars or bitcoin \"win\" depends on a choice that looks technical: how round an amount must be to count as round in bitcoin. On the coarser test, multiples of 0.0001 bitcoin, dollars lead among small <dfn>outputs</dfn> (an output is a coin that a transaction creates). On the finer test, multiples of 0.00001 bitcoin, bitcoin does. We fixed both levels before running the test, and we report both.",
+   "tr": "Dolar mı, bitcoin mi “kazanıyor”, teknik görünen bir tercihe bağlıdır: bir tutarın bitcoin cinsinden yuvarlak sayılması için ne kadar yuvarlak olması gerektiği. Daha kaba testte, yani 0,0001 bitcoin'in katlarında, küçük <dfn>çıktılar</dfn> arasında dolar öndedir (çıktı, bir işlemin oluşturduğu coin'dir). Daha ince testte, yani 0,00001 bitcoin'in katlarında, bitcoin öndedir. Her iki düzeyi de testi yürütmeden önce belirledik ve ikisini de bildiriyoruz."
+  },
+  {
+   "kind": "text",
+   "en": "A second surprise: over the long run, most of the change in the gap is arithmetic from round-bitcoin amounts fading. Between 2015–19 and 2022–26 (averages of yearly shares), the coarser-test share fell by about 13 percentage points while the dollar share rose by less than 1. The last step, from 2024 to 2025, involved both: dollars up 2.3 points, bitcoin down 0.7, so dollars account for about three-quarters of that step. These numbers describe the change; they don't say why either share moved.",
+   "tr": "İkinci bir sürpriz: uzun vadede farkın değişiminin büyük kısmı, yuvarlak bitcoin tutarlarının azalmasından gelen aritmetiktir. 2015–19 ile 2022–26 arasında (yıllık payların ortalamaları), kaba test payı yaklaşık 13 yüzde puan düşerken dolar payı 1'den az arttı. Son adımda, 2024'ten 2025'e, ikisi de rol oynadı: dolar 2,3 puan arttı, bitcoin 0,7 düştü; dolayısıyla bu adımın yaklaşık dörtte üçü dolara aittir. Bu sayılar değişimi anlatır; bir payın neden hareket ettiğini söylemez."
+  },
+  {
+   "kind": "text",
+   "en": "Of large amounts, 10.9% were round in ten-dollar bitcoin steps, 0.4% in dollars",
+   "tr": "Büyük tutarların %10,9'u on dolarlık bitcoin adımlarında, %0,4'ü dolar cinsinden yuvarlaktı"
+  },
+  {
+   "kind": "text",
+   "en": "Share round in dollars or in bitcoin in 2025, by amount size, with one-dollar steps at 12.2% for large amounts",
+   "tr": "2025'te dolar ya da bitcoin cinsinden yuvarlak olanların payı, tutar büyüklüğüne göre; büyük tutarlarda bir dolarlık adımlar %12,2"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> in each size group, compare blue (round in dollars) with orange (round to 0.0001 bitcoin, about $10; the lighter bar, 0.00001). Dollars lead only under $100, and only against the solid orange. Part of the pattern may come from the bitcoin test: an amount below its step can't pass, and the test isn't equally strict at every size.",
+   "tr": "<b>Nasıl okunur:</b> her büyüklük grubunda mavi (dolar cinsinden yuvarlak) ile turuncu (0,0001 bitcoin'e yuvarlak, yaklaşık 10 $; daha açık çubuk 0,00001) karşılaştırılır. Dolar yalnızca 100 $ altında ve yalnızca düz turuncuya karşı öndedir. Örüntünün bir kısmı bitcoin testinden gelebilir: adımın altındaki bir tutar testi geçemez ve test her büyüklükte aynı katılıkta değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<button class=\"cbtn\" data-copy=\"csv2\">Copy data (CSV)</button>",
+   "tr": "<button class=\"cbtn\" data-copy=\"csv2\">Veriyi kopyala (CSV)</button>"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, main run. Calendar year 2025; 154.5 million outputs in simple transactions, valued at the day's close.",
+   "tr": "Kaynak: The Economic Node, ana çalıştırma. 2025 takvim yılı; basit işlemlerde, günün kapanış fiyatıyla değerlenmiş 154,5 milyon çıktı."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "En güçlü karşı argüman"
+  },
+  {
+   "kind": "text",
+   "en": "The two measures could be drifting for mechanical reasons, not behavioral ones. The bitcoin test is a fixed step of 0.0001 bitcoin. As the price rose, that step became a bigger share of a small amount. At a $100,000 price, amounts under about $10 can't pass it at all, and that cutoff moves with the price. The test grew mechanically stricter for small amounts.",
+   "tr": "İki ölçü, davranışsal değil mekanik nedenlerle kayıyor olabilir. Bitcoin testi, 0,0001 bitcoin'lik sabit bir adımdır. Fiyat yükseldikçe bu adım, küçük bir tutarın daha büyük bir payı hâline geldi. 100.000 $ fiyatında yaklaşık 10 $ altındaki tutarlar testi hiç geçemez ve bu eşik fiyatla birlikte hareket eder. Test, küçük tutarlar için mekanik olarak daha katı hâle geldi."
+  },
+  {
+   "kind": "text",
+   "en": "When bitcoin swings within a day, a $50 amount can go uncounted. We repeated the comparison on calm days, when the price moves less. Under the cutoff fixed in advance (a daily range under about 3%), dollars still lead from 2025 on calm days. Our code's choice of group was set before the run but is not in the written amendment (see <a href=\"#calm-day\">the calm-day check</a>). The fixed-step effect remains untested. What remains open is how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.",
+   "tr": "Bitcoin gün içinde dalgalandığında 50 $'lık bir tutar sayılmadan kalabilir. Karşılaştırmayı, fiyatın daha az hareket ettiği sakin günlerde tekrarladık. Önceden belirlenen eşikle (yaklaşık %3'ün altında günlük aralık), dolar 2025'ten itibaren sakin günlerde de öndedir. Kodumuzun grup seçimi çalıştırmadan önce belirlendi, ancak yazılı değişikliğin içinde yer almıyor (bkz. <a href=\"#calm-day\">sakin gün kontrolü</a>). Sabit adım etkisi sınanmamıştır. Açık kalan, düşüşün ve büyüklük örüntüsünün ne kadarını sabit adımın açıkladığı ve yuvarlak bir 50 $'ın bir fiyat mı yoksa 50 $'lık bir bitcoin alımı mı olduğudur."
+  },
+  {
+   "kind": "text",
+   "en": "How we measured, in short",
+   "tr": "Nasıl ölçtük, kısaca"
+  },
+  {
+   "kind": "text",
+   "en": "Amounts set in a currency tend to be round in that currency, which is the trace this study follows. Take $50. An amount within 1% of $50 at that day's closing price counts as round in dollars. From that count we subtract the number expected there by chance. Other round dollar figures are treated the same way. An exact multiple of 0.0001 bitcoin counts as round in bitcoin. We also report a finer level, ten times smaller. Simple transactions are those with one or two amounts, and not one amount made from three or more inputs.",
+   "tr": "Bir para biriminde belirlenen tutarlar o para biriminde yuvarlak olma eğilimindedir; bu çalışmanın izlediği iz budur. 50 $'ı ele alalım. O günün kapanış fiyatıyla 50 $'ın %1'i içinde kalan bir tutar dolar cinsinden yuvarlak sayılır. Bu sayımdan, orada şansla beklenen sayıyı çıkarırız. Diğer yuvarlak dolar rakamları da aynı şekilde ele alınır. 0,0001 bitcoin'in tam katı olan bir tutar bitcoin cinsinden yuvarlak sayılır. On kat daha ince bir düzeyi de bildiriyoruz. Basit işlemler, bir ya da iki tutarı olan işlemlerdir; üç veya daha fazla girdiden oluşan tek bir tutarı olanlar değildir."
+  },
+  {
+   "kind": "text",
+   "en": "The full method, including which amounts are counted, is in <a href=\"#how-we-measured\">Methods and full results</a>.",
+   "tr": "Hangi tutarların sayıldığı dâhil tam yöntem, <a href=\"#how-we-measured\">Yöntemler ve tüm sonuçlar</a> bölümündedir."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "Neyi söyleyemiyoruz"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Outputs, not payments.</b> We count coins created by transactions, and change returned to the sender is included. This data can't separate it.",
+   "tr": "<b>Ödemeler değil, çıktılar.</b> İşlemlerin oluşturduğu coin'leri sayıyoruz; göndericiye geri dönen para üstü de dâhildir. Bu veri onu ayıramaz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lightning and exchange accounts leave gaps.</b> Payments over Lightning, a payment network built on Bitcoin, or inside an exchange account aren't visible one by one on the chain. People who count in small bitcoin units may have moved their small payments there as fees rose, which would lower on-chain bitcoin rounding.",
+   "tr": "<b>Lightning ve borsa hesapları boşluk bırakır.</b> Bitcoin üzerinde kurulu bir ödeme ağı olan Lightning üzerinden ya da bir borsa hesabı içinde yapılan ödemeler zincirde tek tek görünmez. Küçük bitcoin birimleriyle sayan kişiler, ücretler yükseldikçe küçük ödemelerini oraya taşımış olabilir; bu da zincir üstü bitcoin yuvarlamasını azaltırdı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Buying bitcoin or paying a price?</b> A round $50 could be someone buying $50 of bitcoin, or a wallet with dollar entry, not a $50 price.",
+   "tr": "<b>Bitcoin almak mı, fiyat ödemek mi?</b> Yuvarlak bir 50 $, 50 $'lık bitcoin alan biri ya da dolar girişli bir cüzdan olabilir; 50 $'lık bir fiyat olmak zorunda değildir."
+  },
+  {
+   "kind": "text",
+   "en": "The full list of limits is in <a href=\"#limits\">Methods and full results</a>.",
+   "tr": "Sınırlılıkların tam listesi <a href=\"#limits\">Yöntemler ve tüm sonuçlar</a> bölümündedir."
+  },
+  {
+   "kind": "text",
+   "en": "What comes next",
+   "tr": "Sırada ne var"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>Sıradaki sorular</b> (bunlar gelecek çalışmalar listemizi besler):"
+  },
+  {
+   "kind": "text",
+   "en": "Does a bitcoin rounding test that scales with the amount tell the same story?",
+   "tr": "Tutarla ölçeklenen bir bitcoin yuvarlama testi aynı hikâyeyi mi anlatır?"
+  },
+  {
+   "kind": "text",
+   "en": "Do recurring payments stay fixed in dollars or in bitcoin?",
+   "tr": "Yinelenen ödemeler dolar cinsinden mi, bitcoin cinsinden mi sabit kalır?"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "Sorular"
+  },
+  {
+   "kind": "text",
+   "en": "Is bitcoin used as a unit of account?",
+   "tr": "Bitcoin bir hesap birimi olarak kullanılıyor mu?"
+  },
+  {
+   "kind": "text",
+   "en": "This one measure can't say. In 2025, 2.0% of small simple outputs were round to 0.0001 bitcoin, against 3.9% round in dollars. Counting multiples of 0.00001 too, bitcoin rounding reaches 5.6%, down from a yearly average of about 21% in 2015–19. Rounding shows how amounts were written, not what people intended or which unit anything is priced in.",
+   "tr": "Bu tek ölçü bunu söyleyemez. 2025'te küçük basit çıktıların %2,0'ı 0,0001 bitcoin'e yuvarlaktı; dolar cinsinden yuvarlak olanlar %3,9'du. 0,00001'in katları da sayıldığında bitcoin yuvarlaması %5,6'ya ulaşır; bu oran, 2015–19'daki yıllık ortalama yaklaşık %21'in altındadır. Yuvarlaklık, tutarların nasıl yazıldığını gösterir; insanların neyi amaçladığını ya da herhangi bir şeyin hangi birimde fiyatlandığını göstermez."
+  },
+  {
+   "kind": "text",
+   "en": "How do you know which currency an amount is round in?",
+   "tr": "Bir tutarın hangi para biriminde yuvarlak olduğunu nasıl bilirsiniz?"
+  },
+  {
+   "kind": "text",
+   "en": "An output within 1% of a round dollar figure (1, 2, 2.5 or 5 × 10ⁿ dollars) at that day's closing price counts as round in dollars, after subtracting the number expected there by chance. The reported share is an estimate based on neighboring bands, not a count of identified dollar-round amounts. An exact multiple of 0.0001 bitcoin counts as round in bitcoin. We also report the finer level, multiples of 0.00001.",
+   "tr": "O günün kapanış fiyatıyla yuvarlak bir dolar rakamının (1, 2, 2,5 veya 5 × 10ⁿ dolar) %1'i içinde kalan bir çıktı dolar cinsinden yuvarlak sayılır; orada şansla beklenen sayı çıkarılır. Bildirilen pay, komşu bantlara dayanan bir tahmindir, dolar cinsinden yuvarlak olduğu belirlenmiş tutarların sayımı değildir. 0,0001 bitcoin'in tam katı olan bir çıktı bitcoin cinsinden yuvarlak sayılır. Daha ince düzeyi, yani 0,00001'in katlarını da bildiriyoruz."
+  },
+  {
+   "kind": "text",
+   "en": "Why report two bitcoin levels?",
+   "tr": "Neden iki bitcoin düzeyi bildiriyorsunuz?"
+  },
+  {
+   "kind": "text",
+   "en": "We fixed in advance that the headline uses multiples of 0.0001 bitcoin and that the finer 0.00001 result is shown beside it. That ordering is for amounts under $100 in simple transactions in 2025; it isn't a rule for every size or year. At the finer level bitcoin rounding still leads. We say so rather than pick the level that flatters one answer.",
+   "tr": "Ana sonucun 0,0001 bitcoin'in katlarını kullanacağını ve yanında daha ince 0,00001 sonucunun gösterileceğini önceden belirledik. Bu sıralama, 2025'te basit işlemlerdeki 100 $ altı tutarlar içindir; her büyüklük ya da yıl için bir kural değildir. İnce düzeyde bitcoin yuvarlaması hâlâ öndedir. Bir yanıtı iyi gösteren düzeyi seçmek yerine bunu söylüyoruz."
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify who sends the money?",
+   "tr": "Parayı kimin gönderdiğini belirliyor musunuz?"
+  },
+  {
+   "kind": "text",
+   "en": "No. We count amounts and dates across eligible outputs and publish totals only. No addresses, people or companies are identified.",
+   "tr": "Hayır. Uygun çıktılar üzerinden tutarları ve tarihleri sayıyor, yalnızca toplamları yayımlıyoruz. Hiçbir adres, kişi ya da şirket belirlenmez."
+  },
+  {
+   "kind": "text",
+   "en": "Why do large outputs look different?",
+   "tr": "Büyük çıktılar neden farklı görünüyor?"
+  },
+  {
+   "kind": "text",
+   "en": "About 11% of large simple outputs are exact multiples of 0.0001 bitcoin, such as 0.25 or 1.5 bitcoin, against 0.4% round in dollars. Most are round in neither: at most about 16% of large outputs sit near a round dollar figure or on the finer 0.00001 grid (raw counts, before any adjustment). Small outputs can fall below the 0.0001 grid, large ones never do, and the chain can't tell savings from payments or moves between accounts. So we don't read this as evidence of pricing either way.",
+   "tr": "Büyük basit çıktıların yaklaşık %11'i 0,25 ya da 1,5 bitcoin gibi 0,0001 bitcoin'in tam katıdır; dolar cinsinden yuvarlak olanlar %0,4'tür. Çoğu ikisinde de yuvarlak değildir: büyük çıktıların en fazla yaklaşık %16'sı yuvarlak bir dolar rakamına yakındır ya da daha ince 0,00001 ızgarasındadır (herhangi bir düzeltmeden önceki ham sayımlar). Küçük çıktılar 0,0001 ızgarasının altına düşebilir, büyükler asla düşmez ve zincir, tasarrufu ödemelerden ya da hesaplar arası aktarımlardan ayıramaz. Bu yüzden bunu, iki yönde de fiyatlamanın kanıtı olarak okumuyoruz."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "Bu sayılar değişecek mi?"
+  },
+  {
+   "kind": "text",
+   "en": "No. The published numbers come from one run of code fixed in advance, with data through December 9, 2026. We plan to compare them with newer blocks. Any change would be published as a new, dated version, with the original kept.",
+   "tr": "Hayır. Yayımlanan sayılar, 9 Aralık 2026'ya kadar olan verilerle, önceden belirlenmiş kodun tek bir çalıştırmasından geliyor. Bunları daha yeni bloklarla karşılaştırmayı planlıyoruz. Herhangi bir değişiklik, aslı korunarak tarihli yeni bir sürüm olarak yayımlanır."
+  },
+  {
+   "kind": "attr",
+   "en": "Related research",
+   "tr": "İlgili araştırmalar"
+  },
+  {
+   "kind": "text",
+   "en": "Related research",
+   "tr": "İlgili araştırmalar"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Built on by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>.",
+   "tr": "<b>Bu çalışmayı temel alan araştırma:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [Bitcoin tutarları, yuvarlak dolar rakamlarıyla örtüşüyor mu?]."
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "Sonraki adım"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "Sonraki adım"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>Araştırmayı keşfedin.</b> <a href=\"/research/\">Araştırma kaydındaki diğer çalışmalara ve bulgulara göz atın.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "Sonraki bulguyu alın"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "Sonraki bulguyu alın"
+  },
+  {
+   "kind": "text",
+   "en": "Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. Or follow by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "Her yeni çalışma e-postayla: bir soru, tek cümlelik bir yanıt ve bir grafik. Ücretsiz ve asla fiyat tahmini içermez. Ya da <a href=\"/feed.xml\">RSS</a> ve <a href=\"/subscribe/\">diğer kanallarımızla</a> takip edin."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/does-anyone-price-in-bitcoin/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">E-posta adresi</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/does-anyone-price-in-bitcoin/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Abone ol</button>"
+  },
+  {
+   "kind": "text",
+   "en": "One short email on Mondays, only in weeks with a new study. Unsubscribe in one click. We never sell addresses.",
+   "tr": "Pazartesi günleri kısa bir e-posta, yalnızca yeni bir çalışmanın olduğu haftalarda. Tek tıkla abonelikten çıkın. Adresleri asla satmıyoruz."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">Definitions, the frozen tests and their results, the calm-day check, sensitivity tables, prior work and how this was checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">Yöntemler ve tüm sonuçlar</span><span class=\"ld\">Tanımlar, dondurulmuş testler ve sonuçları, sakin gün kontrolü, duyarlılık tabloları, önceki çalışmalar ve bunun nasıl kontrol edildiği. Uzmanlar için; yukarıdaki makale kendi başına yeterlidir.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "Yöntemler ve tüm sonuçlar"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "Yöntemler ve tüm sonuçlar"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "Teknik özet <span>yöntemler ve başlıca sonuçlar</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Using every block from 0 to 979,414, we classify outputs of 1,000 sats or more (excluding OP_RETURN and coinbase outputs, on days with a price) as round in dollars or round in bitcoin. Round in dollars means within ±1% of 1, 2, 2.5 or 5 × 10ⁿ USD at the daily close, net of a chance baseline from bands 3–5% away. Round in bitcoin means an exact multiple of 10,000 or 1,000 sats. We split outputs by transaction shape and dollar size. Predictions were frozen and timestamped before the second scan's outputs were opened, and tested in a single run. Among small outputs in simple transactions, the dollar share exceeds the 10,000-sat share in 2025 and 2026, but not the 1,000-sat share. The 1,000-sat share fell from a mean of 21.5% in 2015–19 to 6.7% in 2022–26. It stays down when July–September 2015 is excluded (a calendar window; gambling, faucet and spam outputs were not identified by type) or the period starts in 2016 (both pre-registered), and under an exploratory denominator sensitivity for token outputs. The dollar share averaged 3.50% in 2022–26 against 2.75% in 2015–19, while the 10,000-sat share fell from 16.24% to 2.99%. Outcome under the protocol's table: \"confirmed, narrower\", which here means a pre-specified check on previously explored data.",
+   "tr": "0'dan 979.414'e kadar her bloğu kullanarak, 1.000 sats ya da daha büyük çıktıları (OP_RETURN ve coinbase çıktıları hariç, fiyatı olan günlerde) dolar cinsinden yuvarlak ya da bitcoin cinsinden yuvarlak olarak sınıflandırıyoruz. Dolar cinsinden yuvarlak, günlük kapanışta (1, 2, 2,5 veya 5) × 10ⁿ USD tutarının ±%1'i içinde olmak demektir; %3–5 uzaklıktaki bantlardan alınan bir şans taban çizgisi çıkarılır. Bitcoin cinsinden yuvarlak, 10.000 ya da 1.000 sats'ın tam katı demektir. Çıktıları işlem biçimine ve dolar büyüklüğüne göre ayırıyoruz. Tahminler, ikinci taramanın çıktıları açılmadan önce donduruldu, bu tahminlere zaman damgası vuruldu ve tek bir çalıştırmada sınandı. Basit işlemlerdeki küçük çıktılar arasında dolar payı 2025 ve 2026'da 10.000 sats payını aşıyor, ancak 1.000 sats payını aşmıyor. 1.000 sats payı, 2015–19'da ortalama %21,5'ten 2022–26'da %6,7'ye düştü. Temmuz–Eylül 2015 çıkarıldığında (bir takvim penceresi; kumar, faucet ve spam çıktıları türlerine göre belirlenmedi) ya da dönem 2016'da başladığında (ikisi de ön kayıt kapsamındaydı) ve token çıktıları için keşfe dayalı bir payda duyarlılık analizinde düşük kalıyor. Dolar payı 2022–26'da ortalama %3,50 iken 2015–19'da %2,75 idi; 10.000 sats payı ise %16,24'ten %2,99'a düştü. Protokolün tablosuna göre sonuç: \"doğrulandı, daha dar\"; bu burada, daha önce incelenmiş veriler üzerinde önceden belirlenmiş bir kontrol anlamına gelir."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "Araştırma sonucu ne anlama geliyor"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Predictions held, in narrower form: a pre-specified check on previously explored data.</b> The protocol's outcome table names this class \"confirmed, narrower\". The predictions were fixed and timestamped on Bitcoin before the second scan's outputs were opened, but the first scan had already explored the same blockchain, so this is not a held-out confirmation.",
+   "tr": "<span class=\"label\">Araştırma sonucu</span> <b>Tahminler daha dar bir biçimde tuttu: daha önce incelenmiş veriler üzerinde önceden belirlenmiş bir kontrol.</b> Protokolün sonuç tablosu bu sınıfa \"doğrulandı, daha dar\" adını verir. Tahminler, ikinci taramanın çıktıları açılmadan önce sabitlendi ve bu tahminlere Bitcoin üzerinde zaman damgası vuruldu; ancak ilk tarama aynı blokzinciri zaten incelemişti, dolayısıyla bu, ayrılmış verilerle doğrulama değildir."
+  },
+  {
+   "kind": "text",
+   "en": "Our words: \"confirmed, narrower\" is an outcome class the protocol set before the run. \"Round in dollars\" is always the net share: outputs near a round dollar figure minus the share expected there by chance. \"Simple\", \"batch\" and \"consolidation\" are transaction shapes, defined below. \"Calm days\" are days with a small price range. \"Territory\" is our own grouping of research areas.",
+   "tr": "Kendi sözcüklerimiz: “doğrulandı, daha dar”, protokolün çalıştırmadan önce belirlediği bir sonuç sınıfıdır. “Dolar cinsinden yuvarlak” her zaman net paydır: yuvarlak bir dolar rakamına yakın çıktılar eksi orada şansla beklenen pay. “Basit”, “toplu” ve “birleştirme”, aşağıda tanımlanan işlem biçimleridir. “Sakin günler”, fiyat aralığının küçük olduğu günlerdir. “Alan”, araştırma konularına ilişkin kendi gruplamamızdır."
+  },
+  {
+   "kind": "text",
+   "en": "Multiple tests: six tests (T1 to T6) and two amendment checks (A1, A2), each a pass or fail on its own rule, combined by the protocol's outcome table. No correction for multiple tests was made; the amendment says its two checks are reported without further adjustment. The yearly shares are counts over all eligible outputs, so they carry no sampling interval; only the calm-day comparison has intervals.",
+   "tr": "Çoklu testler: altı test (T1–T6) ve iki değişiklik kontrolü (A1, A2); her biri kendi kuralına göre ayrı ayrı geçer ya da kalır ve protokolün sonuç tablosuyla birleştirilir. Çoklu testler için düzeltme yapılmadı; değişiklik, iki kontrolünün ek bir düzeltme olmadan bildirildiğini belirtir. Yıllık paylar, uygun tüm çıktılar üzerindeki sayımlardır, dolayısıyla örnekleme aralığı taşımazlar; yalnızca sakin gün karşılaştırmasında aralıklar vardır."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Human economic behavior · Every Bitcoin block from 0 to 979,414; outputs on days with a price, August 16, 2010 to December 9, 2026 · Outputs in simple transactions · Data from our own full node",
+   "tr": "Alan: İnsan ekonomik davranışı · 0'dan 979.414'e kadar her Bitcoin bloğu; fiyatı olan günlerdeki çıktılar, 16 Ağustos 2010 – 9 Aralık 2026 · Basit işlemlerdeki çıktılar · Kendi tam düğümümüzden veriler"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Outcome: the protocol's class \"confirmed, narrower\",</b> which here means a pre-specified check on previously explored data. We wrote our predictions down and timestamped them on Bitcoin before the second scan's outputs were opened, then ran the tests once. The first scan's exploratory results were already known, and the protocol discloses them: the first scan suggested the predictions, the second tested them.",
+   "tr": "<b>Sonuç: protokolün \"doğrulandı, daha dar\" sınıfı;</b> bu burada, daha önce incelenmiş veriler üzerinde önceden belirlenmiş bir kontrol anlamına gelir. Tahminlerimizi yazdık ve ikinci taramanın çıktıları açılmadan önce Bitcoin üzerinde zaman damgası vurduk, ardından testleri bir kez çalıştırdık. İlk taramanın keşfe dayalı sonuçları zaten biliniyordu ve protokol bunları açıklar: ilk tarama tahminleri önerdi, ikincisi onları sınadı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Effect sizes:</b> this protocol was frozen before December 11, 2026, so it does not state the smallest effect that would matter or the smallest the test could detect. Our methods page says such studies state them afterwards; for this study that statement is not written yet; it will be added in a later version.",
+   "tr": "<b>Etki büyüklükleri:</b> bu protokol 11 Aralık 2026'dan önce donduruldu; bu nedenle önemli olacak en küçük etkiyi ya da testin saptayabileceği en küçük etkiyi belirtmez. Yöntemler sayfamız, bu tür çalışmaların bunları sonradan belirttiğini söyler; bu çalışma için bu açıklama henüz yazılmadı; sonraki bir sürüme eklenecek."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Held (pre-specified check):</b> among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026. The 1,000-sat share fell from 2015–19 to 2022–26, also with July–September 2015 excluded (a calendar window, not identified spam) and when the comparison starts in 2016. The 10,000-sat share fell too (descriptive, not a test). Large outputs are round in bitcoin far more often than in dollars.",
+   "tr": "<b>Tuttu (önceden belirlenmiş kontrol):</b> basit işlemlerdeki küçük çıktılar arasında, net yuvarlak-dolar payı 2025 ve 2026'da 10.000 sats payının üzerindedir. 1.000 sats payı 2015–19'dan 2022–26'ya düştü; Temmuz–Eylül 2015 çıkarıldığında (bir takvim penceresi, belirlenmiş spam değil) da, karşılaştırma 2016'da başladığında da. 10.000 sats payı da düştü (betimleyici, test değil). Büyük çıktılar, dolar cinsinden olduğundan çok daha sık bitcoin cinsinden yuvarlaktır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Did not hold:</b> the dollar lead at the 1,000-sat level. Bitcoin rounding still leads there.",
+   "tr": "<b>Tutmadı:</b> 1.000 sats düzeyinde dolar üstünlüğü. Orada bitcoin yuvarlaması hâlâ önde."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Why \"narrower\":</b> the protocol's outcome table gives that label when the main crossover and the decline hold but the finer bitcoin test does not. The claim is limited to the 10,000-sat comparison, and the 1,000-sat result is stated beside it everywhere.",
+   "tr": "<b>Neden \"daha dar\":</b> protokolün sonuç tablosu bu etiketi, ana kesişme ve düşüş tutarken daha ince bitcoin düzeyine ilişkin tahmin tutmuyorsa verir. İddia 10.000 sats karşılaştırmasıyla sınırlıdır ve 1.000 sats sonucu her yerde yanında belirtilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Implementation details that affect interpretation:</b> the calm-day check used a population, price input and dating rule set in our code before the run, which differ from the amendment in ways disclosed below, so its results are implementation variants of A2, not the amendment's own test. It gave the same crossover year, 2025, for our primary group (simple transactions) and for all shapes except consolidations. On calm days dollars were also ahead in 2020–22 among simple transactions, and 2023–24 were tied.",
+   "tr": "<b>Yorumu etkileyen uygulama ayrıntıları:</b> sakin gün kontrolü, çalıştırmadan önce kodumuzda belirlenen bir popülasyon, fiyat girdisi ve tarihleme kuralı kullandı; bunlar değişiklikten aşağıda açıklanan biçimlerde ayrılır, dolayısıyla sonuçları A2'nin uygulama varyantlarıdır, değişikliğin kendi testi değildir. Birincil grubumuz (basit işlemler) ve birleştirmeler dışındaki tüm biçimler için aynı geçiş yılını, 2025'i verdi. Sakin günlerde basit işlemler arasında dolar 2020–22'de de öndeydi, 2023–24 ise başa baş idi."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "Bulgular ve durumları"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "Her ana sonucun kalıcı bir kimliği vardır; böylece alıntılanabilir ve izlenebilir. Tür, iddianın ne tür olduğunu söyler: gözlem zincirin gösterdiğini sayar, sınıflandırma sonuçları önceden belirlenmiş kurallarla ayırır, çıkarım sayılan verinin ötesine istatistiksel bir kontrolle ulaşır, yorum ise örüntünün ne anlama geldiğini okur. Durum yalnızca sonraki kanıtlar bir bulguyu tekrarladığında, kapsamını sınırladığında ya da bulguyla çeliştiğinde değişir; bu rapor asla yeniden yazılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">Bulgu 1</a> · Gözlem · <b>Destekleniyor</b></span><br>2025'te basit işlemlerdeki küçük çıktıların (100 $ altı) %3,9'u dolar cinsinden yuvarlaktı (şansa göre düzeltilmiş) ve %2,0'ı 10.000 sats'ın tam katıydı."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 2</a> · Observation · <b>Supported</b></span><br>Counted down to 1,000 sats, 5.6% of the same outputs were round in bitcoin, so bitcoin rounding still leads at that finer level.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">Bulgu 2</a> · Gözlem · <b>Destekleniyor</b></span><br>1.000 sats'ın tam katları da sayıldığında, aynı çıktıların %5,6'sı bitcoin cinsinden yuvarlaktı; yani bu daha ince adımda bitcoin cinsinden yuvarlaklık hâlâ önde."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 3</a> · Observation · <b>Supported</b></span><br>The share of small simple outputs round to 1,000 sats, averaged over yearly shares, was 21.5% in 2015–19 and 6.7% in 2022–26 (2026 partial).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">Bulgu 3</a> · Gözlem · <b>Destekleniyor</b></span><br>1.000 sats'ın tam katı olan küçük basit çıktıların payı, yıllık payların ortalaması olarak, 2015–19'da %21,5 ve 2022–26'da %6,7 idi (2026 kısmi)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F3\">Finding 4</a> · Observation · <b>Supported</b></span><br>The decline holds with July–September 2015 excluded (a calendar window, not identified spam) and when the comparison starts in 2016.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F3\">Bulgu 4</a> · Gözlem · <b>Destekleniyor</b></span><br>Düşüş, Temmuz–Eylül 2015 çıkarıldığında (bir takvim penceresi, belirlenmiş spam değil) ve karşılaştırma 2016'da başladığında da geçerlidir."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F4\">Finding 5</a> · Observation · <b>Supported</b></span><br>Among large outputs (over $10,000) in simple transactions in 2025, 10.9% were round to 10,000 sats against 0.4% round in dollars.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">Bulgu 5</a> · Gözlem · <b>Destekleniyor</b></span><br>2025'te basit işlemlerdeki büyük çıktıların (10.000 $ üstü) %10,9'u 10.000 sats'ın tam katıydı; dolar cinsinden yuvarlak olanlar %0,4'tü."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I4\">Finding 6</a> · Inference · <b>Supported</b></span><br>Within the observed years, the dollar lead that lasts starts in 2025 on all days and on calm days alike (our implemented dating rule); on calm days dollars were also ahead in 2020–22, and 2023–24 were too close to call.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I4\">Bulgu 6</a> · Çıkarım · <b>Destekleniyor</b></span><br>Gözlenen yıllar içinde kalıcı dolar üstünlüğü, tüm günlerde de sakin günlerde de 2025'te başlar (uyguladığımız tarihleme kuralı); sakin günlerde dolar 2020–22'de de öndeydi, 2023–24 ise hangisinin önde olduğunu söyleyemeyecek kadar yakındı."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F6\">Finding 7</a> · Classification · <b>Supported</b></span><br>Research outcome: predictions held, narrower (the protocol&#x27;s class &quot;confirmed, narrower&quot;; a pre-specified check on previously explored data). The dollar lead holds against 10,000-sat rounding, not against 1,000-sat rounding.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F6\">Bulgu 7</a> · Sınıflandırma · <b>Destekleniyor</b></span><br>Araştırma sonucu: tahminler tuttu, ancak daha dar bir kapsamda (protokolün &quot;doğrulandı, daha dar&quot; sınıfı; daha önce incelenmiş veriler üzerinde önceden belirlenmiş bir kontrol). Dolar üstünlüğü 10.000 sats yuvarlamasına karşı geçerlidir, 1.000 sats yuvarlamasına karşı değil."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">Finding 8</a> · Interpretation · <b>Supported</b></span><br>At ten-dollar bitcoin steps, small on-chain outputs were round in dollars more often than in bitcoin in 2025; at one-dollar steps bitcoin led. This is not evidence of amounts chosen in dollars or of prices set in dollars.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">Bulgu 8</a> · Yorum · <b>Destekleniyor</b></span><br>On dolarlık bitcoin adımlarında, küçük zincir üstü çıktılar 2025'te bitcoin cinsinden olduğundan daha sık dolar cinsinden yuvarlaktı; bir dolarlık adımlarda bitcoin öndeydi. Bu, tutarların dolar cinsinden seçildiğinin ya da fiyatların dolar cinsinden belirlendiğinin kanıtı değildir."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I3\">Finding 9</a> · Interpretation · <b>Unresolved</b></span><br>Custody, exchange and treasury movements are possible sources of the bitcoin rounding of large outputs, among others; none is identified here, and it is not evidence of pricing.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I3\">Bulgu 9</a> · Yorum · <b>Çözülmedi</b></span><br>Saklama, borsa ve hazine hareketleri, başkaları arasında, büyük çıktıların bitcoin yuvarlamasının olası kaynaklarıdır; burada hiçbiri belirlenmedi ve bu, fiyatlamanın kanıtı değildir."
+  },
+  {
+   "kind": "text",
+   "en": "All seven limits",
+   "tr": "Yedi sınırlılığın tamamı"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Outputs, not payments.</b> We count coins created by transactions, and change outputs are included. Change can land in the bitcoin count, near a round dollar figure, or in the background band, so it could shift either share. This data can't separate it.",
+   "tr": "<b>Ödemeler değil, çıktılar.</b> İşlemlerin oluşturduğu coin'leri sayıyoruz ve para üstü çıktıları da dahildir. Para üstü bitcoin sayımına, yuvarlak bir dolar rakamının yakınına ya da arka plan bandına düşebilir; dolayısıyla her iki payı da değiştirebilir. Bu veri onu ayıramaz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lightning and exchange accounts leave gaps.</b> Payments over Lightning or inside custodial accounts aren't visible one by one on the chain; only the transactions that fund or settle them are. People who count in sats may have moved their small payments there as fees rose, which would lower on-chain bitcoin rounding; this is a hypothesis, not a finding. These are small <i>on-chain</i> outputs only.",
+   "tr": "<b>Lightning ve borsa hesapları boşluk bırakır.</b> Lightning üzerinden ya da saklama hesapları içinde yapılan ödemeler zincirde tek tek görünmez; yalnızca onları fonlayan ya da sonuçlandıran işlemler görünür. Sats cinsinden sayan kişiler, ücretler yükseldikçe küçük ödemelerini oraya taşımış olabilir; bu da zincir üstü bitcoin yuvarlamasını azaltırdı; bu bir hipotezdir, bulgu değil. Bunlar yalnızca küçük <i>zincir üstü</i> çıktılardır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Buying bitcoin or paying a price?</b> A round $50 could be someone buying $50 of bitcoin, or a wallet with dollar entry, not a $50 price. Service conventions can move either share without any change in pricing: exchange withdrawals and payouts, wallet defaults, fee deduction and coin selection.",
+   "tr": "<b>Bitcoin satın almak mı, fiyat ödemek mi?</b> Yuvarlak bir 50 $, birinin 50 $'lık bitcoin satın almasından ya da tutarın dolar cinsinden girilebildiği bir cüzdandan kaynaklanıyor olabilir; 50 $'lık bir fiyat olmayabilir. Hizmet gelenekleri, fiyatlamada hiçbir değişiklik olmadan her iki payı da oynatabilir: borsa çekimleri ve ödemeleri, cüzdan varsayılanları, ücret kesintisi ve coin seçimi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>An output can count in both units.</b> When the price sits near a round dollar figure, round-bitcoin amounts also look round in dollars (at $100,000, 10,000 sats is $10). We have no evidence on whether the chance correction offsets this.",
+   "tr": "<b>Bir çıktı iki birimde de sayılabilir.</b> Fiyat yuvarlak bir dolar rakamına yakın olduğunda, yuvarlak bitcoin tutarları dolar cinsinden de yuvarlak görünür (100.000 $'da 10.000 sats 10 $ eder). Şansa göre düzeltmenin bunu dengeleyip dengelemediğine dair kanıtımız yok."
+  },
+  {
+   "kind": "text",
+   "en": "<b>When did dollars pull ahead?</b> On all days, dollars lead in every year since 2025 (2026 partial), and also led in 2021 and 2022. On calm days dollars were ahead in 2020–22 as well, and 2023–24 were too close to call. The rule we set in advance therefore dates the lasting lead to 2025. Inscriptions (pictures and text stored on the chain) and tokens may have affected 2023–24; these are hypotheses this data can't test.",
+   "tr": "<b>Dolar ne zaman öne geçti?</b> Tüm günler birlikte alındığında dolar, 2025'ten bu yana her yıl önde (2026 kısmi) ve 2021 ile 2022'de de önde idi. Sakin günlerde dolar 2020–22'de de öndeydi, 2023–24'te ise iki pay birbirine o kadar yakındı ki hangisinin önde olduğu belirlenemedi. Bu yüzden önceden belirlediğimiz kural kalıcı üstünlüğü 2025'e tarihler. Inscription'lar (zincirde saklanan resim ve metinler) ile token'lar 2023–24'ü etkilemiş olabilir; bunlar bu verinin sınayamadığı hipotezlerdir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Token outputs.</b> The count of small outputs jumps in 2024 and 2026. The timing fits token protocols, but this data can't identify them. If every output above the 2022 level is assumed to carry no bitcoin rounding, the decline still holds: 21.5% in 2015–19 against 8.7% in 2022–26. That is a check under one assumption, not a limit on the true token effect (see <a href=\"#evidence\">Methods and full results</a>).",
+   "tr": "<b>Token çıktıları.</b> Küçük çıktıların sayısı 2024 ve 2026'da sıçrıyor. Zamanlama token protokolleriyle uyumlu, ancak bu veri onları belirleyemez. Çıktı sayısında 2022 düzeyini aşan kısmın tamamının bitcoin yuvarlaması taşımadığı varsayılsa bile düşüş geçerli kalır: 2015–19'da %21,5'e karşılık 2022–26'da %8,7. Bu, tek bir varsayım altında yapılan bir kontroldür; gerçek token etkisi için bir sınır belirlemez (bkz. <a href=\"#evidence\">Yöntemler ve tüm sonuçlar</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Same chain, second reading.</b> The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample. It tests predictions fixed in advance, using splits the earlier scan didn't have.",
+   "tr": "<b>Aynı zincir, ikinci okuma.</b> Tahminlerimizi sınayan tarama, onları öneren önceki taramayla aynı blokzinciri yeniden okudu; dolayısıyla bağımsız bir örneklem değildir. Önceki taramada bulunmayan veri bölümlemelerini kullanarak, önceden belirlenmiş tahminleri sınar."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "Tanımlar"
+  },
+  {
+   "kind": "text",
+   "en": "Output counted",
+   "tr": "Sayılan çıktı"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction output of 1,000 sats or more, not OP_RETURN, not from a coinbase transaction, on a day with a closing price (from August 16, 2010). Change outputs are included: nothing separates them",
+   "tr": "1.000 sats ya da daha büyük, OP_RETURN olmayan, bir coinbase işleminden gelmeyen ve kapanış fiyatı olan bir günde (16 Ağustos 2010'dan itibaren) bir işlem çıktısı. Para üstü çıktıları dahildir: kullanılan veriler onları diğer çıktılardan ayıramaz"
+  },
+  {
+   "kind": "text",
+   "en": "Simple transaction",
+   "tr": "Basit işlem"
+  },
+  {
+   "kind": "text",
+   "en": "One or two outputs, not a consolidation. Batch: ten or more outputs. Consolidation: one output from three or more inputs",
+   "tr": "Bir ya da iki çıktı, birleştirme değil. Toplu işlem: on ya da daha fazla çıktı. Birleştirme: üç ya da daha fazla girdiden tek çıktı"
+  },
+  {
+   "kind": "text",
+   "en": "Size class",
+   "tr": "Büyüklük sınıfı"
+  },
+  {
+   "kind": "text",
+   "en": "Dollar value at the day's close: small under $100, mid $100–10,000, large over $10,000",
+   "tr": "Günün kapanışındaki dolar değeri: küçük 100 $ altı, orta 100–10.000 $, büyük 10.000 $ üstü"
+  },
+  {
+   "kind": "text",
+   "en": "Price",
+   "tr": "Fiyat"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://bitview.space\">Bitview</a>'s daily US dollar closing price (bitview.space), one per UTC day, the same file for both scans (SHA-256 <code>95c8d6aa…ca75</code>), matched by block time. Calm days are classified from a second source, <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD daily highs and lows",
+   "tr": "<a href=\"https://bitview.space\">Bitview</a>'in günlük bitcoin kapanış fiyatı, ABD doları cinsinden (bitview.space), UTC gününe bir tane, iki tarama için de aynı dosya (SHA-256 <code>95c8d6aa…ca75</code>), blok zamanına göre eşleştirildi. Sakin günler ikinci bir kaynaktan, <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD günlük en yüksek ve en düşük değerlerinden sınıflandırılır"
+  },
+  {
+   "kind": "text",
+   "en": "Round in dollars",
+   "tr": "Dolar cinsinden yuvarlak"
+  },
+  {
+   "kind": "text",
+   "en": "Within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars, from $0.50. The reported share is the near-band share minus half the share in the bands 3–5% away, which are about twice as wide. It is a net estimate, not a count of identified outputs. Outputs under $0.50 are never tagged but stay in the denominator. Raw shares are in the table below",
+   "tr": "0,50 $'dan itibaren, (1, 2, 2,5 ya da 5) × 10ⁿ dolar biçimindeki tutarlardan birinin çevresinde, logaritmik ölçekte simetrik ±%1'lik bant içinde. Bildirilen pay, yakın bant payından, yaklaşık iki kat geniş olan %3–5 uzaklıktaki bantlardaki payın yarısının çıkarılmasıyla bulunur. Bu, belirlenmiş çıktıların sayımı değil, bir net tahmindir. 0,50 $ altındaki çıktılar hiçbir zaman etiketlenmez ama paydada kalır. Ham paylar aşağıdaki tablodadır"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin",
+   "tr": "Bitcoin cinsinden yuvarlak"
+  },
+  {
+   "kind": "text",
+   "en": "Exact multiple of 10,000 sats (headline) or of 1,000 sats (reported beside it)",
+   "tr": "10.000 sats'ın (ana sonuç) ya da 1.000 sats'ın (yanında bildirilen) tam katı"
+  },
+  {
+   "kind": "text",
+   "en": "Share",
+   "tr": "Pay"
+  },
+  {
+   "kind": "text",
+   "en": "Count divided by all counted outputs in the same shape, size and year",
+   "tr": "Sayım, aynı biçim, büyüklük ve yıldaki tüm sayılan çıktılara bölünür"
+  },
+  {
+   "kind": "text",
+   "en": "Data source and extraction",
+   "tr": "Veri kaynağı ve veri çıkarma"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), every block from 0 to 979,414 (December 9, 2026). No data vendor is used for chain data.",
+   "tr": "<b>Kaynak:</b> Bitcoin'in kamuya açık blokzinciri, Bitcoin Core (sürüm 31.1) çalıştıran bir tam düğümden okundu; 0'dan 979.414'e (9 Aralık 2026) kadar her blok. Zincir verileri için bir veri sağlayıcı kullanılmaz."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Extraction:</b> one pass over every transaction. Each eligible output is valued at the day's closing price and counted by day, transaction shape and size class: how many there are, how many are an exact multiple of each bitcoin unit, and how many fall near a round dollar figure or in the chance bands.",
+   "tr": "<b>Veri çıkarma:</b> her işlem üzerinden tek geçiş. Uygun her çıktı günün kapanış fiyatıyla değerlenir ve güne, işlem biçimine ve büyüklük sınıfına göre sayılır: kaç tane olduğu, her bitcoin biriminin kaç tam katı olduğu ve kaçının yuvarlak bir dolar rakamına ya da şans bantlarına yakın düştüğü."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Prices:</b> the daily US dollar close from <a href=\"https://bitview.space\">Bitview</a>, one per UTC day from August 16, 2010. Calm days are classified from <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s public XBT/USD trade history. The SHA-256 of both files as used is in study.json.",
+   "tr": "<b>Fiyatlar:</b> <a href=\"https://bitview.space\">Bitview</a>'in günlük ABD doları kapanışı, 16 Ağustos 2010'dan itibaren UTC gününe bir tane. Sakin günler, <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'in kamuya açık XBT/USD işlem geçmişinden sınıflandırılır. Kullanılan her iki dosyanın SHA-256 değeri study.json içindedir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out:</b> outputs under 1,000 sats, data (OP_RETURN) outputs, coinbase outputs, and days before the first closing price.",
+   "tr": "<b>Dışarıda bırakılanlar:</b> 1.000 sats altındaki çıktılar, veri (OP_RETURN) çıktıları, coinbase çıktıları ve ilk kapanış fiyatından önceki günler."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is published:</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">the daily table</a> every frozen test reads, and the calm-day check's frozen output. The published script reruns the frozen tests on the daily table.",
+   "tr": "<b>Yayımlananlar:</b> dondurulmuş her testin okuduğu <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">günlük tablo</a> ve sakin gün kontrolünün dondurulmuş çıktısı. Yayımlanan betik, dondurulmuş testleri günlük tablo üzerinde yeniden çalıştırır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is not published:</b> the two price files, which are not ours to relicense; the <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">data notes</a> say how to rebuild them. The scan script is published unchanged (<a href=\"/research/does-anyone-price-in-bitcoin/materials/#extraction\">econ_scan.py</a>; its SHA-256 is in study.json). So the tests can be rebuilt from the package; the extraction from the blockchain and the calm-day check need the price files.",
+   "tr": "<b>Yayımlanmayanlar:</b> yeniden lisanslamak bize ait olmayan iki fiyat dosyası; <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">veri notları</a> bunların nasıl yeniden oluşturulacağını anlatır. Tarama betiği değiştirilmeden yayımlanır (<a href=\"/research/does-anyone-price-in-bitcoin/materials/#extraction\">econ_scan.py</a>; SHA-256 değeri study.json içindedir). Dolayısıyla testler paketten yeniden kurulabilir; blokzincirden veri çıkarma ve sakin gün kontrolü fiyat dosyalarını gerektirir."
+  },
+  {
+   "kind": "text",
+   "en": "Can the two measures be compared?",
+   "tr": "İki ölçüt karşılaştırılabilir mi?"
+  },
+  {
+   "kind": "text",
+   "en": "Only with care. The two tests are built differently, and the biases run in both directions.",
+   "tr": "Yalnızca dikkatle. İki test farklı kurulmuştur ve yanlılıklar her iki yönde de işler."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Relative against absolute.</b> The dollar test is relative: within 1% of a round figure, with a floor of $0.50 for the smallest targets. The bitcoin test is absolute: a multiple of 10,000 sats. Outputs below 10,000 sats (about $10 at a $100,000 price) can't pass it at all, and as the price rose, more small outputs fell below that grid. Above the grid, whether an amount is an exact multiple depends on how amounts are distributed, not on size alone, so large outputs don't pass more easily by size alone. The page has no estimate of how many small outputs became ineligible for the 10,000-sat grid, nor of those below the dollar floor. The 1,000-sat measure has no such exclusion, because every counted output is at least 1,000 sats. Part of the size pattern and part of the decline can come from this rather than from behavior. How much, this data can't say: the share of small outputs too small for the 10,000-sat grid isn't in the frozen tables. A test that scales with the amount, applied to both currencies, is planned for the next scan.",
+   "tr": "<b>Göreli ve mutlak.</b> Dolar testi görelidir: yuvarlak bir rakamın %1'i içinde; en küçük hedefler için 0,50 $ alt sınırı vardır. Bitcoin testi mutlaktır: tutar 10.000 sats'ın tam katı olmalıdır. 10.000 sats altındaki çıktılar (100.000 $ fiyatında yaklaşık 10 $) testi hiç geçemez ve fiyat yükseldikçe daha fazla küçük çıktı bu ızgaranın altına düştü. Izgaranın üstünde, bir tutarın tam kat olup olmadığı yalnızca büyüklüğe değil, tutarların nasıl dağıldığına bağlıdır; dolayısıyla büyük çıktılar yalnızca büyüklükleri nedeniyle testi daha kolay geçmez. Sayfada, kaç küçük çıktının 10.000 sats ızgarası için uygun olmaktan çıktığına ya da dolar alt sınırının altında kaldığına dair bir tahmin yoktur. 1.000 sats ölçütünde böyle bir dışlama yoktur, çünkü sayılan her çıktı en az 1.000 sats'tır. Büyüklük örüntüsünün ve düşüşün bir kısmı davranıştan değil, bundan kaynaklanabilir. Ne kadarı olduğunu bu veri söyleyemez: 10.000 sats ızgarası için fazla küçük olan küçük çıktıların payı dondurulmuş tablolarda yoktur. Her iki para birimine uygulanan, tutarla ölçeklenen bir test bir sonraki tarama için planlanmıştır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Against the dollar side:</b> volatility hides dollar-round amounts (tested on calm days). Inscription outputs may have inflated the bitcoin side in 2023 (a hypothesis, not tested). The dollar set is narrow ($30, $40 and $75 don't count), while every 10,000-sat multiple does.",
+   "tr": "<b>Dolar tarafının aleyhine:</b> oynaklık dolar cinsinden yuvarlak tutarları gizler (sakin günlerde sınandı). Inscription çıktıları 2023'te bitcoin tarafını şişirmiş olabilir (bir hipotez, sınanmadı). Dolar kümesi dardır (30 $, 40 $ ve 75 $ sayılmaz), oysa 10.000 sats'ın her katı sayılır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>For the dollar side:</b> the fixed sat step above. Fee pressure and Lightning may have moved sat-counting users off the chain. Fiat-entry wallets and \"buy $X\" withdrawals create round-dollar outputs without any price. Sat-denominated wallets often use amounts like 5,000 or 21,000 sats, which count only at the 1,000-sat level.",
+   "tr": "<b>Dolar tarafının lehine:</b> yukarıdaki sabit sat adımı. Ücret baskısı ve Lightning, sats cinsinden sayan kullanıcıları zincir dışına yöneltmiş olabilir. Tutarın itibari para cinsinden girilebildiği cüzdanlar ve \"X $'lık bitcoin al\" çekimleri, bir fiyatı yansıtmayan yuvarlak dolar çıktıları üretir. Sats cinsinden cüzdanlar çoğu zaman 5.000 ya da 21.000 sats gibi tutarlar kullanır; bunlar yalnızca 1.000 sats düzeyinde sayılır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Either way:</b> an output can count in both units when the price sits near a round dollar level. And the dollar figure is net of a chance background while the bitcoin figure is raw. The protocol's uniform-chance adjustment for sats (subtract 0.01% at 10,000 sats, 0.1% at 1,000) doesn't reverse any result, but it narrows the 2026 lead of 1,000-sat amounts over dollars to 0.03 points, a size we don't treat as practically meaningful. Subtracting the dollar background but not a bitcoin background makes a dollar lead harder to show than if both were raw or both adjusted.",
+   "tr": "<b>Her iki durumda:</b> fiyat yuvarlak bir dolar düzeyine yakın olduğunda bir çıktı iki birimde de sayılabilir. Ayrıca dolar rakamı şans arka planı çıkarılmış hâlde, bitcoin rakamı ham hâlde. Protokolün sats için tekdüze şans düzeltmesi (10.000 sats'ta %0,01, 1.000 sats'ta %0,1 çıkarılır) hiçbir sonucu tersine çevirmez, ancak 1.000 sats tutarlarının 2026'daki dolara üstünlüğünü 0,03 puana indirir; bunu pratik olarak anlamlı bir büyüklük saymıyoruz. Dolar arka planını çıkarıp bitcoin arka planını çıkarmamak, dolar üstünlüğünün gösterilmesini, ikisi de ham ya da ikisi de düzeltilmiş olduğundan daha zorlaştırır."
+  },
+  {
+   "kind": "text",
+   "en": "The net direction of these biases is not known. That is why the 1,000-sat result sits beside the headline, and why we describe the dollar lead as a measured pattern, not a settled fact about how people count.",
+   "tr": "Bu yanlılıkların net yönü bilinmiyor. 1.000 sats sonucunun ana sonucun yanında durmasının ve dolar üstünlüğünü insanların tutarları hangi para birimi üzerinden hesapladığına dair kesinleşmiş bir olgu olarak değil, ölçülmüş bir örüntü olarak tanımlamamızın nedeni budur."
+  },
+  {
+   "kind": "text",
+   "en": "What we measured, and how",
+   "tr": "Ne ölçtük ve nasıl"
+  },
+  {
+   "kind": "text",
+   "en": "Amounts set in a currency tend to be round in that currency, which is the trace this study follows. We went through every block in Bitcoin's history and asked, for each <dfn>output</dfn> (a coin that a transaction creates), which currency its amount is round in. Bitcoin amounts are counted in <dfn>sats</dfn>: one sat is a hundred-millionth of a bitcoin.",
+   "tr": "Bir para biriminde belirlenen tutarlar o para biriminde yuvarlak olma eğilimindedir; bu çalışmanın izlediği iz de budur. Bitcoin'in tarihindeki her bloğu taradık ve her <dfn>çıktı</dfn> (bir işlemin oluşturduğu bir coin) için tutarının hangi para biriminde yuvarlak olduğunu sorduk. Bitcoin tutarları <dfn>sats</dfn> cinsinden sayılır: bir sat, bir bitcoin'in yüz milyonda biridir."
+  },
+  {
+   "kind": "text",
+   "en": "The headline numbers use <b>simple transactions</b> (one or two outputs, not a consolidation). Shape is a structural class, not a label for payments or for who sent them: a simple transaction can carry a payment, a withdrawal or a self-transfer, usually with a change output. Outputs in batch-shaped transactions (ten or more outputs) are reported separately in <a href=\"#evidence\">Methods and full results</a>. Batches can come from any exchange, payment processor or custodial service.",
+   "tr": "Ana sayılar <b>basit işlemlere</b> dayanır (bir ya da iki çıktı, birleştirme değil). İşlem biçimi yapısal bir sınıftır; bir işlemin ödeme içerip içermediğini ya da kimin gönderdiğini göstermez: basit bir işlem, genellikle bir para üstü çıktısıyla birlikte bir ödeme, bir çekim ya da bir kendine aktarım taşıyabilir. On ya da daha fazla çıktısı olan toplu biçimli işlemlerdeki çıktılar <a href=\"#evidence\">Yöntemler ve tüm sonuçlar</a> bölümünde ayrıca bildirilir. Toplu işlemler herhangi bir borsadan, ödeme işlemcisinden ya da saklama hizmetinden gelebilir."
+  },
+  {
+   "kind": "text",
+   "en": "How uncertain is this?",
+   "tr": "Bu ne kadar belirsiz?"
+  },
+  {
+   "kind": "text",
+   "en": "With millions of outputs a year, sampling error is negligible. The larger uncertainties are of three kinds. <b>Classification:</b> what an output represents (payment, change, purchase, self-transfer, token). <b>Measurement:</b> the price source and its timing, and the chance correction. <b>Specification:</b> which round figures and sat levels count. One example we can put a number on: in log terms the chance bands are 1.933 times as wide as the near band, not exactly 2. Using the exact ratio lowers each year's dollar share by about 0.1 points (2025: 3.94% to 3.82%) and changes no test or ordering.",
+   "tr": "Yılda milyonlarca çıktıyla örnekleme hatası ihmal edilebilir. Daha büyük belirsizlikler üç türlüdür. <b>Sınıflandırma:</b> bir çıktının neyi temsil ettiği (ödeme, para üstü, satın alma, kendine aktarım, token). <b>Ölçüm:</b> fiyat kaynağı ve zamanlaması ile şans düzeltmesi. <b>Belirtim:</b> hangi yuvarlak rakamların ve sat düzeylerinin sayıldığı. Rakama dökebildiğimiz bir örnek: logaritmik terimlerle şans bantları yakın banttan tam 2 değil, 1,933 kat geniştir. Tam oranı kullanmak her yılın dolar payını yaklaşık 0,1 yüzde puan düşürür (2025: %3,94'ten %3,82'ye) ve hiçbir testi ya da sıralamayı değiştirmez."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What the numbers generalize to.</b> Millions of outputs make the counts precise, but outputs aren't independent observations of people or payments. Repeated automated activity can dominate an output-weighted series, and neighboring days are related. The calm-day intervals resample days. They don't cover price-source, timing or specification error. Results apply to eligible on-chain outputs, and only to dollars against bitcoin. Other currencies weren't tested.",
+   "tr": "<b>Sayıların neye genellenebildiği.</b> Milyonlarca çıktı sayımları hassas kılar, ancak çıktılar insanların ya da ödemelerin bağımsız gözlemleri değildir. Tekrarlanan otomatik etkinlik, çıktı ağırlıklı bir seriye egemen olabilir ve komşu günler birbiriyle ilişkilidir. Sakin gün aralıkları, günler yeniden örneklenerek hesaplanır. Fiyat kaynağı, zamanlama ya da belirtim hatasını kapsamazlar. Sonuçlar uygun zincir üstü çıktılar için ve yalnızca dolara karşı bitcoin için geçerlidir. Diğer para birimleri sınanmadı."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Raw dollar shares.</b> Small outputs in simple transactions: share within ±1% of a round dollar figure, share in the 3–5% chance bands, and the net share used on this page (near minus half the background).",
+   "tr": "<b>Ham dolar payları.</b> Basit işlemlerdeki küçük çıktılar: yuvarlak bir dolar rakamının ±%1'i içindeki pay, %3–5 şans bantlarındaki pay ve bu sayfada kullanılan net pay (yakın eksi arka planın yarısı)."
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "Yıl"
+  },
+  {
+   "kind": "text",
+   "en": "Near band",
+   "tr": "Yakın bant"
+  },
+  {
+   "kind": "text",
+   "en": "Chance bands",
+   "tr": "Şans bantları"
+  },
+  {
+   "kind": "text",
+   "en": "Net (reported)",
+   "tr": "Net (bildirilen)"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to Dec 9)",
+   "tr": "2026 (9 Aralık'a kadar)"
+  },
+  {
+   "kind": "text",
+   "en": "What we tested, before looking",
+   "tr": "Sonuçlara bakmadan önce belirlediğimiz testler"
+  },
+  {
+   "kind": "text",
+   "en": "The confirmation protocol and its amendment were timestamped on Bitcoin in blocks 979,441 and 979,463 (both December 9, 2026), before the second scan's outputs were opened. Before T1, the price file was checked to be byte-identical to the first scan's: both scans used the same file, SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>, recorded in our decision log on December 9 and in the run log. The timestamps prove when the protocol documents existed. They can't prove when results were first looked at; our run log records that. The tests ran once, unchanged, on December 10, 2026, the day after both timestamps; the calm-day check ran a few hours later the same day. 2026 figures are partial: to December 9 (to December 8 for calm days).",
+   "tr": "Doğrulama protokolüne ve protokol değişikliğine, ikinci taramanın çıktıları açılmadan önce, 979.441 ve 979.463 numaralı Bitcoin bloklarında (ikisi de 9 Aralık 2026) zaman damgası vuruldu. T1'den önce fiyat dosyasının ilk taramanınkiyle bayt bayt aynı olduğu kontrol edildi: her iki tarama da aynı dosyayı kullandı, SHA-256 <code>95c8d6aaa9b31a8fa11bd9ed557407f8ae75935914de4918e64b7802a640ca75</code>; bu, karar günlüğümüze 9 Aralık'ta, ayrıca çalıştırma günlüğüne kaydedildi. Zaman damgaları, protokol belgelerinin ne zaman var olduğunu kanıtlar. Sonuçlara ilk ne zaman bakıldığını kanıtlayamazlar; bunu çalıştırma günlüğümüz kaydeder. Testler, her iki zaman damgasından bir gün sonra, 10 Aralık 2026'da bir kez, değiştirilmeden çalıştırıldı; sakin gün kontrolü aynı gün birkaç saat sonra çalıştırıldı. 2026 rakamları kısmidir: 9 Aralık'a kadar (sakin günler için 8 Aralık'a kadar)."
+  },
+  {
+   "kind": "text",
+   "en": "For a year, a transaction shape and a size class, with n eligible outputs:",
+   "tr": "Bir yıl, bir işlem biçimi ve bir büyüklük sınıfı için, n uygun çıktıyla:"
+  },
+  {
+   "kind": "text",
+   "en": "How many outputs the headline rows rest on: small outputs in simple transactions numbered 70,736,591 in 2025 and 125,835,765 in 2026 (to December 9). A period figure, such as 2015–19, is the mean of the yearly shares, not a pooled share.",
+   "tr": "Ana satırların dayandığı çıktı sayısı: basit işlemlerdeki küçük çıktılar 2025'te 70.736.591, 2026'da (9 Aralık'a kadar) 125.835.765 idi. 2015–19 gibi bir dönem rakamı, yıllık payların ortalamasıdır, birleştirilmiş bir pay değildir."
+  },
+  {
+   "kind": "text",
+   "en": "Test",
+   "tr": "Test"
+  },
+  {
+   "kind": "text",
+   "en": "Prediction",
+   "tr": "Tahmin"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "Sonuç"
+  },
+  {
+   "kind": "text",
+   "en": "T1",
+   "tr": "T1"
+  },
+  {
+   "kind": "text",
+   "en": "The second scan reproduces the first scan's counts exactly",
+   "tr": "İkinci tarama, ilk taramanın sayımlarını tam olarak yeniden üretir"
+  },
+  {
+   "kind": "text",
+   "en": "Pass: all 8 counts identical",
+   "tr": "Geçti: 8 sayımın hepsi aynı"
+  },
+  {
+   "kind": "text",
+   "en": "T2",
+   "tr": "T2"
+  },
+  {
+   "kind": "text",
+   "en": "Small simple outputs: dollars ahead of 10,000-sat bitcoin in 2025 and 2026",
+   "tr": "Basit işlemlerdeki küçük çıktılar: 2025 ve 2026'da dolar, 10.000 sats ölçütündeki bitcoin payının önünde"
+  },
+  {
+   "kind": "text",
+   "en": "Pass: 3.94% vs 2.04% (2025); 2.38% vs 0.94% (2026, partial)",
+   "tr": "Geçti: %3,94'e karşı %2,04 (2025); %2,38'e karşı %0,94 (2026, kısmi)"
+  },
+  {
+   "kind": "text",
+   "en": "T3",
+   "tr": "T3"
+  },
+  {
+   "kind": "text",
+   "en": "Same, at the 1,000-sat level",
+   "tr": "Aynısı, 1.000 sats düzeyinde"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fail:</b> 3.94% vs 5.61% (2025); 2.38% vs 2.51% (2026, partial)",
+   "tr": "<b>Kaldı:</b> %3,94'e karşı %5,61 (2025); %2,38'e karşı %2,51 (2026, kısmi)"
+  },
+  {
+   "kind": "text",
+   "en": "T4",
+   "tr": "T4"
+  },
+  {
+   "kind": "text",
+   "en": "Small outputs, batch-shaped against simple (reported, not pass/fail)",
+   "tr": "Küçük çıktılar: toplu biçimli ve basit işlemlerin karşılaştırması (bildirildi, geçti/kaldı değil)"
+  },
+  {
+   "kind": "text",
+   "en": "Batch: dollars 4.97%, 10,000-sat 2.80%, 1,000-sat 8.75% (2025); 4.27%, 3.64%, 8.48% (2026, partial). Simple: as T2 and T3",
+   "tr": "Toplu: dolar %4,97, 10.000 sats %2,80, 1.000 sats %8,75 (2025); %4,27, %3,64, %8,48 (2026, kısmi). Basit: T2 ve T3'teki gibi"
+  },
+  {
+   "kind": "text",
+   "en": "T5",
+   "tr": "T5"
+  },
+  {
+   "kind": "text",
+   "en": "1,000-sat share lower in 2022–26 than 2015–19",
+   "tr": "1.000 sats payı 2022–26'da 2015–19'dan düşük"
+  },
+  {
+   "kind": "text",
+   "en": "Pass: 6.71% vs 21.46%",
+   "tr": "Geçti: %6,71'e karşı %21,46"
+  },
+  {
+   "kind": "text",
+   "en": "A1",
+   "tr": "A1"
+  },
+  {
+   "kind": "text",
+   "en": "T5 still holds with July–September 2015 left out (a calendar window, not identified spam), and from 2016",
+   "tr": "T5, Temmuz–Eylül 2015 çıkarıldığında (bir takvim penceresi, belirlenmiş spam değil) ve 2016'dan itibaren de geçerliliğini korur"
+  },
+  {
+   "kind": "text",
+   "en": "Pass: 21.46% and 18.37% vs 6.71%",
+   "tr": "Geçti: %21,46 ve %18,37'ye karşı %6,71"
+  },
+  {
+   "kind": "text",
+   "en": "T6",
+   "tr": "T6"
+  },
+  {
+   "kind": "text",
+   "en": "Large simple outputs: bitcoin ahead of dollars",
+   "tr": "Basit işlemlerdeki büyük çıktılar: bitcoin doların önünde"
+  },
+  {
+   "kind": "text",
+   "en": "Pass: 10.87% vs 0.41% (2025); 9.92% vs 0.82% (2026, partial)",
+   "tr": "Geçti: %10,87'ye karşı %0,41 (2025); %9,92'ye karşı %0,82 (2026, kısmi)"
+  },
+  {
+   "kind": "text",
+   "en": "A2",
+   "tr": "A2"
+  },
+  {
+   "kind": "text",
+   "en": "Crossover year holds on calm days (daily range within about 3%)",
+   "tr": "Kesişme yılı sakin günlerde değişmiyor (günün en yüksek ve en düşük fiyatı arasındaki fark yaklaşık %3'ü aşmıyor)"
+  },
+  {
+   "kind": "text",
+   "en": "Class C1 (as implemented): 2025 on all days, on calm days and on very calm days",
+   "tr": "Sınıf C1 (uygulandığı hâliyle): tüm günler birlikte, yalnızca sakin günler ve yalnızca çok sakin günler ayrı ayrı alındığında 2025"
+  },
+  {
+   "kind": "text",
+   "en": "Under the protocol's outcome table, this combination is <b>\"confirmed, narrower\"</b>. The dollar lead holds only when bitcoin rounding is counted at 10,000 sats or above, the 1,000-sat result is stated next to the headline, and the decline stands. No result here shows that goods or services are priced in dollars. The 10,000-sat decline (16.24% in 2015–19 against 2.99% in 2022–26) was not a frozen test and is descriptive only. The coarse and other added calculations on this page are descriptive or exploratory and do not set the outcome class.",
+   "tr": "Protokolün sonuç tablosuna göre bu bileşim <b>\"doğrulandı, daha dar\"</b> sonucudur. Dolar üstünlüğü yalnızca bitcoin yuvarlaması 10.000 sats ya da daha kaba bir adımla sayıldığında geçerlidir, 1.000 sats sonucu ana sonucun yanında belirtilir ve düşüş geçerliliğini korur. Buradaki hiçbir sonuç, mal ya da hizmetlerin dolar cinsinden fiyatlandığını göstermez. Tutarı 10.000 sats'ın tam katı olan çıktıların payındaki düşüş (2015–19'da %16,24'e karşı 2022–26'da %2,99) dondurulmuş bir test değildi ve yalnızca betimleyicidir. Bu sayfadaki kaba hesaplama ve diğer eklenen hesaplamalar betimleyici ya da keşfe dayalıdır ve sonuç sınıfını belirlemez."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two figures that look alike or look different, and why.</b> T5 and the first A1 figure both print as 21.46%. They are two numbers: 21.458% with all of 2015, and 21.463% with July to September 2015 removed. Removing the spam months barely moves the 2015–19 mean. Separately, the article gives the 2025 dollar share on the calmest days as 5.5%, while the calm-day table below gives 4.965% for 2025. They use different cut-offs: 5.5% is for days with a price range under 2% (5.470%), and 4.965% is for days within about 3%, the cut-off the amendment fixed.",
+   "tr": "<b>Benzer görünen ya da farklı görünen iki rakam ve nedenleri.</b> T5 ve ilk A1 rakamı, ikisi de %21,46 olarak yazdırılır. Bunlar iki ayrı sayıdır: tüm 2015 ile %21,458 ve Temmuz–Eylül 2015 çıkarıldığında %21,463. Spam aylarını çıkarmak 2015–19 ortalamasını neredeyse hiç oynatmaz. Ayrıca makale, en sakin günlerde 2025 dolar payını %5,5 olarak verirken, aşağıdaki sakin gün tablosu 2025 için %4,965 verir. Farklı kesme noktaları kullanırlar: %5,5, fiyat aralığı %2'nin altında olan günler içindir (%5,470) ve %4,965, değişikliğin belirlediği kesme noktası olan yaklaşık %3 içindeki günler içindir."
+  },
+  {
+   "kind": "text",
+   "en": "What we checked after the run",
+   "tr": "Çalıştırmadan sonra neyi kontrol ettik"
+  },
+  {
+   "kind": "text",
+   "en": "A technical-artefact review went through the outputs line by line, and a separate AI red team then reviewed the draft page against the protocol, the code and the outputs. Neither changed a test result. Both added limitations to this page: inscriptions in 2023, the token sensitivity, the fixed sat step, double counting near round dollar prices, and the both-directions list of biases. The 2024 dollar share (1.7%) is the lowest of recent years. On calm days it is 2.2%, still low; stratifying days doesn't identify how much of it volatility explains. Possible explanations, all hypotheses this data can't test: a different mix of outputs, the token-output wave, fee spikes after the April 2024 halving, wallets that deduct fees from the amount sent, price-source differences, the lag between a wallet's price and block inclusion, and outputs moving across the $100 cutoff as the price changes. CoinJoin outputs are a further hypothesis; where they fall is unknown.",
+   "tr": "Teknik bir artefakt incelemesi çıktıları satır satır gözden geçirdi; ardından ayrı bir AI kırmızı takımı (red team) taslak sayfayı protokol, kod ve çıktılarla karşılaştırarak inceledi. İkisi de hiçbir test sonucunu değiştirmedi. İkisi de bu sayfaya sınırlılıklar ekledi: 2023'teki inscription'lar, token duyarlılığı, sabit sat adımı, yuvarlak dolar fiyatlarına yakın çift sayım ve her iki yöndeki yanlılıkların listesi. 2024 dolar payı (%1,7) son yılların en düşüğüdür. Sakin günlerde %2,2'dir, hâlâ düşük; günleri katmanlara ayırmak, bunun ne kadarını oynaklığın açıkladığını belirlemez. Olası açıklamalar, hepsi bu verinin sınayamadığı hipotezlerdir: farklı bir çıktı karışımı, token çıktısı dalgası, Nisan 2024 yarılanmasından sonraki ücret sıçramaları, ücreti gönderilen tutardan düşen cüzdanlar, fiyat kaynağı farkları, bir cüzdanın fiyatı ile bloğa dâhil edilme arasındaki gecikme ve fiyat değiştikçe 100 $ sınırını aşan çıktılar. CoinJoin çıktıları ayrı bir hipotezdir; nereye düştükleri bilinmiyor."
+  },
+  {
+   "kind": "text",
+   "en": "The dollar lead, year by year",
+   "tr": "Dolar üstünlüğü, yıl yıl"
+  },
+  {
+   "kind": "text",
+   "en": "In 2025, small payments were round in dollars more often than round in bitcoin",
+   "tr": "2025'te küçük ödemeler, bitcoin cinsinden olduğundan daha sık dolar cinsinden yuvarlaktı"
+  },
+  {
+   "kind": "text",
+   "en": "How many more of every 100 small coins had tidy dollar values than coarse bitcoin steps, each year",
+   "tr": "Her 100 küçük coin içinde düzgün dolar değerine sahip olanların, kaba bitcoin adımına sahip olanlardan kaç tane fazla olduğu, yıllara göre"
+  },
+  {
+   "kind": "text",
+   "en": "<span><i style=\"background:var(--gall)\"></i>All days</span><span><i style=\"background:var(--gcalm)\"></i>Calm days</span>",
+   "tr": "<span><i style=\"background:var(--gall)\"></i>Tüm günler</span><span><i style=\"background:var(--gcalm)\"></i>Sakin günler</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<span>← bitcoin ahead</span><span>dollars ahead →</span>",
+   "tr": "<span>← bitcoin önde</span><span>dolar önde →</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each bar is the net round-dollar share minus the share that are exact multiples of 10,000 sats, a difference between shares, not a count of dollar-round amounts. Right: dollars higher; left: bitcoin higher. The second bar in each year counts calm days only. On calm days dollars were ahead in 2020–22, and 2023–24 are inconclusive (too close to call), so our dating rule puts the lead from 2025 within the observed years. At 1,000 sats bitcoin led on all days in 2025 (not tested on calm days). Before 2018 bitcoin led by much more: see the chart \"Round bitcoin amounts fell from 21.5% to 6.7% of small amounts\" in the article.",
+   "tr": "<b>Nasıl okunur:</b> her çubuk, net dolar cinsinden yuvarlak payı eksi 10.000 sats'ın tam katı olanların payıdır; paylar arasındaki bir fark, dolar cinsinden yuvarlak tutarların sayımı değildir. Sağ: dolar daha yüksek; sol: bitcoin daha yüksek. Her yıldaki ikinci çubuk yalnızca sakin günleri sayar. Sakin günlerde dolar 2020–22'de öndeydi, 2023–24 ise sonuçsuzdur (hangisinin önde olduğunu söyleyemeyecek kadar yakın); bu yüzden tarihleme kuralımız, gözlenen yıllar içinde üstünlüğü 2025'ten başlatır. 1.000 sats'ta bitcoin, 2025'te tüm günlerde öndeydi (sakin günlerde sınanmadı). 2018'den önce bitcoin çok daha fazla farkla öndeydi: makaledeki “Yuvarlak bitcoin tutarları, küçük tutarların %21,5'inden %6,7'sine geriledi” grafiğine bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<button class=\"cbtn\" data-copy=\"csv4\">Copy data (CSV)</button>",
+   "tr": "<button class=\"cbtn\" data-copy=\"csv4\">Veriyi kopyala (CSV)</button>"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, calm-day check of December 10, 2026 (all days and calm days both come from its <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>-matched series). *2026 is partial: both bars run to December 8.",
+   "tr": "Kaynak: The Economic Node, 10 Aralık 2026 tarihli sakin gün kontrolü (tüm günler ve sakin günlerin ikisi de <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> ile eşleştirilmiş serisinden gelir). *2026 kısmidir: her iki çubuk da 8 Aralık'a kadar uzanır."
+  },
+  {
+   "kind": "text",
+   "en": "Does volatility explain the crossover?",
+   "tr": "Oynaklık kesişmeyi açıklıyor mu?"
+  },
+  {
+   "kind": "text",
+   "en": "A calm day here is one when bitcoin's daily high and low (<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD) were within about 3% of each other. On such days fewer dollar-round amounts drift out of our ±1% band, though some still can. The table repeats the small simple-output comparison on calm days only, for every year from the first full Kraken year (2014; ten 2014 dates are missing from the Kraken file. 2014 is bitcoin-ahead by about 28 points, so it can't affect the crossover year). \"Tied\" means the 95% day-bootstrap interval of the difference includes zero (10,000 draws, fixed seed); it doesn't mean the shares are equal. The bootstrap resamples single days, so it ignores links between neighboring days and the intervals are somewhat too narrow. The last column compares the calm-day bitcoin share with the all-days share. The amendment's composition flag would trigger if more than a third of years fell outside 0.8–1.25. None do.",
+   "tr": "Burada sakin gün, bitcoin'in günlük en yüksek ve en düşük değeri arasındaki farkın (<a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD) yaklaşık %3'ü aşmadığı gündür. Bu tür günlerde daha az dolar-yuvarlak tutar ±%1 bandımızın dışına kayar, ancak bazıları yine kayabilir. Tablo, basit işlemlerdeki küçük çıktıların karşılaştırmasını yalnızca sakin günler için, Kraken'in ilk tam yılından (2014; Kraken dosyasında on adet 2014 tarihi eksik. 2014'te bitcoin cinsinden yuvarlak olanların payı yaklaşık 28 yüzde puan önde olduğundan kesişme yılını etkileyemez) itibaren her yıl için yineler. \"Üstünlük belirlenemedi\", farkın %95'lik gün-bootstrap aralığının sıfırı içermesi demektir (10.000 çekim, sabit tohum); payların eşit olduğu anlamına gelmez. Bootstrap tek tek günleri yeniden örnekler, bu nedenle komşu günler arasındaki bağları yok sayar ve aralıklar biraz fazla dardır. Son sütun, sakin gün bitcoin payını tüm günlerin payıyla karşılaştırır. Değişikliğin bileşim bayrağı, yılların üçte birinden fazlasında bu oran 0,8–1,25 dışına çıkarsa tetiklenirdi. Hiçbir yılda çıkmıyor."
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "Yıl"
+  },
+  {
+   "kind": "text",
+   "en": "Calm days",
+   "tr": "Sakin günler"
+  },
+  {
+   "kind": "text",
+   "en": "Round in dollars",
+   "tr": "Dolar cinsinden yuvarlak"
+  },
+  {
+   "kind": "text",
+   "en": "Round to 10,000 sats",
+   "tr": "10.000 sats'ın tam katı"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval, dollars minus bitcoin (points)",
+   "tr": "Dolar ve bitcoin cinsinden yuvarlak çıktı paylarının farkı (dolar eksi bitcoin): %95 aralık, yüzde puan"
+  },
+  {
+   "kind": "text",
+   "en": "Which leads",
+   "tr": "Hangisi önde"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin share, calm / all days",
+   "tr": "Bitcoin payı, sakin / tüm günler"
+  },
+  {
+   "kind": "text",
+   "en": "110 of 355",
+   "tr": "355 günden 110"
+  },
+  {
+   "kind": "text",
+   "en": "-29.53 to -28.18",
+   "tr": "-29,53 ile -28,18 arası"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin önde"
+  },
+  {
+   "kind": "text",
+   "en": "150 of 365",
+   "tr": "365 günden 150"
+  },
+  {
+   "kind": "text",
+   "en": "-25.30 to -23.82",
+   "tr": "-25,30 ile -23,82 arası"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin önde"
+  },
+  {
+   "kind": "text",
+   "en": "230 of 366",
+   "tr": "366 günden 230"
+  },
+  {
+   "kind": "text",
+   "en": "-19.01 to -18.22",
+   "tr": "-19,01 ile -18,22 arası"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin önde"
+  },
+  {
+   "kind": "text",
+   "en": "52 of 365",
+   "tr": "365 günden 52"
+  },
+  {
+   "kind": "text",
+   "en": "-13.27 to -11.83",
+   "tr": "-13,27 ile -11,83 arası"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin önde"
+  },
+  {
+   "kind": "text",
+   "en": "83 of 365",
+   "tr": "365 günden 83"
+  },
+  {
+   "kind": "text",
+   "en": "-3.50 to -2.98",
+   "tr": "-3,50 ile -2,98 arası"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin önde"
+  },
+  {
+   "kind": "text",
+   "en": "109 of 365",
+   "tr": "365 günden 109"
+  },
+  {
+   "kind": "text",
+   "en": "-2.65 to -2.06",
+   "tr": "-2,65 ile -2,06 arası"
+  },
+  {
+   "kind": "text",
+   "en": "bitcoin ahead",
+   "tr": "bitcoin önde"
+  },
+  {
+   "kind": "text",
+   "en": "116 of 366",
+   "tr": "366 günden 116"
+  },
+  {
+   "kind": "text",
+   "en": "+0.38 to +0.99",
+   "tr": "+0,38 ile +0,99 arası"
+  },
+  {
+   "kind": "text",
+   "en": "dollars ahead",
+   "tr": "dolar önde"
+  },
+  {
+   "kind": "text",
+   "en": "26 of 365",
+   "tr": "365 günden 26"
+  },
+  {
+   "kind": "text",
+   "en": "+4.14 to +5.75",
+   "tr": "+4,14 ile +5,75 arası"
+  },
+  {
+   "kind": "text",
+   "en": "dollars ahead",
+   "tr": "dolar önde"
+  },
+  {
+   "kind": "text",
+   "en": "110 of 365",
+   "tr": "365 günden 110"
+  },
+  {
+   "kind": "text",
+   "en": "+4.04 to +4.72",
+   "tr": "+4,04 ile +4,72 arası"
+  },
+  {
+   "kind": "text",
+   "en": "dollars ahead",
+   "tr": "dolar önde"
+  },
+  {
+   "kind": "text",
+   "en": "210 of 365",
+   "tr": "365 günden 210"
+  },
+  {
+   "kind": "text",
+   "en": "-0.33 to +1.60",
+   "tr": "-0,33 ile +1,60 arası"
+  },
+  {
+   "kind": "text",
+   "en": "tied",
+   "tr": "üstünlük belirlenemedi"
+  },
+  {
+   "kind": "text",
+   "en": "130 of 366",
+   "tr": "366 günden 130"
+  },
+  {
+   "kind": "text",
+   "en": "-1.30 to +0.48",
+   "tr": "-1,30 ile +0,48 arası"
+  },
+  {
+   "kind": "text",
+   "en": "tied",
+   "tr": "üstünlük belirlenemedi"
+  },
+  {
+   "kind": "text",
+   "en": "195 of 365",
+   "tr": "365 günden 195"
+  },
+  {
+   "kind": "text",
+   "en": "+2.70 to +3.30",
+   "tr": "+2,70 ile +3,30 arası"
+  },
+  {
+   "kind": "text",
+   "en": "dollars ahead",
+   "tr": "dolar önde"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to Dec 8)",
+   "tr": "2026 (8 Aralık'a kadar)"
+  },
+  {
+   "kind": "text",
+   "en": "174 of 342",
+   "tr": "342 günden 174"
+  },
+  {
+   "kind": "text",
+   "en": "+1.80 to +2.12",
+   "tr": "+1,80 ile +2,12 arası"
+  },
+  {
+   "kind": "text",
+   "en": "dollars ahead",
+   "tr": "dolar önde"
+  },
+  {
+   "kind": "text",
+   "en": "Under the dating rule our code implemented (T1–T6 define no all-days crossover-year algorithm, so this rule is ours), the year from which dollars lead in every later year is 2025 on calm days, the same as on all days (class C1 in the amendment's table). “Lasting” means through the last observed year, December 8, 2026; it says nothing about later years. It is also 2025 on very calm days (range within 2%), where 2021 has too few days to judge and 2023 is dollars ahead. Two differences from all days stand out. On calm days dollars lead in 2020 (on all days, bitcoin does). And the two tied years, 2023–24, are the ones we suspect of distortion. The dollar share is much higher on calm days. That is an association with the daily range: it fits the detection effect, but it can't separate detection from changes in the mix of activity. The bitcoin share is also somewhat higher on volatile days. Full calm and very-calm tables, with all four range bands, are released with the study.",
+   "tr": "Kodumuzun uyguladığı tarihleme kuralına göre (T1–T6, tüm günler için bir geçiş yılı algoritması tanımlamaz; bu kural bize aittir), doların sonraki her yılda önde olduğu yıl sakin günlerde 2025'tir, yani tüm günlerdeki ile aynıdır (değişiklik tablosundaki C1 sınıfı). “Kalıcı”, son gözlenen yıla, 8 Aralık 2026'ya kadar anlamına gelir; sonraki yıllar hakkında bir şey söylemez. Çok sakin günlerde (aralık %2 içinde) de 2025'tir; orada 2021'de değerlendirmek için çok az gün vardır ve 2023'te dolar öndedir. İki fark öne çıkıyor. Sakin günlerde dolar 2020'de öndedir (tüm günlerde bitcoin öndedir). Ve başa baş olan iki yıl, 2023–24, çarpıtma olduğundan şüphelendiğimiz yıllardır. Dolar payı sakin günlerde çok daha yüksektir. Bu, günlük aralıkla bir ilişkidir: tespit etkisiyle uyumludur, ancak tespiti etkinlik karışımındaki değişimlerden ayıramaz. Bitcoin payı da oynak günlerde biraz daha yüksektir. Dört aralık bandının tamamıyla birlikte tam sakin ve çok sakin tablolar çalışmayla birlikte yayımlanır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Population and rules:</b> the amendment names all shapes combined (outputs under $100) as the calm-day population, with the shape split secondary. Our code used simple transactions as primary and, as the secondary pool, all shapes except consolidations; the result for all four shapes combined was not produced. That choice was committed and logged before the run, but it isn't in the frozen text. The amendment also names Kraken's daily candles (or a logged Bitstamp substitute); our code computed daily highs and lows from Kraken's public trade history. These are disclosed deviations; both groups run give 2025 and class C1. With all shapes except consolidations, dollars first lead in every later year from 2025, both on all days (3.66% against 2.34%) and on calm days (4.74% against 2.30%), and no composition flag triggers. On calm days this group shows bitcoin ahead in 2020 and dollars ahead in 2021–22. The all-days crossover year uses point estimates; the calm-day year uses the bootstrap status. In the table, “tied” means inconclusive under the bootstrap rule, not equal shares. A point-estimate rule on calm days also gives 2025. <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s earliest days (October 2013) are thin, and single-trade days count as calm. This doesn't affect any year from 2014 on in which the crossover could fall.",
+   "tr": "<b>Popülasyon ve kurallar:</b> değişiklik, sakin gün popülasyonu olarak tüm biçimlerin birleşimini (100 $ altı çıktılar) belirtir; biçim ayrımı ikincildir. Kodumuz birincil olarak basit işlemleri, ikincil havuz olarak ise birleştirmeler dışındaki tüm biçimleri kullandı; dört biçimin hepsinin birleşimi için sonuç üretilmedi. Bu seçim çalıştırmadan önce taahhüt edildi ve kaydedildi, ancak dondurulmuş metinde yer almıyor. Değişiklik ayrıca Kraken'in günlük mumlarını (ya da kaydedilmiş bir Bitstamp ikamesini) belirtir; kodumuz günlük en yüksek ve en düşük değerleri Kraken'in kamuya açık işlem geçmişinden hesapladı. Bunlar açıklanmış sapmalardır; çalıştırılan her iki grup da 2025'i ve C1 sınıfını verir. Birleştirmeler dışındaki tüm biçimlerle dolar, sonraki her yılda ilk olarak 2025'te öne geçer; hem tüm günlerde (%3,66'ya karşı %2,34) hem de sakin günlerde (%4,74'e karşı %2,30), ve hiçbir bileşim bayrağı tetiklenmez. Sakin günlerde bu grup, bitcoin'in 2020'de, doların 2021–22'de önde olduğunu gösterir. Tüm günlerdeki geçiş yılı nokta tahminlerini kullanır; sakin gün yılı ise bootstrap durumunu kullanır. Tabloda “başa baş”, bootstrap kuralına göre sonuçsuz demektir, eşit paylar demek değildir. Sakin günlerdeki bir nokta tahmini kuralı da 2025'i verir. <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'in ilk günleri (Ekim 2013) incedir ve tek işlemli günler sakin sayılır. Bu, geçişin düşebileceği 2014'ten itibaren hiçbir yılı etkilemez."
+  },
+  {
+   "kind": "text",
+   "en": "How sensitive is the decline?",
+   "tr": "Düşüş ne kadar duyarlı?"
+  },
+  {
+   "kind": "text",
+   "en": "Each row compares the share of small outputs round to 1,000 sats in an early period with the same share in 2022–26. The first three rows were fixed before the data was opened. The last two are exploratory.",
+   "tr": "Her satır, 1.000 sats'ın tam katı olan küçük çıktıların erken bir dönemdeki payını 2022–26'daki aynı payla karşılaştırır. İlk üç satır veriler açılmadan önce belirlendi. Son ikisi keşfe dayalıdır."
+  },
+  {
+   "kind": "text",
+   "en": "Check",
+   "tr": "Kontrol"
+  },
+  {
+   "kind": "text",
+   "en": "What changes",
+   "tr": "Ne değişiyor"
+  },
+  {
+   "kind": "text",
+   "en": "Early",
+   "tr": "Erken"
+  },
+  {
+   "kind": "text",
+   "en": "Main test (T5)",
+   "tr": "Ana test (T5)"
+  },
+  {
+   "kind": "text",
+   "en": "Simple transactions, nothing removed. The period figure is the mean of the yearly shares",
+   "tr": "Basit işlemler, hiçbir şey çıkarılmadan. Dönem değeri yıllık payların ortalamasıdır"
+  },
+  {
+   "kind": "text",
+   "en": "A1, calendar-window exclusion",
+   "tr": "A1, takvim penceresi dışlaması"
+  },
+  {
+   "kind": "text",
+   "en": "July–September 2015 removed from the early period (the 2015 flood attack)",
+   "tr": "Temmuz–Eylül 2015 erken dönemden çıkarıldı (2015'te ağı işlemlerle dolduran saldırı)"
+  },
+  {
+   "kind": "text",
+   "en": "A1, later start",
+   "tr": "A1, daha geç başlangıç"
+  },
+  {
+   "kind": "text",
+   "en": "Early period starts in 2016, after the dice-gambling and spam years",
+   "tr": "Erken dönem, zar kumarı ve spam yıllarından sonra, 2016'da başlar"
+  },
+  {
+   "kind": "text",
+   "en": "Token sensitivity (exploratory)",
+   "tr": "Token duyarlılığı (keşfe dayalı)"
+  },
+  {
+   "kind": "text",
+   "en": "The count of small simple outputs in 2022–26 is capped at the 2022 level (60.0 million a year, pro-rated over 343 days for 2026), and every output above that is treated as having no bitcoin rounding. This shrinks recent denominators, so recent shares rise",
+   "tr": "2022–26'da basit işlemlerdeki küçük çıktıların sayısı 2022 düzeyiyle sınırlandırılır (yılda 60,0 milyon; 2026 için 343 güne orantılanmış) ve sayıca bu sınırı aşan her çıktı, bitcoin yuvarlaması taşımıyormuş gibi ele alınır. Bu, son dönem paydalarını küçültür, dolayısıyla son dönem payları yükselir"
+  },
+  {
+   "kind": "text",
+   "en": "All shapes (exploratory)",
+   "tr": "Tüm biçimler (keşfe dayalı)"
+  },
+  {
+   "kind": "text",
+   "en": "All shapes except consolidations pooled, in case exchanges moving to batch transactions emptied the simple group",
+   "tr": "Birleştirmeler dışındaki tüm biçimler birlikte ele alınır; borsaların toplu işlemlere geçmesi basit grubu boşaltmış olabilir diye"
+  },
+  {
+   "kind": "text",
+   "en": "The token row assumes all growth in small outputs since 2022 carries no bitcoin rounding. It shows the result under that assumption; it isn't a bound on the real effect of token outputs. Pooling all shapes, dollars also lead at 10,000 sats in 2025 (3.66% against 2.34%) and 2026 (2.63% against 1.65%). None of these checks addresses the fixed sat step.",
+   "tr": "Token satırı, 2022'den bu yana küçük çıktılardaki tüm büyümenin bitcoin yuvarlaması taşımadığını varsayar. Sonucu bu varsayım altında gösterir; token çıktılarının gerçek etkisi için bir sınır değildir. Tüm biçimler birleştirildiğinde dolar, 2025'te (%3,66'ya karşı %2,34) ve 2026'da (%2,63'e karşı %1,65) 10.000 sats'ta da önde. Bu kontrollerin hiçbiri sabit sat adımını ele almaz."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "Bunun önceki çalışmalara eklediği"
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we read, none counts amounts that are round in dollars and round in bitcoin side by side on the same on-chain outputs, by size, across Bitcoin's whole history.",
+   "tr": "Okuduğumuz çalışmalar arasında hiçbiri, dolar cinsinden yuvarlak ve bitcoin cinsinden yuvarlak tutarları aynı zincir üstü çıktılar üzerinde, büyüklüğe göre, Bitcoin'in tüm tarihi boyunca yan yana saymıyor."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Closest prior work.</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>, \"Growth in the level of precision of Bitcoin spending\" (January 27, 2020). It counted the decimal precision of about 1.28 billion non-zero outputs up to block 613,999. The share written to the full satoshi rose from about 40% in 2012 to over 70% in recent years (60.1% across all years), and whole-bitcoin amounts fell from about 10% of outputs in 2012 to about 0.6% from 2019. It traced early anomalies to coinbase rewards, dice gambling and the July 2015 flood attack, and concluded that unit-of-account status was \"still somewhat of a fantasy\". It suggested that payments set in fiat currency drove the extra precision, but it did not measure fiat rounding. Our fall in round-bitcoin amounts agrees with it.",
+   "tr": "<b>En yakın önceki çalışma.</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a>, \"Growth in the level of precision of Bitcoin spending\" (27 Ocak 2020). 613.999. bloğa kadar sıfır olmayan yaklaşık 1,28 milyar çıktının ondalık hassasiyetini saydı. Satoshi basamağına kadar yazılan tutarların payı 2012'de yaklaşık %40'tan son yıllarda %70'in üzerine çıktı (tüm yıllar birlikte alındığında %60,1) ve tam bitcoin tutarları çıktıların 2012'de yaklaşık %10'undan 2019'dan itibaren yaklaşık %0,6'sına düştü. Erken anomalileri coinbase ödüllerine, zar kumarına ve Temmuz 2015'te ağı işlemlerle dolduran saldırıya bağladı ve hesap birimi statüsünün \"hâlâ biraz hayal\" olduğu sonucuna vardı. Ek hassasiyeti fiat para biriminde belirlenen ödemelerin yönlendirdiğini öne sürdü, ancak fiat yuvarlamasını ölçmedi. Bitcoin cinsinden yuvarlak tutarlardaki düşüşümüz bununla uyumludur."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Other work we compared.</b> <a href=\"https://arxiv.org/abs/2403.00523\">Schnoering and co-authors</a> (2024, arXiv 2403.00523), a study of address-clustering methods, start from the assumption that \"users frequently think in terms of dollars\": one of their rules picks out the payment in a transaction as the output that is round on a satoshi grid scaled to about $1 at that day's price. They use the idea as a tool and do not measure how often amounts are round in dollars.",
+   "tr": "<b>Karşılaştırdığımız diğer çalışmalar.</b> Adres kümeleme yöntemlerini inceleyen <a href=\"https://arxiv.org/abs/2403.00523\">Schnoering ve ortak yazarları</a> (2024, arXiv 2403.00523), \"kullanıcıların sıklıkla dolar cinsinden düşündüğü\" varsayımından yola çıkar: kurallarından biri, bir işlemdeki ödemeyi, o günün fiyatında yaklaşık 1 $'a ölçeklenmiş bir satoshi ızgarasında yuvarlak olan çıktı olarak seçer. Fikri bir araç olarak kullanırlar ve tutarların ne sıklıkla dolar cinsinden yuvarlak olduğunu ölçmezler."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Economics of bitcoin as money.</b> <a href=\"https://www.nber.org/papers/w19747\">Yermack</a> (2013, NBER working paper) argued from prices that bitcoin fails as a unit of account: retail prices in bitcoin needed four or more decimal places, quotes on five exchanges a few minutes apart differed by almost 7%, and bitcoin's price swung far more than major currencies (142% a year in 2013). He did not look at amounts on the chain, which is what we measure; we see no prices. <a href=\"https://www.nber.org/papers/w29396\">Makarov and Schoar</a> (2021, NBER working paper) found that about 90% of on-chain volume is not tied to economically meaningful transactions and that about 75% of the real volume is linked to exchanges or similar intermediaries. That supports a caution this page already makes: an output is not a payment, and a dollar-round small amount may be an exchange withdrawal of a set dollar sum rather than a price.",
+   "tr": "<b>Bitcoin'in para olarak ekonomisi.</b> <a href=\"https://www.nber.org/papers/w19747\">Yermack</a> (2013, NBER çalışma belgesi), fiyatlardan yola çıkarak bitcoin'in bir hesap birimi olarak başarısız olduğunu savundu: bitcoin cinsinden perakende fiyatları dört ya da daha fazla ondalık basamak gerektiriyordu, birkaç dakika arayla beş borsadaki kotasyonlar neredeyse %7 farklıydı ve bitcoin fiyatı büyük para birimlerinden çok daha fazla dalgalandı (2013'te yılda %142). Ölçtüğümüz şey olan zincirdeki tutarlara bakmadı; biz fiyat görmüyoruz. <a href=\"https://www.nber.org/papers/w29396\">Makarov ve Schoar</a> (2021, NBER çalışma belgesi), zincir üstü hacmin yaklaşık %90'ının ekonomik açıdan anlamlı işlemlere bağlı olmadığını ve gerçek hacmin yaklaşık %75'inin borsalara ya da benzer aracılara bağlı olduğunu buldu. Bu, bu sayfanın zaten yaptığı bir uyarıyı destekler: bir çıktı bir ödeme değildir ve dolar cinsinden yuvarlak küçük bir tutar, bir fiyattan çok, tutarı belirli bir dolar miktarı olarak girilerek yapılmış bir bitcoin borsa çekimi olabilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What this study adds.</b> Among the work we read, none measures rounding in dollars and in bitcoin on the same Bitcoin outputs. We do that: net of chance on the dollar side, split by transaction shape and size, across every block since 2010, with predictions fixed and timestamped before the confirmatory run, and with a calm-day check against price swings. The new result is narrow. Among small outputs in simple transactions, the net round-dollar share is above the 10,000-sat share in 2025 and 2026 so far, on all days and on calm days (the calm-day check on the coarse grid only), but not above the 1,000-sat share. Most of the long-run arithmetic change comes from round-bitcoin amounts fading, which <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> had already seen from the bitcoin side. The contrast by size, with large outputs far more often round in bitcoin, is also a new measurement, though part of it may come from the fixed sat step.",
+   "tr": "<b>Bu çalışma neyi ekliyor.</b> Okuduğumuz çalışmalar arasında hiçbiri, aynı Bitcoin çıktıları üzerinde hem dolar hem bitcoin cinsinden yuvarlaklığı ölçmüyor. Biz bunu yapıyoruz: dolar tarafında şans çıkarılmış olarak, işlem biçimine ve büyüklüğe göre ayrılmış, 2010'dan bu yana her blok üzerinde, tahminler doğrulayıcı çalıştırmadan önce sabitlenmiş ve zaman damgası vurulmuş olarak ve fiyat dalgalanmalarına karşı bir sakin gün kontrolüyle. Yeni sonuç dardır. Basit işlemlerdeki küçük çıktılar arasında, net yuvarlak-dolar payı, 2025'te ve 2026'da şimdiye kadar, tüm günlerde ve sakin günlerde (sakin gün kontrolü yalnızca kaba ızgarada) 10.000 sats payının üzerindedir, ancak 1.000 sats payının üzerinde değildir. Uzun vadeli aritmetik değişimin çoğu, <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a>'in bitcoin tarafından zaten gördüğü, yuvarlak bitcoin tutarlarının azalmasından gelir. Büyük çıktıların çok daha sık bitcoin cinsinden yuvarlak olduğu büyüklük karşıtlığı da yeni bir ölçümdür, ancak bir kısmı sabit sat adımından gelebilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it doesn't add.</b> The question, the data source and the direction of the answer aren't new. We don't identify who sets amounts, we have no merchant price or invoice data, and we test only dollars against bitcoin. Novelty: a methodological contribution, with one narrow new measurement.",
+   "tr": "<b>Eklemediği.</b> Soru, veri kaynağı ve yanıtın yönü yeni değildir. Tutarları kimin belirlediğini tespit etmiyoruz, satıcı fiyatı ya da fatura verimiz yok ve yuvarlak tutarları yalnızca dolar ile bitcoin arasında karşılaştırıyoruz. Yenilik: bir yöntemsel katkı ve dar bir yeni ölçüm."
+  },
+  {
+   "kind": "text",
+   "en": "The decline and its checks",
+   "tr": "Düşüş ve kontrolleri"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Round bitcoin amounts faded:</b> among small amounts recorded on Bitcoin's network, the share that were round to 1,000 sats (a sat is a hundred-millionth of a bitcoin) averaged 21.5% in 2015–19 and 6.7% in 2022–26. In 2022–26 the share round in dollars moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19. Small here means under $100, in simple transactions (those that pay out one or two amounts). The decline holds in two checks set in advance and in one added afterwards (table in <a href=\"#decline-checks\">Methods and full results</a>).",
+   "tr": "<b>Yuvarlak bitcoin tutarları azaldı:</b> Bitcoin ağında kaydedilen küçük tutarlar arasında, 1.000 sats'a (bir sat, bir bitcoin'in yüz milyonda biridir) yuvarlak olanların payı 2015–19'da ortalama %21,5, 2022–26'da %6,7 idi. 2022–26'da dolar cinsinden yuvarlak olanların payı yılda %1,7 ile %5,1 arasında seyretti; ortalamada 2015–19'dan biraz yüksektir. Burada küçük, basit işlemlerdeki (bir ya da iki tutar ödeyenler) 100 $ altı anlamına gelir. Düşüş, önceden belirlenmiş iki kontrolde ve sonradan eklenen bir kontrolde geçerlidir (tablo: <a href=\"#decline-checks\">Yöntemler ve tüm sonuçlar</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument, in full",
+   "tr": "En güçlü karşı argüman, tam olarak"
+  },
+  {
+   "kind": "text",
+   "en": "The evidence suggests that, among small on-chain outputs, round amounts in bitcoin have become rare, and round amounts in dollars now outnumber the main round-bitcoin measure.",
+   "tr": "Kanıtlar, küçük zincir üstü çıktılar arasında bitcoin cinsinden yuvarlak tutarların seyrek hâle geldiğini ve dolar cinsinden yuvarlak tutarların artık bitcoin cinsinden yuvarlaklık için kullanılan ana ölçüte uyan tutarlardan daha fazla olduğunu düşündürüyor."
+  },
+  {
+   "kind": "text",
+   "en": "But the two measures could be drifting for mechanical reasons, not behavioral ones. Two mechanisms matter most.",
+   "tr": "Ancak iki ölçüt, davranışsal değil mekanik nedenlerle kayıyor olabilir. En önemli iki mekanizma vardır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Dollar detection.</b> We value each output at the day's closing price. When bitcoin swings within a day, a payment typed as exactly $50 can land outside our ±1% band and go uncounted. Volatility therefore hides dollar rounding, and it changes from year to year.",
+   "tr": "<b>Dolar tespiti.</b> Her çıktıyı günün kapanış fiyatıyla değerliyoruz. Bitcoin gün içinde dalgalandığında, tam 50 $ olarak girilmiş bir ödeme ±%1 bandımızın dışına düşebilir ve sayılmayabilir. Dolayısıyla oynaklık dolar cinsinden yuvarlak tutarları gizler ve yıldan yıla değişir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The fixed sat step.</b> The bitcoin test is a fixed step of 10,000 sats. As the price rose, that step became a bigger share of a small amount. At a $100,000 price, amounts under about $10 can't pass it at all, and that cutoff moves with the price. The test grew mechanically stricter for small amounts.",
+   "tr": "<b>Sabit sat adımı.</b> Bitcoin testi, 10.000 sats'lık sabit bir adımdır. Fiyat yükseldikçe bu adım, küçük bir tutarın daha büyük bir payı hâline geldi. 100.000 $ fiyatında yaklaşık 10 $ altındaki tutarlar testi hiç geçemez ve bu eşik fiyatla birlikte hareket eder. Test, küçük tutarlar için mekanik olarak daha katı hâle geldi."
+  },
+  {
+   "kind": "text",
+   "en": "Two checks would tell these apart. For detection, repeat the comparison on calm days, when the price moves less and fewer dollar-round amounts are missed (fewer, not none). We set this check before looking at the data. For the sat step, a bitcoin test that scales with the amount is needed. This data can't provide that; our next scan will.",
+   "tr": "İki kontrol bunları birbirinden ayırırdı. Tespit için karşılaştırmayı, fiyatın daha az oynadığı ve dolar cinsinden yuvarlak tutarlardan daha azının kaçırıldığı (hiç kaçırılmadığı değil, daha azının) sakin günlerde tekrarlamak gerekir. Bu kontrolü verilere bakmadan önce belirledik. Sat adımı için ise tutarla birlikte ölçeklenen bir bitcoin testi gerekir. Bu veriler bunu sağlayamaz; bir sonraki taramamız sağlayacak."
+  },
+  {
+   "kind": "text",
+   "en": "The calm-day check found that the dollar share is strongly associated with the day's price range, but the crossover year doesn't move. On calm days the dollar share is much higher: in 2025 it was 5.5% on the calmest days and 1.2% on the most volatile. The bitcoin share also rose somewhat on volatile days, from 1.9% to 2.8%, so calm and volatile days carry different activity, not only different detection. Under the rule we set in advance, dollars still lead from 2025 on calm days. The fixed-step effect remains untested.",
+   "tr": "Sakin gün kontrolü, dolar payının günün fiyat aralığıyla güçlü biçimde ilişkili olduğunu, ancak kesişme yılının değişmediğini buldu. Sakin günlerde dolar payı çok daha yüksek: 2025'te en sakin günlerde %5,5, en oynak günlerde %1,2 idi. Bitcoin payı da oynak günlerde bir miktar arttı, %1,9'dan %2,8'e; yani sakin ve oynak günlerde yalnızca tutarların fark edilme düzeyi değil, etkinliğin kendisi de farklı. Önceden belirlediğimiz kurala göre dolar, sakin günlerde 2025'ten itibaren yine de önde. Sabit adım etkisi hâlâ sınanmış değil."
+  },
+  {
+   "kind": "text",
+   "en": "Small amounts were round in dollars 5.5% on calm days, 1.2% on wildest days",
+   "tr": "Küçük tutarlar sakin günlerde %5,5, en çalkantılı günlerde %1,2 dolar cinsinden yuvarlaktı"
+  },
+  {
+   "kind": "text",
+   "en": "Share of amounts under $100 in 2025 that are round, by how far the price moved that day",
+   "tr": "2025'te 100 $ altı tutarlardan yuvarlak olanların payı, o gün fiyatın ne kadar hareket ettiğine göre"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Price moved under 2% (calmest days)</b>",
+   "tr": "<b>Fiyat %2'den az hareket etti (en sakin günler)</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<i style=\"width:56.5%;background:var(--usd)\"></i><span>Dollars 5.5%</span>",
+   "tr": "<i style=\"width:56.5%;background:var(--usd)\"></i><span>Dolar %5,5</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<i style=\"width:19.2%;background:var(--btc)\"></i><span>To 0.0001 bitcoin 1.9%</span>",
+   "tr": "<i style=\"width:19.2%;background:var(--btc)\"></i><span>0,0001 bitcoin'e %1,9</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Price moved 2% to 4%</b>",
+   "tr": "<b>Fiyat %2 ile %4 arasında hareket etti</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<i style=\"width:42.2%;background:var(--usd)\"></i><span>Dollars 4.1%</span>",
+   "tr": "<i style=\"width:42.2%;background:var(--usd)\"></i><span>Dolar %4,1</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<i style=\"width:21.5%;background:var(--btc)\"></i><span>To 0.0001 bitcoin 2.1%</span>",
+   "tr": "<i style=\"width:21.5%;background:var(--btc)\"></i><span>0,0001 bitcoin'e %2,1</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Price moved 4% to 8%</b>",
+   "tr": "<b>Fiyat %4 ile %8 arasında hareket etti</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<i style=\"width:20.9%;background:var(--usd)\"></i><span>Dollars 2.0%</span>",
+   "tr": "<i style=\"width:20.9%;background:var(--usd)\"></i><span>Dolar %2,0</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<i style=\"width:21.8%;background:var(--btc)\"></i><span>To 0.0001 bitcoin 2.1%</span>",
+   "tr": "<i style=\"width:21.8%;background:var(--btc)\"></i><span>0,0001 bitcoin'e %2,1</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Price moved over 8% (most volatile days)</b>",
+   "tr": "<b>Fiyat %8'den fazla hareket etti (en oynak günler)</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<i style=\"width:12.3%;background:var(--usd)\"></i><span>Dollars 1.2%</span>",
+   "tr": "<i style=\"width:12.3%;background:var(--usd)\"></i><span>Dolar %1,2</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<i style=\"width:28.6%;background:var(--btc)\"></i><span>To 0.0001 bitcoin 2.8%</span>",
+   "tr": "<i style=\"width:28.6%;background:var(--btc)\"></i><span>0,0001 bitcoin'e %2,8</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each group is a set of days in 2025, from the calmest to the most volatile. Blue is round in dollars (net of chance); orange is an exact multiple of 10,000 sats. The blue bars shrink as the price moves more. That fits dollar amounts being missed when the price swings, but this check can't separate that from a different mix of activity: the orange bars also grow a little. The roughly 3% rule in the table below gives 5.0% for 2025.",
+   "tr": "<b>Nasıl okunur:</b> her grup, 2025'te en sakinden en oynağa doğru bir gün kümesidir. Mavi, dolar cinsinden yuvarlak olanlardır (şans çıkarılmış); turuncu, 10.000 sats'ın tam katıdır. Fiyat daha çok hareket ettikçe mavi çubuklar küçülür. Bu, fiyat dalgalandığında dolar tutarlarının gözden kaçmasıyla uyumludur, ancak bu kontrol bunu etkinlik karışımındaki bir farktan ayıramaz: turuncu çubuklar da biraz büyür. Aşağıdaki tabloda yaklaşık %3 kuralı, 2025 için %5,0 verir."
+  },
+  {
+   "kind": "text",
+   "en": "<button class=\"cbtn\" data-copy=\"csv3\">Copy data (CSV)</button>",
+   "tr": "<button class=\"cbtn\" data-copy=\"csv3\">Veriyi kopyala (CSV)</button>"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, calm-day check of December 10, 2026. Daily high and low from <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD.",
+   "tr": "Kaynak: The Economic Node, 10 Aralık 2026 tarihli sakin gün kontrolü. Günlük en yüksek ve en düşük değerler <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> XBTUSD'den."
+  },
+  {
+   "kind": "text",
+   "en": "What remains open is how much of the decline and the size pattern the fixed step explains, and whether a round $50 is a price or a purchase of $50 of bitcoin.",
+   "tr": "Açık kalan, düşüşün ve boyut örüntüsünün ne kadarını sabit adımın açıkladığı ve yuvarlak bir 50 $'ın bir fiyat mı yoksa 50 $'lık bitcoin satın alımı mı olduğudur."
+  },
+  {
+   "kind": "text",
+   "en": "Chart notes in full",
+   "tr": "Grafik notları, tam olarak"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Round bitcoin amounts fell from 21.5% to 6.7% of small amounts</b>",
+   "tr": "<b>Yuvarlak bitcoin tutarları, küçük tutarların %21,5'inden %6,7'sine geriledi</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> the solid orange line counts outputs that are an exact multiple of 10,000 sats (0.0001 BTC). The dashed orange line also counts multiples of 1,000 sats. The blue line counts outputs within 1% of a round dollar figure at that day's price, minus the ones expected there by chance. The bitcoin side in 2023 may have been affected by <dfn>inscription</dfn> outputs (small coins carrying data, such as images, written into Bitcoin), a hypothesis this data can't test. We can't separate them here. The early years include dice-gambling and spam activity. The scale stretches small numbers so all three lines stay visible.",
+   "tr": "<b>Nasıl okunur:</b> düz turuncu çizgi, 10.000 sats'ın (0,0001 BTC) tam katı olan çıktıları sayar. Kesikli turuncu çizgi, 1.000 sats'ın katlarını da sayar. Mavi çizgi, o günün fiyatıyla yuvarlak bir dolar rakamının %1'i içinde kalan çıktıları sayar, eksi orada şansla beklenenler. 2023'te bitcoin tarafı <dfn>inscription</dfn> çıktılarından (Bitcoin'e yazılmış, resim gibi veri taşıyan küçük coin'ler) etkilenmiş olabilir; bu verinin sınayamadığı bir hipotezdir. Burada onları ayıramıyoruz. İlk yıllar zar kumarı ve spam etkinliğini içerir. Ölçek, üç çizgi de görünür kalsın diye küçük sayıları uzatır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Of large amounts, 10.9% were round in ten-dollar bitcoin steps, 0.4% in dollars</b>",
+   "tr": "<b>Büyük tutarların %10,9'u on dolarlık bitcoin adımlarında, %0,4'ü dolar cinsinden yuvarlaktı</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each group is one size class. Blue is round in dollars. Solid orange is round to 10,000 sats, and the lighter bar also counts 1,000-sat multiples. Only under $100 do dollars beat the 10,000-sat measure. Part of this pattern may come from how the bitcoin test works: an output below the step can't pass, and the test isn't equally strict at every size (see <a href=\"#comparability\">Can the two measures be compared?</a>).",
+   "tr": "<b>Nasıl okunur:</b> her grup bir büyüklük sınıfıdır. Mavi, dolar cinsinden yuvarlak olanlardır. Düz turuncu 10.000 sats'a yuvarlak olanlardır; daha açık çubuk 1.000 sats katlarını da sayar. Dolar, 10.000 sats ölçüsünü yalnızca 100 $ altında geçer. Bu örüntünün bir kısmı bitcoin testinin işleyişinden gelebilir: adımın altındaki bir çıktı testi geçemez ve test her büyüklükte aynı katılıkta değildir (bkz. <a href=\"#comparability\">İki ölçü karşılaştırılabilir mi?</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "What it means, in full",
+   "tr": "Ne anlama geliyor, tam olarak"
+  },
+  {
+   "kind": "text",
+   "en": "An influential advocacy essay by <a href=\"https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/\">Vijay Boyapati</a> (2018), drawing on <a href=\"https://mises.org/library/book/origins-money\">Menger</a> and <a href=\"https://mises.org/library/book/theory-money-and-credit\">Mises</a>, argues that money matures in stages: first something people save in, then spend with, and only then price things in. That account is an idea this study can't test: rounding doesn't identify prices, the currency anyone thinks in, or a monetary stage. The most we can say is that this one measure shows no rise in round-bitcoin amounts among small on-chain outputs.",
+   "tr": "<a href=\"https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/\">Vijay Boyapati</a>'nin (2018) etkili bir savunu denemesi, <a href=\"https://mises.org/library/book/origins-money\">Menger</a> ve <a href=\"https://mises.org/library/book/theory-money-and-credit\">Mises</a>'ten yararlanarak, paranın aşamalar hâlinde olgunlaştığını savunur: önce insanların içinde biriktirdiği, sonra harcadığı ve ancak en sonunda fiyatlama yaptığı bir şey. Bu anlatı, bu çalışmanın sınayamayacağı bir fikirdir: yuvarlaklık fiyatları, kimsenin hangi birimde düşündüğünü ya da bir parasal aşamayı belirlemez. Söyleyebileceğimiz en fazla şey, bu tek ölçünün küçük zincir üstü çıktılar arasında yuvarlak bitcoin tutarlarında bir artış göstermediğidir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What this establishes, and what it doesn't.</b> The ledger shows which currency output amounts are round in. That is consistent with amounts being chosen in that currency, but it doesn't prove it. <b>No result here shows that goods or services are priced in dollars, or in bitcoin.</b> Showing that would need evidence from off the chain, such as merchant price lists and wallet defaults.",
+   "tr": "<b>Bunun neyi gösterdiği, neyi göstermediği.</b> Defter, çıktı tutarlarının hangi para biriminde yuvarlak olduğunu gösterir. Bu, tutarların o para biriminde seçilmiş olmasıyla tutarlıdır, ancak bunu kanıtlamaz. <b>Buradaki hiçbir sonuç, mal ya da hizmetlerin dolar ya da bitcoin cinsinden fiyatlandığını göstermez.</b> Bunu göstermek, zincirin dışından kanıt gerektirir; örneğin satıcı fiyat listeleri ve cüzdan varsayılanları."
+  },
+  {
+   "kind": "text",
+   "en": "Whether dollars or bitcoin \"win\" depends on a choice that looks technical: how round an amount must be to count as round in bitcoin. At multiples of 10,000 sats (0.0001 BTC), dollars lead among small outputs. At multiples of 1,000 sats, bitcoin does. We fixed both levels before running the test, and we report both. A second surprise: over the long run, most of the change in the gap is arithmetic from round-bitcoin amounts fading. Between 2015–19 and 2022–26 (averages of yearly shares), the 10,000-sat share fell by about 13 percentage points while the dollar share rose by less than 1. The last step, from 2024 to 2025, involved both: dollars up 2.3 points, bitcoin down 0.7. Neither comparison identifies why a share moved. The lesson goes beyond this study: one headline number can hide how much the answer depends on definitions.",
+   "tr": "Dolar mı, bitcoin mi “kazanıyor”, teknik görünen bir tercihe bağlıdır: bir tutarın bitcoin cinsinden yuvarlak sayılması için ne kadar yuvarlak olması gerektiği. 10.000 sats'ın (0,0001 BTC) katlarında, küçük çıktılar arasında dolar öndedir. 1.000 sats'ın katlarında bitcoin öndedir. Her iki düzeyi de testi yürütmeden önce belirledik ve ikisini de bildiriyoruz. İkinci bir sürpriz: uzun vadede farkın değişiminin büyük kısmı, yuvarlak bitcoin tutarlarının azalmasından gelen aritmetiktir. 2015–19 ile 2022–26 arasında (yıllık payların ortalamaları), 10.000 sats payı yaklaşık 13 yüzde puan düşerken dolar payı 1'den az arttı. Son adımda, 2024'ten 2025'e, ikisi de rol oynadı: dolar 2,3 puan arttı, bitcoin 0,7 düştü. Hiçbir karşılaştırma bir payın neden hareket ettiğini belirlemez. Ders bu çalışmanın ötesine geçer: tek bir ana sayı, yanıtın tanımlara ne kadar bağlı olduğunu gizleyebilir."
+  },
+  {
+   "kind": "text",
+   "en": "This study can't tell you what anything is priced in. Small on-chain amounts are rarely round in bitcoin at the 10,000-sat step, and less often than ten years ago, but rounding can't confirm that prices are set in bitcoin. It can't rule out that people count in bitcoin either: by the finer 1,000-sat measure, round-bitcoin amounts still outnumber round-dollar ones. Amounts typed into wallets are one possible source of the recorded amounts; the ledger doesn't show what was typed. What we can show is how amounts are written on the chain. It isn't what any shop charges.",
+   "tr": "Bu çalışma, herhangi bir şeyin hangi birimde fiyatlandığını söyleyemez. Küçük zincir üstü tutarlar 10.000 sats adımında nadiren bitcoin cinsinden yuvarlaktır ve on yıl öncesine göre daha seyrektir, ancak yuvarlaklık, fiyatların bitcoin cinsinden belirlendiğini doğrulayamaz. İnsanların bitcoin cinsinden saymadığını da dışlayamaz: daha ince 1.000 sats ölçüsüne göre, yuvarlak bitcoin tutarları yine de yuvarlak dolar tutarlarından fazladır. Cüzdanlara yazılan tutarlar, kaydedilen tutarların olası kaynaklarından biridir; defter neyin yazıldığını göstermez. Gösterebileceğimiz, tutarların zincirde nasıl yazıldığıdır. Bu, hiçbir dükkânın istediği bedel değildir."
+  },
+  {
+   "kind": "text",
+   "en": "Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin began without that history, so which unit an amount is set in was not settled in advance (background, not a result of this study). This study follows one trace of that on Bitcoin's own ledger. By both of its measures, small on-chain amounts round in bitcoin have become rarer over ten years. It can't see prices in shops or anything else off the chain.",
+   "tr": "Bitcoin'in dışından bakıldığında soru, yeni bir paranın insanların saydığı birim hâline nasıl geldiğidir. Dolar, euro ve yen, kullanıldıkları yerlerde fiyatların, ücretlerin ve vergilerin zaten birimidir. Bitcoin böyle bir geçmişle başlamadı; bu yüzden bir tutarın hangi birimde belirlendiği önceden belli değildi (arka plan, bu çalışmanın bir sonucu değil). Bu çalışma, bunun Bitcoin'in kendi defterindeki tek bir izini izler. Her iki ölçüsüne göre de bitcoin cinsinden yuvarlak küçük zincir üstü tutarlar on yılda seyrekleşti. Dükkânlardaki fiyatları ya da zincir dışındaki herhangi bir şeyi göremez."
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding",
+   "tr": "Anlayışımız nasıl değişti"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Before:</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020) showed that bitcoin amounts were being written to ever finer precision, which pointed against bitcoin becoming a unit of account, and a 2024 study of address clustering assumed that people choose amounts in dollars. Neither measured rounding in dollars. Among the studies we read, none compares rounding in dollars and in bitcoin on the same outputs, by size, across the whole history.",
+   "tr": "<b>Önce:</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020), bitcoin tutarlarının giderek daha ince bir hassasiyetle yazıldığını gösterdi; bu, bitcoin'in bir hesap birimi olmasına karşı yönde işaret ediyordu. 2024 tarihli bir adres kümeleme çalışması ise insanların tutarları dolar cinsinden seçtiğini varsaydı. Hiçbiri dolar cinsinden yuvarlamayı ölçmedi. Okuduğumuz çalışmalar arasında, yuvarlamayı dolar ve bitcoin cinsinden aynı çıktılar üzerinde, büyüklüğe göre, tüm tarih boyunca karşılaştıran yok."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Now:</b> we can say that among small on-chain outputs, the net round-dollar share is above the main round-bitcoin share. Over ten years, most of the arithmetic change in the gap comes from bitcoin rounding fading; the final 2024–25 step involved both shares. Neither identifies why a share moved. The fall survives excluding July–September 2015 or starting the comparison in 2016. Large outputs are round in bitcoin far more often than in dollars, but how much of that comes from the measure itself is open.",
+   "tr": "<b>Şimdi:</b> küçük zincir üstü çıktılar arasında net yuvarlak-dolar payının, ana yuvarlak-bitcoin payının üzerinde olduğunu söyleyebiliriz. On yılda farktaki aritmetik değişimin çoğu bitcoin yuvarlamasının azalmasından gelir; 2024–25 son adımında her iki pay da rol oynadı. İkisi de bir payın neden hareket ettiğini belirlemez. Düşüş, Temmuz–Eylül 2015'i dışlamaya ya da karşılaştırmayı 2016'da başlatmaya dayanır. Büyük çıktılar, dolar cinsinden olduğundan çok daha sık bitcoin cinsinden yuvarlaktır, ancak bunun ne kadarının ölçünün kendisinden geldiği açıktır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Still unknown:</b> how much the fixed sat step drives the pattern, whether round-dollar amounts are prices or purchases, and what happens off the chain.",
+   "tr": "<b>Hâlâ bilinmeyen:</b> sabit sat adımının örüntüyü ne kadar yönlendirdiği, yuvarlak dolar tutarlarının fiyat mı yoksa satın alma mı olduğu ve zincirin dışında neler olduğu."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, timestamped protocols and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">Araştırma materyalleri, kod ve veriler</span><span class=\"ld\">Veriler, kod, zaman damgalı protokoller ve yanıtlarımızla birlikte her inceleme ve bu çalışmaya nasıl atıf yapılacağı.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "Araştırma materyalleri, kod ve veriler"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "Araştırma materyalleri, kod ve veriler"
+  },
+  {
+   "kind": "text",
+   "en": "Check this claim",
+   "tr": "Bu iddiayı kontrol edin"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the plan",
+   "tr": "Planın Bitcoin zaman damgası"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp compared with the first test run",
+   "tr": "Zaman damgasının ilk test çalıştırmasıyla karşılaştırılması"
+  },
+  {
+   "kind": "text",
+   "en": "Before the first test run",
+   "tr": "İlk test çalıştırmasından önce"
+  },
+  {
+   "kind": "text",
+   "en": "Plan fingerprint (SHA-256)",
+   "tr": "Planın parmak izi (SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The plan, in full",
+   "tr": "Planın tamamı"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">Protocol and proofs</a> · <a href=\"/methods/timestamps/\">Timestamp record</a>",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">Protokol ve kanıtlar</a> · <a href=\"/methods/timestamps/\">Zaman damgası kaydı</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data read from the blockchain on",
+   "tr": "Verilerin blokzincirden okunduğu tarih"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks read",
+   "tr": "Okunan bloklar"
+  },
+  {
+   "kind": "text",
+   "en": "Data fingerprint (SHA-256)",
+   "tr": "Verilerin parmak izi (SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The data and code",
+   "tr": "Veriler ve kod"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">Data files</a> · <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">Code</a>",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">Veri dosyaları</a> · <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">Kod</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "Sürüm"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Yayımlanma"
+  },
+  {
+   "kind": "text",
+   "en": "Last revised",
+   "tr": "Son revizyon"
+  },
+  {
+   "kind": "text",
+   "en": "Changes since publication",
+   "tr": "Yayımdan bu yana değişiklikler"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"#revisions\">What changed</a>",
+   "tr": "<a href=\"#revisions\">Ne değişti</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data and code",
+   "tr": "Veriler ve kod"
+  },
+  {
+   "kind": "text",
+   "en": "Everything below is in the <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">study's research materials</a>, hosted on this site.",
+   "tr": "Aşağıdaki her şey, bu sitede barındırılan <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">çalışmanın araştırma materyallerindedir</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">the daily aggregate table</a> the tests read (counts by day, transaction shape and size, 2010-08-16 to 2026-12-09) and the calm-day check's frozen output. The two price series are not ours to relicense: the daily USD close from <a href=\"https://bitview.space\">Bitview</a> and the daily high and low from <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'s public XBT/USD trade history. The data notes say how to rebuild them.",
+   "tr": "<b>Veriler (CC0):</b> testlerin okuduğu <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">günlük toplu tablo</a> (güne, işlem biçimine ve büyüklüğe göre sayımlar, 2010-08-16 ile 2026-12-09 arası) ve sakin gün kontrolünün dondurulmuş çıktısı. İki fiyat serisini yeniden lisanslama hakkımız yoktur: <a href=\"https://bitview.space\">Bitview</a>'in günlük USD kapanışı ve <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'in herkese açık XBT/USD işlem geçmişinden günlük en yüksek ve en düşük değerler. Veri notları bunların nasıl yeniden kurulacağını anlatır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">both frozen test scripts</a> and the rebuild script, which reruns the frozen tests on the daily table and redraws every table and chart in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">outputs</a>. Our checks rerun it on every change and compare the result byte for byte. Every number on this page is tied to a frozen test, an amendment check or a labeled exploratory calculation.",
+   "tr": "<b>Kod (MIT):</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#code\">dondurulmuş iki test betiği</a> ve dondurulmuş testleri günlük tabloda yeniden çalıştıran ve <a href=\"/research/does-anyone-price-in-bitcoin/materials/#outputs\">çıktılardaki</a> her tabloyu ve grafiği yeniden çizen yeniden kurma betiği. Kontrollerimiz her değişiklikte onu yeniden çalıştırır ve sonucu bayt bayt karşılaştırır. Bu sayfadaki her sayı, dondurulmuş bir teste, protokol değişikliğinde belirtilen bir kontrole ya da keşif amaçlı olduğu açıkça belirtilen bir hesaplamaya bağlıdır."
+  },
+  {
+   "kind": "text",
+   "en": "<b>To rerun it:</b> download the study's files, then <code>python3 code/rebuild.py out</code>.",
+   "tr": "<b>Yeniden çalıştırmak için:</b> çalışmanın dosyalarını indirin, ardından <code>python3 code/rebuild.py out</code> komutunu çalıştırın."
+  },
+  {
+   "kind": "text",
+   "en": "What was set in advance",
+   "tr": "Önceden belirlenenler"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> confirmation protocol v1.2, SHA-256 <code>08938231…8614</code>, and its amendment, SHA-256 <code>9d11bd5b…b117</code>, each with its <a href=\"https://opentimestamps.org\">OpenTimestamps</a> proof, in <a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">the study's protocol folder</a>. Both were attested on Bitcoin (blocks 979,441 and 979,463) the day before the tests ran. The first scan had already explored the same blockchain, so this is a pre-specified check, not a held-out confirmation.",
+   "tr": "<b>Protokol:</b> doğrulama protokolü v1.2, SHA-256 <code>08938231…8614</code> ve değişikliği, SHA-256 <code>9d11bd5b…b117</code>; her biri kendi <a href=\"https://opentimestamps.org\">OpenTimestamps</a> kanıtıyla, <a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">çalışmanın protokol klasöründe</a>. İkisi de testlerin çalıştırılmasından bir gün önce Bitcoin üzerinde tasdik edildi (979.441 ve 979.463 numaralı bloklar). İlk tarama aynı blokzincirini zaten incelemişti; bu yüzden bu, ayrılmış verilerle doğrulama değil, önceden belirlenmiş bir kontroldür."
+  },
+  {
+   "kind": "text",
+   "en": "How this was checked",
+   "tr": "Bu nasıl kontrol edildi"
+  },
+  {
+   "kind": "text",
+   "en": "An AI red team and two rounds of outside AI review (AI review, not peer review) have been answered; every finding and our response are in the reviews folder.",
+   "tr": "Bir AI kırmızı takımının (red team) incelemesine ve iki tur harici yapay zekâ incelemesine (yapay zekâ incelemesi, hakem değerlendirmesi değil) yanıt verildi; her bulgu ve yanıtımız incelemeler klasöründe."
+  },
+  {
+   "kind": "text",
+   "en": "Questions written before the full results",
+   "tr": "Tam sonuçlardan önce yazılan sorular"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 8, 2026)",
+   "tr": "Tamamlandı (8 Aralık 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation protocol and amendment timestamped on Bitcoin",
+   "tr": "Doğrulama protokolüne ve protokol değişikliğine Bitcoin üzerinde zaman damgası vuruldu"
+  },
+  {
+   "kind": "text",
+   "en": "Done (blocks 979,441 and 979,463, December 9, 2026)",
+   "tr": "Tamamlandı (979.441 ve 979.463 numaralı bloklar, 9 Aralık 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Tests on the second scan",
+   "tr": "İkinci taramada testler"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): predictions held, narrower (protocol class \"confirmed, narrower\")",
+   "tr": "Tamamlandı (10 Aralık 2026): tahminler daha dar biçimde tuttu (protokol sınıfı \"doğrulandı, daha dar\")"
+  },
+  {
+   "kind": "text",
+   "en": "Calm-day check of the crossover year",
+   "tr": "Kesişme yılının sakin gün kontrolü"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): class C1, 2025",
+   "tr": "Tamamlandı (10 Aralık 2026): C1 sınıfı, 2025"
+  },
+  {
+   "kind": "text",
+   "en": "Separate rerun of both runs from pinned code and data, by our own AI agents (not independent)",
+   "tr": "Her iki çalıştırmanın sabitlenmiş kod ve veriden, kendi AI ajanlarımızca ayrı olarak yeniden çalıştırılması (bağımsız değil)"
+  },
+  {
+   "kind": "text",
+   "en": "Done: every number reproduced exactly",
+   "tr": "Tamamlandı: her sayı tam olarak yeniden üretildi"
+  },
+  {
+   "kind": "text",
+   "en": "Technical-artefact review",
+   "tr": "Teknik araştırma dosyalarının incelenmesi"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026)",
+   "tr": "Tamamlandı (10 Aralık 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "AI red team",
+   "tr": "AI kırmızı takımı (red team)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): 25 findings, each answered (see the reviews)",
+   "tr": "Tamamlandı (10 Aralık 2026): 25 bulgu, her biri yanıtlandı (bkz. incelemeler)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, round 1",
+   "tr": "Harici yapay zekâ incelemesi, 1. tur"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): 15 findings, each answered (see the reviews)",
+   "tr": "Tamamlandı (10 Aralık 2026): 15 bulgu, her biri yanıtlandı (bkz. incelemeler)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, round 2 (challenger and edit)",
+   "tr": "Harici yapay zekâ incelemesi, 2. tur (itirazcı ve düzenleme)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026): 12 findings, each answered (see the reviews)",
+   "tr": "Tamamlandı (10 Aralık 2026): 12 bulgu, her biri yanıtlandı (bkz. incelemeler)"
+  },
+  {
+   "kind": "text",
+   "en": "Prior work read and compared",
+   "tr": "Önceki çalışmaların okunması ve karşılaştırılması"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026; updated December 13, 2026): <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020), <a href=\"https://arxiv.org/abs/2403.00523\">Schnoering and co-authors</a> (2024), <a href=\"https://www.nber.org/papers/w19747\">Yermack</a> (2013), <a href=\"https://www.nber.org/papers/w29396\">Makarov and Schoar</a> (2021)",
+   "tr": "Tamamlandı (10 Aralık 2026; 13 Aralık 2026'da güncellendi): <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020), <a href=\"https://arxiv.org/abs/2403.00523\">Schnoering ve ortak yazarları</a> (2024), <a href=\"https://www.nber.org/papers/w19747\">Yermack</a> (2013), <a href=\"https://www.nber.org/papers/w29396\">Makarov ve Schoar</a> (2021)"
+  },
+  {
+   "kind": "text",
+   "en": "Editor's approval to publish",
+   "tr": "Yayımlamak için editör onayı"
+  },
+  {
+   "kind": "text",
+   "en": "Given (December 10, 2026)",
+   "tr": "Verildi (10 Aralık 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#reviews\">the artefact review, the AI red team (25 findings) and both outside AI reviews</a>, unedited, with our response to every finding.",
+   "tr": "<b>İncelemeler:</b> <a href=\"/research/does-anyone-price-in-bitcoin/materials/#reviews\">teknik araştırma dosyalarının incelemesi, AI kırmızı takımının (red team) incelemesi (25 bulgu) ve her iki harici yapay zekâ incelemesi</a>, düzenlenmeden, her bulguya yanıtımızla birlikte."
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "Kullanılan ölçüler"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "<a href=\"/methods/measures/\">Ölçüler sayfamızda</a>, bunları kullanan her çalışmayla birlikte listelenen ortak tanımlar."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#round-usd-net\">Round in dollars, net of chance</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#round-usd-net\">Dolar cinsinden yuvarlak, şansa göre düzeltilmiş</a> <span class=\"muted\">(sürüm 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#round-sats-10k\">Round in bitcoin (10,000 sats)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#round-sats-10k\">Bitcoin cinsinden yuvarlak (10.000 sats)</a> <span class=\"muted\">(sürüm 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#round-sats-1k\">Round in bitcoin (1,000 sats)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#round-sats-1k\">Bitcoin cinsinden yuvarlak (1.000 sats)</a> <span class=\"muted\">(sürüm 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#size-class-output-usd\">Size class of an output (dollars)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#size-class-output-usd\">Bir çıktının büyüklük sınıfı (dolar)</a> <span class=\"muted\">(sürüm 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#calm-day\">Calm day</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#calm-day\">Sakin gün</a> <span class=\"muted\">(sürüm 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "Bağımsız kopyalar"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "Yayım sırasında sayfa, verileri ve kodu bağımsız herkese açık arşivlere kaydedilir; böylece bu site olmasa bile erişilebilir kalırlar."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/\">Bu sayfa, Internet Archive'da</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.5.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.5.zip\">Veri indirmesi, Internet Archive'da</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">Kod ve veri deposu, Software Heritage'da</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "Revizyon günlüğü"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "Bu çalışmada yayımlandıktan sonra yapılan her değişiklik, nedeni ve sonucu etkileyip etkilemediğiyle birlikte. Araştırmamızdaki tüm düzeltmeler <a href=\"/corrections/\">düzeltmeler sayfasında</a> listelenir."
+  }
+ ]
+}
