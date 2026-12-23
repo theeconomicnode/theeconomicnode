@@ -1,0 +1,146 @@
+{
+ "lang": "id",
+ "source": "/research/extraction/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Extraction code",
+   "tr": "Kode ekstraksi"
+  },
+  {
+   "kind": "description",
+   "en": "The programs that read the Bitcoin blockchain from our full node into the aggregate data behind our studies, with fingerprints and how to run them.",
+   "tr": "Program yang membaca blockchain Bitcoin dari full node kami menjadi data agregat di balik studi kami, lengkap dengan sidik jarinya dan cara menjalankannya."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/\">Research register</a>",
+   "tr": "<a href=\"/research/\">Daftar riset</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Extraction code",
+   "tr": "Kode ekstraksi"
+  },
+  {
+   "kind": "text",
+   "en": "The programs",
+   "tr": "Program-programnya"
+  },
+  {
+   "kind": "text",
+   "en": "<code>cohort_scan_q.py</code> · <a href=\"/research/extraction/cohort_scan_q.py\" download>Download</a><br><span class=\"muted\">SHA-256 <code>c4c4caa66d338a660fb641c5bd9f1eae5c3ed267c83b6270c580d898c9bd6aed</code></span><br>Used by: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<code>cohort_scan_q.py</code> · <a href=\"/research/extraction/cohort_scan_q.py\" download>Unduh</a><br><span class=\"muted\">SHA-256 <code>c4c4caa66d338a660fb641c5bd9f1eae5c3ed267c83b6270c580d898c9bd6aed</code></span><br>Dipakai oleh: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/\">Apakah bitcoin kini lebih sering atau jarang dibelanjakan?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<code>econ_scan.py</code> · <a href=\"/research/extraction/econ_scan.py\" download>Download</a><br><span class=\"muted\">SHA-256 <code>3d5fcd97db580d206071066a20e30e5fec1d6d344fb11d81d93679ec48ba0a5e</code></span><br>Used by: <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">Is anything priced in bitcoin, or is it all dollars?</a>, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<code>econ_scan.py</code> · <a href=\"/research/extraction/econ_scan.py\" download>Unduh</a><br><span class=\"muted\">SHA-256 <code>3d5fcd97db580d206071066a20e30e5fec1d6d344fb11d81d93679ec48ba0a5e</code></span><br>Dipakai oleh: <a href=\"/research/does-anyone-price-in-bitcoin/materials/\">Adakah yang dihargai dalam bitcoin, atau semuanya dolar AS?</a>, <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/\">2014–25: koin BTC besar lebih sering dibelanjakan, kini kurang</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<code>p006_scan.py</code> · <a href=\"/research/extraction/p006_scan.py\" download>Download</a><br><span class=\"muted\">SHA-256 <code>ddef0e13eed1f6c99280ee9e06c1b2461bb3ddb74775d3c32d6e1c426ba5f68e</code></span><br>Used by: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<code>p006_scan.py</code> · <a href=\"/research/extraction/p006_scan.py\" download>Unduh</a><br><span class=\"muted\">SHA-256 <code>ddef0e13eed1f6c99280ee9e06c1b2461bb3ddb74775d3c32d6e1c426ba5f68e</code></span><br>Dipakai oleh: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/\">Apakah jumlah Bitcoin berupa angka dolar AS bulat, seperti $50?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "These are the programs that read the Bitcoin blockchain from our own full node and wrote the aggregate tables our published studies start from. Each study&#x27;s own code (its tests and its rebuild script) starts from those aggregates; the programs here are the step before that.",
+   "tr": "Inilah program yang membaca blockchain Bitcoin dari full node kami sendiri dan menulis tabel agregat tempat studi yang kami terbitkan bermula. Kode setiap studi (pengujian dan skrip pembangunan ulangnya) bermula dari agregat itu; program di sini adalah langkah sebelumnya."
+  },
+  {
+   "kind": "text",
+   "en": "Each file is published exactly as it ran, unchanged, so its SHA-256 fingerprint matches the <code>provenance.scan_script_sha256</code> that the study recorded in its <code>study.json</code> before publication.",
+   "tr": "Setiap berkas diterbitkan persis seperti saat dijalankan, tanpa perubahan, sehingga sidik jari SHA-256 miliknya cocok dengan <code>provenance.scan_script_sha256</code> yang dicatat studi dalam <code>study.json</code> sebelum terbit."
+  },
+  {
+   "kind": "text",
+   "en": "The first two were published on December 13, 2026, and <code>p006_scan.py</code> on December 20, 2026, each after the study that used it, so that the extraction can be checked and rebuilt, not only the tests that run on its output.",
+   "tr": "Dua yang pertama diterbitkan pada 13 Desember 2026, dan <code>p006_scan.py</code> pada 20 Desember 2026, masing-masing setelah studi yang memakainya, agar ekstraksi dapat diperiksa dan dibangun ulang, bukan hanya pengujian yang berjalan pada keluarannya."
+  },
+  {
+   "kind": "text",
+   "en": "What you need",
+   "tr": "Yang Anda perlukan"
+  },
+  {
+   "kind": "text",
+   "en": "A fully synced Bitcoin Core node that keeps full blocks (not pruned). The scripts call <code>getblock</code> at verbosity 3. We used <code>/Satoshi:31.1.0/</code>.",
+   "tr": "Node Bitcoin Core yang sudah tersinkron penuh dan menyimpan blok utuh (tidak dipangkas). Skrip memanggil <code>getblock</code> pada verbosity 3. Kami memakai <code>/Satoshi:31.1.0/</code>."
+  },
+  {
+   "kind": "text",
+   "en": "Python 3 and a read-only RPC login for the node (<code>--cookie</code> takes a file with one <code>user:password</code> line; <code>--rpc</code> takes the node&#x27;s address).",
+   "tr": "Python 3 dan akun RPC hanya-baca untuk node (<code>--cookie</code> menerima berkas berisi satu baris <code>user:password</code>; <code>--rpc</code> menerima alamat node)."
+  },
+  {
+   "kind": "text",
+   "en": "A daily USD close price file. We used Bitview&#x27;s daily close, which is not ours to relicense, so it is not included; each study records its fingerprint in <code>study.json</code>, <code>provenance.price_file_sha256</code>, where the study used it.",
+   "tr": "Berkas harga penutupan harian dalam USD. Kami memakai penutupan harian Bitview, yang bukan hak kami untuk dilisensikan ulang, sehingga tidak disertakan; setiap studi mencatat sidik jarinya di <code>study.json</code>, <code>provenance.price_file_sha256</code>, bila studi itu memakainya."
+  },
+  {
+   "kind": "text",
+   "en": "A full pass over the chain takes many hours. Every program here is restartable: finished 2,000-block batches are skipped on a rerun.",
+   "tr": "Satu kali penelusuran penuh atas rantai memakan waktu berjam-jam. Setiap program di sini dapat dilanjutkan: kelompok 2.000 blok yang sudah selesai dilewati saat dijalankan ulang."
+  },
+  {
+   "kind": "text",
+   "en": "econ_scan.py (study: Does anyone price in bitcoin?)",
+   "tr": "econ_scan.py (studi: Adakah yang dihargai dalam bitcoin?)"
+  },
+  {
+   "kind": "text",
+   "en": "One pass over every block that writes several aggregate tables, among them the daily table by transaction shape and size class that the study&#x27;s tests read (<code>econ_shape.csv</code>). It also writes a 1-in-100 sample of transactions for exploration; that sample is never published, because exact amounts and heights point to individual transactions.",
+   "tr": "Satu kali penelusuran atas setiap blok yang menulis beberapa tabel agregat, di antaranya tabel harian menurut bentuk transaksi dan kelas ukuran yang dibaca pengujian studi itu (<code>econ_shape.csv</code>). Program ini juga menulis sampel 1 dari 100 transaksi untuk eksplorasi; sampel itu tidak pernah diterbitkan, karena jumlah dan tinggi blok yang tepat menunjuk ke transaksi tertentu."
+  },
+  {
+   "kind": "text",
+   "en": "Compare <code>econ/econ_shape.csv</code> with the study&#x27;s <code>data/econ_shape.csv</code>, which should match for the same days (up to December 9, 2026); the study&#x27;s <code>code/rebuild.py</code> turns that table into every published result.",
+   "tr": "Bandingkan <code>econ/econ_shape.csv</code> dengan <code>data/econ_shape.csv</code> milik studi, yang seharusnya cocok untuk hari yang sama (hingga 9 Desember 2026); <code>code/rebuild.py</code> milik studi mengubah tabel itu menjadi setiap hasil yang diterbitkan."
+  },
+  {
+   "kind": "text",
+   "en": "cohort_scan_q.py (study: On Bitcoin, small coins are spent more often)",
+   "tr": "cohort_scan_q.py (studi: Pada Bitcoin, koin kecil dibelanjakan lebih sering)"
+  },
+  {
+   "kind": "text",
+   "en": "Counts every output created and spent, by the 1,000-block bin it was created in (split at each calendar-quarter start), its size decade, coinbase flag and spend month.",
+   "tr": "Menghitung setiap output yang dibuat dan dibelanjakan, menurut kelompok 1.000 blok tempat output itu dibuat (dipisah pada awal setiap kuartal kalender), dekade ukurannya, penanda coinbase (transaksi pembuat koin baru), dan bulan pembelanjaannya."
+  },
+  {
+   "kind": "text",
+   "en": "The second line uses the study&#x27;s <code>code/agg16.py</code> (with <code>study016c.py</code> beside it) to turn the bin-level tables into the published file; the result should match the study&#x27;s <code>data/quarter_age_size.csv</code>. The bin-level tables themselves are not published, because some of their cells describe a single output. The price file only sets a USD class that this study&#x27;s published tables do not use. <code>--snapshot</code> is optional: it checks the unspent stock against a separate UTXO snapshot.",
+   "tr": "Baris kedua memakai <code>code/agg16.py</code> milik studi (dengan <code>study016c.py</code> di sampingnya) untuk mengubah tabel tingkat kelompok menjadi berkas yang diterbitkan; hasilnya seharusnya cocok dengan <code>data/quarter_age_size.csv</code> milik studi. Tabel tingkat kelompok itu sendiri tidak diterbitkan, karena sebagian selnya menggambarkan satu output. Berkas harga hanya menetapkan kelas USD yang tidak dipakai tabel terbitan studi ini. <code>--snapshot</code> bersifat opsional: ia memeriksa stok yang belum dibelanjakan terhadap snapshot UTXO terpisah."
+  },
+  {
+   "kind": "text",
+   "en": "p006_scan.py (study: Which currencies do Bitcoin amounts round to?)",
+   "tr": "p006_scan.py (studi: Mata uang apa yang menjadi acuan pembulatan jumlah Bitcoin?)"
+  },
+  {
+   "kind": "text",
+   "en": "Reads every transaction in blocks 610,000 to 979,414 that is not in the 1-in-100 exploration sample, and writes, per UTC day, a histogram of output amounts in fine size bins. It writes totals only: no transaction ids, no addresses and no single amounts.",
+   "tr": "Membaca setiap transaksi pada blok 610.000 sampai 979.414 yang tidak termasuk dalam sampel eksplorasi 1 dari 100, dan menulis, per hari UTC, histogram jumlah output dalam kelompok ukuran yang halus. Program ini hanya menulis total: tanpa id transaksi, tanpa alamat, dan tanpa jumlah tunggal."
+  },
+  {
+   "kind": "text",
+   "en": "The study&#x27;s <code>code/study006.py</code> bins those daily histograms by currency, and <code>code/p006-export.py</code> writes the two published tables from them (<code>data/daily006_x.csv.gz</code> and <code>data/daily006_n.csv.gz</code>); <code>code/rebuild.py</code> turns those tables into every published result. The export step also needs the daily exchange-rate file, which the study names with its fingerprint in <code>study.json</code> (<code>fx_file</code>). The study&#x27;s data note was written before this program was published and still says it is not; that sentence is corrected with the study&#x27;s next version.",
+   "tr": "<code>code/study006.py</code> milik studi mengelompokkan histogram harian itu menurut mata uang, dan <code>code/p006-export.py</code> menulis dua tabel terbitan darinya (<code>data/daily006_x.csv.gz</code> dan <code>data/daily006_n.csv.gz</code>); <code>code/rebuild.py</code> mengubah tabel itu menjadi setiap hasil yang diterbitkan. Langkah ekspor juga memerlukan berkas kurs harian, yang disebut studi beserta sidik jarinya di <code>study.json</code> (<code>fx_file</code>). Catatan data studi ditulis sebelum program ini diterbitkan dan masih menyatakan bahwa program ini belum diterbitkan; kalimat itu dikoreksi pada versi studi berikutnya."
+  },
+  {
+   "kind": "text",
+   "en": "About the comments in the code",
+   "tr": "Tentang komentar dalam kode"
+  },
+  {
+   "kind": "text",
+   "en": "The description at the top of each file is as it was written while we worked. It names tables by the internal numbers of the studies they were planned for, file locations in our private research record and example paths for the RPC login file. Those are working labels and examples; they reveal nothing about the node and do not change what the code does. Only published studies are in the research register.",
+   "tr": "Deskripsi di bagian atas setiap berkas ditulis apa adanya saat kami bekerja. Deskripsi itu menyebut tabel menurut nomor internal studi yang direncanakan memakainya, lokasi berkas dalam catatan riset pribadi kami, dan contoh jalur untuk berkas login RPC. Semuanya adalah label kerja dan contoh; tidak ada yang mengungkap apa pun tentang node dan tidak mengubah apa yang dilakukan kode. Hanya studi yang sudah terbit yang ada dalam daftar riset."
+  },
+  {
+   "kind": "text",
+   "en": "Licence: MIT, like all our code.",
+   "tr": "Lisensi: MIT, seperti semua kode kami."
+  }
+ ]
+}
