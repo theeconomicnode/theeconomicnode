@@ -48,6 +48,14 @@ class Box(unittest.TestCase):
             self.assertTrue(C.refused(t), t)
         for t in ('are small amounts round in dollars', 'do miners delay blocks'): self.assertFalse(C.refused(t), t)
 
+    def test_own_claims_reachable_and_whole_words(self):
+        for sl in SLUGS:
+            for c in C.load(sl)['claims']:
+                self.assertFalse(C.refused(c['text']), c['text'])
+                self.assertEqual(C.match(c['text'], C.load(sl)['claims'])['id'], c['id'], c['text'])
+        m = C.load('no-sign-of-miners-gaming-bitcoins-difficulty-clock')['claims']
+        self.assertIsNone(C.match('do miners know about the money', m))
+
     def test_null_study_carries_its_reading_note(self):
         self.assertIn('does not show that nobody tried', C.load('no-sign-of-miners-gaming-bitcoins-difficulty-clock')['null_note'])
 

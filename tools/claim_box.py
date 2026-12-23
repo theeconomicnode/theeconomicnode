@@ -19,9 +19,9 @@ LABELS = {'confirmatory': 'tested against a rule written down before the test wa
           'exploratory': 'found while looking, not tested against a rule set in advance',
           'interpretive': "our reading of what the results mean"}
 MIN_HITS = 2   # a typed sentence needs at least two of a claim's word groups to be matched to it
-REFUSE = (r"\b(?:price|prices|worth|will|won'?t|going to|gonna|should|shall|buy|sell|invest|investing|predict|forecast|"
-          r"moon|crash|pump|dump|advice)\b|\$|\b(?:satoshi|nakamoto|saylor|musk|binance|coinbase|tesla|microstrategy|"
-          r"blackrock|bitmain|foundry|antpool|f2pool)\b")
+REFUSE = (r"\b(?:will|won'?t|going to|gonna|should|shall|predict|forecast|invest|investing|advice|worth)\b|\$|"
+          r"\bprice (?:of|target|prediction)\b|\bprice\b[^.?]*\b(?:next|tomorrow|soon|tonight|later|20\d\d)\b|\bgo (?:up|down)\b|\b(?:buy|sell)\s+(?:bitcoin|btc|now|the dip)\b|"
+          r"\b(?:satoshi|nakamoto|saylor|musk|binance|coinbase|tesla|microstrategy|blackrock|bitmain|foundry|antpool|f2pool)\b")
 REFUSAL = ("We can't answer questions about prices, what will happen, or what someone should do, or claims about a named "
            "person or company. This study only reports what happened on Bitcoin's record.")
 FOOTER = ('This is not advice, an audit or a guarantee. It reports one study\'s findings and limits. '
@@ -47,11 +47,14 @@ def validate(d):
         ids.add(k)
         if c.get('cls') not in CLASSES: out.append(f'claim {k}: class must be one of {CLASSES}')
         if not str(c.get('text', '')).strip(): out.append(f'claim {k}: no text')
+        for g in c.get('keys') or []:
+            if not g or any((not isinstance(w, str)) or not w.strip() or w != w.lower() or w.startswith(' ') for w in g):
+                out.append(f'claim {k}: each word group needs lowercase words and no leading space')
         if len(c.get('keys') or []) < MIN_HITS: out.append(f'claim {k}: needs at least {MIN_HITS} word groups')
         if c.get('cls') == 'tested' and not (c.get('found') and c.get('limit') and c.get('label') in LABELS):
             out.append(f'claim {k}: tested needs found, limit and a known label')
-        if c.get('cls') == 'partial' and not (c.get('gap') and (c.get('scope') or c.get('found')) and c.get('limit')):
-            out.append(f'claim {k}: partial needs scope or found, gap and limit')
+        if c.get('cls') == 'partial' and not (c.get('gap') and c.get('scope') and c.get('limit')):
+            out.append(f'claim {k}: partial needs scope, gap and limit')
     if not 3 <= len(d.get('claims') or []) <= 6: out.append('3 to 6 claims per study')
     for k in ('topic', 'tested', 'slug', 'version'):
         if not d.get(k): out.append(f'missing {k}')
@@ -62,10 +65,11 @@ def match(text, claims):
     """Deterministic word overlap: the claim with the most word groups hit (at least MIN_HITS), else None. Python twin
     of the page script, used by the tests."""
     t = ' ' + re.sub(r'[^a-z0-9% ]+', ' ', text.lower()) + ' '
-    best, hits = None, 0
+    best, hits = None, 0   # more groups hit wins; on a tie, the larger share of the claim's own groups
     for c in claims:
-        n = sum(1 for g in c['keys'] if any(w in t for w in g))
-        if n >= MIN_HITS and n > hits: best, hits = c, n
+        n = sum(1 for g in c['keys'] if any((' ' + w) in t for w in g))
+        sc = n + n / len(c['keys']) / 10
+        if n >= MIN_HITS and sc > hits: best, hits = c, sc
     return best
 
 
@@ -84,10 +88,10 @@ if(link){var a=el('a',null,'Where this is in the study');a.href=link;var p=el('p
 gc('result-'+cls);rate.hidden=false;rate.querySelector('.cb-thanks').hidden=true;rated=false;
 rate.querySelectorAll('button').forEach(function(b){b.disabled=false});out.setAttribute('tabindex','-1');out.focus()}
 function lab(c){var m=D.labels[c.label];return 'It is '+c.label+' evidence: '+m+'.'}
-function answer(c,typed){var head=typed?'The closest thing this study looked at: \u201c'+c.text+'\u201d':'\u201c'+c.text+'\u201d';var P=[];
+function answer(c,typed){var head=typed?(c.cls==='not'?'The closest claim we have on file: \u201c'+c.text+'\u201d.':'The closest thing this study looked at: \u201c'+c.text+'\u201d.'):'\u201c'+c.text+'\u201d';var P=[];
 if(c.cls==='tested'){P.push(head+(typed?'':': this study looked at that.')+' '+c.found);P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
-else if(c.cls==='partial'){P.push(head+(typed?'':'')+' This study covers part of that. It looked at '+(c.scope||c.found)+'. It did not look at '+c.gap+', so it says nothing about that part.');P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
-else{P.push(head+(typed?'':': this study did not test that, so it cannot say.')+(typed?' This study did not test that, so it cannot say.':'')+' What it did test: '+D.tested+'.')}
+else if(c.cls==='partial'){P.push(head+(typed?'':':')+' This study covers part of that. It looked at '+c.scope+'. It did not look at '+c.gap+', so it says nothing about that part.');P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
+else{P.push(head+(typed?'':': this study did not test that,')+(typed?' This study did not test that, so it cannot say.':' so it cannot say.')+' What it did test: '+D.tested+'.')}
 return P}
 R.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){open1();var c=D.claims[+b.getAttribute('data-pick')];gc('pick/'+c.id);
 show(c.cls==='not'?'not-tested':c.cls,answer(c,false),c.cls==='not'?null:D.link)})});
@@ -95,7 +99,7 @@ var RF=new RegExp(D.refuse,'i');
 function ask(){open1();var t=inp.value.replace(/\s+/g,' ').trim();if(!t)return;gc('typed');
 if(RF.test(t)){show('refused',[D.refusal]);return}
 var s=' '+t.toLowerCase().replace(/[^a-z0-9% ]+/g,' ')+' ',best=null,hits=0;
-D.claims.forEach(function(c){var n=0;c.keys.forEach(function(g){if(g.some(function(w){return s.indexOf(w)>=0}))n++});if(n>=D.min&&n>hits){best=c;hits=n}});
+D.claims.forEach(function(c){var n=0;c.keys.forEach(function(g){if(g.some(function(w){return s.indexOf(' '+w)>=0}))n++});var sc=n+n/c.keys.length/10;if(n>=D.min&&sc>hits){best=c;hits=sc}});
 if(best){show(best.cls==='not'?'not-tested':best.cls,answer(best,true),best.cls==='not'?null:D.link)}
 else show('not-tested',['This study did not test that, so it cannot say. What it did test: '+D.tested+'.'])}
 R.querySelector('.cb-ask').addEventListener('click',ask);inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ask()}});

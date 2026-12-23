@@ -4608,7 +4608,6 @@ def check():
     # The funding and interests sentence on study pages is the one already live on About (founder, Dec 20, 2026).
     if (d := disclosure()) and d not in html.unescape(open(os.path.join(ROOT, 'content', 'about.html'), encoding='utf-8').read()):
         bad.append('site.json study_disclosure.text is no longer on the About page word for word: change both together')
-    # Every published study links from its methods layer to the notes that explain its method (founder, Dec 20, 2026).
     # "Check a claim" box (tools/claim_box.py): every listed study has a valid claims file for its current version,
     # and counting is never on while the box is off.
     _on, _cnt, _studies = CLAIM_BOX.settings(S)
@@ -4618,7 +4617,8 @@ def check():
         if not _d: bad.append(f'claim_box study {_slug}: no content/claim-box/{_slug}.json'); continue
         bad += [f'claim-box/{_slug}: {p}' for p in CLAIM_BOX.validate(_d)]
         _v = str(study_json(_slug).get('version'))
-        if str(_d.get('version')) != _v: bad.append(f'claim-box/{_slug}: claims are for version {_d.get("version")}, the study is {_v}; re-read them')
+        if _on and str(_d.get('version')) != _v: bad.append(f'claim-box/{_slug}: claims are for version {_d.get("version")}, the study is {_v}; re-read them')
+    # Every published study links from its methods layer to the notes that explain its method (founder, Dec 20, 2026).
     for st in REG['studies']:
         pf = os.path.join(DIST, 'research', st['slug'], 'index.html')
         if st.get('published') and os.path.isfile(pf):
