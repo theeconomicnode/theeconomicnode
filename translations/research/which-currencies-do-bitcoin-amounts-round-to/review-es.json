@@ -1,112 +1,75 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "es",
- "translation_sha256": "445de0a35b10e65f4fecd365c3b4bec5eb749d80f724c6ac751d0dedcfaaac7f",
+ "translation_sha256": "405af15ce49aeb93186313c06eb66d9ac5ed6bd88f88800a1d8f4d3134288004",
  "source_sha256": "06b2ce192c12418c9c92f3b5b38cd72266e107858d09d41c212abd467cf26d3b",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 56081,
- "tokens_in": 13225,
- "tokens_out": 5021,
- "cost_usd": 0.0767,
+ "bytes_sent": 55683,
+ "tokens_in": 13137,
+ "tokens_out": 3231,
+ "cost_usd": 0.0586,
  "usage": {
-  "prompt_tokens": 13225,
-  "completion_tokens": 5021,
-  "total_tokens": 18246,
+  "prompt_tokens": 13137,
+  "completion_tokens": 3231,
+  "total_tokens": 16368,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3646,
+   "reasoning_tokens": 2501,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to restore the title’s question about matching round dollar figures, clarify what was counted and compared, and preserve the currency, period and amount ranges in the reported results.",
+ "verdict": "La traducción puede publicarse como tal solo después de aplicar las correcciones siguientes. La descripción pierde un matiz de aproximación, el título del estudio enlazado omite el periodo y dos referencias del método pueden prestarse a confusión.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "«¿Importes de Bitcoin en cifras redondas, como 50 dólares?» drops the question of whether Bitcoin amounts match round figures in dollars. It can instead be read as asking whether Bitcoin amounts are round in general, with dollars given only as an example.",
+   "problem": "«Dólares redondos, como 50» atribuye la redondez a la moneda en vez de al importe y deja la cifra del ejemplo sin unidad explícita en un título que se reutiliza por separado.",
    "fix": "¿Coinciden los importes de Bitcoin con cifras redondas en dólares, como 50 dólares?"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "«Al dólar» drops «US». The standalone description should identify which dollar the finding concerns.",
-   "fix": "Entre 2020 y 2026, los importes redondos en unos mil millones de transacciones de Bitcoin apuntan sobre todo al dólar estadounidense; no se detectó un patrón de importes redondos en yenes, libras esterlinas ni yuanes."
+   "problem": "«Mil millones de transacciones» omite «about» y presenta como exacto un recuento aproximado.",
+   "fix": "Importes redondos en alrededor de mil millones de transacciones de Bitcoin entre 2020 y 2026 apuntan sobre todo al dólar de EE. UU.; no se detectó ningún patrón en yenes, libras ni yuanes."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 79,
-   "problem": "«El redondeo observado en esas divisas» presupposes that rounding was observed in those currencies and can suggest an act of rounding. The English describes why certain amounts were set aside, not a finding that amounts were rounded.",
-   "fix": "Para el euro, el yen, la libra y el yuan, primero apartamos los importes que también eran redondos en dólares o en bitcoin, para que cualquier patrón de importes redondos en esas divisas no fuera un mero reflejo del patrón en dólares."
+   "segment": 106,
+   "problem": "«En el periodo que cubre ese estudio» sustituye el intervalo explícito «In 2014–25» por una referencia que obliga al lector a consultar el enlace para conocer las fechas.",
+   "fix": "[En el periodo 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia, pero la diferencia fue menor en los últimos años]"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 106,
-   "problem": "«En el periodo de estudio» omits 2014–25 from the Spanish rendering of the linked title. On this page, it can be read as referring to the current study’s period instead.",
-   "fix": "[En 2014–25, las monedas de bitcoin de mayor importe se gastaron más, pero la diferencia fue menor en los últimos años]"
+   "severity": "major",
+   "segment": 155,
+   "problem": "En «muestran cuántos pondría allí solo el azar», «allí» puede entenderse como la franja del 3 % al 5 %. El «there» del inglés también admite esa lectura, pero el segmento 79 aclara que se usa esa franja para estimar cuántos importes quedarían cerca de la cifra redonda por azar.",
+   "fix": "Los importes que quedaban un poco más lejos, del 3 % al 5 % de la cifra redonda, muestran cuántos quedarían a no más del 1 % de esa cifra por puro azar."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 145,
-   "problem": "In «menos el número esperado […] (escalado por los anchos utilizables), dividido por el número total de salidas elegibles», «dividido» can attach to the expected count alone. The denominator applies to the entire difference.",
-   "fix": "<b>Exceso:</b> la diferencia entre el número de salidas cuyos importes se apartan como máximo un 1 % de un importe redondo y el número esperado a partir de las bandas situadas a una distancia del 3 % al 5 % (ajustado según los anchos utilizables), dividida por el número total de salidas elegibles."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 145,
-   "problem": "«Se apartan las salidas con importes a una distancia de hasta el 5 % de un importe redondo en dólares y los múltiplos de 0.001 BTC» does not clearly separate the two exclusions. The wording can be read as applying the 5 % band to BTC multiples too.",
-   "fix": "<b>Conjunto limpio:</b> para las divisas distintas del dólar, se apartan tanto las salidas cuyo importe está a no más del 5 % de un importe redondo en dólares como aquellas cuyo importe es múltiplo de 0.001 BTC, y las bandas se enmascaran en consecuencia."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
    "segment": 155,
-   "problem": "«Una divisa no pueda tomar prestado el carácter redondo del dólar» makes roundness sound like a property of the dollar itself. The exclusion is meant to keep a pattern of round dollar amounts from showing up as a pattern in another currency.",
-   "fix": "Para las demás divisas, primero apartamos los importes que son redondos en dólares o en bitcoin, para que el patrón de importes redondos en dólares no se refleje en los resultados de otra divisa."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 155,
-   "problem": "«Solo el euro por debajo de 10 000 dólares […] supera a los dieciséis» makes the euro itself the thing below $10,000 and the thing that beats the invented rates. The cutoff applies to the amounts analyzed, and the measured excess is compared with the results obtained using those rates.",
-   "fix": "De las combinaciones que examinamos, solo en el caso del euro, para los importes de menos de 10 000 dólares entre 2023 y 2026, el exceso supera todos los resultados obtenidos con los dieciséis tipos de cambio inventados y el umbral mínimo de 0.1 puntos porcentuales, y lo hace por poco."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 300,
-   "problem": "«El euro de 10 000 dólares en adelante» attaches the cutoff to the euro, not to the amounts included in the euro analysis.",
-   "fix": "<b>El euro, para importes de 10 000 dólares o más, 2023–26:</b>"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 300,
-   "problem": "«Así que no se llama firma» reads as a remark about what to call the result. The English says the result did not qualify as a distinctive pattern under the study’s threshold.",
-   "fix": "por lo que el resultado no se clasificó como un patrón distintivo de importes redondos en euros."
+   "problem": "En «colocan sus números redondos en lugares distintos», «sus» puede referirse a los tipos inventados. En inglés, «its» se refiere a la divisa cuyo tipo real se toma como referencia: lo que cambia es qué importes de Bitcoin se convierten en cifras redondas en esa divisa.",
+   "fix": "Estos tipos varían exactamente igual que el tipo real, pero hacen que otros importes de Bitcoin se conviertan en cifras redondas en esa divisa."
   }
  ],
  "could_not_verify": [
-  "Whether the required first-use glosses appear at the first occurrence on the full page. The submitted excerpts do not establish where terms such as «sats», «moneda», «gastar» and «cambio» first appear."
+  "Con estos extractos no se puede verificar si las glosas de primera aparición figuran donde corresponde en la página completa ni si la traducción entre corchetes coincide con el título publicado de la página enlazada."
  ],
- "responses": {
-  "F4": "fixed in words: 2014–25 digits are not added in the bracket gloss (no-digits-in-glosses rule); the gloss now says it is the period that study covers"
- },
+ "responses": {},
  "scope_segments": [
   1,
   2,
@@ -114,7 +77,6 @@
   106,
   145,
   155,
-  300,
-  330
+  300
  ]
 }
