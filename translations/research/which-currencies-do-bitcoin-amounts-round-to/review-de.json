@@ -1,300 +1,176 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "de",
- "translation_sha256": "12919d339e9a265db915995170a63dd1f185de767abad97443bec0ecbee96253",
+ "translation_sha256": "9ad6e4e6ba8543f99bca374a550c6e43ee974982b0048c5a702e2bbb2c61f93b",
  "source_sha256": "06b2ce192c12418c9c92f3b5b38cd72266e107858d09d41c212abd467cf26d3b",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 165595,
- "tokens_in": 43772,
- "tokens_out": 12713,
- "cost_usd": 0.2147,
+ "bytes_sent": 88314,
+ "tokens_in": 21331,
+ "tokens_out": 8786,
+ "cost_usd": 0.1305,
  "usage": {
-  "prompt_tokens": 43772,
-  "completion_tokens": 12713,
-  "total_tokens": 56485,
+  "prompt_tokens": 21331,
+  "completion_tokens": 8786,
+  "total_tokens": 30117,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 8245,
+   "reasoning_tokens": 6902,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The German needs corrections to the strength of the non-detection claim, several descriptions of what was measured, and some standalone text before it can be published as a labelled translation.",
+ "verdict": "Only after the fixes below. The translation needs corrections to a cited time period, several descriptions of the statistical method, and the wording of some qualifications before it is faithful enough to publish as a labelled translation.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Bei Yen, Pfund und Yuan zeigte sich kein Muster” can be read as saying there was no pattern. The English says only that none was detected.",
-   "fix": "Runde Beträge in etwa einer Milliarde Bitcoin-Transaktionen (2020 bis 2026) deuten überwiegend auf den US-Dollar hin; für Yen, Pfund und Yuan ließ sich kein Muster erkennen."
+   "problem": "The standalone description says „den Dollar“, omitting the English specification that it was the US dollar.",
+   "fix": "Runde Beträge in rund einer Milliarde Bitcoin-Transaktionen (2020 bis 2026) deuten vor allem auf den US-Dollar hin; für Yen, Pfund und Yuan ließ sich kein Muster erkennen."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Mit einem langen Dezimalschwanz” is a conspicuous calque for a number with many decimal places.",
-   "fix": "Dann könnte darin ein unrund wirkender Bitcoin-Betrag mit vielen Nachkommastellen stehen."
+   "severity": "critical",
+   "segment": 79,
+   "problem": "„innerhalb von 1 % von 100 $“ does not clearly express a band on either side of 100 $; it can be read as referring to 1 % of that amount rather than to the distance from it.",
+   "fix": "Wir haben jeden Bitcoin-Betrag zum Schlusskurs des jeweiligen Tages in Dollar umgerechnet und gezählt, wie viele Beträge in einem Bereich von 1 % zu beiden Seiten von 100 $ lagen."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 6,
-   "problem": "“Wir haben nach fünf gesucht: Dollar, Euro, Yen, Pfund und Yuan” makes the currencies themselves the objects of the search. The study looked for traces of round amounts in each currency.",
-   "fix": "Wir haben nach solchen Spuren für fünf Währungen gesucht: Dollar, Euro, Yen, Pfund und Yuan."
+   "severity": "critical",
+   "segment": 106,
+   "problem": "The German title gloss replaces the explicit period „2014–25“ with „Über den früheren Untersuchungszeitraum“, making the period vague and relative even though it is specified in the cited title.",
+   "fix": "<span class=\"muted\">Zusammen mit <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, doch zuletzt war der Unterschied kleiner].</span>"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 12,
-   "problem": "“Bei Bitcoin-Beträgen … runde Dollarbeträge” blurs what was measured in this standalone finding: Bitcoin amounts corresponded to round dollar values, rather than being dollar amounts themselves.",
-   "fix": "<b>Bitcoin-Beträge im Wert von unter 10.000 $ entsprechen seit 2020 häufiger runden Dollarwerten als unmittelbar benachbarten Dollarwerten; runde Werte in Euro, Yen, Pfund und Yuan sind weit seltener.</b>"
+   "severity": "critical",
+   "segment": 120,
+   "problem": "„1-zu-100-Entdeckungsstichprobe“ reads as a ratio without specifying that the sample contains one out of every 100 transactions.",
+   "fix": "Daten: jede Transaktion von Block 610.000 bis 979.414 außerhalb unserer Explorationsstichprobe von 1 aus 100 Transaktionen"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 15,
-   "problem": "“In Bitcoin eine Spitze bei runden Dollarbeträgen” is a calque that leaves the standalone bullet unclear about whether the amounts are in bitcoin or dollars.",
-   "fix": "Seit 2020 entsprachen Bitcoin-Beträge häufiger runden Dollarwerten wie 50 Dollar als unmittelbar benachbarten Dollarwerten. Das zeigt, welche Beträge vorkamen, nicht, wer sie gewählt hat."
+   "severity": "critical",
+   "segment": 127,
+   "problem": "„dieses Ergebnis steht fest“ can be read as saying that the finding is settled. Here „that result is fixed“ means that the original result is not changed by the later rerun.",
+   "fix": "<b>Aktualität:</b> Die Tests decken Daten bis zum 30. November 2026 ab; dieses Ergebnis bleibt unverändert."
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Yen, Pfund und Yuan zeigten wenig oder nichts” leaves unclear what was scarce or absent. The comparison is about the excess of round amounts, not the presence or use of the currencies.",
-   "fix": "Bei Yen, Pfund und Yuan gab es kaum oder gar keinen solchen Überschuss."
+   "severity": "critical",
+   "segment": 139,
+   "problem": "In „wie viele Beträge dort allein durch Zufall zu erwarten wären“, „dort“ can point to the neighboring amounts used as a reference rather than to the area near the round number being estimated. „Ungenau“ can also suggest a loss of precision rather than a count that would be off.",
+   "fix": "Das Verfahren nutzt die Beträge unmittelbar neben jeder runden Zahl, um zu schätzen, wie viele Beträge allein durch Zufall nahe an dieser runden Zahl liegen würden. Das setzt voraus, dass die Häufigkeitsverteilung der Beträge auf dieser Skala glatt verläuft. Andernfalls würde die von uns ermittelte Zahl der zusätzlichen runden Beträge nicht stimmen."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 53,
-   "problem": "“Die Häufigkeit runder Bitcoin-Beträge” can mean amounts that are round in bitcoin units. Here the comparison concerns Bitcoin amounts that are round in the currencies being studied.",
-   "fix": "Handelsvolumen und die Häufigkeit, mit der Bitcoin-Beträge runden Werten in den untersuchten Währungen entsprechen, messen Verschiedenes; der Vergleich dient also der Einordnung und ist kein Test."
+   "severity": "critical",
+   "segment": 145,
+   "problem": "„die beiden sind also nah beieinander, aber nicht identisch“ most naturally refers to the numerator and denominator themselves. The English is comparing how amounts and outputs are assigned to size bins, not the numerical sizes of the numerator and denominator.",
+   "fix": "<b>Größenklassen:</b> Für den Zähler wird jeder runde Betrag nach seinem Dollarwert einer Größenklasse zugeordnet, für den Nenner jeder Output nach seinem eigenen Dollarwert. Da ein Band über eine Klassengrenze hinweg reichen kann, sind die beiden Zuordnungen ähnlich, aber nicht identisch."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 56,
-   "problem": "“Wie viele Bitcoin-Beträge mehr einen runden Dollarwert haben” is a calque that obscures the comparison and the denominator in standalone alt text.",
-   "fix": "Balkendiagramm für 2020 bis November 2026. Es zeigt, wie viele Bitcoin-Beträge je 100 in der jeweiligen Größenklasse zusätzlich einem runden Dollarwert entsprachen, verglichen mit der durch Zufall erwarteten Zahl: unter 3.000 $, 2,81; 3.000 bis 10.000 $, 1,06; 10.000 bis 30.000 $, 1,18; 30.000 $ oder mehr, 0,04."
+   "segment": 145,
+   "problem": "„tragen aber keine Bedeutung runder Zahlen“ is an opaque calque in the definition of the comparison rates. The point is that round values on the artificial scales have no special meaning even though the rates track the actual currency.",
+   "fix": "Sie folgen genau demselben Verlauf wie der tatsächliche Wechselkurs, aber runde Zahlen auf diesen künstlichen Skalen haben keine besondere Bedeutung."
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 61,
-   "problem": "“Wie viele Bitcoin-Beträge mehr einen runden Dollarwert haben” is a calque that obscures the comparison and the denominator in standalone alt text.",
-   "fix": "Balkendiagramm für 2020 bis November 2026. Es zeigt, wie viele Bitcoin-Beträge je 100 in der jeweiligen Größenklasse zusätzlich einem runden Dollarwert entsprachen, verglichen mit der durch Zufall erwarteten Zahl: unter 3.000 $, 2,81; 3.000 bis 10.000 $, 1,06; 10.000 bis 30.000 $, 1,18; 30.000 $ oder mehr, 0,04."
+   "severity": "critical",
+   "segment": 155,
+   "problem": "„innerhalb von 1 % einer runden Zahl“ obscures what the 1 % measures, and „dorthin“ after the 3–5 % range can make that wider range sound like the target of the chance estimate. The wider range supplies the reference for estimating the count in the narrower range.",
+   "fix": "Dann haben wir gezählt, wie viele Beträge in einem Bereich von 1 % zu beiden Seiten einer runden Zahl wie 20, 50, 100 oder 250 lagen. Die Zahl der Beträge, die 3 % bis 5 % von der runden Zahl entfernt lagen, zeigt, wie viele Beträge allein durch Zufall im engeren Bereich zu erwarten wären."
   },
   {
    "id": "F10",
-   "severity": "major",
-   "segment": 76,
-   "problem": "“Apps, die Bitcoin verwalten und senden” replaces the specific function of holding bitcoin with the broader and less informative “verwalten.”",
-   "fix": "Viele Wallets (Apps zum Aufbewahren und Versenden von Bitcoin) und Börsen zeigen Guthaben standardmäßig in Dollar an, und Zahlungsdienste rechnen auf Dollar lautende Rechnungsbeträge in Bitcoin um."
+   "severity": "critical",
+   "segment": 155,
+   "problem": "„So sollten Beträge nicht allein deshalb als rund … zählen“ recasts the exclusion as an aim about how individual amounts should be counted. The English says the exclusion prevents another currency from inheriting the dollar’s rounding pattern.",
+   "fix": "Bei den anderen Währungen haben wir zuerst Beträge ausgeklammert, die in Dollar oder in Bitcoin rund sind. So kann sich das Muster runder Dollarbeträge nicht einfach auf die anderen Währungen übertragen."
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 79,
-   "problem": "“Damit sie nicht einfach die Rundheit des Dollars erben” sounds machine-translated and obscures the reason for the exclusion: an amount that is round in dollars can also appear round in another currency.",
-   "fix": "Für Euro, Yen, Pfund und Yuan haben wir zuvor Beträge ausgeklammert, die auch in Dollar oder in Bitcoin rund waren. So sollten Beträge nicht allein deshalb als rund in einer dieser Währungen zählen, weil sie bereits in Dollar rund waren."
+   "severity": "critical",
+   "segment": 299,
+   "problem": "„hielten wir es für möglich“ preserves the possibility that the rule would not hold, but drops the authors’ prior expectation that it might not hold. The English states both.",
+   "fix": "Deshalb hatten wir damit gerechnet, dass das Euro-Muster die Signaturregel möglicherweise nicht erfüllen würde."
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 80,
-   "problem": "“Was ‚rund in Dollar‘ zählt” is malformed and obscures that the glossary defines which amounts qualify.",
-   "fix": "Welche Beträge als „rund in Dollar“ zählen, ist im <a href=\"/glossary/#round-in-dollars\">Glossar</a> definiert."
+   "segment": 370,
+   "problem": "„Solche Dienste haben wir nicht herausgetrennt“ can be read merely as saying that these services were not excluded. The limitation is that amounts from these services were not separated from the rest in the analysis.",
+   "fix": "In der Auswertung haben wir die Beträge solcher Dienste nicht von den übrigen Beträgen getrennt."
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 97,
-   "problem": "“In keiner Größe” and “in den vier getesteten Yen-Zellen” obscure that the four checks cover combinations of periods and amount ranges. “Der Bereich, dessen wir uns zu 95 % sicher sind” also makes the statistical bound unnecessarily hard to parse.",
-   "fix": "Wir haben gezielt gesucht. In keinem der geprüften Zeiträume und in keiner der geprüften Größenklassen ließ sich ein Yen-Muster erkennen. In den vier untersuchten Kombinationen für den Yen (zwei Zeiträume, zwei Größenklassen) liegt die Obergrenze des 95-%-Intervalls bei höchstens 0,09 je 100 Beträge."
+   "severity": "critical",
+   "segment": 373,
+   "problem": "„1-zu-100-Stichprobe“ gives an ambiguous ratio rather than saying one transaction out of every 100. „Euro-Muster“ also names a pattern where the English describes how large the euro result initially looked in exploration.",
+   "fix": "Bei der Exploration anhand einer Stichprobe von 1 aus 100 Transaktionen erschien der Überschuss beim Euro zunächst groß."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 102,
-   "problem": "“Der Dollar-Wert wiederholt deren Messung” makes the numerical result perform the measurement and obscures what the consistency check repeats.",
-   "fix": "Die Studie weitet den Vergleich runder Beträge in Dollar und in Bitcoin aus der ersten Studie auf fünf Landeswährungen aus. Zur Konsistenzprüfung wiederholt sie die frühere Messung für den Dollar mit einem verfeinerten Schätzverfahren."
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 106,
-   "problem": "The bracketed title replaces “2014–25” with the context-dependent “In diesen Jahren.” “Zuletzt aber weniger” can also mean that fewer large coins were spent, rather than that the difference in spending frequency narrowed.",
-   "fix": "[2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, doch zuletzt war der Unterschied kleiner.]"
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 112,
-   "problem": "“Folgen Sie per RSS und unseren anderen Kanälen” can be read as an instruction to follow the other channels via RSS, rather than as two ways to follow the project.",
-   "fix": "Oder folgen Sie uns per <a href=\"/feed.xml\">RSS</a> und über <a href=\"/subscribe/\">unsere anderen Kanäle</a>."
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 118,
-   "problem": "“In der tatsächlich durchgeführten Form bestanden alle drei” is not idiomatic for tests meeting their criteria and can be read as saying that all three tests existed in that form.",
-   "fix": "Bei der tatsächlichen Durchführung erfüllten alle drei Tests die Erfolgskriterien; zwei Abweichungen vom Wortlaut des Protokolls sind unten festgehalten, und die sekundären Ergebnisse sind deskriptiv."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 120,
-   "problem": "“p addiert eins zu Zähler und Nenner” makes the p-value the operator, rather than specifying the adjustment used to calculate it.",
-   "fix": "(10.000 Ziehungen; bei der Berechnung des p-Werts wird zu Zähler und Nenner jeweils eins addiert)"
-  },
-  {
-   "id": "F19",
-   "severity": "critical",
-   "segment": 127,
-   "problem": "“Einem Viertel des jeweiligen ursprünglichen Werts” supplies a denominator for the protocol threshold. The English says “the protocol's quarter,” but does not explicitly say what the quarter is of.",
-   "fix": "Jeder Wert änderte sich um weniger als 0,4 % seines ursprünglichen Werts und blieb damit deutlich innerhalb der im Protokoll festgelegten Toleranz von einem Viertel. Alle drei Tests erfüllen weiterhin die Erfolgskriterien."
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 139,
-   "problem": "“Das Verfahren schätzt den Zufall” confuses chance itself with the expected number of round amounts inferred from nearby values.",
-   "fix": "<b>Wie wir abschätzen, was durch Zufall zu erwarten wäre.</b> Das Verfahren schätzt anhand der Beträge unmittelbar neben jeder runden Zahl, wie viele Beträge dort allein durch Zufall zu erwarten wären. Das setzt voraus, dass die Häufigkeitsverteilung der Beträge auf dieser Skala glatt verläuft. Andernfalls wäre unsere Schätzung der zusätzlichen runden Beträge ungenau."
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 145,
-   "problem": "“Eine Gegenrechnung nebeneinander” is a calque that obscures the limitation: the team did not rerun the calculation to compare the two band definitions directly.",
-   "fix": "Eine Neuberechnung zum direkten Vergleich hätte Histogramme je Output erfordert, die auf unserem Rechner verbleiben. Sie wurde nicht durchgeführt."
-  },
-  {
-   "id": "F22",
-   "severity": "major",
-   "segment": 154,
-   "problem": "“Was 100 $ an diesem Tag kaufen” makes the amount do the buying and is not idiomatic German.",
-   "fix": "Der Bitcoin-Betrag entspräche dem Gegenwert von 100 $ an diesem Tag, meist einer unrunden Zahl von sats. Rund wäre nur der Dollarbetrag (der tägliche Schlusskurs der Studie muss nicht dem Kurs des Senders entsprechen)."
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 155,
-   "problem": "“Damit eine Währung nicht die Rundheit des Dollars borgt” obscures the methodological reason for setting amounts aside.",
-   "fix": "Bei den anderen Währungen haben wir zuerst Beträge ausgeklammert, die in Dollar oder in Bitcoin rund sind. So sollten Beträge nicht allein deshalb als rund in einer anderen Währung zählen, weil sie bereits in Dollar rund sind."
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 158,
-   "problem": "“Ohne Euro-Preisgestaltung” can mean without a euro pricing strategy. The synthetic-data condition is that no amounts were priced in euros.",
-   "fix": "Das Euro-Ergebnis für 2020–22 wurde vorab als nicht interpretierbar eingestuft, weil das Verfahren dort selbst bei synthetischen Daten, in denen keine Beträge in Euro festgelegt wurden, einen scheinbaren Überschuss von bis zu 0,18 Prozentpunkten ergibt."
-  },
-  {
-   "id": "F25",
-   "severity": "major",
-   "segment": 211,
-   "problem": "“Obergrenze über der Untergrenze” sounds like a tautology about the two ends of the interval. It means the upper end of the interval exceeds the separately defined detection threshold. The label also needs to match the explanation in segment 297.",
-   "fix": "Keine festgestellt (Intervallobergrenze über dem Schwellenwert)"
-  },
-  {
-   "id": "F26",
-   "severity": "major",
-   "segment": 229,
-   "problem": "“Obergrenze über der Untergrenze” sounds like a tautology about the two ends of the interval. It means the upper end of the interval exceeds the separately defined detection threshold. The label also needs to match the explanation in segment 297.",
-   "fix": "Keine festgestellt (Intervallobergrenze über dem Schwellenwert)"
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 265,
-   "problem": "“Obergrenze über der Untergrenze” sounds like a tautology about the two ends of the interval. It means the upper end of the interval exceeds the separately defined detection threshold. The label also needs to match the explanation in segment 297.",
-   "fix": "Keine festgestellt (Intervallobergrenze über dem Schwellenwert)"
-  },
-  {
-   "id": "F28",
-   "severity": "major",
-   "segment": 297,
-   "problem": "“Doch 3 seiner 16 Placebos einen mindestens ebenso hohen Schätzwert ergeben” has subordinate-clause word order without a subordinate-clause conjunction. The broken sentence obscures why the positive yuan estimate did not qualify as a signature.",
-   "fix": "Beim Yuan liegt der Schätzwert für Beträge unter 10.000 $ in 2023–26 bei 0,154 Punkten; das Intervall von 0,053 bis 0,264 liegt vollständig über null. Doch 3 der 16 Placebos ergeben einen mindestens ebenso hohen Schätzwert (Placebo-Spanne −0,262 bis 0,394). Deshalb lautet die Einordnung „keine festgestellt“."
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 299,
-   "problem": "“Dass er sich womöglich nicht halten würde” makes it sound as if the numerical estimate might not persist. The question was whether the euro pattern would meet the rule in the full data. “Er ist ein deskriptives Sekundärergebnis” further blurs the referent.",
-   "fix": "Bei der Erkundung anhand der 1-%-Stichprobe lag der Schätzwert mit einer strengeren Fassung der Messung (die nur runde Werte mit klar erkennbarem Hintergrund zählt) innerhalb der Placebo-Spanne. Deshalb hielten wir es für möglich, dass das Euro-Muster die Signaturregel nicht erfüllen würde. In den vollständigen Daten erfüllt das Muster die Regel; sein Überschuss beträgt etwa ein Dreizehntel des Überschusses beim Dollar. Das ist ein deskriptives Sekundärergebnis, kein Bestätigungstest. Die strengere Fassung wurde mit den Bestätigungsdaten nicht erneut geprüft."
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 329,
-   "problem": "“Die Währung war also vom Handelsplatz bekannt” can read as saying the venue supplied the currency information. The point is that the venue's regulatory currency made the currency known.",
-   "fix": "jeweils in der für die betreffende Börse maßgeblichen Regulierungswährung; die Währung ergab sich somit aus dem jeweiligen Handelsplatz."
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 366,
-   "problem": "“Runde Dollarbeträge übertrafen den Zufall” is a literal rendering that does not say naturally in German that the observed count exceeded the expected count.",
-   "fix": "<b>Runde Dollarbeträge waren in jedem Jahr häufiger, als durch Zufall zu erwarten gewesen wäre.</b>"
-  },
-  {
-   "id": "F32",
-   "severity": "critical",
-   "segment": 368,
-   "problem": "“Das passt dazu, dass manche Beträge in Dollar festgelegt wurden” presents the embedded clause as an established fact. The English presents dollar denomination as an interpretation consistent with the pattern.",
-   "fix": "Das ist damit vereinbar, dass manche Beträge in Dollar festgelegt worden sein könnten, ob vom Sender oder von der Software. Aus der Aufzeichnung geht nicht hervor, welche der beiden Möglichkeiten zutrifft."
-  },
-  {
-   "id": "F33",
-   "severity": "major",
-   "segment": 370,
-   "problem": "“Apps, die Bitcoin verwalten und senden” replaces the specific function of holding bitcoin with the broader “verwalten.”",
-   "fix": "Viele Wallets (Apps zum Aufbewahren und Versenden von Bitcoin) und Börsen zeigen Guthaben standardmäßig in Dollar an, und Zahlungsdienste rechnen auf Dollar lautende Rechnungsbeträge in Bitcoin um."
-  },
-  {
-   "id": "F34",
-   "severity": "major",
-   "segment": 371,
-   "problem": "“Zusammen mit den Standardwerten” suggests default numerical values. “Defaults” refers to the wallets' default currencies, which would vary along with their users and services.",
-   "fix": "Um die beiden Erklärungen auseinanderzuhalten, müsste man Beträge aus Wallets mit verschiedenen Standardwährungen vergleichen. Aber auch dann würden sich mit den Standardwährungen zugleich die Nutzer und Dienste unterscheiden."
-  },
-  {
-   "id": "F35",
-   "severity": "major",
    "segment": 373,
-   "problem": "“Der nach der vorab festgelegten Regel ermittelte Euro-Wert” makes it sound as if the rule merely calculated the estimate. The English says the rule was fixed before examining the data and governed whether the estimate stood out from the comparison results.",
-   "fix": "In den 99 % der Daten außerhalb der Entdeckungsstichprobe hob sich das Euro-Ergebnis für 2023 bis 2026 nach der vor der Datensichtung festgelegten Regel tatsächlich von den Ergebnissen seiner erfundenen Vergleichskurse ab, aber nur knapp."
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 392,
-   "problem": "“Nah- und Erwartungszahlen bei runden Beträgen” introduces opaque shorthand in the data description. The English distinguishes the observed count near round amounts from the expected count.",
-   "fix": "<b>Daten (CC0):</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">tägliche Aggregate</a> von Bitcoin-Beträgen, 2020 bis November 2026: für jeden Tag, jede Währung bzw. jeden erfundenen Wechselkurs und jede Größenklasse die beobachtete und die erwartete Zahl der Outputs nahe runden Beträgen sowie die Zahl aller infrage kommenden Outputs. Keine Transaktionen, Beträge oder Adressen."
-  },
-  {
-   "id": "F37",
-   "severity": "major",
-   "segment": 419,
-   "problem": "“Aufgeführt bei jeder Studie, die sie verwendet, auf unserer Seite der Maße” leaves it unclear whether definitions are listed on individual study pages. The English points to a central page that lists the definitions together with the studies that use them.",
-   "fix": "Auf unserer <a href=\"/methods/measures/\">Seite zu den Messgrößen</a> finden Sie die gemeinsamen Definitionen und zu jeder Definition alle Studien, die sie verwenden."
+   "problem": "„An den 99 % der Daten … mit einer Regel, die vor dem Hinsehen feststand … nach der vor der Datensichtung festgelegten Regel“ states the timing twice in a construction that obscures which rule was applied to which data.",
+   "fix": "Bei den 99 % der Daten außerhalb der Explorationsstichprobe wurde die Regel angewandt, die vor der Sichtung dieser Daten festgelegt worden war. Danach hob sich das Euro-Ergebnis für 2023 bis 2026 tatsächlich von den Ergebnissen für die künstlichen Vergleichskurse ab, allerdings nur geringfügig."
   }
  ],
  "could_not_verify": [
-  "The protocol itself was not supplied, so the denominator intended by “the protocol's quarter” in segment 127 could not be verified.",
-  "The linked German pages were not supplied, so the bracketed title translations could not be checked against the titles used on those pages."
+  "Whether „Methoden und vollständige Ergebnisse“ in segment 80 exactly matches the German heading at the linked anchor.",
+  "Whether required first-use glosses occur at the first occurrence of each term in the complete page, since the intervening segments were not supplied for this follow-up."
  ],
- "responses": {
-  "F15": "fixed in part: reworded to say the gap narrowed; the suggested '2014–25' in the gloss is declined because it would add digits to the bracket (number rule), so it says 'über den früheren Untersuchungszeitraum'."
- }
+ "responses": {},
+ "scope_segments": [
+  2,
+  5,
+  6,
+  12,
+  15,
+  16,
+  53,
+  56,
+  61,
+  76,
+  79,
+  80,
+  97,
+  102,
+  106,
+  112,
+  118,
+  120,
+  127,
+  139,
+  145,
+  154,
+  155,
+  158,
+  211,
+  229,
+  265,
+  297,
+  299,
+  329,
+  366,
+  368,
+  370,
+  371,
+  373,
+  392,
+  419
+ ]
 }

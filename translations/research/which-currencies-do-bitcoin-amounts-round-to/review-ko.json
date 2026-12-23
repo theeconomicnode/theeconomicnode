@@ -1,284 +1,181 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "ko",
- "translation_sha256": "4fe31c71bfe0b73ba38b28bb3f7ba8bdd798de22eaea3c64004f6673816fd0c0",
+ "translation_sha256": "d25bcec8874a0123e1cbcfc5c7266ff658b83775c6cf0b7489825616a6305444",
  "source_sha256": "06b2ce192c12418c9c92f3b5b38cd72266e107858d09d41c212abd467cf26d3b",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 169833,
- "tokens_in": 46086,
- "tokens_out": 11941,
- "cost_usd": 0.2116,
+ "bytes_sent": 77774,
+ "tokens_in": 18955,
+ "tokens_out": 8998,
+ "cost_usd": 0.1279,
  "usage": {
-  "prompt_tokens": 46086,
-  "completion_tokens": 11941,
-  "total_tokens": 58027,
+  "prompt_tokens": 18955,
+  "completion_tokens": 8998,
+  "total_tokens": 27953,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7169,
+   "reasoning_tokens": 6842,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean is not yet faithful enough to publish as a labelled translation: several passages blur what was counted, what the statistical checks establish, or which figures and periods a qualification applies to.",
+ "verdict": "Only after the fixes below. The description turns non-detection into absence, the linked title loses its study period in Korean, and several results need clearer scope or comparison wording.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "The standalone description leaves “트랜잭션” unexplained and says the amounts “미국 달러를 가리킵니다” without making clear what they are a clue to.",
-   "fix": "2020년부터 2026년까지 비트코인 트랜잭션(비트코인 네트워크에 기록된 처리 내역) 약 십억 건에서, 딱 떨어지는 금액은 주로 미국 달러가 금액을 정하는 단위였을 가능성을 시사했습니다. 엔, 파운드, 위안에서는 패턴이 감지되지 않았습니다."
+   "problem": "“엔, 파운드, 위안의 패턴은 없었습니다” asserts that no patterns existed. The English says none was detected.",
+   "fix": "엔, 파운드, 위안에서는 패턴이 감지되지 않았습니다."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 7,
-   "problem": "“달러는 분명하게 찾았습니다” reads as finding the dollar itself, rather than detecting a clear pattern at round dollar values. “이웃한 금액” also leaves it unclear that the comparison is with numerically nearby values.",
-   "fix": "달러로 딱 떨어지는 금액에서는 뚜렷한 패턴을 찾았습니다. 10,000달러 미만의 금액 100개당, 달러로 딱 떨어지는 값에 해당한 경우가 그와 가까운 다른 값의 빈도로 예상한 것보다 약 2.7개 더 많았습니다."
+   "segment": 2,
+   "problem": "“미국 달러가 금액을 정한 단위였을 가능성을 시사합니다” replaces the description’s broad observation with a specific interpretation about how amounts were set, and makes it sound as though the dollar itself set the amounts. The standalone description also leaves “트랜잭션” unexplained.",
+   "fix": "2020~2026년 비트코인 네트워크에 기록된 약 십억 건의 트랜잭션을 보면, 딱 떨어지는 금액의 분포는 주로 미국 달러를 가리킵니다."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 12,
-   "problem": "In the standalone finding, “비트코인 금액은 이웃한 금액보다 … 더 많이 놓였고” obscures the frequency comparison: it is between round dollar values and numerically nearby values.",
-   "fix": "<b>2020년 이후 10,000달러 미만의 비트코인 금액 중에서는 달러로 딱 떨어지는 값이 그와 가까운 다른 값보다 더 자주 나타났으며, 유로, 엔, 파운드, 위안으로 딱 떨어지는 값은 훨씬 드물었습니다.</b>"
+   "severity": "critical",
+   "segment": 46,
+   "problem": "“유로 수치를 해석할 수 없는 2020–22년” confines the caveat to the early period. The English can also be read as saying that the figure including 2020–22 is not interpretable for the euro. Do not resolve that ambiguity by narrowing the caveat.",
+   "fix": "0.22%(2020–22년 포함, 유로는 해석할 수 없음)"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 18,
-   "problem": "“기록에는 금액만 있고” states that the record contains nothing but amounts. The English contrasts the amounts the record shows with the people and places of residence it does not show.",
-   "fix": "기록에서 알 수 있는 것은 금액이지, 사람이 누구인지 또는 어디에 사는지가 아닙니다."
+   "segment": 99,
+   "problem": "“이 버전에 그대로 남깁니다” says the test is retained in this version, rather than stating that the test itself is fixed. The following sentence separately covers retention of the version.",
+   "fix": "2026년 11월 30일까지의 데이터를 대상으로 한 검정은 고정되어 있습니다."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 25,
-   "problem": "On its own, “딱 떨어지는 달러 금액” versus “딱 떨어지는 유로 금액” reads as a comparison of amounts denominated in the two currencies, rather than of Bitcoin amounts that come out round when converted.",
-   "fix": "50달러처럼 달러로 딱 떨어지는 비트코인 금액은 유로로 딱 떨어지는 금액보다 훨씬 자주 나타났습니다"
+   "severity": "critical",
+   "segment": 106,
+   "problem": "The Korean title gloss “큰 비트코인 코인이 더 자주 지출됐지만 최근에는 그 차이가 줄었습니다” omits “In 2014–25.” The period appears in the English link text but must also appear in the Korean title.",
+   "fix": "[2014–25년에는 큰 비트코인 코인이 더 자주 지출됐지만, 최근에는 그 차이가 줄었습니다]"
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 39,
-   "problem": "“약 2.6개 더 딱 떨어지는” does not clearly attach 2.6 to the excess count; it can read as modifying how round the values were.",
-   "fix": "10,000달러 미만의 금액 100개당, 달러로 딱 떨어지는 금액이 우연만으로 예상되는 수보다 약 2.6개 더 많았습니다."
+   "segment": 120,
+   "problem": "“홈(Holm) 보정은 5%이며” attaches 5% to the correction itself rather than identifying the significance level at which Holm correction was applied.",
+   "fix": "사전에 정한 세 가지 검정은 단측 검정이며, 유의수준 5%에서 Holm 보정을 적용했습니다."
   },
   {
    "id": "F7",
    "severity": "critical",
-   "segment": 46,
-   "problem": "“유로는 해석할 수 없음” leaves the limitation unqualified and can be read as ruling out interpretation of the euro results generally. The pooled figure includes the 2020–22 euro data, which are not interpretable.",
-   "fix": "0.22%(유로 수치를 해석할 수 없는 2020–22년을 포함한 통합 수치)"
+   "segment": 120,
+   "problem": "“다른 구간은 충족하지 못합니다” reads as a statement about other size ranges. “No other cell” covers every other currency–period–size combination.",
+   "fix": "그 밖에 이 기준을 충족한 통화·기간·금액 구간 조합은 없습니다."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 54,
-   "problem": "The standalone title “딱 떨어지는 달러 금액은 대부분 … 소액” sounds like a claim about dollar-denominated amounts generally. The chart concerns Bitcoin amounts that come out round in dollars.",
-   "fix": "50달러처럼 달러로 딱 떨어지는 비트코인 금액은 대부분 3,000달러 미만이었습니다"
+   "segment": 135,
+   "problem": "“규칙을 충족한 엔, 파운드, 위안 구간은 없습니다” leaves “구간” sounding like an amount band alone. The finding covers every tested period and amount band for each of the three currencies.",
+   "fix": "엔, 파운드, 위안에서는 검정한 기간과 금액 구간의 어떤 조합도 이 규칙을 충족하지 못했습니다."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 97,
-   "problem": "“엔 구간 네 개” obscures that these are four combinations of periods and size ranges. The wording also leaves the reader to guess that 0.09 per 100 is an upper bound on estimated excess, not on all amounts that come out round in yen.",
-   "fix": "엔에 대해 검정한 네 가지 조합(두 기간과 두 금액 범위)에서, 엔으로 딱 떨어지는 금액의 초과분에 대한 95% 구간의 상한은 금액 100개당 많아야 0.09개입니다."
+   "segment": 299,
+   "problem": "“플라시보 16개” and “플라시보 범위” introduce an unexplained loanword for the same comparison-rate results called “가상의 비교 환율” elsewhere. A reader may not recognize that both clauses refer to the same benchmark.",
+   "fix": "“영보다 위, 플라시보 16개를 모두 웃돎, 하한선 이상”을 “0보다 높고, 가상의 비교 환율 16개에서 얻은 값을 모두 웃돌며, 하한선 이상”으로, “플라시보 범위 안에”를 “가상의 비교 환율에서 얻은 값의 범위 안에”로 바꿉니다."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 99,
-   "problem": "“검정은 확정되어 있습니다” can mean the test design is finalized. The English means that the test through the stated cutoff stays fixed, with later reruns reported separately.",
-   "fix": "2026년 11월 30일까지의 데이터를 대상으로 한 검정은 이 버전에 그대로 남깁니다."
+   "segment": 330,
+   "problem": "“달러로 딱 떨어지는 금액을 따로 빼는 방식” reads as a specific instruction to remove amounts that land exactly on round dollar figures. The English says the analysis separates each currency from dollar-round amounts; it does not state an exact-match exclusion.",
+   "fix": "이 연구는 각 통화의 패턴을 달러로 딱 떨어지는 금액의 패턴과 구분하여, 2020년부터 2026년까지의 비트코인 금액에 대해 그런 검정을 하나 추가합니다."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 106,
-   "problem": "“들쭉날쭉한 금액” suggests amounts that fluctuate, not amounts that are not round. The Korean rendering of the linked title also drops “In 2014–25,” so a reader relying on it misses the study period.",
-   "fix": "달러로 딱 떨어지는 금액으로 만들어진 코인(비트코인의 낱개 조각)은 달러로 딱 떨어지지 않는 금액으로 만들어진 코인보다 더 일찍 지출될까요(지출되다: 옮겨졌다는 뜻)? <span class=\"muted\">함께 볼 연구: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25년에는 큰 비트코인 코인이 더 자주 지출됐지만 최근에는 그 차이가 줄었습니다].</span>"
+   "severity": "major",
+   "segment": 332,
+   "problem": "The standalone title adds “초과분” twice without saying what was exceeded. The English makes the comparison in ordinary words without requiring the reader to know the study’s metric.",
+   "fix": "비트코인 금액이 유로로 딱 떨어지는 패턴은 시험 삼아 만든 가상의 통화 16개 중 어느 경우보다 더 뚜렷했습니다"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 118,
-   "problem": "“기술통계로만 제시합니다” describes a type of statistical calculation. “Descriptive” here limits the role of the secondary results: they describe the pattern rather than provide confirmatory evidence.",
-   "fix": "보조 결과는 관찰된 양상을 설명하기 위한 것이며 확인 검정 결과가 아닙니다."
+   "segment": 334,
+   "problem": "In this standalone alt text, “초과분” and “실제 유로 수치는 0.19개” leave the reader to guess what was counted. Identify the extra cases as Bitcoin amounts that landed on round figures.",
+   "fix": "2023년부터 2026년 11월까지 비트코인 금액이 각 통화로 딱 떨어진 경우가 우연만으로 예상한 것보다 얼마나 많았는지 점으로 보여 주는 그래프입니다. 유로와 비교한 가상의 통화 열여섯 개에서는 비트코인 금액 100개당 많아야 0.06개 더 나왔습니다. 실제 유로에서는 100개당 0.19개 더 나와 이보다 훨씬 많았습니다. 위안과 엔은 각각 우연으로 예상되는 범위 안에 있었고, 파운드는 그 범위보다 낮았습니다."
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 120,
-   "problem": "“기대 근접 수 = 배경 × 사용 가능한 폭의 비율” leaves the first factor as the background itself, rather than the count in the background bands. Later, “기술통계로만 제시하는 보조 분석” mislabels the bootstrap analysis rather than conveying the descriptive status of its results.",
-   "fix": "기대 근접 수 = 배경 구간의 출력 개수 × 사용 가능한 폭의 비율. / 보조 분석(관찰된 양상을 설명하기 위한 결과이며, 각 조합에서 2,000회 추출):"
+   "segment": 339,
+   "problem": "This copy of the alt text also leaves “초과분” and the unit of “0.19개” unexplained when read on its own.",
+   "fix": "2023년부터 2026년 11월까지 비트코인 금액이 각 통화로 딱 떨어진 경우가 우연만으로 예상한 것보다 얼마나 많았는지 점으로 보여 주는 그래프입니다. 유로와 비교한 가상의 통화 열여섯 개에서는 비트코인 금액 100개당 많아야 0.06개 더 나왔습니다. 실제 유로에서는 100개당 0.19개 더 나와 이보다 훨씬 많았습니다. 위안과 엔은 각각 우연으로 예상되는 범위 안에 있었고, 파운드는 그 범위보다 낮았습니다."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 122,
-   "problem": "“다섯 통화의 순서는 기술통계로만 제시합니다” does not clearly state the limit on inference: the ordering describes the estimates, rather than establishing the currencies' ranks through pairwise tests.",
-   "fix": "따라서 네 개의 개별 쌍별 검정이 아니며, 다섯 통화의 순위는 관찰된 추정치의 순서를 보여 줄 뿐입니다."
+   "segment": 370,
+   "problem": "In “거스름돈, 수수료 공제, 일괄 처리, 거래소 출금 규칙은 나타나는 금액이 달라질 수 있지만,” the grammar leaves the listed mechanisms dangling. The English explicitly says these mechanisms can change which amounts appear, while the direction is unknown.",
+   "fix": "거스름돈, 수수료 공제, 일괄 처리, 거래소 출금 규칙에 따라 어떤 금액이 나타나는지가 달라질 수 있지만, 어느 방향으로 달라지는지는 데이터로 알 수 없습니다."
   },
   {
    "id": "F15",
    "severity": "critical",
-   "segment": 133,
-   "problem": "“전체 추정 초과분(57.1백만 중 55.4백만)의 97%” attaches 97% to a parenthetical that already gives the subset. The 55.4 million is the 97% share of the 57.1 million total, not the number to which 97% should be applied.",
-   "fix": "<span class=\"fmeta\"><a href=\"#finding-F5\">발견 4</a> · 관찰 · <b>뒷받침됨</b></span><br>관찰된 양상: 달러로 딱 떨어지는 기준 금액에 가까운 출력의 개수에서 기대 개수를 뺀 값은 전체 57.1백만 개이며, 그중 55.4백만 개(97%)가 3,000달러 미만 구간에 해당합니다. 이는 전체 추정 초과분에서 이 구간이 차지하는 몫이지, 구간 내 비율이나 개별적으로 식별할 수 있는 출력의 개수가 아닙니다."
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 135,
-   "problem": "“기술통계로 제시한 보조 결과” labels the result as summary statistics. The English classifies the result as descriptive, not confirmatory, even though it includes a resampling interval and checks against comparison rates.",
-   "fix": "관찰된 양상을 설명하는 보조 결과:"
-  },
-  {
-   "id": "F17",
-   "severity": "critical",
-   "segment": 136,
-   "problem": "“달러로 정해진 금액과 부합합니다” makes it sound as though the observed amounts were matched against amounts known to have been set in dollars. The English says the observed pattern is compatible with an interpretation.",
-   "fix": "달러로 딱 떨어지는 금액이 나타난 것은 일부 금액이 달러로 정해졌다는 해석과 부합합니다."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 139,
-   "problem": "“우연을 추정” implies that the method estimates chance itself. It estimates how many round amounts would occur by chance, using amounts close in value to the round figure.",
-   "fix": "<b>우연만으로 예상되는 개수를 추정하는 방법.</b> 이 방법은 딱 떨어지는 각 숫자에 가까운 다른 금액의 빈도를 바탕으로, 우연만으로 그 숫자에 가까이 놓일 금액이 몇 개일지 추정합니다. 이는 그 규모에서 금액이 매끄럽게 분포한다고 가정합니다. 그렇지 않다면 딱 떨어지는 금액의 초과분 집계가 실제와 어긋날 것입니다."
-  },
-  {
-   "id": "F19",
-   "severity": "critical",
-   "segment": 142,
-   "problem": "“잡아낼 수 있는 패턴의 크기” drops “how small”: the limitation is that the smallest detectable pattern varies by currency and period, not that patterns the method detects vary in size.",
-   "fix": "이 방법으로 얼마나 작은 패턴까지 감지할 수 있는지는 통화와 기간에 따라 다릅니다."
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 154,
-   "problem": "“지갑에서 누군가 … 보낸다고” drops the wallet's role in letting the user send a dollar-specified amount. “들쭉날쭉한 sats 수” then suggests fluctuation rather than a single amount that is not round.",
-   "fix": "예를 들어 어떤 지갑에서 이용자가 “100달러어치 비트코인”을 보낼 수 있다고 가정해 보겠습니다. 이 경우 비트코인 금액은 그날 100달러로 살 수 있는 만큼이 될 것이고, sats로는 대개 딱 떨어지지 않으며 달러로만 딱 떨어질 것입니다(연구의 일일 종가가 보내는 사람의 환율과 같을 필요는 없습니다)."
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 163,
-   "problem": "“통화와 규모 구간의 조합별로” implies one currency paired with one size bin. The English specifies a currency and a set of size bins.",
-   "fix": "통화 하나와 규모 구간의 한 묶음을 기준으로, 검정에 포함된 날짜 전체에 대해:"
-  },
-  {
-   "id": "F22",
-   "severity": "major",
-   "segment": 185,
-   "problem": "“플라시보 16개의 범위” can be read as the range of the comparison exchange rates themselves. The table gives the range of estimates obtained by applying those rates.",
-   "fix": "가상의 비교 환율 16개로 구한 추정치의 범위"
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 296,
-   "problem": "“결과는 기술통계로만 제시합니다” misstates the limitation following the disclosure that there was no multiple-testing correction. The results describe the observed pattern; they are not presented as confirmatory tests.",
-   "fix": "따라서 이 결과는 관찰된 양상을 설명하기 위한 것이며 확인 검정 결과가 아닙니다."
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 299,
-   "problem": "“기술통계로 제시한 보조 결과” makes the distinction about the type of statistics used. The English distinguishes a descriptive secondary result from a confirmatory test.",
-   "fix": "이는 관찰된 양상을 설명하는 보조 결과이지 확인 검정은 아니며, 더 엄격한 측정 방식은 확인 데이터에서 다시 실행하지 않았습니다."
-  },
-  {
-   "id": "F25",
-   "severity": "critical",
-   "segment": 330,
-   "problem": "“검정한 것이 없었습니다” states absence rather than reporting that the authors found no such test. “각 통화를 … 금액에서 분리하여” also obscures that it is dollar-round amounts that are set aside in calculating the other currencies' results.",
-   "fix": "검토한 연구에서는 일별 환율과 가상의 비교 환율을 사용해, 비트코인 금액이 여러 국가 통화로 딱 떨어지는지를 검정한 사례를 찾지 못했습니다. 이 연구는 달러 이외 통화를 분석할 때 달러로 딱 떨어지는 금액을 따로 빼는 방식으로, 2020년부터 2026년까지의 데이터에 대해 그런 검정을 하나 추가합니다."
-  },
-  {
-   "id": "F26",
-   "severity": "major",
-   "segment": 332,
-   "problem": "“우리가 시도한 가상의 통화 … 보다 더 눈에 띄었습니다” is unclear on its own: it sounds like currencies were tried, and it does not tell the reader that the chart compares estimated excess counts under real and invented exchange rates.",
-   "fix": "유로로 딱 떨어지는 비트코인 금액의 초과분은 가상의 환율 16개로 각각 계산한 초과분보다 컸습니다"
-  },
-  {
-   "id": "F27",
-   "severity": "critical",
-   "segment": 334,
-   "problem": "“가상의 통화 열여섯 개는 … 100개당 초과분이 많아야 0.06개” reads as a shared ceiling across currencies. The accompanying figures show that 0.06 is the maximum for the euro's comparisons, not for the yuan, yen or pound comparisons.",
-   "fix": "2023년부터 2026년 11월까지의 비트코인 금액을 보여 주는 점 차트입니다. 유로에 적용한 가상의 환율 열여섯 개가 보여 주는 우연에 따른 초과분은 금액 100개당 많아야 0.06개입니다. 실제 유로 수치는 0.19개로 이를 크게 웃돕니다. 위안과 엔은 각각의 가상 환율에서 나온 범위 안에 있고, 파운드는 그 범위보다 낮습니다."
-  },
-  {
-   "id": "F28",
-   "severity": "critical",
-   "segment": 339,
-   "problem": "The repeated alt text again makes “많아야 0.06개” sound like a ceiling applying to all the currencies. It applies to the comparison estimates for the euro.",
-   "fix": "2023년부터 2026년 11월까지의 비트코인 금액을 보여 주는 점 차트입니다. 유로에 적용한 가상의 환율 열여섯 개가 보여 주는 우연에 따른 초과분은 금액 100개당 많아야 0.06개입니다. 실제 유로 수치는 0.19개로 이를 크게 웃돕니다. 위안과 엔은 각각의 가상 환율에서 나온 범위 안에 있고, 파운드는 그 범위보다 낮습니다."
-  },
-  {
-   "id": "F29",
-   "severity": "critical",
-   "segment": 344,
-   "problem": "“그중 세 개가 그만큼 큽니다” suggests that three values equalled the yuan estimate. The comparison counts estimates at least as large. The compared quantities are estimates obtained from the rates, not the rates themselves.",
-   "fix": "위안의 0.15%는 가상의 환율을 적용해 얻은 추정치 범위 안에 있습니다(가상의 환율 세 개에서 위안 수치 이상인 추정치가 나왔습니다)."
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 348,
-   "problem": "“가상의 환율, 가장 낮은 것부터 가장 높은 것까지” labels the numbers as exchange rates. The numbers are the lowest and highest estimates calculated using those rates.",
-   "fix": "가상의 환율로 구한 추정치, 최솟값부터 최댓값까지"
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 368,
-   "problem": "“보내는 사람이든 소프트웨어든 달러로 정해졌다는” leaves the actor grammatically unattached and can read as if the sender or software itself was denominated in dollars. These are two possible agents that set the amounts.",
-   "fix": "이는 일부 금액을 보내는 사람이나 소프트웨어가 달러로 정했을 가능성과 부합합니다. 기록만으로는 어느 쪽인지 알 수 없습니다."
-  },
-  {
-   "id": "F32",
-   "severity": "major",
-   "segment": 370,
-   "problem": "“거스름돈, 수수료 공제, 일괄 처리, 거래소 출금 규칙은 어떤 금액이 나타나는지가 달라질 수 있지만” fails to state the relationship clearly: those mechanisms can shift which amounts appear, but the data do not show the direction of the shift.",
-   "fix": "거스름돈, 수수료 공제, 일괄 처리, 거래소 출금 규칙에 따라 나타나는 금액이 달라질 수 있지만, 어느 방향으로 달라지는지는 데이터로 알 수 없습니다."
-  },
-  {
-   "id": "F33",
-   "severity": "major",
-   "segment": 371,
-   "problem": "“사용자와 서비스가 기본값과 함께 달라질 것입니다” can be read as a prediction that users and services would change when defaults change. The English means that the wallets being compared would differ in users and services as well as in defaults.",
-   "fix": "이를 구분하려면 기본 통화가 서로 다른 지갑에서 나온 금액을 비교해야 합니다. 그렇게 비교하더라도 지갑마다 기본 통화뿐 아니라 이용자와 서비스도 다를 것입니다."
-  },
-  {
-   "id": "F34",
-   "severity": "critical",
    "segment": 373,
-   "problem": "“우리 방법의 특이한 결과” calls the initial euro signal a peculiar result. It loses the finding that much of the signal was an artefact produced by the method and was corrected.",
-   "fix": "처음에 보인 유로 패턴의 상당 부분은 측정 방법 자체가 만들어 낸 인위적 왜곡으로 드러났고, 이를 바로잡았습니다."
-  },
-  {
-   "id": "F35",
-   "severity": "major",
-   "segment": 392,
-   "problem": "“딱 떨어지는 금액에서의 근접 수와 기대 수” can read as counts at exact round amounts. The published counts are observed and expected counts in the near bands around those amounts.",
-   "fix": "날짜, 통화 또는 가상의 환율, 규모 구간별로 딱 떨어지는 금액의 근접 구간에 실제로 들어온 출력의 개수, 그 구간의 기대 개수, 대상 출력 수를 제공합니다."
+   "problem": "“탐색 표본을 제외하고 남은 전체 데이터의 99%에서” can be read as 99% of the data remaining after exclusion. The English means the entire remainder, which is 99% of the full dataset.",
+   "fix": "전체 데이터에서 탐색 표본을 뺀 나머지 99%에 데이터를 살펴보기 전에 정한 규칙을 적용하니, 2023~2026년의 유로 추정치는 가상의 환율로 얻은 값보다 높았지만 그 차이는 작았습니다."
   }
  ],
  "could_not_verify": [
-  "The linked pages and the rendered charts were not supplied, so headings on other pages and the pairing of chart text with the rendered marks could not be checked directly.",
-  "The English alt text in segments 334 and 339 does not explicitly attach the 0.06 ceiling to the euro. The accompanying chart note and table support that reading."
+  "Segment 46: Without the surrounding table, I could not verify whether “not readable for the euro” refers to 2020–22 alone or to the reported figure that includes those years.",
+  "Segment 348: Without the display this label belongs to, I could not verify whether “lowest to highest” sorts the invented rates themselves or, as the Korean specifies, the estimates obtained from them."
  ],
- "responses": {}
+ "responses": {},
+ "scope_segments": [
+  2,
+  7,
+  12,
+  18,
+  25,
+  39,
+  46,
+  54,
+  97,
+  99,
+  106,
+  118,
+  120,
+  122,
+  133,
+  135,
+  136,
+  139,
+  142,
+  154,
+  163,
+  185,
+  296,
+  299,
+  330,
+  332,
+  334,
+  339,
+  344,
+  348,
+  368,
+  370,
+  371,
+  373,
+  392
+ ]
 }

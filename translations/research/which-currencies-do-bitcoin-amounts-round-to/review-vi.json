@@ -1,364 +1,246 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "vi",
- "translation_sha256": "7d41ad6928643078f2b10c13edde40fe7bf0adaaf92b52f1f819f43c4bab0e02",
+ "translation_sha256": "ea5cacd97b59911014ef599e74f424c4dd04b8aa609236b816ca4ad580168f24",
  "source_sha256": "06b2ce192c12418c9c92f3b5b38cd72266e107858d09d41c212abd467cf26d3b",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 179946,
- "tokens_in": 46243,
- "tokens_out": 14849,
- "cost_usd": 0.241,
+ "bytes_sent": 90908,
+ "tokens_in": 21596,
+ "tokens_out": 11242,
+ "cost_usd": 0.1556,
  "usage": {
-  "prompt_tokens": 46243,
-  "completion_tokens": 14849,
-  "total_tokens": 61092,
+  "prompt_tokens": 21596,
+  "completion_tokens": 11242,
+  "total_tokens": 32838,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 9151,
+   "reasoning_tokens": 8447,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Vietnamese description makes the dollar finding sound more definitive than it is, one translated citation drops its study period, and several passages obscure what was counted, what the estimates are compared with, or what the study cannot establish.",
+ "verdict": "Only after the fixes below. The translation drops the study period from a Vietnamese citation, blurs what several measures and limitations refer to, and repeatedly labels resampling intervals as confidence intervals where the English does not.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "In the standalone title, “khớp số đô la tròn” is an awkward calque that leaves the reader to work out that the comparison is made after conversion to dollars.",
-   "fix": "Khi quy đổi sang đô la, các số tiền Bitcoin có khớp với những mốc tròn như 50 đô la không?"
+   "segment": 2,
+   "problem": "In the standalone description, “cho thấy dấu vết của đô la Mỹ” can sound like the transactions contain traces of actual dollars. The English says the pattern in round amounts points mostly to the dollar.",
+   "fix": "Trong khoảng một tỷ giao dịch Bitcoin từ năm 2020 đến năm 2026, mẫu hình các số tiền tròn chủ yếu gợi ý mối liên hệ với đô la Mỹ; không phát hiện mẫu hình theo yên, bảng Anh hay nhân dân tệ."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "“Gợi ý đơn vị tính là đô la Mỹ” suggests that the study identified the unit in which the amounts were set. The English reports a pattern that points mostly to the dollar, not a determination of the unit used. “Không thấy dấu hiệu ở” also leaves the three currencies’ undetected pattern unnamed.",
-   "fix": "Trong khoảng một tỷ giao dịch Bitcoin từ năm 2020 đến năm 2026, các số tiền có giá trị tròn chủ yếu cho thấy dấu vết của đô la Mỹ; không phát hiện mẫu hình số tròn nào theo yên, bảng Anh hay nhân dân tệ."
+   "severity": "major",
+   "segment": 23,
+   "problem": "“các số tiền tròn vượt thêm, trong số đô la, euro, yên, bảng Anh và nhân dân tệ” obscures what is being compared. The finding concerns the excess count across the five currencies, not amounts that are themselves above a threshold.",
+   "fix": "Đây là một manh mối: từ năm 2020 đến tháng 11 năm 2026, khi xét cả đô la, euro, yên, bảng Anh và nhân dân tệ, phần lớn số khoản có giá trị tròn vượt mức kỳ vọng là các khoản có giá trị tròn theo đô la."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 4,
-   "problem": "“Khớp số đô la tròn” obscures the comparison in the repeated headline.",
-   "fix": "Khi quy đổi sang đô la, các số tiền Bitcoin có khớp với những mốc tròn như 50 đô la không?"
+   "segment": 69,
+   "problem": "“Tỷ lệ số tiền” can be read as a share of the money by value. The label refers to the share of counted amounts above the expected share.",
+   "fix": "Tỷ lệ các khoản có giá trị tròn theo đô la: phần vượt mức kỳ vọng"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 15,
-   "problem": "“Có một đỉnh nhỏ” introduces graph language into a standalone finding, and “các số tiền ngay bên cạnh” can mean neighboring records rather than amounts with nearby values.",
-   "fix": "Từ năm 2020, các số tiền Bitcoin có giá trị tròn theo đô la, chẳng hạn 50 đô la, xuất hiện thường xuyên hơn các số tiền có giá trị sát những mốc tròn đó. Dữ liệu cho thấy các số tiền, chứ không cho biết ai đã chọn chúng."
+   "segment": 79,
+   "problem": "In “để chúng không đơn giản thừa hưởng độ tròn của đô la,” “chúng” appears to refer to the amounts just set aside. The exclusion is meant to keep the other currencies’ results from simply reproducing dollar rounding.",
+   "fix": "Với euro, yên, bảng Anh và nhân dân tệ, trước tiên chúng tôi để riêng những khoản cũng có giá trị tròn khi tính bằng đô la hoặc bitcoin, để kết quả của các đồng tiền này không đơn thuần phản ánh mẫu hình số tiền tròn theo đô la."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 17,
-   "problem": "“Phần số tiền đô la tròn vượt thêm” is hard to parse as a count above expectation. It can be read as a statement about nearly all round-dollar amounts, rather than nearly all of the estimated excess.",
-   "fix": "Gần như toàn bộ phần chênh giữa số khoản có giá trị tròn theo đô la quan sát được và số khoản kỳ vọng nằm ở nhóm dưới 3.000 đô la. Ở nhóm có giá trị rất lớn, phần chênh này hầu như không có."
+   "segment": 106,
+   "problem": "“các coin ở các số tiền lẻ” can mean coins of small denominations. The comparison is with coins created at non-round dollar values, not with smaller coins.",
+   "fix": "Các coin (mỗi coin là một phần bitcoin riêng lẻ) được tạo ra với giá trị tròn khi tính bằng đô la có được chi tiêu (di chuyển, không nhất thiết trả cho ai) sớm hơn các coin được tạo ra với giá trị không tròn khi tính bằng đô la không?"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 23,
-   "problem": "“Đơn vị mà người ta dùng để đếm” sounds like a unit for counting items, not a currency in which monetary values are worked out.",
-   "fix": "Vì vậy, người ta dùng đơn vị tiền tệ nào để tính giá trị — một câu hỏi cơ bản về bất kỳ loại tiền nào — là điều chỉ có thể suy ra từ các manh mối."
+   "severity": "critical",
+   "segment": 106,
+   "problem": "The Vietnamese citation title replaces “In 2014–25” with “Trong giai đoạn được nghiên cứu,” dropping the period from the translated claim.",
+   "fix": "Replace the bracketed translation after the unchanged link with “[Trong giai đoạn 2014–25, các coin bitcoin có giá trị lớn được chi tiêu nhiều hơn, nhưng gần đây chênh lệch đã thu hẹp]”."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“Nó không cho biết người dùng Bitcoin là người Mỹ” and “không cho biết một người đã chọn đô la” can be read as facts the record fails to disclose. The English says the evidence does not establish either proposition.",
-   "fix": "Manh mối này không cho biết người dùng Bitcoin có phải là người Mỹ hay không, người ta nghĩ về số tiền bằng đơn vị nào, hay hàng hóa được định giá bằng đồng tiền nào. Nó thậm chí không cho biết có phải con người đã chọn đô la hay không: có thể một ứng dụng đã làm việc đó."
+   "severity": "major",
+   "segment": 118,
+   "problem": "“số mà riêng may rủi sẽ đặt ở đó” is a literal calque that obscures what was subtracted: the number of amounts expected near the round figures by chance alone.",
+   "fix": "Nói đơn giản: chúng tôi đếm số khoản Bitcoin có giá trị gần các mốc tròn khi tính bằng đô la, euro, yên, bảng Anh và nhân dân tệ, rồi trừ đi số khoản dự kiến rơi gần các mốc đó chỉ do ngẫu nhiên."
   },
   {
    "id": "F8",
    "severity": "critical",
-   "segment": 39,
-   "problem": "In “có nhiều hơn mức may rủi cho ra khoảng 2,6 số tiền rơi vào”, it is unclear whether 2.6 is the total or the excess. It is the excess per 100 amounts.",
-   "fix": "Cứ 100 số tiền dưới 10.000 đô la thì số khoản rơi vào một mốc tròn theo đô la cao hơn mức kỳ vọng do ngẫu nhiên khoảng 2,6 khoản."
+   "segment": 120,
+   "problem": "“khoảng tin cậy 95%” labels the four reported intervals as confidence intervals. The English calls them “95% interval” without assigning that more specific statistical interpretation.",
+   "fix": "Replace each “khoảng tin cậy 95%” with “khoảng 95%”; retain the endpoints."
   },
   {
    "id": "F9",
    "severity": "critical",
-   "segment": 46,
-   "problem": "“Gồm 2020–22, không diễn giải được đối với euro” can attach the limitation to the pooled 0.22% rather than to the 2020–22 euro results included in that figure.",
-   "fix": "0,22% (gồm cả giai đoạn 2020–22, giai đoạn không thể diễn giải kết quả đối với euro)"
+   "segment": 126,
+   "problem": "“ở đó là các số tiền chính xác” suggests that the earlier amounts were measured accurately. The limitation is that the earlier measure counted exact matches, whereas this study uses a band and a baseline correction.",
+   "fix": "Hai phép đo không hoàn toàn so sánh được (nghiên cứu này đếm các khoản trong một dải và hiệu chỉnh theo mức nền, còn nghiên cứu trước chỉ đếm các khoản khớp đúng mốc tròn), và nghiên cứu này không kiểm tra lại phép so sánh đó."
   },
   {
    "id": "F10",
-   "severity": "major",
-   "segment": 53,
-   "problem": "“Việc làm tròn” can mean the act of rounding. The comparison is with the observed pattern of round values, not with observed rounding decisions.",
-   "fix": "Khối lượng giao dịch và mức độ tập trung của các số tiền Bitcoin quanh những mốc tròn là hai thước đo khác nhau, nên đây là thông tin để đối chiếu, không phải một phép kiểm tra."
+   "severity": "critical",
+   "segment": 145,
+   "problem": "“Các dải phần trăm theo nghĩa đen sẽ làm” reads as a future change rather than the effect of a hypothetical alternative. Also, “được lưu trên máy của chúng tôi” does not preserve the disclosure that the histograms stay on that machine.",
+   "fix": "Nếu dùng các dải theo đúng tỷ lệ phần trăm, các mép ngoài sẽ dịch chuyển nhiều nhất một phần tư phần trăm của R; để tính lại và đối chiếu hai cách, cần các biểu đồ tần suất theo từng đầu ra chỉ lưu trên máy của chúng tôi, và chúng tôi không thực hiện phép tính lại này."
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 69,
-   "problem": "“Tỷ lệ vượt thêm ở các số tiền đô la tròn” can be read as a rate calculated among round amounts only, rather than the difference between the observed and expected shares.",
-   "fix": "Tỷ lệ số tiền có giá trị tròn theo đô la cao hơn mức kỳ vọng bao nhiêu"
+   "severity": "critical",
+   "segment": 164,
+   "problem": "“Các khoảng tin cậy 95%” adds the confidence-interval label to intervals the English describes by their resampling procedure.",
+   "fix": "Các khoảng 95% được tính bằng cách lấy mẫu lại có hoàn lại từ 83 tháng (10.000 lượt lấy mẫu)."
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 79,
-   "problem": "“Đếm những số” and “bao nhiêu số” can imply counting distinct numeric values. The method counts amount observations, including multiple observations of the same value.",
-   "fix": "Chúng tôi quy đổi từng số tiền Bitcoin sang đô la theo giá đóng cửa của ngày hôm đó và đếm xem có bao nhiêu khoản nằm trong phạm vi 1% quanh 100 đô la. Sau đó, chúng tôi đếm các khoản có giá trị xa mốc đó hơn một chút để ước tính có bao nhiêu khoản sẽ nằm gần 100 đô la chỉ do ngẫu nhiên."
+   "severity": "critical",
+   "segment": 167,
+   "problem": "The column heading “Khoảng tin cậy 95%” assigns a more specific statistical label than “95% interval.”",
+   "fix": "Khoảng 95%"
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 89,
-   "problem": "“Các số tiền đô la tròn ... tăng lên” can mean the amounts themselves grow larger. The proposed question is about whether the number of round-dollar observations grows.",
-   "fix": "Số khoản có giá trị tròn theo đô la có biến động theo tỷ giá đô la không, chẳng hạn có tăng khi đô la mạnh lên không?"
+   "severity": "critical",
+   "segment": 184,
+   "problem": "The column heading “Khoảng tin cậy 95%” assigns a more specific statistical label than “95% interval.”",
+   "fix": "Khoảng 95%"
   },
   {
    "id": "F14",
    "severity": "critical",
-   "segment": 106,
-   "problem": "The bracketed Vietnamese title replaces “In 2014–25” with “Trong giai đoạn trước”, dropping the cited study’s period. “Gần đây thì ít hơn” can also be read as an absolute decline in spending rather than a narrowing of the comparison.",
-   "fix": "Replace the bracketed translation after the unchanged link with: [Trong giai đoạn 2014–25, các coin bitcoin có giá trị lớn được chi tiêu nhiều hơn, nhưng gần đây chênh lệch đã thu hẹp]."
+   "segment": 296,
+   "problem": "“các khoảng tin cậy 95%” upgrades the label on the descriptive resampling intervals. The English specifies their level and how they were produced, not that they are confidence intervals.",
+   "fix": "các khoảng 95% được tính từ 2.000 lượt lấy mẫu các tháng đó"
   },
   {
    "id": "F15",
    "severity": "critical",
-   "segment": 118,
-   "problem": "“Như đã chạy” does not clearly qualify the pass result. The English specifies that all three tests passed as actually run, before disclosing two differences from the protocol’s wording.",
-   "fix": "Với cách thực hiện trong lần chạy này, cả ba phép kiểm tra đều đạt; hai điểm khác với cách diễn đạt của giao thức được ghi lại bên dưới, và các kết quả thứ cấp chỉ mang tính mô tả."
+   "segment": 297,
+   "problem": "“khoảng tin cậy” changes the label of the interval used to classify a secondary result. The English calls it an interval and explicitly limits what the month-resampling interval tells the reader.",
+   "fix": "Replace “toàn bộ khoảng tin cậy của ô đó” with “toàn bộ khoảng của ô đó” and “khoảng tin cậy tính bằng cách lấy mẫu lại theo tháng” with “khoảng tính bằng cách lấy mẫu lại theo tháng”."
   },
   {
    "id": "F16",
    "severity": "critical",
-   "segment": 120,
-   "problem": "“Tử số được chia theo giá trị đô la ... và mẫu số được chia theo giá trị đô la” can be read as arithmetic division. The method assigns numerator and denominator contributions to size bins using different values.",
-   "fix": "Các khoản đóng góp vào tử số được xếp nhóm theo giá trị tính bằng đô la của mốc tròn, còn các đầu ra dùng để tính mẫu số được xếp nhóm theo giá trị tính bằng đô la của chính từng đầu ra."
+   "segment": 303,
+   "problem": "“khoảng tin cậy 95%” gives the exploratory estimate a confidence-interval label absent from the English.",
+   "fix": "(khoảng 95% từ −0,17 đến 0,03)"
   },
   {
    "id": "F17",
-   "severity": "major",
-   "segment": 120,
-   "problem": "“Khoảng 95% từ 2,57 đến 2,88” and “khoảng 95% từ 0,12 đến 0,27” can be read as “approximately 95%”. In each case 95% identifies the interval, not an approximate value.",
-   "fix": "Use “khoảng tin cậy 95% từ 2,57 đến 2,88” and “khoảng tin cậy 95% từ 0,12 đến 0,27”."
+   "severity": "critical",
+   "segment": 312,
+   "problem": "The English explicitly limits the 2020–22 reliability warning to the euro line with “its.” The standalone alt text says only “các điểm,” which can also be read as covering the dollar points.",
+   "fix": "Đường tương ứng của euro luôn dưới mức 0,4 khoản vượt kỳ vọng trên mỗi trăm khoản; các điểm của euro từ năm 2020 đến năm 2022 không đủ tin cậy."
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 122,
-   "problem": "“Đô la dẫn đầu, tập trung ở các số tiền nhỏ” can make the dollar itself the thing concentrated in small amounts. “Không phải một gradient đều đặn” also obscures the concrete limitation on what H3 tests.",
-   "fix": "Use “<b>Đã xác nhận: đô la dẫn đầu về phần vượt, và phần vượt của đô la tập trung ở các số tiền nhỏ.</b>” and end with “H3 chỉ so sánh nhóm có giá trị nhỏ nhất với nhóm có giá trị lớn nhất, chứ không kiểm tra xem phần vượt có thay đổi đều đặn theo mức giá trị hay không.”"
+   "severity": "critical",
+   "segment": 315,
+   "problem": "The English explicitly limits the 2020–22 reliability warning to the euro line with “its.” The standalone alt text says only “các điểm,” which can also be read as covering the dollar points.",
+   "fix": "Đường tương ứng của euro luôn dưới mức 0,4 khoản vượt kỳ vọng trên mỗi trăm khoản; các điểm của euro từ năm 2020 đến năm 2022 không đủ tin cậy."
   },
   {
    "id": "F19",
    "severity": "major",
-   "segment": 126,
-   "problem": "“Một phép đo đã được công bố trong ... trên cùng chuỗi khối” can mean the earlier study or measure was published on the blockchain. The English says the two measurements use the same chain.",
-   "fix": "Phrase the H1 clause as “H1 đo lại mức phần vượt của đô la trên cùng chuỗi khối, bằng một bộ ước lượng được tinh chỉnh và dùng mọi đầu ra thay vì các giao dịch đơn giản. Phép đo trước đã được công bố trong” followed by the unchanged linked citation and bracketed title, then “; vì vậy đây là phép kiểm tra tính nhất quán, không phải bằng chứng mới.”"
+   "segment": 329,
+   "problem": "“để gom cụm theo kinh nghiệm” suggests clustering based on the researchers’ experience. The English says that roundness on the scaled grid was itself used as a heuristic for clustering.",
+   "fix": "Replace the wording after the Kappos link through the end of that sentence with “dùng các khoản có giá trị tròn trên một lưới được điều chỉnh theo thang khoảng một đô la làm dấu hiệu để gom cụm, mà không đo mức độ phổ biến của các khoản có giá trị tròn theo đô la.”"
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 136,
-   "problem": "“Các số tiền đô la tròn phù hợp với các số tiền được đặt theo đô la” sounds like a comparison between two sets of amounts. The English says the observed pattern is consistent with an explanation, not that amounts set in dollars were separately observed.",
-   "fix": "Việc các số tiền có giá trị tròn theo đô la phù hợp với cách giải thích rằng chúng được xác định bằng đô la; vẫn chưa xác định được liệu điều đó phản ánh đơn vị tính giá trị mà người ta dùng hay việc các ví và dịch vụ thanh toán mặc định dùng đô la."
+   "severity": "major",
+   "segment": 344,
+   "problem": "“các số tròn của nó” can be read as round values of the exchange rate itself. “một mức may rủi đã hiệu chuẩn” also obscures the warning that the dots are comparison results, not a calibrated benchmark for chance.",
+   "fix": "<b>Cách đọc:</b> một tỷ giá giả lập biến động đúng như tỷ giá thật, nhưng các mốc tròn sau khi quy đổi theo tỷ giá giả lập không có ý nghĩa. Vì vậy, các chấm cho thấy kết quả khi dùng những tỷ giá đó, chứ không phải mức kỳ vọng do ngẫu nhiên đã được hiệu chuẩn."
   },
   {
    "id": "F21",
    "severity": "major",
-   "segment": 141,
-   "problem": "“Hướng ròng chưa được xác lập” is a literal calque that obscures the limitation: the exclusions can raise or lower the estimates, and the net direction is unknown.",
-   "fix": "Với các loại tiền tệ khác, các đầu ra có giá trị tròn theo đô la bị loại khỏi số đếm nhưng vẫn được tính trong mẫu số. Việc này có thể làm ước lượng tăng hoặc giảm; chưa xác định được tác động tổng thể theo hướng nào."
+   "segment": 370,
+   "problem": "“các giai đoạn phát triển của phần mềm ví” narrows “wallet eras” to stages of software development. The English refers more broadly to different periods for Bitcoin wallets and does not limit the untested possibility to the development process.",
+   "fix": "Mức phí và cơ cấu giao dịch cũng có thể khác nhau qua các thời kỳ của ví Bitcoin; chúng tôi cũng không kiểm tra điều đó."
   },
   {
    "id": "F22",
-   "severity": "critical",
-   "segment": 145,
-   "problem": "“Chia cho tất cả các đầu ra đủ điều kiện” omits that the denominator is the number of eligible outputs. In the clean-pool definition, “nằm trong 5% của” can also be read as a share rather than a distance from a round amount, and “các dải được che” does not convey which regions are excluded from the calculation.",
-   "fix": "In the excess definition use “chia cho tổng số đầu ra đủ điều kiện”. In the clean-pool definition use “với các loại tiền tệ không phải đô la, loại riêng các đầu ra có giá trị cách một mốc tròn theo đô la không quá 5% hoặc có giá trị là bội số của 0,001 BTC; các vùng tương ứng cũng bị loại khi tính độ rộng hữu dụng của các dải.”"
+   "severity": "major",
+   "segment": 397,
+   "problem": "“Dấu thời gian của bằng chứng này được neo vào khối” says that the proof’s own timestamp was anchored. The English says that the proof was attested in the block.",
+   "fix": "Bằng chứng này được chứng thực trong khối Bitcoin 979.624, khoảng ba giờ trước lần chạy xác nhận duy nhất."
   },
   {
    "id": "F23",
    "severity": "critical",
-   "segment": 145,
-   "problem": "In “các biểu đồ tần suất theo từng đầu ra vốn nằm lại trên máy của chúng tôi và chưa được chạy”, “chưa được chạy” can attach to the histograms instead of the recomputation. The source discloses that the side-by-side recomputation was not done.",
-   "fix": "Phép tính lại để đối chiếu cần các biểu đồ tần suất theo từng đầu ra được lưu trên máy của chúng tôi; chúng tôi chưa thực hiện phép tính lại này."
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 157,
-   "problem": "“Những gì chúng tôi đã kiểm tra, trước khi xem” reads as saying the tests were conducted before the data were seen. The following paragraph makes clear that the tests were specified before looking and run afterward.",
-   "fix": "Các phép kiểm tra được xác định trước khi xem dữ liệu"
-  },
-  {
-   "id": "F25",
-   "severity": "major",
-   "segment": 158,
-   "problem": "“Phương pháp để lại ở đó tới 0,18 điểm phần trăm” does not say what the 0.18 measures. It is a spurious excess on synthetic data with no euro pricing, which is why the earlier period is not interpreted.",
-   "fix": "Ngay từ trước, chúng tôi đã xác định rằng kết quả của euro trong giai đoạn 2020–22 không thể diễn giải được: trên dữ liệu mô phỏng không có định giá bằng euro, phương pháp vẫn cho ra phần vượt lên tới 0,18 điểm phần trăm trong giai đoạn đó."
-  },
-  {
-   "id": "F26",
-   "severity": "critical",
-   "segment": 159,
-   "problem": "“Giao thức ... không được sửa” can state a prohibition rather than disclose what actually happened. The English says the timestamped protocol was not edited and the notes were kept separately alongside it.",
-   "fix": "<b>Các điểm làm rõ về giao thức, ghi lại sau lần chạy</b> (chúng tôi không chỉnh sửa giao thức đã đóng dấu thời gian mà lưu các ghi chú này bên cạnh giao thức trong tài liệu nghiên cứu):"
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 164,
-   "problem": "“Các khoảng là khoảng 95%” is ambiguous between an interval and the adverb “approximately”.",
-   "fix": "Các khoảng tin cậy 95% được tính bằng cách lấy mẫu lại có hoàn lại từ 83 tháng (10.000 lượt lấy mẫu)."
-  },
-  {
-   "id": "F28",
-   "severity": "major",
-   "segment": 167,
-   "problem": "The table heading “Khoảng 95%” reads as “approximately 95%” rather than naming a 95% interval.",
-   "fix": "Khoảng tin cậy 95%"
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 170,
-   "problem": "“Phần vượt của đô la dưới 10.000 đô la” can attach the threshold to the excess rather than to the amounts being tested.",
-   "fix": "H1: phần vượt theo đô la trong nhóm số tiền dưới 10.000 đô la có lớn hơn 0 không?"
-  },
-  {
-   "id": "F30",
-   "severity": "critical",
-   "segment": 173,
-   "problem": "“Trừ tổng của euro, yên, bảng Anh và nhân dân tệ” does not name the quantities summed, and the final “dưới 10.000 đô la” can attach to that sum alone. H2 subtracts the other currencies’ excess estimates from the dollar excess, all within the same size range.",
-   "fix": "H2: trong nhóm số tiền dưới 10.000 đô la, lấy phần vượt theo đô la trừ tổng các phần vượt theo euro, yên, bảng Anh và nhân dân tệ"
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 176,
-   "problem": "“Phần vượt của đô la dưới 3.000 đô la” and “phần vượt của đô la từ 30.000 đô la trở lên” can be read as dollar values of the excess rather than thresholds defining two groups of amounts.",
-   "fix": "H3: phần vượt theo đô la trong nhóm số tiền dưới 3.000 đô la trừ phần vượt theo đô la trong nhóm số tiền từ 30.000 đô la trở lên"
-  },
-  {
-   "id": "F32",
-   "severity": "major",
-   "segment": 184,
-   "problem": "The table heading “Khoảng 95%” reads as “approximately 95%” rather than naming a 95% interval.",
-   "fix": "Khoảng tin cậy 95%"
-  },
-  {
-   "id": "F33",
-   "severity": "major",
-   "segment": 296,
-   "problem": "“Các khoảng là khoảng 95%” does not clearly identify which interval the resampling produces.",
-   "fix": "Các khoảng tin cậy 95% được tính từ 2.000 lượt lấy mẫu các tháng đó."
-  },
-  {
-   "id": "F34",
-   "severity": "major",
-   "segment": 297,
-   "problem": "“Khoảng của nó nằm trên không” is not a clear statement that the entire interval is above zero. “Có không thiên lệch ... hay không” also makes the distinction between stability and bias unnecessarily difficult to parse.",
-   "fix": "Use “toàn bộ khoảng tin cậy của ô đó nằm trên 0” for the first condition. In the explanation use “khoảng tin cậy tính bằng cách lấy mẫu lại theo tháng cho biết kết quả ổn định đến đâu giữa các tháng, chứ không cho biết phương pháp có bị thiên lệch đối với loại tiền tệ đó hay không; các tỷ giá giả lập được dùng để kiểm tra điều này.”"
-  },
-  {
-   "id": "F35",
-   "severity": "major",
-   "segment": 303,
-   "problem": "“Khoảng 95% từ −0,17 đến 0,03” can be read as “approximately 95%”, obscuring the uncertainty around the negative estimate.",
-   "fix": "(khoảng tin cậy 95% từ −0,17 đến 0,03)"
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 311,
-   "problem": "The standalone subtitle “Tần suất số tiền ở con số đô la tròn so với các số tiền lân cận” compares a frequency to amounts rather than comparing frequencies, and does not clearly identify the neighboring values.",
-   "fix": "Tần suất xuất hiện của các số tiền Bitcoin có giá trị tròn theo đô la so với tần suất ở các giá trị sát những mốc tròn đó, theo năm, 2020 đến 2026"
-  },
-  {
-   "id": "F37",
-   "severity": "critical",
-   "segment": 312,
-   "problem": "“Luôn dưới 0,4 khoản” adds a count unit without its denominator. In standalone alt text, this can read as an absolute count rather than an excess per 100 amounts on the same scale as the dollar line.",
-   "fix": "Đường tương ứng của euro luôn dưới mức 0,4 khoản vượt kỳ vọng trên mỗi 100 khoản; các điểm từ năm 2020 đến năm 2022 không đủ tin cậy."
-  },
-  {
-   "id": "F38",
-   "severity": "critical",
-   "segment": 315,
-   "problem": "The repeated alt text also gives “dưới 0,4 khoản” without the per-100 denominator, making the euro figure look like an absolute count.",
-   "fix": "Đường tương ứng của euro luôn dưới mức 0,4 khoản vượt kỳ vọng trên mỗi 100 khoản; các điểm từ năm 2020 đến năm 2022 không đủ tin cậy."
-  },
-  {
-   "id": "F39",
-   "severity": "major",
-   "segment": 329,
-   "problem": "“Độ chính xác thập phân” can imply accuracy against a true value rather than the decimal precision of the recorded amounts. “So sánh việc làm tròn” can likewise imply that the earlier study observed rounding decisions, rather than comparing patterns in the amounts.",
-   "fix": "After the unchanged BitMEX Research link, use “đã đo mức độ chi tiết theo chữ số thập phân của các số tiền bitcoin, chỉ xét theo đơn vị bitcoin.” Later use “Nghiên cứu trước của chúng tôi so sánh mức độ xuất hiện của các số tiền có giá trị tròn theo đô la và theo bitcoin.”"
-  },
-  {
-   "id": "F40",
-   "severity": "major",
-   "segment": 330,
-   "problem": "“Tách từng loại tiền tệ khỏi các số tiền tròn theo đô la” describes separating currencies from amounts, rather than setting dollar-round amounts aside when measuring the other currencies.",
-   "fix": "Nghiên cứu này bổ sung một phép kiểm tra như vậy cho giai đoạn 2020 đến 2026, trong đó các số tiền có giá trị tròn theo đô la được để riêng khi đo phần vượt theo các loại tiền tệ khác."
-  },
-  {
-   "id": "F41",
-   "severity": "critical",
-   "segment": 344,
-   "problem": "“Dải trải của các tỷ giá giả lập” makes the 0.15% estimate sound as though it is compared with exchange rates themselves. The comparison is with the excess estimates obtained using those rates.",
-   "fix": "Mức 0,15% của nhân dân tệ nằm trong khoảng kết quả tính theo các tỷ giá giả lập tương ứng (ba tỷ giá cho kết quả ít nhất bằng mức này). Mức -0,01% của yên cũng nằm trong khoảng kết quả tương ứng, còn mức -0,09% của bảng Anh thấp hơn kết quả tính theo cả 16 tỷ giá giả lập tương ứng."
-  },
-  {
-   "id": "F42",
-   "severity": "major",
-   "segment": 368,
-   "problem": "“Người ta đếm bằng loại tiền nào” reads as a question about counting money, not about which currency people use as a unit for expressing value.",
-   "fix": "Người ta dùng đồng tiền nào làm đơn vị tính giá trị? Đó là câu hỏi về đơn vị hạch toán, một vấn đề cốt lõi của kinh tế học tiền tệ."
-  },
-  {
-   "id": "F43",
-   "severity": "major",
-   "segment": 370,
-   "problem": "“Việc gộp lô” can mean combining batches rather than combining several transfers in one transaction. “Các thời kỳ của ví” can sound like stages in the life of an individual wallet, rather than periods in the evolution of wallet software.",
-   "fix": "Use “việc gộp nhiều lượt chuyển vào cùng một giao dịch” for batching and “giữa các giai đoạn phát triển của phần mềm ví” for wallet eras."
-  },
-  {
-   "id": "F44",
-   "severity": "major",
-   "segment": 395,
-   "problem": "“Không kiểm tra nào có thể thay đổi kết quả nghiên cứu” can mean that no exploratory check can produce different numerical results. The English refers to the formal research outcome, which these checks cannot reclassify.",
-   "fix": "Replace the clause after the unchanged link with “; không phép kiểm tra nào trong số này có thể thay đổi phân loại kết quả của nghiên cứu.”"
-  },
-  {
-   "id": "F45",
-   "severity": "major",
-   "segment": 397,
-   "problem": "“Bằng chứng được xác thực trong khối Bitcoin” suggests that the proof itself was verified in the block. The source makes the narrower claim that the block attests to its timestamp.",
-   "fix": "Dấu thời gian của bằng chứng này được neo vào khối Bitcoin 979.624, khoảng ba giờ trước lần chạy xác nhận duy nhất."
-  },
-  {
-   "id": "F46",
-   "severity": "major",
    "segment": 403,
-   "problem": "“Như đã đóng băng” leaves it unclear what was frozen and whether the run followed the frozen setup. “Hai làm rõ” also obscures what was recorded.",
-   "fix": "Lần xác nhận được chạy đúng một lần trên 99% dữ liệu nằm ngoài mẫu khám phá, theo mã và quy tắc đã đóng băng (hai điểm làm rõ về cách diễn đạt được ghi ở trên)."
+   "problem": "“theo mã và quy tắc đã đóng băng” narrows “as frozen” to code and rules. The English describes the confirmation run as following the frozen setup, subject to the two recorded wording clarifications.",
+   "fix": "Phân tích xác nhận được chạy đúng một lần trên 99% dữ liệu nằm ngoài mẫu khám phá, theo giao thức đã đóng băng (hai điểm làm rõ về cách diễn đạt được ghi ở trên)."
   }
  ],
  "could_not_verify": [
-  "The exact base for “the protocol’s quarter” in segment 127 cannot be checked without the protocol. The Vietnamese retains the source’s unspecified one-quarter tolerance.",
-  "The English alt text in segments 334 and 339 does not explicitly say which set of 16 comparison rates the 0.06 maximum refers to. Segments 344 and 351 indicate that it is the euro’s set; the chart itself was not supplied.",
-  "The canonical Vietnamese titles and headings on linked pages were not supplied, so their exact agreement with the translations quoted here could not be checked."
+  "Segment 46: without the surrounding table, it is unclear whether “not readable for the euro” qualifies the 2020–22 period alone or the displayed 0.22% result that includes it.",
+  "The excerpts do not establish where each glossary term first appears on the full page, so page-wide first-use glosses could not be verified."
  ],
- "responses": {
-  "F14": "partly fixed: period and narrowing rewritten in words; the digits 2014–25 are not added to the bracket gloss (no digits in glosses)"
- }
+ "responses": {},
+ "scope_segments": [
+  1,
+  2,
+  4,
+  15,
+  17,
+  23,
+  24,
+  39,
+  46,
+  53,
+  69,
+  79,
+  89,
+  106,
+  118,
+  120,
+  122,
+  126,
+  136,
+  141,
+  145,
+  157,
+  158,
+  159,
+  164,
+  167,
+  170,
+  173,
+  176,
+  184,
+  296,
+  297,
+  303,
+  311,
+  312,
+  315,
+  329,
+  330,
+  344,
+  368,
+  370,
+  395,
+  397,
+  403
+ ]
 }
