@@ -817,7 +817,10 @@ def podcast_feed():
         label = CATS.get(ep['kind'], CATS['study'])[0]
         desc = (f'{ep.get("description") or ""} {label}, read by an AI-generated voice from the published text. '
                 f'The full {label.lower()}, with its sources: {page}').strip()
+        if ep.get('feed_description'):   # an episode whose feed text was reworded after the newcomer read keeps that exact text
+            desc = ep['feed_description'].replace('{page}', page)
         chap = ''.join(f'\n{MEDIA.clock(t)} {c}' for t, c in ep.get('chapters', [])) if len(ep.get('chapters', [])) >= 3 else ''
+        if ep.get('feed_description'): chap = ''   # the chapters stay in chapters.json
         items.append(
             f'<item><title>{e(ep["title"])}</title><link>{page}</link>'
             f'<guid isPermaLink="false">{S["domain"]}:podcast:{ep["id"]}</guid><pubDate>{rfc822(ep["date"])}</pubDate>'
@@ -4072,7 +4075,7 @@ def build():
                   + ''.join(f'<image:image><image:loc>{i}</image:loc></image:image>' for i in IMAGE_SITEMAP.get(u, [])) + '</url>\n'
                   for u in sorted(urls)) + '</urlset>\n')
     pub = [s for s in REG['studies'] if s.get('published')]
-    llms = [f'# {S["name"]}', '', f'{S.get("identity") or S["name"]}.', '', *([S['disambiguation'], ''] if S.get('disambiguation') else []),
+    llms = [f'# {S["name"]}', '', S.get('llms_lead') or f'{S.get("identity") or S["name"]}.', '', *([S['disambiguation'], ''] if S.get('disambiguation') else []),
             f'> {S["tagline"]}. Studies of Bitcoin as an economic system, built on aggregate counts from the public Bitcoin record and published with the data and code to reproduce them. Not market signals, not investment advice.', '',
             'Three publication labels: studies (our own research findings), guides (how to use what we publish; not findings) and methods notes (how the research is done; not findings).', '',
             '## Key pages', f'- [Research register]({S["base_url"]}/research/): the authoritative index of everything published: studies and methods notes, with versions and corrections',

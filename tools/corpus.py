@@ -47,7 +47,7 @@ def study_record(root, site, reg, s):
         'identifier': [x for x in (sj.get('doi') or s.get('doi'), sj.get('concept_doi')) if x],
         'license': 'https://creativecommons.org/licenses/by/4.0/',
         'question': sj.get('question'), 'shortAnswer': sj.get('short_answer') or s.get('summary'),
-        'findingSentence': sj.get('finding_sentence'), 'findingType': sj.get('finding_type') or s.get('finding_type'),
+        'feedSummary': sj.get('feed_summary'), 'findingSentence': sj.get('finding_sentence'), 'findingType': sj.get('finding_type') or s.get('finding_type'),
         'claimType': sj.get('claim_type'),
         'measure': {'unit': sj.get('unit'), 'population': sj.get('population'), 'period': sj.get('period')},
         'doesNotShow': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
@@ -111,7 +111,7 @@ def json_feed(root, site, reg, notes):
         rec = study_record(root, site, reg, s)
         kind = 'new-version' if str(rec.get('version', '1')).split('.')[0] not in ('', '1') or rec.get('supersedes') else 'new-publication'
         items.append({'id': f'{url}#v{rec.get("version", "")}', 'url': url, 'title': f'{rec["genre"]}: {s["title"]}',
-                      'summary': ' '.join(x for x in (rec.get('findingSentence') or rec.get('shortAnswer'),
+                      'summary': rec.get('feedSummary') or ' '.join(x for x in (rec.get('findingSentence') or rec.get('shortAnswer'),
                                                       "What it doesn't show: " + rec['doesNotShow'] if rec.get('doesNotShow') else None) if x),
                       'date_published': s['date'] + 'T00:00:00Z',
                       'date_modified': rec['dateModified'] + 'T00:00:00Z', 'tags': [rec['genre'], kind],

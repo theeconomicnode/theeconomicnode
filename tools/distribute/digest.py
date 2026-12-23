@@ -118,8 +118,8 @@ def for_you_line(sj):
 
 
 SITE_JSON = os.path.join(q.ROOT, 'site.json')
-REPLY_LINE = ('If a question about money has been nagging you, hit reply. A person reads every reply, '
-              'and a question that Bitcoin can help answer may become a study.')
+REPLY_LINE = ('Our studies can start with your question. If something about money keeps coming back to you, '
+              'reply to this email: a person reads each reply, and Bitcoin data may help answer it.')
 SIGN_OFF = ['Thanks for reading,', 'The editor, The Economic Node']
 
 
