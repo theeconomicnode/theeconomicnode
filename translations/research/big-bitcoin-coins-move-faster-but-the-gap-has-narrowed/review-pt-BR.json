@@ -1,0 +1,88 @@
+{
+ "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
+ "lang": "pt-BR",
+ "translation_sha256": "8bd6f3bff1a578b94fb8862d27759fbd96aabfce9419266fe6613c19ff8650c1",
+ "source_sha256": "cc4351c39b2c922b05b7299407c702145bee98322ad37b210cad8ee477cc4991",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 57959,
+ "tokens_in": 13918,
+ "tokens_out": 4990,
+ "cost_usd": 0.0777,
+ "usage": {
+  "prompt_tokens": 13918,
+  "completion_tokens": 4990,
+  "total_tokens": 18908,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4350,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title and description do not clearly preserve the comparison in spending frequency, and the methods and results passages need more precise wording about when a check was performed and what increased for the smallest coins.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 1,
+   "problem": "“Gastas mais” can mean a greater amount of bitcoin was spent, rather than that large coins were spent more often. “Diferença cai” turns a narrowing observed late in the study period into an ongoing decline.",
+   "fix": "2014–25: moedas grandes de bitcoin foram gastas com mais frequência, mas a diferença diminuiu no fim do período"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“As grandes foram gastas bem mais” can refer to a larger amount spent rather than a much higher rate of movement. The standalone description then gives “54” and “6,5” without making clear that they are multiples of the smaller coins’ rate.",
+   "fix": "No Bitcoin, o tamanho de uma moeda prevê com que frequência ela é movimentada? Em 2014–2025, as moedas grandes de bitcoin foram movimentadas com muito mais frequência do que as pequenas, mas a razão entre essas frequências caiu de cerca de 54 vezes para 6,5 vezes em 2023–25."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 103,
+   "problem": "“Uma verificação posterior” does not say what the check came after. The English explicitly places the 47.2% check after the test run, distinguishing it from the checks fixed in advance.",
+   "fix": "uma verificação feita após a execução do teste, na grade diária, dá 47,2%"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 418,
+   "problem": "“As menores moedas aceleraram” can be read as saying that individual coins moved faster. The measured increase was in turnover for the smallest size band: the amount spent grew faster than that band’s bitcoin stock.",
+   "fix": "A rotatividade das menores moedas aumentou porque a quantidade de bitcoin gasta nessa faixa cresceu mais rápido do que a quantidade de bitcoin em estoque na mesma faixa."
+  },
+  {
+   "id": "F33@r1@r2@r3",
+   "severity": "major",
+   "segment": 450,
+   "problem": "“Resultados” traduz “outputs” como um substantivo genérico, o que dificulta localizar o destino se “outputs” for o rótulo da seção ou da pasta indicada no link.",
+   "fix": "<b>Código (MIT):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#code\">os scripts de análise congelados</a> e os scripts de reconstrução de cada tabela e gráfico em <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#outputs\">outputs</a>."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart in segment 191 distinguishes the 2023–25 dots by darkness, as “os pontos mais escuros” specifies, or by another form of visual emphasis.",
+  "Whether the page provides the required glosses at the first occurrences of “sats” and “coinbase”; the intervening segments were not supplied."
+ ],
+ "responses": {
+  "F33@r1@r2@r3": "rejected: the reviewer itself notes (could_not_verify) that a generic noun needs no correction; the link text is a plain label for the deliverables section and the target anchor is unchanged"
+ },
+ "scope_segments": [
+  1,
+  2,
+  14,
+  26,
+  29,
+  35,
+  103,
+  191,
+  276,
+  418
+ ]
+}
