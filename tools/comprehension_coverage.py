@@ -26,6 +26,7 @@ EXCLUDED = {   # pattern: reason
     'distribution/zenodo-github.json': 'machine data', 'distribution/history-rewrite-map.tsv': 'machine data',
     'distribution/*.toml': 'targets, follows, channels, retractions: no new reader text',
     'distribution/withdrawn/**': 'withdrawn, never sent', 'distribution/datawrapper/**': 'chart settings',
+    'content/claim-box/*.json': 'claim-box wording, OFF by default (site.json claim_box); the 12-reader misreading check of the design (section 4) must pass before claim_box.enabled is turned on',
     'content/comprehension.json': 'gate records', 'content/comprehension-log.json': 'gate first-pass log', 'content/methods-notes/*': 'covered as pages (dist) and by the notes review',
     'dist/404.html': 'error page', 'dist/*.txt': 'verification and robots files', 'tools/distribute/brief-posts.md': 'writer brief, not reader text', 'tools/distribute/requirements.txt': 'code',
     'dist/*.xml': 'sitemaps and feeds read via dist/feed.json', 'dist/podcast/*/**': 'audio and per-episode build files',

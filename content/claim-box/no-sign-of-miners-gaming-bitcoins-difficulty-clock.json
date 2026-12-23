@@ -1,0 +1,151 @@
+{
+ "slug": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
+ "version": "1.1",
+ "topic": "whether miners game Bitcoin's difficulty clock",
+ "tested": "whether blocks came slower on the last day before a difficulty reset, and whether the last block's timestamp was pushed forward, across 235 even-numbered two-week periods",
+ "null_note": "\"No sign\" means the tests found no pattern big enough to matter on average in 235 two-week periods. It does not show that nobody tried.",
+ "claims": [
+  {
+   "id": 1,
+   "cls": "tested",
+   "text": "Miners slow blocks down together just before a difficulty change.",
+   "found": "Across 235 even-numbered two-week periods, blocks came 1.56% slower on the last day than the trend predicts (95% interval -0.0074 to 0.0386 on the log scale), below the 5% we set in advance as mattering.",
+   "label": "confirmatory",
+   "limit": "These are network-wide averages: a slowdown by some miners offset by others cannot be seen.",
+   "keys": [
+    [
+     "miner",
+     "mining",
+     "pool",
+     "hash"
+    ],
+    [
+     "slow",
+     "delay",
+     "slower",
+     "game",
+     "manipul",
+     "coordinat",
+     "together",
+     "collud",
+     "cheat"
+    ],
+    [
+     "difficulty",
+     "reset",
+     "adjust",
+     "clock",
+     "block"
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "cls": "tested",
+   "text": "Miners push block timestamps forward at the end of a difficulty period.",
+   "found": "The last block's timestamp moved forward by an average of 73.7 seconds (95% interval 18.3 to 131.9), below the 600 seconds we set in advance as mattering.",
+   "label": "confirmatory",
+   "limit": "A block's time may legally be set up to about two hours ahead, and that allowance is not a measured error.",
+   "keys": [
+    [
+     "timestamp",
+     "time stamp",
+     "clock",
+     "time",
+     "date"
+    ],
+    [
+     "push",
+     "forward",
+     "fake",
+     "manipul",
+     "game",
+     "set",
+     "cheat",
+     "change"
+    ],
+    [
+     "block",
+     "miner",
+     "period",
+     "difficulty"
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "cls": "partial",
+   "text": "No miner has ever manipulated Bitcoin's block times.",
+   "scope": "network-wide average timing in 235 two-week periods",
+   "gap": "one miner or group acting alone, and effects smaller than the size set in advance",
+   "label": "confirmatory",
+   "limit": "The study cannot rule out isolated manipulation or effects below its pre-set thresholds.",
+   "keys": [
+    [
+     "no",
+     "never",
+     "any",
+     "ever",
+     "single",
+     "one"
+    ],
+    [
+     "miner",
+     "pool",
+     "mining"
+    ],
+    [
+     "manipul",
+     "game",
+     "cheat",
+     "tamper",
+     "fake",
+     "attack"
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "cls": "not",
+   "text": "A mining pool controls too much of Bitcoin.",
+   "keys": [
+    [
+     "pool",
+     "miner",
+     "mining"
+    ],
+    [
+     "control",
+     "dominat",
+     "too much",
+     "share",
+     "centraliz",
+     "majority",
+     "51"
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "cls": "not",
+   "text": "Miners earn less from each block than they used to.",
+   "keys": [
+    [
+     "miner",
+     "mining",
+     "pool"
+    ],
+    [
+     "earn",
+     "reward",
+     "revenue",
+     "income",
+     "pay",
+     "profit",
+     "subsidy",
+     "halving"
+    ]
+   ]
+  }
+ ]
+}
