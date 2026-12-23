@@ -1,101 +1,55 @@
 {
  "page": "/about/",
  "lang": "tr",
- "translation_sha256": "dc58430d244d3d77c6a9275e7f49fed0e8b3c894e02eeac7ed05d7e8f3749c7b",
+ "translation_sha256": "fa5d6ea14d4f08cd8409a370a377c07ba3e56a026dbdd57272ee64acb33ccd52",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 65122,
- "tokens_in": 15292,
- "tokens_out": 6574,
- "cost_usd": 0.0963,
+ "bytes_sent": 52561,
+ "tokens_in": 12144,
+ "tokens_out": 2935,
+ "cost_usd": 0.0536,
  "usage": {
-  "prompt_tokens": 15292,
-  "completion_tokens": 6574,
-  "total_tokens": 21866,
+  "prompt_tokens": 12144,
+  "completion_tokens": 2935,
+  "total_tokens": 15079,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5331,
+   "reasoning_tokens": 2685,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should clarify which checks each study actually underwent and when its protocol was fixed, distinguish investment in Bitcoin itself from investment in technology companies, and keep the condition on AI-assisted research within the authors’ stated judgment.",
+ "verdict": "Only after the fix below. The research-register description should distinguish narrower results from inconclusive results.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 16,
-   "problem": "“Gerçekten aldığı kontrolleri” does not clearly convey that each study lists the checks actually performed on it, rather than checks that were merely planned or available.",
-   "fix": "Her çalışmada, o çalışmaya fiilen uygulanan kontroller listelenir."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 18,
-   "problem": "“Zincir üstü araştırma” uses an unexplained term at first use and departs from the glossary’s “zincir üzerinde.” A general reader may not know what kind of research the ten-plus years refer to.",
-   "fix": "blokzincir (zincir) üzerindeki kayıtlara dayalı araştırmalarda on yılı aşkın deneyimi"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 18,
-   "problem": "“Bitcoin ile teknoloji şirketlerinde erken aşama yatırımcısı” can be read as investment in Bitcoin companies and technology companies. The English distinguishes investment in Bitcoin itself from investment in technology companies.",
-   "fix": "Bitcoin'e erken dönemde ve teknoloji şirketlerine erken aşamalarında yatırım yapma deneyimi"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 24,
-   "problem": "“Doğrulama çalıştırması” is an opaque calque, and the later “çalıştırmadan önce mi yoksa sonra mı” does not clearly identify which run the timestamp is compared with. The reference point is the study’s confirming analysis.",
-   "fix": "<b>Testler doğrulama analizinden önce belirlenir.</b> Her çalışmanın protokolü, doğrulama analizi yürütülmeden önce kesinleştirilir ve çalışmayla birlikte yayımlanır. Protokole ayrıca Bitcoin üzerinde zaman damgası vurulmuşsa, kanıt damganın ne zaman vurulduğunu gösterir; <a href=\"/methods/timestamps/\">zaman damgası kaydı</a>, dondurduğumuz her protokolü listeler ve zaman damgasının doğrulama analizinden önce mi yoksa sonra mı vurulduğunu belirtir. <a href=\"/methods/\">Yöntemlerimiz</a>, bir zaman damgasının nasıl doğrulanacağını açıklar."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
    "segment": 26,
-   "problem": "“Kesin bir sonuca varılamayan sonuçlar” paraphrases the formal result type “inconclusive” instead of using the fixed label “sonuçsuz.” Readers should be able to match the category named here to the one in the research register.",
-   "fix": "<a href=\"/research/\">Araştırma kaydı</a>, “sıfır sonuç (null)”, “daha dar” ve “sonuçsuz” olarak sınıflandırılanlar da dahil olmak üzere her sonucu listeler."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 31,
-   "problem": "“Alışılmış zincir üstü analitik” is an opaque calque. In particular, “analitik” on its own does not clearly name the practice of analyzing data recorded on the blockchain.",
-   "fix": "<b>Zincir üzerindeki verilerin geleneksel analizi değil.</b>"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“Coin'leri” lacks the required first-use gloss. Without it, readers may take the word to mean currencies or whole bitcoins rather than separate pieces of bitcoin of any size.",
-   "fix": "Kayıt, coin'leri (her biri ayrı bir bitcoin parçasıdır), tutarları, ücretleri ve zamanlamayı gösterir; kişileri ya da onların gerekçelerini göstermez."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 44,
-   "problem": "“Doğrulama çalıştırmasından” again obscures the stage before which the tests are fixed. The English refers to running the analysis intended to check the result.",
-   "fix": "<b>Kontrol edilebilir yöntemler</b><span>Testler doğrulama analizi yürütülmeden önce belirlenir; ardından ayrı yapay zekâ inceleme sistemleri bu testleri sorgular.</span>"
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 46,
-   "problem": "“Düşünüyoruz; ancak bu yalnızca … mümkündür” puts the evidence condition outside “we think” and states it as an unqualified necessity. The English presents the possibility and its condition together as the authors’ judgment.",
-   "fix": "Yapay zekânın, ancak kanıt standardı yüksek kalırsa, iddialı ampirik araştırmayı çok daha küçük bir ölçekte mümkün kılabileceğini düşünüyoruz:"
+   "problem": "“Daha dar ve sonuçsuz olarak sınıflandırılanlar” can be read as referring to results that are both narrower and inconclusive. The English lists them as separate result types.",
+   "fix": "<b>Sıfır sonuçlar (null) yayımlanır.</b> <a href=\"/research/\">Araştırma kaydı</a>, sıfır sonuçlar (null), daha dar kapsamlı sonuçlar ve “sonuçsuz” olanlar da dahil olmak üzere her sonucu listeler."
   }
  ],
  "could_not_verify": [
-  "In segment 24, “verify one” most naturally refers to a timestamp, as the translation assumes. Without the linked methods text, it is not possible to rule out that it refers to the proof instead."
+  "Whether the explanations of “zincir” and “coin” appear at their first use on the full page, since earlier segments were not supplied."
  ],
- "responses": {}
+ "responses": {},
+ "scope_segments": [
+  16,
+  18,
+  24,
+  26,
+  31,
+  35,
+  44,
+  46
+ ]
 }

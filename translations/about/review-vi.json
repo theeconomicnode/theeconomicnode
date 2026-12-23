@@ -1,108 +1,85 @@
 {
  "page": "/about/",
  "lang": "vi",
- "translation_sha256": "6a31baf2109f6cfe82cb05a5528f6df8c7d61767bc2b1b968c473550e4942f2c",
+ "translation_sha256": "fc9c208c7307f51d0aedcd527aacaf3d0b5dfdb8458a15ac9b326a4621b4065c",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 67357,
- "tokens_in": 15353,
- "tokens_out": 6340,
- "cost_usd": 0.0941,
+ "bytes_sent": 54545,
+ "tokens_in": 12355,
+ "tokens_out": 4243,
+ "cost_usd": 0.0671,
  "usage": {
-  "prompt_tokens": 15353,
-  "completion_tokens": 6340,
-  "total_tokens": 21693,
+  "prompt_tokens": 12355,
+  "completion_tokens": 4243,
+  "total_tokens": 16598,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5118,
+   "reasoning_tokens": 3532,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Vietnamese needs to preserve the scope and timing of the disclosure, make clear which decisions the founder makes, and distinguish research based on observation from research based on experiments.",
+ "verdict": "Only after the fixes below. The supplied segments need corrections to clarify which checks each study received, what interests are disclosed, how the public record differs from sampled or self-reported data, and what review materials are made available.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 16,
-   "problem": "“Đưa ra các quyết định thiết kế được trình lên” makes it sound as though decisions have already been made and are then submitted. The founder makes the decisions on design questions put to them.",
-   "fix": "Nhà sáng lập kiêm Giám đốc Nghiên cứu chịu trách nhiệm về những gì chúng tôi công bố và quyết định các vấn đề về thiết kế nghiên cứu được đưa ra để người này xem xét."
+   "problem": "“Những lần kiểm tra” refers to occasions when checks took place. The English says each study lists which checks it actually received.",
+   "fix": "Mỗi nghiên cứu liệt kê cụ thể những kiểm tra đã thực sự được thực hiện đối với nghiên cứu đó."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 18,
-   "problem": "“Nghiên cứu on-chain” leaves the English term unexplained at its first use and does not use the glossary term “trên chuỗi”.",
-   "fix": "hơn mười năm kinh nghiệm nghiên cứu trên chuỗi (tức nghiên cứu dựa trên dữ liệu ghi trên sổ cái công khai của Bitcoin)"
+   "segment": 19,
+   "problem": "“Mọi lợi ích liên quan đến một nghiên cứu” can read as all benefits associated with the study, rather than interests relevant to it, such as the founder’s investments.",
+   "fix": "Nếu có quyền lợi liên quan đến một nghiên cứu, chúng tôi công bố quyền lợi đó cho độc giả trên trang của nghiên cứu và thông báo cho khách hàng trước khi bắt đầu hợp tác."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“Khoản lợi ích” suggests a monetary benefit rather than any relevant interest. “Trước khi nhận một hợp đồng” ties disclosure to receiving or accepting a contract, whereas the English requires disclosure before a client engagement.",
-   "fix": "Chúng tôi công khai mọi lợi ích liên quan đến một nghiên cứu trên trang của nghiên cứu đó để độc giả được biết, đồng thời thông báo cho khách hàng trước khi bắt đầu hợp tác với họ."
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Thay vì một mẫu, được quan sát thay vì tự khai báo” leaves unclear what is sampled and what is observed. The English contrasts a record of every confirmed transaction with a sample of transactions, and observed transactions with self-reported ones.",
+   "fix": "Điều đó khiến Bitcoin trở thành một trong số ít hệ thống tiền tệ có bản ghi công khai ghi lại đầy đủ mọi giao dịch đã được xác nhận, chứ không chỉ một mẫu giao dịch. Thông tin về các giao dịch này đến từ quan sát, chứ không phải do người dùng tự báo cáo."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 31,
-   "problem": "“Phân tích on-chain” uses an unexplained English term in the heading instead of the fixed Vietnamese term.",
-   "fix": "<b>Không phải phân tích trên chuỗi thông thường.</b>"
+   "segment": 45,
+   "problem": "“Nội dung rà soát” can refer to what was reviewed. The English says the reviews themselves are released with each study.",
+   "fix": "<b>Tài liệu nghiên cứu công khai</b><span>Mỗi nghiên cứu được phát hành cùng mã phân tích, dữ liệu tổng hợp, các bản nhận xét từ quá trình rà soát và phản hồi của chúng tôi.</span>"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 34,
-   "problem": "“Phối hợp về tiền” does not make clear what people are coordinating. This is also the first use of “nút đầy đủ” and omits the glossary form “nút đầy đủ (full node)”.",
-   "fix": "Từ năm 2009, Bitcoin đã cho phép mọi người trên khắp thế giới phối hợp với nhau trong việc tổ chức và sử dụng tiền mà không có ai điều hành; mọi giao dịch trên sổ cái Bitcoin đều công khai, có dấu thời gian và có thể kiểm tra bằng nút đầy đủ (full node) của chính chúng tôi."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“Các đồng coin” omits the required first-use definition. “Đồng” also invites readers to interpret coins as units of currency rather than separate pieces of bitcoin of any size.",
-   "fix": "Bản ghi cho thấy các coin (những phần bitcoin riêng biệt, bất kể lớn nhỏ), số tiền, phí và thời điểm, chứ không cho thấy con người hay lý do của họ."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 37,
-   "problem": "“Kinh tế học Bitcoin thực nghiệm” can be read as experimental economics. Here the English defines the work as studying Bitcoin through what can be observed, not as running experiments.",
-   "fix": "The Economic Node nghiên cứu kinh tế học Bitcoin dựa trên quan sát: xem xét Bitcoin như một hệ thống tiền tệ và kinh tế thông qua lịch sử, cấu trúc và cách vận hành có thể quan sát được của hệ thống này."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 41,
-   "problem": "“Các phương pháp thực nghiệm” can imply that the project runs experiments rather than using methods based on observed evidence.",
-   "fix": "Để nghiên cứu Bitcoin như một hệ thống kinh tế, The Economic Node kết hợp một nút đầy đủ của mạng Bitcoin, hoạt động nghiên cứu có AI hỗ trợ và các phương pháp dựa trên dữ liệu quan sát. Các phương pháp này được ấn định từ trước."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 45,
-   "problem": "“Đầu ra mở” reads like a technical label and can be mistaken for a reference to Bitcoin transaction outputs. The heading refers to the research materials made public with each study.",
-   "fix": "<b>Tài liệu nghiên cứu công khai</b>"
-  },
-  {
-   "id": "F10",
-   "severity": "major",
    "segment": 46,
-   "problem": "“Nghiên cứu thực nghiệm đầy tham vọng” can make the claim about AI sound like a claim about running experiments rather than conducting ambitious research based on observed evidence.",
-   "fix": "Chúng tôi cho rằng nhờ AI, những nghiên cứu đầy tham vọng dựa trên dữ liệu quan sát có thể thực hiện được ở quy mô nhỏ hơn nhiều, nhưng chỉ khi tiêu chuẩn bằng chứng vẫn khắt khe:"
+   "problem": "“Nội dung rà soát” can refer to the scope of the reviews rather than the reviews themselves. The English says the reviews are documented.",
+   "fix": "Quy trình được thiết kế để có thể kiểm tra: giao thức, mã, dữ liệu tổng hợp, các bản nhận xét từ quá trình rà soát và các phát hiện đều được ghi lại để người khác có thể xem xét, tái tạo và mở rộng công trình."
   }
  ],
  "could_not_verify": [
-  "Segment 18: “early-stage investor in Bitcoin and technology companies” can mean investing in Bitcoin itself and in technology companies, or investing in Bitcoin companies and technology companies. The Vietnamese chooses the latter; the supplied text does not settle the intended reading."
+  "Segment 18: “In Bitcoin and technology companies” could mean investment in Bitcoin companies and technology companies, as the Vietnamese reads, or investment in Bitcoin itself and in technology companies. The supplied text does not settle which reading is intended."
  ],
- "responses": {}
+ "responses": {},
+ "scope_segments": [
+  16,
+  18,
+  19,
+  31,
+  34,
+  35,
+  37,
+  41,
+  45,
+  46
+ ]
 }

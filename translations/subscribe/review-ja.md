@@ -1,15 +1,16 @@
 # Translation review: /ja/subscribe/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `f3bb5f86bbea11a269bb7ad67765e66dcab255e986df760fa4ba12570d3f6098`; 12228 tokens in, 865 out; about $0.03.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `e4b01d60ecc56d92bb89d1cb722c9a440a5a9ad76b57002ed93f250474acc070`; 10887 tokens in, 272 out; about $0.02.
+
+Segments reviewed this round: [4] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fix below. The opening sentence in segment 4 obscures how successive findings build an understanding of money.
+Yes. Segment 4 is faithful enough to publish as a labelled translation. No critical or major fixes are needed.
 
 ## Findings
 
-- **F1** (major, segment 4): 「お金を、一つの知見ずつ理解する」 attaches 「一つの知見ずつ」 directly to 「お金を理解する」, making it sound as if money is understood in units of findings. The English means that each finding adds to our understanding of money through Bitcoin.  
-  Proposed fix: ビットコインを通じて、知見を一つずつ積み重ねながら、お金への理解を深めます。
+None.
 
 ## Could not verify
 

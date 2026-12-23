@@ -1,101 +1,91 @@
 {
  "page": "/about/",
  "lang": "pt-BR",
- "translation_sha256": "b0edc5bf439a5cc9d6c3f96625942ab09caf994941cccba616a295f3d0990eef",
+ "translation_sha256": "a6edfda693d359435e51ea738ebd4f2b5303547ec4f70b14c4b2291f04263678",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 64615,
- "tokens_in": 14823,
- "tokens_out": 5046,
- "cost_usd": 0.0801,
+ "bytes_sent": 53351,
+ "tokens_in": 12110,
+ "tokens_out": 3014,
+ "cost_usd": 0.0544,
  "usage": {
-  "prompt_tokens": 14823,
-  "completion_tokens": 5046,
-  "total_tokens": 19869,
+  "prompt_tokens": 12110,
+  "completion_tokens": 3014,
+  "total_tokens": 15124,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 10691,
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4022,
+   "reasoning_tokens": 2358,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to clarify who makes research decisions, what experience the founder is disclosing, who uses the commissioned data extracts, and what the project publishes as part of its review process.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish research design from general planning and clarify what the project offers and what the public record shows. The authors should also confirm the intended scope of the founder’s investment experience.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 16,
-   "problem": "“Decisões de desenho” does not identify what is being designed and can be read as decisions about visual design rather than study design.",
-   "fix": "O Fundador e Diretor de Pesquisa responde pelo que publicamos e também toma as decisões sobre o planejamento dos estudos que lhe são apresentadas."
+   "problem": "“Decisões sobre o planejamento dos estudos” can mean decisions about scheduling or logistics. The English specifies decisions about how the research is designed.",
+   "fix": "O Fundador e Diretor de Pesquisa responde pelo que publicamos e também toma as decisões que lhe são submetidas sobre como estruturar a pesquisa."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 18,
-   "problem": "“Formação em vendas, operações e subscrição de crédito” can imply formal training rather than a professional background, and “subscrição de crédito” obscures the credit underwriting role. “Investidor em estágio inicial” can describe a novice investor rather than investments made at an early stage.",
-   "fix": "O Fundador e Diretor de Pesquisa tem mais de dez anos de experiência em pesquisa na cadeia do Bitcoin (com dados do registro público da rede), atuou em vendas, operações e análise de risco para concessão de crédito em grandes instituições financeiras e tem experiência como investidor em empresas em estágio inicial dos setores de Bitcoin e de tecnologia."
+   "problem": "“Em empresas em estágio inicial dos setores de Bitcoin e de tecnologia” commits to investments in companies only. The English can also mean early investments in Bitcoin itself alongside investments in early-stage technology companies. The two readings describe different credentials.",
+   "fix": "If Bitcoin itself is meant, use “e tem experiência com investimentos nas fases iniciais do Bitcoin e em empresas de tecnologia em estágio inicial.” If both refer to company sectors, retain the current wording."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 20,
-   "problem": "“Produtos de exchange” can be read as products offered by an exchange company rather than as the category of products used to trade or exchange assets.",
-   "fix": "The Economic Node não vende os produtos financeiros, de negociação de ativos, de custódia ou de análise que investiga."
+   "segment": 21,
+   "problem": "“Briefings” can be read in Brazilian Portuguese as project instructions supplied to a service provider. Here the briefings are something The Economic Node provides.",
+   "fix": "informes"
   },
   {
    "id": "F4",
    "severity": "major",
    "segment": 21,
-   "problem": "“Para uso da própria organização” can refer to The Economic Node, the only organization named. The English says that the extracts are for the requesting organization's own use.",
-   "fix": "além de fornecer, pontualmente, recortes de suas métricas publicadas para uso próprio da organização solicitante."
+   "problem": "“Extrações pontuais de suas medidas publicadas” obscures what an organization can request. “Medidas” can mean actions the project took, rather than metrics it published.",
+   "fix": "além de recortes pontuais das métricas que publica, para uso próprio da organização solicitante."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 30,
-   "problem": "“Não são sinais de mercado” introduces an unspecified third-person plural subject. Under “O que não somos”, this leaves readers guessing what is not a market signal instead of describing what the project does not offer.",
-   "fix": "<b>Não oferecemos sinais de mercado.</b> Não prevemos preços nem publicamos indicadores de negociação."
+   "segment": 31,
+   "problem": "“Não fazemos análise convencional” says the project does not perform conventional analysis. The English distinguishes what the project offers from conventional on-chain analytics without ruling out the use of conventional analysis in its research.",
+   "fix": "<b>Não somos um serviço convencional de análise de dados na cadeia do Bitcoin.</b>"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 31,
-   "problem": "“Análise on-chain convencional” leaves the kind of analytics unexplained in the heading and does not use the glossary's Portuguese term for “on-chain”.",
-   "fix": "<b>Não fazemos análise convencional de dados na cadeia do Bitcoin.</b>"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
    "segment": 35,
-   "problem": "“Moedas” appears without the required first-use gloss. Readers can take it to mean currencies or whole bitcoins rather than separate pieces of bitcoin of any size.",
-   "fix": "O registro mostra moedas (porções separadas de bitcoin, de qualquer tamanho), valores, taxas e quando as transações foram registradas, não pessoas nem seus motivos."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 45,
-   "problem": "“Revisões” can mean revisions to the study. The English says that readers receive the reviewers' assessments along with the project's responses.",
-   "fix": "<b>Materiais abertos</b><span>Cada estudo é publicado com seu código de análise, dados agregados, avaliações dos revisores e nossas respostas.</span>"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 46,
-   "problem": "“Revisões” can suggest that the project documents edits rather than the assessments made by reviewers.",
-   "fix": "O processo foi pensado para ser inspecionável: protocolos, código, dados agregados, avaliações dos revisores e achados são documentados para que outros possam examinar, reproduzir e ampliar o trabalho."
+   "problem": "“O registro mostra [...] momentos” leaves readers guessing what those moments refer to. “Timing” refers to when the recorded activity took place.",
+   "fix": "O registro mostra moedas (porções separadas de bitcoin, de qualquer tamanho), valores, taxas e quando ocorreram as transações, mas não mostra as pessoas nem seus motivos."
   }
  ],
  "could_not_verify": [
-  "Segment 18: “an early-stage investor in Bitcoin and technology companies” can mean investments in Bitcoin companies and technology companies, or investments in bitcoin itself and in technology companies. The proposed fix follows the translation's first reading; the intended grouping should be confirmed."
+  "Segment 18: whether “Bitcoin” refers to a direct investment or to a sector of the companies in which the founder invested."
  ],
- "responses": {}
+ "responses": {},
+ "scope_segments": [
+  16,
+  18,
+  20,
+  21,
+  30,
+  31,
+  35,
+  45,
+  46
+ ]
 }
