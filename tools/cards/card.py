@@ -378,7 +378,7 @@ def sentence_card(spec):
 def picture_card(spec):
     """A card whose main part is a picture of the post's own numbers (founder, Dec 23, 2026: "the graphic should be the
     most interesting part of the post"). 1200x675. The spec: title (the finding, plain words), sub (what is counted),
-    picture "dots" (each row a block of 100 dots, `value` of them filled) or "bars" (each row a bar on one shared scale
+    picture "dots" (each row a block of 100 dots, `value` of them filled; or, with `total` 2 to 16, one row of that many dots) or "bars" (each row a bar on one shared scale
     of 0 to `scale`; with `whole` true the scale is the whole, such as 100 of every 100, and a grey track shows it. Without
     it no track is drawn, so a bar never looks like a part of something it is not: a reader took 11 of 100 on a scale of 15
     for "nearly all"), rows [{label, value, big, small, pale}], limit (the one thing the figures cannot show), source
@@ -408,11 +408,17 @@ def picture_card(spec):
         rad, gap = 11, 6
         gw, gh = 20 * (2 * rad + gap) - gap, 5 * (2 * rad + gap) - gap
         for r in rows:
-            n = round(float(r['value']))
-            if not 0 <= n <= 100:
-                sys.exit('a dots row is a count out of 100')
-            cells = ''.join(f'<circle cx="{rad + (i // 5) * (2 * rad + gap)}" cy="{rad + (i % 5) * (2 * rad + gap)}" r="{rad}" fill="{deep if i < n else empty}"/>'
-                            for i in range(100))
+            n, total = round(float(r['value'])), int(spec.get('total') or 100)
+            if total not in (100,) and not 2 <= total <= 16:
+                sys.exit('dots are counted out of 100, or out of a small total of 2 to 16 (one dot each, in one row)')
+            if not 0 <= n <= total:
+                sys.exit(f'a dots row is a count out of {total}')
+            if total == 100:
+                cells = ''.join(f'<circle cx="{rad + (i // 5) * (2 * rad + gap)}" cy="{rad + (i % 5) * (2 * rad + gap)}" r="{rad}" fill="{deep if i < n else empty}"/>'
+                                for i in range(100))
+            else:   # a small total: one row of bigger dots, centred in the same box
+                br = min(22, (gw / total - 8) / 2); step = gw / total
+                cells = ''.join(f'<circle cx="{step * (i + 0.5):.1f}" cy="{gh / 2}" r="{br:.1f}" fill="{deep if i < n else empty}"/>' for i in range(total))
             pic += (f'<div style="display:flex;align-items:center;gap:28px;height:{330 // len(rows)}px">'
                     f'<div data-fit="row label" style="flex:none;width:150px;font:600 30px/1.1 {SANS};color:{INK}">{esc(r["label"])}</div>'
                     f'<svg style="flex:none" width="{gw}" height="{gh}" viewBox="0 0 {gw} {gh}" aria-hidden="true">{cells}</svg>'
@@ -444,7 +450,7 @@ def picture_card(spec):
 </div>"""
     said = '; '.join(f'{r["label"]}: {r["big"]} {r["small"]}' for r in rows)
     alt = (f'Picture card from The Economic Node. {spec["title"]}. {spec["sub"]}. '
-           + ('Blocks of 100 dots' if kind == 'dots' else 'Bars on one scale') + f'. {said}. {spec["limit"]} Source: {src}.')[:1000]
+           + ((f'Rows of {spec["total"]} dots' if spec.get('total') else 'Blocks of 100 dots') if kind == 'dots' else 'Bars on one scale') + f'. {said}. {spec["limit"]} Source: {src}.')[:1000]
     return shell(w, h, body), (w, h), alt
 
 # ---------- rendering ----------
