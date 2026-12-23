@@ -1655,6 +1655,9 @@ def corrections_body():
             if not matched or CORR_PLAIN.leaks(ptext + ' ' + paff):
                 print(f'WARNING: corrections page: {s["slug"]} changelog entry {k} ({c["date"]}) has no plain wording in tools/corrections_plain.py', file=sys.stderr)
             why = CORR_PLAIN.plain_why(c.get('why'))
+            if why is None:
+                print(f'WARNING: corrections page: {s["slug"]} changelog entry {k} has a "why" no rule in tools/corrections_plain.py recognises: {c.get("why")!r}', file=sys.stderr)
+                why = ''
             items.append(f'<li><div class="cmeta"><b>{long_date(c["date"])}</b> · <span class="ctype">{e(label)}</span>'
                          f'{" · version " + e(str(c["version"])) if c.get("version") else ""}'
                          + (' · <b class="caff">Affects the conclusion</b>' if c.get('affects_conclusion') else

@@ -5,7 +5,7 @@ The changelog in each study package is the signed record and keeps its full work
 shows a plain version of every entry: what changed in everyday words, a categorical "Why" (editorial clarity, error,
 new information), and nothing about how we work (no reviews, audits, simulated readers or file names).
 
-  plain_entry(slug, k, entry) -> (text, affects)   the page text for changelog entry k of a study
+  plain_entry(slug, k, entry) -> (text, affects, matched)   the page text for changelog entry k of a study
   plain_why(why) -> str or ''                      the categorical reason
   leaks(text) -> [terms]                           operations wording that must not appear on the page
 
@@ -165,6 +165,7 @@ _WHY = [
  (r'^accuracy and editorial clarity', 'error and editorial clarity'),
  (r'^new information', 'new information'),
  (r'^(?:editorial clarity|wording brought|plainer wording)', 'editorial clarity'),
+ (r'^wording and (?:scope|rounding) brought', 'editorial clarity'),
 ]
 
 
@@ -172,7 +173,7 @@ def plain_why(why):
     w = (why or '').strip().lower()
     for pat, cat in _WHY:
         if re.match(pat, w): return cat
-    return 'editorial clarity' if w else ''
+    return None if w else ''   # None = a reason no rule recognises: build.py warns, never guess a category
 
 
 def leaks(text):
