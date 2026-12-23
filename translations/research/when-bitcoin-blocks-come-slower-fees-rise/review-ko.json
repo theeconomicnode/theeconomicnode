@@ -1,154 +1,128 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "ko",
- "translation_sha256": "81b0118d7fc98a8eca97069343b6a5723b9e3f1bc8d5206ade7454a678973b33",
+ "translation_sha256": "311ce6137d82324ea0f7a6b6f78c1aee15a55cac6bb893edd5d5513f5152eb5c",
  "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 81982,
- "tokens_in": 19832,
- "tokens_out": 9288,
- "cost_usd": 0.1325,
+ "bytes_sent": 57531,
+ "tokens_in": 13574,
+ "tokens_out": 5645,
+ "cost_usd": 0.0836,
  "usage": {
-  "prompt_tokens": 19832,
-  "completion_tokens": 9288,
-  "total_tokens": 29120,
+  "prompt_tokens": 13574,
+  "completion_tokens": 5645,
+  "total_tokens": 19219,
   "prompt_tokens_details": {
-   "cached_tokens": 10838,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 10838,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7912,
+   "reasoning_tokens": 4199,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publish only after the fixes below. The title and description need to preserve the scope and wording of the findings, the chart text must identify the two-week periods being counted, and both passages on miners withholding space must retain withholding as a possible cause rather than a concession.",
+ "verdict": "Only after the fixes below. The description obscures what was measured and what remained unsettled, and several passages change the measurement basis, the interpretation of a check, or the strength of a claim.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 1,
-   "problem": "“비트코인이 느려지면” frames the title as a general if–then question. The English first states that Bitcoin sometimes ran slow, then asks what happened to fees on those occasions.",
-   "fix": "비트코인이 느려질 때가 있었습니다. 그때 수수료도 올랐을까요?"
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“가장 낮은 공간” does not say that the space was cheapest in terms of fees. “블록이 뜸하면 … 잦으면” also reads as a general rule about infrequent or frequent blocks rather than a comparison of slower and faster arrivals during the study period.",
+   "fix": "2016–2024년 비트코인에서 블록이 더 느리게 나왔을 때는 공간 한 단위당 수수료가 올랐고, 더 빠르게 나왔을 때는 내렸습니다. 오르내린 폭은 수수료가 가장 낮은 블록 공간에서 가장 컸습니다."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 2,
-   "problem": "“블록이 뜸하게 나올 때 공간당 수수료는” drops Bitcoin, leaves “블록” unexplained, and does not clearly identify the denominator as one unit of block space. The description is less intelligible on its own than the English.",
-   "fix": "2016–2024년 비트코인에서는 트랜잭션 묶음인 블록이 더 뜸하게 나올 때 블록 공간 한 단위당 수수료가 올랐고, 더 자주 나올 때는 내렸습니다."
+   "problem": "The standalone description drops “transaction batches,” the English explanation of what blocks are.",
+   "fix": "In the corrected opening, replace “블록이 더 느리게” with “트랜잭션 묶음인 블록이 더 느리게”."
   },
   {
    "id": "F3",
    "severity": "critical",
    "segment": 2,
-   "problem": "“가장 싼 공간에서 폭이 컸습니다” says the change was large for the cheapest space, not that it was largest there.",
-   "fix": "수수료가 가장 낮은 공간에서 오르내린 폭이 가장 컸습니다."
+   "problem": "“꽉 찬 블록·큰 채굴자 영향은 미확정” can mean that an effect exists but has not been pinned down. The English leaves open whether either factor matters at all.",
+   "fix": "블록이 꽉 찬 것이 이 관계에 영향을 미치는지, 대형 채굴자가 영향을 미치는지는 확정되지 않았습니다."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“평소보다” introduces a comparison with the usual pace. The English says only that Bitcoin sometimes ran slow; it does not say that those occasions were identified by comparison with a usual rate.",
-   "fix": "비트코인의 트랜잭션 묶음이 뜸하게 나올 때가 있었습니다. 그때 수수료도 올랐을까요?"
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“하루에 나오는 … 수가 줄어든” adds a per-day counting basis to the condition that defines the 124 periods. The English says only that Bitcoin ran more slowly in those periods.",
+   "fix": "비트코인에서 블록(트랜잭션 묶음)이 더 느리게 나온 두 주 단위 기간 124개 중 78개에서 대표 수수료가 올랐습니다."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 51,
-   "problem": "“기간은 124개였으며, 그중 78개” omits that each counted period was two weeks long.",
-   "fix": "비트코인에서 하루에 나오는 블록(트랜잭션 묶음) 수가 줄어든 두 주 단위 기간 124개 중 78개에서 대표 수수료가 올랐습니다."
+   "severity": "major",
+   "segment": 87,
+   "problem": "“수수료율이 가장 낮은 트랜잭션에 먼저 영향을 미칠” makes the effect neutral and specifies a fee-rate ranking. The English says those transactions could be adversely affected first and calls them only “the cheapest transactions.”",
+   "fix": "채굴자나 마이닝 풀이 블록 공간의 일부를 트랜잭션에 내주지 않는 것도 수수료를 올리고, 가장 저렴한 트랜잭션에 먼저 불리한 영향을 줄 수 있습니다."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "“내주지 않아도” means “even if they withhold the space.” The English instead presents withholding space as a possible cause of higher fees and of the cheapest transactions being affected first.",
-   "fix": "채굴자나 마이닝 풀이 블록 공간의 일부를 트랜잭션에 내주지 않는 것도 수수료를 올리고 수수료율이 가장 낮은 트랜잭션에 먼저 영향을 미칠 수 있습니다."
+   "severity": "major",
+   "segment": 142,
+   "problem": "“비트코인 블록의 포화도 정의를 달리한” says the audit reran analyses that changed the definition of fullness. “Fullness variants” does not specify that the definition was what changed.",
+   "fix": "2,000회의 재표본추출(그리고 재표본추출 블록 길이와 비트코인 블록 포화도에 관한 대안 분석)을 다시 실행해 점검한 결과,"
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 142,
-   "problem": "“블록 길이 및 블록 포화도 정의를 달리한 분석” can be read as varying the length of Bitcoin blocks. The length being varied is that of the resampling blocks; fullness is a separate variant concerning Bitcoin blocks.",
-   "fix": "2,000회의 재표본추출과 재표본추출 블록의 길이 또는 비트코인 블록의 포화도 정의를 달리한 분석을 다시 실행해 점검한 결과, 추정값이 정의되지 않거나 설계행렬의 랭크가 부족한 재표본은 없었습니다."
+   "severity": "critical",
+   "segment": 191,
+   "problem": "“집중도 하한 시나리오” and “집중도 상한 시나리오” recast the bounds associated with the two intervals as hypothetical scenarios. The English labels them as bounds, not scenarios.",
+   "fix": "집중도 하한에 대한 구간 -6%~+93%, 집중도 상한에 대한 구간 +9%~+47%"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 191,
-   "problem": "“(하한)” and “(상한)” can be mistaken for statistical bounds on the estimates. Each range belongs to a different concentration assignment scenario, not to a true bound.",
-   "fix": "집중도 하한 시나리오 -6%~+93%, 집중도 상한 시나리오 +9%~+47%"
+   "segment": 197,
+   "problem": "“블록 속도 하락” can mean that individual blocks took longer to process, rather than that blocks arrived less frequently. “탄력성을 … 두었습니다” also makes the elasticity sound like an assumed input rather than an estimate from the two episodes.",
+   "fix": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin (2018)</a>은 2017년 8월과 11월에 블록이 나오는 빈도가 낮아진 것을 자연 실험으로 삼아, 이 두 짧은 시기를 바탕으로 비트코인의 트랜잭션 수요 탄력성을 약 0.4–0.7로 추정했습니다."
   },
   {
    "id": "F9",
    "severity": "major",
    "segment": 197,
-   "problem": "“우리의 중앙값 기울기” can be read as the median of several slopes. The comparison uses the slope estimated for the median fee rate, as identified in the results.",
-   "fix": "이 연구에서 수수료율 중앙값을 대상으로 추정한 기울기 2.9는 이 범위보다 크지만"
+   "problem": "“그 검정은 미해결이었습니다” can imply that the test itself was unfinished. The English says the test was run but its result was unresolved.",
+   "fix": "그 검정의 결과는 미해결이었습니다."
   },
   {
    "id": "F10",
-   "severity": "critical",
+   "severity": "major",
    "segment": 275,
-   "problem": "“내주지 않아도” again makes withholding space a concession rather than the mechanism that could raise fees and affect the cheapest transactions first.",
-   "fix": "채굴자나 마이닝 풀이 블록 공간의 일부를 트랜잭션에 내주지 않는 것도 수수료를 올리고 수수료율이 가장 낮은 트랜잭션에 먼저 영향을 미칠 수 있습니다."
+   "problem": "“수수료율이 가장 낮은 트랜잭션에 먼저 영향을 미칠” makes the effect neutral and specifies a fee-rate ranking. The English says the cheapest transactions could be adversely affected first.",
+   "fix": "채굴자나 마이닝 풀이 블록 공간의 일부를 트랜잭션에 내주지 않는 것도 수수료를 올리고, 가장 저렴한 트랜잭션에 먼저 불리한 영향을 줄 수 있습니다."
   },
   {
    "id": "F11",
-   "severity": "major",
+   "severity": "critical",
    "segment": 276,
-   "problem": "“검정은 미해결이었고” makes the test itself sound unfinished. The test was run; it did not settle the question about concentration.",
-   "fix": "집중도에 대한 검정으로는 결론을 내리지 못했고,"
+   "problem": "“여전히 알 수 없습니다” states an inability to determine the answer. The English identifies what remains an open research question.",
+   "fix": "따라서 블록 공간을 제한한 채굴자가 있었는지, 있었다면 왜 그랬는지는 여전히 열린 질문입니다."
   }
  ],
  "could_not_verify": [
-  "The chart for segment 225 was not supplied, so I could not verify the translation’s added description of the plotted line as solid (“실선”)."
+  "The excerpts do not establish whether “cheapest transactions” in segments 87 and 275 are ranked by total fee or by fee rate.",
+  "The excerpts do not specify what differs among the fullness variants in segment 142."
  ],
  "responses": {},
  "scope_segments": [
   1,
   2,
   4,
-  16,
-  23,
   51,
-  52,
-  66,
-  82,
   87,
-  88,
-  116,
-  130,
-  136,
-  139,
-  141,
   142,
-  153,
-  158,
-  164,
-  165,
-  173,
   191,
   197,
-  218,
-  219,
-  220,
-  225,
-  237,
-  254,
-  257,
-  271,
-  273,
-  274,
   275,
-  276,
-  315
+  276
  ]
 }
