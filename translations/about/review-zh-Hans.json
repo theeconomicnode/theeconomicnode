@@ -1,0 +1,122 @@
+{
+ "page": "/about/",
+ "lang": "zh-Hans",
+ "translation_sha256": "eb4c695b12ee0ef0c710b4119347527378c6918b631a5b97025f0d569ea4c7c1",
+ "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 63137,
+ "tokens_in": 14810,
+ "tokens_out": 5685,
+ "cost_usd": 0.0865,
+ "usage": {
+  "prompt_tokens": 14810,
+  "completion_tokens": 5685,
+  "total_tokens": 20495,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4353,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to clarify the funding and investment disclosures, preserve the distinction between separate AI developers and independent review systems, and avoid overstating what the project has demonstrated.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“本项目由自己出资” leaves “自己” without a clear referent in the answer to who pays. The English discloses that the project is self-funded without saying that the founder personally pays every cost.",
+   "fix": "本项目的经费由我们自行承担"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“每项发布在发出之前都由创始人批准” makes the act of releasing something sound like the object of approval. The English says the founder approves every publication before it goes out.",
+   "fix": "每份发布材料都须经创始人批准后才会公开。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“另一家独立的开发者” can be read as an independent developer in the commercial sense. The point is that the reviewing systems come from a developer distinct from the developer of the systems used for the research.",
+   "fix": "审查工作所用的 AI 系统来自另一开发方，并非出自研究所用 AI 系统的开发方。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“链上” is used for the first time without the required gloss. A general reader may not know what kind of research the founder has more than ten years of experience in.",
+   "fix": "拥有超过十年的链上研究经验，也就是利用区块链记录开展研究的经验"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“信贷承销” suggests underwriting a securities issue, rather than assessing credit risk to make lending decisions. This changes the founder’s stated professional background.",
+   "fix": "曾在大型金融机构从事销售、运营和信贷审核工作"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“比特币和科技公司早期投资者” readily reads as investing in bitcoin itself and in technology companies. The capitalization and wording elsewhere on the page favor reading “companies” as applying to both sectors, though the English is not conclusive.",
+   "fix": "If both sectors refer to companies: “也有在比特币相关公司和科技公司发展早期进行投资的经验。” If Bitcoin refers to the asset: “也有早期投资比特币以及投资早期科技公司的经验。”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“持有与比特币相关的公司的投资” can be read as holding investments belonging to those companies. The disclosure is that the founder has current investments in those companies.",
+   "fix": "除持有比特币外，创始人目前在比特币相关公司也有投资。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“币” appears for the first time without the required gloss. A reader can take it to mean whole bitcoins or currencies, rather than separate pieces of bitcoin of any size.",
+   "fix": "这份记录显示的是币（每枚币是可单独识别的一份比特币，数额可大可小）、金额、手续费和时间，而不是人或其行为的原因。"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“哪些说法必须有来自其他货币体系的证据支持，才能提出” can be read as barring the project from even proposing a hypothesis without outside evidence. The English distinguishes what the Bitcoin evidence might suggest from what the project could state as a conclusion only with evidence from other monetary systems.",
+   "fix": "以及哪些结论还需要来自其他货币体系的证据才能得出。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“另一家开发商” narrows “a separate developer” to a commercial vendor. “批准每一项发布” also leaves it unclear whether the editor approves the material or only authorizes its release.",
+   "fix": "<b>AI 主导，人工批准</b><span>AI 系统与一位人类编辑协作，参与每项研究的每个步骤。编辑选定研究问题，并在每份材料发布前予以批准；来自另一开发方的独立 AI 系统负责审查研究工作。</span>"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“每项发布在发布前都由人类编辑批准” describes approval of a release before release, obscuring the safeguard that a human editor approves every publication before it goes out.",
+   "fix": "每份材料在发布前都须经人类编辑批准。"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 47,
+   "problem": "“已经得到证实的” turns “what has been demonstrated” into what has been verified as true. The English distinguishes what has been designed, built and actually shown; it does not claim proof.",
+   "fix": "我们区分三件事：已经设计的、已经建成的，以及已经实际展示的。"
+  }
+ ],
+ "could_not_verify": [
+  "In segment 18, the English does not unambiguously establish whether “Bitcoin and technology companies” means two categories of companies or bitcoin as an asset alongside technology companies."
+ ],
+ "responses": {}
+}

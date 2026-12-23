@@ -1,35 +1,43 @@
 {
  "page": "/subscribe/",
  "lang": "ja",
- "translation_sha256": "3e6f069d5f8cac7071018c2b906246807dabe29deeff5a035abb2d09ccbb5fd4",
- "source_sha256": "ec0cdea0a1d0f7de6746315e6b9a61f9f4e022f39b8c8692211cd0539658df0b",
- "round": 2,
+ "translation_sha256": "f3bb5f86bbea11a269bb7ad67765e66dcab255e986df760fa4ba12570d3f6098",
+ "source_sha256": "12ce453468371fc3f815f12e317c3d4a24a333e8070a6753b994e5ac1d368209",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 40191,
- "tokens_in": 9436,
- "tokens_out": 829,
- "cost_usd": 0.0136,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51762,
+ "tokens_in": 12228,
+ "tokens_out": 865,
+ "cost_usd": 0.0331,
  "usage": {
-  "prompt_tokens": 9436,
-  "completion_tokens": 829,
-  "total_tokens": 10265,
+  "prompt_tokens": 12228,
+  "completion_tokens": 865,
+  "total_tokens": 13093,
   "prompt_tokens_details": {
-   "cached_tokens": 7920,
+   "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 767,
+   "reasoning_tokens": 678,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Japanese translation is faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
- "findings": [],
+ "verdict": "Only after the fix below. The opening sentence in segment 4 obscures how successive findings build an understanding of money.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「お金を、一つの知見ずつ理解する」 attaches 「一つの知見ずつ」 directly to 「お金を理解する」, making it sound as if money is understood in units of findings. The English means that each finding adds to our understanding of money through Bitcoin.",
+   "fix": "ビットコインを通じて、知見を一つずつ積み重ねながら、お金への理解を深めます。"
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }
