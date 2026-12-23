@@ -150,6 +150,15 @@ export const TOOLS = [
       query: str('Optional words the finding must relate to.') } },
   },
   {
+    name: 'list_questions', title: 'List plain questions and their answers',
+    description: 'Plain questions about Bitcoin\'s economy that our published studies answer, each with the answer the study gives, an evidence status '
+      + '(answered; partly, meaning a pattern was found but the main open part is not settled; null, meaning no effect big enough to matter was found; record_cannot_say, meaning the public record cannot settle it), '
+      + 'what the study does not show and a link to the study. Also lists the questions we have not answered yet, when we have chosen to show them. Answers say no more than the study does.',
+    inputSchema: { type: 'object', properties: {
+      query: str('Optional words from the question, for example "fees" or "do people spend bitcoin".'),
+      status: { type: 'string', enum: ['any', 'answered', 'partly', 'null', 'record_cannot_say'], description: 'Default any.' } } },
+  },
+  {
     name: 'get_measure', title: 'Get measure definitions',
     description: 'How each number we publish is defined: the measure\'s current definition, formula, what it is divided by, what it covers, '
       + 'its limits, how sensitive it is to the choices made, other ways to define it and the studies that use it. With no measure named, lists them all.',
@@ -234,6 +243,18 @@ const handlers = {
     }
     return { total: rows.length, findings: rows.slice(0, 60).map(({ _s, ...r }) => r),
       note: 'Each finding holds only with the qualifications on its study page. "exploratory" and "interpretive" findings were not tested by a rule fixed in advance.' };
+  },
+
+  async list_questions(env, a) {
+    let doc;
+    try { doc = await fetchPublic(env, '/research/questions.json'); } catch { throw new ToolError('The question list is not published yet.'); }
+    let rows = doc.questions || [];
+    if (a.status && a.status !== 'any') rows = rows.filter((r) => r.status === a.status);
+    if (a.query && String(a.query).trim()) {
+      rows = rows.map((r) => [score(a.query, [[r.question, 3], [r.shortAnswer, 1], [r.study.title, 1]]), r]).filter(([s]) => s > 0)
+        .sort((x, y) => y[0] - x[0]).map(([, r]) => r);
+    }
+    return { total: rows.length, questions: rows.slice(0, 40), notAnsweredYet: doc.notAnsweredYet || [], statuses: doc.statuses, note: doc.note };
   },
 
   async get_measure(env, a) {

@@ -59,6 +59,7 @@ import shortlink as SHORT  # noqa: E402
 import research_index as RINDEX  # noqa: E402
 import reading_paths as RPATHS
 import explorer as EXPLORER  # noqa: E402
+import questions as QUESTIONS  # noqa: E402
 import glossary as GLOSSARY  # noqa: E402
 import corrections_plain as CORR_PLAIN  # noqa: E402
 EPISODES = []  # filled by build()
@@ -3992,6 +3993,8 @@ def build():
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
     CORPUS.data_api(ROOT, S, REG, DIST)
+    if os.path.isfile(os.path.join(ROOT, 'questions.json')):  # question layer data (tools/questions.py), read by the MCP server
+        json.dump(QUESTIONS.payload(ROOT, S, REG), open(os.path.join(DIST, 'research', 'questions.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if MEASURES['measures']:
         json.dump(measures_json(), open(os.path.join(DIST, 'methods', 'measures', 'measures.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     all_facts = []
@@ -4642,6 +4645,9 @@ def check():
     bad += chart_pages_check()
     bad += chartbook_check()
     bad += measures_errors()
+    bad += QUESTIONS.errors(ROOT, REG)
+    qm = QUESTIONS.missing(ROOT, REG)
+    if qm: print('Published studies with no entry in questions.json (add a question id, plain question and status):\n  ' + '\n  '.join(qm))
     bad += external_errors()
     bad += ['research index: ' + x for x in RINDEX.errors(ROOT)]
     bad += EXPLORER.check(ROOT, S, relations_graph())

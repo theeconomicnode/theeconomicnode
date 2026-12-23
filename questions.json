@@ -1,0 +1,27 @@
+{
+  "_note": "Question layer data (founder agreed in principle December 23, 2026; ships as data only, no public page yet). One entry per published study: a stable question id, the plain question a reader would type, and an evidence status. The status values and wording are PROPOSED and need the founder's approval before any page shows them. The answer text itself is never written here: tools/questions.py takes it from the study's own study.json (short_answer, does_not_show), so it cannot say more than the study. Status: answered | partly | null | record_cannot_say. The 'not answered yet' list is built but stays off until an entry has public: true (a filed or in-progress study's topic is not shown before the founder says so).",
+  "statuses": {
+    "answered": "The study's test answers the question in the period and scope it states.",
+    "partly": "The study found a pattern but the question's main part (often why) is still open.",
+    "null": "The study looked for an effect big enough to matter and found none.",
+    "record_cannot_say": "The public record shows something nearby but cannot settle the question."
+  },
+  "studies": {
+    "does-anyone-price-in-bitcoin": {"id": "q-priced-in-bitcoin", "ask": "Is anything priced in bitcoin, or is it all dollars?", "status": "answered"},
+    "small-bitcoin-coins-are-spent-more-often": {"id": "q-bitcoin-spent-less", "ask": "Is Bitcoin spent less than it used to be?", "status": "partly"},
+    "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed": {"id": "q-big-coins-move-faster", "ask": "Do big Bitcoin coins move faster than small ones?", "status": "answered"},
+    "when-bitcoin-blocks-come-slower-fees-rise": {"id": "q-slow-blocks-fees", "ask": "Do Bitcoin fees go up when blocks come slower?", "status": "partly"},
+    "no-sign-of-miners-gaming-bitcoins-difficulty-clock": {"id": "q-miners-difficulty-clock", "ask": "Did Bitcoin's miners slow the network to make mining easier?", "status": "null"},
+    "bitcoins-six-confirmation-bunching-shrank-to-a-seventh": {"id": "q-six-confirmations", "ask": "Do Bitcoin transactions still need six confirmations?", "status": "record_cannot_say"},
+    "which-currencies-do-bitcoin-amounts-round-to": {"id": "q-amounts-round-currency", "ask": "Which currency do Bitcoin amounts round to?", "status": "answered"},
+    "bitcoin-do-bigger-coins-more-often-show-multisig-locks": {"id": "q-multisig-by-coin-size", "ask": "Do bigger Bitcoin coins have locks with more keys?", "status": "partly"}
+  },
+  "not_answered_yet": [
+    {"id": "n-cheapest-time-to-send", "ask": "When is the cheapest time to send bitcoin?", "state": "in_progress", "public": false},
+    {"id": "n-overpaying-fees", "ask": "Why do people overpay Bitcoin fees?", "state": "in_progress", "public": false},
+    {"id": "n-dormant-wallet-selling", "ask": "When an old Bitcoin wallet moves, does that mean someone is selling?", "state": "in_progress", "public": false},
+    {"id": "n-fees-pay-for-security", "ask": "Can fees pay for Bitcoin's security after the halving?", "state": "planned", "public": false},
+    {"id": "n-empty-blocks", "ask": "Why are some Bitcoin blocks empty?", "state": "planned", "public": false},
+    {"id": "n-price-or-investment", "ask": "Will the price of bitcoin go up, or is it a good investment?", "state": "out_of_scope", "public": false}
+  ]
+}

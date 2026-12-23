@@ -11,6 +11,7 @@ Tools, and what each returns:
 - `search_research`: matching studies and methods notes, each with its question, finding and what it does not show.
 - `get_study`: one study in full: findings with evidence labels, limits, data, code and how to cite it.
 - `list_findings`: single findings across studies, filtered by study, evidence label or words.
+- `list_questions`: plain questions with the answer each published study gives, an evidence status (answered, partly, null, record_cannot_say) and what it does not show.
 - `get_measure`: how a published number is defined, with its limits.
 - `get_dataset`: the open data behind a study: files, columns, download links and starter code.
 - `read_data`: rows from one data file, 200 at a time.

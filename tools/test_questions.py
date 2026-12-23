@@ -1,0 +1,48 @@
+import json, os, sys, tempfile, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import questions as Q
+
+REG = {'studies': [{'slug': 'a-study', 'title': 'A study', 'published': True}, {'slug': 'b-study', 'title': 'B', 'published': False}]}
+S = {'base_url': 'https://example.org', 'name': 'TEN'}
+
+
+def make(entries, nay=None):
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, 'studies', 'a-study'))
+    json.dump({'short_answer': 'It did.', 'does_not_show': 'Why.', 'version': '1.0', 'date': '2026-12-01'}, open(os.path.join(d, 'studies', 'a-study', 'study.json'), 'w'))
+    json.dump({'statuses': {}, 'studies': entries, 'not_answered_yet': nay or []}, open(os.path.join(d, 'questions.json'), 'w'))
+    return d
+
+
+GOOD = {'a-study': {'id': 'q-a-thing', 'ask': 'Did Bitcoin do a thing?', 'status': 'answered'}}
+
+
+class T(unittest.TestCase):
+    def test_good(self):
+        self.assertEqual(Q.errors(make(GOOD), REG), [])
+
+    def test_missing_entry(self):
+        d = make({})
+        self.assertEqual(Q.errors(d, REG), [])
+        self.assertEqual(Q.missing(d, REG), ['a-study'])
+
+    def test_bad_status_and_unpublished(self):
+        e = dict(GOOD); e['a-study'] = dict(GOOD['a-study'], status='proved')
+        e['b-study'] = {'id': 'q-b', 'ask': 'Bitcoin?', 'status': 'answered'}
+        bad = Q.errors(make(e), REG)
+        self.assertTrue(any('status must be' in x for x in bad))
+        self.assertTrue(any('not a published study' in x for x in bad))
+
+    def test_payload_copies_answer_and_hides_private_open(self):
+        nay = [{'id': 'n-x', 'ask': 'Why?', 'state': 'planned', 'public': False}, {'id': 'n-y', 'ask': 'How?', 'state': 'planned', 'public': True}]
+        p = Q.payload(make(GOOD, nay), S, REG)
+        self.assertEqual(p['questions'][0]['shortAnswer'], 'It did.')
+        self.assertEqual([n['id'] for n in p['notAnsweredYet']], ['n-y'])
+
+    def test_real_file_is_valid(self):
+        reg = json.load(open(os.path.join(Q.ROOT, 'studies.json'), encoding='utf-8'))
+        self.assertEqual(Q.errors(Q.ROOT, reg), [])
+
+
+if __name__ == '__main__':
+    unittest.main()
