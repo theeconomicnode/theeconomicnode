@@ -1,149 +1,58 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "pt-BR",
- "translation_sha256": "6a633771e387ba79e132b3c8d4c5b2a56fec0e98b34997af18be2d2d70adc605",
+ "translation_sha256": "c248c08879f8ee7bb3cd4e30ddf5bf74a2b9749a5fa1fc18d3af73c11dc9a362",
  "source_sha256": "722638b7292a5770a863e9165d242fbb7ae44cdb4aea024e2278e64576f7d707",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 73339,
- "tokens_in": 17188,
- "tokens_out": 8177,
- "cost_usd": 0.1161,
+ "bytes_sent": 64706,
+ "tokens_in": 15277,
+ "tokens_out": 5940,
+ "cost_usd": 0.09,
  "usage": {
-  "prompt_tokens": 17188,
-  "completion_tokens": 8177,
-  "total_tokens": 25365,
+  "prompt_tokens": 15277,
+  "completion_tokens": 5940,
+  "total_tokens": 21217,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6180,
+   "reasoning_tokens": 5338,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description obscures the purpose of the proposed behavior, and several passages need to distinguish what was measured from what was inferred or ruled out.",
+ "verdict": "A tradução só deve ser publicada após as correções abaixo. A descrição não identifica o Bitcoin nem o próximo ajuste de dificuldade, e dois trechos alteram a descrição da medição ou da separação dos dados.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Alterem horários para facilitar o ajuste” leaves the recorded block times unnamed and suggests making the adjustment itself easier. The English asks whether miners acted to make mining easier at the next difficulty adjustment.",
-   "fix": "De 2009 a 2026, não encontramos indícios de que os mineradores do Bitcoin tenham desacelerado a mineração ou alterado os horários registrados nos blocos para que o próximo ajuste de dificuldade tornasse a mineração mais fácil. Não é possível descartar efeitos pequenos ou isolados."
+   "problem": "Na descrição, “mineradores” não identifica os mineradores do Bitcoin, e “facilitar o ajuste” omite que se trata do próximo ajuste de dificuldade. Fora da página, o leitor não sabe a que ajuste o texto se refere.",
+   "fix": "Não há indícios, nos dados de 2009 a 2026, de que mineradores do Bitcoin tenham desacelerado a produção de blocos ou alterado os horários registrados neles para facilitar o próximo ajuste de dificuldade. Não se podem descartar efeitos pequenos ou isolados."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 45,
-   "problem": "“Ritmo de chegada dos blocos” can be read as a rate, in which case a positive deviation would imply faster blocks. The percentages refer to deviations in the time the blocks took to arrive.",
-   "fix": "Mesmo assim, nos 470 períodos elegíveis desde dezembro de 2009, o tempo que os blocos levaram para chegar no último dia antes do ajuste ficou perto da tendência do respectivo período nas duas metades dos dados."
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Medimos os intervalos entre blocos e analisamos os horários registrados neles” descreve duas operações distintas onde o inglês resume a medição agregada dos tempos na rede. “Deslocamento [...] desses horários” também faz o resultado soar como uma medição direta da alteração dos horários registrados.",
+   "fix": "Nos períodos testados, medimos os tempos relativos aos blocos na média de toda a rede e não encontramos um deslocamento médio relevante."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 46,
-   "problem": "“Mais acima da tendência” implies that the last-day value would already be above trend without a slowdown. The English says only that a slowdown would tend to raise it.",
-   "fix": "Uma desaceleração antes do ajuste tenderia a elevar o valor do último dia, embora a reta absorva parte dessa elevação."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 95,
-   "problem": "“Definem o ritmo de produção dos blocos” implies that pools set a production rate. The English asks more broadly whether individual pools act differently with respect to when their blocks are produced or what times are recorded on them.",
-   "fix": "Os pools de mineração, considerados separadamente, agem de maneiras diferentes quanto ao momento em que produzem seus blocos ou aos horários que registram neles, em torno do ajuste de dificuldade que ocorre a cada duas semanas, sem que a média da rede revele essas diferenças?"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 101,
-   "problem": "“Medimos ... o deslocamento médio dos horários registrados” presents the shift itself as a direct measurement. The English says the study measured network-wide timing and found no meaningful average push.",
-   "fix": "Nos períodos testados, medimos os intervalos entre blocos e analisamos os horários registrados neles, na média da rede como um todo. Não encontramos deslocamento médio relevante desses horários para mais tarde."
-  },
-  {
-   "id": "F6",
    "severity": "critical",
    "segment": 121,
-   "problem": "In “blocos até 977.759, 27 de novembro de 2026, fechado pelo bloco 977.760,” the referent of “fechado” is unclear. Block 977,760 closes the last confirmation period, not block 977,759.",
-   "fix": "períodos pares 16 a 484 para confirmação (235; blocos até 977.759, 27 de novembro de 2026; o bloco 977.760 encerra o último desses períodos)"
+   "problem": "“Não se impediu fisicamente o acesso aos dados dos períodos pares” muda a ressalva metodológica. O inglês diz que esses dados não foram fisicamente mantidos à parte, não que faltou uma barreira física de acesso.",
+   "fix": "Nenhum resultado de período par foi calculado antes do congelamento, mas os dados dos períodos pares não foram fisicamente mantidos à parte."
   },
   {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 121,
-   "problem": "“Não foram fisicamente separados dos demais” describes how the data were grouped, not whether access was withheld. The disclosure distinguishes not computing the even-period results from not physically withholding the underlying data.",
-   "fix": "nenhum resultado de período par foi calculado antes do congelamento, mas não se impediu fisicamente o acesso aos dados dos períodos pares."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 121,
-   "problem": "“Uma aproximação em segundos” can suggest an approximate measurement of an actual change, and “mudança medida de relógio” can sound like a change of clock. The English identifies S as a proxy, not a measurement of an actual clock adjustment.",
-   "fix": "S é um indicador indireto expresso em segundos, não uma medição de uma alteração no relógio:"
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 121,
-   "problem": "“Descartada” and “ambas seriam lidas como descartadas” can be read as rejecting the hypotheses outright. In context, “ruled out” is the classification against the predefined thresholds, not a finding that there was no effect at all.",
-   "fix": "Resultados (confirmação): H1 D1 = 0,0155 (intervalo de 95% −0,0074 a 0,0386), tempo 1,6% maior, efeito de magnitude relevante descartado; H2 D2 = 74 s (18 a 132 s), efeito de magnitude relevante descartado. Exploração: H1 −0,0080, H2 −48 s; ambos os resultados receberiam a mesma classificação: efeito de magnitude relevante descartado."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 132,
-   "problem": "“Qualifica ... um achado” can mean characterizing or rating a finding. Here “qualifies” means that later evidence changes how the finding should be read by adding a qualification.",
-   "fix": "O status muda apenas quando evidências posteriores reproduzem um achado, mostram que ele precisa de ressalvas ou o contradizem; este relatório nunca é reescrito."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 210,
-   "problem": "“Sem qualquer mudança de relógio” can mean without switching clocks. The point is that H2 can rise without anyone changing the clock time.",
-   "fix": "um intervalo maior até o último bloco ou um menor depois dele eleva a medida sem que o horário do relógio tenha sido alterado."
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 215,
-   "problem": "In “fechar o ataque time-warp por uma maioria do poder computacional,” the phrase beginning with “por” can attach to “fechar,” making the majority sound like the party preventing the attack rather than carrying it out.",
-   "fix": "medida proposta para impedir que mineradores com a maior parte do poder computacional realizem o ataque time-warp; não testamos se ela funcionaria."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 216,
-   "problem": "“Economicamente relevantes” adds a qualification to “meaningful” that this sentence does not state. What was set in advance was the minimum size that would count as meaningful, not the effects themselves.",
-   "fix": "com os tamanhos mínimos dos efeitos considerados relevantes definidos de antemão."
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 228,
-   "problem": "In the standalone title, “atraso nos horários registrados” can be read as a delay in recording the times. The comparison concerns how much later the recorded times were, not how quickly they were entered.",
-   "fix": "No Bitcoin, tanto a desaceleração na chegada dos blocos quanto o deslocamento dos horários registrados para mais tarde ficaram bem abaixo do que seria relevante."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 268,
-   "problem": "“Mais acima da tendência” implies that the last-day value would already be above trend without a slowdown. The English gives only the direction in which a slowdown would tend to move it.",
-   "fix": "Uma desaceleração antes do ajuste tenderia a elevar o valor do último dia, embora a reta inclua esse dia e absorva parte de uma elevação restrita ao fim."
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 273,
-   "problem": "“144 blocos, medidos pelos horários registrados” attaches the measurement to the blocks. The recorded times are used to measure how long the 144 blocks took to arrive.",
-   "fix": "Cada ponto representa um dia do período: o tempo que 144 blocos levaram para chegar, calculado a partir dos horários registrados e comparado com uma reta ajustada aos dados dos quatorze dias (que leva em conta a possibilidade de aumento do poder computacional durante o período)."
-  },
-  {
-   "id": "F1@r1@r2",
+   "id": "F1@r1@r2@r3",
    "severity": "major",
    "segment": 1,
    "problem": "The standalone question “Fizeram?” is clipped in Portuguese and leaves the action implicit.",
@@ -151,35 +60,25 @@
   }
  ],
  "could_not_verify": [
-  "Segment 273: The English places “(+1.4%)” immediately after “pulls up,” so it is not unambiguous on its own whether the number refers to the last day's deviation from the fitted line or to how much the last day raises the line. The Portuguese chooses the former; the chart or underlying values were not supplied."
+  "No segmento 273, a posição de “(+1.4%)” no inglês permite duas leituras: o desvio do último dia em relação à reta, como diz a tradução, ou o quanto esse dia elevou a reta. Sem o gráfico, não pude confirmar a qual dos dois o número se refere.",
+  "Com os trechos fornecidos, não foi possível verificar se as explicações de “cadeia” e “moeda” aparecem na primeira ocorrência de cada termo na página."
  ],
  "responses": {
-  "F1@r1@r2": "rejected: the title has a 62-character limit and 'Fizeram?' is a natural short question in pt-BR; the page heading already says 'Eles fizeram isso?'."
+  "F1@r1@r2@r3": "rejected: the title has a 62-character limit and 'Fizeram?' is a natural short question in pt-BR; the page heading already says 'Eles fizeram isso?'."
  },
  "scope_segments": [
   2,
-  5,
   45,
   46,
-  81,
   95,
   101,
   121,
   132,
-  136,
-  140,
   210,
   215,
   216,
   228,
-  229,
   268,
-  270,
-  273,
-  276,
-  278,
-  281,
-  284,
-  286
+  273
  ]
 }

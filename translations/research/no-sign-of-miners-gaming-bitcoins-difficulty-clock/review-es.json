@@ -1,142 +1,93 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "es",
- "translation_sha256": "437077abb802c49afc03842478abb8b2bba8578084ac934e608500a78e996cdd",
+ "translation_sha256": "f01e0677de522b4edf8c3e3232db198d6f6739c245b9153fb7e94d388ce46433",
  "source_sha256": "722638b7292a5770a863e9165d242fbb7ae44cdb4aea024e2278e64576f7d707",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 66255,
- "tokens_in": 15689,
- "tokens_out": 7876,
- "cost_usd": 0.1101,
+ "bytes_sent": 59960,
+ "tokens_in": 14280,
+ "tokens_out": 4921,
+ "cost_usd": 0.0778,
  "usage": {
-  "prompt_tokens": 15689,
-  "completion_tokens": 7876,
-  "total_tokens": 23565,
+  "prompt_tokens": 14280,
+  "completion_tokens": 4921,
+  "total_tokens": 19201,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6061,
+   "reasoning_tokens": 3899,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description changes how the study states its uncertainty, and several passages change what a reported number measures, what was ruled out, or what the authors did not check.",
+ "verdict": "Only after the fixes below. The description needs to identify Bitcoin and retain the reference to the next difficulty reset. The results also need to distinguish slower batch arrivals from longer delivery times, and a shift toward later timestamps from a shift in either direction.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "In the standalone description, «muevan el reloj» can read as moving a physical clock, and «facilitar el próximo reajuste» can mean making the reset easier to carry out rather than lowering the resulting mining difficulty.",
-   "fix": "No hay evidencia de que, entre 2009 y 2026, los mineros de Bitcoin redujeran el ritmo de minado o cambiaran las horas registradas de los bloques para que la dificultad quedara más baja tras el siguiente reajuste"
+   "problem": "«Para bajar la dificultad» drops «the next difficulty reset». The English limits the proposed effect to the next adjustment, not difficulty in general.",
+   "fix": "para reducir la dificultad en el siguiente reajuste"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "«No se descartan» says that small or isolated effects are not ruled out. The English states that the evidence cannot rule them out.",
-   "fix": "no se pueden descartar efectos pequeños o aislados."
+   "problem": "«Los mineros» leaves out Bitcoin, so the description does not identify its subject when read on its own. «Muevan la hora de los bloques» also blurs the distinction between when blocks arrive and the time recorded for them.",
+   "fix": "Sin evidencia de que los mineros de Bitcoin reduzcan el ritmo de minado o modifiquen la hora registrada de los bloques"
   },
   {
    "id": "F3",
-   "severity": "major",
+   "severity": "critical",
    "segment": 25,
-   "problem": "«Los bloques de Bitcoin» drops the English explanation of what the batches contain: transactions.",
-   "fix": "Los lotes de transacciones de Bitcoin tardaron un 1.4 % más de lo habitual en llegar el último día del período de 14 días"
+   "problem": "«Tardaron un 1.4 % más de lo habitual en llegar» makes the figure sound like an increase in the time an individual batch took to arrive. The English describes how slowly batches arrived on the last day, not how long individual batches took to reach a destination.",
+   "fix": "El último día del período de 14 días, los lotes de transacciones de Bitcoin llegaron a un ritmo un 1.4 % más lento de lo habitual"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 48,
-   "problem": "«Según el grupo de años» and «en promedio» present the 32-to-131-second range as averages by group of years. The English does not identify the range that way.",
-   "fix": "Los bloques de Bitcoin que cerraban los períodos llevaban entre 32 y 131 segundos de retraso"
+   "severity": "major",
+   "segment": 208,
+   "problem": "«El protocolo prueba solo la estimación conjunta» can read as saying that the protocol proves the pooled estimate. The English says that the pooled estimate is the only one subjected to a test.",
+   "fix": "el protocolo solo somete a prueba la estimación conjunta"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 121,
-   "problem": "«Fecha en 2024 a Kim y Seo» dates the authors rather than their paper.",
-   "fix": "El protocolo congelado también atribuye el año 2024 al trabajo de <a href=\"https://arxiv.org/abs/2606.03153\">Kim y Seo</a>; el artículo apareció en 2026 (<i>Quantitative Finance</i> 26(2), 213–233)."
+   "segment": 215,
+   "problem": "In «los 235 períodos pares que cumplían los criterios del 30 de diciembre de 2009 al 27 de noviembre de 2026», the dates can attach to «los criterios». They specify the span of the 235 eligible even-numbered periods, not the dates of the eligibility criteria.",
+   "fix": "en los 235 períodos pares que cumplían los criterios, comprendidos entre el 30 de diciembre de 2009 y el 27 de noviembre de 2026"
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 121,
-   "problem": "In «los objetivos de dificultad de los encabezados de los bloques, que no comprobamos», the relative clause can attach to the headers or blocks. The disclosure is that the authors did not check the difficulty targets stored in the headers.",
-   "fix": "La razón se calcula a partir de las horas de los encabezados y de la regla de consenso; no se obtiene de los objetivos de dificultad que figuran en los encabezados de los bloques. No comprobamos esos objetivos."
+   "segment": 281,
+   "problem": "«Desplazamiento de las horas registradas» broadens the negative finding to shifts in either direction. «Un retraso de 74 segundos en la hora registrada» can also sound like a clock running behind or a delay in recording. The English reports that the final timestamp was 74 seconds later.",
+   "fix": "En los 235 períodos analizados, los tiempos medios de toda la red no mostraron ni una desaceleración ni un desplazamiento hacia horas registradas más tardías que alcanzaran una magnitud económicamente relevante. El único efecto medible fue que la hora registrada del último bloque del período fue 74 segundos más tardía. Ese desplazamiento equivale a alrededor de un octavo del umbral, y no hemos identificado una causa."
   },
   {
    "id": "F7",
    "severity": "critical",
-   "segment": 121,
-   "problem": "«Llegó al límite de ¼–4» describes reaching an endpoint. The reported check is whether the ratio was capped by either bound.",
-   "fix": "No fue necesario acotar la razón al intervalo de ¼ a 4 en ningún período de confirmación; sí fue necesario en un período de exploración."
+   "segment": 283,
+   "problem": "«Desplazamiento de las horas registradas» makes the negative finding cover shifts in either direction. «Ese ataque, conocido como “time-warp”» also identifies the preceding generic reference to an attack with one specific attack, narrowing the limitation. The English leaves open the possibility of an attack on the rule and separately says that the study did not test the proposed time-warp fix.",
+   "fix": "Este estudio no encontró, en el promedio de toda la red, ni una desaceleración en la llegada de los bloques ni un desplazamiento hacia horas registradas más tardías de magnitud suficiente para importar. Eso no significa que sea imposible atacar esa regla. La propuesta <a href=\"https://bips.dev/54\">BIP 54</a> busca impedir el ataque de tipo «time-warp», y este estudio no pone a prueba la propuesta."
   },
   {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 121,
-   "problem": "«Descartada» and «ambas se leerían como descartadas» can read as rejecting H1 and H2 outright. The result rules out effects large enough to reach the stated thresholds, not effects of any size.",
-   "fix": "Resultados (confirmación): H1 D1 = 0.0155 (intervalo del 95 % −0.0074 a 0.0386), una desaceleración del 1.6 %; se descarta un efecto que alcance el umbral de H1. H2 D2 = 74 s (18 a 132 s); se descarta un efecto que alcance el umbral de H2. Exploración: H1 −0.0080, H2 −48 s; con esos mismos umbrales, ambos resultados recibirían la clasificación «descartado»."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 208,
-   "problem": "«Equivalía a bloques un 5.1 % más lentos» attaches the 5.1% to the blocks. The number is the subgroup average for the last-day excess on the H1 measure, not a result for individual blocks.",
-   "fix": "En la mitad sometida a prueba, el exceso promedio de duración del último día, según la medida H1, correspondió a una desaceleración del 5.1 % (49 períodos)."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 208,
-   "problem": "«Las eras individuales son ruidosas» makes the eras themselves sound noisy. The warning concerns the variability of estimates for individual eras.",
-   "fix": "Las estimaciones por era tienen mucha variabilidad;"
-  },
-  {
-   "id": "F11",
+   "id": "F11@r3",
    "severity": "major",
    "segment": 210,
    "problem": "«Convenciones [...] sobre las horas registradas» narrows the possible explanations to conventions about timestamps. The English refers more broadly to timing conventions.",
    "fix": "las convenciones de temporización de los pools o de las plantillas de bloques"
   },
   {
-   "id": "F12",
-   "severity": "major",
-   "segment": 215,
-   "problem": "«Mineros que retrasan su inicio («brechas de minería»)» does not clearly say that the miners wait before they start mining. The calque «brechas» then obscures what the later references to strategic and fee-dependent gaps mean.",
-   "fix": "Use «modelaron el comportamiento de mineros que esperan antes de empezar a minar («pausas de minería»)», then «no encontraron pausas estratégicas», «pausas de minería que dependen de las comisiones» and «no habría pausas con las condiciones de 2026 y solo las habría tras varios halvings más»."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 215,
-   "problem": "«Cerrar el ataque de time-warp por una mayoría de la potencia de cálculo» is a calque that obscures both the proposal’s aim and who would carry out the attack: actors controlling a majority of the computing power.",
-   "fix": "y tiene por objeto impedir que quienes controlen la mayoría de la potencia de cálculo lleven a cabo un ataque de tipo «time-warp»; no evaluamos si lo lograría."
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 281,
-   "problem": "«74 segundos posterior a lo esperado» adds a comparison with an expected timestamp. The English does not identify that baseline, and the methods describe the number as a proxy, not a direct measurement against an expected clock time.",
-   "fix": "El único efecto medible fue un retraso de 74 segundos en el sello de tiempo del último bloque, alrededor de un octavo del umbral, y no hemos identificado una causa."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 283,
-   "problem": "«Que manipula las horas registradas de los bloques» adds an explanation of the attack that is not in this segment. The English states what the proposed fix aims to prevent and that the study did not test it.",
-   "fix": "La corrección propuesta para el ataque «time-warp», <a href=\"https://bips.dev/54\">BIP 54</a>, busca impedir ese ataque, y este estudio no pone a prueba la propuesta."
-  },
-  {
-   "id": "F19@r1@r2",
+   "id": "F19@r1@r2@r3",
    "severity": "major",
    "segment": 87,
    "problem": "«Lo que no podemos saber» can imply that the answers are unknowable, rather than that the study cannot determine them. It also departs from the fixed wording for “we cannot tell.”",
@@ -144,41 +95,19 @@
   }
  ],
  "could_not_verify": [
-  "Segment 48 does not specify what the endpoints of the 32-to-131-second range represent.",
-  "Page-wide first-use glosses cannot be verified from the follow-up excerpts alone."
+  "Whether required glossary explanations appear at first use on the page, since only selected segments were supplied."
  ],
  "responses": {
-  "F19@r1@r2": "rejected: the heading must stay spelled exactly as on every other page that carries it (\"Lo que no podemos saber\"); changing it here would make the section name inconsistent.",
-  "F10": "fixed",
-  "F11": "rejected: \"sobre las horas registradas\" is the glossary-consistent rendering of timing conventions here; the English list already covers other causes in its next sentence.",
-  "F1": "fixed",
-  "F2": "fixed",
-  "F3": "fixed",
-  "F4": "fixed",
-  "F5": "fixed",
-  "F6": "fixed",
-  "F7": "fixed",
-  "F8": "fixed",
-  "F9": "fixed",
-  "F12": "fixed",
-  "F13": "fixed",
-  "F14": "fixed",
-  "F15": "fixed"
+  "F11@r3": "rejected: \"sobre las horas registradas\" is the glossary-consistent rendering of timing conventions here; the English list already covers other causes in its next sentence.",
+  "F19@r1@r2@r3": "rejected: the heading must stay spelled exactly as on every other page that carries it (\"Lo que no podemos saber\"); changing it here would make the section name inconsistent."
  },
  "scope_segments": [
   2,
   25,
   48,
   121,
-  136,
-  150,
   208,
-  210,
   215,
-  216,
-  228,
-  229,
-  273,
   281,
   283
  ]

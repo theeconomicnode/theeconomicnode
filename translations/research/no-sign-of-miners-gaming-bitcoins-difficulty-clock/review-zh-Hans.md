@@ -1,38 +1,41 @@
 # Translation review: /zh/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `255d1b689fcc5b47d1d24901e5134642b85ac4c9dc085699222019db47fbbb39`; 17621 tokens in, 6652 out; about $0.10.
+Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `01927c418d4702dfeee770a1798066cad743857612d46ebde7c41f9ba1658723`; 14900 tokens in, 6694 out; about $0.10.
 
-Segments reviewed this round: [1, 4, 5, 25, 48, 91, 99, 101, 103, 107, 121, 123, 127, 141, 150, 215, 221, 226, 246, 273, 274, 281, 283] (flagged last round or edited since; the others had no finding and were not changed).
+Segments reviewed this round: [5, 25, 48, 91, 121, 141, 215, 226, 273, 281] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fixes below. The reviewed segments need clearer wording about when miners would slow down, what the block-timing figures measure, and which claims are hypothetical rather than observed.
+Only after the fixes below. The translation needs to preserve what the percentages measure, keep modeled results separate from observed results, and avoid adding a comparison that the English does not specify.
 
 ## Findings
 
-- **F1** (critical, segment 5): “在每两周一次的调整临近前” puts the slowdown before the adjustment draws near, rather than immediately before the adjustment itself. That boundary is central to the hypothesis.  
-  Proposed fix: 如果所有矿工都在每两周一次的难度调整前夕放慢挖矿速度，那么调整后每位矿工挖矿都会更容易。
-- **F2** (major, segment 25): “比特币成批记录交易的节奏” can be read as how often transactions are batched. The 1.4% describes how slowly the blocks that record those batches came.  
-  Proposed fix: 在 14 天中的最后一天，用来成批记录交易的比特币区块出现得比平常慢了 1.4%。
-- **F3** (critical, segment 48): “比预期晚 32 至 131 秒” introduces an expected arrival time as the reference. The estimate compares recorded block times with nearby recorded times, not with an expected arrival time.  
-  Proposed fix: 以附近区块所标的时间为参照，比特币两周周期末尾的区块所标时间偏晚 32 至 131 秒。
-- **F4** (major, segment 91): “在网络时钟所示的时刻之后，最多超前约两小时” gives conflicting cues: “之后” means later, but “超前” can be read as earlier. The roughly two-hour limit applies to timestamps set later than the network clock.  
-  Proposed fix: <b>精确的时间。</b>区块所标的时间可以比网络时钟显示的时间晚最多约两小时，也可能比该时刻早。这个容许范围不是测得的误差，一天起点和终点的误差也不一定相互抵消。
-- **F5** (major, segment 121): “各周期的均值” can mean a separate mean for each period, whereas the estimates average the period-level values across periods. “95% 区间是对周期做的百分位自助法” also presents the interval as the method rather than its output.  
-  Proposed fix: 估计值是将各周期的度量值取平均所得；95% 区间通过以周期为单位进行百分位自助重抽样得到（10,000 次重抽样，种子 19）。
-- **F6** (major, segment 141): “在网络时钟所示的时刻之后，最多超前约两小时” gives conflicting cues about the direction of the offset. The roughly two-hour limit applies to timestamps set later than the network clock.  
-  Proposed fix: <b>精确的时间。</b>区块所标的时间可以比网络时钟显示的时间晚最多约两小时，也可能比该时刻早。这个容许范围不是测得的误差，一天起点和终点的误差也不一定相互抵消。
-- **F7** (critical, segment 215): “足够大的矿工可以通过……而获利” presents the strategy as a way to earn a profit rather than a possibility in the model. “足够大” also leaves unclear that the relevant size is computing power.  
-  Proposed fix: <a href="https://arxiv.org/abs/1902.03899">Goren and Spiegelman</a> 在一个模型中表明，算力足够大的矿工若在每个周期内停机一段时间以降低下一周期的挖矿难度，可能从中获利
-- **F8** (major, segment 226): “通常情况下仍可” makes the proposed rule sound as though it would allow the shift only in unspecified circumstances. The English says an ordinary two-hour shift of a single block would remain allowed.  
-  Proposed fix: 如果提案获采纳，普通的单区块时间戳推后两小时的做法仍在规则允许范围内。
-- **F9** (major, segment 273): The chart heading “重置之前没有有意义的放慢” leaves “重置” and “放慢” without clear referents for a standalone reader: it does not say what is adjusted or what did not slow down.  
-  Proposed fix: <b>比特币难度调整前，出块没有明显放缓到足以产生实质影响的程度。</b>
-- **F10** (critical, segment 273): “重置前的集体放慢往往会抬高最后一个点” can read as a recurring observed pattern. The English states what would tend to happen if miners slowed down together.  
-  Proposed fix: 如果矿工在难度调整前集体放慢出块，最后一个点一般会更高，不过拟合直线也用到了这个点，因此会抵消一部分升幅。
-- **F11** (critical, segment 281): “全网平均时间” sounds like an average clock reading rather than network-wide block timing. “所标的时间平均晚 74 秒” also leaves the 74 seconds open to being read as a measured delay against actual time, rather than an estimate based on nearby recorded times.  
-  Proposed fix: 在 235 个受检周期中，从全网平均来看，出块没有出现有经济意义的放缓，区块所标的时间也没有出现有经济意义的推后。唯一可测得的影响是，以附近区块所标的时间为参照，各周期最后一个区块所标的时间估计平均偏晚 74 秒，约为门槛的八分之一。我们尚未找出原因。
+- **F1** (major, segment 5): “大到有意义的放慢” and “大到有意义的所标时间推后” obscure the point that neither measured change was large enough to matter. “有意义” can also be read as a statement about statistical significance rather than practical size.  
+  Proposed fix: 从全网平均来看，无论是出块放缓，还是区块所标时间推后，我们都没有发现幅度大到足以产生实质影响的变化。
+- **F2** (critical, segment 25): “区块出现得比平常慢了 1.4%” can be read as a 1.4% decrease in the block production rate. As segment 273 specifies, the 1.4% refers to an increase in elapsed time.  
+  Proposed fix: 比特币用区块成批记录交易；在 14 天周期的最后一天，出块用时比平常长 1.4%。
+- **F3** (critical, segment 48): “以附近区块所标的时间为参照” adds a specific comparison for the 32–131 seconds. The English says the blocks ran behind but does not say that the range is a direct comparison with the recorded times of nearby blocks.  
+  Proposed fix: 比特币两周周期末尾的区块所标时间偏晚 32 至 131 秒
+- **F4** (critical, segment 121): “已排除所设定的效应” turns the result label “ruled out” into a claim that a specified effect was ruled out. The English gives thresholds and then reports a classification; it does not say the measured effects were absent.  
+  Proposed fix: 结果（确认）：H1 D1 = 0.0155（95% 区间 −0.0074 至 0.0386），慢 1.6%，判为“排除”；H2 D2 = 74 秒（18 至 132 秒），判为“排除”。探索：H1 −0.0080，H2 −48 秒；若按同一规则解读，两项都会判为“排除”。
+- **F5** (critical, segment 215): “发现在 2026 年的条件下没有空档，只有在再经历数次减半之后才会出现” can be read as an empirical finding about 2026 followed by a prediction. Both results are conditional outputs of the model.  
+  Proposed fix: <a href="https://arxiv.org/abs/2610.22451">Kılıç and Akar</a> 对依赖手续费的挖矿空档会在何时出现进行建模。模型在 2026 年的条件下没有出现这类空档，只有在设定再经历数次减半的情景下才出现这类空档。
+- **F6** (major, segment 215): “共识清理” replaces the cited proposal’s English title, which the glossary requires retaining.  
+  Proposed fix: <a href="https://bips.dev/54">Consensus Cleanup 提案（BIP 54）</a>
+- **F7** (major, segment 215): “旨在防范” gives the proposal a broader, weaker aim than “proposed to close”: the proposed restriction is intended to close off this attack, not merely guard against it. The study does not test whether it would do so.  
+  Proposed fix: 这项限制旨在堵住掌握多数算力的矿工可利用的时间扭曲攻击途径；本研究没有检验这项限制能否堵住该途径。
+- **F8** (major, segment 215): “两项指标” treats the two levers as measurements. The English refers to two ways miners could affect timing, not to the statistics used to measure them.  
+  Proposed fix: 我们直接检验了周期边界处的两种可能操作：放慢出块，以及推后区块所标的时间。
+- **F9** (major, segment 226): “共识清理” replaces the cited proposal’s English title, which the glossary requires retaining.  
+  Proposed fix: <a href="https://bips.dev/54">Consensus Cleanup（BIP 54）</a>
+- **F10** (critical, segment 273): “没有明显放缓到足以产生实质影响的程度” adds “明显” and can mean it was not clear whether the slowdown reached the threshold. The English heading says there was no slowdown large enough to matter.  
+  Proposed fix: <b>比特币难度重置前，出块没有放缓到足以产生实质影响的程度。</b>
+- **F11** (critical, segment 281): “出块没有出现……时间也没有出现” states that the changes did not occur. The English confines the claim to what the network-wide average timing showed over the tested periods.  
+  Proposed fix: 在这 235 个受检周期中，全网的平均时间数据未显示有经济意义的出块放缓或时间戳推后。
+- **F12** (critical, segment 281): “以附近区块所标的时间为参照” adds a specific benchmark for the 74 seconds that the English does not state. “影响” also risks implying an identified causal effect even though the cause is unknown.  
+  Proposed fix: 唯一可测得的偏差是，各周期最后一个区块所标的时间平均偏晚 74 秒，约为门槛的八分之一。我们尚未确定原因。
 
 ## Could not verify
 
-- The supplied excerpts do not establish first-use glossary compliance across the page or whether the chart annotations are reused or marked page-only.
+- The exact benchmark intended by “behind” in segment 48 is not stated in that segment’s English.
+- Page-wide first-use glosses cannot be verified from the follow-up excerpts.
