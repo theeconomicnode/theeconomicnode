@@ -625,5 +625,35 @@ class InterimLandingPages(unittest.TestCase):
         self.assertIn('noindex', html_)
 
 
+class DirectReview(unittest.TestCase):
+    def test_direct_sends_each_request_and_stops_at_the_budget(self):
+        import io, contextlib, review as R
+        items = [{'id': f'r{i}', 'page': '/p/', 'lang': 'es'} for i in range(3)]
+        lines = [json.dumps({'custom_id': f'r{i}', 'body': {'model': 'm'}}) for i in range(3)]
+        sent, saved = [], (R.chat, R.apply_results, R.PRICE)
+        R.chat = lambda key, body: (sent.append(body), (200, {'usage': {}}))[1]
+        R.apply_results = lambda its, res, sha: 5.0
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                R.direct(type('A', (), {'max_usd': 5.0})(), 'k', lines, items, 'brief')
+        finally:
+            R.chat, R.apply_results, R.PRICE = saved
+        self.assertIn('DIRECT_STOPPED', out.getvalue()); self.assertIn('DIRECT_SPEND', out.getvalue())
+        self.assertGreaterEqual(len(sent), 1)
+
+    def test_spend_limit_error_stops_and_is_reported(self):
+        import io, contextlib, review as R
+        saved = (R.chat, R.PRICE)
+        R.chat = lambda key, body: (429, {'error': 'You exceeded your current quota, please check your plan and billing'})
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                R.direct(type('A', (), {'max_usd': 50})(), 'k', [json.dumps({'custom_id': 'r0', 'body': {}})], [{'id': 'r0', 'page': '/p/', 'lang': 'es'}], 'b')
+        finally:
+            R.chat, R.PRICE = saved
+        self.assertIn('DIRECT_STOPPED: OpenAI spend or rate limit', out.getvalue())
+
+
 if __name__ == '__main__':
     unittest.main()
