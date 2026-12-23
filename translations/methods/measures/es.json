@@ -1,0 +1,1246 @@
+{
+ "lang": "es",
+ "source": "/methods/measures/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Measures",
+   "tr": "Medidas de nuestros estudios"
+  },
+  {
+   "kind": "description",
+   "en": "The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.",
+   "tr": "Las medidas que usan nuestros estudios de Bitcoin, con nombres estables, definiciones con versión y los estudios que usan cada una."
+  },
+  {
+   "kind": "text",
+   "en": "Measures",
+   "tr": "Medidas"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. For the same words in plain language, use the <a href=\"/glossary/\">glossary</a>.",
+   "tr": "<b>En breve:</b> esta página contiene la definición técnica exacta de cada cosa que cuentan nuestros estudios, para quien quiera comprobar o reutilizar una cifra. Para las mismas palabras en lenguaje sencillo, use el <a href=\"/glossary/\">glosario</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Here is every measure our studies use, with its name and definition. Old definitions stay listed when new ones replace them.",
+   "tr": "Aquí está cada medida que usan nuestros estudios, con su nombre y su definición. Las definiciones antiguas siguen en la lista cuando otras nuevas las reemplazan."
+  },
+  {
+   "kind": "text",
+   "en": "Plain-language versions, with how to cite each one: <a href=\"/glossary/\">TEN operational definitions</a>.",
+   "tr": "Versiones en lenguaje sencillo, con la forma de citar cada una: <a href=\"/glossary/\">TEN operational definitions</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Round in dollars, net of chance",
+   "tr": "Redondo en dólares, neto del azar"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-usd-net</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-usd-net</code> · versión 1, 10 de diciembre de 2026 · porcentaje de las salidas contadas"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day&#x27;s closing price, from $0.50, minus half the share in the bands 3–5% away (which are about twice as wide). A net estimate of amounts written in round dollars beyond chance, not a count of identified outputs. Outputs under $0.50 are never tagged but stay in the denominator.",
+   "tr": "Proporción de salidas contadas que están a ±1 % (log-simétrico) de 1, 2, 2.5 o 5 × 10ⁿ dólares al precio de cierre del día, desde $0.50, menos la mitad de la proporción en las bandas que están a un 3–5 % (que son aproximadamente el doble de anchas). Es una estimación neta de los importes escritos en dólares redondos más allá del azar, no un recuento de salidas identificadas. Las salidas de menos de $0.50 nunca se marcan, pero siguen en el denominador."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> near(±1%) − 0.5 × band(3–5% away), each as a share of counted outputs, over the round points 1, 2, 2.5, 5 × 10ⁿ dollars from $0.50",
+   "tr": "<b>Fórmula:</b> cerca(±1 %) − 0.5 × banda(a un 3–5 %), cada una como proporción de las salidas contadas, sobre los puntos redondos 1, 2, 2.5, 5 × 10ⁿ dólares desde $0.50"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group (outputs under $0.50 included, never tagged)",
+   "tr": "<b>Denominador:</b> Todas las salidas contadas del grupo (incluidas las salidas de menos de $0.50, que nunca se marcan)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>Cobertura:</b> Todos los bloques desde el bloque génesis hasta el 979 414 (días UTC del 2010-08-16 al 2026-12-09) con precio de cierre diario; salidas de 1000 sats o más, sin OP_RETURN y sin coinbase."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A net estimate, not a count of identified outputs; daily closing prices miss some round amounts on volatile days; outputs, not payments (change included).",
+   "tr": "<b>Limitaciones:</b> Es una estimación neta, no un recuento de salidas identificadas; los precios de cierre diarios pasan por alto algunos importes redondos en los días volátiles; son salidas, no pagos (el cambio (vuelto) está incluido)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Sensibilidades conocidas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Calm days only (calm-day) keep the 2025 crossover with sats rounding.",
+   "tr": "Solo con días tranquilos (calm-day) se mantiene el cruce de 2025 con el redondeo en sats."
+  },
+  {
+   "kind": "text",
+   "en": "Window and background band widths were fixed before the run; other widths are untested.",
+   "tr": "El ancho de la ventana y de las bandas de fondo se fijó antes de la ejecución; otros anchos no se han probado."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Mask-aware version with an expected-near baseline per round point (used for currencies near round ratios to the dollar in the currency-rounding study).",
+   "tr": "Versión con máscara y una línea de base de cercanía esperada para cada punto redondo (usada para las divisas cercanas a razones redondas con el dólar en el estudio del redondeo por divisa)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "Usada en: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin (10,000 sats)",
+   "tr": "Redondo en bitcoin (10 000 sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-sats-10k</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-sats-10k</code> · versión 1, 10 de diciembre de 2026 · porcentaje de las salidas contadas"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs whose amount is an exact multiple of 10,000 sats. Outputs below 10,000 sats cannot pass.",
+   "tr": "Proporción de salidas contadas cuyo importe es un múltiplo exacto de 10 000 sats. Las salidas de menos de 10 000 sats no pueden cumplirlo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(amount mod 10,000 sats = 0) ÷ counted outputs",
+   "tr": "<b>Fórmula:</b> recuento(importe mod 10 000 sats = 0) ÷ salidas contadas"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group",
+   "tr": "<b>Denominador:</b> Todas las salidas contadas del grupo"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>Cobertura:</b> Todos los bloques desde el bloque génesis hasta el 979 414 (días UTC del 2010-08-16 al 2026-12-09) con precio de cierre diario; salidas de 1000 sats o más, sin OP_RETURN y sin coinbase."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A fixed sat step: it grows stricter for small outputs as the price rises; outputs below 10,000 sats cannot pass.",
+   "tr": "<b>Limitaciones:</b> Un paso fijo en sats: se vuelve más exigente para las salidas pequeñas a medida que sube el precio; las salidas de menos de 10 000 sats no pueden cumplirlo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Sensibilidades conocidas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The 1,000-sat version (round-sats-1k) reverses the 2025 comparison with dollars for small outputs.",
+   "tr": "La versión de 1000 sats (round-sats-1k) invierte la comparación de 2025 con los dólares para las salidas pequeñas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-sats-1k",
+   "tr": "round-sats-1k"
+  },
+  {
+   "kind": "text",
+   "en": "A step that scales with the amount (open question scaling-rounding-test).",
+   "tr": "Un paso que crece con el importe (pregunta abierta scaling-rounding-test)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "Usada en: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin (1,000 sats)",
+   "tr": "Redondo en bitcoin (1000 sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-sats-1k</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-sats-1k</code> · versión 1, 10 de diciembre de 2026 · porcentaje de las salidas contadas"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs whose amount is an exact multiple of 1,000 sats.",
+   "tr": "Proporción de salidas contadas cuyo importe es un múltiplo exacto de 1000 sats."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(amount mod 1,000 sats = 0) ÷ counted outputs",
+   "tr": "<b>Fórmula:</b> recuento(importe mod 1000 sats = 0) ÷ salidas contadas"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group",
+   "tr": "<b>Denominador:</b> Todas las salidas contadas del grupo"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>Cobertura:</b> Todos los bloques desde el bloque génesis hasta el 979 414 (días UTC del 2010-08-16 al 2026-12-09) con precio de cierre diario; salidas de 1000 sats o más, sin OP_RETURN y sin coinbase."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Includes amounts that are round only by chance more often than the 10,000-sat test; no chance correction.",
+   "tr": "<b>Limitaciones:</b> Incluye con más frecuencia que la prueba de 10 000 sats importes que son redondos solo por azar; no corrige el azar."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-sats-10k",
+   "tr": "round-sats-10k"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "Usada en: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Size class of an output (dollars)",
+   "tr": "Clase de tamaño de una salida (dólares)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size-class-output-usd</code> · version 1, December 10, 2026 · class",
+   "tr": "<code>size-class-output-usd</code> · versión 1, 10 de diciembre de 2026 · clase"
+  },
+  {
+   "kind": "text",
+   "en": "A single output&#x27;s dollar value at the day&#x27;s closing price: small under $100, mid $100 to $10,000, large over $10,000.",
+   "tr": "El valor en dólares de una sola salida al precio de cierre del día: pequeña, menos de $100; mediana, de $100 a $10 000; grande, más de $10 000."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000",
+   "tr": "<b>Fórmula:</b> value_sats × close_usd ÷ 100 000 000, clasificado &lt;100, 100–10 000, &gt;10 000"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>Cobertura:</b> Todos los bloques desde el bloque génesis hasta el 979 414 (días UTC del 2010-08-16 al 2026-12-09) con precio de cierre diario; salidas de 1000 sats o más, sin OP_RETURN y sin coinbase."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Uses the daily close, so classes near a boundary shift with intraday moves.",
+   "tr": "<b>Limitaciones:</b> Usa el cierre diario, así que las clases cercanas a un límite cambian con los movimientos dentro del día."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-transaction-usd (whole transactions)",
+   "tr": "size-class-transaction-usd (transacciones completas)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Same dollar bands as size-class-transaction-usd, applied to single outputs rather than whole transactions.",
+   "tr": "Las mismas bandas en dólares que size-class-transaction-usd, aplicadas a salidas individuales y no a transacciones completas."
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "Usada en: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Size class of a transaction (dollars)",
+   "tr": "Clase de tamaño de una transacción (dólares)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size-class-transaction-usd</code> · version 1, December 10, 2026 · class",
+   "tr": "<code>size-class-transaction-usd</code> · versión 1, 10 de diciembre de 2026 · clase"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction&#x27;s recorded value (the sum of its outputs of 1,000 sats or more, excluding OP_RETURN, change included) at the day&#x27;s closing price, truncated to whole dollars: small under $100, mid $100 to under $10,000, large $10,000 or more.",
+   "tr": "El valor registrado de una transacción (la suma de sus salidas de 1000 sats o más, sin contar OP_RETURN y con el cambio (vuelto) incluido) al precio de cierre del día, truncado a dólares enteros: pequeña, menos de $100; mediana, de $100 a menos de $10 000; grande, $10 000 o más."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> floor(sum of eligible output values in sats × close_usd ÷ 100,000,000), classed &lt;100, 100–10,000, ≥10,000",
+   "tr": "<b>Fórmula:</b> floor(suma de los valores de las salidas elegibles en sats × close_usd ÷ 100 000 000), clasificado &lt;100, 100–10 000, ≥10 000"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>Cobertura:</b> Todos los bloques hasta el 979 414; resultados anuales de 2012 a 2025; transacciones sin coinbase con al menos una salida de 1000 sats o más (se excluye OP_RETURN), en días UTC con precio de cierre."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Change is included, so a payment and its change count together; a batch is classed by its total; values truncated to whole dollars.",
+   "tr": "<b>Limitaciones:</b> El cambio (vuelto) está incluido, así que un pago y su cambio cuentan juntos; un lote se clasifica por su total; los valores se truncan a dólares enteros."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-output-usd (single outputs)",
+   "tr": "size-class-output-usd (salidas individuales)"
+  },
+  {
+   "kind": "text",
+   "en": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
+   "tr": "Las mismas bandas en dólares que size-class-output-usd, aplicadas a transacciones completas y no a salidas individuales."
+  },
+  {
+   "kind": "text",
+   "en": "Calm day",
+   "tr": "Día tranquilo"
+  },
+  {
+   "kind": "text",
+   "en": "<code>calm-day</code> · version 1, December 10, 2026 · day classification",
+   "tr": "<code>calm-day</code> · versión 1, 10 de diciembre de 2026 · clasificación de días"
+  },
+  {
+   "kind": "text",
+   "en": "A UTC day on which the natural log of the Kraken XBTUSD daily high over the daily low is 0.03 or less, so the price moved about 3% or less during the day.",
+   "tr": "Un día UTC en que el logaritmo natural del máximo diario sobre el mínimo diario de Kraken XBTUSD es 0.03 o menos, es decir, el precio se movió aproximadamente un 3 % o menos durante el día."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ln(high ÷ low) ≤ 0.03 on the Kraken XBTUSD daily bar",
+   "tr": "<b>Fórmula:</b> ln(máximo ÷ mínimo) ≤ 0.03 en la barra diaria de Kraken XBTUSD"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> UTC days with a Kraken XBTUSD daily bar (from 2013-09); earlier days are not classified.",
+   "tr": "<b>Cobertura:</b> Días UTC con una barra diaria de Kraken XBTUSD (desde 2013-09); los días anteriores no se clasifican."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> One exchange&#x27;s range; a calm day can still have a large move outside its trading.",
+   "tr": "<b>Limitaciones:</b> El rango de un solo mercado; un día tranquilo aún puede tener un gran movimiento fuera de sus operaciones."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "Usada en: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Fee burden (fee rate)",
+   "tr": "Carga de comisiones (tasa de comisión)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee-burden</code> · version 1, December 10, 2026 · percent of recorded value",
+   "tr": "<code>fee-burden</code> · versión 1, 10 de diciembre de 2026 · porcentaje del valor registrado"
+  },
+  {
+   "kind": "text",
+   "en": "Total fees divided by total recorded value, per size class and year (value-weighted), for non-coinbase transactions with at least one output of 1,000 sats or more on days with a closing price.",
+   "tr": "Total de comisiones dividido por el valor registrado total, por clase de tamaño y año (ponderado por valor), para las transacciones sin coinbase con al menos una salida de 1000 sats o más en días con precio de cierre."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> Σ fees ÷ Σ recorded value, per size class and year",
+   "tr": "<b>Fórmula:</b> Σ comisiones ÷ Σ valor registrado, por clase de tamaño y año"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Total recorded value of eligible transactions in the class (change included)",
+   "tr": "<b>Denominador:</b> Valor registrado total de las transacciones elegibles de la clase (cambio (vuelto) incluido)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>Cobertura:</b> Todos los bloques hasta el 979 414; resultados anuales de 2012 a 2025; transacciones sin coinbase con al menos una salida de 1000 sats o más (se excluye OP_RETURN), en días UTC con precio de cierre."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Value-weighted, so large transactions in a class dominate it; change raises recorded value; truncation to whole dollars raises the rate slightly.",
+   "tr": "<b>Limitaciones:</b> Está ponderada por valor, así que las transacciones grandes de una clase la dominan; el cambio (vuelto) eleva el valor registrado; el truncamiento a dólares enteros eleva ligeramente la tasa."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Sensibilidades conocidas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Share-of-transactions version (high-fee-share) tells the same ordering.",
+   "tr": "La versión como proporción de transacciones (high-fee-share) da el mismo orden."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Median fee as a share of value per transaction (not computed).",
+   "tr": "Comisión mediana como proporción del valor por transacción (no calculada)."
+  },
+  {
+   "kind": "text",
+   "en": "High-fee share (fee of 1% or more)",
+   "tr": "Proporción de comisiones altas (comisión del 1 % o más)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>high-fee-share</code> · version 1, December 10, 2026 · percent of transactions",
+   "tr": "<code>high-fee-share</code> · versión 1, 10 de diciembre de 2026 · porcentaje de las transacciones"
+  },
+  {
+   "kind": "text",
+   "en": "Share of transactions whose fee is at least 1% of their recorded value, computed in sats; exactly 1% counts.",
+   "tr": "Proporción de transacciones cuya comisión es al menos el 1 % de su valor registrado, calculada en sats; el 1 % exacto cuenta."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(fee ≥ 0.01 × value, in sats) ÷ eligible transactions",
+   "tr": "<b>Fórmula:</b> recuento(comisión ≥ 0.01 × valor, en sats) ÷ transacciones elegibles"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Eligible transactions in the class",
+   "tr": "<b>Denominador:</b> Transacciones elegibles de la clase"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>Cobertura:</b> Todos los bloques hasta el 979 414; resultados anuales de 2012 a 2025; transacciones sin coinbase con al menos una salida de 1000 sats o más (se excluye OP_RETURN), en días UTC con precio de cierre."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A threshold measure: says nothing about how far above 1% the fee is.",
+   "tr": "<b>Limitaciones:</b> Es una medida de umbral: no dice nada sobre cuánto supera el 1 % la comisión."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "fee-burden (value-weighted rate)",
+   "tr": "fee-burden (tasa ponderada por valor)"
+  },
+  {
+   "kind": "text",
+   "en": "Value spending velocity of the existing stock",
+   "tr": "Velocidad de gasto en valor del stock existente"
+  },
+  {
+   "kind": "text",
+   "en": "<code>value-velocity-existing-stock</code> · version 1, December 13, 2026 · times per year",
+   "tr": "<code>value-velocity-existing-stock</code> · versión 1, 13 de diciembre de 2026 · veces por año"
+  },
+  {
+   "kind": "text",
+   "en": "For each calendar quarter, 4 × (sats spent during the quarter from outputs that existed at its start) ÷ (sats in those outputs); outputs of 1,000 sats or more; a window figure is the mean of its quarters.",
+   "tr": "Para cada trimestre natural, 4 × (sats gastados durante el trimestre de las salidas que existían al comienzo) ÷ (sats de esas salidas); salidas de 1000 sats o más; la cifra de una ventana es la media de sus trimestres."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 4 × Σ sats spent in Q from the Q-start stock ÷ Σ sats in the Q-start stock",
+   "tr": "<b>Fórmula:</b> 4 × Σ sats gastados en T del stock al inicio de T ÷ Σ sats del stock al inicio de T"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Sats in unspent outputs at the quarter start",
+   "tr": "<b>Denominador:</b> Sats en salidas sin gastar al inicio del trimestre"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every output of 1,000 sats or more from block 0 to 979,718, quarters 2012 to 2026, creation bins split at quarter starts.",
+   "tr": "<b>Cobertura:</b> Todas las salidas de 1000 sats o más del bloque 0 al 979 718, trimestres de 2012 a 2026, con los grupos de creación divididos en el comienzo de cada trimestre."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Leaves out everything created and spent within a quarter; includes own-wallet moves, change and consolidation; outputs, not people.",
+   "tr": "<b>Limitaciones:</b> Deja fuera todo lo creado y gastado dentro de un mismo trimestre; incluye movimientos entre billeteras propias, cambio (vuelto) y consolidación; son salidas, no personas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Sensibilidades conocidas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts roughly doubles the level (version 1 of the study that introduced this measure).",
+   "tr": "Fechar las salidas en el comienzo de su grupo de 1000 bloques en lugar de exactamente en el comienzo del trimestre multiplica el nivel por casi dos (versión 1 del estudio que presentó esta medida)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "count-velocity-existing-stock",
+   "tr": "count-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [¿Se gasta el bitcoin más o menos que antes?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "Usada en: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [¿Se gasta el bitcoin más o menos que antes?]"
+  },
+  {
+   "kind": "text",
+   "en": "Count spending velocity of the existing stock",
+   "tr": "Velocidad de gasto en recuento del stock existente"
+  },
+  {
+   "kind": "text",
+   "en": "<code>count-velocity-existing-stock</code> · version 1, December 13, 2026 · times per year per output",
+   "tr": "<code>count-velocity-existing-stock</code> · versión 1, 13 de diciembre de 2026 · veces por año por salida"
+  },
+  {
+   "kind": "text",
+   "en": "As value spending velocity of the existing stock, with numbers of outputs instead of sats: 4 × (outputs spent during the quarter from the quarter-start stock) ÷ (number of outputs in that stock).",
+   "tr": "Como la velocidad de gasto en valor del stock existente, pero con números de salidas en lugar de sats: 4 × (salidas gastadas durante el trimestre del stock al inicio del trimestre) ÷ (número de salidas de ese stock)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 4 × outputs spent in Q from the Q-start stock ÷ outputs in the Q-start stock",
+   "tr": "<b>Fórmula:</b> 4 × salidas gastadas en T del stock al inicio de T ÷ salidas del stock al inicio de T"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Number of unspent outputs at the quarter start",
+   "tr": "<b>Denominador:</b> Número de salidas sin gastar al inicio del trimestre"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-velocity-existing-stock.",
+   "tr": "<b>Cobertura:</b> Igual que value-velocity-existing-stock."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Each output counts once whatever its value; an output can be spent only once, so this is a rate per starting output, not repeated spends.",
+   "tr": "<b>Limitaciones:</b> Cada salida cuenta una vez, sea cual sea su valor; una salida solo puede gastarse una vez, así que esto es una tasa por salida inicial, no gastos repetidos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-velocity-existing-stock",
+   "tr": "value-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [¿Se gasta el bitcoin más o menos que antes?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "Usada en: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [¿Se gasta el bitcoin más o menos que antes?]"
+  },
+  {
+   "kind": "text",
+   "en": "Age-standardized spending velocity (aging-only and fixed-mix)",
+   "tr": "Velocidad de gasto estandarizada por edad (solo envejecimiento y mezcla fija)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age-standardised-velocity</code> · version 1, December 13, 2026 · times per year",
+   "tr": "<code>age-standardised-velocity</code> · versión 1, 13 de diciembre de 2026 · veces por año"
+  },
+  {
+   "kind": "text",
+   "en": "With base-period (2013–16) hazards H_b and age mix MIX_b by age band b, for each quarter: actual A = Σ mix_b h_b; ageing-only M = Σ mix_b H_b; fixed-mix F = Σ MIX_b h_b; residual R = A − M. Base parameters pool base-quarter stock and spends; a band under 0.5% of base stock borrows the next younger band&#x27;s hazard.",
+   "tr": "Con las tasas H_b del periodo base (2013–16) y la mezcla de edades MIX_b por banda de edad b, para cada trimestre: real A = Σ mix_b h_b; solo envejecimiento M = Σ mix_b H_b; mezcla fija F = Σ MIX_b h_b; residuo R = A − M. Los parámetros base combinan el stock y los gastos de los trimestres base; una banda con menos del 0.5 % del stock base toma la tasa de la banda más joven siguiente."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> A = Σ mix_b h_b; M = Σ mix_b H_b; F = Σ MIX_b h_b; R = A − M",
+   "tr": "<b>Fórmula:</b> A = Σ mix_b h_b; M = Σ mix_b H_b; F = Σ MIX_b h_b; R = A − M"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Stock in each age band at the quarter start (value or count)",
+   "tr": "<b>Denominador:</b> Stock de cada banda de edad al inicio del trimestre (valor o recuento)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-velocity-existing-stock; age bands under 3 months, 3–12 months, 1–2, 2–4, 4–8, 8+ years (primary).",
+   "tr": "<b>Cobertura:</b> Igual que value-velocity-existing-stock; bandas de edad de menos de 3 meses, 3–12 meses, 1–2, 2–4, 4–8 y 8+ años (principal)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Reference-based standardization, not an exact two-term decomposition; results depend on the base period and the age grouping; residuals are not measures of behavior.",
+   "tr": "<b>Limitaciones:</b> Estandarización con referencia, no una descomposición exacta en dos términos; los resultados dependen del periodo base y de la agrupación por edad; los residuos no miden comportamiento."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Sensibilidades conocidas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Age grouping changes the aging share of the 2016–17 to 2023–25 value fall from 53–60% to 37–43%.",
+   "tr": "La agrupación por edad cambia la parte del envejecimiento en la caída del valor de 2016–17 a 2023–25 del 53–60 % al 37–43 %."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-velocity-existing-stock",
+   "tr": "value-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [¿Se gasta el bitcoin más o menos que antes?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "Usada en: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [¿Se gasta el bitcoin más o menos que antes?]"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover by output size band",
+   "tr": "Rotación en valor por banda de tamaño de salida"
+  },
+  {
+   "kind": "text",
+   "en": "<code>value-turnover-by-band</code> · version 1, December 11, 2026 · times per year",
+   "tr": "<code>value-turnover-by-band</code> · versión 1, 11 de diciembre de 2026 · veces por año"
+  },
+  {
+   "kind": "text",
+   "en": "For an output size band in sats, the sats spent from the band over a period divided by the number of years, over the mean of the band&#x27;s yearly average daily stock in sats (stock = cumulative sats created minus spent in the band, rebuilt from the first block).",
+   "tr": "Para una banda de tamaño de salida en sats, los sats gastados de la banda durante un periodo divididos por el número de años, sobre la media del stock diario promedio anual de la banda en sats (stock = sats acumulados creados menos gastados en la banda, reconstruido desde el primer bloque)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> (Σ sats spent from band over the period ÷ years) ÷ mean of yearly average daily stock in sats",
+   "tr": "<b>Fórmula:</b> (Σ sats gastados de la banda en el periodo ÷ años) ÷ media del stock diario promedio anual en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean yearly average daily stock of the band, in sats",
+   "tr": "<b>Denominador:</b> Media del stock diario promedio anual de la banda, en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every output of 1,000 sats or more from block 0 to 979,414; flows 2014 to 2025; stock rebuilt from genesis.",
+   "tr": "<b>Cobertura:</b> Todas las salidas de 1000 sats o más del bloque 0 al 979 414; flujos de 2014 a 2025; stock reconstruido desde el génesis."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Turnover of outputs, not of people; one operator moving a working balance many times raises a band&#x27;s turnover; bands are fixed in sats, so their dollar value drifts with the price.",
+   "tr": "<b>Limitaciones:</b> Es la rotación de salidas, no de personas; un operador que mueve muchas veces un saldo de trabajo eleva la rotación de una banda; las bandas están fijadas en sats, así que su valor en dólares varía con el precio."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Sensibilidades conocidas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover (count-turnover-by-band) gives the same ordering of bands.",
+   "tr": "La rotación en recuento (count-turnover-by-band) da el mismo orden de las bandas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "count-turnover-by-band",
+   "tr": "count-turnover-by-band"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Las monedas grandes se gastaron más, pero menos últimamente]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "Usada en: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Las monedas grandes se gastaron más, pero menos últimamente]"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover by output size band",
+   "tr": "Rotación en recuento por banda de tamaño de salida"
+  },
+  {
+   "kind": "text",
+   "en": "<code>count-turnover-by-band</code> · version 1, December 11, 2026 · times per year",
+   "tr": "<code>count-turnover-by-band</code> · versión 1, 11 de diciembre de 2026 · veces por año"
+  },
+  {
+   "kind": "text",
+   "en": "As value turnover by output size band, with numbers of outputs instead of sats: outputs used up per year over the mean of the band&#x27;s yearly average daily number of unspent outputs.",
+   "tr": "Como la rotación en valor por banda de tamaño de salida, pero con números de salidas en lugar de sats: salidas consumidas por año sobre la media del número diario promedio anual de salidas sin gastar de la banda."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> (outputs used up per year) ÷ mean yearly average daily number of unspent outputs in the band",
+   "tr": "<b>Fórmula:</b> (salidas consumidas por año) ÷ media del número diario promedio anual de salidas sin gastar de la banda"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean yearly average daily number of unspent outputs in the band",
+   "tr": "<b>Denominador:</b> Media del número diario promedio anual de salidas sin gastar de la banda"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-turnover-by-band.",
+   "tr": "<b>Cobertura:</b> Igual que value-turnover-by-band."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Each output counts once whatever its value; dust and spam waves move it.",
+   "tr": "<b>Limitaciones:</b> Cada salida cuenta una vez, sea cual sea su valor; las oleadas de polvo y de spam la mueven."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-turnover-by-band",
+   "tr": "value-turnover-by-band"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Las monedas grandes se gastaron más, pero menos últimamente]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "Usada en: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Las monedas grandes se gastaron más, pero menos últimamente]"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending",
+   "tr": "Edad media al gastarse"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age-at-spending</code> · version 1, December 11, 2026 · days",
+   "tr": "<code>age-at-spending</code> · versión 1, 11 de diciembre de 2026 · días"
+  },
+  {
+   "kind": "text",
+   "en": "For outputs used up in a period, the mean of (spending block height minus creating block height), each output weighted equally, divided by 144 blocks per day.",
+   "tr": "Para las salidas consumidas en un periodo, la media de (altura del bloque que gasta menos altura del bloque que crea), con cada salida con el mismo peso, dividida por 144 bloques por día."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean(spending height − creating height) ÷ 144",
+   "tr": "<b>Fórmula:</b> media(altura de gasto − altura de creación) ÷ 144"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Outputs used up in the period (equal weights)",
+   "tr": "<b>Denominador:</b> Salidas consumidas en el periodo (pesos iguales)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-turnover-by-band.",
+   "tr": "<b>Cobertura:</b> Igual que value-turnover-by-band."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A mean only (the scan keeps a daily sum per band, no distribution); 144 blocks a day is an approximation.",
+   "tr": "<b>Limitaciones:</b> Solo una media (el escaneo guarda una suma diaria por banda, no una distribución); 144 bloques por día es una aproximación."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Median age at spending (needs a per-output scan, not computed).",
+   "tr": "Edad mediana al gastarse (requiere un escaneo por salida; no calculada)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Las monedas grandes se gastaron más, pero menos últimamente]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "Usada en: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Las monedas grandes se gastaron más, pero menos últimamente]"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks per day in a difficulty period",
+   "tr": "Bloques por día en un periodo de dificultad"
+  },
+  {
+   "kind": "text",
+   "en": "<code>blocks-per-day-period</code> · version 1, December 13, 2026 · blocks per day",
+   "tr": "<code>blocks-per-day-period</code> · versión 1, 13 de diciembre de 2026 · bloques por día"
+  },
+  {
+   "kind": "text",
+   "en": "For a complete 2,016-block difficulty period: 2,015 block intervals divided by the span in days from the first to the last block&#x27;s timestamp.",
+   "tr": "Para un periodo de dificultad completo de 2016 bloques: 2015 intervalos entre bloques divididos por el lapso en días entre la marca de tiempo del primer bloque y la del último."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 2015 / ((t_last − t_first) / 86400)",
+   "tr": "<b>Fórmula:</b> 2015 / ((t_last − t_first) / 86400)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> One complete difficulty period (2,016 blocks)",
+   "tr": "<b>Denominador:</b> Un periodo de dificultad completo (2016 bloques)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every complete difficulty period from block 1; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped.",
+   "tr": "<b>Cobertura:</b> Todos los periodos de dificultad completos desde el bloque 1; se descartan los periodos con un lapso de tiempo no positivo o con menos de 100 bloques con al menos dos transacciones."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Block timestamps are set by miners and can be out of order by up to about two hours; small against a two-week span. Measures the pace of blocks, not capacity actually used.",
+   "tr": "<b>Limitaciones:</b> Las marcas de tiempo de los bloques las fijan los mineros y pueden estar desordenadas hasta unas dos horas; es poco frente a un lapso de dos semanas. Mide el ritmo de los bloques, no la capacidad realmente usada."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [A veces Bitcoin fue lento. ¿Subieron entonces sus comisiones?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "Usada en: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [A veces Bitcoin fue lento. ¿Subieron entonces sus comisiones?]"
+  },
+  {
+   "kind": "text",
+   "en": "Period fee-rate percentile (median over blocks)",
+   "tr": "Percentil de tasa de comisión del periodo (mediana entre bloques)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period-fee-rate-percentile</code> · version 1, December 13, 2026 · sats per virtual byte",
+   "tr": "<code>period-fee-rate-percentile</code> · versión 1, 13 de diciembre de 2026 · sats por byte virtual"
+  },
+  {
+   "kind": "text",
+   "en": "For a difficulty period and percentile q in {10, 50, 90}: the median, over the period&#x27;s blocks with at least two transactions, of each block&#x27;s q-th percentile fee rate over all its transactions (getblockstats).",
+   "tr": "Para un periodo de dificultad y un percentil q en {10, 50, 90}: la mediana, entre los bloques del periodo con al menos dos transacciones, del percentil q de la tasa de comisión de cada bloque entre todas sus transacciones (getblockstats)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> median_blocks( feerate_percentile_q(block) )",
+   "tr": "<b>Fórmula:</b> mediana_bloques( percentil_tasa_comisión_q(bloque) )"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Blocks in the period with at least two transactions",
+   "tr": "<b>Denominador:</b> Bloques del periodo con al menos dos transacciones"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every complete difficulty period from block 1 to 979,892.",
+   "tr": "<b>Cobertura:</b> Todos los periodos de dificultad completos desde el bloque 1 hasta el 979 892."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
+   "tr": "<b>Limitaciones:</b> Son tasas de comisión ofrecidas por unidad de espacio de bloque dentro de cada bloque, no lo que pagó cada usuario en total; los percentiles se calculan sobre transacciones, sin ponderar por tamaño."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [A veces Bitcoin fue lento. ¿Subieron entonces sus comisiones?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "Usada en: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [A veces Bitcoin fue lento. ¿Subieron entonces sus comisiones?]"
+  },
+  {
+   "kind": "text",
+   "en": "Last-day slowdown before a difficulty reset",
+   "tr": "Desaceleración del último día antes de un reajuste de dificultad"
+  },
+  {
+   "kind": "text",
+   "en": "<code>difficulty-reset-last-day-excess</code> · version 1, December 17, 2026 · log ratio (per period)",
+   "tr": "<code>difficulty-reset-last-day-excess</code> · versión 1, 17 de diciembre de 2026 · razón logarítmica (por periodo)"
+  },
+  {
+   "kind": "text",
+   "en": "For one difficulty period: ln of the time its last 144 block intervals took, minus a straight line through the five previous one-day windows (in logs) evaluated at the last window; minus the same quantity for window 7 from windows 2 to 6 (placebo).",
+   "tr": "Para un periodo de dificultad: ln del tiempo que tardaron sus últimos 144 intervalos entre bloques, menos una recta (en logaritmos) trazada por las cinco ventanas de un día anteriores y evaluada en la última ventana; menos la misma cantidad para la ventana 7 a partir de las ventanas 2 a 6 (placebo)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]",
+   "tr": "<b>Fórmula:</b> ln T14 − recta(ln T9..T13)(14) − [ln T7 − recta(ln T2..T6)(7)]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "tr": "<b>Cobertura:</b> Periodos de dificultad 16 a 485 (bloques 32 256 a 979 776; del 30 de diciembre de 2009 al 12 de diciembre de 2026); periodos pares confirmatorios, impares exploratorios."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Computing power inferred from random block times; network-wide, so offsetting behaviour by different miners is invisible.",
+   "tr": "<b>Limitaciones:</b> La potencia de cálculo se deduce de tiempos de bloque aleatorios; es una medida de toda la red, así que el comportamiento compensatorio de distintos mineros es invisible."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Los mineros de Bitcoin podrían frenarlo juntos. ¿Lo hicieron?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "Usada en: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Los mineros de Bitcoin podrían frenarlo juntos. ¿Lo hicieron?]"
+  },
+  {
+   "kind": "text",
+   "en": "Forward shift of the last timestamp before a difficulty reset",
+   "tr": "Desplazamiento hacia adelante de la última marca de tiempo antes de un reajuste de dificultad"
+  },
+  {
+   "kind": "text",
+   "en": "<code>difficulty-reset-timestamp-shift</code> · version 1, December 17, 2026 · seconds (per period)",
+   "tr": "<code>difficulty-reset-timestamp-shift</code> · versión 1, 17 de diciembre de 2026 · segundos (por periodo)"
+  },
+  {
+   "kind": "text",
+   "en": "For one difficulty period with last block h: ((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2, r the retarget ratio from the consensus rule; minus the same unscaled quantity averaged over the period&#x27;s other blocks.",
+   "tr": "Para un periodo de dificultad con último bloque h: ((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2, con r la razón de reajuste de la regla de consenso; menos la misma cantidad sin escalar promediada sobre los demás bloques del periodo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2",
+   "tr": "<b>Fórmula:</b> S − media_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "tr": "<b>Cobertura:</b> Periodos de dificultad 16 a 485 (bloques 32 256 a 979 776; del 30 de diciembre de 2009 al 12 de diciembre de 2026); periodos pares confirmatorios, impares exploratorios."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Header timestamps can differ from true time by up to about two hours; network-wide average.",
+   "tr": "<b>Limitaciones:</b> Las marcas de tiempo de los encabezados pueden diferir de la hora real hasta unas dos horas; promedio de toda la red."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Los mineros de Bitcoin podrían frenarlo juntos. ¿Lo hicieron?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "Usada en: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Los mineros de Bitcoin podrían frenarlo juntos. ¿Lo hicieron?]"
+  },
+  {
+   "kind": "text",
+   "en": "Six-confirmation bunching (W)",
+   "tr": "Agrupamiento en las seis confirmaciones (W)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>six-confirmation-bunching</code> · version 1, December 29, 2026 · percentage points",
+   "tr": "<code>six-confirmation-bunching</code> · versión 1, 29 de diciembre de 2026 · puntos porcentuales"
+  },
+  {
+   "kind": "text",
+   "en": "For each year (or month): the excess of coin spends at ages six and seven blocks over the counts the neighbouring ages five and eight predict, E67 = (n6 + n7) / (e6 + e7) - 1 with e6 = n5^(2/3) n8^(1/3) and e7 = n5^(1/3) n8^(2/3), minus the mean of the same single-age excess at placebo ages 4, 9, 10 and 11 (W), in percentage points.",
+   "tr": "Para cada año (o mes): el exceso de gastos de monedas a las edades de seis y siete bloques sobre los recuentos que predicen las edades vecinas cinco y ocho, E67 = (n6 + n7) / (e6 + e7) - 1 con e6 = n5^(2/3) n8^(1/3) y e7 = n5^(1/3) n8^(2/3), menos la media del mismo exceso de una sola edad en las edades placebo 4, 9, 10 y 11 (W), en puntos porcentuales."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]",
+   "tr": "<b>Fórmula:</b> W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - media_{k en 4,9,10,11} 100 * [ n_k / e_k - 1 ]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Counts the neighbouring ages predict (geometric interpolation between ages 5 and 8)",
+   "tr": "<b>Denominador:</b> Recuentos que predicen las edades vecinas (interpolación geométrica entre las edades 5 y 8)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Monthly and yearly, January 2015 to November 2026, every spend of an earlier output outside the 1-in-100 discovery sample, ages 0 to 24 blocks.",
+   "tr": "<b>Cobertura:</b> Mensual y anual, de enero de 2015 a noviembre de 2026, todo gasto de una salida anterior fuera de la muestra de descubrimiento de 1 de cada 100, a edades de 0 a 24 bloques."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Spends, not decisions; depends on the baseline (a second baseline sits 3 to 4 points lower in 2022-25); one large automated spender can create bunching; coin value is not payment value.",
+   "tr": "<b>Limitaciones:</b> Son gastos, no decisiones; depende de la línea de base (una segunda línea de base queda de 3 a 4 puntos más abajo en 2022-25); un gran gastador automatizado puede crear agrupamiento; el valor de una moneda no es el valor de un pago."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [Después de una hora, ¿se gastó el bitcoin más a menudo de lo habitual?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
+   "tr": "Usada en: <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [Después de una hora, ¿se gastó el bitcoin más a menudo de lo habitual?]"
+  },
+  {
+   "kind": "text",
+   "en": "Round in a currency, net of chance (mask-aware)",
+   "tr": "Redondo en una divisa, neto del azar (con máscara)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-currency-net-masked</code> · version 1, December 19, 2026 · percentage points of eligible outputs",
+   "tr": "<code>round-currency-net-masked</code> · versión 1, 19 de diciembre de 2026 · puntos porcentuales de las salidas elegibles"
+  },
+  {
+   "kind": "text",
+   "en": "For a currency and size bins, the sum over UTC days and round amounts (1, 2, 2.5 or 5 × 10ⁿ units at the day&#x27;s closing bitcoin price and ECB reference rate) of outputs within ±1% (log-symmetric) of the round amount minus the expected count (outputs in the bands 3–5% either side times the ratio of usable near to background widths), divided by all eligible outputs (at least 1,000 sats, not OP_RETURN) in the same bins. For currencies other than the US dollar, outputs within 5% of a round dollar amount and multiples of 0.001 BTC are set aside first and the bands masked to match.",
+   "tr": "Para una divisa y unos grupos de tamaño, la suma sobre los días UTC y los importes redondos (1, 2, 2.5 o 5 × 10ⁿ unidades al precio de cierre del bitcoin del día y al tipo de referencia del BCE) de las salidas a ±1 % (log-simétrico) del importe redondo menos el recuento esperado (salidas en las bandas del 3–5 % a cada lado por la razón entre el ancho útil cercano y el ancho de fondo), dividida por todas las salidas elegibles (de al menos 1000 sats, sin OP_RETURN) de los mismos grupos. Para las divisas distintas del dólar de EE. UU., primero se apartan las salidas a menos del 5 % de un importe redondo en dólares y los múltiplos de 0.001 BTC, y las bandas se enmascaran en consecuencia."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> Σ_days,round points (near(±1%) − background(3–5% either side) × usable near ÷ background width) ÷ eligible outputs",
+   "tr": "<b>Fórmula:</b> Σ_días,puntos redondos (cerca(±1 %) − fondo(3–5 % a cada lado) × cercanía útil ÷ ancho de fondo) ÷ salidas elegibles"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All eligible outputs (1,000 sats or more, not OP_RETURN) in the size bin",
+   "tr": "<b>Denominador:</b> Todas las salidas elegibles (1000 sats o más, sin OP_RETURN) del grupo de tamaño"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Blocks 610,000 to 979,414 (2020-01-01 to 2026-11-30), outside the 1-in-100 discovery sample; days with a closing price and an ECB reference rate.",
+   "tr": "<b>Cobertura:</b> Bloques 610 000 a 979 414 (2020-01-01 a 2026-11-30), fuera de la muestra de descubrimiento de 1 de cada 100; días con precio de cierre y tipo de referencia del BCE."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Outputs, not payments; a net excess over chance, not a count; dollar-lookalike masking removes part of each currency&#x27;s window, which the expected count corrects for.",
+   "tr": "<b>Limitaciones:</b> Son salidas, no pagos; es un exceso neto sobre el azar, no un recuento; el enmascarado de lo que se parece al dólar elimina parte de la ventana de cada divisa, algo que corrige el recuento esperado."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Sensibilidades conocidas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Weekdays only and published-rate days only leave the dollar results unchanged.",
+   "tr": "Con solo los días hábiles y solo los días con tipo publicado, los resultados en dólares no cambian."
+  },
+  {
+   "kind": "text",
+   "en": "Unmasked estimators inflate currencies near round ratios to the dollar (euro, Swiss franc, pound).",
+   "tr": "Los estimadores sin máscara inflan las divisas cercanas a razones redondas con el dólar (euro, franco suizo, libra)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-usd-net (dollars only, unmasked; Is anything priced in bitcoin, or is it all dollars?)",
+   "tr": "round-usd-net (solo dólares, sin máscara; Is anything priced in bitcoin, or is it all dollars? [¿Hay algo con precio en bitcoin o todo está en dólares?])"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [¿Coinciden los importes de Bitcoin con cifras redondas en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "Usada en: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [¿Coinciden los importes de Bitcoin con cifras redondas en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Size bin of a round amount (dollars)",
+   "tr": "Grupo de tamaño de un importe redondo (dólares)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-amount-size-bin-usd</code> · version 1, December 19, 2026 · bin",
+   "tr": "<code>round-amount-size-bin-usd</code> · versión 1, 19 de diciembre de 2026 · grupo"
+  },
+  {
+   "kind": "text",
+   "en": "The dollar value of the round amount at the day&#x27;s close: under $3,000; $3,000 to $10,000; $10,000 to $30,000; $30,000 or more. Denominators use the same bins applied to each output&#x27;s own dollar value.",
+   "tr": "El valor en dólares del importe redondo al cierre del día: menos de $3000; de $3000 a $10 000; de $10 000 a $30 000; $30 000 o más. Los denominadores usan los mismos grupos aplicados al valor en dólares propio de cada salida."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars",
+   "tr": "<b>Fórmula:</b> importe redondo × close_usd, agrupado en &lt;3000; 3000–10 000; 10 000–30 000; ≥30 000 dólares"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As round-currency-net-masked.",
+   "tr": "<b>Cobertura:</b> Igual que round-currency-net-masked."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Numerators use the round amount&#x27;s dollar value, denominators each output&#x27;s own; the two differ by up to 1%.",
+   "tr": "<b>Limitaciones:</b> Los numeradores usan el valor en dólares del importe redondo y los denominadores el de cada salida; los dos difieren hasta un 1 %."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>Definiciones alternativas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-output-usd",
+   "tr": "size-class-output-usd"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [¿Coinciden los importes de Bitcoin con cifras redondas en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "Usada en: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [¿Coinciden los importes de Bitcoin con cifras redondas en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Revealed multisig share by coin size",
+   "tr": "Proporción de multifirma revelada por tamaño de moneda"
+  },
+  {
+   "kind": "text",
+   "en": "<code>revealed-multisig-share-by-coin-size</code> · version 1, December 29, 2026 · share of spends",
+   "tr": "<code>revealed-multisig-share-by-coin-size</code> · versión 1, 29 de diciembre de 2026 · proporción de gastos"
+  },
+  {
+   "kind": "text",
+   "en": "For each period and coin-size band: the share of inputs of single-input (one-coin) transactions whose revealed spending script is classified as multisig (2-of-2, 2-of-3 or other m-of-n patterns) by the frozen spend classifier. Bands by the input&#x27;s value in bitcoin: under 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+. Count-weighted.",
+   "tr": "Para cada periodo y banda de tamaño de moneda: la proporción de entradas de transacciones de una sola entrada (una moneda) cuyo script de gasto revelado el clasificador de gastos congelado clasifica como multifirma (2 de 2, 2 de 3 u otros patrones de m de n). Bandas según el valor de la entrada en bitcoin: menos de 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+. Ponderado por recuento."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(b, era) = #single-input spends in band b revealing multisig / #single-input spends in band b",
+   "tr": "<b>Fórmula:</b> proporción(b, era) = n.º de gastos de una sola entrada en la banda b que revelan multifirma / n.º de gastos de una sola entrada en la banda b"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Single-input spends (inputs of one-coin transactions) in that coin-size band and period",
+   "tr": "<b>Denominador:</b> Gastos de una sola entrada (entradas de transacciones de una moneda) en esa banda de tamaño de moneda y periodo"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Spends from 2013-01-01 to 2025-12-17, about 99 in 100 transactions (those outside the 1-in-100 discovery sample); four periods.",
+   "tr": "<b>Cobertura:</b> Gastos del 2013-01-01 al 2025-12-17, unas 99 de cada 100 transacciones (las que quedan fuera de la muestra de descubrimiento de 1 de cada 100); cuatro periodos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Reads the written lock pattern, not how many keys signed; Taproot can hide multisig spends (most in 2023–25); a coin is not a holding and only spent coins are seen.",
+   "tr": "<b>Limitaciones:</b> Lee el patrón de bloqueo escrito, no cuántas claves firmaron; Taproot puede ocultar gastos multifirma (la mayoría en 2023–25); una moneda no es una tenencia y solo se ven las monedas gastadas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Sensibilidades conocidas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "2-of-2 not counted",
+   "tr": "2 de 2 no contado"
+  },
+  {
+   "kind": "text",
+   "en": "value-weighted",
+   "tr": "ponderado por valor"
+  },
+  {
+   "kind": "text",
+   "en": "Taproot ceiling",
+   "tr": "techo de Taproot"
+  },
+  {
+   "kind": "text",
+   "en": "dollar bands",
+   "tr": "bandas en dólares"
+  },
+  {
+   "kind": "text",
+   "en": "spends of several coins",
+   "tr": "gastos de varias monedas"
+  },
+  {
+   "kind": "text",
+   "en": "P2WSH only",
+   "tr": "solo P2WSH"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [¿Las monedas de Bitcoin más grandes tienen bloqueos con más claves?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "Usada en: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [¿Las monedas de Bitcoin más grandes tienen bloqueos con más claves?]"
+  }
+ ]
+}
