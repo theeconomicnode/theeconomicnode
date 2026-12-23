@@ -12,7 +12,7 @@ import json, re, sys
 JARGON = ['hour-old', 'sats', r'\bsat\b', 'difficulty reset', 'difficulty period', 'six-block', 'revealed', 'net of chance', 'beyond chance',
           'beyond what luck', 'placebo', 'made-up exchange', 'faint trace', 'percentage points?', '95% interval', r'\bmedian\b',
           'fee rates?', 'mining concentration', 'nearby ages', 'coins of each (?:age|size)', 'extra (?:share|spending)', r'\boutputs?\b',
-          'multiples? of', 'same-age', 'velocity', 'utxo', 'hazard', 'confirmations?', r'\bnull\b', 'unresolved', 'ruled out', 'interval']
+          'multiples? of', 'same-age', 'velocity', 'utxo', 'hazard', 'confirmations?', r'\bnull\b', 'unresolved', 'ruled out', 'interval', 'point estimates?', 'controlled for', 'network-wide', 'coarse', 'near (?:its|their) floor']
 JARGON_RE = re.compile('|'.join(JARGON), re.I)
 LIMITS = {'chart_title': 14, 'chart_subtitle': 22, 'chart_caption': 40, 'chart_alt': 55, 'chart_search_title': 14, 'study_title': 14,
           'study_finding': 30, 'study_short_answer': 35, 'study_reader_question': 18, 'study_search_title': 14, 'study_30s': 28, 'post': 60}
@@ -26,6 +26,9 @@ def problems(text, kind=''):
     if kind in LIMITS and n > LIMITS[kind]: out.append(f'{n} words (aim for {LIMITS[kind]} or fewer)')
     if kind in ('chart_subtitle', 'chart_title') and re.search(r'[;:(]|\band\b.*\band\b', t): out.append('more than one clause (one clause, no brackets)')
     if kind in ('chart_title', 'study_title') and re.match(r'(?:extra|share|change|rise|ratio|count)\b', t, re.I): out.append('opens with a measure, not the subject')
+    if kind == 'answer_part':  # answer-page texts: one idea per sentence (founder, Dec 23, 2026; NEWCOMER-WRITING.md "Answer texts")
+        for sent in re.split(r'(?<=[.?!])\s+', t):
+            if len(sent.split()) > 25: out.append(f'a sentence of {len(sent.split())} words (25 at most, one idea): "{sent[:40]}..."')
     if len(FIG.findall(t)) > 2 and kind not in ('chart_alt',): out.append(f'{len(FIG.findall(t))} figures (two at most)')
     return out
 
