@@ -1,41 +1,51 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-size-paradox",
- "post_sha256": "fff7fe822f3fdcf540ad2dfd9ce1534256465a453466fb355ecbcd8ee1859635",
+ "post_sha256": "b3d613e08e85366c29782d3121b1a6c4b597935bcc27c3b240e5faaabf387bd7",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "5a91d725f756422c16a1f691bc594ad8de2131fc0279e5d6e298f81d4bc27479",
+ "source_sha256": "a772edb58a72e7ad76a1bc5bf36f25a9dffda2ee5f4f28a8f2d34bfadaefd36b",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0565,
+ "cost_usd": 0.0593,
  "usage": {
-  "prompt_tokens": 33324,
-  "completion_tokens": 4637,
-  "total_tokens": 37961,
+  "prompt_tokens": 35180,
+  "completion_tokens": 4829,
+  "total_tokens": 40009,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4351,
+   "reasoning_tokens": 4415,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and its figures are supported. The opening and number of figures need a minor voice edit.",
+ "verdict": "Hold the Bluesky and Nostr cards: their period figures are yearly averages, not established shares of all amounts across each period.",
  "findings": [
   {
    "id": "F1",
+   "severity": "critical",
+   "rule": 4,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“In 2015–19: 21.5 of every 100; In 2022–26: 6.7 of every 100” presents the figures as shares of all amounts in each period. The study reports averages of yearly shares, not pooled period shares.",
+   "fix": "Write: “On average each year, 21.5 of every 100 in 2015–19; 6.7 of every 100 in 2022–26.”"
+  },
+  {
+   "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky part 1; Nostr part 1; X part 1",
-   "problem": "“In 2025, large bitcoin amounts...” opens directly with the finding rather than an everyday comparison or expectation and turn. The finding also uses three figures: the size threshold and both shares.",
-   "fix": "A round dollar amount can look awkward in bitcoin. In 2025, amounts over $10,000 on Bitcoin’s network were round in bitcoin far more often than in dollars: about 11 in 100. Most were round in neither. We can’t see who sent them or why."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“In 2025, large bitcoin amounts” leads directly with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with “A round $50 can look awkward in bitcoin.” Cut “We can see that.” to make room."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the rendered Bluesky and Nostr cards show the stated dots, labels and source line; only their alt text was supplied."
+ ],
  "responses": {}
 }
