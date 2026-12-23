@@ -184,6 +184,10 @@ def glossary_items(root=ROOT):   # entries without an id are keyed by their term
     return items
 
 
+sys.path.insert(0, os.path.dirname(HERE))
+from questions import INTRO as QINTRO  # noqa: E402  (the line every answer page shows under its question)
+
+
 def question_items(root=ROOT):
     """Texts of the question and Answer pages (questions.json, tools/questions.py): each plain question, per study the card (read alone) and the
     answer page's three parts (read together), plus the list page's opening."""
@@ -198,7 +202,7 @@ def question_items(root=ROOT):
         _item(items, f'{qid}:card', 'answer_part', e.get('card'), both)
         # founder, Dec 23, 2026 (card "Yes for answer pages"): the three parts under the question are read TOGETHER, as the page shows
         # them; the card stays alone because it is shared alone
-        page = (f"{e.get('ask')} What the study found. {e.get('found')} What it does not establish. {e.get('not_established')} "
+        page = (f"{e.get('ask')} {QINTRO} What the study found. {e.get('found')} What it does not establish. {e.get('not_established')} "
                 f"How to interpret this finding. {e.get('interpret')}")
         _item(items, f'{qid}:page', 'answer_page', page,
               'The reader should be able to say what was measured, what was found, what cannot be concluded and what practical reading is justified. '

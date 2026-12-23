@@ -177,6 +177,11 @@ def list_body(S, root, REG):
             f'<h2>Questions with published research</h2><div class="qgrid">{cards}</div>{nay}</div>')
 
 
+# One plain line on every answer page defining the two Bitcoin words that stopped most readers (founder, Dec 23, 2026, card "Add intro
+# line, re-read once"). The gate reads it as part of the page (tools/reader_sim/short_items.py).
+INTRO = 'Two words used below: a block is a batch of Bitcoin transactions, added about every ten minutes. A coin is one piece of bitcoin waiting to be spent.'
+
+
 def answer_body(S, root, REG, slug):
     data = load(root)
     e = data['studies'][slug]
@@ -184,6 +189,7 @@ def answer_body(S, root, REG, slug):
     base = '/research/' + slug + '/'
     return ('<div class="qa qans"><p class="kicker-top"><a href="/questions/">All questions</a> · Answer</p>'
             f'{_chip(data, e["status"])}<h1>{_e(e["ask"])}</h1>'
+            f'<p class="muted qintro">{_e(INTRO)}</p>'
             f'<h2>What the study found</h2><p>{_e(e["found"])}</p>'
             f'<h2>What it does not establish</h2><p>{_e(e["not_established"])}</p>'
             f'<h2>How to interpret this finding</h2><p>{_e(e["interpret"])}</p>'
