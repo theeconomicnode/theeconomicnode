@@ -1,6 +1,6 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "f311735bbe677017e21612d2cc074d809337807fea7d978ef2038f9574c1bf1b",
+ "post_sha256": "0884555ac0b548c32e33e80272b4adea35c9cb133aa6d1b5afe46edff5303727",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-23",
@@ -8,44 +8,44 @@
  "source_sha256": "9966256fa568c3c37c840f6dfa80628c315ac7cf40a77e4ddbd1b42df454eaf4",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.05,
+ "cost_usd": 0.0488,
  "usage": {
-  "prompt_tokens": 27381,
-  "completion_tokens": 4533,
-  "total_tokens": 31914,
+  "prompt_tokens": 27375,
+  "completion_tokens": 4282,
+  "total_tokens": 31657,
   "prompt_tokens_details": {
    "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4138,
+   "reasoning_tokens": 3886,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for correction of the image alt text. The post should also identify the finding as an average near the adjustment.",
+ "verdict": "The finding is supported, but the post should make clear that it concerns a network-wide average. The image descriptions also need a subject and date range.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“No sign that miners together slowed down enough to matter” does not say that the finding concerns average network timing near the adjustment, rather than miner activity generally.",
-   "fix": "Replace the finding sentence with: “From 2009 to 2026, the average slowdown before each new target was too small to matter.”"
+   "problem": "“We found no sign that miners together slowed down enough to matter” omits that the result is an average across the network. The average can hide what individual groups did.",
+   "fix": "From 2009 to 2026, across Bitcoin’s network, we found no slowdown big enough to matter on average."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“Bitcoin never ran more than 1.4% slower than usual” presents an average across tested periods as a limit on every slowdown. The chart shows averages for each day of the cycle, not every individual period.",
-   "fix": "Replace that sentence with: “On average, day 14 was the slowest, at 1.4% slower than usual.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt text",
+   "problem": "“Day 14 was the slowest” does not say what was slower, and the description gives no date range.",
+   "fix": "Line chart: From 2009 to 2026, Bitcoin added batches of transactions 1.4% slower than usual on the last of 14 days, on average. The dashed 5% line is for scale."
   }
  ],
  "could_not_verify": [
-  "The images themselves were not supplied, so their source lines, axis labels and date ranges cannot be checked."
+  "The shared chart image itself was not supplied, so its source line, date range, labels and caption cannot be checked."
  ],
  "responses": {}
 }

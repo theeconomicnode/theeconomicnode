@@ -2,11 +2,11 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-23, about $0.05.
 
-Hold for correction of the image alt text. The post should also identify the finding as an average near the adjustment.
+The finding is supported, but the post should make clear that it concerns a network-wide average. The image descriptions also need a subject and date range.
 
 ## Findings
 
-- **F1** (major, rule 2, Bluesky, Nostr and X, part 1): “No sign that miners together slowed down enough to matter” does not say that the finding concerns average network timing near the adjustment, rather than miner activity generally.  
-  Fix: Replace the finding sentence with: “From 2009 to 2026, the average slowdown before each new target was too small to matter.”
-- **F2** (critical, rule 1, Bluesky and Nostr, part 1 image alt): “Bitcoin never ran more than 1.4% slower than usual” presents an average across tested periods as a limit on every slowdown. The chart shows averages for each day of the cycle, not every individual period.  
-  Fix: Replace that sentence with: “On average, day 14 was the slowest, at 1.4% slower than usual.”
+- **F1** (major, rule 2, Bluesky, Nostr and X, part 1): “We found no sign that miners together slowed down enough to matter” omits that the result is an average across the network. The average can hide what individual groups did.  
+  Fix: From 2009 to 2026, across Bitcoin’s network, we found no slowdown big enough to matter on average.
+- **F2** (major, rule 8, Bluesky and Nostr, part 1 image alt text): “Day 14 was the slowest” does not say what was slower, and the description gives no date range.  
+  Fix: Line chart: From 2009 to 2026, Bitcoin added batches of transactions 1.4% slower than usual on the last of 14 days, on average. The dashed 5% line is for scale.
