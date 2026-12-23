@@ -1,459 +1,403 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "vi",
- "translation_sha256": "24e307596227644a261462bf256d81f44da4876ecc985747b66ea6e68f92fc67",
- "source_sha256": "869bfd5de29211fcb4b19b7c2ce10ddd6132a5894d3a7bcee1858ff229be91bb",
+ "translation_sha256": "d0e892422e9013c1e575d4b84bfa68075278210e4a6be42dba2ba730134cb24f",
+ "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 173507,
- "tokens_in": 42548,
- "tokens_out": 13304,
- "cost_usd": 0.1091,
+ "bytes_sent": 174082,
+ "tokens_in": 42671,
+ "tokens_out": 14317,
+ "cost_usd": 0.2285,
  "usage": {
-  "prompt_tokens": 42548,
-  "completion_tokens": 13304,
-  "total_tokens": 55852,
+  "prompt_tokens": 42671,
+  "completion_tokens": 14317,
+  "total_tokens": 56988,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 10691,
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6368,
+   "reasoning_tokens": 7983,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation omits the faster-block result from the description, makes several exact percentage comparisons read as thresholds, and blurs the distinction between an unresolved result and evidence against an effect.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish fees per unit of block space from total fees, make the chart comparisons and uncertainty labels clear on their own, and preserve the limits on what the tests establish.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Tăng khi khối đến chậm hơn” omits the finding that fees fell when blocks came faster. The standalone description also drops the explanation that blocks are batches of transactions, and “Ảnh hưởng … chưa rõ” can presuppose that the two factors had an effect.",
-   "fix": "Trong giai đoạn 2016–2024, phí trên mỗi đơn vị dung lượng khối của Bitcoin tăng khi các lô giao dịch (gọi là khối) được tạo ra chậm hơn và giảm khi chúng được tạo ra nhanh hơn. Mức biến động lớn nhất là ở phần dung lượng có phí thấp nhất. Chưa xác định được liệu việc khối đầy hay sự hiện diện của các thợ đào lớn có ảnh hưởng hay không."
+   "problem": "“Khối đầy hay thợ đào lớn: chưa xác định” drops what remains unsettled: whether full blocks or big miners matter to the observed relationship. “Phí Bitcoin theo đơn vị chỗ” also leaves the unit unclear in a standalone description.",
+   "fix": "Trong giai đoạn 2016–2024, phí trên mỗi đơn vị dung lượng khối Bitcoin tăng khi các lô giao dịch (khối) được tạo chậm hơn và giảm khi chúng được tạo nhanh hơn. Mức tăng và giảm lớn nhất nằm ở phần dung lượng có phí thấp nhất. Chưa xác định được liệu các khối đầy hay các thợ đào lớn có ảnh hưởng đến mối liên hệ này hay không."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 6,
-   "problem": "“Có những giai đoạn hai tuần tạo ra nhiều khối hơn” makes the periods, rather than Bitcoin, the things that produce blocks. The last sentence also obscures what becomes available each day.",
-   "fix": "Trong một số giai đoạn hai tuần, Bitcoin tạo ra nhiều khối hơn; trong những giai đoạn khác, Bitcoin tạo ra ít khối hơn. Ít khối hơn nghĩa là mỗi ngày có ít chỗ hơn cho các giao dịch."
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Khi Bitcoin tạo khối chậm hơn thì phí cao hơn” makes the lead finding read like an if–then rule. The English explicitly says the two went together. “Phí ở phần rẻ nhất của không gian khối” also obscures the plain reference to the lowest fees.",
+   "fix": "<b>Từ năm 2016 đến năm 2024, việc Bitcoin tạo khối chậm hơn đi kèm với mức phí cao hơn, và các mức phí thấp nhất tăng nhiều nhất.</b>"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 10,
-   "problem": "“Các khối chậm hơn” can mean individual blocks were slower rather than less frequent. “Mức phí thấp nhất” can mean the absolute minimum, rather than fees at the low end of the market.",
-   "fix": "<b>Từ năm 2016 đến năm 2024, khi so sánh các giai đoạn hai tuần, Bitcoin tạo khối chậm hơn thì phí cao hơn, và mức tăng lớn nhất là ở nhóm phí thấp nhất.</b>"
+   "segment": 14,
+   "problem": "“Một phần mười chỗ rẻ nhất của khối” can mean a tenth of the space that is already cheapest, rather than the cheapest tenth of all block space. The same issue applies to the dearest tenth.",
+   "fix": "<b>Các mức phí thấp nhất tăng nhiều nhất:</b> cao hơn khoảng 79% ở phần dung lượng chiếm một phần mười khối có mức phí thấp nhất, so với 16% ở phần một phần mười có mức phí cao nhất. Ngay cả cận dưới của mỗi <a href=\"#evidence\">khoảng ước lượng</a> cũng lớn hơn không."
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 14,
-   "problem": "“Đầu thấp … nằm trên không” does not clearly say that every interval’s lower endpoint is above zero. “Phần đắt nhất” also leaves the second tenth implicit.",
-   "fix": "<b>Phí ở nhóm thấp tăng nhiều nhất:</b> cao hơn khoảng 79% ở một phần mười dung lượng khối có phí thấp nhất và 16% ở một phần mười có phí cao nhất. Ngay cả cận dưới của mỗi <a href=\"#evidence\">khoảng</a> cũng là số dương."
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Xu hướng” can be read as a trend in fees over time. The English describes a past relationship between successive periods and explicitly distinguishes it from a forecast.",
+   "fix": "Replace “đây là một xu hướng đã quan sát được trong quá khứ” with “đây là một mối liên hệ quan sát được trong quá khứ” and “Đó là một xu hướng, không phải dự báo” with “Đó là một mối liên hệ quan sát được, không phải dự báo”."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 17,
-   "problem": "“Đầu rẻ … dịch chuyển” is a literal rendering that obscures what may have changed: fees at the low end.",
-   "fix": "Phần dưới giải thích vì sao phí ở nhóm thấp có thể đã thay đổi nhiều nhất và dữ liệu không thể cho biết những gì."
+   "segment": 23,
+   "problem": "In a standalone chart title, “Bitcoin chạy chậm hơn 10%” can be read as software or transaction processing taking longer. The percentage refers to fewer blocks per day.",
+   "fix": "Khi Bitcoin tạo ít hơn 10% số khối mỗi ngày, mức phí điển hình cao hơn khoảng 36%"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Một dạng” and “đầu rẻ dịch chuyển nhiều nhất” obscure both what was observed and which fees changed most.",
-   "fix": "Nếu bạn từng thắc mắc vì sao phí Bitcoin thay đổi, đây là một xu hướng quan sát được trong quá khứ, chứ không phải câu trả lời đầy đủ. Trong giai đoạn nghiên cứu từ năm 2016 đến năm 2024, tỷ lệ phí tăng ở những giai đoạn mà các khối được tạo ra chậm hơn so với giai đoạn liền trước, và tỷ lệ phí ở nhóm thấp thay đổi nhiều nhất. Xu hướng này không dự báo mức phí lần tới của bạn. Nó không cho thấy nguyên nhân và không nói lên ý định của bất kỳ thợ đào nào."
+   "segment": 25,
+   "problem": "In standalone alt text, “tỷ lệ phí” does not say what the fee is measured against, and “khoảng 95%” can be read as “about 95%” rather than an interval at the 95% level.",
+   "fix": "Số khối Bitcoin và phí trên mỗi đơn vị dung lượng khối: biểu đồ cột cho thấy mức phí này cao hơn bao nhiêu trong các giai đoạn hai tuần có ít khối mỗi ngày hơn 10% so với giai đoạn liền trước, từ năm 2016 đến năm 2024. Mỗi cột có một khoảng ước lượng 95%: phần có phí thấp nhất +79% (46% đến 104%), mức phí điển hình ở giữa +36% (21% đến 46%), phần có phí cao nhất +16% (8% đến 24%)."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 25,
-   "problem": "“Có ít hơn 10% số khối mỗi ngày” can mean fewer than 10% of the daily blocks, not a 10% decrease. “Đầu rẻ” and “đầu đắt” are also opaque in standalone alt text.",
-   "fix": "Nguồn cung khối và mức phí trên mỗi đơn vị dung lượng khối của Bitcoin: biểu đồ cột cho thấy mức phí cao hơn bao nhiêu trong các giai đoạn hai tuần mà số khối mỗi ngày giảm 10%, từ năm 2016 đến năm 2024. Mỗi cột kèm khoảng ước lượng 95%: nhóm phí thấp +79% (46% đến 104%), mức phí điển hình ở giữa thị trường +36% (21% đến 46%), nhóm phí cao +16% (8% đến 24%)."
+   "severity": "major",
+   "segment": 30,
+   "problem": "The duplicate alt text again uses “tỷ lệ phí” without its unit and “khoảng 95%” without identifying it as an estimate interval.",
+   "fix": "Số khối Bitcoin và phí trên mỗi đơn vị dung lượng khối: biểu đồ cột cho thấy mức phí này cao hơn bao nhiêu trong các giai đoạn hai tuần có ít khối mỗi ngày hơn 10% so với giai đoạn liền trước, từ năm 2016 đến năm 2024. Mỗi cột có một khoảng ước lượng 95%: phần có phí thấp nhất +79% (46% đến 104%), mức phí điển hình ở giữa +36% (21% đến 46%), phần có phí cao nhất +16% (8% đến 24%)."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 26,
-   "problem": "“Rẻ nhất 10%” leaves it unclear whether 10% is a share of block space or a difference in price.",
-   "fix": "10% dung lượng khối có tỷ lệ phí thấp nhất"
+   "segment": 35,
+   "problem": "“Ước lượng đã khớp mô hình” reads as estimates that matched a model, rather than estimates obtained by fitting it. “Khoảng mà chúng tôi tin ở mức 95%” is also unclear about what the lines display.",
+   "fix": "Các con số là ước lượng từ mô hình thống kê, sau khi tính đến biến động giá. Các đường mảnh biểu thị khoảng ước lượng ở mức 95%."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 28,
-   "problem": "“Đắt nhất 10%” leaves it unclear whether 10% is a share of block space or a difference in price.",
-   "fix": "10% dung lượng khối có tỷ lệ phí cao nhất"
+   "segment": 39,
+   "problem": "Read on its own, “Khoảng 95%” can mean “About 95%,” not a 95% interval.",
+   "fix": "Khoảng ước lượng 95%"
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 30,
-   "problem": "“Có ít hơn 10% số khối mỗi ngày” can mean fewer than 10% of the daily blocks, not a 10% decrease. “Đầu rẻ” and “đầu đắt” are also opaque in standalone alt text.",
-   "fix": "Nguồn cung khối và mức phí trên mỗi đơn vị dung lượng khối của Bitcoin: biểu đồ cột cho thấy mức phí cao hơn bao nhiêu trong các giai đoạn hai tuần mà số khối mỗi ngày giảm 10%, từ năm 2016 đến năm 2024. Mỗi cột kèm khoảng ước lượng 95%: nhóm phí thấp +79% (46% đến 104%), mức phí điển hình ở giữa thị trường +36% (21% đến 46%), nhóm phí cao +16% (8% đến 24%)."
+   "severity": "major",
+   "segment": 48,
+   "problem": "“Đánh dấu một phần mười chỗ rẻ nhất” does not clearly distinguish the fee-rate cutoff from a fee measured within that tenth. “Lấy giá trị điển hình trên các khối” leaves the quantity being summarized unclear.",
+   "fix": "Ở đây, chúng tôi lấy ngưỡng phí phân cách một phần mười dung lượng có phí thấp nhất của mỗi khối với phần còn lại, rồi lấy giá trị điển hình của ngưỡng đó qua các khối. Đây là một ngưỡng, không phải mức phí trung bình."
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 31,
-   "problem": "“Rẻ nhất 10%” leaves it unclear whether 10% is a share of block space or a difference in price.",
-   "fix": "10% dung lượng khối có tỷ lệ phí thấp nhất"
+   "segment": 51,
+   "problem": "“Khi mạng chạy chậm hơn” can refer to network performance or transaction delays in this standalone chart title. The 78-of-124 count is about periods with fewer blocks per day.",
+   "fix": "Mức phí điển hình của Bitcoin tăng trong 78 trên 124 giai đoạn hai tuần có ít khối mỗi ngày hơn giai đoạn liền trước"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 33,
-   "problem": "“Đắt nhất 10%” leaves it unclear whether 10% is a share of block space or a difference in price.",
-   "fix": "10% dung lượng khối có tỷ lệ phí cao nhất"
+   "segment": 52,
+   "problem": "“Hai tuần của Bitcoin” is a literal calque that leaves a standalone reader guessing what each dot compares.",
+   "fix": "Mỗi chấm so sánh số khối Bitcoin mỗi ngày và mức phí điển hình giữa một giai đoạn hai tuần và hai tuần liền trước, 2016–2024"
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 35,
-   "problem": "“Có ít hơn 10% số khối mỗi ngày so với giai đoạn liền trước” can mean less than 10% of the previous period’s count, rather than a 10% decrease.",
-   "fix": "<b>Cách đọc:</b> trong các giai đoạn hai tuần mà số khối mỗi ngày giảm 10% so với giai đoạn liền trước, tỷ lệ phí điển hình cao hơn khoảng 36%. Tỷ lệ phí ở nhóm thấp cao hơn khoảng 79%, còn ở nhóm cao thì cao hơn khoảng 16%. Các con số là ước lượng từ mô hình sau khi tính đến biến động giá. Các đường mảnh biểu thị khoảng ước lượng 95%."
+   "severity": "major",
+   "segment": 53,
+   "problem": "“Các giai đoạn càng chậm” makes the periods themselves sound slower and does not tell a standalone reader how to interpret position on the chart.",
+   "fix": "Chấm càng xa về bên phải thì số khối Bitcoin mỗi ngày càng giảm so với giai đoạn liền trước."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 48,
-   "problem": "“Đưa ra ít trên mỗi đơn vị chỗ” omits what transactions offer, and “Đầu rẻ dịch chuyển” obscures that it is the fee rate that rose.",
-   "fix": "Thị trường phí không có một mức giá duy nhất. Một số giao dịch đưa ra mức phí thấp trên mỗi đơn vị dung lượng khối; số khác đưa ra mức phí cao. Tỷ lệ phí ở nhóm thấp tăng mạnh hơn hẳn: cao hơn khoảng 79% khi các khối được tạo ra chậm hơn 10%, so với khoảng 16% ở nhóm phí cao. Tỷ lệ phí ở nhóm thấp là ngưỡng phân định một phần mười dung lượng có phí thấp nhất trong mỗi khối, không phải mức trung bình của phần đó. Chúng tôi lấy giá trị điển hình của ngưỡng này trên các khối."
+   "segment": 67,
+   "problem": "“Xu hướng trung bình” suggests a trend over time. The orange line summarizes the relationship between block production and fee rates; time is not the horizontal axis.",
+   "fix": "Đường màu cam: mối liên hệ trung bình giữa số khối mỗi ngày và mức phí. 3 cặp nằm ngoài phạm vi hiển thị được vẽ ở mép biểu đồ."
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 50,
-   "problem": "“Dạng này” and “tác động đến đầu rẻ” obscure the contrast between the observed pattern and the hypothesis about low fees.",
-   "fix": "Tuy nhiên, cần thận trọng. Xu hướng này không cho biết liệu cạnh tranh thông thường hay yếu tố khác đang tác động. Nếu thợ đào giữ lại chỗ trong khối, nhóm phí thấp cũng có thể bị ảnh hưởng trước tiên."
+   "segment": 68,
+   "problem": "The duplicate alt text again says “các giai đoạn càng chậm” rather than explaining that dots farther right represent larger declines in blocks per day.",
+   "fix": "Chấm càng xa về bên phải thì số khối Bitcoin mỗi ngày càng giảm so với giai đoạn liền trước."
   },
   {
    "id": "F16",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "“Ít hơn 20%” can mean below 20%, not a decrease of 20% on the chart axis.",
-   "fix": "giảm 20%"
+   "severity": "major",
+   "segment": 81,
+   "problem": "“Xu hướng trung bình” again makes the fitted relationship sound like a time trend.",
+   "fix": "Đường màu cam: mối liên hệ trung bình giữa số khối mỗi ngày và mức phí. 3 cặp được vẽ ở mép biểu đồ."
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 55,
-   "problem": "“Ít hơn 10%” can mean below 10%, not a decrease of 10% on the chart axis.",
-   "fix": "giảm 10%"
+   "severity": "major",
+   "segment": 82,
+   "problem": "“Các chấm nghiêng lên” sounds as though the individual dots are tilted. The English describes the upward pattern formed by their positions.",
+   "fix": "Các chấm tạo thành một dải chếch lên về phía bên phải."
   },
   {
    "id": "F18",
-   "severity": "critical",
-   "segment": 57,
-   "problem": "“Nhiều hơn 20%” can mean above 20%, not an increase of 20% on the chart axis.",
-   "fix": "tăng 20%"
+   "severity": "major",
+   "segment": 87,
+   "problem": "“Pool” is introduced without saying what it is, and “giá dao động mạnh” adds a magnitude qualifier to “a price swing.”",
+   "fix": "Việc thợ đào hoặc nhóm khai thác (pool) hạn chế dung lượng dành cho giao dịch cũng có thể làm phí tăng và ảnh hưởng trước tiên đến các giao dịch có mức phí thấp nhất. Một yếu tố tác động đồng thời đến hoạt động khai thác và nhu cầu, chẳng hạn hoạt động đột ngột tăng lên khi giá biến động, cũng có thể tạo ra mối liên hệ giữa hai yếu tố này."
   },
   {
    "id": "F19",
-   "severity": "major",
-   "segment": 67,
-   "problem": "“Dạng trung bình” does not identify what the orange line shows, and “ngoài rìa … tại rìa” obscures that the three pairs are outside the plotted range and shown at its edge.",
-   "fix": "Đường màu cam: xu hướng trung bình. 3 cặp nằm ngoài phạm vi hiển thị được vẽ ở mép biểu đồ."
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Chưa xác định được câu trả lời cho cả hai câu hỏi” can mean the data did not answer both questions, leaving open that it answered one. “Did not settle either” says neither question was settled.",
+   "fix": "Dữ liệu chưa cho phép trả lời dứt khoát câu hỏi nào trong hai câu hỏi này."
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 69,
-   "problem": "“Ít hơn 20%” can mean below 20%, not a decrease of 20% on the chart axis.",
-   "fix": "giảm 20%"
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Các chu kỳ của 2027, vốn chưa ai thấy” makes the calendar periods themselves the thing nobody has seen. The limitation is that nobody has seen the data from those periods.",
+   "fix": "Khi kiểm định bằng dữ liệu chưa ai xem từ các chu kỳ của năm 2027, liệu phí có còn tăng khi các khối được tạo chậm hơn không?"
   },
   {
    "id": "F21",
    "severity": "critical",
-   "segment": 71,
-   "problem": "“Nhiều hơn 20%” can mean above 20%, not an increase of 20% on the chart axis.",
-   "fix": "tăng 20%"
+   "segment": 112,
+   "problem": "“Có thể ít có khả năng thay đổi” can mean a low probability of any change. The English says the amount of response may have been limited near the floor.",
+   "fix": "Mức phí ở giữa thị trường phần lớn nằm ở mức sàn (mức phí trên mỗi đơn vị dung lượng thấp nhất quan sát được trong dữ liệu). Ở mức đó, phí có thể chỉ còn ít dư địa để thay đổi theo nguồn cung."
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 81,
-   "problem": "“Dạng trung bình” does not identify the orange line as the average pattern.",
-   "fix": "Đường màu cam: xu hướng trung bình. 3 cặp được vẽ ở mép biểu đồ."
+   "segment": 116,
+   "problem": "“Bộ chạy riêng” does not clearly identify a separate script for the new test, and “trước khi thấy các giai đoạn đó” sounds like seeing calendar periods rather than examining their data.",
+   "fix": "Phép kiểm định trên dữ liệu các chu kỳ năm 2027 sẽ có tập lệnh riêng và các quy tắc được ấn định trước khi xem dữ liệu của các chu kỳ đó. Phép kiểm định này sẽ được công bố trong một phiên bản mới có ghi ngày, còn phiên bản hiện tại vẫn được giữ lại."
   },
   {
    "id": "F23",
    "severity": "critical",
-   "segment": 82,
-   "problem": "“Cao hơn khoảng 36% khi có ít hơn 10% số khối mỗi ngày” can attach the modeled estimate to less than 10% of daily blocks rather than a 10% decrease.",
-   "fix": "Đường màu cam biểu thị một ước lượng riêng, sau khi tính đến biến động giá: tỷ lệ phí điển hình cao hơn khoảng 36% khi số khối mỗi ngày giảm 10%."
+   "segment": 129,
+   "problem": "“Khoảng 95% từ 21% đến 46%” can make 95% sound like an approximate estimate rather than the level attached to the interval with endpoints 21% and 46%.",
+   "fix": "(khoảng ước lượng 95%: từ 21% đến 46%)"
   },
   {
    "id": "F24",
    "severity": "major",
-   "segment": 87,
-   "problem": "“Việc chọn ai được vào khối” suggests that people, rather than transactions, are selected for inclusion.",
-   "fix": "Việc đặt mức phí, việc lựa chọn giao dịch để đưa vào khối và việc giữ lại chỗ đều là những cơ chế có thể xảy ra ở đây; không cơ chế nào được quan sát thấy."
+   "segment": 132,
+   "problem": "“Kết quả không đồng nhất” suggests heterogeneous effects rather than a mix of supported and unresolved hypotheses. “Một phân tích trên cùng lịch sử đã đóng băng” can also attach the freeze to the historical data rather than to the analysis.",
+   "fix": "Replace “Kết quả không đồng nhất:” with “Một số giả thuyết được ủng hộ, một số vẫn chưa xác định:”. Replace “Một phân tích trên cùng lịch sử đã đóng băng (P020), không mù và không phải xác nhận bằng dữ liệu giữ lại: mọi khối đã được xem xét trong phần khám phá.” with “Đây là một phân tích (P020) đã được đóng băng và sử dụng lại dữ liệu lịch sử đã khảo sát; đây không phải phép kiểm định mù hay xác nhận bằng dữ liệu giữ lại, vì mọi khối đều đã được xem xét ở giai đoạn thăm dò.”"
   },
   {
    "id": "F25",
    "severity": "critical",
-   "segment": 88,
-   "problem": "“Mức giữa của các năm nghiên cứu” can refer to the middle year rather than the median share of full blocks. “Không phân định được cả hai” can mean the data did not distinguish the two predictions, rather than that neither question was settled.",
-   "fix": "Tác động có mạnh hơn khi các khối đầy hơn không (tức khi tỷ lệ khối đầy cao hơn trung vị của tỷ lệ này trong giai đoạn nghiên cứu)? Tác động có mạnh hơn khi một vài pool khai thác lớn tìm ra phần lớn các khối không? Dữ liệu không cho phép kết luận về câu hỏi nào trong hai câu hỏi này."
+   "segment": 136,
+   "problem": "“Không có dữ liệu dành riêng để xác nhận” can be read as saying no data have been set aside at all. The disclosure is about this run: it was not a confirmation on held-out data. “Bộ chạy cho một năm” also obscures what must be versioned, tested and timestamped.",
+   "fix": "Replace the heading with “<b>Không phải phép kiểm định mù, cũng không phải xác nhận bằng dữ liệu giữ lại:</b>”. Replace “Bộ chạy cho một năm” with “Tập lệnh kiểm định dành cho dữ liệu của một năm”."
   },
   {
    "id": "F26",
    "severity": "critical",
-   "segment": 110,
-   "problem": "“Việc hạn chế sẽ làm phí nhạy hơn” casts the conditional prediction as a future effect without stating the condition. “Phép kiểm định chưa giải quyết được dự đoán đó” obscures that the test result was unresolved.",
-   "fix": "Không. Nghiên cứu cũng không cho thấy họ không làm vậy. Chúng tôi kiểm định dự đoán sau: nếu thợ đào hạn chế dung lượng khối, phí sẽ nhạy hơn với nhịp tạo khối khi hoạt động khai thác tập trung. Kết quả kiểm định vẫn chưa xác định, và nghiên cứu này không đo lường ý định của bất kỳ ai."
+   "segment": 137,
+   "problem": "“Điều sẽ làm thay đổi cách đọc kinh tế” presents “would change” as a future effect without stating the condition. These are thresholds for a hypothetical change in interpretation.",
+   "fix": "Các ngưỡng này dựa trên mức tác động mà nếu đạt tới thì cách diễn giải về mặt kinh tế sẽ thay đổi, nhưng chúng không được đặt ra trong điều kiện mù."
   },
   {
    "id": "F27",
    "severity": "major",
-   "segment": 112,
-   "problem": "“Chúng có thể có ít chỗ để phản ứng” sounds as though fees had little physical block space. The limitation is that fee rates near the floor may have had little scope to change.",
-   "fix": "Tỷ lệ phí ở giữa thị trường phần lớn nằm ở mức sàn (mức thấp nhất thấy được trong dữ liệu), nên có thể khó thay đổi nhiều khi nguồn cung thay đổi."
+   "segment": 139,
+   "problem": "“Mọi thứ tự giữa p10 và trung vị” does not clearly convey the distinction between testing a contrast and merely ranking point estimates.",
+   "fix": "H1b chỉ kiểm định chênh lệch giữa p10 và p90 (nhận định p10 cao hơn hay thấp hơn trung vị chỉ dựa trên so sánh các ước lượng điểm)."
   },
   {
    "id": "F28",
-   "severity": "critical",
-   "segment": 129,
-   "problem": "“Bitcoin tạo ra ít hơn 10% số khối mỗi ngày” can mean Bitcoin produced less than 10% of the daily blocks. The estimate is for a 10% decrease in daily block production.",
-   "fix": "từ năm 2016 đến năm 2024, khi số khối Bitcoin được tạo ra mỗi ngày giảm 10%,"
+   "severity": "major",
+   "segment": 141,
+   "problem": "“Sàn giao dịch gộp lô” reads as exchanges combining existing batches, not batching transactions. “Lượng một khối chứa” leaves out what can change: how much transaction data fits in a block.",
+   "fix": "Mức phí mặc định của ví và việc điều chỉnh mức phí, việc các sàn giao dịch gộp nhiều giao dịch vào một lô và nhu cầu sử dụng dịch vụ, việc tăng phí và chọn gói giao dịch, cũng như các thay đổi giao thức như SegWit, đều có thể làm thay đổi cơ cấu mức phí của các giao dịch được xác nhận hoặc lượng dữ liệu giao dịch có thể đưa vào một khối. Một số yếu tố trong đó chủ yếu ảnh hưởng đến phân khúc phí thấp."
   },
   {
    "id": "F29",
-   "severity": "major",
-   "segment": 130,
-   "problem": "The formal outcome “unresolved” is rendered as “chưa giải quyết được” rather than the fixed “chưa xác định,” and the repeated “theo kịch bản theo kịch bản” obscures the two distinct concentration scenarios.",
-   "fix": "H2 chênh lệch theo mức đầy, tính theo tỷ lệ của |độ dốc| -49% (-144% đến +14%): <b>chưa xác định</b>. H3 tương tác với độ tập trung khi HHI tăng một khoảng tứ phân vị, tính theo tỷ lệ của |độ dốc|: kịch bản cận dưới +44% (-13% đến +148%), chưa xác định; kịch bản cận trên +28% (+12% đến +199%), ngược chiều; kết quả chung <b>chưa xác định</b>."
+   "severity": "critical",
+   "segment": 142,
+   "problem": "“Không lớp nào thay đổi” says the classes themselves did not change. The audit found that no result needed to change its assigned class.",
+   "fix": "Vì vậy, quy tắc của giao thức về tỷ lệ 2,5% lượt lấy mẫu lại cho kết quả không xác định không được kích hoạt, và không kết quả nào phải đổi phân loại."
   },
   {
    "id": "F30",
    "severity": "major",
-   "segment": 132,
-   "problem": "“Hỗn hợp” reads as a mixture rather than a result with some findings supported and others unresolved. “H3 chưa giải quyết được” does not use the fixed outcome label in the decision rule.",
-   "fix": "Use “Kết quả không đồng nhất:” for “Hỗn hợp:”; “vẫn chưa xác định” for “vẫn chưa giải quyết được”; and “nếu H3 có kết quả chưa xác định” in the decision rule."
+   "segment": 146,
+   "problem": "“Tỷ lệ phí trung vị của khối” sounds like the median fee rate of a particular block. The reported coefficient compares period measures built from block statistics; “trên mỗi điểm log số khối mỗi ngày” also obscures that the denominator is a change between periods.",
+   "fix": "Trong giai đoạn 2016–2024, khi so sánh các chu kỳ độ khó liên tiếp và kiểm soát lợi suất giá, mức phí trung vị tính theo khối thay đổi -2,89 điểm log ứng với mỗi điểm log thay đổi của số khối mỗi ngày (-3,62 đến -1,82)."
   },
   {
    "id": "F31",
-   "severity": "major",
-   "segment": 133,
-   "problem": "The passage defines the official classes but calls “unresolved” “chưa giải quyết được,” departing from the glossary and making it harder to match the definition to the status labels.",
-   "fix": "Các thuật ngữ chúng tôi dùng: “được ủng hộ”, “chưa xác định” và “không được ủng hộ” là các loại kết quả mà giao thức đã quy định trước khi chạy phép kiểm định."
+   "severity": "critical",
+   "segment": 153,
+   "problem": "“Đếm các khối không có nhãn ... là các thợ đào riêng” conflates blocks with miners and does not explicitly say that the first scenario assigns each untagged block to a different miner.",
+   "fix": "Chúng tôi gán các khối không có nhãn theo hai cách: coi mỗi khối là do một thợ đào khác nhau tìm ra, hoặc coi tất cả các khối đó là do cùng một thợ đào tìm ra. Đây là các kịch bản gán khối, không phải các cận của độ tập trung thực tế."
   },
   {
    "id": "F32",
    "severity": "critical",
-   "segment": 136,
-   "problem": "“Không giữ lại dữ liệu” can mean data were not retained. The disclosure is that no data were set aside for independent confirmation.",
-   "fix": "<b>Không phải phép kiểm định mù, không dùng dữ liệu dành riêng để xác nhận:</b>"
+   "segment": 156,
+   "problem": "“Có ít hơn 100 khối với ít nhất hai giao dịch” does not clearly attach the two-transaction minimum to each of the 100 qualifying blocks.",
+   "fix": "Loại các chu kỳ có khoảng thời gian không dương hoặc không có đủ 100 khối đạt điều kiện, tức là mỗi khối có ít nhất hai giao dịch."
   },
   {
    "id": "F33",
    "severity": "critical",
-   "segment": 139,
-   "problem": "“Rơi khỏi các khối đã xác nhận” suggests that transactions already in confirmed blocks were removed. The proposed mechanism is that lower-fee transactions are not included in those blocks in the first place.",
-   "fix": "Việc các giao dịch có phí thấp hơn không được đưa vào những khối được xác nhận có thể làm p10 của khối tăng ngay cả khi không ai thay đổi mức phí đưa ra. Vì vậy, cả việc đặt mức phí lẫn việc lựa chọn giao dịch đều là những cơ chế có thể xảy ra."
+   "segment": 159,
+   "problem": "“Trung vị của cửa sổ (0,095)” leaves the statistic to which 0,095 refers unspecified. It is the median full-block share within the test window.",
+   "fix": "Ngưỡng chia các chu kỳ thành hai nhóm đầy hơn và ít đầy hơn được cố định tại trung vị của tỷ lệ khối đầy trong giai đoạn kiểm định (0,095)."
   },
   {
    "id": "F34",
-   "severity": "major",
-   "segment": 141,
-   "problem": "“Các tỷ lệ phí được xác nhận” makes fee rates the objects of confirmation. It is the transactions that are confirmed; their fee rates are what may change in composition.",
-   "fix": "có thể làm thay đổi cơ cấu tỷ lệ phí của các giao dịch được xác nhận hoặc lượng dữ liệu mà một khối chứa được; một số yếu tố chủ yếu tác động đến nhóm phí thấp."
+   "severity": "critical",
+   "segment": 160,
+   "problem": "“Mỗi khối ... là một thợ đào riêng” and “tất cả chúng là một thợ đào” equate blocks with miners. These are hypothetical assignments of block production to miners, not identifications.",
+   "fix": "Cận dưới: coi mỗi khối không có thẻ hoặc có thẻ không khớp với danh sách là do một thợ đào khác nhau tìm ra. Cận trên: coi tất cả các khối đó là do cùng một thợ đào riêng biệt tìm ra."
   },
   {
    "id": "F35",
-   "severity": "major",
-   "segment": 143,
-   "problem": "“H2 chưa giải quyết được” does not use the fixed label for H2’s outcome and reads as though the hypothesis itself could not solve something.",
-   "fix": "nhưng kết quả của H2 vẫn chưa xác định"
+   "severity": "critical",
+   "segment": 191,
+   "problem": "“Các khoảng độ tập trung” can make the reported ranges sound like intervals for concentration itself. They are intervals for the estimated concentration interaction.",
+   "fix": "Các khoảng ước lượng cho tương tác với độ tập trung được tính với độ dốc ở mẫu số được giữ cố định."
   },
   {
    "id": "F36",
    "severity": "major",
-   "segment": 145,
-   "problem": "“Chuỗi” is left unexplained at its first use, so a general reader may not know which record the observation counts from.",
-   "fix": "một quan sát đếm những gì được ghi trên chuỗi (tức chuỗi khối của Bitcoin)"
+   "segment": 197,
+   "problem": "“Tháng Tám” spells out a month that the English gives in digits. “Ngân hàng Canada” also translates the institutional name in the linked citation instead of retaining it.",
+   "fix": "Use “tháng 8 và tháng 11 năm 2017” and keep the citation as “Brown, Chiu và Koeppl (Bank of Canada, 2022)”."
   },
   {
    "id": "F37",
-   "severity": "major",
-   "segment": 148,
-   "problem": "“Chưa phân định” is a different status label for “Unresolved” from both the glossary and other parts of the translation.",
-   "fix": "<b>Chưa xác định</b>"
+   "severity": "critical",
+   "segment": 197,
+   "problem": "“Không phải một độ co giãn cầu đã được xác định” does not clearly preserve the econometric distinction between calculating a reciprocal and identifying demand elasticity from a research design.",
+   "fix": "(nghịch đảo của nó, khoảng 0,35, chỉ là kết quả của phép tính số học, không phải độ co giãn của cầu được nhận dạng từ thiết kế nghiên cứu)"
   },
   {
    "id": "F38",
    "severity": "major",
-   "segment": 149,
-   "problem": "“Chưa phân định” is a different status label for “Unresolved” from both the glossary and other parts of the translation.",
-   "fix": "Use <b>Chưa xác định</b> in the heading and “kết quả chung vẫn chưa xác định theo quy tắc đã định trước” at the end."
+   "segment": 198,
+   "problem": "“Độ tập trung của pool” can be read as concentration within an individual pool. The test concerns how concentrated block production is across mining pools.",
+   "fix": "“một dự đoán có thể kiểm định của giả thuyết hạn chế dung lượng khối: mức phí phản ứng mạnh hơn với nguồn cung khi việc tạo khối tập trung hơn vào một số nhóm khai thác”"
   },
   {
    "id": "F39",
    "severity": "major",
-   "segment": 185,
-   "problem": "The decision cell uses “chưa giải quyết được” instead of the fixed “unresolved” label.",
-   "fix": "<b>chưa xác định</b>"
+   "segment": 217,
+   "problem": "“Mỗi khối chứa một lượng giới hạn” leaves the quantity unnamed immediately after “gửi bitcoin,” so it can be read as a cap on the amount of bitcoin in a block rather than on block capacity.",
+   "fix": "Dung lượng của mỗi khối có giới hạn"
   },
   {
    "id": "F40",
-   "severity": "major",
-   "segment": 186,
-   "problem": "“Nhất quán” can be read as agreement between the two scenarios rather than compatibility with the restriction prediction. “Chưa giải quyết được” also departs from the outcome label used in the glossary.",
-   "fix": "Năm loại kết quả loại trừ lẫn nhau cho mỗi kịch bản; kết quả chung chỉ là “phù hợp với dự đoán về việc hạn chế dung lượng” nếu ở cả hai kịch bản, tương tác đủ lớn và cùng chiều với dự đoán đó. Kết quả chỉ là “không được ủng hộ” nếu cả hai đều cho kết quả ngược chiều hoặc không có tương tác đủ lớn; các trường hợp còn lại là “chưa xác định”."
+   "severity": "critical",
+   "segment": 220,
+   "problem": "“Số khối ... mỗi ngày trong từng giai đoạn hai tuần” can read as a plot of individual daily counts. Each plotted value is a blocks-per-day rate for an entire two-week period.",
+   "fix": "Số khối Bitcoin trung bình mỗi ngày trong từng giai đoạn hai tuần, 2016–2024. Mỗi khối là một lô giao dịch; Bitcoin thêm khoảng một khối sau mỗi mười phút."
   },
   {
    "id": "F41",
-   "severity": "major",
-   "segment": 187,
-   "problem": "“Chưa giải quyết được” does not match the fixed outcome label for the lower-bound scenario.",
-   "fix": "Kịch bản cận dưới: +44% (-13% đến +148%), chưa xác định. Kịch bản cận trên: +28% (+12% đến +199%), ngược chiều."
+   "severity": "critical",
+   "segment": 231,
+   "problem": "“Không phải bằng chứng rằng” says the association is not evidence of causation. The English makes the narrower statement that it is not proof of causation.",
+   "fix": "Đây là một mối liên hệ, không chứng minh rằng việc các khối được tạo chậm hơn đã làm mức phí tăng."
   },
   {
    "id": "F42",
    "severity": "major",
-   "segment": 188,
-   "problem": "The decision cell uses “chưa giải quyết được” instead of the fixed “unresolved” label.",
-   "fix": "<b>chưa xác định</b>"
+   "segment": 233,
+   "problem": "“Tỷ lệ phí đánh dấu một phần mười” does not say what the cutoff separates. “Tỷ lệ phí cho một phần mười đắt nhất” can then sound like a fee averaged over that tenth.",
+   "fix": "Chúng tôi đo phản ứng tại ba điểm: ngưỡng phí phân cách một phần mười dung lượng có phí thấp nhất của mỗi khối với phần còn lại (một ngưỡng, không phải mức trung bình), mức phí ở giữa và ngưỡng phí tương ứng với một phần mười dung lượng có phí cao nhất."
   },
   {
    "id": "F43",
    "severity": "critical",
-   "segment": 197,
-   "problem": "“Độ dốc trung vị 2,9” can mean the median of a set of slopes. The comparison is with the estimated slope for the median fee rate.",
-   "fix": "Độ dốc 2,9 ứng với tỷ lệ phí trung vị trong nghiên cứu của chúng tôi lớn hơn khoảng đó"
+   "segment": 235,
+   "problem": "“Không quan sát được” says the researchers could not observe the listed items. The English says they did not observe them, without asserting that observation was impossible.",
+   "fix": "Chúng tôi không quan sát các mức phí được đề nghị, các giao dịch đang chờ hay thời gian chờ, nên đây là những khả năng, không phải phát hiện"
   },
   {
    "id": "F44",
-   "severity": "critical",
-   "segment": 198,
-   "problem": "“Các cặp hai tuần” can make each pair sound two weeks long. “Dự đoán vận hành của việc hạn chế năng lực” also obscures that the study tested a specific prediction of the capacity-restriction hypothesis.",
-   "fix": "Nghiên cứu này đo mối quan hệ giữa nguồn cung khối và phí ở ba điểm trên thị trường phí, dựa trên các cặp giai đoạn hai tuần đủ điều kiện từ năm 2016 đến năm 2024. Nghiên cứu cũng kiểm định một dự đoán cụ thể của giả thuyết hạn chế dung lượng khối: phản ứng của phí mạnh hơn khi hoạt động khai thác tập trung hơn. Kết quả theo hai kịch bản gán khối vẫn chưa xác định được điều đó."
+   "severity": "major",
+   "segment": 242,
+   "problem": "“Các chấm kèm khoảng chúng tôi tin ở mức 95%” does not clearly tell a standalone reader that the dots are estimates and the ranges express their uncertainty.",
+   "fix": "Các chấm biểu thị ước lượng, kèm khoảng ước lượng 95%, cho giai đoạn 2016–2024. Không khoảng nào cho phép kết luận rằng phí Bitcoin tăng nhiều hơn khi các khối (lô giao dịch) đầy hơn hoặc khi một vài thợ đào lớn tạo ra phần lớn số khối."
   },
   {
    "id": "F45",
-   "severity": "critical",
-   "segment": 205,
-   "problem": "“Ít hơn 10% số khối mỗi ngày” can mean less than 10% of the daily count rather than a 10% decline.",
-   "fix": "Tỷ lệ phí khi số khối mỗi ngày giảm 10%"
+   "severity": "major",
+   "segment": 248,
+   "problem": "The duplicate alt text again uses “khoảng chúng tôi tin ở mức 95%” without clearly identifying what the dots and intervals represent.",
+   "fix": "Các chấm biểu thị ước lượng, kèm khoảng ước lượng 95%, cho giai đoạn 2016–2024. Không khoảng nào cho phép kết luận rằng phí Bitcoin tăng nhiều hơn khi các khối (lô giao dịch) đầy hơn hoặc khi một vài thợ đào lớn tạo ra phần lớn số khối."
   },
   {
    "id": "F46",
-   "severity": "critical",
-   "segment": 215,
-   "problem": "“Khi có ít hơn 10% số khối mỗi ngày” gives a different comparison from the one used in the formula: a 10% reduction in daily blocks.",
-   "fix": "Cột cuối diễn giải độ dốc theo cách dùng trong bài: khi số khối mỗi ngày giảm 10%, tỷ lệ phí thay đổi 100 × (0,9<sup>b</sup> − 1) phần trăm."
+   "severity": "major",
+   "segment": 258,
+   "problem": "As a column heading, “Khoảng 95%” can be read as “About 95%” rather than as the interval level.",
+   "fix": "Khoảng ước lượng 95%"
   },
   {
    "id": "F47",
    "severity": "major",
-   "segment": 221,
-   "problem": "“Các giai đoạn hai tuần thực tế chạy cao hơn hẳn và thấp hơn hẳn” makes the periods themselves run above or below the target. The alt text should say that the daily block rate is what varies.",
-   "fix": "Các quy tắc của Bitcoin đặt mục tiêu duy trì 144 khối (lô giao dịch) mỗi ngày. Đường biểu diễn cho thấy số khối mỗi ngày trong các giai đoạn hai tuần thực tế có lúc cao hơn hẳn, có lúc thấp hơn hẳn mức đó."
+   "segment": 269,
+   "problem": "“Kết quả phẳng” is an opaque calque and can suggest fees stayed flat over time. It refers to the estimated near-zero response to the pace of block production.",
+   "fix": "Các số đếm này không cho thấy phí không thể phản ứng, cũng không cho thấy mức sàn là nguyên nhân khiến phản ứng ước tính của phí với nhịp tạo khối gần bằng không."
   },
   {
    "id": "F48",
    "severity": "major",
-   "segment": 223,
-   "problem": "“Các giai đoạn hai tuần thực tế chạy cao hơn hẳn và thấp hơn hẳn” makes the periods themselves run above or below the target. The alt text should say that the daily block rate is what varies.",
-   "fix": "Các quy tắc của Bitcoin đặt mục tiêu duy trì 144 khối (lô giao dịch) mỗi ngày. Đường biểu diễn cho thấy số khối mỗi ngày trong các giai đoạn hai tuần thực tế có lúc cao hơn hẳn, có lúc thấp hơn hẳn mức đó."
+   "segment": 271,
+   "problem": "“Các chấm nghiêng từ dưới bên trái lên trên bên phải” describes the dots as tilted rather than describing their collective arrangement.",
+   "fix": "Nhìn chung, các chấm tạo thành một dải từ góc dưới bên trái lên góc trên bên phải: nhịp tạo khối chậm hơn đi kèm với mức phí cao hơn."
   },
   {
    "id": "F49",
    "severity": "critical",
-   "segment": 231,
-   "problem": "“Ít hơn một phần mười số khối mỗi ngày” can mean fewer than one tenth of the usual daily blocks, rather than one tenth fewer.",
-   "fix": "Tỷ lệ phí cao hơn khoảng một phần ba khi số khối mỗi ngày giảm một phần mười — đó là một mức tăng lớn."
+   "segment": 273,
+   "problem": "“Không phải một nguyên nhân hay một phản ứng giá đã được đo” can sound as though fee rates were not measured. The limitation is that measuring co-movement did not measure a price response to a change in supply or establish a cause.",
+   "fix": "Điều đó phù hợp với tình trạng khan hiếm dung lượng khối, nhưng nghiên cứu chỉ cho thấy một mối liên hệ: nó không xác định nguyên nhân và không đo được giá phản ứng ra sao trước thay đổi của nguồn cung."
   },
   {
    "id": "F50",
-   "severity": "critical",
-   "segment": 234,
-   "problem": "“Chênh lệch … vẫn giữ nguyên” claims that the size of the gap stayed the same. The English says the gap persisted across the checks, not that it was unchanged in magnitude.",
-   "fix": "Chênh lệch giữa nhóm phí thấp và nhóm phí cao vẫn xuất hiện trong từng kiểm tra bổ sung được liệt kê ở mục Các phân tích độ nhạy."
+   "severity": "major",
+   "segment": 275,
+   "problem": "“Giá dao động mạnh” adds strength not present in “a price swing,” narrowing the example of a possible common influence to large price moves.",
+   "fix": "chẳng hạn khi hoạt động đột ngột tăng lên trong lúc giá biến động"
   },
   {
    "id": "F51",
-   "severity": "critical",
-   "segment": 237,
-   "problem": "“26 cặp hai tuần” can read as 26 pairs that last two weeks each. Two weeks is the length of each period in the pair.",
-   "fix": "Kiểm tra ngoài mẫu thực sự đầu tiên được lên kế hoạch cho năm 2027 và chưa được thực hiện. Một năm chỉ cho khoảng 26 cặp giai đoạn hai tuần, nên kiểm tra này có thể không cho kết luận dứt khoát."
+   "severity": "major",
+   "segment": 276,
+   "problem": "“Độ tập trung của pool” again suggests concentration within a pool, while “chỉ theo hướng ngược với việc hạn chế” is unclear about what the extra check pointed against: the restriction prediction.",
+   "fix": "Replace “liệu tác động có lớn dần theo độ tập trung của pool hay không” with “liệu tác động có mạnh hơn khi việc tạo khối tập trung hơn vào một số nhóm khai thác hay không”. Replace “chỉ theo hướng ngược với việc hạn chế” with “cho kết quả theo chiều ngược với dự đoán về việc hạn chế dung lượng khối”."
   },
   {
    "id": "F52",
-   "severity": "major",
-   "segment": 239,
-   "problem": "“Nếu có gì thì” is an opaque calque of “if anything,” obscuring that the point estimates lean toward a weaker response without settling the matter. The final bold status also departs from the glossary.",
-   "fix": "Ở cả hai cách đo, các ước lượng đi ngược chiều với dự đoán về việc hạn chế dung lượng: nếu có khác biệt, các ước lượng nghiêng về phía phản ứng yếu hơn khi hoạt động khai thác tập trung hơn. Use <b>chưa xác định</b> for the final status."
-  },
-  {
-   "id": "F53",
    "severity": "critical",
-   "segment": 240,
-   "problem": "“Không làm phí tăng nhiều hơn một cách rõ ràng” puts the negation on the fee increase and can read as a negative finding. The intended result is that a greater increase was not clear from the evidence.",
-   "fix": "Chưa rõ phí Bitcoin có tăng nhiều hơn khi các khối đầy hơn hay không"
-  },
-  {
-   "id": "F54",
-   "severity": "critical",
-   "segment": 241,
-   "problem": "“Không rõ ràng đi cùng với phí cao hơn” can read as a finding of no association rather than uncertainty about the association.",
-   "fix": "Khối là các lô giao dịch của Bitcoin. Chưa rõ liệu các khối đầy hơn có đi kèm với phí cao hơn hay không."
-  },
-  {
-   "id": "F55",
-   "severity": "critical",
-   "segment": 242,
-   "problem": "“Phí không tăng nhiều hơn một cách rõ ràng” can read as evidence against a larger rise. Neither question was settled.",
-   "fix": "Các điểm ước lượng kèm khoảng 95% cho giai đoạn 2016–2024: chưa rõ phí có tăng nhiều hơn khi các khối (lô giao dịch) đầy hơn hoặc khi một vài thợ đào lớn tạo ra phần lớn số khối hay không. Không khoảng nào cho phép kết luận dứt khoát."
-  },
-  {
-   "id": "F56",
-   "severity": "critical",
-   "segment": 248,
-   "problem": "“Phí không tăng nhiều hơn một cách rõ ràng” can read as evidence against a larger rise. Neither question was settled.",
-   "fix": "Các điểm ước lượng kèm khoảng 95% cho giai đoạn 2016–2024: chưa rõ phí có tăng nhiều hơn khi các khối (lô giao dịch) đầy hơn hoặc khi một vài thợ đào lớn tạo ra phần lớn số khối hay không. Không khoảng nào cho phép kết luận dứt khoát."
-  },
-  {
-   "id": "F57",
-   "severity": "major",
-   "segment": 254,
-   "problem": "“Thước đo cao” and “thước đo thấp” do not identify the upper- and lower-bound scenarios, or make clear that the intervals are what lie to the right of or cross zero. “Cùng cho một kết quả” can also suggest numerically identical results.",
-   "fix": "Với độ tập trung, quy tắc yêu cầu hai cách đo cho kết quả phù hợp với nhau, với tác động đủ lớn và đúng chiều dự đoán. Khoảng ước lượng của kịch bản cận trên nằm hoàn toàn bên phải số không (phản ứng yếu hơn, ngược với dự đoán về việc hạn chế dung lượng), còn khoảng của kịch bản cận dưới cắt qua số không. Vì vậy, câu hỏi này cũng vẫn bỏ ngỏ."
-  },
-  {
-   "id": "F58",
-   "severity": "major",
-   "segment": 274,
-   "problem": "“Việc chọn ai được vào khối” suggests selection of people. The mechanism concerns which transactions make it into a block.",
-   "fix": "Việc đặt mức phí, việc lựa chọn giao dịch để đưa vào khối và việc giữ lại chỗ đều là những cơ chế có thể xảy ra ở đây; không cơ chế nào được quan sát thấy."
-  },
-  {
-   "id": "F59",
-   "severity": "major",
-   "segment": 276,
-   "problem": "“Hạng tử nguồn cung theo năm” can mean annual supply rather than an interaction between supply and year.",
-   "fix": "Kết quả kiểm định về độ tập trung vẫn chưa xác định. Một kiểm tra bổ sung có thêm số hạng tương tác giữa nguồn cung và năm (không loại bỏ được các tác động theo thời gian) cho kết quả theo hướng ngược với dự đoán về việc hạn chế dung lượng khối."
-  },
-  {
-   "id": "F60",
-   "severity": "major",
-   "segment": 312,
-   "problem": "“H2, H3 chưa giải quyết được” does not match the fixed outcome label for the two hypotheses.",
-   "fix": "Đã xong (13 tháng 12 năm 2026): H1 và H1b được ủng hộ; kết quả của H2 và H3 chưa xác định."
+   "segment": 309,
+   "problem": "“Mọi khối đến 979.892” leaves 979.892 open to being read as a total count. The English refers to the last block height included.",
+   "fix": "Thống kê theo từng khối được thu thập bằng mã thu thập đã đóng băng (mọi khối đến chiều cao khối 979.892)"
   }
  ],
  "could_not_verify": [
-  "The rendered charts were not supplied, so I could not check how the labels appear on the axes or whether any text is clipped.",
-  "The linked pages were not supplied, so I could not verify whether any descriptive link text is an official page title or whether cross-page section references match their destination headings exactly."
+  "The official title of the linked methods note in segments 95 and 151 was not supplied. The English link text and URL slug differ, so the exact English title and bracketed Vietnamese title required for a formal citation cannot be checked from these segments.",
+  "Segment 186 does not unambiguously specify whether one opposite-direction scenario and one scenario with no material interaction together qualify as “not supported.” The referenced protocol would be needed to settle that reading."
  ],
  "responses": {}
 }
