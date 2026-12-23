@@ -1,0 +1,45 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "vi",
+ "translation_sha256": "167fdc707ff59c2855dd8131e3c0a39dbcb5b44c94eb704f5586fbff6d51cf0e",
+ "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 54232,
+ "tokens_in": 12418,
+ "tokens_out": 2246,
+ "cost_usd": 0.0236,
+ "usage": {
+  "prompt_tokens": 12418,
+  "completion_tokens": 2246,
+  "total_tokens": 14664,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1980,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. Segment 20 needs to make clear which message the comparison reports for each type of mismatch.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 20,
+   "problem": "In “không tạo ra được báo là,” readers can take “được” as part of “không tạo ra được” rather than as the start of “được báo là.” The next two clauses also use “báo là” without making clear that the comparison reports the messages, not the files or changes.",
+   "fix": "Nếu quá trình dựng lại không tạo ra một tệp đầu ra đã công bố, thông báo là \"Only in published\". Nếu quá trình dựng lại tạo ra một tệp mà chúng tôi không công bố, thông báo là \"Only in rebuilt\". Nếu nội dung tệp khác nhau, thông báo là \"Files … differ\"."
+  }
+ ],
+ "could_not_verify": [
+  "The script and sample terminal output introduced in segments 18–19 were not included in the supplied material."
+ ],
+ "responses": {}
+}

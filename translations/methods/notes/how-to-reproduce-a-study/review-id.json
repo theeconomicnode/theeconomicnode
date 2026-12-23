@@ -1,0 +1,52 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "id",
+ "translation_sha256": "fe73480f8b3e2d70dee4ad7ef65540d502f4bd0d767ee10cc08ecc02c7a9cb24",
+ "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 52316,
+ "tokens_in": 12199,
+ "tokens_out": 2546,
+ "cost_usd": 0.0249,
+ "usage": {
+  "prompt_tokens": 12199,
+  "completion_tokens": 2546,
+  "total_tokens": 14745,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2133,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The search description should make clear that readers can verify the published results rather than take them on trust, and the opening paragraph should unambiguously state how the tables and charts were produced.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Tak perlu langsung percaya” says readers need not believe the numbers right away, rather than that they need not accept them without verification. In the standalone description, “lalu membandingkan” also leaves the reader to guess what to compare.",
+   "fix": "Anda tidak perlu begitu saja memercayai angka kami: panduan ini menunjukkan cara membuat ulang setiap tabel dan grafik dalam sebuah studi Bitcoin dari data dan kode yang dipublikasikan, lalu membandingkan hasilnya dengan tabel dan grafik yang dipublikasikan."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "In “dihasilkan oleh kode yang dipublikasikan dari data yang dipublikasikan,” the phrase “dari data yang dipublikasikan” can read as modifying how the code was published, rather than identifying the data the code uses to produce the tables and charts.",
+   "fix": "Setiap tabel dan grafik dalam studi kami dihasilkan dengan menjalankan kode yang dipublikasikan pada data yang juga dipublikasikan, sehingga Anda dapat membuat ulang tabel dan grafik tersebut di komputer Anda sendiri dan memeriksa apakah salinan Anda sama persis dengan salinan kami, byte demi byte."
+  }
+ ],
+ "could_not_verify": [
+  "The example script and its printed output referred to in segments 18–19 were not supplied, so their preservation in the translation could not be checked."
+ ],
+ "responses": {}
+}

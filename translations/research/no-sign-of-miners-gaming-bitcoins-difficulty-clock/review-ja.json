@@ -1,0 +1,128 @@
+{
+ "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "lang": "ja",
+ "translation_sha256": "0f75d420a9725dc4ca06dec30798ed7db83b04e5d45c2845b70f2fb678f80ade",
+ "source_sha256": "722638b7292a5770a863e9165d242fbb7ae44cdb4aea024e2278e64576f7d707",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 61617,
+ "tokens_in": 14624,
+ "tokens_out": 6455,
+ "cost_usd": 0.0938,
+ "usage": {
+  "prompt_tokens": 14624,
+  "completion_tokens": 6455,
+  "total_tokens": 21079,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5005,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title strengthens a possibility into a statement of capability, and the conclusion can be read as ruling out any timestamp shift rather than only an economically meaningful one.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 1,
+   "problem": "「遅らせられる」 states that miners can slow block production. The English presents this as a possibility: “could slow it down together.”",
+   "fix": "ビットコインのマイナーが足並みをそろえれば、ブロックの生成ペースを落とせるかもしれません。実際にそうしたのでしょうか？"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 81,
+   "problem": "「記録する時刻をずらし」 can mean changing when the recording takes place, rather than changing the time entered in the record. 「大半のグループ」 also makes explicit a denominator that the English leaves implicit in “most.”",
+   "fix": "あるいは、少数のマイナーのグループが記録時刻をずらし、大半はそうしなかったとします。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 207,
+   "problem": "「除外できると読めます」 reads as an available interpretation rather than reporting the quoted result classification, “ruled out,” for both halves on both tests.",
+   "fix": "両方の検定の基準に照らすと、どちらの半分でも、所定の大きさの効果についての判定は「除外」でした。探索に使った半分での比較は、別の検定ではありません。"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 207,
+   "problem": "「時計そのものに変化があった」 narrows the limitation to changes in the clocks themselves. In context, “clocks” refers to the recorded block times; a change in those times is not established either.",
+   "fix": "ブロックの記録時刻に変化があったと確定したわけでも、原因が分かったわけでもありません。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 208,
+   "problem": "「それ以前の日々の傾向」 specifies that the 5.1% comparison is against a trend from earlier days. The English reports the last-day excess without specifying which days were used to estimate the trend.",
+   "fix": "検定に使った半分のデータ（49 期間）では、H1 の指標で測った最終日のブロック生成ペースは、調整後の平均で傾向より 5.1% 遅くなっていました。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 208,
+   "problem": "「時代ごとに見ると推定値のばらつきが大きく」 can be read as saying that estimates differ substantially between eras. “Single eras are noisy” is a limitation on the reliability of each individual era estimate.",
+   "fix": "一つの時代だけで求めた推定値は偶然のばらつきの影響を受けやすく、確認結果となるのは、検定対象の全期間をまとめた検定の結果です。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 215,
+   "problem": "「『マイニングの空白』をモデル化し」 makes the resulting gap the object of Kim and Seo’s model. The English says they modeled miners who delay starting.",
+   "fix": "マイナーがマイニングの開始を遅らせる場合（「マイニングの空白」）をモデル化し"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 215,
+   "problem": "「2026 年の条件では見られず」 can read as an observation from 2026 data, and 「あとにだけ現れるとしました」 can read as a prediction. Both results are conditional on Kılıç and Akar’s model.",
+   "fix": "手数料に依存するマイニングの空白がいつ生じるかをモデル化しました。そのモデルでは、2026 年の条件下では空白は生じず、ブロック報酬のうち新規発行分がさらに数回半減した後に限って生じる、という結果でした。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 215,
+   "problem": "「コンセンサス・クリーンアップ提案（BIP 54）」 translates the cited proposal’s name, which the glossary requires retaining in English.",
+   "fix": "<a href=\"https://bips.dev/54\">Consensus Cleanup proposal (BIP 54)</a>"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 270,
+   "problem": "「時計の検定」 sounds like a test of clocks rather than a test of the timestamps recorded on blocks.",
+   "fix": "タイムスタンプの検定では、ずれが見られましたが、その大きさはわずかでした。"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 281,
+   "problem": "In 「経済的に意味のある大きさのブロック生成の減速も、タイムスタンプが後の時刻にずれる現象も見られませんでした」, the size qualifier reads as modifying only the slowdown. The English rules out an economically meaningful shift, not all shifts; the next sentence reports a 74-second shift.",
+   "fix": "検定した 235 期間では、ネットワーク全体の平均で見ると、ブロック生成の減速も、タイムスタンプの遅い方へのずれも、経済的に意味のある大きさでは見られませんでした。"
+  }
+ ],
+ "could_not_verify": [
+  "Page-wide first-use glosses and whether result labels match labels in the charts or omitted segments."
+ ],
+ "responses": {},
+ "scope_segments": [
+  1,
+  81,
+  158,
+  207,
+  208,
+  215,
+  227,
+  246,
+  270,
+  274,
+  281
+ ]
+}
