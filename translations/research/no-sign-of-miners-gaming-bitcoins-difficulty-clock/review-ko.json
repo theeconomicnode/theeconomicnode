@@ -1,212 +1,135 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "ko",
- "translation_sha256": "e95cd72c2c51c6e621d18a1ee9060d5c12a6c795da0e9201f189001dd0bbecc3",
+ "translation_sha256": "46b43bd628c2c1bb5ac929ff9a0c17617a1b9bd79a3936f31ebe0c7686fcb7be",
  "source_sha256": "722638b7292a5770a863e9165d242fbb7ae44cdb4aea024e2278e64576f7d707",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 82454,
- "tokens_in": 20038,
- "tokens_out": 11121,
- "cost_usd": 0.1513,
+ "bytes_sent": 71978,
+ "tokens_in": 17518,
+ "tokens_out": 9251,
+ "cost_usd": 0.1275,
  "usage": {
-  "prompt_tokens": 20038,
-  "completion_tokens": 11121,
-  "total_tokens": 31159,
+  "prompt_tokens": 17518,
+  "completion_tokens": 9251,
+  "total_tokens": 26769,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7471,
+   "reasoning_tokens": 7060,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Korean changes the purpose stated in the search description, blurs what several reported percentages and timing estimates measure, and weakens a disclosure about how the analysis was frozen. These are material differences for a labelled translation.",
+ "verdict": "Only after the fixes below. The Korean needs to distinguish the duration of a fixed block window from the wait for a block, preserve the stated scope of the reported results, and make clear what the Bitcoin block attests.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“함께 속도를 늦출 수 있었습니다” leaves the object unstated. Read on its own, the title can mean that the miners could slow their own work, without saying that they could slow Bitcoin's block production.",
-   "fix": "비트코인 채굴자들은 함께 블록이 나오는 속도를 늦출 수 있었습니다. 실제로 그랬을까요?"
+   "problem": "In the standalone title, “블록 속도” can mean how fast a block travels rather than how often blocks are produced. “늦출 수 있었습니다” also puts the capability in the past, while the English poses the possibility and then asks whether miners acted on it.",
+   "fix": "비트코인 채굴자들은 함께 블록이 나오는 속도를 늦출 수 있습니다. 실제로 그랬을까요?"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“다음 난이도 조정을 쉽게 하려고” makes the adjustment process itself easier, rather than making mining easier after the next adjustment. “블록 속도” also leaves open whether the text means block production or propagation.",
-   "fix": "Replace “다음 난이도 조정을 쉽게 하려고 블록 속도를 늦추거나 시각을 옮겼다는” with “다음 조정 때 채굴 난이도를 낮추려고 블록 생성 속도를 늦추거나 블록에 적힌 시각을 바꿨다는”."
+   "problem": "“다음 조정 때 난이도를 낮추려고” can mean seeking an outright drop from the current difficulty. The incentive is to make mining easier than it otherwise would be after the next adjustment, even if difficulty still rises.",
+   "fix": "2009년부터 2026년까지, 비트코인 채굴자들이 다음 난이도 조정 뒤 채굴을 그렇지 않았을 때보다 쉽게 하려고 블록 생성을 늦추거나 블록에 기록된 시각을 바꿨다는 증거는 없습니다. 작거나 일부에 국한된 효과는 배제할 수 없습니다."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 2,
-   "problem": "“채굴자들이” drops “Bitcoin,” leaving the standalone search description without its subject's name.",
-   "fix": "Replace “채굴자들이” with “비트코인 채굴자들이”."
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“마지막 날에 블록이 나오는 데 걸린 시간” can be read as the wait for a block during the last day. The comparison behind −0.8% and +1.6% is based on how long the full last-day block window took.",
+   "fix": "그런데도 2009년 12월 이후 분석 요건을 충족한 470개 기간을 두 절반으로 나누어 보면, 양쪽 모두에서 조정 전 마지막 하루 분량의 블록이 모두 나오는 데 걸린 시간은 추세에서 크게 벗어나지 않았습니다."
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 5,
-   "problem": "“느려진 정도나 … 치우친 정도가 의미 있는 수준에 이르지는 않았습니다” reads as saying that both effects occurred but were small. The English reports that the analysis found neither effect at a meaningful size.",
-   "fix": "네트워크 전체에서 평균적으로 의미 있는 수준의 블록 생성 둔화나 블록에 적힌 시각이 늦은 쪽으로 치우치는 현상은 발견하지 못했습니다."
+   "severity": "major",
+   "segment": 72,
+   "problem": "“기간들의 평균” reads as an average of the periods themselves, possibly their durations. Each bar instead averages the timestamp-shift estimates for periods in one stretch of years.",
+   "fix": "각 막대는 검정에 사용한 절반의 데이터에서 해당 연도 구간에 속한 기간별 블록 기록 시각 이동량 추정치를 평균한 값입니다."
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 23,
-   "problem": "“블록 생성이 느려지거나 기록 시각이 늦은 쪽으로 치우친 정도가 … 이르지 않았습니다” treats the slowdown and shift as observed effects whose sizes fell short. The English says that neither was found at a meaningful size in the network-wide average.",
-   "fix": "네트워크 전체에서 평균적으로 의미 있는 수준의 블록 생성 둔화나 블록에 적힌 시각이 늦은 쪽으로 치우치는 현상은 발견하지 못했습니다."
+   "segment": 208,
+   "problem": "“이 지표는 … 기간 중간에 같은 방식으로 구한 편차를 뺀 값입니다” adds a definition that assigns the 5.1% subgroup figure specifically to the placebo-adjusted D1. The English calls it the “average last-day excess” under an H1 heading but does not explicitly identify it as D1; segment 121 distinguishes end excess from D1.",
+   "fix": "<b>H1 지표가 5%를 넘은 구간 하나:</b> 2018~2021년(블록 500,000~699,999. 구간은 블록 높이 225,000, 500,000, 700,000을 경계로 나눕니다)에 검정한 절반에 속한 49개 기간에서, 마지막 날의 평균 초과분은 5.1%의 둔화에 해당했습니다."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 45,
-   "problem": "“블록 생성 속도” makes −0.8% and +1.6% read as changes in production speed, for which a positive value suggests faster blocks. The comparison is based on time taken, for which a positive value means slower blocks.",
-   "fix": "그런데도 2009년 12월 이후 분석 요건을 충족한 470개 기간을 두 절반으로 나누어 보면, 양쪽 모두에서 조정 전 마지막 날에 블록이 나오는 데 걸린 시간은 추세에서 크게 벗어나지 않았습니다. 마지막 날의 추세 대비 편차에서 기간 중간에 같은 방식으로 구한 편차를 빼면, 한쪽 절반에서는 −0.8%, 다른 쪽에서는 +1.6%였고, 둘 다 2% 이내였습니다."
+   "severity": "major",
+   "segment": 208,
+   "problem": "“구간도 검정도 없는” follows a discussion of year and block-height ranges, so “구간” can be mistaken for one of those ranges rather than an interval around the estimate.",
+   "fix": "이는 하위 집단을 기술하는 평균으로, 불확실성 구간도 별도 검정도 없으며 확인 결과가 아닙니다."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 72,
-   "problem": "“인접한 블록” suggests the immediately adjacent blocks. The English says “nearby recorded times” and does not limit the comparison to immediate neighbors.",
-   "fix": "‘예상보다 늦다’는 것은 주변 블록에 적힌 시각을 기준으로 잰 것이지, 실제 시각을 기준으로 잰 것이 아닙니다."
+   "segment": 213,
+   "problem": "Replacing “our block-supply study” with the title alone drops both the authorship and the explicit description of the study that supplied the table.",
+   "fix": "동결된 분석은 블록 공급을 다룬 우리 연구 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did? [비트코인이 가끔 느려졌습니다. 그때 수수료는 올랐을까요?]</a>의 더 넓은 범위의 블록 표를 읽었습니다."
   },
   {
    "id": "F8",
    "severity": "critical",
-   "segment": 121,
-   "problem": "“짝수 기간 데이터를 물리적으로 차단해 두지는 않았습니다” describes a lack of physical access blocking, rather than disclosing that the even-period data were not physically set aside. The distinction matters because the two halves shared boundary timestamps.",
-   "fix": "동결 전에 짝수 기간의 결과를 계산하지는 않았지만, 짝수 기간 데이터 자체를 물리적으로 따로 떼어 두지는 않았습니다."
+   "segment": 215,
+   "problem": "“이득을 볼 수 있다고 보였고” reads as though the possibility of profit merely appeared plausible. The English says that the authors showed the possibility in a model, not that they observed it in practice.",
+   "fix": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a>은 충분히 규모가 큰 채굴자가 다음 조정에서 난이도를 낮추기 위해 각 기간의 일부 동안 채굴을 중단하면 이익을 얻을 수 있음을 모형에서 보여 주었고, 그 전략이 코인(비트코인의 개별 조각)을 공격에 노출한다고 주장했습니다."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 127,
-   "problem": "“두 쌍 모두 기준보다 훨씬 작으며” leaves “기준” pointing back to the detection and power benchmarks just discussed. The English compares the two pairs of detection figures with the tests’ decision thresholds.",
-   "fix": "두 쌍의 수치는 모두 사전에 정한 각 검정의 판정 기준보다 훨씬 작으며, 차이는 두 절반의 산포에서 나오는 것이지 방법이 바뀐 것이 아닙니다."
+   "segment": 215,
+   "problem": "“채굴자가 채굴 시작을 미루면서 생기는 공백 … 을 모형화했고” switches the object of the model from miners who delay starting to the gaps that result.",
+   "fix": "<a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a>는 채굴 시작을 미루는 채굴자의 행동을 모형화했고(이때 생기는 공백을 “mining gaps”라고 합니다), 2022년과 2023년 비트코인의 블록 간격을 살펴본 결과 전략적 공백을 찾지 못했습니다."
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 136,
-   "problem": "“네트워크 전체를 대상으로 산출한 두 시간 지표” omits “average.” The negative result is for two network-wide averages, not for all timing behavior across the network.",
-   "fix": "검정한 절반에서 네트워크 전체의 평균을 나타내는 두 시간 지표에서는 경제적으로 의미 있는 블록 생성 둔화나 기록 시각이 늦은 쪽으로 치우치는 현상이 나타나지 않았습니다."
+   "severity": "major",
+   "segment": 224,
+   "problem": "“마지막 날에 블록이 나오는 데 … 더 오래 걸릴” suggests that a block would take longer to arrive during the last day. The English compares the duration of the full last-day window with the duration of the preceding windows.",
+   "fix": "많은 채굴자가 채굴을 줄인다면, 기간의 마지막 하루 분량의 블록이 모두 나오는 데 걸리는 시간은 앞선 날들에 같은 수의 블록이 나오는 데 걸린 시간보다 길어질 것입니다."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 142,
-   "problem": "“그 경우 구간의 폭을 얼마나 과소평가했는지” presupposes that the width was underestimated if neighboring periods moved together. The English says the intervals could be too narrow and leaves the possible extent unknown.",
-   "fix": "적정한 폭보다 얼마나 좁을 수 있는지는 알 수 없으며, 두 판정 모두 기간이 서로 독립이라는 가정에 달려 있습니다."
+   "severity": "major",
+   "segment": 274,
+   "problem": "“블록 기록 시각의 차이” can be read as the raw time difference between blocks. The chart groups estimates of a timestamp shift, not raw gaps between timestamps; the standalone heading does not make that distinction.",
+   "fix": "<b>비트코인 난이도 조정 직전 블록의 기록 시각 이동량: 연도 구간별 추정치와 600초 기준.</b> 각 막대는 검정에 사용한 절반의 데이터에서 해당 연도 구간에 속한 기간별 기록 시각 이동량 추정치를 평균한 값입니다."
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 208,
-   "problem": "“마지막 날 블록이 평균 5.1% 느리게 나왔습니다” reads as a raw last-day slowdown. The 5.1% is the subgroup average on H1, which compares the last day with its preceding trend and subtracts the equivalent mid-period comparison.",
-   "fix": "Replace “중 검정한 절반에 속하는 49개 기간에서는 H1 지표로 볼 때 마지막 날 블록이 평균 5.1% 느리게 나왔습니다” with “ 중 검정한 절반에 속하는 49개 기간에서 H1 지표는 평균 5.1%의 둔화를 나타냈습니다. 이 지표는 마지막 날의 추세 대비 소요 시간 편차에서 기간 중간에 같은 방식으로 구한 편차를 뺀 값입니다”."
+   "severity": "major",
+   "segment": 286,
+   "problem": "The linked title alone does not retain the English description of what the authors’ earlier study examined: how fees responded when blocks came more slowly than usual.",
+   "fix": "이 연구는 블록이 평소보다 느리게 나올 때 수수료가 어떻게 달라지는지 살펴본 우리 연구 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did? [비트코인이 가끔 느려졌습니다. 그때 수수료는 올랐을까요?]</a>를 위해 모은 모든 블록의 시각 기록을 다시 사용합니다."
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 213,
-   "problem": "The source citation uses “우리의 블록 공급 연구” in place of the exact English title and bracketed Korean title required for citations of the project's own pages.",
-   "fix": "Keep the existing link and use the format <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">정확한 영문 제목 [한국어 제목]</a> for its text. Fill in both titles from the cited page; the URL slug is not enough to verify them."
+   "segment": 311,
+   "problem": "“비트코인 블록 980,194에서 인증되었습니다” can imply that the block authenticated the proof or validated the protocol. The block provides evidence of timing, not validation of the contents.",
+   "fix": "이 증명의 타임스탬프를 뒷받침하는 기록은 비트코인 블록 980,194에 있으며, 이 기록은 확인에 사용한 절반의 데이터를 분석하기 전에 남았습니다."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 215,
-   "problem": "“비트코인 블록 시간을 보고” can mean that Kim and Seo looked at recorded timestamps. The next sentence says they did not test timestamps; the first clause should distinguish when blocks came from the timestamps written on them.",
-   "fix": "Replace “2022년과 2023년 비트코인 블록 시간을 보고” with “2022년과 2023년에 비트코인 블록이 나온 간격을 살펴본 결과”."
+   "segment": 318,
+   "problem": "“블록 980,194에서 인증됨” reads as certification rather than a record in the block attesting to timing.",
+   "fix": "완료(2026년 12월 14일, 타임스탬프 근거는 블록 980,194에 기록됨)"
   },
   {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 215,
-   "problem": "After “모형화했고,” the separate assertion “나타나지 않았으며 … 나타났습니다” does not explicitly attribute the 2026 and later-halving results to the model. It can read as a report of observed outcomes.",
-   "fix": "<a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a>는 수수료에 따라 채굴 공백이 언제 생길지를 모형화했습니다. 모형에서는 2026년 조건에서 채굴 공백이 나타나지 않았고, 반감기가 여러 차례 더 지난 조건에서만 나타났습니다."
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 224,
-   "problem": "“채굴자가 시간을 바꿀 수 있는 방법” sounds as if both methods change the clock or the recorded time. The first method changes how quickly blocks actually come.",
-   "fix": "채굴자가 블록이 나오는 간격이나 블록에 적히는 시각에 영향을 줄 수 있는 방법은 두 가지입니다."
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 274,
-   "problem": "“시대별 타임스탬프 이동과 기준” does not tell a reader encountering the caption on its own that “시대” means a range of years or that the chart compares times written on Bitcoin blocks. “모든 시대가 … 아래” also makes the eras, rather than the averages, the things being compared.",
-   "fix": "Use “<b>연도 구간별 비트코인 블록 기록 시각의 차이와 600초 기준.</b> 각 막대는 검정에 사용한 데이터의 절반에서 해당 연도 구간에 속하는 기간별 기록 시각 차이를 평균한 값입니다. 파선은 600초를 나타냅니다. 모든 연도 구간의 평균이 이 기준보다 훨씬 낮습니다.”"
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 274,
-   "problem": "“인접한 블록” narrows “nearby recorded times” to what reads as the immediately adjacent blocks.",
-   "fix": "‘더 늦다’는 것은 주변 블록에 적힌 시각을 기준으로 잰 것이지, 실제 시각을 기준으로 잰 것이 아닙니다."
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 281,
-   "problem": "“규칙은 … 보상을 주고 … 비용을 지웁니다” can read as a payout and a charge imposed by the protocol. The English contrasts a benefit shared by miners with a cost borne only by the miners who slow down.",
-   "fix": "비트코인의 난이도 규칙에 따르면, 채굴자들이 함께 채굴 속도를 늦추면 그 이득은 모든 채굴자에게 돌아가지만, 비용은 실제로 속도를 늦춘 채굴자만 부담합니다."
-  },
-  {
-   "id": "F20",
-   "severity": "critical",
-   "segment": 281,
-   "problem": "“치우친 정도는 … 수준에 이르지 않았습니다” treats both effects as observed. The next sentence also leaves out the explicit “one” and does not make clear that 74 seconds is an average, not the result for a single block.",
-   "fix": "검정한 235개 기간의 네트워크 전체 평균에서는 경제적으로 의미 있는 블록 생성 둔화나 블록에 적힌 시각이 늦은 쪽으로 치우치는 현상이 나타나지 않았습니다. 측정 가능한 효과는 하나였습니다. 각 기간의 마지막 블록에 적힌 시각이 평균적으로 예상보다 74초 늦었다는 점입니다. 이는 기준의 약 팔분의 일에 해당하며, 그 원인은 파악하지 못했습니다."
-  },
-  {
-   "id": "F21",
-   "severity": "critical",
-   "segment": 284,
-   "problem": "“모두가 이득을 보지만” says that every member gains if everyone holds back. The English says the group gains, then separately compares the incentives of individual members.",
-   "fix": "이 연구에 깔린 물음은 비트코인보다 훨씬 오래되었습니다. 구성원 모두가 자제하면 집단 전체로는 이득이지만, 각 구성원은 자제하지 않는 편이 더 이득이라면, 그래도 자제할까요?"
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 284,
-   "problem": "“느려지거나 … 치우친 정도는 의미 있는 수준에 이르지 않았습니다” reads as a finding that the two effects occurred at small sizes, rather than that neither appeared at a meaningful size in the network-wide average.",
-   "fix": "우리가 검정한 기간의 네트워크 전체 평균에서는 의미 있는 수준의 블록 생성 둔화나 블록에 적힌 시각이 늦은 쪽으로 치우치는 현상이 나타나지 않았습니다."
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 286,
-   "problem": "The source citation uses “블록이 평소보다 느리게 나올 때 수수료가 어떻게 반응하는지에 관한 우리 연구” rather than the required exact English title and bracketed Korean title.",
-   "fix": "Keep the existing link and use the format <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">정확한 영문 제목 [한국어 제목]</a> for its text. Fill in both titles from the cited page."
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 286,
-   "problem": "“느려지거나 … 치우친 정도는 의미 있는 수준에 이르지 않았습니다” implies the analysis observed both effects and found them small. The English reports not finding either at a meaningful size.",
-   "fix": "네트워크 전체에서 평균적으로 의미 있는 수준의 블록 생성 둔화나 블록에 적힌 시각이 늦은 쪽으로 치우치는 현상은 발견하지 못했습니다."
-  },
-  {
-   "id": "F25",
-   "severity": "critical",
-   "segment": 311,
-   "problem": "“동결되었고 … 함께 있습니다” says the proof and files are present alongside the protocol, without saying that the synthetic tests and split file were part of the freeze. “증명 파일” also adds a file designation that the English “proof” does not state.",
-   "fix": "<b>프로토콜:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a>(SHA-256 <code>6e1fee56…1956</code>)는 매니페스트 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a>(SHA-256 <code>4826cc57…d59d</code>)에 동결되었습니다. 동결 기록에는 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps 증명</a>이 함께 제시되며, 합성 테스트와 분할 파일도 이 동결에 포함되었습니다. 확인에 사용한 절반의 데이터를 분석하기 전에 기록된 비트코인 블록 980,194가 이 증명을 뒷받침합니다."
-  },
-  {
-   "id": "F44@r1@r2",
+   "id": "F44@r1@r2@r3",
    "severity": "critical",
    "segment": 152,
    "problem": "“확인 데이터를 보기 전에” makes the unspecified “before looking” an explicit claim that the confirmation data had not been viewed. The chronology establishes the order of the analysis, not whether anyone had viewed those data.",
@@ -214,44 +137,33 @@
   }
  ],
  "could_not_verify": [
-  "The exact English and Korean titles of the block-supply study cited in segments 213 and 286 are not supplied; the link slug does not verify either title.",
-  "The omitted segments prevent verification of page-wide first-use glosses, including whether “체인” had already been explained before segment 215."
+  "The excerpts do not establish whether the 5.1% in segment 208 is the unadjusted end excess or the placebo-adjusted D1.",
+  "The linked page’s official English title and approved Korean title were not supplied separately, so the title pair in segments 213 and 286 could not be verified.",
+  "The omitted segments prevent verification of page-wide first-use glosses."
  ],
  "responses": {
-  "F44@r1@r2": "rejected: the English heading says \"before looking\"; the translation follows it and the finding asks to drop a phrase the English contains."
+  "F44@r1@r2@r3": "rejected: the English heading says \"before looking\"; the translation follows it and the finding asks to drop a phrase the English contains."
  },
  "scope_segments": [
   1,
   2,
   5,
-  15,
-  16,
   23,
-  24,
   45,
-  48,
   72,
-  90,
-  91,
-  99,
-  101,
   121,
   127,
   136,
-  141,
   142,
   208,
   213,
   215,
   224,
-  226,
-  273,
   274,
-  278,
   281,
-  283,
   284,
   286,
-  311
+  311,
+  318
  ]
 }
