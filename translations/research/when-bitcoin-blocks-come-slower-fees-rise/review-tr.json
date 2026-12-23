@@ -1,162 +1,579 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "tr",
- "translation_sha256": "c7e99f8bdfab142f9a7214638966a7adc50f6e96b8996ff058207e6ee1b1ad22",
- "source_sha256": "dbc42863d845224a576427e8de2f3db4724104e6aac6710797f9241bc7093b26",
- "round": 2,
+ "translation_sha256": "9cf8ad91c9ae16679a380fbfff9aaf7c294d6a97c1d0c0c9a42a4ac77092bb15",
+ "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 121079,
- "tokens_in": 31567,
- "tokens_out": 8929,
- "cost_usd": 0.0762,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 157943,
+ "tokens_in": 41467,
+ "tokens_out": 17330,
+ "cost_usd": 0.2562,
  "usage": {
-  "prompt_tokens": 31567,
-  "completion_tokens": 8929,
-  "total_tokens": 40496,
+  "prompt_tokens": 41467,
+  "completion_tokens": 17330,
+  "total_tokens": 58797,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6713,
+   "reasoning_tokens": 7637,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve the comparisons in the search description, the scope of the study’s limitations, and the denominators of the reported effects.",
+ "verdict": "Only after the fixes below. The translation sometimes obscures what was measured, particularly the difference between fewer blocks per day and slower processing, and between a fee rate and a total fee. Several passages also change the strength of an unresolved result or make a proposed mechanism sound like something the study observed.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Seyrek geldiğinde … sık geldiğinde” drops the comparisons in “more slowly” and “faster,” making the finding sound as though it applies to fixed categories of block frequency.",
-   "fix": "2016–2024 arasında Bitcoin blokları daha seyrek geldiğinde ücret oranları yükseldi, daha sık geldiğinde düştü; en büyük değişim, ücret oranı en düşük işlemlerde görüldü."
+   "problem": "The standalone description drops the explanation that blocks are batches of transactions. “Bloklar yavaşladıkça” can suggest slower processing rather than blocks arriving less often, and “ucuz alanda” loses the superlative.",
+   "fix": "2016–2024'te Bitcoin'de işlem grupları (bloklar) daha seyrek geldiğinde blok alanı birimi başına ücret arttı, daha sık geldiğinde düştü. En büyük değişim en ucuz blok alanında görüldü. Dolu blokların ya da büyük madencilerin bu ilişkide rol oynayıp oynamadığı netleşmedi."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 2,
-   "problem": "In the standalone description, “düşük ücretlilerde” can refer to low-paid people rather than transactions. “Doluluk, havuz yoğunlaşması: belirsiz” also leaves readers to guess what was full, what kind of pools are meant, and whether their levels or their effects were unresolved.",
-   "fix": "Use “ücret oranı en düşük işlemlerde” for the first phrase and “Blok doluluğunun ve madenciliğin az sayıda havuzda toplanmasının bu tepkiyi güçlendirip güçlendirmediği belirsiz kaldı.” for the final sentence."
+   "segment": 7,
+   "problem": "“İçeri girmenin geçerli bedeli” reads like an admission charge without making clear that the question is about getting a transaction into a block.",
+   "fix": "Biz de basit bir soru sorduk: Bloklar daha seyrek geldiğinde, bir işlemin bloğa girmesi için geçerli ücret nasıl değişti?"
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 14,
-   "problem": "“Geri tutmuş olma ihtimalini” narrows the limitation to whether pools withheld space in the past. The English does not restrict the possibility to completed past behavior.",
-   "fix": "ve tek tek havuzların blok alanının bir kısmını geri tutuyor olabileceğini de dışlamaz."
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Daha yavaş bloklar” describes the blocks themselves as slower, rather than saying that blocks came less often.",
+   "fix": "<b>2016'dan 2024'e kadar bloklar daha seyrek geldiğinde ücretler daha yüksekti ve en düşük ücretler en çok arttı.</b>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 52,
-   "problem": "“Piyasanın düşük ücretli kesimi” drops the explicit reference to the fee market. As a standalone chart title, it can be read as referring to a low-wage segment of the labor market.",
-   "fix": "İşlem ücreti piyasasında en çok en düşük ücret oranları yükseldi"
+   "segment": 15,
+   "problem": "The reusable bullet drops “batches of transactions,” and “Söyleyemedik” can mean the authors did not manage to say something rather than that the evidence could not answer the questions.",
+   "fix": "Bloklar (işlem grupları) daha doluyken ücretler daha fazla mı arttı? Ya da blokların çoğunu birkaç büyük madenci ürettiğinde mi? Verilerden bunu söyleyemeyiz."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 68,
-   "problem": "“Yoğunlaşma arttığında” describes an increase over time, whereas the prediction and estimates compare conditions with higher and lower concentration. “Bir fark varsa, daha zayıf yöndeydi” also obscures that it was the estimates that pointed toward a weaker response.",
-   "fix": "Replace the prediction clause with “dolayısıyla yoğunlaşmanın daha yüksek olduğu durumlarda etkinin daha güçlü olması beklenir.” Replace the sentence reporting the estimates with “Her iki ölçümde de tahminler kısıtlama öngörüsünün tersine işaret etti: bir fark varsa, yoğunlaşmanın daha yüksek olduğu durumlarda tepkinin daha zayıf olabileceğine işaret ediyorlardı.”"
+   "segment": 16,
+   "problem": "“Alanı tutmuş olabilir” can mean occupying or reserving space, not making less block space available.",
+   "fix": "<b>Çalışmanın göstermediği:</b> ücretlerin neden arttığı. Bitcoin'in işlem gruplarını bloklar hâlinde ekleyen madenciler, ücretleri yükseltmek için kullanılabilir blok alanını kısıtlamış olabilir. Bu çalışma, bunu yapan bir madenci olup olmadığını söyleyemez."
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 70,
-   "problem": "“Olağan tepkinin payı olarak” can read as the usual response’s share, rather than identifying the usual response as the denominator for the change plotted.",
-   "fix": "Ücret tepkisindeki değişimin olağan tepkiye oranı ve her tahminin aralığı"
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Ucuz uç … hareket etmiş” is a literal rendering that obscures what may have changed most: the lowest fee rates.",
+   "fix": "Aşağıda iki konu ele alınıyor: en düşük ücret oranlarının neden en çok değişmiş olabileceği ve verilerden nelerin anlaşılamayacağı."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 71,
-   "problem": "“Olağan ücret tepkisinin payı olarak %95 aralıklı nokta grafiği” does not clearly say that the plotted changes are divided by the usual fee response.",
-   "fix": "Bitcoin blok arzı ve ücret oranları: ücret tepkisindeki değişimi olağan ücret tepkisine oranlayarak gösteren, %95’lik aralıkları olan nokta grafiği. -%25 ile +%25 arası gölgelidir. Noktalar daha dolu blokları ve yoğunlaşmanın alt ve üst sınırlarını gösterir; hiçbir aralık ilgili soruyu yanıtlamaya yetmez."
+   "severity": "major",
+   "segment": 21,
+   "problem": "“En çok ucuz uç hareket etti” leaves the reader to guess that the largest change was in the lowest fee rates.",
+   "fix": "İncelediğimiz 2016–2024 döneminde, blokların bir önceki döneme göre daha seyrek geldiği dönemlerde ücret oranları yükseldi; en çok da en düşük ücret oranları değişti."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 77,
-   "problem": "“Olağan ücret tepkisinin payı olarak %95 aralıklı nokta grafiği” does not clearly say that the plotted changes are divided by the usual fee response.",
-   "fix": "Bitcoin blok arzı ve ücret oranları: ücret tepkisindeki değişimi olağan ücret tepkisine oranlayarak gösteren, %95’lik aralıkları olan nokta grafiği. -%25 ile +%25 arası gölgelidir. Noktalar daha dolu blokları ve yoğunlaşmanın alt ve üst sınırlarını gösterir; hiçbir aralık ilgili soruyu yanıtlamaya yetmez."
+   "severity": "major",
+   "segment": 24,
+   "problem": "In the standalone chart text, “bloklar yavaş geldiğinde” can mean individual blocks were delayed. The comparison is between periods when blocks arrived more or less often.",
+   "fix": "Bitcoin'de işlemler bir sonraki bloğu, yani yeni bir işlem grubunu bekler. Bloklar daha seyrek geldiğinde tipik ücret daha yüksekti."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 115,
-   "problem": "“Madencilikte yoğunlaşma arttığında” recasts the tested condition as an increase over time. The English refers to conditions in which mining is concentrated.",
-   "fix": "Madenciliğin yoğunlaştığı koşullarda blok alanını kısıtlamanın ücretleri daha duyarlı hâle getireceği öngörüsünü sınadık, ancak test bu soruyu yanıtlamaya yetmedi."
+   "segment": 25,
+   "problem": "The standalone alt text uses the unexplained labels “ucuz uç” and “pahalı uç,” and “her biri %95 aralığıyla” does not clearly attach the intervals to the estimates.",
+   "fix": "2016–2024'te, Bitcoin'de günde %10 daha az blok üretilen iki haftalık dönemlerde blok alanı birimi başına ücretin ne kadar daha yüksek olduğunu gösteren sütun grafiği. Her tahminin %95'lik aralığı da gösteriliyor: en ucuz blok alanında +%79 (%46 ile %104 arası), ortada, yani tipik ücret oranında +%36 (%21 ile %46 arası), en pahalı blok alanında +%16 (%8 ile %24 arası)."
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 121,
-   "problem": "“Kendi çalıştırıcısı ve bu dönemler görülmeden önce belirlenmiş kurallarıyla” applies the advance-setting requirement only to the rules. The runner is also to be set in advance, as segment 139 makes explicit.",
-   "fix": "2027 dönemlerine yönelik test, bu dönemler incelenmeden önce belirlenen kendi çalıştırma betiği ve kurallarıyla birlikte yeni ve tarihli bir sürüm olarak yayımlanacak; bu sürüm de korunacak."
+   "severity": "major",
+   "segment": 30,
+   "problem": "The repeated standalone alt text uses “ucuz uç” and “pahalı uç” without saying what is cheap or expensive, and leaves the reference of “her biri” unclear.",
+   "fix": "2016–2024'te, Bitcoin'de günde %10 daha az blok üretilen iki haftalık dönemlerde blok alanı birimi başına ücretin ne kadar daha yüksek olduğunu gösteren sütun grafiği. Her tahminin %95'lik aralığı da gösteriliyor: en ucuz blok alanında +%79 (%46 ile %104 arası), ortada, yani tipik ücret oranında +%36 (%21 ile %46 arası), en pahalı blok alanında +%16 (%8 ile %24 arası)."
   },
   {
    "id": "F11",
    "severity": "critical",
-   "segment": 134,
-   "problem": "In both the H2 and H3 summaries, “|eğim|in payı olarak” obscures that the absolute slope is the denominator of the reported percentage.",
-   "fix": "In both places, replace “|eğim|in payı olarak” with “|eğim|e oranla” (that is, “eğimin mutlak değerine oranla”)."
+   "segment": 38,
+   "problem": "“Bloklar %10 yavaş geldiğinde” omits the comparative and does not clearly say that the 10% refers to fewer blocks per day.",
+   "fix": "Günde %10 daha az blok üretildiğinde ücret oranı ne kadar daha yüksekti?"
   },
   {
    "id": "F12",
    "severity": "critical",
-   "segment": 143,
-   "problem": "“H2 ve H3, medyan eğimin paylarıdır” describes the estimates as shares belonging to the median slope instead of stating that the median slope is the reference used to express them.",
-   "fix": "H2 ve H3 tahminleri medyan eğime oranlanarak ifade edilir."
+   "segment": 48,
+   "problem": "“Bloklar %10 yavaş geldiğinde” obscures what the 10% refers to. The wording after “kesim noktası” also leaves unclear what is summarized across blocks: it is the typical value of the per-block cutoff.",
+   "fix": "Günde %10 daha az blok üretildiğinde, en ucuz blok alanındaki ücret oranı yaklaşık %79, en pahalı blok alanındaki ise yaklaşık %16 daha yüksekti. En ucuz blok alanı için ölçtüğümüz oran, bir bloğun alanının en ucuz onda birini belirleyen eşiktir; ortalama değildir. Bu eşiklerin bloklar arasındaki tipik değerini alıyoruz."
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 149,
-   "problem": "“Fiyat getirisi kontrol edildi” can mean that the price return was verified. The English says that the estimate adjusted for the price return.",
-   "fix": "2016–2024 arasında, fiyat getirisi hesaba katıldığında, ardışık zorluk dönemleri arasında günlük blok sayısındaki her logaritmik puanlık değişime karşılık medyan blok ücret oranı -2,89 logaritmik puan değişti (-3,62 ile -1,82)."
+   "severity": "critical",
+   "segment": 49,
+   "problem": "After “ilk dışarıda kalan,” the phrase “geride kalanların” can refer to the transactions left out. The proposed mechanism raises the measured fee rate of transactions that still get in.",
+   "fix": "Bir olasılık şu: Blok alanı daraldığında en düşük teklifleri veren işlemler ilk elenenler olabilir. Bu da kimse teklifini değiştirmese bile bloğa alınan işlemlerin ücret oranını yükseltebilir."
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 151,
-   "problem": "“Medyan eğimin payı olarak” does not clearly identify the median slope as the denominator of the reported slope difference.",
-   "fix": "Daha dolu dönemlerin eğimi ile daha az dolu dönemlerin eğimi arasındaki farkın medyan eğime oranı: -%49 (-%144 ile +%14)."
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Alanı tutan madenciler … ucuz ucu vurabilirdi” obscures the proposed mechanism and reads like a missed opportunity in the past rather than a possible explanation.",
+   "fix": "Madencilerin kullanılabilir blok alanını kısıtlaması da önce en düşük ücret oranlarını etkileyebilir."
   },
   {
    "id": "F15",
    "severity": "critical",
-   "segment": 152,
-   "problem": "“Eğimin payı olarak” leaves the denominator of the reported percentages unclear. The change in slope is expressed relative to the slope.",
-   "fix": "Yoğunlaşmanın çeyrekler arası aralığı boyunca eğimdeki değişim, eğime oranla:"
+   "segment": 51,
+   "problem": "The title does not clearly restrict the denominator of 124 to periods with slower block production. “Bitcoin yavaş çalıştığında” can also be read as a claim about overall network performance.",
+   "fix": "Bitcoin'in günde daha az blok ürettiği 124 iki haftalık dönemin 78'inde tipik ücret yükseldi"
   },
   {
    "id": "F16",
-   "severity": "critical",
-   "segment": 163,
-   "problem": "“|medyan eğim|in payı olarak” obscures the denominator used to apply the H2 decision rule: the absolute value of the median slope.",
-   "fix": "H2: eğim(daha dolu) − eğim(daha az dolu) farkının medyan eğimin mutlak değerine oranı;"
+   "severity": "major",
+   "segment": 53,
+   "problem": "“Sağa doğru uzaktaki noktalar daha yavaş dönemlerdir” does not clearly tell a reader how to read the horizontal position. It is block production relative to the preceding period that is slower, not the periods themselves.",
+   "fix": "Bir nokta ne kadar sağdaysa, o dönemin günlük blok sayısı bir önceki döneme kıyasla o kadar düşüktü."
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 166,
-   "problem": "“|eğim|in payı olarak” does not clearly identify the absolute slope as the denominator for the H3 estimates.",
-   "fix": "HHI'da çeyrekler arası aralık kadar bir artışa karşılık gelen eğim değişiminin, her yoğunlaşma sınırı için, eğimin mutlak değerine oranı"
+   "severity": "major",
+   "segment": 68,
+   "problem": "The repeated alt text calls the periods themselves “daha yavaş” and obscures what moving farther right means.",
+   "fix": "Bir nokta ne kadar sağdaysa, o dönemin günlük blok sayısı bir önceki döneme kıyasla o kadar düşüktü."
   },
   {
    "id": "F18",
    "severity": "critical",
-   "segment": 184,
-   "problem": "“Arz–ücret tepkisinin yoğunlaşmayla güçlendiğini sınıyoruz” presents the strengthening as a factive clause rather than an open prediction. “Testin sonucu çözülmedi” also obscures that the completed test did not settle the question.",
-   "fix": "Mekanizmalarının bir öngörüsünü, yani yoğunlaşma daha yüksek olduğunda arz–ücret tepkisinin daha güçlü olup olmadığını sınıyoruz. Test bu soruyu yanıtlamaya yetmedi."
+   "segment": 84,
+   "problem": "“Değişim, logaritma olarak” can be read as the logarithm of the change. The file reports changes in logged values.",
+   "fix": "Grafikte 241 nokta var. Bunlar <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv\">pairs.csv</a> dosyasındadır. Dosyada her dönem çifti için günlük blok sayısının ve en ucuz onda bir, medyan ve en pahalı onda bir için ölçülen ücret oranlarının logaritmalarındaki değişim yer alır."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 87,
+   "problem": "“Kimin girdiğinin seçilmesi” suggests selection of people, not selection of transactions for inclusion. “Alanın tutulması” can mean using or reserving space rather than withholding capacity.",
+   "fix": "Ücret teklifleri, hangi işlemlerin bloğa alınacağının belirlenmesi ve kullanılabilir blok alanının kısıtlanması olası mekanizmalardır; çalışma bunların hiçbirini gözlemlemedi. Ama başka etkenler de aynı sonuçları doğurabilir. Madencilerin ya da havuzların blok alanını kısıtlaması da ücretleri yükseltebilir ve önce en ucuz işlemleri etkileyebilir."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“İncelenen yılların ortası” is the midpoint in time. The threshold is the median share of full blocks over the study window.",
+   "fix": "Dolu blokların payı, incelenen yıllardaki medyan payın üzerindeyken etki daha mı güçlüydü?"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Tutulmuş alan” does not convey withheld capacity, and “neden kısıtladığıdır” presupposes that a miner restricted space, even though that is the open question.",
+   "fix": "Olağan kıtlığı blok alanının kısıtlanmasından ayırt etmek için iki öngörüyü sınadık. […] Dolayısıyla açık soru, herhangi bir madencinin blok alanını kısıtlayıp kısıtlamadığı ve kısıtlayan olduysa bunu neden yaptığıdır."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 91,
+   "problem": "“Her yılı sırayla dışarıda bırakmak … ücret oranlarını daha yüksek bıraktı” makes the omission sound like it changed the fees. This was a check of whether the pooled estimate kept its direction.",
+   "fix": "2016'dan 2024'e kadar her yılı sırayla analiz dışında bıraktığımızda da blokların daha seyrek geldiği dönemlerde ücret oranlarının daha yüksek olduğu sonucu değişmedi. Bu, birleştirilmiş tahmini sınar; her yıl için ayrı bir tahmin vermez."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 93,
+   "problem": "“Söyleyemediklerimiz” can mean things the authors did not manage to say. The heading is about conclusions the available evidence does not permit.",
+   "fix": "Verilerden söyleyemeyeceklerimiz"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 95,
+   "problem": "“Ya da nedeni değildir” can mean that the fee rate is not the cause of a payment, rather than that the measurement does not reveal why a person paid.",
+   "fix": "Ücret oranı, bir işlemin blok alanı birimi başına teklif ettiği tutardır ve her bloğun içinde ölçülür. Herhangi bir kişinin toplamda ne kadar ödediğini veya neden ödeme yaptığını göstermez (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">bir işlemin neden ödeme olmadığı</a>)."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 97,
+   "problem": "“Kimsenin görmediği 2027” attaches the disclosure to the year itself. The point is that nobody has seen the data for the planned check and its rules will be fixed before anyone examines those data.",
+   "fix": "Henüz kimsenin görmediği 2027 verileri üzerinde planlanan kontrol yapılmadı. Kontrolün kuralları, bu verilere bakmadan önce belirlenecek."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 102,
+   "problem": "“Üstündeki işlemler” does not make clear that the transactions are above the fee-rate floor by what they offer.",
+   "fix": "Ücret oranı tabandayken (gözlenen en düşük orandayken) blok alanının ne kadarı kullanılmadan kalıyor ve bu tabanın üzerindeki işlemler alan birimi başına ne kadar ücret teklif ediyor?"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 109,
+   "problem": "“Alanı tuttuğunu” can mean that miners occupy or reserve space. The question is whether they make less space available.",
+   "fix": "Bu, madencilerin kullanılabilir blok alanını kısıtladığını gösteriyor mu?"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 110,
+   "problem": "“Tutmadıklarını” repeats the wrong mechanism. “Hâle getireceği” does not clearly retain the hypothetical, and “testimiz netleşmedi” can mean the test procedure itself was not settled rather than that its result was unresolved.",
+   "fix": "Hayır. Alanı kısıtlamadıklarını da göstermez. Blok alanı kısıtlansaydı, madenciliğin daha yoğun olduğu dönemlerde ücretler blok arzına daha duyarlı olurdu. Bu öngörüyü sınadık, ancak sonuç netleşmedi. Burada hiçbir ölçüm kimsenin niyetini göstermez."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 112,
+   "problem": "“İkisi için de kanıt saymıyoruz” can refer to the two years rather than to evidence for or against the relationship. “Arza tepki verecek az yerleri” also obscures the possible restriction on how much the fee rate could change.",
+   "fix": "Piyasanın ortasındaki ücret oranı çoğunlukla tabandaydı (verilerde görülen en düşük orandaydı); bu düzeyde arz değişimlerine verebildiği tepki sınırlı kalmış olabilir. Bu yılları ayrı gösteriyoruz ve bunları ilişkinin lehinde ya da aleyhinde kanıt saymıyoruz."
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 113,
+   "problem": "“Kimseyi tanımlıyor musunuz?” asks whether the authors describe or define anyone, not whether they identify anyone.",
+   "fix": "Herhangi bir kişinin kimliğini belirtiyor musunuz?"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 114,
+   "problem": "“Hiçbir adres, işlem ya da kişi tanımlanmaz” reads as a statement about definitions rather than disclosure of individual records or identities.",
+   "fix": "Hayır. Her iki haftalık dönem için özetler yayımlıyoruz. Tek tek adresleri, işlemleri ya da kişileri belirtmiyoruz; madencilik havuzlarının adlarını da vermiyoruz."
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“Eşik üst sınırı” makes −0.5 a comparison with an upper bound of the threshold itself. The rule compares the estimate's interval upper bound with the threshold.",
+   "fix": "H1 medyan eğim -2,89 (%95 aralık -3,62 ile -1,82; aralığın üst sınırı &lt; −0,5 eşiği): <b>desteklendi</b>."
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 130,
+   "problem": "At the first use of “coinbase,” the term is unglossed. The later “coinbase etiketi, yani bloktaki ilk işlemin etiketi” explains the tag, but not what is being excluded from the block-weight calculation.",
+   "fix": "getblockstats ücret oranı yüzdelik dilimleri; Bitcoin Core bunları coinbase işlemi (bloğun ilk işlemi) hariç blok ağırlığı üzerinden hesaplar; blok ağırlığı; coinbase etiketi"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 135,
+   "problem": "“Var olduğunu göstermez” says the timestamp does not show prior existence at all. The source makes the narrower claim that the timestamp does not prove it.",
+   "fix": "Bitcoin zaman damgası, <b>çalıştırmadan sonra</b>, yaklaşık üç buçuk saat geçince gönderildi. Bu nedenle zaman damgası, protokolün sonuçtan önce var olduğunu kanıtlamaz; commit bizim kendi kaydımızdır."
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 139,
+   "problem": "“Onaylanmış bloklardan düşmesi” can imply that transactions already included in confirmed blocks were later removed. The mechanism is that lower-fee transactions fail to get into blocks in the first place.",
+   "fix": "Daha düşük ücretli işlemlerin bloklara alınmaması, kimse teklifini değiştirmese bile bloğun p10 değerini yükseltebilir; dolayısıyla hem tekliflerin değişmesi hem de bloğa giren işlemlerin değişmesi olası mekanizmalardır."
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 141,
+   "problem": "“Onaylanan ücret oranları” says the rates themselves are confirmed. The mix is measured among confirmed transactions.",
+   "fix": "Varsayılan cüzdan ücretleri ve ücretlerin yeniden belirlenmesi, borsaların işlemleri toplu göndermesi ve hizmet talebi, ücret artırma ve işlem paketi seçimi ile SegWit gibi protokol değişiklikleri, onaylanan işlemlerin ücret oranlarının dağılımını veya bir bloğa ne kadar işlem sığdığını değiştirebilir. Bu etkenlerin bazıları daha çok en düşük ücretleri etkileyebilir."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 142,
+   "problem": "“Sıra eksikliği olan çekiliş” suggests a missing sequence or ordering. The audit checked for rank deficiency in the bootstrap draws.",
+   "fix": "2.000 yeniden örneklemeyi (ve blok uzunluğu ile doluluk varyantlarını) yeniden çalıştıran denetimde tanımsız ya da eksik ranklı bir örnek bulunmadı. Bu nedenle protokolün %2,5'lik tanımsız örnek kuralı devreye girmedi ve hiçbir sonuç sınıfı değişmedi."
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 145,
+   "problem": "“Çürüttüğünde” sets a higher threshold for a status change than “contradicts.” “Nitelendirdiğinde” also fails to say that later evidence can qualify the original result.",
+   "fix": "Durum yalnızca sonraki kanıtlar bir bulguyu yinelediğinde, hangi koşullarda geçerli olduğunu daha iyi ortaya koyduğunda veya bulguyla çeliştiğinde değişir; bu rapor asla yeniden yazılmaz."
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 145,
+   "problem": "The first use of “zincir” lacks the required gloss, and “anılabilir” means the result can be mentioned, not that it can be cited by its permanent identifier.",
+   "fix": "Her ana sonucun kalıcı bir kimliği vardır; böylece sonuca atıf yapılabilir ve sonuç izlenebilir. […] Gözlem, Bitcoin'in blokzincirinin (kısaca zincirin) gösterdiğini sayar."
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 148,
+   "problem": "“Daha dolu eksi daha gevşek dönemlerin eğimi” does not identify the quantity as the difference between two separately estimated slopes.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-N1\">Bulgu 3</a> · Sınıflandırma · <b>Netleşmedi</b></span><br>Daha dolu dönemlerin eğiminden daha az dolu dönemlerin eğimi çıkarıldığında, farkın medyan eğime oranı: -%49 (-%144 ile +%14)."
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 151,
+   "problem": "The repeated limitation “ya da nedeni değildir” can be read as denying that the fee rate causes a payment, instead of saying why anyone paid is not measured.",
+   "fix": "Ücret oranı, bir işlemin blok alanı birimi başına teklif ettiği tutardır ve her bloğun içinde ölçülür. Herhangi bir kişinin toplamda ne kadar ödediğini veya neden ödeme yaptığını göstermez (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">bir işlemin neden ödeme olmadığı</a>)."
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 154,
+   "problem": "“Kimsenin görmediği 2027” obscures that it is the 2027 data that have not been seen and will not be examined until the rules are set.",
+   "fix": "Henüz kimsenin görmediği 2027 verileri üzerinde planlanan kontrol yapılmadı. Kontrolün kuralları, bu verilere bakmadan önce belirlenecek."
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 157,
+   "problem": "“Dönem değeri, bloklarının medyanıdır” reads as a median of the blocks themselves. The period value is the median of the relevant per-block fee-rate percentiles.",
+   "fix": "İkiden az işlem içeren bloklar çıkarılır. Dönem değeri, kalan blokların her biri için hesaplanan ilgili ücret oranı yüzdelik değerlerinin medyanıdır. Dönemin tüm işlemlerini tek bir grupta toplayarak hesaplanan bir yüzdelik değer değildir ve herhangi bir kullanıcının ne ödediğini göstermez."
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 158,
+   "problem": "“Ücret yüzdelik dilimi sıfır olan” can mean the percentile rank is zero. The exclusion applies when the fee-rate value at the percentile is zero.",
+   "fix": "Fiyat getirisi eksik olan ya da ilgili yüzdelik dilimdeki ücret oranı sıfır olan çiftler çıkarılır."
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 164,
+   "problem": "“Sats” is left unexplained on first use, although the glossary requires a gloss at that point.",
+   "fix": "bloğun ücret oranı yüzdelik dilimlerini (blok ağırlığı üzerinden, coinbase hariç, sanal bayt başına sats cinsinden; bir sat, bir bitcoin'in yüz milyonda biridir)"
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 165,
+   "problem": "“Ücret yüzdelik dilimi sıfır” again points to the percentile rank being zero, not to a zero fee-rate value at that percentile.",
+   "fix": "fiyat getirisi eksik olan ya da ilgili yüzdelik dilimdeki ücret oranı sıfır olan çiftler."
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 168,
+   "problem": "“Blok başına dosya” sounds like one file for each block. The unpublished item is a single file containing per-block data.",
+   "fix": "<b>Yayımlanmayan dosya ve nedeni:</b> her bloğa ait verileri içeren dosya. Bu dosya havuz etiketlerini içeriyor ve biz havuz adlarını yayımlamıyoruz. Tam düğümü olan herkes dosyayı yeniden oluşturabilir: yukarıdaki çağrı her blok için aynı alanları verir."
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 183,
+   "problem": "“Pencere medyanı dolu blok payında (≥ 3.998.000 WU)” makes the weight threshold look like a condition on the share or median. The weight threshold defines a full block; the median share defines the split between periods.",
+   "fix": "H2: Daha dolu dönemlerin eğiminden daha az dolu dönemlerin eğimi çıkarılır ve fark |medyan eğim|'e oranlanır. Dolu blok, ağırlığı ≥ 3.998.000 WU olan bloktur; dönemler, test aralığındaki medyan dolu blok payına göre ayrılır. Üst sınır ≤ −%25 ise desteklendi; diğer sınıflar protokoldedir."
+  },
+  {
+   "id": "F49",
+   "severity": "critical",
+   "segment": 186,
+   "problem": "“Her ikisi de … karşıt yöndeyse ya da önemli etkileşim yoksa” can make absence of a material interaction sufficient without applying the rule to both scenarios. “Önemli kısıtlama yönü” also attaches materiality to the restriction rather than to the interaction.",
+   "fix": "Her sınır için birbirini dışlayan beş sınıf vardır. Genel sonuç ancak her iki sınırda da etkileşim kayda değer büyüklükte ve kısıtlama öngörüsüyle aynı yöndeyse “uyumlu” sayılır. “Desteklenmedi” kararı için karşıt yön veya kayda değer etkileşim olmaması koşulu her iki sınırın sonucunda da karşılanmalıdır. Aksi hâlde sonuç netleşmedi."
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 191,
+   "problem": "“Mutlak” can be read as an absolute value, which cannot be negative. The interval is for the unscaled difference between slopes, not a percentage share.",
+   "fix": "doluluk farkı -2,82 ile 0,01 (yüzdeye çevrilmemiş eğim farkı)"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 193,
+   "problem": "“Ortalanmış yıl” can be read as an averaged year, rather than a year variable centered by subtracting its mean.",
+   "fix": "yoğunlaşma zamanla arttığı için arz × merkezlenmiş yıl terimi eklenir"
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 194,
+   "problem": "“Doluluk payı” can be mistaken for the share of full blocks, especially given the study's defined measure “dolu blok payı.” The negative values are the fullness-related difference expressed relative to the slope.",
+   "fix": "doluluğa göre eğim farkının medyan eğimin mutlak değerine oranı -%29 ile -%68"
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 197,
+   "problem": "“Belirledi” makes Buterin's estimate sound established. “Tanımlanmış bir talep esnekliği” also misses the statistical distinction between an arithmetic reciprocal and a demand elasticity identified by the study design.",
+   "fix": "Bitcoin'in işlem talebi esnekliğini bu iki kısa döneme dayanarak yaklaşık 0,4–0,7 olarak tahmin etti. […] Eğimimizin çarpımsal tersi olan yaklaşık 0,35, aritmetik bir hesaplamanın sonucudur; araştırma tasarımının ortaya koyduğu bir talep esnekliği değildir."
+  },
+  {
+   "id": "F54",
+   "severity": "critical",
+   "segment": 197,
+   "problem": "“Madencilerin … geciktirdiğini modeller” and “tepkinin … güçlendiğini sınarız” can be read as presupposing conduct and an effect that are only modeled and tested as a prediction.",
+   "fix": "Madencilerin düşük ücretli işlemleri geciktirebildiği bir mekanizmayı modellerler; ücretlerin blok arzına nasıl tepki verdiğini tahmin etmezler. Bu mekanizmanın bir öngörüsünü, yani yoğunlaşma daha yüksek olsaydı arz ile ücret arasındaki tepkinin daha güçlü olacağı öngörüsünü sınadık; sonuç netleşmedi."
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 198,
+   "problem": "“Alanı tutabileceğini” obscures the claim that miners can make less block space available. “Uygun iki haftalık çiftler” can also make each pair sound two weeks long rather than a pair of two-week periods.",
+   "fix": "madencilerin ücretleri yükseltmek için kullanılabilir blok alanını kısıtlayabileceğini savunur. Bu çalışma, 2016'dan 2024'e kadar uygun iki haftalık dönem çiftleri üzerinden, ücret piyasasının üç noktasında arz–ücret ilişkisini ölçer"
+  },
+  {
+   "id": "F56",
+   "severity": "critical",
+   "segment": 217,
+   "problem": "“Kullandıkları alan için en yüksek ücreti” can mean the highest total fee. The parenthetical “blok alanı biriminin sats cinsinden ölçüsü” then says space itself is measured in sats, rather than that the fee rate is sats per unit of space.",
+   "fix": "Her bloğun alanı sınırlıdır. Madenciler çoğunlukla, kullandıkları blok alanının her birimi için en yüksek ücreti teklif eden işlemleri alır. Alan birimi başına bu ücrete <b>ücret oranı</b> denir (blok alanı birimi başına sats cinsinden ölçülür; bir sat, bir bitcoin'in yüz milyonda biridir)."
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 220,
+   "problem": "The standalone subtitle ends with “bloklar, her iki haftalık dönemde günde,” without a readable statement of what the chart counts per day.",
+   "fix": "2016–2024'te her iki haftalık dönemde Bitcoin'in günlük blok sayısı. Bloklar, Bitcoin'in yaklaşık her on dakikada bir eklediği işlem gruplarıdır."
+  },
+  {
+   "id": "F58",
+   "severity": "critical",
+   "segment": 230,
+   "problem": "“Her yılı sırayla dışarıda bırakmak … ücret oranlarını daha yüksek bıraktı” again sounds as if omitting a year affected the fees themselves. It left the direction of the combined estimate unchanged.",
+   "fix": "2016'dan 2024'e kadar her yılı sırayla analiz dışında bıraktığımızda da blokların daha seyrek geldiği dönemlerde ücret oranlarının daha yüksek olduğu sonucu değişmedi. Bu, birleştirilmiş tahmini sınar; her yıl için ayrı bir tahmin vermez."
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 232,
+   "problem": "“İşlemler en çok hareket etti” says the transactions themselves moved. The heading is about the change in fees at the cheapest end, not transaction movement.",
+   "fix": "En ucuz işlemlerin ücret oranları en çok değişti"
+  },
+  {
+   "id": "F60",
+   "severity": "critical",
+   "segment": 234,
+   "problem": "“Bloklar %10 yavaş gelirken” does not clearly express a 10% lower block arrival rate, the comparison to which the three fee-rate estimates refer.",
+   "fix": "Günde %10 daha az blok üretildiğinde ücretler en ucuz blok alanında yaklaşık %79 daha yüksekti (aralık %46 ile %104); ortada yaklaşık %36, en pahalı blok alanında ise yaklaşık %16 daha yüksekti (aralık %8 ile %24)."
+  },
+  {
+   "id": "F61",
+   "severity": "critical",
+   "segment": 235,
+   "problem": "“Geride kalanların” can refer to the excluded transactions, reversing which transactions account for the higher measured rate. “Alanı tuttuğu … işlemleri vururdu” obscures the separate hypothetical about withholding space.",
+   "fix": "Bir olasılık şu: Alan kıt olduğunda en düşük ücret teklifini veren işlemler ilk elenenler olabilir. Bu da kimse teklifini değiştirmese bile bloğa alınan işlemlerin ücret oranını yükseltebilir. […] Bir piyasada madenciler kullanılabilir blok alanını kısıtlasaydı, bundan yine önce en ucuz işlemler etkilenirdi."
+  },
+  {
+   "id": "F62",
+   "severity": "critical",
+   "segment": 239,
+   "problem": "“Alanı tutmuş olsaydı” obscures the hypothesized capacity restriction. “Tepki, olsa olsa daha zayıftı” can read as ruling out a stronger response, whereas the point estimates lean weaker and the next sentence explicitly says one interval allows a stronger response.",
+   "fix": "Madenciler ücretleri yükseltmek için kullanılabilir blok alanını kısıtlasaydı, blokların çoğunu birkaç büyük madencilik havuzu bulduğunda bunu yapmak daha kolay olurdu. […] Her iki tahmin de kısıtlama öngörüsünün tersine işaret etti: bir fark varsa, madenciliğin daha yoğun olduğu dönemlerde tepki daha zayıftı."
+  },
+  {
+   "id": "F63",
+   "severity": "critical",
+   "segment": 240,
+   "problem": "“Açıkça daha çok yükseltmedi” can be read as clear evidence of no additional increase. The title says the evidence for an additional increase was not clear.",
+   "fix": "Bitcoin'de bloklar daha doluyken ücretlerin daha fazla arttığı netleşmedi"
+  },
+  {
+   "id": "F64",
+   "severity": "critical",
+   "segment": 241,
+   "problem": "“Açıkça daha yüksek ücret anlamına gelmedi” puts the emphasis on a negative result rather than on the lack of a clear result.",
+   "fix": "Bloklar, Bitcoin'in işlem gruplarıdır. Daha dolu blokların daha yüksek ücretlerle birlikte görülüp görülmediği netleşmedi."
+  },
+  {
+   "id": "F65",
+   "severity": "critical",
+   "segment": 242,
+   "problem": "“Ücretler açıkça daha çok yükselmedi” can be read as a clear finding that fees did not rise more, instead of a finding that neither interval settles the question.",
+   "fix": "2016–2024 için noktalar tahminleri, çizgiler %95'lik aralıkları gösteriyor. Hiçbir aralık, bloklar (işlem grupları) daha doluyken ya da blokların çoğunu birkaç büyük madenci üretirken Bitcoin ücretlerinin daha fazla artıp artmadığını netleştirmiyor."
+  },
+  {
+   "id": "F66",
+   "severity": "critical",
+   "segment": 248,
+   "problem": "The repeated alt text “ücretler açıkça daha çok yükselmedi” again risks presenting an unresolved question as evidence of no additional increase.",
+   "fix": "2016–2024 için noktalar tahminleri, çizgiler %95'lik aralıkları gösteriyor. Hiçbir aralık, bloklar (işlem grupları) daha doluyken ya da blokların çoğunu birkaç büyük madenci üretirken Bitcoin ücretlerinin daha fazla artıp artmadığını netleştirmiyor."
+  },
+  {
+   "id": "F67",
+   "severity": "critical",
+   "segment": 254,
+   "problem": "“Aralık sıfırı keser, bu yüzden açıktır” makes the interval sound open, rather than the question remaining unresolved. “Yüksek ölçü” and “düşük ölçü” can also refer to the sizes of the estimates rather than to the upper- and lower-bound scenarios.",
+   "fix": "Doluluk tahmininin aralığı sıfırı kesiyor; bu nedenle doluluk sorusu netleşmedi. Yoğunlaşma için kuralımız, iki ölçümün birbiriyle uyumlu olmasını ve etkinin yeterince büyük, ayrıca öngörülen yönde olmasını gerektiriyordu. Üst sınır senaryosundaki tahmin aralığının tamamı sıfırın sağında (kısıtlama öngörüsünün tersine, daha zayıf bir tepki); alt sınır senaryosundaki aralık ise sıfırı kesiyor. Bu nedenle yoğunlaşma sorusu da netleşmedi."
+  },
+  {
+   "id": "F68",
+   "severity": "critical",
+   "segment": 267,
+   "problem": "“Mutlaka görünmezdi” means the activity definitely would not show up. “Would not necessarily show up” allows it to be visible or invisible in the totals.",
+   "fix": "Bu çalışma, havuzların kullanılabilir blok alanını hiçbir zaman kısıtlamadığını gösteremez. Tek bir havuz bunu yapsaydı, bu durum toplu sonuçlarda görünmeyebilirdi."
+  },
+  {
+   "id": "F69",
+   "severity": "critical",
+   "segment": 269,
+   "problem": "“Hiçbir sayım” generalizes the limitation beyond the two counts in the paragraph. “İkisi için de kanıt saymıyoruz” can refer to the two years, not to evidence for or against the relationship.",
+   "fix": "Bu iki sayım da tabanın ücret oranını sınırladığını göstermez. Bu sonuç, ücretlerin tepki veremediğini ya da sıfıra yakın tepkiye tabanın yol açtığını da göstermez. Bu yılları ayrı olarak betimliyoruz ve bunları ilişkinin lehinde ya da aleyhinde kanıt saymıyoruz."
+  },
+  {
+   "id": "F70",
+   "severity": "major",
+   "segment": 271,
+   "problem": "“Uyumlu ilişki” translates “fitted relationship” as a compatible relationship, rather than a relationship estimated by fitting a model.",
+   "fix": "Çizgi, bitcoin fiyatı hesaba katılarak verilere uydurulan modelin tahmin ettiği ilişkiyi gösterir."
+  },
+  {
+   "id": "F71",
+   "severity": "major",
+   "segment": 274,
+   "problem": "“Kimin girdiğinin seçilmesi” again suggests selection of people, and “alanın tutulması” obscures the restriction of available space.",
+   "fix": "Ücret teklifleri, hangi işlemlerin bloğa alınacağının belirlenmesi ve kullanılabilir blok alanının kısıtlanması olası mekanizmalardır; çalışma bunların hiçbirini gözlemlemedi."
+  },
+  {
+   "id": "F72",
+   "severity": "major",
+   "segment": 275,
+   "problem": "“Alanı tutan … en ucuz işlemleri vurabilir” obscures the proposed mechanism: offering less usable block space could raise fees and affect the lowest-fee transactions first.",
+   "fix": "Madencilerin ya da havuzların kullanılabilir blok alanını kısıtlaması da ücretleri yükseltebilir ve önce en düşük ücretli işlemleri etkileyebilir."
+  },
+  {
+   "id": "F73",
+   "severity": "critical",
+   "segment": 276,
+   "problem": "“Blokların kısmen boş bırakılıp bırakılmadığı ve ücretlerin o sırada yükselip yükselmediği” separates what the English presents as a joint test: whether fees rise while blocks have room and transactions are waiting. “Kısıtlamanın tersi” omits that the comparison is to the prediction, and “neden kısıtladığı” presupposes actual restriction.",
+   "fix": "Bu açıklamaları ayırt etmek için, işlemler beklerken bloklar kısmen boş bırakıldığı hâlde ücretlerin yükselip yükselmediğine (bu çalışmada sınanmadı) ve havuz yoğunlaşması arttıkça etkinin güçlenip güçlenmediğine bakılabilir. Yoğunlaşma testimizin sonucu netleşmedi. Arz çarpı yıl terimini ekleyen kontrol ise (bu terim zaman etkilerini ortadan kaldırmaz) kısıtlama öngörüsünün tersine işaret etti. Açık soru, herhangi bir madencinin blok alanını kısıtlayıp kısıtlamadığı ve kısıtlayan olduysa bunu neden yaptığıdır."
+  },
+  {
+   "id": "F74",
+   "severity": "major",
+   "segment": 300,
+   "problem": "After listing three scripts, the semicolon leaves it unclear which script reruns and verifies the test. The English assigns that function to the rebuild script only.",
+   "fix": "<b>Kod (MIT):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">dondurulmuş test betiği, grafik betiği ve yeniden oluşturma betiği</a>. Son betik, testi dönem tablosundan yeniden çalıştırır ve sonucun yayımlanan çıktıyla aynı olup olmadığını kontrol eder."
+  },
+  {
+   "id": "F75",
+   "severity": "critical",
+   "segment": 303,
+   "problem": "“Zaman damgası sırayı göstermez” is broader than “does not prove the order.” The limitation is on what the timestamp can establish as proof.",
+   "fix": "Tek çalıştırmasından önce dahili bir commit ile donduruldu. Bitcoin zaman damgası çalıştırmadan sonra oluşturulduğu için olayların sırasını kanıtlamaz."
+  },
+  {
+   "id": "F76",
+   "severity": "major",
+   "segment": 307,
+   "problem": "“Önceki araştırma kontrolleri” can mean previous checks performed by the project, rather than checks of prior research.",
+   "fix": "Önceki çalışmaların incelenmesi: başlangıçta A aşaması; protokol dondurulmadan önce kapasite kısıtlaması üzerine B aşaması"
+  },
+  {
+   "id": "F77",
+   "severity": "major",
+   "segment": 313,
+   "problem": "“Manifestosu” means a manifesto or declaration. This is the protocol's technical manifest, called “manifest” in segment 303.",
+   "fix": "P020 manifest dosyasının Bitcoin zaman damgası, çalıştırmadan sonra gönderildi"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The English in segments 96 and 152 does not explicitly identify the two quantities meant by “both.” The Turkish preserves that ambiguity.",
+  "Segment 186 does not unambiguously say whether a mixed pair of classifications—one opposite and one showing no material interaction—is sufficient for “not supported.” The protocol would be needed to verify that case.",
+  "Linked Turkish pages and the rendered charts were not supplied, so exact linked-page heading matches and the placement of chart text could not be checked."
+ ],
  "responses": {}
 }

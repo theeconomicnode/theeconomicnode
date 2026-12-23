@@ -1,199 +1,445 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "id",
- "translation_sha256": "bafbe4071d2df7d56af5504477cffb68359b38969401756f66fbfdcb8009ab29",
- "source_sha256": "dbc42863d845224a576427e8de2f3db4724104e6aac6710797f9241bc7093b26",
- "round": 2,
+ "translation_sha256": "f30d8e840cca8ee75c6a96626df9c37b986c81cad81302449767c8bc99fed4bd",
+ "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 120484,
- "tokens_in": 30245,
- "tokens_out": 10377,
- "cost_usd": 0.0821,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 158937,
+ "tokens_in": 40219,
+ "tokens_out": 12377,
+ "cost_usd": 0.2042,
  "usage": {
-  "prompt_tokens": 30245,
-  "completion_tokens": 10377,
-  "total_tokens": 40622,
+  "prompt_tokens": 40219,
+  "completion_tokens": 12377,
+  "total_tokens": 52596,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7725,
+   "reasoning_tokens": 6164,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Indonesian text is not yet faithful enough to publish as a labelled translation: several passages change what the estimates refer to, how a decision rule works, or how strongly the study supports a conclusion. Some standalone texts also need clearer wording.",
+ "verdict": "Only after the fixes below. The search description drops the unit of the main finding, and several passages obscure what was compared, how the tests were classified, or what the evidence could not establish.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "segment": 1,
-   "problem": "«Saat blok bitcoin datang lebih lambat, biaya lebih tinggi» can read as a general rule. The English title describes what happened in the period studied.",
-   "fix": "Dalam periode yang diteliti, biaya Bitcoin lebih tinggi ketika blok muncul lebih jarang"
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Biaya Bitcoin” drops “per unit of space,” making the finding sound as if it concerns total fees. “Blok lambat” and “blok cepat” also drop the explanation that blocks are batches of transactions and that what changed was how often they arrived.",
+   "fix": "Pada 2016–2024, biaya per satuan ruang di Bitcoin naik ketika kumpulan transaksi (blok) muncul lebih jarang dan turun ketika blok muncul lebih sering. Perubahan terbesar terjadi pada ruang bertarif terendah. Belum jelas apakah blok penuh atau penambang besar berperan."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 2,
-   "problem": "«Blok melambat» can suggest that individual blocks slowed down, «paling besar di ujung murah» does not clearly say what changed most, and «Keterisian dan konsentrasi pool» leaves a standalone reader to infer both the terms and the unresolved question.",
-   "fix": "Pada 2016–2024, tarif biaya Bitcoin naik saat blok muncul lebih jarang dan turun saat blok muncul lebih sering. Perubahan terbesar terjadi pada kelompok tarif rendah. Belum jelas apakah respons ini lebih kuat ketika blok lebih penuh atau ketika penambangan terkonsentrasi pada beberapa kelompok penambang."
+   "segment": 3,
+   "problem": "“Versi 1,1” treats the publication’s version identifier as a decimal number. The release is labelled “1.1,” as also shown in the download filename.",
+   "fix": "<span class=\"badge b-study\">Studi</span> <span class=\"muted\">Versi 1.1 · Terbit 15 Desember 2026</span>"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 4,
-   "problem": "«Saat blok bitcoin datang lebih lambat, biaya lebih tinggi» can read as a general rule rather than a finding about the period studied.",
-   "fix": "Dalam periode yang diteliti, biaya Bitcoin lebih tinggi ketika blok muncul lebih jarang"
+   "segment": 10,
+   "problem": "“Blok yang lebih lambat berjalan bersama biaya” reads as though the blocks themselves move alongside fees. The finding concerns an association between how often blocks arrived and how high fees were.",
+   "fix": "<b>Dari 2016 hingga 2024, blok yang muncul lebih jarang berkaitan dengan biaya yang lebih tinggi, dan biaya terendah mengalami kenaikan terbesar.</b>"
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 12,
-   "problem": "«Pada tingkat tarif terendah» and «pada tingkat tarif tertinggi» make the 79% and 16% estimates refer to the minimum and maximum rates. The English refers to the low and high ends of the market, not the individual extremes.",
-   "fix": "<b>Tarif biaya transaksi termurah berubah paling besar:</b> pada bagian pasar dengan tarif rendah, tarif biaya sekitar 79% lebih tinggi (<dfn>interval 95%</dfn>: 46% hingga 104%); pada bagian pasar dengan tarif tinggi, sekitar 16% lebih tinggi (<dfn>interval 95%</dfn>: 8% hingga 24%)."
+   "segment": 15,
+   "problem": "“Kami tidak dapat memastikannya” says the authors could not be certain, rather than that they could not tell. In “blok lebih penuh (kumpulan transaksi),” the gloss is also detached from the word it defines.",
+   "fix": "Apakah kenaikan biaya lebih besar ketika blok (kumpulan transaksi) lebih penuh? Atau ketika beberapa penambang besar menghasilkan sebagian besar blok? Tidak dapat kami katakan."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 22,
-   "problem": "«Periode kesulitan dua minggu» can read as a two-week spell of trouble rather than the interval between adjustments to mining difficulty.",
-   "fix": "Jumlah blok per hari untuk setiap periode dua minggu di antara penyesuaian tingkat kesulitan penambangan, 2016–2024"
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Tidak dapat memastikan” presents the limitation as an inability to verify with certainty. The English says the study cannot tell whether any miner did this.",
+   "fix": "Dari studi ini, tidak dapat kami katakan apakah ada penambang yang melakukannya."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 23,
-   "problem": "In standalone alt text, «periode kesulitan dua minggu» does not tell an Indonesian reader that the periods are defined by adjustments to mining difficulty.",
-   "fix": "Replace «pada setiap periode kesulitan dua minggu» with «pada setiap periode dua minggu di antara penyesuaian tingkat kesulitan penambangan»."
+   "segment": 17,
+   "problem": "“Ujung yang murah mungkin bergerak paling besar” does not make clear that the possible explanation concerns the biggest change in fees at the low end of the market.",
+   "fix": "Di bawah ini: mengapa biaya terendah mungkin mengalami perubahan terbesar, dan apa yang tidak dapat diketahui dari data."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 25,
-   "problem": "In standalone alt text, «periode kesulitan dua minggu» does not tell an Indonesian reader that the periods are defined by adjustments to mining difficulty.",
-   "fix": "Replace «pada setiap periode kesulitan dua minggu» with «pada setiap periode dua minggu di antara penyesuaian tingkat kesulitan penambangan»."
+   "segment": 21,
+   "problem": "“Ujung yang murah bergerak paling besar” makes a segment of the market the thing that moved, leaving the reader to infer that the lowest fee rates changed most.",
+   "fix": "Pada 2016 hingga 2024, tarif biaya naik pada periode ketika blok muncul lebih jarang daripada pada periode sebelumnya, dan kenaikan terbesar terjadi pada tarif terendah."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 34,
-   "problem": "«241 pasangan periode kesulitan berturut-turut» leaves an unexplained calque in standalone alt text and does not make clear that the two periods in each pair are consecutive.",
-   "fix": "Replace «diagram sebar 241 pasangan periode kesulitan berturut-turut, 2016 hingga 2024» with «diagram sebar 241 pasangan dari 2016 hingga 2024, masing-masing terdiri atas dua periode berturut-turut yang batasnya ditentukan oleh penyesuaian tingkat kesulitan penambangan»."
+   "segment": 25,
+   "problem": "In standalone alt text, “ujung murah” and “ujung mahal” do not tell the reader what is cheap or expensive. The chart compares fee rates at the low end, middle, and high end.",
+   "fix": "Jumlah blok Bitcoin dan tarif biaya: diagram batang yang menunjukkan seberapa besar kenaikan tarif biaya pada periode dua minggu dengan jumlah blok per hari 10% lebih sedikit, dari 2016 hingga 2024. Masing-masing disertai interval 95%: tarif rendah +79% (46% hingga 104%), tarif tengah atau tipikal +36% (21% hingga 46%), dan tarif tinggi +16% (8% hingga 24%)."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 40,
-   "problem": "«241 pasangan periode kesulitan berturut-turut» leaves an unexplained calque in standalone alt text and does not make clear that the two periods in each pair are consecutive.",
-   "fix": "Replace «diagram sebar 241 pasangan periode kesulitan berturut-turut, 2016 hingga 2024» with «diagram sebar 241 pasangan dari 2016 hingga 2024, masing-masing terdiri atas dua periode berturut-turut yang batasnya ditentukan oleh penyesuaian tingkat kesulitan penambangan»."
+   "segment": 29,
+   "problem": "“Rentang yang dibiarkan terbuka oleh data” can read as an open-ended interval or an unfinished range. The thin lines show the range of estimates that the data leave possible.",
+   "fix": "Batang dimulai dari nol. Garis tipis: rentang nilai yang masih sesuai dengan data (interval 95%)."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 52,
-   "problem": "«Ujung murah pasar biaya» is an opaque literal rendering in a standalone chart title. The English identifies the low-rate part of the fee market as the group with the largest rise.",
-   "fix": "Kenaikan tarif biaya terbesar terjadi pada kelompok tarif rendah"
+   "segment": 30,
+   "problem": "The duplicated alt text again uses the unexplained labels “ujung murah” and “ujung mahal” rather than naming the fee rates being compared.",
+   "fix": "Jumlah blok Bitcoin dan tarif biaya: diagram batang yang menunjukkan seberapa besar kenaikan tarif biaya pada periode dua minggu dengan jumlah blok per hari 10% lebih sedikit, dari 2016 hingga 2024. Masing-masing disertai interval 95%: tarif rendah +79% (46% hingga 104%), tarif tengah atau tipikal +36% (21% hingga 46%), dan tarif tinggi +16% (8% hingga 24%)."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 68,
-   "problem": "«Responsnya cenderung lebih lemah» states a tendency in the response itself. «If anything» is more guarded: if the estimates point in a direction, it is toward a weaker response.",
-   "fix": "Dalam kedua cara pengukuran, arah estimasi berlawanan dengan prediksi pembatasan: kalaupun ada perbedaan, estimasinya mengarah pada respons yang lebih lemah ketika penambangan lebih terkonsentrasi."
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Rentang yang dibiarkan terbuka” can be read as an open-ended interval rather than the range of values the chart leaves possible.",
+   "fix": "Garis tipis: rentang nilai yang masih mungkin (interval 95%)."
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 91,
-   "problem": "«Dengan menghitung hasil dalam dua skenario penetapan blok tanpa label kepada penambang» adds a description of the method and makes it sound as though only blocks without labels were covered. The English here says only that the uncertainty was bounded rather than guessed at.",
-   "fix": "Kami menetapkan batas untuk ketidakpastian itu, alih-alih menebak."
+   "segment": 48,
+   "problem": "“Ujung yang murah bergerak jauh lebih besar” obscures what changed. The percentage comparison is between fee rates at the two ends of the market, not between amounts of block space.",
+   "fix": "Kenaikan tarif biaya jauh lebih besar di bagian pasar bertarif rendah: sekitar 79% ketika jumlah blok per hari 10% lebih sedikit, dibandingkan dengan sekitar 16% di bagian pasar bertarif tinggi."
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 101,
-   "problem": "«Dua skenario penetapan blok tanpa label kepada penambang» narrows the English «two assignment scenarios» to unlabelled blocks. The study's definition also includes blocks whose labels could not be matched.",
-   "fix": "Replace «dalam dua skenario penetapan blok tanpa label kepada penambang» with «dalam dua skenario pengelompokan blok menurut penambang»."
+   "segment": 50,
+   "problem": "“Memukul ujung murah” is a literal rendering that does not tell readers what would be affected first under this alternative explanation.",
+   "fix": "Jika penambang menahan ruang, bagian pasar dengan tarif biaya terendah juga bisa terdampak lebih dahulu."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 107,
-   "problem": "«Dengan selisih terbesar» can be read as the largest absolute difference. The English does not claim an absolute difference, and the study's comparison of market groups is proportional.",
-   "fix": "Pada tahun-tahun yang diteliti, tarif biaya lebih tinggi ketika blok muncul lebih jarang, terutama pada transaksi termurah."
+   "segment": 52,
+   "problem": "“Dua minggu Bitcoin” is not idiomatic and makes the chart subtitle unclear about what each point compares.",
+   "fix": "Setiap titik membandingkan data Bitcoin dari satu periode dua minggu dengan data dari dua minggu sebelumnya, 2016–2024"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 112,
-   "problem": "«Berubah sama sekali» can be read as «change completely». The question asks why the pace changes at all, not why it changes completely.",
-   "fix": "Mengapa laju blok bisa berubah?"
+   "segment": 87,
+   "problem": "“Pemilihan siapa yang masuk” suggests selection of people rather than transactions. “Memukul transaksi termurah” also obscures the proposed mechanism: the lowest-fee transactions could be affected first.",
+   "fix": "Pengajuan tawaran, pemilihan transaksi yang masuk ke blok, dan penahanan ruang sama-sama mungkin menjadi mekanisme di sini; tidak satu pun teramati. Namun, hal lain bisa menghasilkan pola yang sama. Jika penambang atau pool menahan ruang, biaya juga bisa naik dan transaksi bertarif terendah bisa terdampak lebih dahulu."
   },
   {
    "id": "F16",
    "severity": "critical",
-   "segment": 136,
-   "problem": "«Hasil ujung murah (H1b) yang didukung dan telah ditetapkan sebelumnya» makes it sound as though the result itself was fixed in advance rather than the hypothesis or test.",
-   "fix": "dan kesimpulannya adalah hubungan itu, dengan kualifikasi dari hasil H1b: pengujian mendukung hipotesis yang ditetapkan sebelumnya bahwa respons lebih kuat pada kelompok tarif rendah."
+   "segment": 88,
+   "problem": "“Pertengahan tahun-tahun yang diteliti” makes the comparison a point in time, not the median share of full blocks in the study window. “Data tidak memastikan keduanya” can also mean that the data did not establish both, leaving open the possibility that one was established.",
+   "fix": "Apakah pengaruhnya lebih kuat ketika blok lebih penuh (ketika porsi blok penuh melampaui median selama rentang waktu yang diteliti)? Apakah pengaruhnya lebih kuat ketika beberapa pool penambangan besar menemukan sebagian besar blok? Data tidak menjawab satu pun dari kedua pertanyaan itu."
   },
   {
    "id": "F17",
    "severity": "critical",
-   "segment": 139,
-   "problem": "«Sebagai bagian dari kemiringan median» adds a denominator that is not specified in this sentence and implies division by the signed median slope. The technical rule specifies its absolute value.",
-   "fix": "Replace «interval selisih kemiringan menurut keterisian (sebagai bagian dari kemiringan median)» with «interval selisih relatif kemiringan antara kelompok blok lebih penuh dan kelompok blok lebih longgar»."
+   "segment": 93,
+   "problem": "“Yang tidak dapat kami pastikan” is about what cannot be verified with certainty; the heading introduces what the authors cannot tell from the evidence.",
+   "fix": "Apa yang tidak dapat kami katakan"
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 144,
-   "problem": "«Penaikan biaya» can mean a general rise in fees. «Fee-bumping» is the specific act of raising the fee on a transaction awaiting confirmation.",
-   "fix": "Replace «penaikan biaya» with «kenaikan biaya pada transaksi yang masih menunggu konfirmasi agar lebih cepat dikonfirmasi»."
+   "severity": "critical",
+   "segment": 97,
+   "problem": "“Pemeriksaan terencana pada 2027” can be read as scheduling the check for 2027. The year identifies the unseen data the check will use.",
+   "fix": "Pemeriksaan yang direncanakan atas data 2027, yang belum dilihat siapa pun, belum dijalankan; aturannya akan ditetapkan sebelum kami melihat data itu."
   },
   {
    "id": "F19",
-   "severity": "critical",
-   "segment": 163,
-   "problem": "«Periode dikelompokkan pada median» does not clearly state that the median is the threshold used to split periods into two groups. That split is part of the H2 decision rule.",
-   "fix": "Replace «dengan periode dikelompokkan pada median pangsa blok penuh dalam jendela pengujian» with «dengan periode dibagi menjadi kelompok lebih penuh dan lebih longgar menggunakan median pangsa blok penuh dalam jendela pengujian sebagai ambang»."
+   "severity": "major",
+   "segment": 103,
+   "problem": "“Setelah perjalanan waktu diperhitungkan” is a literal rendering that obscures the condition in the research question: the analysis would allow for the passage of time.",
+   "fix": "Setelah memperhitungkan pengaruh waktu, apakah biaya naik ketika blok dibiarkan sebagian kosong?"
   },
   {
    "id": "F20",
    "severity": "critical",
-   "segment": 179,
-   "problem": "«Imbal hasil harga yang hilang» can mean a lost return rather than a missing data value. The rule excludes pairs for which the price-return value is unavailable.",
-   "fix": "Pasangan yang tidak memiliki data imbal hasil harga atau memiliki persentil tarif biaya bernilai nol dibuang."
+   "segment": 110,
+   "problem": "“Pembatasan akan membuat biaya lebih sensitif” reads as a future effect rather than a conditional prediction being tested.",
+   "fix": "Uji kami atas prediksi bahwa biaya akan lebih sensitif terhadap perubahan pasokan jika ruang dibatasi saat penambangan terkonsentrasi belum terjawab, dan tidak ada yang di sini mengukur niat siapa pun."
   },
   {
    "id": "F21",
-   "severity": "critical",
-   "segment": 180,
-   "problem": "«Bagian blok dalam satu periode» can mean a portion of a block rather than the proportion of all blocks in the period. The weight threshold applies to each block counted in that proportion.",
-   "fix": "<b>Pangsa blok penuh:</b> proporsi blok dalam satu periode yang masing-masing berbobot ≥ 3.998.000 WU; ambang pemisah antara kelompok lebih penuh dan lebih longgar ditetapkan pada median pangsa tersebut dalam jendela pengujian (0,095)."
+   "severity": "major",
+   "segment": 116,
+   "problem": "“Pelaksana” reads as the person carrying out the 2027 test. “Runner” refers to the script that runs it.",
+   "fix": "Uji atas periode 2027, dengan skrip pelaksana dan aturannya sendiri yang ditetapkan sebelum data periode tersebut dilihat, akan diterbitkan sebagai versi baru yang bertanggal; versi ini tetap disimpan."
   },
   {
    "id": "F22",
-   "severity": "major",
-   "segment": 182,
-   "problem": "«Bobot blok terpakai» can be read as the weight of blocks that were used, rather than the amount of block capacity actually occupied. This distinction explains why the measure is driven by demand and was excluded from interpretation.",
-   "fix": "<b>Dikecualikan dari interpretasi:</b> total bobot ruang yang terpakai di dalam blok per hari sebagai ukuran pasokan (ditentukan oleh permintaan sehingga tidak informatif), dicatat pada tahap eksplorasi."
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“Ambang batas atas < −0,5” conflates the interval’s upper bound with the decision threshold. The upper bound is the statistic compared with the threshold.",
+   "fix": "H1, kemiringan untuk median tarif biaya: -2,89 (interval 95%: -3,62 sampai -1,82; batas atas interval &lt; ambang −0,5): <b>didukung</b>."
   },
   {
    "id": "F23",
    "severity": "major",
-   "segment": 185,
-   "problem": "«Dua skenario penetapan blok tanpa label kepada penambang» narrows the English «two assignment scenarios» to unlabelled blocks, omitting blocks with labels that could not be matched.",
-   "fix": "Replace «dalam dua skenario penetapan blok tanpa label kepada penambang» with «dalam dua skenario pengelompokan blok menurut penambang»."
+   "segment": 132,
+   "problem": "“Beragam” sounds like a description of diversity, not a mixed outcome in which some claims were supported and others remained unresolved.",
+   "fix": "Hasilnya tidak seragam:"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 136,
+   "problem": "“Bukan data yang disisihkan” describes what the data are rather than saying the test did not use held-out data. Later, “pelaksana satu tahunnya” reads as a person, not the script for a one-year test.",
+   "fix": "Use <b>Bukan uji buta dan tidak menggunakan data yang disisihkan:</b> for the opening. Use “Skrip untuk menjalankan uji satu tahun, ukuran minimum sampel yang memenuhi syarat, dan aturan penafsiran hasil akan diberi versi, diuji, dan diberi cap waktu sebelum data dari periode mana pun pada 2027 diperiksa; skrip yang dibekukan, dalam bentuknya sekarang, tidak dapat menjalankan uji dengan rentang satu tahun.” for the final sentence."
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 139,
+   "problem": "“Urutan p10 terhadap median mana pun” can mean comparison with any median. The limitation is that any ranking of p10 against the median is based only on point estimates, not on the H1b test.",
+   "fix": "H1b hanya menguji perbandingan p10 dengan p90 (penentuan apakah p10 lebih tinggi atau lebih rendah daripada median hanya didasarkan pada perbandingan estimasi titik)."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 139,
+   "problem": "“Transaksi ... yang keluar dari blok terkonfirmasi” suggests transactions leaving blocks after confirmation. The proposed mechanism is that lower-fee transactions are left out of the blocks that get confirmed.",
+   "fix": "Jika transaksi bertarif lebih rendah tidak lagi masuk ke blok yang dikonfirmasi, p10 blok dapat naik meskipun tidak ada yang mengubah tawarannya. Jadi, pengajuan tawaran dan seleksi transaksi sama-sama merupakan mekanisme yang mungkin."
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 141,
+   "problem": "“Tarif biaya yang terkonfirmasi” makes the rates themselves the objects of confirmation. The rates belong to transactions that were confirmed.",
+   "fix": "dapat mengubah komposisi tarif biaya transaksi yang dikonfirmasi atau kapasitas muat sebuah blok"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 142,
+   "problem": "“Penarikan ... yang kekurangan peringkat” is not an intelligible description of rank-deficient bootstrap draws. The audit found no draws with undefined estimates or rank-deficient design matrices.",
+   "fix": "Audit yang mengulang 2.000 pengambilan sampel ulang (serta varian panjang blok dan kepenuhan) tidak menemukan sampel yang menghasilkan estimasi tak terdefinisi atau matriks desain dengan rank tidak penuh. Karena itu, aturan protokol mengenai ambang 2,5% untuk sampel dengan hasil tak terdefinisi tidak terpicu dan tidak ada kelas hasil yang berubah."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 146,
+   "problem": "“Tarif biaya blok median” can make “median” modify the block, rather than the fee rate. The reported slope is for the median block fee rate, not for a median block.",
+   "fix": "Pada 2016–2024, median tarif biaya blok berubah sebesar -2,89 poin log untuk setiap perubahan satu poin log pada jumlah blok per hari antara dua periode kesulitan yang berurutan (-3,62 sampai -1,82), setelah memperhitungkan imbal hasil harga."
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 148,
+   "problem": "“Kemiringan periode lebih penuh dikurangi periode lebih longgar” grammatically subtracts a period from a slope. The numerator is the difference between two slopes.",
+   "fix": "Kemiringan untuk periode dengan blok lebih penuh dikurangi kemiringan untuk periode dengan blok lebih longgar, sebagai porsi dari kemiringan median: -49% (-144% sampai +14%)."
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 154,
+   "problem": "“Pemeriksaan terencana pada 2027” can again be read as the date of the check rather than the year of the unseen data to be tested.",
+   "fix": "Pemeriksaan yang direncanakan atas data 2027, yang belum dilihat siapa pun, belum dijalankan; aturannya akan ditetapkan sebelum kami melihat data itu."
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 160,
+   "problem": "“Daftar pool yang dicatat” drops that the list was committed, not merely noted, before any fee result.",
+   "fix": "dari tag coinbase yang ditulis oleh pool sendiri dan dicocokkan dengan daftar pool yang disimpan dalam commit sebelum ada hasil apa pun terkait biaya"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 163,
+   "problem": "“Bitcoin Core (versi 31,1)” alters a software version identifier. The release is “31.1,” not a decimal quantity.",
+   "fix": "Bitcoin Core (versi 31.1)"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 186,
+   "problem": "“Keduanya berlawanan arah” can mean that the two estimates point in opposite directions from each other. The decision rule refers to a direction opposite to the restriction prediction.",
+   "fix": "Lima kelas yang saling lepas untuk setiap skenario. Secara keseluruhan, hasilnya “konsisten” hanya jika interaksi pada kedua skenario cukup besar dan searah dengan prediksi pembatasan; hasilnya “tidak didukung” hanya jika keduanya menunjukkan arah yang berlawanan dengan prediksi pembatasan atau tidak menunjukkan interaksi yang material. Selain itu, hasilnya belum terjawab."
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 191,
+   "problem": "“−2,82 sampai 0,01 (mutlak)” can be read as an absolute-value interval, even though the endpoint is signed. “Absolute” here means the difference is in slope units, not a proportion of the slope.",
+   "fix": "selisih kemiringan menurut kepenuhan -2,82 sampai 0,01 (dalam satuan kemiringan, bukan sebagai porsi)"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 194,
+   "problem": "“Porsi kepenuhan -29% sampai -68%” can be read as the proportion of blocks that were full. The percentages summarize the slope difference by fullness, expressed relative to the median slope.",
+   "fix": "selisih kemiringan menurut kepenuhan, sebagai porsi dari |kemiringan median|: -29% sampai -68%"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 197,
+   "problem": "“Untuk setiap 1% ukuran blok efektif yang lebih besar” does not clearly identify the denominator as a 1% increase in effective block size, rather than 1% of a larger size.",
+   "fix": "dan menemukan bahwa biaya sekitar 7,7% lebih rendah untuk setiap kenaikan 1% pada ukuran efektif blok"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 198,
+   "problem": "“Pasangan dua minggu” can be read as a pair covering two weeks in total. The study pairs periods that each last about two weeks.",
+   "fix": "pada pasangan periode dua minggu yang memenuhi syarat dari 2016 sampai 2024"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 221,
+   "problem": "“Periode dua minggu yang nyata berjalan jauh di atas dan jauh di bawah target” makes the periods themselves run above or below the target. What the line shows is the observed number of blocks per day in each period.",
+   "fix": "Aturan Bitcoin menargetkan laju tetap 144 blok (kumpulan transaksi) per hari. Garis menunjukkan bahwa jumlah blok per hari yang tercatat dalam periode dua minggu bisa jauh di atas atau jauh di bawah target itu."
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 223,
+   "problem": "The duplicated alt text again makes “periode dua minggu” rather than the observed daily block count the thing above or below the 144-block target.",
+   "fix": "Aturan Bitcoin menargetkan laju tetap 144 blok (kumpulan transaksi) per hari. Garis menunjukkan bahwa jumlah blok per hari yang tercatat dalam periode dua minggu bisa jauh di atas atau jauh di bawah target itu."
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 231,
+   "problem": "“Sepersepuluh blok per hari yang lebih sedikit” can mean a reduction of one-tenth of a single block per day. The comparison is with a daily block count that is one-tenth lower.",
+   "fix": "Kenaikan tarif biaya sekitar sepertiga ketika jumlah blok per hari berkurang sepersepuluh merupakan kenaikan yang besar."
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 232,
+   "problem": "“Transaksi termurah bergerak paling besar” says the transactions moved, rather than the fee rates for the cheapest transactions changing most.",
+   "fix": "Tarif biaya transaksi termurah paling banyak berubah"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 234,
+   "problem": "“Ujung murah bergerak jauh lebih besar” leaves the measured quantity unclear. The larger change is in the fee rate at the low end.",
+   "fix": "Tarif biaya di bagian pasar bertarif rendah naik jauh lebih besar."
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 235,
+   "problem": "“Pasar ... akan memukul transaksi termurah” obscures the hypothetical implication: if miners withheld space, the transactions offering the lowest fee rates would also be affected first.",
+   "fix": "Pola ini tidak menunjukkan apakah yang terjadi adalah persaingan biasa atau sesuatu yang lain: jika penambang menahan ruang, transaksi dengan tarif biaya terendah juga akan terdampak lebih dahulu."
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 237,
+   "problem": "“Sekitar 26 pasangan dua minggu” can mean that each pair spans two weeks. The sample-size limitation is about pairs of two-week periods.",
+   "fix": "satu tahun hanya menghasilkan sekitar 26 pasangan periode dua minggu, sehingga hasil pemeriksaan itu mungkin tidak konklusif."
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 240,
+   "problem": "“Tidak jelas menaikkan biaya lebih besar” is hard to parse as a standalone title and can suggest that a larger increase occurred but was hard to see. The result leaves open whether it occurred.",
+   "fix": "Tidak jelas apakah biaya Bitcoin naik lebih besar ketika blok lebih penuh"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 241,
+   "problem": "“Blok yang lebih penuh tidak jelas berarti” does not clearly convey the subtitle’s uncertainty about whether fuller blocks went with higher fees.",
+   "fix": "Blok adalah kumpulan transaksi Bitcoin. Tidak jelas apakah biaya lebih tinggi ketika blok lebih penuh."
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 242,
+   "problem": "“Biaya tidak jelas naik lebih besar” is hard to parse on its own, and “menghasilkan sebagian besar blok” is not stated in the translation’s second condition. The alt text needs to make both unresolved comparisons clear.",
+   "fix": "Diagram titik dengan interval 95%, 2016–2024. Tidak ada rentang yang menjawab apakah biaya Bitcoin naik lebih besar ketika blok (kumpulan transaksi) lebih penuh atau ketika beberapa penambang besar menghasilkan sebagian besar blok."
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 248,
+   "problem": "The duplicated alt text again obscures the two unresolved comparisons with “biaya tidak jelas naik lebih besar” and does not expressly name blocks after “menghasilkan sebagian besar.”",
+   "fix": "Diagram titik dengan interval 95%, 2016–2024. Tidak ada rentang yang menjawab apakah biaya Bitcoin naik lebih besar ketika blok (kumpulan transaksi) lebih penuh atau ketika beberapa penambang besar menghasilkan sebagian besar blok."
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 254,
+   "problem": "“Ukuran yang tinggi” and “ukuran yang rendah” sound like larger and smaller values. The comparison concerns the intervals for two concentration-assignment scenarios; the interval, not the estimate itself, lies wholly to one side of or crosses zero.",
+   "fix": "Untuk konsentrasi, aturan kami mensyaratkan kedua skenario memberikan hasil yang sejalan, dengan pengaruh yang cukup besar dan searah dengan prediksi. Seluruh rentang pada skenario batas atas berada di kanan nol (respons lebih lemah, berlawanan dengan prediksi pembatasan), tetapi rentang pada skenario batas bawah melintasi nol. Jadi, pertanyaan itu juga masih terbuka."
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 267,
+   "problem": "“Apa yang dimaksudkan penambang” usually means what miners meant, as if interpreting their words. The limitation is that the data do not reveal miners’ intentions.",
+   "fix": "Tidak satu pun hasil ini menunjukkan apa niat penambang mana pun."
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 269,
+   "problem": "“Batas dasar bersifat mengikat” can suggest a binding rule. The limitation is that the counts do not show the observed floor actually kept rates from falling further.",
+   "fix": "Tidak satu pun dari kedua hitungan itu menunjukkan bahwa tarif terendah tersebut benar-benar menahan tarif agar tidak turun lebih jauh."
+  },
+  {
+   "id": "F53",
+   "severity": "major",
+   "segment": 271,
+   "problem": "“Setelah pelaksanaan yang dibekukan” sounds like the run itself was paused. The disclosure is that the counts were added after the test was run under the frozen protocol.",
+   "fix": "Hitungan mentah ditambahkan setelah uji dengan protokol yang dibekukan selesai dijalankan. Hitungan itu hanya mendeskripsikan data, bukan merupakan uji baru."
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 273,
+   "problem": "“Perlambatan blok yang sederhana berjalan bersama kenaikan” is a literal rendering that obscures both the modest size of the slowdown and the association between block arrival and fee rates.",
+   "fix": "Pada tahun-tahun yang diteliti, sedikit penurunan laju kemunculan blok berkaitan dengan kenaikan besar pada tarif biaya, dan kenaikan persentase terbesar terjadi pada bagian pasar bertarif rendah."
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 274,
+   "problem": "“Pemilihan siapa yang masuk” suggests selection of people. The proposed selection mechanism concerns which transactions are included in blocks.",
+   "fix": "Pengajuan tawaran, pemilihan transaksi yang masuk ke blok, dan penahanan ruang sama-sama mungkin menjadi mekanisme di sini; tidak satu pun teramati."
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 275,
+   "problem": "“Memukul transaksi termurah” does not clearly convey that transactions offering the lowest fee rates could be affected first if space were withheld.",
+   "fix": "Jika penambang atau pool menahan ruang, biaya juga bisa naik dan transaksi bertarif terendah bisa terdampak lebih dahulu."
+  },
+  {
+   "id": "F57",
+   "severity": "critical",
+   "segment": 278,
+   "problem": "“Uji akhir tidak menetapkan keduanya” can mean that the final test did not establish both, while leaving open the possibility that it established one. The English rules that out for both.",
+   "fix": "Eksplorasi awal kami mengarah pada kemungkinan jawaban tentang kepenuhan dan konsentrasi, tetapi uji akhir tidak menetapkan jawaban untuk salah satu pun dari kedua pertanyaan itu."
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 327,
+   "problem": "“Walaupun situs ini tidak” leaves the condition grammatically incomplete. The archived copies remain available even if this site ceases to be available.",
+   "fix": "Saat diterbitkan, halaman, data, dan kodenya disimpan di arsip publik independen agar tetap tersedia sekalipun situs ini tidak lagi dapat diakses."
   }
  ],
  "could_not_verify": [
-  "Which charts are formally marked page-only, and which generic text segments are reused outside the page, because the chart and reuse metadata were not supplied."
+  "The linked methods note’s exact published English and Indonesian titles are not supplied, so I could not verify whether the link text in segments 95 and 151 is a descriptive phrase or a title citation subject to the glossary’s bracketed-title rule.",
+  "The rendered charts are not supplied. I could review the wording of their text segments, but not how the labels and captions read together in the published embeds."
  ],
  "responses": {}
 }
