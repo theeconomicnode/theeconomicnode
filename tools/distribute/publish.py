@@ -284,7 +284,7 @@ def main(argv):
             parts = q.mirror_parts(post, p) if p in q.MIRRORS else post.parts(p)
             if p == 'nostr' and post.data.get('video'):
                 # Nostr has no video upload: the note links the YouTube upload, so it waits until that is out.
-                yt = state.get(post.id, 'youtube') or {}
+                yt = state.get(post.data['video'].get('youtube_from') or post.id, 'youtube') or {}
                 if yt.get('status') != 'posted' or not yt.get('urls'):
                     log(f'[{post.id}] nostr: waiting for the YouTube upload, which its note links')
                     continue
