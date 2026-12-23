@@ -1,343 +1,288 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "de",
- "translation_sha256": "11a3f1f03a57b4533836ae8ff02acd3c02ef5c74d908f1eb870027c6506a16cd",
+ "translation_sha256": "29b6bffed3e239955ae01c59a054d70fc82c1e78b0c4b1a419c7855960bcb9c5",
  "source_sha256": "722638b7292a5770a863e9165d242fbb7ae44cdb4aea024e2278e64576f7d707",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 157592,
- "tokens_in": 39977,
- "tokens_out": 12033,
- "cost_usd": 0.1001,
+ "bytes_sent": 83619,
+ "tokens_in": 20176,
+ "tokens_out": 9964,
+ "cost_usd": 0.14,
  "usage": {
-  "prompt_tokens": 39977,
-  "completion_tokens": 12033,
-  "total_tokens": 52010,
+  "prompt_tokens": 20176,
+  "completion_tokens": 9964,
+  "total_tokens": 30140,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7020,
+   "reasoning_tokens": 6243,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The German description drops a key limitation, several chart texts obscure what was measured, and some passages blur the distinction between a pattern in recorded times and an actual change in block timing or miner behavior.",
+ "verdict": "Nur nach den unten genannten Korrekturen als gekennzeichnete Übersetzung veröffentlichen. An mehreren Stellen kann der deutsche Text so gelesen werden, als schließe die Studie mehr aus, als sie tatsächlich untersucht hat. Außerdem sind einige Diagrammtexte und Angaben zur Bestätigungsprüfung missverständlich.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "“Gemeinsam bremsen” leaves the object unstated. In the standalone title, it is unclear whether the miners would slow their own operations or slow Bitcoin down.",
-   "fix": "Bitcoins Miner könnten gemeinsam das Bitcoin-Netzwerk verlangsamen. Haben sie das getan?"
+   "segment": 2,
+   "problem": "„Miner“, „bremsten“ und „die nächste Anpassung“ lassen in der eigenständig verwendeten Beschreibung offen, dass es um Bitcoin, die langsamere Erzeugung von Blöcken und die Anpassung der Mining-Schwierigkeit geht.",
+   "fix": "Keine Hinweise darauf, dass Bitcoin-Miner von 2009 bis 2026 die Blockerzeugung verlangsamten oder spätere Zeitstempel setzten, um bei der nächsten Anpassung eine geringere Mining-Schwierigkeit zu erreichen"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Kleine Effekte bleiben möglich” drops isolated effects, which need not be small. “Die nächste Anpassung zu erleichtern” makes the adjustment itself sound easier rather than the mining that follows it.",
-   "fix": "Für 2009 bis 2026 gibt es keinen Beleg dafür, dass Bitcoin-Miner die Blockerzeugung verlangsamten oder Zeitstempel verschoben, damit das Mining nach der nächsten Schwierigkeitsanpassung leichter würde. Kleine oder vereinzelte Effekte lassen sich nicht ausschließen."
+   "problem": "„kleine oder vereinzelte Effekte möglich“ nennt eine Möglichkeit, gibt aber die Grenze der Untersuchung nicht ausdrücklich wieder: Diese Effekte lassen sich nicht ausschließen.",
+   "fix": "kleine oder vereinzelte Effekte lassen sich nicht ausschließen."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 8,
-   "problem": "“Den Gewinn teilen” suggests that miners divide up a profit or payout. The English says that all the other miners benefit.",
-   "fix": "Der Haken: Ein <a href=\"/glossary/#miner\">Miner</a>, der abschaltet, gibt seine eigenen Chancen auf eine Belohnung auf, während alle anderen Miner davon profitieren."
+   "severity": "critical",
+   "segment": 23,
+   "problem": "In „keine Verlangsamung und keine Verschiebung der Zeitstempel, die groß genug wäre“ kann sich der Relativsatz nur auf die Verschiebung beziehen. Dann scheint die Studie jede Verlangsamung auszuschließen. Zudem bezeichnet „Verschiebung“ keine Richtung, während „timestamp push“ hier spätere Zeitstempel meint.",
+   "fix": "Im Mittel über das gesamte Netzwerk fanden wir weder eine Verlangsamung noch eine Verschiebung der Zeitstempel hin zu späteren Zeiten in einem Ausmaß, das ins Gewicht fiele."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 12,
-   "problem": "In isolation, “Blockzeiten” can mean the timestamps themselves, making the two measures sound like the same thing.",
-   "fix": "<b>In 235 der Zwei-Wochen-Zeiträume von Bitcoin zeigte sich im netzwerkweiten Mittel weder bei den Zeitabständen zwischen den Blöcken noch bei den in den Blöcken eingetragenen Zeiten ein Muster, das groß genug wäre, um ins Gewicht zu fallen.</b>"
+   "segment": 25,
+   "problem": "„Transaktionsstapel kamen … langsamer“ ist als eigenständiger Diagrammtitel unklar: Leser können darunter eine langsamere Abwicklung einzelner Transaktionen verstehen, statt längerer Abstände zwischen Bitcoin-Blöcken.",
+   "fix": "Am letzten von 14 Tagen waren die Abstände zwischen Bitcoin-Blöcken (Paketen von Transaktionen) 1,4 % größer als üblich"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 16,
-   "problem": "“74 Sekunden zu spät datiert” can be read as a measured error against the true time. The 74 seconds are a difference from the expected timestamp.",
-   "fix": "Wie viel später als erwartet lagen die in den Blöcken eingetragenen Zeiten? Im Mittel lag der Zeitstempel des letzten Blocks eines Zwei-Wochen-Zeitraums 74 Sekunden später als erwartet. Als relevante Verschiebung hatten wir 600 Sekunden festgelegt."
+   "severity": "major",
+   "segment": 46,
+   "problem": "„den letzten Tag tendenziell anheben“ lässt den Messwert aus. Ansteigen würde der Wert für diesen Tag, nicht der Tag selbst.",
+   "fix": "Eine Verlangsamung vor der Anpassung würde den Messwert für den letzten Tag tendenziell erhöhen, auch wenn die Gerade einen Teil eines solchen Anstiegs aufnimmt."
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 17,
-   "problem": "“Eine Gruppe von Jahren sah am letzten Tag langsamer aus” makes it sound as though the group of years had a last day. The reported percentages concern the last day of the two-week periods within that group.",
-   "fix": "In einer Gruppe von Jahren schien die Blockerzeugung am letzten Tag der jeweiligen Zwei-Wochen-Zeiträume langsamer zu sein: um 5,1 % in der getesteten Hälfte und um 0,8 % in der anderen Hälfte. Diese Gruppe haben wir nicht separat getestet."
+   "severity": "critical",
+   "segment": 72,
+   "problem": "„sie wurde nicht allein getestet“ kann sich auf die Säule, die Gruppe von Jahren oder die getestete Hälfte beziehen. Nicht separat getestet wurde die jeweilige Gruppe von Jahren.",
+   "fix": "Jede Säule zeigt den Mittelwert für eine Gruppe von Jahren in der getesteten Hälfte. Die jeweilige Gruppe wurde nicht separat getestet, und die andere Hälfte ergab andere Werte (−12 Sekunden für 2022–26)."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Einen solchen Angriff schließen” is a literal rendering that obscures what the proposal aims to do. “Großteil” can also suggest substantially more than the majority specified in the English.",
-   "fix": "Eine vorgeschlagene Regeländerung, <a href=\"https://bips.dev/54\">BIP 54</a>, soll einen solchen Angriff verhindern, bei dem Miner mit der Mehrheit der Rechenleistung Blöcke falsch datieren."
+   "segment": 91,
+   "problem": "„Die Zeit eines Blocks darf … vorauslaufen“ kann wie eine Aussage darüber gelesen werden, wann ein Block tatsächlich entsteht. Die Regel betrifft die Zeitangabe, die in den Block eingetragen werden darf.",
+   "fix": "Der Zeitstempel eines Blocks darf bis zu etwa zwei Stunden nach der von der Netzwerkuhr angezeigten Zeit liegen. Er kann auch davor liegen."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 25,
-   "problem": "“Blockstapel” denotes a stack of blocks, not a batch of transactions. The 1.4% refers to the pace at which Bitcoin's batches of transactions arrived.",
-   "fix": "Bitcoins Transaktionspakete kamen am letzten von 14 Tagen 1,4 % langsamer als üblich"
+   "severity": "major",
+   "segment": 95,
+   "problem": "„wann ihre Blöcke entstehen“ fragt nur nach beobachteten Unterschieden im Zeitpunkt. „Do individual mining pools time their blocks“ fragt dagegen auch danach, ob die Pools selbst zeitlich unterschiedlich vorgehen.",
+   "fix": "Gehen einzelne Mining-Pools rund um die zweiwöchentliche Anpassung bei der zeitlichen Abstimmung ihrer Blöcke oder beim Setzen ihrer Zeitstempel unterschiedlich vor, ohne dass diese Unterschiede im Mittel über das gesamte Netzwerk sichtbar werden?"
   },
   {
    "id": "F9",
    "severity": "critical",
-   "segment": 46,
-   "problem": "“Innerhalb von etwa 1,5 % des Trends” can read as a fraction of the trend value rather than as a maximum deviation from it.",
-   "fix": "Tag für Tag betrachtet, ist das Zwei-Wochen-Profil nahezu flach: An keinem Tag weicht der Wert um mehr als etwa 1,5 % vom Trend des Zeitraums ab."
+   "segment": 101,
+   "problem": "„Rechenleistung zu verhindern; der die Schwierigkeit … senken könnte“ trennt den Relativsatz von seinem Bezug. Die mögliche Senkung der Schwierigkeit ist eine Folge des Angriffs, nicht des Vorschlags.",
+   "fix": "<a href=\"https://bips.dev/54\">BIP 54</a> soll den Time-Warp-Angriff durch Miner mit der Mehrheit der Rechenleistung verhindern. Dieser Angriff könnte die Schwierigkeit über viele Zeiträume hinweg senken. Die Studie testet weder diesen Angriff noch, ob der Vorschlag wirken würde."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 48,
-   "problem": "“Bitcoins letzte Blöcke eines Zeitraums” suggests several final blocks in one unspecified period. The chart concerns one last block per period. “Zu spät datiert” leaves the comparison unclear when the title is reused alone.",
-   "fix": "Letzter Bitcoin-Block je Zwei-Wochen-Zeitraum: Zeitstempel 32 bis 131 Sekunden später als erwartet"
+   "segment": 103,
+   "problem": "In „wäre eine neue Version, wobei diese erhalten bleibt“ verweist „diese“ dem Satzbau nach auf die neue Version. Erhalten bleiben soll die vorliegende Version.",
+   "fix": "Ein späterer Durchlauf mit neueren Blöcken würde gesondert als datierte Aktualisierung veröffentlicht. Bei einem geänderten Ergebnis gäbe es eine neue Version; die vorliegende Version bliebe erhalten."
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 49,
-   "problem": "“Mittlere Verspätung” can describe when a block actually arrived. The chart concerns the time recorded in the block.",
-   "fix": "Letzter Bitcoin-Block jedes Zwei-Wochen-Zeitraums: um wie viele Sekunden der Zeitstempel im Mittel später lag als erwartet, nach Gruppen von Jahren"
+   "segment": 121,
+   "problem": "„Das eingefrorene Protokoll datiert … Kim und Seo auf 2024“ bezieht die Datierung auf die Autoren statt auf ihre zitierte Arbeit.",
+   "fix": "Das eingefrorene Protokoll gibt außerdem für die Arbeit von <a href=\"https://arxiv.org/abs/2606.03153\">Kim und Seo</a> das Jahr 2024 an; die Arbeit erschien 2026 (<i>Quantitative Finance</i> 26(2), 213–233)."
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "In the standalone alt text, “zu spät datiert” can present the values as errors against the actual time rather than deviations from the expected recorded time.",
-   "fix": "Balkendiagramm. Der Zeitstempel des jeweils letzten Bitcoin-Blocks eines Zwei-Wochen-Zeitraums lag im Mittel später als erwartet: bis 2012 um 35 Sekunden, von 2013 bis 2017 um 73 Sekunden, von 2018 bis 2021 um 32 Sekunden und von 2022 bis 2026 um 131 Sekunden. Die gestrichelte Linie bei 600 Sekunden markiert die Verschiebung, die ins Gewicht fallen würde. Jeder Balken liegt weit darunter."
+   "severity": "major",
+   "segment": 136,
+   "problem": "„ausgleichendes Verhalten“ kann ein absichtliches Gegensteuern nahelegen. Gemeint sind gegenläufige Verhaltensweisen, deren Effekte sich im Mittel abschwächen können, ohne dass dies beabsichtigt sein muss.",
+   "fix": "ob gegenläufiges Verhalten einzelner Pools kleinere oder vereinzelte Effekte verdeckt, ist nicht geklärt."
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 61,
-   "problem": "The repeated alt text again uses “zu spät datiert,” which can make a deviation from the expected recorded time sound like a measured error against the actual time.",
-   "fix": "Balkendiagramm. Der Zeitstempel des jeweils letzten Bitcoin-Blocks eines Zwei-Wochen-Zeitraums lag im Mittel später als erwartet: bis 2012 um 35 Sekunden, von 2013 bis 2017 um 73 Sekunden, von 2018 bis 2021 um 32 Sekunden und von 2022 bis 2026 um 131 Sekunden. Die gestrichelte Linie bei 600 Sekunden markiert die Verschiebung, die ins Gewicht fallen würde. Jeder Balken liegt weit darunter."
+   "severity": "major",
+   "segment": 141,
+   "problem": "„Die Zeit eines Blocks darf … vorauslaufen“ kann wie eine Aussage darüber gelesen werden, wann ein Block tatsächlich entsteht. Die Regel betrifft die Zeitangabe, die in den Block eingetragen werden darf.",
+   "fix": "Der Zeitstempel eines Blocks darf bis zu etwa zwei Stunden nach der von der Netzwerkuhr angezeigten Zeit liegen. Er kann auch davor liegen."
   },
   {
    "id": "F14",
-   "severity": "major",
-   "segment": 72,
-   "problem": "“Jede Säule mittelt einen Abschnitt von Jahren” makes the years themselves sound like the values being averaged. The bars average the measured timestamp shifts for periods in each group of years.",
-   "fix": "Jede Säule zeigt die mittlere Zeitstempelverschiebung für eine Gruppe von Jahren in der getesteten Hälfte. Keine dieser Gruppen wurde separat getestet; die andere Hälfte ergab andere Werte (−12 Sekunden für 2022–26). „Später als erwartet“ bezieht sich auf die aufgezeichneten Zeiten benachbarter Blöcke, nicht auf die tatsächliche Zeit."
+   "severity": "critical",
+   "segment": 152,
+   "problem": "„Welche Tests wir durchgeführt haben, bevor wir hinsahen“ besagt, dass die Tests vor der Datensichtung durchgeführt wurden. Gemeint ist, dass vor der Auswertung der Bestätigungsdaten feststand, was getestet werden sollte.",
+   "fix": "Was wir vor der Auswertung der Bestätigungsdaten für die Tests festgelegt haben"
   },
   {
    "id": "F15",
    "severity": "critical",
-   "segment": 81,
-   "problem": "The second scenario starts with the unqualified indicative “Oder einige Gruppen von Minern verschoben …”. After the preceding hypothetical sentence has ended, this can read as something the study found rather than another supposition.",
-   "fix": "Oder nehmen wir an, einige Gruppen von Minern hätten aufgezeichnete Zeiten verschoben, die meisten aber nicht."
+   "segment": 208,
+   "problem": "„für den letzten Tag … eine Verlangsamung um 5,1 %“ lässt die 5,1 % wie einen unmittelbar gemessenen Geschwindigkeitsunterschied erscheinen. Der englische Text bezieht sie auf den mittleren Überschuss am letzten Tag nach dem H1-Maß.",
+   "fix": "In den Jahren 2018 bis 2021 (Blöcke 500.000 bis 699.999; die Epochen sind durch die Blockhöhen 225.000, 500.000 und 700.000 voneinander abgegrenzt) entsprach der nach H1 gemessene Überschuss am letzten Tag in der getesteten Hälfte im Mittel einer Verlangsamung um 5,1 % (49 Zeiträume)."
   },
   {
    "id": "F16",
-   "severity": "major",
-   "segment": 85,
-   "problem": "“Den Abstand bis zum letzten Block” does not say where that interval starts and can be read as the time from the start of the period. The comparison uses the two intervals immediately adjoining the last block.",
-   "fix": "Für den Test der Zeitstempel haben wir den Zeitabstand vom unmittelbar vorhergehenden Block zum letzten Block des Zeitraums mit dem Zeitabstand von diesem letzten zum unmittelbar folgenden Block verglichen."
+   "severity": "critical",
+   "segment": 208,
+   "problem": "„bestätigendes Ergebnis“ bezeichnet ein Ergebnis, das etwas bestätigt. „Confirmatory result“ bezeichnet hier dagegen ein Ergebnis der Bestätigungsprüfung, unabhängig davon, wie der Test ausfiel.",
+   "fix": "„kein Ergebnis der Bestätigungsprüfung“ statt „kein bestätigendes Ergebnis“; „Das Ergebnis der Bestätigungsprüfung stammt aus dem gemeinsamen Test über alle Zeiträume der getesteten Hälfte“ statt „der gepoolte Test ist das bestätigende Ergebnis“."
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 91,
-   "problem": "“Bis zu etwa zwei Stunden vor der Uhr des Netzwerks” can be read as two hours earlier. The allowance in the English is for a timestamp later than the network clock.",
-   "fix": "<b>Genaue Zeiten.</b> Der Zeitstempel eines Blocks darf bis zu etwa zwei Stunden später liegen als die von der Netzwerkuhr angezeigte Zeit und kann auch früher liegen. Dieser Spielraum ist kein gemessener Fehler, und Fehler an den beiden Enden eines Tages müssen sich nicht ausgleichen."
+   "severity": "major",
+   "segment": 208,
+   "problem": "„Vergleiche … nach Explorationshälfte und nach den letzten 12 Blöcken“ klingt nach einer Aufschlüsselung oder einem Vergleich, der erst nach diesen Blöcken stattfindet. Gemeint sind der Vergleich mit der Explorationshälfte und der Vergleich für die letzten 12 Blöcke.",
+   "fix": "Die Vergleiche nach Epoche, mit der Explorationshälfte und für die letzten 12 Blöcke sind hier rein deskriptiv und keine Robustheitstests."
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 95,
-   "problem": "“Bei der zeitlichen Planung ihrer Blöcke” adds deliberate planning. The research question is whether timing differs, not whether a pool planned it.",
-   "fix": "Unterscheiden sich einzelne Mining-Pools rund um die zweiwöchentliche Schwierigkeitsanpassung darin, wann ihre Blöcke entstehen oder welche Zeiten sie darin eintragen, ohne dass dies im netzwerkweiten Mittelwert erkennbar ist?"
+   "segment": 226,
+   "problem": "„die Daten … niedrig halten“ kann die Datenmenge meinen; „Vorrücken eines Blocks“ klingt nach einer Verschiebung des tatsächlichen Blockzeitpunkts. Beide Aussagen betreffen die eingetragenen Zeitstempel.",
+   "fix": "„die Zeitstempel während eines Zeitraums niedrig halten“ statt „die Daten während eines Zeitraums niedrig halten“; „Den Zeitstempel eines einzelnen Blocks wie bisher um zwei Stunden auf eine spätere Zeit zu setzen, bliebe erlaubt“ statt „Ein gewöhnliches Vorrücken eines Blocks um zwei Stunden bliebe weiterhin erlaubt“."
   },
   {
    "id": "F19",
    "severity": "major",
-   "segment": 101,
-   "problem": "“Den Time-Warp-Angriff … schließen” obscures that the proposal aims to prevent the attack. “Großteil” can suggest a larger share than the majority in the English.",
-   "fix": "Der Vorschlag <a href=\"https://bips.dev/54\">BIP 54</a> soll den Time-Warp-Angriff durch Miner mit der Mehrheit der Rechenleistung verhindern. Ein solcher Angriff könnte die Schwierigkeit über viele Zeiträume hinweg senken. Diese Studie untersucht weder den Angriff noch die Frage, ob der Vorschlag wirken würde."
+   "segment": 228,
+   "problem": "„Verlangsamung der Blöcke“ lässt offen, ob einzelne Blöcke langsamer verarbeitet wurden. „Verschiebung der eingetragenen Zeiten“ lässt zudem die Richtung der Abweichung weg.",
+   "fix": "Bitcoin: Die Blöcke folgten langsamer aufeinander und ihre Zeitstempel lagen später als erwartet – beides blieb weit unter der jeweiligen Schwelle"
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 103,
-   "problem": "“Die Ergebnisse sind festgelegt” suggests the results were stipulated. The English says that the results of this version are fixed and will not be overwritten.",
-   "fix": "Die Blockdaten reichen bis zum 12. Dezember 2026, die getestete Hälfte endet am 27. November 2026, und die Ergebnisse dieser Version bleiben unverändert."
+   "severity": "major",
+   "segment": 230,
+   "problem": "„Anteil an seiner eigenen Ziellinie“ erklärt die Bezugsgröße nicht. „Langsamere Blöcke erreichten 32 %“ kann daher als Verlangsamung um 32 % gelesen werden. Beide Prozentangaben beziehen sich auf den jeweiligen Schwellenwert.",
+   "fix": "Jeder Balken zeigt, welchen Anteil seines eigenen Schwellenwerts der Messwert erreichte. Die gestrichelte Linie bei 100 % markiert den jeweils vorab als bedeutsam festgelegten Wert. Die Verlangsamung der Blockfolge erreichte 32 % ihrer Schwelle, die Abweichung hin zu späteren Zeitstempeln 12 % ihrer Schwelle. Die zugrunde liegenden Messgrößen haben unterschiedliche Einheiten; die beiden Anteile sind daher nicht miteinander vergleichbar."
   },
   {
    "id": "F21",
-   "severity": "critical",
-   "segment": 121,
-   "problem": "“10.000 Ziehungen” can refer to 10,000 individual draws of periods. The count is of bootstrap resamples, each of which is a sample of periods.",
-   "fix": "Die Schätzungen sind Mittelwerte über Zeiträume; die 95-%-Intervalle wurden mit dem Perzentil-Bootstrap über Zeiträume berechnet (10.000 Bootstrap-Stichproben, Seed 19)."
+   "severity": "major",
+   "segment": 236,
+   "problem": "„Anteil an seiner eigenen Ziellinie“ erklärt die Bezugsgröße nicht. „Langsamere Blöcke erreichten 32 %“ kann daher als Verlangsamung um 32 % gelesen werden. Beide Prozentangaben beziehen sich auf den jeweiligen Schwellenwert.",
+   "fix": "Jeder Balken zeigt, welchen Anteil seines eigenen Schwellenwerts der Messwert erreichte. Die gestrichelte Linie bei 100 % markiert den jeweils vorab als bedeutsam festgelegten Wert. Die Verlangsamung der Blockfolge erreichte 32 % ihrer Schwelle, die Abweichung hin zu späteren Zeitstempeln 12 % ihrer Schwelle. Die zugrunde liegenden Messgrößen haben unterschiedliche Einheiten; die beiden Anteile sind daher nicht miteinander vergleichbar."
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 136,
-   "problem": "“Ungeklärt” replaces the glossary's fixed German status label for “Unresolved” in the finding register.",
-   "fix": "Replace <b>Ungeklärt</b> with <b>Nicht geklärt</b> and use “ist nicht geklärt” in the closing clause."
+   "segment": 268,
+   "problem": "„den letzten Tag tendenziell anheben“ lässt den Messwert aus. Zudem kann „einen Teil eines Anstiegs nur am Ende aufnimmt“ heißen, dass die Gerade den Anstieg nur am Ende aufnimmt. Gemeint ist ein Anstieg, der auf das Ende beschränkt ist.",
+   "fix": "Eine Verlangsamung vor der Anpassung würde den Messwert für den letzten Tag tendenziell erhöhen. Da die Gerade diesen Tag einschließt, nimmt sie jedoch einen Teil eines auf das Ende beschränkten Anstiegs auf. Ein Anstieg, der sich über frühere Tage verteilt, könnte vom Trend aufgenommen werden."
   },
   {
    "id": "F23",
    "severity": "critical",
-   "segment": 141,
-   "problem": "The repeated “bis zu etwa zwei Stunden vor der Uhr des Netzwerks” can reverse the direction of the allowance.",
-   "fix": "<b>Genaue Zeiten.</b> Der Zeitstempel eines Blocks darf bis zu etwa zwei Stunden später liegen als die von der Netzwerkuhr angezeigte Zeit und kann auch früher liegen. Dieser Spielraum ist kein gemessener Fehler, und Fehler an den beiden Enden eines Tages müssen sich nicht ausgleichen."
+   "segment": 273,
+   "problem": "In „die der letzte Tag selbst nach oben zieht (+1,4 %)“ kann sich +1,4 % darauf beziehen, um wie viel der Tag die Gerade nach oben zieht. Der Wert ist aber die gemessene Abweichung des letzten Tages von dieser Geraden.",
+   "fix": "Hier liegt der Messwert für den letzten Tag um +1,4 % gegenüber der Geraden durch alle vierzehn Tage höher. Der letzte Tag selbst zieht diese Gerade nach oben. Im Test wird der letzte Tag dagegen mit dem Trend der fünf vorherigen Tage verglichen; nach Abzug desselben Maßes aus der Mitte des Zeitraums ergibt sich +1,6 %."
   },
   {
    "id": "F24",
    "severity": "major",
-   "segment": 144,
-   "problem": "“Abstand bis zum letzten Block” and “Abstand nach ihm” leave the endpoints of the two intervals unspecified. In this definition, both intervals are between adjacent blocks.",
-   "fix": "<b>Zeitstempel-Verschiebung:</b> die Hälfte der Differenz zwischen dem Zeitabstand vom unmittelbar vorhergehenden zum letzten Block des Zeitraums und dem Zeitabstand von diesem letzten zum unmittelbar folgenden Block. Der zweite Abstand wird auf die alte Schwierigkeit skaliert. Ein Zeitstempel, der später als die tatsächliche Zeit liegt, erhöht den Messwert."
+   "segment": 273,
+   "problem": "„Der letzte Tag läuft in den ersten Block des nächsten Zeitraums hinein“ verschleiert, was mitgemessen wird: der Abstand bis zum ersten Block des nächsten Zeitraums.",
+   "fix": "Die Messung für den letzten Tag schließt den Abstand bis zum ersten Block des nächsten Zeitraums ein."
   },
   {
    "id": "F25",
-   "severity": "critical",
-   "segment": 152,
-   "problem": "“Vor der Sichtung der Bestätigungsdaten” turns the English heading's unspecified “before looking” into an explicit claim about when the confirmation data were first inspected. The study specifically limits what its recorded chronology establishes about inspection.",
-   "fix": "Was wir für die Tests vorab festgelegt haben"
+   "severity": "major",
+   "segment": 274,
+   "problem": "„Die Epochen sind beschreibend“ schreibt den Zeitabschnitten statt den Ergebnissen einen beschreibenden Charakter zu. So bleibt unklar, welche Werte nur der Beschreibung dienen.",
+   "fix": "Die Werte für die einzelnen Epochen dienen nur der Beschreibung. Die Epochen wurden nicht separat getestet, und die zuerst explorierte Hälfte ergab andere Werte für die Epochen."
   },
   {
    "id": "F26",
    "severity": "critical",
-   "segment": 157,
-   "problem": "“In Bitcoin-Block 980.194 festgehalten” can mean the manifest timestamp itself was written into that block. The English says that the block attests to it.",
-   "fix": "<b>Eine Minute nach dem Einfrieren:</b> Der Zeitstempel des Manifests wurde eingereicht. Etwa 35 Minuten später wurde er durch Bitcoin-Block 980.194 belegt."
+   "segment": 283,
+   "problem": "„keine netzwerkweite mittlere Verlangsamung und keine Verschiebung der Zeitstempel, die groß genug wäre“ kann bedeuten, dass die Studie jede Verlangsamung ausschließt und nur Zeitstempelverschiebungen nach ihrer Größe beurteilt. Der Zusatz gilt für beide Messgrößen.",
+   "fix": "Im Mittel über das gesamte Netzwerk fand die Studie weder eine Verlangsamung noch eine Verschiebung der Zeitstempel hin zu späteren Zeiten in einem Ausmaß, das ins Gewicht fiele."
   },
   {
    "id": "F27",
    "severity": "critical",
-   "segment": 163,
-   "problem": "“10.000 Neuziehungen” can refer to individual draws rather than the 10,000 resampled datasets used to construct the intervals.",
-   "fix": "Die Intervalle sind 95-%-Perzentil-Bootstrap-Intervalle über Zeiträume (10.000 Bootstrap-Stichproben)."
+   "segment": 284,
+   "problem": "„keine Verlangsamung und keine Verschiebung, die groß genug wäre“ kann als Ausschluss jeder Verlangsamung gelesen werden. Außerdem bleibt bei „Verschiebung“ offen, dass es um später gesetzte Zeitstempel geht.",
+   "fix": "In den getesteten Zeiträumen fanden wir im Mittel über das gesamte Netzwerk weder eine Verlangsamung noch eine Verschiebung der Zeitstempel hin zu späteren Zeiten in einem Ausmaß, das ins Gewicht fiele."
   },
   {
    "id": "F28",
    "severity": "critical",
-   "segment": 208,
-   "problem": "“Höhenbereiche bei 225.000, 500.000 und 700.000” does not identify those heights as boundaries between ranges. “Lag der mittlere Überschuss … bei 5,1 % langsamer” also leaves it unclear whether 5.1% is the H1 measure or a raw comparison.",
-   "fix": "<b>Eine Epoche über 5 % beim H1-Maß:</b> In den Jahren 2018 bis 2021 (Blöcke 500.000 bis 699.999; die Epochen sind durch die Blockhöhen 225.000, 500.000 und 700.000 voneinander abgegrenzt) ergab das H1-Maß für den letzten Tag in der getesteten Hälfte im Mittel eine Verlangsamung um 5,1 % (49 Zeiträume)."
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 209,
-   "problem": "“Kein reiner Geschwindigkeitsunterschied” does not preserve the specific distinction between the adjusted comparison and a raw difference in block pace.",
-   "fix": "Das ist ein beschreibender Vergleichswert, kein unbereinigter Unterschied im Blocktempo."
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 228,
-   "problem": "“Zeitverspätung” is unclear in a standalone chart title and can suggest that blocks arrived late. The second measure concerns the times recorded in blocks.",
-   "fix": "Bei Bitcoin blieben die Verlangsamung der Blockerzeugung und die Verschiebung der in Blöcken eingetragenen Zeiten deutlich unter den jeweiligen Schwellen."
-  },
-  {
-   "id": "F31",
-   "severity": "critical",
-   "segment": 229,
-   "problem": "“Anteil” drops the explicit unit “percent.” The subtitle needs to distinguish percentages of two different thresholds from percentage changes in the underlying measurements.",
-   "fix": "Wie viel Prozent des jeweils relevanten Effekts wurden erreicht? Ergebnisse aus 235 getesteten Zeiträumen."
-  },
-  {
-   "id": "F32",
-   "severity": "major",
-   "segment": 230,
-   "problem": "“Vergleichen Sie also keine der beiden” has no clear referent and may be read as referring to the units. The warning is not to compare the two percentages with each other.",
-   "fix": "Jeder Balken zeigt, wie viel Prozent der jeweils vorab festgelegten Schwelle erreicht wurden. Die gestrichelte Linie markiert 100 %. Die langsamere Blockerzeugung erreichte 32 % ihrer Schwelle, die spätere Datierung der Blöcke 12 % ihrer Schwelle. Vergleichen Sie die beiden Anteile nicht miteinander: Die zugrunde liegenden Messgrößen haben unterschiedliche Einheiten."
-  },
-  {
-   "id": "F33",
-   "severity": "major",
-   "segment": 236,
-   "problem": "The repeated “vergleichen Sie also keine der beiden” again leaves unclear what the reader must not compare.",
-   "fix": "Jeder Balken zeigt, wie viel Prozent der jeweils vorab festgelegten Schwelle erreicht wurden. Die gestrichelte Linie markiert 100 %. Die langsamere Blockerzeugung erreichte 32 % ihrer Schwelle, die spätere Datierung der Blöcke 12 % ihrer Schwelle. Vergleichen Sie die beiden Anteile nicht miteinander: Die zugrunde liegenden Messgrößen haben unterschiedliche Einheiten."
-  },
-  {
-   "id": "F34",
-   "severity": "critical",
-   "segment": 246,
-   "problem": "“Mit seinem eigenen Balken” points the reader to a graphical bar. Here “its own bar” means the threshold set for that measure.",
-   "fix": "Die beiden Tests verwenden unterschiedliche Messgrößen (die Verlangsamung in Logarithmen, die Zeitstempelverschiebung in Sekunden). Vergleichen Sie daher jeden Punkt nur mit der für seine Messgröße festgelegten Schwelle."
-  },
-  {
-   "id": "F35",
-   "severity": "critical",
-   "segment": 268,
-   "problem": "The repeated “innerhalb von etwa 1,5 % des Trends” can be read as a fraction of the trend instead of a deviation from it.",
-   "fix": "Tag für Tag betrachtet, ist das Zwei-Wochen-Profil nahezu flach: An keinem Tag weicht der Wert um mehr als etwa 1,5 % vom Trend des Zeitraums ab."
-  },
-  {
-   "id": "F36",
-   "severity": "critical",
-   "segment": 271,
-   "problem": "“Sie zeigen also keine jüngste Veränderung” can be read as showing that no recent change occurred. The English says the figures do not establish that a recent change occurred.",
-   "fix": "Aus diesen Zahlen lässt sich daher keine Veränderung in jüngerer Zeit ableiten."
-  },
-  {
-   "id": "F37",
-   "severity": "critical",
-   "segment": 273,
-   "problem": "“Die berücksichtigt, dass die Rechenleistung während des Zeitraums wächst” states that computing power grew. The English says that the fitted line allows for such growth, not that growth was observed.",
-   "fix": "… gegenüber einer Geraden durch alle vierzehn Tage (die einen möglichen Anstieg der Rechenleistung während des Zeitraums berücksichtigt)."
-  },
-  {
-   "id": "F38",
-   "severity": "major",
-   "segment": 274,
-   "problem": "“Die frühere Hälfte” can mean the chronologically earlier periods. The two halves alternate; the reference is to the half explored first.",
-   "fix": "Die Werte nach Epochen sind rein beschreibend. Die Epochen wurden nicht separat getestet, und in der zuerst explorierten Hälfte ergaben sich andere Werte."
-  },
-  {
-   "id": "F39",
-   "severity": "critical",
-   "segment": 276,
-   "problem": "“Oder einige Pools verschoben Zeitstempel” again lets a hypothetical alternative read as an observation.",
-   "fix": "Oder nehmen wir an, einige Pools hätten Zeitstempel verschoben, die meisten aber nicht."
-  },
-  {
-   "id": "F40",
-   "severity": "critical",
-   "segment": 279,
-   "problem": "“Unterscheiden könnte” weakens “what would tell these apart.” The following sentence, not this one, qualifies what the comparison could uncover.",
-   "fix": "Den Unterschied würde folgender Vergleich zeigen: die Zahl der Blöcke je Pool und ihre Zeitstempel rund um jede Anpassung, verglichen mit den von anderen Knoten unabhängig aufgezeichneten Ankunftszeiten der Blöcke."
-  },
-  {
-   "id": "F41",
-   "severity": "major",
-   "segment": 283,
-   "problem": "“Zielt darauf ab” has no clear object after the statement that an attack is not impossible. The proposal is aimed at preventing the time-warp attack.",
-   "fix": "Die vorgeschlagene Regeländerung <a href=\"https://bips.dev/54\">BIP 54</a> soll den Time-Warp-Angriff verhindern. Diese Studie prüft den Vorschlag nicht."
-  },
-  {
-   "id": "F42",
-   "severity": "critical",
-   "segment": 284,
-   "problem": "“Wenn eine Gruppe gewänne, würden sich alle ihre Mitglieder zurückhalten” reverses the condition: the English says that all members holding back would benefit the group, not that the group benefiting would make everyone hold back.",
-   "fix": "Die Frage dahinter ist viel älter als Bitcoin: Wenn eine Gruppe davon profitieren würde, dass sich alle ihre Mitglieder zurückhalten, jedes einzelne Mitglied aber mehr davon hätte, sich nicht zurückzuhalten, halten sie sich dann trotzdem zurück?"
-  },
-  {
-   "id": "F43",
-   "severity": "critical",
    "segment": 311,
-   "problem": "“Der Nachweis ist in Bitcoin-Block 980.194 festgehalten” can say that the OpenTimestamps proof file is stored in the block. The English says it is attested through that block.",
-   "fix": "Der Nachweis wurde durch Bitcoin-Block 980.194 belegt, noch vor dem Durchlauf auf der Bestätigungshälfte."
+   "problem": "„bevor die Bestätigungshälfte ausgeführt wurde“ macht die Datenhälfte selbst zum Gegenstand der Ausführung. Die zeitliche Zusicherung lautet, dass der Nachweis bereits im Block verankert war, bevor die Tests mit dieser Datenhälfte durchgeführt wurden.",
+   "fix": "Der Nachweis wurde in Bitcoin-Block 980.194 verankert, bevor die Tests mit der für die Bestätigung vorgesehenen Datenhälfte durchgeführt wurden."
+  },
+  {
+   "id": "F1@r1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Gemeinsam bremsen” leaves the object unstated. In the standalone title, it is unclear whether the miners would slow their own operations or slow Bitcoin down.",
+   "fix": "Bitcoins Miner könnten gemeinsam das Bitcoin-Netzwerk verlangsamen. Haben sie das getan?"
   }
  ],
  "could_not_verify": [
-  "Exact correspondence with headings and official German titles on linked pages not included in the supplied segments.",
-  "Chart rendering, visual placement of labels and the fit of corrected wording in chart images.",
-  "The procedural wording for carrying out the time-warp attack in segment 226 was not reviewed or revised."
+  "Aus den als „text“ gekennzeichneten Ausschnitten geht nicht durchgehend hervor, welche Diagrammtexte eigenständig weiterverwendet werden und welche nur auf der Studienseite stehen."
  ],
  "responses": {
-  "F1": "rejected: the English title has the same open object (\"slow it down together\"), and the fix would exceed the 62-character title limit."
- }
+  "F1@r1": "rejected: the English title has the same open object (\"slow it down together\"), and the fix would exceed the 62-character title limit."
+ },
+ "scope_segments": [
+  2,
+  8,
+  12,
+  16,
+  17,
+  23,
+  25,
+  46,
+  48,
+  49,
+  50,
+  61,
+  72,
+  81,
+  85,
+  91,
+  95,
+  101,
+  103,
+  121,
+  136,
+  141,
+  144,
+  152,
+  157,
+  163,
+  208,
+  209,
+  226,
+  228,
+  229,
+  230,
+  236,
+  246,
+  268,
+  271,
+  273,
+  274,
+  276,
+  279,
+  283,
+  284,
+  311
+ ]
 }
