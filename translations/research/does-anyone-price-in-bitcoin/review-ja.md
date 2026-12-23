@@ -1,71 +1,43 @@
 # Translation review: /ja/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `11b046a47be5d94a8055c05ca12617abe3e8f2a2229862785ee191190c11d884`; 27902 tokens in, 10127 out; about $0.16.
+Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `58e87a957dfaa0995cf7355f11b70ca25bd1dab888cbf55616eb4f7eeb583f4e`; 20087 tokens in, 9640 out; about $0.14.
 
-Segments reviewed this round: [2, 5, 8, 11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 25, 27, 29, 30, 31, 32, 33, 35, 38, 40, 44, 52, 55, 61, 79, 83, 87, 90, 96, 98, 101, 104, 108, 134, 137, 152, 174, 182, 185, 188, 191, 243, 244, 266, 269, 275, 277, 291, 296, 297, 298, 304, 305, 308, 343] (flagged last round or edited since; the others had no finding and were not changed).
+Segments reviewed this round: [2, 5, 20, 23, 24, 25, 38, 40, 61, 79, 87, 90, 104, 137, 182, 188, 243, 244, 266, 277, 291, 297, 305, 308] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fixes below. The translation needs to preserve the study’s exact timing and sample rules, distinguish measured shares from counts of individual outputs, and identify the benchmark used in each comparison.
+Only after the fixes below. The translation needs to distinguish overlapping classifications from exclusive categories, pooled results from day-by-day results, and comparisons between periods from trends within them. Several chart texts also need clearer wording for readers who encounter them on their own.
 
 ## Findings
 
-- **F1** (critical, segment 2): 「データを見る前」 changes the procedural milestone from opening the data to looking at it. The source distinguishes those events.  
-  Proposed fix: 2010 年以降の全ブロックを対象に、データを開く前に予測を凍結して検証しました。
-- **F2** (major, segment 5): 「人々が金額を考える際の基準」 shifts the economic question from the unit people use to count amounts to the basis on which they think about amounts.  
-  Proposed fix: 切りのいい金額は、新しい貨幣がどのようにして人々が金額を数えるときに使う単位になるのかという、経済学の古くからの問いについての手がかりの一つであって、証明ではありません。
-- **F3** (major, segment 20): 「人々が金額を考える際の基準」 recasts the unit people count in as a claim about how they think about amounts.  
-  Proposed fix: ビットコインの外から見ると、問いは、新しい貨幣がどのようにして人々が金額を数えるときに使う単位になるのか、ということです。
-- **F4** (critical, segment 23): 「約一ドル分に当たる」 adds a dollar equivalence to a fixed bitcoin step in a chart covering several years. The standalone subtitle can thus be read as describing a step tied to the dollar throughout the period. 「年平均」 also does not clearly say that the two period values are averages of yearly shares.  
-  Proposed fix: 少額のビットコインのコインのうち、ビットコインで細かい刻みの整数倍に当たる金額だったものの割合です。年ごとの割合と、その割合を初期と近年の期間ごとに平均した値を示します。
-- **F5** (major, segment 24): The standalone opening 「小口の金額の割合を示す」 can be read as saying that the chart shows what share of all amounts were small. The chart instead shows rounding shares among small amounts.  
-  Proposed fix: 小口の金額のうち、各基準で切りのいいものの割合を示す折れ線グラフ（対数目盛）です。
-- **F6** (major, segment 25): 「同じ割合を示します」 can mean that the dashed line has the same percentage as the solid line, rather than that it measures a share using a different step. The caption later gives different values for the two lines.  
-  Proposed fix: <b>グラフの見方：</b>オレンジの実線は、約 10 ドル分に当たるビットコインの単位の整数倍だった金額の割合を示し、オレンジの破線は、約 1 ドル分に当たるビットコインの単位の整数倍だった金額の割合を示します。
-- **F7** (critical, segment 38): 「2025 年以降はドルが引き続き上回ります」 can read as a claim that the dollar lead will continue beyond the study period. It can also suggest that a lead already in place before 2025 carried on. The source reports a lead from 2025 in the observed data.  
-  Proposed fix: 事前に定めた基準（一日の値幅が約 3% 未満）で平穏日に限っても、観察期間内では 2025 年からドルが上回っています。
-- **F8** (major, segment 40): 「統合ではない」 makes the exclusion sound as though it depends on a transaction being classified as a consolidation. The English states the exclusion directly in terms of its inputs and the single amount it creates.  
-  Proposed fix: シンプルなトランザクションとは、金額を一つか二つ生み出すもののうち、三つ以上の入力から一つだけ金額を生み出すものを除いたものです。
-- **F9** (critical, segment 61): 「0.00001 の刻みの上にある」 can mean above the step rather than on the grid. The 16% figure refers to outputs near a round dollar figure or at an exact multiple of the finer bitcoin step.  
-  Proposed fix: 切りのいいドル額に近いか、より細かい刻みである 0.00001 ビットコインの整数倍に当たる大口出力は、多くても約 16% です（補正前の件数に基づきます）。
-- **F10** (critical, segment 79): 「ドルで切りがよいとは、…出力の割合から…差し引いたものを指します」 defines individual dollar roundness as an adjusted aggregate share. The ±1% rule determines which outputs enter the initial count; the chance adjustment applies to the reported share.  
-  Proposed fix: ドルで切りがよいものとして、日次終値で換算した金額が、1、2、2.5、5 のいずれかに 10ⁿ を掛けた米ドル額の ±1% 以内に入る出力を数えます。報告する割合では、基準額から 3–5% 離れた範囲を使って推定した偶然の一致分を差し引きます。
-- **F11** (major, segment 79): 「二回目のスキャンの出力」 reuses the fixed term for Bitcoin transaction outputs in a passage full of those outputs. What was opened was the data generated by the scan.  
-  Proposed fix: 予測は、二回目のスキャンで生成されたデータを開く前に凍結してタイムスタンプを付け、一回の実行で検定しました。
-- **F12** (major, segment 87): 「正味のドルで切りのいい割合」 does not clearly attach the adjustment to the share, and 「10,000 sats の割合」 can be read as the share of outputs worth exactly 10,000 sats rather than of all exact multiples.  
-  Proposed fix: シンプルなトランザクションの小口出力では、2025 年と 2026 年に、ドルで切りのいい金額の割合（偶然による分を差し引いた値）が、10,000 sats の整数倍に当たる金額の割合を上回りました。
-- **F13** (major, segment 90): 「価格の入力」 reads as the act of entering a price rather than the price data fed to the code. 「年の判定ルール」 does not identify which year is being determined. Both are disclosed implementation differences that affect interpretation.  
-  Proposed fix: <b>解釈に影響する実装上の詳細：</b>平穏日のチェックでは、実行前にコードで定めた集計対象、使用する価格データ、ドルが継続して上回り始めた年を判定するルールを使いました。
-- **F14** (major, segment 104): 「決済を清算したり」 confuses settling the payments with clearing or liquidating a settlement. The source identifies on-chain transactions that fund or settle the payments.  
-  Proposed fix: チェーン上で見えるのは、それらの支払いへの資金供給や、その決済を行うトランザクションだけです。
-- **F15** (critical, segment 137): 「割合との差が 0.03 パーセントポイントまで縮まります」 drops the direction of the finding. After adjustment, the 1,000-sat share still leads the dollar share.  
-  Proposed fix: プロトコルで定めた、sats の値が一様に分布すると仮定した偶然の一致分の補正（10,000 sats で 0.01%、1,000 sats で 0.1% を差し引く）で逆転する結果はありません。ただし、2026 年に 1,000 sats の整数倍に当たる金額の割合がドルで切りのいい金額の割合を上回った幅は、0.03 パーセントポイントまで縮まります。
-- **F16** (major, segment 182): 「見出しの数値の横」 adds a numerical figure in the headline and changes the location of the qualification. The source says the 1,000-sat result is stated next to the headline itself.  
-  Proposed fix: 1,000 sats の結果は見出しに添えて示しており、割合の低下という結果も変わりません。
-- **F17** (major, segment 188): The standalone title adds 「十ドル相当」 to an annual comparison. This suggests that the coarse bitcoin step was worth ten dollars in each year, whereas the source describes a fixed bitcoin step.  
-  Proposed fix: 少額のビットコインのコイン 100 個当たり、ドルで切りのいい金額だったものは、ビットコインで大きめの刻みの整数倍だったものより何個分多かったか（年別）
-- **F18** (critical, segment 243): 「すべての日の逆転の年」 and 「すべての日ではビットコインが上回ります」 can refer to a reversal or lead on every individual day. The study compares annual results pooled across all days with annual results pooled across calm days.  
-  Proposed fix: 私たちのコードが実装したルールでは、観察期間の終わりまで毎年ドルが上回った期間の起点は、平穏日に限った集計でも全日を対象とした集計でも 2025 年でした（修正の表の区分 C1）。T1–T6 には、全日を対象とした集計でこの起点を求めるアルゴリズムが定められていないため、このルールは私たちが定めたものです。／平穏日に限った集計では 2020 年にドルが上回りましたが、全日を対象とした集計では同年にビットコインが上回りました。
-- **F19** (critical, segment 244): 「すべての日の逆転の年」 and 「平穏日の年」 obscure which data each dating method uses. Point estimates date the crossover in the all-days aggregate; the bootstrap status dates it in the calm-day aggregate.  
-  Proposed fix: ドルが継続して上回り始めた年は、全日を対象とした集計では点推定に基づき、平穏日に限った集計ではブートストラップの判定に基づいて決めています。
-- **F20** (critical, segment 266): In 「すべての日でも平穏日でも…10,000 sats の割合を上回りますが、1,000 sats の割合は上回りません」, the two populations appear to govern both comparisons. The parenthetical says otherwise: the finer step was not tested on calm days. The share labels also need to specify multiples, not exact output sizes.  
-  Proposed fix: シンプルなトランザクションの小口出力では、2025 年と 2026 年の集計済み期間に、ドルで切りのいい金額の割合（偶然による分を差し引いた値）が、全日を対象とした集計でも平穏日に限った集計でも、10,000 sats の整数倍に当たる金額の割合を上回りました。一方、全日を対象とした集計では、1,000 sats の整数倍に当たる金額の割合は上回りませんでした。平穏日について検証したのは、粗い刻みだけです。
-- **F21** (major, segment 266): 「大口出力のほうが…頻度がはるかに高い」 steers readers toward a comparison of large versus small outputs’ bitcoin-round shares. The English leaves the comparator implicit, but the surrounding findings identify the contrast as bitcoin rounding versus dollar rounding within large outputs.  
-  Proposed fix: 金額の規模による違い、すなわち大口出力ではドルで切りのいい金額よりもビットコインで切りのいい金額がはるかに多いことも、新たに測定した結果です。ただし、その違いの一部は sats の刻みを固定したことによる可能性があります。
-- **F22** (critical, segment 277): 「一日の値幅が最も小さい、最も穏やかな日」 adds a superlative and narrows the group attached to 5.5%. The source reserves the superlative for the most volatile days.  
-  Proposed fix: 小口の金額のうちドルで切りがよかったものの割合は、価格の動きが小さい日には 5.5%、最も変動の大きい日には 1.2% でした。
-- **F23** (major, segment 291): 「ドルの金額が見逃される」 can mean that dollar amounts generally drop out of the data. The proposed detection effect is that price swings make some otherwise round-dollar amounts fail to be counted as round.  
-  Proposed fix: これは、価格が大きく動くと、ドルで切りのいい金額の一部がそう判定されなくなるという説明と整合的です。ただし、このチェックでは、その影響と活動の構成の違いによる影響を区別できません。
-- **F24** (critical, segment 291): 「およそ 3% 以内」 presents the cutoff as inclusive. The rule referred to here is specified elsewhere in the supplied source as a daily range under about 3%.  
-  Proposed fix: 下の表の基準（一日の値幅が約 3% 未満）で集計すると、2025 年のドルで切りのいい金額の割合は 5.0% でした。
-- **F25** (major, segment 297): 「ビットコインに書き込まれた小さなコイン」 makes the coins, rather than the data they carry, what was written into Bitcoin. 「小さな」 also obscures that the coins are small in value.  
-  Proposed fix: 2023 年のビットコイン側の数値は、<dfn>インスクリプション</dfn>出力（ビットコインの記録に書き込まれた画像などのデータを載せた少額のコイン）の影響を受けた可能性がありますが、これはこのデータでは検証できない仮説です。
-- **F26** (major, segment 305): 「人々が金額を考える際の基準」 changes the question about the unit people use to count amounts into a question about how they think about amounts.  
-  Proposed fix: ビットコインの外から見ると、問いは、新しい貨幣がどのようにして人々が金額を数えるときに使う単位になるのか、ということです。
-- **F27** (major, segment 308): 「正味のドルで切りのいい割合が、主要なビットコインで切りのいい割合を」 makes it unclear that the adjustment applies to the dollar share and that 「主要な」 modifies the bitcoin rounding measure, not bitcoin itself.  
-  Proposed fix: <b>現在：</b>オンチェーンの小口出力では、ドルで切りのいい金額の割合（偶然による分を差し引いた値）が、ビットコインでの切りのよさを測る主たる基準を満たした金額の割合を上回っていると言えます。
+- **F1** (major, segment 23): In this standalone chart text, 「ビットコインで細かい刻み」 does not give readers a clear counting rule, and 「年ごとの割合の初期・最近それぞれの平均」 obscures that the chart averages annual shares separately for two groups of years.  
+  Proposed fix: ビットコインの少額のコインのうち、金額が 0.00001 ビットコインの整数倍だったものの割合を年別に示します。初期の年と最近の年については、それぞれ年別の割合の平均も示します。
+- **F2** (major, segment 38): 「区分の選び方」 suggests a procedure for choosing categories. The disclosure is about the actual group selected in the code, not a classification procedure.  
+  Proposed fix: コードで使う集計対象は実行前に決めましたが、その選択は文書化された修正には記載されていません（<a href="#calm-day">平穏日のチェック</a>を参照）。
+- **F3** (critical, segment 79): 「ドルで切りがよいか、ビットコインで切りがよいかに分類します」 reads as a split into two mutually exclusive groups. The study applies separate criteria, and an output can meet both.  
+  Proposed fix: ブロック 0 から 979,414 までのすべてを調べ、価格データのある日に記録された 1,000 sats 以上の出力について、ドルで切りがよいかどうかと、ビットコインで切りがよいかどうかを、それぞれ判定します。
+- **F4** (critical, segment 87): 「2015–19 年から 2022–26 年にかけて低下し」 can be read as a decline unfolding over the intervening years. The finding compares the shares for two periods; it does not establish the path between them.  
+  Proposed fix: 1,000 sats の整数倍に当たる金額の割合は、2015–19 年より 2022–26 年のほうが低くなりました。2015 年 7 月から 9 月までを除外しても（暦で区切った期間であり、スパムの出力を特定して除いたわけではありません）、比較を 2016 年から始めても、この低下は見られました。
+- **F5** (major, segment 137): 「偶然の背景」「ドルの背景」 and 「一様な偶然の補正」 obscure what is subtracted. The first two refer to the share expected by chance, and the last refers to an adjustment based on a uniform-chance assumption, not a correction applied at random.  
+  Proposed fix: また、ドルの割合からは偶然一致すると見込まれる分を差し引いていますが、ビットコインの割合は未補正です。プロトコルで定めた、偶然の一致を一様と仮定する sats の補正（10,000 sats で 0.01%、1,000 sats で 0.1% を差し引く）を行っても、どの結果も逆転しません。ただし、2026 年に 1,000 sats の整数倍に当たる金額の割合がドルで切りのいい金額の割合を上回った幅は、0.03 パーセントポイントまで縮まります。この差に実質的な意味があるとはみなしません。ドルの割合からだけ偶然一致すると見込まれる分を差し引くと、両方とも未補正の場合や両方とも補正した場合より、ドルの優位が示されにくくなります。
+- **F6** (major, segment 182): 「減少は成り立っています」 leaves it unclear that the observed decline still holds. 「粗い基準などの追加の計算」 also blurs the distinction between a counting criterion and the additional calculations using it.  
+  Proposed fix: 1,000 sats の結果は見出しに添えて示し、低下という結果は変わりません。／ このページで追加した、粗い刻みでの集計やその他の計算は、記述的または探索的なものであり、結果の区分を決めるものではありません。
+- **F7** (major, segment 188): 「粗いビットコインの刻み」 can sound as though 「粗い」 describes bitcoin itself. As a standalone chart label, it does not let a reader identify what the dollar-round coins are being compared with.  
+  Proposed fix: ビットコインの少額のコイン 100 個当たり、ドルで切りのいい金額のものは、0.0001 ビットコインの整数倍の金額のものより何個多かったか（年別）
+- **F8** (critical, segment 244): 「主としてシンプルなトランザクションを使い」 can mean that the primary sample consisted mostly, but not entirely, of simple transactions. The English identifies simple transactions as the primary group and the group excluding consolidations as a separate secondary sample.  
+  Proposed fix: 私たちのコードでは、シンプルなトランザクションを主たる集計対象とし、統合を除くすべての形状をまとめたものを二次的な集計対象としました。
+- **F9** (critical, segment 266): 「すべての日でも平穏日でも」 can be read as a lead on every individual day. The finding concerns two pooled analyses: one using all days and one restricted to calm days.  
+  Proposed fix: シンプルなトランザクションの小口出力では、2025 年と 2026 年の観測済み期間に、ドルで切りのいい金額の割合（偶然による分を差し引いた値）が、10,000 sats の整数倍に当たる金額の割合を上回りました。これは、全日を対象とした集計でも、平穏日に限った集計でも同じです。ただし、全日を対象とした集計では 1,000 sats の整数倍に当たる金額の割合は上回らず、平穏日のチェックは粗い刻みに限りました。
+- **F10** (major, segment 277): In a standalone title, 「最も変動の大きい日に 1.2%」 can be read as the result for the single most volatile day. The 1.2% refers to a group of days.  
+  Proposed fix: 小口の金額のうちドルで切りがよかったものの割合は、価格の動きが小さい平穏日では 5.5%、値動きが最も大きかった日のグループでは 1.2% でした
+- **F11** (major, segment 291): 「数えられなくなることと合いますが、このチェックでは、活動の構成の違いと区別できません」 makes missed amounts sound like an observed fact and leaves the first of the two competing explanations implicit. The chart is consistent with missed detection, but does not distinguish it from a different mix of activity.  
+  Proposed fix: これは、価格が大きく動く日にドルで切りのいい金額の一部を拾いにくくなるという説明と整合的です。ただし、オレンジの棒も少し伸びており、このチェックでは、金額の拾いにくさと活動の内訳の違いを区別できません。
+- **F12** (major, segment 297): 「2023 年のビットコイン側」 is an unexplained label in a reusable caption, and 「ここでは分けられません」 does not tell readers what the data cannot separate.  
+  Proposed fix: 2023 年のビットコインで切りのいい出力の集計は、<dfn>インスクリプション</dfn>出力（ビットコインに書き込まれた画像などのデータを載せた少額のコイン）の影響を受けた可能性がありますが、このデータでは検証できない仮説です。このデータでは、インスクリプション出力をほかの出力と区別できません。
+- **F13** (critical, segment 308): 「最後の 2024–25 年の動き」 can read as movement within a two-year period. The English refers to the final year-to-year step, from 2024 to 2025, in the gap between the shares.  
+  Proposed fix: 十年間で見ると、差の算術的な変化の大半は、ビットコインで切りのいい金額の割合が低下したことによります。ただし、最後の 2024 年から 2025 年にかけての差の変化には、両方の割合の動きが関わりました。
 
 ## Could not verify
 
-- Whether glossary terms are explained at their actual first use on the full page, because intervening segments were not supplied.
-- Whether 「方法と全結果」 in segments 108 and 269 matches the Japanese heading it names, because that heading was not supplied.
+- The excerpts do not establish where terms such as Lightning, coin, and transaction output first appear on the full page, so page-wide first-use glosses could not be verified.
+- The heading at #calm-day was not identified separately in the supplied material, so an exact match between the link text and its target heading could not be verified.

@@ -1,82 +1,79 @@
 # Translation review: /zh/research/does-anyone-price-in-bitcoin/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `a983811119246f7be13f2e00ca012a4da7b9f9d23aca8ec216b1542aecc00acd`; 23393 tokens in, 10970 out; about $0.16.
+Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `0d77625902200fa0d524535d1bcbe58040ca8dcdb19842a47ed58a97c84269d5`; 18012 tokens in, 9288 out; about $0.13.
 
-Segments reviewed this round: [1, 4, 8, 11, 12, 13, 14, 15, 21, 23, 24, 25, 31, 32, 33, 40, 43, 48, 50, 53, 55, 61, 63, 66, 79, 82, 83, 87, 90, 95, 96, 101, 108, 131, 134, 136, 137, 140, 174, 182, 185, 188, 191, 243, 266, 269, 275, 277, 281, 284, 287, 290, 297, 298, 299, 301, 304, 309] (flagged last round or edited since; the others had no finding and were not changed).
+Segments reviewed this round: [11, 12, 13, 14, 15, 21, 23, 31, 32, 40, 61, 87, 90, 96, 108, 131, 134, 137, 174, 182, 185, 188, 191, 243, 266, 277, 297, 298, 304] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish fixed bitcoin increments from dollar-equivalent amounts, preserve the scope and status of several results, and state the study’s limitations without changing what the evidence can show.
+Only after the fixes below. Several passages obscure which amounts were counted, change the scope of a result or limitation, or use unexplained terminology in chart text that needs to stand on its own.
 
 ## Findings
 
-- **F1** (major, segment 11): “约值十美元的比特币单位” and “约值一美元的比特币单位” identify the two steps by their dollar values without making clear that the steps are fixed in bitcoin, not recalculated in dollars.  
-  Proposed fix: 2025 年，小额币（价值低于 100 美元的单独一份比特币）折合美元后常为整额。这比金额恰为较大固定比特币单位（0.0001 比特币）整数倍的情形更常见，但采用较小的固定单位（0.00001 比特币）时，比特币整额同样常见。
-- **F2** (major, segment 12): “频率，约为金额恰为约值十美元的比特币单位整数倍的两倍” grammatically compares a frequency with an amount. The two frequencies being compared should be explicit, and the bitcoin steps should be identifiable as fixed amounts.  
-  Proposed fix: 在去年的小额币（价值较小的单独一份比特币）中，按美元计为整额的情形，约为金额恰为 0.0001 比特币整数倍的情形的两倍。金额恰为较小单位 0.00001 比特币整数倍的情形，则不比美元整额少见。
-- **F3** (critical, segment 13): “相当于十美元” and “相当于一美元” make the increments sound pegged to exact dollar values. The 5.6% refers to multiples of a fixed bitcoin amount, not to multiples of whatever amount of bitcoin was worth exactly one dollar.  
-  Proposed fix: 2025 年，按美元计为整额的占比，高于金额恰为 0.0001 比特币（约合十美元）整数倍的占比。小额金额中，5.6% 恰为 0.00001 比特币（约合一美元）的整数倍；按美元计为整额的占比并未超过这一比例。
-- **F4** (major, segment 14): “大额币按比特币计为整额比按美元计为整额更常见” loses the specific reversal: the coarser bitcoin measure, which trailed dollars among small coins, led among large coins. The first sentence does not identify which bitcoin measure it means.  
-  Proposed fix: 大额币的情况相反：即使采用较大的固定比特币单位，按比特币计为整额也比按美元计为整额更常见。2025 年，在小额币（价值低于 100 美元的单独一份比特币）中，美元整额的占比高于金额恰为 0.0001 比特币整数倍的占比，却不高于金额恰为 0.00001 比特币整数倍的占比。
-- **F5** (major, segment 15): In “若改看约值一美元的比特币单位，两者同样常见”, “两者” could refer to the two bitcoin steps. The English compares the finer bitcoin step with dollar rounding.  
-  Proposed fix: 若改用较小的固定单位 0.00001 比特币，金额恰为该单位整数倍的情形与美元整额同样常见。
-- **F6** (critical, segment 21): “采用相当于一美元的比特币单位” makes the finer step sound dollar-pegged. “没有人用比特币计算” also obscures the point: bitcoin is the unit in which someone counts amounts, not a tool for doing calculations.  
-  Proposed fix: 如果你听说没有人以比特币为单位计算金额，也不能凭整额下定论：以固定的 0.00001 比特币（约合一美元）为单位时，按比特币计为整额的占比仍高于按美元计为整额的占比。
-- **F7** (critical, segment 23): The standalone chart text replaces “fine bitcoin steps” with “约值一美元的比特币单位”. Across the years shown, the fixed step did not consistently have that dollar value. This changes what the yearly shares appear to measure.  
-  Proposed fix: 小额币（每枚为单独一份比特币）中，金额恰为 0.00001 比特币整数倍的占比：各年的数据，以及早期和近年各自的年均占比
-- **F8** (critical, segment 31): “相当于十美元的比特币单位” can be read as a unit pegged to exactly ten dollars. The 10.9% is the share that fit a fixed bitcoin step.  
-  Proposed fix: 大额金额中，10.9% 恰为 0.0001 比特币（约合十美元）的整数倍，0.4% 按美元计为整额
-- **F9** (critical, segment 32): “相当于一美元的比特币单位” can be read as a unit pegged to exactly one dollar. The 12.2% is the share that fit a fixed bitcoin step.  
-  Proposed fix: 2025 年按金额大小比较美元整额与比特币整额的占比；大额金额中，12.2% 恰为 0.00001 比特币（约合一美元）的整数倍
-- **F10** (major, segment 40): “有一笔或两笔金额的交易，而不是……” does not clearly state that the three-or-more-input case is excluded even though it meets the one-amount condition. “有” also leaves it unclear whether the amounts are inputs or amounts the transaction produces.  
-  Proposed fix: 简单交易是指产生一笔或两笔金额的交易，但将三个或更多输入合并为一笔金额的交易不计在内。
-- **F11** (critical, segment 61): “无论哪种整额更常见” attaches “either way” to which rounding measure leads. The English limitation is that the result is not evidence for pricing in either currency.  
-  Proposed fix: 因此，我们不把这一结果视为用美元定价或用比特币定价的证据。
-- **F12** (critical, segment 79): “美元占比”“10,000 sats 占比” and “1,000 sats 占比” can be read as shares of dollar amounts or shares of outputs equal to exactly 10,000 or 1,000 sats. These results compare the net dollar-round share with shares whose amounts are exact multiples of the stated increments.  
+- **F1** (major, segment 11): “约值十美元” and “约值一美元” add dollar equivalents that the English does not give here. Without an exchange-rate reference, readers can mistake them for dollar values that stay fixed along with the bitcoin steps.  
+  Proposed fix: 2025 年，小额币（价值低于 100 美元的单独一份比特币）折合美元后常为整额。美元整额的占比高于按较大固定比特币单位统计的整额占比，但按较小固定单位统计的结果并不逊色。
+- **F2** (major, segment 12): “较细的固定比特币步长……下的情形并不落后” leaves readers to guess what is not behind what. The comparison is with the dollar-round share, not the coarse-step share. The parentheticals also add dollar equivalents without stating the exchange-rate basis.  
+  Proposed fix: 去年的小额币（价值较小的单独一份比特币）中，折合美元后为整额的比例，约为金额恰好是较大固定比特币单位整数倍的比例的两倍。按较小固定比特币单位计算的整额占比并不低于美元整额占比。
+- **F3** (major, segment 13): “较粗的固定比特币步长” and “较细的固定比特币步长” make the standalone result depend on specialist terminology. The comparison is between amounts that fit fixed bitcoin units of two different sizes and amounts that are round in dollars.  
+  Proposed fix: 2025 年，按美元计为整额的比例，高于金额恰为一个约合十美元的固定比特币单位整数倍的比例。改用约合一美元的固定比特币单位时，小额组中有 5.6% 的金额恰为该单位的整数倍；美元整额占比并未超过这一比例。
+- **F4** (major, segment 14): “约值十美元” and “约值一美元” add exchange-rate-dependent equivalents to a source that specifies only the relative sizes of the bitcoin steps.  
+  Proposed fix: 大额币的情况相反：按比特币计为整额比按美元计为整额更常见。2025 年，在小额币（价值低于 100 美元的单独一份比特币）中，美元整额占比高于按较大固定比特币单位统计的整额占比，却不高于按较小固定比特币单位统计的整额占比。
+- **F5** (major, segment 15): “约值十美元” and “约值一美元” add dollar equivalents not stated here and can make the fixed bitcoin units sound fixed in dollars as well.  
+  Proposed fix: 这是一条线索，不是证明。2025 年，在小额币（价值低于 100 美元的单独一份比特币）中，折合美元后为整额的情形，比金额恰为较大固定比特币单位整数倍的情形更常见。改用较小的固定比特币单位后，金额恰为该单位整数倍的情形与美元整额同样常见。
+- **F6** (critical, segment 21): “无法告诉你任何东西是以什么定价的” does not explicitly say that the unknown is the currency of denomination. “金额是怎样写出来的” can also suggest that the study shows how someone entered or produced the amount, rather than what amounts appear in the record.  
+  Proposed fix: 本研究无法确定任何商品或其他事物是用哪种货币定价的。它展示的是记录中出现的金额是什么样的：
+- **F7** (major, segment 23): “小额币中金额恰为较细的固定比特币步长整数倍” makes the chart description rely on the reader knowing what a bitcoin “步长” is.  
+  Proposed fix: 逐年显示比特币小额币中，金额恰好是一个较小固定比特币单位的整数倍的占比，并分别列出早期和近年的平均占比。
+- **F8** (major, segment 31): “较粗的固定比特币步长” is unexplained jargon in a standalone chart label. The label should identify what the 10.9% is a share of and what amounts qualify.  
+  Proposed fix: 在大额比特币金额中，10.9% 恰为一个约合十美元的固定比特币单位的整数倍，0.4% 按美元计为整额
+- **F9** (major, segment 32): “较细的固定比特币步长” makes the 12.2% result unnecessarily hard to interpret without the article. It is the share within the large-amount group whose values are exact multiples of a fixed bitcoin unit worth about a dollar.  
+  Proposed fix: 2025 年，按比特币金额大小分组，比较按美元和按比特币计为整额的比例；大额组中，12.2% 的金额恰为一个约合一美元的固定比特币单位的整数倍。
+- **F10** (critical, segment 61): “多数输出按两种单位都不算整额” can read as a claim about outputs generally. “Most” refers back to the large outputs under discussion.  
+  Proposed fix: 这类大额输出中，多数既不是美元整额，也不是比特币整额：
+- **F11** (critical, segment 87): “10,000 sats 占比” and “1,000 sats 占比” can mean the shares of outputs worth exactly those amounts. The measures count exact multiples of the respective steps.  
+  Proposed fix: 明确写作“金额恰为 10,000 sats 整数倍的输出占比”和“金额恰为 1,000 sats 整数倍的输出占比”；后面再次提到前者时，可写“按较大固定单位统计的占比”。
+- **F12** (critical, segment 87): “在排除……以及把比较起点设在 2016 年时” can read as one check applying both changes together. The English says the decline persists under each change separately.  
+  Proposed fix: 无论是排除 2015 年七月至 9 月的数据（按日期区间排除，并非按识别出的垃圾活动排除），还是把比较起点设在 2016 年，这一下降都依然存在。
+- **F13** (major, segment 90): “定年规则” and “交叉年份” do not make clear that 2025 is the start of the sustained dollar lead under the rule, not the first year in which dollars were ahead. The very next sentence reports earlier years with a dollar lead.  
+  Proposed fix: 将“定年规则”改为“判定领先起始年份的规则”，将“它给出了同一个交叉年份，即 2025 年”改为“按这一规则，美元开始持续领先的年份相同，都是 2025 年”。
+- **F14** (critical, segment 108): “无法识别哪些是代币输出” resolves “can't identify them” into a specific limitation about labeling individual outputs. The English ties the limitation to the token protocols suggested by the timing and does not specify that narrower identification task.  
+  Proposed fix: 这一时间走势与代币协议活动相符，但凭这些数据无法识别这类活动。
+- **F15** (critical, segment 134): “金额达到一个完整步长之后” includes the exact threshold, although the source discusses amounts above it. “变得不符合……网格的条件” can also mean failing the exact-multiple test, rather than falling below the threshold and becoming ineligible to pass at all.  
+  Proposed fix: 将“金额达到一个完整步长之后”改为“金额超过这一门槛时”；将“本页没有估计有多少小额输出变得不符合 10,000 sats 网格的条件”改为“本页没有估计有多少小额输出后来低于 10,000 sats，因而不再有可能通过这一判据”。
+- **F16** (major, segment 134): “规模上的部分模式” does not identify the size variable and can be read as referring to transaction scale rather than differences by output amount.  
+  Proposed fix: 不同金额大小之间的部分差异，以及整额占比下降的一部分，可能由这一门槛造成，而非由行为造成。
+- **F17** (major, segment 137): “无论哪一方” suggests two parties, and “偶然背景” does not tell readers what was subtracted. This passage explains that one output can satisfy both criteria and that only the dollar share has had its expected chance share subtracted in the main comparison.  
+  Proposed fix: <b>比较两种结果时：</b>当比特币价格接近某个美元整额时，同一个输出可能同时满足两种整额判据。美元整额占比扣除了随机情况下预计出现的占比，比特币整额占比则未作调整。
+- **F18** (critical, segment 182): “这一下降不是冻结检验的结果” describes what a test did not produce rather than saying the analysis of this decline was not a frozen test. “这项计算” also narrows the broader category of added coarse calculations to the single decline just mentioned.  
+  Proposed fix: 对这一下降的分析不属于方案冻结时定下的检验，仅为描述性分析。本页新增的较粗步长计算及其他新增计算仅用于描述或探索，不决定结果类别。
+- **F19** (major, segment 185): “CoinJoin 输出是另一个假设；它们落在何处尚不清楚” makes the outputs themselves sound hypothetical. The hypothesis is that CoinJoin outputs might help explain the result; their classification in the analysis is unknown.  
+  Proposed fix: CoinJoin 输出也可能是一个解释，但尚不清楚这些输出在统计中会归入哪一类。
+- **F20** (major, segment 188): The standalone title starts with “小额币” and relies on “较粗的固定比特币步长” to identify the comparison. That does not plainly tell a new reader that both counts are for small pieces of bitcoin.  
+  Proposed fix: 逐年比较比特币小额币：每 100 枚中，折合美元为整额的，比金额恰为较大固定比特币单位整数倍的多多少枚？
+- **F21** (major, segment 191): “向右：美元更高；向左：比特币更高” can sound like a price comparison, and “平静日” does not say what is calm in a chart note that can be read on its own.  
+  Proposed fix: 向右表示美元整额净占比较高，向左表示比特币整额占比较高。每年的第二根条只统计价格波动较小的日子。
+- **F22** (critical, segment 266): “按交易形态和规模划分” makes both variables sound like transaction properties. The size comparison discussed in this result is by output amount, not transaction size.  
+  Proposed fix: 按交易形态和输出金额大小分组
+- **F23** (critical, segment 266): “10,000 sats 占比” and “1,000 sats 占比” can be read as shares of outputs of exactly those two values, rather than shares of outputs whose values are exact multiples.  
+  Proposed fix: 简单交易中的小额输出里，2025 年和 2026 年截至数据截止日，按美元计为整额的净占比高于金额恰为 10,000 sats 整数倍的输出占比，无论是统计全部日期还是只统计价格波动较小的日子（后者只检验了这一较大的固定单位）；但按全部日期统计，美元整额净占比并不高于金额恰为 1,000 sats 整数倍的输出占比。
+- **F24** (major, segment 277): “平静日” is an unexplained group label in a standalone title. The comparison is between days grouped by bitcoin price volatility, not by trading or blockchain activity.  
+  Proposed fix: 小额比特币金额折合美元后为整额的比例：价格波动较小的日子为 5.5%，价格波动最大的日子为 1.2%
+- **F25** (major, segment 297): “橙色虚线还统计 1,000 sats 的整数倍” leaves out the objects counted and can suggest that a second count is added on top of the solid-line count. The dashed line uses a broader criterion for which outputs count.  
+  Proposed fix: 橙色虚线的统计范围更广，包括金额恰为 1,000 sats 整数倍的所有输出。
+- **F26** (major, segment 297): In “携带写入比特币网络的数据，例如图片的小额币,” the placement of “例如图片” obscures that images are examples of the data carried, not examples of small coins.  
+  Proposed fix: <dfn>铭文</dfn>输出（携带已写入比特币网络的数据的小额币，例如携带图片数据的小额币）
+- **F27** (major, segment 297): “该刻度拉伸小的数值” can imply that the chart changes the values themselves. The scale spreads out their positions so the lines remain visible.  
+  Proposed fix: 坐标轴拉开了较小数值之间的距离，让三条线都能看清。
+- **F28** (major, segment 298): “较粗的固定比特币步长” leaves the standalone headline dependent on technical terminology instead of stating which amounts count toward 10.9%.  
+  Proposed fix: <b>在大额比特币金额中，10.9% 恰为一个约合十美元的固定比特币单位的整数倍，0.4% 按美元计为整额</b>
+- **F29** (critical, segment 304): “无法告诉你任何东西是以什么定价的” leaves the unknown currency of denomination implicit. “金额在链上是怎样写出来的” can suggest that the study shows how amounts were entered or generated, undermining the explicit distinction between wallet input and recorded values.  
+  Proposed fix: 将开头改为“本研究无法确定任何商品或其他事物是用哪种货币定价的。”将末尾两句改为“我们能展示的，只是链上记录了哪些金额特征，而不是任何商店实际收取的价格。”
+- **F12@r3** (critical, segment 79): “美元占比”“10,000 sats 占比” and “1,000 sats 占比” can be read as shares of dollar amounts or shares of outputs equal to exactly 10,000 or 1,000 sats. These results compare the net dollar-round share with shares whose amounts are exact multiples of the stated increments.  
   Proposed fix: 将结果段中的“美元占比”改为“美元整额净占比”；首次出现的“10,000 sats 占比”和“1,000 sats 占比”分别改为“金额恰为 10,000 sats 整数倍的输出占比”和“金额恰为 1,000 sats 整数倍的输出占比”，后续可简称为“按 10,000 sats 判据计算的占比”和“按 1,000 sats 判据计算的占比”。
-- **F13** (critical, segment 87): “10,000 sats 占比” and “1,000 sats 占比” obscure that the shares count exact multiples, not just outputs of those exact amounts. “而不是排除逐个识别出的垃圾输出” can also suggest that spam outputs were identified individually but not excluded; the check excludes a date window without identifying outputs as spam.  
-  Proposed fix: <b>成立（预先设定检验）：</b>简单交易中的小额输出里，2025 年和 2026 年按美元计为整额的净占比高于金额恰为 10,000 sats 整数倍的占比。金额恰为 1,000 sats 整数倍的占比从 2015–19 年到 2022–26 年下降。排除 2015 年 7 月至 9 月的数据（只按日期排除，并未识别哪些输出属于垃圾输出），或将比较起点设在 2016 年，这一下降依然存在。按 10,000 sats 判据计算的占比也下降了（描述性结果，不是检验）。大额输出按比特币计为整额的频率远高于按美元计为整额的频率。
-- **F14** (critical, segment 90): “无法判断哪一方领先” drops the reported tie classification for 2023–24. “Tied” here can be retained without asserting exact numerical equality.  
-  Proposed fix: 在平静日，简单交易中美元整额占比在 2020–22 年也领先，2023–24 年则判为持平。
-- **F15** (critical, segment 96): “而不是排除逐个识别出的垃圾输出” can imply that individual spam outputs had already been identified. The exclusion was by date, not based on identifying spam.  
-  Proposed fix: （只按日期排除，并未识别哪些输出属于垃圾输出）
-- **F16** (major, segment 108): “这些数据无法识别它们” appears to refer to the token protocols themselves. The limitation relevant to this check is that the data cannot identify which outputs are token outputs.  
-  Proposed fix: 小额输出数量上升的时间与代币协议相符，但凭这些数据无法识别哪些是代币输出。
-- **F17** (critical, segment 131): After “未发布的内容：”, the translation states only that the authors cannot relicense the files. It does not directly disclose, as the English does, that the two price files themselves are not published.  
-  Proposed fix: <b>未发布的内容：</b>两份价格文件。我们无权为这两份文件重新授予许可；<a href="/research/does-anyone-price-in-bitcoin/materials/#data">数据说明</a>介绍了如何重建它们。
-- **F18** (critical, segment 134): “金额超出该网格后” makes the rule sound as if it applies past the upper end of a grid. The comparison is with the minimum eligible bitcoin amount: once an output reaches one full step, size alone does not determine whether it is an exact multiple.  
-  Proposed fix: 金额达到 10,000 sats 后，是否恰为该单位的整数倍取决于金额的分布，而不只取决于金额大小；因此，大额输出并不会仅因金额大就更容易通过。
-- **F19** (critical, segment 137): “扣除 0.01%” and “扣除 0.1%” can mean reducing the shares by those relative percentages. The adjustment subtracts those amounts directly from the respective shares, in percentage points.  
-  Proposed fix: 方案按均匀随机分布的假设校正比特币整额占比：按 10,000 sats 判据计算的占比减去 0.01 个百分点，按 1,000 sats 判据计算的占比减去 0.1 个百分点。
-- **F20** (critical, segment 174): “而不是排除逐个识别出的垃圾输出” can imply that individual spam outputs had already been identified. The exclusion was a calendar window only.  
-  Proposed fix: （只按日期排除，并未识别哪些输出属于垃圾输出）
-- **F21** (critical, segment 182): “与主要结果并列说明” replaces the specific disclosure that the 1,000-sat result appears next to the headline. A main result and a headline are not the same reference.  
-  Proposed fix: 1,000 sats 判据的结果在标题旁一并说明
-- **F22** (major, segment 185): “另一个独立的 AI 红队” implies that the first, technical-artefact review was also performed by an AI red team. The English identifies only the second review that way.  
-  Proposed fix: 一次技术材料审查逐行核查了运行结果，随后，一个独立的 AI 红队对照方案、代码和运行结果审查了页面草稿。
-- **F23** (major, segment 185): “按日划分层次” sounds like stratification by calendar date, not grouping days by how much the price moved. “钱包所用价格与区块纳入之间的时间差” also leaves the event ending the lag unclear: it is the transaction’s inclusion in a block.  
-  Proposed fix: 将“按日划分层次并不能识别其中有多少可由波动来解释”改为“按日内价格波幅对日期分组，也无法确定这一低占比有多少可归因于波动”；将“钱包所用价格与区块纳入之间的时间差”改为“从钱包取价到相关交易被纳入区块的时间差”。
-- **F24** (critical, segment 188): The standalone chart title uses “约值十美元” as the definition of the coarse bitcoin step across all years. The comparison is with a fixed bitcoin increment, whose dollar value varied over time.  
-  Proposed fix: 逐年比较：每 100 枚小额币中，按美元计为整额的比金额恰为 0.0001 比特币整数倍的多多少枚
-- **F25** (critical, segment 191): “2025 年全部日期里比特币领先” can be read as a lead on every individual day. “On all days” refers to the result calculated over all days together, as opposed to the calm-day subset.  
-  Proposed fix: 按 1,000 sats 判据汇总 2025 年全部日期的数据时，比特币整额占比领先（未单独检验平静日）。
-- **F26** (critical, segment 243): “最后一个观察年份，即2026年12月8日” equates a year with a date rather than naming the observation cutoff. “2021 年的天数太少” sounds like the whole year had too few days, not that too few days met the very-calm criterion. “无法判断哪一方领先” also drops the tie classification used for 2023–24.  
-  Proposed fix: 将“持续”句改为“‘持续’只指领先延续到观察期最后一年（数据截至 2026 年 12 月 8 日），并不说明此后年份的情况。”将“2021 年的天数太少无法判断”改为“2021 年符合极平静日条件的天数太少，无法判断”；将“2023–24 年这两个无法判断哪一方领先的年份”改为“2023–24 年这两个判为持平的年份”。
-- **F27** (critical, segment 266): “但不高于 1,000 sats 占比” follows “无论是全部日期还是平静日”, which can make the finer comparison sound like a result for both groups. The calm-day check did not test the finer increment.  
-  Proposed fix: 简单交易中的小额输出里，2025 年和截至目前的 2026 年，无论汇总全部日期，还是只看平静日，美元整额净占比都高于金额恰为 10,000 sats 整数倍的占比。按全部日期统计时，美元整额净占比不高于金额恰为 1,000 sats 整数倍的占比；平静日只检验了 10,000 sats 判据。
-- **F28** (major, segment 266): “扣除偶然因素” suggests removing random influences generally, rather than subtracting the share expected by chance. “比特币整额逐渐减少” can likewise be read as a decline in the count or amount of bitcoin, rather than in the share that fit the bitcoin increment.  
-  Proposed fix: 将“在美元一侧扣除偶然因素”改为“从美元整额占比中扣除随机情况下预期的占比”；将“长期的算术变化大部分来自比特币整额逐渐减少”改为“两种整额占比之差的长期变化，主要来自比特币整额占比下降”。
-- **F29** (critical, segment 277): “波动最小的日子” assigns the 5.5% to the least volatile days, rather than to the calm-day group. The study distinguishes calm days from a narrower very-calm group.  
-  Proposed fix: 小额金额按美元计为整额的占比：价格波动较小的日子为 5.5%，价格波动最大的日子为 1.2%
-- **F30** (critical, segment 297): “处于某个美元整额数字 1% 以内” can be read as having a value no greater than 1% of the target. The test measures the difference from the target, in either direction.  
-  Proposed fix: 蓝线统计按当日价格折算后、与某个美元整额相差不超过 1% 的输出，再减去随机情况下预计会落入该区间的输出数量。
-- **F31** (critical, segment 298): “相当于十美元的比特币单位” can be read as a unit pegged to exactly ten dollars. The 10.9% refers to a fixed bitcoin step.  
-  Proposed fix: <b>大额金额中，10.9% 恰为 0.0001 比特币（约合十美元）的整数倍，0.4% 按美元计为整额</b>
-- **F32** (major, segment 304): “人们用比特币计算” does not clearly say that people might use bitcoin as the unit in which they count amounts. “比十年前更少” can also be read as a lower count rather than a lower frequency.  
-  Proposed fix: 链上的小额金额很少恰为 10,000 sats 的整数倍，这种情形比十年前更少见。但仅凭整额不能确认价格是用比特币定的，也不能排除人们以比特币为单位计算金额：按更细的 1,000 sats 判据，按比特币计为整额的占比仍高于按美元计为整额的占比。
 
 ## Could not verify
 
-- The question answered by “No.” in segment 63 was not supplied, so I could not verify whether “不会” is the right form of negation.
-- The exact Chinese headings and chart title referenced in segments 108, 191, 269 and 299 were not supplied as destination text, so I could not verify exact wording matches.
-- In segment 134, the English does not explicitly distinguish a minimum dollar target from a minimum eligible output value in the phrase “a floor of $0.50 for the smallest targets”. I could not verify that distinction from the supplied material.
+- Whether the Chinese link text in segment 108 and the quoted chart title in segment 191 exactly match the heading and title they point to; those targets were not supplied.
+- Whether the required first-use glosses appear at the actual first occurrences on the page, since intervening segments were omitted.
+- Whether “all shapes except consolidations” in segment 90 refers to one pooled group or to each remaining transaction shape separately; the English permits both readings.
+- Exactly how the $0.50 floor in segment 134 is applied. The translation makes it a minimum target value; the English excerpt does not define the implementation precisely enough to verify that choice.
