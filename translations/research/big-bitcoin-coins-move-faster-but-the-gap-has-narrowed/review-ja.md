@@ -1,49 +1,37 @@
 # Translation review: /ja/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `8abc73919234af549a66f4cf3b636ff6286e43281ca24874d9d98fc11ea1c37b`; 20451 tokens in, 8351 out; about $0.12.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `450946c222b108777550d6acfea5b8f14c79c0352a733200d2780a332061a103`; 14061 tokens in, 6510 out; about $0.09.
 
-Segments reviewed this round: [1, 2, 4, 7, 23, 26, 29, 32, 35, 38, 57, 74, 103, 105, 107, 127, 136, 142, 148, 149, 170, 205, 232, 239, 273, 292, 302, 305, 306, 316, 319, 342, 359, 360, 361, 366, 374, 385, 394, 395, 426, 429, 470] (flagged last round or edited since; the others had no finding and were not changed).
+Segments reviewed this round: [1, 26, 29, 35, 57, 103, 142, 148, 205, 232, 316, 429] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Publish as a labelled translation only after the fixes below. The title loses the comparison that defines the main finding, the 2026 passage adds a condition not stated in the English, and several measurement and limitation statements need to be clearer about what was estimated or bounded.
+Only after the fixes below. The translation needs to distinguish the fitted comparison from a direct comparison, make the stock and period references explicit, and preserve the scope of the result about the very largest coins.
 
 ## Findings
 
-- **F1** (critical, segment 1): 「高額コインは頻繁に使われた」 says large coins were spent often, not that they were spent more often than smaller coins. It also leaves 「差」 without a clear referent in the standalone title.  
-  Proposed fix: 2014–25年、ビットコインでは高額のコインが少額のコインより頻繁に使われたが、近年はその差が縮小
-- **F2** (major, segment 26): In the standalone alt text, 「使われ方（コインの大きさ別）」 can suggest types of use and physical size. The chart compares frequency by bitcoin amount. 「直線を当てはめて」 also adds a method detail where the English says only that the gap was fitted.  
-  Proposed fix: ビットコインでは、最も高額なコインが最も少額なコインの何倍の頻度で使われたかを、八つの金額区分すべてのデータから推定し、二本の棒で示しています。2014–19 年は約 54 倍、2023–25 年は 6.5 倍です。2020–22 年の比は、差の測り方によって異なります。
-- **F3** (major, segment 29): In the standalone alt text, 「使われ方（コインの大きさ別）」 can suggest types of use and physical size. The chart compares frequency by bitcoin amount. 「直線を当てはめて」 also adds a method detail where the English says only that the gap was fitted.  
-  Proposed fix: ビットコインでは、最も高額なコインが最も少額なコインの何倍の頻度で使われたかを、八つの金額区分すべてのデータから推定し、二本の棒で示しています。2014–19 年は約 54 倍、2023–25 年は 6.5 倍です。2020–22 年の比は、差の測り方によって異なります。
-- **F4** (major, segment 35): 「同じ量のビットコインで比較」 can be read as comparing groups selected to contain equal amounts. The English says the frequency for each group is measured relative to the amount of bitcoin in that group.  
-  Proposed fix: 推定した使用頻度の比：最も高額なコインは最も少額なコインの何倍の頻度で使われたか（各区分にあるビットコインの量あたり）
-- **F5** (critical, segment 57): 「通年に換算すると」 makes the finding conditional on scaling the data to a full year. This passage reports consistency for the period through December 8; it does not state that condition.  
-  Proposed fix: 100 ビットコイン以上のコインについて、2026 年 12 月 8 日までの使用頻度は、2023–25 年の使用頻度と整合的です。まだ終わっていない一年分のデータだけでは、この傾向が続いているとは言えません。
-- **F6** (major, segment 103): 「出力の日次の件数と価値」 leaves it unclear whether 「価値」 is a price-based valuation. The table records the number of outputs and their bitcoin amounts, separately for outputs created and spent.  
-  Proposed fix: 二回目の全体スキャン（ブロック 0 から 979,414）をもとに、作られた出力と使われた出力について、それぞれの日ごとの出力数とビットコインの総量を金額区分別に集計しました（b1 1,000–9,999 sats … b8 100 BTC 以上）。
-- **F7** (major, segment 103): 「月ブロックのブートストラップ」 can imply blocks of one month each. The English identifies this as a bootstrap interval based on monthly data; segment 149 specifies that the resampling blocks are three months long.  
-  Proposed fix: （月ごとのデータを再標本化して求めた 95% ブートストラップ区間：3.91–5.99）
-- **F8** (critical, segment 103): 「74.4 から少なくとも 39.3 へ」 can be read as saying the rate fell at least as far as 39.3. In the English, 39.3 is a lower bound on the rate after removal, not a minimum extent of the drop.  
-  Proposed fix: 2020–22 年の b8 の回転率の低下は最大で 47% です（74.4 から下がっても、39.3 を下回りません）。
-- **F9** (major, segment 142): 「コインの金額と、金額別に見た使用頻度」 leaves out coins as a separate topic. The English heading promises to explain what is counted as a coin, as well as the sizes and spending frequencies.  
-  Proposed fix: 測定方法：ビットコインで何をコインと数えるか、金額の区分、区分ごとの使用頻度
-- **F10** (major, segment 148): 「価値回転」 is an opaque calque: it can suggest turnover in market value rather than a turnover rate measured by bitcoin amount, as distinct from the coin-weighted age measure.  
-  Proposed fix: ビットコインの量で測った年間回転率と、使用時の平均経過日数（各コインを同じ重みで集計）。金額区分と期間ごとに：
-- **F11** (major, segment 205): In 「その直線から求めた最大サイズ帯の回転率を、最小サイズ帯の回転率で割ります」, only the largest band's rate is explicitly fitted. The English statistic compares the fitted rates at both ends, not a fitted rate with an observed rate.  
-  Proposed fix: 検定に用いた統計量は、直線の当てはめから求めた回転率の比です。八つの金額区分の番号（1 から 8）に対して回転率の自然対数に直線を当てはめます。両端の推定値を回転率に戻し、最大区分の値を最小区分の値で割ります。
-- **F12** (major, segment 232): 「格子での確認は凍結した実行の一部ではなく」 obscures the disclosure: the check that aligns the calculation to end-of-day holdings was done after the run and was not part of the test as frozen.  
-  Proposed fix: 日末時点にそろえたこの確認は、凍結済みのプロトコルに基づく検定の実行には含まれていません。この確認には、公開済みの日次集計表と、非公開の 10,000+ BTC のコイン群の記録を使いました。
-- **F13** (major, segment 316): 「回転を各サイズのストックに対して測った」 reads as measuring turnover against stock, as if turnover were already a separate numerator. The study measures turnover by relating the amount spent in each band to that band's stock.  
-  Proposed fix: 私たちが確認した研究の中には、2014 年から 2025 年について、コインの金額区分ごとに、使われたビットコインの量をその区分にあるビットコインの量に対して測り、回転率を求めたものは見つかりませんでした。
-- **F14** (critical, segment 316): 「ピーク水準がどこまで下がり得るかについて、データから上限」 can be read as an upper bound on the resulting turnover level. The bound is on the size of the drop from the peak level.  
-  Proposed fix: また、特に高額なコインを除いたときに、2020–22 年のピーク時の回転率がどれだけ低下し得るか、その低下幅の上限を求めています。
-- **F15** (critical, segment 429): 「ピーク水準がどこまで下がり得るかについて、データから上限」 can be read as an upper bound on the resulting turnover level. The bound is on the size of the drop from the peak level.  
-  Proposed fix: また、特に高額なコインを除いたときに、2020–22 年のピーク時の回転率がどれだけ低下し得るか、その低下幅の上限を求めています。
-- **F41@r1** (critical, segment 425): 「ビットコインの歴史全体にわたる」 explicitly claims coverage of the whole history. The study's coin-size results cover specified periods, not every year since Bitcoin began.  
+- **F1** (major, segment 1): The standalone title says 「高額コインは少額より」, comparing high-value coins with a small amount rather than explicitly comparing two sizes of Bitcoin coins.  
+  Proposed fix: 2014–25 年、ビットコインでは、少額のコインより高額のコインのほうが頻繁に使われましたが、近年はその差が縮まりました
+- **F2** (major, segment 35): 「推定した頻度の比」 says the ratio was estimated but does not distinguish the ratio obtained by fitting the data from the observed ratio between the two end bands.  
+  Proposed fix: 当てはめで求めた頻度の比：最も高額なコインは最も少額なコインの何倍の頻度で使われたか（各区分にあるビットコインの量を基準に比較）
+- **F3** (critical, segment 57): 「まだ終わっていない一年分のデータ」 can be read as a full year's worth of data, even though the limitation is that the evidence covers only part of a single year.  
+  Proposed fix: 年の途中までしかない単年のデータでは、この傾向が続いてきたとは言えません。
+- **F4** (critical, segment 103): In 「ジェネシス以降の累積の作成量から使用量を引いた」, only creation is explicitly cumulative. The stock calculation subtracts cumulative spending over the same period, not just spending on the day.  
+  Proposed fix: 各帯のストックは、ジェネシスブロック以降の作成量の累計から、同じ期間の使用量の累計を引いたものです。
+- **F5** (major, segment 103): 「紙幣の予測とは逆です」 does not make clear that the result ran opposite to the prediction based on the pattern for banknotes.  
+  Proposed fix: 紙幣で見られるパターンから予測される結果とは逆です。
+- **F6** (critical, segment 103): 「同じ日のうちの出入り」 can mean ordinary inflows and outflows on a given day. The limitation concerns coins created and spent within the same day: their movement counts toward turnover, but they do not contribute to the day-end stock.  
+  Proposed fix: 保有量は日末の合計なので、同じ日のうちに作られて使われたコインは回転率を押し上げ、長く動かないコインは回転率を押し下げます。
+- **F7** (major, segment 316): 「特に高額なコイン」 can refer to high-value coins more broadly. The bound applies to the group at the very top end, not to high-value coins generally.  
+  Proposed fix: また、金額が最も大きい一群のコインを除いた場合に、2020–22 年のピーク時の回転率がどこまで低下し得るか、その上限を求めています。
+- **F8** (critical, segment 429): 「保有量を基準として」 leaves it unclear which stock is the denominator. The English measures spending frequency relative to the amount of bitcoin in each corresponding size band, not overall holdings or an individual's holdings.  
+  Proposed fix: <b>この研究が加えるもの：</b>私たちが確認した研究の中に、2014 年から 2025 年について、コインの金額区分ごとに、その区分にあるビットコインの量を基準としてコインが使われた頻度を測ったものは見つかりませんでした。この研究では、その期間についてこの尺度を算出しました。
+- **F9** (major, segment 429): 「特に高額なコイン」 can refer to high-value coins more broadly. The bound applies to the group at the very top end.  
+  Proposed fix: また、金額が最も大きい一群のコインを除いた場合に、2020–22 年のピーク時の回転率がどこまで低下し得るか、その上限を求めています。
+- **F41@r1@r2** (critical, segment 425): 「ビットコインの歴史全体にわたる」 explicitly claims coverage of the whole history. The study's coin-size results cover specified periods, not every year since Bitcoin began.  
   Proposed fix: 私たちの研究は、ビットコインのこれまでの推移を、コインの金額別に見たものです。
 
 ## Could not verify
 
-- The omitted segments prevent verification of first-use glosses and glossary forms across the full page.
-- In segment 232, the English does not explicitly name the two values in “Both figures round to 47.2%.” They appear to be the finite bounds from the original and end-of-day calculations, since the other bound is described as having no finite limit.
+- Segment 232: The English does not explicitly identify the two values meant by “Both figures.” The likely referents are the finite upper limits from the original calculation and the day-end recalculation, not the two bounds discussed immediately before that sentence.
+- The excerpts do not establish where terms first appear in the page body, so the placement of first-use glosses could not be verified.
