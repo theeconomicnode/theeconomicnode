@@ -4318,6 +4318,7 @@ def seo_check(files):
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
         if rel == 'chartbook/index.html' or rel in {k + '/index.html' for k in REMOVED_PAGES}: continue  # noindex redirects (chartbook_redirect(), removed_page_redirects())
         doc = open(f, encoding='utf-8').read()
+        if '<!--landing-stub-->' in doc: continue  # forward to the English homepage for a language whose landing page is not live yet (translation.landing_stub)
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
         title = re.search(r'<title>(.*?)</title>', head, re.S)

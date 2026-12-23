@@ -821,6 +821,15 @@ def mark_english(doc, path, base, langs):
 def dist_file(dist, path):
     return os.path.join(dist, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(dist, path.strip('/'))
 
+def landing_stub(base, lang):
+    """Placeholder for a language landing page that is not live yet: forwards to the English homepage. Not in the sitemap."""
+    L = LANGS[lang]; home = base + '/'
+    return ('<!DOCTYPE html>\n<!--landing-stub-->\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>The Economic Node</title>\n'
+            f'<meta name="robots" content="noindex,follow">\n<meta http-equiv="refresh" content="0; url={home}">\n<link rel="canonical" href="{home}">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n</head>\n<body>\n'
+            f'<p><a href="{home}">The Economic Node: independent research into Bitcoin as an economic system.</a></p>\n'
+            f'<p lang="{L["html_lang"]}">{L["name"]}: <a href="{home}">theeconomicnode.com</a></p>\n</body>\n</html>\n')
+
 def build_translations(dist, base, log=print):
     """Called by build.py after the English pages are written. Publishes every translation whose state is 'ready':
     studies and methods notes first, then the site pages (whose lists show the translations now live), then each
@@ -870,6 +879,13 @@ def build_translations(dist, base, log=print):
             f = os.path.join(dist, 'index.html')
             english = open(f, encoding='utf-8').read()   # read before opening for writing, which empties the file
             open(f, 'w', encoding='utf-8').write(mark_english(english, '/', base, ready))
+    for lang in LANGS:
+        # a language whose landing page is not published (not reviewed, or no translation yet) must still resolve: the
+        # footer language menu and old search results link to it, so it forwards to the English homepage (never a 404)
+        out = dist_file(dist, tr_path(HOME, lang))
+        if lang not in ready and not os.path.exists(out):
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            open(out, 'w', encoding='utf-8').write(landing_stub(base, lang))
     for lang in LANGS:
         targets = set(live[lang]) | ({'/'} if lang in ready else set())
         for out in written[lang]:
