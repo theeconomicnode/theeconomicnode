@@ -1,5 +1,6 @@
 # Manual only (workflow_dispatch, main branch only): never runs on push, pull request or schedule, so it cannot interfere
-# with mcp-server.yml (the Worker deploy and daily check).
+# with mcp-server.yml (the Worker deploy and daily check). Order: raise the version in server.json and worker.js,
+# merge (mcp-server.yml redeploys the Worker), then dispatch this by hand.
 # Publishes tools/mcp/server.json to the official MCP Registry with GitHub OIDC (no secret stored anywhere).
 # Namespace io.github.theeconomicnode/* is proven by the repository owner (the organization) in the OIDC token.
 # Remote-only server: no npm/package step, no ownership marker.
@@ -50,11 +51,18 @@ jobs:
           print("server.json valid")
           PY
 
-      - name: Check the remote answers
+      - name: Check the live remote answers and reports the same version
         run: |
           curl -fsS -X POST https://ten-research-mcp.theeconomicnode.workers.dev/mcp \
             -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
-            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' | grep -q '"serverInfo"'
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' -o /tmp/init.json
+          python3 - <<'PY'
+          import json
+          r = json.load(open('/tmp/init.json'))['result']['serverInfo']['version']
+          want = json.load(open('tools/mcp/server.json'))['version']
+          assert r == want, f"live server reports {r}, server.json says {want}: merge and deploy the Worker first"
+          print("live server version", r)
+          PY
 
       # Install steps follow the registry's github-actions page (checked December 23, 2026): pinned release,
       # archive mcp-publisher_<os>_<arch>.tar.gz plus its .sigstore.json bundle, verified with cosign against the

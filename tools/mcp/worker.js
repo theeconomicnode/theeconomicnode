@@ -9,7 +9,7 @@
 // server/discover) and the initialize-based versions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05.
 // Deployed by .github/workflows/mcp-server.yml; tests: node --test tools/mcp/.
 
-export const SERVER = { name: 'the-economic-node-research', title: 'The Economic Node research', version: '1.0.0' };
+export const SERVER = { name: 'the-economic-node-research', title: 'The Economic Node research', version: '1.0.1' };
 export const MODERN = ['2026-07-28'];
 export const LEGACY = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const META = 'io.modelcontextprotocol/';

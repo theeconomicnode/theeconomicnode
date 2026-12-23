@@ -32,4 +32,4 @@ Technical details. Transport: Streamable HTTP, stateless JSON, protocol 2026-07-
 `read_data` reads CSV files in byte ranges (at most 512 KB scanned per call, with a cursor to continue), so the largest
 file stays inside the free plan's CPU limit.
 
-Registry listing: `tools/mcp/server.json` is the official MCP Registry entry (`io.github.theeconomicnode/research`). To publish a new version, raise `version` in it, merge, then run `.github/workflows/mcp-registry-publish.yml` by hand on main with the same version (keyless GitHub sign-in, no stored secret).
+Registry listing: `tools/mcp/server.json` is the official MCP Registry entry (`io.github.theeconomicnode/research`). To publish a new version, raise `version` in it and in `worker.js` `SERVER` (the publish step checks they match), merge (this redeploys the Worker), then run `.github/workflows/mcp-registry-publish.yml` by hand on main with the same version (keyless GitHub sign-in, no stored secret).
