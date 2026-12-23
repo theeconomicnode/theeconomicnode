@@ -105,7 +105,7 @@
   "Lost coins stay in the stock and cannot be identified; coins under 1,000 sats and second-layer payments are not covered.",
   "2026 runs to December 11 and is descriptive; its last quarter is scaled to December 11 (version 2.1), not to the frozen December 6.",
   "The frozen loader never deducted spends made in 2009, so the published stocks from 2010 include 352,633 BTC already spent and exceed scheduled issuance; a loader-corrected companion moves H1 to 0.542 and H2 to 0.815 and changes no verdict.",
-  "H3 is narrowly supported under the pre-specified rule: condition (a) clears its bar by 0.002, and with four-quarter bootstrap blocks it would be unresolved.",
+  "H3 is narrowly supported under the pre-specified rule: condition (a) clears its bar by 0.002, and with four-quarter bootstrap blocks it would be unresolved. Its lower bound also moves with the random draws, between about 0.045 and 0.052 in a second implementation.",
   "The snapshot check compares terminal balances only: it does not establish quarter-start membership, skips blank snapshot cells, and the quarter boundaries, previous outputs and full snapshot have not yet been reconciled at node level."
  ],
  "related": [
@@ -719,6 +719,15 @@
    "affects_conclusion": false,
    "affects": "Wording, chart presentation and added method detail. No number, finding or conclusion changed.",
    "updated": "Article reworded; finding sentence now names the periods and existing bitcoin. No number or finding changed."
+  },
+  {
+   "date": "2026-12-23",
+   "version": "2.4",
+   "type": "editorial",
+   "text": "One sentence added to the limits and the narrow-pass paragraph: the small-coin count result's lower bound also changes with the random draws, between about 0.045 and 0.052 in a second implementation of the frozen rule, so it is narrow in that respect too.",
+   "why": "Wording brought in line with the evidence.",
+   "affects_conclusion": false,
+   "affects": "Wording only; no number, test, verdict or conclusion changed."
   }
  ],
  "connections": [
