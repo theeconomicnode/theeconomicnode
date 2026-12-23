@@ -1,16 +1,51 @@
 <!--{"title": "Quick check sample: miners and the difficulty clock", "description": "A sample Quick check review, written on our own published study of whether miners slow down before the difficulty reset.", "path": "/review/sample-quick/", "nav": "about", "seo_title": "Sample Quick check Bitcoin claim review | The Economic Node"}-->
-<p class="lede">This is a Quick-check sample for the Independent Research Review. It reviews one of our own published studies, so it is not a client review. <a href="/review/">See the sizes and how a review works</a>.</p>
+<div class="rr">
+<header class="rr-head">
+<p class="rr-org">The Economic Node · Independent Research Review</p>
+<p class="rr-type">Quick check · Sample report · Not a client review</p>
+<p class="rr-intro">This is a Quick-check sample for the Independent Research Review. It reviews one of our own published studies, so it is not a client review. <a href="/review/">See the sizes and how a review works</a>.</p>
+<p class="label rr-cl">Claim reviewed</p>
 <h1>“Taken together, Bitcoin’s miners slow down before the two-weekly difficulty reset, to make mining easier.”</h1>
 <p>Tested as a network-wide average, not for any one miner.</p>
-<p>Prepared by The Economic Node. A client review is delivered with the reproduction code, the data extracts and sources, and a 30-minute call. Advisory only: not an audit, a certification, an assurance, a rating, or investment, legal, accounting or security advice.</p>
-<div><h2>1. Summary</h2>
-<div>
-<div><p>Does the evidence support the claim?</p><p><strong>Not supported</strong></p><p>On average across the network we found no sign of a slowdown or of later recorded times big enough to matter. This does not show that no miner or group ever did it.</p></div>
-<div><p>Could we rebuild the number?</p><p><strong>Reproduced exactly</strong></p><p>Rerunning the frozen code on the published block times gave the published results file byte for byte (rerun log kept with the review package). The rebuild from the chain itself was not done here.</p></div>
+<p class="rr-meta">Prepared by The Economic Node · Report date December 22, 2026 · Version 1</p>
+<p class="rr-fine">A client review is delivered with the reproduction code, the data extracts and sources, and a 30-minute call. Advisory only: not an audit, a certification, an assurance, a rating, or investment, legal, accounting or security advice.</p>
+</header>
+<h2 id="s-summary">1. Summary</h2>
+<div class="rr-verdicts">
+<div class="rr-v"><p class="label">Does the evidence support the claim?</p><p class="rr-verdict"><strong>Not supported</strong></p><p>On average across the network we found no sign of a slowdown or of later recorded times big enough to matter. This does not show that no miner or group ever did it.</p></div>
+<div class="rr-v"><p class="label">Could we rebuild the number?</p><p class="rr-verdict"><strong>Reproduced exactly</strong></p><p>Rerunning the frozen code on the published block times gave the published results file byte for byte (rerun log kept with the review package). The rebuild from the chain itself was not done here.</p></div>
 </div>
 <p>In short: the claim is that miners slow down together just before the two-weekly reset. The incentive exists, because a slower stretch makes mining easier for every miner. In the 235 stretches we tested, the average last day ran 1.6% slower than the five days before it, after subtracting the same comparison made in the middle of the stretch, and the last block of each stretch was dated 74 seconds later than expected from the gaps on either side of it, after subtracting the same measure averaged over the stretch’s other blocks. We had set 5% and 600 seconds as the smallest effects that would matter.</p>
+<figure class="rr-fig">
+<svg class="rr-svg" viewBox="0 0 360 200" role="img" aria-label="Two results against the effect sizes set in advance. Last-day pace: 1.6% slower, interval −0.7% to +3.9%, against 5%. Last-block recorded time: 74 seconds later, interval 18 to 132 seconds, against 600 seconds." xmlns="http://www.w3.org/2000/svg">
+<text x="12" y="18" class="t1">Last-day pace against the five days before</text>
+<text x="12" y="35" class="t2">1.6% slower (interval −0.7% to +3.9%)</text>
+<line x1="12" x2="348" y1="64" y2="64" class="ax"/>
+<line x1="12.0" x2="12.0" y1="64" y2="68" class="ax"/><text x="12.0" y="81" text-anchor="middle" class="tk">−2%</text>
+<line x1="96.0" x2="96.0" y1="64" y2="68" class="ax"/><text x="96.0" y="81" text-anchor="middle" class="tk">0</text>
+<line x1="180.0" x2="180.0" y1="64" y2="68" class="ax"/><text x="180.0" y="81" text-anchor="middle" class="tk">2%</text>
+<line x1="264.0" x2="264.0" y1="64" y2="68" class="ax"/><text x="264.0" y="81" text-anchor="middle" class="tk">4%</text>
+<line x1="348.0" x2="348.0" y1="64" y2="68" class="ax"/><text x="348.0" y="81" text-anchor="middle" class="tk">6%</text>
+<line x1="306.0" x2="306.0" y1="50" y2="70" class="thr"/>
+<text x="306.0" y="96" text-anchor="middle" class="th">Set in advance: 5%</text>
+<line x1="66.6" x2="259.8" y1="57" y2="57" class="iv"/><line x1="66.6" x2="66.6" y1="52" y2="62" class="iv"/><line x1="259.8" x2="259.8" y1="52" y2="62" class="iv"/>
+<circle cx="163.2" cy="57" r="5" class="pt"/>
+<text x="12" y="112" class="t1">Recorded time of the last block, shift</text>
+<text x="12" y="129" class="t2">74 seconds later (interval 18 to 132 seconds)</text>
+<line x1="12" x2="348" y1="158" y2="158" class="ax"/>
+<line x1="12.0" x2="12.0" y1="158" y2="162" class="ax"/><text x="12.0" y="175" text-anchor="middle" class="tk">0</text>
+<line x1="115.4" x2="115.4" y1="158" y2="162" class="ax"/><text x="115.4" y="175" text-anchor="middle" class="tk">200 s</text>
+<line x1="218.8" x2="218.8" y1="158" y2="162" class="ax"/><text x="218.8" y="175" text-anchor="middle" class="tk">400 s</text>
+<line x1="322.2" x2="322.2" y1="158" y2="162" class="ax"/><text x="322.2" y="175" text-anchor="middle" class="tk">600 s</text>
+<line x1="322.2" x2="322.2" y1="144" y2="164" class="thr"/>
+<text x="322.2" y="190" text-anchor="end" class="th">Set in advance: 600 s</text>
+<line x1="21.3" x2="80.2" y1="151" y2="151" class="iv"/><line x1="21.3" x2="21.3" y1="146" y2="156" class="iv"/><line x1="80.2" x2="80.2" y1="146" y2="156" class="iv"/>
+<circle cx="50.3" cy="151" r="5" class="pt"/>
+</svg>
+<figcaption>Estimate (dot) and interval (bar) for each test, against the smallest effect we set in advance that would matter (dashed line). Network-wide averages, not any one miner.</figcaption>
+</figure>
 
-<h2>2. The claim and the agreed scope</h2>
+<h2 id="s-scope">2. The claim and the agreed scope</h2>
 <ul>
 <li><strong>Claim.</strong> Miners, taken together, slow the network down before the two-weekly difficulty reset, or write later times into the last block of a stretch, so the next reset makes mining easier. The claim is tested as a network-wide average, not for any one miner.</li>
 <li><strong>Question.</strong> Do blocks near the end of each two-week stretch show a slowdown, or later recorded times, big enough to matter?</li>
@@ -20,7 +55,7 @@
 </ul>
 
 
-<h2>3. What we did</h2>
+<h2 id="s-did">3. What we did</h2>
 <ol>
 <li><strong>Read the frozen protocol</strong>, which fixed the tests and the smallest effects that would matter before the tested data were run: 5% slower on the last day, or 600 seconds on the last block’s recorded time.</li>
 <li><strong>Checked the data package.</strong> It holds block heights and header times, the only two columns the tests use, read from our own node. The rerun log records 979,892 rows with heights 1 to 979,892 in sequence, and the rerun output matches the published results file.</li>
@@ -29,40 +64,36 @@
 <li><strong>Checked the wording</strong> of the published conclusion against the numbers.</li>
 </ol>
 
-<h2>4. What we found</h2>
-<p><strong>No slowdown big enough to matter.</strong> The last day ran 1.6% slower than the five days before it, net of the same comparison made in the middle of the stretch, with an interval from −0.7% to +3.9%. The 5% we set in advance lies outside that interval.</p>
-<p><strong>No push on recorded times big enough to matter.</strong> The last block of a stretch was dated 74 seconds later than expected on average (from the gaps on either side of it, net of the same measure over the stretch’s other blocks), with an interval from 18 to 132 seconds. The 600 seconds we set lies far outside it.</p>
-<div><p>Recorded-time shift of each stretch’s last block, by years (seconds)</p>
-<table><tr><th>Years</th><th>Tested half</th><th>Other half (explored first)</th></tr>
-<tr><td>To 2012</td><td>+35</td><td>−19</td></tr>
-<tr><td>2013 to 2017</td><td>+73</td><td>−52</td></tr>
-<tr><td>2018 to 2021</td><td>+32</td><td>−120</td></tr>
-<tr><td>2022 to 2026</td><td>+131</td><td>−12</td></tr></table>
-<p>The other half was run before the rules were frozen. It is shown for comparison and is not evidence.</p></div>
+<h2 id="s-found">4. What we found</h2>
+<p class="rr-finding"><strong>No slowdown big enough to matter.</strong> The last day ran 1.6% slower than the five days before it, net of the same comparison made in the middle of the stretch, with an interval from −0.7% to +3.9%. The 5% we set in advance lies outside that interval.</p>
+<p class="rr-finding"><strong>No push on recorded times big enough to matter.</strong> The last block of a stretch was dated 74 seconds later than expected on average (from the gaps on either side of it, net of the same measure over the stretch’s other blocks), with an interval from 18 to 132 seconds. The 600 seconds we set lies far outside it.</p>
+<div class="tblwrap"><table class="rr-t"><caption>Recorded-time shift of each stretch’s last block, by years (seconds)</caption><tr><th scope="col">Years</th><th class="num" scope="col">Tested half</th><th class="num" scope="col">Other half (explored first)</th></tr><tr><td>To 2012</td><td class="num">+35</td><td class="num">−19</td></tr><tr><td>2013 to 2017</td><td class="num">+73</td><td class="num">−52</td></tr><tr><td>2018 to 2021</td><td class="num">+32</td><td class="num">−120</td></tr><tr><td>2022 to 2026</td><td class="num">+131</td><td class="num">−12</td></tr></table></div>
+<p class="rr-note">The other half was run before the rules were frozen. It is shown for comparison and is not evidence.</p>
 <p><strong>One group of years looked slower on the last day.</strong> In 2018 to 2021 the last day ran 5.1% slower in the tested half (49 stretches) and 0.8% in the other half, on the same net measure. We did not test that group on its own, so the figure has no interval and is not a finding. It is above the 5% bar only in the tested half, for one group of years.</p>
 <p><strong>The small shift is not a finding about intent.</strong> The tested half leans later by 74 seconds, the other half leans earlier. Mining software or pool conventions at the end of a stretch could produce a small shift without anyone moving a clock.</p>
 
-<h2>5. Reproduction note</h2>
-<ul>
+<h2 id="s-repro">5. Reproduction note</h2>
+<ul class="rr-record">
 <li>We reran the frozen script on the published block-time table for the even-numbered stretches. The output matched the published results file byte for byte.</li>
 <li>Both tests came out “ruled out”: the effect is smaller than the size we set as mattering.</li>
 <li>We reran the published package, not an independent rebuild from the chain. In a client review we rebuild the number from public data where it exists and fits the size agreed, and the code and data extracts are delivered with the report.</li>
 </ul>
 
-<h2>6. What this evidence cannot tell</h2>
+<h2 id="s-cannot">6. What this evidence cannot tell</h2>
 <ul>
 <li>What any one miner or group did. These data show the network as a whole.</li>
 <li>Whether isolated or smaller effects exist. The tests cannot rule out effects below the 5% and 600 seconds we set.</li>
 <li>Exact times. A block’s time can be set up to about two hours ahead of the network’s clock, and errors at the two ends of a day need not cancel.</li>
 </ul>
 
-<h2>7. What would test it further</h2>
+<h2 id="s-next">7. What would test it further</h2>
 <p>A test that follows individual mining pools across the same stretches, set in advance. It needs data on which pool mined each block, which this review did not use.</p>
 
-<h2>8. Limits of this review</h2>
+<h2 id="s-limits">8. Limits of this review</h2>
 <ul>
 <li>It checks the average across the network, not any one miner.</li>
 <li>The intervals treat each two-week stretch as independent of the others. Both results depend on that.</li>
 <li>It does not test the proposed attack where miners with most of the computing power misdate blocks, or whether a proposed rule change would stop it.</li>
 <li>It is an assessment of the evidence. It is not an audit, a certification, a rating or investment advice.</li>
 </ul>
+</div>
