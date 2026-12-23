@@ -5,13 +5,13 @@
  "title": "Bitcoin sometimes ran slow. Did its fees go up when it did?",
  "version": "1.1",
  "date": "2026-12-15",
- "reader_question": "When blocks come slower than usual, do bitcoin fees rise, and is that just competition for space?",
+ "reader_question": "When Bitcoin makes blocks (batches of transactions) less often, do the fees people pay go up?",
  "question": "Between consecutive Bitcoin difficulty periods in 2016–2024, how does the change in block-space fee rates (10th, 50th and 90th percentiles) relate to the change in blocks per day, controlling for the bitcoin price return, and does the response strengthen with block fullness or with mining-pool concentration as a capacity-restriction explanation predicts?",
- "short_answer": "From 2016 to 2024, when Bitcoin made 10% fewer blocks a day, the median fee rate was about 36% higher, most at the cheap end. Whether fullness or pool concentration changes that response was not settled.",
- "finding_sentence": "From 2016 to 2024, fee rates were higher in periods when Bitcoin made fewer blocks a day, and the cheap end of the fee market rose most.",
+ "short_answer": "From 2016 to 2024, when blocks (Bitcoin's batches of transactions) came a tenth less often, the typical fee for getting included was about a third higher. We could not settle why.",
+ "finding_sentence": "From 2016 to 2024, slower blocks went with higher fees, and the lowest fees rose the most.",
  "does_not_show": "It cannot show that groups of miners never hold space back; one group doing so might not show up in these totals.",
  "why_it_matters": "From 2016 to 2024, space in Bitcoin's blocks behaved like a scarce good: in periods when less of it arrived, fee rates were clearly higher.",
- "for_you": "In the years we studied, fee rates were higher when blocks had been coming slowly, and the cheap end moved most. That is a pattern from 2016 to 2024. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends. It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Few markets let us watch that. Bitcoin's does. The size of each block is capped by rule, and the rules pull the pace back to a fixed target, so a higher price brings no lasting extra room. This shows one tight market, not a rule for other markets.",
+ "for_you": "In the years we studied, fee rates rose in periods when blocks came slower than in the period before, and the cheap end moved most. That is a pattern from 2016 to 2024, not a full answer to why a fee moves. It is not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends. It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Bitcoin offers one way to look. The size of each block is capped by rule, so fewer blocks a day means less room a day. This shows one market over one period, not a rule for other markets and not how room changes in the long run.",
  "discovery": {
   "number": "+36%",
   "sentence": "From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%."
@@ -73,12 +73,12 @@
  "limitations": [
   "Fee rates, not people: block percentile fee rates over all transactions, not what any user paid or why.",
   "Associational: block supply is set by mining, which also responds to the bitcoin price; the price return is controlled, other common influences are not ruled out.",
-  "Not blind and not held out: the point estimates were seen in exploration on the same blocks before the test was frozen; the materiality bars were also set after exploration. Only a 2027 test is out of sample.",
+  "Not blind and not held out: the point estimates were seen in exploration on the same blocks before the test was frozen; the materiality bars were also set after exploration. Only a planned 2027 check would be out of sample; it has not been run.",
   "No multiplicity adjustment: each hypothesis is judged on its own 95% interval.",
   "Fullness also tracks demand, and the fullness result reverses sign under a 3,990,000-WU definition; the fullness direction is not a finding.",
-  "Pool concentration comes from self-written coinbase tags, bounded for untagged blocks, and rises over time, so it is confounded with era and the 2023–24 fee floor.",
+  "Pool concentration comes from self-written coinbase tags, counted two ways for untagged blocks (assignment scenarios, not true bounds), and rises over time, so it is confounded with era and the 2023–24 fee floor.",
   "Nothing here measures intentions; it does not rule out capacity restriction by any individual pool.",
-  "2025–26: fees at the floor, no median response; reported separately."
+  "2025–26: fees near the floor, a near-zero and uncertain median response; reported separately, outside the primary test."
  ],
  "related": [],
  "references": [
@@ -113,8 +113,8 @@
    "url": "https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330",
    "data": "Bitcoin block-rate drops of August 22–26 and November 11–12, 2017; Ethereum gas-limit and block-time changes",
    "period": "2017 (Ethereum addendum 2020)",
-   "finding": "Bitcoin transaction demand elasticity of about 0.4–0.7 (log capacity change over log fee change, average and marginal fees), short-run, from two week-long episodes.",
-   "comparison": "Same design idea; we use every difficulty period 2016–2024 at three fee percentiles with a price control. Our median slope of −2.89 equals an elasticity of about 0.35, steeper than his range."
+   "finding": "Bitcoin transaction demand elasticity of about 0.4–0.7 (log capacity change over log fee change, average and marginal fees), short-run, from two short episodes in 2017 (about five days and two days).",
+   "comparison": "Same design idea; we use every difficulty period 2016–2024 at three fee percentiles with a price control. Our median slope of −2.89 has a reciprocal of about 0.35, which is arithmetic, not an identified elasticity; it sits below his range."
   },
   {
    "citation": "Brown, Chiu and Koeppl (2022), What Drives Bitcoin Fees? Using Segwit to Assess Bitcoin's Long-Run Sustainability, Bank of Canada Staff Working Paper 2022-2",
@@ -167,26 +167,26 @@
   {
    "file": "ends.svg",
    "figure": "chart-ends",
-   "caption": "With 10% fewer Bitcoin blocks a day, the typical fee rate was about 36% higher",
-   "alt": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%)."
+   "caption": "Bitcoin adds a batch of transactions (a block) about every ten minutes. With 10% fewer a day, the typical fee per unit of space was about 36% higher.",
+   "alt": "Bitcoin adds a block, a batch of transactions, about every ten minutes. Bars show that with 10% fewer a day, the typical fee per unit of space was about 36% higher."
   },
   {
    "file": "scatter.svg",
    "figure": "chart-scatter",
-   "caption": "When bitcoin blocks came slower, fees were higher",
-   "alt": "Bitcoin block supply and fee rates: scatter of 241 pairs of consecutive two-week periods, 2016 to 2024: change in blocks per day across, fewer (slower) to the right, and change in the typical (median) fee rate up; the points slope up to the right: with fewer blocks a day the typical fee rate was higher."
+   "caption": "When Bitcoin made fewer transaction batches (blocks) a day, the typical fee per unit of space rose in 78 of 124 two-week periods.",
+   "alt": "Of 124 two-week periods when Bitcoin made fewer blocks (batches of transactions) a day, 78 saw the typical fee per unit of space rise. Dots farther right are slower periods."
   },
   {
    "file": "supply.svg",
    "figure": "chart-supply",
-   "caption": "Bitcoin's pace of blocks drifted from one two-week period to the next",
-   "alt": "Bitcoin block supply and fee rates: line chart of blocks per day in each two-week difficulty period, 2016 to 2024, against the target of 144; periods range from about 104 to 175 blocks a day."
+   "caption": "Bitcoin's rules aim for a steady 144 transaction batches (blocks) a day, but real two-week periods drifted well above and below.",
+   "alt": "Bitcoin's rules aim for a steady 144 blocks (batches of transactions) a day. The line shows real two-week periods running well above and well below that."
   },
   {
    "file": "open.svg",
    "figure": "chart-open",
-   "caption": "Fuller blocks, mining concentration: effect on bitcoin fees not settled",
-   "alt": "Bitcoin block supply and fee rates: dot chart with 95% intervals, as shares of the usual fee response, with a shaded zone from -25% to +25%: fuller blocks, concentration lower bound and upper bound; no interval settles its question.",
+   "caption": "Fees did not clearly rise more when blocks were fuller, or when a few big miners made most of them. A block is the batch of transactions Bitcoin adds about every ten minutes.",
+   "alt": "Dots with ranges we are 95% sure of, 2016–2024: fees did not clearly rise more when blocks (batches of transactions) were fuller or a few big miners made most, so no range settles it.",
    "page_only": true
   }
  ],
@@ -223,7 +223,7 @@
   },
   {
    "id": "fee-floor-unused-space",
-   "text": "When the fee floor binds, how much block space goes unused, and who pays above the floor?",
+   "text": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
    "origin": {
     "type": "unexpected_finding",
     "note": "In 2025–26 the median fee no longer responded to supply."
@@ -370,14 +370,14 @@
    "note": "Not tested. Concentration comes from self-written labels under two assignment scenarios; neither handles mislabelled blocks or common control, so true concentration could be higher."
   }
  ],
- "what_it_adds": "Vitalik Buterin (2018) used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. Lehar and Parlour argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over every two-week period from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
+ "what_it_adds": "Vitalik Buterin (2018) used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. Lehar and Parlour argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over the eligible two-week pairs from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
  "changelog": [
   {
    "date": "2026-12-15",
    "version": "1",
    "type": "first",
    "text": "First published.",
-   "why": "Founder approval.",
+   "why": "First publication.",
    "affects_conclusion": false,
    "affects": ""
   },
@@ -386,7 +386,7 @@
    "version": "1",
    "type": "editorial",
    "text": "\"A sensitivity check\" in the article now reads \"an extra check\", in plain words.",
-   "why": "Reading standard: every technical term in the article is explained where it first appears (founder, December 16, 2026).",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Article wording only; no number, finding or chart changed."
   },
@@ -394,8 +394,8 @@
    "date": "2026-12-17",
    "version": "1",
    "type": "editorial",
-   "text": "The article was rewritten in the house voice: a new opening, a finding that carries the headline number, the limits as a short list, and the counterargument as plain prose.",
-   "why": "House voice and writing guide (December 17, 2026): question first, then the answer, then how we know.",
+   "text": "The article was rewritten in plainer language: a new opening, a finding that carries the headline number, the limits as a short list, and the counterargument as plain prose.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Article wording only; no number, test, finding or conclusion changed."
   },
@@ -404,7 +404,7 @@
    "version": "1",
    "type": "editorial",
    "text": "\"What this means for you\" now describes the pattern in the years studied, not a forecast: \"expect to pay more\" overstated a historical association.",
-   "why": "Evidence wording: every short text drawn from a study keeps the study's own limits (an outside audit of the site, December 18, 2026).",
+   "why": "Wording brought in line with the evidence.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding or chart changed."
   },
@@ -413,7 +413,7 @@
    "version": "1",
    "type": "editorial",
    "text": "The headline now says what happened in the years studied (\"came slower, fees were higher\") instead of stating a general rule.",
-   "why": "Writing standard (December 19, 2026): a headline is never stronger than the finding, and an association over a stated period is not written as a rule.",
+   "why": "Wording brought in line with the evidence.",
    "affects_conclusion": false,
    "affects": "Headline wording only; no number, finding or chart changed."
   },
@@ -422,7 +422,7 @@
    "version": "1",
    "type": "editorial",
    "text": "Every chart now says inside the image what it finds, what it measures (and that it is about Bitcoin), for which period and sample, and what its terms mean, so it makes sense when embedded or shared alone.",
-   "why": "Writing standard (December 19, 2026): a chart is reused away from its article and must stand alone.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Chart titles, subtitles, notes and alt text only; no number, mark or finding changed, and every output rebuilds byte for byte."
   },
@@ -431,7 +431,7 @@
    "version": "1",
    "type": "editorial",
    "text": "Two fee charts now run in the same direction as the article: the scatter puts slower blocks on the right, and the three-point chart shows how much higher fees were when blocks came 10% slower (+79%, +36%, +16%, the figures the article gives) instead of the slope for 1% more blocks (−5.5, −2.9, −1.4). The chart of the two unsettled questions stays on this page only.",
-   "why": "Site audit (December 19, 2026): a reader had to flip the sign twice to match the charts to the text. Chart rule (WRITING-STANDARD.md 3b): a chart that shows how a finding was checked is not shared on its own.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Chart direction and labels only; the same estimates and intervals, re-expressed exactly (100 × (0.9^slope − 1)), as the article already states them."
   },
@@ -440,7 +440,7 @@
    "version": "1",
    "type": "editorial",
    "text": "Added: a paragraph in \"What this means for you\" naming the wider economic question the study bears on, and how Bitcoin differs; a search description that states the finding in full.",
-   "why": "Site framing review (December 20, 2026): each study says once what it shows about money, markets or incentives for a reader who does not use Bitcoin, within what its evidence supports.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding, chart data or qualification changed."
   },
@@ -449,7 +449,7 @@
    "version": "1",
    "type": "editorial",
    "text": "Changed: the paragraph in \"What this means for you\" on the wider economic question no longer opens by addressing readers who do not use Bitcoin.",
-   "why": "Newcomer re-audit of the site (December 20, 2026): the wider economic question is named near the top of each study, and the paragraph on it no longer uses the same opening on every study.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording only; no number, finding, chart data or qualification changed."
   },
@@ -458,7 +458,7 @@
    "version": "1",
    "type": "editorial",
    "text": "Added: a shorter opening paragraph; methods headings in words, with the protocol name in the text below; a \"Show the numbers\" table under each chart, from the published data files; row and column labels in the number tables, for screen readers; a shorter article in a tested reading order, with method detail, extra charts and the full list of limits moved to \"Methods and full results\".",
-   "why": "Reading audit of the three layers (December 20, 2026): the finding should show sooner on a phone, every chart should have its numbers as a table, and methods headings should not use internal file names. A reading test with simulated newcomers showed which words stopped them.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Presentation and wording only; no number, finding, chart or qualification changed."
   },
@@ -467,7 +467,7 @@
    "version": "1",
    "type": "revision",
    "text": "Headline changed from \"When bitcoin blocks came slower, fees were higher\" to \"Bitcoin sometimes ran slow. Did its fees go up when it did?\". The page address, finding, numbers and charts are unchanged.",
-   "why": "A reading test of titles: a plain question in everyday words is the one newcomers open.",
+   "why": "Editorial clarity.",
    "affects_conclusion": false,
    "affects": "Headline only; no number, finding or conclusion changed."
   },
@@ -476,10 +476,19 @@
    "version": "1.1",
    "type": "correction",
    "text": "The article now says what \"10% slower\" means (10% fewer blocks a day), says the test was fixed shortly before it was run, after the same years had been explored, and gives one possible reason for the cheap-end result as untested. The article was rewritten in shorter sentences with a new opening; the finding sentence no longer carries numbers and the exact version opens \"Methods and full results\". The three-bar chart is now the main chart, chart axes are in words, and the methods and materials layers gained a study card, a table of the three slopes and a data-source section.",
-   "why": "An audit with simulated expert and newcomer readers (December 20, 2026) and two independent fact reviews of the new text.",
+   "why": "Accuracy and editorial clarity.",
    "affects_conclusion": false,
    "affects": "Wording, chart presentation and added method detail. No number, finding or conclusion changed.",
    "updated": "Article reworded; it now says the figures are for 10% fewer blocks a day. No number or finding changed."
+  },
+  {
+   "date": "2026-12-21",
+   "version": "1.1",
+   "type": "editorial",
+   "text": "Wording after outside review (methods r1, editorial e1): the scatter counts are labeled as raw counts added after the frozen test, with ties shown; claims of stability, strong response, bidding and the demand-elasticity equivalence are narrowed; the 2027 check and the 2025–26 fee floor are described as planned or near-zero and uncertain; extraction and rebuild steps are described separately.",
+   "why": "Accuracy and editorial clarity.",
+   "affects_conclusion": false,
+   "affects": "Wording only. No number, finding, chart value or protocol changed."
   }
  ],
  "connections": [],
@@ -513,7 +522,7 @@
   ],
   "not_included": []
  },
- "search_title": "Do bitcoin transaction fees rise when blocks come slower?",
+ "search_title": "Do Bitcoin fees rise when Bitcoin runs slower?",
  "concept_doi": "10.5281/zenodo.25260715",
  "at_a_glance": {
   "question": "When Bitcoin's blocks came more slowly from one two-week period to the next, were fee rates higher, and by how much?",
@@ -536,5 +545,6 @@
    "version": "1",
    "doi": "10.5281/zenodo.25260716"
   }
- ]
+ ],
+ "doi": "10.5281/zenodo.25473541"
 }

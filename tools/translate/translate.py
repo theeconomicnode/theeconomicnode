@@ -64,6 +64,7 @@ def main():
     st = sub.add_parser('settle', help='record that a published page has settled (cold read done, nothing pending)')
     st.add_argument('path'); st.add_argument('--note', required=True, help='the cold read: who/what read it, and the outcome')
     c = sub.add_parser('check'); c.add_argument('--strict', action='store_true'); c.add_argument('--no-build', action='store_true')
+    c.add_argument('--base', help='ref of the base branch: translations that were complete there and went out of date only because this branch edits the English are WAIT (offline until retranslated), not FAIL (founder, Dec 21, 2026)')
     i = sub.add_parser('impact'); i.add_argument('--base', required=True)
     dl = sub.add_parser('delta', help='record a minimal-diff review: only the changed segments of a reviewed page go to the next batch')
     dl.add_argument('path'); dl.add_argument('--lang', nargs='+', default=list(T.LANGS)); dl.add_argument('--reason', required=True)
@@ -126,6 +127,10 @@ def main():
                   f'{path} {" ".join(late)}')
         return
     if not a.no_build: build()
+    stale = set()
+    if getattr(a, 'base', None):
+        res = english_changes(a.base)
+        if res: stale = {(pg, lg) for pg, langs in res[0] for lg in langs}
     fail = soft = 0
     for path in T.pages_with_translations():
         doc = T.source_doc(os.path.join(T.ROOT, 'dist'), path)
@@ -135,6 +140,11 @@ def main():
             st, details = T.status(path, doc, lang)
             if st == 'missing': continue
             word = {'ready': 'PASS', 'unreviewed': 'WAIT', 'blocked': 'WAIT'}.get(st, 'FAIL')
+            if st == 'incomplete' and is_held(path, lang):
+                word = 'WAIT'; details = [held_note(path, lang)] + list(details)
+            elif st == 'incomplete' and (path, lang) in stale:
+                word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
+            if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = ['published as an INTERIM page (machine-translated, review pending; translations/interim.json)'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
@@ -147,6 +157,23 @@ def main():
         print('WAIT a review batch is pending (translations/_batch.json); the hourly workflow collects it'); soft = 1
     if fail: print('Mechanical check failed: fix the translations above (numbers, links, formatting or missing text).')
     sys.exit(1 if fail or (a.strict and soft) else 0)
+
+def held_rules():
+    """translations/held.json: languages whose study pages are held on purpose (founder, audit item T3, Dec 20, 2026, kept
+    Dec 22, 2026). {"study_pages": {"langs": [...], "reason": "..."}}. Returns ({lang}, reason)."""
+    import json
+    try: d = json.load(open(os.path.join(T.TDIR, 'held.json'), encoding='utf-8')).get('study_pages', {})
+    except (OSError, ValueError): return set(), ''
+    return set(d.get('langs', [])), d.get('reason', '')
+
+def is_held(path, lang):
+    """True for an incomplete study-page translation in a held language: it stays offline (build.py refuses incomplete
+    pages) but is reported as WAIT, not FAIL, so the held languages never turn the check red on other languages' pull requests."""
+    langs, _ = held_rules()
+    return lang in langs and path.startswith('/research/') and path != '/research/'
+
+def held_note(path, lang):
+    return 'held on purpose, not a failure: ' + (held_rules()[1] or 'study pages in this language wait for the founder')
 
 def settle(path, note):
     """Checks what a tool can check before a page's first translation (published; for a study, its reusable texts pass
@@ -232,15 +259,15 @@ def impact(base):
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
 
-WINDOW_DAY = 0   # Monday, New York time (datetime.weekday())
+WINDOW_DAY = None   # Dec 23, 2026: the Monday-only window (0 = Monday, New York time) was lifted by the founder; None = any day
 
 def window_open(now=None):
-    """English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
+    """Lifted Dec 23, 2026 (founder): always open while WINDOW_DAY is None. Was: English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
     of a page sends every language back to round 1; a full restart of all pages costs about $15-20). Open on Mondays,
     New York time, so the edits ride in that night's batch. Returns (open, day name)."""
     import datetime, zoneinfo
     now = now or datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
-    return now.weekday() == WINDOW_DAY, now.strftime('%A')
+    return WINDOW_DAY is None or now.weekday() == WINDOW_DAY, now.strftime('%A')
 
 def frozen_pages(lost, batches):
     """English-freeze rule (founder, Dec 19, 2026, to cut review cost). lost = [(page, [langs])] this branch takes offline;

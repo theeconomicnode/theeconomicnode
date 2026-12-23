@@ -1,0 +1,68 @@
+{
+ "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-narrated",
+ "post_sha256": "46f9a7c9dbe53864d9ec8ed47738268e9c3576546498d3b683cd2c5b8af30c3e",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "a676a74a373f525beb9c470a8f1e994104118c8a49f80a222191ecc3178c0518",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0259,
+ "usage": {
+  "prompt_tokens": 30585,
+  "completion_tokens": 4232,
+  "total_tokens": 34817,
+  "prompt_tokens_details": {
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3584,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold publication. The title and opening suggest a ranking of currency use that the study did not establish. Some supporting and production claims also need checking.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "YouTube part 1 and video title",
+   "problem": "“Dollars, euros or yen: which shows up most in Bitcoin? The dollar, by far” can be read as a ranking of currency use. The study compares round-number patterns in recorded Bitcoin amounts, not how much each currency is used.",
+   "fix": "Change the title to “Do Bitcoin amounts match round dollar figures, like $50?” Open the description: “Say a friend sends you ‘$100 of bitcoin’. We found that Bitcoin amounts sat on a round dollar figure more often than the amounts beside them would predict.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 10,
+   "where": "YouTube part 1",
+   "problem": "“By pure luck, a few would land on a round dollar figure” and “Most amounts did not land on a round dollar figure” state proportions that the supplied page does not report. The 2.7 figure is an estimated extra share, not the total share of round amounts.",
+   "fix": "Cut both sentences."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "Claim table",
+   "problem": "The support attributes “Mostly the US dollar. Under $10,000, about 2.7 in every 100 amounts…” to the page summary, but that quotation does not appear in the supplied current page. The underlying findings are generally supported elsewhere.",
+   "fix": "Replace the attributed quotation with the current page’s “In 30 seconds” summary."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Video alt text",
+   "problem": "The alt text names the study “Dollars, euros or yen: which shows up most in Bitcoin?” The current page has a different title; the changelog identifies this as its former headline.",
+   "fix": "Use the current study title: “Do Bitcoin amounts match round dollar figures, like $50?”"
+  }
+ ],
+ "could_not_verify": [
+  "The total proportion of amounts that landed on a round dollar figure, or the proportion expected to do so by chance.",
+  "Whether the narration matches the current published page word for word, or whether the voice, subtitles, chapters and chart appear as described; the video itself was not supplied."
+ ],
+ "responses": {}
+}

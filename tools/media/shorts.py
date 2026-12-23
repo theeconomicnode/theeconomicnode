@@ -69,7 +69,7 @@ def scripts(sj, page_text):
     unknown = set(custom) - set(ANGLES)
     if unknown:
         sys.exit(f'shorts (distribution/media/<slug>.toml): unknown angle(s) {", ".join(sorted(unknown))}; use {", ".join(ANGLES)}')
-    chart = sj.get('key_chart') or next((c for c in sj.get('charts', []) if c.get('file')), None)
+    chart = sj.get('key_chart') or next((c for c in sj.get('charts', []) if c.get('file') and not c.get('page_only')), None)
     hook = (sj.get('hook') or '').strip()
     v2 = bool(hook and page_text and hook in page_text)   # video/audio audit Dec 20, 2026 (rules 1 to 4); other studies keep the older Shorts
     outro, target = (OUTRO_HOOK, TARGET_S_HOOK) if v2 else (OUTRO, TARGET_S)
@@ -135,9 +135,18 @@ def scripts(sj, page_text):
         bad = N.forbidden(' '.join(x for x, _ in lines))
         if bad:
             sys.exit(f'{angle} Short refused: ' + '; '.join(bad))
-        out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': chart if angle == 'finding' else None,
+        shown = chart
+        want = (custom.get(angle) or {}).get('chart')   # [[shorts]] chart = "<file>": another of the study's published charts, when the chosen lines are about that one
+        if want and angle != 'finding':
+            sys.exit(f'{angle} Short: chart = "{want}" is set, but only the finding Short shows a chart.')
+        if want:
+            shown = next((c for c in sj.get('charts', []) if c.get('file') == want and not c.get('page_only')), None)
+            if not shown:
+                sys.exit(f'{angle} Short: chart "{want}" is not one of the study\'s shareable charts (study.json charts).')
+        out[angle] = {'heading': ANGLES[angle], 'lines': lines, 'chart': shown if angle == 'finding' else None,
                       'estimate_s': round(est, 1), 'outro': outro,
-                      'opens_plain': (angle == 'finding' and angle not in custom and lines[0][1].startswith('studies.json plain')) or (v2 and angle not in custom)}
+                      'opens_plain': (angle == 'finding' and angle not in custom and lines[0][1].startswith('studies.json plain')) or (v2 and angle not in custom)
+                                     or (v2 and angle in custom and lines[0][0] == hook)}   # chosen lines that open on the page's comparison get the same large first words
     return out
 
 

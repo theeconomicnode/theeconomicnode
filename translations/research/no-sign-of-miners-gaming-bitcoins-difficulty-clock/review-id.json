@@ -1,0 +1,164 @@
+{
+ "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "lang": "id",
+ "translation_sha256": "26ae7b4308de75945d46b6cde89b759aeb0d2f70752a2d6e3a3bf893ab762f9a",
+ "source_sha256": "4763ca2f3c2156cd1a1b4dc5ed3f95797cfb4ff6f6cb2a31f5480e6530770c78",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 118572,
+ "tokens_in": 30972,
+ "tokens_out": 9837,
+ "cost_usd": 0.0802,
+ "usage": {
+  "prompt_tokens": 30972,
+  "completion_tokens": 9837,
+  "total_tokens": 40809,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7777,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title and description need to identify the difficulty adjustment clearly and preserve the study’s limitation about isolated effects. Several chart labels and methods passages also need corrections so readers can distinguish what was measured, what was ruled out, and what was not replicated.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Kesulitan Bitcoin” names difficulty itself, not the adjustment that creates the incentive. The passive “dipakai” also leaves unclear who would act and what they would use.",
+   "fix": "Penyesuaian kesulitan penambangan Bitcoin menggoda penambang. Tak ada tanda mereka memanfaatkannya"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Memperlambat” leaves out what would slow, and “menggeser waktu blok” does not distinguish recorded timestamps from when blocks arrive. The final clause preserves the caveat about small effects but drops isolated effects.",
+   "fix": "Untuk 2009–2026, tidak ada bukti bahwa penambang Bitcoin memperlambat kemunculan blok atau menggeser cap waktu blok agar penambangan lebih mudah setelah penyesuaian kesulitan berikutnya; efek kecil atau efek yang terbatas pada kasus tertentu tidak dapat dikesampingkan."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Pergeseran maju jam” suggests a change to a clock itself, and “perkiraan kami tentang posisinya” does not clearly identify the reference as an estimated timestamp.",
+   "fix": "<b>Tidak ada pergeseran berarti pada cap waktu blok:</b> rata-rata, cap waktu blok terakhir suatu periode tercatat 74 detik lebih akhir daripada perkiraan kami jika tidak ada pergeseran, sekitar seperdelapan dari ambang 600 detik yang kami anggap berarti. Pergeseran kecil itu dapat diukur, tetapi bukan bukti manipulasi yang terkoordinasi."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Hari terakhir suatu periode akan berlangsung lebih lama” reads as though the calendar day itself would lengthen, rather than the blocks assigned to the last day taking longer to produce.",
+   "fix": "Jika banyak penambang memperlambat penambangan, pembuatan blok pada hari terakhir suatu periode akan memakan waktu lebih lama daripada pada hari-hari sebelumnya."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 30,
+   "problem": "In standalone alt text, the label “paruh konfirmasi” does not say what was divided in half or how that half was used. “Cap waktu terakhir” also leaves the object of the measurement implicit.",
+   "fix": "Pada separuh periode yang digunakan untuk pengujian: perlambatan kemunculan blok pada hari terakhir +1,6% (−0,7% hingga +3,9%); pergeseran maju cap waktu blok terakhir +74 s (+18 hingga +132 s). Pada separuh periode yang ditelaah lebih dulu, estimasi untuk kedua ukuran itu masing-masing −0,8% dan −48 s."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 36,
+   "problem": "In standalone alt text, the label “paruh konfirmasi” does not say what was divided in half or how that half was used. “Cap waktu terakhir” also leaves the object of the measurement implicit.",
+   "fix": "Pada separuh periode yang digunakan untuk pengujian: perlambatan kemunculan blok pada hari terakhir +1,6% (−0,7% hingga +3,9%); pergeseran maju cap waktu blok terakhir +74 s (+18 hingga +132 s). Pada separuh periode yang ditelaah lebih dulu, estimasi untuk kedua ukuran itu masing-masing −0,8% dan −48 s."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Hari terakhir lebih lambat” does not tell the reader that it is the pace of block production, not the day itself, that the table measures.",
+   "fix": "Perlambatan kemunculan blok pada hari terakhir"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Hari terakhir lebih lambat” does not tell the reader that it is the pace of block production, not the day itself, that the table measures.",
+   "fix": "Perlambatan kemunculan blok pada hari terakhir"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Tidak melambat sebelum reset sampai mendekati ambang” can be read as a timing statement about when blocks started slowing. The claim is about how far the measured slowdown fell short of the threshold.",
+   "fix": "Perlambatan kemunculan blok sebelum penyesuaian kesulitan masih jauh di bawah ambang."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 68,
+   "problem": "“Ditampilkan sebagai skala” describes 5% as the chart’s scale. It is the test threshold shown as a visual reference for the descriptive profile.",
+   "fix": "5% = ambang uji, ditampilkan sebagai acuan pembanding"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 74,
+   "problem": "“Ditampilkan sebagai skala” describes 5% as the chart’s scale. It is the test threshold shown as a visual reference for the descriptive profile.",
+   "fix": "5% = ambang uji, ditampilkan sebagai acuan pembanding"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 79,
+   "problem": "“Ditampilkan hanya sebagai skala” calls the dashed line a scale. The English says the test threshold is shown only as a reference, not as a decision rule for this descriptive profile.",
+   "fix": "Garis putus-putus pada 5% adalah ambang uji dan ditampilkan hanya sebagai acuan pembanding."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 89,
+   "problem": "“Menurut rentang tahun” makes the counts and averages appear to be grouped by exact calendar years. They refer to eras defined by block height; the year ranges are approximate labels.",
+   "fix": "Replace “menurut rentang tahun” with “menurut kelompok periode berdasarkan tinggi blok (rentang tahun pada label hanya perkiraan)”."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 100,
+   "problem": "“Menurut rentang tahun” makes the counts and averages appear to be grouped by exact calendar years. They refer to eras defined by block height; the year ranges are approximate labels.",
+   "fix": "Replace “menurut rentang tahun” with “menurut kelompok periode berdasarkan tinggi blok (rentang tahun pada label hanya perkiraan)”."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 167,
+   "problem": "“Pembatasan ke rentang ¼–4 tidak berlaku pada periode konfirmasi mana pun” implies that the rule did not apply to the confirmation periods. The rule applied, but no confirmation-period ratio hit the clamp.",
+   "fix": "Rasio itu tidak diverifikasi terhadap target kesulitan dalam header blok; tidak ada rasio pada periode konfirmasi yang terkena pembatasan ke rentang ¼–4 (rasio pada satu periode eksplorasi terkena pembatasan itu)."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 173,
+   "problem": "“Dua uji, diputuskan secara terpisah” can mean that the tests were chosen separately. The English refers to deciding the outcome of each test separately.",
+   "fix": "<b>Dua uji,</b> dengan hasil masing-masing ditentukan secara terpisah; tidak ada koreksi untuk uji berganda yang dinyatakan atau diterapkan."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 236,
+   "problem": "“Tidak terulang pada paruh eksplorasi” can be read as establishing that the underlying shift did not occur in that half. “Not replicated” describes the status of the finding, not the absence of the underlying effect.",
+   "fix": "Sehingga kami melaporkannya sebagai pergeseran kecil di bawah ambang yang tidak tereplikasi."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 244,
+   "problem": "In “mining gap yang bergantung pada biaya,” the unspecified “biaya” can mean miners’ operating costs. Here “fee-dependent” refers to transaction fees.",
+   "fix": "memodelkan kapan jeda penambangan yang bergantung pada biaya transaksi akan muncul"
+  }
+ ],
+ "could_not_verify": [
+  "The supplied text does not show which charts are configured as shared or page-only, or how the translated labels appear in the rendered charts."
+ ],
+ "responses": {}
+}

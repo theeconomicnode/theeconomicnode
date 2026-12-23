@@ -1,4 +1,4 @@
-# Data for "On Bitcoin, big coins move faster, but the gap has narrowed"
+# Data for "In 2014–25, big coins were spent more, but less so lately"
 
 Aggregates only: totals per UTC day and size band. No addresses, transaction ids or amounts of individual outputs. CC0 1.0.
 

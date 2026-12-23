@@ -9,8 +9,8 @@
 2. Writes the tables: tests.csv (the two tests set in advance, both halves), eras.csv (descriptive era means),
    phase.csv (the average 14-day profile) and periods.csv (every confirmation period's values).
 3. Draws thresholds.svg (key chart: each estimate as a share of the smallest meaningful effect), phase.svg (the
-   two-week profile) and eras.svg (the timestamp measure by era against the 600-second bar). The page versions are
-   drawn by the page generator from the same functions.
+   two-week profile) and eras.svg (the timestamp measure by era against the 600-second bar). page_svg() draws the page
+   versions from the same functions.
 Standard library only; no network, no randomness, fixed number formatting.
 """
 import csv, json, math, os, sys
@@ -18,8 +18,10 @@ import csv, json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', 'data')
 
-THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', c0='#c2571a', c1='#2f6fb3', grid='#d0d7de'),
-          'page': dict(bg='', ink='currentColor', muted='currentColor', c0='var(--c0, #c2571a)', c1='var(--c1, #2f6fb3)', grid='currentColor')}
+# Colours from tools/chart_palette.py (December 20, 2026): the tested result is orange (a Bitcoin-side quantity); the
+# other half of the data is grey context. Blue is kept for outside currencies, and this study has none.
+THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', c0='#c2571a', c1='#59636e', grid='#d0d7de'),
+          'page': dict(bg='', ink='currentColor', muted='currentColor', c0='var(--btc, #c2571a)', c1='var(--ink3, #59636e)', grid='currentColor')}
 FONT = 'font-family="Inter, system-ui, sans-serif"'
 SRC = 'Source: The Economic Node.'
 
@@ -71,9 +73,10 @@ m = lambda s: s.replace('-', '\u2212')   # minus sign in chart text
 
 
 def gauge_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=False, note=''):
-    """Estimates as a share of the smallest meaningful effect: rows [(label, share, lo, hi, text, highlight)]."""
-    th = THEMES[theme]; z = lambda v: int(v * scale)
-    T = (0 if bare else z(84)) + z(10); RH = z(66); H = T + len(rows) * RH + z(44) + (0 if bare else z(26))
+    """Estimates as a share of the smallest meaningful effect: rows [(label, which half, share, lo, hi, text, highlight)].
+    At phone width each row's figures go on a second line, so no label runs past the edge."""
+    th = THEMES[theme]; z = lambda v: int(v * scale); compact = W < 500
+    T = (0 if bare else z(84)) + z(10); RH = z(86 if compact else 66); H = T + len(rows) * RH + z(44) + (0 if bare else z(26))
     L, R = 16, z(24); vmin, vmax = -70, 110
     x = lambda v: L + (W - L - R) * (min(max(v, vmin), vmax) - vmin) / (vmax - vmin)
     s = []; head(s, W, H, title, desc, th, bare, ('tg', 'dg')); titles(s, title, sub, th, z, bare)
@@ -82,10 +85,14 @@ def gauge_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
         s.append(f'<line x1="{x(g):.1f}" x2="{x(g):.1f}" y1="{T}" y2="{bottom}" stroke="{th["grid"]}" stroke-opacity="{0.9 if g in (0, 100) else 0.3}" stroke-width="1"'
                  + (' stroke-dasharray="4 3"' if g == 100 else '') + '/>')
         s.append(f'<text x="{x(g):.1f}" y="{bottom + z(20)}" text-anchor="middle" {FONT} font-size="{z(14)}" fill="{th["muted"]}">{g}%</text>')
-    s.append(f'<text x="{x(100) - 6:.1f}" y="{bottom + z(38)}" text-anchor="end" {FONT} font-size="{z(13)}" fill="{th["muted"]}">100% = smallest meaningful effect</text>')
-    for i, (lab, p, lo, hi, txt, hiv) in enumerate(rows):
-        ty = T + i * RH + z(18); cy = ty + z(24)
-        s.append(f'<text x="{L}" y="{ty}" {FONT} font-size="{z(15)}" fill="{th["ink"]}"><tspan font-weight="650">{lab}:</tspan> {txt}</text>')
+    s.append(f'<text x="{x(100) - 6:.1f}" y="{bottom + z(38)}" text-anchor="end" {FONT} font-size="{z(13)}" fill="{th["muted"]}">100% = an effect that would matter</text>')
+    for i, (lab, which, p, lo, hi, txt, hiv) in enumerate(rows):
+        ty = T + i * RH + z(18); cy = ty + z(44 if compact else 24)
+        if compact:
+            s.append(f'<text x="{L}" y="{ty}" {FONT} font-size="{z(15)}" font-weight="650" fill="{th["ink"]}">{lab}</text>')
+            s.append(f'<text x="{L}" y="{ty + z(19)}" {FONT} font-size="{z(14)}" fill="{th["ink"]}">{which}: {txt}</text>')
+        else:
+            s.append(f'<text x="{L}" y="{ty}" {FONT} font-size="{z(15)}" fill="{th["ink"]}"><tspan font-weight="650">{lab} ({which}):</tspan> {txt}</text>')
         col = th['c0' if hiv else 'c1']; op = '' if hiv else ' opacity="0.7"'
         s.append(f'<line x1="{x(lo):.1f}" x2="{x(hi):.1f}" y1="{cy}" y2="{cy}" stroke="{col}" stroke-width="{max(2, z(3))}" stroke-linecap="round"{op}/>')
         s.append(f'<circle cx="{x(p):.1f}" cy="{cy}" r="{z(7)}" fill="{col}" stroke="{th["bg"] or "none"}" stroke-width="2"{op}/>')
@@ -104,7 +111,7 @@ def phase_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fa
         s.append(f'<line x1="{L}" x2="{W - R}" y1="{ys(g):.1f}" y2="{ys(g):.1f}" stroke="{th["grid"]}" stroke-opacity="{0.9 if g == 5 else 0.5 if g == 0 else 0.3}" stroke-width="1"'
                  + (' stroke-dasharray="4 3"' if g == 5 else '') + '/>')
         s.append(f'<text x="{L - 8}" y="{ys(g) + z(5):.1f}" text-anchor="end" {FONT} font-size="{z(14)}" fill="{th["muted"]}">{g:+d}%</text>'.replace('+0%', '0%'))
-    s.append(f'<text x="{W - R}" y="{ys(5) - z(8):.1f}" text-anchor="end" {FONT} font-size="{z(13)}" fill="{th["muted"]}">5% = the test&#8217;s bar, shown for scale</text>')
+    s.append(f'<text x="{W - R}" y="{ys(5) - z(8):.1f}" text-anchor="end" {FONT} font-size="{z(13)}" fill="{th["muted"]}">5% = a slowdown that would matter</text>')
     pts = [(xs(i), ys(v)) for i, (_, v) in enumerate(rows)]
     s.append('<polyline points="' + ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" fill="none" stroke="{th["c0"]}" stroke-width="{max(2, z(2.5))}"/>')
     for (a, b), (d, v) in zip(pts, rows):
@@ -125,7 +132,7 @@ def era_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fals
     s = []; head(s, W, H, title, desc, th, bare, ('te', 'de')); titles(s, title, sub, th, z, bare)
     s.append(f'<line x1="{L}" x2="{W - R}" y1="{T + PH}" y2="{T + PH}" stroke="{th["grid"]}" stroke-opacity="0.6" stroke-width="1"/>')
     s.append(f'<line x1="{L}" x2="{W - R}" y1="{y(600):.1f}" y2="{y(600):.1f}" stroke="{th["grid"]}" stroke-opacity="0.9" stroke-width="1" stroke-dasharray="4 3"/>')
-    s.append(f'<text x="{W - R}" y="{y(600) - 8:.1f}" text-anchor="end" {FONT} font-size="{z(13)}" fill="{th["muted"]}">600 seconds = smallest meaningful push</text>')
+    s.append(f'<text x="{W - R}" y="{y(600) - 8:.1f}" text-anchor="end" {FONT} font-size="{z(13)}" fill="{th["muted"]}">600 seconds = a shift that would matter</text>')
     for i, (e, v, k) in enumerate(rows):
         cx = L + slot * (i + 0.5)
         s.append(f'<rect x="{cx - bw / 2:.1f}" y="{y(v):.1f}" width="{bw:.1f}" height="{T + PH - y(v):.1f}" rx="3" fill="{th["c0"]}"/>')
@@ -136,8 +143,8 @@ def era_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fals
 
 
 # Chart titles and subtitles, shared with the page generator.
-GAUGE_T = ('Both tests land well short of the bar', 'Each estimate as a share of the smallest effect worth reporting')
-PHASE_T = ('No meaningful slowdown before the reset', 'Block times on each day of the two-week period, against its trend')
+GAUGE_T = ('Both tests land well short of the bar', 'Each estimate as a share of its own bar, the smallest effect we set in advance as mattering')
+PHASE_T = ('No meaningful slowdown before the reset', 'Block times on each day of the two-week period, against a line fitted through all 14 days')
 ERA_T = ('The timestamp shift by era, against the bar', 'Average forward shift of the period\'s last timestamp, seconds')
 ERA_SHORT = {'Before 2013 (CPU/GPU)': 'To 2012', '2013-2017': '2013–17', '2018-2021': '2018–21', '2022-2026': '2022–26'}
 
@@ -146,11 +153,11 @@ def gauge_rows(r, x):
     h1t, h2t = r['H1']['threshold'], r['H2']['threshold']
     g = lambda v, t: 100 * v / t
     out = []
-    for lab, d, hi in (('Confirmation', r, True), ('Exploration half', x, False)):
+    for lab, d, hi in (('main test', r, True), ('other half of data', x, False)):
         a, b = d['H1'], d['H2']
-        out.append((f'Slower last day, {lab.lower()}', g(a['estimate'], h1t), g(a['ci95'][0], h1t), g(a['ci95'][1], h1t),
+        out.append(('Blocks slower on the last day', lab, g(a['estimate'], h1t), g(a['ci95'][0], h1t), g(a['ci95'][1], h1t),
                     m(f'{pct(a["estimate"]):+.1f}% ({pct(a["ci95"][0]):+.1f}% to {pct(a["ci95"][1]):+.1f}%)'), hi))
-        out.append((f'Last timestamp pushed, {lab.lower()}', g(b['estimate'], h2t), g(b['ci95'][0], h2t), g(b['ci95'][1], h2t),
+        out.append(('Last block dated later', lab, g(b['estimate'], h2t), g(b['ci95'][0], h2t), g(b['ci95'][1], h2t),
                     m(f'{b["estimate"]:+.0f} s ({b["ci95"][0]:+.0f} to {b["ci95"][1]:+.0f} s)'), hi))
     return [out[0], out[1], out[2], out[3]]
 
@@ -161,6 +168,15 @@ def phase_rows(r):
 
 def era_rows(r):
     return [(ERA_SHORT[k], v['H2_mean_s'], v['periods']) for k, v in r['by_era'].items()]
+
+
+def page_svg(name, W, cls):
+    """The chart as the article shows it: no title or footer (the page prints them), colours from the site's variables,
+    larger lettering at phone width. page_svg('thresholds', 420, 'narrow')."""
+    r, x = load()
+    fn, head_, rows = {'thresholds': (gauge_svg, GAUGE_T, gauge_rows(r, x)), 'phase': (phase_svg, PHASE_T, phase_rows(r)),
+                       'eras': (era_svg, ERA_T, era_rows(r))}[name]
+    return fn(*head_, rows, W=W, theme='page', scale=1.0 if W >= 500 else 1.15, bare=True).replace('<svg ', f'<svg class="{cls}" ', 1)
 
 
 def restate_charts(out):
@@ -197,7 +213,7 @@ def main(out):
     del t
     gr = gauge_rows(r, x)
     open(os.path.join(out, 'thresholds.svg'), 'w', encoding='utf-8').write(gauge_svg(*GAUGE_T, gr,
-        desc='; '.join(f'{lab}: {txt}, {p:.0f}% of the smallest meaningful effect' for lab, p, lo, hi, txt, _ in gr) + '.'))
+        desc='; '.join(f'{lab}: {txt}, {p:.0f}% of the smallest meaningful effect' for lab, p, lo, hi, txt, _ in ((f'{a} ({w_})', *rest) for a, w_, *rest in gr)) + '.'))
     pr = phase_rows(r)
     open(os.path.join(out, 'phase.svg'), 'w', encoding='utf-8').write(phase_svg(*PHASE_T, pr,
         desc='Average distance from trend by day of the period: ' + ', '.join(f'day {d} {v:+.1f}%' for d, v in pr) + '.'))

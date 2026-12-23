@@ -1,0 +1,68 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated",
+ "post_sha256": "5d89069d4b8cad0cb2e764efd951d737b87e6dd21aa50db35fa3f0756158dce1",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-23",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "5ad8d09b110559d76054d3b9de81caec543e5bd43fac149a9e0cd6288ab114cc",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0374,
+ "usage": {
+  "prompt_tokens": 24796,
+  "completion_tokens": 2526,
+  "total_tokens": 27322,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2017,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding and its main limitation are supported. The description, title and video alt text need clearer context, but nothing blocks publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "youtube part 1",
+   "problem": "“That bump then mostly faded” does not say when the later comparison was made.",
+   "fix": "Replace it with “By 2025 only a small part of that bump was left.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "video title",
+   "problem": "“After an hour” does not say when the hour starts.",
+   "fix": "Use “On Bitcoin, were coins spent more often about an hour after arriving?”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "video alt",
+   "problem": "“The study's key chart” does not describe what the chart shows or give its period.",
+   "fix": "Add: “One bar per year, 2015 to 2025. Tall bars mean many more coins on Bitcoin were spent an hour after arriving than just before or after. The first four bars are tall. The last three are very short, so that difference had mostly gone.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "youtube part 1",
+   "problem": "The description opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Prepend: “Picture parcels leaving a warehouse. For years, more leave three days after they arrive than after two days or four.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the chart as shown in the video retains its source, units, date range and meaningful caption; the video image was not supplied.",
+  "Whether the narration and subtitles use the study's words throughout; the audio and video were not supplied."
+ ],
+ "responses": {}
+}

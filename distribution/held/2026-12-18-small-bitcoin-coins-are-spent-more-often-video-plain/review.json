@@ -1,0 +1,60 @@
+{
+ "post": "2026-12-18-small-bitcoin-coins-are-spent-more-often-video-plain",
+ "post_sha256": "0798d028bb4b341d48ad9510aa3b934a28761ff27c56967741b9e848ff6760a6",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-21",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0537,
+ "usage": {
+  "prompt_tokens": 33586,
+  "completion_tokens": 4023,
+  "total_tokens": 37609,
+  "prompt_tokens_details": {
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3547,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No critical finding. The video alt text needs clarification, and the YouTube opening differs from the house social voice.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "video alt, first chart",
+   "problem": "“Actual value velocity” and the figures “0.99” and “0.63” do not tell a newcomer what the numbers measure.",
+   "fix": "Replace the first-chart description with: “Line chart: On Bitcoin, coins were spent less often in 2023–25 than in 2016–17, partly because the coins had got older. Older coins alone would explain about half of the fall.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 5,
+   "where": "video alt, second chart",
+   "problem": "“Spending of coins on Bitcoin, by age” mislabels a chart showing the age distribution of existing coins, not spending by age.",
+   "fix": "Replace that heading with “On Bitcoin, the coins got older”."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "youtube part 1",
+   "problem": "“Is bitcoin spent more or less than it used to be?” opens with a question rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Replace the opening question with: “You have probably seen the claim in some form: nobody spends bitcoin any more, it just sits there.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered video charts retain their source lines, units, date ranges and captions.",
+  "Whether every sentence shown on screen is from the published page, and whether the narration uses the stated open-source model."
+ ],
+ "responses": {}
+}
