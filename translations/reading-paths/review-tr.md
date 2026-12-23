@@ -1,40 +1,45 @@
 # Translation review: /tr/reading-paths/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `d93324f384fef57579b5691cce73b981b36614e21fa2d283df00ca559bdf2965`; 16459 tokens in, 8226 out; about $0.06.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `aac8874f4680d433320c8d704a910a2157d546ed2e0a05c9be09149aa99627fc`; 16727 tokens in, 6507 out; about $0.10.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to make clear which bitcoin amounts form the basis of the spending comparisons, what rose at the low end of the fee market, and what the study cannot rule out about miners withholding block space. Several reader-facing labels also need clarification.
+Only after the fixes below. The translation drops the exact period from one study title and the dollar example from another, strengthens a frequency claim, and obscures several distinctions about what the studies measured.
 
 ## Findings
 
-- **F1** (major, segment 2): The standalone description uses “harcanıyor” without explaining that it means a transfer, not necessarily a payment. The colon also makes the example sound like the prescribed starting question, and “sınırlarını” is less explicit than “what they can’t show.”  
-  Proposed fix: Bu sitede yeni misiniz? Para hakkında basit bir soruyla başlayın. Örneğin: Bitcoin harcanıyor mu, yoksa biriktiriliyor mu? Burada harcanmak, Bitcoin işlemlerinin kaydedildiği zincir üzerinde aktarılmak demektir; ödeme olması şart değildir. Çalışmalarımızın ne bulduğunu ve neyi gösteremediğini görün.
-- **F2** (major, segment 8): At the first use in the visible page text, “harcanıyor” can be read as paying for something. The explanation at segment 25 comes after readers have already encountered the question.  
-  Proposed fix: <a href="#spent">Bitcoin harcanıyor mu, biriktiriliyor mu?</a> Burada harcanmak, Bitcoin işlemlerinin kaydedildiği zincir üzerinde aktarılmak demektir; ödeme olması şart değildir.
-- **F3** (major, segment 20): “Yoksa her şey dolar mı?” does not clearly carry over the reference to prices. The question is whether everything is priced in dollars, not whether everything is dollars.  
-  Proposed fix: Replace the bracketed translation with [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa tüm fiyatlar dolar cinsinden mi?]
-- **F4** (major, segment 21): “Bitcoin'in başlıca yuvarlak birimlerinde yuvarlak olmalarından daha sık dolar cinsinden yuvarlak oluyor” obscures the comparison between how often small amounts are round under each denomination.  
-  Proposed fix: Bitcoin ağında kaydedilen küçük tutarlar arasında, dolar cinsinden yuvarlak olanlar artık bitcoin'in başlıca yuvarlak birimlerine göre yuvarlak olanlardan daha sık görülüyor. Bunun başlıca nedeni, bitcoin cinsinden yuvarlak tutarların çok daha seyrek hâle gelmesi.
-- **F5** (critical, segment 25): “Bulunan bitcoin miktarına oranla” leaves the denominator unidentified. The comparison is relative to the amount of bitcoin in each coin-size group, not to a single overall amount or an amount that was found.  
-  Proposed fix: Her gruptaki bitcoin miktarına oranla, büyük coin'lerdeki bitcoin küçük coin'lerdekinden çok daha sık harcanıyor; ancak aradaki fark 2014–19 döneminden bu yana keskin biçimde daraldı.
-- **F6** (critical, segment 30): “Mevcut bitcoin'in tamamının ne sıklıkla harcandığını” can mean how often the entire existing stock is spent. The English refers to spending frequency across existing bitcoin as a whole.  
-  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Mevcut bitcoin'in tamamına bakarak genel harcanma sıklığını inceler ve coin'lerin yalnızca daha eski hâle gelip gelmediğini sorar.
-- **F7** (major, segment 34): “Yoksa her şey dolar mı?” leaves out the pricing relation in the second half of the title.  
-  Proposed fix: Replace the bracketed translation with [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa tüm fiyatlar dolar cinsinden mi?]
-- **F8** (major, segment 44): “Yavaşladı. Yavaşladığında” frames the question around the network slowing down, rather than around periods when it was running slowly.  
-  Proposed fix: Replace the bracketed translation with [Bitcoin bazen yavaş işledi. Bu dönemlerde ücretler arttı mı?]
-- **F9** (major, segment 45): “Ücret piyasasının ucuz ucu en çok yükseldi” is a calque that leaves unclear what rose. The largest increase was at the low end of the fee-rate distribution.  
-  Proposed fix: 2016'dan 2024'e kadar, Bitcoin'in günde daha az blok ürettiği dönemlerde ücret oranları daha yüksekti. En büyük artış, ücret oranlarının en düşük olduğu kesimde görüldü.
-- **F10** (critical, segment 47): “Blok alanını ... geri tutmadığını” does not clearly convey the behavior the study cannot rule out: miners deliberately leaving usable space in blocks unfilled.  
-  Proposed fix: <b>Neyi göstermediği:</b> Bu çalışma, madenci gruplarının bloklarda kullanılabilir alanı hiçbir zaman bilerek boş bırakmadığını gösteremez; tek bir grup bunu yapmış olsa bile bu durum toplamlara yansımayabilir.
-- **F11** (major, segment 58): “Yavaşladı. Yavaşladığında” again shifts the question from fees during slow periods to fees when the network slowed down.  
-  Proposed fix: Replace the bracketed translation with [Bitcoin bazen yavaş işledi. Bu dönemlerde ücretler arttı mı?]
-- **F12** (major, segment 61): “Eşleşen yol yok” does not clearly identify what the search failed to find. The page calls the searchable items “okuma rotası” in the search control.  
-  Proposed fix: Aramanıza uyan bir okuma rotası bulunamadı. Daha kısa bir sözcük deneyin ya da <a href="/contact/">sormak istediğinizi bize iletin</a>.
-- **F13** (major, segment 64): “Eksik bir soru mu var?” can ask whether a listed question is incomplete. The English asks whether a question the reader wants to ask is missing from the list.  
-  Proposed fix: Sormak istediğiniz soru listede yok mu? <a href="/contact/">Sormak istediğinizi bize iletin.</a>
+- **F1** (major, segment 2): The colon before “bitcoin harcanıyor mu” presents the question as the prescribed starting point, not an example. “Sınırlarını görün” does not explicitly say what the studies cannot show, and the standalone description leaves “harcanıyor” open to being read as payment.  
+  Proposed fix: Bu sitede yeni misiniz? Parayla ilgili basit bir soruyla başlayın. Örneğin, bitcoin harcanıyor mu, yoksa biriktiriliyor mu? Burada harcanmak, bitcoin'in hareket etmesi demektir; bu hareketin ödeme olması gerekmez. Çalışmalarımızın ne bulduğunu ve neyi gösteremediğini görün.
+- **F2** (major, segment 8): At the first visible use of “harcanıyor,” there is no gloss to distinguish movement from payment.  
+  Proposed fix: <a href="#spent">Bitcoin harcanıyor mu, biriktiriliyor mu?</a> Burada “harcanmak”, bitcoin'in hareket etmesi demektir; bu hareketin ödeme olması gerekmez.
+- **F3** (major, segment 20): “Yoksa her şey dolar mı?” does not clearly ask whether all the prices are set in dollars. The second half of the standalone title needs to retain the pricing question.  
+  Proposed fix: [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şeyin fiyatı dolar cinsinden mi?]
+- **F4** (critical, segment 21): “Çoğu zaman” implies that whole-dollar amounts occurred most of the time. “Often” does not assert a majority.  
+  Proposed fix: 2025'te küçük coin'lerin (100 $'ın altındakiler) tutarları sıklıkla dolar cinsinden tam sayıydı, ama bitcoin cinsinden de aynı sıklıkta yuvarlaktı.
+- **F5** (critical, segment 24): “On iki yıl boyunca” omits the exact 2014–25 period. “Son zamanlarda daha az” can mean that large coins themselves were spent less often, rather than that the gap narrowed. The translated title also leaves “coin'ler” unqualified by “bitcoin.”  
+  Proposed fix: [2014–25 döneminde büyük bitcoin coin'leri küçüklerden daha sık harcandı, ancak son dönemde aradaki fark daraldı]
+- **F6** (major, segment 25): “Eşit bitcoin tutarları için” can be read as comparing individual coins of equal value. The comparison is between coin-size groups for equal total quantities of bitcoin.  
+  Proposed fix: Son zamanlarda fark küçüldü, ancak on iki yıllık dönemin genelinde, eşit toplam bitcoin miktarları karşılaştırıldığında büyük coin'ler küçük coin'lerden daha sık harcandı.
+- **F7** (critical, segment 30): “Mevcut bitcoin'in tamamının ne sıklıkla harcandığını” can mean how often all existing bitcoin was spent together. The English describes an aggregate spending measure, not an event in which the entire supply moved.  
+  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Mevcut bitcoin'in tamamı üzerinden harcanma sıklığını inceler ve değişimin coin'lerin yaşının artmasından ibaret olup olmadığını sorar.
+- **F8** (major, segment 34): “Yoksa her şey dolar mı?” does not clearly ask whether all the prices are set in dollars. The second half of the standalone title needs to retain the pricing question.  
+  Proposed fix: [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şeyin fiyatı dolar cinsinden mi?]
+- **F9** (critical, segment 37): The Turkish title omits “like $50,” the concrete example of a round dollar amount.  
+  Proposed fix: [Bitcoin tutarları 50 $ gibi yuvarlak dolar tutarlarına denk geliyor mu?]
+- **F10** (major, segment 38): “Yanlarındaki tutarlara” does not clearly identify the comparison as amounts numerically close to each round dollar amount.  
+  Proposed fix: 2020'den bu yana 10.000 $'ın altındaki bitcoin tutarları, yuvarlak dolar tutarlarına bunların hemen altındaki ve üstündeki değerlere kıyasla daha sık denk geliyor. Euro, yen, sterlin ve yuan cinsinden yuvarlak tutarlara ise çok daha seyrek rastlanıyor.
+- **F11** (major, segment 45): “Daha yavaş bloklar” can be read as blocks that are slow to process. The finding concerns blocks arriving at longer intervals.  
+  Proposed fix: 2016'dan 2024'e kadar, bloklar daha uzun aralıklarla geldiğinde ücretler daha yüksekti; en çok artanlar en düşük ücretlerdi.
+- **F12** (major, segment 47): “Blok alanını ... geri tutmak” is a literal calque that does not clearly convey the behavior the study cannot rule out: miners deliberately leaving block space unused.  
+  Proposed fix: <b>Neyi göstermediği:</b> Bu çalışma, madenci gruplarının blok alanının bir bölümünü hiçbir zaman bilerek boş bırakmadığını gösteremez; tek bir grubun böyle davranması bu toplamlara yansımayabilir.
+- **F13** (major, segment 54): “Bitcoin'in madenciler onu” has a broken possessive construction and an unclear pronoun in a title that must stand alone.  
+  Proposed fix: [Madenciler birlikte hareket ederek Bitcoin'i yavaşlatabilirdi. Bunu yaptılar mı?]
+- **F14** (major, segment 55): “Blok süreleri” can be read as the duration of individual blocks rather than the intervals between them. The finding distinguishes those intervals from the times recorded on the blocks.  
+  Proposed fix: Bitcoin'in iki haftalık 235 döneminde ağ genelindeki ortalama, ne bloklar arasındaki sürelerde ne de bloklara yazılan zaman bilgilerinde önemli sayılacak büyüklükte bir örüntü gösterdi.
+- **F15** (major, segment 56): “Madenciliğin ne kadar zor olduğunu ... sıfırlayan” suggests that mining difficulty is set to zero. The rule sets the difficulty anew.  
+  Proposed fix: <b>Bu yolda yer almasının nedeni:</b> Madencilik zorluğunu iki haftada bir yeniden ayarlayan kuralı esnetmek için madencilerin birlikte hareket edip etmediğini sınar.
 
 ## Could not verify
 
-- Whether the Turkish attribute translations in segments 13–15 replace the English title attributes shown in segment 12 on the rendered page.
+- Whether the published page substitutes the Turkish attribute values from segments 13–15 for the English tooltips embedded in segment 12.
+- Whether cited titles and any cross-page heading references match the exact titles and headings on their destination pages.

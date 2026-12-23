@@ -1,123 +1,129 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "hi",
- "translation_sha256": "7b569a6905d0d47226dbb2aa0134f8a8cddfd2a2b0da462a0d933d5a1d24978b",
- "source_sha256": "3d305c4107dd316d299a745f7d3e58db0804401b827509f9ce1dc07c545eff5a",
+ "translation_sha256": "ad820d51f05c8294eeb4ebf1b1628b6e1a45e6cc8cac855d1f91b5585e2c6233",
+ "source_sha256": "d4f546babfac159f2573b6903ad96f6b2677bb20fdfa32379952a0045a17be56",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 76699,
- "tokens_in": 16689,
- "tokens_out": 5351,
- "cost_usd": 0.0869,
+ "bytes_sent": 76601,
+ "tokens_in": 16678,
+ "tokens_out": 4404,
+ "cost_usd": 0.0774,
  "usage": {
-  "prompt_tokens": 16689,
-  "completion_tokens": 5351,
-  "total_tokens": 22040,
+  "prompt_tokens": 16678,
+  "completion_tokens": 4404,
+  "total_tokens": 21082,
   "prompt_tokens_details": {
    "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3564,
+   "reasoning_tokens": 2883,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi should identify the downloadable data more clearly, preserve the distinction between setting a price and estimating a value, and make the calculation and its limitations clear to a general reader.",
+ "verdict": "Only after the fixes below. The Hindi needs to identify the downloadable study data plainly, make the spreadsheet instructions and percentage referents unambiguous, and explain the unfamiliar terms that carry the study’s limitations.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "In the standalone title, “अध्ययन के पीछे की संख्याएँ” is a literal calque that does not clearly identify the downloadable material as the data the study used. Use the corrected Hindi title in the citation in segment 62 as well.",
+   "problem": "In the standalone title, “अध्ययन के पीछे की संख्याएँ” is a literal calque that does not clearly identify the numbers as the data the study used.",
    "fix": "क्या आप किसी अध्ययन में इस्तेमाल किए गए आँकड़े डाउनलोड कर सकते हैं?"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 2,
-   "problem": "In the standalone description, “अध्ययन के पीछे की संख्याएँ” obscures that these are the study's underlying data, and “अपने सवाल आज़माएँ” does not clearly tell readers that they can use the data to investigate their own questions.",
-   "fix": "किसी बिटकॉइन अध्ययन में इस्तेमाल किए गए आँकड़े खुद देखें: उसका डेटा डाउनलोड करें, कुछ पंक्तियों में किसी प्रकाशित निष्कर्ष की गणना दोहराएँ और उसी डेटा से अपने सवालों की पड़ताल करें।"
+   "problem": "In the standalone description, “अध्ययन के पीछे की संख्याएँ” obscures what readers can inspect, and “अपने सवाल आज़माएँ” suggests trying out the questions rather than investigating them with the data.",
+   "fix": "बिटकॉइन पर हुए किसी अध्ययन में इस्तेमाल किए गए आँकड़े खुद देखें: उसका डेटा डाउनलोड करें, कुछ पंक्तियों में प्रकाशित निष्कर्ष की गणना दोहराएँ और डेटा की मदद से अपने सवालों की पड़ताल करें।"
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 4,
-   "problem": "The page heading repeats “अध्ययन के पीछे की संख्याएँ,” which does not clearly name what readers can download.",
+   "problem": "The heading repeats “अध्ययन के पीछे की संख्याएँ,” which does not plainly refer to the data used in the study.",
    "fix": "क्या आप किसी अध्ययन में इस्तेमाल किए गए आँकड़े डाउनलोड कर सकते हैं?"
   },
   {
    "id": "F4",
    "severity": "major",
    "segment": 6,
-   "problem": "“bitcoin में आँका जाता है” suggests estimating value in bitcoin rather than setting a price in bitcoin. In the spreadsheet instruction, “पंक्तियाँ छाँटें” can also mean sorting the rows rather than selecting only the rows to sum.",
-   "fix": "<b>उदाहरण के लिए:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?] में इस्तेमाल की गई फ़ाइल में हर दिन के लिए एक पंक्ति है। स्प्रेडशीट में सिर्फ़ 2025 की छोटी राशियों वाली पंक्तियाँ चुनें, तीन कॉलमों का योग निकालें और एक छोटा-सा हिसाब करें। आपको 3.9% मिलेगा, वही आँकड़ा जो अध्ययन में दिया गया है।"
+   "problem": "“क्या कुछ bitcoin में आँका जाता है” can mean whether things are valued or appraised in bitcoin, rather than whether their prices are set in bitcoin.",
+   "fix": "Is anything priced in bitcoin, or is it all dollars?</a> [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सबकी कीमत डॉलर में तय होती है?]"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 9,
-   "problem": "“निष्कर्ष … दोबारा कैसे बनाएँ” reads as creating the conclusion again rather than reproducing it from the data, and “उसे आगे कैसे ले जाएँ” leaves it unclear what readers can investigate further. The cited title again uses “आँका” for “priced.”",
-   "fix": "यह नोट हमारे अध्ययन <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?] का उदाहरण लेकर बताता है कि डेटा कैसे लोड करें, किसी प्रकाशित निष्कर्ष की गणना कुछ पंक्तियों में कैसे दोहराएँ और उसी डेटा से आगे की पड़ताल कैसे करें।"
+   "segment": 6,
+   "problem": "“पंक्तियाँ छाँटें” can be read as sorting rather than filtering spreadsheet rows, and “तीन कॉलमों का योग” can be read as one combined total rather than three separate totals.",
+   "fix": "स्प्रेडशीट में 2025 की केवल छोटी राशियों वाली पंक्तियाँ चुनें, तीन कॉलमों में से हर एक का योग अलग-अलग निकालें, फिर एक छोटा-सा हिसाब करें। इससे 3.9% मिलेगा, वही आँकड़ा जो अध्ययन में दिया गया है।"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 14,
-   "problem": "“डेटा बातचीत में कैसे समझाया जाए” can read as instructions for explaining the data yourself. The English says the guide shows how to get the data explained to you in conversation.",
-   "fix": "और <a href=\"/methods/notes/asking-an-ai-about-a-study/\">AI मार्गदर्शिका</a> बताती है कि बातचीत के दौरान किसी AI सहायक से अध्ययन का डेटा समझाने के लिए कैसे कहें।"
+   "segment": 9,
+   "problem": "The linked title uses “आँका जाता है,” which can refer to appraisal instead of the currency in which a price is set.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सबकी कीमत डॉलर में तय होती है?]"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 16,
-   "problem": "In the cited title, “bitcoin में आँका जाता है” denotes valuation rather than setting prices and changes the question the linked study asks.",
-   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?]"
+   "segment": 13,
+   "problem": "The first use of “सिक्कों” lacks the required gloss, so it can suggest whole bitcoins. “सिक्कों का वह हिस्सा जो डॉलर में गोल थे” also leaves unclear that the percentage is by count and that roundness refers to the amounts in dollars.",
+   "fix": "(<code>usd_near</code> में से <code>usd_bg</code> का आधा घटाएँ) और नतीजे को <code>n</code> से भाग दें। आपको 3.9% मिलना चाहिए: संयोग के लिए समायोजन के बाद, यह उन सिक्कों (बिटकॉइन के अलग-अलग हिस्सों) का प्रतिशत है जिनकी राशि डॉलर में गोल संख्या थी। यही आँकड़ा अध्ययन में दिया गया है।"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 25,
-   "problem": "“10,000 sats” is the first use of “sats,” but it lacks the required definition. A reader unfamiliar with bitcoin cannot tell what unit the two thresholds use.",
-   "fix": "एक sat, यानी एक बिटकॉइन का सौ मिलियनवाँ हिस्सा, यहाँ इस्तेमाल की गई इकाई है। “10,000 sats का गुणज” निकालने के लिए 10,000 और उससे ऊपर के कॉलमों का योग लें; “1,000 sats का गुणज” निकालने के लिए उस योग में <code>btc_round_1000</code> भी जोड़ें।"
+   "segment": 16,
+   "problem": "The linked title again uses “आँका जाता है,” which can mean appraisal rather than price-setting.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सबकी कीमत डॉलर में तय होती है?]"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 26,
-   "problem": "“डॉलर में गोलाई को … समायोजित किया जाता है” can sound as if the amounts are first rounded and that rounding is then adjusted. The correction applies to the measured share, not to the amounts.",
-   "fix": "डॉलर में गोल राशियों का हिस्सा निकालते समय संयोग का असर घटाया जाता है: शुद्ध हिस्सा <code>(usd_near − usd_bg / 2) / n</code> है, क्योंकि कुछ राशियाँ महज़ संयोग से डॉलर में किसी गोल आँकड़े के करीब होती हैं।"
+   "segment": 25,
+   "problem": "The first use of “sats” leaves the unit unexplained in both of the divisibility examples.",
+   "fix": "Before the first example, add: “एक sat बिटकॉइन का सौ मिलियनवाँ हिस्सा है।”"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 43,
-   "problem": "“डेटा को नए तरीके से बाँटकर” makes the exploratory warning sound limited to repartitioning the data, though it also applies to choosing a different subset. “पुष्टि वाले रन” does not clearly say that the tests were fixed before the analysis used for confirmation.",
-   "fix": "<b>डेटा के किसी नए हिस्से या समूह पर किया गया विश्लेषण अन्वेषणात्मक होता है।</b> पुष्टि के लिए विश्लेषण चलाने से पहले ही अध्ययन के परीक्षण तय कर लिए गए थे।"
+   "segment": 29,
+   "problem": "“5.6% 1,000 sats के गुणज थे” leaves the subject unstated and can read as though 5.6% itself is a multiple. It is the amount of each qualifying output that is a multiple, and the percentage refers to the same set of outputs.",
+   "fix": "एक और निष्कर्ष यह है कि उन्हीं आउटपुट में से 5.6% की राशि 1,000 sats का गुणज थी।"
   },
   {
    "id": "F11",
    "severity": "major",
    "segment": 44,
-   "problem": "“चेंज समेत” can be mistaken for including changes to the data rather than outputs that return bitcoin to the sender. “Lightning” lacks its required first-use gloss, and “कस्टोडियल खातों” leaves a general reader without a clear description of the other kind of payment the table cannot see.",
-   "fix": "तालिका आउटपुट गिनती है, जिनमें चेंज (भेजने वाले को लौटाई गई राशि) वाले आउटपुट भी शामिल हैं। वह उनका मूल्य दिन के समापन भाव से निकालती है। तालिका में Lightning (बिटकॉइन की ब्लॉकचेन के बाहर भुगतान का नेटवर्क) पर हुए भुगतान नहीं दिखते। ऐसे खातों के भीतर हुए भुगतान भी नहीं दिखते जिनमें कोई सेवा उपयोगकर्ता की ओर से बिटकॉइन रखती है।"
+   "problem": "“चेंज समेत” does not tell a general reader that the table includes outputs that send leftover funds back to the sender. “Lightning” also lacks its required first-use gloss, obscuring which payments the table cannot see.",
+   "fix": "तालिका में सभी आउटपुट गिने जाते हैं, जिनमें चेंज (भेजने वाले को बची हुई राशि लौटाने वाले आउटपुट) भी शामिल हैं। उनका मूल्य दैनिक समापन भाव पर निकाला जाता है। तालिका में Lightning (बिटकॉइन का एक अलग भुगतान नेटवर्क) पर या कस्टोडियल खातों के भीतर किए गए भुगतान दिखाई नहीं देते।"
   },
   {
    "id": "F12",
    "severity": "major",
    "segment": 47,
-   "problem": "The cited title uses “bitcoin में आँका जाता है,” changing the linked study's question from how prices are set to how things are valued.",
-   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?]"
+   "problem": "The linked title again uses “आँका जाता है,” which can mean appraisal rather than price-setting.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सबकी कीमत डॉलर में तय होती है?]"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“हर प्रकाशन के साथ … सूचीबद्ध” can suggest that this guide is listed with each individual publication, rather than that the register lists this guide alongside all other publications.",
+   "fix": "बाकी सभी प्रकाशनों की तरह, यह मार्गदर्शिका भी <a href=\"/research/#methods-notes\">शोध रजिस्टर</a> में सूचीबद्ध है।"
   }
  ],
  "could_not_verify": [
-  "The exact Hindi heading corresponding to “What it doesn't show” in segment 44, and the established Hindi titles of the linked pages, were not supplied. Their wording must match the destination pages.",
-  "The code blocks introduced by the Python, DuckDB and R instructions were not included, so their text could not be compared."
+  "The Hindi heading corresponding to “What it doesn't show” is not supplied, so the exact section reference required in segment 44 could not be verified."
  ],
  "responses": {}
 }

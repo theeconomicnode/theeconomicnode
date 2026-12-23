@@ -1,190 +1,459 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "tr",
- "translation_sha256": "a0ac11ae2d1bc6fd20caf5ba8308b827aa0f42143714965235f7d9403f37a19e",
- "source_sha256": "f140161e451a74162a420023af60eecd0a9092f447fbb5a4baa2c3fe312099db",
- "round": 2,
+ "translation_sha256": "50d7ebf4ec765787b045647beb5e3edf060bad5d0d702a3c434a74586f3dcd48",
+ "source_sha256": "722638b7292a5770a863e9165d242fbb7ae44cdb4aea024e2278e64576f7d707",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 118826,
- "tokens_in": 31946,
- "tokens_out": 10310,
- "cost_usd": 0.0835,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 155996,
+ "tokens_in": 41248,
+ "tokens_out": 15161,
+ "cost_usd": 0.2341,
  "usage": {
-  "prompt_tokens": 31946,
-  "completion_tokens": 10310,
-  "total_tokens": 42256,
+  "prompt_tokens": 41248,
+  "completion_tokens": 15161,
+  "total_tokens": 56409,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7438,
+   "reasoning_tokens": 7160,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The search description drops a stated limitation, and several passages need to distinguish the measured effects from the effects the tests rule out. The chart date labels and the description of the protocol record also need correction before publication.",
+ "verdict": "Only after the fixes below. The translation drops a limitation from the search description, presents some hypothetical effects as facts, and blurs the distinction between blocks arriving late and blocks carrying later timestamps. The methods text also needs corrections to the data-separation disclosure, the analysis timeline, and several descriptions of what was measured.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "The standalone title drops “Bitcoin” and leaves “harekete dair işaret yok” without a clear action or incentive.",
-   "fix": "Bitcoin’de madencilik zorluğunun yeniden ayarlanması madencileri cezbediyor. Bu teşvikle harekete geçtiklerine dair işaret yok"
+   "problem": "“Madenciler” drops the restriction to Bitcoin miners, and “yavaşlatabilirdi” can suggest an opportunity that was not taken, prejudging the title question.",
+   "fix": "Bitcoin madencileri ağı birlikte yavaşlatabilir. Peki yavaşlattılar mı?"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Küçük etkiler dışlanamaz” omits isolated effects from the limitation. The standalone description also drops “Bitcoin” and reduces “the next difficulty reset” to “sonraki ayar.”",
-   "fix": "2009–2026 arasında Bitcoin madencilerinin, bir sonraki zorluk ayarında madenciliği kolaylaştırmak için yavaşladıklarına veya bloklara yazdıkları zamanları kaydırdıklarına dair kanıt yok; küçük ya da münferit etkiler dışlanamaz."
+   "problem": "“Küçük etkiler dışlanamaz” omits isolated effects. “Madencilerin sonraki ayarda” also leaves the standalone description without Bitcoin or an explicit reference to the difficulty adjustment.",
+   "fix": "2009–2026 arasında Bitcoin madencilerinin bir sonraki zorluk ayarında madenciliği kolaylaştırmak için yavaşladığına veya bloklara yazılan zamanları kaydırdığına dair kanıt bulunmadı; küçük ya da tekil etkiler dışlanamaz."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Bulabileceği blok ödüllerinden” substitutes block rewards for the blocks the miner forgoes while its machines are idle.",
-   "fix": "Makinelerini kapatan madenci, makineleri kapalı kaldığı sürece bulabileceği bloklardan vazgeçer."
+   "segment": 4,
+   "problem": "“Madenciler” does not identify whose miners are meant, and “yavaşlatabilirdi” can imply that they did not in fact slow the network down.",
+   "fix": "Bitcoin madencileri ağı birlikte yavaşlatabilir. Peki yavaşlattılar mı?"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 30,
-   "problem": "In standalone alt text, “anlamlı en küçük etki” can be read as a statistical-significance cutoff rather than the smallest effect considered important. “Son gün yavaşlaması” also leaves what slowed down unclear.",
-   "fix": "Bitcoin’de madencilik zorluğunun yeniden ayarlanması: her tahmini önemli sayılacak en küçük etkiye oranla gösteren nokta ve aralık grafiği. Doğrulama için kullanılan dönemler: son gün blokların gelişinde +%1,6 yavaşlama (−%0,7 ile +%3,9 arası); son bloğun zaman damgasında +74 sn ileri kayma (+18 ile +132 sn arası). Önce incelenen diğer yarı: sırasıyla −%0,8 ve −48 sn. Kesikli çizgi %100’ü gösterir."
+   "segment": 5,
+   "problem": "“Kayıtlı zamanlar üzerinde bir itme” is a literal rendering that obscures the observed quantity: a shift in the times written on blocks.",
+   "fix": "Ortalamada, önemli sayılacak büyüklükte ne bir yavaşlama ne de bloklara yazılan zamanlarda bir ileri kayma saptadık."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 36,
-   "problem": "The duplicate alt text has the same ambiguity: “anlamlı en küçük etki” can suggest statistical significance, and “son gün yavaşlaması” does not identify blocks.",
-   "fix": "Bitcoin’de madencilik zorluğunun yeniden ayarlanması: her tahmini önemli sayılacak en küçük etkiye oranla gösteren nokta ve aralık grafiği. Doğrulama için kullanılan dönemler: son gün blokların gelişinde +%1,6 yavaşlama (−%0,7 ile +%3,9 arası); son bloğun zaman damgasında +74 sn ileri kayma (+18 ile +132 sn arası). Önce incelenen diğer yarı: sırasıyla −%0,8 ve −48 sn. Kesikli çizgi %100’ü gösterir."
+   "segment": 12,
+   "problem": "“Blok süreleri” can mean the duration of individual blocks. The standalone finding needs to distinguish elapsed time between blocks from the times written on them.",
+   "fix": "<b>Bitcoin'in 235 iki haftalık döneminde, ağ genelindeki ortalamada ne bloklar arasındaki sürelerde ne de bloklara yazılan zamanlarda önemli sayılacak büyüklükte bir örüntü görüldü.</b>"
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 42,
-   "problem": "The English shorthand “A test is ‘ruled out’” needs to be read with the decision rule. “O testte etki ‘dışlanmış’ sayılır” can instead tell readers that any effect is ruled out, including effects below the threshold.",
-   "fix": "Aralığın tamamı kesikli çizginin solunda kalıyorsa, testte önceden belirlenen eşik büyüklüğünde veya daha büyük bir ortalama etki “dışlandı” olarak sınıflandırılır."
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Her iki haftanın son gününde” can mean the last day of both weeks rather than the last day of each two-week period. That changes which days are compared.",
+   "fix": "İki haftalık dönemlerin son gününde bloklar, ortadaki günlere kıyasla ortalama yalnızca %1,6 daha yavaş geldi. Bu, önemli sayılması için yeterli değildi; eşiği %5 olarak belirlemiştik."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 63,
-   "problem": "The placement of “dönemin ortasında alınan aynı ölçümle karşılaştırıldığında” makes %1,6 read as a raw comparison with the preceding days’ trend. It is the result after accounting for the same measure taken mid-period.",
-   "fix": "Son gün blokların gelişinin önceki günlerin eğiliminden ne kadar saptığını hesapladık ve bu değerden dönem ortası için aynı biçimde hesaplanan sapmayı çıkardık. Sonuç, ortalama %1,6 yavaşlamaydı (aralık −%0,7 ile +%3,9)."
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Bloklara yazılan zamanlar ne kadar geçti?” reads like a question about how much time elapsed, not how far ahead the recorded times were. “Her iki haftanın” also obscures that there is one last block per two-week period.",
+   "fix": "Bloklara yazılan zamanlar beklenenden ne kadar ilerideydi? İki haftalık dönemlerin son bloğuna yazılan zaman, ortalama 74 saniye ilerideydi; önemli sayılacak farkı 600 saniye olarak belirlemiştik."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 84,
-   "problem": "“Saatte küçük bir itme” reads like a physical adjustment to a clock rather than a small forward shift in the recorded time.",
-   "fix": "Son zaman damgasında küçük bir ileri kayma"
+   "segment": 17,
+   "problem": "“Bir yıl grubu son günde daha yavaş görünüyordu” makes the group of years, rather than block production in those years, the thing that appeared slower.",
+   "fix": "Yılların bir bölümünde bloklar son gün daha yavaş gelmiş gibi görünüyordu: test ettiğimiz veri yarısında %5,1, diğer yarıda %0,8. Bu yıl grubunu ayrı olarak test etmedik."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 87,
-   "problem": "In the chart title, “çağa göre” can suggest historical ages rather than the groups of difficulty periods shown, and “eşikle karşılaştırmalı” leaves the comparison awkwardly attached.",
-   "fix": "Geniş zaman dilimlerine göre zaman damgası kayması ve eşikle karşılaştırması"
+   "segment": 23,
+   "problem": "“Bitcoin elinde bulunduruyor” leaves the opening condition grammatically unclear, and “zaman damgası itmesi” obscures what was measured.",
+   "fix": "Bitcoin'i elinizde bulunduruyor ya da kullanıyorsanız, iki haftada bir yapılan ayar blokların yaklaşık her on dakikada bir gelmesini sağlayan kurallardan biridir. Ağ genelinde, ortalama olarak, önemli sayılacak büyüklükte ne bir yavaşlama ne de bloklara yazılan zaman damgalarında bir ileri kayma saptadık."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 88,
-   "problem": "“Her dönemin son zaman damgasının çağa göre ortalama ileri kayması” can read as a separate average for each difficulty period. The chart averages the periods’ final timestamp shifts within each broader time group.",
-   "fix": "Dönemlerin son zaman damgalarındaki ileri kaymanın geniş zaman dilimlerine göre ortalaması, saniye cinsinden; önemli sayılacak en küçük kayma olarak önceden belirlediğimiz 600 saniyeyle karşılaştırılıyor."
+   "segment": 24,
+   "problem": "“Herkes kendisininkini açık bıraktığında” makes the second part of the heating analogy sound like another collective choice. The English contrasts the collective saving with each person's individual incentive.",
+   "fix": "Paylaşılan bir dairede herkes kendi ısıtıcısının ayarını kısarsa herkesin faturası düşer; ama her bir kişi kendi ısıtıcısını açık bırakırsa daha sıcak kalır."
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 89,
-   "problem": "“2012’ye kadar” can exclude 2012, although the first chart group includes it. In standalone alt text, “çağlara göre son zaman damgası” also leaves unclear that each difficulty period supplies its own final timestamp.",
-   "fix": "Bitcoin’de zorluk ayarları: zorluk dönemlerinin son zaman damgalarındaki ileri kaymanın geniş zaman dilimlerine göre ortalamasını gösteren sütun grafiği: 2012 ve öncesi 35 saniye (48 dönem); 2013–17 73 saniye (69 dönem); 2018–21 32 saniye (49 dönem); 2022–26 131 saniye (69 dönem). Kesikli çizgi 600 saniyeyi gösterir."
+   "severity": "major",
+   "segment": 25,
+   "problem": "“İşlem grupları … daha yavaş ilerledi” makes the standalone title sound as though batches were processed more slowly. The chart measures the pace at which batches of transactions were added.",
+   "fix": "Bitcoin'de işlem grupları arasındaki süre 14 günün sonuncusunda olağandan %1,4 daha uzundu"
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 100,
-   "problem": "The duplicate alt text also uses “2012’ye kadar,” which can exclude 2012, and does not clearly identify the final timestamp as belonging to each difficulty period.",
-   "fix": "Bitcoin’de zorluk ayarları: zorluk dönemlerinin son zaman damgalarındaki ileri kaymanın geniş zaman dilimlerine göre ortalamasını gösteren sütun grafiği: 2012 ve öncesi 35 saniye (48 dönem); 2013–17 73 saniye (69 dönem); 2018–21 32 saniye (49 dönem); 2022–26 131 saniye (69 dönem). Kesikli çizgi 600 saniyeyi gösterir."
+   "severity": "major",
+   "segment": 26,
+   "problem": "“235 dönemin günlük ortalaması” can be read as one overall daily average. The subtitle says the average across periods is shown separately for each day.",
+   "fix": "Yeni bloklar iki haftalık dönemin sonuna doğru daha yavaş mı geldi? 235 dönemin ortalaması, gün gün"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 127,
-   "problem": "“Birlikte yavaşlamak için ortak bir ödül sunar” can suggest a separate reward offered to induce a slowdown. The English describes a benefit shared by all miners if they slow down together, with the cost borne only by those who slow down.",
-   "fix": "Bitcoin’in zorluk kuralı uyarınca, madenciler birlikte yavaşladığında bundan tüm madenciler yararlanır; ancak yavaşlamanın maliyetini yalnızca yavaşlayanlar üstlenir."
+   "segment": 27,
+   "problem": "“Bitcoin hiçbir zaman her zamankinden %1,4'ten fazla yavaş olmadı” can read as a claim about all of Bitcoin's history, rather than the daily averages plotted in this chart.",
+   "fix": "Çizgi grafik: 14 günün her biri için bir nokta. Her nokta 235 iki haftalık dönemin ortalamasını gösterir. Bu ortalamalara göre bloklar hiçbir gün olağandan %1,4'ten fazla yavaş gelmedi; en yavaş gün 14. gündü. %5'teki kesik çizgi yalnızca ölçek içindir."
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 150,
-   "problem": "“12 Aralık 2026’ya kadar” leaves it unclear whether December 12 is included. “Through December 12, 2026” explicitly includes that date.",
-   "fix": "12 Aralık 2026 dâhil olmak üzere bu tarihe kadarki sonuçlar sabittir."
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Bitcoin hiçbir zaman her zamankinden %1,4'ten fazla yavaş olmadı” can read as a claim about all of Bitcoin's history, rather than the daily averages plotted in this chart.",
+   "fix": "Çizgi grafik: 14 günün her biri için bir nokta. Her nokta 235 iki haftalık dönemin ortalamasını gösterir. Bu ortalamalara göre bloklar hiçbir gün olağandan %1,4'ten fazla yavaş gelmedi; en yavaş gün 14. gündü. %5'teki kesik çizgi yalnızca ölçek içindir."
   },
   {
    "id": "F15",
-   "severity": "critical",
-   "segment": 167,
-   "problem": "“Aynı değer” can mean reusing the same numerical value. The placebo applies the same calculation to a different set of windows.",
-   "fix": "plasebo = aynı hesabın pencere 7 için, 2 ile 6 arasındaki pencereler kullanılarak yapılması"
+   "severity": "major",
+   "segment": 39,
+   "problem": "“On dört günün tamamından geçen” can suggest that the line passes exactly through every point. “Geç bir yavaşlama” does not clearly locate the hypothetical slowdown toward the end of the period.",
+   "fix": "Bu nokta, on dört günün tamamına uydurulan düz çizgiye göre +%1,4 düzeyindedir. Dönemin sonuna doğru bir yavaşlama olsaydı bu nokta muhtemelen yükselirdi, ancak çizgi bu yükselişin bir kısmını yansıtırdı."
   },
   {
    "id": "F16",
-   "severity": "major",
-   "segment": 177,
-   "problem": "“Kapsamını veya geçerlilik koşullarını ayrıntılandırdığında” makes elaboration alone sound sufficient to change a finding’s status. “Qualifies” means that later evidence adds a qualification to the finding.",
-   "fix": "Durum yalnızca sonraki kanıtlar bir bulguyu yeniden ürettiğinde, bulguya bir çekince getirdiğinde ya da bulguyla çeliştiğinde değişir; bu rapor asla yeniden yazılmaz."
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“Aynı karşılaştırma dönem ortasından çıkarıldıktan sonra” says the comparison was subtracted from the middle of the period. The quantity subtracted was the result of making the same comparison in the middle of the period.",
+   "fix": "Dönem ortasında yapılan aynı karşılaştırmanın sonucu çıkarıldığında değer bir yarıda −%0,8, öbüründe +%1,6 oldu; iki değer de sıfırdan %2'den az sapıyordu."
   },
   {
    "id": "F17",
-   "severity": "major",
-   "segment": 185,
-   "problem": "“Soru ... hızlandırıldı” says the question itself was accelerated rather than that it went through a fast-track process.",
-   "fix": "Soru 14 Aralık 2026’da kayda alındı ve hızlandırılmış sürece alındı. İşlemler şu sırayla gerçekleşti (tüm saatler UTC):"
+   "severity": "critical",
+   "segment": 46,
+   "problem": "“Eğiliminin yaklaşık %1,5 içinde” can be read as a share of the trend rather than a deviation from it. “Son günü yükseltme” also fails to identify the plotted value as the thing that would rise.",
+   "fix": "Gün gün bakıldığında, iki haftalık profil neredeyse düzdür: her günün değeri eğilimden en fazla yaklaşık %1,5 sapar. Ayardan önce bir yavaşlama olsaydı son günün değeri muhtemelen yükselirdi, ancak düz çizgi böyle bir yükselişin bir kısmını yansıtırdı."
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 236,
-   "problem": "“Her iki yarı da iki testte ‘dışlandı’ okunur” makes the data halves sound as if they were themselves formally tested and ruled out. The comparison is that both halves’ estimates meet the same decision rule, but the exploration half is not another test.",
-   "fix": "<b>Keşif ve doğrulama karşılaştırması:</b> Karar kuralına göre her iki yarıdaki sonuçlar da iki ölçüm için “dışlandı” sınıfına girer; ancak keşif yarısı ikinci bir test değildir."
+   "severity": "critical",
+   "segment": 48,
+   "problem": "“Blokları 32 ile 131 saniye geride kaldı” reads as an actual block delay. Although “ran … behind” is ambiguous in isolation, the subtitle and alt text establish that the chart reports later recorded timestamps.",
+   "fix": "Bitcoin'de iki haftalık dönemlerin son bloklarına yazılan zamanlar beklenenden 32 ila 131 saniye ilerideydi"
   },
   {
    "id": "F19",
    "severity": "critical",
-   "segment": 245,
-   "problem": "“Uygun her ayar için ... bir test ekliyor” reads as a separate test for each reset. The English is ambiguous in isolation, but the methods specify tests on pooled estimates, not on individual resets.",
-   "fix": "İncelediğimiz çalışmalar arasında, Bitcoin’in zorluk ayarlarında yavaşlamayı veya zaman damgalarının ileri alınmasını zincir verileriyle test eden bir çalışmaya rastlamadık. Bu çalışma, önemli sayılacak en küçük etkileri önceden belirleyerek 30 Aralık 2009’dan 12 Aralık 2026’ya kadar uygun tüm zorluk ayarlarını kapsayan bir test sunuyor."
+   "segment": 49,
+   "problem": "“Blok, ortalama kaç saniye geç” describes how late the block was, not how far ahead the time written on it was.",
+   "fix": "İki haftalık dönemin son bloğuna yazılan zaman ortalama kaç saniye ilerideydi? Yıl gruplarına göre"
   },
   {
    "id": "F20",
+   "severity": "major",
+   "segment": 72,
+   "problem": "“Her sütun … tek başına test edilmedi” leaves the column as the apparent subject of the limitation. “Yakındaki kayıtlı zamanlar” also fails to say what is nearby: the other blocks whose recorded times provide the reference.",
+   "fix": "Her sütun, test edilen veri yarısındaki bir yıl grubunun ortalamasını gösterir. Yıl grupları ayrı ayrı test edilmedi; diğer veri yarısında farklı değerler elde edildi (2022–26 için −12 saniye). “Beklenenden geç” ifadesi gerçek zamana değil, yakın bloklara yazılan zamanlara göre ölçülen farkı belirtir."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 81,
+   "problem": "“Bir grup … oynatmış olabilir” makes the last sentence a conjecture about what a group might actually have done. The English states what a group could do without these data being able to trace it.",
+   "fix": "Bir grup ortalamayı bu verilerle izlenemeyecek biçimlerde değiştirebilir."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 84,
+   "problem": "“Aynı karşılaştırmayı … dönem ortasından çıkardık” reverses the apparent subtraction: it is the comparison calculated in the middle of the period that is subtracted from the end comparison.",
+   "fix": "Sonra, ayardan uzak olan dönem ortasında aynı karşılaştırmayı yaptık ve o sonucu son gün için elde ettiğimiz sonuçtan çıkardık (<a href=\"/glossary/#last-day-slowdown\">tanım</a>)."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 85,
+   "problem": "“Son bloğa giren aralığı ondan çıkan aralıkla” does not clearly identify the two pairs of blocks. “Fazla geç yazılmış bir zaman” can refer to when the entry was made, rather than to the value entered.",
+   "fix": "Saat testinde, bir önceki blok ile son blok arasındaki süreyi, son blok ile bir sonraki blok arasındaki süreyle karşılaştırdık. Son bloğa yazılan zaman olması gerekenden ilerideyse ilk aralık uzar, ikincisi kısalır (<a href=\"/glossary/#timestamp-shift\">tanım</a>)."
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“En çok üç sınır” reads as an upper limit of three, not as the three most important limitations. “Sınır” can also be mistaken for a numerical threshold in this study.",
+   "fix": "En önemli üç sınırlılık şunlardır:"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 99,
+   "problem": "“Kesin değil” changes “not obviously” into a statement about certainty. “Düşürür … bulur” turns an illustrative conditional into a categorical claim. “Herkese” includes the miners who shut down, whereas the English assigns most of the gain to everyone else.",
+   "fix": "Yavaşlamanın kazanç sağlayacağı açık değil. Örneğin, diğer her şey aynı kalsaydı, son günün %5 daha yavaş geçmesi bir sonraki dönemin zorluğunu yaklaşık %0,36 düşürürdü; böylece iki hafta boyunca birim iş başına biraz daha fazla blok bulunurdu. Bu, ölçülen etkinin büyüklüğü değildir. Makinelerini kapatan madenciler, makineler kapalı kaldığı sürece bulabilecekleri bloklardan vazgeçer ve kazancın büyük kısmı diğer madencilere gider."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Anlamlı bir ortalama itme” is opaque and can suggest a test of statistical significance rather than the absence of an average timestamp shift large enough to matter.",
+   "fix": "Test edilen dönemlerde ağ genelindeki ortalama zamanlamayı ölçtük ve zaman damgalarında önemli sayılacak büyüklükte bir ortalama ileri kayma saptamadık."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 103,
+   "problem": "“Yapılacak … ayrıca bildirilir” implies that a rerun will happen. The English says what would be done if there were a later rerun.",
+   "fix": "Analiz daha yeni bloklarla yeniden çalıştırılsaydı, sonuçlar tarihli bir güncelleme olarak ayrıca yayımlanırdı. Sonuç değişseydi yeni bir sürüm yayımlanır, bu sürüm de korunurdu."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 121,
+   "problem": "“Çift numaralı dönem verileri fiziksel olarak da saklanmadı” can mean that the data were not stored. The disclosure is that the data were not physically withheld from access.",
+   "fix": "Protokol dondurulmadan önce çift numaralı dönemlere ilişkin hiçbir sonuç hesaplanmadı; ancak bu dönemlerin verileri fiziksel olarak ayrı tutulmadı."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 121,
+   "problem": "“S saniye cinsinden bir vekildir” uses a word ordinarily read as a person acting on someone's behalf. It does not clearly identify S as a proxy rather than a direct measurement.",
+   "fix": "S, saniye cinsinden dolaylı bir göstergedir; saatteki bir değişikliğin doğrudan ölçümü değildir:"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "“Zorluk dönemleri 16 ile 485” can be read as naming only periods 16 and 485, rather than the full range.",
+   "fix": "Alan: Ortaya çıkış ve eşgüdüm · Çalışma · 16'dan 485'e kadar olan zorluk dönemleri (30 Aralık 2009 – 12 Aralık 2026) · Doğrulama yarısı: çift numaralı dönemler"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 127,
+   "problem": "“Aynı değeri … bildirir” says the numerical value is the same, contradicting the numbers that follow. What remains the same is the benchmark used to calculate them.",
+   "fix": "Dondurulmuş analiz, aynı ölçüte göre doğrulama yarısının kendi yayılımından hesaplanan değerleri de verir: %3,4 (logaritmik ölçekte 0,033) ve 80 sn."
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 132,
+   "problem": "“Zincirin gösterdiğini” leaves the first use of the shortened term unexplained. “Kapsamını veya geçerlilik koşullarını ayrıntılandırdığında” also allows simple elaboration to trigger a status change, whereas “qualifies” means the later evidence puts a qualification on the finding.",
+   "fix": "Use “gözlem, zincirin (Bitcoin'in herkese açık blok kaydının) gösterdiği şeyleri sayar” and “Durum yalnızca sonraki kanıtlar bir bulguyu yeniden ürettiğinde, bulgunun kapsamına veya geçerliliğine bir sınırlama getirdiğinde ya da bulguyla çeliştiğinde değişir; bu rapor asla yeniden yazılmaz.”"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 136,
+   "problem": "“Zaman damgası itmesi” makes the result sound like a claim about an action rather than a measured shift in the recorded times.",
+   "fix": "Ağ genelindeki iki ortalama zamanlama ölçümü, test edilen yarıda ekonomik olarak anlamlı bir yavaşlama ya da zaman damgalarında ekonomik olarak anlamlı bir ileri kayma göstermedi;"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 145,
+   "problem": "“Veri kaynağı ve çıkarım” labels the section as statistical inference. It describes the data source and how the data were obtained.",
+   "fix": "Veri kaynağı ve verilerin alınması"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 147,
+   "problem": "“Çıkarım” mislabels data extraction as inference, and “bu soru açılmadan önce” obscures that the table already existed before the question was formally recorded.",
+   "fix": "<b>Verilerin alınması:</b> Blok tablosu, bu soru kayda alınmadan önce, <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">ücretler ve blok arzı üzerine çalışmamız</a> için oluşturulmuştu. Analiz bu tablonun iki sütununu okur: blok yüksekliği ve zaman."
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 150,
+   "problem": "“Son bloğa giren ve ondan çıkan aralıklar” obscures which timestamps are differenced. “Bloklarının ortalaması” can also be read as an average of the blocks or their times, rather than an average of the measure calculated over those blocks.",
+   "fix": "Bu zamanlar, önceki blok ile son blok arasındaki ve son blok ile sonraki blok arasındaki süreleri verir, ancak zaman damgası ölçüsünün tamamını hesaplamaya yetmez. Ölçü ayrıca dönemin ilk bloğuna yazılan zamanı (zorluk oranı için) ve dönemin 1'den 2.013'e kadar numaralanan blokları üzerinden hesaplanan ortalamayı kullanır (ilk blok 0 sayılır)."
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 152,
+   "problem": "“Doğrulama verilerine bakmadan önce” adds a specific claim of no prior access to the confirmation data. The heading's “before looking” does not specify its object, and the text expressly says the recorded order does not establish that nobody looked at the data.",
+   "fix": "Doğrulama sonuçlarına bakmadan önce belirlediğimiz testler"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 153,
+   "problem": "“Soru … açıldı” does not clearly say that the question was put on record, which is the first step in the documented chronology.",
+   "fix": "Soru 14 Aralık 2026'da kayda alındı. Adımlar sırasıyla şunlardı:"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 156,
+   "problem": "The entire sentence saying that the split, exploration and freeze took place within about a quarter of an hour is missing. “Bildirim” also makes the file listing the materials sound like a notification.",
+   "fix": "<b>Keşiften sonra:</b> Protokol, analiz betiği ve testleri onaylandı ve blok tablosu ile ayrım dosyasını da listeleyen manifest dosyasında donduruldu. Verilerin ikiye ayrılması, keşif ve dondurma işlemlerinin tümü yaklaşık çeyrek saat içinde gerçekleşti."
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 207,
+   "problem": "“Sıfırı dışarıda bırakmak ayrı bir dondurulmuş karar değildi” can imply a choice to remove zero rather than a decision criterion based on the interval. “Saatlerde yerleşik bir değişiklik” means a persistent or entrenched change, not an empirically established one.",
+   "fix": "H2 aralığı doğrulama yarısında sıfırı dışarıda bırakır, keşif yarısında ise sıfırı içerir. Aralığın sıfırı dışarıda bırakması dondurulmuş protokolde ayrı bir karar ölçütü değildi. Bu nedenle bunu, keşif yarısında görülmeyen küçük ve eşik altı bir kayma olarak bildiriyoruz; saatlerde bir değişiklik olduğunu ya da kaymanın nedenini ortaya koyan bir sonuç olarak değil."
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 208,
+   "problem": "“Çağlar 225.000, 500.000 ve 700.000'deki yükseklik aralıklarıdır” obscures that those three heights are cutoffs between groups. “Ortalama son gün fazlası %5,1 daha yavaştı” makes the excess itself the thing that slowed.",
+   "fix": "2018–2021 grubunda (500.000'den 699.999'a kadar olan bloklar; gruplar 225.000, 500.000 ve 700.000 blok yüksekliklerinde ayrılır), test edilen yarıda son gün bloklar eğilime göre ortalama %5,1 daha yavaş geldi (49 dönem)."
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 209,
+   "problem": "“Aynı karşılaştırmayı dönem ortasında çıkarmak” makes the middle of the period sound like when the subtraction is performed. It identifies which comparison is subtracted.",
+   "fix": "<b>Son iki saat:</b> Bir dönemin son 12 bloğu son günün geri kalanıyla karşılaştırıldı. Bu sonuçtan dönem ortasında yapılan aynı karşılaştırmanın sonucu çıkarılınca −%0,6 elde edildi (bootstrap aralığı −%5,7 ile +%4,8 arası)."
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 210,
+   "problem": "“Sınır değişimleri” can mean changes to the boundary itself. The English describes changes in computing power or actual block spacing at the transition between periods. “Giren” and “çıkan” also obscure which intervals are meant.",
+   "fix": "<b>H2'yi başka ne etkiler:</b> Önceki blok ile son blok arasındaki sürenin uzaması veya son blok ile sonraki blok arasındaki sürenin kısalması, saat değişmeden de ölçüm değerini yükseltir. Dönem geçişinde hesaplama gücünün değişmesi, havuzların veya blok şablonlarının zamanlama uygulamaları ya da iki komşu bloktan birinin zaman damgasındaki hata da aynı sonucu doğurabilir. Dönem geçişindeki gerçek blok aralıklarının değişmesi ve hesaplama gücündeki ilgisiz değişimler de herhangi bir stratejik davranış olmadan ölçüm değerlerini değiştirebilir."
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 212,
+   "problem": "“Kod belirleyicidir” means the code is decisive or determines something. The claim is that the same input always yields the same output.",
+   "fix": "Kod deterministiktir: yayımlanan blok tablosuyla yeniden çalıştırıldığında aynı çıktıyı birebir üretir."
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 215,
+   "problem": "“Boşluklar yalnızca birkaç yarılanma daha sonra ortaya çıkıyor” reads as a prediction about what will happen. The English attributes the result to the cited model.",
+   "fix": "<a href=\"https://arxiv.org/abs/2610.22451\">Kılıç ve Akar</a>, ücretlere bağlı madencilik boşluklarının hangi koşullarda ortaya çıkacağını modelliyor. Modelde, 2026 koşullarında böyle bir boşluk görülmüyor; boşluklar ancak birkaç yarılanma daha geçtikten sonraki koşullarda görülüyor."
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 220,
+   "problem": "“Dönem uzun sürer … blok bulur” renders the consequences of the hypothetical shutdown as plain statements and drops the comparison in “run long.”",
+   "fix": "Dönem normalden uzun sürerdi ve sonraki iki hafta boyunca birim iş başına biraz daha fazla blok bulunurdu."
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 228,
+   "problem": "“Kayıtlı zaman gecikmesi” can mean a delay in recording a time. The chart title refers to the value written on the block being later than expected.",
+   "fix": "Bitcoin'de blokların yavaşlaması da bloklara yazılan zamanların ileri kayması da önem eşiğinin çok altında kaldı"
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 229,
+   "problem": "“Her sonucun ulaştığı, önem taşıyacak büyüklüğün yüzdesi” can suggest that every result reached the meaningful size. The chart shows how far each result got toward its own threshold.",
+   "fix": "Test edilen 235 dönemde her sonuç, önemli sayılacak etkinin yüzde kaçına ulaştı?"
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 230,
+   "problem": "“Kendi bitiş çizgisinin bir oranı” and “bloklardaki geç zamanlar” do not make clear what the percentages refer to: each measured effect as a share of its own threshold.",
+   "fix": "Her çubuk, ölçülen etkinin kendi eşiğinin yüzde kaçına ulaştığını gösterir. %100'deki kesik çizgi, önceden önemli sayılacak en küçük etki olarak belirlenen eşiği gösterir. Blokların yavaşlaması kendi eşiğinin %32'sine, bloklara yazılan zamanların ileri kayması kendi eşiğinin %12'sine ulaştı. Birimler farklı olduğu için bu iki oranı birbiriyle karşılaştırmayın."
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 236,
+   "problem": "“Kendi bitiş çizgisinin bir oranı” and “bloklardaki geç zamanlar” do not make clear what the percentages refer to: each measured effect as a share of its own threshold.",
+   "fix": "Her çubuk, ölçülen etkinin kendi eşiğinin yüzde kaçına ulaştığını gösterir. %100'deki kesik çizgi, önceden önemli sayılacak en küçük etki olarak belirlenen eşiği gösterir. Blokların yavaşlaması kendi eşiğinin %32'sine, bloklara yazılan zamanların ileri kayması kendi eşiğinin %12'sine ulaştı. Birimler farklı olduğu için bu iki oranı birbiriyle karşılaştırmayın."
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 246,
+   "problem": "“Kendi çubuğuyla karşılaştırın” directs the reader to compare a dot with a plotted bar. Here “bar” is the threshold for that test, not a graphical object associated with the dot.",
+   "fix": "İki test farklı birimlerle ölçülür (yavaşlama logaritmik ölçekte, zaman damgası kayması saniye cinsinden); bu yüzden her noktayı yalnızca ilgili testin eşiğiyle karşılaştırın."
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 268,
+   "problem": "“Eğiliminin yaklaşık %1,5 içinde” can mean a share of the trend, rather than a deviation from it, and “son günü yükseltme” obscures that the plotted value would rise.",
+   "fix": "Gün gün bakıldığında, iki haftalık profil neredeyse düzdür: her günün değeri eğilimden en fazla yaklaşık %1,5 sapar. Ayardan önce bir yavaşlama olsaydı son günün değeri muhtemelen yükselirdi. Ancak düz çizgi son günü de hesaba kattığından yalnızca sonda görülen bir yükselişin bir kısmını, daha önceki günlere yayılan bir yükselişi ise bütünüyle yansıtabilir."
+  },
+  {
+   "id": "F53",
+   "severity": "major",
+   "segment": 269,
+   "problem": "“Saatte küçük bir itme” suggests that someone physically changed a clock. This section reports a small shift in recorded timestamps without attributing a cause.",
+   "fix": "Bloklara yazılan zamanlarda küçük bir ileri kayma"
+  },
+  {
+   "id": "F54",
    "severity": "critical",
    "segment": 270,
-   "problem": "“OpenTimestamps kanıtı ... ile birlikte donduruldu” says the timestamp proof was frozen alongside the protocol. The stated sequence is that the manifest was frozen first and its timestamp was then attested.",
-   "fix": "<b>Protokol:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), sentetik testler ile bölme dosyasını da listeleyen <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a> manifest dosyasında (SHA-256 <code>4826cc57…d59d</code>) donduruldu. Manifestin <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps kanıtı</a> da sunuluyor."
+   "problem": "“Sıfırı dışarıda bırakmak ayrı bir dondurulmuş karar değildi” sounds like a decision to exclude zero from the analysis. The limitation is that an interval excluding zero was not a separate decision criterion in the frozen protocol.",
+   "fix": "Aralık sıfırı içermiyor. Ancak aralığın sıfırı dışarıda bırakması dondurulmuş protokolde ayrı bir karar ölçütü değildi ve keşif yarısında aynı örüntü görülmedi (−48 saniye; aralık sıfırı içeriyordu). Kaymanın nedenini saptamış değiliz."
+  },
+  {
+   "id": "F55",
+   "severity": "critical",
+   "segment": 273,
+   "problem": "“Kendisinin de yukarı çektiği (+%1,4) … çizgi” attaches +%1,4 to how far the last day pulls up the line. It is the last day's value relative to the fitted line. “Son gün … ilk bloğuna girer” also obscures where the last measurement window ends.",
+   "fix": "Son günün ölçümü bir sonraki dönemin ilk bloğuna kadar uzanır. Bu profil betimleyicidir ve testten farklı bir şeyi ölçer: grafikte son günün değeri, on dört günün tamamına uydurulan düz çizgiye göre +%1,4'tür. Son günün değeri de çizgiyi yukarı çeker. Testte ise son gün, önceki beş günün eğilimiyle karşılaştırılır ve dönem ortasında yapılan aynı ölçüm çıkarılır (+%1,6)."
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 274,
+   "problem": "“Önceki yarı” sounds like the earlier chronological half, but the halves are interleaved. “Yakındaki kayıtlı zamanlar” leaves unclear that the comparison uses times written on nearby blocks.",
+   "fix": "Yıl grupları betimleyicidir ve ayrı ayrı test edilmedi; önce incelenen keşif yarısında yıl gruplarına göre farklı değerler elde edildi. “Daha geç” ifadesi gerçek zamana değil, yakın bloklara yazılan zamanlara göre ölçülen farkı belirtir."
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 277,
+   "problem": "“Sınırdaki madencilik yazılımı” suggests software located at a boundary, and “bunlardan birini” does not clearly convey that either gap pattern could have that explanation.",
+   "fix": "Önceki blok ile son blok arasındaki sürenin uzaması ya da son blok ile sonraki blok arasındaki sürenin kısalması ölçüm değerini yükseltir. Dönem geçişinde madencilik yazılımı veya madencilik havuzlarının uygulamaları bu iki durumdan herhangi birine yol açabilir."
+  },
+  {
+   "id": "F58",
+   "severity": "critical",
+   "segment": 279,
+   "problem": "“Bunları ayırt etmenin yolu … karşılaştırmaktır” presents the proposed comparison as an established way to distinguish the explanations. The English presents it hypothetically and says what it could reveal.",
+   "fix": "Bu olasılıkları birbirinden ayırmaya yardımcı olabilecek bir karşılaştırma, her ayarın hemen öncesi ve sonrasında havuz bazında blok sayılarını ve zaman damgalarını, diğer düğümlerin bağımsız olarak kaydettiği blok varış zamanlarıyla karşılaştırmak olurdu. Bu, ortalamanın gizlediği davranışı ortaya çıkarabilir, ancak niyeti kanıtlayamaz."
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 281,
+   "problem": "“Ortak bir ödül” can be mistaken for a separate block reward, and “özel bir maliyet” sounds like a special charge. The English contrasts a benefit shared by miners with a cost borne by whoever slows down.",
+   "fix": "Bitcoin'in zorluk kuralı, madenciler birlikte yavaşlarsa hepsine ortak bir yarar sağlar; yavaşlamanın bedelini ise yavaşlayanlar üstlenir."
+  },
+  {
+   "id": "F60",
+   "severity": "major",
+   "segment": 283,
+   "problem": "“Bitcoin elinde bulunduruyor” obscures the reader-facing condition. “Zaman damgası itmesi” obscures the measured shift, and “buna yöneliktir” gives the proposed fix an unclear antecedent.",
+   "fix": "Bitcoin'i elinizde bulunduruyor ya da kullanıyorsanız, zorluk ayarı blokların yaklaşık her on dakikada bir gelmesini sağlayan kurallardan biridir. Bu çalışma, ağ genelinde ortalama olarak önemli sayılacak büyüklükte ne bir yavaşlama ne de zaman damgalarında bir ileri kayma saptadı. Bu, kurala yönelik bir saldırının imkânsız olduğu anlamına gelmez. <a href=\"https://bips.dev/54\">BIP 54</a>, time-warp saldırısını önlemek için önerilmiştir; bu çalışma öneriyi test etmez."
   }
  ],
  "could_not_verify": [
-  "The segment list does not identify which charts are marked page-only and therefore exempt from the standalone requirement."
+  "The exact Turkish headings on linked pages not supplied, or whether those links resolve to the intended headings.",
+  "The rendered chart layouts and whether the corrected labels and alt text are paired with the intended chart in each reuse."
  ],
- "responses": {},
- "carried_over": [
-  {
-   "from_translation_sha256": "f7f34c57d4976f8478bb36fa8952845d120b67569fff7c96fc28c44d68b59131",
-   "date": "2026-12-23",
-   "segments": 2,
-   "delta": [
-    27,
-    33
-   ],
-   "reason": "Chart alt text corrected: 1.4% is an average, not a limit on each period"
-  }
- ]
+ "responses": {}
 }

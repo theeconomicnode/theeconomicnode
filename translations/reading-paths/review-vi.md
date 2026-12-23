@@ -1,35 +1,50 @@
 # Translation review: /vi/reading-paths/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `50d85afa130e37c05874657e23c0d882ea819c2885b0a694e099e12be3ad8500`; 16632 tokens in, 6545 out; about $0.05.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `0635a8e09fd603431809a2c314cb422509b1344c687355025c1583f4ef3b272c`; 16938 tokens in, 7041 out; about $0.10.
 
 ## Verdict
 
-Only after the fixes below. The description weakens a limitation, and several study summaries blur what was measured or what the comparison was based on. Two linked titles also lose the English’s past-time framing.
+Only after the fixes below. The Vietnamese description weakens a limitation, a study summary loses an equality comparison, and two translated study titles omit details that remain visible only in English. Several other passages need clarification to preserve what the studies measured or could not rule out.
 
 ## Findings
 
-- **F1** (critical, segment 2): “Không cho thấy gì” describes what the studies do not show, not what they cannot show. The description also drops “plain” from “a plain question.”  
-  Proposed fix: Lần đầu ghé trang? Hãy bắt đầu bằng một câu hỏi đơn giản về tiền, chẳng hạn bitcoin được chi tiêu (chuyển đi, không nhất thiết để thanh toán) hay được để dành, rồi xem các nghiên cứu của chúng tôi đã phát hiện điều gì và không thể cho thấy điều gì.
-- **F2** (major, segment 24): In a standalone title, “các coin lớn di chuyển nhanh hơn” can sound as though individual transfers are faster. The comparison is about how often coins containing different amounts of bitcoin move.  
-  Proposed fix: [Trên mạng Bitcoin, các coin chứa nhiều bitcoin được chuyển đi thường xuyên hơn các coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp]
-- **F3** (critical, segment 25): “Tính theo lượng nắm giữ” leaves the denominator unclear and can suggest what users hold. The comparison is relative to the amount of bitcoin in each coin-size group.  
-  Proposed fix: Tính theo lượng bitcoin có trong mỗi nhóm coin, bitcoin trong các coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn nhiều so với bitcoin trong các coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp mạnh kể từ giai đoạn 2014–19.
-- **F4** (major, segment 29): Read on its own, “các coin nhỏ” does not explain that size means the amount of bitcoin in each coin. The compressed “so với các coin cùng tuổi trước đây” also makes it less clear that the comparison is with how often coins of the same age moved in the past.  
-  Proposed fix: Trên mạng Bitcoin, các coin chứa ít bitcoin được chi tiêu (tức được chuyển đi, không nhất thiết để thanh toán) thường xuyên hơn so với tần suất chi tiêu trước đây của các coin cùng tuổi, trong khi bitcoin nói chung được chi tiêu ít hơn. Vẫn chưa xác định được bao nhiêu phần của kết quả này chỉ là do các coin đã tồn tại lâu hơn.
-- **F5** (major, segment 30): “Bitcoin hiện có được chi tiêu nói chung” can read as a statement about bitcoin that exists today rather than about spending frequency across the bitcoin already in existence in the periods studied.  
-  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu xem xét tần suất chi tiêu tính chung cho lượng bitcoin đã có, đồng thời đặt câu hỏi liệu có phải các coin chỉ đơn giản là đã tồn tại lâu hơn hay không.
-- **F6** (major, segment 44): “Bitcoin đôi khi chạy chậm” can read as a general claim about how Bitcoin operates now. The standalone English title asks about occasions in the past.  
-  Proposed fix: [Đã có lúc mạng Bitcoin hoạt động chậm. Khi đó, phí giao dịch có tăng không?]
-- **F7** (major, segment 45): “Nhóm giá rẻ của thị trường phí tăng nhiều nhất” says that a group rose, leaving unclear whether its size, share or fee rate increased. The finding is that fee rates rose most at the low end.  
-  Proposed fix: Từ năm 2016 đến năm 2024, đơn giá phí cao hơn trong những giai đoạn Bitcoin tạo ra ít khối hơn mỗi ngày, và mức tăng lớn nhất thuộc về nhóm giao dịch có đơn giá phí thấp nhất.
-- **F8** (major, segment 53): “Đòi hỏi … phải tuân thủ” and “thưởng cho việc lách chúng” make the contrast sound like a formal obligation paired with an explicit reward for evading it. The English contrasts expected conduct with the incentive to bend the rules when doing so pays.  
-  Proposed fix: Các quy tắc của Bitcoin dựa vào sự tuân thủ của những thợ đào ẩn danh và cạnh tranh với nhau. Khi chính các quy tắc ấy khiến việc lách quy tắc có lợi, liệu thợ đào có làm vậy không?
-- **F9** (major, segment 58): “Bitcoin đôi khi chạy chậm” again loses the past-time framing of the standalone title.  
-  Proposed fix: [Đã có lúc mạng Bitcoin hoạt động chậm. Khi đó, phí giao dịch có tăng không?]
-- **F10** (major, segment 59): “Thời gian giữa các khối” names inter-block intervals as the measure. “Block timing” is broader, and the supplied summary describes the comparison in terms of blocks per day.  
-  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu xem xét nhịp xuất hiện của các khối từ góc nhìn của người dùng: đơn giá phí cao hơn khi các khối xuất hiện chậm hơn.
+- **F1** (critical, segment 2): “Không cho thấy gì” says what the studies do not show, rather than what they cannot show. The description also drops “plain” from “a plain question,” and “Mới đến?” reads like a question about physical arrival.  
+  Proposed fix: Bạn mới ghé trang này? Hãy bắt đầu bằng một câu hỏi đơn giản về tiền, chẳng hạn bitcoin được chi tiêu (tức là được chuyển đi, không nhất thiết để trả cho ai) hay được để dành, rồi xem các nghiên cứu của chúng tôi đã phát hiện được gì và không thể cho thấy điều gì.
+- **F2** (major, segment 10): “Các số tiền ghi trên mạng Bitcoin” adds a restriction to amounts recorded on the network and does not explicitly identify the amounts as amounts of bitcoin. The question is about the currency used as the basis for setting those amounts, not about how the network records them.  
+  Proposed fix: <a href="#dollars">Đồng tiền nào được dùng làm chuẩn để ấn định các số tiền bằng bitcoin?</a>
+- **F3** (critical, segment 21): “Cũng thường” says that both patterns were common but drops the finding that they were equally frequent. “Số đô la tròn” can also mean round figures such as 50 dollars, whereas “whole-dollar amounts” means any integer number of dollars.  
+  Proposed fix: Năm 2025, các coin nhỏ (trị giá dưới 100 đô la) thường có giá trị bằng một số nguyên đô la; tần suất có giá trị tròn khi tính bằng bitcoin cũng cao ngang vậy.
+- **F4** (critical, segment 24): The bracketed Vietnamese title omits the 2014–25 period and uses “Coin lớn” without identifying bitcoin. “Được chi tiêu nhiều hơn” can also be read as a greater amount spent rather than a higher frequency, which segment 25 identifies as the finding.  
+  Proposed fix: Replace the bracketed text with: [Trong giai đoạn 2014–25, các coin bitcoin lớn được chi tiêu thường xuyên hơn các coin nhỏ, nhưng chênh lệch gần đây đã thu hẹp]
+- **F5** (major, segment 29): “Nguyên nhân chưa ngã ngũ” sounds as though a dispute over the cause has yet to be resolved. The English says the reason remains undetermined; the glossary wording is “chưa xác định.”  
+  Proposed fix: Replace “nguyên nhân chưa ngã ngũ” with “nguyên nhân vẫn chưa xác định được”.
+- **F6** (major, segment 30): In “mức độ thường xuyên bitcoin hiện có được chi tiêu nói chung,” “có được chi tiêu” can be read as whether bitcoin can be spent, and “nói chung” does not clearly indicate that the frequency is calculated across existing bitcoin as a whole.  
+  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu xem xét tần suất chi tiêu tính chung cho lượng bitcoin đã có và đặt câu hỏi liệu có phải đơn giản là các coin đã có tuổi cao hơn hay không.
+- **F7** (major, segment 32): As in segment 10, “các số tiền ghi trên mạng Bitcoin” adds a recording condition and obscures that the question concerns the currency used to set amounts of bitcoin. The heading should match the navigation link.  
+  Proposed fix: Đồng tiền nào được dùng làm chuẩn để ấn định các số tiền bằng bitcoin?
+- **F8** (critical, segment 37): The bracketed Vietnamese title drops the example “like $50.” The example remains in the English link text but is missing from the translation that explains what a round dollar figure means.  
+  Proposed fix: Replace the bracketed text with: [Khi quy đổi sang đô la, các số tiền bằng bitcoin có khớp với những mức tròn như 50 đô la không?]
+- **F9** (major, segment 38): “Rơi vào mốc đô la tròn nhiều hơn so với các số tiền lân cận” does not clearly compare how often the two groups of amounts occur. It can be read as comparing the sizes of the amounts instead.  
+  Proposed fix: Từ năm 2020, trong số các số tiền bằng bitcoin trị giá dưới 10.000 đô la, những số tiền có giá trị đúng bằng một mốc đô la tròn xuất hiện thường xuyên hơn những số tiền có giá trị gần mốc đó; các mốc tròn tính theo euro, yên, bảng Anh và nhân dân tệ ít gặp hơn nhiều.
+- **F10** (major, segment 45): “Các khối chậm hơn” can refer to individual blocks being slow to process. The finding concerns blocks arriving less frequently, as the next segment makes clear.  
+  Proposed fix: Từ năm 2016 đến 2024, các khối xuất hiện thưa hơn đi kèm với mức phí cao hơn; các mức phí thấp nhất tăng nhiều nhất.
+- **F11** (major, segment 46): “Nhóm giao dịch rẻ nhất” can be read as transactions involving the smallest amounts rather than transactions that cost the least in fees.  
+  Proposed fix: Replace “và tăng nhiều nhất ở nhóm giao dịch rẻ nhất” with “và tăng nhiều nhất ở nhóm giao dịch có phí thấp nhất”.
+- **F12** (major, segment 47): “Giữ lại chỗ trong khối” can mean reserving block space for later use. The limitation concerns miners deliberately leaving some space unused and that behavior potentially not appearing in the aggregate figures.  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu không thể cho thấy rằng các nhóm thợ đào không bao giờ cố ý để trống một phần chỗ trong khối; nếu một nhóm làm vậy, việc đó có thể không thể hiện trong các số liệu tổng hợp này.
+- **F13** (major, segment 49): “Mỗi lần chi tiêu một coin đều phát sinh phí” can imply a separate fee for each coin moved. The English attaches the fee to each spend, not to each individual coin.  
+  Proposed fix: Replace “Mỗi lần chi tiêu một coin đều phát sinh phí” with “Mỗi lần chi tiêu đều có phí”.
+- **F14** (major, segment 53): “Đòi hỏi … phải tuân thủ chúng” turns “ask … to behave” into a strict compliance requirement. The English describes the behavior the rules rely on without saying that the rules compel it.  
+  Proposed fix: Các quy tắc của Bitcoin trông cậy vào việc những thợ đào ẩn danh đang cạnh tranh với nhau sẽ hành xử đúng mực. Khi lách quy tắc đem lại lợi ích, liệu thợ đào có làm vậy không?
+- **F15** (major, segment 55): “Thời gian khối” does not identify the actual intervals between blocks and can be mistaken for the recorded times on blocks. The English distinguishes the two measurements.  
+  Proposed fix: Trong 235 chu kỳ hai tuần của Bitcoin, số liệu trung bình trên toàn mạng không cho thấy kiểu biến động nào đủ lớn để đáng kể, dù xét khoảng thời gian giữa các khối hay thời điểm được ghi trên từng khối.
+- **F16** (major, segment 56): “Bẻ cong quy tắc” can suggest changing the rule itself. The study tests whether miners coordinated to bend the existing rule, not whether they rewrote it.  
+  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra xem các thợ đào có phối hợp để lách quy tắc điều chỉnh lại độ khó khai thác mỗi hai tuần hay không.
+- **F17** (major, segment 57): “Một nhóm thợ đào hành động đơn lẻ” can be read as miners within the group acting individually. The limitation is that the study cannot rule out one group acting independently of other miners, even if its own members coordinate.  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu không thể loại trừ khả năng một thợ đào hoặc một nhóm thợ đào hành động mà không phối hợp với các thợ đào khác, cũng không thể loại trừ những tác động nhỏ hơn ngưỡng mà chúng tôi đã định trước là đáng kể.
+- **F18** (critical, segment 67): “Một câu trả lời” preserves the number of answers but omits that the answer is one sentence long.  
+  Proposed fix: Replace “một câu trả lời” with “một câu trả lời gói gọn trong một câu”.
 
 ## Could not verify
 
-- Whether the Vietnamese attribute translations in segments 13–15 replace the English title attributes shown in segment 12 on the rendered page.
-- Whether the linked study titles match the titles on the destination pages; only the link labels were supplied.
+- Whether the Vietnamese attribute translations in segments 13–15 are inserted into the rendered tooltips; the HTML supplied in segment 12 retains the English title attributes.

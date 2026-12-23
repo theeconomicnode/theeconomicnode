@@ -1,68 +1,95 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "es",
- "translation_sha256": "7aa231d766a8a27f4f9be6669631eaf12f518418cf737dafc5000527e7c7172d",
- "source_sha256": "3d305c4107dd316d299a745f7d3e58db0804401b827509f9ce1dc07c545eff5a",
+ "translation_sha256": "d30e5fc5aaf34d479235a504df18d20219bd64ff7af89ec6ebd340e61d67fc0f",
+ "source_sha256": "d4f546babfac159f2573b6903ad96f6b2677bb20fdfa32379952a0045a17be56",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33321,
- "tokens_in": 8324,
- "tokens_out": 1458,
- "cost_usd": 0.0156,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67323,
+ "tokens_in": 16288,
+ "tokens_out": 3955,
+ "cost_usd": 0.0721,
  "usage": {
-  "prompt_tokens": 8324,
-  "completion_tokens": 1458,
-  "total_tokens": 9782,
+  "prompt_tokens": 16288,
+  "completion_tokens": 3955,
+  "total_tokens": 20243,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1367,
+   "reasoning_tokens": 2798,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The supplied Spanish text is faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
- "findings": [],
- "could_not_verify": [
-  "The referenced code examples were not included, so they could not be checked for preservation."
- ],
- "responses": {},
- "carried_over": [
+ "verdict": "Solo después de aplicar las correcciones indicadas. La explicación del cálculo debe distinguir entre sumar las columnas y calcular la proporción, y la traducción debe dejar claro que lo redondo era el importe de las monedas o salidas, no las monedas o salidas en sí.",
+ "findings": [
   {
-   "from_translation_sha256": "9cf164e83a77bf87ae65bdd3cda416e8dd4dd8fdbf46c20f956882de37c732d6",
-   "date": "2026-12-21",
-   "segments": 12,
-   "delta": [
-    1,
-    4,
-    5,
-    6,
-    8,
-    9,
-    16,
-    44,
-    47,
-    53,
-    54,
-    62
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "id": "F1",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "«Haga una pequeña suma» indica que, tras sumar las columnas, hay que hacer otra adición. «Do one small sum» se refiere aquí a un cálculo sencillo, que el segmento 13 especifica como una resta seguida de una división.",
+   "fix": "«En una hoja de cálculo, seleccione las filas de 2025 correspondientes a los importes pequeños, sume por separado los valores de cada una de las tres columnas y haga un cálculo sencillo: obtendrá 3.9 %, la misma cifra que presenta el estudio.»"
   },
   {
-   "from_translation_sha256": "1b1a12bc37bcd213da45e72626075360728b7995f4e94472a98c7f1e4efedd66",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "id": "F2",
+   "severity": "major",
+   "segment": 12,
+   "problem": "«Sume las columnas» puede entenderse como sumar las tres columnas entre sí. Para el cálculo siguiente se necesita un total por separado para cada columna.",
+   "fix": "«Sume por separado los valores de cada columna: <code>n</code>, <code>usd_near</code> y <code>usd_bg</code>.»"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 13,
+   "problem": "«Monedas […] que eran redondas en dólares» atribuye a las monedas una propiedad de su importe expresado en dólares.",
+   "fix": "«Debería obtener 3.9 %: la proporción de estas monedas (piezas separadas de bitcoin) cuyo importe era redondo en dólares, una vez descontadas las coincidencias debidas al azar. Esa es la cifra del estudio.»"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 25,
+   "problem": "«10 000 sats» es la primera aparición de «sats» en la página, pero no se explica qué unidad representa.",
+   "fix": "Antes de la primera mención de «10 000 sats», añada: «Un sat es la cienmillonésima parte de un bitcoin.»"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 26,
+   "problem": "«El redondeo en dólares se ajusta» sugiere que se ajusta una operación de redondeo aplicada a los importes. Lo que se corrige por azar es la proporción observada de importes cercanos a una cifra redonda.",
+   "fix": "«Al calcular la proporción de importes cercanos a una cifra redonda en dólares, se descuentan las coincidencias debidas al azar: la proporción neta es <code>(usd_near − usd_bg / 2) / n</code>, porque algunos importes caen cerca de una cifra redonda en dólares por casualidad.»"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 29,
+   "problem": "«Eran redondas en dólares» y «eran múltiplos» aplican esas propiedades a las salidas, cuando corresponden a sus importes. Los porcentajes siguen siendo proporciones del recuento de salidas.",
+   "fix": "«El primer hallazgo del estudio dice: “Entre las salidas pequeñas (menos de 100 dólares) de transacciones simples en 2025, el 3.9 % tenía un importe redondo en dólares (descontadas las coincidencias debidas al azar) y el 2.0 % tenía un importe múltiplo de 10 000 sats”. Otro hallazgo añade que el importe del 5.6 % de esas salidas era múltiplo de 1000 sats. Cada uno de los ejemplos siguientes reproduce las tres cifras.»"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 41,
+   "problem": "«Transacciones por lotes» puede entenderse como varias transacciones procesadas juntas. Aquí se compara la categoría de transacciones cuya estructura corresponde a pagos por lotes.",
+   "fix": "«Cambie <code>shape</code> a <code>batch</code> para ver en qué se diferencian las transacciones de la categoría de pagos por lotes»."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 44,
+   "problem": "«A partir de ella» puede remitir a la sección citada, en vez de indicar que las limitaciones se aplican a todo lo que se haga con los datos.",
+   "fix": "«Cada limitación de la sección «Lo que no muestra» del estudio se aplica a todo lo que usted elabore con esos datos.»"
   }
- ]
+ ],
+ "could_not_verify": [
+  "No se proporcionó el encabezado de la sección en la versión española del estudio, por lo que no pude comprobar si «Lo que no muestra» coincide literalmente con él.",
+  "Los bloques de código de los ejemplos no se incluyeron entre los segmentos; solo pude revisar el código en línea proporcionado."
+ ],
+ "responses": {}
 }

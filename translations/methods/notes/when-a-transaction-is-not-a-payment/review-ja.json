@@ -1,110 +1,158 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "ja",
- "translation_sha256": "0f4046fe60db0be5efc8e536040a65292fae193ac01de72a4fbf3cd6923b41b1",
- "source_sha256": "5d45784438aacde74eb5cf1aa64b91ed80215489b89cbffc84936e358e842311",
- "round": 3,
+ "translation_sha256": "232a8a24577515c99ab3f5da202a8cba98d974c6aed467acc46d77045541b462",
+ "source_sha256": "51ce55dabcea20cb5bb559f8759ad406aabaccef7e3421682d037eee772e5563",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-13",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 29556,
- "tokens_in": 7536,
- "tokens_out": 4438,
- "cost_usd": 0.0297,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 69467,
+ "tokens_in": 16692,
+ "tokens_out": 9323,
+ "cost_usd": 0.1266,
  "usage": {
-  "prompt_tokens": 7536,
-  "completion_tokens": 4438,
-  "total_tokens": 11974,
+  "prompt_tokens": 16692,
+  "completion_tokens": 9323,
+  "total_tokens": 26015,
   "prompt_tokens_details": {
-   "cached_tokens": 2347,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3711,
+   "reasoning_tokens": 7136,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish a result-type label from a result, preserve the explanation of how transactions spend outputs, and state more precisely what the data and the structural classification cannot identify.",
+ "verdict": "Only after the fixes below. The title and description need to make sense to Japanese readers without the article, and several passages need corrections to preserve what the study counted, what the record cannot tell us, and which claims are hypothetical.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 7,
-   "problem": "「結果の種類も持たず」 reads as another way of saying the note has no results. The English makes a separate point: the note is not assigned a result-type label.",
-   "fix": "<b>方法ノート：方法論の説明であり、実証的な知見ではありません。</b>私たちの仕事の進め方を説明するものです。結果は報告せず、結果の種類を示すラベルも付かず、研究としても数えません。"
+   "segment": 1,
+   "problem": "The standalone title leaves 「トランザクション」 unexplained. A reader unfamiliar with Bitcoin may not know how it differs from 「支払い」, the distinction the title is asking about.",
+   "fix": "ビットコインで資金を動かす処理（トランザクション）が、必ずしも支払いではないのはなぜでしょうか？"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 9,
-   "problem": "「以前の出力（その入力）を使い」 says the transaction uses earlier outputs, without making clear that it spends them. This distinction matters in an explanation of transaction mechanics.",
-   "fix": "ビットコインのトランザクションは、過去の出力を入力として消費し、新しい出力を作ります。"
+   "segment": 2,
+   "problem": "The standalone description leaves 「トランザクション」 and 「自分のコイン」 unexplained. In particular, 「コイン」 could be read as a currency rather than one separate piece of bitcoin.",
+   "fix": "Replace 「一つのトランザクションで」 with 「一つのトランザクション（資金を動かす処理の単位）で」 and 「自分のコイン」 with 「自分のコイン（ひとまとまりのビットコイン）」."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 17,
-   "problem": "「パターンの組み合わせは一定ではありません」 suggests that which patterns occur together changes. Here, “the mix” refers to how common the different patterns are relative to one another.",
-   "fix": "これらのパターンの構成比は一定ではありません。"
+   "segment": 2,
+   "problem": "「送り主におつりを戻す」 classifies the returned funds as change. The English description says only that money can go back to the sender.",
+   "fix": "送り主に資金を戻すことも"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 26,
-   "problem": "「どのような用途のトランザクションが混在し得るかは絞れます」 says that shape can rule out some possible uses, and 「個々のトランザクションの目的までは」 limits the caveat to individual transactions. The English says only that shape narrows the mix and does not identify purpose.",
-   "fix": "形による分類で混在の幅は狭まりますが、形から目的を特定することはできません。"
+   "severity": "major",
+   "segment": 4,
+   "problem": "The headline repeats 「トランザクション」 without giving a general reader enough context to distinguish it from 「支払い」.",
+   "fix": "ビットコインで資金を動かす処理（トランザクション）が、必ずしも支払いではないのはなぜでしょうか？"
   },
   {
    "id": "F5",
+   "severity": "major",
+   "segment": 9,
+   "problem": "In 「トランザクションと、それが作る個別の金額であり、これを私たちは出力（アウトプット）またはコインと呼びます」, 「これ」 can refer to both transactions and amounts. Only the separate amounts are outputs or coins. This first use of 「コイン」 in the body also needs to identify it as a separate piece of bitcoin.",
+   "fix": "ビットコインの記録には、トランザクションと、それぞれのトランザクションが作る個別の金額が載っています。私たちは、その一つひとつの金額を出力（アウトプット）またはコイン（ひとまとまりのビットコイン）と呼びます。"
+  },
+  {
+   "id": "F6",
    "severity": "critical",
-   "segment": 29,
-   "problem": "「データではそれを切り分けられない」 leaves it unclear whether 「それ」 refers to change outputs or to the shifts in the two shares. The English states that the data cannot separate change from the other outputs.",
-   "fix": "そしてデータからはお釣りの出力を他の出力と区別できないことを明記しています。"
+   "segment": 9,
+   "problem": "「ほかの人なら『支払い』や『人』と言う」 makes other writers’ choice of words sound definite. The English says they might use those words.",
+   "fix": "そのため私たちの研究では、ほかの人なら「支払い」や「人」と書くかもしれないところでも、「出力」や「トランザクション」と書きます。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 10,
+   "problem": "「チェーン」 appears for the first time without identifying it as Bitcoin’s public record.",
+   "fix": "チェーン（ビットコインの公開記録）に実際に載るもの"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 11,
+   "problem": "The first use of 「使い」 for “spends” does not explain that this is an on-chain movement, not necessarily a payment. That distinction is central to the note.",
+   "fix": "ビットコインのトランザクションは、以前の出力（その入力）を使い、新しい出力を作ります。ここで出力を「使う」とは、資金をオンチェーンで動かすことで、必ずしも誰かに支払うことではありません。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「100,000 sats」 introduces the unit without explaining what a sat is, leaving a reader unfamiliar with Bitcoin unable to place the amounts in the example.",
+   "fix": "100,000 sats（sat はビットコインの一億分の一）のコインから30,000 satsを支払うには"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 15,
+   "problem": "「小さなコイン」 and 「大きな出力」 can be read as referring to the size of the coins or output data rather than to the bitcoin amounts. The glossary specifies 「少額のコイン」.",
+   "fix": "少額のコインを多数持つウォレットは、それらを金額がより大きい一つの出力にまとめることができます。"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 17,
+   "problem": "「Lightning」 appears without its required first-use gloss, and 「カストディアル口座」 does not tell a general reader that a provider holds the funds. Together these terms obscure which payments are not directly visible in the record.",
+   "fix": "さらに、オンチェーンにはまったく現れない支払いもあります。Lightning（個々の支払いをチェーンに記録せずにビットコインを送る仕組み）を使った支払いや、事業者が資金を預かる口座内での支払いは、そのための資金を供給したり決済したりするトランザクションを通じてしか見えません。"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 19,
+   "problem": "The added gloss 「マイナーへの新規発行分を支払うトランザクション」 makes new issuance sound like the defining feature of the excluded transaction. A coinbase transaction is how the miner claims the block’s reward, which can include fees as well as newly issued bitcoin.",
+   "fix": "コインベーストランザクション（ブロックを作ったマイナーが新規発行分や手数料を受け取るためのトランザクション）の出力でもないもの"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 21,
+   "problem": "「出力（百万）」 does not make clear that the column counts individual outputs rather than totaling the bitcoin they contain.",
+   "fix": "出力数（単位：百万件）"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 26,
+   "problem": "「ドル建て金額のバッチ出金」 can be read as withdrawals formally denominated in dollars. The alternative explanation concerns batched withdrawals with the relevant dollar values; it does not require that the withdrawal amounts were set in dollars.",
+   "fix": "単に、まとめて処理された出金のうち、ドルで見ると切りのよい金額のものが増えただけかもしれません。"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 28,
+   "problem": "「どのような用途のトランザクションが混在し得るかは絞れます」 implies that shape can rule out some purposes. The English says that grouping by shape narrows the mix, not that it determines which purposes are possible.",
+   "fix": "形で分類すれば、分析対象に含まれるトランザクションの構成を絞り込めます。ただし、個々のトランザクションの目的は特定できません。"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "「それ自体が一つの傾向を持ち込んでしまいます」 presents a trend as a consequence that occurs. The English says it would be introduced if the study used those heuristics, which it does not.",
+   "fix": "ウォレットのソフトウェアが変わるにつれて、誤り率も時間とともに変わります。そのような経験則を指標に使えば、誤り率の変化が指標に別の傾向を持ち込むことになります。"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "「その経験則が結果を決めてしまうからです」 drops the explicit hypothetical force of “the rule would decide the result.”",
+   "fix": "その経験則を使えば、経験則そのものが結果を決めることになるからです。"
   }
  ],
  "could_not_verify": [
-  "Whether the description in segment 2 is displayed on the page before segment 5, which determines where the glossary’s first-use form 出力（アウトプット） belongs.",
-  "The table’s data rows and the script body, neither of which was supplied."
+  "Segment 36: The translated studies’ headings were not supplied, so I could not verify that 「示していないこと」 exactly matches the heading used for “What it doesn’t show.”",
+  "Segments 9 and 43: The linked study’s Japanese page was not supplied, so I could not verify that the bracketed Japanese title matches its published title."
  ],
- "responses": {
-  "F1": "rejected: round 3 (last); nuance; 結果の種類も持たず renders 'carries no result type' and is read as a separate clause",
-  "F2": "rejected: round 3 (last); 使い follows the English plain 'uses'; spending is explained in the next sentence",
-  "F3": "rejected: round 3 (last); 組み合わせ is a fair rendering of 'the mix'; the table that follows shows the shares",
-  "F4": "rejected: round 3 (last); the translation says shape narrows which uses may be mixed in each group and does not identify the purpose, which is what the English says",
-  "F5": "rejected: round 3 (last); the English has the same 'it' ('the data cannot separate it'); それ refers to the change just named"
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "7b41549ced2a2c46e72c31964fd273a84f54fc5830b07e719c9f3ee619500a59",
-   "date": "2026-12-21",
-   "segments": 11,
-   "delta": [
-    1,
-    4,
-    5,
-    6,
-    8,
-    9,
-    19,
-    43,
-    49,
-    50,
-    58
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "1b775d1195ff7dbe1fc636889f754933a00aa89c9de3bc42395eeff0d550dcd7",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
-  }
- ]
+ "responses": {}
 }

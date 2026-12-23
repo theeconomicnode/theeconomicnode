@@ -1,70 +1,73 @@
 {
  "page": "/about/",
  "lang": "ja",
- "translation_sha256": "1f0771dd8320db78547b5ff19fe86d678129c10244b380ed548610196c201bd0",
- "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 4,
+ "translation_sha256": "e062eb3d373a1300b9776f1062169e64b262a52bf048b45050f68ece6884104d",
+ "source_sha256": "afa1b262e394227da5236d8bb62cc9eea37eb5c23c99c877cdc3cfae29e8e576",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 48760,
- "tokens_in": 11227,
- "tokens_out": 1437,
- "cost_usd": 0.0368,
+ "bytes_sent": 67597,
+ "tokens_in": 15953,
+ "tokens_out": 5449,
+ "cost_usd": 0.0864,
  "usage": {
-  "prompt_tokens": 11227,
-  "completion_tokens": 1437,
-  "total_tokens": 12664,
+  "prompt_tokens": 15953,
+  "completion_tokens": 5449,
+  "total_tokens": 21402,
   "prompt_tokens_details": {
-   "cached_tokens": 10691,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1024,
+   "reasoning_tokens": 4720,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish decisions referred to the Founder from delegated authority, preserve the distinction between AI review and individual checks, and state plainly that funders and clients have no decision-making authority over the research.",
+ "verdict": "Only after the fixes below. The translation should state the founder’s current holdings and the limits on funder and client control more explicitly, and preserve the scope of the testing and timestamp disclosures.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 16,
-   "problem": "「自らに委ねられた」 suggests that design authority was delegated to the Founder. The English says the Founder makes the design decisions brought to them for a decision.",
-   "fix": "創設者兼研究ディレクターは、私たちが公開するものに責任を負います。また、判断を求められた設計上の事項について決定を下します。"
+   "segment": 19,
+   "problem": "「ビットコイン関連企業にも投資しています」 can describe an investment activity without clearly disclosing that the founder currently holds investments in those companies.",
+   "fix": "創設者の保有資産には、ビットコインに加え、ビットコイン関連企業への投資も含まれます。"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 16,
-   "problem": "「研究を点検する」 uses the same term as 「実際に受けた点検」, making the broader AI review sound like the individual checks listed for each study.",
-   "fix": "研究をレビューする AI システムは、二つ目の別の開発元のものです。"
+   "severity": "critical",
+   "segment": 20,
+   "problem": "「研究の方法、知見、公開を支配することは決してありません」 can be read as ruling out domination while still allowing funders or clients to make some of those decisions. The English rules out their control over all three.",
+   "fix": "資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、研究の方法、知見、公開について決定権を持つことはありません。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 20,
-   "problem": "「研究の方法、知見、公開を支配することは決してありません」 can be read as ruling out outright domination while leaving room for some decision-making control. The English rules out funder or client control over all three.",
-   "fix": "資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、研究の方法、知見、公開に関する決定権は一切ありません。"
+   "segment": 24,
+   "problem": "「検定の計画」 suggests a plan specifically for formal statistical tests. The English says “test plan” without that restriction, and the heading correctly uses 「テスト」.",
+   "fix": "各研究のテスト計画は、結果を確認するための実行に先立って文書化・固定され、研究とともに公開されます。"
   },
   {
-   "id": "F3@r3",
+   "id": "F4",
    "severity": "major",
-   "segment": 39,
-   "problem": "「経済学のより広い範囲に示唆しうる」 makes the broader scope of economics sound like the recipient of a suggestion, rather than the context in which the Bitcoin evidence might have implications.",
-   "fix": "その証拠が経済学のより広い文脈で示唆しうること"
+   "segment": 24,
+   "problem": "In 「記録した場合（タイムスタンプ）」, the parenthesis follows the condition rather than the dated proof. This obscures what the timestamp is.",
+   "fix": "計画の日付入りの証明（タイムスタンプ）をビットコインの公開台帳にも記録した場合は、その証明でいつ記録したかを確認できます。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 47,
+   "problem": "「固定した検定の計画は現在稼働しています」 both narrows the tests to formal statistical tests and makes the plans themselves sound like running software. The point is that the fixed plans are already being put into practice.",
+   "fix": "現在、フルノードを稼働させ、データをスキャンし、固定済みの計画に沿ってテストを実施しています。"
   }
  ],
- "could_not_verify": [],
- "responses": {
-  "F3@r3": "rejected: round 3, nuance only; the English says 'for economics more widely' and the current wording already keeps the three-way split."
- },
- "scope_segments": [
-  16,
-  20
- ]
+ "could_not_verify": [
+  "Segment 18: The English phrase “an early-stage investor in Bitcoin and technology companies” does not unambiguously say whether “Bitcoin” is a separate investment or modifies “companies.” The Japanese can likewise be read as referring to bitcoin itself and technology companies; the intended scope needs author confirmation."
+ ],
+ "responses": {}
 }

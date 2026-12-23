@@ -1,43 +1,59 @@
 {
  "page": "/about/",
  "lang": "vi",
- "translation_sha256": "f5deb8b464e57ac9f2b3c440ad2c4646a8894ea6a1f26de9532c7938433dd12c",
- "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 4,
+ "translation_sha256": "ff5205f23210cbeda828332dfa56ab17419089dde5d4a098183a7276024f1aaf",
+ "source_sha256": "afa1b262e394227da5236d8bb62cc9eea37eb5c23c99c877cdc3cfae29e8e576",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 50528,
- "tokens_in": 11549,
- "tokens_out": 1066,
- "cost_usd": 0.0338,
+ "bytes_sent": 68726,
+ "tokens_in": 15659,
+ "tokens_out": 5773,
+ "cost_usd": 0.089,
  "usage": {
-  "prompt_tokens": 11549,
-  "completion_tokens": 1066,
-  "total_tokens": 12615,
+  "prompt_tokens": 15659,
+  "completion_tokens": 5773,
+  "total_tokens": 21432,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 10691,
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 976,
+   "reasoning_tokens": 5295,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The four segments reviewed are faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
- "findings": [],
- "could_not_verify": [
-  "Whether the gloss for “coin” in segment 35 appears at the term’s first use on the full page."
+ "verdict": "Only after the fixes below. The Vietnamese needs to clarify what the one-minute heading promises, which products The Economic Node does not sell, and what the methods page explains how to verify.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "In “Ai đứng sau dự án này, trong một phút,” the time phrase can be read as saying someone is behind the project for one minute. The English promises a one-minute overview.",
+   "fix": "Một phút tìm hiểu ai đứng sau dự án này"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 20,
+   "problem": "In “không bán các sản phẩm tài chính, trao đổi tài sản, lưu ký hay phân tích,” the last three items can read as separate activities the project does not perform. The English lists four categories of products it investigates but does not sell.",
+   "fix": "The Economic Node không bán các sản phẩm mình nghiên cứu thuộc những nhóm sau: sản phẩm tài chính, sản phẩm phục vụ việc trao đổi tài sản, sản phẩm lưu ký và sản phẩm phân tích."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Cách thực hiện việc xác minh này” says how to perform an unspecified verification. The English says the methods page explains how to verify an individual timestamp.",
+   "fix": "<a href=\"/methods/\">Phần phương pháp của chúng tôi</a> giải thích cách xác minh một dấu thời gian như vậy."
+  }
  ],
- "responses": {},
- "scope_segments": [
-  19,
-  35,
-  45,
-  46
- ]
+ "could_not_verify": [
+  "Segment 18: “an early-stage investor in Bitcoin and technology companies” can mean an investor in bitcoin itself and in technology companies, or an investor in Bitcoin companies and technology companies. The Vietnamese chooses the second reading; the English does not unambiguously establish which is intended."
+ ],
+ "responses": {}
 }

@@ -1,221 +1,417 @@
 {
  "page": "/glossary/",
  "lang": "es",
- "translation_sha256": "d2e72411a0428cac7001d40904aa566ba81a3e805b7584e856c76287eed2fd5e",
- "source_sha256": "5572a4a1f1ef9302346281a77f4008f3e2387865a497a7b2a500c89652fbb84b",
- "round": 3,
+ "translation_sha256": "925502796ca78c2033268163c06e5c7a9742ea3915dc32ef93ebd2c3a126ab2b",
+ "source_sha256": "46a529867bbbe1304e9d55375a2381ed28c9146a5783a8469638e994a7d695dd",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 83367,
- "tokens_in": 22760,
- "tokens_out": 4958,
- "cost_usd": 0.0475,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 143545,
+ "tokens_in": 37710,
+ "tokens_out": 10337,
+ "cost_usd": 0.1788,
  "usage": {
-  "prompt_tokens": 22760,
-  "completion_tokens": 4958,
-  "total_tokens": 27718,
+  "prompt_tokens": 37710,
+  "completion_tokens": 10337,
+  "total_tokens": 48047,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4123,
+   "reasoning_tokens": 5045,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation changes three formulas inside protected inline code, and several definitions could mislead readers about what the measures count or include.",
+ "verdict": "Only after the fixes below. The translation loses the study period in five citations, obscures what the C1 result says, and makes a measure based on multiples of 10 000 sats sound as though it counts only that exact amount. It also needs to distinguish on-chain spending from payments at first use and restore three formulas verbatim.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 29,
-   "problem": "«Acumular monedas más antiguas» turns the presence of many older coins into an act of accumulation. The English describes the age composition of the stock, not anyone's behavior.",
-   "fix": "Una tasa de gasto que mantiene fija la edad de las monedas, de modo que una gran cantidad de monedas de mayor antigüedad no dé la impresión de que se gasta menos."
+   "segment": 2,
+   "problem": "In the standalone description, «palabras clave» can mean search keywords, and «cómo las contamos» can suggest that those words are counted.",
+   "fix": "Qué significan nuestras medidas de Bitcoin y los términos principales que usamos, en lenguaje sencillo; cómo calculamos exactamente las medidas, cuáles son sus límites y cómo citar cada definición."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 89,
-   "problem": "«100 000 000» and «10 000» change the contents of protected inline code. The numerical values are unchanged, but the formula must be reproduced verbatim.",
-   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+   "segment": 8,
+   "problem": "The first visible «Gasto» reads as expenditure or purchases. Here it includes movements of bitcoin that are not payments.",
+   "fix": "Replace the visible button label «Gasto» with «Gasto (movimientos de bitcoin, no necesariamente pagos)», leaving the markup unchanged."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 188,
-   "problem": "«1000 sats» replaces «1,000 sats» inside protected inline code.",
-   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+   "severity": "critical",
+   "segment": 28,
+   "problem": "«Mantiene igual la proporción de monedas antiguas y jóvenes» can mean making the two shares equal, rather than keeping the age mix constant across years. This is also the first visible use of «monedas» without the required Bitcoin-specific definition.",
+   "fix": "Una forma de comparar el gasto entre años en las mismas condiciones. Mantiene constantes de un año a otro las proporciones de monedas más antiguas y más recientes (cada moneda es una pieza separada de bitcoin, de cualquier importe), para que un aumento de las monedas más antiguas no parezca una disminución del gasto."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 202,
-   "problem": "«10 000 sats» replaces «10,000 sats» inside protected inline code.",
-   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+   "segment": 45,
+   "problem": "«Reserva inicial» can imply funds set aside as a reserve. The proxy instead counted some outputs created after the quarter began as if they already existed at its start.",
+   "fix": "Replace «asignaba las salidas creadas justo después a la reserva inicial de ese trimestre» with «contaba las salidas creadas justo después como si ya existieran al inicio de ese trimestre»."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 218,
-   "problem": "In a definition about dollar values and volatile prices, «el cambio está incluido» can be read as referring to currency exchange rather than to transaction change outputs.",
-   "fix": "Son monedas, no pagos, así que se incluyen las salidas de cambio."
+   "segment": 88,
+   "problem": "«Exchange» and «en otro lugar» leave a general reader to infer that the limitation is about observing prices on only one trading platform.",
+   "fix": "Usa el rango de precios de una sola plataforma de intercambio. Un día tranquilo no descarta una gran variación del precio en otra plataforma."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 293,
-   "problem": "«Cuenta los movimientos» can imply that this value-based measure counts the number of transfers. The English says that transfers between someone's own wallets are included.",
-   "fix": "Incluye los movimientos entre las billeteras de una misma persona."
+   "segment": 93,
+   "problem": "The first-use heading «Cambio» can mean an alteration or exchange rather than the amount returned to the sender. The required gloss is absent.",
+   "fix": "Cambio (vuelto)<a class=\"perm\" href=\"#change\" aria-label=\"Link to Change\">#</a>"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 314,
-   "problem": "«Las de la mediana» makes the middle sound like a group of transactions with the median rate. The entry refers to the central fee-rate value, not to a separate group of transactions.",
-   "fix": "Lo que se pagó por espacio en un bloque durante un período de dos semanas: en la décima parte más barata de las transacciones, en el punto medio o en la décima parte más cara."
+   "segment": 94,
+   "problem": "«Enlace a Cambio» does not disambiguate the destination for readers using the accessible link label.",
+   "fix": "Enlace a Cambio (vuelto)"
   },
   {
    "id": "F8",
+   "severity": "critical",
+   "segment": 102,
+   "problem": "«A lo largo de esos años» drops 2014–25 from the Spanish title and depends on the English title for its period. «Pero menos últimamente» can also suggest that spending itself fell, rather than that the difference narrowed.",
+   "fix": "Replace the bracketed title with «[En 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en el tramo más reciente]»."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 108,
+   "problem": "«La respuesta salió en el mismo año» reads as the year when the answer came out, not the year that the repeated count identified.",
+   "fix": "C1 significa que el recuento volvió a señalar el mismo año."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 110,
+   "problem": "«Están por delante en dólares» obscures what is ahead. The rule requires the dollar to lead in every later year on calm days, not for something to be ahead when valued in dollars. The untranslated «equals» also leaves part of the rule in English.",
+   "fix": "Use «C1: Y_calm es igual a Y_frozen» and «Se puede indicar el año de cruce como confirmado en días tranquilos». Define Y_calm as «el primer año a partir del cual, en todos los años posteriores, el dólar lleva la delantera en días tranquilos»."
+  },
+  {
+   "id": "F11",
    "severity": "major",
-   "segment": 335,
-   "problem": "«Saldo de trabajo» can be read as a balance tied to someone's job. Here «working balance» means a balance the owner actively uses.",
-   "fix": "Es rotación de monedas, no de personas. Si un mismo dueño mueve muchas veces un saldo de uso habitual, la rotación aumenta."
+   "segment": 115,
+   "problem": "«Moneda (salida)» leaves the heading open to the everyday senses of moneda and omits Bitcoin, which the glossary requires in headings using this term.",
+   "fix": "Moneda de bitcoin (salida)<a class=\"perm\" href=\"#coin\" aria-label=\"Link to Coin (output)\">#</a>"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 116,
+   "problem": "«Enlace a Moneda (salida)» carries the same ambiguity into the accessible label.",
+   "fix": "Enlace a Moneda de bitcoin (salida)"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 118,
+   "problem": "«Una cantidad única» can mean an amount that is unique. The definition is about one separate amount, even if other outputs have the same value.",
+   "fix": "Un importe individual de bitcoin que crea una transacción. Se gasta entero, nunca en parte. Una billetera suele contener varias monedas."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 120,
+   "problem": "The exclusion threshold «1000 sats» is the first visible use of sats and gives no explanation of the unit.",
+   "fix": "Las monedas de menos de 1000 sats quedan fuera de nuestros estudios. Un sat es una cienmillonésima parte de un bitcoin."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 127,
+   "problem": "«Clase de tamaño de la moneda (dólares)» can read as a classification of currency or of a physical coin. The heading must identify a separate piece of bitcoin valued in dollars.",
+   "fix": "Categoría de una moneda de bitcoin según su valor en dólares<a class=\"perm\" href=\"#size-class-coin\" aria-label=\"Link to Coin size class (dollars)\">#</a>"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 128,
+   "problem": "«Enlace a Clase de tamaño de la moneda (dólares)» does not identify bitcoin in the accessible label either.",
+   "fix": "Enlace a Categoría de una moneda de bitcoin según su valor en dólares"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 134,
+   "problem": "The literal inline formula was reformatted: «100 000 000» and «10 000» replace comma-grouped literals. The inline code must remain unchanged.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 146,
+   "problem": "«T2, T5 pass; T3 fails» leaves the classification rule untranslated. The test names must stay unchanged, but their outcomes must be readable in Spanish.",
+   "fix": "«Se superan T2 y T5; no se supera T3»"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 146,
+   "problem": "«Junto a la cifra principal» changes where the protocol says the 1000-sat result is disclosed. The English says next to the headline, not next to a number.",
+   "fix": "«El resultado de 1000 sats se indica junto al titular»."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 162,
+   "problem": "«Polvo (dust)» supplies two names without telling a general reader that the limitation concerns very low-value outputs, not literal dust.",
+   "fix": "Las oleadas de salidas de importe ínfimo (dust) y de spam alteran esta medida."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 164,
+   "problem": "«A lo largo de esos años» omits 2014–25; «pero menos últimamente» can be read as a fall in spending itself rather than a smaller difference.",
+   "fix": "Replace the bracketed title with «[En 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en el tramo más reciente]»."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 198,
+   "problem": "The English-only phrases beginning «fixed-mix F», «actual A» and «ageing-only M» leave the calculation unexplained in Spanish. The translation only defines the last technical term.",
+   "fix": "Del protocolo: «F con mezcla fija (mezcla del período base × tasas de gasto de este trimestre)», junto a «A observada» y «M con solo el cambio en la composición por edades (mezcla de edades de este trimestre × H)», con «las tasas de gasto H y la mezcla de edades del período base». En el protocolo, hazard es la tasa de gasto de una banda de edad."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 210,
+   "problem": "«Existía en esa fecha» does not preserve the time bound in «existed by that date»: the timestamp shows the plan already existed no later than that date, not when the plan was first made.",
+   "fix": "«Lo que muestra que el plan ya existía a más tardar en esa fecha (un sello de tiempo)»."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 227,
+   "problem": "In «distintos mineros hicieran cosas opuestas, se cancelarían entre sí», the grammatical subject of «se cancelarían» is the miners. The limitation is that the effects of their actions would cancel in the network-wide measure.",
+   "fix": "La medida abarca toda la red. Si distintos mineros actuaran de maneras opuestas, los efectos de sus acciones se compensarían entre sí."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 237,
+   "problem": "«La diferencia entre el último bloque y sus vecinos» does not name the quantity being compared. The gap is a time interval, not a difference in block height or another property.",
+   "fix": "Se mide en segundos por período, a partir del intervalo de tiempo entre el último bloque y los bloques vecinos, comparado con el mismo intervalo calculado para los demás bloques del período."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 247,
+   "problem": "«Nulos de tasa equiparada» sounds like null results for an unspecified rate, rather than controls constructed from exchange rates.",
+   "fix": "Controles nulos con tipos de cambio equiparados (monedas placebo)<a class=\"perm\" href=\"#matched-rate-nulls\" aria-label=\"Link to Matched-rate nulls (placebo currencies)\">#</a>"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 248,
+   "problem": "«Enlace a Nulos de tasa equiparada» repeats the ambiguous name in the accessible label.",
+   "fix": "Enlace a Controles nulos con tipos de cambio equiparados (monedas placebo)"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 252,
+   "problem": "The untranslated quote beginning «its 16 matched-rate nulls» leaves out the construction rule for Spanish readers, including why the constants were selected. «Bajo cada uno de sus 16 nulos» does not make clear that the measure is calculated for each control.",
+   "fix": "Del protocolo: «sus 16 controles nulos con tipos de cambio equiparados (el tipo de cambio de la propia moneda × constantes fijas elegidas para que ningún número redondo se transforme en un valor cercano a otro número redondo)». El exceso de importes redondos de una moneda se compara con la misma medida calculada para cada uno de sus 16 controles."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 256,
+   "problem": "The bracketed title writes «cincuenta dólares» where the English uses digits and shows a concrete example of the round-dollar notation being studied.",
+   "fix": "[¿Coinciden los importes de bitcoin con cifras redondas en dólares, como $50?]"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 259,
+   "problem": "«Edad media de las monedas al gastarse» omits bitcoin from the heading and can be read as referring to ordinary currency.",
+   "fix": "Edad media de las monedas de bitcoin al gastarse<a class=\"perm\" href=\"#age-at-spending\" aria-label=\"Link to Mean age at spending\">#</a>"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 260,
+   "problem": "«Enlace a Edad media de las monedas al gastarse» leaves the same ambiguity in the accessible label.",
+   "fix": "Enlace a Edad media de las monedas de bitcoin al gastarse"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 270,
+   "problem": "«A lo largo de esos años» omits 2014–25; «pero menos últimamente» can put the decline on spending itself rather than on the difference.",
+   "fix": "Replace the bracketed title with «[En 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en el tramo más reciente]»."
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 278,
+   "problem": "«Las horas escritas en ellos, sumados entre todos los mineros» can imply that the researchers add up the timestamps themselves. The point is that the measurements cover all miners together.",
+   "fix": "Nuestros estudios sobre minería miden el ritmo de los bloques y las horas registradas en ellos, tomando en conjunto los bloques de todos los mineros."
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 291,
+   "problem": "«Research outcome» is left in English as the name of a line readers are meant to locate. The same label is «Resultado de la investigación» in this glossary.",
+   "fix": "Use «La línea “Resultado de la investigación” en la sección “Métodos y resultados completos” de un estudio…», copying the exact published Spanish labels if they differ."
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 305,
+   "problem": "The inline expression changes the source literal «1,000 sats» to «1000 sats»; inline code must be preserved verbatim.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 315,
+   "problem": "«Un importe redondo de 10 000 sats» sounds like exactly 10 000 sats, contradicting the examples. The measure counts exact multiples of 10 000 sats.",
+   "fix": "La proporción de monedas cuyo importe es un múltiplo exacto de 10 000 sats, como 50 000 o 120 000 sats. Un sat es una cienmillonésima parte de un bitcoin."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 319,
+   "problem": "The inline expression changes «10,000 sats» to «10 000 sats»; inline code must be preserved verbatim.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 326,
+   "problem": "«Neto de azar» is an opaque calque in a heading. The measure deducts an estimate of the share expected by chance.",
+   "fix": "Redondo en dólares (descontando lo esperado por azar)<a class=\"perm\" href=\"#round-in-dollars\" aria-label=\"Link to Round in dollars (net of chance)\">#</a>"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 327,
+   "problem": "«Enlace a Redondo en dólares (neto de azar)» repeats the opaque wording in the accessible label.",
+   "fix": "Enlace a Redondo en dólares (descontando lo esperado por azar)"
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 372,
+   "problem": "«A lo largo de esos años» omits 2014–25; «pero menos últimamente» can be read as a fall in spending rather than a narrowing difference.",
+   "fix": "Replace the bracketed title with «[En 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en el tramo más reciente]»."
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 387,
+   "problem": "«Por número (monedas existentes)» neither identifies bitcoin nor clearly names what is counted, an important distinction from the adjacent measure by value.",
+   "fix": "Tasa de gasto por recuento (monedas de bitcoin existentes)<a class=\"perm\" href=\"#count-spending-rate\" aria-label=\"Link to Spending rate by count (existing coins)\">#</a>"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 388,
+   "problem": "«Enlace a Tasa de gasto por número (monedas existentes)» repeats the ambiguous count label and omits bitcoin.",
+   "fix": "Enlace a Tasa de gasto por recuento (monedas de bitcoin existentes)"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 396,
+   "problem": "«No gastos repetidos» reads as recurring expenses, not repeated use of the same coin, and uses the glossary's forbidden plural for spend events.",
+   "fix": "Cada moneda solo puede gastarse una vez, así que es una tasa por moneda existente al inicio, no un recuento de usos repetidos de una misma moneda."
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 401,
+   "problem": "«Monedas existentes» omits bitcoin from the heading, leaving the population open to an ordinary-currency reading.",
+   "fix": "Tasa de gasto por valor (monedas de bitcoin existentes)<a class=\"perm\" href=\"#value-spending-rate\" aria-label=\"Link to Spending rate by value (existing coins)\">#</a>"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 402,
+   "problem": "«Enlace a Tasa de gasto por valor (monedas existentes)» similarly does not identify bitcoin.",
+   "fix": "Enlace a Tasa de gasto por valor (monedas de bitcoin existentes)"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 415,
+   "problem": "«No resuelto» replaces the fixed result label «sin resolver», making it harder to match this glossary entry to the same outcome category in studies.",
+   "fix": "Respaldado, sin resolver y descartado<a class=\"perm\" href=\"#supported-unresolved\" aria-label=\"Link to Supported, unresolved and ruled out\">#</a>"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 416,
+   "problem": "The accessible label repeats «no resuelto» instead of the fixed result label.",
+   "fix": "Enlace a Respaldado, sin resolver y descartado"
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 420,
+   "problem": "«El resultado pasó la regla» does not clearly say that the result met a rule, and «No resuelto» does not match the fixed outcome label.",
+   "fix": "Respaldado: el resultado cumplió la regla que dejamos por escrito antes de realizar la prueba. Sin resolver: el rango era demasiado amplio o cruzaba el umbral, por lo que los datos no permitían zanjar la cuestión. Descartado: todo el rango quedó por debajo del efecto más pequeño que importa."
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 422,
+   "problem": "«No resuelto» does not match the fixed statistical outcome label whose limitation this sentence explains.",
+   "fix": "«Sin resolver» no equivale a «sin efecto». Significa que no pudimos determinarlo."
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 433,
+   "problem": "«Emergencia y coordinación» suggests emergencies rather than the emergence of order. «Compensaciones» can suggest reimbursement rather than trade-offs, and «registro» fails to distinguish the ledger from the research register.",
+   "fix": "Use «Surgimiento y coordinación», «Costos, límites y disyuntivas inherentes al sistema» and «las monedas, los importes y los tiempos del registro contable»."
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 458,
+   "problem": "«Gastó diez veces lo que contiene» makes the size band sound like an actor. The figure compares the amount of bitcoin moved from the band with the amount it contains.",
+   "fix": "La cantidad de bitcoin gastada en un año de las monedas de una banda de tamaño, dividida entre la cantidad de bitcoin que contiene esa banda. Un 10 significa que se gastó diez veces la cantidad de bitcoin que contiene la banda."
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 460,
+   "problem": "«La banda gastó diez veces sus tenencias promedio» attributes spending and ownership to a size category. The calculation uses the sats in that category, not an actor's holdings.",
+   "fix": "Sats gastados en un año de las monedas de la banda, divididos entre la cantidad media diaria de sats en esa banda. Una rotación de 10 significa que se gastó diez veces esa cantidad media diaria. No significa que cada moneda se moviera diez veces."
+  },
+  {
+   "id": "F53",
+   "severity": "major",
+   "segment": 464,
+   "problem": "«Saldo de trabajo» is a calque that does not clearly identify a balance used for ongoing activity.",
+   "fix": "Es rotación de monedas, no de personas. Si un mismo dueño mueve muchas veces el saldo que usa para sus operaciones, la rotación aumenta."
+  },
+  {
+   "id": "F54",
+   "severity": "critical",
+   "segment": 466,
+   "problem": "«A lo largo de esos años» omits 2014–25; «pero menos últimamente» can be read as a fall in spending itself rather than a smaller difference.",
+   "fix": "Replace the bracketed title with «[En 2014–25, las monedas grandes de bitcoin se gastaron más, pero la diferencia fue menor en el tramo más reciente]»."
   }
  ],
  "could_not_verify": [
-  "The supplied segments do not show how the separately translated accessibility labels are applied in the rendered page or whether the letter navigation indexes the Spanish headings."
+  "Exact matches to the published Spanish section headings, protocol table labels, and linked study titles; the destination pages were not supplied.",
+  "Whether the rendered A–Z index is intended to follow the English headwords or the Spanish headings, and whether its anchors and filters work on the live page."
  ],
- "responses": {
-  "F1": "rejected: round 3, meaning is acceptable and the English is followed closely",
-  "F2": "rejected: the number style per language applies to numbers in inline formulas too (glossary number style); digits and values are unchanged and the number check passes",
-  "F3": "rejected: the number style per language applies to numbers in inline formulas too (glossary number style); digits and values are unchanged and the number check passes",
-  "F4": "rejected: the number style per language applies to numbers in inline formulas too (glossary number style); digits and values are unchanged and the number check passes",
-  "F5": "rejected: round 3, meaning is acceptable and the English is followed closely",
-  "F6": "rejected: round 3, meaning is acceptable and the English is followed closely",
-  "F7": "rejected: round 3, meaning is acceptable and the English is followed closely",
-  "F8": "rejected: round 3, meaning is acceptable and the English is followed closely"
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "8e730e3ebc5087a1652d67b6876ee343cc7c420f372d73a4e92da3666e530ea3",
-   "date": "2026-12-21",
-   "segments": 24,
-   "delta": [
-    21,
-    36,
-    49,
-    63,
-    78,
-    102,
-    116,
-    143,
-    156,
-    168,
-    183,
-    197,
-    224,
-    239,
-    253,
-    267,
-    278,
-    290,
-    314,
-    328,
-    342,
-    354,
-    369,
-    397
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "f898aa387e91f7d20efe25db2f130591db89806910d8dbacaba2ce72cd6201d9",
-   "date": "2026-12-21",
-   "segments": 6,
-   "delta": [
-    143,
-    168,
-    183,
-    197,
-    224,
-    314
-   ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
-  },
-  {
-   "from_translation_sha256": "fac78e57f2a3a6807f8d339bf59df1d7ef9cd6415e912488c80277883fe3cbd1",
-   "date": "2026-12-21",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "#9 headline link text and #6 title"
-  },
-  {
-   "from_translation_sha256": "9bf85a4c46d94fe1847ac7df61fd7095d83e4d89cd3dcf04aa9fc44c3ef11b4d",
-   "date": "2026-12-22",
-   "segments": 14,
-   "delta": [
-    15,
-    96,
-    122,
-    137,
-    175,
-    189,
-    231,
-    245,
-    259,
-    320,
-    334,
-    348,
-    376,
-    391
-   ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
-  },
-  {
-   "from_translation_sha256": "c972a88a56a5f8708ee2341e95db16bc2bb5b389d8778fe3392c2bee01d73df4",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    4,
-    28,
-    55,
-    204,
-    284
-   ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
-  },
-  {
-   "from_translation_sha256": "d689a0f89b38fe9c317e4f5a3a8d1b807f66b5e1b675e79b239a110421d8b552",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    284
-   ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
-  },
-  {
-   "from_translation_sha256": "a884350f4e91d1481dff0c8a21d331112b8bee264c085985d2e7d2f3de355947",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
-  }
- ]
+ "responses": {}
 }

@@ -1,179 +1,193 @@
 {
  "page": "/reading-paths/",
  "lang": "zh-Hans",
- "translation_sha256": "add7812cbfd93199541d10a878ccdbd4afa89d181abadd1d3f9f89b47620a20c",
- "source_sha256": "ddd5209f61690e65a09882c832fc2c36b10db08bbb5fc1d10b13f342018276fc",
+ "translation_sha256": "429d63112b62c238de04af6541fd760b370176cfb8f851326e59c9398c0dcd9e",
+ "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 65275,
- "tokens_in": 16180,
- "tokens_out": 6915,
- "cost_usd": 0.0508,
+ "bytes_sent": 66749,
+ "tokens_in": 16507,
+ "tokens_out": 7587,
+ "cost_usd": 0.1089,
  "usage": {
-  "prompt_tokens": 16180,
-  "completion_tokens": 6915,
-  "total_tokens": 23095,
+  "prompt_tokens": 16507,
+  "completion_tokens": 7587,
+  "total_tokens": 24094,
   "prompt_tokens_details": {
-   "cached_tokens": 10370,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4817,
+   "reasoning_tokens": 4975,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish on-chain movement from purchases, preserve the comparison between coins of the same age, and avoid turning period-specific findings into general claims or implying that deliberate manipulation was observed.",
+ "verdict": "Only after the fixes below. The Chinese translation changes what counts as a round amount, obscures the distinction between the number of coins and the amount of bitcoin, and alters the scope or strength of several claims.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "In the standalone description, “被花费” can mean spent on purchases. This first use needs the glossary's distinction between a transfer and a payment.",
-   "fix": "初次来访？可以先从一个关于货币的简单问题开始，例如，比特币是被花费（即被转移，不一定用于支付），还是被存下来？再看看我们的研究发现了什么，以及这些研究无法说明什么。"
+   "problem": "In the standalone description, “被花费” can be read as being used to pay for something. The explanation in segment 19 does not travel with the description.",
+   "fix": "刚来这里？可以从一个关于货币的简单问题开始：比如，比特币是被花费（即在区块链上移动，不一定是支付），还是被存下来？看看我们的研究发现了什么，又有哪些问题是研究无法回答的。"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 8,
-   "problem": "“被花费” is the first visible use in the page body. Without a gloss, the question can read as asking about purchases rather than transfers.",
-   "fix": "<a href=\"#spent\">比特币是被花费（即被转移，不一定用于支付），还是被存下来？</a>"
+   "problem": "“被花费” is the first use of the term in the visible page text, but the explanation comes later. A reader choosing a question can mistake it for a question about purchases.",
+   "fix": "<a href=\"#spent\">比特币是被花费还是被存下来？</a>（这里的“花费”指在区块链上移动，不一定是支付。）"
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“每项研究都可以单独阅读” says only that each study can be read separately. In context, “stands on its own” also says that the studies do not form a chain of evidence.",
-   "fix": "每项研究都独立成立。"
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“以比特币计也同样常常是整数” changes round bitcoin amounts into whole numbers of BTC, excluding round fractional BTC values.",
+   "fix": "2025 年，价值低于 100 美元的小额币，其金额按美元计常常是整美元数；按比特币计，金额呈整齐数值的情况也同样常见。"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 18,
-   "problem": "As a reusable question heading, “被花费” can be read as referring to purchases. Use the same clarified question as in the navigation and cross-references.",
-   "fix": "比特币是被花费（即被转移，不一定用于支付），还是被存下来？"
+   "segment": 22,
+   "problem": "“以美元计为整额，还是以比特币计为整额” suggests a test for whole currency units rather than for round values in either unit.",
+   "fix": "<b>为什么列入此路径：</b>它考察金额是如何写出的：按美元计是整齐的数值，还是按比特币计是整齐的数值。"
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 19,
-   "problem": "The added gloss “币在链上被移动” explains one technical meaning with another unexplained term, “链上”. The spending gloss belongs at the first use of “花费”, not here.",
-   "fix": "Remove “这里的‘花费’指币在链上被移动，不一定是支付。” once the gloss is in the question; retain the first-use definition of “币”."
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The Chinese title replaces the exact study period “2014–25” with “在多年间” and leaves “被花费得更多” open to a reading about the total amount spent rather than how often the coins moved.",
+   "fix": "Replace the bracketed translation with: ［2014–25 年，比特币中的大额币更常被花费，但近来差距缩小了］"
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 21,
-   "problem": "“恰好等于比特币主要整额数值” describes exact matches to particular values. The English comparison is with amounts that are round in Bitcoin's main round units.",
-   "fix": "如今，比特币网络上记录的小额金额中，以美元计为整额的情况，比按比特币的主要整额单位计为整额的情况更常见，主要是因为以比特币计的整额已比过去少见得多。"
+   "segment": 25,
+   "problem": "“比特币数量相同” can mean the same number of coins. The comparison is for equal amounts of bitcoin, not equal coin counts.",
+   "fix": "近来差距已经缩小，但在这十二年里，按相同的比特币数额比较，大额币比小额币更常被花费。"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 24,
-   "problem": "“大额币周转更快” can suggest financial turnover or a change of hands. The title refers to how often coins move on the network.",
-   "fix": "［在比特币网络上，大额币转移得比小额币更频繁，但差距已缩小］"
+   "segment": 28,
+   "problem": "“比特币的花费” can mean expenditure on or in bitcoin. The title asks whether bitcoin itself was spent more or less than before.",
+   "fix": "Replace the bracketed translation with: ［与以前相比，比特币被花费得更多了，还是更少了？］"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 28,
-   "problem": "“比特币的花费” in the standalone title can mean expenditure or the cost of using Bitcoin, rather than bitcoin being moved.",
-   "fix": "［比特币如今被花费（即被转移）的情况，比过去更多还是更少？］"
+   "segment": 29,
+   "problem": "“小额比特币币” is a malformed name for the coins being compared. “原因尚无定论” also uses the glossary’s result-label wording in prose instead of simply saying that the reason is not known.",
+   "fix": "近来，比特币中的小额币比 2013–16 年存在时间相同的币更常被花费，尽管被花费的比特币总额更少；原因尚未弄清。"
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“过去同龄的币” can be read as coins from the same creation cohort. The finding compares today's small coins with coins observed in the past at the same time since creation.",
-   "fix": "在比特币网络上，如今的小额币比过去已存在同样长时间的币更常被花费，而比特币整体被花费得更少；其中有多少只是因为币存在的时间更长，尚未弄清。"
+   "severity": "major",
+   "segment": 30,
+   "problem": "“这是否只是因为” makes the frequency measurement itself the thing to be explained. The English separately says that the study measures frequency and asks whether coins simply got older.",
+   "fix": "<b>为什么列入此路径：</b>它考察现有比特币整体被花费的频率，并探讨币是否只是存在得更久了。"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 36,
-   "problem": "The linked question uses “被花费” without the transfer gloss and would no longer match the corrected heading it names.",
-   "fix": "其发现与局限已概述于<a href=\"#spent\">比特币是被花费（即被转移，不一定用于支付），还是被存下来？</a>。"
+   "segment": 33,
+   "problem": "“整额” can be read as a whole-unit amount even though 0.001 BTC is an example of a round value. “谁在想什么” also introduces the question of who it was, rather than just what anyone was thinking.",
+   "fix": "人们倾向于用自己算账时采用的货币选取数值整齐的金额。像 50 美元这样的整齐数值，换成比特币就显得别扭；0.001 BTC 换成美元也显得别扭。数值整齐的金额可以提示它是以什么单位设定的，但不能证明任何人当时在想什么，也不能证明任何东西的价格。"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 37,
-   "problem": "“哪一种在比特币中最常见” can sound as though dollars, euros or yen circulate inside Bitcoin. The title asks which currency leaves the most visible trace in Bitcoin's records.",
-   "fix": "［美元、欧元还是日元：哪种货币的痕迹在比特币网络记录的金额中最常见？］"
+   "segment": 35,
+   "problem": "“以美元计为整额的频率，以及以比特币计为整额的频率” can make both measurements sound like counts of whole-unit values.",
+   "fix": "<b>为什么列入此路径：</b>它衡量金额按美元计呈整齐数值的频率，以及按比特币计呈整齐数值的频率。"
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 44,
-   "problem": "“比特币有时会变慢” reads as a general tendency. “Sometimes ran slow” refers to what happened in the past.",
-   "fix": "［比特币网络曾出现运行较慢的情况。那些时候，手续费上涨了吗？］"
+   "severity": "major",
+   "segment": 37,
+   "problem": "“整美元数” makes the title sound as though the study tests all whole-dollar amounts, rather than round dollar figures such as $50. The Chinese title also spells out the digit-written example as “五十美元”.",
+   "fix": "Replace the bracketed translation with: ［比特币金额换算成美元后，会落在 50 美元这样的整齐数值上吗？］"
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 45,
-   "problem": "“手续费市场中价格最低的一端” introduces an unspecified price. The comparison concerns the low end of the fee-rate market, not transaction values or other prices.",
-   "fix": "从 2016 年到 2024 年，比特币网络每天生成的区块较少时，手续费率较高，涨幅最大的是费率最低的那部分交易。"
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“整美元数” and “整欧元、整日元、整英镑和整人民币” change the comparison from round figures to whole currency units. That changes which amounts the finding is about.",
+   "fix": "2020 年以来，价值低于 10,000 美元的比特币金额，按美元计落在整齐数值上的情况比落在相邻数值上的更常见；按欧元、日元、英镑或人民币计落在整齐数值上的情况则少得多。"
   },
   {
    "id": "F14",
-   "severity": "major",
-   "segment": 46,
-   "problem": "“最便宜的交易涨幅最大” leaves it unclear whether the rise was in transaction values, fees or fee rates. The English carries “fee rates” through to the comparison.",
-   "fix": "<b>为什么列入此路径：</b>研究显示，区块生成比平常慢时，手续费率上升，其中费率最低的交易的费率涨幅最大。"
+   "severity": "critical",
+   "segment": 44,
+   "problem": "“比特币有时会变慢” reads as a general claim about what Bitcoin sometimes does. The English title refers to past slowdowns and asks what happened to fees on those occasions.",
+   "fix": "Replace the bracketed translation with: ［比特币网络曾有过运行较慢的时候。那时手续费涨了吗？］"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 47,
-   "problem": "“扣留区块空间” sounds as if miners can seize or retain the space. The limitation is that the aggregate figures might not reveal one group deliberately leaving block space unused.",
-   "fix": "<b>它没有说明的：</b>不能据此断定矿工从未成群地故意留下部分区块空间不用；即使有一个群体这样做，也可能不会体现在这些汇总数据中。"
+   "segment": 45,
+   "problem": "“区块变慢” can be read as individual blocks taking longer to process. The finding concerns blocks arriving less often and the accompanying higher fees.",
+   "fix": "2016 至 2024 年间，区块出得较慢时，手续费较高，其中最低的手续费涨幅最大。"
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 48,
-   "problem": "“比特币的花费” can be read as expenditure or usage costs, especially in the path about fees. The title is about bitcoin being moved.",
-   "fix": "［比特币如今被花费（即被转移）的情况，比过去更多还是更少？］"
+   "segment": 46,
+   "problem": "“最便宜的交易涨幅最大” leaves it unclear what rose most: the cost of those transactions or their fee rates. The English specifies fee rates, for which the glossary gives “手续费费率”.",
+   "fix": "<b>为什么列入此路径：</b>它显示，区块出得比平常慢时，手续费费率上升，其中手续费最低的交易费率涨幅最大。"
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 50,
-   "problem": "The linked question uses “被花费” without the transfer gloss and would no longer match the corrected heading it names.",
-   "fix": "其发现与局限已概述于<a href=\"#spent\">比特币是被花费（即被转移，不一定用于支付），还是被存下来？</a>。"
+   "segment": 47,
+   "problem": "“扣留区块空间” suggests seizing or reserving space rather than deliberately leaving capacity unused. The limitation is that one group's behavior might not be visible in the aggregate figures.",
+   "fix": "<b>它没有说明的：</b>它无法说明各矿工群体从未故意让区块空间闲置；如果只有一个群体这样做，汇总数据中可能看不出来。"
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 54,
-   "problem": "“对比特币规则作弊” is not natural Chinese and obscures what the question asks: whether anyone takes advantage of Bitcoin's rules to earn more.",
-   "fix": "［有人为了多赚钱而钻比特币规则的空子吗？我们查过了。］"
+   "segment": 48,
+   "problem": "“比特币的花费” can mean expenditure on or in bitcoin. The title asks whether bitcoin itself was spent more or less than before.",
+   "fix": "Replace the bracketed translation with: ［与以前相比，比特币被花费得更多了，还是更少了？］"
   },
   {
    "id": "F19",
    "severity": "critical",
-   "segment": 55,
-   "problem": "“几乎没有被人为拨动” adds a claim about human agency. The English reports that there was barely any shift in the recorded times without attributing the measured shift to deliberate action.",
-   "fix": "区块生成没有实质性放缓，记录的时间也几乎没有偏移。"
+   "segment": 54,
+   "problem": "“可以联手拖慢它” turns “could” into a flat statement of ability, and “它” leaves the Chinese title unclear about what might have slowed.",
+   "fix": "Replace the bracketed translation with: ［比特币矿工如果联手，就有可能拖慢比特币网络。他们当时这样做了吗？］"
   },
   {
    "id": "F20",
    "severity": "critical",
+   "segment": 55,
+   "problem": "“区块时间” can itself mean the time written on a block, obscuring the distinction between actual block timing and recorded times. “显示……均没有” also reads as an assertion of absence rather than a report of what the network-wide average revealed.",
+   "fix": "在比特币网络的 235 个为期两周的时段里，从全网平均结果看，无论是区块实际出现的时间，还是区块上记录的时间，都未显现出幅度大到足以视为有意义的规律。"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 57,
+   "problem": "“小于我们事先设定的重要程度的影响” makes the preset threshold a degree of importance. The English says it was an effect-size threshold and that smaller effects cannot be ruled out.",
+   "fix": "<b>它没有说明的：</b>它无法排除单个矿工或一组矿工单独行动的可能，也无法排除幅度小于我们事先认定为有意义的阈值的影响。"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
    "segment": 58,
-   "problem": "“比特币有时会变慢” turns a past observation into a general tendency. The repeated title should retain the same past framing as in segment 44.",
-   "fix": "［比特币网络曾出现运行较慢的情况。那些时候，手续费上涨了吗？］"
+   "problem": "“比特币有时会变慢” reads as a general claim about what Bitcoin sometimes does. The English title refers to past slowdowns and asks what happened to fees on those occasions.",
+   "fix": "Replace the bracketed translation with: ［比特币网络曾有过运行较慢的时候。那时手续费涨了吗？］"
   }
  ],
  "could_not_verify": [
-  "Whether the translated bracketed titles match the approved titles on the linked study pages, which were not supplied.",
-  "Whether the separately translated tooltip strings in segments 13–15 replace the English title attributes in segment 12 on the published page."
+  "Whether the cited titles and repeated section labels match the exact wording on the destination pages, which were not supplied.",
+  "Whether the rendered buttons use the Chinese tooltips from segments 13–15 in place of the English title attributes shown in segment 12."
  ],
  "responses": {}
 }

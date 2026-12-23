@@ -1,81 +1,102 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "ko",
- "translation_sha256": "c0a94f9bcf3689862a348d8b43b24edf713dc59cbe03cfd41ece6ddb3cbb1ae9",
- "source_sha256": "04662b7143f76cfb8cc7298cc06ef45f63891ce78ad687c96670fc41fcb2e609",
+ "translation_sha256": "060ca152935cfac142afafa6a14f62f613383dd593ef343dfea2191db09ba862",
+ "source_sha256": "9578c9ee4de568df784f629349dba0fe7c3c2a4b3ef41a25bb9a2a3134976a39",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 66832,
- "tokens_in": 15670,
- "tokens_out": 3524,
- "cost_usd": 0.0666,
+ "bytes_sent": 66844,
+ "tokens_in": 15672,
+ "tokens_out": 4954,
+ "cost_usd": 0.0809,
  "usage": {
-  "prompt_tokens": 15670,
-  "completion_tokens": 3524,
-  "total_tokens": 19194,
+  "prompt_tokens": 15672,
+  "completion_tokens": 4954,
+  "total_tokens": 20626,
   "prompt_tokens_details": {
    "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2825,
+   "reasoning_tokens": 3992,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title and opening heading ask whether readers can check the numbers rather than how to do it, the citation omits the English title, and two passages change the strength of the source claims.",
+ "verdict": "Only after the fixes below. The title and heading turn a question about how to check the numbers into a yes-or-no question, two passages change the strength of the English claims, and the recommended citation omits the original English title.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“직접 확인할 수 있을까요?” asks whether readers can check the numbers themselves. The English title asks how to do so.",
-   "fix": "저희가 제시한 수치를 직접 확인하는 방법은 무엇입니까?"
+   "problem": "“직접 확인할 수 있을까요?” asks whether readers can check the numbers. The English title asks how they can do it.",
+   "fix": "우리가 발표한 수치를 직접 확인하려면 어떻게 해야 합니까?"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 4,
-   "problem": "“직접 확인할 수 있을까요?” turns the opening heading from a question about the procedure into a yes-or-no question.",
-   "fix": "저희가 제시한 수치를 직접 확인하는 방법은 무엇입니까?"
+   "problem": "“직접 확인할 수 있을까요?” repeats the yes-or-no question instead of asking how to check the numbers.",
+   "fix": "우리가 발표한 수치를 직접 확인하려면 어떻게 해야 합니까?"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 8,
-   "problem": "“우리의 연구가 아니며” can read as a denial that the work is ours. The English instead distinguishes this guide from the project's publications classified as studies.",
-   "fix": "이 페이지는 저희가 발행하는 연구에 해당하지 않으며 새로운 발견을 보고하지 않습니다."
+   "segment": 6,
+   "problem": "In the bracketed study title, “아니면 모두 달러일까요?” can read as asking whether the things themselves are dollars. The comparison is between prices set in bitcoin and prices set in dollars.",
+   "fix": "[비트코인으로 가격이 매겨진 것이 있습니까, 아니면 모든 가격이 달러로 매겨져 있습니까?]"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 29,
-   "problem": "“더 이상 다시 만들어지지 않는 공개 차트는 일주일 안에 발견됩니다” presents detection as a plain statement. The English states what would happen if a published chart stopped rebuilding.",
-   "fix": "주간 실행이 실패하면 일일 감사에서 표시됩니다. 따라서 공개된 차트가 더 이상 재구성되지 않는다면 그 문제는 일주일 안에 발견될 것입니다."
+   "severity": "major",
+   "segment": 8,
+   "problem": "“우리의 연구가 아니며” can be read as disclaiming authorship. The English distinguishes the guide from the project's studies.",
+   "fix": "이 페이지는 우리가 발표하는 개별 연구에 해당하지 않으며, 새로운 발견을 보고하지 않습니다."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 33,
-   "problem": "“나온다는 것이 확인됩니다” says the relationship is confirmed. The English uses “shows,” not “confirms,” when describing what reproduction demonstrates.",
-   "fix": "연구를 재현하는 것은 공개된 결과가 그 연구의 공개 데이터와 코드에서 나온다는 것을 보여 줍니다."
+   "severity": "major",
+   "segment": 9,
+   "problem": "“아니면 모두 달러일까요?” leaves it unclear in Korean whether “모두” refers to the things or their prices. The English asks whether all prices are in dollars.",
+   "fix": "[비트코인으로 가격이 매겨진 것이 있습니까, 아니면 모든 가격이 달러로 매겨져 있습니까?]"
   },
   {
    "id": "F6",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“일주일 안에 발견됩니다” states detection as a plain assertion. The English gives the hypothetical consequence if a published chart were to stop rebuilding.",
+   "fix": "공개된 차트가 더 이상 다시 만들어지지 않는 일이 생긴다면, 그 문제는 일주일 안에 발견될 것입니다."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“확인됩니다” upgrades “shows” to “is confirmed.” The English describes what reproduction shows without using confirmation language.",
+   "fix": "연구를 재현하는 것은 공개된 결과가 공개된 데이터와 코드에서 나온다는 점을 보여 줍니다."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“아니면 모두 달러일까요?” can be read as asking whether the things are dollars, rather than whether all prices are set in dollars.",
+   "fix": "[비트코인으로 가격이 매겨진 것이 있습니까, 아니면 모든 가격이 달러로 매겨져 있습니까?]"
+  },
+  {
+   "id": "F9",
    "severity": "major",
    "segment": 49,
-   "problem": "The citation replaces “How can you check our numbers yourself?” with a Korean-only title. The glossary requires the exact English title followed by the Korean translation in square brackets.",
-   "fix": "The Economic Node (2026). How can you check our numbers yourself? [저희가 제시한 수치를 직접 확인하는 방법은 무엇입니까?]. 안내서. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
+   "problem": "The recommended citation replaces “How can you check our numbers yourself?” with “우리 숫자를 직접 확인할 수 있을까요?”. The original English title must remain, followed by the Korean translation in square brackets.",
+   "fix": "The Economic Node (2026). How can you check our numbers yourself? [우리가 발표한 수치를 직접 확인하려면 어떻게 해야 합니까?]. 안내서. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
   }
  ],
  "could_not_verify": [
-  "Whether the bracketed Korean titles for the linked study and notes match the titles on those pages; the destination pages were not supplied.",
-  "Whether the script and sample terminal output introduced in segments 20–21 were preserved; neither block was supplied."
+  "The command block and sample output referred to in segments 20–24 were not supplied.",
+  "The linked Bitcoin pricing study’s published Korean title was not supplied separately, so its exact match to the bracketed title could not be checked."
  ],
  "responses": {}
 }
