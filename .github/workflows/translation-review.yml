@@ -1,11 +1,12 @@
 name: Translation review
 # Outside AI review of every translation (tools/translate), through OpenAI's Batch API at half price.
 # Founder rule, Dec 12, 2026 (cost): translations are reviewed only once the English page has his final approval, never per
-# edit or per push. The once-a-day limit was lifted Dec 23, 2026: reviews run whenever pages are ready (workflow_dispatch
-# with submit), within the spend ceiling; the nightly run below stays as a fallback. Review quality is unchanged (same model, effort, brief,
+# edit or per push. Once-a-day batching was back on Dec 23, 2026 (founder, 14:06Z, after the backlog was cleared): the nightly
+# half-price batch below is the default way reviews go out. A manual dispatch (submit, or submit plus direct) stays available
+# for an urgent page. Review quality is unchanged (same model, effort, brief,
 # at most 3 rounds per translation of one English version).
 # - On a pull request: free checks only (tool tests and the mechanical check). Nothing is sent to OpenAI.
-# - Fallback at 04:00 UTC (11 PM New York; founder, Dec 12): anything approved or fixed and not yet submitted goes in that night's batch. Since Dec 23, 2026 a person or agent can also dispatch a submit at any time. For each open claude/translations-* pull request
+# - Default at 04:00 UTC (11 PM New York; founder, Dec 12; restored as the default Dec 23, 2026): anything approved or fixed and not yet submitted goes in that night's batch at half price. A manual dispatch with submit (batch) or submit plus direct (full price, results in minutes) is for an urgent page only. For each open claude/translations-* pull request
 #   whose branch does not change the English (approved English is what is on main), submit one batch of the
 #   translations that pull request changes and that have no review of their current text. A branch that edits English
 #   waits until that edit is approved and merged. The batch id is committed as translations/_batch.json.
@@ -27,11 +28,11 @@ on:
   workflow_dispatch:
     inputs:
       submit:
-        description: 'Also submit new review batches now (any time a page is ready; the nightly run is the fallback)'
+        description: 'Also submit new review batches now (urgent pages only; the 04:00 UTC nightly run is the default)'
         type: boolean
         default: false
       direct:
-        description: 'With submit: send the reviews directly at full price (no batch, results in minutes; founder, Dec 23, 2026)'
+        description: 'With submit: send the reviews directly at full price (no batch, results in minutes; for urgent pages only, founder Dec 23, 2026)'
         type: boolean
         default: false
       max_usd:
@@ -74,7 +75,7 @@ jobs:
           python3 tools/translate/translate.py freeze --base "origin/${{ github.base_ref }}" --repo "${{ github.repository }}" \
             --branch "${{ github.head_ref }}" $([ "$OVERRIDE" = true ] && echo --override)
       - name: Note
-        run: echo "No OpenAI review is sent from pull request runs. Approved translations are submitted by a manual dispatch with submit at any time, or by the 04:00 UTC (11 PM New York) fallback run, and collected hourly."
+        run: echo "No OpenAI review is sent from pull request runs. Approved translations are submitted by the 04:00 UTC (11 PM New York) nightly run (urgent pages by a manual dispatch with submit), and collected hourly."
   batch:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
