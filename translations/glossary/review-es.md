@@ -1,65 +1,97 @@
 # Translation review: /es/glossary/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `8e730e3ebc5087a1652d67b6876ee343cc7c420f372d73a4e92da3666e530ea3`; 22760 tokens in, 4958 out; about $0.05.
+Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `184b6f01c0037c0d88912be29eed73164f586392be5f4e2fab34195e9a68bbc9`; 32588 tokens in, 9308 out; about $0.16.
 
 ## Verdict
 
-Only after the fixes below. The translation changes three formulas inside protected inline code, and several definitions could mislead readers about what the measures count or include.
+Solo después de aplicar las correcciones indicadas. En cinco referencias, la traducción del título omite el período al que corresponde el hallazgo. También hay fórmulas cuyo código se modificó y términos que pueden hacer que el lector confunda los movimientos de bitcoin con pagos.
 
 ## Findings
 
-- **F1** (major, segment 29): «Acumular monedas más antiguas» turns the presence of many older coins into an act of accumulation. The English describes the age composition of the stock, not anyone's behavior.  
-  Proposed fix: Una tasa de gasto que mantiene fija la edad de las monedas, de modo que una gran cantidad de monedas de mayor antigüedad no dé la impresión de que se gasta menos.
-- **F2** (major, segment 89): «100 000 000» and «10 000» change the contents of protected inline code. The numerical values are unchanged, but the formula must be reproduced verbatim.  
+- **F1** (major, segment 2): En «cómo citar cada una», el femenino remite solo a las medidas, aunque también se puede citar la definición de cada término. Además, «las palabras clave» puede leerse como una referencia a palabras de búsqueda.  
+  Proposed fix: Qué significan, en lenguaje sencillo, las medidas y los términos principales que usamos en nuestros estudios de Bitcoin; cómo calculamos exactamente cada medida, cuáles son sus límites y cómo citar cada definición.
+- **F2** (major, segment 8): La primera aparición de «Gasto» no aclara que esta categoría trata de movimientos de bitcoin, no necesariamente de pagos.  
+  Proposed fix: Sustituir solo el texto visible «Gasto» por «Gasto (movimientos de bitcoin)».
+- **F3** (major, segment 9): «Ir a una letra» lleva a un índice que conserva las iniciales inglesas. Por ejemplo, «Comisión» está bajo F, no bajo C. En español no queda claro qué inicial debe buscar el lector.  
+  Proposed fix: Ir a la inicial del término en inglés
+- **F4** (major, segment 17): «Valores coherentes con los datos» no usa la expresión estadística fijada por el glosario para indicar compatibilidad con los datos, sin afirmar que estos respalden cada valor del intervalo.  
+  Proposed fix: valores compatibles con los datos
+- **F5** (major, segment 28): «Monedas de bitcoin» no explica en su primera aparición que cada moneda es una pieza separada de bitcoin, no un bitcoin entero. «Se gasta menos» también puede leerse como que se paga menos.  
+  Proposed fix: Una forma de comparar el gasto entre años en condiciones equivalentes. Aquí, una moneda es una pieza separada de bitcoin de cualquier importe, y gastarla significa moverla, no necesariamente efectuar un pago. La medida mantiene fijas las proporciones de monedas más antiguas y más recientes para que una mayor proporción de monedas antiguas no dé la impresión de que se gasta menos.
+- **F6** (major, segment 76): «Exchange» deja sin explicar que el rango procede de una sola plataforma de compraventa, una condición necesaria para entender dónde podría pasar inadvertido un movimiento del precio.  
+  Proposed fix: Usa el rango de precios de una sola plataforma de compraventa. Un día tranquilo puede ocultar un movimiento importante del precio en otra plataforma.
+- **F7** (major, segment 81): El encabezado «Cambio» no incluye la glosa obligatoria en el primer uso y puede entenderse como una variación o un cambio de divisa, no como la parte devuelta al remitente.  
+  Proposed fix: Cambiar solo el encabezado visible a «Cambio (vuelto)».
+- **F8** (major, segment 82): «Enlace a Cambio» conserva la ambigüedad del encabezado cuando el enlace se lee por separado.  
+  Proposed fix: Enlace a «Cambio (vuelto)»
+- **F9** (critical, segment 90): «En ese período» omite el intervalo 2014–25 en la versión española del título citado y obliga a consultar el inglés para saber a qué años corresponde el hallazgo.  
+  Proposed fix: Mantener el enlace y sustituir solo el texto entre corchetes por «[En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia, pero la diferencia fue menor en los años más recientes]».
+- **F10** (major, segment 93): «Moneda (salida)» no identifica bitcoin en el encabezado. Leído por separado, «moneda» puede referirse a una divisa.  
+  Proposed fix: Cambiar solo el encabezado visible a «Moneda de bitcoin (salida)».
+- **F11** (major, segment 94): «Enlace a Moneda (salida)» no identifica bitcoin ni refleja el encabezado corregido.  
+  Proposed fix: Enlace a «Moneda de bitcoin (salida)»
+- **F12** (major, segment 98): «Menos de 1000 sats» introduce por primera vez la unidad sin definirla, por lo que el lector puede no entender el umbral de exclusión.  
+  Proposed fix: Las monedas de menos de 1000 sats quedan fuera de nuestros estudios. Un sat es una cienmillonésima parte de un bitcoin.
+- **F13** (major, segment 105): «Clase de tamaño de la moneda (dólares)» no identifica bitcoin y puede entenderse como una clasificación de monedas físicas, no de piezas de bitcoin según su importe en dólares.  
+  Proposed fix: Cambiar solo el encabezado visible a «Categoría de monedas de bitcoin por importe en dólares».
+- **F14** (major, segment 106): «Enlace a Clase de tamaño de la moneda (dólares)» conserva la ambigüedad sobre qué se clasifica y con qué criterio.  
+  Proposed fix: Enlace a «Categoría de monedas de bitcoin por importe en dólares»
+- **F15** (major, segment 112): Se modificó el código de la fórmula: «100 000 000» y «10 000» sustituyen a los literales originales. En el código no se debe adaptar la agrupación de miles.  
   Proposed fix: <code class="f">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>
-- **F3** (major, segment 188): «1000 sats» replaces «1,000 sats» inside protected inline code.  
+- **F16** (major, segment 119): «Rotación por número, por banda de tamaño» no dice qué se cuenta. La distinción con la rotación por valor depende de que aquí se cuenten monedas, no cantidades de bitcoin.  
+  Proposed fix: Cambiar solo el encabezado visible a «Rotación por recuento de monedas de bitcoin, por rango de importes».
+- **F17** (major, segment 120): «Enlace a Rotación por número, por banda de tamaño» deja sin identificar qué se cuenta.  
+  Proposed fix: Enlace a «Rotación por recuento de monedas de bitcoin, por rango de importes»
+- **F18** (major, segment 128): «Polvo (dust)» deja sin identificar que se trata de importes ínfimos de bitcoin; «spam», sin indicar que se trata de transacciones, puede entenderse como correo no deseado.  
+  Proposed fix: Las oleadas de monedas de importe ínfimo (dust) y de transacciones de spam alteran esta medida.
+- **F19** (critical, segment 130): «En ese período» omite el intervalo 2014–25 del título citado en español.  
+  Proposed fix: Mantener el enlace y sustituir solo el texto entre corchetes por «[En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia, pero la diferencia fue menor en los años más recientes]».
+- **F20** (major, segment 181): En «Si distintos mineros hicieran cosas opuestas, se cancelarían entre sí», el sujeto aparente de «se cancelarían» son los mineros. La limitación es que sus efectos se compensarían en la medida de toda la red.  
+  Proposed fix: La medida abarca toda la red. Si distintos mineros hicieran cosas opuestas, sus efectos se compensarían entre sí.
+- **F21** (major, segment 201): «Edad media de las monedas al gastarse» no identifica bitcoin y, como encabezado, puede entenderse como la edad de monedas físicas cuando se usan en compras.  
+  Proposed fix: Cambiar solo el encabezado visible a «Edad media de las monedas de bitcoin al gastarse».
+- **F22** (major, segment 202): «Enlace a Edad media de las monedas al gastarse» no identifica qué monedas se miden.  
+  Proposed fix: Enlace a «Edad media de las monedas de bitcoin al gastarse»
+- **F23** (critical, segment 212): «En ese período» omite el intervalo 2014–25 del título citado en español.  
+  Proposed fix: Mantener el enlace y sustituir solo el texto entre corchetes por «[En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia, pero la diferencia fue menor en los años más recientes]».
+- **F24** (major, segment 220): «Las horas escritas en ellos, sumados entre todos los mineros» puede hacer pensar que se suman las horas registradas. El inglés dice que ambas mediciones se hacen para el conjunto de los mineros.  
+  Proposed fix: Nuestros estudios sobre minería miden, para el conjunto de los mineros, el ritmo al que se añaden los bloques y las horas registradas en ellos.
+- **F25** (major, segment 235): «1000» sustituye a «1,000» dentro de un fragmento de código que debe conservarse intacto.  
   Proposed fix: <code class="f">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>
-- **F4** (major, segment 202): «10 000 sats» replaces «10,000 sats» inside protected inline code.  
+- **F26** (major, segment 237): «El escalón de 10 000 sats» puede leerse como un umbral mínimo. La comparación es con el criterio de que el importe sea un múltiplo de 10 000 sats.  
+  Proposed fix: Más monedas cumplen este criterio por azar que el de los múltiplos de 10 000 sats. No se aplica ninguna corrección por azar.
+- **F27** (major, segment 249): «10 000» sustituye a «10,000» dentro de un fragmento de código que debe conservarse intacto.  
   Proposed fix: <code class="f">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>
-- **F5** (major, segment 218): In a definition about dollar values and volatile prices, «el cambio está incluido» can be read as referring to currency exchange rather than to transaction change outputs.  
-  Proposed fix: Son monedas, no pagos, así que se incluyen las salidas de cambio.
-- **F6** (major, segment 293): «Cuenta los movimientos» can imply that this value-based measure counts the number of transfers. The English says that transfers between someone's own wallets are included.  
-  Proposed fix: Incluye los movimientos entre las billeteras de una misma persona.
-- **F7** (major, segment 314): «Las de la mediana» makes the middle sound like a group of transactions with the median rate. The entry refers to the central fee-rate value, not to a separate group of transactions.  
-  Proposed fix: Lo que se pagó por espacio en un bloque durante un período de dos semanas: en la décima parte más barata de las transacciones, en el punto medio o en la décima parte más cara.
-- **F8** (major, segment 335): «Saldo de trabajo» can be read as a balance tied to someone's job. Here «working balance» means a balance the owner actively uses.  
-  Proposed fix: Es rotación de monedas, no de personas. Si un mismo dueño mueve muchas veces un saldo de uso habitual, la rotación aumenta.
+- **F28** (major, segment 256): «Redondo en dólares (neto de azar)» no deja claro qué es redondo ni qué se descuenta. El ajuste resta la proporción esperada por azar.  
+  Proposed fix: Cambiar solo el encabezado visible a «Importes redondos en dólares (descontando la proporción esperada por azar)».
+- **F29** (major, segment 257): «Enlace a Redondo en dólares (neto de azar)» conserva la ambigüedad sobre qué mide la entrada.  
+  Proposed fix: Enlace a «Importes redondos en dólares (descontando la proporción esperada por azar)»
+- **F30** (critical, segment 302): «En ese período» omite el intervalo 2014–25 del título citado en español.  
+  Proposed fix: Mantener el enlace y sustituir solo el texto entre corchetes por «[En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia, pero la diferencia fue menor en los años más recientes]».
+- **F31** (major, segment 317): «Por número (monedas existentes)» no expresa con claridad que la tasa cuenta monedas de bitcoin en lugar de ponderarlas por valor.  
+  Proposed fix: Cambiar solo el encabezado visible a «Tasa de gasto por recuento (monedas de bitcoin existentes)».
+- **F32** (major, segment 318): «Enlace a Tasa de gasto por número (monedas existentes)» no expresa con claridad el criterio de recuento ni identifica bitcoin.  
+  Proposed fix: Enlace a «Tasa de gasto por recuento (monedas de bitcoin existentes)»
+- **F33** (major, segment 326): «Moneda inicial» no explicita que se trata de las monedas que ya existían al comienzo del trimestre, y «gastos repetidos» puede entenderse como compras o desembolsos repetidos.  
+  Proposed fix: Cada moneda solo puede gastarse una vez, así que la tasa se calcula por moneda existente al inicio del trimestre y no es un recuento de movimientos repetidos. Las monedas creadas y gastadas dentro del trimestre quedan fuera.
+- **F34** (major, segment 331): «Monedas existentes» deja sin identificar en el encabezado que el valor corresponde a monedas de bitcoin.  
+  Proposed fix: Cambiar solo el encabezado visible a «Tasa de gasto por valor (monedas de bitcoin existentes)».
+- **F35** (major, segment 332): «Enlace a Tasa de gasto por valor (monedas existentes)» no identifica qué monedas se miden.  
+  Proposed fix: Enlace a «Tasa de gasto por valor (monedas de bitcoin existentes)»
+- **F36** (major, segment 345): «No resuelto» sustituye a «sin resolver», la etiqueta fija del tipo de resultado que se define en esta entrada.  
+  Proposed fix: Cambiar solo el encabezado visible a «Respaldado, sin resolver y descartado».
+- **F37** (major, segment 346): «Enlace a Respaldado, no resuelto y descartado» no usa la etiqueta fija del resultado ni coincide con el encabezado corregido.  
+  Proposed fix: Enlace a «Respaldado, sin resolver y descartado»
+- **F38** (major, segment 350): «Pasó la regla» no expresa con claridad que el resultado cumplió un criterio fijado de antemano. «No resuelto» sustituye a la etiqueta fija «sin resolver».  
+  Proposed fix: Respaldado: el resultado cumplió la regla que dejamos por escrito antes de ejecutar la prueba. Sin resolver: el intervalo era demasiado amplio o cruzaba el umbral, así que los datos no permitieron zanjar la cuestión. Descartado: todo el intervalo quedó por debajo del efecto más pequeño que importa.
+- **F39** (major, segment 352): «No resuelto» vuelve a sustituir la etiqueta fija en la aclaración que distingue este tipo de resultado de la ausencia de efecto.  
+  Proposed fix: «Sin resolver» no equivale a «sin efecto». Significa que no pudimos determinarlo.
+- **F40** (major, segment 378): «La banda gastó diez veces sus tenencias promedio» convierte un rango de importes en un agente que gasta. El resultado es una relación entre la cantidad de bitcoin movida y la cantidad media del grupo, no una conducta de la banda.  
+  Proposed fix: Se dividen los sats gastados en un año en ese rango de importes entre el saldo diario promedio del rango, en sats. Una rotación de 10 significa que se gastó una cantidad de bitcoin equivalente a diez veces ese saldo promedio. No significa que cada moneda se moviera diez veces.
+- **F41** (critical, segment 384): «En ese período» omite el intervalo 2014–25 del título citado en español.  
+  Proposed fix: Mantener el enlace y sustituir solo el texto entre corchetes por «[En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia, pero la diferencia fue menor en los años más recientes]».
 
 ## Could not verify
 
-- The supplied segments do not show how the separately translated accessibility labels are applied in the rendered page or whether the letter navigation indexes the Spanish headings.
-
-## Minimal-diff review, 2026-12-23
-
-Segments [4, 15, 21, 28, 36, 49, 55, 63, 78, 90, 96, 102, 116, 122, 130, 137, 143, 156, 168, 175, 183, 189, 197, 204, 212, 224, 231, 239, 245, 253, 259, 267, 278, 284, 290, 302, 314, 320, 328, 334, 342, 348, 354, 369, 376, 384, 391, 397] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.08.
-
-Only after the fixes below. The Spanish versions of one repeated study title omit the study period and obscure the finding, and one glossary definition does not clearly identify which amounts count. Several other definitions need clarification to preserve what was measured.
-
-- **F9** (major, segment 4): “Contamos cada medida” sounds as though the measures themselves are counted. The English promises to explain exactly how each measure is calculated.  
-  Proposed fix: con una explicación de cómo calculamos exactamente cada medida
-- **F10** (major, segment 28): “Más monedas antiguas no parezcan menos gasto” sounds like a direct comparison between a coin count and spending. The point is that a larger share of older coins could make measured spending look lower.  
-  Proposed fix: Una forma de comparar en igualdad de condiciones el gasto entre años. Mantiene fijas las proporciones de monedas de bitcoin que llevan más y menos tiempo desde su creación, para que una mayor proporción de monedas antiguas no dé la impresión de que se gasta menos.
-- **F11** (critical, segment 90): “A lo largo de esos años” drops 2014–25 and relies on surrounding text. “Monedas grandes” does not identify bitcoin, and “pero menos últimamente” can imply an absolute decline rather than a narrowing gap between larger and smaller coins.  
-  Proposed fix: [En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia que las de menor importe, pero la diferencia se redujo hacia el final del período]
-- **F12** (major, segment 96): “Una cantidad única de bitcoin que crea una transacción” can be read as a unique amount that creates a transaction. The English defines one individual amount created by a transaction.  
-  Proposed fix: Un importe individual de bitcoin creado por una transacción. Se gasta entero, nunca en parte.
-- **F13** (major, segment 122): “Banda de tamaño” and “cuántas contiene la banda” obscure the denominator: the number of coins in the same range of amounts, not the quantity of bitcoin in that range.  
-  Proposed fix: Cuántas monedas de un mismo rango de importes se gastan en un año, en comparación con cuántas monedas hay en ese rango.
-- **F14** (critical, segment 130): “Esos años” replaces the explicit period 2014–25, “monedas grandes” omits bitcoin, and “pero menos últimamente” does not make clear that the gap narrowed.  
-  Proposed fix: [En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia que las de menor importe, pero la diferencia se redujo hacia el final del período]
-- **F15** (major, segment 137): “Las horas marcadas en los bloques” can be read as times of day alone. The adjustment uses the timestamps recorded on the blocks.  
-  Proposed fix: según los sellos de tiempo de los bloques, es decir, las fechas y horas registradas en ellos
-- **F16** (major, segment 189): “La hora del último bloque” can mean when the block was actually added. This measure compares the time recorded on that block with the expected time.  
-  Proposed fix: Cuánto más tarde de lo que esperaríamos era la hora registrada en el último bloque de un período de dos semanas.
-- **F17** (critical, segment 212): “Esos años” replaces the explicit period 2014–25, “monedas grandes” omits bitcoin, and “pero menos últimamente” does not make clear that the gap narrowed.  
-  Proposed fix: [En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia que las de menor importe, pero la diferencia se redujo hacia el final del período]
-- **F18** (critical, segment 245): “Un importe redondo de 10 000 sats” suggests an amount of exactly 10 000 sats. The measure counts exact multiples of 10 000 sats, as the examples show.  
-  Proposed fix: La proporción de monedas cuyo importe es un múltiplo exacto de 10 000 sats, como exactamente 50 000 o 120 000. Un sat es una cienmillonésima parte de un bitcoin.
-- **F19** (major, segment 284): “Una o dos cantidades registradas” does not clearly identify monetary amounts and breaks the glossary distinction between an amount and a count. The outputs record one or two importes.  
-  Proposed fix: es decir, uno o dos importes registrados en la red de Bitcoin
-- **F20** (critical, segment 302): “Esos años” replaces the explicit period 2014–25, “monedas grandes” omits bitcoin, and “pero menos últimamente” does not make clear that the gap narrowed.  
-  Proposed fix: [En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia que las de menor importe, pero la diferencia se redujo hacia el final del período]
-- **F21** (major, segment 376): “El bitcoin gastado de una banda de tamaño” obscures which bitcoin is counted, and “gastó diez veces” makes the group sound like a spender. The ratio compares the amount spent from coins in the group with the amount those coins contain.  
-  Proposed fix: La cantidad de bitcoin gastada en un año a partir de las monedas de un mismo rango de importes, dividida por la cantidad de bitcoin que contienen esas monedas. Un 10 significa que se gastó diez veces la cantidad de bitcoin que contiene ese grupo de monedas.
-- **F22** (critical, segment 384): “Esos años” replaces the explicit period 2014–25, “monedas grandes” omits bitcoin, and “pero menos últimamente” does not make clear that the gap narrowed.  
-  Proposed fix: [En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia que las de menor importe, pero la diferencia se redujo hacia el final del período]
+- Si, al generar la página, los segmentos traducidos de tipo «attr» se aplican a los atributos accesibles correspondientes, que en los fragmentos HTML siguen en inglés.
+- Si la versión publicada reorganiza el índice por las iniciales de los términos en español o conserva la agrupación inglesa que figura en los segmentos entregados.

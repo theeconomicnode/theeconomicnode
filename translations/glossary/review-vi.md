@@ -1,93 +1,105 @@
 # Translation review: /vi/glossary/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `938fae6384e21a4357068e15d717d4797e765b15859d54aeef99b54af9378aa5`; 23687 tokens in, 10019 out; about $0.07.
+Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `79bb0e9718335230ce8a22c1022c03fd030fe1abe01948e58ba19de2e2a22abb`; 33690 tokens in, 11943 out; about $0.19.
 
 ## Verdict
 
-Only after the fixes below. The translation changes protected formula text and leaves several definitions open to materially different readings, including what counts as prior data exploration, which coin stock is measured, and how the fee-rate groups are ranked.
+Only after the fixes below. The Vietnamese citations omit the study period in five places, several definitions blur what is counted or how a rate is calculated, and three inline formulas do not preserve the source code. The first uses of key terms also need the glossary’s explanations so readers do not mistake recorded bitcoin movements for payments.
 
 ## Findings
 
-- **F1** (major, segment 1): “Các định nghĩa vận hành của TEN” can read as definitions about how TEN operates. The title refers to definitions that specify how terms and measures are applied in the research.  
-  Proposed fix: Các định nghĩa thao tác của TEN
-- **F2** (major, segment 4): “Các định nghĩa vận hành của TEN” repeats the misleading title: “operational” describes the definitions, not TEN's operations.  
-  Proposed fix: Các định nghĩa thao tác của TEN
-- **F3** (major, segment 18): “Lấy mẫu lại các đoạn lịch sử” reads as resampling portions of history rather than stretches of the historical data. The latter is the procedure being defined.  
-  Proposed fix: Trong các nghiên cứu của chúng tôi, đó là khoảng giá trị phù hợp với dữ liệu, được tạo ra bằng cách lấy mẫu lại các đoạn dữ liệu lịch sử.
-- **F4** (major, segment 31): “Chỉ-theo-tuổi” sounds like spending broken down by age. “Aging-only” is a counterfactual in which only the age mix changes and the spending rate in each band stays at its base-period value.  
-  Proposed fix: Kịch bản chỉ thay đổi cơ cấu tuổi cho biết mức chi tiêu sẽ quan sát được nếu mỗi dải tuổi giữ nguyên tốc độ chi tiêu của giai đoạn 2013–16 trong khi cơ cấu tuổi thay đổi. Kịch bản cơ cấu tuổi cố định áp dụng tốc độ chi tiêu thực tế của từng dải cho cơ cấu tuổi của giai đoạn 2013–16.
-- **F5** (critical, segment 44): “Một chu kỳ độ khó (khoảng hai tuần)” adds “khoảng” to the English description “one two-week difficulty period.” The English uses the nominal two-week period here; it states the approximation separately in segment 114.  
-  Proposed fix: Tốc độ xuất hiện của các khối trong một chu kỳ độ khó hai tuần. Bitcoin đặt mục tiêu 144 khối mỗi ngày.
-- **F6** (major, segment 70): The glossary entry names the technical term “output” as “đầu ra giao dịch” instead of using the fixed bilingual label “đầu ra (output).”  
-  Proposed fix: Coin — đầu ra (output)<a class="perm" href="#coin" aria-label="Link to Coin (output)">#</a>
-- **F7** (major, segment 71): “Coin (đầu ra giao dịch)” repeats the non-glossary label in the accessible link text.  
-  Proposed fix: Liên kết đến mục Coin — đầu ra (output)
-- **F8** (major, segment 75): The sentence that explicitly tells readers what label the project uses quotes only “đầu ra,” omitting “output” from the fixed bilingual term.  
-  Proposed fix: Chúng tôi dùng &quot;đầu ra&quot; (output) khi đếm những gì giao dịch tạo ra, và dùng &quot;coin&quot; khi theo dõi một đầu ra cho đến lúc nó được chi tiêu.
-- **F9** (critical, segment 89): The divisor “100,000,000” and the class thresholds “10,000” were changed to dotted numerals inside protected inline code. Vietnamese number formatting applies to prose, not to this formula.  
+- **F1** (major, segment 2): In this standalone description, “từ khóa của chúng tôi” suggests search keywords rather than key terms used in the Bitcoin research.  
+  Proposed fix: Giải thích bằng lời đơn giản ý nghĩa của các thước đo và thuật ngữ chính trong nghiên cứu về Bitcoin của chúng tôi, cách tính chính xác từng thước đo, các hạn chế và cách trích dẫn từng mục.
+- **F2** (major, segment 25): “Tốc độ chi tiêu” can read as how fast coins are spent rather than a spending rate adjusted for the mix of coin ages.  
+  Proposed fix: Tỷ lệ chi tiêu chuẩn hóa theo tuổi<a class="perm" href="#age-standardized-spending-rate" aria-label="Link to Age-standardized spending rate">#</a>
+- **F3** (major, segment 26): “Tốc độ chi tiêu” suggests speed and should match the corrected measure heading.  
+  Proposed fix: Liên kết đến Tỷ lệ chi tiêu chuẩn hóa theo tuổi
+- **F4** (major, segment 28): The first explanatory use of “coin” and “chi tiêu” does not say that a coin is a separate piece of bitcoin or that spending here means movement, not necessarily payment. “Số coin có tuổi cao tăng lên” also foregrounds the raw count rather than the change in age mix that the adjustment addresses.  
+  Proposed fix: Một cách để so sánh công bằng giữa các năm về mức chi tiêu (tức là mức di chuyển, không nhất thiết là thanh toán) của các coin, mỗi coin là một phần bitcoin riêng biệt. Cách này giữ nguyên tỷ trọng của coin có tuổi cao và coin có tuổi thấp, để tỷ trọng coin có tuổi cao tăng lên không tạo ấn tượng rằng mức chi tiêu giảm.
+- **F5** (major, segment 30): “Chỉ-theo-tuổi” does not identify what varies in the hypothetical calculation, and “Cơ cấu-cố-định là các tốc độ thực tế” reads as a label for the observed rates themselves rather than a measure calculated by applying them to the base-period age mix.  
+  Proposed fix: Chúng tôi chia các coin thành các nhóm tuổi và lấy giai đoạn 2013–16 làm cơ sở. Mức «chỉ thay đổi cơ cấu tuổi» là mức chi tiêu mà chúng tôi sẽ quan sát được nếu tỷ lệ chi tiêu của từng nhóm giữ nguyên như trong giai đoạn 2013–16, còn cơ cấu tuổi thay đổi. Mức «giữ cố định cơ cấu tuổi» được tính bằng cách áp dụng các tỷ lệ chi tiêu thực tế của từng nhóm cho cơ cấu tuổi của giai đoạn 2013–16. Phần còn lại là phần dư.
+- **F6** (major, segment 81): “Tiền thối” is not the fixed term for a change output and differs from “tiền thừa” in the definition below the heading.  
+  Proposed fix: Tiền thừa<a class="perm" href="#change" aria-label="Link to Change">#</a>
+- **F7** (major, segment 82): “Tiền thối” does not match the fixed term or the corrected heading that this link names.  
+  Proposed fix: Liên kết đến Tiền thừa
+- **F8** (major, segment 88): “Tiền thối” switches away from the glossary term “tiền thừa,” and “đã tiêu” can sound like the bitcoin was paid away even though the sentence explains that most stays with the same owner.  
+  Proposed fix: Tiền thừa khiến một coin được tính là đã được chi tiêu ngay cả khi phần lớn lượng bitcoin trong coin đó vẫn thuộc về cùng một chủ sở hữu.
+- **F9** (critical, segment 90): The Vietnamese title replaces “In 2014–25” with “Trong cả giai đoạn đó.” It omits the dates and depends on an unstated period.  
+  Proposed fix: Replace the bracketed title with “[Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu nhiều hơn coin chứa ít bitcoin, nhưng mức chênh lệch giảm về cuối giai đoạn]”.
+- **F10** (major, segment 93): “Coin (đầu ra giao dịch)” does not identify Bitcoin in the heading. A reader seeing the entry on its own could take “coin” to mean a cryptocurrency rather than one separate piece of bitcoin.  
+  Proposed fix: Coin bitcoin (đầu ra giao dịch)<a class="perm" href="#coin" aria-label="Link to Coin (output)">#</a>
+- **F11** (major, segment 94): The link label “Coin (đầu ra giao dịch)” likewise leaves the referent of “Coin” unspecified and does not match the corrected heading.  
+  Proposed fix: Liên kết đến Coin bitcoin (đầu ra giao dịch)
+- **F12** (major, segment 98): The first use of “sats” leaves the unit in the exclusion threshold unexplained; the definition appears much later on the page.  
+  Proposed fix: Các coin dưới 1.000 sats (mỗi sat là một phần trăm triệu của một bitcoin) không được đưa vào các nghiên cứu của chúng tôi.
+- **F13** (major, segment 105): “Nhóm kích cỡ coin (đô la)” leaves the standalone heading unclear about both what a coin refers to and whether the grouping is by physical size or monetary value.  
+  Proposed fix: Nhóm coin bitcoin theo giá trị tính bằng đô la<a class="perm" href="#size-class-coin" aria-label="Link to Coin size class (dollars)">#</a>
+- **F14** (major, segment 106): The label “Nhóm kích cỡ coin (đô la)” does not clearly identify the dollar-value grouping of bitcoin coins or match the corrected heading.  
+  Proposed fix: Liên kết đến Nhóm coin bitcoin theo giá trị tính bằng đô la
+- **F15** (major, segment 112): The translation changes the numeric formatting inside the inline formula from “100,000,000” and “10,000” to “100.000.000” and “10.000.” The code must stay unchanged.  
   Proposed fix: <code class="f">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>
-- **F10** (major, segment 124): “Giao thức đóng băng” can mean a protocol for freezing something. “Frozen” describes the state of the protocol itself.  
-  Proposed fix: Giao thức đã được đóng băng<a class="perm" href="#frozen-protocol" aria-label="Link to Frozen protocol">#</a>
-- **F11** (major, segment 125): “Giao thức đóng băng” repeats the ambiguous label in the accessible link text.  
-  Proposed fix: Liên kết đến mục Giao thức đã được đóng băng
-- **F12** (critical, segment 131): “Dữ liệu đã được khám phá trước đó” can mean that the data had already been discovered. The limitation concerns prior exploratory analysis of the data, which weakens the evidential weight of the result.  
-  Proposed fix: Nếu dữ liệu đã qua phân tích thăm dò, nghiên cứu sẽ nêu rõ điều đó, và kết quả có sức nặng bằng chứng thấp hơn.
-- **F13** (major, segment 146): “Nó nhìn thấy toàn mạng” does not clearly convey that the measure aggregates across the network, and “chúng sẽ triệt tiêu lẫn nhau” leaves unclear what cancels out. It is the effects of opposing actions.  
-  Proposed fix: Chỉ số này đo ở cấp toàn mạng. Nếu các thợ đào khác nhau hành động theo những hướng trái ngược, tác động của các hành động đó sẽ triệt tiêu lẫn nhau.
-- **F14** (major, segment 166): “Tuổi trung bình khi chi tiêu” can be read on its own as the average age of the people spending. The measure is the age of the coins when they are spent.  
-  Proposed fix: Tuổi trung bình của coin tại thời điểm được chi tiêu<a class="perm" href="#age-at-spending" aria-label="Link to Mean age at spending">#</a>
-- **F15** (major, segment 167): “Tuổi trung bình khi chi tiêu” leaves the subject of the age measure unclear in the accessible link text as well.  
-  Proposed fix: Liên kết đến mục Tuổi trung bình của coin tại thời điểm được chi tiêu
-- **F16** (critical, segment 188): The modulus in the protected formula was changed from “1,000” to “1.000,” which can be read as a decimal value in code notation.  
+- **F16** (critical, segment 124): “Chia cho … rồi lấy trung bình qua các năm” instructs the reader to average the ratios after division. The accompanying formula specifies a denominator that is itself the mean of the yearly daily averages.  
+  Proposed fix: Lấy số coin được dùng hết tính theo năm chia cho số coin chưa được chi tiêu bình quân mỗi ngày trong nhóm. Mẫu số là trung bình của các mức bình quân ngày tính riêng cho từng năm.
+- **F17** (critical, segment 130): “Trong cả giai đoạn đó” omits the explicit 2014–25 period from the Vietnamese title.  
+  Proposed fix: Replace the bracketed title with “[Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu nhiều hơn coin chứa ít bitcoin, nhưng mức chênh lệch giảm về cuối giai đoạn]”.
+- **F18** (major, segment 137): “Bitcoin làm việc thêm khối khó hơn hoặc dễ hơn” can be parsed as Bitcoin working harder or more easily, rather than Bitcoin adjusting how hard it is to add blocks.  
+  Proposed fix: Khoảng hai tuần một lần (2.016 khối), Bitcoin điều chỉnh để việc thêm khối trở nên khó hơn hoặc dễ hơn, dựa trên dấu thời gian ghi trong các khối. Chúng tôi gọi cơ chế này là đồng hồ độ khó.
+- **F19** (major, segment 139): “Nếu nhiều hơn” does not clearly identify what must be greater. The comparison is elapsed time against two weeks, not a larger number of blocks.  
+  Proposed fix: Một chu kỳ gồm 2.016 khối. Nếu theo dấu thời gian, việc thêm 2.016 khối gần nhất mất chưa đến hai tuần, việc đào sẽ khó hơn. Nếu mất hơn hai tuần, việc đào sẽ dễ hơn.
+- **F20** (major, segment 162): “Bài kiểm tra … khóa lại trước khi chạy” reads like an exam that is locked, rather than a research test whose specification is fixed before it is conducted.  
+  Proposed fix: Phép kiểm tra được ghi thành văn bản và chốt trước khi thực hiện.
+- **F21** (major, segment 164): “Các bài kiểm tra … trước lần chạy xác nhận” obscures that it is the research tests and their decision rules that are set before the confirmation run.  
+  Proposed fix: Các phép kiểm tra, định nghĩa và quy tắc xác định đạt hay không đạt được ấn định trước khi tiến hành đợt kiểm tra xác nhận, cùng với mức hiệu ứng nhỏ nhất đáng quan tâm. Khi có thể, bản ghi được đóng dấu thời gian trên Bitcoin.
+- **F22** (major, segment 172): “Mức chậm lại của ngày cuối” makes the day sound like the thing that slowed, rather than the time when Bitcoin added blocks more slowly.  
+  Proposed fix: Mức chậm lại khi thêm khối vào ngày cuối trước khi điều chỉnh độ khó<a class="perm" href="#last-day-slowdown" aria-label="Link to Last-day slowdown before a reset">#</a>
+- **F23** (major, segment 173): “Mức chậm lại của ngày cuối” leaves what slowed unclear and does not match the corrected measure heading.  
+  Proposed fix: Liên kết đến Mức chậm lại khi thêm khối vào ngày cuối trước khi điều chỉnh độ khó
+- **F24** (major, segment 181): “Chúng sẽ triệt tiêu lẫn nhau” leaves it unclear whether the miners or their actions cancel out. The limitation is that the effects cancel in the network-wide measure.  
+  Proposed fix: Chỉ số này phản ánh toàn mạng. Nếu các thợ đào khác nhau có những hành động trái ngược nhau, tác động của các hành động đó sẽ triệt tiêu lẫn nhau.
+- **F25** (major, segment 201): “Tuổi trung bình khi chi tiêu” can stand alone as the average age of people when they spend. The measure is the age of bitcoin coins when they are spent.  
+  Proposed fix: Tuổi trung bình của coin bitcoin khi được chi tiêu<a class="perm" href="#age-at-spending" aria-label="Link to Mean age at spending">#</a>
+- **F26** (major, segment 202): The accessible label “Tuổi trung bình khi chi tiêu” likewise does not say what is aged and does not match the corrected heading.  
+  Proposed fix: Liên kết đến Tuổi trung bình của coin bitcoin khi được chi tiêu
+- **F27** (major, segment 206): “Chiều cao khối khi chi tiêu” and “chiều cao khối khi tạo ra” leave the actions without a clear subject. The two heights refer to the blocks in which each coin was spent and created, not to the creation of those blocks as such.  
+  Proposed fix: Với mỗi coin được dùng hết trong giai đoạn đó, chúng tôi lấy chiều cao của khối mà trong đó coin được chi tiêu, trừ đi chiều cao của khối mà trong đó coin được tạo ra, rồi chia cho 144 (số khối trong một ngày). Mỗi coin có trọng số như nhau.
+- **F28** (critical, segment 212): “Trong cả giai đoạn đó” omits the explicit 2014–25 period from the Vietnamese title.  
+  Proposed fix: Replace the bracketed title with “[Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu nhiều hơn coin chứa ít bitcoin, nhưng mức chênh lệch giảm về cuối giai đoạn]”.
+- **F29** (major, segment 235): The divisor inside the inline formula was changed from “1,000” to “1.000.” Numeric localization must not alter inline code.  
   Proposed fix: <code class="f">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>
-- **F17** (critical, segment 202): The modulus in the protected formula was changed from “10,000” to “10.000,” which can be read as a decimal value in code notation.  
+- **F30** (major, segment 249): The divisor inside the inline formula was changed from “10,000” to “10.000.” Numeric localization must not alter inline code.  
   Proposed fix: <code class="f">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>
-- **F18** (critical, segment 214): “Quanh 1, 2, 2,5 hoặc 5 × 10ⁿ đô la, từ $0,50” can attach the multiplier only to 5 and leaves the reference for the $0.50 floor unclear. That changes which amounts qualify. The English notation is also compressed; the proposed wording assumes the multiplier applies to all four coefficients.  
-  Proposed fix: Một coin đạt điều kiện số tròn nếu giá trị của nó theo giá đóng cửa trong ngày chênh không quá 1% so với một mốc tròn. Các mốc tròn có dạng k × 10ⁿ đô la Mỹ, với k là 1; 2; 2,5 hoặc 5, và chỉ dùng các mốc từ $0,50 trở lên.
-- **F19** (major, segment 263): “Trong giao thức đóng băng” repeats the ambiguous name where the definition relies on the protocol already having been frozen.  
-  Proposed fix: Được ghi trong giao thức đã được đóng băng trước lần chạy xác nhận.
-- **F20** (critical, segment 287): “Bitcoin hiện đang tồn tại” points to the stock that exists now. The measure concerns bitcoin that was already in existence at the start of the measurement window, as specified in segment 289.  
-  Proposed fix: Bao nhiêu trong số bitcoin đã có từ trước được chi tiêu trong một năm.
-- **F21** (major, segment 303): “Dữ liệu không thể giải quyết” does not say what the data cannot resolve. The label means the result does not allow a conclusion, not that the underlying question cannot be resolved.  
-  Proposed fix: Chưa phân định: khoảng ước lượng quá rộng hoặc cắt qua ngưỡng, nên không thể kết luận từ dữ liệu.
-- **F22** (critical, segment 314): “Nhóm một phần mười số giao dịch có mức phí thấp nhất, ở giữa” can be read as ranking by total fees or as describing a middle tenth. The measure refers to positions in the distribution of fees per unit of block space: the lower tenth cutoff, the middle, and the upper tenth cutoff.  
-  Proposed fix: Trong một chu kỳ hai tuần, mức phí trên mỗi đơn vị không gian khối tại một trong ba mốc của phân bố mức phí đó theo giao dịch: ngưỡng của nhóm một phần mười thấp nhất, mức ở giữa hoặc ngưỡng của nhóm một phần mười cao nhất.
+- **F31** (critical, segment 302): “Trong cả giai đoạn đó” omits the explicit 2014–25 period from the Vietnamese title.  
+  Proposed fix: Replace the bracketed title with “[Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu nhiều hơn coin chứa ít bitcoin, nhưng mức chênh lệch giảm về cuối giai đoạn]”.
+- **F32** (major, segment 317): “Tốc độ chi tiêu theo số lượng” can suggest speed and leaves the counting unit unspecified. The measure is a rate based on the number of existing bitcoin coins, not their total bitcoin amount.  
+  Proposed fix: Tỷ lệ chi tiêu theo số coin bitcoin hiện có<a class="perm" href="#count-spending-rate" aria-label="Link to Spending rate by count (existing coins)">#</a>
+- **F33** (major, segment 318): “Tốc độ chi tiêu theo số lượng” does not clearly distinguish a coin-count rate from speed and does not match the corrected heading.  
+  Proposed fix: Liên kết đến Tỷ lệ chi tiêu theo số coin bitcoin hiện có
+- **F34** (major, segment 326): “Tỷ lệ trên mỗi coin ban đầu” can sound like a separate rate for each coin. The denominator is the count of coins present at the start of the quarter.  
+  Proposed fix: Mỗi coin chỉ có thể được chi tiêu một lần, nên tỷ lệ này được tính trên số coin có ở đầu quý, chứ không phải là số lượt chi tiêu lặp lại. Không tính các coin được tạo ra và chi tiêu trong cùng quý.
+- **F35** (major, segment 331): “Tốc độ chi tiêu theo giá trị” can suggest speed weighted by market price. The measure is a rate weighted by the amount of bitcoin in the existing coins.  
+  Proposed fix: Tỷ lệ chi tiêu theo lượng bitcoin trong các coin hiện có<a class="perm" href="#value-spending-rate" aria-label="Link to Spending rate by value (existing coins)">#</a>
+- **F36** (major, segment 332): “Tốc độ chi tiêu theo giá trị” leaves the weighting unit unclear and does not match the corrected heading.  
+  Proposed fix: Liên kết đến Tỷ lệ chi tiêu theo lượng bitcoin trong các coin hiện có
+- **F37** (critical, segment 336): “40% … sẽ được chi tiêu trong một năm với nhịp độ ấy” can read as a forecast. The English gives a conditional interpretation of an annualized rate, not a prediction.  
+  Proposed fix: Giá trị 0,4 nghĩa là nếu nhịp độ đó giữ nguyên suốt một năm thì 40% lượng bitcoin trong các coin đó sẽ được chi tiêu.
+- **F38** (major, segment 345): “Chưa phân định” is not the fixed result label and can suggest that two categories have not been distinguished, rather than that the evidence did not settle the result.  
+  Proposed fix: Được ủng hộ, chưa xác định và bị loại trừ<a class="perm" href="#supported-unresolved" aria-label="Link to Supported, unresolved and ruled out">#</a>
+- **F39** (major, segment 346): “Chưa phân định” does not match the glossary’s result label or the corrected heading.  
+  Proposed fix: Liên kết đến Được ủng hộ, chưa xác định và bị loại trừ
+- **F40** (major, segment 348): “Quá nhỏ để đáng kể” can be read as a statement about statistical significance. The label refers to an effect below the size set as worth caring about.  
+  Proposed fix: Các nhãn đơn giản cho kết quả kiểm tra: đáp ứng tiêu chí kiểm tra của chúng tôi, chúng tôi không thể xác định, hoặc hiệu ứng quá nhỏ để đáng quan tâm.
+- **F41** (major, segment 350): “Chưa phân định” replaces the fixed result label, while “dữ liệu không thể giải quyết” does not clearly say that the available data could not settle the result.  
+  Proposed fix: Được ủng hộ: kết quả đáp ứng quy tắc chúng tôi đã ghi lại trước khi thực hiện phép kiểm tra. Chưa xác định: khoảng ước lượng quá rộng hoặc cắt qua ngưỡng, nên dữ liệu không đủ để kết luận. Bị loại trừ: toàn bộ khoảng ước lượng nằm dưới mức hiệu ứng nhỏ nhất đáng quan tâm.
+- **F42** (major, segment 352): “Chưa phân định” is not the fixed label. “Chúng tôi không thể biết” can also imply that the effect is unknowable, rather than that this test did not determine it.  
+  Proposed fix: Kết quả «chưa xác định» không có nghĩa là không có hiệu ứng. Nó có nghĩa là chúng tôi không thể xác định được từ dữ liệu này.
+- **F43** (major, segment 378): “Dải đó nắm giữ” and “dải đã chi tiêu” make a size category sound like an owner or spender. The denominator is the amount in coins in the category; the numerator is the amount moved from those coins.  
+  Proposed fix: Lấy số sats được chi tiêu trong một năm từ các coin thuộc nhóm, chia cho số sats có trong các coin của nhóm tính bình quân mỗi ngày. Chỉ số vòng quay bằng 10 nghĩa là số sats được chi tiêu từ nhóm trong năm gấp mười lần lượng sats bình quân đó. Điều này không có nghĩa là mỗi coin được chuyển mười lần.
+- **F44** (critical, segment 384): “Trong cả giai đoạn đó” omits the explicit 2014–25 period from the Vietnamese title.  
+  Proposed fix: Replace the bracketed title with “[Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu nhiều hơn coin chứa ít bitcoin, nhưng mức chênh lệch giảm về cuối giai đoạn]”.
+- **F45** (major, segment 391): “Giữ khóa của bitcoin của một người” can make the keys sound like a property of the coins themselves. The wallet holds the keys that let the person use their bitcoin.  
+  Proposed fix: Một ứng dụng hoặc thiết bị lưu các khóa cho phép một người sử dụng bitcoin của mình và gửi giao dịch của người đó. Một người có thể có nhiều ví.
 
 ## Could not verify
 
-- The English in segments 214 and 216 does not explicitly group all four coefficients before × 10ⁿ. Confirm that the multiplier applies to all four before adopting the proposed wording in segment 214.
-
-## Minimal-diff review, 2026-12-23
-
-Segments [4, 15, 21, 28, 36, 49, 55, 63, 78, 86, 90, 96, 98, 100, 102, 116, 122, 124, 128, 130, 137, 143, 156, 168, 175, 183, 189, 197, 204, 212, 224, 231, 239, 245, 253, 259, 265, 267, 278, 284, 290, 302, 308, 314, 320, 328, 334, 342, 348, 354, 369, 376, 382, 384, 391, 397] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.11.
-
-Only after the fixes below. The translation drops the study period and obscures the narrowing gap in a repeated title, makes a measure based on multiples of 10,000 sats sound like a count at exactly 10,000 sats, and assigns a cross-year average to the denominator alone.
-
-- **F23** (major, segment 4): “Đếm từng thước đo” makes the measures themselves sound like the things being counted. The English promises to explain what is counted and how for each measure.  
-  Proposed fix: Giải thích bằng lời dễ hiểu các thuật ngữ trong các nghiên cứu về Bitcoin của chúng tôi và nêu chính xác chúng tôi đếm như thế nào cho từng chỉ số. Bạn có thể đặt liên kết đến bất kỳ mục nào.
-- **F24** (major, segment 28): “Coin mới” can mean newly created coins rather than relatively young coins. “Nhiều coin cũ hơn không trông như chi tiêu ít hơn” also obscures the point: a change in the age mix can make spending appear to fall.  
-  Proposed fix: Một cách để so sánh mức chi tiêu giữa các năm trên cùng cơ sở. Cách này giữ nguyên tỷ trọng của coin có tuổi cao và coin có tuổi thấp, để việc số coin có tuổi cao tăng không tạo ấn tượng rằng mức chi tiêu giảm.
-- **F25** (critical, segment 90): “Trong những năm đó” drops 2014–25 from the Vietnamese title and depends on outside context. “Gần đây ít hơn” can mean that large coins were spent less in absolute terms, rather than that their lead over small coins narrowed.  
-  Proposed fix: [Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]
-- **F26** (critical, segment 124): “Mẫu số được tính bằng cách lấy trung bình…” explicitly assigns the cross-year averaging to the denominator alone. The more natural reading of “averaged over years” is that the annual ratios are averaged. The English is ambiguous enough that the calculation should be checked before publication.  
-  Proposed fix: Với mỗi năm, lấy số coin được dùng hết trong năm chia cho số coin chưa được chi tiêu trung bình mỗi ngày của nhóm kích cỡ đó. Sau đó lấy trung bình các tỷ lệ hằng năm.
-- **F27** (major, segment 128): “Đầu ra có số tiền nhỏ” describes small outputs in general. “Dust” refers to outputs with very small amounts, not ordinary small outputs as a class.  
-  Proposed fix: Những đợt có nhiều đầu ra với số tiền rất nhỏ (dust) và những đợt có nhiều giao dịch rác (spam) làm thay đổi chỉ số này.
-- **F28** (critical, segment 130): “Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.  
-  Proposed fix: [Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]
-- **F29** (critical, segment 212): “Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.  
-  Proposed fix: [Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]
-- **F30** (major, segment 231): “Một số nguyên lần nghìn sats” does not clearly state the counting rule: the amount must be an exact multiple of one thousand sats.  
-  Proposed fix: Tỷ lệ coin có số tiền tính bằng sats chia hết cho một nghìn. Một sat là một phần trăm triệu của một bitcoin.
-- **F31** (critical, segment 245): “Số tiền tròn 10.000 sats” reads as exactly 10,000 sats. The examples show that the measure counts exact multiples of 10,000 sats.  
-  Proposed fix: Tỷ lệ coin có số tiền là bội số của 10.000 sats, chẳng hạn đúng 50.000 hoặc 120.000. Một sat là một phần trăm triệu của một bitcoin.
-- **F32** (major, segment 259): “Vượt quá mức chỉ riêng may rủi sẽ cho” leaves the hypothetical comparison unclear. The measure is the share above what would be expected by chance alone, not the full share near a round dollar value.  
-  Proposed fix: Tỷ lệ coin có giá trị tính bằng đô la gần một số tròn như $20, sau khi trừ đi tỷ lệ dự kiến nếu việc gần số tròn chỉ là do ngẫu nhiên.
-- **F33** (critical, segment 302): “Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.  
-  Proposed fix: [Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]
-- **F34** (critical, segment 308): “Là đủ lớn” turns “would be big enough” into a flat assertion. The definition concerns a threshold selected before the test, not a judgment that an observed result was large enough.  
-  Proposed fix: Trước khi kiểm tra, chúng tôi xác định mức mà nếu kết quả đạt tới thì sẽ đủ lớn để đáng quan tâm.
-- **F35** (major, segment 376): “Nó đã chi tiêu gấp mười lần lượng nó có” makes the size group sound like a spender. The example compares two quantities of bitcoin: the amount spent from that group in a year and the amount in the group.  
-  Proposed fix: Lấy lượng bitcoin được chi tiêu trong một năm từ một nhóm coin phân theo kích cỡ, chia cho lượng bitcoin có trong nhóm đó. Chỉ số 10 nghĩa là lượng bitcoin được chi tiêu từ nhóm trong năm gấp mười lần lượng bitcoin có trong nhóm.
-- **F36** (critical, segment 384): “Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.  
-  Proposed fix: [Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]
+- Whether the bracketed Vietnamese study titles match the titles on the corresponding Vietnamese study pages; those pages were not supplied.
+- Whether “spent more” in the title repeated in segments 90, 130, 212, 302 and 384 is meant to refer to frequency alone. The supplied English title does not specify that, so the proposed fix preserves the broader comparison.

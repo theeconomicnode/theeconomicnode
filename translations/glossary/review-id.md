@@ -1,111 +1,125 @@
 # Translation review: /id/glossary/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `41732972d1629e83dfbc85f24a47572148aeed712a40a52a23903cab07727ebd`; 23133 tokens in, 5833 out; about $0.05.
+Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `900629fe908eeef55e2738236ad98031697508f1f0e36716c91120b72025b099`; 33127 tokens in, 10555 out; about $0.17.
 
 ## Verdict
 
-Only after the fixes below. Three formulas alter protected inline code, and the wording of several definitions blurs the distinction between an effect being ruled out, a result being unresolved, and an effect being absent.
+Only after the fixes below. The Indonesian text drops the study period from five translated titles, changes three formulas that must remain verbatim, and uses wording that can make on-chain movements sound like payments or change the strength of a result label.
 
 ## Findings
 
-- **F1** (critical, segment 89): The inline formula changes `100,000,000` and both instances of `10,000` to period-grouped forms. Indonesian number formatting applies to prose, not to the protected formula containing the conversion factor and class boundaries.  
+- **F1** (major, segment 2): “Kata-kata kunci kami” reads like search keywords, not important terms used in the studies. “Rincian cara” also does not say that the counting rules are given exactly.  
+  Proposed fix: Arti ukuran yang kami gunakan dalam studi Bitcoin dan istilah pentingnya, dijelaskan dengan bahasa sederhana, beserta cara persis kami menghitung setiap ukuran, keterbatasannya, dan cara mengutip setiap entri.
+- **F2** (major, segment 8): “Pengeluaran” labels the topic as monetary outlays, although it covers on-chain movements whether or not anyone is paid.  
+  Proposed fix: Replace the text inside the Spending button with “Perpindahan bitcoin”.
+- **F3** (major, segment 25): “Laju pengeluaran terstandar usia” suggests expenses standardized by someone’s age, not the rate at which bitcoin coins are spent after adjusting for their age distribution.  
+  Proposed fix: Laju pembelanjaan yang distandardisasi menurut usia koin bitcoin
+- **F4** (major, segment 26): “Laju pengeluaran terstandar usia” gives the accessible link the same misleading expense label.  
+  Proposed fix: Tautan ke Laju pembelanjaan yang distandardisasi menurut usia koin bitcoin
+- **F5** (major, segment 27): “Pengeluaran” categorizes the measure as monetary outlays rather than on-chain movements.  
+  Proposed fix: Replace “Pengeluaran” with “Perpindahan bitcoin”.
+- **F6** (major, segment 28): The first explanation of “koin” and “dibelanjakan” does not say that a coin is a separate piece of bitcoin or that spending it does not necessarily mean paying anyone.  
+  Proposed fix: Cara membandingkan pembelanjaan koin bitcoin antartahun secara setara. Koin adalah satu bagian terpisah dari bitcoin. Dibelanjakan berarti dipindahkan, tidak selalu sebagai pembayaran. Proporsi koin yang sudah lama ada dan yang baru dibuat dijaga tetap sama agar bertambahnya jumlah koin yang sudah lama ada tidak memberi kesan bahwa lebih sedikit koin dibelanjakan.
+- **F7** (major, segment 30): “Pita usia”, “Hanya-penuaan”, and “Campuran-tetap” obscure the distinction between changing the age distribution alone and applying observed rates to a fixed age distribution. “Pengeluaran” again suggests outlays.  
+  Proposed fix: Kami membagi koin ke dalam kelompok usia dan menggunakan 2013–16 sebagai periode acuan. Jika komposisi usia berubah tetapi laju pembelanjaan setiap kelompok tetap pada tingkat 2013–16, kami akan memperoleh laju yang mencerminkan perubahan komposisi usia saja. Untuk perhitungan dengan komposisi usia tetap, kami menggunakan laju yang teramati dan komposisi usia 2013–16. Sisanya adalah residu.
+- **F8** (major, segment 34): “Pita usia” does not clearly identify age groups as a choice that affects the results.  
+  Proposed fix: Hasilnya bergantung pada periode acuan dan pembagian koin ke dalam kelompok usia. Residu bukan ukuran langsung perilaku.
+- **F9** (critical, segment 90): “Pada periode studi” replaces the explicit 2014–25 period with a reference that depends on the linked study. “Lebih sering” also narrows the title’s general comparison to frequency.  
+  Proposed fix: Replace the bracketed translation with “[Pada 2014–25, tingkat pembelanjaan koin bitcoin berukuran besar lebih tinggi, tetapi belakangan selisihnya menyempit]”.
+- **F10** (major, segment 93): “Koin (output)” does not identify bitcoin in the heading, so “koin” can be read as an ordinary currency coin.  
+  Proposed fix: Koin bitcoin (output)
+- **F11** (major, segment 94): “Tautan ke Koin (output)” does not identify bitcoin and would not match the corrected heading.  
+  Proposed fix: Tautan ke Koin bitcoin (output)
+- **F12** (major, segment 98): “Di bawah 1.000 sats” introduces the exclusion threshold before explaining the unit.  
+  Proposed fix: Koin dengan jumlah di bawah 1.000 sats tidak diikutkan dalam studi kami. Satu sat adalah seperseratus juta dari satu bitcoin.
+- **F13** (major, segment 105): “Kelas ukuran koin (dolar)” leaves the type of coin unnamed and makes a classification by dollar value sound like physical size.  
+  Proposed fix: Kelas nilai koin bitcoin (dolar AS)
+- **F14** (major, segment 106): “Kelas ukuran koin (dolar)” repeats the ambiguous heading in the accessible link label.  
+  Proposed fix: Tautan ke Kelas nilai koin bitcoin (dolar AS)
+- **F15** (critical, segment 112): The inline formula changes “100,000,000” and “10,000” to period-grouped forms. Number localization must not alter inline code.  
   Proposed fix: <code class="f">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>
-- **F2** (major, segment 186): “Koin yang jumlahnya dibagi 1.000 sats tidak menyisakan sisa” can be read as saying that dividing a coin's amount by 1,000 sats always leaves no remainder. The English selects only coins for which the division leaves no remainder.  
-  Proposed fix: Koin yang jumlahnya habis dibagi 1.000 sats.
-- **F3** (critical, segment 188): The protected inline formula changes the divisor from `1,000 sats` to `1.000 sats`, which can be read as one sat in the formula's original notation.  
+- **F16** (major, segment 119): “Pita ukuran” reads like a measuring tape, not a group of coins with similar amounts.  
+  Proposed fix: Perputaran per kelompok ukuran (berdasarkan jumlah koin bitcoin)
+- **F17** (major, segment 120): “Pita ukuran” makes the grouping unclear in the accessible link label as well.  
+  Proposed fix: Tautan ke Perputaran per kelompok ukuran (berdasarkan jumlah koin bitcoin)
+- **F18** (major, segment 121): “Pengeluaran” makes a count of coins used up sound like monetary outlays.  
+  Proposed fix: Replace “Pengeluaran” with “Perpindahan bitcoin”.
+- **F19** (major, segment 124): “Dimiliki pita itu” attributes ownership to a size band. The denominator is a count of unspent coins in that group, not anyone’s holdings.  
+  Proposed fix: Jumlah koin yang digunakan seluruhnya per tahun dibagi dengan rata-rata lintas tahun dari rata-rata harian jumlah koin yang belum dibelanjakan dalam kelompok itu.
+- **F20** (critical, segment 130): “Pada periode studi” removes the explicit 2014–25 period from the translated title, and “lebih sering” narrows the comparison to frequency.  
+  Proposed fix: Replace the bracketed translation with “[Pada 2014–25, tingkat pembelanjaan koin bitcoin berukuran besar lebih tinggi, tetapi belakangan selisihnya menyempit]”.
+- **F21** (critical, segment 164): “Efek terkecil yang akan berarti” reads as a future statement. The English describes a threshold set in advance for what would count as a meaningful effect.  
+  Proposed fix: Pengujian, definisi, aturan lulus/gagal, dan besaran efek terkecil yang dianggap penting ditetapkan sebelum pengujian konfirmasi dijalankan. Jika memungkinkan, catatannya diberi cap waktu di Bitcoin.
+- **F22** (major, segment 203): “Pengeluaran” misclassifies a measure of coin age at on-chain movement as a measure of outlays.  
+  Proposed fix: Replace “Pengeluaran” with “Perpindahan bitcoin”.
+- **F23** (critical, segment 212): “Pada periode studi” removes the explicit 2014–25 period from the translated title, and “lebih sering” narrows the comparison to frequency.  
+  Proposed fix: Replace the bracketed translation with “[Pada 2014–25, tingkat pembelanjaan koin bitcoin berukuran besar lebih tinggi, tetapi belakangan selisihnya menyempit]”.
+- **F24** (major, segment 220): “Dijumlahkan dari semua penambang” can be read as saying that the timestamps themselves are summed. The measurements cover all miners collectively.  
+  Proposed fix: Kami melihat blok, bukan orang di baliknya. Studi kami tentang penambangan mengukur laju penambahan blok dan waktu yang tercatat di dalamnya untuk semua penambang secara keseluruhan.
+- **F25** (major, segment 228): “Bulat dalam bitcoin (1.000 sats)” does not say that 1.000 sats is the step for a round amount, rather than the only amount that qualifies.  
+  Proposed fix: Jumlah bulat dalam bitcoin (kelipatan 1.000 sats)
+- **F26** (major, segment 229): “Bulat dalam bitcoin (1.000 sats)” leaves the same ambiguity in the accessible link label.  
+  Proposed fix: Tautan ke Jumlah bulat dalam bitcoin (kelipatan 1.000 sats)
+- **F27** (critical, segment 235): The inline formula changes “1,000” to “1.000”. The prose may use Indonesian grouping, but the formula must remain verbatim.  
   Proposed fix: <code class="f">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>
-- **F4** (major, segment 200): “Koin yang jumlahnya dibagi 10.000 sats tidak menyisakan sisa” can be read as saying that division by 10,000 sats always leaves no remainder, rather than selecting only coins whose amounts are exactly divisible by 10,000 sats.  
-  Proposed fix: Koin yang jumlahnya habis dibagi 10.000 sats. Koin di bawah 10.000 sats tidak bisa lolos.
-- **F5** (critical, segment 202): The protected inline formula changes the divisor from `10,000 sats` to `10.000 sats`, which can be read as ten sats in the formula's original notation.  
+- **F28** (major, segment 242): “Bulat dalam bitcoin (10.000 sats)” does not say that 10.000 sats is the step for a round amount, rather than the only amount that qualifies.  
+  Proposed fix: Jumlah bulat dalam bitcoin (kelipatan 10.000 sats)
+- **F29** (major, segment 243): “Bulat dalam bitcoin (10.000 sats)” leaves the same ambiguity in the accessible link label.  
+  Proposed fix: Tautan ke Jumlah bulat dalam bitcoin (kelipatan 10.000 sats)
+- **F30** (critical, segment 249): The inline formula changes “10,000” to “10.000”. The formula must remain verbatim.  
   Proposed fix: <code class="f">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>
-- **F6** (critical, segment 263): “Mengesampingkan kemungkinan adanya” can imply ruling out the existence of an effect altogether. The English defines what is ruled out by reference to the minimum effect size, not to whether any effect exists.  
-  Proposed fix: Dituliskan dalam protokol yang dibekukan sebelum pengujian konfirmasi dijalankan. Suatu hasil &quot;mengesampingkan&quot; suatu efek jika seluruh intervalnya tetap di bawah ambang tersebut.
-- **F7** (critical, segment 298): “Dapat dikesampingkan” means “can be ruled out.” The English label “ruled out” names a result already reached, not a possibility.  
-  Proposed fix: Didukung, belum dapat ditentukan, dan dikesampingkan<a class="perm" href="#supported-unresolved" aria-label="Link to Supported, unresolved and ruled out">#</a>
-- **F8** (major, segment 299): The standalone link label repeats “dapat dikesampingkan,” referring to a possible exclusion rather than the actual result category.  
-  Proposed fix: Tautan ke Didukung, belum dapat ditentukan, dan dikesampingkan
-- **F9** (critical, segment 303): “Dapat dikesampingkan” makes the outcome sound merely possible even when the entire interval meets the stated rule. “Ruled out” is the outcome assigned in that case.  
-  Proposed fix: Dikesampingkan: seluruh rentang tetap di bawah efek terkecil yang berarti.
-- **F10** (critical, segment 305): “Kami tidak dapat memastikannya” can mean that the authors reached a tentative determination but could not be certain. “We could not tell” says they could not determine the answer.  
-  Proposed fix: Belum dapat ditentukan tidak sama dengan tidak ada efek. Artinya, kami tidak dapat menentukannya dari data yang ada.
-- **F11** (major, segment 314): “Apa yang dibayar” asks what was paid, rather than what rate was paid for block space. It can be read as asking about the form or total amount of the payment.  
-  Proposed fix: Tarif yang dibayar untuk ruang dalam blok oleh sepersepuluh transaksi termurah, transaksi di posisi tengah, atau sepersepuluh transaksi termahal, selama periode dua minggu.
-- **F12** (major, segment 316): The construction “nilai tengah, dari blok-blok …, dari tarif biaya setiap blok” obscures what the median is taken over. The English takes one fee rate at the chosen percentile from each eligible block, then takes the median of those rates.  
-  Proposed fix: Untuk satu periode kesulitan dan satu persentil (ke-10, ke-50, atau ke-90), kami mengambil tarif biaya pada persentil tersebut dari setiap blok dalam periode itu yang berisi setidaknya dua transaksi, lalu mengambil median dari tarif-tarif tersebut. Tarif biaya dinyatakan dalam sats per virtual byte, yaitu satuan ruang dalam blok.
+- **F31** (critical, segment 261): “Kami mengurangi setengah dari proporsi yang ditemukan pada jarak 3–5%” can mean halving the outside-band share without subtracting it from the near-round share. The English specifies a subtraction.  
+  Proposed fix: Dari proporsi koin yang nilainya berselisih paling banyak 1% dari angka acuan, kami mengurangkan separuh proporsi koin yang nilainya berselisih 3–5% dari angka acuan. Bagian yang dikurangkan itu merupakan taksiran proporsi yang memenuhi kriteria secara kebetulan.
+- **F32** (major, segment 293): “Pita ukuran” suggests a measuring tape rather than a group defined by a range of coin amounts.  
+  Proposed fix: Kelompok ukuran
+- **F33** (major, segment 294): “Tautan ke Pita ukuran” repeats the misleading term in the accessible link label.  
+  Proposed fix: Tautan ke Kelompok ukuran
+- **F34** (major, segment 295): “Pengeluaran” presents the topic as outlays rather than on-chain movements.  
+  Proposed fix: Replace “Pengeluaran” with “Perpindahan bitcoin”.
+- **F35** (major, segment 298): “Termasuk dalam satu pita” and “berpindah pita” do not clearly describe membership in a fixed size group.  
+  Proposed fix: Setiap koin berukuran 1.000 sats atau lebih masuk ke satu kelompok ukuran berdasarkan jumlahnya saat dibuat. Koin tidak pernah berpindah kelompok.
+- **F36** (major, segment 300): “Pita ditetapkan dalam sats” obscures that the group boundaries are fixed in sats and that their dollar equivalents change.  
+  Proposed fix: Batas setiap kelompok tetap dalam sats, sehingga nilai batas itu dalam dolar berubah mengikuti harga bitcoin.
+- **F37** (critical, segment 302): “Pada periode studi” removes the explicit 2014–25 period from the translated title, and “lebih sering” narrows the comparison to frequency.  
+  Proposed fix: Replace the bracketed translation with “[Pada 2014–25, tingkat pembelanjaan koin bitcoin berukuran besar lebih tinggi, tetapi belakangan selisihnya menyempit]”.
+- **F38** (critical, segment 310): “Mengesampingkan kemungkinan adanya” implies ruling out the existence of any effect. The criterion rules out an effect large enough to meet the pre-set threshold.  
+  Proposed fix: Dituliskan dalam protokol yang dibekukan sebelum pengujian konfirmasi dijalankan. Suatu hasil &quot;mengesampingkan&quot; efek yang cukup besar untuk dianggap penting jika seluruh intervalnya berada di bawah ambang itu.
+- **F39** (major, segment 317): “Laju pengeluaran berdasarkan jumlah koin” sounds like a rate of monetary outlays. This measure counts existing bitcoin coins that were spent, regardless of their value or whether anyone was paid.  
+  Proposed fix: Laju pembelanjaan berdasarkan jumlah koin bitcoin (koin yang sudah ada)
+- **F40** (major, segment 318): “Laju pengeluaran” gives the accessible link the same misleading outlay label.  
+  Proposed fix: Tautan ke Laju pembelanjaan berdasarkan jumlah koin bitcoin (koin yang sudah ada)
+- **F41** (major, segment 319): “Pengeluaran” misclassifies this count-based measure as one of outlays.  
+  Proposed fix: Replace “Pengeluaran” with “Perpindahan bitcoin”.
+- **F42** (major, segment 331): “Laju pengeluaran menurut nilai” can be read as the value of purchases or other outlays. The measure uses the amount of bitcoin moved from existing coins.  
+  Proposed fix: Laju pembelanjaan berdasarkan nilai koin bitcoin (koin yang sudah ada)
+- **F43** (major, segment 332): “Laju pengeluaran menurut nilai” repeats the misleading outlay label in the accessible link.  
+  Proposed fix: Tautan ke Laju pembelanjaan berdasarkan nilai koin bitcoin (koin yang sudah ada)
+- **F44** (major, segment 333): “Pengeluaran” misclassifies this value-based measure as one of outlays.  
+  Proposed fix: Replace “Pengeluaran” with “Perpindahan bitcoin”.
+- **F45** (critical, segment 336): “Rata-rata kuartalnya” does not clearly say that the quarterly estimates are averaged. “Akan dibelanjakan selama setahun pada laju tersebut” can read as a forecast rather than an annualized interpretation conditional on the pace staying the same.  
+  Proposed fix: Untuk setiap kuartal tiga bulanan: 4 × (jumlah sats yang dibelanjakan selama kuartal itu dari koin yang sudah ada pada awal kuartal) ÷ (jumlah sats dalam koin tersebut pada awal kuartal). Angka untuk beberapa tahun adalah rata-rata angka dari semua kuartal dalam rentang itu. Nilai 0,4 berarti bahwa jika laju tersebut tetap sama selama setahun, 40% dari jumlah bitcoin dalam koin-koin itu akan dibelanjakan.
+- **F46** (critical, segment 345): “Dapat dikesampingkan” means that a result could be ruled out, not that it was ruled out. “Belum dapat ditentukan” also departs from the fixed unresolved label.  
+  Proposed fix: Didukung, belum terjawab, dan dikesampingkan
+- **F47** (critical, segment 346): The accessible link repeats “dapat dikesampingkan”, weakening a result already reached to a possibility.  
+  Proposed fix: Tautan ke Didukung, belum terjawab, dan dikesampingkan
+- **F48** (critical, segment 350): “Dapat dikesampingkan” weakens the classification from ruled out to could be ruled out. “Belum dapat ditentukan” should use the same fixed label as the heading.  
+  Proposed fix: Didukung: hasilnya memenuhi aturan yang kami tuliskan sebelum pengujian dijalankan. Belum terjawab: rentangnya terlalu lebar atau melintasi ambang, sehingga datanya tidak cukup untuk menentukan hasilnya. Dikesampingkan: seluruh rentang tetap di bawah efek terkecil yang berarti.
+- **F49** (major, segment 352): “Belum dapat ditentukan” does not match the fixed result label, and “tidak dapat memastikannya” can suggest a tentative answer that merely lacks confirmation, rather than that the data did not answer the question.  
+  Proposed fix: Belum terjawab tidak berarti tidak ada efek. Artinya, data yang ada tidak cukup bagi kami untuk menjawabnya.
+- **F50** (major, segment 373): “Perputaran nilai menurut pita ukuran” does not clearly identify turnover calculated separately for groups of similarly sized coins.  
+  Proposed fix: Perputaran per kelompok ukuran (berdasarkan nilai)
+- **F51** (major, segment 374): “Pita ukuran” makes the grouping unclear in the accessible link label as well.  
+  Proposed fix: Tautan ke Perputaran per kelompok ukuran (berdasarkan nilai)
+- **F52** (major, segment 375): “Pengeluaran” makes coin turnover sound like a measure of outlays.  
+  Proposed fix: Replace “Pengeluaran” with “Perpindahan bitcoin”.
+- **F53** (major, segment 378): “Dimiliki pita itu” and “pita itu membelanjakan” turn a size group into an owner and spender. The ratio describes sats in a category, not an actor’s spending.  
+  Proposed fix: Jumlah sats yang dibelanjakan dalam setahun dari koin dalam kelompok itu dibagi dengan rata-rata jumlah sats yang ada dalam kelompok tersebut setiap hari. Angka perputaran 10 berarti jumlah sats yang dibelanjakan dalam setahun adalah sepuluh kali rata-rata saldo harian kelompok itu. Ini tidak berarti setiap koin berpindah sepuluh kali.
+- **F54** (critical, segment 384): “Pada periode studi” removes the explicit 2014–25 period from the translated title, and “lebih sering” narrows the comparison to frequency.  
+  Proposed fix: Replace the bracketed translation with “[Pada 2014–25, tingkat pembelanjaan koin bitcoin berukuran besar lebih tinggi, tetapi belakangan selisihnya menyempit]”.
+- **F55** (major, segment 395): “Dimiliki dompet” attributes ownership to a wallet. The limitation concerns whether coins can be associated with the same wallet or the same person.  
+  Proposed fix: Tidak dapat kami katakan koin mana yang terkait dengan dompet yang sama atau orang yang sama. Karena itu, perpindahan antardompet milik orang yang sama terlihat seperti transaksi lain.
 
 ## Could not verify
 
-Nothing listed.
-
-## Minimal-diff review, 2026-12-23
-
-Segments [4, 15, 21, 28, 36, 49, 55, 63, 78, 90, 96, 102, 116, 122, 130, 137, 143, 156, 168, 175, 183, 189, 197, 204, 212, 224, 231, 239, 245, 253, 259, 267, 278, 284, 290, 302, 314, 320, 328, 334, 342, 348, 354, 369, 376, 384, 391, 397] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.10.
-
-Only after the fixes below. Several translated link titles change what was measured or omit the study period, and two glossary definitions do not clearly specify the required multiples of sats.
-
-- **F13** (major, segment 4): “Anda dapat menautkan entri mana pun” can mean attaching or linking an entry to something else. The English says that any individual entry can be the destination of a link.  
-  Proposed fix: Anda dapat membuat tautan langsung ke entri mana pun.
-- **F14** (major, segment 21): “Biayanya” can mean the cost of running or using Bitcoin generally, rather than its transaction fees.  
-  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
-- **F15** (major, segment 28): “Pengeluaran” suggests purchases or outlays. Here, spending means coins were moved, not necessarily paid to anyone.  
-  Proposed fix: Cara yang adil untuk membandingkan pembelanjaan koin dari tahun ke tahun. Proporsi koin yang sudah lama ada dan koin yang lebih baru dijaga tetap sama, sehingga lebih banyak koin lama tidak memberi kesan bahwa lebih sedikit koin yang dibelanjakan.
-- **F16** (critical, segment 36): “Lebih sering atau lebih jarang” narrows “more or less” to frequency. The English question does not specify frequency as the measure.  
-  Proposed fix: [Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]
-- **F17** (major, segment 49): “Biayanya” can mean general costs rather than Bitcoin transaction fees.  
-  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
-- **F18** (major, segment 63): “Biayanya” can mean general costs rather than Bitcoin transaction fees.  
-  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
-- **F19** (major, segment 78): “Dihargai dalam bitcoin” can mean valued in bitcoin, even if the price itself was set in dollars. The question is about the unit in which prices are set.  
-  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
-- **F20** (critical, segment 90): “Selama tahun-tahun itu” drops the period 2014–25 and depends on surrounding text. “Belakangan berkurang” can mean large coins were spent less often in absolute terms, rather than that the gap narrowed. “Koin besar” also fails to identify the coins as bitcoin in the translated title.  
-  Proposed fix: [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]
-- **F21** (major, segment 96): “Satu jumlah bitcoin yang dibuat” can suggest that the transaction creates new bitcoin, rather than that it creates one separate piece of bitcoin of a particular amount.  
-  Proposed fix: Satu bagian terpisah dari bitcoin, dengan jumlah tertentu, yang terbentuk dari sebuah transaksi.
-- **F22** (critical, segment 102): “Lebih sering atau lebih jarang” makes the question specifically about frequency, which the English does not do.  
-  Proposed fix: [Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]
-- **F23** (major, segment 116): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
-  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
-- **F24** (major, segment 122): “Jumlah koin yang dimiliki kelompok itu” makes the size group sound like an owner. The denominator is the number of coins in that size group.  
-  Proposed fix: Jumlah koin yang dibelanjakan dalam setahun dari satu kelompok berdasarkan ukuran, dibandingkan dengan jumlah koin dalam kelompok tersebut.
-- **F25** (critical, segment 130): “Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.  
-  Proposed fix: [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]
-- **F26** (major, segment 156): “Biayanya” can mean general costs rather than Bitcoin transaction fees.  
-  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
-- **F27** (major, segment 189): “Seberapa lebih akhir waktu pada blok terakhir” obscures what is being compared: the time recorded on the last block, not when that block was observed.  
-  Proposed fix: Seberapa jauh waktu yang tertera pada blok terakhir dalam rentang dua minggu melampaui waktu yang kami perkirakan.
-- **F28** (critical, segment 212): “Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.  
-  Proposed fix: [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]
-- **F29** (critical, segment 231): “Bilangan bulat kelipatan ribuan sats” does not clearly identify the exact increment. The test is whether the amount in each coin is a multiple of one thousand sats.  
-  Proposed fix: Proporsi koin dengan jumlah sats yang merupakan kelipatan seribu. Satu sat adalah seperseratus juta bitcoin.
-- **F30** (major, segment 239): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
-  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
-- **F31** (critical, segment 245): “Jumlah genap 10.000 sats” suggests an even amount or an amount of exactly 10,000 sats. The examples show that the rule is an exact multiple of 10,000 sats, including odd multiples.  
-  Proposed fix: Proporsi koin dengan jumlah yang merupakan kelipatan 10.000 sats, misalnya tepat 50.000 atau 120.000. Satu sat adalah seperseratus juta bitcoin.
-- **F32** (major, segment 253): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
-  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
-- **F33** (major, segment 267): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
-  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
-- **F34** (major, segment 278): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
-  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
-- **F35** (major, segment 284): “Angka jumlah bulat utama kami memakai transaksi ini” reads as if particular whole-number amounts use these transactions. The English says transactions of this kind are used to calculate the main statistics about round amounts.  
-  Proposed fix: Kami menggunakan transaksi seperti ini untuk menghitung statistik utama tentang jumlah berangka bulat.
-- **F36** (major, segment 290): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
-  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
-- **F37** (critical, segment 302): “Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.  
-  Proposed fix: [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]
-- **F38** (critical, segment 328): “Lebih sering atau lebih jarang” makes the question specifically about frequency, which the English does not do.  
-  Proposed fix: [Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]
-- **F39** (critical, segment 342): “Lebih sering atau lebih jarang” makes the question specifically about frequency, which the English does not do.  
-  Proposed fix: [Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]
-- **F40** (critical, segment 348): “Tidak dapat dipastikan” frames the result as a lack of certainty or confirmation. “Could not tell” says the test did not let the researchers determine the answer.  
-  Proposed fix: Label sederhana untuk hasil pengujian: lolos pengujian kami, tidak dapat kami katakan berdasarkan hasil pengujian, atau terlalu kecil untuk dianggap penting.
-- **F41** (major, segment 354): “Biayanya” can mean general costs rather than Bitcoin transaction fees.  
-  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
-- **F42** (major, segment 369): “Biayanya” can mean general costs rather than Bitcoin transaction fees.  
-  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
-- **F43** (major, segment 376): “Bitcoin yang dimilikinya” and “kelompok itu membelanjakan” turn a group of coins classified by size into an owner and spender. The ratio compares bitcoin amounts, not the behavior of a group of people.  
-  Proposed fix: Jumlah bitcoin yang dibelanjakan dalam setahun dari koin dalam satu kelompok ukuran, dibagi dengan jumlah bitcoin yang terkandung dalam koin di kelompok itu. Angka 10 berarti jumlah bitcoin yang dibelanjakan dalam setahun adalah sepuluh kali jumlah bitcoin dalam kelompok tersebut.
-- **F44** (critical, segment 384): “Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.  
-  Proposed fix: [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]
-- **F45** (major, segment 397): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
-  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
+- Whether the separately supplied Indonesian accessibility labels replace the English aria-label values in the rendered page.
+- Whether the bracketed Indonesian study titles match the titles used on the linked Indonesian pages; those pages were not supplied.

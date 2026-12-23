@@ -1,393 +1,465 @@
 {
  "page": "/glossary/",
  "lang": "de",
- "translation_sha256": "4e9f573ac6f579690a79661326fbe23430adfbdf6160f385bc6415c4d74ef695",
+ "translation_sha256": "1d3e198f06d85d6f1f2124b5cb5e9afeda3dad1c83409c8ee777258204fc37cd",
  "source_sha256": "5572a4a1f1ef9302346281a77f4008f3e2387865a497a7b2a500c89652fbb84b",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 84060,
- "tokens_in": 22831,
- "tokens_out": 5937,
- "cost_usd": 0.0525,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 125273,
+ "tokens_in": 32753,
+ "tokens_out": 9288,
+ "cost_usd": 0.1584,
  "usage": {
-  "prompt_tokens": 22831,
-  "completion_tokens": 5937,
-  "total_tokens": 28768,
+  "prompt_tokens": 32753,
+  "completion_tokens": 9288,
+  "total_tokens": 42041,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5355,
+   "reasoning_tokens": 4366,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Clarify what is measured when coins are spent and which direction the timestamp shifts, and restore the three altered inline formulas verbatim.",
+ "verdict": "Only after the fixes below. The German repeatedly describes on-chain movements as monetary expenditures, drops the study period from five translated citations, and changes three formulas that must be reproduced verbatim.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 77,
-   "problem": "„Wir messen, dass Coins verbraucht werden“ reads as establishing that coins are spent. The English says coin spending itself is what the studies measure, rather than people's purchases or sales.",
-   "fix": "Coins sind keine Menschen. Wir erfassen das Ausgeben von Coins, nicht ob Menschen etwas kaufen oder verkaufen."
+   "segment": 4,
+   "problem": "“wie wir jede Messgröße zählen” makes the measures themselves the things being counted. The English promises the exact counting method for each measure.",
+   "fix": "Einfache Erklärungen der Begriffe aus unseren Bitcoin-Studien, mit der genauen Zählweise für jede Messgröße. Sie können jeden Eintrag verlinken."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 89,
-   "problem": "„100.000.000“ and „10.000“ localize numeric literals inside protected inline code. The formula must retain the source notation.",
-   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+   "segment": 8,
+   "problem": "“Ausgaben” means expenditure, but this filter covers coins moved on the blockchain, not necessarily payments.",
+   "fix": "Replace the button text “Ausgaben” with “Ausgeben”; keep the button markup unchanged."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 154,
-   "problem": "„nach hinten verschoben“ can be read as shifting a timestamp backward to an earlier time. The English refers to a later recorded time than would otherwise be expected.",
-   "fix": "Um wie viel der im letzten Block aufgezeichnete Zeitpunkt gegenüber dem Zeitpunkt, der sich sonst ergeben hätte, in die Zukunft verschoben wurde."
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Ausgabenrate” suggests an expenditure rate rather than a rate at which bitcoin coins are spent on-chain.",
+   "fix": "Altersstandardisierte Rate für das Ausgeben von Bitcoin-Coins"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 188,
-   "problem": "„1.000“ replaces „1,000“ inside protected inline code and can be read as a decimal literal there.",
-   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+   "segment": 26,
+   "problem": "“Ausgabenrate” repeats the misleading expenditure label in the accessible link text.",
+   "fix": "Link zum Eintrag „Altersstandardisierte Rate für das Ausgeben von Bitcoin-Coins“"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 202,
-   "problem": "„10.000“ replaces „10,000“ inside protected inline code and can be read as a decimal literal there.",
-   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+   "segment": 27,
+   "problem": "“Ausgaben” classifies the measure as expenditure rather than on-chain spending.",
+   "fix": "Replace “Ausgaben” with “Ausgeben”."
   },
   {
    "id": "F6",
-   "severity": "major",
+   "severity": "critical",
    "segment": 28,
-   "problem": "„Ausgaben“ suggests monetary outlays rather than coins moving on the Blockchain. „Den Anteil alter und junger Coins gleich“ can also read as making the two shares equal to each other rather than keeping each share fixed across years.",
-   "fix": "Eine Methode, um das Ausgeben von Coins über mehrere Jahre hinweg fair zu vergleichen. Dabei bleiben die Anteile alter und junger Coins von Jahr zu Jahr gleich, damit es bei mehr alten Coins nicht so aussieht, als würde weniger ausgegeben.",
-   "delta_review": "2026-12-23"
+   "problem": "“Dabei bleiben die Anteile alter und junger Coins von Jahr zu Jahr gleich” can be read as an observed finding, rather than as the proportions held fixed for the comparison. This first use also leaves “Coins” and “Ausgeben” unglossed.",
+   "fix": "So lässt sich das Ausgeben von Bitcoin-Coins über mehrere Jahre fair vergleichen. Ein Coin ist ein einzelnes Stück Bitcoin beliebiger Größe. „Ausgegeben“ heißt hier, dass Bitcoin auf der Blockchain weiterbewegt wird, nicht unbedingt, dass jemand bezahlt wird. Für den Vergleich setzen wir in allen Jahren dieselben Anteile alter und junger Coins an. So entsteht durch einen höheren Anteil alter Coins nicht der Eindruck, dass weniger Coins ausgegeben wurden."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 90,
-   "problem": "„In diesen Jahren“ omits the 2014–25 period from the German title and leaves it dependent on the English. „Zuletzt aber weniger“ can mean large coins were spent less often than before, rather than that the difference between large and small coins narrowed. The German title also fails to identify the coins as Bitcoin coins.",
-   "fix": "[2014–25 wurden Bitcoin-Coins mit hohem Betrag häufiger ausgegeben als solche mit niedrigem Betrag; zuletzt war der Unterschied geringer]",
-   "delta_review": "2026-12-23"
+   "severity": "major",
+   "segment": 30,
+   "problem": "“die Ausgaben, die wir sähen” makes the hypothetical measure sound like expenditure. It is a rate at which coins would be spent under the stated conditions.",
+   "fix": "Bei „Nur Alterung“ berechnen wir, wie hoch die Rate wäre, mit der Coins ausgegeben werden, wenn jede Altersgruppe ihre Rate von 2013–16 beibehielte, sich aber die Anteile der Altersgruppen änderten."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 122,
-   "problem": "„Wie viele die Gruppe hält“ makes a statistical size group sound like a holder. The denominator is the count of coins in the group.",
-   "fix": "Wie viele Coins einer Größengruppe in einem Jahr ausgegeben werden, verglichen mit der Gesamtzahl der Coins in dieser Gruppe.",
-   "delta_review": "2026-12-23"
+   "segment": 57,
+   "problem": "“Difficulty-Periode” leaves the ordinary English word “difficulty” as unexplained mining jargon in the definition of the measurement period.",
+   "fix": "Für einen vollständigen Zeitraum von 2.016 Blöcken zwischen zwei Anpassungen der Mining-Schwierigkeit: 2.015 Abstände zwischen Blöcken, geteilt durch die in Tagen gemessene Zeitspanne zwischen den Zeitstempeln des ersten und des letzten Blocks."
   },
   {
    "id": "F9",
    "severity": "critical",
-   "segment": 130,
-   "problem": "„In diesen Jahren“ omits the 2014–25 period from the German title. „Zuletzt aber weniger“ can describe a decline in spending frequency rather than a narrower difference between large and small coins. The German title also omits Bitcoin.",
-   "fix": "[2014–25 wurden Bitcoin-Coins mit hohem Betrag häufiger ausgegeben als solche mit niedrigem Betrag; zuletzt war der Unterschied geringer]",
-   "delta_review": "2026-12-23"
+   "segment": 90,
+   "problem": "“Im Untersuchungszeitraum” removes the explicit 2014–25 period from the German title and makes the finding depend on surrounding material.",
+   "fix": "[2014–25 wurden Bitcoin-Coins mit hohem Betrag häufiger ausgegeben als solche mit niedrigem Betrag; zuletzt war der Unterschied geringer]"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 137,
-   "problem": "„Difficulty-Uhr“ introduces unexplained English jargon into a German glossary definition. The English label uses the ordinary word for the difficulty just described.",
-   "fix": "Wir nennen das die Schwierigkeitsuhr.",
-   "delta_review": "2026-12-23"
+   "segment": 93,
+   "problem": "“Coin (Output)” does not identify these as bitcoin coins in the heading, as the glossary requires. On its own, “Coin” can mean an entire unit of a cryptocurrency.",
+   "fix": "Bitcoin-Coin (Output)"
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 212,
-   "problem": "„In diesen Jahren“ omits the 2014–25 period from the German title. „Zuletzt aber weniger“ can describe a decline in spending frequency rather than a narrower difference between large and small coins. The German title also omits Bitcoin.",
-   "fix": "[2014–25 wurden Bitcoin-Coins mit hohem Betrag häufiger ausgegeben als solche mit niedrigem Betrag; zuletzt war der Unterschied geringer]",
-   "delta_review": "2026-12-23"
+   "severity": "major",
+   "segment": 94,
+   "problem": "“Link zu Coin (Output)” repeats the heading without identifying the coin as bitcoin.",
+   "fix": "Link zum Eintrag „Bitcoin-Coin (Output)“"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 231,
-   "problem": "„Eine ganze Zahl von Tausendern von sats“ obscures the criterion: the coin's amount must be an exact multiple of one thousand sats.",
-   "fix": "Der Anteil der Coins, deren Betrag ein ganzzahliges Vielfaches von tausend sats ist. Ein sat ist ein Hundertmillionstel eines Bitcoin.",
-   "delta_review": "2026-12-23"
+   "segment": 98,
+   "problem": "“1.000 sats” introduces the unit in a study exclusion without the required first-use gloss, leaving readers unable to place the cutoff without finding a later entry.",
+   "fix": "Coins unter 1.000 sats bleiben in unseren Studien unberücksichtigt. Ein sat ist ein Hundertmillionstel eines Bitcoin."
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 245,
-   "problem": "„Mit einem glatten Betrag von 10.000 sats“ says the amount is exactly 10.000 sats. The examples show that the measure counts amounts that are exact multiples of 10.000 sats.",
-   "fix": "Der Anteil der Coins, deren Betrag ein ganzzahliges Vielfaches von 10.000 sats ist, zum Beispiel genau 50.000 oder 120.000 sats. Ein sat ist ein Hundertmillionstel eines Bitcoin.",
-   "delta_review": "2026-12-23"
+   "severity": "major",
+   "segment": 100,
+   "problem": "“Wir messen, dass Coins verbraucht werden” reads as measuring the fact that coins are consumed, rather than counting the coins used up by transactions. This obscures the contrast with observing purchases or sales.",
+   "fix": "Coins sind keine Menschen. Wir erfassen, welche Coins ausgegeben werden, nicht, ob Menschen etwas kaufen oder verkaufen."
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 284,
-   "problem": "In „Unsere wichtigsten Zahlen zu runden Beträgen verwenden diese“, a reader can take „diese“ to mean the immediately preceding amounts. In context, the English „these“ most naturally refers to transactions of the type just defined.",
-   "fix": "Für unsere wichtigsten Zahlen zu runden Beträgen verwenden wir solche Transaktionen.",
-   "delta_review": "2026-12-23"
+   "segment": 105,
+   "problem": "“Größenklasse eines Coins (Dollar)” does not identify the coin as bitcoin and leaves the role of dollars unclear in the heading.",
+   "fix": "Größenklasse eines Bitcoin-Coins nach US-Dollar-Wert"
   },
   {
    "id": "F15",
-   "severity": "critical",
-   "segment": 302,
-   "problem": "„In diesen Jahren“ omits the 2014–25 period from the German title. „Zuletzt aber weniger“ can describe a decline in spending frequency rather than a narrower difference between large and small coins. The German title also omits Bitcoin.",
-   "fix": "[2014–25 wurden Bitcoin-Coins mit hohem Betrag häufiger ausgegeben als solche mit niedrigem Betrag; zuletzt war der Unterschied geringer]",
-   "delta_review": "2026-12-23"
+   "severity": "major",
+   "segment": 106,
+   "problem": "“Link zu Größenklasse eines Coins (Dollar)” repeats the heading without identifying the coin or stating what the dollar value is used for.",
+   "fix": "Link zum Eintrag „Größenklasse eines Bitcoin-Coins nach US-Dollar-Wert“"
   },
   {
    "id": "F16",
-   "severity": "major",
-   "segment": 334,
-   "problem": "„Große Coins wiegen stärker“ does not clearly convey that larger coins get more weight in the calculation, not that they have physical weight or are spent more often.",
-   "fix": "Große Coins gehen mit mehr Gewicht in die Berechnung ein als kleine.",
-   "delta_review": "2026-12-23"
+   "severity": "critical",
+   "segment": 112,
+   "problem": "The inline formula changes “100,000,000” and the two “10,000” thresholds to point-separated forms. Inline code must remain unchanged; changing its separators also makes the constants ambiguous outside German prose.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 348,
-   "problem": "„Nicht feststellbar“ can imply that the result cannot be determined at all, rather than that this test could not tell. „Zu klein, um zu zählen“ can imply that a result was excluded from the count, rather than that it was too small to matter.",
-   "fix": "Einfache Bezeichnungen für ein Testergebnis: „hat unseren Test bestanden“, „wir konnten es nicht feststellen“ oder „zu klein, um eine Rolle zu spielen“.",
-   "delta_review": "2026-12-23"
+   "severity": "major",
+   "segment": 119,
+   "problem": "“Anzahl-Umschlag” is an opaque compound that does not tell the reader what is counted, obscuring the contrast with turnover measured by bitcoin amount.",
+   "fix": "Umschlag nach Anzahl der Bitcoin-Coins je Größenband"
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 376,
-   "problem": "„Das Bitcoin, das sie hält“ and „dass sie das Zehnfache … ausgegeben hat“ make a statistical size group sound like an actor that holds and spends bitcoin. The ratio compares two bitcoin amounts, not actions by a holder or counts of coins.",
-   "fix": "Der Bitcoin-Betrag, der in einem Jahr aus einer Größengruppe ausgegeben wird, geteilt durch den Bitcoin-Betrag in dieser Gruppe. Ein Wert von 10 bedeutet, dass in diesem Jahr aus der Gruppe das Zehnfache des Bitcoin-Betrags in der Gruppe ausgegeben wurde.",
-   "delta_review": "2026-12-23"
+   "segment": 120,
+   "problem": "“Anzahl-Umschlag” leaves what is counted unclear in the accessible link text as well.",
+   "fix": "Link zum Eintrag „Umschlag nach Anzahl der Bitcoin-Coins je Größenband“"
   },
   {
    "id": "F19",
+   "severity": "major",
+   "segment": 121,
+   "problem": "“Ausgaben” classifies coin turnover as expenditure.",
+   "fix": "Replace “Ausgaben” with “Ausgeben”."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 122,
+   "problem": "“Gesamtzahl der Coins in dieser Gruppe” can mean every coin assigned to that size group, including spent coins. The denominator is the group's stock of unspent coins.",
+   "fix": "Wie viele Coins einer Größengruppe in einem Jahr ausgegeben werden, verglichen mit der Zahl der noch nicht ausgegebenen Coins in dieser Gruppe."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 124,
+   "problem": "“die das Band an jedem Tag hielt” makes the size band sound like a holder. The denominator is a count of unspent coins classified in that band, averaged first over days and then over years.",
+   "fix": "Zahl der pro Jahr ausgegebenen Coins, geteilt durch den Mittelwert der jährlichen Tagesdurchschnitte der Zahl nicht ausgegebener Coins im Größenband."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 128,
+   "problem": "“Wellen von Dust und Spam bewegen die Zahl” leaves “Dust” unexplained and obscures what happens to the measure.",
+   "fix": "Jeder Coin zählt einmal, unabhängig von seinem Wert. Ein gehäuftes Auftreten von Kleinstbeträgen und Spam beeinflusst die Kennzahl."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“Im Untersuchungszeitraum” removes the 2014–25 period from the German citation title.",
+   "fix": "[2014–25 wurden Bitcoin-Coins mit hohem Betrag häufiger ausgegeben als solche mit niedrigem Betrag; zuletzt war der Unterschied geringer]"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 134,
+   "problem": "“Difficulty-Periode und Difficulty-Uhr” turns the description of difficulty adjustments into two unexplained labels; “Uhr” also sounds like a separate clock.",
+   "fix": "Zeitraum zwischen Anpassungen der Mining-Schwierigkeit und Takt dieser Anpassungen"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 135,
+   "problem": "The accessible link text repeats the unexplained labels “Difficulty-Periode” and “Difficulty-Uhr”.",
+   "fix": "Link zum Eintrag „Zeitraum zwischen Anpassungen der Mining-Schwierigkeit und Takt dieser Anpassungen“"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 137,
+   "problem": "“Difficulty-Uhr” does not tell the German reader that the label refers to the timing of the difficulty adjustments just described.",
+   "fix": "Diesen Takt nennen wir den Takt der Schwierigkeitsanpassung."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 166,
+   "problem": "“bereits untersucht” does not distinguish prior exploration from other prior analysis, and “das Ergebnis ist schwächer” can mean a smaller effect rather than weaker evidence.",
+   "fix": "Wenn die Daten zuvor schon explorativ ausgewertet wurden, weist die Studie darauf hin. Das Ergebnis hat dann weniger Aussagekraft."
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 172,
+   "problem": "“vor einem Reset” leaves the event unnamed for a German reader and can suggest a return to an initial setting. The heading refers to an adjustment of mining difficulty.",
+   "fix": "Verlangsamung am letzten Tag vor einer Anpassung der Mining-Schwierigkeit"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 173,
+   "problem": "The accessible link text repeats the ambiguous “Reset”.",
+   "fix": "Link zum Eintrag „Verlangsamung am letzten Tag vor einer Anpassung der Mining-Schwierigkeit“"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 186,
+   "problem": "“vor einem Reset” does not identify the difficulty adjustment against which the last timestamp is measured.",
+   "fix": "Verschiebung des letzten Zeitstempels vor einer Anpassung der Mining-Schwierigkeit"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 187,
+   "problem": "The accessible link text repeats the ambiguous “Reset”.",
+   "fix": "Link zum Eintrag „Verschiebung des letzten Zeitstempels vor einer Anpassung der Mining-Schwierigkeit“"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 203,
+   "problem": "“Ausgaben” classifies the age of coins when spent on-chain as an expenditure measure.",
+   "fix": "Replace “Ausgaben” with “Ausgeben”."
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 212,
+   "problem": "“Im Untersuchungszeitraum” removes the 2014–25 period from the German citation title.",
+   "fix": "[2014–25 wurden Bitcoin-Coins mit hohem Betrag häufiger ausgegeben als solche mit niedrigem Betrag; zuletzt war der Unterschied geringer]"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 228,
+   "problem": "“Rund in Bitcoin (1.000 sats)” does not clearly identify a round-amount criterion; “rund” can suggest an approximate amount rather than an exact multiple.",
+   "fix": "Runde Bitcoin-Beträge (Vielfache von 1.000 sats)"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 229,
+   "problem": "The accessible link text repeats the ambiguous “Rund in Bitcoin (1.000 sats)”.",
+   "fix": "Link zum Eintrag „Runde Bitcoin-Beträge (Vielfache von 1.000 sats)“"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 235,
+   "problem": "The inline formula changes the divisor “1,000 sats” to “1.000 sats”. Inline code must retain the original convention.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 242,
+   "problem": "“Rund in Bitcoin (10.000 sats)” does not distinguish amounts near 10.000 sats from the intended exact multiples.",
+   "fix": "Runde Bitcoin-Beträge (Vielfache von 10.000 sats)"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 243,
+   "problem": "The accessible link text repeats the ambiguous “Rund in Bitcoin (10.000 sats)”.",
+   "fix": "Link zum Eintrag „Runde Bitcoin-Beträge (Vielfache von 10.000 sats)“"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 249,
+   "problem": "The inline formula changes the divisor “10,000 sats” to “10.000 sats”. Inline code must retain the original convention.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 256,
+   "problem": "“abzüglich Zufall” suggests that chance itself is removed. The measure subtracts an estimate of the share expected by chance.",
+   "fix": "Runde Beträge in US-Dollar (nach Abzug des geschätzten Zufallsanteils)"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 257,
+   "problem": "The accessible link text repeats “abzüglich Zufall” without identifying the quantity subtracted.",
+   "fix": "Link zum Eintrag „Runde Beträge in US-Dollar (nach Abzug des geschätzten Zufallsanteils)“"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 286,
+   "problem": "“Batches” leaves the separately reported transaction type unexplained in German; the reader needs to know that these are transactions combining multiple outputs.",
+   "fix": "Sammeltransaktionen haben zehn oder mehr Outputs und werden gesondert ausgewiesen."
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 295,
+   "problem": "“Ausgaben” classifies a grouping of coins used in on-chain spending analysis as expenditure.",
+   "fix": "Replace “Ausgaben” with “Ausgeben”."
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“Im Untersuchungszeitraum” removes the 2014–25 period from the German citation title.",
+   "fix": "[2014–25 wurden Bitcoin-Coins mit hohem Betrag häufiger ausgegeben als solche mit niedrigem Betrag; zuletzt war der Unterschied geringer]"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 317,
+   "problem": "“Ausgabenrate nach Coin-Anzahl” suggests expenditure and does not identify the coins as bitcoin in the heading.",
+   "fix": "Rate für das Ausgeben vorhandener Bitcoin-Coins (nach Anzahl)"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 318,
+   "problem": "The accessible link text repeats the expenditure label “Ausgabenrate nach Coin-Anzahl”.",
+   "fix": "Link zum Eintrag „Rate für das Ausgeben vorhandener Bitcoin-Coins (nach Anzahl)“"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 319,
+   "problem": "“Ausgaben” labels the count-based on-chain measure as expenditure.",
+   "fix": "Replace “Ausgaben” with “Ausgeben”."
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 326,
+   "problem": "“keine wiederholten Ausgaben” sounds like an exclusion of repeated purchases, and “je Anfangs-Coin” obscures which coins form the denominator.",
+   "fix": "Jeder Coin kann nur einmal ausgegeben werden. Die Rate bezieht sich daher auf die zu Quartalsbeginn vorhandenen Coins und zählt nicht, wie oft Bitcoin weiterbewegt wird. Coins, die im selben Quartal erzeugt und ausgegeben werden, bleiben unberücksichtigt."
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 331,
+   "problem": "“Ausgabenrate nach Coin-Wert” suggests monetary expenditure weighted by market value. This rate is based on the amount of bitcoin, not a price conversion.",
+   "fix": "Rate für das Ausgeben vorhandener Bitcoin-Coins (nach Bitcoin-Betrag)"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 332,
+   "problem": "The accessible link text repeats “Ausgabenrate nach Coin-Wert”, obscuring the distinction between bitcoin amount and market value.",
+   "fix": "Link zum Eintrag „Rate für das Ausgeben vorhandener Bitcoin-Coins (nach Bitcoin-Betrag)“"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 333,
+   "problem": "“Ausgaben” labels the bitcoin-amount-based on-chain measure as expenditure.",
+   "fix": "Replace “Ausgaben” with “Ausgeben”."
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 345,
+   "problem": "“Ungeklärt” is used as the formal result label instead of the glossary's “nicht geklärt”, making the glossary entry harder to match to that label in a study.",
+   "fix": "Gestützt, nicht geklärt und ausgeschlossen"
+  },
+  {
+   "id": "F53",
+   "severity": "major",
+   "segment": 346,
+   "problem": "The accessible link text repeats “ungeklärt” instead of naming the fixed result label.",
+   "fix": "Link zum Eintrag „Gestützt, nicht geklärt und ausgeschlossen“"
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 350,
+   "problem": "“Ungeklärt:” names the formal result category differently from the glossary.",
+   "fix": "Nicht geklärt:"
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 352,
+   "problem": "“Ungeklärt” repeats the wrong result label, and “nicht beurteilen konnten” can suggest inability to make a judgment rather than inability to determine the result from the data.",
+   "fix": "„Nicht geklärt“ ist nicht dasselbe wie „kein Effekt“. Es bedeutet, dass wir es anhand der Daten nicht sagen konnten."
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 363,
+   "problem": "“Difficulty-Periode” leaves the period being measured behind unexplained English jargon.",
+   "fix": "Für einen Zeitraum zwischen zwei Anpassungen der Mining-Schwierigkeit und ein Perzentil (10., 50. oder 90.):"
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 373,
+   "problem": "“Wert-Umschlag” can be read as turnover in market or dollar value. This measure uses bitcoin amounts and is paired with turnover by coin count.",
+   "fix": "Umschlag nach Bitcoin-Betrag je Größenband"
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 374,
+   "problem": "The accessible link text repeats “Wert-Umschlag” without identifying the basis of the measure.",
+   "fix": "Link zum Eintrag „Umschlag nach Bitcoin-Betrag je Größenband“"
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 375,
+   "problem": "“Ausgaben” classifies the turnover of bitcoin amounts as expenditure.",
+   "fix": "Replace “Ausgaben” with “Ausgeben”."
+  },
+  {
+   "id": "F60",
+   "severity": "major",
+   "segment": 378,
+   "problem": "“vom Band gehaltenen sats” and “das Band … ausgegeben hat” make the size band sound like a holder that spends bitcoin, rather than a classification used to measure flows against a stock.",
+   "fix": "Zahl der sats, die innerhalb eines Jahres aus Coins des Größenbands ausgegeben wurden, geteilt durch den durchschnittlichen Tagesbestand des Größenbands in sats. Ein Umschlag von 10 bedeutet, dass die ausgegebene Menge dem Zehnfachen des durchschnittlichen Bestands entsprach. Das heißt nicht, dass jeder Coin zehnmal bewegt wurde."
+  },
+  {
+   "id": "F61",
    "severity": "critical",
    "segment": 384,
-   "problem": "„In diesen Jahren“ omits the 2014–25 period from the German title. „Zuletzt aber weniger“ can describe a decline in spending frequency rather than a narrower difference between large and small coins. The German title also omits Bitcoin.",
-   "fix": "[2014–25 wurden Bitcoin-Coins mit hohem Betrag häufiger ausgegeben als solche mit niedrigem Betrag; zuletzt war der Unterschied geringer]",
-   "delta_review": "2026-12-23"
+   "problem": "“Im Untersuchungszeitraum” removes the 2014–25 period from the German citation title.",
+   "fix": "[2014–25 wurden Bitcoin-Coins mit hohem Betrag häufiger ausgegeben als solche mit niedrigem Betrag; zuletzt war der Unterschied geringer]"
   }
  ],
  "could_not_verify": [
-  "Whether the separately supplied German accessibility labels replace the English aria-label values in the rendered page."
+  "Whether the bracketed German citation titles match the titles used on the linked German study pages; those pages were not provided."
  ],
- "responses": {
-  "F1": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F2": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F3": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F4": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F5": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F10": "rejected: decided glossary term; the page keeps Difficulty-Periode/Difficulty-Uhr in headings and links, and the definition explains it."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "bd8bbb68fc28fc20b35283f6f30cc75a0ca64bda32d0d2b4bb9f8d08a4d07a97",
-   "date": "2026-12-21",
-   "segments": 24,
-   "delta": [
-    21,
-    36,
-    49,
-    63,
-    78,
-    102,
-    116,
-    143,
-    156,
-    168,
-    183,
-    197,
-    224,
-    239,
-    253,
-    267,
-    278,
-    290,
-    314,
-    328,
-    342,
-    354,
-    369,
-    397
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
-   "delta_reviewed": "2026-12-23"
-  },
-  {
-   "from_translation_sha256": "df32948ece7176b5e6196a9a6aa2a7fec4013c8d77d2682f83c156d7fc1982d1",
-   "date": "2026-12-21",
-   "segments": 6,
-   "delta": [
-    143,
-    168,
-    183,
-    197,
-    224,
-    314
-   ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments",
-   "delta_reviewed": "2026-12-23"
-  },
-  {
-   "from_translation_sha256": "4a6cba0489c8bbe6a15d99b13d601d58e485cdd73a64c9aa7fbf8668a947b2bc",
-   "date": "2026-12-21",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "#9 headline link text and #6 title",
-   "delta_reviewed": "2026-12-23"
-  },
-  {
-   "from_translation_sha256": "a50fa9da81e441b24a3c302c56ac60e7a5f7700e286b4ce9c46e6de0c7e52e5d",
-   "date": "2026-12-22",
-   "segments": 14,
-   "delta": [
-    15,
-    96,
-    122,
-    137,
-    175,
-    189,
-    231,
-    245,
-    259,
-    320,
-    334,
-    348,
-    376,
-    391
-   ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)",
-   "delta_reviewed": "2026-12-23"
-  },
-  {
-   "from_translation_sha256": "898f706f800325da91aa5091308a7edc086998e808120cb893bf09c59f6b8dfc",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    4,
-    28,
-    55,
-    204,
-    284
-   ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)",
-   "delta_reviewed": "2026-12-23"
-  },
-  {
-   "from_translation_sha256": "32ec2c7fb8db79bd4daf90683e1a7ce71c9e0233b1187c7f88037eb8afbdca6b",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    284
-   ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)",
-   "delta_reviewed": "2026-12-23"
-  },
-  {
-   "from_translation_sha256": "72d7670b709c0977c15515a1ba4503e8d57c76b47a6cf14698cde064cde2e100",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "link text of the #9 study title changed in English (PR 943)",
-   "delta_reviewed": "2026-12-23"
-  }
- ],
- "delta_reviews": [
-  {
-   "date": "2026-12-23",
-   "segments": [
-    4,
-    15,
-    21,
-    28,
-    36,
-    49,
-    55,
-    63,
-    78,
-    90,
-    96,
-    102,
-    116,
-    122,
-    130,
-    137,
-    143,
-    156,
-    168,
-    175,
-    183,
-    189,
-    197,
-    204,
-    212,
-    224,
-    231,
-    239,
-    245,
-    253,
-    259,
-    267,
-    278,
-    284,
-    290,
-    302,
-    314,
-    320,
-    328,
-    334,
-    342,
-    348,
-    354,
-    369,
-    376,
-    384,
-    391,
-    397
-   ],
-   "model": "gpt-6.2-sol",
-   "tokens_in": 14759,
-   "tokens_out": 5861,
-   "cost_usd": 0.0881,
-   "verdict": "Only after the fixes below. The German titles for the coin-size study omit the study period and can misstate what narrowed. The glossary also needs corrections where it changes what is counted, implies that statistical groups hold or spend bitcoin, or overstates what a test could determine.",
-   "findings": [
-    "F6",
-    "F7",
-    "F8",
-    "F9",
-    "F10",
-    "F11",
-    "F12",
-    "F13",
-    "F14",
-    "F15",
-    "F16",
-    "F17",
-    "F18",
-    "F19"
-   ]
-  }
- ]
+ "responses": {}
 }

@@ -1,107 +1,108 @@
 # Translation review: /zh/glossary/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-18; brief sha256 `c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96`; translation sha256 `84bd59cc23b7226e337c02ab66262c5ca0f5cd21bde0ec6ec1d12ff7ba580f9b`; 22835 tokens in, 8187 out; about $0.06.
+Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `9b06243d5012b4b4735ebe0a86265bd02cc1c2df502e7e934ae6f7fc9a2733f3`; 32789 tokens in, 11553 out; about $0.18.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to clarify what two measurements use as inputs, what the eight categories refer to, and what the cited study found no evidence of.
+Only after the fixes below. The translation omits the study period from five Chinese citations, obscures several measurement definitions and limitations, and does not consistently use the glossary’s explanations and result labels.
 
 ## Findings
 
-- **F1** (critical, segment 46): “2,015 个间隔，除以” can be read as dividing the time intervals themselves. The numerator is the count of intervals, not their duration.  
-  Proposed fix: 对于一个完整的、包含 2,016 个区块的难度周期，用相邻区块之间的间隔数（2,015）除以首尾区块的时间戳相差的天数。
-- **F2** (critical, segment 50): “最多约两小时的错乱” reads as disorder that can last for about two hours. The English gives the maximum approximate time difference when timestamps are out of order.  
-  Proposed fix: 时间戳由矿工设定。后出区块的时间戳可能早于先出区块的时间戳，最多相差约两小时；与两周相比，这个差距很小。该指标衡量的是出块速度，而不是区块有多满。
-- **F3** (major, segment 73): “一块独立的比特币” can sound like one bitcoin as a denomination. A coin here is a separate portion of bitcoin and need not be worth 1 BTC.  
-  Proposed fix: 一份独立的比特币。
-- **F4** (major, segment 114): “矿工写入区块的时间” can mean the time when miners write the blocks. The reset uses the time values that miners record inside the blocks.  
-  Proposed fix: 重设难度时，使用的是矿工在区块中记录的时间戳。
-- **F5** (major, segment 120): “他们真的这样做” can refer to miners carrying out the reset itself. The title says there is no sign that miners acted on the incentive created by the reset.  
-  Proposed fix: [比特币的挖矿难度重设给了矿工动手脚的诱因，但没有迹象表明他们付诸行动]
-- **F6** (major, segment 133): “他们真的这样做” can refer to miners carrying out the reset itself rather than acting on the incentive.  
-  Proposed fix: [比特币的挖矿难度重设给了矿工动手脚的诱因，但没有迹象表明他们付诸行动]
-- **F7** (major, segment 148): “他们真的这样做” can refer to miners carrying out the reset itself rather than acting on the incentive.  
-  Proposed fix: [比特币的挖矿难度重设给了矿工动手脚的诱因，但没有迹象表明他们付诸行动]
-- **F8** (major, segment 154): “与不推时本应所在的位置相比” can be read as a comparison with the block’s expected position in the sequence. The comparison is between the recorded time and the time that would otherwise have been recorded.  
-  Proposed fix: 最后一个区块记录的时间，比未发生偏移时本应记录的时间晚了多少。
-- **F9** (major, segment 162): “他们真的这样做” can refer to miners carrying out the reset itself rather than acting on the incentive.  
-  Proposed fix: [比特币的挖矿难度重设给了矿工动手脚的诱因，但没有迹象表明他们付诸行动]
-- **F10** (critical, segment 249): After “一组大小相近的币”, the bare “八个” can be read as eight coins. It refers to eight size bands, and the stated amounts describe the lowest and highest bands.  
-  Proposed fix: 由金额相近的币组成的一组。我们共划分八个规模段，最低一段为 1,000–10,000 sats，最高一段为 100 BTC 或以上。
-- **F11** (major, segment 267): “他们真的这样做” can refer to miners carrying out the reset itself rather than acting on the incentive.  
-  Proposed fix: [比特币的挖矿难度重设给了矿工动手脚的诱因，但没有迹象表明他们付诸行动]
-- **F12** (major, segment 314): “最便宜……最贵的……交易” and “支付的价格” can be read as ranking transactions by the total fee paid. The entry describes the fee rate per unit of block space.  
-  Proposed fix: 在一个为期两周的周期内，按手续费率从低到高排列交易，看处于最低十分之一、中间或最高十分之一的交易为每单位区块空间支付了多少手续费。
+- **F1** (major, segment 8): The first use of “花费” lacks the required gloss. Readers can take this topic label to mean purchases rather than movements recorded on Bitcoin.  
+  Proposed fix: Replace the visible label “花费” with “花费（指在链上转移，即记入比特币的公开账本，不一定是支付）”.
+- **F2** (major, segment 28): The first use of “币” does not say that each coin is a separate piece of bitcoin, not a currency or a whole bitcoin.  
+  Proposed fix: 一种跨年份比较花费的公平方法。它让存在时间较长和较短的币（每枚币都是单独一份比特币）各自所占的比例在不同年份保持不变，这样就不会因为存在时间较长的币增多而显得花费减少。
+- **F3** (major, segment 30): “仅老化” suggests deterioration of the coins. The label instead names a calculation in which only the proportions of coins in the age bands change.  
+  Proposed fix: Replace “仅老化” with “仅改变年龄构成”.
+- **F4** (major, segment 61): “顺序可能出现最多约两小时的错乱” does not clearly say what the two hours measure: a timestamp can go backward relative to the order in which blocks were added.  
+  Proposed fix: 时间戳由矿工设定，可能不按出块顺序递增，倒退的幅度最多约两小时，相比两周很小。这个指标衡量的是出块速度，而不是区块有多满。
+- **F5** (critical, segment 90): “这些年间” drops the exact 2014–25 observation period from the Chinese title and leaves its time reference undefined.  
+  Proposed fix: Replace the bracketed title with “[2014–25 年间，比特币的大额币被花费得更多，但近来差距缩小了]”.
+- **F6** (major, segment 93): The heading “币（输出）” does not name Bitcoin as required. In isolation, “币” can refer to a currency rather than an individual piece of bitcoin.  
+  Proposed fix: Replace the visible heading with “比特币中的币（输出）”.
+- **F7** (major, segment 94): “链接到 币（输出）” repeats the heading without identifying Bitcoin.  
+  Proposed fix: 链接到比特币中的币（输出）
+- **F8** (major, segment 98): The first appearance of “sats” is in the exclusion threshold “低于 1,000 sats”, but the unit is not explained until later on the page.  
+  Proposed fix: 金额低于 1,000 sats（每个 sat 是比特币的一亿分之一）的币不纳入我们的研究。
+- **F9** (major, segment 105): “币的规模等级（美元）” can be read as a ranking of currencies by overall size. The category is based on the dollar value of one piece of bitcoin.  
+  Proposed fix: Replace the visible heading with “比特币单枚币的金额档位（按美元计）”.
+- **F10** (major, segment 106): “链接到 币的规模等级（美元）” does not identify the linked term as a classification of individual pieces of bitcoin.  
+  Proposed fix: 链接到比特币单枚币的金额档位（按美元计）
+- **F11** (major, segment 119): “按规模段划分的数量周转率” does not tell readers what is counted or what determines the groups. The measure counts individual coins in each amount band.  
+  Proposed fix: Replace the visible heading with “各金额区间的比特币周转率（按币的枚数计）”.
+- **F12** (major, segment 120): “按规模段划分的数量周转率” in the link label leaves both the grouping and the counted unit unclear.  
+  Proposed fix: 链接到各金额区间的比特币周转率（按币的枚数计）
+- **F13** (major, segment 122): “该段持有的数量” treats an amount band as a holder and leaves the denominator’s unit implicit. The comparison is between two counts of coins.  
+  Proposed fix: 将某个金额区间内一年中被花费的币的枚数，与该区间内的币的总枚数相比。
+- **F14** (major, segment 124): “该段每天平均持有的未花费币数” makes the band sound like a holder. The denominator is the daily count of unspent coins falling within the band, averaged as specified.  
+  Proposed fix: 用每年被用掉的币的枚数，除以该金额区间内未花费的币的平均枚数。分母先按年计算每日平均枚数，再对各年取平均。
+- **F15** (major, segment 128): “粉尘（dust）” reads as literal dust in Chinese, and the English in parentheses does not explain that the limitation concerns very small bitcoin outputs.  
+  Proposed fix: 无论价值多少，每枚币都只算一次。大量极小额的币（dust）和垃圾交易会影响这一周转率。
+- **F16** (critical, segment 130): “这些年间” drops the exact 2014–25 observation period from the Chinese title.  
+  Proposed fix: Replace the bracketed title with “[2014–25 年间，比特币的大额币被花费得更多，但近来差距缩小了]”.
+- **F17** (critical, segment 154): “原本愿意付多少” can mean what the sender originally intended to pay. The limitation concerns what the sender would have been willing to pay, not an earlier fee choice.  
+  Proposed fix: 手续费显示的是付了多少，而不是为什么付。记录并不显示发送方愿意为这笔交易支付多少手续费。
+- **F18** (major, segment 164): “最小的重要效应” reads like the smallest among a set of important effects, rather than a threshold set before the test. “在……之前确定” also does not make clear that the rules are locked before the confirming run.  
+  Proposed fix: 在运行确认性检验前，先锁定检验、定义、通过或不通过的规则，以及具有实际意义的最小效应。条件允许时，就在比特币区块链上为这份记录加盖时间戳。
+- **F19** (critical, segment 175): “同一时段其余日子” explicitly compares the last day with all other days in the period. The English says only “the days before it”; the measurement definition specifies the five preceding days for the comparison line.  
+  Proposed fix: 在一段为期两周的时间里，比特币最后一天的出块速度比此前几天慢多少。
+- **F20** (critical, segment 212): “这些年间” drops the exact 2014–25 observation period from the Chinese title.  
+  Proposed fix: Replace the bracketed title with “[2014–25 年间，比特币的大额币被花费得更多，但近来差距缩小了]”.
+- **F21** (major, segment 220): “并对所有矿工加总” suggests adding miner-level figures or summing the timestamps themselves. The observations are pooled across blocks from all miners, not measured separately for each miner.  
+  Proposed fix: 我们看到的是区块，而不是区块背后的人。我们的挖矿研究把所有矿工产出的区块放在一起，衡量出块速度和写入区块的时间。
+- **F22** (critical, segment 222): “只报告总量” adds an exclusivity claim: the English says the studies report totals and do not identify individual miners, not that totals are the only results reported.  
+  Proposed fix: 我们的研究报告汇总数值，不识别单个矿工。
+- **F23** (critical, segment 261): “就计入” does not specify that a qualifying coin is counted as round, rather than merely included in the sample. The distinction matters because coins below $0.50 stay in the denominator.  
+  Proposed fix: 如果某枚币按当日收盘价计算的价值，与 1、2、2.5 或 5 各自乘以 10ⁿ 所得的美元金额（从 $0.50 起）中的任意一个相差不超过 1%，就计为整额。我们把与这些整额相差 3–5% 的币所占比例的一半作为偶然符合条件的估计值，并将其减去。价值低于 $0.50 的币仍计入总数，但从不计为整额。
+- **F24** (major, segment 265): “整齐金额” does not clearly refer back to the defined class of round dollar amounts, and “净估计值” leaves what was netted out unstated in an already unclear limitation.  
+  Proposed fix: 这是扣除偶然因素后的估计值，并不是逐枚识别后得出的币的枚数。价格剧烈波动时，使用每日价格会漏掉一些整额。统计的是币，而不是支付，所以也计入找零。
+- **F25** (major, segment 286): “且不是合并” leaves what is being combined unspecified. A reader could mistake this exclusion for the separate rule about batches.  
+  Proposed fix: 有一个或两个输出，但不包括将多个币合在一起的归集交易。这种形态说明交易是怎样构成的，并不说明其用途。批量交易有十个或更多输出，另行报告。
+- **F26** (major, segment 293): “规模段” does not tell readers that the bands are intervals of coin amounts, rather than categories based on physical size or market scale.  
+  Proposed fix: Replace the visible heading with “金额区间”; use “金额区间” consistently for this term.
+- **F27** (major, segment 294): “链接到 规模段” repeats the opaque term without identifying that the band is an amount interval.  
+  Proposed fix: 链接到金额区间
+- **F28** (critical, segment 296): “我们使用八个” leaves the counted noun unstated and can refer to eight coins. There are eight bands, and the stated bounds refer to the lowest and highest bands.  
+  Proposed fix: 金额相近的币归在同一档。我们使用八个金额区间，最低一档为 1,000–10,000 sats，最高一档为 100 BTC 或以上。
+- **F29** (critical, segment 302): “这些年间” drops the exact 2014–25 observation period from the Chinese title.  
+  Proposed fix: Replace the bracketed title with “[2014–25 年间，比特币的大额币被花费得更多，但近来差距缩小了]”.
+- **F30** (major, segment 305): “最小的重要效应” can mean the smallest effect in an already identified set of important effects. The entry names the minimum effect size that would matter.  
+  Proposed fix: Replace the visible heading with “具有实际意义的最小效应”.
+- **F31** (major, segment 306): “最小的重要效应” in the link label does not clearly name the threshold for an effect to matter.  
+  Proposed fix: 链接到具有实际意义的最小效应
+- **F32** (major, segment 308): “在检验之前就确定的……结果大小” can imply that the result size itself is decided in advance. Only the cutoff for considering a result large enough to matter is decided beforehand.  
+  Proposed fix: 我们在检验前先定下一个门槛：结果的幅度至少要达到多少，才值得关注。
+- **F33** (major, segment 317): “按数量计的花费率（现有币）” does not name Bitcoin or make clear that “数量” means the number of individual coins, not the amount of bitcoin.  
+  Proposed fix: Replace the visible heading with “比特币花费率（按现有币的枚数计）”.
+- **F34** (major, segment 318): “按数量计的花费率（现有币）” in the link label leaves the asset and the counted unit unclear.  
+  Proposed fix: 链接到比特币花费率（按现有币的枚数计）
+- **F35** (major, segment 326): “按期初每个币计算的比率，而不是重复花费” can be read as a separate rate for each coin. The denominator is the count of all starting coins, and the measure is not a frequency of repeated spends.  
+  Proposed fix: 每枚币只能被花费一次，因此这个比率以季初的币的枚数为分母，并不衡量同一枚币被反复花费的频率。在同一季度内创建并花费的币不计入。
+- **F36** (major, segment 331): “按价值计” can be read as weighting by market value in dollars, and “现有币” does not name Bitcoin. The weights are the amounts of bitcoin in the coins.  
+  Proposed fix: Replace the visible heading with “比特币花费率（按现有币所含的比特币数额计）”.
+- **F37** (major, segment 332): “按价值计的花费率（现有币）” in the link label leaves open whether the weights are bitcoin amounts or dollar values.  
+  Proposed fix: 链接到比特币花费率（按现有币所含的比特币数额计）
+- **F38** (major, segment 345): “未能确定” substitutes a prose phrase for “无定论”, the glossary’s fixed label for the unresolved result being defined.  
+  Proposed fix: Replace the visible heading with “得到支持、无定论与被排除”.
+- **F39** (major, segment 346): “未能确定” in the link label does not use the fixed result name “无定论”.  
+  Proposed fix: 链接到得到支持、无定论与被排除
+- **F40** (major, segment 350): “未能确定” renames the fixed result category. “最小的重要效应” also obscures which threshold the whole interval must stay below.  
+  Proposed fix: 得到支持：结果符合我们在运行检验前写下的通过规则。无定论：区间过宽，或跨过了门槛，因此数据无法给出定论。被排除：整个区间都低于具有实际意义的最小效应。
+- **F41** (major, segment 352): “未能确定” is presented as the result name in a sentence explaining what that result does not mean. It must match the fixed label “无定论”.  
+  Proposed fix: “无定论”不等于没有效应，而是表示我们无法确定。
+- **F42** (major, segment 361): “最便宜……最贵……支付的价格” invites readers to rank transactions by total fees and read the result as the price paid. The measure concerns fee rates for block space.  
+  Proposed fix: 在一个为期两周的周期内，按交易为区块空间支付的费率看，处在最低一成的分界、中间位置或最高一成的分界的费率是多少。
+- **F43** (major, segment 373): “价值周转率” can be read as turnover by dollar value. The measure uses bitcoin amounts, grouped by coin amount.  
+  Proposed fix: Replace the visible heading with “各金额区间的周转率（按比特币数额计）”.
+- **F44** (major, segment 374): “按规模段划分的价值周转率” in the link label does not identify the grouping and can suggest a calculation using dollar values.  
+  Proposed fix: 链接到各金额区间的周转率（按比特币数额计）
+- **F45** (major, segment 376): “该段的比特币总量” does not distinguish the stock in the band from a cumulative total, and “持有量” makes the band sound like a holder.  
+  Proposed fix: 用某个金额区间内一年中被花费的比特币数额，除以该区间内的比特币存量。结果为 10，表示一年中被花费的比特币数额是这档存量的十倍。
+- **F46** (major, segment 378): “该段……持有” and “该段花费了” turn a statistical grouping into a holder and spender. The measure compares the bitcoin spent from coins in the band with the band’s average daily stock.  
+  Proposed fix: 用该金额区间内一年中被花费的 sats 数，除以该区间内以 sats 计的日均存量。周转率为 10，表示一年中被花费的数额是日均存量的十倍，并不表示每枚币都被转移了十次。
+- **F47** (critical, segment 384): “这些年间” drops the exact 2014–25 observation period from the Chinese title.  
+  Proposed fix: Replace the bracketed title with “[2014–25 年间，比特币的大额币被花费得更多，但近来差距缩小了]”.
 
 ## Could not verify
 
-- The segment pairs do not show whether the separately translated accessibility labels are inserted into the final page’s aria-label attributes.
-
-## Minimal-diff review, 2026-12-23
-
-Segments [4, 15, 21, 28, 36, 49, 55, 63, 78, 90, 96, 102, 116, 122, 130, 137, 143, 156, 168, 175, 183, 189, 197, 204, 212, 224, 231, 239, 245, 253, 259, 267, 278, 284, 290, 302, 314, 320, 328, 334, 342, 348, 354, 369, 376, 384, 391, 397] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.10.
-
-Only after the fixes below. The changed segments omit the study period from five translated titles, shift several past-tense or hypothetical claims, and obscure what some glossary measures count.
-
-- **F13** (critical, segment 21): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
-  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
-- **F14** (major, segment 28): “老币与新币” can be read as old versus newly issued bitcoin, rather than coins that have existed for longer or shorter periods.  
-  Proposed fix: 一种公平比较不同年份花费情况的方法。它让存在时间较长和较短的币各自所占的比例在不同年份保持不变，这样就不会因为存在时间较长的币增多而显得花费减少。
-- **F15** (major, segment 36): “比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.  
-  Proposed fix: [与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]
-- **F16** (critical, segment 49): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
-  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
-- **F17** (critical, segment 63): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
-  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
-- **F18** (critical, segment 90): “这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.  
-  Proposed fix: [2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]
-- **F19** (major, segment 96): “一个钱包通常由若干枚币组成” says a wallet is made up of coins. The English says a wallet usually holds several coins.  
-  Proposed fix: 一个钱包里通常有几枚这样的币。
-- **F20** (major, segment 102): “比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.  
-  Proposed fix: [与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]
-- **F21** (major, segment 122): “规模段” does not make clear that the coins are grouped by their individual amounts, and “该段持有的数量” makes the group sound like a holder rather than specifying the total number of coins in it.  
-  Proposed fix: 比较同一金额档中一年内被花费的币的枚数与该档币的总枚数。
-- **F22** (critical, segment 130): “这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.  
-  Proposed fix: [2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]
-- **F23** (critical, segment 143): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
-  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
-- **F24** (critical, segment 156): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
-  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
-- **F25** (critical, segment 168): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
-  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
-- **F26** (critical, segment 175): “之前几天” can limit the comparison to a few immediately preceding days, rather than the earlier days of the same two-week stretch.  
-  Proposed fix: 在一段为期两周的时间里，比特币最后一天的出块速度比同一时段其余日子的出块速度慢多少。
-- **F27** (critical, segment 183): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
-  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
-- **F28** (critical, segment 197): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
-  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
-- **F29** (critical, segment 212): “这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.  
-  Proposed fix: [2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]
-- **F30** (critical, segment 224): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
-  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
-- **F31** (critical, segment 231): “若干个一千 sats 整数” does not clearly state the counting rule: a coin qualifies if its amount is an integer multiple of one thousand sats.  
-  Proposed fix: 金额为一千 sats 的整数倍的币所占的比例。一个 sat 是比特币的一亿分之一。
-- **F32** (critical, segment 245): “金额为整万 10,000 sats” can be read as requiring exactly 10,000 sats. The examples show that 10,000 sats is the multiple used to classify amounts.  
-  Proposed fix: 金额为 10,000 sats 的整数倍的币所占的比例，例如金额恰好为 50,000 或 120,000 sats 的币。一个 sat 是比特币的一亿分之一。
-- **F33** (critical, segment 259): “单靠运气所能达到” implies a ceiling on what chance can produce, rather than the share expected by chance alone.  
-  Proposed fix: 美元价值接近 20 美元这类整额的币所占的比例，减去仅凭偶然因素预期会出现的比例。
-- **F34** (major, segment 284): “也就是记录在比特币网络上的一笔或两笔金额” can equate the transaction itself with the recorded amounts. “整数金额数字” also suggests statistics for all integer amounts, not round amounts.  
-  Proposed fix: 有一个或两个输出的交易，也就是在比特币网络上记录一笔或两笔金额的交易。我们关于整额的主要统计数据以这类交易为依据。
-- **F35** (critical, segment 302): “这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.  
-  Proposed fix: [2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]
-- **F36** (critical, segment 314): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
-  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
-- **F37** (major, segment 328): “比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.  
-  Proposed fix: [与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]
-- **F38** (major, segment 342): “比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.  
-  Proposed fix: [与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]
-- **F39** (major, segment 348): “小到不值得在意” sounds like advice to disregard the result, rather than a result label describing a magnitude too small to matter in practice.  
-  Proposed fix: 小到不具实际意义
-- **F40** (critical, segment 354): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
-  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
-- **F41** (critical, segment 369): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
-  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
-- **F42** (major, segment 376): “一个规模段一年内花费的比特币” makes the group sound like a spender, and “持有量” sounds like someone's holdings. The measure compares the bitcoin amount spent from an amount band with the total bitcoin amount in that same band.  
-  Proposed fix: 用某一金额档中一年内被花费的比特币数额，除以该档的比特币总量。结果为 10，表示前者是后者的十倍。
-- **F43** (critical, segment 384): “这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.  
-  Proposed fix: [2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]
+- Whether the bracketed Chinese study titles match the titles used on the linked study pages; those pages were not supplied.
