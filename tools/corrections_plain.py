@@ -27,6 +27,10 @@ HAND = {
   'and fixed the 2026 figures and charts, which counted spending a few days past the end of the exposure data. The page now says the third '
   'test passed narrowly and would not pass under a stricter setting.',
   'No result changed category. Figures moved by 0.02 or less.'),
+ ('small-bitcoin-coins-are-spent-more-often', 19): (
+  'Added one sentence to the limits: the small-coin count result passed its test narrowly, and its lower bound also moves with the random draws, '
+  'between about 0.045 and 0.052 in a second run of the same rule.',
+  'Wording only. No number, test result or finding changed.'),
  ('small-bitcoin-coins-are-spent-more-often', 'last'): (
   'The article was rewritten in shorter sentences with a new opening. It now says "the bitcoin that already existed" wherever the result covers '
   'only coins that existed at the start of each three-month period, and the one-sentence finding names the periods. Chart colors were made consistent.',
