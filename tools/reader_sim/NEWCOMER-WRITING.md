@@ -1,0 +1,75 @@
+# Writing for a newcomer: what passed and what stopped readers (Dec 21, 2026)
+
+Every writer brief and generator that produces public text (chart titles/subtitles/captions/alts, study titles, findings,
+"In 30 seconds", posts, cards, emails, listings, feed and video text) follows this. The gate (tools/comprehension_gate.py)
+needs 5 of 6 simulated newcomers to say a text back correctly with no phrase they cannot picture. First read of 284 live
+texts: 11 passed. Almost every failure was one of the patterns below. `tools/newcomer_precheck.py` catches most of them
+before the gate; run it on every draft.
+
+## The seven patterns that failed
+1. **Undefined shorthand.** "hour-old coins", "coins of each size", "difficulty reset", "six-block bunching", "multiples of
+   10,000 sats", "nearby ages predict". Say the thing: "bitcoin that had sat unspent for an hour"; "when Bitcoin adjusts how hard
+   mining is (every two weeks)".
+2. **Units and money words with no picture.** "sats", "BTC 100 or more", "percentage points", "95% interval", "fee rate",
+   "median". Use dollars or "a small fraction of one bitcoin"; say "typical" not "median"; "range we are 95% sure of" once, in plain words.
+3. **Comparison-first openers.** "Extra share of amounts that are round..." A reader needs the subject first: "How often
+   people send round dollar amounts, beyond what luck would give" is still too hard; say "Round dollar amounts (like $50) show up more than luck would give."
+4. **Words that sound like a result but name a tool.** "revealed", "net of chance", "beyond chance", "placebo", "made-up exchange
+   rates", "faint trace". Replace with what was done: "we also tried 16 invented exchange rates; none showed it".
+5. **People where there are coins.** Coins are not holders; amounts are not people. Write "coins" and "amounts".
+6. **A title that needs the chart.** The reader sees only the words (shared alone). Put the unit and the thing compared in
+   the title; one clause in the subtitle; the gap/blank labelled in plain words ("2021-22 held out of testing").
+7. **Piles of numbers.** More than two figures in one line, or a figure with no "of what" ("about 18 more"). One number, with its base.
+
+## Define it where it appears
+A newcomer who meets a term in a title cannot scroll for the definition. Either use the everyday phrase, or put the meaning
+in the same clause: "coins (separate pieces of bitcoin)". Never start a text with the term.
+
+## Plain-word list (use left, avoid right)
+unspent bitcoin that sat for an hour | hour-old coins · when mining gets harder or easier (every two weeks) | difficulty
+reset/period · the usual fee | typical (median) fee rate · small payments (under about $100) | small coins · luck | chance,
+beyond chance, net of chance · tried and found nothing | null, placebo · bitcoin amounts | outputs · a difference of 3 in
+every 100 | 3 percentage points · "we are fairly sure it is between X and Y" | 95% interval · groups of miners | mining
+concentration · blocks (about every ten minutes, a batch of payments) once, then "blocks".
+
+## Before / after (from the live reads)
+- Chart title "Extra spending of hour-old coins was about 7 times smaller by 2022-25" (stopped: hour-old coins, extra spending) ->
+  "Bitcoin moved within the hour was rarer by 2022-25" with subtitle "Share of all bitcoin moved within an hour of arriving, by year".
+- Finding "Fee rates were higher in periods when Bitcoin made fewer blocks a day" (stopped: fee rates, blocks a day) ->
+  "When Bitcoin ran slower for two weeks, the fee people paid to get in a block was higher."
+- "The dollar's extra share of Bitcoin amounts" (stopped: extra share) -> "Round dollar amounts, like $50, turn up more often than luck would give."
+- "Older coins explain roughly 40% to 60% of the spending slowdown" (stopped: older coins explain, slowdown) -> "Coins sat longer, and that
+  explains about half of why less bitcoin was spent each year."
+(More are added by `short_tabulate.py` to content/comprehension-log.json: every failed text with its stop phrases, by content type.)
+
+## Writers: draft variants, read them in ONE batch, keep the best (founder, Dec 21, 2026)
+The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write many and let the readers choose.
+1. For every text that needs a reading, draft 5 to 8 variants (8 to 12 for posts) from the patterns above. Vary the subject
+   order, the plain word for the thing, and where the limit sits; do not just swap synonyms.
+2. `python3 tools/reader_sim/variants.py build variants.json <folder>` pre-checks each variant with `newcomer_precheck.py` (a
+   variant it rejects is dropped, so no read is wasted) and writes one set of briefs. Send ALL variants in one batch: one reader
+   session per `batch_NNN.txt`, then the grader, then `short_tabulate.py tabulate <folder>`.
+3. `variants.py choose variants.json <folder> --records <records>` keeps, per text, the best level, then most readers correct,
+   then fewest misreads, then the shortest. It names any text whose best variant is only floor, borderline or fail: draft a
+   second round for those from what the stop phrases show.
+4. Levels (`short_tabulate.level`): **pass** = 5 of 6 say it back and nobody misreads (titles, subtitles and other short titles
+   may have one misread). **floor** (posts only) = 4 of 6, no misread: it may go out, once the outside review has no criticals
+   and the founder has approved it; it is flagged in the gate output. **borderline** (captions, alts, findings and other texts
+   that are not titles) = 4 of 6 or one misread: flagged, never blocks. **fail** = 3 of 6 or fewer, or a misread beyond that,
+   or any title below 5 of 6: blocks. Below the floor a post's slot stays empty.
+5. Each exact text is read once. A failed variant is never re-read; write a new one.
+6. `brief_rubric.txt` is a single-rater screen to fill by hand ({ITEMS}, {OUT}); it gives only a prior and never replaces the six-reader read.
+7. A floor post is released only after its outside review has no critical and the founder has approved it (check.py reports the review; the approval is the founder's, recorded by adding the id to voice-released.txt).
+
+## Round cap and simplification rule (founder approved Dec 22, 2026)
+
+Wording work has a limit, so a sentence cannot loop for hours. It applies to every writer of reader-facing text.
+
+1. **At most 3 newcomer-read rounds per sentence** (about 6 variants a round, one batch of reads each). After round 3, use the best text that is true and has no misread, even if it is only borderline (4 of 6), and flag it; do not start a 4th round.
+2. **At most 2 outside-review rounds on settled wording.** Rebuild posts once per round, only after the page wording is settled. A critical that survives round 2 goes to the founder with the two best candidates; the best text readers pass goes out meanwhile, with the remaining critical flagged.
+3. **Simplify before rewording.** Headline sentences (title, finding, discovery card, 30-second bullets) carry no year ranges and few figures; the exact figures stay in the short answer, charts and tables. Define at most one term per sentence.
+4. **A repeated stop phrase is removed**, not reworded around, when two rounds in a row show the same one.
+5. Write subject first, past tense with the years measured, and name the periods compared in any "highest" or "most" claim.
+6. Budget: about 40 texts read per study for page wording; ask before going past it.
+
+Why: F12 used 23 texts (138 reads) in four rounds on Dec 22, with the same stop phrases ("miners", "5.3 times", year ranges, "bitcoin moving") coming back each round. The table is in project files research/study-F12/F12-page-wording-attempts-2026-12-22.md.

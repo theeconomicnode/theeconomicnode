@@ -1,0 +1,114 @@
+{
+ "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "lang": "es",
+ "translation_sha256": "f01e0677de522b4edf8c3e3232db198d6f6739c245b9153fb7e94d388ce46433",
+ "source_sha256": "722638b7292a5770a863e9165d242fbb7ae44cdb4aea024e2278e64576f7d707",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 59960,
+ "tokens_in": 14280,
+ "tokens_out": 4921,
+ "cost_usd": 0.0778,
+ "usage": {
+  "prompt_tokens": 14280,
+  "completion_tokens": 4921,
+  "total_tokens": 19201,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3899,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description needs to identify Bitcoin and retain the reference to the next difficulty reset. The results also need to distinguish slower batch arrivals from longer delivery times, and a shift toward later timestamps from a shift in either direction.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Para bajar la dificultad» drops «the next difficulty reset». The English limits the proposed effect to the next adjustment, not difficulty in general.",
+   "fix": "para reducir la dificultad en el siguiente reajuste"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "«Los mineros» leaves out Bitcoin, so the description does not identify its subject when read on its own. «Muevan la hora de los bloques» also blurs the distinction between when blocks arrive and the time recorded for them.",
+   "fix": "Sin evidencia de que los mineros de Bitcoin reduzcan el ritmo de minado o modifiquen la hora registrada de los bloques"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "«Tardaron un 1.4 % más de lo habitual en llegar» makes the figure sound like an increase in the time an individual batch took to arrive. The English describes how slowly batches arrived on the last day, not how long individual batches took to reach a destination.",
+   "fix": "El último día del período de 14 días, los lotes de transacciones de Bitcoin llegaron a un ritmo un 1.4 % más lento de lo habitual"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 208,
+   "problem": "«El protocolo prueba solo la estimación conjunta» can read as saying that the protocol proves the pooled estimate. The English says that the pooled estimate is the only one subjected to a test.",
+   "fix": "el protocolo solo somete a prueba la estimación conjunta"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 215,
+   "problem": "In «los 235 períodos pares que cumplían los criterios del 30 de diciembre de 2009 al 27 de noviembre de 2026», the dates can attach to «los criterios». They specify the span of the 235 eligible even-numbered periods, not the dates of the eligibility criteria.",
+   "fix": "en los 235 períodos pares que cumplían los criterios, comprendidos entre el 30 de diciembre de 2009 y el 27 de noviembre de 2026"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 281,
+   "problem": "«Desplazamiento de las horas registradas» broadens the negative finding to shifts in either direction. «Un retraso de 74 segundos en la hora registrada» can also sound like a clock running behind or a delay in recording. The English reports that the final timestamp was 74 seconds later.",
+   "fix": "En los 235 períodos analizados, los tiempos medios de toda la red no mostraron ni una desaceleración ni un desplazamiento hacia horas registradas más tardías que alcanzaran una magnitud económicamente relevante. El único efecto medible fue que la hora registrada del último bloque del período fue 74 segundos más tardía. Ese desplazamiento equivale a alrededor de un octavo del umbral, y no hemos identificado una causa."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 283,
+   "problem": "«Desplazamiento de las horas registradas» makes the negative finding cover shifts in either direction. «Ese ataque, conocido como “time-warp”» also identifies the preceding generic reference to an attack with one specific attack, narrowing the limitation. The English leaves open the possibility of an attack on the rule and separately says that the study did not test the proposed time-warp fix.",
+   "fix": "Este estudio no encontró, en el promedio de toda la red, ni una desaceleración en la llegada de los bloques ni un desplazamiento hacia horas registradas más tardías de magnitud suficiente para importar. Eso no significa que sea imposible atacar esa regla. La propuesta <a href=\"https://bips.dev/54\">BIP 54</a> busca impedir el ataque de tipo «time-warp», y este estudio no pone a prueba la propuesta."
+  },
+  {
+   "id": "F11@r3",
+   "severity": "major",
+   "segment": 210,
+   "problem": "«Convenciones [...] sobre las horas registradas» narrows the possible explanations to conventions about timestamps. The English refers more broadly to timing conventions.",
+   "fix": "las convenciones de temporización de los pools o de las plantillas de bloques"
+  },
+  {
+   "id": "F19@r1@r2@r3",
+   "severity": "major",
+   "segment": 87,
+   "problem": "«Lo que no podemos saber» can imply that the answers are unknowable, rather than that the study cannot determine them. It also departs from the fixed wording for “we cannot tell.”",
+   "fix": "Lo que no podemos determinar"
+  }
+ ],
+ "could_not_verify": [
+  "Whether required glossary explanations appear at first use on the page, since only selected segments were supplied."
+ ],
+ "responses": {
+  "F11@r3": "rejected: \"sobre las horas registradas\" is the glossary-consistent rendering of timing conventions here; the English list already covers other causes in its next sentence.",
+  "F19@r1@r2@r3": "rejected: the heading must stay spelled exactly as on every other page that carries it (\"Lo que no podemos saber\"); changing it here would make the section name inconsistent."
+ },
+ "scope_segments": [
+  2,
+  25,
+  48,
+  121,
+  208,
+  215,
+  281,
+  283
+ ]
+}
