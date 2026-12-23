@@ -35,7 +35,7 @@ def spec_of(c):
     import json
     st = json.load(open(os.path.join(sd, 'study.json'), encoding='utf-8'))
     if c.get('picture'):   # a picture card: the post's own numbers as dots or bars (card.py picture_card)
-        return {k: c.get(k) for k in ('title', 'sub', 'picture', 'scale', 'rows', 'limit')} | {
+        return {k: c.get(k) for k in ('title', 'sub', 'picture', 'scale', 'whole', 'rows', 'limit')} | {
             'source': c.get('source') or st.get('title') or c['slug'], 'url': f'{SITE}/research/{c["slug"]}/'}
     return {'number': c.get('number'), 'sentence': c['sentence'], 'caveat': c.get('caveat'),
             'title': c.get('title') or st.get('title') or c['slug'], 'version': st.get('version'),
