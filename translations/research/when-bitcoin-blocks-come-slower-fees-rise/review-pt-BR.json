@@ -1,216 +1,113 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "pt-BR",
- "translation_sha256": "2dc921d48e65847c2c40c65a1185b284245b536b9c8003b7963cdad855dab79f",
+ "translation_sha256": "cc880ee700bbe89723e4b7a176ee96189c5876964ff7944469ad630ed5230e48",
  "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 74884,
- "tokens_in": 17515,
- "tokens_out": 7044,
- "cost_usd": 0.1055,
+ "bytes_sent": 62490,
+ "tokens_in": 14609,
+ "tokens_out": 6156,
+ "cost_usd": 0.0908,
  "usage": {
-  "prompt_tokens": 17515,
-  "completion_tokens": 7044,
-  "total_tokens": 24559,
+  "prompt_tokens": 14609,
+  "completion_tokens": 6156,
+  "total_tokens": 20765,
   "prompt_tokens_details": {
-   "cached_tokens": 10838,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 10838,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4911,
+   "reasoning_tokens": 5251,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description does not clearly state what was measured or compared, several chart labels add a meaning the English does not specify, and some methods passages change the scope or strength of the claims.",
+ "verdict": "Only after the fixes below. The title and description need to preserve the comparison with slower block arrivals, and the description and methods need to state the study’s limitations and unresolved result explicitly.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "In a standalone headline, “Bitcoin às vezes andou devagar” can sound like a comment on Bitcoin’s market performance rather than the speed of the network. “Nessas fases” also suggests distinct phases rather than occasions when the network ran slowly.",
-   "fix": "Às vezes, a rede Bitcoin funcionou mais devagar. As taxas subiram nesses momentos?"
+   "problem": "“As taxas subiram?” drops “when it did.” The headline asks whether fees went up at all, rather than whether they went up when Bitcoin ran slowly.",
+   "fix": "Às vezes, a rede Bitcoin ficou lenta. As taxas subiram nessas ocasiões?"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Por espaço” does not identify a rate per unit of block space. “Com menos blocos (lotes) e caiu com mais” replaces the comparison of arrival speeds with unspecified counts and omits that the blocks are batches of transactions. “Mais no barato” leaves the reader guessing what was cheapest and where the largest changes occurred.",
-   "fix": "No período de 2016–2024, as taxas do Bitcoin por unidade de espaço nos blocos subiram quando os lotes de transações (blocos) chegaram mais devagar e caíram quando chegaram mais rápido. As maiores variações ocorreram no espaço mais barato. Não ficou estabelecido se blocos cheios ou grandes mineradores tiveram influência."
+   "problem": "“Taxa por espaço de bloco” omits Bitcoin and the per-unit basis of the measure. “Blocos (lotes) mais lentos” neither explains that blocks are batches of transactions nor makes clear that it was their arrival that slowed. “Mais no barato” does not identify the cheapest block space as the part of the market with the largest changes.",
+   "fix": "Em 2016–2024, as taxas do Bitcoin por unidade de espaço nos blocos subiram quando os lotes de transações (blocos) chegaram mais devagar e caíram quando chegaram mais depressa. As variações foram maiores no espaço mais barato dos blocos."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Este estudo não sabe dizer” attributes a lack of knowledge to the study instead of stating the limit of what it can determine.",
-   "fix": "Este estudo não permite dizer se algum minerador fez isso."
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Blocos cheios e mineradores: em aberto” drops “big” and does not say what remains unsettled: whether full blocks or large miners mattered.",
+   "fix": "Não está estabelecido se blocos cheios ou grandes mineradores tiveram influência."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 25,
-   "problem": "“No meio do mercado, onde se mede a taxa por byte típica” makes the middle bar sound like a market segment in which a separate measurement was taken. The English identifies the middle value itself as the typical fee rate.",
-   "fix": "No meio, para a taxa por byte típica, +36% (21% a 46%);"
+   "segment": 164,
+   "problem": "“Calculados sobre o peso do bloco” does not clearly say that the fee-rate percentiles are weighted by how much of the block’s weight each transaction accounts for. It can be read as a calculation using the block’s total weight.",
+   "fix": "ponderados pelo peso das transações do bloco"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 26,
-   "problem": "“Do espaço do bloco” makes the label sound like a tenth of a block’s space rather than the low end of the fee-rate ranking.",
-   "fix": "10% com as menores taxas por byte"
+   "segment": 164,
+   "problem": "“Seu horário” can mean only the time of day, whereas “its time” here is the block’s recorded date and time.",
+   "fix": "a data e a hora do bloco"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 28,
-   "problem": "“Do espaço do bloco” makes the label sound like a tenth of a block’s space rather than the high end of the fee-rate ranking.",
-   "fix": "10% com as maiores taxas por byte"
+   "segment": 197,
+   "problem": "“Esta não é uma primeira estimativa” can be read as saying the estimate is not preliminary. In context, the English is disclaiming priority: the relationship had been estimated before.",
+   "fix": "Esta não é a primeira estimativa da relação entre a oferta de blocos e as taxas."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 30,
-   "problem": "“No meio do mercado, onde se mede a taxa por byte típica” makes the middle bar sound like a market segment in which a separate measurement was taken. The English identifies the middle value itself as the typical fee rate.",
-   "fix": "No meio, para a taxa por byte típica, +36% (21% a 46%);"
+   "segment": 217,
+   "problem": "“Pessoas querem entrar nos próximos blocos” reads as though people themselves enter blocks. The English uses shorthand for people wanting their transactions included.",
+   "fix": "Assim, a taxa por byte é um preço, definido por quantas pessoas querem que suas transações sejam incluídas nos próximos blocos e por quanto espaço esses blocos oferecem."
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 31,
-   "problem": "“Do espaço do bloco” makes the label sound like a tenth of a block’s space rather than the low end of the fee-rate ranking.",
-   "fix": "10% com as menores taxas por byte"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“Do espaço do bloco” makes the label sound like a tenth of a block’s space rather than the high end of the fee-rate ranking.",
-   "fix": "10% com as maiores taxas por byte"
-  },
-  {
-   "id": "F10",
    "severity": "critical",
-   "segment": 136,
-   "problem": "“Não um teste conclusivo garantido” leaves it unclear whether the test itself is not guaranteed or whether its result may not be conclusive. The English makes the latter qualification.",
-   "fix": "O único teste fora da amostra é a verificação planejada para 2027. Não há garantia de que ela seja conclusiva: um ano dá cerca de 26 pares, bem menos do que estes 241."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 141,
-   "problem": "“Transações em lote das exchanges” can mean sending multiple transactions together rather than combining payments into one transaction. “Demanda de serviços” can mean demand from the services rather than demand for them, and “aumento de taxa” can mean a general increase in fees rather than fee-bumping on a transaction already sent.",
-   "fix": "pagamentos em lote pelas exchanges (vários pagamentos numa só transação) e demanda por serviços, aumento da taxa associada a uma transação já enviada e seleção de pacotes"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 141,
-   "problem": "“Quantidade de espaço disponível em um bloco” can mean the space left free rather than how much the block can hold. “Algumas delas” can refer only to the immediately preceding protocol changes, whereas the English qualification applies to the whole list of alternatives.",
-   "fix": "podem alterar a composição das taxas por byte das transações confirmadas ou quanto cabe em um bloco. Para algumas dessas alternativas, o efeito pode ocorrer sobretudo na faixa mais barata."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 164,
-   "problem": "“Um centésimo de milionésimo de bitcoin” gives the right value but makes the unit harder to parse and does not use the required glossary definition.",
-   "fix": "um sat é um cem milionésimo de um bitcoin"
-  },
-  {
-   "id": "F14",
-   "severity": "critical",
-   "segment": 197,
-   "problem": "“Tem magnitude de 2,9” adds an absolute-value qualification where the English directly reports a slope of 2.9. “Para a taxa por byte mediana” also resolves the English phrase “median slope” to a specific interpretation rather than preserving it.",
-   "fix": "Nossa inclinação mediana é de 2,9, acima dessa faixa (seu inverso, cerca de 0,35, é aritmética, não uma elasticidade da demanda identificada)"
-  },
-  {
-   "id": "F15",
-   "severity": "critical",
-   "segment": 197,
-   "problem": "“Com dados diários” attaches the daily frequency to the input data in general. In the English, it describes the fee rates being estimated.",
-   "fix": "estimam as taxas por unidade de espaço, medidas diariamente, em função do congestionamento, do preço e da adoção do SegWit em 2016–2021"
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 217,
-   "problem": "“Um centésimo de milionésimo de bitcoin” gives the right value but makes the unit harder to parse and does not use the required glossary definition.",
-   "fix": "um sat é um cem milionésimo de um bitcoin"
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 235,
-   "problem": "“Empurradas para fora” and “das que permanecem” can suggest that transactions were removed after inclusion. The hypothesis is that the lowest offers may be the first to miss out on inclusion, changing the fee rates of the transactions that get in.",
-   "fix": "Uma possibilidade: quando há pouco espaço, as transações que oferecem menos podem ser as primeiras a ficar de fora, o que eleva a taxa por byte das que entram no bloco, mesmo que ninguém mude seu lance."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 235,
-   "problem": "“Transações em lote feitas por serviços” can mean services sending batches of separate transactions. The alternative in the English is payment batching by services.",
-   "fix": "os pagamentos em lote feitos por serviços (vários pagamentos numa só transação)"
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 271,
-   "problem": "“Os pontos pendem do canto inferior esquerdo para o superior direito” is a literal rendering that does not clearly describe the overall upward pattern of the dots.",
-   "fix": "Os pontos tendem a se distribuir da parte inferior esquerda para a parte superior direita: taxas mais altas acompanharam a chegada menos frequente de blocos."
-  },
-  {
-   "id": "F20",
-   "severity": "major",
    "segment": 276,
-   "problem": "“Evidências sobre duas questões” drops the explicit signal in “such as” that the two kinds of evidence are examples. “Nosso teste de concentração ficou em aberto” can also suggest that the test was left unfinished rather than that it did not settle the question.",
-   "fix": "Distinguir essas leituras poderia se apoiar, por exemplo, em evidências de que as taxas sobem ou não quando há transações em espera e os blocos ficam parcialmente vazios (o que este estudo não testou), e de que o efeito aumenta ou não com a concentração dos pools. Nosso teste de concentração não resolveu essa questão,"
+   "problem": "“Nosso teste de concentração não resolveu essa questão” can refer to the broader question of distinguishing the explanations, even if the concentration test itself had a clear result. The English explicitly says the result of that test was unresolved.",
+   "fix": "O resultado do nosso teste de concentração ficou em aberto"
   }
  ],
  "could_not_verify": [
-  "Whether the required loanword glosses appear at their first use on the full page, because the intervening segments were not supplied.",
-  "Whether “Análises de sensibilidade” in segment 234 exactly matches the destination heading, because that heading was not supplied."
+  "Segment 136: The supplied English does not define the quantity behind “relative-fullness intervals,” so I could not verify whether “diferença relativa por ocupação” correctly identifies it as a relative difference."
  ],
  "responses": {},
  "scope_segments": [
   1,
   2,
-  4,
-  10,
   16,
-  23,
   25,
   26,
   28,
   30,
   31,
   33,
-  87,
-  88,
-  96,
-  116,
   136,
   141,
-  152,
-  158,
   164,
-  165,
   197,
   217,
-  221,
-  223,
-  234,
   235,
-  237,
-  239,
-  254,
   271,
-  274,
-  276,
-  299
+  276
  ]
 }

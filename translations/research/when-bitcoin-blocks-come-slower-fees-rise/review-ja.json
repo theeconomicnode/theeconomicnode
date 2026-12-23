@@ -1,306 +1,193 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "ja",
- "translation_sha256": "ac0694e7dce0ec2c9748ebe3c816f524233053d51a19303ed55ad81759384c43",
+ "translation_sha256": "069d7d21f93d1add3e2e6faf070947d5a9607641443f62eafbf6504920198b98",
  "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 90883,
- "tokens_in": 22189,
- "tokens_out": 10091,
- "cost_usd": 0.1453,
+ "bytes_sent": 73921,
+ "tokens_in": 17977,
+ "tokens_out": 8309,
+ "cost_usd": 0.119,
  "usage": {
-  "prompt_tokens": 22189,
-  "completion_tokens": 10091,
-  "total_tokens": 32280,
+  "prompt_tokens": 17977,
+  "completion_tokens": 8309,
+  "total_tokens": 26286,
   "prompt_tokens_details": {
-   "cached_tokens": 10838,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 10838,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5995,
+   "reasoning_tokens": 5782,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The main result is recognizable, but some passages change what was measured or imply greater certainty than the English. The description and several chart labels also need clarification to work on their own.",
+ "verdict": "Only after the fixes below. The standalone title and description lose context supplied by the English, and several passages change what was measured, what was hypothesized, or what remained unresolved.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "「処理ペースが落ちたとき」 folds the slowdown into the question and drops the headline’s explicit statement that Bitcoin sometimes ran slowly.",
-   "fix": "ビットコインの処理が遅くなることがありました。そのとき、手数料は上がったのでしょうか？"
+   "problem": "「ビットコインが遅れたとき」 suggests that Bitcoin was late relative to a schedule. It also drops the opening statement that Bitcoin sometimes ran slowly.",
+   "fix": "ビットコインの処理が遅いときがありました。そのとき、手数料は上がりましたか？"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 2,
-   "problem": "「ブロックの生成ペース」 drops the explanation that blocks are batches of transactions, and 「スペース単位」 does not say what space is being priced. Both matter in a standalone search description.",
-   "fix": "2016–2024年、ビットコインでは、トランザクションをまとめたブロックができるペースが遅かったときに、ブロック内のスペース一単位あたりの手数料が上がり、速かったときに下がりました。上がり下がりが最も大きかったのは、最も安いスペースの手数料でした。"
+   "problem": "「ブロック（トランザクションのまとまり）」 and 「スペース当たり」 omit Bitcoin and leave a standalone reader to infer what space the fees are measured against.",
+   "fix": "2016–2024年のビットコインでは、トランザクションのまとまり（ブロック）ができるペースが遅いとき、ブロック内のスペースの単位あたりの手数料は上がり、速いときは下がりました。"
   },
   {
    "id": "F3",
    "severity": "critical",
    "segment": 2,
-   "problem": "「満杯のブロックや大手マイナーの影響は未解決です」 can be read as saying there was an effect and only its nature is unresolved. The English leaves open whether either factor mattered at all.",
-   "fix": "ブロックが満杯だったことや大手マイナーが手数料の動きに関係していたかどうかは、確定していません。"
+   "problem": "「変動が最大」 can mean overall variability rather than the largest changes associated with slower and faster blocks. 「満杯ブロックや大手マイナーの関与は未確定」 changes the unresolved question from whether block fullness or big miners mattered to whether they were involved.",
+   "fix": "上がり幅も下がり幅も、最も安いスペースで最大でした。ブロックの埋まり具合や、ブロックを作る大手マイナーがこの関係に影響したかどうかは、確定していません。"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 10,
-   "problem": "「上昇率が最も大きく」 specifies a percentage increase, whereas this English summary says only that the lowest fees rose the most.",
-   "fix": "<b>2016–2024年、ビットコインでは、ブロックができるペースが遅かったときに手数料が高く、最も低い手数料が最も大きく上がりました。</b>"
+   "severity": "major",
+   "segment": 24,
+   "problem": "「次のブロックに入るまで待ちます」 implies that the transactions enter the very next block. The English says they wait for it, not that it necessarily includes them.",
+   "fix": "トランザクションは次のブロックを待ちます。ブロックはトランザクションのまとまりです。"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 15,
-   "problem": "「より満杯だったときほど」 sounds like a graded relationship with increasing fullness. The English asks for a comparison between times when blocks were fuller and other times.",
-   "fix": "ブロック（トランザクションのまとまり）の空きが少なかったとき、手数料はさらに大きく上がったのでしょうか。"
+   "segment": 49,
+   "problem": "「手数料率が最も低いトランザクション」 replaces the lowest offers with the lowest fee rates in the proposed selection mechanism. 「ブロックに入ったトランザクションの手数料率は高くなります」 can then read as an increase in individual accepted rates rather than a change in the mix of transactions that remain.",
+   "fix": "一つの可能性は、スペースが足りないとき、手数料の提示が最も低いトランザクションから先にブロックに入れなくなることです。そうだとすれば、誰も提示を変えなくても、残ったトランザクション全体で見た手数料率の水準は高くなります。"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 24,
-   "problem": "「次のブロックにまとめて取り込まれる」 does not explicitly define a block as a batch of transactions. 「通常の手数料」 can also sound like a standard charge rather than the typical fee observed.",
-   "fix": "トランザクションは、次のブロックに入るまで待ちます。ブロックはトランザクションのまとまりです。ブロックができるペースが遅かったときのほうが、典型的な手数料は高くなっていました。"
+   "segment": 52,
+   "problem": "「ビットコインのある二週間」 can read as “two weeks in which Bitcoin exists,” rather than a two-week period of Bitcoin activity being compared with the period before it.",
+   "fix": "各点は、ビットコインについて、ある二週間とその直前の二週間を比較したものです（2016–2024年）。"
   },
   {
    "id": "F7",
    "severity": "critical",
-   "segment": 49,
-   "problem": "「最も低い手数料率を提示したトランザクションからブロックに入れなくなり」 describes the lowest offers as becoming unable to get in. The hypothesis is that they may be the first left out when space is short.",
-   "fix": "一つの可能性は、スペースが足りないときに、手数料率が最も低いトランザクションが先に除外されることです。そうだとすれば、誰も提示額を変えなくても、ブロックに入ったトランザクションの手数料率は高くなります。"
+   "segment": 66,
+   "problem": "「前の期間からの典型的な手数料率の変化」 labels the vertical quantity as a change from the preceding period. The English labels it as the typical fee rate.",
+   "fix": "各点：ある二週間とその直前の二週間との比較。縦軸：典型的な手数料率。"
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 52,
-   "problem": "「一日あたりのブロック数と手数料」 adds axis details the English caption does not give and identifies the fee measure as the fee itself rather than a fee rate.",
-   "fix": "各点は、ビットコインのある二週間と、その直前の二週間との比較を示しています（2016–2024年）。"
+   "severity": "critical",
+   "segment": 87,
+   "problem": "「通常の需給によるスペース不足」 adds an explanation for the shortage and drops the explicit condition that blocks are scarce. 「特に安い側で上昇が大きく」 also weakens “most at the cheap end” to an especially large increase.",
+   "fix": "一つの解釈は、単純な供給不足です。ブロックが少ないと手数料率が上がり、最も安いところで上がり幅が最大になる、という見方です。"
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 66,
-   "problem": "「上にある点ほど、前の期間に比べて典型的な手数料率が高くなった」 can make a point’s higher position sound like evidence that fees increased in that period. The vertical position represents the change, which can be positive or negative.",
-   "fix": "各点：ある二週間とその直前の二週間との比較。縦軸：前の期間からの典型的な手数料率の変化。"
+   "severity": "critical",
+   "segment": 198,
+   "problem": "「条件を満たす二週間の期間を二つずつ組にしたペア」 makes eligibility a property of each individual two-week period. The English applies eligibility to the pairs.",
+   "fix": "この研究は、2016年から2024年までの二週間ずつの期間のペアのうち、条件を満たしたものを対象に、"
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "The break after 「一つの読み方は、通常の希少性です」 leaves 「ブロックが希少になると手数料率が上がり」 reading as a general causal statement. In the English, it is part of one possible explanation.",
-   "fix": "一つの解釈は、通常の需給によるスペース不足で、手数料率が上がり、特に手数料率の低いところで上昇が大きくなった、というものです。"
+   "severity": "major",
+   "segment": 235,
+   "problem": "「手数料率が最も低いトランザクション」 substitutes fee rates for the lowest offers in the hypothetical mechanism. 「ブロックに入ったトランザクションの手数料率は高くなります」 can suggest that accepted transactions individually pay higher rates, even though the point is that the mix changes without anyone changing a bid.",
+   "fix": "一つの可能性は、スペースが足りないとき、手数料の提示が最も低いトランザクションから先にブロックに入れなくなることです。そうだとすれば、誰も提示を変えなくても、残ったトランザクション全体で見た手数料率の水準は高くなります。"
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 91,
-   "problem": "「関係は変わりませんでした」 can mean that the estimated relationship was unchanged. The English says only that the direction persisted when each year was dropped.",
-   "fix": "2016–2024年の各年を一年ずつ除いて推定し直した場合も、いずれもブロックの生成ペースが遅い期間ほど手数料率が高いという結果でした。"
+   "severity": "major",
+   "segment": 242,
+   "problem": "「どの区間からも判断できません」 retains the unresolved overall question but omits the directional finding that fees did not clearly rise more. The standalone alt text also uses 「95% 区間」 without naming what that interval represents in plain terms.",
+   "fix": "2016–2024年のビットコインについて、点は推定値を、幅は推定の不確かさを示しています（95% 信頼区間）。ブロック（トランザクションのまとまり）の空きが少なかったときや、少数の大手マイナーがブロックの大半を作ったときに、手数料がさらに大きく上がったとははっきり言えません。どの範囲も、この問いに決着をつけるものではありません。"
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 130,
-   "problem": "For H2, 「高い期間群の傾きから低い期間群の傾きを引いた差」 and 「手数料率の中央値について推定した傾き」 assert a subtraction order and identify a denominator that the English does not specify here. These additions affect how readers interpret the sign and the percentage.",
-   "fix": "H2 満杯度で分けた期間群の傾きの差を |傾き| に対する割合で示した値は -49%（-144% から +14%）：<b>未解決</b>。"
+   "severity": "major",
+   "segment": 245,
+   "problem": "「大手マイニングプールへのブロック生成の集中（下限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.",
+   "fix": "マイナーの大規模なグループ（下限）"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 136,
-   "problem": "「データを取っておく確認」 can mean keeping or collecting data during the check. The disclosure is that this was not a check on unused data set aside for confirmation.",
-   "fix": "<b>結果を知らない状態での分析でも、確認用に取っておいた未使用データでの分析でもありません：</b>"
+   "segment": 246,
+   "problem": "「大手マイニングプールへのブロック生成の集中（上限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.",
+   "fix": "マイナーの大規模なグループ（上限）"
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 136,
-   "problem": "「基準の傾きに対する割合」 can be read as dividing by the signed slope. The relative-fullness measure described in segment 130 uses the absolute value of the slope.",
-   "fix": "満杯度による傾きの差を、基準となる傾きの絶対値に対する割合で表した値の区間"
+   "severity": "major",
+   "segment": 248,
+   "problem": "「どの区間からも判断できません」 retains the unresolved overall question but omits the directional finding that fees did not clearly rise more. The standalone alt text also uses 「95% 区間」 without naming what that interval represents in plain terms.",
+   "fix": "2016–2024年のビットコインについて、点は推定値を、幅は推定の不確かさを示しています（95% 信頼区間）。ブロック（トランザクションのまとまり）の空きが少なかったときや、少数の大手マイナーがブロックの大半を作ったときに、手数料がさらに大きく上がったとははっきり言えません。どの範囲も、この問いに決着をつけるものではありません。"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 136,
-   "problem": "「一年の窓を実行できません」 is a literal rendering that obscures what the frozen script cannot do: run the analysis on a one-year data window as written.",
-   "fix": "凍結されたスクリプトは、そのままでは一年分のデータを対象に分析を実行できません。"
+   "segment": 251,
+   "problem": "「大手マイニングプールへのブロック生成の集中（下限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.",
+   "fix": "マイナーの大規模なグループ（下限）"
   },
   {
    "id": "F16",
-   "severity": "critical",
-   "segment": 157,
-   "problem": "「誰かが払った額」 switches from the fee rate being defined to a total amount paid. The limitation is that the statistic does not represent any individual user’s actual fee rate.",
-   "fix": "期間全体のトランザクションをまとめて求めたパーセンタイルではなく、個々の利用者が実際に支払った手数料率を示すものでもありません。"
+   "severity": "major",
+   "segment": 252,
+   "problem": "「大手マイニングプールへのブロック生成の集中（上限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.",
+   "fix": "マイナーの大規模なグループ（上限）"
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 197,
-   "problem": "「日次の手数料率を混雑、価格、SegWit の採用に対して推定」 is a literal rendering of “estimate … against” that obscures what the cited study estimated: the relationship of daily fee rates to those factors.",
-   "fix": "2016–2021年について、日ごとの手数料率と、混雑、価格、SegWit の採用との関係を推定し"
+   "segment": 261,
+   "problem": "「大手マイニングプールへのブロック生成の集中（下限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.",
+   "fix": "マイナーの大規模なグループ（下限）"
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 197,
-   "problem": "「その検定は未解決でした」 can suggest the test itself remained unfinished. The test was run; its result did not settle the prediction.",
-   "fix": "私たちは、そのしくみから導かれる予測の一つ、すなわち集中度が高いほど供給の変化に対する手数料の反応が強まるという予測を検定しましたが、結論は出ませんでした。"
+   "segment": 263,
+   "problem": "「大手マイニングプールへのブロック生成の集中（上限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.",
+   "fix": "マイナーの大規模なグループ（上限）"
   },
   {
    "id": "F19",
    "severity": "major",
-   "segment": 198,
-   "problem": "「手数料市場の三つの点」 does not identify what the three points are and can sound like three market locations. The comparison is at three levels of the fee-rate distribution.",
-   "fix": "手数料率の低い水準、中央値、高い水準の三つについて、供給と手数料の関係を測り"
-  },
-  {
-   "id": "F20",
-   "severity": "critical",
-   "segment": 230,
-   "problem": "「関係は変わりませんでした」 can mean that the estimate was unchanged, not merely that the estimated direction was the same in each leave-one-year-out run.",
-   "fix": "2016–2024年の各年を一年ずつ除いて推定し直した場合も、いずれもブロックの生成ペースが遅い期間ほど手数料率が高いという結果でした。"
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 232,
-   "problem": "「手数料率が最も低い層」 drops the transactions named in the English. On its own, the heading leaves readers to guess what is grouped into tiers.",
-   "fix": "トランザクションの手数料率は、最も低い水準で最も大きく変動しました"
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 235,
-   "problem": "「最も低い手数料率を提示したトランザクションからブロックに入れなくなり」 makes the lowest offers sound unable to get in. The English proposes that they may be the first left out, not that inclusion becomes impossible.",
-   "fix": "一つの可能性は、スペースが足りないときに、手数料率が最も低いトランザクションが先に除外されることです。そうだとすれば、誰も提示額を変えなくても、ブロックに入ったトランザクションの手数料率は高くなります。"
-  },
-  {
-   "id": "F23",
-   "severity": "major",
-   "segment": 235,
-   "problem": "「ウォレットの初期設定」 can refer to settings the user chooses during initial setup. The alternative in the English is the wallet’s default settings.",
-   "fix": "ウォレットのデフォルト設定"
-  },
-  {
-   "id": "F24",
-   "severity": "major",
-   "segment": 242,
-   "problem": "The standalone alt text replaces the English explanation of the ranges with the unexplained term 「95% 区間」. It should tell readers that the ranges show uncertainty in the estimates, without implying a 95% probability that the true value is inside.",
-   "fix": "2016–2024年のビットコインの推定値を点で示し、推定の不確かさを95%区間で示しています。ブロック（トランザクションのまとまり）の空きが少なかったときや、少数の大手マイナーがブロックの大半を作ったときに、手数料がさらに大きく上がったかどうかは、どの区間からも判断できません。"
-  },
-  {
-   "id": "F25",
-   "severity": "major",
-   "segment": 245,
-   "problem": "「少数のマイニングプール」 conveys the number of pools but drops “big,” the size qualifier in the chart label.",
-   "fix": "大手マイニングプールへのブロック生成の集中（下限シナリオ）"
-  },
-  {
-   "id": "F26",
-   "severity": "major",
-   "segment": 246,
-   "problem": "「少数のマイニングプール」 conveys the number of pools but drops “big,” the size qualifier in the chart label.",
-   "fix": "大手マイニングプールへのブロック生成の集中（上限シナリオ）"
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 248,
-   "problem": "The standalone alt text replaces the English explanation of the ranges with the unexplained term 「95% 区間」. It should tell readers that the ranges show uncertainty in the estimates, without implying a 95% probability that the true value is inside.",
-   "fix": "2016–2024年のビットコインの推定値を点で示し、推定の不確かさを95%区間で示しています。ブロック（トランザクションのまとまり）の空きが少なかったときや、少数の大手マイナーがブロックの大半を作ったときに、手数料がさらに大きく上がったかどうかは、どの区間からも判断できません。"
-  },
-  {
-   "id": "F28",
-   "severity": "major",
-   "segment": 251,
-   "problem": "「少数のマイニングプール」 conveys the number of pools but drops “big,” the size qualifier in the chart label.",
-   "fix": "大手マイニングプールへのブロック生成の集中（下限シナリオ）"
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 252,
-   "problem": "「少数のマイニングプール」 conveys the number of pools but drops “big,” the size qualifier in the chart label.",
-   "fix": "大手マイニングプールへのブロック生成の集中（上限シナリオ）"
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 261,
-   "problem": "「少数のマイニングプール」 conveys the number of pools but drops “big,” the size qualifier in the chart label.",
-   "fix": "大手マイニングプールへのブロック生成の集中（下限シナリオ）"
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 263,
-   "problem": "「少数のマイニングプール」 conveys the number of pools but drops “big,” the size qualifier in the chart label.",
-   "fix": "大手マイニングプールへのブロック生成の集中（上限シナリオ）"
-  },
-  {
-   "id": "F32",
-   "severity": "critical",
-   "segment": 269,
-   "problem": "「ほぼゼロの、不確かな反応を示しました」 can describe an observed, erratic response rather than uncertainty about a near-zero estimate. The range is uncertainty around the estimate, not a description of how the response behaved.",
-   "fix": "手数料がその下限に近かったとき、ブロックの生成ペースの変化に対する典型的な手数料率の反応は、推定ではほぼゼロでしたが、不確かさがありました（26 ペア。ブロックの生成ペースが 1% 変化するごとに約 0%、おおよそ −1% から +1%）。"
-  },
-  {
-   "id": "F33",
-   "severity": "major",
    "segment": 276,
-   "problem": "「集中度の検定は未解決でした」 can suggest that the test was unfinished rather than that the completed test did not settle the question. 「時間の効果」 can also be read as the effect of waiting, rather than effects associated with the time period.",
-   "fix": "集中度については、検定を行いましたが結論は出ませんでした。また、供給 × 年の項を加えた追加の確認（時期による影響を取り除くものではありません）は、スペース制限の予測とは逆の方向を示しました。"
+   "problem": "「効果がプールの集中とともに大きくなる」 leaves unclear what is concentrated and can read as a change over time. The comparison is between higher and lower concentration of block production among mining pools.",
+   "fix": "マイニングプールへのブロック生成の集中度が高いほど、その効果が大きくなるかどうか"
   }
  ],
  "could_not_verify": [
-  "Whether segment 235’s 「検証していない代替説明」 exactly matches the Japanese heading it references; the destination heading was not supplied.",
-  "The subtraction order and exact reference slope for H2 in segment 130; the supplied English reports a difference as a share of |slope| without defining either in that segment."
+  "Whether 「検証していない代替説明」 in segment 235 exactly matches the Japanese heading it refers to.",
+  "Whether the required glosses for coinbase and sats appear at their first occurrence on the full page."
  ],
  "responses": {},
  "scope_segments": [
   1,
   2,
-  4,
   10,
   15,
-  21,
   24,
   49,
-  50,
   52,
   66,
-  84,
   87,
-  88,
   91,
-  102,
-  110,
   130,
   136,
-  142,
   157,
-  173,
   197,
   198,
-  217,
-  219,
   230,
   232,
   235,
-  237,
-  238,
-  239,
-  241,
   242,
   245,
   246,
@@ -309,12 +196,7 @@
   252,
   261,
   263,
-  267,
   269,
-  271,
-  273,
-  275,
-  276,
-  317
+  276
  ]
 }
