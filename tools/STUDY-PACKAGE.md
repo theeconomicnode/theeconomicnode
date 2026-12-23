@@ -119,6 +119,10 @@ Founder rule, December 10, 2026: every chart reads on a 390px-wide phone screen,
 - **Published chart files** (`outputs/*.svg` from rebuild.py, also used for embeds and chart cards) use a 600-wide canvas, type of at least 13px (15–16px for axes and legends) and a legend above the plot. They stay legible when shown about 350px wide.
 - **Social and chart cards** (tools/cards): small print (source line, caveat) is at least 19px on the 1200px canvas.
 
+## Header order on every study page (founder, December 23, 2026)
+
+Title, "N-minute read", then the **Listen player** ("Listen · read by an AI voice") directly under the read-time line, then the standfirst, the lede and the article. There is no "By The Economic Node" byline on study pages (founder, December 23, 2026: obvious and repetitive); `add_byline` strips one. Readers see the player before the long opening paragraph, not after it. `build.py` `move_listen_up` does this for every study page, published and future, so a package needs nothing extra; never place a Listen line inside the article source. Test: `python3 -m unittest tools/test_listen_order.py`.
+
 ## Narration (podcast and long video)
 
 The study page is read aloud as written (`tools/media/narration.py`): title, headings, paragraphs and list items, in order; tables, code and figures are skipped. Mark any passage that only works on screen with `data-audio="skip"`. The narration's files (transcript, subtitles, chapters, `episode.json`) go in `media/<slug>-v<version>/`, not in the study folder; the audio and video go in the release that `episode.json` names. The podcast reads the whole article; the narrated YouTube video reads only the page top: the title, "The finding in one sentence", "In 30 seconds" and "What it means" (founder, December 13, 2026), so keep those headings exactly. Chart captions in `study.json` that appear word for word in the page decide when each chart is shown in the video; if none appears in the top, the first chart is shown during "In 30 seconds".
