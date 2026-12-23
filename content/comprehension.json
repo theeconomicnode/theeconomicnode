@@ -60,14 +60,15 @@
   "id": "q-bitcoin-spent-less:not_established",
   "passed": false,
   "kind": "answer_part",
-  "level": "fail",
-  "readers_ok": 1,
+  "level": "borderline",
+  "readers_ok": 4,
   "n": 6,
   "would_misread": 0,
   "date": "2026-12-23",
   "stop_phrases": [
    "a coin moved between one person's own wallets counts as spent",
-   "three-month period",
+   "existed at the start of each three-month period",
+   "only coins that existed at the start of each three-month period",
    "wallets"
   ]
  },
@@ -2394,6 +2395,21 @@
   ],
   "would_misread": 0
  },
+ "165f970b31e518adaec6fac6918e3d102a5f1daa30230164f24d4069f4c7e9f2": {
+  "id": "q-slow-blocks-fees:not_established",
+  "passed": false,
+  "kind": "answer_part",
+  "level": "borderline",
+  "readers_ok": 4,
+  "n": 6,
+  "would_misread": 0,
+  "date": "2026-12-23",
+  "stop_phrases": [
+   "It only adjusted for the bitcoin price",
+   "adjusted for the bitcoin price",
+   "held back space in blocks"
+  ]
+ },
  "1663e7ae64e8aa1049770e1b0db5aaff2fb249c9427ed1f54f6179193f46226f": {
   "id": "feed:https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/~v1",
   "passed": true,
@@ -2495,11 +2511,12 @@
   "level": "fail",
   "readers_ok": 3,
   "n": 6,
-  "would_misread": 0,
+  "would_misread": 2,
   "date": "2026-12-23",
   "stop_phrases": [
    "coarse bitcoin steps",
-   "round in dollars"
+   "fine bitcoin steps",
+   "round in dollars more often than in coarse bitcoin steps"
   ]
  },
  "173aa730e74eda2b2fed8989dc5beff0e2a4550543ed091bcd043cc3522c8528": {
@@ -2969,6 +2986,22 @@
   "stop_phrases": [
    "the link was near zero and uncertain",
    "with fees near their floor"
+  ]
+ },
+ "1af9addcb6688b72cd1b027a06e2ba83fab17c0d048f4acd4274e9ba17adafa6": {
+  "id": "q-big-coins-move-faster:card",
+  "passed": false,
+  "kind": "answer_part",
+  "level": "fail",
+  "readers_ok": 1,
+  "n": 6,
+  "would_misread": 4,
+  "date": "2026-12-23",
+  "stop_phrases": [
+   "100 or more bitcoin each",
+   "spent about 39 times as often",
+   "the biggest coins",
+   "the biggest coins (100 or more bitcoin each)"
   ]
  },
  "1b0209081aa1ef8f8611f06b8494eaebb6ad2c50513ba28e4a4548e231a8bba8": {
@@ -5086,6 +5119,21 @@
   ],
   "would_misread": 0
  },
+ "29d4104133eb7581bb709cdf6d8e20795a71597b0f73580c8589f5dd03fa0006": {
+  "id": "q-miners-difficulty-clock:interpret",
+  "passed": true,
+  "kind": "answer_part",
+  "level": "pass",
+  "readers_ok": 5,
+  "n": 6,
+  "would_misread": 0,
+  "date": "2026-12-23",
+  "stop_phrases": [
+   "changed things",
+   "could still have changed things",
+   "miners"
+  ]
+ },
  "29e42a8cfdc678a4f35126196d4086283d5335f5c57a24aec6ec34924f2980a7": {
   "date": "2026-12-21",
   "id": "when-bitcoin-blocks-come-slower-fees-rise/ends:caption",
@@ -6711,6 +6759,23 @@
   ],
   "would_misread": 0
  },
+ "38ebd2eed0e32a0bf0b150a9b9ced94d9696aeacdc33d990e96494835ded721f": {
+  "id": "q-slow-blocks-fees:found",
+  "passed": false,
+  "kind": "answer_part",
+  "level": "fail",
+  "readers_ok": 2,
+  "n": 6,
+  "would_misread": 1,
+  "date": "2026-12-23",
+  "stop_phrases": [
+   "10% fewer blocks a day",
+   "In two-week periods with 10% fewer blocks a day",
+   "the cheapest fees rose most",
+   "the typical fee paid by transactions that made it into blocks",
+   "transactions that made it into blocks"
+  ]
+ },
  "38ed3dc3fc4c643c4230d46d0395fdc2788b60f4e893771bf3986a67a4f2676f": {
   "date": "2026-12-21",
   "id": "small-bitcoin-coins-are-spent-more-often:finding_sentence",
@@ -7256,14 +7321,13 @@
   "id": "q-miners-difficulty-clock:not_established",
   "passed": false,
   "kind": "answer_part",
-  "level": "fail",
-  "readers_ok": 3,
+  "level": "borderline",
+  "readers_ok": 4,
   "n": 6,
-  "would_misread": 1,
+  "would_misread": 0,
   "date": "2026-12-23",
   "stop_phrases": [
    "effects smaller than the size we set in advance",
-   "ran above the bar",
    "ran above the bar in one half of the data"
   ]
  },
@@ -14475,9 +14539,11 @@
   "would_misread": 0,
   "date": "2026-12-23",
   "stop_phrases": [
-   "a what-if where it hid them all",
+   "In a what-if where it hid them all, the 2023 to 2025 gap would reverse as a point estimate",
+   "a point estimate",
    "as a point estimate",
-   "point estimate"
+   "the 2023 to 2025 gap would reverse as a point estimate",
+   "would reverse as a point estimate"
   ]
  },
  "77524bcd0923a09a455de3c69b4d2759eefcbdd77e533921a2252c805537c65e": {
@@ -15606,6 +15672,21 @@
   ],
   "would_misread": 0
  },
+ "800a77d4cd7c44dfe5b0a77c0f3381ddf159bdccdbfa2179cf5c768d0565e470": {
+  "id": "q-miners-difficulty-clock:card",
+  "passed": false,
+  "kind": "answer_part",
+  "level": "fail",
+  "readers_ok": 2,
+  "n": 6,
+  "would_misread": 0,
+  "date": "2026-12-23",
+  "stop_phrases": [
+   "how hard it is to find a new block",
+   "lateness in the times written on blocks",
+   "no lateness in the times written on blocks"
+  ]
+ },
  "8011a1fc5f0dbc941d77ace03b6ec2fee55a327e9ac5d074a05470f945f72116": {
   "date": "2026-12-21",
   "id": "which-currencies-do-bitcoin-amounts-round-to/currencies-2023-26:alt",
@@ -15819,6 +15900,22 @@
    "hidden from view",
    "paying by themselves",
    "pieces of bitcoin"
+  ]
+ },
+ "8179dc7e56b509462844b3521ae400adba0e5e70485e3e26356bd7fda738a5e5": {
+  "id": "q-six-confirmations:found",
+  "passed": false,
+  "kind": "answer_part",
+  "level": "borderline",
+  "readers_ok": 4,
+  "n": 6,
+  "would_misread": 0,
+  "date": "2026-12-23",
+  "stop_phrases": [
+   "a little younger or older",
+   "coins were spent at about an hour old",
+   "that bump",
+   "that bump had mostly faded"
   ]
  },
  "817ff039d39b77a780c8dc2ae04f371d8cbbd5eb771b451a757d95a257fcc37d": {
@@ -16854,6 +16951,19 @@
    "made-up exchange rates"
   ],
   "would_misread": 3
+ },
+ "89bab768b3e24f66ba86328d11760f1bd91879e2958721e80ea290bd09278002": {
+  "id": "q-big-coins-move-faster:found",
+  "passed": false,
+  "kind": "answer_part",
+  "level": "fail",
+  "readers_ok": 2,
+  "n": 6,
+  "would_misread": 1,
+  "date": "2026-12-23",
+  "stop_phrases": [
+   "per bitcoin held"
+  ]
  },
  "89d9efb12ca7d0c9ace19ab5d77e67c31c21feb2c222a9d0cf31fc202dd212ee": {
   "date": "2026-12-21",
@@ -20933,6 +21043,20 @@
    "locked to need several keys to spend"
   ],
   "would_misread": 1
+ },
+ "ac31e3808d3ed63fdc83e81f84e2cba235f31ae6473e1aec9c551ddead9b2434": {
+  "id": "q-six-confirmations:card",
+  "passed": false,
+  "kind": "answer_part",
+  "level": "fail",
+  "readers_ok": 2,
+  "n": 6,
+  "would_misread": 1,
+  "date": "2026-12-23",
+  "stop_phrases": [
+   "at about an hour old",
+   "coins spent more often at about an hour old"
+  ]
  },
  "ac4f2cf2e72c67e42426a5cf4c6c5b3dca380fca3ac54c5b437f2b9b7640fc99": {
   "id": "which-currencies-do-bitcoin-amounts-round-to:30s:2~v6",
@@ -28714,12 +28838,12 @@
   "level": "fail",
   "readers_ok": 2,
   "n": 6,
-  "would_misread": 2,
+  "would_misread": 1,
   "date": "2026-12-23",
   "stop_phrases": [
    "A newer coin type can hide such locks",
-   "mid-sized coins",
-   "several keys to spend"
+   "mid-sized coins needed several keys to spend",
+   "needed several keys to spend"
   ]
  },
  "e7e0da3ef07ed844109b1d812047ecb5e96b416b14ea17641a63285f2d9f1fc0": {
@@ -30707,6 +30831,21 @@
    "the one-hour mark"
   ],
   "would_misread": 0
+ },
+ "f5b40d98396b8c51f3469aa5551ca941d239ed063109e9dba26c943116207555": {
+  "id": "q-slow-blocks-fees:interpret",
+  "passed": false,
+  "kind": "answer_part",
+  "level": "fail",
+  "readers_ok": 3,
+  "n": 6,
+  "would_misread": 0,
+  "date": "2026-12-23",
+  "stop_phrases": [
+   "the link",
+   "the link was near zero",
+   "the link was near zero and uncertain"
+  ]
  },
  "f5f3b191b4ac981eff25bf50db432872300ea1f8f987aca9c39cc3dcd652298a": {
   "date": "2026-12-21",
