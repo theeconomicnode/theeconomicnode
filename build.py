@@ -1142,9 +1142,7 @@ def materials_pages(entry):
             if f.endswith('.md'):
                 rp = base + f[:-3] + '/'
                 label, indexed = material_label(f, sj_policy)
-                ft = next((t for t in (f'{label}: {n}' for n in names) if len(t) <= 62), None) or \
-                     next((t for t in (f'{MATERIAL_SHORT.get(label, label)}: {n}' for n in names) if len(t) <= 62), None) or \
-                     clip_title(f'{MATERIAL_SHORT.get(label, label)}: {names[-1]}', 62)
+                ft = material_title(MATERIAL_SUFFIX.get(label, label.lower()), names)
                 pages.append(({'title': ft, 'noindex': not indexed,
                                'description': material_description(label, f, names),
                                'path': rp, 'nav': 'research'},
@@ -1167,9 +1165,8 @@ def materials_pages(entry):
             + (f'<p>Every file below is listed with its fingerprint in <a href="{base}SHA256SUMS">SHA256SUMS</a>, which is '
                f'<a href="{base}SHA256SUMS.sig">signed</a> by The Economic Node. <a href="/verify/">How to check a file came from us</a>.</p>'
                if SIGN.status(src) == 'signed' else '') + ''.join(groups))
-    mt = f'Research materials: {entry["title"]}'
-    pages.insert(0, ({'title': mt if len(mt) <= 62 else f'Materials: {entry["title"]}'[:62].rstrip(), 'nav': 'research', 'path': base + 'materials/',
-                      'description': f'Data, code, outputs, protocol and every review for the study "{entry["title"]}" by The Economic Node.'[:158]}, body))
+    pages.insert(0, ({'title': material_title('data and code', names), 'nav': 'research', 'path': base + 'materials/',
+                      'description': material_index_description(names)}, body))
     return pages
 
 def _match(ref, entry):
@@ -2865,6 +2862,33 @@ def clip_title(t, n):
 MATERIAL_SHORT = {'Pre-registered protocol': 'Protocol', 'Our responses to reviews': 'Responses', 'Data guide': 'Data',
                   'Red-team review': 'Red team'}
 
+MATERIAL_SUFFIX = {'Pre-registered protocol': 'protocol', 'Data guide': 'data guide', 'Red-team review': 'red-team review',
+                   'Our responses to reviews': 'responses to reviews'}
+
+def material_title(suffix, names):
+    """<title> of a materials page, searcher intent first: the study's search title (names[-1]) or headline, then a short
+    marker ("data and code", "protocol"), at most 60 characters, never cut mid-word, never starting with a bare label.
+    The name alone when the marker does not fit; a name over 60 characters is clipped at a word boundary. Same rule for every study."""
+    base = (names[-1] if len(names) > 1 else names[0]).strip()
+    for n in ([base] + names[:1] if len(names) > 1 else [base]):
+        for t in (f'{n} ({suffix})', f'{n}: {suffix}'):
+            if len(t) <= 60: return t
+    if len(base) <= 60: return base
+    room = 60 - len(suffix) - 3
+    return f'{clip_title(base, room)} ({suffix})' if room >= 40 else clip_title(base, 60)
+
+def material_index_description(names):
+    """Description of /research/<slug>/materials/: the study's question, then what the page holds (70-160 characters)."""
+    q = (names[-1] if len(names) > 1 else names[0]).strip()
+    tail = ' Data, code, protocol and every review behind the study, free to download.'
+    q = q if q[-1:] in '?.!' else q + '.'
+    d = q + tail
+    if len(d) > 160:
+        d = q + ' Data, code, protocol and reviews for the study.'
+    if len(d) > 160:
+        d = clip_title(q, 160 - len(' Data, code and reviews.')) + ' Data, code and reviews.'
+    return d
+
 def material_description(label, f, names):
     """Search description for a materials page: the first of the study's names (headline, then search title) that fits in
     158 characters, else cut at a word boundary, never mid-word."""
@@ -4523,6 +4547,25 @@ def search_title_check():
             bad.append(f'content/{os.path.basename(f)}: no seo_title (SEARCH-METADATA.md)')
     return bad
 
+def materials_title_check():
+    """build.py --check: every /research/<slug>/materials/ page (and its Markdown subpages) has a <title> of at most 60
+    characters, not cut mid-word and not opening with a bare label, and a description of 70-160 characters."""
+    bad = []
+    for f in glob.glob(os.path.join(DIST, 'research', '*', '**', 'index.html'), recursive=True):
+        rel = os.path.relpath(f, DIST); parts = rel.split(os.sep)
+        if re.match(r'v\d', parts[2]) or parts[2] not in ('materials', 'protocol', 'reviews', 'data', 'outputs'): continue   # archived versions keep their own snapshot
+        doc = open(f, encoding='utf-8').read()
+        m = re.search(r'<title>(.*?)</title>', doc, re.S)
+        if not m: continue
+        t = html.unescape(m.group(1)).split(' | ')[0].strip()
+        if len(t) > 60: bad.append(f'{rel}: title is {len(t)} characters (max 60): {t}')
+        if re.match(r'(Materials|Research materials|Protocol|Data|Responses|Red team|Data guide)\s*:', t):
+            bad.append(f'{rel}: title opens with a bare label, put the searcher question first: {t}')
+        d = re.search(r'<meta name="description" content="([^"]*)"', doc)
+        if d and not 70 <= len(html.unescape(d.group(1))) <= 160:
+            bad.append(f'{rel}: description is {len(html.unescape(d.group(1)))} characters (70-160)')
+    return bad
+
 def check():
     bad, files = [], []
     for d, _, fs in os.walk(DIST):
@@ -4558,6 +4601,7 @@ def check():
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
     bad += seo_check(files)
     bad += search_title_check()
+    bad += materials_title_check()
     bad += robots_check()
     bad += podcast_check()
     bad += embed_check()
