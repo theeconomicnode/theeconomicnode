@@ -93,7 +93,9 @@ jobs:
           echo "Submit new batches in this run: $SUBMIT"
           for br in $(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
                       --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | .head.ref'); do
-            git fetch -q origin "$br" && git checkout -q -B "$br" FETCH_HEAD
+            git fetch -q origin "$br" && git checkout -q -f -B "$br" FETCH_HEAD
+            # always run the review tools from main, not from the branch (an old branch lacks fixes and the direct mode); worktree only, never committed
+            git restore --source=origin/main --worktree -- tools build.py
             case "$br" in claude/translations-*) tr=1 ;; *) tr=0 ;; esac
             if [ ! -f translations/_batch.json ] && { [ "$tr" = 0 ] || [ "$SUBMIT" != true ]; }; then continue; fi
             echo "::group::$br"
