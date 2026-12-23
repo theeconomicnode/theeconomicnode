@@ -1,43 +1,115 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "id",
- "translation_sha256": "4d62b9a23b5f79e962cbc50fa74c599ea94e01194724a9e705ee300f2f3eb59a",
- "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
- "round": 3,
+ "translation_sha256": "136618f75f1d01821f5f1cb8a8affbbcc1abca89f7500237f2981bfd6c042e3d",
+ "source_sha256": "3d305c4107dd316d299a745f7d3e58db0804401b827509f9ce1dc07c545eff5a",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 53759,
- "tokens_in": 13031,
- "tokens_out": 1624,
- "cost_usd": 0.0212,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67218,
+ "tokens_in": 16362,
+ "tokens_out": 4034,
+ "cost_usd": 0.0731,
  "usage": {
-  "prompt_tokens": 13031,
-  "completion_tokens": 1624,
-  "total_tokens": 14655,
+  "prompt_tokens": 16362,
+  "completion_tokens": 4034,
+  "total_tokens": 20396,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1476,
+   "reasoning_tokens": 2765,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The standalone description should make clear that readers will reproduce a finding that has already been published.",
+ "verdict": "Only after the fixes below. The Indonesian description drops the fact that readers will reproduce an already published finding, and several passages need clarification so readers can identify what the table counts, what unit it uses, and which values to change when exploring the data.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "\"hasilkan kembali temuan\" omits \"published.\" On its own, the description does not tell readers that the exercise reproduces a finding already reported by the study.",
-   "fix": "hasilkan kembali temuan yang telah dipublikasikan dengan beberapa baris kode"
+   "problem": "“Hasilkan kembali temuan” omits “published.” The standalone description no longer tells readers that the exercise reproduces a finding that has already been published.",
+   "fix": "reproduksi temuan yang telah dipublikasikan dengan beberapa baris kode"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "The translated study title uses “dihargai” and “semuanya dolar,” which do not clearly express that the question is about the currency in which prices are set.",
+   "fix": "[Apakah ada yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "In “membangun ulang sebuah temuan yang diterbitkan dalam beberapa baris,” “dalam beberapa baris” can describe how the finding was published rather than how to reproduce it.",
+   "fix": "cara menggunakan beberapa baris kode untuk mereproduksi temuan yang telah dipublikasikan"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "The translated study title uses “dihargai” and “semuanya dolar,” obscuring the question of which currency prices are set in.",
+   "fix": "[Apakah ada yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 16,
+   "problem": "The translated study title uses “dihargai” and “semuanya dolar,” obscuring the question of which currency prices are set in.",
+   "fix": "[Apakah ada yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Menghitung output transaksi per hari UTC, bentuk transaksi ..., dan kelas nilai output dalam dolar” can read as a list of three things the table counts. It counts outputs; day, transaction shape, and dollar size class are how those counts are grouped.",
+   "fix": "Tabel ini menampilkan jumlah output transaksi menurut hari UTC, bentuk transaksi (<code>simple</code>, <code>batch</code>, <code>consolidation</code>, <code>other</code>), dan kelas nilai output dalam dolar (<code>small</code>: di bawah $100, <code>mid</code>, <code>large</code>: di atas $10.000)."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 25,
+   "problem": "The first use of “sats” leaves the unit unexplained, so readers new to Bitcoin cannot place either threshold.",
+   "fix": "Untuk \"kelipatan 10.000 sats\" (satu sat adalah seperseratus juta bagian dari satu bitcoin), jumlahkan hitungan pada kolom dari 10.000 ke atas;"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“Ubah <code>size</code> menjadi <code>large</code>” and “Ubah <code>shape</code> menjadi <code>batch</code>” can be read as instructions to replace the column names, rather than to change the values selected in those columns.",
+   "fix": "Ubah nilai yang dipilih untuk <code>size</code> menjadi <code>large</code> untuk melihat pola kebalikannya pada output besar (lihat temuan tentang output besar). Ubah nilai yang dipilih untuk <code>shape</code> menjadi <code>batch</code> untuk melihat apa bedanya transaksi batch (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [ketika sebuah transaksi bukan pembayaran] menjelaskan mengapa itu penting)."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Dolar pertama kali memimpin” leaves it unclear what is ahead of what and can sound like a claim about the dollar itself rather than a comparison of the measured shares.",
+   "fix": "aturan untuk menentukan tahun pertama ketika proporsi output bernilai bulat dalam dolar melampaui proporsi pembanding dalam sats"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 44,
+   "problem": "The gloss “jaringan pembayaran di luar rantai” leaves “rantai” unexplained at its first use, obscuring which ledger does not record these payments.",
+   "fix": "Lightning (jaringan pembayaran di luar rantai blok (blockchain) Bitcoin)"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 47,
+   "problem": "The translated study title uses “dihargai” and “semuanya dolar,” obscuring the question of which currency prices are set in.",
+   "fix": "[Apakah ada yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The exact Indonesian heading corresponding to “What it doesn't show” in segment 44 was not supplied, so the section reference could not be checked against the heading it points to."
+ ],
  "responses": {}
 }

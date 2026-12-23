@@ -1,28 +1,38 @@
 # Translation review: /vi/methods/notes/how-to-cite-our-research/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `026e13ff3cee7c5d0b357dd29b470168078dc5e3b571c3427b9c053c789e97d8`; 13507 tokens in, 3567 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `5ff349e350bfd54aa84b7cb4311d7335387932290c13dcc472d687c22967887b`; 16933 tokens in, 5417 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to distinguish scholarly papers from general articles, make clear that readers can cite a single numbered finding, and clarify the status labels, the comparison involving small outputs, and the commitment to correct citation errors.
+Only after the fixes below. The translation needs to distinguish quoting from citing, make the standalone description clear about what can be cited, and correct wording that could mislead readers about what the study measures or what the publisher commits to fixing.
 
 ## Findings
 
-- **F1** (major, segment 1): In the standalone title, “bài báo, bài viết” can read as two labels for general articles and does not clearly convey “your paper or article.”  
-  Proposed fix: Trích dẫn nghiên cứu của chúng tôi trong bài báo khoa học hoặc bài viết của bạn
-- **F2** (major, segment 2): “Phát hiện đánh số” does not clearly tell a reader encountering the description on its own that the guide shows how to cite one individual numbered finding.  
-  Proposed fix: Bạn đang viết về một nghiên cứu về Bitcoin? Hướng dẫn cách trích dẫn nghiên cứu đó, dữ liệu của nghiên cứu hoặc một phát hiện được đánh số, kèm mẫu trích dẫn có sẵn, tệp BibTeX và RIS, cùng liên kết đến từng phát hiện.
-- **F3** (major, segment 4): “Bài báo hoặc bài viết” can be read as a newspaper article or a general article, leaving out the intended scholarly-paper use.  
-  Proposed fix: Trích dẫn nghiên cứu của chúng tôi trong bài báo khoa học hoặc bài viết của bạn
-- **F4** (major, segment 25): “Có thêm điều kiện hoặc lưu ý” can sound like a note was added rather than a change in how broadly the finding is supported. “Bị kết quả khác mâu thuẫn” also makes the contradicted status difficult to parse.  
-  Proposed fix: Replace “(được ủng hộ, có thêm điều kiện hoặc lưu ý, bị kết quả khác mâu thuẫn, v.v.)” with “(được ủng hộ, cần hiểu kèm điều kiện hoặc giới hạn, có kết quả trái ngược, v.v.)”. Replace “bổ sung điều kiện hoặc lưu ý cho phát hiện đó” with “cho thấy phát hiện đó cần được hiểu kèm điều kiện hoặc giới hạn”.
-- **F5** (major, segment 33): “Nghiên cứu thấy rằng các đầu ra (output) nhỏ, tỷ lệ…” can initially read as a finding that the outputs are small. The English uses small outputs as the group within which all three proportions are compared.  
-  Proposed fix: Nghiên cứu cho thấy trong số các đầu ra (output) nhỏ, tỷ lệ có giá trị tròn khi tính bằng đô la cao hơn tỷ lệ có giá trị là bội số của 10.000 sats, nhưng không cao hơn tỷ lệ có giá trị là bội số của 1.000 sats.
-- **F6** (major, segment 37): “Xử lý các đính chính” says that corrections are handled, without clearly saying that errors or omissions in how the publications can be cited are fixed like other errors.  
-  Proposed fix: Nếu một tệp trích dẫn có sai sót hoặc thiếu thông tin, <a href="/contact/">hãy cho chúng tôi biết</a>: chúng tôi sửa những sai sót hoặc thiếu sót trong thông tin về cách trích dẫn các ấn phẩm của mình theo cùng cách như với mọi đính chính khác.
-- **F7** (major, segment 50): The bracketed title “Trích dẫn nghiên cứu của chúng tôi trong bài báo, bài viết” does not clearly distinguish a scholarly paper from a general article.  
-  Proposed fix: The Economic Node (2026). Cite our research in your paper or article [Trích dẫn nghiên cứu của chúng tôi trong bài báo khoa học hoặc bài viết của bạn]. Hướng dẫn. https://theeconomicnode.com/methods/notes/how-to-cite-our-research/
+- **F1** (major, segment 1): “trích dẫn” collapses two distinct actions in the standalone title: quoting a study verbatim and citing it as a source.  
+  Proposed fix: Làm thế nào để trích nguyên văn từ một nghiên cứu của chúng tôi hoặc dẫn nguồn nghiên cứu đó?
+- **F2** (major, segment 2): “trích dẫn nghiên cứu, dữ liệu hoặc phát hiện đánh số” does not make clear on its own that readers can cite the particular study, its data, or one of its numbered findings.  
+  Proposed fix: Bạn đang viết về một nghiên cứu về Bitcoin? Xem cách trích dẫn nghiên cứu đó, dữ liệu đi kèm hoặc một trong các phát hiện được đánh số của nghiên cứu, với các mẫu trích dẫn có sẵn, tệp BibTeX và RIS, cùng liên kết đến các phát hiện.
+- **F3** (major, segment 4): “trích dẫn” drops the heading’s distinction between quoting verbatim and citing a source.  
+  Proposed fix: Làm thế nào để trích nguyên văn từ một nghiên cứu của chúng tôi hoặc dẫn nguồn nghiên cứu đó?
+- **F4** (major, segment 5): “một tham chiếu có sẵn” can read as a cross-reference or link rather than a ready-made bibliographic citation the reader can copy.  
+  Proposed fix: bạn có thể sao chép một mẫu trích dẫn có sẵn trên trang nghiên cứu
+- **F5** (major, segment 6): “tham chiếu có sẵn” again obscures that the example is a formatted citation, not a link or cross-reference.  
+  Proposed fix: <b>Ví dụ:</b> mẫu trích dẫn có sẵn cho nghiên cứu đó bắt đầu bằng
+- **F6** (major, segment 9): “cùng những điều kiện hạn chế” reads as restrictive conditions rather than the qualifications that accompany the findings and govern how readers should interpret them.  
+  Proposed fix: để người đọc tìm được đúng phiên bản, đúng những con số bạn đã đọc và đầy đủ các lưu ý đi kèm về cách hiểu kết quả.
+- **F7** (major, segment 25): “các số tiền tròn tính bằng bitcoin” can be read as amounts denominated in bitcoin. The relevant property is that the amounts are round when expressed in bitcoin, regardless of what they were originally priced in.  
+  Proposed fix: Trong nghiên cứu đó, một trong các phát hiện được đánh số là các số tiền có giá trị tròn khi biểu thị bằng bitcoin xuất hiện ít thường xuyên hơn. Phát hiện này có <a href="/research/does-anyone-price-in-bitcoin/#finding-F2">liên kết riêng</a>.
+- **F8** (major, segment 27): “bị kết quả khác mâu thuẫn” is not idiomatic Vietnamese and obscures what the status label means: another result conflicts with the finding.  
+  Proposed fix: <b>Trạng thái</b> của một phát hiện (được ủng hộ, có thêm điều kiện hoặc lưu ý, mâu thuẫn với kết quả khác, v.v.) khác với phiên bản của nghiên cứu.
+- **F9** (major, segment 35): “10.000 sat” and “1.000 sat” do not use the fixed unit form “sats” and leave it unexplained at first use. The opening “các đầu ra (output) nhỏ, tỷ lệ” also leaves the group over which the proportions are calculated grammatically unclear.  
+  Proposed fix: <b>Bỏ vế giới hạn kết luận.</b> Nghiên cứu cho thấy trong số các đầu ra (output) nhỏ, tỷ lệ có số tiền tròn khi tính bằng đô la cao hơn tỷ lệ có số tiền là bội số của 10.000 sats (mỗi sat là một phần trăm triệu của một bitcoin), nhưng không cao hơn tỷ lệ có số tiền là bội số của 1.000 sats. Chỉ trích dẫn nửa đầu sẽ đảo ngược một phần kết quả.
+- **F10** (major, segment 37): “tiền thối” departs from the fixed term “tiền thừa,” and “các khoản chuyển gộp” can suggest that the amounts themselves were merged rather than that separate transfers were processed in a batch.  
+  Proposed fix: Các thước đo của chúng tôi đếm các đầu ra của giao dịch, bao gồm tiền thừa và các khoản chuyển được xử lý theo lô.
+- **F11** (critical, segment 39): “xử lý các đính chính” says the publisher handles corrections but no longer explicitly commits to fixing errors in how its publications can be cited.  
+  Proposed fix: Nếu một tệp trích dẫn có lỗi hoặc thiếu thông tin, <a href="/contact/">hãy cho chúng tôi biết</a>: chúng tôi sửa lỗi về cách trích dẫn các ấn phẩm của mình như mọi lỗi khác.
+- **F12** (major, segment 55): The bracketed Vietnamese title again merges “quote or cite” into “trích dẫn.” It should match the corrected page title.  
+  Proposed fix: [Làm thế nào để trích nguyên văn từ một nghiên cứu của chúng tôi hoặc dẫn nguồn nghiên cứu đó?]
 
 ## Could not verify
 
-- Whether the Vietnamese study pages display the interface label “Cite this study” as quoted in segments 8 and 13.
+- The exact label displayed for “Cite this study” on the localized study page was not provided, so the cross-references in segments 5, 10 and 15 could not be checked against it.

@@ -1,17 +1,15 @@
 # Translation review: /de/subscribe/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `d47144ca00f289621a30de2ff8dd2ec8f8e3a9273cd0ec24266c16dfcd2ba99a`; 9359 tokens in, 1224 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `f03bf362939275023baecc5075033a6bcd9a3ac82f809bd853588c0b7c45d33f`; 12241 tokens in, 1011 out; about $0.03.
 
 ## Verdict
 
-Only after the fixes below. The German should make clear that the project uses Bitcoin to study money and that only the English version is official.
+Only after the fix below. The German version should preserve the English source’s explicit statement about which version is official.
 
 ## Findings
 
-- **F1** (major, segment 4): “Geld über Bitcoin verstehen” can sound as though the page is about money handled via Bitcoin. The English presents Bitcoin as a way to understand money.  
-  Proposed fix: Geld am Beispiel von Bitcoin verstehen, Befund für Befund.
-- **F2** (major, segment 5): “Die englische Version ist die maßgebliche” says that the English version takes precedence, but leaves open whether the translations are also official. The English identifies only the English version as official.  
-  Proposed fix: Nur die englische Fassung ist offiziell.
+- **F1** (major, segment 21): “Die englische Version ist die maßgebliche” says the English version takes precedence, but does not state that it is the official version.  
+  Proposed fix: Die englische Version ist die offizielle Fassung.
 
 ## Could not verify
 

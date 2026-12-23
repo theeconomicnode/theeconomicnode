@@ -1,60 +1,116 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "de",
- "translation_sha256": "fb1466e1cb6ab701438d2194e21c79d78ca1dd8858c9bf37f5f7b74258a13ce6",
- "source_sha256": "48cb51a3ce21e7fa1b02677f09867a78d01a1cfa6dc98727424fa8c14945cb19",
- "round": 2,
+ "translation_sha256": "15b3198ab7010f52e23b03d7767dbd3c1dee2a7b78dcf1eedb82072e684b3cd0",
+ "source_sha256": "fe503d6cc38d1402d943109197a75058a4f557b068a25a34774d406de81d16b4",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 56279,
- "tokens_in": 13189,
- "tokens_out": 3569,
- "cost_usd": 0.031,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 70105,
+ "tokens_in": 16601,
+ "tokens_out": 5385,
+ "cost_usd": 0.0871,
  "usage": {
-  "prompt_tokens": 13189,
-  "completion_tokens": 3569,
-  "total_tokens": 16758,
+  "prompt_tokens": 16601,
+  "completion_tokens": 5385,
+  "total_tokens": 21986,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3034,
+   "reasoning_tokens": 3993,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The standalone description should make clear whose data and findings can be cited, and the two passages about round amounts should distinguish what was measured from an act of rounding or a separate class of dollar-denominated outputs.",
+ "verdict": "Only after the fixes below. The German should distinguish quoting from citing, make the standalone description clearer, and correct wording that could mislead readers about versioning, how to use the BibTeX file, and where to find a study’s limitations.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "In the standalone description, “Studie, Daten oder einen nummerierten Befund” leaves the relationship between the study and its data implicit. The shorthand “Befundlinks” also makes it less clear that readers get links to individual findings.",
-   "fix": "Schreiben Sie über eine Bitcoin-Studie? So zitieren Sie die Studie, ihre Daten oder einen einzelnen nummerierten Befund – mit fertigen Zitierangaben, BibTeX- und RIS-Dateien sowie Links zu den einzelnen Befunden."
+   "segment": 1,
+   "problem": "The title reduces “quote or cite” to “zitieren,” leaving readers to infer that the guide covers both quoting a study verbatim and giving it as a source.",
+   "fix": "Wie zitieren Sie wörtlich aus einer unserer Studien oder geben sie als Quelle an?"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Rückgang der Rundung in Bitcoin” can read as a decline in the act of rounding. The finding concerns how often amounts were round when expressed in Bitcoin, not how often someone rounded them.",
-   "fix": "Einer der nummerierten Befunde dieser Studie ist, dass Beträge in Bitcoin seltener rund waren. Der Befund ist über <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">einen eigenen Link</a> erreichbar."
+   "segment": 2,
+   "problem": "In the standalone description, “Studie, Daten” does not explicitly identify the data as belonging to the study, and “Befundlinks” reads like an internal label rather than telling readers where the links go.",
+   "fix": "Schreiben Sie über eine Bitcoin-Studie? So zitieren Sie die Studie, ihre Daten oder einen einzelnen nummerierten Befund – mit fertigen Quellenangaben, BibTeX- und RIS-Dateien sowie Links zu den Befunden."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 33,
-   "problem": "“kleine Outputs in Dollar häufiger rund sind” can be read as referring to small outputs denominated in dollars. The study compares the same Bitcoin output amounts expressed in dollars and assessed against two step sizes in sats.",
-   "fix": "Die Studie stellt fest: Bei kleinen Outputs sind die Beträge in Dollar gerechnet häufiger rund als in Bitcoin bei Schritten von 10.000 sats, aber nicht häufiger als bei Schritten von 1.000 sats."
+   "segment": 4,
+   "problem": "“Wie zitieren Sie eine unserer Studien?” does not preserve the heading’s explicit distinction between quoting words and citing a source.",
+   "fix": "Wie zitieren Sie wörtlich aus einer unserer Studien oder geben sie als Quelle an?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Dieselben Vorbehalte” suggests reservations about the findings. “The same qualifications” refers to the limitations or conditions that qualify what the findings say.",
+   "fix": "dieselbe Version, dieselben Zahlen und dieselben Einschränkungen"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Bis zur Evidenz zurückverfolgen” obscures the practical point: the citation lets readers find the evidence that supports the finding.",
+   "fix": "Wenn Sie einen Befund in einem Artikel, einem Bericht, einer Präsentation oder einem Beitrag verwenden, können Ihre Leserinnen und Leser anhand der Quellenangabe nachvollziehen, auf welche Belege sich der Befund stützt."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Auch wenn es Version 2 inzwischen gibt” can sound as though version 2 is already available. The English uses version 2 to illustrate what happens after a later version appears.",
+   "fix": "„Version 1.0“ zeigt Ihren Leserinnen und Lesern, welche Zahlen Sie gesehen haben, auch dann noch, wenn Version 2 vorliegt."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Nehmen Sie die Datei in Ihr Literaturverzeichnis auf” can be read as an instruction to list the BibTeX file itself as a reference. The file is the source of the bibliography entry; the command cites the study.",
+   "fix": "Binden Sie die Datei als Datenquelle für Ihr Literaturverzeichnis ein und zitieren Sie die Studie mit <code>\\cite{economicnode1v14}</code>."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Die „does not show“-Zeile (zeigt nicht)” does not clearly explain what the line contains, and “holen sie … heraus” can refer to that line alone. The English says the code retrieves the listed information for F2.",
+   "fix": "Die Faktendatei jeder Studie, <code>/data/&lt;study&gt;/facts.json</code>, enthält jeden Befund im Wortlaut mit Kennzeichnung, Status, Link und einer fertigen Zitierangabe. Sie enthält außerdem eine Zeile dazu, was die Studie nicht zeigt. Die folgenden fünf Zeilen Python lesen diese Angaben für Befund F2 der Beispielstudie aus:"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Die „does not show“-Zeile” leaves the practical instruction in unexplained English: readers should quote the line that says what the study does not show.",
+   "fix": "Wenn Sie eine Zahl zitieren, zitieren Sie am einfachsten auch die Zeile dazu, was die Studie nicht zeigt. So vermeiden Sie, dass Ihre Leserinnen und Leser aus der Zahl mehr schließen, als die Studie stützt."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“10.000-Sat-Schritten” and “1.000-Sat-Schritten” do not use the fixed unit spelling or explain it at first use. Readers unfamiliar with sats cannot place the two increments being compared with dollar rounding.",
+   "fix": "<b>Die Einschränkung weglassen.</b> Die Studie stellt fest, dass Outputs mit kleinen Beträgen in Dollar häufiger rund sind als in Schritten von 10.000 sats, aber nicht häufiger als in Schritten von 1.000 sats. Ein sat ist ein Hundertmillionstel eines Bitcoins. Wer nur die erste Hälfte des Befunds zitiert, kehrt einen Teil des Ergebnisses um."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 55,
+   "problem": "The bracketed German title, “Wie zitieren Sie eine unserer Studien?”, omits the same distinction between quoting and citing as the page title. The citation should use the corrected German title without changing the English one.",
+   "fix": "[Wie zitieren Sie wörtlich aus einer unserer Studien oder geben sie als Quelle an?]"
   }
  ],
  "could_not_verify": [
-  "Whether “Cite this study” matches the visible section label on German study pages (segments 8 and 13).",
-  "The citation entries, Python example and example output introduced in segments 16, 20 and 26–27 were not supplied."
+  "Whether “Cite this study” is the exact heading shown to German readers in segments 5, 10 and 15, and whether the bracketed German study title in segments 5, 9 and 40 matches the title on the linked page.",
+  "The BibTeX and dataset examples introduced in segments 18 and 22, and the Python example and its output introduced in segments 28 and 29, were not included."
  ],
  "responses": {}
 }

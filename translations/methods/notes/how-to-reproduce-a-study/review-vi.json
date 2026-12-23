@@ -1,45 +1,60 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "vi",
- "translation_sha256": "167fdc707ff59c2855dd8131e3c0a39dbcb5b44c94eb704f5586fbff6d51cf0e",
- "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
- "round": 2,
+ "translation_sha256": "76161e7c171ee411f9021054784023523b5e5426024951eabb4214a0e5837437",
+ "source_sha256": "04662b7143f76cfb8cc7298cc06ef45f63891ce78ad687c96670fc41fcb2e609",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 54232,
- "tokens_in": 12418,
- "tokens_out": 2246,
- "cost_usd": 0.0236,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67877,
+ "tokens_in": 15750,
+ "tokens_out": 4292,
+ "cost_usd": 0.0744,
  "usage": {
-  "prompt_tokens": 12418,
-  "completion_tokens": 2246,
-  "total_tokens": 14664,
+  "prompt_tokens": 15750,
+  "completion_tokens": 4292,
+  "total_tokens": 20042,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1980,
+   "reasoning_tokens": 3762,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. Segment 20 needs to make clear which message the comparison reports for each type of mismatch.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the explicit condition on the one-week detection claim, avoid adding stronger language to the closing limitation, and retain the English wording of the reference to the other guide.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 20,
-   "problem": "In “không tạo ra được báo là,” readers can take “được” as part of “không tạo ra được” rather than as the start of “được báo là.” The next two clauses also use “báo là” without making clear that the comparison reports the messages, not the files or changes.",
-   "fix": "Nếu quá trình dựng lại không tạo ra một tệp đầu ra đã công bố, thông báo là \"Only in published\". Nếu quá trình dựng lại tạo ra một tệp mà chúng tôi không công bố, thông báo là \"Only in rebuilt\". Nếu nội dung tệp khác nhau, thông báo là \"Files … differ\"."
+   "segment": 10,
+   "problem": "The reference to another TEN guide gives only “trò chuyện với AI về một nghiên cứu”. It drops the English reference instead of retaining it and adding the Vietnamese translation in brackets.",
+   "fix": "(xem <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chatting with an AI about a study</a> [trò chuyện với AI về một nghiên cứu])."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Một biểu đồ đã công bố mà không còn dựng lại được sẽ bị phát hiện” uses a future statement with an implicit condition. The English makes a hypothetical claim: if a published chart stopped rebuilding, the failure would be caught within a week.",
+   "fix": "Một lần thất bại sẽ chặn việc cập nhật trang web, và nếu lần chạy hằng tuần thất bại, đợt kiểm toán hằng ngày của chúng tôi sẽ ghi nhận lỗi đó. Vì vậy, nếu một biểu đồ đã công bố không còn dựng lại được, chúng tôi sẽ phát hiện vấn đề trong vòng một tuần."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Để xác lập những điều đó” adds the stronger notion of establishing that the extraction and interpretation are correct. The English says that assessing those points requires replication and argument, without using an establishment claim.",
+   "fix": "Để đánh giá việc trích xuất dữ liệu và cách diễn giải có đúng hay không, cần tái lập nghiên cứu và đưa ra lập luận. Chúng tôi hoan nghênh cả hai."
   }
  ],
  "could_not_verify": [
-  "The script and sample terminal output introduced in segments 18–19 were not included in the supplied material."
+  "Whether the English link wording in segments 10 and 26 matches the exact published titles of the linked notes.",
+  "The script and sample output introduced in segments 20 and 21 were not included."
  ],
  "responses": {}
 }

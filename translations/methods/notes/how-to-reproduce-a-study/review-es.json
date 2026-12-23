@@ -1,37 +1,57 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "es",
- "translation_sha256": "0ebd922a50d29b258cc7e44a54d2bf247eb49a54303a7b785568fb267cb05b98",
- "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "translation_sha256": "690fde9adce5b8593aa6b240408b286b16207976e883733833213c879c6f7eb0",
+ "source_sha256": "04662b7143f76cfb8cc7298cc06ef45f63891ce78ad687c96670fc41fcb2e609",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34618,
- "tokens_in": 8215,
- "tokens_out": 2302,
- "cost_usd": 0.0197,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65833,
+ "tokens_in": 15379,
+ "tokens_out": 2932,
+ "cost_usd": 0.0601,
  "usage": {
-  "prompt_tokens": 8215,
-  "completion_tokens": 2302,
-  "total_tokens": 10517,
+  "prompt_tokens": 15379,
+  "completion_tokens": 2932,
+  "total_tokens": 18311,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2178,
+   "reasoning_tokens": 2528,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Spanish translation is faithful enough to publish as a labelled translation. No critical or major discrepancies were found.",
- "findings": [],
- "could_not_verify": [
-  "The official English titles of the linked notes in segments 8 and 24 were not supplied, so I could not verify whether their link text is subject to the glossary’s title-and-brackets rule."
+ "verdict": "Only after the fixes below. The description should identify what readers compare, the example should make clear that twelve is the combined total of tables and charts, and the note should preserve the redistribution limitation without adding a claim about rights.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, «y compararlos» can read as an instruction to compare the tables and charts with one another, rather than to compare the rebuilt versions with the published originals.",
+   "fix": "No tiene por qué fiarse de nuestras cifras: cómo reconstruir cada tabla y cada gráfico de un estudio sobre Bitcoin a partir de sus datos y su código publicados, y comparar las copias con los originales."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "«Las doce tablas y gráficos» followed by «las doce» points to twelve tables alone. The English counts twelve items in total across both tables and charts.",
+   "fix": "Un script breve descarga sus datos, su código y los doce archivos que publicamos, entre tablas y gráficos. Luego vuelve a generar los doce archivos en su computadora y le dice si sus copias son idénticas a las nuestras."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "«No tenemos derecho a redistribuir» asserts a lack of redistribution rights. The English says the series is not theirs to redistribute without specifying the legal basis.",
+   "fix": "La comprobación de los días tranquilos necesita una serie diaria de precios máximos y mínimos que no nos corresponde redistribuir."
+  }
  ],
+ "could_not_verify": [],
  "responses": {}
 }

@@ -1,45 +1,102 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "tr",
- "translation_sha256": "eddbe5bc3c85eb0e736d74f88ef0bcb99758258b96a449088a640a3c18ad98fa",
- "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
- "round": 3,
+ "translation_sha256": "0a001c18d21b362d3d23ff49cd9e52cf1d925ccf1d9ddbc870826cc2d7b440f0",
+ "source_sha256": "3d305c4107dd316d299a745f7d3e58db0804401b827509f9ce1dc07c545eff5a",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 54249,
- "tokens_in": 13290,
- "tokens_out": 2115,
- "cost_usd": 0.0239,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67755,
+ "tokens_in": 16630,
+ "tokens_out": 5442,
+ "cost_usd": 0.0877,
  "usage": {
-  "prompt_tokens": 13290,
-  "completion_tokens": 2115,
-  "total_tokens": 15405,
+  "prompt_tokens": 16630,
+  "completion_tokens": 5442,
+  "total_tokens": 22072,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1883,
+   "reasoning_tokens": 3885,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The standalone description should make clear that readers can reproduce a finding already published in the study.",
+ "verdict": "Only after the fixes below. The Turkish version needs to restore the fact that the guide reproduces a published finding, clarify the worked example and the batching label, and correct several references that readers use to find the study, its data, and its limitations.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Bir bulguyu” omits “published,” so the description no longer makes clear that the exercise reproduces a result readers can check against the published study. “Bir Bitcoin çalışmasının sayılarına” also obscures that the numbers are the data underlying the study.",
-   "fix": "Bir Bitcoin çalışmasının dayandığı sayıları kendiniz inceleyin: çalışmanın verilerini indirin, yayımlanmış bir bulguyu birkaç satırda yeniden elde edin ve kendi sorularınızı araştırın."
+   "problem": "“Bir Bitcoin çalışmasının sayılarına” can mean the figures reported in the study rather than the data behind it, and “bir bulguyu” omits that the finding has already been published.",
+   "fix": "Bir Bitcoin çalışmasının dayandığı sayısal verileri kendiniz inceleyin: verileri indirin, yayımlanmış bir bulguyu birkaç satırda yeniden elde edin ve kendi sorularınızı araştırın."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Yoksa her şey dolar mı?” asks whether everything is dollars rather than whether all prices are expressed in dollars. In the worked example, “üç sütunu toplayın” can also be read as combining the three columns rather than totaling each one separately.",
+   "fix": "<b>Örneğin:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa bütün fiyatlar dolar cinsinden mi?] çalışmasının dayandığı veri dosyasında her gün için bir satır vardır. Bir hesap tablosunda 2025 yılına ait küçük tutar satırlarını seçin, üç sütunun her biri için ayrı bir toplam alın ve kısa bir hesap yapın. Çalışmada bildirilen %3,9 sonucuna ulaşırsınız."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Serbestçe kullanılabilir” conveys permission but does not explicitly say that use is free of charge. “Nasıl daha ileri götürüleceğini” leaves it unclear whether readers are extending their analysis or extending the published finding itself. The bracketed title's “her şey dolar mı?” also loses the reference to pricing.",
+   "fix": "Bir çalışmanın dayandığı sayısal verileri kendiniz incelemek veya kendi sorunuzu araştırmak mı istiyorsunuz? Yayımladığımız her çalışmayla birlikte, dayandığı verileri de sunuyoruz. Bu verileri kayıt olmadan, her amaçla ve ücretsiz olarak kullanabilirsiniz. Bu notta, <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa bütün fiyatlar dolar cinsinden mi?] çalışmamızı örnek alarak verileri nasıl yükleyeceğinizi, yayımlanmış bir bulguyu birkaç satırda nasıl yeniden elde edeceğinizi ve verilerle analizinizi nasıl genişletebileceğinizi gösteriyoruz. Gösterilen araçların tümü ücretsiz ve açık kaynaklıdır (Python, DuckDB ve R); her örnek yayımlanmış dosya üzerinde çalıştırılmıştır."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Yoksa her şey dolar mı?” does not make clear that the second half of the study title is also about how things are priced.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa bütün fiyatlar dolar cinsinden mi?] çalışması için bu klasörde şunlar bulunur:"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 25,
+   "problem": "The first use of “sats” leaves the unit unexplained, so a reader unfamiliar with Bitcoin cannot interpret either threshold.",
+   "fix": "Before the first threshold, insert: “Burada sats, her biri bir bitcoin'in yüz milyonda biri olan satoshi birimlerini ifade eder.”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“Toplu işlemler” can mean a group of separate transactions processed together, whereas the English refers to batching within individual transactions.",
+   "fix": "Birden fazla gönderimi tek işlemde bir araya getiren işlemlerin nasıl farklılaştığını görmek için <code>shape</code> değerini <code>batch</code> yapın."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“What it doesn't show” is left as an English heading, so a reader following the reference in the Turkish study may not find the section that lists the applicable limitations. The reference must match the heading on the destination page.",
+   "fix": "Use the exact heading from the Turkish study where “What it doesn't show” appears: “Çalışmanın ‘[Türkçe çalışmadaki başlığın birebir karşılığı]’ bölümünde belirtilen her sınırlılık, bu verileri kullanarak üreteceğiniz her şey için de geçerlidir.” Replace the placeholder with the published heading, not a fresh translation."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Bu sayfadaki her örnekte kullanılan veri dosyası budur” points to the linked study as if the link itself were the data file. The English says that the examples use the study's data file. The bracketed title also loses the reference to pricing in “her şey dolar mı?”",
+   "fix": "<b>Sırada bunu okuyun:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa bütün fiyatlar dolar cinsinden mi?] Bu sayfadaki her örnekte bu çalışmanın veri dosyası kullanılmıştır."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 62,
+   "problem": "The recommended citation replaces the guide's English title with “Bir çalışmanın arkasındaki sayıları indirebilir misiniz?” The citation must retain the exact English title and give the Turkish title in square brackets.",
+   "fix": "The Economic Node (2026). Can you download the numbers behind a study? [Bir çalışmanın arkasındaki sayıları indirebilir misiniz?]. Rehber. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
   }
  ],
  "could_not_verify": [
-  "Whether “What it doesn't show” in segment 42 matches the heading readers see on the Turkish version of the study."
+  "The exact Turkish heading corresponding to “What it doesn't show” in segment 44 was not supplied.",
+  "The code blocks referred to in the guide were not supplied, so their preservation could not be checked."
  ],
  "responses": {}
 }
