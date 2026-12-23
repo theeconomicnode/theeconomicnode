@@ -510,6 +510,32 @@
     "P2WSH only"
    ],
    "alternatives": []
+  },
+  {
+   "id": "moved-value-per-miner-reward",
+   "name": "Moved value per bitcoin of miner reward (R)",
+   "unit": "bitcoin per bitcoin",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-26",
+     "definition": "For each UTC day: moved value divided by miner reward. Moved value sums, over non-coinbase transactions, the outputs with a positive value that are not data (OP_RETURN) outputs, minus the largest when two or more remain (one remaining output counts in full). Miner reward is the sum of coinbase output values of the day's blocks (subsidy plus fees claimed). Summarised as the median day in each period between halvings.",
+     "sha256": "3dd443178602bbf975fd9b6af4296b3fb4b8ba291bd2bd0c8073d58a59dab294",
+     "formula": "R(d) = sum_tx [ sum(outputs) - max(outputs) if n>=2 else output ] / sum(coinbase outputs of day d); era value = median_d R(d)",
+     "denominator": "Bitcoin paid to miners that day (subsidy plus fees claimed)",
+     "spec_sha256": "552394ba083ffca1441583af22ca3dab332f0ed553b28d2647593c076b0f96df"
+    }
+   ],
+   "introduced_by": "has-bitcoins-moved-value-outpaced-what-its-miners-earn",
+   "coverage": "Every UTC day, 2013-01-01 to 2025-12-17, every transaction; medians by period between halvings.",
+   "limitations": "A counting rule (largest output as change), not payments or economic value; miner reward is not the cost of an attack; the 2020–24 level depends on transactions of 10,000 BTC or more.",
+   "sensitivities": [
+    "all outputs (definition A)",
+    "simple shapes only (definition C)",
+    "means instead of medians",
+    "leaving out transactions of 10,000 BTC or more"
+   ],
+   "alternatives": []
   }
  ]
 }
