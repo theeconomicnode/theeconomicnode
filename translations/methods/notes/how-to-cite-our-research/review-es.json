@@ -1,0 +1,52 @@
+{
+ "page": "/methods/notes/how-to-cite-our-research/",
+ "lang": "es",
+ "translation_sha256": "f59f5ebe5fdec1552a535d6b072b47ca70db173913d0be3366a8359d7ed5a4f5",
+ "source_sha256": "48cb51a3ce21e7fa1b02677f09867a78d01a1cfa6dc98727424fa8c14945cb19",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 37659,
+ "tokens_in": 9168,
+ "tokens_out": 2282,
+ "cost_usd": 0.0206,
+ "usage": {
+  "prompt_tokens": 9168,
+  "completion_tokens": 2282,
+  "total_tokens": 11450,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1940,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publicable como traducción identificada solo después de aplicar las correcciones indicadas. Hay que conservar la distinción entre citar una versión y citar el estudio a lo largo de sus versiones, así como el plazo habitual de aparición de los DOI.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 30,
+   "problem": "«Como un trabajo en curso» puede dar a entender que el estudio aún no está terminado. El original se refiere al estudio como un trabajo que continúa a través de sus versiones, en contraste con una versión concreta.",
+   "fix": "use el DOI de todas las versiones solo cuando se refiera al estudio como un trabajo que continúa de una versión a otra."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "«Normalmente en el día siguiente a la publicación» sitúa la aparición de los DOI en el día calendario siguiente. «Usually within a day of publication» indica un plazo de un día desde la publicación y no excluye que aparezcan ese mismo día.",
+   "fix": "Un estudio nuevo muestra sus DOI una vez depositado, normalmente dentro de un día a partir de su publicación;"
+  }
+ ],
+ "could_not_verify": [
+  "No se incluyeron los ejemplos de citas anunciados en los segmentos 16 y 20 ni el código de Python y su salida anunciados en los segmentos 26 y 27."
+ ],
+ "responses": {}
+}
