@@ -78,6 +78,20 @@ Why: the 41 texts of the first answer pages took three rounds because they were 
 7. **Write the study's own short answer and "does not show" in the same pass, in one-idea sentences,** so an answer text is a cut of them and a fact review of the study covers the answer too.
 8. **Order of work:** fact review first, then 3 variants per text, then one batch read of all variants. Two fix rounds per text are allowed (founder, December 23, 2026); the three-round cap above still holds for study titles and findings.
 
+## Misread triggers (from 16,380 simulated reads, December 23, 2026)
+
+Why: a text can be understood by most readers and still be misread by some. `ledger/READER-READS.jsonl.gz` (research repo) holds 16,380 reads, 2,967 flagged `would_misread` (18% on average). The patterns below are the ones whose texts were misread far more often than that. They are checked before any reader sees a draft (`newcomer_precheck.py` misread triggers; the writer step is `WRITER-PROMPT-ANSWER.md`). People-word and "held back" ideas that seemed likely were measured too and are NOT rules: texts that name holders misread 2%, texts with "hide / held back / pushed" 11%.
+
+| Trigger in the text | Misread rate | Do this instead |
+|---|---|---|
+| "big", "giant" or "largest" coins | 36% (n=1,092) | "coins of 100 bitcoin or more", and "coins, not people" in the same text |
+| verbs of choice or behaviour: favored, preferred, liked, busiest, acted, traded, waited, decided | 27% (n=576) | say what was counted: "appeared more often", "were spent more often" |
+| "payments in dollars" | 35% (n=168) | "amounts that were round dollar figures (like $20)" |
+| a percent or "about N more" with no base | 38% (n=144) | "N more in every 100 <what was counted>" |
+| turnover, multiple, ratio | 35% (n=216) | "was spent N times as often" |
+
+The reads also show three misreads no word list catches, so the writer step asks for them by name: a coin-level fact heard as a fact about people ("coins were spent after an hour" heard as "people waited an hour"), a measure heard as safety or intent (a lock with several keys heard as "more secure"), and a hint heard as a result.
+
 ## Round cap and simplification rule (founder approved Dec 22, 2026)
 
 Wording work has a limit, so a sentence cannot loop for hours. It applies to every writer of reader-facing text.

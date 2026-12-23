@@ -14,7 +14,7 @@ publicly before the founder says so).
 
   python3 tools/questions.py check
 """
-import datetime as _dt, html, json, os, re, sys
+import html, json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 STATUSES = ('answered', 'partly', 'null', 'record_cannot_say')
@@ -151,13 +151,6 @@ def slug_of(qid):
     return qid[2:] if qid.startswith('q-') else qid
 
 
-def _long_date(iso):
-    """U.S. long date ("December 23, 2026") from an ISO date; anything else comes back unchanged."""
-    try: d = _dt.date.fromisoformat(str(iso))
-    except ValueError: return str(iso or '')
-    return f'{d:%B} {d.day}, {d.year}'
-
-
 def _e(x):
     return html.escape(x or '')
 
@@ -189,6 +182,14 @@ def list_body(S, root, REG):
 INTRO = 'Two words used below: a block is a batch of Bitcoin transactions, added about every ten minutes. A coin is one piece of bitcoin waiting to be spent.'
 
 
+def _us_date(iso):
+    """2026-12-17 -> December 17, 2026 (U.S. format; founder, Dec 23, 2026). No version number on question pages: versions appear only on study pages."""
+    import datetime
+    try: d = datetime.date.fromisoformat(str(iso)[:10])
+    except ValueError: return str(iso or '')
+    return f'{d.strftime("%B")} {d.day}, {d.year}'
+
+
 def answer_body(S, root, REG, slug):
     data = load(root)
     e = data['studies'][slug]
@@ -200,7 +201,7 @@ def answer_body(S, root, REG, slug):
             f'<h2>What the study found</h2><p>{_e(e["found"])}</p>'
             f'<h2>What it does not establish</h2><p>{_e(e["not_established"])}</p>'
             f'<h2>How to interpret this finding</h2><p>{_e(e["interpret"])}</p>'
-            f'<p class="qsrc">Written from the study <a href="{base}">{_e(j.get("title"))}</a>, {_e(_long_date(j.get("date")))}. Reviewed by AI, not peer reviewed.</p>'
+            f'<p class="qsrc">Written from the study <a href="{base}">{_e(j.get("title"))}</a>, {_e(_us_date(j.get("date")))}.</p>'
             f'<p><a class="btn" href="{base}">Read the full study</a></p></div>')
 
 
