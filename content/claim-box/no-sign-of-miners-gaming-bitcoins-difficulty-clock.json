@@ -9,9 +9,9 @@
    "id": 1,
    "cls": "tested",
    "text": "Miners slow blocks down together just before a difficulty change.",
-   "found": "Across 235 even-numbered two-week periods, blocks came 1.56% slower on the last day than the trend predicts (95% interval -0.0074 to 0.0386 on the log scale, which includes zero), below the 5% we set in advance as mattering.",
+   "found": "Across 235 even-numbered two-week periods, blocks came an estimated 1.56% slower on the last day than the trend predicts (95% interval -0.0074 to 0.0386 on the log scale), not distinguishable from zero and below the 5% we set in advance as mattering. One era (2018-21) averaged 5.1% slower, descriptively and without an interval.",
    "label": "confirmatory",
-   "limit": "These are network-wide averages: a slowdown by some miners offset by others cannot be seen.",
+   "limit": "These are network-wide averages: a slowdown by some miners offset by others cannot be seen. The study cannot see coordination or intent.",
    "keys": [
     [
      "miner",
@@ -42,9 +42,9 @@
    "id": 2,
    "cls": "tested",
    "text": "Miners push block timestamps forward at the end of a difficulty period.",
-   "found": "The last block's timestamp moved forward by an average of 73.7 seconds (95% interval 18.3 to 131.9, above zero), below the 600 seconds we set in advance as mattering.",
+   "found": "The last block's timestamp moved forward by an average of 73.7 seconds (95% interval 18.3 to 131.9), below the 600 seconds we set in advance as mattering. The other half of the periods showed -48 seconds.",
    "label": "confirmatory",
-   "limit": "A block's time may legally be set up to about two hours ahead, and that allowance is not a measured error.",
+   "limit": "A block's time may legally be set up to about two hours ahead, and that allowance is not a measured error. Block-template conventions were not tested; this does not show deliberate clock changes.",
    "keys": [
     [
      "timestamp",
@@ -75,10 +75,10 @@
    "id": 3,
    "cls": "partial",
    "text": "No miner has ever manipulated Bitcoin's block times.",
-   "scope": "network-wide average timing in 235 even-numbered two-week periods",
-   "gap": "one miner or group acting alone, and effects smaller than the size set in advance",
+   "scope": "network-wide average timing in 235 even-numbered two-week periods: no average effect large enough to matter was found",
+   "gap": "whether any single miner or group ever acted alone, and effects smaller than the size set in advance; the study cannot show that no miner ever manipulated block times",
    "label": "confirmatory",
-   "limit": "The study cannot rule out isolated manipulation or effects below its pre-set thresholds.",
+   "limit": "This study cannot show that. It cannot see single miners or small effects.",
    "keys": [
     [
      "no ",
