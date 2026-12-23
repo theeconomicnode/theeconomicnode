@@ -1,0 +1,50 @@
+{
+ "page": "/subscribe/",
+ "lang": "de",
+ "translation_sha256": "d47144ca00f289621a30de2ff8dd2ec8f8e3a9273cd0ec24266c16dfcd2ba99a",
+ "source_sha256": "7be2df15ba16278f79ea8d3a12dad8e13c74e23b1e67fdef26efd7631afb9658",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 40041,
+ "tokens_in": 9359,
+ "tokens_out": 1224,
+ "cost_usd": 0.0155,
+ "usage": {
+  "prompt_tokens": 9359,
+  "completion_tokens": 1224,
+  "total_tokens": 10583,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1006,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German should make clear that the project uses Bitcoin to study money and that only the English version is official.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Geld über Bitcoin verstehen” can sound as though the page is about money handled via Bitcoin. The English presents Bitcoin as a way to understand money.",
+   "fix": "Geld am Beispiel von Bitcoin verstehen, Befund für Befund."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Die englische Version ist die maßgebliche” says that the English version takes precedence, but leaves open whether the translations are also official. The English identifies only the English version as official.",
+   "fix": "Nur die englische Fassung ist offiziell."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

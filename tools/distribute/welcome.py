@@ -74,7 +74,7 @@ def load(path=EMAIL):
     if '{{SAMPLE}}' in body:
         body = body.replace('{{SAMPLE}}', sample())
     if explorer_live():
-        button = f'[**Explore the reading paths**]({START})'
+        button = f'[**Find a question to start with**]({START})'
         body = body.replace(button, f'{button}\n\n{EXPLORE_LINE}', 1)
     return first[len('Subject: '):].strip(), body
 

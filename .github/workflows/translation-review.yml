@@ -1,10 +1,11 @@
 name: Translation review
 # Outside AI review of every translation (tools/translate), through OpenAI's Batch API at half price.
-# Founder rule, Dec 12, 2026 (cost): translations are reviewed only once the English page has his final approval, and
-# reviews are SENT ONCE A DAY, never per edit or per push. Review quality is unchanged (same model, effort, brief,
+# Founder rule, Dec 12, 2026 (cost): translations are reviewed only once the English page has his final approval, never per
+# edit or per push. The once-a-day limit was lifted Dec 23, 2026: reviews run whenever pages are ready (workflow_dispatch
+# with submit), within the spend ceiling; the nightly run below stays as a fallback. Review quality is unchanged (same model, effort, brief,
 # at most 3 rounds per translation of one English version).
 # - On a pull request: free checks only (tool tests and the mechanical check). Nothing is sent to OpenAI.
-# - Nightly at 04:00 UTC (11 PM New York; founder, Dec 12): anything approved or fixed that day goes in that night's batch. For each open claude/translations-* pull request
+# - Fallback at 04:00 UTC (11 PM New York; founder, Dec 12): anything approved or fixed and not yet submitted goes in that night's batch. Since Dec 23, 2026 a person or agent can also dispatch a submit at any time. For each open claude/translations-* pull request
 #   whose branch does not change the English (approved English is what is on main), submit one batch of the
 #   translations that pull request changes and that have no review of their current text. A branch that edits English
 #   waits until that edit is approved and merged. The batch id is committed as translations/_batch.json.
@@ -26,7 +27,7 @@ on:
   workflow_dispatch:
     inputs:
       submit:
-        description: 'Also submit new review batches now (normally once a day)'
+        description: 'Also submit new review batches now (any time a page is ready; the nightly run is the fallback)'
         type: boolean
         default: false
       direct:
@@ -36,6 +37,10 @@ on:
       max_usd:
         description: 'With direct: stop sending when this many dollars of reviews are written in the run'
         default: '60'
+      extra_round:
+        description: 'With submit: allow one review beyond the round cap, only for pages whose critical findings were fixed (needs the founder OK)'
+        type: boolean
+        default: false
 permissions:
   contents: write
   pull-requests: read
@@ -69,7 +74,7 @@ jobs:
           python3 tools/translate/translate.py freeze --base "origin/${{ github.base_ref }}" --repo "${{ github.repository }}" \
             --branch "${{ github.head_ref }}" $([ "$OVERRIDE" = true ] && echo --override)
       - name: Note
-        run: echo "No OpenAI review is sent from pull request runs. Approved translations are submitted once a night (04:00 UTC, 11 PM New York) and collected hourly."
+        run: echo "No OpenAI review is sent from pull request runs. Approved translations are submitted by a manual dispatch with submit at any time, or by the 04:00 UTC (11 PM New York) fallback run, and collected hourly."
   batch:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -86,6 +91,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DIRECT: ${{ github.event_name == 'workflow_dispatch' && inputs.direct }}
           MAX_USD: ${{ github.event_name == 'workflow_dispatch' && inputs.max_usd || '60' }}
+          EXTRA: ${{ github.event_name == 'workflow_dispatch' && inputs.extra_round && '--extra-round' || '' }}
           SUBMIT: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
         run: |
           git config user.name "github-actions[bot]"
@@ -108,7 +114,7 @@ jobs:
                   set -o pipefail
                   left=$(awk -v m="$MAX_USD" -v s="${SPENT:-0}" 'BEGIN{printf "%.2f", m-s}')
                   if awk -v l="$left" 'BEGIN{exit !(l<=0)}'; then echo "Direct budget used up; not sent."; else
-                  python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" | tee /tmp/direct.log
+                  python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" $EXTRA | tee /tmp/direct.log
                   fi
                   SPENT=$(awk -v s="${SPENT:-0}" '/^DIRECT_SPEND/{s+=$2} END{printf "%.2f", s}' /tmp/direct.log)
                   echo "Direct spend so far in this run: \$$SPENT of \$$MAX_USD"

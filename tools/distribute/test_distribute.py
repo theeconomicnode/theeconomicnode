@@ -320,7 +320,7 @@ text = "t"
         self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
         # Mirrors catch up on older posts, oldest first, one send per mirror per run (founder, Dec 14, 2026).
         self.assertIn(('old', 'threads'), self.sent)
-        self.assertIn(('old', 'facebook'), self.sent)
+        self.assertNotIn(('old', 'facebook'), self.sent)                  # Facebook is gone: never a target
         self.assertNotIn(('due', 'threads'), self.sent)                   # spaced: MIRROR_GAP_HOURS after the last one
         self.assertNotIn(('old', 'instagram'), self.sent)                 # no image: Instagram is not a target
         self.assertNotIn(('old', 'tiktok'), self.sent)                    # not a video
@@ -328,14 +328,13 @@ text = "t"
         self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
         self.assertEqual([s for s in self.sent if s[1] in q.MIRRORS], [])  # still inside the gap
         for pid in ('old',):
-            for m in ('threads', 'facebook'):
+            for m in ('threads',):
                 f = os.path.join(self.state, 'posts', pid, f'{m}.json')
                 rec = json.load(open(f))
                 rec['recorded_at'] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=__import__("publish").MIRROR_GAP_HOURS + 1)).isoformat()
                 json.dump(rec, open(f, 'w'))
         self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
         self.assertIn(('due', 'threads'), self.sent)
-        self.assertIn(('due', 'facebook'), self.sent)
 
     def test_mirror_targets_and_parts(self):
         now = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)
@@ -352,7 +351,7 @@ alt = "Vertical narrated Short of a published chart with subtitles of published 
 text = "A published sentence. https://theeconomicnode.com/research/x/"
 ''', [('short.mp4', b'0' * 100)])
         post = q.Post(os.path.join(d, 'post.toml'), q.tomllib.load(open(os.path.join(d, 'post.toml'), 'rb')))
-        self.assertEqual(q.mirror_platforms(post), ['tiktok', 'instagram', 'facebook'])
+        self.assertEqual(q.mirror_platforms(post), ['tiktok', 'instagram'])
         text = q.mirror_parts(post, 'tiktok')[0]['text']
         self.assertIn(q.AI_VOICE_NOTE, text)
         self.assertTrue(text.endswith('\n\n#Bitcoin'))                         # one #Bitcoin (founder, Dec 15, 2026)

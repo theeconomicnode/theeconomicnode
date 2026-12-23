@@ -60,6 +60,7 @@ import research_index as RINDEX  # noqa: E402
 import reading_paths as RPATHS
 import explorer as EXPLORER  # noqa: E402
 import glossary as GLOSSARY  # noqa: E402
+import corrections_plain as CORR_PLAIN  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -308,8 +309,8 @@ def subscribe_form(page='/subscribe/', fid='sub-email'):
             '<input type="hidden" name="utm_source" value="">'
             '<button type="submit">Subscribe</button></form>' + SUB_SOURCE_JS +
             f'<iframe name="{frame}" hidden tabindex="-1" aria-hidden="true"></iframe>'
-            '<!--en-only--><p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for a confirmation '
-            'email from us and click the link in it.</p><!--/en-only-->' +
+            '<!--en-only--><p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for an email '
+            'from us and click the link in it to finish signing up.</p><!--/en-only-->' +
             f'<p class="muted">{html.escape(email_promise())} Unsubscribe in one click. We never sell addresses.</p>')
 
 def follow_box(slug):
@@ -1650,13 +1651,20 @@ def corrections_body():
         items = []
         for k, c in sorted(enumerate(log), key=lambda kc: (kc[1].get('date', ''), kc[0]), reverse=True):
             label = change_label(c, k == fr)
+            ptext, paff, matched = CORR_PLAIN.plain_entry(s['slug'], k, c)
+            if not matched or CORR_PLAIN.leaks(ptext + ' ' + paff):
+                print(f'WARNING: corrections page: {s["slug"]} changelog entry {k} ({c["date"]}) has no plain wording in tools/corrections_plain.py', file=sys.stderr)
+            why = CORR_PLAIN.plain_why(c.get('why'))
+            if why is None:
+                print(f'WARNING: corrections page: {s["slug"]} changelog entry {k} has a "why" no rule in tools/corrections_plain.py recognises: {c.get("why")!r}', file=sys.stderr)
+                why = ''
             items.append(f'<li><div class="cmeta"><b>{long_date(c["date"])}</b> · <span class="ctype">{e(label)}</span>'
                          f'{" · version " + e(str(c["version"])) if c.get("version") else ""}'
                          + (' · <b class="caff">Affects the conclusion</b>' if c.get('affects_conclusion') else
                             ('' if k == fr else ' · does not affect the conclusion')) + '</div>'
-                         f'<p>{e(c["text"])}'
-                         + (f' {e(c["affects"])}' if c.get('affects') else '') + '</p>'
-                         + (f'<p class="muted">Why: {e(c["why"])}</p>' if c.get('why') else '') + '</li>')
+                         f'<p>{e(ptext)}'
+                         + (f' {e(paff)}' if paff and k != fr else '') + '</p>'
+                         + (f'<p class="muted">Why: {e(why)}</p>' if why else '') + '</li>')
         latest = max((c.get('date', '') for c in log), default='')
         summ = (f'{len(changes)} change{"" if len(changes) == 1 else "s"}' if changes else 'No changes since first publication')
         summ += f' · latest {long_date(latest)}' if latest else ''
@@ -1671,13 +1679,11 @@ def corrections_body():
                      '<ul class="corrections">' + ''.join(
             f'<li><div class="cmeta"><b>{long_date(c["date"]) if c.get("date") else ""}</b> · <span class="ctype">Correction</span></div><p>{e(c["text"])}</p></li>'
             for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul></details>')
-    body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research: what changed, when, why, '
-            'and whether it affects a conclusion. A correction never silently replaces a published number, and earlier versions '
-            'stay online at their own addresses.</p>' +
-            '<p><b>In short:</b> we change our published pages in the open. So far we have listed ' + f'{n_all} change{"" if n_all == 1 else "s"} across {n_studies} stud{"y" if n_studies == 1 else "ies"}, and '
-            + ('none of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.') + ' Open a study below to see each one.</p>' +
-            '<p class="muted">Types: <b>Correction</b> fixes an error; <b>Revision</b> adds or changes content without changing a finding; '
-            '<b>Editorial</b> changes wording or presentation only; <b>Before first publication</b> marks changes made before release.</p>')
+    body = ('<h1>Corrections and revisions</h1>'
+            f'<p class="lede">Since they first appeared, we have made {n_all} change{"" if n_all == 1 else "s"} to our published studies. '
+            + ('None of those changes altered a finding.' if not n_aff else f'{n_aff} of those changes altered a finding.') + '</p>'
+            '<p>Each change is listed under its study, newest first, with its date, what changed and why. Earlier versions stay online at their own addresses, '
+            'and a correction never silently replaces a published number.</p>')
     css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
            'details.cstudy>summary{cursor:pointer;padding:12px 0;list-style-position:outside}details.cstudy>summary .ctitle{display:block;font-weight:600;color:var(--acc)}'
            'details.cstudy>summary .csum{display:block;font-family:var(--sans);font-size:var(--t-small);color:var(--ink2);margin-top:2px}'
@@ -2436,10 +2442,12 @@ def chartbook_check():
 # Stage labels the pipeline export uses (research repo tools/pipeline/public_export.py), with what each means.
 PIPELINE_STAGES = [('Exploration', 'First looks at the data to find a question worth testing; nothing is concluded at this stage.'),
                    ('Protocol development', 'The test, its data and its decision rules are being written down.'),
-                   ('Frozen', 'The test and its decision rules are locked and timestamped before it is run.'),
+                   ('Frozen', 'The test and its decision rules are locked, with a dated proof on Bitcoin\'s public ledger, before it is run.'),
                    ('Confirmation', 'The locked test is running on data it has not seen.'),
                    ('Writing up', 'The result is in and the study page is being written and checked.'),
-                   ('Final review', 'Outside review and final checks before release.')]
+                   ('Final review', 'Independent reviewers and final checks before release.')]
+
+STAGE_SHOWN = {'Frozen': 'Test locked', 'Confirmation': 'Test running', 'Protocol development': 'Test plan being written'}   # plain stage names on the page (Dec 21, 2026)
 
 def pipeline_entries():
     f = os.path.join(ROOT, 'distribution', 'pipeline.json')
@@ -2453,7 +2461,7 @@ def releases_page():
     active = [p for p in pipe if p.get('section') == 'active' and p.get('stage') != 'Paused']
     pub = sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '', reverse=True)
     def qlist(items):
-        return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(p["stage"])}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
+        return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(STAGE_SHOWN.get(p["stage"], p["stage"]))}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
     body = ['<h1>Research program</h1>',
             '<p class="lede">The questions we are investigating about Bitcoin\'s economy: what is published, what comes next, and what is still being worked on.</p>',
             '<p class="note">Studies in progress are listed by their question and stage only. Findings, estimates and charts appear only when a '
@@ -2476,7 +2484,7 @@ def releases_page():
                 '<p>Questions we are working on now, with how far each has got. No dates until a study is finished and approved.</p>'
                 + (qlist(active) if active else '<p class="muted">None listed right now.</p>'))
     body.append('<details class="pipe-key"><summary>What the stages mean</summary><dl>'
-                + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
+                + ''.join(f'<dt>{e(STAGE_SHOWN.get(n, n))}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
                 '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
     return ({'title': 'Research program', 'path': '/releases/', 'nav': 'research',
              'seo_title': f'Bitcoin and money: our research program | {S["name"]}',
