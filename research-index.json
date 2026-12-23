@@ -563,7 +563,8 @@
     "public-goods"
    ],
    "related_studies": [
-    "when-bitcoin-blocks-come-slower-fees-rise"
+    "when-bitcoin-blocks-come-slower-fees-rise",
+    "bitcoin-do-small-coins-pay-more-than-their-share-of-fees"
    ],
    "note": {
     "finding": "The block subsidy has fallen 93.75% across four halvings, and fees were 0.67% of miner revenue in the 90 days to 4 October 2026, with daily fee changes 11.7 times as volatile as price. The predicted fee-era instabilities have not been observed on Bitcoin so far; three pools made 60.8% of blocks in 30 days. Scenario arithmetic puts the subsidy near 12 billion USD a year now, halving each four years at constant prices.",
@@ -574,7 +575,10 @@
    "read": {
     "how": "Main text (CCAF report, October 2026), read through Part IV; Part V and the appendix did not load in our copy.",
     "date": "2026-12-16"
-   }
+   },
+   "aliases": [
+    "Cambridge Centre for Alternative Finance (2026), Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades"
+   ]
   },
   {
    "id": "carlsten-2016-instability",
@@ -897,7 +901,8 @@
    "related_studies": [
     "why-bitcoin-fees-weigh-more-on-small-transactions",
     "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
-    "when-bitcoin-blocks-come-slower-fees-rise"
+    "when-bitcoin-blocks-come-slower-fees-rise",
+    "bitcoin-do-small-coins-pay-more-than-their-share-of-fees"
    ],
    "note": {
     "finding": "Fees per block rose from about 0.1 BTC in 2012 to 0.25 BTC in mid-2013 and fell back in 2014, staying under 0.1% of value moved. Fee levels shifted mainly with wallet defaults and large services rather than through a market. Paying a fee shortened confirmation (median about 1,339 seconds with no fee against 600 seconds at 0.0005 BTC), and transactions whose outputs were spent quickly paid fees more often.",
@@ -2552,80 +2557,6 @@
    "read": {
     "how": "Chart and its description, read for the prior-research check of our study of multisig locks by coin size.",
     "date": "2026-12-20"
-   }
-  },
-  {
-   "id": "ccaf-2026-funding-future",
-   "authors": [
-    "Wenbin Wu",
-    "Alexander Neumueller",
-    "Colin Wang"
-   ],
-   "title": "Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades",
-   "year": 2026,
-   "venue": "Cambridge Centre for Alternative Finance report",
-   "kind": "research report",
-   "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf",
-   "topics": [
-    "mining",
-    "fees",
-    "public-goods"
-   ],
-   "related_studies": [
-    "when-bitcoin-blocks-come-slower-fees-rise",
-    "bitcoin-do-small-coins-pay-more-than-their-share-of-fees"
-   ],
-   "note": {
-    "finding": "The block subsidy has fallen 93.75% across four halvings, and fees were 0.67% of miner revenue in the 90 days to 4 October 2026, with daily fee changes 11.7 times as volatile as price. The predicted fee-era instabilities have not been observed on Bitcoin so far; three pools made 60.8% of blocks in 30 days. Scenario arithmetic puts the subsidy near 12 billion USD a year now, halving each four years at constant prices.",
-    "method": "Synthesis of academic research, on-chain and market data, mining-cost estimates and a 2025 industry survey, with scenario calculations and a proposed security-budget indicator.",
-    "data": "Market and on-chain data to 4 October 2026 (Coin Metrics, Glassnode, mempool.space, CBECI); some series from 2010.",
-    "evidence": "The scenarios are stated as not forecasts; cost estimates rest on assumed electricity prices and proxies; block-timing tests have limited power; pool tags may overstate independence. The link between Lightning use and lower congestion is an association."
-   },
-   "read": {
-    "how": "Main text (CCAF report, October 2026), read through Part IV; Part V and the appendix did not load in our copy.",
-    "date": "2026-12-16"
-   },
-   "aliases": [
-    "Cambridge Centre for Alternative Finance (2026), Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades"
-   ]
-  },
-  {
-   "id": "moser-bohme-2015-fees",
-   "authors": [
-    "Malte Möser",
-    "Rainer Böhme"
-   ],
-   "title": "Trends, Tips, Tolls: A Longitudinal Study of Bitcoin Transaction Fees",
-   "year": 2015,
-   "venue": "Financial Cryptography and Data Security 2015 workshops",
-   "kind": "conference paper",
-   "url": "https://maltemoeser.de/paper/transaction-fees.pdf",
-   "topics": [
-    "fees"
-   ],
-   "aliases": [
-    "Möser and Böhme (2015), Trends, tips, tolls: a longitudinal study of Bitcoin transaction fees, Financial Cryptography workshops (LNCS 8977)",
-    "Möser and Böhme (2015), Trends, Tips, Tolls: A Longitudinal Study of Bitcoin Transaction Fees"
-   ],
-   "urls": [
-    "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2530843",
-    "https://doi.org/10.1007/978-3-662-48051-9_2"
-   ],
-   "related_studies": [
-    "why-bitcoin-fees-weigh-more-on-small-transactions",
-    "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
-    "when-bitcoin-blocks-come-slower-fees-rise",
-    "bitcoin-do-small-coins-pay-more-than-their-share-of-fees"
-   ],
-   "note": {
-    "finding": "Fees per block rose from about 0.1 BTC in 2012 to 0.25 BTC in mid-2013 and fell back in 2014, staying under 0.1% of value moved. Fee levels shifted mainly with wallet defaults and large services rather than through a market. Paying a fee shortened confirmation (median about 1,339 seconds with no fee against 600 seconds at 0.0005 BTC), and transactions whose outputs were spent quickly paid fees more often.",
-    "method": "Full parse of the chain into a graph database, weekly aggregates with smoothing splines, and homogeneous subsets for latency and holding-time comparisons; pool attribution checked against coinbase tags.",
-    "data": "55.5 million transactions, January 2011 to December 2014; latency and holding-time subsets June 2012 to May 2013.",
-    "evidence": "Descriptive: links to specific software releases or services are plausible explanations, not tested; off-chain agreements are invisible; timestamps come from unsynchronized clocks; the authors say pool data before April 2012 cannot be relied on."
-   },
-   "read": {
-    "how": "Full text (2nd Workshop on Bitcoin Research, 2015), read through the concluding remarks.",
-    "date": "2026-12-16"
    }
   },
   {
