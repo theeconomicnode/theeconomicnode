@@ -1,59 +1,32 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "7a659c493b321644413c41e3ba91f3a73bba0c634f66abc5655d002e912e1f5d",
+ "post_sha256": "c1d14d7eca75656d76446139f9dfcb5b1699983418fab64eea8133d8a3961310",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-23",
+ "date": "2026-12-21",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "9966256fa568c3c37c840f6dfa80628c315ac7cf40a77e4ddbd1b42df454eaf4",
+ "source_sha256": "98b88864148da7c104ac24dd5f54419457485b3d51d4d072b848bc3090108e23",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0533,
+ "cost_usd": 0.0443,
  "usage": {
-  "prompt_tokens": 27522,
-  "completion_tokens": 5155,
-  "total_tokens": 32677,
+  "prompt_tokens": 25872,
+  "completion_tokens": 3684,
+  "total_tokens": 29556,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9478,
+   "cached_tokens": 8999,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4597,
+   "reasoning_tokens": 3585,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold for the card’s description of the 1.6% figure. The post text also needs to say when the slowdown was measured and that the finding is an average.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“No sign that miners together slowed down enough to matter” does not say that the finding is an average across periods, measured before Bitcoin adjusts mining difficulty. It can read as a broader search for slowdowns.",
-   "fix": "Replace the post text with: “At work, slowing down might earn you an easier target. Bitcoin’s miners run computers. From 2009 to 2026, there was no slowdown big enough to matter on average before their work got easier or harder. A small effect could be missed.”"
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "rule": 4,
-   "where": "Bluesky and Nostr, part 1 image alt text",
-   "problem": "“How much slower Bitcoin ran on the last day before each reset than on the middle days” presents “1.6% slower” as a direct difference. The study’s figure is a comparison with the preceding trend, adjusted using a middle-period comparison.",
-   "fix": "Replace the comparison and result with: “On average, Bitcoin ran 1.6% slower than expected on the last day before mining got easier or harder.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 image alt text",
-   "problem": "The card’s chart description gives no date range, and “each reset” does not explain what is being reset.",
-   "fix": "Add “2009 to 2026” and replace “before each reset” with “before mining got easier or harder.”"
-  }
- ],
- "could_not_verify": [
-  "The card artwork was not supplied, so its visible labels, date range and presentation cannot be checked against the alt text."
- ],
+ "verdict": "The post is consistent with the source and may be published.",
+ "findings": [],
+ "could_not_verify": [],
  "responses": {}
 }
