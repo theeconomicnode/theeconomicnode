@@ -1,50 +1,38 @@
 {
  "page": "/_home/",
  "lang": "pt-BR",
- "translation_sha256": "c756f788ec014ad4114425442e18d7ddc576c4ecdefef37abf8733f607965c38",
+ "translation_sha256": "3c57e5d3e5528f590f463ec78ac70fcfc77b4864b9ad13747be93c26158baaf4",
  "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 49888,
- "tokens_in": 11489,
- "tokens_out": 1214,
- "cost_usd": 0.0351,
+ "bytes_sent": 47965,
+ "tokens_in": 11036,
+ "tokens_out": 653,
+ "cost_usd": 0.0286,
  "usage": {
-  "prompt_tokens": 11489,
-  "completion_tokens": 1214,
-  "total_tokens": 12703,
+  "prompt_tokens": 11036,
+  "completion_tokens": 653,
+  "total_tokens": 11689,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 961,
+   "reasoning_tokens": 585,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The opening should identify Bitcoin’s public record as a ledger and clarify that bitcoin described as spent was moved, not necessarily used for a payment.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“Seu registro público” renders “its public ledger” as a generic public record, omitting the accounting sense of “ledger” and the fixed term “registro contábil”.",
-   "fix": "seu registro contábil público documenta todas as transações confirmadas desde 2009"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“O bitcoin é gasto ou poupado?” leaves “gasto” unexplained at first use. A general reader could take it to mean used for a purchase rather than moved, which does not necessarily involve a payment.",
-   "fix": "O bitcoin é gasto (isto é, movimentado, não necessariamente em um pagamento) ou poupado?"
-  }
- ],
+ "verdict": "Yes. Segment 4 is faithful enough to publish as a labelled translation. No critical or major issues remain in the segment submitted for follow-up.",
+ "findings": [],
  "could_not_verify": [],
- "responses": {}
+ "responses": {},
+ "scope_segments": [
+  4
+ ]
 }

@@ -1,73 +1,57 @@
 {
  "page": "/_home/",
  "lang": "hi",
- "translation_sha256": "30bb28f70c9042505d07aa4cc01bc18bbc6784bfe7f98c2ddb92a4189b23bcfe",
+ "translation_sha256": "ab87e23a6309173fd2e16f283ff4af0a7facf5451296bc2df1854fd88467f77c",
  "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 52097,
- "tokens_in": 11601,
- "tokens_out": 3302,
- "cost_usd": 0.0562,
+ "bytes_sent": 49340,
+ "tokens_in": 11151,
+ "tokens_out": 2015,
+ "cost_usd": 0.0425,
  "usage": {
-  "prompt_tokens": 11601,
-  "completion_tokens": 3302,
-  "total_tokens": 14903,
+  "prompt_tokens": 11151,
+  "completion_tokens": 2015,
+  "total_tokens": 13166,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2717,
+   "reasoning_tokens": 1697,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi should distinguish who controls Bitcoin from who keeps it running, make clear that spending bitcoin does not necessarily mean making a payment, and clarify what it costs to make a payment. The title and the heading for additional material also need clearer wording.",
+ "verdict": "Only after the fixes below. Both findings are in segment 4; segments 1 and 9 need no changes.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "The noun string “बिटकॉइन अर्थशास्त्र शोध” does not clearly say, as a standalone title, that the research is about the economics of Bitcoin.",
-   "fix": "बिटकॉइन के अर्थशास्त्र पर शोध"
+   "segment": 4,
+   "problem": "“वह जो कुछ करता है उसका बड़ा हिस्सा” is a literal calque that makes it hard to tell what is difficult to observe: activity involving money.",
+   "fix": "पैसा आम तौर पर बैंकों और केंद्रीय बैंकों के ज़रिए चलता है, और पैसे से जुड़ी बहुत-सी गतिविधियाँ देख पाना कठिन है।"
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 4,
-   "problem": "“जिसका कोई संचालक नहीं है” says Bitcoin has no operator. The English says no one is in charge, not that no one keeps the system running.",
-   "fix": "बिटकॉइन एक ऐसी मौद्रिक प्रणाली है जिसकी बागडोर किसी के हाथ में नहीं है, और उसके सार्वजनिक बहीखाते में 2009 से अब तक पुष्ट हुए सभी लेनदेन दर्ज हैं।"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“खर्च किया जाता है” lacks the required first-use gloss. In contrast with saving, readers can take it to mean paying for something rather than moving bitcoin on the blockchain.",
-   "fix": "क्या बिटकॉइन खर्च होता है (यानी ब्लॉकचेन, या चेन, पर आगे भेजा जाता है, ज़रूरी नहीं कि भुगतान हो) या बचाकर रखा जाता है?"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“भुगतान की कीमत” can be read as the amount being paid rather than the cost of making the payment.",
-   "fix": "जब नेटवर्क में जगह कम हो, तो भुगतान करने में कितना खर्च आता है?"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 9,
-   "problem": "“The Economic Node से और” reads like an unfinished phrase in Hindi and does not clearly introduce additional material from The Economic Node.",
-   "fix": "The Economic Node की अन्य सामग्री"
+   "problem": "“जब नियम तोड़ना फ़ायदेमंद हो” can read as a general description of when rule-breaking is advantageous. The English asks whether miners follow the rules in circumstances where they would benefit if they broke them. Make that conditional payoff explicit.",
+   "fix": "क्या माइनर, जो नेटवर्क को चलाए रखते हैं, उन हालात में भी नियम मानते हैं जिनमें अगर वे नियम तोड़ते, तो उन्हें फ़ायदा होता?"
   }
  ],
  "could_not_verify": [
-  "The linked pages were not supplied, so I could not verify whether “About us” and “Get new research” are exact page titles or navigation labels, or which links currently lead to English-only pages."
+  "Whether “चेन” is explained at its first use on the page; the earlier body segments were not supplied."
  ],
- "responses": {}
+ "responses": {},
+ "scope_segments": [
+  1,
+  4,
+  9
+ ]
 }

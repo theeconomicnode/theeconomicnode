@@ -1,78 +1,53 @@
 {
  "page": "/_home/",
  "lang": "ko",
- "translation_sha256": "dd21bd244379ceeee99cba25ea6fdc94278ff3cd236cdb8f319fcc7523709df0",
+ "translation_sha256": "903ad62cc8975dfca5f1098e9b31a1d2248f199b557928df0b88a5931892dd75",
  "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 50240,
- "tokens_in": 11597,
- "tokens_out": 2199,
- "cost_usd": 0.0452,
+ "bytes_sent": 48304,
+ "tokens_in": 11133,
+ "tokens_out": 1426,
+ "cost_usd": 0.0365,
  "usage": {
-  "prompt_tokens": 11597,
-  "completion_tokens": 2199,
-  "total_tokens": 13796,
+  "prompt_tokens": 11133,
+  "completion_tokens": 1426,
+  "total_tokens": 12559,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1535,
+   "reasoning_tokens": 1146,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Segment 4 narrows the opening claim about money, misstates who controls Bitcoin and what miners do, and blurs the distinctions between transaction confirmation, on-chain movement and payment.",
+ "verdict": "Only after the fixes below. The spending gloss excludes moves that do not involve a different address, and the payment-cost question shifts from how much room is available to whether that room has decreased.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 4,
-   "problem": "“그 움직임의 상당 부분” limits what is hard to observe to the movement of money. The English refers more broadly to how money functions.",
-   "fix": "돈은 보통 은행과 중앙은행을 거쳐 움직이며, 돈이 어떻게 기능하는지는 상당 부분 관찰하기 어렵습니다."
+   "problem": "The gloss «다른 주소로 옮겨졌다는 뜻» adds a different-address requirement. In the English, spending means the bitcoin was moved, not necessarily to a different address or as a payment.",
+   "fix": "여기서 ‘지출되다’는 비트코인이 옮겨졌다는 뜻이며, 반드시 누군가에게 지불했다는 뜻은 아닙니다."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 4,
-   "problem": "“책임자가 없는” suggests that nobody is responsible or accountable. “No one in charge” is about the absence of a central authority.",
-   "fix": "비트코인은 중앙에서 시스템을 통제하는 주체가 없는 화폐 시스템입니다."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 4,
-   "problem": "“확정된 모든 거래” can imply irreversible finality, whereas the English refers to blockchain confirmation. “거래” also loses the glossary distinction between a protocol transaction and an economic trade.",
-   "fix": "비트코인의 공개 원장에는 2009년부터 블록에 포함되어 확인된 모든 트랜잭션이 기록되어 있습니다."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“비트코인은 쓰이는가” asks whether bitcoin is used in general, not whether it is moved. It also omits the required first-use explanation that spending does not necessarily mean paying someone.",
-   "fix": "비트코인은 지출됩니까, 아니면 사람들이 저축해 둡니까? 여기서 ‘지출되다’는 비트코인이 옮겨졌다는 뜻이며, 반드시 누군가에게 지불했다는 뜻은 아닙니다."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“결제 비용” can read as the cost of checking out or settling a purchase. The English asks what it costs to make a payment, for which the glossary specifies “지불”.",
-   "fix": "네트워크에 남은 공간이 줄어들면 지불에 드는 비용은 얼마입니까?"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“네트워크를 운영하는 채굴자” can suggest that miners run or administer the network. The English says they keep it running, not that they are in charge of it.",
-   "fix": "네트워크가 계속 작동하도록 하는 채굴자들은 규칙을 어기면 이득을 볼 상황에서도 규칙을 지킵니까?"
+   "problem": "«여유 공간이 줄어들면» asks about a decrease in available space. The English asks about payment costs when less space is available, whether or not it has just decreased.",
+   "fix": "네트워크에 여유 공간이 더 적을 때 지불에 드는 비용은 얼마인가?"
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {},
+ "scope_segments": [
+  4
+ ]
 }

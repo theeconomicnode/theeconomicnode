@@ -1,45 +1,40 @@
 {
  "page": "/_home/",
  "lang": "de",
- "translation_sha256": "cdb12ef6e2e808cc71ba84b92a49427d2faf4c52e113e69cf9e1ac8a75d6aa40",
+ "translation_sha256": "4c45b8a61b806941a551369e46ee552c450baee011903c654f188f7ecdc57bdc",
  "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 49948,
- "tokens_in": 11512,
- "tokens_out": 1499,
- "cost_usd": 0.038,
+ "bytes_sent": 47995,
+ "tokens_in": 11044,
+ "tokens_out": 717,
+ "cost_usd": 0.0293,
  "usage": {
-  "prompt_tokens": 11512,
-  "completion_tokens": 1499,
-  "total_tokens": 13011,
+  "prompt_tokens": 11044,
+  "completion_tokens": 717,
+  "total_tokens": 11761,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1281,
+   "reasoning_tokens": 626,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The first use of „ausgegeben“ needs to make clear that it refers to movement on the blockchain, not necessarily a payment.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 4,
-   "problem": "„Wird Bitcoin ausgegeben oder gespart?“ omits the required first-use gloss for „ausgegeben“. A German reader could take it to mean that the study distinguishes purchases from saving, rather than asking whether bitcoin moves on the blockchain.",
-   "fix": "Wird Bitcoin ausgegeben (das heißt hier: auf der Blockchain bewegt, nicht unbedingt als Zahlung) oder gespart?"
-  }
- ],
+ "verdict": "Yes. Segment 4 is faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
+ "findings": [],
  "could_not_verify": [
-  "Whether „About us“ and „Get new research“ in segment 10 are the exact titles of the linked pages or only navigation labels; the destination headings were not supplied."
+  "Whether the gloss for “ausgegeben” appears at its first use on the page, since only segment 4 was supplied."
  ],
- "responses": {}
+ "responses": {},
+ "scope_segments": [
+  4
+ ]
 }
