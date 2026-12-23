@@ -1,123 +1,691 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "tr",
- "translation_sha256": "6943c6a976862af285bba3f6b6cee025824bd79936ab89cebe5420a8ff2cf6b4",
- "source_sha256": "83576fd265df0ddc41bb461dd3e7b8429f90fa9100c7822aacb6ff40f34456d7",
- "round": 2,
+ "translation_sha256": "996fb26c0c4777e8ba785a959f8de3cd4bf97a7b7a867b1d1c782f53c2b7c94e",
+ "source_sha256": "07e69e8974e928adf999f4ef603ca460f281f5a14e68f898785b1cb0da48eebb",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 146568,
- "tokens_in": 39276,
- "tokens_out": 9028,
- "cost_usd": 0.0844,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 174722,
+ "tokens_in": 47321,
+ "tokens_out": 18397,
+ "cost_usd": 0.2786,
  "usage": {
-  "prompt_tokens": 39276,
-  "completion_tokens": 9028,
-  "total_tokens": 48304,
+  "prompt_tokens": 47321,
+  "completion_tokens": 18397,
+  "total_tokens": 65718,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7000,
+   "reasoning_tokens": 6578,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The search description drops the main qualification, and several passages obscure what was measured, what was compared, or what the corrected data show.",
+ "verdict": "Only after the fixes below. The translation reverses a question about fees, presents several findings about the amount of bitcoin as findings about spending frequency, and makes some statistical comparisons and validation limits harder to interpret. Several chart texts and the search description also need to identify their subject clearly when read on their own.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "“Küçük parçalar” does not identify the pieces as bitcoin when the title appears on its own. “Harcanıyor” also replaces the source’s broader wording about movement.",
-   "fix": "Küçük bitcoin parçaları daha sık hareket ediyor; bitcoin genelinde ise hareket azaldı"
+   "segment": 2,
+   "problem": "The standalone description opens with the unexplained “küçük coin'ler” and leaves the reader to supply what “yaşın ne kadarını açıkladığı” refers to.",
+   "fix": "Son dönemde, az miktarda bitcoin içeren coin'ler (ayrı bitcoin parçaları), 2013–16'da aynı yaşta olan coin'lere göre daha sık harcandı. Toplamda daha az bitcoin harcandı; coin yaşının bu düşüşün ne kadarını açıkladığı netleşmedi."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "“Nedeni belirsiz” says the cause is unknown. The English leaves a narrower question unresolved: how much of the slowdown is attributable to the coins being older. “Parçalar” also fails to name bitcoin pieces explicitly in this standalone description.",
-   "fix": "Küçük bitcoin parçaları (0,01 BTC'nin altındakiler), 2013–16'da aynı yaştaki bitcoin parçalarının harcandığından daha sık harcanıyor. Bitcoin genelinde ise harcama azaldı; bu düşüşün ne kadarının yalnızca parçaların yaşlanmasından kaynaklandığı henüz belirlenemedi."
+   "severity": "major",
+   "segment": 5,
+   "problem": "At the first explanatory use, “bir harcama her zaman bir ödeme değildir” says what a spend need not be but does not say what it records: a coin being moved. In Turkish, “harcama” ordinarily suggests expenditure.",
+   "fix": "… çünkü bir coin'in (ayrı bir bitcoin parçasının) her harcanışı herkese açık bir kayıtta yer alır. Burada harcanmak, coin'in taşınması demektir; bu hareket her zaman bir ödeme değildir."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 26,
-   "problem": "“Başlangıç referans dönemi” introduces an unexplained label. The standalone alt text does not identify the years used for the age-matched comparison, although segment 25 supplies them.",
-   "fix": "2014–2026 çizgi grafiği: bitcoin parçalarının tutarına göre, parça başına yıllık harcama sayısının 2013–16'daki aynı yaştaki parçalara kıyasla farkı. 0,01 BTC'nin altındaki parçalarda fark 2018'den itibaren sıfırın üzerinde ve 2023–25'te yaklaşık +0,18; daha büyük parçalarda sıfıra yakın veya sıfırın altında."
+   "segment": 9,
+   "problem": "The standalone finding leaves “küçük Bitcoin coin'leri” unexplained. A reader can take “küçük” to describe a type of coin rather than the amount of bitcoin in each piece.",
+   "fix": "<b>Son dönemde, az miktarda bitcoin içeren coin'ler (ayrı bitcoin parçaları), toplamda daha az bitcoin harcanmasına rağmen 2013–16'da aynı yaşta olan coin'lerden daha sık harcanıyor; bunun nedeni netleşmedi.</b>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 31,
-   "problem": "“Başlangıç referans dönemi” introduces the same unexplained label in the second copy of the alt text.",
-   "fix": "2014–2026 çizgi grafiği: bitcoin parçalarının tutarına göre, parça başına yıllık harcama sayısının 2013–16'daki aynı yaştaki parçalara kıyasla farkı. 0,01 BTC'nin altındaki parçalarda fark 2018'den itibaren sıfırın üzerinde ve 2023–25'te yaklaşık +0,18; daha büyük parçalarda sıfıra yakın veya sıfırın altında."
+   "segment": 12,
+   "problem": "“Küçük Bitcoin coin'leri” has the same standalone ambiguity as the finding sentence. “Harcandı” also moves the English recent-period present into a completed past.",
+   "fix": "Son dönemde, az miktarda bitcoin içeren coin'ler (ayrı bitcoin parçaları), toplamda daha az bitcoin harcanmasına rağmen 2013–16'da aynı yaşta olan coin'lerden daha sık harcanıyor; bunun nedeni netleşmedi."
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 38,
-   "problem": "“Diğer iki büyüklük sınıfından yüksek olanınkinin” can make the comparator sound like the class with the larger bitcoin amounts. The +0.22 is a gap against the higher of the two other classes’ age-adjusted results, per coin per year.",
-   "fix": "Küçük coin'ler ile diğer tutar grupları arasındaki fark, son çalıştırmadan önce belirlediğimiz eşiği geçti (küçük coin'lerde, aynı yaş için 2013–16'ya kıyasla yıllık ek harcama sayısı, diğer iki tutar grubundaki karşılık gelen değerlerin yüksek olanını coin başına yılda +0,22 aştı; aralık +0,14 ile +0,33)."
+   "segment": 13,
+   "problem": "“Eskiden var olan bitcoin'in … bunun yaklaşık üçte ikisine” can make both ratios refer to the bitcoin that existed in 2016–17. The comparison is with the stock in existence in each period.",
+   "fix": "2016–17'de bir yılda harcanan bitcoin miktarı, o dönemde var olan bitcoin miktarının neredeyse tamamına denkti; son dönemde ise bir yılda harcanan miktar, o dönemde var olan bitcoin miktarının yaklaşık üçte ikisine denk geliyor."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 63,
-   "problem": "“Mevcut coin'lerden ... bu coin'lerdeki” can make a standalone chart subtitle sound as though it refers to different cryptoassets, rather than separate pieces of bitcoin. That obscures the denominator.",
-   "fix": "Mevcut bitcoin parçalarından yılda harcanan miktarın bu parçalardaki toplam bitcoin miktarına oranı, 2012–2026"
+   "segment": 15,
+   "problem": "“Zayıf bir temele dayanıyor” can suggest a weak basis for the study, whereas the English immediately defines the small-coin result as thin because it barely cleared the check against chance. “Şansı dışarıda bırakmak için koyduğumuz denetim” obscures what was checked.",
+   "fix": "Küçük coin'lere ilişkin bulgunun desteği zayıf: rastlantıyı dışlamak için belirlediğimiz kontrolden kıl payı geçti."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 121,
-   "problem": "“Soldan sağa coin'ler yaşlanır” can read as the same coins aging over time. The horizontal axis instead groups coins by age; each line represents a separate period.",
-   "fix": "Soldan sağa doğru bitcoin parçalarının yaş grupları en gençten en yaşlıya sıralanır; çizginin daha aşağıda olması, parçalardaki bitcoin'in daha küçük bir payının harcandığını gösterir."
+   "segment": 21,
+   "problem": "“Herhangi bir sahibin” substitutes ownership for holding. The limitation is about people who hold bitcoin, not about establishing who legally owns it.",
+   "fix": "Bu, elinde bitcoin tutan herhangi birinin ne yaptığı hakkında hiçbir şey söylemez."
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 177,
-   "problem": "“2009'da yapılan harcamaları hiç düşmedi” does not clearly say that the loader failed to subtract those spends from the stock totals. It can be read as saying that its spending never fell.",
-   "fix": "Sürüm 2.1: dondurulmuş yükleyici, 2009'da yapılan harcamaları stok toplamlarından hiç çıkarmadı; bu nedenle 2010'dan itibaren yayımlanan her stok toplamı, zaten harcanmış 352.633 BTC içeriyor ve ihraç takvimine göre o tarihe kadar oluşturulmuş olması gereken bitcoin miktarını aşıyor."
+   "severity": "major",
+   "segment": 23,
+   "problem": "The standalone chart title “küçük coin'ler” does not name bitcoin or say in what sense the coins are small.",
+   "fix": "Az miktarda bitcoin içeren iki yaşındaki coin'ler şimdi 2013–16'ya göre daha sık harcanıyor"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 181,
-   "problem": "“2'lik bloklar” leaves the unit of the bootstrap block implicit on a page that also discusses Bitcoin blocks. “Aynı tohumlu döngü içinde çekiyor” also obscures that the same seeded loop resamples the additional period.",
-   "fix": "<b>Aralıklar nasıl okunur:</b> çeyrekler, her blok 2 çeyrek içerecek şekilde, dairesel kayan blok bootstrap yöntemiyle yeniden örneklenir; 2.000 yeniden örnekleme yapılır ve yüzdelik aralıklar hesaplanır. Ana kod, 2020–22 dönemindeki çeyrekleri de aynı rastgelelik tohumuyla başlatılan döngüde yeniden örnekler (harici incelemenin 3. bulgusu); yalnızca belirtilen üç dönemi yeniden örnekleyen kontrol, v1 aralıklarını 0,01'den az değiştirdi."
+   "segment": 24,
+   "problem": "“Coin boyutuna göre” leaves the standalone chart subtitle open to a reading about physical size or type and does not identify bitcoin.",
+   "fix": "İçerdikleri bitcoin miktarına göre coin'lerin 2013–16'ya kıyasla ne kadar daha sık harcandığı"
   },
   {
    "id": "F10",
    "severity": "critical",
-   "segment": 181,
-   "problem": "“Ve bu çözülmemiş okunurdu” obscures the sensitivity result: with four-quarter blocks, H3 would be classified as unresolved, not narrowly supported.",
-   "fix": "H3 blok uzunluğuna bağlıdır: (a) koşulunun alt sınırı bir çeyreklik bloklarla 0,063, dondurulmuş kuraldaki iki çeyreklik bloklarla 0,052 ve dört çeyreklik bloklarla 0,042'dir. Dört çeyreklik bloklar kullanılsaydı H3 hakkında sonuca varılamazdı; (b) koşulunun alt sınırı ise 0,135 ile 0,140 arasında kalır."
+   "segment": 25,
+   "problem": "“Aynı yaştaki 2013–16 coin'leri” can mean coins created in 2013–16, rather than coins that were the same age when observed in 2013–16. “Kaç kez daha fazla” can also be read as a multiple rather than a difference in annual counts.",
+   "fix": "2014'ten 2026'ya uzanan çizgi grafik, coin'leri içerdikleri bitcoin miktarına göre gruplandırıyor ve 2013–16'da aynı yaşta olan coin'lere kıyasla coin başına yılda kaç ek harcanma kaydedildiğini gösteriyor. 0,01 bitcoin'in altındaki grup 2018'den itibaren sıfırın üzerinde; 2023–25'te fark coin başına yılda yaklaşık +0,18. Daha fazla bitcoin içeren gruplar sıfıra yakın veya sıfırın altında kalıyor."
   },
   {
    "id": "F11",
    "severity": "critical",
-   "segment": 227,
-   "problem": "“2009'da yapılan harcamaları hiç düşmediğini” repeats the ambiguous wording about the loader error. The disclosure needs to state what was never deducted and from what.",
-   "fix": "Dondurulmuş yükleyicinin 2009'da yapılan harcamaları stok toplamlarından hiç çıkarmadığını; bu nedenle 2010'dan itibaren yayımlanan her stok toplamının, zaten harcanmış 352.633 BTC (2.887 çıktı) içerdiğini ve ihraç takvimine göre o tarihe kadar oluşturulmuş olması gereken bitcoin miktarını aştığını"
+   "segment": 30,
+   "problem": "The duplicate alt text again uses “2013–16 coin'leri,” which can mean a creation cohort, and “kaç kez daha fazla,” which can suggest a multiple rather than an additional annual count.",
+   "fix": "2014'ten 2026'ya uzanan çizgi grafik, coin'leri içerdikleri bitcoin miktarına göre gruplandırıyor ve 2013–16'da aynı yaşta olan coin'lere kıyasla coin başına yılda kaç ek harcanma kaydedildiğini gösteriyor. 0,01 bitcoin'in altındaki grup 2018'den itibaren sıfırın üzerinde; 2023–25'te fark coin başına yılda yaklaşık +0,18. Daha fazla bitcoin içeren gruplar sıfıra yakın veya sıfırın altında kalıyor."
   },
   {
    "id": "F12",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Yarım yıl” changes an incomplete year into half a year, contradicting the December 11 cutoff. “Aynı yaştaki 2013–16 coin'leri” can also be read as coins created in those years.",
+   "fix": "<b>Nasıl okunur:</b> Her çizgi, içerdiği bitcoin miktarına göre belirlenen bir coin grubunu gösterir. Sıfırın üzerinde, o gruptaki coin'ler 2013–16'da aynı yaşta olan coin'lerden daha sık harcanmıştır. Küçük coin'lere ait çizgi 2018'den itibaren her yıl sıfırın üzerindedir (2025'te coin başına yılda +0,21). İçi boş noktalar: 2026 verileri yalnızca 11 Aralık'a kadar olan dönemi kapsar."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“2013–16 coin'lerinin yaptığı” neither names the rate being subtracted nor makes clear that the comparator is coins observed at the same age during 2013–16.",
+   "fix": "Her yıl için coin başına harcanma sayısı: gözlenen sayıdan, 2013–16'da aynı yaşta olan coin'lerin coin başına yıllık harcanma sayısı çıkarılmıştır."
+  },
+  {
+   "id": "F14",
    "severity": "major",
+   "segment": 45,
+   "problem": "“Coin coin sayıldığında” and “düz bir yavaşlama” are conspicuous calques. They obscure the contrast between counting individual coins and what initially looks like an across-the-board slowdown.",
+   "fix": "Coin'ler tek tek sayıldığında, mevcut coin'ler eskisinden daha seyrek harcandı: 2016–17'de her 100 coin için yılda yaklaşık 60 harcanma, 2023–25'te ise yaklaşık 47 harcanma kaydedildi. İlk bakışta bu, genel bir yavaşlama gibi görünüyor."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 46,
+   "problem": "“Aynı yaştaki 2013–16 coin'leriyle” can turn the same-age historical comparison into a comparison with a cohort created in 2013–16.",
+   "fix": "Buna karşın, 2023–25'te küçük coin'ler, 2013–16'da aynı yaşta olan coin'lere kıyasla daha seyrek değil, daha sık harcandı."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 47,
+   "problem": "“Daha seyrek harcandı” makes the standalone title sound like the number of times coins were spent fell. The chart measures the amount of bitcoin spent per bitcoin already in existence, not the count of spends.",
+   "fix": "Önceki yıllardan kalan her bitcoin başına bir yılda harcanan miktar, son dönemde 2016–17'dekinden daha düşüktü"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Her 100 bitcoin içinden” makes the figures sound as if they track a fixed set of 100 BTC over a year. The chart expresses an annual rate per 100 BTC in existence. “Yalnızca coin'ler” does not tell a reader of the standalone alt text what the measure excludes.",
+   "fix": "2012'den 2026'ya düşüş gösteren çizgi grafik. Var olan her 100 bitcoin başına bir yılda harcanan miktar 2016–17'de 100'e yakındı, 2023–25'te ise yaklaşık 67 idi. Yaşı daha büyük coin'ler düşüşün bir kısmını açıklıyor. Ölçüm insanlara değil, coin'lere dayanıyor."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 54,
+   "problem": "The duplicate alt text likewise makes the annual rate sound like a fixed set of 100 BTC tracked through the year (“her 100 bitcoin içinden”) and leaves “Yalnızca coin'ler” unexplained.",
+   "fix": "2012'den 2026'ya düşüş gösteren çizgi grafik. Var olan her 100 bitcoin başına bir yılda harcanan miktar 2016–17'de 100'e yakındı, 2023–25'te ise yaklaşık 67 idi. Yaşı daha büyük coin'ler düşüşün bir kısmını açıklıyor. Ölçüm insanlara değil, coin'lere dayanıyor."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "“Yalnızca yaşlanan coin'ler” sounds like a subset of coins undergoing aging. The counterfactual changes the stock's age distribution while keeping the 2013–16 spending rates for each age.",
+   "fix": "Kesikli gri çizgi, her yaştaki coin'ler 2013–16'daki kadar sık harcansaydı, yalnızca yaş dağılımındaki değişimin ortaya çıkaracağı değeri gösterir. Bu varsayım altında, yaş dağılımındaki değişim tek başına düşüşün yaklaşık yarısını açıklardı; bu pay beşte ikiden düşüşün neredeyse tamamına kadar uzanabilir."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 69,
+   "problem": "“Geri döndürme biçimindeki (para üstü denir)” attaches the name “para üstü” to the method of returning the remainder rather than to the remainder itself.",
+   "fix": "Cüzdanların bir işlemden kalan tutarı, yani para üstünü, geri verme biçimindeki değişiklikler buna bir örnektir."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 70,
+   "problem": "“Bakmayı gerektirir” flattens the English conditional “would take” into an unqualified statement.",
+   "fix": "Bu olasılıkları birbirinden ayırmak isteseydik, küçük coin'leri hangi tür işlemlerin harcadığına ve burada kullanılmamış daha sonraki bir döneme bakmamız gerekirdi."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“Bitcoin miktarına göre de yaparız” can mean the same count is broken down by size. The English repeats the measurement by amount of bitcoin instead of by number of coins.",
+   "fix": "Aynı ölçümü coin sayısı yerine, harcanan coin'lerin içerdiği bitcoin miktarını esas alarak da yapıyoruz."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 75,
+   "problem": "“Söyleyemediklerimiz” can mean what the authors did not manage to say. The heading is about what the evidence does not allow them to say.",
+   "fix": "Neleri söyleyemeyiz?"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 78,
+   "problem": "At first use, “zincir” is not identified as Bitcoin's public record. The glossary requires a first-use gloss; here it matters because the sentence states what that record cannot reveal.",
+   "fix": "<b>Bir coin'in yaşı, elde tutma süresi değildir.</b> Bir kişinin kendi cüzdanları arasında taşıdığı coin'in yaşı sıfırlanır. Bitcoin'in herkese açık işlem kaydı olan zincir, bir kişinin bitcoin'i ne kadar süre elinde tuttuğunu göstermez."
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 83,
+   "problem": "“Ücret koşulları coin'lerin ne zaman hareket ettiğini değiştiriyor mu?” asks whether fees cause a change in the timing of moves. The English asks whether fee conditions change when the coins move.",
+   "fix": "Küçük coin'leri hangi tür işlemler eskisinden daha sık harcıyor ve bu coin'ler taşındığında ücret koşulları değişiyor mu?"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 84,
+   "problem": "“Kayıyor mu?” asks about an ongoing shift. “Did spending shift” asks whether a shift occurred.",
+   "fix": "Bir coin'in ilk yılı içinde, harcanma zamanı ilk haftalardan sonraki aylara kaydı mı?"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 85,
+   "problem": "“2027'nin ilk yarısında sınandığında” can specify when the test is run rather than which data it uses. The English identifies the unseen first-half data as the test set.",
+   "fix": "2027'nin ilk yarısına ait, henüz kimsenin görmediği verilerle sınandığında, yaşı daha büyük coin'ler yavaşlamanın en az yarısını açıklıyor mu?"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 91,
+   "problem": "Added “artık” suggests people used to hold for longer but have stopped doing so. The English simply asks whether the result means people are not holding longer.",
+   "fix": "Bu, insanların bitcoin'i daha uzun süre elinde tutmadığı anlamına mı geliyor?"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 92,
+   "problem": "“Yaşlanan coin'ler” blurs the distinction between a stock containing older coins and the passage of time for individual coins. “Daha az harcanması” can also suggest a smaller amount rather than lower spending at each age.",
+   "fix": "Zaten var olan coin'ler açısından çalışma, yavaşlamanın ne kadarının daha yüksek yaşlardaki coin'lerin payından, ne kadarının da her yaştaki coin'lerin daha seyrek harcanmasından kaynaklandığını netleştiremedi."
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 96,
+   "problem": "“Sahip” replaces the glossary term for “holder,” which is not necessarily the legal owner. This is part of the identification disclosure.",
+   "fix": "Hiçbir adres, işlem veya elinde bitcoin tutan kişi tespit edilmez."
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 98,
+   "problem": "“Sonraki her revizyon … yayımlanır” presents the publication procedure without preserving the English hypothetical “any later revision would be published.”",
+   "fix": "İleride bir revizyon yapılırsa, bu sürüm korunur ve revizyon tarihli yeni bir sürüm olarak yayımlanır."
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 101,
+   "problem": "The bracketed title omits “In 2014–25” and resolves “spent more” to frequency alone. “Her coin boyutunun ne kadar hareket ettiğini” then makes a size category itself the object that moves.",
+   "fix": "<b>Bağlam sağlar:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25'te büyük bitcoin coin'leri daha çok harcandı, ancak son dönemde fark azaldı]. O çalışma, her boyut grubundaki coin'lerin ne ölçüde hareket ettiğini ölçer. Bu çalışma ise mevcut coin'lerin yaş dağılımını her yaştaki harcanma oranlarından ayrı ele alır ve küçük coin'lerin aynı yaştaki coin'lere göre daha sık harcandığını bulur."
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 105,
+   "problem": "“En küçük coin boyutlarının hareket etme miktarı” makes size categories rather than coins move. The bracketed title again omits “In 2014–25” and narrows “spent more” to frequency.",
+   "fix": "2022'den sonra en az bitcoin içeren boyut gruplarındaki coin'lerin hareketindeki artış, küçük coin'lerin yaşlarına göre beklenenden daha sık harcanmasıyla aynı değişim mi? <span class=\"muted\"><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25'te büyük bitcoin coin'leri daha çok harcandı, ancak son dönemde fark azaldı] ile birlikte.</span>"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 118,
+   "problem": "“Harcanan değer × 4 ÷ o değer” can make the denominator the amount spent rather than the starting stock. “Diğer iki boyuttan büyük olanla fark” identifies the physically larger size class rather than the larger residual used by H3. “Planlanan ihracı” can be read as planned exports, and the first use of “sats” is unglossed.",
+   "fix": "Use “4 × çeyrek başında var olan çıktılardan çeyrek boyunca harcanan değer ÷ çeyrek başında var olan bu çıktıların toplam değeri”; “diğer iki boyut grubunun artık değerlerinden yüksek olanla fark +0,22”; “ihraç takvimine göre o tarihe kadar üretilmiş olması gereken bitcoin miktarını aşar”; and “1.000 sats değerinde veya daha yüksek değerli çıktılar (bir sat, bir bitcoin'in yüz milyonda biridir).”"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 120,
+   "problem": "“Eşikler … eşiklere karşı belirlendi” obscures which numbers were exploratory estimates and which were thresholds. “Geçersiz kılındı” overstates “is superseded,” and “değer hızı” does not identify the spending measure.",
+   "fix": "Use “değer bazında harcama hızı” for “value velocity.” Replace the first-run and threshold wording with “Grup başlangıcı yaklaşımıyla yapılan ilk çalıştırma, yerini çeyrek başında gerçekten var olan çıktıları esas alan verilerle hazırlanmış düzeltme kaydına bıraktı; ikisi de yayımlandı.” and “Protokolün de açıkladığı üzere, yaklaşık 0,7, 0,85 ve +0,18 olan keşif tahminleri görüldükten sonra bunlara karşılık gelen eşikler sırasıyla 0,5, 0,75 ve +0,05 olarak belirlendi.”"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 124,
+   "problem": "“Bu son değer netleşmedi olarak okunurdu” makes it sound as if the numerical lower bound is unresolved. It is the H3 outcome that would be classified that way under four-quarter blocks.",
+   "fix": "(a) koşulunun alt sınırı bir çeyreklik bloklarla 0,063, dondurulmuş iki çeyreklik bloklarla 0,052 ve dört çeyreklik bloklarla 0,042'dir; son durumda H3 sonucu “netleşmedi” olarak sınıflandırılırdı."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 125,
+   "problem": "“Yükseklik sırasında” fails to identify block-height order clearly; “2009 yükleyici hatası” can date the error rather than the spends it omitted; and “maddi bir şey” can limit the promised revision to financial changes. “Coinbase” is also unglossed at first use.",
+   "fix": "Use “coinbase işaretine (çıktının blok ödülü işleminden gelip gelmediğine) göre”; “Çeyrek sınırları, blok yüksekliği sırasını her zaman izlemeyen blok başlığı zamanlarından belirlendi”; “2009 harcamalarının düşülmemesine yol açan yükleyici hatasını ortaya çıkardı”; and “bu karşılaştırma önemli bir değişikliğe yol açarsa yeni bir sürüm yayımlanır.” Keep <code>validation_ok</code> unchanged."
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“Sıralar” turns classification into ranking, and “çürüttüğünde” raises the threshold for a status change from contradictory evidence to refutation.",
+   "fix": "Use “sınıflandırma, sonuçları önceden belirlenmiş kurallara göre sınıflara ayırır” and “Durum ancak sonraki kanıtlar bir bulguyu yeniden elde ettiğinde, bulguya bir sınırlama getirdiğinde ya da bulguyla çeliştiğinde değişir; bu rapor hiçbir zaman yeniden yazılmaz.”"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 131,
+   "problem": "“Diğer iki boyut sınıfının büyük olanıyla” identifies the class containing larger outputs. The +0.22 comparison under the stated H3 rule is to the higher residual of the two other classes.",
+   "fix": "Diğer iki boyut sınıfının artık değerlerinden yüksek olanla fark +0,22 idi (+0,14 ila +0,33)."
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 133,
+   "problem": "“Eşik … karşılanmadı ve çürütülmedi” treats the threshold itself as something that could be refuted. The interval does not meet the lower-bound criterion, but it does not rule out a share of at least half. “Değer hızı” also leaves the measured rate unidentified.",
+   "fix": "Yalnızca yaşlanma, değer bazında harcama hızının 2016–17'den 2023–25'e düşüşünün 0,54'ünü (0,39–0,96) öngörür. Alt sınırın en az 0,5 olması koşulu karşılanmadı, ancak payın en az 0,5 olması da dışlanmadı. 27 belirtimin 12'sinde tahmin yarıya eşit veya yarının üzerindeydi."
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 134,
+   "problem": "“Değer hızı” can read as the rate at which value changes, rather than spending velocity measured by value.",
+   "fix": "2013–16 yaş dağılımında, 2023–25'te değer bazında harcama hızı 2016–17 düzeyinin 0,82'sidir (0,68–0,99); ne &quot;önemli bir düşüş olmadığı&quot; (en az 0,75) ne de &quot;önemli bir düşüş olduğu&quot; ortaya konmuştur."
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 148,
+   "problem": "“Çıkarım” names inference, a different claim type defined on this page. This section is about extracting data.",
+   "fix": "Veri kaynağı ve verilerin çıkarılması"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 150,
+   "problem": "“Çıkarım” mislabels extraction as inference. “1.000 bloklu kutu” also leaves the unit of grouping unclear in the description of the quarter-boundary correction.",
+   "fix": "<b>Verilerin çıkarılması:</b> Her işlem bir kez taranır. Her çıktı; oluşturulduğu 1.000 blokluk grup, içerdiği bitcoin miktarı ve harcandığı çeyreğe göre kaydedilir. Blok grupları her takvim çeyreğinin başladığı noktada bölünür. Her çeyreğin başlangıç stoku ve çeyrek içindeki harcamalar bu kayıtlardan hesaplanır."
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 154,
+   "problem": "“Test pakette yeniden kurulabilir” is less clear than rebuilding it from the package, and “çıkarım” once again substitutes inference for the extraction step that can be rerun.",
+   "fix": "Dolayısıyla test paket kullanılarak yeniden oluşturulabilir ve verileri çıkarma işlemi bir tam düğümde yeniden çalıştırılabilir. Ancak bu işlemin ürettiği blok grubu düzeyindeki tablolar pakette yoktur."
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 155,
+   "problem": "“Çıkarımdaki bilinen eksikler” mislocates the disclosed gaps in inference rather than data extraction.",
+   "fix": "<b>Veri çıkarma işlemindeki bilinen eksikler</b> yukarıdaki “Doğrulama sınırları” bölümünde listelenmiştir; düğüm düzeyindeki mutabakat henüz yapılmamıştır."
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 159,
+   "problem": "“Tam çeyrek başlangıçları” can suggest full rather than partial quarters. The column is about using exact quarter boundaries to identify the starting stock.",
+   "fix": "Çeyrek başında gerçekten var olan çıktılar (bu sürüm)"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 160,
+   "problem": "“Kutu başlangıcı vekili” does not communicate how the first run approximated an output's creation date.",
+   "fix": "İlk çalıştırma (çıktının oluşturulma zamanı için blok grubu başlangıcı esas alındı)"
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 161,
+   "problem": "“Değer hızı” obscures the measured rate, “alt %95 sınırı” does not clearly name the lower endpoint of the 95% interval, and “nokta” does not identify a point estimate.",
+   "fix": "H1: Değer bazında harcama hızının 2016–17 → 2023–25 düşüşünde yalnızca yaşlanmanın öngördüğü pay. %95 aralığının alt sınırı ≥ 0,5 ise desteklenir; üst sınırı &lt; 0,5 ise desteklenmez; diğer durumlarda sonuç netleşmez. 27 belirtimin en az 18'inde nokta tahmini ≥ 0,5 ise sonuç sağlamdır."
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 164,
+   "problem": "“Sabit dağılımlı değer hızı” does not identify spending as the measure or age as the distribution held fixed.",
+   "fix": "H2: Sabit yaş dağılımında değer bazında harcama hızı, 2023–25 ÷ 2016–17."
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 165,
+   "problem": "“Yalnızca noktalar” is not an intelligible distinction between point estimates and interval-based results.",
+   "fix": "0,82 (0,68–0,99); 27/27 (yalnızca nokta tahminleri); <b>netleşmedi</b>"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 172,
+   "problem": "“Değer hızı” leaves the table's measure unclear, and “tam çeyrek başlangıçları” can be read as excluding partial quarters rather than identifying exact boundaries.",
+   "fix": "Dönemlere göre değer bazında harcama hızı (kesin çeyrek sınırlarıyla)"
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 182,
+   "problem": "“2.2'de eklenen kaynakçayla” says a bibliography was added; the source refers to the addition of earlier research, presented here as a discussion rather than a bibliography.",
+   "fix": "2.2'de eklenen önceki araştırmalar bölümüyle"
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 184,
+   "problem": "“Çeyrek başlangıcına denk gelen kutu” can mean a bin aligned with the boundary, rather than a bin that contains blocks on both sides of it. “Etiketli bir değişken” means a labeled variable, not an analysis variant.",
+   "fix": "Çeyrek sınırının hem öncesine hem sonrasına uzanan blok grubunu dışarıda bırakan bir ön kontrol H1'i 0,52'ye taşıdı. […] 2009 harcamalarını da düşen ve ayrıca etiketlenen uygulamada önemli bir fark görülmedi (H1 0,54, H2 0,81)."
+  },
+  {
+   "id": "F54",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“Maruziyetinin harcamalarından üç gün önce bittiğini” can mean the exposure ended before the spending took place. The caveat is that the time used to scale the rate ended three days before the spending tally ended. “Planlanan ihraç” and “red-team” also leave the issuance and review terms unclear.",
+   "fix": "Use “son çeyreğin oranını hesaplamak için kullanılan sürenin, harcamaların sayıldığı dönemin bitiminden üç gün önce sona erdiğini”; “ihraç takvimine göre o tarihe kadar üretilmiş olması gereken bitcoin miktarını aştığını”; and “ayrı bir kırmızı takım (red team) kontrolü.”"
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 187,
+   "problem": "“Hızlı harcamalarıyla birlikte” sounds like spending the coins themselves did. “Yaşlı coin'lerden kaynaklandığı daha net gösterdi” is also grammatically unclear about what the erroneous run made apparent.",
+   "fix": "Üç aylık bir dönemin başlamasından hemen sonra oluşturulan bazı coin'ler, dönemin başında zaten varmış gibi sayıldı; bu coin'lerin kısa süre içinde harcanması da hesaba katıldı. Bu, yavaşlamanın daha büyük olduğu ve daha belirgin biçimde yaşı büyük coin'lerden kaynaklandığı izlenimini verdi: yaklaşık dörtte üçü."
+  },
+  {
+   "id": "F56",
+   "severity": "critical",
+   "segment": 192,
+   "problem": "“Uygun çeyrek başlangıcı çıktıları” can mean outputs created at the quarter boundary, not eligible outputs already in existence then. “Hız” on its own also leaves the claimed literature contribution underspecified.",
+   "fix": "Okuduğumuz çalışmaların hiçbiri, çeyrek başında var olan ve ölçüme dahil edilme koşullarını karşılayan çıktıların harcama hızındaki uzun vadeli düşüşe referansa dayalı yaş standardizasyonu uygulamıyor; yöntem <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa'nındır (1955)</a>."
+  },
+  {
+   "id": "F57",
+   "severity": "critical",
+   "segment": 197,
+   "problem": "“Bu coin'lerin onda biri değerinde” and “onların %40'ı değerinde” allow a reading based on the number of coins rather than the bitcoin they contain, precisely the distinction the example is explaining.",
+   "fix": "Örneğin, bu coin'lerin içerdiği bitcoin miktarının onda biri çeyrek içinde harcanırsa, yıllık oran 0,4 olur. Bu hız yıl boyunca sürseydi, coin'lerin içerdiği bitcoin miktarının %40'ı bir yılda harcanırdı."
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 198,
+   "problem": "The heading “Küçük coin'ler” neither names bitcoin nor explains what makes the coins small.",
+   "fix": "Az miktarda bitcoin içeren coin'ler eskisinden daha sık harcanıyor"
+  },
+  {
+   "id": "F59",
+   "severity": "critical",
+   "segment": 199,
+   "problem": "“Aynı yaştaki 2013–16 coin'leriyle” can be read as a comparison with coins created in 2013–16 rather than coins observed at the same age during those years.",
+   "fix": "2013–16'da aynı yaşta olan coin'lerle karşılaştırıldığında, küçük coin'ler şimdi daha seyrek değil, daha sık harcanıyor."
+  },
+  {
+   "id": "F60",
+   "severity": "critical",
+   "segment": 200,
+   "problem": "“2013–16 coin'lerinden” can turn the historical comparison into a creation cohort. “0,01 ila 1 BTC'nin altındaki” does not state clearly that 0.01 BTC is an inclusive lower bound and 1 BTC an exclusive upper bound.",
+   "fix": "Use “2023–25'te, 0,01 BTC'nin altındaki coin'ler 2013–16'da aynı yaşta olan coin'lerden daha sık harcandı” and “Değeri en az 0,01 BTC olan ancak 1 BTC'nin altında kalan coin'ler.”"
+  },
+  {
+   "id": "F61",
+   "severity": "critical",
+   "segment": 201,
+   "problem": "“Diğer ikisinin büyük olanı” can mean the size class with the largest outputs rather than the class with the higher residual. “Dört çeyreklik çalıştırmalar” makes the sensitivity check sound like separate four-quarter runs, rather than resampling blocks of four consecutive quarters.",
+   "fix": "Use “küçük coin'lerin artık değeri, diğer iki grubun artık değerlerinden yüksek olanın yılda +0,22 üzerindeydi; aralık +0,14 ila +0,33” and “Aralığı art arda iki çeyrekten oluşan bloklar yerine dört çeyrekten oluşan bloklarla hesaplasaydık, alt sınır 0,042 olurdu ve sonuç netleşmezdi.”"
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 202,
+   "problem": "The heading uses “coin'ler” without making explicit that it means pieces of bitcoin; “coin'ler yaşlandı” can also suggest that the same set of coins was followed rather than that the stock got older.",
+   "fix": "Daha az bitcoin hareket ediyor ve bitcoin coin'lerinin yaş dağılımı daha yüksek yaşlara kaydı"
+  },
+  {
+   "id": "F63",
+   "severity": "critical",
+   "segment": 203,
+   "problem": "“Bu coin'lerin toplamı kadar değerdeydi” leaves count versus bitcoin amount unclear and drops “about as much,” making the prose an exact equality despite the stated 0.99 ratio.",
+   "fix": "Bitcoin miktarıyla ölçüldüğünde, 2016–17'de önceden var olan coin'lerden her yıl harcanan bitcoin miktarı, bu coin'lerin içerdiği toplam bitcoin miktarına yaklaşık eşitti (0,99 kat). 2023–25'te bu oran yaklaşık üçte ikiydi (0,63 kat)."
+  },
+  {
+   "id": "F64",
+   "severity": "critical",
+   "segment": 206,
+   "problem": "“Coin'lerdeki toplam bitcoin payı” can put “toplam” on the bitcoin in the old-coin group. The 21% and 39% are shares of all bitcoin.",
+   "fix": "2012'den 2026'ya katmanlı bant grafiği. Toplam bitcoin miktarının dört yıl veya daha uzun süredir harcanmamış coin'lerde bulunan payı 2016'da %21'den 2025'te %39'a yükseldi. Grafik insanları değil, coin'leri gösteriyor."
+  },
+  {
+   "id": "F65",
+   "severity": "critical",
+   "segment": 214,
+   "problem": "The duplicate alt text has the same ambiguous denominator in “coin'lerdeki toplam bitcoin payı.”",
+   "fix": "2012'den 2026'ya katmanlı bant grafiği. Toplam bitcoin miktarının dört yıl veya daha uzun süredir harcanmamış coin'lerde bulunan payı 2016'da %21'den 2025'te %39'a yükseldi. Grafik insanları değil, coin'leri gösteriyor."
+  },
+  {
+   "id": "F66",
+   "severity": "major",
+   "segment": 222,
+   "problem": "“En üstteki katmanlar, yani en yaşlı coin'ler, zamanla büyür” says or implies that the coins themselves get bigger. The layers represent rising shares.",
+   "fix": "En üstteki katmanların, yani yaşı en büyük coin'lerde bulunan bitcoin'in toplam miktar içindeki payı zamanla artıyor."
+  },
+  {
+   "id": "F67",
+   "severity": "major",
+   "segment": 234,
+   "problem": "“Bunun ne kadarının yalnızca yaşlı coin'ler olduğunu” equates a portion of the fall with a set of coins rather than asking how much the age distribution explains. “Daha az harcanıp” can also lose the frequency comparison established in the preceding sentence.",
+   "fix": "Use “Düşüşün ne kadarının yalnızca coin'lerin yaş dağılımındaki değişimle açıklanabileceğini görmek için iki karşılaştırma yaptık” and “Bu, aynı yaştaki coin'lerin eskisine göre daha seyrek harcanıp harcanmadığını gösterir.”"
+  },
+  {
+   "id": "F68",
+   "severity": "major",
+   "segment": 235,
+   "problem": "“Bunun ne kadarı yalnızca yaşlı coin'ler?” leaves the standalone heading's subject unstated and reads as an identity rather than a question about explanation.",
+   "fix": "Bitcoin harcamasındaki yavaşlamanın ne kadarı coin'lerin daha uzun süredir harcanmamış olmasıyla açıklanabilir? Netleşmedi"
+  },
+  {
+   "id": "F69",
+   "severity": "major",
+   "segment": 239,
+   "problem": "The standalone chart title “coin'lerin yaşlanması” and “harcamadaki düşüş” do not tell the Turkish reader that the chart is about the amount of bitcoin moved, not outlays or purchases.",
+   "fix": "Daha uzun süredir harcanmamış coin'lerin payındaki artış, harcanan bitcoin miktarındaki düşüşün %37 ile %60'ını açıklayabilir"
+  },
+  {
+   "id": "F70",
+   "severity": "major",
+   "segment": 240,
+   "problem": "“Coin yaşlanmasının açıklayabileceği düşüş payı, 27 gruplamada” does not identify what fell and sounds as if “coin yaşlanması” were an unexplained technical label.",
+   "fix": "27 gruplamada, coin'lerin yaş dağılımındaki değişimin harcanan bitcoin miktarındaki düşüşün ne kadarını açıklayabileceği"
+  },
+  {
+   "id": "F71",
+   "severity": "major",
+   "segment": 241,
+   "problem": "“Yaşa göre sıralama” suggests ranking rather than grouping into age bands. “Coin'lerin daha uzun süre bekleyerek açıklayabileceği” makes waiting something the coins do.",
+   "fix": "Nokta grafiğinde, bitcoin coin'lerini yaşa göre gruplandırmanın 27 yolunun her biri için bir nokta var. Her nokta %37 ile %60 arasına düşüyor: bu, daha uzun süredir harcanmamış coin'lerin payındaki artışın, harcanan bitcoin miktarındaki düşüşün ne kadarını açıklayabileceğine ilişkin tahmindir."
+  },
+  {
+   "id": "F72",
+   "severity": "major",
+   "segment": 247,
+   "problem": "The duplicate alt text likewise substitutes ranking for age grouping and casts coins as agents that wait and thereby explain the result.",
+   "fix": "Nokta grafiğinde, bitcoin coin'lerini yaşa göre gruplandırmanın 27 yolunun her biri için bir nokta var. Her nokta %37 ile %60 arasına düşüyor: bu, daha uzun süredir harcanmamış coin'lerin payındaki artışın, harcanan bitcoin miktarındaki düşüşün ne kadarını açıklayabileceğine ilişkin tahmindir."
+  },
+  {
+   "id": "F73",
+   "severity": "critical",
    "segment": 253,
-   "problem": "“Çıktısıyla birlikte yükleyicisi düzeltilmiş bir eşlik çalıştırması” describes a run, not the companion data and results available to download. Segment 227 explicitly identifies both artifacts.",
-   "fix": "yükleyici düzeltilerek elde edilen ek veri seti (2009'da yapılan harcamalar stok toplamlarından çıkarıldı; sürüm 2.1) ve bu veri setiyle üretilen sonuçlar"
+   "problem": "“Neredeyse hiç farklılaşmayan üç asgari coin boyutu” says the three cutoffs hardly differ. In context, it is their effect on the estimates that is small.",
+   "fix": "Her nokta bir çalıştırmayı gösterir: üç farklı referans dönemi ve sonuçları çok az değiştiren üç farklı asgari coin boyutu kullanılmıştır."
+  },
+  {
+   "id": "F74",
+   "severity": "major",
+   "segment": 258,
+   "problem": "“Çalıştırılan değişkenler” means variables run, not variants of the analysis run.",
+   "fix": "Çalıştırılan analiz varyantları"
+  },
+  {
+   "id": "F75",
+   "severity": "critical",
+   "segment": 266,
+   "problem": "“Daha sık harcanıyor” says old coins are spent more frequently by count. The finding introduced here concerns the share of the bitcoin in those coins that was spent.",
+   "fix": "Yaşı daha büyük coin'lerdeki bitcoin'in eskisine göre daha büyük bir payı harcanıyor"
+  },
+  {
+   "id": "F76",
+   "severity": "critical",
+   "segment": 267,
+   "problem": "“Yaşlı coin'ler eskisinden daha sık harcanıyor” describes a frequency finding; the immediately following 2% and 22% refer to shares of bitcoin value, not counts of spends.",
+   "fix": "Testlerin parçası olmayan, yalnızca betimleyici bir örüntü daha var: Yaşı daha büyük coin'lerin içerdiği bitcoin'in eskisine göre daha büyük bir payı harcanıyor."
+  },
+  {
+   "id": "F77",
+   "severity": "critical",
+   "segment": 268,
+   "problem": "“Daha sık … daha seyrek” makes both comparisons about event frequency. The chart compares shares of bitcoin value spent per year.",
+   "fix": "Yıllardır harcanmamış bitcoin'in yılda harcanan payı eskisinden daha yüksek, ancak yeni bitcoin'inkinden daha düşük"
+  },
+  {
+   "id": "F78",
+   "severity": "major",
+   "segment": 269,
+   "problem": "“Beklemiş coin'ler” leaves the standalone subtitle unclear about whether four to eight years measures an owner's holding time or time without an on-chain spend.",
+   "fix": "Dört ila sekiz yıldır harcanmamış coin'lerdeki bitcoin miktarının bir yılda harcanan payı"
+  },
+  {
+   "id": "F79",
+   "severity": "critical",
+   "segment": 286,
+   "problem": "“Hiçbir coin” turns “almost no coin” into an absolute zero. “Daha seyrek harcanmış” also misidentifies the vertical axis as spend frequency rather than the spent share of value.",
+   "fix": "Soldan sağa coin'lerin yaşı artar; çizginin daha aşağıda olması, bir yılda harcanan bitcoin payının daha düşük olduğunu gösterir. […] 2013–16'da henüz sekiz yaşına ulaşmış coin neredeyse yoktu."
+  },
+  {
+   "id": "F80",
+   "severity": "critical",
+   "segment": 299,
+   "problem": "“Aynı yaştaki 2013–16 coin'leri” can imply coins created in 2013–16. The bold chart title also repeats the standalone “küçük coin'ler” without identifying bitcoin.",
+   "fix": "<b>Az miktarda bitcoin içeren iki yaşındaki coin'ler şimdi 2013–16'ya göre daha sık harcanıyor.</b> Her çizgi, içerdiği bitcoin miktarına göre belirlenen bir coin grubunu gösterir. Sıfırın üzerinde, o gruptaki coin'ler 2013–16'da aynı yaşta olan coin'lerden daha sık; sıfırın altında ise daha seyrek harcanmıştır."
+  },
+  {
+   "id": "F81",
+   "severity": "critical",
+   "segment": 300,
+   "problem": "The repeated chart title “daha seyrek harcandı” again describes frequency rather than the chart's annual rate by amount of bitcoin.",
+   "fix": "<b>Önceki yıllardan kalan her bitcoin başına bir yılda harcanan miktar, son dönemde 2016–17'dekinden daha düşüktü.</b>"
+  },
+  {
+   "id": "F82",
+   "severity": "critical",
+   "segment": 304,
+   "problem": "“Bakmayı gerektirir” turns “would take” into an unqualified statement.",
+   "fix": "Bu olasılıkları birbirinden ayırmak isteseydik, küçük coin'leri hangi tür işlemlerin harcadığına ve ücret koşullarına, ayrıca burada kullanılmamış daha sonraki bir döneme bakmamız gerekirdi."
+  },
+  {
+   "id": "F83",
+   "severity": "major",
+   "segment": 306,
+   "problem": "“Çoğunlukla” can assert that a majority of interpretations take this form; the English says only “often.”",
+   "fix": "Daha az bitcoin hareket ettiğinde, bu durum sık sık insanların daha fazla bitcoin biriktirdiği veya elinde tuttuğu şeklinde yorumlanır."
+  },
+  {
+   "id": "F84",
+   "severity": "major",
+   "segment": 307,
+   "problem": "“Belirli bir sahibi” substitutes ownership for holding. The investment disclosure “bitcoin'e bir yatırım olarak bakışı da ifade etmez” also leaves whose view is excluded unclear.",
+   "fix": "Bu sonuç, elinde bitcoin tutan herhangi bir kişinin ne yaptığı hakkında hiçbir şey söylemez ve bitcoin'in yatırım olarak nasıl değerlendirilmesi gerektiğine ilişkin bir görüş içermez."
+  },
+  {
+   "id": "F85",
+   "severity": "major",
+   "segment": 310,
+   "problem": "“Coin'lerinin üzerinde oturduğunu” is a literal, misleading rendering of holding without moving. “Netleşmemiş bir yarı” obscures the distinction between an estimate near half and an unresolved outcome.",
+   "fix": "Daha az bitcoin hareket etmesinin, elinde bitcoin tutan kişilerin kendi coin'lerini hareket ettirmediğini gösterip göstermediğini sorarak başladık. İlk çalıştırma, yavaşlamanın büyük bölümünü yaşı daha büyük coin'lerle açıkladı. Her dönemin başında hangi coin'lerin gerçekten var olduğunu tam olarak sayınca tahmini pay yaklaşık yarıya indi ve sonuç netleşmedi. Küçük coin'lere ilişkin sonuç düzeltmeden sonra da değişmedi."
+  },
+  {
+   "id": "F86",
+   "severity": "critical",
+   "segment": 335,
+   "problem": "“Zaman damgası sırayı göstermez” says the timestamp does not show the order at all, rather than that it does not prove the order. “Bildirimi” can also be mistaken for a notice instead of the manifest file.",
+   "fix": "<b>Protokol:</b> P016c ve manifest dosyası <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#protocol\">protokol klasöründe</a>. Protokol çalıştırmadan önce iç kayıtlarımızdaki bir commit ile donduruldu; dışarıdan biri bu tarihi doğrulayamaz. Bitcoin zaman damgası çalıştırmadan sonra, 13 Aralık 2026'da oluşturuldu; dolayısıyla bu damga protokolün çalıştırmadan önce dondurulduğunu kanıtlamaz. Eşikler, keşif tahminleri görüldükten sonra belirlendi."
+  },
+  {
+   "id": "F87",
+   "severity": "major",
+   "segment": 339,
+   "problem": "“Adet ve değer” lists the two quantities but drops “against,” which describes a comparison performed during exploration.",
+   "fix": "Keşif (%1'lik örneklem, ardından blokzincirin tamamı; adet bazındaki ölçümün değer bazındaki ölçümle karşılaştırılması; elde kalma)"
+  },
+  {
+   "id": "F88",
+   "severity": "major",
+   "segment": 341,
+   "problem": "“Önceki araştırma kontrolleri” can mean earlier checks performed on this study. The source refers to checks of prior research.",
+   "fix": "Önceki çalışmaların incelenmesi: başlangıçta A aşaması, sonuç elde edildiğinde B aşaması ve çalışmanın katkısına ilişkin son kontrol"
+  },
+  {
+   "id": "F89",
+   "severity": "major",
+   "segment": 345,
+   "problem": "“Protokolün bildirimi” can be read as a public announcement. The timestamp applies specifically to the protocol's manifest.",
+   "fix": "Protokolün manifest dosyasına çalıştırmadan sonra eklenen Bitcoin zaman damgası"
+  },
+  {
+   "id": "F90",
+   "severity": "major",
+   "segment": 351,
+   "problem": "“Red-team kontrolü” leaves an unexplained English label in the review disclosure and departs from the fixed Turkish glossary.",
+   "fix": "… harici bir yapay zekâ incelemesi (OpenAI) ve ayrı bir kırmızı takım (red team) kontrolü (çalışmaya dahil olmayan bir Claude ajanı)"
+  },
+  {
+   "id": "F91",
+   "severity": "critical",
+   "segment": 354,
+   "problem": "“Maddi bir şeyi değiştirirse” can restrict the promise of a new version to financial or tangible changes. The English applies to anything material to the study.",
+   "fix": "Henüz yapılmadı. Bu karşılaştırma önemli bir değişikliğe yol açarsa yeni bir sürüm yayımlanır."
+  },
+  {
+   "id": "F92",
+   "severity": "major",
+   "segment": 360,
+   "problem": "“Değer harcama hızı” does not clearly name a spending velocity calculated by amount of bitcoin.",
+   "fix": "<a href=\"/methods/measures/#value-velocity-existing-stock\">Mevcut stokun bitcoin miktarı bazında harcama hızı</a> <span class=\"muted\">(sürüm 1)</span>"
+  },
+  {
+   "id": "F93",
+   "severity": "major",
+   "segment": 361,
+   "problem": "“Adet harcama hızı” does not say what is counted, obscuring the contrast with the value-based measure.",
+   "fix": "<a href=\"/methods/measures/#count-velocity-existing-stock\">Mevcut stokun coin sayısı bazında harcama hızı</a> <span class=\"muted\">(sürüm 1)</span>"
   }
  ],
  "could_not_verify": [
-  "Segment 100 does not state the reference date for “all the bitcoin ever created.” Segments 177, 182 and 227 point to cumulative issuance as of each stock date, but that timing is not explicit in segment 100.",
-  "The segment list does not identify which charts are shared and which are page-only, or show how the translated labels fit in the rendered charts."
+  "The rendered charts were not provided, so the placement and readability of the translated labels and their correspondence to the plotted series could not be checked.",
+  "The destinations of links outside the supplied page were not provided, so exact matches to their Turkish headings could not be verified.",
+  "The chart cited in segment 234 as “Older coins explain part of the slowdown” is not shown under that exact title in the supplied segments. The intended target and its published Turkish title could not be verified."
  ],
  "responses": {}
 }
