@@ -30,7 +30,7 @@
   {
    "kind": "text",
    "en": "<b>For example:</b> the file behind <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> has one row for each day. In a spreadsheet, pick out the 2025 rows for small amounts, add up three columns, do one small sum, and you arrive at 3.9%, the same figure the study reports.",
-   "tr": "<b>Zum Beispiel:</b> Die Datei zu <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Wird irgendetwas in Bitcoin bepreist, oder alles in Dollar?] hat eine Zeile für jeden Tag. Wählen Sie in einer Tabellenkalkulation die Zeilen von 2025 für kleine Beträge aus, addieren Sie drei Spalten, rechnen Sie eine kleine Formel, und Sie kommen auf 3,9 %, dieselbe Zahl, die die Studie nennt."
+   "tr": "<b>Zum Beispiel:</b> Die Datei zu <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Wird irgendetwas in Bitcoin bepreist, oder alles in Dollar?] hat eine Zeile für jeden Tag. Wählen Sie in einer Tabellenkalkulation die Zeilen von 2025 für kleine Beträge aus, bilden Sie für jede der drei Spalten eine eigene Summe und führen Sie eine kurze Rechnung aus. So kommen Sie auf 3,9 %, dieselbe Zahl, die die Studie nennt."
   },
   {
    "kind": "attr",
@@ -60,12 +60,12 @@
   {
    "kind": "text",
    "en": "Add up the columns <code>n</code>, <code>usd_near</code> and <code>usd_bg</code>.",
-   "tr": "Summieren Sie die Spalten <code>n</code>, <code>usd_near</code> und <code>usd_bg</code>."
+   "tr": "Bilden Sie für jede der Spalten <code>n</code>, <code>usd_near</code> und <code>usd_bg</code> jeweils die Summe."
   },
   {
    "kind": "text",
    "en": "Work out (<code>usd_near</code> minus half of <code>usd_bg</code>) divided by <code>n</code>. You should get 3.9%: the share of these coins that were round in dollars, after correcting for chance, which is the figure in the study.",
-   "tr": "Berechnen Sie (<code>usd_near</code> minus die Hälfte von <code>usd_bg</code>) geteilt durch <code>n</code>. Sie sollten 3,9 % erhalten: den Anteil dieser Coins, die in Dollar rund waren, nach Korrektur um den Zufall, also die Zahl aus der Studie."
+   "tr": "Berechnen Sie (<code>usd_near</code> minus die Hälfte von <code>usd_bg</code>) geteilt durch <code>n</code>. Sie sollten 3,9 % erhalten: den um zufällige Treffer bereinigten Anteil der betrachteten Coins (einzelner Bitcoin-Stücke beliebiger Größe) mit einem in Dollar runden Betrag, also die Zahl aus der Studie."
   },
   {
    "kind": "text",
@@ -125,7 +125,7 @@
   {
    "kind": "text",
    "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
-   "tr": "Die Spalten <code>btc_round_*</code> schließen einander aus: Ein Output wird nur einmal gezählt, und zwar bei seiner größten runden Einheit. „Vielfaches von 10.000 sats“ ist die Summe der Spalten ab 10.000 aufwärts; „Vielfaches von 1.000 sats“ fügt <code>btc_round_1000</code> hinzu."
+   "tr": "Die Spalten <code>btc_round_*</code> schließen einander aus: Ein Output wird nur einmal gezählt, und zwar bei seiner größten runden Einheit. Ein sat ist ein Hundertmillionstel eines Bitcoins. „Vielfaches von 10.000 sats“ ist die Summe der Spalten ab 10.000 aufwärts; „Vielfaches von 1.000 sats“ fügt <code>btc_round_1000</code> hinzu."
   },
   {
    "kind": "text",
@@ -145,7 +145,7 @@
   {
    "kind": "text",
    "en": "The study's first finding reads: \"Among small outputs (under $100) in simple transactions in 2025, 3.9% were round in dollars (net of chance) and 2.0% were round to 10,000 sats.\" A further finding adds that 5.6% were multiples of 1,000 sats. Each of the examples below reproduces all three numbers.",
-   "tr": "Der erste Befund der Studie lautet: „Unter den kleinen Outputs (unter 100 $) in einfachen Transaktionen im Jahr 2025 hatten 3,9 % einen runden Dollarbetrag (nach Abzug des Zufalls) und 2,0 % waren Vielfache von 10.000 sats.“ Ein weiterer Befund ergänzt, dass 5,6 % Vielfache von 1.000 sats waren. Jedes der folgenden Beispiele reproduziert alle drei Zahlen."
+   "tr": "Der erste Befund der Studie lautet: „Unter den kleinen Outputs (unter 100 $) in einfachen Transaktionen im Jahr 2025 hatten 3,9 % (um zufällige Treffer bereinigt) einen runden Dollarbetrag und 2,0 % waren Vielfache von 10.000 sats.“ Ein weiterer Befund ergänzt, dass 5,6 % Vielfache von 1.000 sats waren. Jedes der folgenden Beispiele reproduziert alle drei Zahlen."
   },
   {
    "kind": "text",
@@ -220,7 +220,7 @@
   {
    "kind": "text",
    "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see payments made over Lightning or inside custodial accounts. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>Die Grenzen gelten auch für die Daten.</b> Die Tabelle zählt Outputs, Wechselgeld eingeschlossen, bewertet sie zu einem täglichen Schlusskurs und kann Zahlungen über Lightning (ein Zahlungsnetz außerhalb der Blockchain) oder innerhalb von Verwahrkonten nicht sehen. Jede Einschränkung im Abschnitt „Was die Studie nicht zeigt“ der Studie gilt für alles, was Sie daraus aufbauen."
+   "tr": "<b>Die Einschränkungen gelten auch für Auswertungen dieser Daten.</b> Die Tabelle zählt Outputs, Wechselgeld eingeschlossen, bewertet sie zu einem täglichen Schlusskurs und kann Zahlungen über Lightning (ein Zahlungsnetz außerhalb der Blockchain) oder innerhalb von Verwahrkonten nicht sehen. Jede Einschränkung im Abschnitt „Was die Studie nicht zeigt“ der Studie gilt für alles, was Sie daraus aufbauen."
   },
   {
    "kind": "text",
