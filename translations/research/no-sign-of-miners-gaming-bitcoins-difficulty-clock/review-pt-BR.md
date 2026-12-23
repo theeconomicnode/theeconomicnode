@@ -1,68 +1,50 @@
 # Translation review: /pt/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `248f2e3cb386190aedd2edabc9d8556c98f9fabb73f0e88018675f241149d9a3`; 22507 tokens in, 8917 out; about $0.13.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `6a633771e387ba79e132b3c8d4c5b2a56fec0e98b34997af18be2d2d70adc605`; 17188 tokens in, 8177 out; about $0.12.
 
-Segments reviewed this round: [2, 5, 6, 12, 16, 17, 23, 25, 26, 45, 46, 47, 48, 49, 50, 61, 72, 81, 82, 84, 95, 99, 101, 119, 121, 123, 127, 128, 132, 136, 140, 144, 150, 160, 208, 210, 215, 216, 228, 229, 230, 236, 246, 268, 270, 273, 274, 276, 278, 281, 283, 284, 286, 305, 337] (flagged last round or edited since; the others had no finding and were not changed).
+Segments reviewed this round: [2, 5, 45, 46, 81, 95, 101, 121, 132, 136, 140, 210, 215, 216, 228, 229, 268, 270, 273, 276, 278, 281, 284, 286] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fixes below. The description omits what the miners would be trying to influence and makes a key limitation ambiguous. The body also reverses the direction of the timestamp shift in one segment and sometimes describes the two timing measures as though both measured block pace.
+Only after the fixes below. The description obscures the purpose of the proposed behavior, and several passages need to distinguish what was measured from what was inferred or ruled out.
 
 ## Findings
 
-- **F1** (major, segment 2): The standalone description omits Bitcoin, and “mineradores freiem [...] para facilitar o ajuste” does not say what would slow down or that the aim is to make mining easier at the next difficulty adjustment.  
-  Proposed fix: De 2009 a 2026, não houve indício de que mineradores do Bitcoin tenham desacelerado a produção de blocos ou alterado os horários registrados neles para que o próximo ajuste de dificuldade tornasse a mineração mais fácil
-- **F2** (critical, segment 2): “Efeitos pequenos ou isolados não se excluem” can mean that the two kinds of effect are not mutually exclusive. The English says the evidence cannot rule them out.  
-  Proposed fix: não se pode descartar a ocorrência de efeitos pequenos ou isolados.
-- **F3** (major, segment 5): “Verificamos o ritmo da rede” names only block pace. The network-wide timing check also examined the times recorded on blocks.  
-  Proposed fix: Verificamos, para a rede como um todo, o ritmo de chegada dos blocos e os horários registrados neles.
-- **F4** (major, segment 45): In “o último dia antes do ajuste ficou perto de sua tendência”, “sua tendência” reads as a trend of the last day itself. The comparison is between the last day's pace and the trend for the period.  
-  Proposed fix: Mesmo assim, nos 470 períodos elegíveis desde dezembro de 2009, o ritmo de chegada dos blocos no último dia antes do ajuste ficou perto da tendência do respectivo período nas duas metades dos dados.
-- **F5** (major, segment 46): “Elevar o último dia” leaves unclear what would rise. It is the plotted value for that day relative to the trend, not the day itself or the rate at which blocks arrive.  
-  Proposed fix: Uma desaceleração antes do ajuste tenderia a deixar o valor do último dia mais acima da tendência, embora a reta absorva parte dessa elevação.
-- **F6** (critical, segment 81): The indicative “aceleraram” can present the other miners' acceleration as something that happened. Both groups' actions are part of the same hypothetical example.  
-  Proposed fix: Suponha que alguns mineradores tenham desacelerado enquanto outros, vendo uma mineração mais fácil pela frente, tenham acelerado.
-- **F7** (major, segment 95): “Diferem [...] nos horários que registram” can ask whether pools record different clock values, rather than whether they differ in how they time their blocks or assign timestamps around the reset.  
-  Proposed fix: Os pools de mineração, considerados individualmente, definem o ritmo de produção dos blocos ou atribuem horários a eles de maneiras diferentes perto do ajuste de dificuldade que ocorre a cada duas semanas, sem que a média de toda a rede revele essas diferenças?
-- **F8** (major, segment 101): “Medimos o ritmo médio da rede” describes a measurement of block pace, but the sentence reports a finding about recorded times. The English's “average timing” is not limited to pace.  
-  Proposed fix: Nos períodos testados, medimos, para a rede como um todo, o ritmo médio de chegada dos blocos e o deslocamento médio dos horários registrados neles. Não encontramos nenhum deslocamento médio relevante.
-- **F9** (critical, segment 121): “Sem escala” can mean the comparison quantity is dimensionless or has no scale. “Unscaled” says it is used without the scaling adjustment.  
-  Proposed fix: D2 = S menos a média da mesma quantidade, sem aplicar o ajuste de escala, nos blocos 1 a h−2 do período (posições contadas a partir de 0 no primeiro bloco do período, de modo que h = 2.015).
-- **F10** (major, segment 132): “Uma observação conta o que a cadeia [...] mostra” can mean that an observation recounts what happened. The English defines an observation as a count, in contrast to an interpretation.  
-  Proposed fix: uma observação apresenta uma contagem do que a cadeia de blocos (blockchain) do Bitcoin mostra
-- **F11** (major, segment 136): “Duas medidas de ritmo médio” classifies both measures as measures of pace. One concerns block pace; the other concerns the times recorded on blocks.  
-  Proposed fix: Na metade testada, as duas medidas para a rede como um todo — uma do ritmo de chegada dos blocos e outra dos horários registrados neles — não mostraram, em média, desaceleração nem deslocamento dos horários para mais tarde de magnitude economicamente relevante
-- **F12** (major, segment 140): “Tempos dos blocos” can be read as the recorded timestamps themselves. The inference about computing power is drawn from the intervals between blocks.  
-  Proposed fix: Os blocos chegam em momentos aleatórios, por isso inferimos o poder computacional a partir dos intervalos entre os blocos, em vez de observá-lo diretamente.
-- **F13** (critical, segment 210): “Eleva a medida [...] assim como mudanças [...] convenções [...] ou erros” extends the categorical present tense to the alternative explanations. The English introduces those explanations conditionally with “as would”.  
-  Proposed fix: Um intervalo maior até o último bloco ou menor depois dele eleva a medida sem que o relógio mude. O mesmo ocorreria com mudanças no poder computacional na transição entre períodos, convenções de horário de pools ou de modelos de bloco, ou erros em qualquer um dos carimbos de tempo vizinhos.
-- **F14** (major, segment 215): “Testamos diretamente a fronteira do período, pelas duas alavancas” can read as though the researchers operated two mechanisms. The English says they tested both kinds of timing behavior at the period boundary.  
-  Proposed fix: Testamos diretamente a transição entre períodos, tanto para a desaceleração na chegada dos blocos quanto para o deslocamento dos horários registrados neles,
-- **F15** (critical, segment 216): “Adiantamento de carimbos de tempo” normally means moving the recorded times earlier. The push studied here was toward later recorded times.  
-  Proposed fix: Entre os trabalhos que revisamos, não encontramos nenhum teste, com dados da cadeia, de desaceleração ou de deslocamento dos carimbos de tempo para mais tarde nos ajustes de dificuldade do Bitcoin; este estudo acrescenta um, para os 235 períodos elegíveis de número par, de 30 de dezembro de 2009 a 27 de novembro de 2026, com os menores efeitos relevantes fixados de antemão.
-- **F16** (major, segment 228): The standalone title leaves what slowed down implicit and uses the calque “ficaram bem aquém de importar” instead of stating plainly that both results fell well below the size that would matter.  
-  Proposed fix: No Bitcoin, a desaceleração dos blocos e o atraso nos horários registrados neles ficaram bem abaixo do que seria relevante
-- **F17** (major, segment 229): The word order in “quanto cada resultado atingiu, em percentual, do menor tamanho que importaria” obscures what the percentages are percentages of. Each result is shown relative to the size that would matter for that measure.  
-  Proposed fix: Em 235 períodos testados, cada resultado como porcentagem do menor efeito que seria relevante para sua medida
-- **F18** (major, segment 268): “Elevar o último dia” does not identify the value that would rise. The construction “embora [...] e [...] pudesse” also blurs the separate caveat that the trend could absorb a rise spread over earlier days.  
-  Proposed fix: Uma desaceleração antes do ajuste tenderia a deixar o valor do último dia mais acima da tendência, embora a reta inclua esse dia e absorva parte de uma elevação restrita ao fim. Uma elevação distribuída pelos dias anteriores poderia ser absorvida pela tendência.
-- **F19** (critical, segment 270): “Excluir zero não era uma decisão congelada à parte” can sound like a decision was put on hold. The limitation is that exclusion of zero was not fixed in advance as a separate decision criterion.  
-  Proposed fix: O intervalo exclui zero, mas a exclusão de zero não foi fixada de antemão como critério de decisão separado, e a metade de exploração não mostrou o mesmo padrão (−48 segundos, intervalo que inclui zero).
-- **F20** (major, segment 273): “Uma reta que passa pelos quatorze dias” can suggest that the line passes through all fourteen observed points. It is fitted using all fourteen days, and the last day's value is 1.4% above it.  
-  Proposed fix: Use “uma reta ajustada aos dados dos quatorze dias” nas duas ocorrências de “uma reta que passa pelos quatorze dias”.
-- **F21** (critical, segment 276): The indicative “aceleraram” can present the other miners' acceleration as observed. The English supposes both actions.  
-  Proposed fix: Suponha que alguns mineradores tenham desacelerado enquanto outros, vendo uma mineração mais fácil pela frente, tenham acelerado.
-- **F22** (major, segment 278): “Caso de fato não haja um efeito maior” adds “de fato” to a sentence that offers one possible reason for a possible absence. The study does not establish that a larger effect is absent.  
-  Proposed fix: Um problema de ação coletiva é uma possível explicação para a eventual ausência de um efeito maior.
-- **F23** (critical, segment 281): “Ritmo médio” covers block pace but not recorded times, and “um último carimbo de tempo 74 segundos mais tarde” can read as a single timestamp rather than the average result across the tested periods.  
-  Proposed fix: Nos 235 períodos testados, não encontramos, em média para a rede como um todo, desaceleração na chegada dos blocos nem deslocamento dos horários registrados para mais tarde de magnitude economicamente relevante. O único efeito mensurável foi que o horário registrado no último bloco de cada período ficou, em média, 74 segundos mais tarde do que o esperado, cerca de um oitavo do limiar. Não identificamos uma causa.
-- **F24** (major, segment 284): “O ritmo médio da rede [...] não mostrou [...] deslocamento dos horários registrados” makes pace sound like the measure used to assess both outcomes. The English summarizes two timing measures.  
-  Proposed fix: Nos períodos que testamos, não encontramos, em média para a rede como um todo, desaceleração na chegada dos blocos nem deslocamento dos horários registrados para mais tarde grande o bastante para importar.
-- **F25** (major, segment 286): “Se os próprios mineradores moldam o ritmo” narrows this study's question to block pace, dropping the question of whether miners also influence the times recorded on blocks.  
-  Proposed fix: Aqui, a pergunta era se os próprios mineradores influenciavam o ritmo de chegada dos blocos ou os horários registrados neles.
-- **F1@r1** (major, segment 1): The standalone question “Fizeram?” is clipped in Portuguese and leaves the action implicit.  
+- **F1** (critical, segment 2): “Alterem horários para facilitar o ajuste” leaves the recorded block times unnamed and suggests making the adjustment itself easier. The English asks whether miners acted to make mining easier at the next difficulty adjustment.  
+  Proposed fix: De 2009 a 2026, não encontramos indícios de que os mineradores do Bitcoin tenham desacelerado a mineração ou alterado os horários registrados nos blocos para que o próximo ajuste de dificuldade tornasse a mineração mais fácil. Não é possível descartar efeitos pequenos ou isolados.
+- **F2** (critical, segment 45): “Ritmo de chegada dos blocos” can be read as a rate, in which case a positive deviation would imply faster blocks. The percentages refer to deviations in the time the blocks took to arrive.  
+  Proposed fix: Mesmo assim, nos 470 períodos elegíveis desde dezembro de 2009, o tempo que os blocos levaram para chegar no último dia antes do ajuste ficou perto da tendência do respectivo período nas duas metades dos dados.
+- **F3** (major, segment 46): “Mais acima da tendência” implies that the last-day value would already be above trend without a slowdown. The English says only that a slowdown would tend to raise it.  
+  Proposed fix: Uma desaceleração antes do ajuste tenderia a elevar o valor do último dia, embora a reta absorva parte dessa elevação.
+- **F4** (major, segment 95): “Definem o ritmo de produção dos blocos” implies that pools set a production rate. The English asks more broadly whether individual pools act differently with respect to when their blocks are produced or what times are recorded on them.  
+  Proposed fix: Os pools de mineração, considerados separadamente, agem de maneiras diferentes quanto ao momento em que produzem seus blocos ou aos horários que registram neles, em torno do ajuste de dificuldade que ocorre a cada duas semanas, sem que a média da rede revele essas diferenças?
+- **F5** (critical, segment 101): “Medimos ... o deslocamento médio dos horários registrados” presents the shift itself as a direct measurement. The English says the study measured network-wide timing and found no meaningful average push.  
+  Proposed fix: Nos períodos testados, medimos os intervalos entre blocos e analisamos os horários registrados neles, na média da rede como um todo. Não encontramos deslocamento médio relevante desses horários para mais tarde.
+- **F6** (critical, segment 121): In “blocos até 977.759, 27 de novembro de 2026, fechado pelo bloco 977.760,” the referent of “fechado” is unclear. Block 977,760 closes the last confirmation period, not block 977,759.  
+  Proposed fix: períodos pares 16 a 484 para confirmação (235; blocos até 977.759, 27 de novembro de 2026; o bloco 977.760 encerra o último desses períodos)
+- **F7** (critical, segment 121): “Não foram fisicamente separados dos demais” describes how the data were grouped, not whether access was withheld. The disclosure distinguishes not computing the even-period results from not physically withholding the underlying data.  
+  Proposed fix: nenhum resultado de período par foi calculado antes do congelamento, mas não se impediu fisicamente o acesso aos dados dos períodos pares.
+- **F8** (major, segment 121): “Uma aproximação em segundos” can suggest an approximate measurement of an actual change, and “mudança medida de relógio” can sound like a change of clock. The English identifies S as a proxy, not a measurement of an actual clock adjustment.  
+  Proposed fix: S é um indicador indireto expresso em segundos, não uma medição de uma alteração no relógio:
+- **F9** (critical, segment 121): “Descartada” and “ambas seriam lidas como descartadas” can be read as rejecting the hypotheses outright. In context, “ruled out” is the classification against the predefined thresholds, not a finding that there was no effect at all.  
+  Proposed fix: Resultados (confirmação): H1 D1 = 0,0155 (intervalo de 95% −0,0074 a 0,0386), tempo 1,6% maior, efeito de magnitude relevante descartado; H2 D2 = 74 s (18 a 132 s), efeito de magnitude relevante descartado. Exploração: H1 −0,0080, H2 −48 s; ambos os resultados receberiam a mesma classificação: efeito de magnitude relevante descartado.
+- **F10** (major, segment 132): “Qualifica ... um achado” can mean characterizing or rating a finding. Here “qualifies” means that later evidence changes how the finding should be read by adding a qualification.  
+  Proposed fix: O status muda apenas quando evidências posteriores reproduzem um achado, mostram que ele precisa de ressalvas ou o contradizem; este relatório nunca é reescrito.
+- **F11** (major, segment 210): “Sem qualquer mudança de relógio” can mean without switching clocks. The point is that H2 can rise without anyone changing the clock time.  
+  Proposed fix: um intervalo maior até o último bloco ou um menor depois dele eleva a medida sem que o horário do relógio tenha sido alterado.
+- **F12** (major, segment 215): In “fechar o ataque time-warp por uma maioria do poder computacional,” the phrase beginning with “por” can attach to “fechar,” making the majority sound like the party preventing the attack rather than carrying it out.  
+  Proposed fix: medida proposta para impedir que mineradores com a maior parte do poder computacional realizem o ataque time-warp; não testamos se ela funcionaria.
+- **F13** (major, segment 216): “Economicamente relevantes” adds a qualification to “meaningful” that this sentence does not state. What was set in advance was the minimum size that would count as meaningful, not the effects themselves.  
+  Proposed fix: com os tamanhos mínimos dos efeitos considerados relevantes definidos de antemão.
+- **F14** (major, segment 228): In the standalone title, “atraso nos horários registrados” can be read as a delay in recording the times. The comparison concerns how much later the recorded times were, not how quickly they were entered.  
+  Proposed fix: No Bitcoin, tanto a desaceleração na chegada dos blocos quanto o deslocamento dos horários registrados para mais tarde ficaram bem abaixo do que seria relevante.
+- **F15** (major, segment 268): “Mais acima da tendência” implies that the last-day value would already be above trend without a slowdown. The English gives only the direction in which a slowdown would tend to move it.  
+  Proposed fix: Uma desaceleração antes do ajuste tenderia a elevar o valor do último dia, embora a reta inclua esse dia e absorva parte de uma elevação restrita ao fim.
+- **F16** (major, segment 273): “144 blocos, medidos pelos horários registrados” attaches the measurement to the blocks. The recorded times are used to measure how long the 144 blocks took to arrive.  
+  Proposed fix: Cada ponto representa um dia do período: o tempo que 144 blocos levaram para chegar, calculado a partir dos horários registrados e comparado com uma reta ajustada aos dados dos quatorze dias (que leva em conta a possibilidade de aumento do poder computacional durante o período).
+- **F1@r1@r2** (major, segment 1): The standalone question “Fizeram?” is clipped in Portuguese and leaves the action implicit.  
   Proposed fix: Os mineradores do Bitcoin poderiam desacelerar a rede se agissem juntos. Foi o que fizeram?
 
 ## Could not verify
 
-- Whether required glossary explanations appear at first use on the full page, or whether terminology is consistent with the omitted segments.
+- Segment 273: The English places “(+1.4%)” immediately after “pulls up,” so it is not unambiguous on its own whether the number refers to the last day's deviation from the fitted line or to how much the last day raises the line. The Portuguese chooses the former; the chart or underlying values were not supplied.

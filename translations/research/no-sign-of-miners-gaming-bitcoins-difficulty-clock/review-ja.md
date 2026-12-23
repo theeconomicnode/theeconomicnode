@@ -1,63 +1,40 @@
 # Translation review: /ja/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `ce55cce7dafc8f8557ecac5edf5f2bde7d06a2e1f6cfad0c99e6cd31b338ed30`; 21096 tokens in, 12169 out; about $0.16.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `8b5f90be73682b623b3b51bbaa00e9f7d549b2c62ce9f3477683c23d43a1c3d7`; 16510 tokens in, 9071 out; about $0.12.
 
-Segments reviewed this round: [1, 4, 5, 6, 7, 15, 16, 17, 25, 26, 27, 33, 39, 48, 72, 81, 85, 95, 99, 127, 129, 132, 146, 149, 157, 158, 162, 207, 208, 210, 212, 215, 220, 221, 227, 228, 246, 266, 267, 270, 273, 274, 276, 278, 281, 305, 311, 318] (flagged last round or edited since; the others had no finding and were not changed).
+Segments reviewed this round: [1, 81, 95, 127, 158, 162, 207, 208, 210, 215, 221, 227, 228, 246, 267, 270, 273, 274, 281] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fixes below. The title can be read as saying the miners actually slowed Bitcoin down. Several results also need to distinguish a change in block production from a shift in recorded timestamps, and to identify which half of the data was explored and which was tested.
+Only after the fixes below. The Japanese title needs to name Bitcoin, and the methods and results need clearer wording for what the timing thresholds measure, what the tests rule out, and when the first run was attempted.
 
 ## Findings
 
-- **F1** (critical, segment 1): 「遅らせられました」 can be read as saying the miners succeeded in slowing block production, rather than that they could have done so. The elliptical 「実際には？」 does not clearly ask whether they did.  
-  Proposed fix: ビットコインのマイナーには、協調してブロックの生成ペースを落とすという選択肢がありました。実際にそうしたのでしょうか？
-- **F2** (major, segment 81): 「少数のマイナーのグループ」 can mean one group made up of a few miners. The English supposes that a few distinct groups pushed recorded times.  
-  Proposed fix: あるいは、いくつかのマイナーのグループが記録された時刻を後にずらし、大半のグループはそうしなかったとします。
-- **F3** (critical, segment 81): 「平均を動かした可能性もあります」 suggests that a particular action may have occurred in the observed periods. The English states a limitation: a group could affect the average in a way these data cannot trace.  
-  Proposed fix: また、あるグループが、これらのデータでは追跡できない形で平均値に影響を与えることもあり得ます。
-- **F4** (major, segment 95): 「ブロック生成のタイミングや記録時刻には…違いがある」 asks only whether the timings differ. The English asks whether individual pools set those timings differently.  
-  Proposed fix: 二週間ごとのリセットの前後で、ブロックを生成するタイミングやブロックに書き込む時刻の決め方に、ネットワーク全体の平均では見えないようなプールごとの違いがあるのでしょうか。
-- **F5** (critical, segment 127): 「探索の半分」 and 「確認の半分自身」 can mean half of the exploration data and half of the confirmation data, respectively. Each benchmark uses the spread of one full half of the study data.  
-  Proposed fix: 凍結したプロトコルでは、探索に使った半分のデータのばらつきから凍結前に算出した目安を、H1 では 3.2%（対数で 0.032、正確に換算すると 3.3%）、H2 では 78 秒としています。凍結した分析では、確認に使った半分のデータそのもののばらつきから算出した同じ目安も報告しており、H1 では 3.4%（対数で 0.033）、H2 では 80 秒です。どちらの組も基準を大きく下回っています。違いは、データを二分したそれぞれの半分のばらつきによるもので、方法の変更によるものではありません。
-- **F6** (critical, segment 158): 「偶数の半分」 can mean half of the even-numbered items, rather than the half consisting of all eligible even-numbered periods. This obscures which data were used for the first run attempt.  
-  Proposed fix: 偶数番号の対象期間からなる半分のデータを使った、最初の実行の試みです。
-- **F7** (critical, segment 162): 「各難易度の期間」 can be read as grouping observations by difficulty value. The 14 windows are defined separately for each period between difficulty adjustments.  
-  Proposed fix: 難易度調整から次の調整までの各期間について、144 個のブロック間隔からなる区間を 14 個設けます（各区間は約一日分）：
-- **F8** (critical, segment 207): 「時計が動かされたこと」 suggests that someone adjusted the clocks. The English says the result does not establish any actual change in clocks, whether deliberate or not.  
-  Proposed fix: ゼロを含まないことは、事前に凍結したルールでは独立した判定基準ではなかったため、私たちはこれを、先に探索した半分のデータでは見られなかった基準未満の小さなずれとして報告するにとどめます。時計そのものに変化があったとも、その原因が分かったとも結論づけていません。
-- **F9** (critical, segment 208): 「最終日のブロック生成ペースが平均で 5.1% 遅くなっていました」 reads as an observed 5.1% drop in block production. The figure is the adjusted last-day excess on the H1 measure, not a raw change in pace.  
-  Proposed fix: 検定に使った半分のデータでは、H1 の指標で測った最終日のブロック生成ペースの減速は、調整後の平均で 5.1% でした（49 期間）。
-- **F10** (major, segment 210): 「隣り合うどちらかのタイムスタンプ」 suggests two timestamps adjacent to one another. The English refers to the two timestamps on either side of the last block.  
-  Proposed fix: 最後のブロックの直前または直後のブロックのタイムスタンプに誤りがある場合も同様です。
-- **F11** (critical, segment 215): 「前の日付をどこまで付けられるか」 describes a limit on calendar dates, rather than on the recorded time. 「制限するもので」 also leaves the proposal's conditional effect implicit.  
-  Proposed fix: <a href="https://bips.dev/54">コンセンサス・クリーンアップ提案（BIP 54）</a>が実施されれば、期間の最初のブロックに記録できる時刻が、前の期間の最後のブロックに記録された時刻よりどこまで前であってよいかが制限されることになります。これは、計算能力の過半によるタイムワープ攻撃を防ぐための提案ですが、実際に防げるかどうかは検定していません。
-- **F12** (major, segment 215): 「二つのてこの両方について」 reads as a reference to literal or undefined levers. It obscures the two mechanisms the study tested at the period boundary.  
-  Proposed fix: 私たちは、2009年12月30日から 2026年11月27日までの偶数番号の対象期間 235 件を使い（もう一方の半分は先に探索しました）、期間の境界で、ブロック生成の減速と記録時刻を後にずらすことの両方を直接検定しました。
-- **F13** (major, segment 215): 「私たちの調査は網羅的ではない」 can be read as a limitation of the empirical study. The English limits the claim to priority because the search for prior work was not exhaustive.  
-  Proposed fix: 先行研究を網羅的に探したわけではないため、この検定を行ったのが私たちが最初だとは主張しません。
-- **F14** (major, segment 221): 「そのあとに来る楽なマイニングは…すべてのマイナーに行きます」 makes it sound as though mining work is distributed to miners. The benefit is that mining becomes easier for all of them.  
-  Proposed fix: 稼働を続けたマイナーも含め、その後はすべてのマイナーにとってマイニングが容易になります。
-- **F15** (major, segment 227): 「それぞれのてこ」 does not identify the two mechanisms in Japanese, and 「傾向より 5% 遅い最終日」 makes the day itself, rather than block production on that day, the referent of the percentage.  
-  Proposed fix: 検定データを見る前に、ブロック生成の減速と記録時刻のずれについて、それぞれ意味を持つ最小の効果を基準として定めました。減速の基準は、最終日のブロック生成ペースが傾向より 5% 遅いことです。例として、最終日全体のブロック生成ペースが 5% 遅ければ（十四日のうち一日分の 5%）、次の難易度は約 0.36% 下がることになります。
-- **F16** (major, segment 228): On its own, 「記録時刻の遅れ」 can mean a delay in recording the time. The chart concerns how much later the timestamp written into the block was, not how late it was recorded.  
-  Proposed fix: ビットコインでは、ブロック生成の減速も、ブロックに記録された時刻の遅い方へのずれも、意味を持つ大きさにははるかに及びませんでした
-- **F17** (critical, segment 246): 「先に探索した期間のもう一方の半分」 can mean the other half of the periods that were explored. The grey rows represent the entire half that was explored first, distinct from the half used for the test.  
-  Proposed fix: オレンジ色の行は検定に使った半分の期間を、灰色の行はもう一方の半分を示します。先に探索したのは灰色の方です。
-- **F18** (critical, segment 267): 「その前の日々の傾向より平均で 1.6% 遅くなりました」 initially presents 1.6% as the direct comparison with the preceding trend. The number is the result after subtracting the equivalent mid-period measure. The translation also inserts 「記録された時刻で見て」 into this result sentence, where the English does not state it.  
-  Proposed fix: 各期間の最終日のブロック生成ペースが、それ以前の日々の傾向に比べてどれだけ遅かったかを測り、期間の中ほどで測った同じ指標を差し引くと、平均で 1.6% の減速でした（95% ブートストラップ区間 −0.7% から +3.9%）。
-- **F19** (critical, segment 270): 「探索の半分には」 can mean that the pattern was absent in only half of the exploration data. The English says it was absent in the exploration half as a whole.  
-  Proposed fix: 先に探索した半分のデータでは、同じパターンは見られませんでした（−48 秒、区間はゼロを含みます）。
-- **F20** (critical, segment 273): 「減速はありません」 reads as a present-tense categorical statement. The heading summarizes what was observed in the periods studied, not what always happens before a reset.  
-  Proposed fix: <b>リセット前に意味のある減速は見られませんでした。</b>
-- **F21** (critical, segment 273): 「最終日は次の期間の最初のブロックにつながります」 merely says the last day leads into the next period. The English specifies that the final day's measurement runs up to the first block of the next period.  
-  Proposed fix: 最終日の測定区間は、次の期間の最初のブロックまでです。
-- **F22** (major, segment 274): 「先の半分」 can suggest the chronologically earlier half. The split described elsewhere is not chronological; this is the half the researchers explored first.  
-  Proposed fix: 時代別の値は記述的なもので、各時代を個別には検定していません。先に探索した半分のデータでは、時代別の値が異なりました。
-- **F23** (critical, segment 281): 「最後のタイムスタンプの 74 秒の遅れ」 can be read as a measured delay in the last block or in recording its timestamp. The reported effect is that the timestamp written into the last block of each period was, on average, 74 seconds later than expected.  
-  Proposed fix: 測定できた唯一の効果は、各期間の最後のブロックに記録された時刻が、平均で予想より 74 秒後だったことです。このずれは基準の約八分の一で、原因は特定していません。
+- **F1** (major, segment 1): 「マイナーは」 drops “Bitcoin’s,” so the title no longer identifies its subject when read on its own.  
+  Proposed fix: ビットコインのマイナーが協調してブロック生成を遅らせることは可能です。実際にそうしたのでしょうか？
+- **F2** (major, segment 81): 「記録された時刻を後にずらし」 restricts the hypothetical to shifts toward later times. “Pushed recorded times” does not specify a direction in this example of what the network-wide average can hide.  
+  Proposed fix: あるいは、いくつかのマイナーのグループが記録する時刻をずらし、大半のグループはそうしなかったとします。
+- **F3** (critical, segment 158): 「タイムスタンプの裏付け」 recasts the attestation as evidence backing a timestamp. The attestation itself is both the event from which the two hours are counted and what the run gate checks.  
+  Proposed fix: <b>2026年12月15日、証明を行ってから二時間余り後：</b>偶数番号の対象期間からなる半分のデータで、初めて実行を試みました。先に証明を確認し、その確認が通った場合にだけ実行を許可する仕組みを介して行いました。分析はメモリー上で実行済みでしたが、出力フォルダーがなかったため、出力ファイルを開く段階で停止しました。
+- **F4** (major, segment 207): The bare label 「除外」 can read as exclusion of data or periods. “Ruled out” is a reading about an effect of the specified size, not about what was included in either half.  
+  Proposed fix: どちらの半分でも、両方の検定で、所定の大きさの効果は除外できると読めます。探索に使った半分は、二度目の検定ではありません。
+- **F5** (critical, segment 208): 「最終日のブロック生成ペースの減速は、調整後の平均で 5.1%」 leaves the comparison unstated. The 5.1% is the adjusted excess on H1 relative to the preceding trend, not a direct measure of how much block production slowed over the last day.  
+  Proposed fix: 検定に使った半分のデータ（49 期間）では、H1 の指標で測った最終日のブロック生成ペースは、調整後の平均で、それ以前の日々の傾向より 5.1% 遅くなっていました。
+- **F6** (major, segment 208): 「一つの時代はノイズが大きく」 can point to the one era just discussed. The limitation applies to estimates for individual eras generally.  
+  Proposed fix: 時代ごとに見ると推定値のばらつきが大きく、確認結果となるのは、検定対象の全期間をまとめた検定です。
+- **F7** (major, segment 215): 「ブロック報酬の半減」 can be read as halving total miner revenue per block, including fees. The halvings in this fee-dependent model refer to the newly issued portion of the block reward.  
+  Proposed fix: 2026 年の条件ではマイニングの空白は生じず、ブロック報酬のうち新規発行分の半減がさらに数回起きた後にだけ生じるという結果を得ました。
+- **F8** (critical, segment 227): 「600 秒先に押し上げられたタイムスタンプ」 does not clearly state which direction the 600-second threshold measures. “Forward” means that the timestamp shows a later time.  
+  Proposed fix: 記録時刻については、タイムスタンプを平均で 600 秒後の時刻にずらすことを基準にしました。この 600 秒は、連続する二つのブロックの通常の間隔です。
+- **F9** (critical, segment 246): 「特定した効果」 can mean an effect already detected or identified. The rule instead asks whether the interval rules out an effect of a specified size.  
+  Proposed fix: ある大きさの効果について、線全体がその大きさを示す位置より左にあれば、その効果は除外できると判断します。
+- **F10** (major, segment 270): 「ブロックは通常 600 秒間隔で届き」 describes blocks being received, which suggests network delivery rather than the spacing between blocks being produced.  
+  Proposed fix: ブロックは通常 600 秒間隔で生成されます。74 秒は、あらかじめ意味を持つ最小のずれと定めた 600 秒の約八分の一（12.3%）にすぎません。
+- **F11** (major, segment 274): 「年代別」 suggests calendar groupings, and 「ある時代の期間」 does not tell a reader what each bar groups. The eras are ranges of block heights, as defined in segment 208.  
+  Proposed fix: <b>ブロック高で分けた区分ごとのタイムスタンプのずれと基準：</b>各棒は、検定に使った半分のデータについて、同じ区分に入る期間のタイムスタンプのずれを平均したものです。基準を示す破線は 600 秒で、どの区分もそれをはるかに下回っています。区分ごとの値は記述的なもので、各区分を個別には検定していません。先に探索した半分では、区分ごとの値は異なりました。ここでいう「後の時刻」は、実際の時刻ではなく、周辺のブロックに記録された時刻を基準にしています。
+- **F12** (major, segment 281): 「平均のタイミング」「減速」「タイムスタンプの押し上げ」 do not clearly distinguish the two measurements in this standalone summary. After a sentence about miners slowing down, 「減速」 can be read as a direct measurement of miners’ activity rather than of block production.  
+  Proposed fix: 検定した 235 期間のネットワーク全体の平均では、経済的に意味のある大きさのブロック生成の減速も、タイムスタンプが後の時刻にずれる現象も見られませんでした。
 
 ## Could not verify
 
-- The excerpts do not show the page-wide order of first uses, so I could not verify first-use glossary compliance across the page.
-- The material does not identify every segment marked “text” that is reused outside the page. I assessed standalone wording where the segment's role was identifiable.
+- The excerpts do not establish whether loanwords such as 「チェーン」 are glossed at their first use on the page.
