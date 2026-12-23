@@ -1,148 +1,99 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "de",
- "translation_sha256": "bb1d5e6ce89d81bd05af459ed9b10ffba64f4ebf24cadc38aef326522964c4fd",
+ "translation_sha256": "d0febe052ed9ec713f8ca17d6feecd85017f3165ed1716edf5f22dc1179f6f13",
  "source_sha256": "07e69e8974e928adf999f4ef603ca460f281f5a14e68f898785b1cb0da48eebb",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 66604,
- "tokens_in": 15863,
- "tokens_out": 6985,
- "cost_usd": 0.1016,
+ "bytes_sent": 64764,
+ "tokens_in": 15359,
+ "tokens_out": 5176,
+ "cost_usd": 0.0825,
  "usage": {
-  "prompt_tokens": 15863,
-  "completion_tokens": 6985,
-  "total_tokens": 22848,
+  "prompt_tokens": 15359,
+  "completion_tokens": 5176,
+  "total_tokens": 20535,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5364,
+   "reasoning_tokens": 4125,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The German needs to distinguish the amount of bitcoin moved from how often outputs were spent, preserve the date range in both translated citations, and state the test threshold and chart denominator without inviting a different reading.",
+ "verdict": "Only after the fixes below. The linked study’s title turns a comparison of bitcoin amounts into one of spending frequency, and the explanation of the +0,22 result obscures that it is a difference between age-adjusted rates.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "In the standalone description, „kleine Coins“ does not identify the coins as pieces of bitcoin when they are introduced, and „als gleich alte 2013–16“ leaves the comparison group implicit.",
-   "fix": "Zuletzt wurden kleine Bitcoin-Coins öfter ausgegeben als gleich alte Bitcoin-Coins in den Jahren 2013–16. Insgesamt wurde weniger Bitcoin ausgegeben; wie viel das Alter erklärt, ist nicht geklärt."
+   "problem": "In the standalone description, „ausgegeben“ can be read as payment rather than movement on the blockchain, and „als gleich alte 2013–16“ leaves the earlier comparison group implicit.",
+   "fix": "Zuletzt wurden kleine Bitcoin-Coins öfter ausgegeben (auf der Blockchain bewegt) als gleich alte Coins im Zeitraum 2013–16. Insgesamt wurde weniger Bitcoin ausgegeben; wie viel das Alter erklärt, ist nicht geklärt."
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 101,
-   "problem": "The German title gloss replaces the explicit period with „im untersuchten Zeitraum“. The dates survive in the English link text but are missing from the German rendering.",
-   "fix": "[2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Unterschied aber geringer]"
+   "problem": "In the German translation of the linked title, „häufiger ausgegeben“ says that large coins were spent more often, but the linked study measures how much bitcoin moves. „Im untersuchten Zeitraum“ also omits the explicit 2014–25 period from the German title.",
+   "fix": "Replace the bracketed wording only: [2014–25 wurde bei großen Bitcoin-Coins mehr Bitcoin ausgegeben, zuletzt war der Unterschied aber geringer]."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 101,
-   "problem": "„Wie stark Coins jeder Größe bewegt werden“ does not clearly identify how much bitcoin moves. That distinction matters here because the next clause switches to how often coins were spent at a given age.",
-   "fix": "Die verlinkte Studie misst, wie viel Bitcoin in jeder Coin-Größenklasse bewegt wird;"
+   "severity": "critical",
+   "segment": 105,
+   "problem": "„Häufiger ausgegeben“ in the bracketed title turns the linked study’s amount-based result into a frequency result, blurring the very distinction the question asks about. „Im untersuchten Zeitraum“ also omits 2014–25 from the German title.",
+   "fix": "Replace the bracketed wording only: [2014–25 wurde bei großen Bitcoin-Coins mehr Bitcoin ausgegeben, zuletzt war der Unterschied aber geringer]."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 105,
-   "problem": "The German title gloss replaces „2014–25“ with „im untersuchten Zeitraum“, leaving German readers without the stated period in the translated title.",
-   "fix": "[2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Unterschied aber geringer]"
+   "segment": 192,
+   "problem": "„Verknüpften die Blockchain von Bitcoin mit Börsen“ can be read as a technical integration. The study linked activity recorded on the blockchain to exchanges and other intermediaries.",
+   "fix": "Replace „verknüpften die Blockchain von Bitcoin mit Börsen und anderen Intermediären“ with „ordneten Aktivitäten auf der Bitcoin-Blockchain Börsen und anderen Intermediären zu“."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 105,
-   "problem": "„Wie stark Coins der kleinsten Größen … bewegt werden“ obscures the question's contrast between a rise in how much bitcoin moves and a rise in how often small coins are spent relative to what their age predicts.",
-   "fix": "Ist der Anstieg der bewegten Bitcoin-Menge in den kleinsten Coin-Größenklassen nach 2022 dieselbe Veränderung wie die höhere Häufigkeit, mit der kleine Coins gegenüber der allein aufgrund ihres Alters erwarteten Häufigkeit ausgegeben werden?"
+   "severity": "critical",
+   "segment": 201,
+   "problem": "„Die Häufigkeit des Ausgebens [lag] um +0,22 pro Jahr höher“ presents +0,22 as a difference in observed spending frequency. It is the gap between the groups’ deviations from the rates expected on the basis of age alone, as specified in segment 118.",
+   "fix": "Replace the parenthesis with „(bei kleinen Coins war die Abweichung von der allein aufgrund des Alters erwarteten Rate um +0,22 pro Jahr größer als in der größeren der beiden anderen Größenklassen; Spanne +0,14 bis +0,33)“."
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 118,
-   "problem": "„Die bereits 2009 ausgegebenen Bitcoin-Beträge … vom Bestand abgezogen“ describes subtracting amounts rather than removing spent outputs from the stock. In an age-based calculation, the distinction matters: the error left previously spent outputs in the starting stock.",
-   "fix": "Der eingefrorene Loader hat die 2009 ausgegebenen Outputs nie aus dem Bestand entfernt, sodass jeder veröffentlichte Bestand ab 2010 noch 352.633 BTC in bereits ausgegebenen Outputs enthält und über der bis dahin planmäßig erzeugten Bitcoin-Menge liegt;"
+   "severity": "critical",
+   "segment": 269,
+   "problem": "„In vier bis acht Jahre alten Bitcoin-Coins“ does not make clear that the coins were already four to eight years old at the start of the one-year measurement window. A reader could include coins that reached that age during the year.",
+   "fix": "Anteil des Bitcoin-Betrags, der innerhalb eines Jahres ausgegeben wurde, bei Bitcoin-Coins, die zu Beginn dieses Zeitraums bereits vier bis acht Jahre alt waren"
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 118,
-   "problem": "„Die eingefrorene Ausgabe“ can mean a frozen edition of the publication. Here it is the original computed results that were retained alongside the corrected results.",
-   "fix": "Die eingefrorenen Berechnungsergebnisse bleiben so erhalten, wie sie veröffentlicht wurden."
-  },
-  {
-   "id": "F8",
    "severity": "critical",
-   "segment": 121,
-   "problem": "„Erreichen oder überschreiten“ explicitly allows equality in the general definition of the threshold. The English says the interval had to „clear“ it. The inclusive ≥ rule explicitly stated for H1 in segment 118 should not be generalized to every test.",
-   "fix": "Eine „Schwelle“ ist der Wert, den das Intervall einer Schätzung nach der jeweiligen Prüfregel überschreiten musste."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 182,
-   "problem": "„What survives the alternatives“ is left in English even though it identifies a table readers need to find on this page, not the title of a cited work.",
-   "fix": "Use the exact German table heading here. If it has not yet been set, use „Was bei alternativen Auswertungen Bestand hat“ both here and on the table."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 192,
-   "problem": "„Das gesonderte Anzahl-Ergebnis“ does not tell a German reader what is counted. The separate result is based on counting outputs rather than weighting them by their bitcoin amounts.",
-   "fix": "sowie das gesonderte Ergebnis, bei dem Outputs einzeln gezählt statt nach ihrem Bitcoin-Betrag gewichtet wurden."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 201,
-   "problem": "„Der Wert pro Jahr“ does not identify +0,22 as a difference in spending frequency, and „um mindestens 0,05 öfter“ leaves the unit of the second threshold unclear. Neither number is a bitcoin amount or a percentage increase.",
-   "fix": "Use „bei kleinen Coins lag die Häufigkeit des Ausgebens um +0,22 pro Jahr höher als in der größeren der beiden anderen Größenklassen, Spanne +0,14 bis +0,33“ and „Der Test verlangte außerdem, dass Coins aller Größen zusammengenommen und einzeln gezählt im Schnitt mindestens 0,05 Mal pro Jahr häufiger ausgegeben wurden, als allein aufgrund ihres Alters zu erwarten gewesen wäre.“"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 269,
-   "problem": "„Anteil ihres Bitcoin-Betrags“ can be read as the fraction of each individual coin that was spent. The denominator is the combined bitcoin amount in the four-to-eight-year age group. „Zuvor … nicht ausgegeben“ also states a period without spending rather than making the age group explicit.",
-   "fix": "Innerhalb eines Jahres ausgegebener Anteil am gesamten Bitcoin-Betrag in vier bis acht Jahre alten Bitcoin-Coins"
-  },
-  {
-   "id": "F13",
-   "severity": "major",
    "segment": 303,
-   "problem": "„Der Vergleich … übernimmt die Gewohnheiten jener Zeit“ sounds as if the comparison adopts those habits. The limitation is that the habits of 2013–16 are already reflected in the baseline used for comparison.",
-   "fix": "Und in die Vergleichswerte für 2013–16 gehen die Gewohnheiten jener Zeit bereits ein."
+   "problem": "„In die Vergleichswerte für 2013–16 gehen die Gewohnheiten jener Zeit bereits ein“ locates the effect in the historical values alone. The English limitation is about the comparison itself: choosing 2013–16 as the reference brings that period’s habits into the comparison.",
+   "fix": "Und wenn 2013–16 als Vergleichszeitraum dient, gehen die Gewohnheiten jener Zeit in den Vergleich ein."
   }
  ],
  "could_not_verify": [
-  "Whether „Validierungsgrenzen“ in segment 118 and the table reference in segment 182 match the exact German headings on the page.",
-  "Whether required first-use glosses occur at the first use on the full page; the intervening segments were not supplied.",
-  "Whether „the larger of the other sizes“ in segments 118, 131 and 201 means the physically larger size class or the class with the higher measured result. The German chooses the former, a reading supported by the wording of segment 131, but the protocol definition was not supplied."
+  "The excerpts do not show the first on-page uses of the glossary terms that require a gloss.",
+  "The actual German heading „Validierungsgrenzen“ and the German title of the table cited in segment 182 were not supplied, so exact matches could not be checked.",
+  "In segments 118 and 201, the English does not unambiguously identify whether „the larger“ means the larger coin-size class or the class with the larger residual. The German chooses the larger size class."
  ],
- "responses": {
-  "F9": "fixed: kept the English table title in quotes and added the German gloss in brackets; the table heading itself is not a segment of this file.",
-  "F2": "rejected: digits may not be added in bracket glosses (the dates 2014–25 already stand in the English link text); the gloss stays without a date.",
-  "F4": "rejected: digits may not be added in bracket glosses (the dates 2014–25 already stand in the English link text); the gloss stays without a date.",
-  "F1": "fixed in part: Bitcoin-Coins named; the comparison group is left as 'gleich alte 2013–16' to stay within the 160-character limit."
- },
+ "responses": {},
  "scope_segments": [
   2,
   101,
   105,
   118,
   121,
-  131,
   182,
   192,
-  195,
   201,
   269,
   303

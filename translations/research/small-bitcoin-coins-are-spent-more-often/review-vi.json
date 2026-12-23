@@ -1,100 +1,79 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "vi",
- "translation_sha256": "45b437de22628e20f2ee24f8138fc69948b8da2d6593590943f30346226f643d",
+ "translation_sha256": "9411264a5eaf4820077c10078366d82d58ca2c5441a405af807c1bee59fe7e38",
  "source_sha256": "07e69e8974e928adf999f4ef603ca460f281f5a14e68f898785b1cb0da48eebb",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 69021,
- "tokens_in": 16057,
- "tokens_out": 6258,
- "cost_usd": 0.0947,
+ "bytes_sent": 58618,
+ "tokens_in": 13661,
+ "tokens_out": 3668,
+ "cost_usd": 0.064,
  "usage": {
-  "prompt_tokens": 16057,
-  "completion_tokens": 6258,
-  "total_tokens": 22315,
+  "prompt_tokens": 13661,
+  "completion_tokens": 3668,
+  "total_tokens": 17329,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4997,
+   "reasoning_tokens": 3072,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description does not clearly distinguish how often individual coins were spent from how much bitcoin was spent, and the H1 methods summary specifies a bootstrap block length that the English does not give.",
+ "verdict": "Only after the fixes below. The Vietnamese description blurs the distinction between how often small coins were spent and how much bitcoin was spent, and it does not say exactly what remains unresolved about coin age.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Được chi tiêu … nhiều hơn” can mean that more bitcoin was spent, rather than that individual small coins were spent more often. “Bitcoin chi tiêu giảm” does not clearly name the separate measure, the total amount of bitcoin spent. The standalone description also leaves “coin” unexplained and does not say explicitly that the unresolved question concerns how much of that drop age explains.",
-   "fix": "Gần đây, những coin chứa ít bitcoin (mỗi coin là một phần bitcoin riêng lẻ) được chi tiêu (tức được chuyển đi, không nhất thiết để thanh toán) thường xuyên hơn so với những coin cùng độ tuổi trong giai đoạn 2013–16. Lượng bitcoin được chi tiêu thấp hơn; chưa xác định được độ tuổi của các coin giải thích được bao nhiêu phần của mức giảm này."
+   "problem": "“Được chi tiêu … nhiều hơn” can mean that a larger quantity was spent. The English compares how often small coins were spent with how often equally old coins were spent in 2013–16.",
+   "fix": "Gần đây, các coin nhỏ (những phần bitcoin riêng lẻ có giá trị nhỏ) được chi tiêu (tức được chuyển đi, không nhất thiết là để thanh toán) thường xuyên hơn so với các coin cùng độ tuổi trong giai đoạn 2013–16."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 118,
-   "problem": "“Quét cohort toàn chuỗi” leaves the English term “cohort” unexplained in Vietnamese, obscuring that the scan groups outputs by when they were created.",
-   "fix": "Replace “Từ một lần quét cohort toàn chuỗi” with “Từ một lần quét toàn bộ chuỗi theo các nhóm đầu ra phân theo thời điểm tạo”."
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Bitcoin chi tiêu giảm; vai trò của tuổi chưa rõ” does not clearly identify the amount of bitcoin as what fell, and it replaces uncertainty about how much of that fall coin age explains with a vague statement about the role of age.",
+   "fix": "Lượng bitcoin được chi tiêu ít hơn; chưa xác định được độ tuổi của coin giải thích bao nhiêu phần của mức giảm này."
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "segment": 118,
-   "problem": "“Bootstrap theo khối gồm hai quý” adds a two-quarter block length to the H1 interval. The English says “quarter-block bootstrap” without specifying that length here; the two-quarter comparison in segment 201 is for a different interval.",
-   "fix": "Replace “khoảng 95% theo bootstrap theo khối gồm hai quý: 0,39–0,96” with “khoảng ước lượng 95% tính bằng bootstrap theo các khối thời gian tính theo quý: 0,39–0,96”."
+   "problem": "“Những gì điều này được đối chiếu và những gì không được đối chiếu” is grammatically unclear and obscures that the referenced section identifies both what the scan was checked against and what it was not checked against.",
+   "fix": "xem mục “Giới hạn xác thực” để biết lần quét này đã được đối chiếu với những gì và chưa được đối chiếu với những gì"
   },
   {
    "id": "F4",
    "severity": "major",
    "segment": 201,
-   "problem": "“Dự đoán mù” can read as a blind guess. The limitation is that the prediction was not made without prior knowledge of the data: the researchers had already seen rough estimates when they chose the threshold.",
-   "fix": "Chúng tôi chọn ngưỡng đó sau khi đã thấy các ước lượng sơ bộ, nên đây không phải là một dự đoán được đưa ra trước khi xem dữ liệu."
+   "problem": "“Mô hình chi tiêu của coin nhỏ khác với các nhóm kích thước còn lại” compares a spending model with groups of coins. The finding is about a measured difference in how often coins in those groups were spent, not a difference between models.",
+   "fix": "Kết quả này cho thấy tần suất coin nhỏ được chi tiêu khác với tần suất tương ứng ở các nhóm kích thước còn lại."
   },
   {
-   "id": "F5",
-   "severity": "major",
-   "segment": 241,
-   "problem": "The standalone alt text leaves “coin” unexplained, so a Vietnamese reader could take “phân nhóm coin” to mean grouping different cryptocurrencies. “Đã tồn tại lâu hơn” also leaves out the sense of coins going longer without being moved.",
-   "fix": "Biểu đồ chấm có một chấm cho mỗi cách trong 27 cách phân nhóm theo độ tuổi của các coin (những phần bitcoin riêng lẻ). Mỗi chấm cho biết các coin chưa được chuyển đi trong thời gian dài hơn có thể giải thích bao nhiêu phần của mức giảm về lượng bitcoin được chi tiêu (tức được chuyển đi); tất cả các chấm đều nằm trong khoảng từ 37% đến 60%."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 247,
-   "problem": "The standalone alt text leaves “coin” unexplained, so a Vietnamese reader could take “phân nhóm coin” to mean grouping different cryptocurrencies. “Đã tồn tại lâu hơn” also leaves out the sense of coins going longer without being moved.",
-   "fix": "Biểu đồ chấm có một chấm cho mỗi cách trong 27 cách phân nhóm theo độ tuổi của các coin (những phần bitcoin riêng lẻ). Mỗi chấm cho biết các coin chưa được chuyển đi trong thời gian dài hơn có thể giải thích bao nhiêu phần của mức giảm về lượng bitcoin được chi tiêu (tức được chuyển đi); tất cả các chấm đều nằm trong khoảng từ 37% đến 60%."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 337,
-   "problem": "“Quét cohort toàn chuỗi” leaves the reader to guess what “cohort” means in this summary of what was checked.",
-   "fix": "Lần quét toàn bộ chuỗi theo các nhóm đầu ra phân theo thời điểm tạo (khối 0–979.718) được đối chiếu với ảnh chụp trạng thái UTXO tại khối cuối của lần quét (chỉ đối chiếu số dư tại khối đó; xem Giới hạn xác thực)"
-  },
-  {
-   "id": "F5@r2",
+   "id": "F5@r2@r3",
    "severity": "critical",
    "segment": 101,
    "problem": "The bracketed Vietnamese title omits “In 2014–25”. Keeping the dates in the English link does not carry the study period into the Vietnamese title.",
    "fix": "[Trong giai đoạn 2014–25, các coin chứa nhiều bitcoin được chi tiêu nhiều hơn, nhưng gần đây mức chênh lệch đã thu hẹp]"
   },
   {
-   "id": "F6@r2",
+   "id": "F6@r2@r3",
    "severity": "critical",
    "segment": 105,
    "problem": "The bracketed Vietnamese title omits “In 2014–25”. The period applies to the cited study, not to this segment’s separate comparison after 2022.",
    "fix": "[Trong giai đoạn 2014–25, các coin chứa nhiều bitcoin được chi tiêu nhiều hơn, nhưng gần đây mức chênh lệch đã thu hẹp]"
   },
   {
-   "id": "F1@r1@r2",
+   "id": "F1@r1@r2@r3",
    "severity": "major",
    "segment": 1,
    "problem": "In the standalone title, “được chi tiêu” can be read as being used to make purchases. The study counts movements, including those that are not payments.",
@@ -102,40 +81,20 @@
   }
  ],
  "could_not_verify": [
-  "Whether the references to “Phương pháp và kết quả đầy đủ” and to the table “What survives the alternatives” reproduce the actual Vietnamese heading and table title exactly; those labels were not supplied separately. “Giới hạn xác thực” does match the supplied heading in segment 125.",
-  "Whether “the larger of the other sizes” in segments 118 and 201 means the group with the larger residual or the group with larger coins. The Vietnamese specifies the larger residual; the supplied English allows either reading without the test definition.",
-  "First-use glosses in the omitted portions of the page."
+  "Whether “Giới hạn xác thực” exactly matches the referenced heading, which was not supplied.",
+  "Whether the required first-use glosses in the running text appear in the omitted segments."
  ],
  "responses": {
-  "F5@r2": "rejected: the bracket gloss may not contain digits (2014–25 is already in the English link text kept beside it), so the period cannot be added there.",
-  "F6@r2": "rejected: the bracket gloss may not contain digits (2014–25 is already in the English link text kept beside it), so the period cannot be added there.",
-  "F1@r1@r2": "rejected: the suggested title is far over the 62-character title limit; the gloss that spent means moved is added in the page heading (segment 4, F3) instead.",
-  "F2": "fixed",
-  "F3": "fixed",
-  "F1": "fixed",
-  "F4": "fixed",
-  "F5": "fixed",
-  "F6": "fixed",
-  "F7": "fixed"
+  "F5@r2@r3": "rejected: the bracket gloss may not contain digits (2014–25 is already in the English link text kept beside it), so the period cannot be added there.",
+  "F6@r2@r3": "rejected: the bracket gloss may not contain digits (2014–25 is already in the English link text kept beside it), so the period cannot be added there.",
+  "F1@r1@r2@r3": "rejected: the suggested title is far over the 62-character title limit; the gloss that spent means moved is added in the page heading (segment 4, F3) instead."
  },
  "scope_segments": [
   2,
-  14,
-  59,
-  69,
   118,
-  125,
-  161,
-  172,
-  182,
-  199,
   201,
-  204,
-  222,
   241,
   247,
-  303,
-  337,
-  362
+  337
  ]
 }
