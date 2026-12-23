@@ -1,192 +1,208 @@
 {
- "page": "/research/small-bitcoin-coins-are-spent-more-often/",
- "lang": "pt-BR",
- "translation_sha256": "bb31734c45fee7940b0f90049fb8b0abd74b3cb63589650a969a2e96b5632536",
- "source_sha256": "40963ea662a76273e5e20be471a975ec58a34f05c3795ccd4a6d91a0e1f81c94",
- "round": 2,
- "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-23",
- "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 82090,
- "tokens_in": 19935,
- "tokens_out": 8695,
- "cost_usd": 0.1268,
- "usage": {
-  "prompt_tokens": 19935,
-  "completion_tokens": 8695,
-  "total_tokens": 28630,
-  "prompt_tokens_details": {
-   "cached_tokens": 10691,
-   "cache_write_tokens": 0,
-   "audio_tokens": 0
+  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
+  "lang": "pt-BR",
+  "translation_sha256": "bb31734c45fee7940b0f90049fb8b0abd74b3cb63589650a969a2e96b5632536",
+  "source_sha256": "40963ea662a76273e5e20be471a975ec58a34f05c3795ccd4a6d91a0e1f81c94",
+  "round": 2,
+  "reviewer": "openai",
+  "model": "gpt-6.2-sol",
+  "date": "2026-12-23",
+  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+  "bytes_sent": 82090,
+  "tokens_in": 19935,
+  "tokens_out": 8695,
+  "cost_usd": 0.1268,
+  "usage": {
+    "prompt_tokens": 19935,
+    "completion_tokens": 8695,
+    "total_tokens": 28630,
+    "prompt_tokens_details": {
+      "cached_tokens": 10691,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6777,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
   },
-  "completion_tokens_details": {
-   "reasoning_tokens": 6777,
-   "audio_tokens": 0,
-   "accepted_prediction_tokens": 0,
-   "rejected_prediction_tokens": 0
-  }
- },
- "verdict": "Only after the fixes below. The description drops the recent-period qualifier, and several passages change what is being compared or what the review could verify.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "The opening drops “Lately,” leaving only the comparison period, 2013–16. “Não se sabe” also reads as a lack of knowledge rather than an estimate whose contribution is not yet settled.",
-   "fix": "Recentemente, moedas pequenas de bitcoin foram gastas com mais frequência do que moedas da mesma idade em 2013–16. Menos bitcoin foi gasto; ainda não está estabelecido quanto a idade explica."
+  "verdict": "Only after the fixes below. The description drops the recent-period qualifier, and several passages change what is being compared or what the review could verify.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "critical",
+      "segment": 2,
+      "problem": "The opening drops “Lately,” leaving only the comparison period, 2013–16. “Não se sabe” also reads as a lack of knowledge rather than an estimate whose contribution is not yet settled.",
+      "fix": "Recentemente, moedas pequenas de bitcoin foram gastas com mais frequência do que moedas da mesma idade em 2013–16. Menos bitcoin foi gasto; ainda não está estabelecido quanto a idade explica."
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "segment": 22,
+      "problem": "“Dinheiro da sua carteira” loses the distinction that the wallet contains cash, while “poupança antiga” can sound like a longstanding savings account rather than money left untouched for years.",
+      "fix": "Pense no seu próprio dinheiro. O dinheiro em espécie que você leva na carteira circula o tempo todo. Já as economias que você não movimenta há anos ficam paradas. Se uma proporção maior do seu dinheiro passasse a ficar anos parada nessas economias, seu dinheiro como um todo circularia mais devagar, mesmo que você continuasse gastando o dinheiro em espécie da carteira exatamente como antes."
+    },
+    {
+      "id": "F3",
+      "severity": "critical",
+      "segment": 69,
+      "problem": "“Ao fato de moedas semelhantes serem gastas mais depressa” treats faster spending of comparable coins as a fact. The English presents it as an alternative explanation, not an established fact.",
+      "fix": "O resultado para as moedas pequenas poderia se dever aos tipos de moedas pequenas que estão sendo criadas, sem que moedas semelhantes estejam sendo gastas mais depressa."
+    },
+    {
+      "id": "F4",
+      "severity": "major",
+      "segment": 89,
+      "problem": "“A rapidez das transferências” can mean how quickly an individual transfer is processed. The definition is about how often bitcoin passes from one holder to another.",
+      "fix": "É o mesmo que os números de <dfn>velocidade</dfn> (com que frequência o bitcoin é transferido de um detentor para outro) que vejo por aí?"
+    },
+    {
+      "id": "F5",
+      "severity": "major",
+      "segment": 118,
+      "problem": "“Uma previsão só de envelhecimento M” can read as a prediction of aging itself. M predicts velocity using the current age mix and the reference rates.",
+      "fix": "uma previsão M baseada apenas na mudança da composição por idade (composição de idades deste trimestre × H)"
+    },
+    {
+      "id": "F6",
+      "severity": "critical",
+      "segment": 118,
+      "problem": "“Todo estoque publicado a partir de 2010” attaches the date to publication rather than to the stock estimates. “Descontou os gastos feitos em 2009” can also read as deducting expenditures rather than removing already-spent outputs from the stock.",
+      "fix": "Versão 2.1: o carregador congelado nunca retirou do estoque as saídas gastas em 2009. Por isso, todos os valores publicados para o estoque de 2010 em diante incluem 352.633 BTC já gastos e excedem a emissão programada; uma versão complementar usa o carregador corrigido, que deduz essas saídas, e apresenta H1 0,542 (0,389–0,955), H2 0,815 (0,673–0,986), H3(a) +0,128 (0,052–0,213), sem mudança em nenhum veredito; o resultado congelado é mantido como publicado."
+    },
+    {
+      "id": "F7",
+      "severity": "critical",
+      "segment": 118,
+      "problem": "“O maior dos resíduos das outras duas classes de tamanho” makes +0,22 a comparison with the highest residual in exactly two other classes. “The larger of the other sizes” does not clearly establish that the comparison is selected by residual rather than by coin size.",
+      "fix": "If “larger” refers to coin size, use “diferença em relação à maior das demais classes de tamanho: +0,22 (+0,14 a +0,33)”. If the authors confirm that it refers to the highest residual, use “diferença em relação ao maior resíduo entre as demais classes de tamanho: +0,22 (+0,14 a +0,33)”."
+    },
+    {
+      "id": "F8",
+      "severity": "critical",
+      "segment": 120,
+      "problem": "“Não às cegas” can mean the researchers did not proceed without guidance. The English discloses a methodological limitation: the test was not blinded.",
+      "fix": "Um teste congelado (P016c), sem cegamento;"
+    },
+    {
+      "id": "F9",
+      "severity": "major",
+      "segment": 184,
+      "problem": "“Descontava os gastos de 2009” can be read as deducting expenditures. The variant deducts outputs that had already been spent in 2009.",
+      "fix": "Uma variante identificada que também retirava do estoque as saídas gastas em 2009 não mudou nada de relevante (H1 0,54, H2 0,81)."
+    },
+    {
+      "id": "F10",
+      "severity": "critical",
+      "segment": 185,
+      "problem": "“Todo estoque publicado a partir de 2010” makes 2010 sound like a publication date rather than the first year of the affected stock estimates. “Descontou os gastos feitos em 2009” can also be read as deducting expenditures rather than already-spent outputs.",
+      "fix": "o carregador congelado nunca retirou do estoque as saídas gastas em 2009, de modo que todos os valores publicados para o estoque de 2010 em diante incluem 352.633 BTC (2.887 saídas) já gastos e excedem a emissão programada."
+    },
+    {
+      "id": "F11",
+      "severity": "critical",
+      "segment": 185,
+      "problem": "“A qual trimestre cada saída pertence” describes assigning each output to a calendar quarter. The limitation concerns which outputs were in the starting stock of each quarter; the same output can be in more than one quarter's starting stock.",
+      "fix": "que a verificação com o instantâneo não estabelece quais saídas faziam parte do estoque no início de cada trimestre"
+    },
+    {
+      "id": "F12",
+      "severity": "major",
+      "segment": 194,
+      "problem": "On its own, “Menos gasto” can mean lower expenses. The heading asks whether less bitcoin was spent, not whether people spent less on purchases.",
+      "fix": "Menos bitcoin gasto ou moedas de bitcoin mais velhas?"
+    },
+    {
+      "id": "F13",
+      "severity": "major",
+      "segment": 268,
+      "problem": "“Ainda é menor” implies that the share spent was also lower than the share for new bitcoin in the earlier period. The English gives the comparison with new bitcoin without making that additional claim.",
+      "fix": "A proporção gasta do bitcoin que passou anos sem ser gasto aumentou, mas é menor que a do bitcoin novo"
+    },
+    {
+      "id": "F14",
+      "severity": "major",
+      "segment": 270,
+      "problem": "“Moedas sem gasto há quatro a oito anos” sounds like coins with no associated expense. Four to eight years is the period during which the coins themselves had not been spent.",
+      "fix": "Moedas de bitcoin que passaram de quatro a oito anos sem ser gastas: cerca de 2% ao ano em 2013–16 e 22% em 2022–25."
+    },
+    {
+      "id": "F15",
+      "severity": "major",
+      "segment": 278,
+      "problem": "“Moedas sem gasto há quatro a oito anos” sounds like coins with no associated expense. Four to eight years is the period during which the coins themselves had not been spent.",
+      "fix": "Moedas de bitcoin que passaram de quatro a oito anos sem ser gastas: cerca de 2% ao ano em 2013–16 e 22% em 2022–25."
+    }
+  ],
+  "could_not_verify": [
+    "Segment 118: whether the +0,22 comparison uses the largest remaining coin-size class or the remaining class with the highest residual.",
+    "Segment 118: whether “Limites da validação” exactly matches the heading it refers to; the heading was not supplied."
+  ],
+  "responses": {
+    "F2": "already applied in the current text (commit e005646a); no further change",
+    "F3": "already applied in the current text (commit e005646a); no further change",
+    "F4": "already applied in the current text (commit e005646a); no further change",
+    "F5": "already applied in the current text (commit e005646a); no further change",
+    "F6": "already applied in the current text (commit e005646a); no further change",
+    "F7": "already applied in the current text (commit e005646a); no further change",
+    "F8": "already applied in the current text (commit e005646a); no further change",
+    "F9": "already applied in the current text (commit e005646a); no further change",
+    "F10": "already applied in the current text (commit e005646a); no further change",
+    "F11": "already applied in the current text (commit e005646a); no further change",
+    "F12": "already applied in the current text (commit e005646a); no further change",
+    "F13": "already applied in the current text (commit e005646a); no further change",
+    "F14": "already applied in the current text (commit e005646a); no further change",
+    "F15": "already applied in the current text (commit e005646a); no further change",
+    "F1": "fixed in segment 2"
   },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 22,
-   "problem": "“Dinheiro da sua carteira” loses the distinction that the wallet contains cash, while “poupança antiga” can sound like a longstanding savings account rather than money left untouched for years.",
-   "fix": "Pense no seu próprio dinheiro. O dinheiro em espécie que você leva na carteira circula o tempo todo. Já as economias que você não movimenta há anos ficam paradas. Se uma proporção maior do seu dinheiro passasse a ficar anos parada nessas economias, seu dinheiro como um todo circularia mais devagar, mesmo que você continuasse gastando o dinheiro em espécie da carteira exatamente como antes."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 69,
-   "problem": "“Ao fato de moedas semelhantes serem gastas mais depressa” treats faster spending of comparable coins as a fact. The English presents it as an alternative explanation, not an established fact.",
-   "fix": "O resultado para as moedas pequenas poderia se dever aos tipos de moedas pequenas que estão sendo criadas, sem que moedas semelhantes estejam sendo gastas mais depressa."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 89,
-   "problem": "“A rapidez das transferências” can mean how quickly an individual transfer is processed. The definition is about how often bitcoin passes from one holder to another.",
-   "fix": "É o mesmo que os números de <dfn>velocidade</dfn> (com que frequência o bitcoin é transferido de um detentor para outro) que vejo por aí?"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 118,
-   "problem": "“Uma previsão só de envelhecimento M” can read as a prediction of aging itself. M predicts velocity using the current age mix and the reference rates.",
-   "fix": "uma previsão M baseada apenas na mudança da composição por idade (composição de idades deste trimestre × H)"
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 118,
-   "problem": "“Todo estoque publicado a partir de 2010” attaches the date to publication rather than to the stock estimates. “Descontou os gastos feitos em 2009” can also read as deducting expenditures rather than removing already-spent outputs from the stock.",
-   "fix": "Versão 2.1: o carregador congelado nunca retirou do estoque as saídas gastas em 2009. Por isso, todos os valores publicados para o estoque de 2010 em diante incluem 352.633 BTC já gastos e excedem a emissão programada; uma versão complementar usa o carregador corrigido, que deduz essas saídas, e apresenta H1 0,542 (0,389–0,955), H2 0,815 (0,673–0,986), H3(a) +0,128 (0,052–0,213), sem mudança em nenhum veredito; o resultado congelado é mantido como publicado."
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 118,
-   "problem": "“O maior dos resíduos das outras duas classes de tamanho” makes +0,22 a comparison with the highest residual in exactly two other classes. “The larger of the other sizes” does not clearly establish that the comparison is selected by residual rather than by coin size.",
-   "fix": "If “larger” refers to coin size, use “diferença em relação à maior das demais classes de tamanho: +0,22 (+0,14 a +0,33)”. If the authors confirm that it refers to the highest residual, use “diferença em relação ao maior resíduo entre as demais classes de tamanho: +0,22 (+0,14 a +0,33)”."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 120,
-   "problem": "“Não às cegas” can mean the researchers did not proceed without guidance. The English discloses a methodological limitation: the test was not blinded.",
-   "fix": "Um teste congelado (P016c), sem cegamento;"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 184,
-   "problem": "“Descontava os gastos de 2009” can be read as deducting expenditures. The variant deducts outputs that had already been spent in 2009.",
-   "fix": "Uma variante identificada que também retirava do estoque as saídas gastas em 2009 não mudou nada de relevante (H1 0,54, H2 0,81)."
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 185,
-   "problem": "“Todo estoque publicado a partir de 2010” makes 2010 sound like a publication date rather than the first year of the affected stock estimates. “Descontou os gastos feitos em 2009” can also be read as deducting expenditures rather than already-spent outputs.",
-   "fix": "o carregador congelado nunca retirou do estoque as saídas gastas em 2009, de modo que todos os valores publicados para o estoque de 2010 em diante incluem 352.633 BTC (2.887 saídas) já gastos e excedem a emissão programada."
-  },
-  {
-   "id": "F11",
-   "severity": "critical",
-   "segment": 185,
-   "problem": "“A qual trimestre cada saída pertence” describes assigning each output to a calendar quarter. The limitation concerns which outputs were in the starting stock of each quarter; the same output can be in more than one quarter's starting stock.",
-   "fix": "que a verificação com o instantâneo não estabelece quais saídas faziam parte do estoque no início de cada trimestre"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 194,
-   "problem": "On its own, “Menos gasto” can mean lower expenses. The heading asks whether less bitcoin was spent, not whether people spent less on purchases.",
-   "fix": "Menos bitcoin gasto ou moedas de bitcoin mais velhas?"
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 268,
-   "problem": "“Ainda é menor” implies that the share spent was also lower than the share for new bitcoin in the earlier period. The English gives the comparison with new bitcoin without making that additional claim.",
-   "fix": "A proporção gasta do bitcoin que passou anos sem ser gasto aumentou, mas é menor que a do bitcoin novo"
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 270,
-   "problem": "“Moedas sem gasto há quatro a oito anos” sounds like coins with no associated expense. Four to eight years is the period during which the coins themselves had not been spent.",
-   "fix": "Moedas de bitcoin que passaram de quatro a oito anos sem ser gastas: cerca de 2% ao ano em 2013–16 e 22% em 2022–25."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 278,
-   "problem": "“Moedas sem gasto há quatro a oito anos” sounds like coins with no associated expense. Four to eight years is the period during which the coins themselves had not been spent.",
-   "fix": "Moedas de bitcoin que passaram de quatro a oito anos sem ser gastas: cerca de 2% ao ano em 2013–16 e 22% em 2022–25."
-  }
- ],
- "could_not_verify": [
-  "Segment 118: whether the +0,22 comparison uses the largest remaining coin-size class or the remaining class with the highest residual.",
-  "Segment 118: whether “Limites da validação” exactly matches the heading it refers to; the heading was not supplied."
- ],
- "responses": {},
- "scope_segments": [
-  2,
-  5,
-  12,
-  16,
-  22,
-  23,
-  24,
-  25,
-  30,
-  42,
-  49,
-  54,
-  69,
-  78,
-  84,
-  87,
-  89,
-  101,
-  105,
-  118,
-  120,
-  121,
-  133,
-  138,
-  184,
-  185,
-  192,
-  194,
-  195,
-  197,
-  198,
-  204,
-  206,
-  214,
-  241,
-  246,
-  247,
-  252,
-  266,
-  267,
-  268,
-  269,
-  270,
-  278,
-  296,
-  299
- ]
+  "scope_segments": [
+    2,
+    5,
+    12,
+    16,
+    22,
+    23,
+    24,
+    25,
+    30,
+    42,
+    49,
+    54,
+    69,
+    78,
+    84,
+    87,
+    89,
+    101,
+    105,
+    118,
+    120,
+    121,
+    133,
+    138,
+    184,
+    185,
+    192,
+    194,
+    195,
+    197,
+    198,
+    204,
+    206,
+    214,
+    241,
+    246,
+    247,
+    252,
+    266,
+    267,
+    268,
+    269,
+    270,
+    278,
+    296,
+    299
+  ]
 }
