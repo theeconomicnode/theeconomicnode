@@ -840,7 +840,8 @@ def interim_langs(path):
     Dec 23, 2026, landing pages only). Such a page must pass every mechanical check; once its review passes it is an
     ordinary page. Its label says it is machine-translated and in review."""
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'translations', 'interim.json')
-    return set(((load(f) or {}).get('pages') or {}).get(path, []))
+    pages = (load(f) or {}).get('pages') or {}
+    return set(pages.get(path, [])) | set(pages.get('*', []))   # '*' = every page (founder, Dec 23, 2026: all pages live in their language)
 
 def ever_live():
     """(lang, English path) of every translated page that has been live: translations/ever-live.json. Add a page here when it
@@ -871,10 +872,13 @@ def build_translations(dist, base, log=print):
         if not os.path.isfile(f):
             log(f'Translation skipped: {path} is not a published English page'); continue
         full = open(f, encoding='utf-8').read(); doc = strip_keep(full)
-        ready = []
+        ready, interim = [], []
         for lang in LANGS:
             st, details = status(path, doc, lang)
             if st == 'ready': ready.append(lang)
+            elif st in ('unreviewed', 'blocked') and lang in interim_langs(path):   # interim: mechanical checks pass, review pending or findings open
+                ready.append(lang); interim.append(lang)
+                log(f'Translation published as INTERIM (machine-translated, review pending): {tr_path(path, lang)}')
             elif st != 'missing': log(f'Translation not published: {tr_path(path, lang)} is {st}' + (f' ({len(details)} issues; run tools/translate/translate.py check)' if details else ''))
         if not ready: continue
         segs = extract(doc)
@@ -882,12 +886,14 @@ def build_translations(dist, base, log=print):
             trs, _ = match(segs, load(tfile(path, lang)))
             out = dist_file(dist, tr_path(path, lang))
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            open(out, 'w', encoding='utf-8').write(fill_keep(assemble(doc, path, lang, trs, segs, base, ready), full, lang, live[lang]))
+            page = fill_keep(assemble(doc, path, lang, trs, segs, base, [l for l in ready if l not in interim], lang in interim), full, lang, live[lang])
+            if 'id="cite"' not in page: page = page.replace('href="#cite"', f'href="{path}#cite" hreflang="en"')   # the Use-this-study bar is English-only: its Cite link goes to the English page
+            open(out, 'w', encoding='utf-8').write(page)
             written[lang].append(out)
             urls[base + tr_path(path, lang)] = (load(rfile(path, lang)) or {}).get('date')
             head = {s['kind']: tr for s, tr in zip(segs, trs) if s['kind'] in ('title', 'description')}
             live[lang][path] = (head.get('title', path), head.get('description', ''))
-        open(f, 'w', encoding='utf-8').write(mark_english(full, path, base, ready))
+        open(f, 'w', encoding='utf-8').write(mark_english(full, path, base, [l for l in ready if l not in interim]))
     doc = home_doc(dist)
     ready, interim = [], []
     if doc is not None:
