@@ -103,8 +103,11 @@ jobs:
                 echo "Not submitted: this branch changes the English; it is reviewed once that edit is approved and merged."
               else
                 if [ "$DIRECT" = true ]; then
+                  set -o pipefail
                   left=$(awk -v m="$MAX_USD" -v s="${SPENT:-0}" 'BEGIN{printf "%.2f", m-s}')
+                  if awk -v l="$left" 'BEGIN{exit !(l<=0)}'; then echo "Direct budget used up; not sent."; else
                   python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" | tee /tmp/direct.log
+                  fi
                   SPENT=$(awk -v s="${SPENT:-0}" '/^DIRECT_SPEND/{s+=$2} END{printf "%.2f", s}' /tmp/direct.log)
                   echo "Direct spend so far in this run: \$$SPENT of \$$MAX_USD"
                 else

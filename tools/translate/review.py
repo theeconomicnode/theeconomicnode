@@ -42,6 +42,7 @@ BRIEF = os.path.join(HERE, 'brief-translation.md')
 GLOSSARY = os.path.join(T.TDIR, 'GLOSSARY.md')
 STANDARD = os.path.join(T.ROOT, 'distribution', 'WRITING-STANDARD.md')
 MAX_BYTES = 400_000
+SPEND_LIMIT = re.compile(r'insufficient_quota|exceeded your current quota|billing_hard_limit|hard limit|budget', re.I)   # a rate limit (tokens per minute) is not a spend limit
 DIRECT_FACTOR = 2     # a direct (non-batch) request costs about twice the batch price
 EFFORT = _ROUTE.get('effort') or 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
 MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
@@ -312,11 +313,14 @@ def direct(a, key, lines, items, brief):
     from concurrent.futures import ThreadPoolExecutor
     global PRICE
     PRICE = tuple(x * DIRECT_FACTOR for x in PRICE)
-    budget = getattr(a, 'max_usd', None) or 60.0; spent = 0.0; stop = []
+    budget = a.max_usd if getattr(a, 'max_usd', None) is not None else 60.0; spent = 0.0; stop = []
     by_id = {it['id']: it for it in items}
     def one(line):
         if stop: return None
-        req = json.loads(line); st, body = chat(key, req['body'])
+        req = json.loads(line)
+        for wait in (0, 20, 60, 180, 300):   # a rate-limit or server error is retried with a pause; a spend limit is not
+            time.sleep(wait); st, body = chat(key, req['body'])
+            if st == 200 or SPEND_LIMIT.search(str(body.get('error'))) or st in (400, 401, 403, 404): break
         return req['custom_id'], st, body
     with ThreadPoolExecutor(max_workers=4) as ex:
         for out in ex.map(one, lines):
@@ -324,7 +328,7 @@ def direct(a, key, lines, items, brief):
             cid, st, body = out
             if st != 200:
                 print(f'No result for {T.tr_path(by_id[cid]["page"], by_id[cid]["lang"])}: HTTP {st} {str(body.get("error"))[:200]}')
-                if st in (402, 429) and re.search(r'quota|limit|billing', str(body.get('error')), re.I):
+                if SPEND_LIMIT.search(str(body.get('error'))):
                     stop.append(cid); print('DIRECT_STOPPED: OpenAI spend or rate limit reached; raise the limit on the translation project.')
                 continue
             spent += apply_results([by_id[cid]], {cid: {'response': {'status_code': 200, 'body': body}}}, T.sha(brief))
@@ -347,6 +351,7 @@ def apply_results(items, results, brief_sha):
             print(f'Translation changed since it was sent: {T.tr_path(it["page"], it["lang"])}; its new text will be reviewed next.'); continue
         if it.get('delta'):
             new = write_delta_review(it['page'], it['lang'], t, res['response']['body'], it['bytes'], it['delta'])
+            spent += (T.load(T.rfile(it['page'], it['lang']))['delta_reviews'][-1].get('cost_usd') or 0)
             print(f'Minimal-diff review of {T.tr_path(it["page"], it["lang"])}: {len(new)} findings, '
                   f'{sum(1 for x in new if x["severity"] in T.BLOCK_SEVERITIES)} critical or major'); continue
         rec = write_review(it['page'], it['lang'], t, res['response']['body'], brief_sha, it['bytes'], it.get('scope'))
