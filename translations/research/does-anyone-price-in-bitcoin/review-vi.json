@@ -1,205 +1,156 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "vi",
- "translation_sha256": "c84179c8646f1079ff4dc89ebfec1226e155ebb2635143098d67928212b4731e",
+ "translation_sha256": "2651936f96e66816833af04fa5849beeaf8dc2035cc8d6a7e90deba8f66a84e3",
  "source_sha256": "37015b831c7c7a797779548a2ec8e5bceb42e1df41d0075772aeb48e364f2c1a",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 91368,
- "tokens_in": 20979,
- "tokens_out": 9811,
- "cost_usd": 0.1401,
+ "bytes_sent": 70754,
+ "tokens_in": 16184,
+ "tokens_out": 7532,
+ "cost_usd": 0.1077,
  "usage": {
-  "prompt_tokens": 20979,
-  "completion_tokens": 9811,
-  "total_tokens": 30790,
+  "prompt_tokens": 16184,
+  "completion_tokens": 7532,
+  "total_tokens": 23716,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7143,
+   "reasoning_tokens": 5747,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation presents fixed bitcoin increments as exact dollar equivalents, blurs a count comparison with a comparison of amounts, and adds an unsupported claim about why two years were inconclusive.",
+ "verdict": "Only after the fixes below. The Vietnamese can be published as a labelled translation once it preserves the distinction between recorded amounts and shop prices, keeps the $50 examples conditional, and states the sustained crossover and chart comparisons unambiguously.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 21,
-   "problem": "“Bước bitcoin trị giá một đô la” makes the step exactly dollar-valued rather than a fixed bitcoin increment worth about one dollar. “Số tiền tròn theo bitcoin vẫn nhiều hơn” can also be read as comparing monetary values, whereas “outnumber” compares counts.",
-   "fix": "Với bước cố định bằng bitcoin, tương đương khoảng một đô la, số lượng khoản có giá trị tròn theo bitcoin vẫn lớn hơn số lượng khoản có giá trị tròn theo đô la."
+   "problem": "“Kết quả này không cho biết cửa hàng nào tính giá bao nhiêu” says the result cannot identify what individual shops charge. The English makes a different distinction: what the study shows is how amounts are recorded, not what shops charge.",
+   "fix": "Đây không phải là số liệu về mức giá mà các cửa hàng áp dụng."
   },
   {
    "id": "F2",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“Chứ không phải một mức giá 50 đô la” can be read as ruling out a $50 price. In English, the purchase and wallet-entry examples are possible alternatives to a price, not grounds for excluding one.",
+   "fix": "Một số tiền tròn 50 đô la có thể xuất phát từ việc ai đó mua một lượng bitcoin trị giá 50 đô la hoặc từ một ví cho phép nhập số tiền bằng đô la, chứ không nhất thiết là một mức giá 50 đô la."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Không khả năng nào được xác định ở đây” leaves unclear what was not identified, since the sentence has just identified several possibilities. The English says none of the possible movements was identified as an actual source of the rounding.",
+   "fix": "Các hoạt động chuyển bitcoin liên quan đến lưu ký, sàn giao dịch và ngân quỹ nằm trong số những nguồn có thể tạo ra các đầu ra lớn có số tiền tròn theo bitcoin; phân tích này không xác định được nguồn nào trong số đó, và việc các số tiền này tròn theo bitcoin không phải là bằng chứng về việc định giá."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "“Chứ không phải một mức giá 50 đô la” can make the exclusion of a price sound definite. The English gives possible non-price explanations for the recorded amount.",
+   "fix": "Một số tiền tròn 50 đô la có thể xuất phát từ việc ai đó mua một lượng bitcoin trị giá 50 đô la hoặc từ một ví cho phép nhập số tiền bằng đô la, chứ không nhất thiết là một mức giá 50 đô la."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 182,
+   "problem": "“Ngay cạnh kết quả tiêu đề” adds a result in the headline and leaves the placement of the 1,000-sat disclosure unclear. The English locates it next to the headline.",
+   "fix": "Kết quả ở bước 1.000 sats được nêu ngay cạnh tiêu đề."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Từ lúc ví lấy giá” makes the start of the lag the moment the wallet retrieves a price. The English refers to the wallet’s price, without specifying a retrieval event.",
+   "fix": "Độ trễ giữa thời điểm của mức giá mà ví sử dụng và thời điểm giao dịch được đưa vào khối."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Trong các nhóm đang xét” narrows “where they fall is unknown” to membership in defined groups. The English leaves open where CoinJoin outputs fall in the comparison.",
+   "fix": "Các đầu ra CoinJoin là một giả thuyết nữa; chưa biết các đầu ra này nằm ở đâu trong phép so sánh."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 244,
+   "problem": "“Bắt đầu dẫn trước trong mọi năm sau từ 2025” can read as a lead that starts afresh in later years or as a claim only about years after 2025. The finding is that 2025 is the first year from which the lead holds in every year, including 2025.",
+   "fix": "Khi gộp mọi dạng giao dịch trừ giao dịch hợp nhất, 2025 là năm đầu tiên mà từ đó đô la dẫn trước trong từng năm, kể cả năm 2025, cả khi tính trên tất cả các ngày (3,66% so với 2,34%) lẫn khi chỉ tính các ngày ít biến động (4,74% so với 2,30%); không có cảnh báo nào về cơ cấu mẫu được kích hoạt."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 266,
+   "problem": "“Một kiểm tra ngày ít biến động đối với biến động giá” obscures the purpose of the check. The English says the study rechecks the result on calm days as a check against price swings, not that it tests for volatility on those days.",
+   "fix": "Và kiểm tra lại kết quả trên những ngày giá ít biến động để xem kết quả có đứng vững khi hạn chế ảnh hưởng của các đợt biến động giá hay không."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 266,
+   "problem": "“Sự thay đổi số học dài hạn” reads as if the arithmetic itself changed. The English says that, as a matter of arithmetic, the falling prevalence of round-bitcoin amounts accounts for most of the long-run change.",
+   "fix": "Xét về mặt số học, phần lớn thay đổi dài hạn đến từ việc tỷ lệ số tiền tròn theo bitcoin giảm, điều mà <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> đã thấy khi xét phía bitcoin."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 299,
+   "problem": "“Mỗi nhóm là một nhóm quy mô” and “đô la mới vượt thước đo 10.000 sats” do not tell a standalone reader what each group contains or which two shares are being compared. The dollar-round share, not the dollar itself, exceeds the bitcoin-round share at the 10,000-sat step.",
+   "fix": "<b>Cách đọc:</b> mỗi cụm cột tương ứng với một khoảng số tiền của đầu ra. Cột xanh dương biểu thị tỷ lệ số tiền tròn theo đô la. Cột cam đậm biểu thị tỷ lệ số tiền là bội số của 10.000 sats, còn cột cam nhạt tính thêm cả các bội số của 1.000 sats. Chỉ trong nhóm đầu ra dưới 100 đô la thì tỷ lệ tròn theo đô la mới cao hơn tỷ lệ tròn theo bitcoin ở bước 10.000 sats. Một phần của khác biệt này có thể do cách phép thử bitcoin hoạt động: đầu ra có số tiền thấp hơn bước dùng trong phép thử không thể đạt tiêu chí, và phép thử không khắt khe như nhau ở mọi mức số tiền (xem <a href=\"#comparability\">Có thể so sánh hai thước đo không?</a>)."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 304,
+   "problem": "“Kết quả này không cho biết cửa hàng nào tính giá bao nhiêu” recasts the closing limitation as an inability to identify individual shop prices. The English distinguishes what the study measures—how amounts are written on the chain—from the prices shops charge.",
+   "fix": "Đây không phải là số liệu về mức giá mà các cửa hàng áp dụng."
+  },
+  {
+   "id": "F2@r3",
    "severity": "major",
    "segment": 23,
    "problem": "The added parenthesis “mịn hơn bước bitcoin lớn” introduces two unexplained labels in a standalone chart text. It makes the reader work out what a “smoother” bitcoin step is instead of explaining which coins are counted.",
    "fix": "Tỷ lệ hằng năm của các coin bitcoin nhỏ có số tiền bằng bội số của một lượng bitcoin nhỏ cố định, cùng các mức trung bình cho những năm đầu và những năm gần đây"
   },
   {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 31,
-   "problem": "“Một lượng bitcoin trị giá mười đô la” reads as exactly ten dollars’ worth of bitcoin. The chart uses a fixed bitcoin increment whose dollar value is approximate.",
-   "fix": "Trong các số tiền lớn được ghi nhận, 10,9% là bội số của một lượng bitcoin cố định tương đương khoảng mười đô la, còn 0,4% tròn theo đô la"
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“Bội số của một lượng bitcoin trị giá một đô la” makes the 12,2% refer to exact one-dollar equivalents rather than to multiples of a fixed bitcoin increment.",
-   "fix": "Tỷ lệ số tiền tròn theo đô la hoặc theo bitcoin trong năm 2025, theo quy mô số tiền. Trong các số tiền lớn, 12,2% là bội số của một lượng bitcoin cố định tương đương khoảng một đô la"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 45,
-   "problem": "“Việc nhập số tiền bằng đô la trong ví” refers to an entry being made, whereas the English names a wallet feature as a possible source. The placement of “chứ không phải” also risks making the exclusion of a price categorical.",
-   "fix": "<b>Mua bitcoin hay trả một mức giá?</b> Một số tiền tròn 50 đô la không nhất thiết là một mức giá: đó có thể là số tiền ai đó dùng để mua bitcoin, hoặc là số tiền do một ví cho phép nhập bằng đô la tạo ra."
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 90,
-   "problem": "“Sát nhau đến mức không thể kết luận” says the comparison was inconclusive because the shares were close. The study defines “tied” as inconclusive under the bootstrap rule, not as a statement about how close the shares were.",
-   "fix": "Vào những ngày ít biến động, tỷ lệ theo đô la cũng cao hơn trong giai đoạn 2020–22 ở nhóm giao dịch đơn giản, còn trong giai đoạn 2023–24 thì không xác định được bên dẫn trước theo quy tắc bootstrap."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 101,
-   "problem": "After “không khả năng nào được xác định ở đây,” the phrase “đây không phải bằng chứng” can refer to the unidentified sources rather than the observed bitcoin rounding. The limitation concerns what the rounding itself can show.",
-   "fix": "Ở đây, nghiên cứu không xác định được nguồn nào trong số đó, và việc số tiền của các đầu ra lớn tròn theo bitcoin không phải là bằng chứng về việc định giá."
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 104,
-   "problem": "“Tất toán chúng” can mean closing the custodial accounts or paying off their balances. The English refers to transactions that settle the payments, not account closures.",
-   "fix": "Các khoản thanh toán qua Lightning (một mạng thanh toán xây dựng trên Bitcoin) hoặc trong các tài khoản lưu ký không hiện ra từng khoản trên chuỗi; chỉ những giao dịch dùng để cấp vốn hoặc quyết toán cho các khoản thanh toán đó mới hiện ra."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 105,
-   "problem": "“Việc nhập số tiền bằng đô la trong ví” substitutes the act of entering an amount for a wallet feature that could account for the recorded amount. “Chứ không phải” can also read as ruling out a price rather than giving possible alternatives to that interpretation.",
-   "fix": "Một số tiền tròn 50 đô la không nhất thiết là một mức giá: đó có thể là số tiền ai đó dùng để mua bitcoin, hoặc là số tiền do một ví cho phép nhập bằng đô la tạo ra."
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 134,
-   "problem": "“Mức sàn 0,50 đô la cho các mục tiêu nhỏ nhất” does not say what the floor applies to and can be read as a minimum eligible amount. Here 0,50 đô la is the minimum tolerance around the smallest round targets.",
-   "fix": "Phép thử theo đô la dùng dung sai tương đối: số tiền phải chênh không quá 1% so với một mốc tròn, với dung sai tối thiểu là 0,50 đô la cho các mốc nhỏ nhất."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 136,
-   "problem": "“Không phản ánh mức giá nào của hàng hóa hay dịch vụ” restricts the caveat to prices of goods and services. The English says these conventions can create round-dollar outputs without any price behind the amounts.",
-   "fix": "Các ví cho phép nhập số tiền bằng tiền pháp định và các lần rút theo kiểu “mua bitcoin trị giá X đô la” có thể tạo ra các đầu ra tròn theo đô la mà không cần có mức giá nào làm căn cứ cho các số tiền đó."
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 182,
-   "problem": "“Ngay cạnh kết quả chính” changes the placement reference from the headline to the main result. Those are not necessarily the same place.",
-   "fix": "Kết quả ở bước 1.000 sats được nêu ngay cạnh tiêu đề"
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 185,
-   "problem": "“Độ trễ giữa giá của ví và thời điểm được đưa vào khối” leaves it unclear what enters the block and can be read as saying the wallet’s price is included in it. The hypothesis concerns the delay from the time of the price used by the wallet to transaction inclusion.",
-   "fix": "Độ trễ từ lúc ví lấy giá đến lúc giao dịch được đưa vào khối"
-  },
-  {
-   "id": "F14",
+   "id": "F14@r3",
    "severity": "major",
    "segment": 188,
    "problem": "“Tròn theo bước bitcoin lớn” does not explain the second count in this standalone chart text. A reader may take “lớn” to describe the amounts rather than the increment used to classify them.",
    "fix": "Mỗi năm, trong mỗi 100 coin bitcoin nhỏ, số coin có giá trị tròn theo đô la nhiều hơn bao nhiêu so với số coin có giá trị bằng bội số của một lượng bitcoin cố định tương đối lớn?"
   },
   {
-   "id": "F15",
-   "severity": "major",
-   "segment": 244,
-   "problem": "“Có rất ít dữ liệu” suggests that records are sparse or missing. In context, “thin” describes sparse trading, which is why the next clause discusses days with only one trade.",
-   "fix": "Những ngày đầu tiên của <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> (tháng 10 năm 2013) có rất ít giao dịch, và những ngày chỉ có một giao dịch được tính là ít biến động."
-  },
-  {
-   "id": "F16",
-   "severity": "major",
-   "segment": 244,
-   "problem": "“Cờ cơ cấu” is an opaque calque. The statement is that none of the checks flagged a problem with the sample’s composition, not that an unexplained object called a “composition flag” was activated.",
-   "fix": "Và không có cảnh báo nào về cơ cấu mẫu được kích hoạt."
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 266,
-   "problem": "“Một kiểm tra ngày ít biến động đối với biến động giá” reads as a check of price volatility itself. The check instead uses low-volatility days to see whether the result holds when price swings are smaller.",
-   "fix": "Và có kiểm tra lại kết quả trên những ngày giá ít biến động."
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 266,
-   "problem": "“Tỷ lệ 10.000 sats” and “tỷ lệ 1.000 sats” can be read as rates measured in sats. Both are shares of outputs classified as round in bitcoin at the stated increment.",
-   "fix": "Trong các đầu ra nhỏ của giao dịch đơn giản, tỷ lệ tròn theo đô la sau khi trừ mức nền ngẫu nhiên cao hơn tỷ lệ tròn theo bitcoin ở bước 10.000 sats trong năm 2025 và phần đã quan sát của năm 2026, cả khi tính trên tất cả các ngày lẫn khi chỉ tính những ngày ít biến động (phép kiểm tra trên những ngày ít biến động chỉ dùng bước lớn hơn), nhưng không cao hơn tỷ lệ tròn theo bitcoin ở bước 1.000 sats."
-  },
-  {
-   "id": "F19",
-   "severity": "critical",
-   "segment": 298,
-   "problem": "“Một lượng bitcoin trị giá mười đô la” reads as exactly ten dollars’ worth of bitcoin. The 10,9% refers to multiples of a fixed bitcoin increment worth approximately ten dollars.",
-   "fix": "<b>Trong các số tiền lớn được ghi nhận, 10,9% là bội số của một lượng bitcoin cố định tương đương khoảng mười đô la, còn 0,4% tròn theo đô la</b>"
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 299,
-   "problem": "“Màu xanh” can mean blue or green in Vietnamese. A reader using the chart key needs the unambiguous color “xanh dương,” as in segment 33.",
-   "fix": "Thanh màu xanh dương biểu thị tỷ lệ số tiền tròn theo đô la."
-  },
-  {
-   "id": "F21",
-   "severity": "critical",
-   "segment": 304,
-   "problem": "“Các số tiền tròn theo bitcoin vẫn nhiều hơn” can be read as saying those monetary amounts are larger. “Outnumber” says that more recorded amounts qualify, not that they contain more bitcoin or have greater value.",
-   "fix": "Theo thước đo dùng bước nhỏ hơn là 1.000 sats, số lượng khoản có giá trị tròn theo bitcoin vẫn lớn hơn số lượng khoản có giá trị tròn theo đô la."
-  },
-  {
-   "id": "F26@r1@r2",
+   "id": "F26@r1@r2@r3",
    "severity": "major",
    "segment": 52,
    "problem": "“Đơn vị tính toán” can mean a unit for doing calculations. “Unit of account” here is the economic function of expressing prices and amounts in a common unit.",
    "fix": "Bitcoin có được dùng làm đơn vị hạch toán không?"
   },
   {
-   "id": "F65@r1@r2",
+   "id": "F65@r1@r2@r3",
    "severity": "major",
    "segment": 263,
    "problem": "“Vị thế đơn vị tính toán” misnames the economic function addressed in the cited conclusion.",
    "fix": "Nghiên cứu kết luận rằng việc bitcoin trở thành đơn vị hạch toán “vẫn phần nào chỉ là chuyện viển vông”."
   },
   {
-   "id": "F66@r1@r2",
+   "id": "F66@r1@r2@r3",
    "severity": "major",
    "segment": 265,
    "problem": "“Đơn vị tính toán” describes a unit for calculation, rather than a unit of account.",
    "fix": "Use “lập luận dựa trên dữ liệu giá rằng bitcoin không đáp ứng được vai trò đơn vị hạch toán”."
   },
   {
-   "id": "F89@r1@r2",
+   "id": "F89@r1@r2@r3",
    "severity": "major",
    "segment": 307,
    "problem": "“Đơn vị tính toán” again misnames the economic function at issue and breaks consistency with the FAQ and prior-work discussion.",
@@ -207,55 +158,34 @@
   }
  ],
  "could_not_verify": [
-  "Whether the link text in segments 108 and 299 exactly matches the translated section headings at the destinations, which were not supplied.",
-  "Whether sats is defined at its first use on the full page; the earlier segments were not supplied."
+  "Whether the required first-use glosses appear at the first occurrence of each term on the complete page.",
+  "Whether the quoted label in segment 244 matches the Vietnamese table and whether the link text in segment 299 matches the destination heading; neither the table nor that heading was supplied."
  ],
  "responses": {
-  "F26@r1@r2": "rejected: “đơn vị tính toán” is the standard Vietnamese economics term for unit of account (as in the three functions of money), used consistently on the page, and the glossary has no other term.",
-  "F65@r1@r2": "rejected: “đơn vị tính toán” is the standard Vietnamese economics term for unit of account (as in the three functions of money), used consistently on the page, and the glossary has no other term.",
-  "F66@r1@r2": "rejected: “đơn vị tính toán” is the standard Vietnamese economics term for unit of account (as in the three functions of money), used consistently on the page, and the glossary has no other term.",
-  "F89@r1@r2": "rejected: “đơn vị tính toán” is the standard Vietnamese economics term for unit of account (as in the three functions of money), used consistently on the page, and the glossary has no other term.",
-  "F2": "rejected: the parenthesis already explains the finer step against the coarse one, which the page defines; round 3 nuance, not an error.",
-  "F14": "rejected: the coarse step is defined on the page and named the same way in the neighbouring segments; round 3 nuance, not an error.",
-  "F17": "rejected: the Vietnamese mirrors the English \"check against price swings\" and is not wrong; round 3 nuance."
+  "F2@r3": "rejected: the parenthesis already explains the finer step against the coarse one, which the page defines; round 3 nuance, not an error.",
+  "F14@r3": "rejected: the coarse step is defined on the page and named the same way in the neighbouring segments; round 3 nuance, not an error.",
+  "F26@r1@r2@r3": "rejected: “đơn vị tính toán” is the standard Vietnamese economics term for unit of account (as in the three functions of money), used consistently on the page, and the glossary has no other term.",
+  "F65@r1@r2@r3": "rejected: “đơn vị tính toán” is the standard Vietnamese economics term for unit of account (as in the three functions of money), used consistently on the page, and the glossary has no other term.",
+  "F66@r1@r2@r3": "rejected: “đơn vị tính toán” is the standard Vietnamese economics term for unit of account (as in the three functions of money), used consistently on the page, and the glossary has no other term.",
+  "F89@r1@r2@r3": "rejected: “đơn vị tính toán” is the standard Vietnamese economics term for unit of account (as in the three functions of money), used consistently on the page, and the glossary has no other term."
  },
  "scope_segments": [
-  2,
-  5,
-  8,
-  14,
-  15,
-  20,
   21,
-  23,
-  30,
   31,
   32,
-  33,
-  44,
   45,
-  53,
   90,
   101,
-  103,
   104,
   105,
-  108,
   134,
-  135,
   136,
-  137,
   182,
   185,
-  188,
-  243,
   244,
   266,
   298,
   299,
-  303,
-  304,
-  305,
-  308
+  304
  ]
 }

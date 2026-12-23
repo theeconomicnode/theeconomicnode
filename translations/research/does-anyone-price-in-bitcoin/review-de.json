@@ -1,205 +1,184 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "de",
- "translation_sha256": "6cdf4bdfca446d0f382cec051211903aaef2b25517def579b21dde946a698207",
+ "translation_sha256": "3bfc37d6b23a55386d6f7434a09336a182b50fa88295ea9cc1f3a9a14e19369e",
  "source_sha256": "37015b831c7c7a797779548a2ec8e5bceb42e1df41d0075772aeb48e364f2c1a",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 83757,
- "tokens_in": 20029,
- "tokens_out": 9373,
- "cost_usd": 0.1338,
+ "bytes_sent": 59769,
+ "tokens_in": 13968,
+ "tokens_out": 6294,
+ "cost_usd": 0.0909,
  "usage": {
-  "prompt_tokens": 20029,
-  "completion_tokens": 9373,
-  "total_tokens": 29402,
+  "prompt_tokens": 13968,
+  "completion_tokens": 6294,
+  "total_tokens": 20262,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6971,
+   "reasoning_tokens": 5025,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to make clear what the percentages count, distinguish results pooled across all days from results for individual days, and preserve the scope of the protocol outcome and the study’s limitations.",
+ "verdict": "Only after the fixes below. The supplied German text should not be published as a labelled translation until the scope of the result in segment 182 and the limitation in segment 308 are clear. Several other passages need to say more precisely what was counted or compared.",
  "findings": [
   {
    "id": "F1",
+   "severity": "major",
+   "segment": 137,
+   "problem": "“Anteil bei 1.000 sats” can be read as the share of outputs worth exactly 1,000 sats rather than the share of amounts that are exact multiples of 1,000 sats. “Dollar-Anteil” also leaves the comparison implicit: the lead is over the adjusted share of amounts that are round in dollars.",
+   "fix": "Die im Protokoll vorgesehene Zufallskorrektur für die Rundung in sats (unter Annahme einer Gleichverteilung: Abzug von 0,01 % beim Raster von 10.000 sats und von 0,1 % beim Raster von 1.000 sats) kehrt kein Ergebnis um. Sie verkleinert aber 2026 den Vorsprung des Anteils der exakten Vielfachen von 1.000 sats gegenüber dem bereinigten Anteil der in Dollar runden Beträge auf 0,03 Prozentpunkte. Diesen Abstand halten wir nicht für praktisch bedeutsam."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 182,
+   "problem": "“Das Ergebnis bei 1.000 sats steht neben der Überschrift. Der Rückgang bleibt bestehen.” makes both clauses independent assertions. In the English, both can fall under “only when.” The German should not rule out that reading without confirming the authors’ intended scope.",
+   "fix": "If all three clauses are conditions: “Der Vorsprung beim Anteil der in Dollar runden Beträge besteht nur, wenn für das Runden in Bitcoin ein Raster von 10.000 sats oder gröber zugrunde gelegt wird, das Ergebnis bei 1.000 sats neben der Überschrift genannt wird und der Rückgang bestehen bleibt.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 243,
+   "problem": "In “Es ist auch 2025 an sehr ruhigen Tagen,” the pronoun does not clearly refer back to the year from which the dollar-round share stays ahead. “Spanne innerhalb von 2 %” also obscures that 2% is the maximum daily range for this group.",
+   "fix": "Auch bei Auswertung der sehr ruhigen Tage (Tagesspanne von höchstens 2 %) ist 2025 das Jahr, ab dem der Anteil der in Dollar runden Beträge durchgehend vorn liegt. In dieser Gruppe gibt es für 2021 zu wenige Tage für eine Beurteilung; 2023 liegt der Anteil der in Dollar runden Beträge vorn."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 263,
+   "problem": "“Outputs mit ganzen Bitcoin-Beträgen” can mean outputs containing a full amount expressed in bitcoin. The 10% and 0.6% refer specifically to outputs whose amounts are integer multiples of one bitcoin.",
+   "fix": "… und der Anteil der Outputs mit Beträgen in ganzen Bitcoin sank von etwa 10 % im Jahr 2012 auf etwa 0,6 % ab 2019."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 263,
+   "problem": "“Noch immer ein wenig Fantasie” can describe a degree of imagination rather than convey the cited authors’ judgment that bitcoin’s status as a unit of account was still to some extent unreal.",
+   "fix": "… und kam zu dem Schluss, der Status als Recheneinheit sei „noch immer bis zu einem gewissen Grad eine Fantasievorstellung“."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 299,
+   "problem": "“Blau ist rund in Dollar” does not plainly say what the blue bars show. In the comparison that follows, “Anteil bei 10.000 sats” can also be read as a share for amounts of exactly 10,000 sats rather than for multiples of that step.",
+   "fix": "Der blaue Balken zeigt den Anteil der in Dollar runden Beträge. Der vollflächig orangefarbene Balken zeigt den Anteil der Beträge, die exakte Vielfache von 10.000 sats sind; der hellere Balken zählt auch Vielfache von 1.000 sats. Nur bei Beträgen unter 100 $ ist der Anteil der in Dollar runden Beträge höher als der Anteil der exakten Vielfachen von 10.000 sats."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 308,
+   "problem": "“Aus keinem der beiden Anteile” makes “Neither” refer specifically to the two shares. The English can instead refer to the two preceding observations: the ten-year change and the final 2024–25 step. Restricting the limitation to the shares leaves unclear whether either comparison explains why a share changed.",
+   "fix": "Aus beidem geht nicht hervor, warum sich ein Anteil verändert hat."
+  },
+  {
+   "id": "F1@r3",
    "severity": "major",
    "segment": 2,
    "problem": "“Vorhersagen … getestet an jedem Block” makes the standalone description sound as though the predictions were tested separately on each block. The English gives the coverage of the test and says when the predictions were frozen.",
    "fix": "Der Test umfasste alle Blöcke seit 2010 und verwendete Vorhersagen, die eingefroren worden waren, bevor die Daten geöffnet wurden."
   },
   {
-   "id": "F2",
-   "severity": "major",
-   "segment": 13,
-   "problem": "“Bei einem Bitcoin-Betrag im Wert von einem Dollar waren 5,6 % der kleinen Beträge exakte Vielfache” leaves the base of the multiples unstated and can sound as if 5.6% refers to a subset of one-dollar amounts.",
-   "fix": "Von den kleinen Beträgen waren 5,6 % exakte Vielfache eines Bitcoin-Betrags im Wert von einem Dollar; der Anteil der in Dollar runden Beträge war nicht höher."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 33,
-   "problem": "“Die Dollar liegen … vorn” names the currency units rather than the share represented by the blue bar. In a standalone chart caption, this can sound like a claim about the currency’s performance.",
-   "fix": "Der Anteil der in Dollar runden Beträge ist nur bei Beträgen unter 100 $ höher, und auch dort nur im Vergleich mit dem vollflächig orangefarbenen Balken."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 40,
-   "problem": "“Von dieser Zahl” has no explicit count as its antecedent in German. The preceding sentence gives a dollar value and a percentage, whereas the subtraction is from the number of amounts that meet the criterion.",
-   "fix": "Von der Anzahl der Beträge, die dieses Kriterium erfüllen, ziehen wir die Anzahl ab, die in diesem Bereich allein durch Zufall zu erwarten ist."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 83,
-   "problem": "“Zwei Prüfungen der Änderung” can mean two checks that examine the amendment itself. A1 and A2 are checks specified in the amendment.",
-   "fix": "Mehrfachtests: sechs Tests (T1 bis T6) und zwei in der Änderung festgelegte Prüfungen (A1, A2). Jeder Test und jede Prüfung gilt nach der jeweils eigenen Regel als bestanden oder nicht bestanden; die Ergebnistabelle des Protokolls führt die Resultate zusammen."
-  },
-  {
-   "id": "F6",
+   "id": "F6@r3",
    "severity": "major",
    "segment": 87,
    "problem": "“Netto-Dollar-Anteil” does not identify the measured share as the share of amounts round in dollars after subtracting the share expected by chance.",
    "fix": "<b>Hat sich bestätigt (vorab festgelegte Prüfung):</b> Unter den kleinen Outputs in einfachen Transaktionen liegt der um den zufällig zu erwartenden Anteil bereinigte Anteil der in Dollar runden Beträge 2025 und 2026 über dem Anteil der exakten Vielfachen von 10.000 sats."
   },
   {
-   "id": "F7",
+   "id": "F7@r3",
    "severity": "major",
    "segment": 107,
    "problem": "“Wann gingen die Dollar in Führung?” can sound like a question about the currency’s performance, and “2023–24 waren zu knapp, um zu entscheiden” does not say that the two shares were too close to call.",
    "fix": "<b>Seit wann war der Anteil der in Dollar runden Beträge höher?</b> Bei Auswertung aller Tage liegt dieser Anteil in jedem Jahr seit 2025 vorn (2026 nur bis zum Stichtag); er lag auch 2021 und 2022 vorn. Bei Auswertung nur der ruhigen Tage lag er auch 2020–22 vorn. Für 2023–24 lagen die Anteile zu dicht beieinander, um einen Vorsprung festzustellen."
   },
   {
-   "id": "F8",
-   "severity": "major",
-   "segment": 137,
-   "problem": "“Dollar-Hintergrund”, “Bitcoin-Hintergrund” and “beide roh” obscure which shares are adjusted and what is subtracted. The sentence compares the asymmetric adjustment with two alternatives: adjusting neither share or adjusting both.",
-   "fix": "Zieht man den zufällig zu erwartenden Anteil nur bei den in Dollar runden Beträgen ab, lässt sich ein Vorsprung dieses Anteils schwerer zeigen, als wenn beide Anteile unbereinigt blieben oder beide bereinigt würden."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 182,
-   "problem": "In “besteht nur, wenn …, das Ergebnis … steht …, und der Rückgang bleibt bestehen”, the comma chain can make the placement of the 1.000-sat result and the decline sound like further conditions for the dollar lead. The condition concerns only how bitcoin rounding is counted; the other two are separate statements.",
-   "fix": "Der Anteil der in Dollar runden Beträge liegt nur dann vorn, wenn für das Runden in Bitcoin ein Raster von 10.000 sats oder gröber zugrunde gelegt wird. Das Ergebnis für das Raster von 1.000 sats steht neben der Überschrift. Der Rückgang bleibt bestehen."
-  },
-  {
-   "id": "F10",
-   "severity": "critical",
-   "segment": 243,
-   "problem": "“Das Überholjahr an allen Tagen” and “an allen Tagen Bitcoin” can be read as a lead on every individual day. The study compares annual shares calculated using all days with annual shares calculated using only calm days.",
-   "fix": "Nach der in unserem Code umgesetzten Datierungsregel ist 2025 das Jahr, ab dem der Anteil der in Dollar runden Beträge in jedem späteren Jahr vorn liegt – sowohl bei Auswertung nur der ruhigen Tage als auch bei Auswertung aller Tage (Klasse C1 in der Tabelle der Änderung). T1–T6 legen keinen Algorithmus fest, um dieses Jahr bei Auswertung aller Tage zu bestimmen; die Regel stammt daher von uns. […] Bei Auswertung nur der ruhigen Tage lag 2020 der Anteil der in Dollar runden Beträge vorn; bei Auswertung aller Tage lag der Anteil der in Bitcoin runden Beträge vorn."
-  },
-  {
-   "id": "F11",
+   "id": "F11@r3",
    "severity": "major",
    "segment": 244,
    "problem": "“Alle Formen zusammen”, “einfache Transaktionen als primäre” and “beide ausgeführten Gruppen” obscure which group the amendment specified and which two groups the code actually analyzed. That distinction is the disclosed deviation.",
    "fix": "<b>Population und Regeln:</b> Die Änderung legt für die Auswertung der ruhigen Tage alle Transaktionsformen zusammen als Grundgesamtheit fest (Outputs unter 100 $); die Aufschlüsselung nach Transaktionsform ist nachrangig. Unser Code wertete als Hauptgruppe nur einfache Transaktionen aus und als zweite Gruppe alle Transaktionsformen außer Zusammenführungen. Ein Ergebnis für alle vier Transaktionsformen zusammen wurde nicht berechnet. […] Das sind offengelegte Abweichungen; die Auswertung ergibt für beide tatsächlich untersuchten Gruppen 2025 und Klasse C1."
   },
   {
-   "id": "F12",
-   "severity": "major",
-   "segment": 263,
-   "problem": "“Sie zählte die Dezimalgenauigkeit” does not say what was counted. The prior work counted outputs by the decimal precision of their amounts.",
-   "fix": "Die Untersuchung ermittelte für etwa 1,28 Milliarden Outputs ungleich null bis Block 613.999, wie viele Outputs auf die jeweilige Anzahl an Dezimalstellen ihrer Beträge entfielen."
-  },
-  {
-   "id": "F13",
+   "id": "F13@r3",
    "severity": "major",
    "segment": 266,
    "problem": "“Netto-Dollar-Anteil” hides the rounding criterion, and “Anteil bei 10.000 sats” can be read as the share of outputs worth exactly 10.000 sats rather than the share whose amounts are multiples of that step.",
    "fix": "Bei kleinen Outputs in einfachen Transaktionen lag der um den zufällig zu erwartenden Anteil bereinigte Anteil der in Dollar runden Beträge 2025 und im bislang erfassten Teil von 2026 über dem Anteil der exakten Vielfachen von 10.000 sats. Das gilt bei Auswertung aller Tage ebenso wie bei Auswertung nur der ruhigen Tage; für ruhige Tage wurde nur das Raster von 10.000 sats geprüft. Der bereinigte Anteil lag jedoch nicht über dem Anteil der exakten Vielfachen von 1.000 sats."
   },
   {
-   "id": "F14",
+   "id": "F14@r3",
    "severity": "major",
    "segment": 297,
    "problem": "In “Outputs mit <dfn>Inskriptionen</dfn> (kleine Coins …)”, the parenthesis can be read as defining inscriptions themselves as small coins. The English describes the outputs that carry the data.",
    "fix": "Kleine Outputs mit <dfn>Inskriptionen</dfn> – also kleine Coins, die in Bitcoin gespeicherte Daten wie Bilder tragen – könnten die Anteile der in Bitcoin runden Beträge 2023 beeinflusst haben. Diese Hypothese lässt sich mit den vorliegenden Daten nicht prüfen. Wir können solche Outputs hier nicht von den übrigen trennen."
   },
   {
-   "id": "F15",
-   "severity": "major",
-   "segment": 299,
-   "problem": "“Der Test ist daher nicht bei jeder Betragsgröße gleich streng” adds a causal connection. The English gives two features of the test without deriving the second from the first.",
-   "fix": "Ein Teil dieses Musters könnte an der Funktionsweise des Bitcoin-Tests liegen: Ein Output, dessen Betrag unter der Schrittweite liegt, kann das Kriterium nicht erfüllen, und der Test ist nicht bei jeder Betragsgröße gleich streng"
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 308,
-   "problem": "“Keiner der beiden Vergleiche” introduces two comparisons that the English does not name. “Neither” refers back to the two shares: neither share tells us why a share changed.",
-   "fix": "Aus keinem der beiden Anteile geht hervor, warum sich ein Anteil verändert hat."
-  },
-  {
-   "id": "F19@r1@r2",
+   "id": "F19@r1@r2@r3",
    "severity": "critical",
    "segment": 45,
    "problem": "The trailing “nicht auf einen Preis von 50 $” can be read as ruling out a price. The English presents non-price explanations as possibilities, not as a reason to exclude a price.",
    "fix": "<b>Bitcoin kaufen oder einen Preis zahlen?</b> Ein runder Betrag von 50 $ muss kein Preis von 50 $ sein: Er könnte auch auf einen Bitcoin-Kauf im Wert von 50 $ oder auf eine Wallet mit Betragseingabe in Dollar zurückgehen."
   },
   {
-   "id": "F22@r1@r2",
+   "id": "F22@r1@r2@r3",
    "severity": "major",
    "segment": 61,
    "problem": "“Große einfache Outputs” puts the structural classification on the outputs instead of on their transactions. “Preisgestaltung” in the conclusion can also suggest a pricing strategy rather than the unit in which prices are set.",
    "fix": "Use “Etwa 11 % der großen Outputs in einfachen Transaktionen” at the start and “Daher werten wir das weder als Beleg für in Bitcoin noch für in Dollar festgelegte Preise.” at the end."
   },
   {
-   "id": "F29@r1@r2",
+   "id": "F29@r1@r2@r3",
    "severity": "major",
    "segment": 95,
    "problem": "“Kleiner einfacher Outputs” attaches “simple” to the outputs themselves, obscuring which transactions enter this finding.",
    "fix": "<span class=\"fmeta\"><a href=\"#finding-F2\">Befund 3</a> · Beobachtung · <b>Gestützt</b></span><br>Der über die Jahresanteile gemittelte Anteil kleiner Outputs in einfachen Transaktionen, deren Beträge exakte Vielfache von 1.000 sats waren, lag 2015–19 bei 21,5 % und 2022–26 bei 6,7 % (2026 nur teilweise erfasst)."
   },
   {
-   "id": "F30@r1@r2",
+   "id": "F30@r1@r2@r3",
    "severity": "critical",
    "segment": 96,
    "problem": "“Kein identifizierter Spam” does not plainly preserve the limitation that the exclusion used dates, not individual outputs identified as spam.",
    "fix": "Der Rückgang bleibt bestehen, wenn Juli–September 2015 ausgeschlossen wird (ein Kalenderfenster; es wurden keine einzelnen Outputs als Spam identifiziert und ausgeschlossen) oder der Vergleich erst 2016 beginnt."
   },
   {
-   "id": "F33@r1@r2",
+   "id": "F33@r1@r2@r3",
    "severity": "major",
    "segment": 101,
    "problem": "“Bewegungen von Verwahrstellen, Börsen und Unternehmenskassen” can read as movements of those organizations and narrows “treasury” to corporate treasuries. “Preisgestaltung” does not make clear that the caveat concerns the unit in which prices are set.",
    "fix": "Transfers im Zusammenhang mit Verwahrung, Börsen oder der Verwaltung von Geldbeständen sind mögliche Ursachen dafür, dass große Outputs in Bitcoin rund sind. Daneben kommen andere Ursachen infrage. Keine davon wird hier identifiziert, und das Muster ist kein Beleg dafür, in welcher Einheit Preise festgelegt werden."
   },
   {
-   "id": "F39@r1@r2",
+   "id": "F39@r1@r2@r3",
    "severity": "critical",
    "segment": 174,
    "problem": "“Und ab 2016” can say that T5 holds from that year onward rather than that this check starts the comparison in 2016. “Kein identifizierter Spam” obscures what was and was not identified for the date-based exclusion.",
    "fix": "T5 gilt weiterhin, wenn Juli–September 2015 ausgeschlossen wird (ein Kalenderfenster; es wurden keine einzelnen Outputs als Spam identifiziert und ausgeschlossen) oder wenn der Vergleich erst 2016 beginnt."
   },
   {
-   "id": "F42@r1@r2",
+   "id": "F42@r1@r2@r3",
    "severity": "major",
    "segment": 185,
    "problem": "“Prüfung auf technische Artefakte” makes the review sound like a search for spurious technical effects, rather than a review of technical materials. “Outputs” then conflates the files reviewed line by line with Bitcoin transaction outputs.",
    "fix": "Bei einer Prüfung der technischen Materialien wurden die Ausgabedateien Zeile für Zeile durchgesehen. Anschließend prüfte ein separates KI-Red-Team den Seitenentwurf anhand des Protokolls, des Codes und der Ausgabedateien."
   },
   {
-   "id": "F65@r1@r2",
+   "id": "F65@r1@r2@r3",
    "severity": "major",
    "segment": 349,
    "problem": "“Prüfung auf technische Artefakte” labels this as a check for spurious effects rather than a review of the technical materials.",
    "fix": "Prüfung der technischen Materialien"
   },
   {
-   "id": "F66@r1@r2",
+   "id": "F66@r1@r2@r3",
    "severity": "major",
    "segment": 361,
    "problem": "“Artefaktprüfung” does not clearly identify the review of technical materials and can instead refer to a check for spurious artefacts.",
@@ -207,59 +186,37 @@
   }
  ],
  "could_not_verify": [
-  "The omitted segments prevent verification of the first-use glosses and of which segments labelled only “text” are reused independently.",
-  "The destination headings for #evidence, #decline-checks and #comparability were not supplied, so their exact match to the German link text could not be verified."
+  "Whether the authors intend all three clauses in segment 182 to fall under “only when,” or intend the last two as separate statements.",
+  "Whether “Neither” in segment 308 refers to the two observations or to the two shares.",
+  "Whether the first uses of “sats” and “Coinbase” are glossed elsewhere on the page, and whether the link text in segment 299 exactly matches the German heading at #comparability."
  ],
  "responses": {
-  "F19@r1@r2": "rejected: the English says the round $50 could be a bitcoin purchase or a dollar-entry wallet, 'not a $50 price'; the German mirrors this and adds no claim.",
-  "F22@r1@r2": "rejected: 'small simple outputs' and 'pricing' are the English wording; simple is the page's own defined transaction shape and the sentence already says 'we don't read this as evidence of pricing'.",
-  "F29@r1@r2": "rejected: 'small simple outputs' is the English phrase and 'simple' is defined on the page as a transaction shape; repeats F21/F22.",
-  "F30@r1@r2": "rejected: the German 'kein identifizierter Spam' mirrors the English 'a calendar window, not identified spam'; the exclusion is stated as a calendar window.",
-  "F33@r1@r2": "rejected: 'Verwahrstellen, Börsen und Unternehmenskassen' and 'Preisgestaltung' follow the English 'custody, exchange and treasury movements' and 'evidence of pricing'; the sentence is not about organizations moving.",
-  "F39@r1@r2": "rejected: repeats F30; 'und ab 2016' mirrors the English 'and from 2016' (comparison starting in 2016), and the spam wording matches the English.",
-  "F42@r1@r2": "rejected: 'technical-artefact review' is the English name of the review and 'outputs' is the English word used for the files; the fix would rename a section without the English supporting it.",
-  "F65@r1@r2": "rejected: repeats F42; the English title is 'technical-artefact review'.",
-  "F66@r1@r2": "rejected: repeats F42; the link text follows the English 'artefact review'.",
-  "F1": "rejected: the description is at its length limit and the longer fix would exceed it; 'getestet an jedem Block' mirrors the English 'Every block since 2010, tested'.",
-  "F6": "rejected: 'Netto-Dollar-Anteil' and 'Anteil bei 10.000 sats' are the English wording and the page defines them; nuance only.",
-  "F7": "rejected: 'Dollar in Führung' and 'zu knapp, um zu entscheiden' mirror the English 'dollars pull ahead' and 'too close to call'; nuance only.",
-  "F11": "rejected: the German states which group the amendment named and which two groups the code ran, as the English does; remaining points are wording preference.",
-  "F13": "rejected: 'Netto-Dollar-Anteil' and 'Anteil bei 10.000 sats' mirror the English and the defined terms; the sentence already says the step is 10,000 sats multiples.",
-  "F14": "rejected: the German parenthesis mirrors the English 'inscription outputs (small coins carrying data)'; not a clear error."
+  "F1@r3": "rejected: the description is at its length limit and the longer fix would exceed it; 'getestet an jedem Block' mirrors the English 'Every block since 2010, tested'.",
+  "F6@r3": "rejected: 'Netto-Dollar-Anteil' and 'Anteil bei 10.000 sats' are the English wording and the page defines them; nuance only.",
+  "F7@r3": "rejected: 'Dollar in Führung' and 'zu knapp, um zu entscheiden' mirror the English 'dollars pull ahead' and 'too close to call'; nuance only.",
+  "F11@r3": "rejected: the German states which group the amendment named and which two groups the code ran, as the English does; remaining points are wording preference.",
+  "F13@r3": "rejected: 'Netto-Dollar-Anteil' and 'Anteil bei 10.000 sats' mirror the English and the defined terms; the sentence already says the step is 10,000 sats multiples.",
+  "F14@r3": "rejected: the German parenthesis mirrors the English 'inscription outputs (small coins carrying data)'; not a clear error.",
+  "F19@r1@r2@r3": "rejected: the English says the round $50 could be a bitcoin purchase or a dollar-entry wallet, 'not a $50 price'; the German mirrors this and adds no claim.",
+  "F22@r1@r2@r3": "rejected: 'small simple outputs' and 'pricing' are the English wording; simple is the page's own defined transaction shape and the sentence already says 'we don't read this as evidence of pricing'.",
+  "F29@r1@r2@r3": "rejected: 'small simple outputs' is the English phrase and 'simple' is defined on the page as a transaction shape; repeats F21/F22.",
+  "F30@r1@r2@r3": "rejected: the German 'kein identifizierter Spam' mirrors the English 'a calendar window, not identified spam'; the exclusion is stated as a calendar window.",
+  "F33@r1@r2@r3": "rejected: 'Verwahrstellen, Börsen und Unternehmenskassen' and 'Preisgestaltung' follow the English 'custody, exchange and treasury movements' and 'evidence of pricing'; the sentence is not about organizations moving.",
+  "F39@r1@r2@r3": "rejected: repeats F30; 'und ab 2016' mirrors the English 'and from 2016' (comparison starting in 2016), and the spam wording matches the English.",
+  "F42@r1@r2@r3": "rejected: 'technical-artefact review' is the English name of the review and 'outputs' is the English word used for the files; the fix would rename a section without the English supporting it.",
+  "F65@r1@r2@r3": "rejected: repeats F42; the English title is 'technical-artefact review'.",
+  "F66@r1@r2@r3": "rejected: repeats F42; the link text follows the English 'artefact review'."
  },
  "scope_segments": [
-  2,
-  11,
-  12,
   13,
-  14,
-  15,
-  23,
-  24,
-  32,
   33,
   40,
-  53,
-  79,
   83,
-  87,
-  89,
-  100,
-  104,
-  107,
-  108,
   137,
   182,
-  188,
   243,
-  244,
   263,
-  266,
-  269,
-  297,
   299,
-  301,
-  304,
   308
  ]
 }
