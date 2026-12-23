@@ -1,473 +1,278 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "pt-BR",
- "translation_sha256": "4a58320cb8d15c75e1ada1625775f78748f565f3a09117ba432fe67355067ef3",
- "source_sha256": "28efafadb8d689e34836696dfd81a63a3adff8996789ad6e2897f11e491a78fd",
+ "translation_sha256": "c1c7ffe0f6d0aa764ef839a787d3d3a6d4e25d3c58e2da8360edecaf0bac8e07",
+ "source_sha256": "cc4351c39b2c922b05b7299407c702145bee98322ad37b210cad8ee477cc4991",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 185220,
- "tokens_in": 50542,
- "tokens_out": 14782,
- "cost_usd": 0.1245,
+ "bytes_sent": 187287,
+ "tokens_in": 50923,
+ "tokens_out": 10886,
+ "cost_usd": 0.2107,
  "usage": {
-  "prompt_tokens": 50542,
-  "completion_tokens": 14782,
-  "total_tokens": 65324,
+  "prompt_tokens": 50923,
+  "completion_tokens": 10886,
+  "total_tokens": 61809,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7677,
+   "reasoning_tokens": 6696,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Several titles and chart texts confuse spending frequency with the amount spent or with differences in coin size itself. The translation also changes some methodological details, notably the baseline for the 2020–22 increase and the distinction between annualizing observed data and forecasting.",
+ "verdict": "Publicável como tradução identificada somente após as correções abaixo. O título e a descrição precisam distinguir a frequência de gasto da quantidade gasta, e o texto precisa preservar a diferença entre o que o registro mede e o que ele não permite concluir sobre poupança.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 1,
-   "problem": "“Mais gastas” does not say that the coins were spent more often; it can suggest that more bitcoin was spent.",
-   "fix": "Moedas grandes de bitcoin são gastas com mais frequência, mas a diferença diminuiu"
+   "problem": "“Mais gastas, hoje menos” pode indicar uma queda no gasto das moedas grandes, quando o resultado é que diminuiu a diferença de frequência entre as grandes e as pequenas. “Hoje” também restringe “lately” ao presente.",
+   "fix": "Em 2014–25, as moedas grandes de bitcoin foram gastas com mais frequência que as pequenas, mas a diferença diminuiu nos últimos anos"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Quanto ela se move” asks how much a coin moves, not how often. “As grandes giraram bem mais” leaves the same ambiguity in the answer and introduces unexplained jargon into the standalone description.",
-   "fix": "No Bitcoin, o tamanho de uma moeda permite prever com que frequência ela se move? De 2014 a 2025, as moedas grandes se moveram com muito mais frequência que as pequenas, mas a razão entre essas frequências caiu de cerca de 54 vezes para 6,5 vezes em 2023–25."
+   "problem": "“As grandes, mais vezes” omite tanto a intensidade de “far faster” quanto o grupo de comparação. Fora da página, também não fica claro que “54” e “6,5” são razões entre as frequências das moedas grandes e pequenas.",
+   "fix": "No Bitcoin, o tamanho de uma moeda prevê com que frequência ela se move? Em 2014–2025, as moedas grandes de bitcoin se moveram com muito mais frequência que as pequenas, mas a frequência das grandes passou de cerca de 54 vezes a das pequenas para 6,5 vezes em 2023–25."
   },
   {
    "id": "F3",
    "severity": "critical",
    "segment": 4,
-   "problem": "“São gastas mais” can refer to a larger quantity spent rather than a higher frequency.",
-   "fix": "As moedas grandes de bitcoin são gastas com mais frequência, mas a diferença diminuiu"
+   "problem": "“Foram gastas mais, mas menos recentemente” pode ser lido como uma afirmação sobre quantidade gasta ou sobre quando ocorreu o gasto. O original compara frequências por tamanho e diz que a diferença diminuiu no período recente. O título também precisa identificar as moedas como moedas de bitcoin.",
+   "fix": "Em 2014–25, as moedas grandes de bitcoin foram gastas com mais frequência que as pequenas, mas a diferença diminuiu nos últimos anos"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 5,
-   "problem": "“O tamanho de uma cédula” and “cédulas grandes de euro” point to physical dimensions rather than denomination. The same ambiguity recurs in segments 7, 23 and 426.",
-   "fix": "Use “o valor nominal de uma cédula” for the size of a banknote and “cédulas de maior valor nominal” for large banknotes. In segment 5, use “as cédulas de euro de maior valor nominal eram amplamente guardadas como poupança”."
+   "segment": 14,
+   "problem": "“Uma frequência 39 vezes maior” pode ser lido como um aumento de 39 vezes sobre a referência. O original dá a razão entre as duas frequências.",
+   "fix": "Para quantidades iguais de bitcoin, a frequência de gasto das maiores moedas foi 39 vezes a das menores."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 6,
-   "problem": "“Uma moeda é bitcoin” omits the required first-use gloss that a coin is one separate piece of bitcoin. The first use of “gasto” also precedes its movement-not-payment gloss in segment 8.",
-   "fix": "Uma moeda é uma parte separada de bitcoin que ainda não foi gasta (isto é, movimentada, não necessariamente usada para pagar alguém): uma transação a cria e outra, mais adiante, a consome por inteiro."
+   "segment": 15,
+   "problem": "“Uma frequência 54 vezes maior” pode ser lido como um aumento de 54 vezes, em vez da razão de 54 para 1 entre as frequências.",
+   "fix": "No início, a frequência de gasto das moedas grandes era 54 vezes a das pequenas. No período recente, era 6,5 vezes a das pequenas."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 14,
-   "problem": "“Bitcoin por bitcoin” does not explain the equal-amount comparison and can sound like a coin-by-coin comparison. The standalone lead also names only “moedas grandes”.",
-   "fix": "<b>As moedas grandes de bitcoin foram gastas com muito mais frequência.</b> Uma moeda é uma parte separada de bitcoin ainda não gasto. Para quantidades iguais de bitcoin, a frequência de gasto das maiores moedas foi 39 vezes a das menores."
+   "segment": 18,
+   "problem": "“Pelos dois lados” seguido de “duas formas de contá-la” pode confundir duas coisas: as frequências nas duas pontas se aproximaram, e a diferença foi medida de duas formas.",
+   "fix": "A seguir: como a queda na frequência de gasto das maiores moedas e o aumento na das menores reduziram a diferença (<a href=\"#gap-two-ways\">as duas formas de medir essa diferença</a>) e o que isso não nos diz sobre os detentores."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 16,
-   "problem": "“Bitcoin por bitcoin” obscures what the annual rate of 18 is relative to; it is not a count of moves per individual coin.",
-   "fix": "As moedas grandes de bitcoin se movem menos agora. Até o início de dezembro de 2026, sua taxa de gasto foi de cerca de 18 vezes por ano em relação à quantidade de bitcoin contida nelas, como nos últimos anos."
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“A estimativa depende de como a diferença é contada” parece referir-se à estimativa específica da reta, mencionada logo antes. A ressalva é que o resultado para 2020–22 depende da medida escolhida. O texto alternativo também pode dizer diretamente quais frequências os números comparam.",
+   "fix": "Duas barras com estimativas baseadas em oito tamanhos de moeda de bitcoin: a frequência de gasto das maiores moedas foi cerca de 54 vezes a das menores em 2014–19 e 6,5 vezes em 2023–25. Para 2020–22, o resultado depende de como se mede essa diferença."
   },
   {
    "id": "F8",
    "severity": "critical",
-   "segment": 24,
-   "problem": "“Foram gastas mais” can refer to a larger amount rather than a higher frequency. The standalone chart title also leaves “moedas” unqualified.",
-   "fix": "Moedas grandes de bitcoin foram gastas com mais frequência, mas a diferença diminuiu"
+   "segment": 29,
+   "problem": "“A estimativa depende de como a diferença é contada” pode ser entendido como uma ressalva sobre a própria estimativa da reta. O original diz que o resultado para 2020–22 depende da forma de medir a diferença.",
+   "fix": "Duas barras com estimativas baseadas em oito tamanhos de moeda de bitcoin: a frequência de gasto das maiores moedas foi cerca de 54 vezes a das menores em 2014–19 e 6,5 vezes em 2023–25. Para 2020–22, o resultado depende de como se mede essa diferença."
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 25,
-   "problem": "“Quantas vezes mais ... foram gastas” leaves frequency versus amount unclear, and “estimado em oito tamanhos” does not say clearly that the eight sizes are the basis of the estimate.",
-   "fix": "A frequência de gasto das maiores moedas de bitcoin em relação à das menores, expressa em vezes e estimada com base em oito tamanhos"
+   "segment": 32,
+   "problem": "“Uma linha traçada pelos oito tamanhos” pode sugerir que a linha passa por cada ponto observado. Trata-se de uma reta ajustada aos dados de todos os oito tamanhos.",
+   "fix": "As estimativas vêm de uma reta ajustada aos dados dos oito tamanhos de moeda, não só aos dados dos dois extremos."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 26,
-   "problem": "The standalone alt text leaves “diferença ajustada” unexplained and says that “os anos de 2020–22” depend on the method, rather than the estimated gap.",
-   "fix": "Duas barras comparam a frequência de movimentação das maiores e das menores moedas de bitcoin. Com base em oito tamanhos, a frequência das maiores foi cerca de 54 vezes a das menores em 2014–19 e 6,5 vezes em 2023–25. Para 2020–22, o resultado depende de como a diferença é medida."
+   "segment": 35,
+   "problem": "“Diferença ajustada” e “vezes mais frequente” não identificam com clareza a operação nem o denominador. A tabela apresenta a razão ajustada entre as frequências de gasto das maiores e das menores moedas, comparadas para quantidades iguais de bitcoin.",
+   "fix": "Razão ajustada entre as frequências de gasto das maiores e das menores moedas, para quantidades iguais de bitcoin"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 29,
-   "problem": "The repeated alt text leaves “diferença ajustada” unexplained and says that the years themselves depend on how the gap is measured.",
-   "fix": "Duas barras comparam a frequência de movimentação das maiores e das menores moedas de bitcoin. Com base em oito tamanhos, a frequência das maiores foi cerca de 54 vezes a das menores em 2014–19 e 6,5 vezes em 2023–25. Para 2020–22, o resultado depende de como a diferença é medida."
+   "segment": 59,
+   "problem": "“Ficar guardado” sugere que alguém passou a guardar bitcoin, justamente quando o parágrafo distingue mudanças no estoque das faixas de mudanças nos hábitos dos detentores.",
+   "fix": "Ou a quantidade de bitcoin contida nas moedas de tamanho intermediário pode ter aumentado, sem nenhuma mudança na frequência com que alguém gasta."
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“O bitcoin ... foi gasto cerca de 54 vezes mais” can be read as 54 times the amount spent. The multiplier compares frequencies.",
-   "fix": "Em 2014–19, a frequência de gasto do bitcoin nas maiores moedas foi cerca de 54 vezes a do bitcoin nas menores; em 2023–25, cerca de 6,5 vezes. Essas estimativas vêm de uma reta ajustada aos dados dos oito tamanhos, não apenas aos dos dois extremos."
+   "severity": "major",
+   "segment": 73,
+   "problem": "“Tanto mais bitcoin se acomodou” não deixa claro que a pergunta é sobre o aumento da quantidade de bitcoin contida nas moedas dessa faixa.",
+   "fix": "Por que a quantidade de bitcoin contida em moedas de 0,001 a 1 BTC aumentou tanto depois de 2020?"
   },
   {
    "id": "F13",
    "severity": "critical",
-   "segment": 38,
-   "problem": "“Os tamanhos de moeda se aproximaram” says that coin sizes converged, rather than that spending rates converged across size groups. The same wording recurs in segment 382.",
-   "fix": "Depois de 2022, as frequências de gasto das moedas das diferentes faixas de tamanho se aproximaram, e não foi só a frequência das maiores que mudou."
+   "segment": 103,
+   "problem": "“Exp de 7 × a inclinação” não deixa claro se a inclinação entra no expoente ou multiplica exp(7). O teste H2, explicitado no segmento 221, usa o produto inteiro como expoente.",
+   "fix": "H2 a razão ajustada do topo à base (exp(7 × a inclinação do ajuste de ln da rotatividade às faixas b1–b8))"
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 43,
-   "problem": "“A mesma frequência” asserts equality. The annualized 2026 rate was close to the recent rate, and the study did not test equivalence. The standalone chart title also omits “bitcoin”.",
-   "fix": "Até 8 de dezembro de 2026, as moedas grandes de bitcoin foram gastas com frequência semelhante à dos últimos anos"
+   "severity": "major",
+   "segment": 103,
+   "problem": "“A previsão das cédulas” pode ser lido como uma previsão sobre as próprias cédulas. Era uma previsão sobre as moedas de bitcoin, feita por analogia com o padrão das cédulas.",
+   "fix": "o oposto da previsão baseada no padrão das cédulas"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 45,
-   "problem": "“2026 até 8 de dezembro é 18,0” obscures what the number measures. “Reservamos 2026” does not make clear that it was the data that were held back.",
-   "fix": "O gráfico compara a frequência anual de gasto das maiores moedas de bitcoin (100 ou mais bitcoin), para quantidades iguais de bitcoin. A taxa anual até 8 de dezembro de 2026 foi de 18,0, próxima da taxa de 16,8 em 2023–25. Deixamos os dados de 2026 reservados até a etapa final do trabalho."
+   "segment": 105,
+   "problem": "“Previsão das cédulas” não deixa claro que o teste avaliou uma previsão sobre bitcoin, derivada do padrão observado nas cédulas.",
+   "fix": "P09 (previsão baseada no padrão das cédulas, não sustentada, sinais opostos)"
   },
   {
    "id": "F16",
-   "severity": "critical",
-   "segment": 47,
-   "problem": "“Projetado para um ano inteiro” can be read as a forecast for the rest of 2026. The source describes an annualized rate based on observations through December 8. The same wording recurs in segments 50, 51, 55, 331, 341, 342 and 423.",
-   "fix": "Here: “Dados de 2026 até 8 de dezembro, expressos como taxa anual; não examinados antes do teste.” In segments 50, 55, 331 and 341, use “2026 até 8 de dezembro, em taxa anual”, retaining the original parentheses or asterisk where present. In 51 and 423, use “O ponto vazado representa a taxa anual calculada com os dados de 2026 até 8 de dezembro.” In 342, use “A linha de 2026 apresenta, em taxa anual, os dados até 8 de dezembro.” Retain the other statements in each segment."
+   "severity": "major",
+   "segment": 120,
+   "problem": "“Transferências de serviços” pode significar que os próprios serviços são transferidos. O mecanismo proposto são transferências feitas por serviços que movimentam bitcoin.",
+   "fix": "Transferências feitas por serviços, troco, seleção de moedas e taxas são mecanismos possíveis, mas nenhum foi testado para a rotatividade."
   },
   {
    "id": "F17",
-   "severity": "major",
-   "segment": 48,
-   "problem": "The repeated alt text says “2026 ... é 18,0” without identifying 18,0 as a rate, and “Reservamos 2026” obscures what was withheld.",
-   "fix": "O gráfico compara a frequência anual de gasto das maiores moedas de bitcoin (100 ou mais bitcoin), para quantidades iguais de bitcoin. A taxa anual até 8 de dezembro de 2026 foi de 18,0, próxima da taxa de 16,8 em 2023–25. Deixamos os dados de 2026 reservados até a etapa final do trabalho."
+   "severity": "critical",
+   "segment": 127,
+   "problem": "“Meio centavo a cinco centavos” pode ser lido no Brasil como centavos de real, sobretudo porque os valores de 2025 vêm explicitamente marcados em US$. Os valores dos dois anos estão em dólares dos EUA.",
+   "fix": "Pela média anual dos preços diários de fechamento, 1.000–10.000 sats valiam cerca de meio centavo de dólar a cinco centavos de dólar em 2014 e cerca de US$ 1 a US$ 10 em 2025."
   },
   {
    "id": "F18",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "“Quantia guardada” suggests savings rather than the bitcoin stock used as the denominator. The same savings implication appears in “bitcoin guardado” in segment 62 and “quantia guardada” in segments 145 and 292.",
-   "fix": "Here: “Quantas vezes por ano as moedas de 100 BTC ou mais foram gastas, em relação à quantidade de bitcoin contida nelas”. In 62, use “Dividimos pela quantidade de bitcoin contida nas moedas desse tamanho em um dia médio.” In 145, use “em relação à quantidade de bitcoin contida na faixa” for both occurrences. In 292, use “a quantidade de bitcoin contida nas moedas”."
+   "severity": "major",
+   "segment": 129,
+   "problem": "“Moedas que voltam a ser gastas logo” sugere que a mesma moeda é gasta duas vezes. O original usa “re-spent” como abreviação para a rápida movimentação do bitcoin em moedas recém-criadas, não para um segundo gasto da mesma saída.",
+   "fix": "Moedas criadas e gastas no mesmo dia aumentam o total gasto, mas nunca entram no estoque de fim de dia. Isso eleva a taxa quando o bitcoin volta a se mover rapidamente em moedas recém-criadas."
   },
   {
    "id": "F19",
    "severity": "major",
-   "segment": 67,
-   "problem": "“Quem detém uma faixa de tamanho” and “por que ela se move” make the size category, rather than the coins in it, the thing owned and moved.",
-   "fix": "Não podemos dizer quem detém as moedas de cada faixa de tamanho nem por que elas se movem, e não tentamos identificar ninguém."
+   "segment": 146,
+   "problem": "“Giro por período” introduz outro nome para a mesma medida que o texto define e apresenta nas tabelas como “rotatividade”. O título pode parecer anunciar uma medida diferente.",
+   "fix": "Rotatividade por período"
   },
   {
    "id": "F20",
    "severity": "major",
-   "segment": 69,
-   "problem": "“Fora da cadeia” introduces “cadeia” without identifying it as Bitcoin’s public record, despite the required first-use gloss.",
-   "fix": "Pagamentos feitos fora do registro principal do Bitcoin (a cadeia), como na Lightning Network (rede de pagamentos fora da cadeia), não aparecem um a um; só podem aparecer as transações que os financiam ou liquidam."
+   "segment": 191,
+   "problem": "“Pontos mais fortes” não diz se o destaque é visual ou se os pontos representam valores maiores. A legenda também precisa nomear o bitcoin e explicar quais frequências formam a razão.",
+   "fix": "<b>Como ler:</b> em 2023–25 (pontos mais escuros), as frequências de gasto das moedas de bitcoin dos oito tamanhos ficaram bem mais próximas do que antes. Cada linha representa um tamanho de moeda, e cada ponto, um período. Quanto mais à direita, maior a frequência de gasto para a mesma quantidade de bitcoin. Pelo ajuste que leva em conta os oito tamanhos, a frequência das maiores moedas passou de cerca de 54 vezes a das menores em 2014–19 para 6,5 vezes em 2023–25."
   },
   {
    "id": "F21",
    "severity": "major",
-   "segment": 74,
-   "problem": "“As menores moedas aceleraram” can refer to how fast a transfer happened. The question is about whether the smallest coins moved more frequently.",
-   "fix": "As menores moedas passaram a ser gastas com mais frequência depois de 2022 porque as condições de taxas permitiram movimentá-las ou por causa da forma como foram criadas?"
+   "segment": 231,
+   "problem": "“Moedas gastas novamente em até um dia após a criação” sugere que a mesma saída foi gasta mais de uma vez. O caso descrito é o de moedas recém-criadas que são gastas em até um dia.",
+   "fix": "para as moedas gastas em até um dia após a criação, o limite superior do estoque excede todo o estoque de moedas de 100 BTC ou mais"
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 76,
-   "problem": "The heading “O que é uma moeda aqui?” relies on “aqui” to distinguish a piece of bitcoin from a currency.",
-   "fix": "O que o estudo chama de moeda de bitcoin?"
+   "segment": 234,
+   "problem": "“Moedas criadas e regastas dentro de uma faixa” sugere que a mesma moeda foi gasta duas vezes. “Faixa” também pode ser confundida com uma faixa de tamanho, quando o trecho se refere a um intervalo de blocos.",
+   "fix": "Esses registros situam a criação de cada moeda no início do intervalo de 1.000 blocos em que ela foi criada. Assim, moedas criadas e gastas no mesmo intervalo parecem permanecer no estoque por até cerca de uma semana, o que infla o estoque e reduz a rotatividade sobretudo nas moedas que se movem mais rápido."
   },
   {
    "id": "F23",
-   "severity": "critical",
-   "segment": 103,
-   "problem": "“Quanto da alta em 2014–19” puts the increase in the baseline period. The source refers to an increase relative to that period.",
-   "fix": "isso limita a queda no nível de 2020–22, não a parcela da alta em relação a 2014–19 atribuível a essas moedas"
+   "severity": "major",
+   "segment": 239,
+   "problem": "“O oposto da previsão das cédulas” pode dar a entender que os testes fizeram uma previsão sobre cédulas, e não sobre moedas de bitcoin por analogia com cédulas.",
+   "fix": "o oposto da previsão baseada no padrão das cédulas"
   },
   {
    "id": "F24",
    "severity": "major",
-   "segment": 105,
-   "problem": "“A saída da varredura 2” can be mistaken for a transaction output in a study that uses “saída” for that unit. The disclosure is about when the scan results were opened.",
-   "fix": "O P09 foi congelado antes de os resultados da segunda varredura serem abertos."
+   "segment": 276,
+   "problem": "“Idade média ponderada pelo valor no momento do gasto” pode fazer “no momento do gasto” qualificar o valor usado como peso, em vez da idade medida. “Mistura agrupada” não deixa claro que a composição de referência foi calculada para o período inteiro.",
+   "fix": "Medida: para cada faixa de tamanho, idade média das moedas quando foram gastas, em dias, ponderada pela quantidade de bitcoin e padronizada pela composição dos tipos de transação no conjunto do período 2014–2025"
   },
   {
    "id": "F25",
-   "severity": "critical",
-   "segment": 107,
-   "problem": "“Nove hipóteses em três protocolos (dois, três e quatro)” grammatically attaches the numbers to the protocols. They are counts of hypotheses per protocol.",
-   "fix": "Testes múltiplos: nove hipóteses em três protocolos (duas no primeiro, três no segundo e quatro no terceiro), mais uma verificação secundária."
+   "severity": "major",
+   "segment": 291,
+   "problem": "“Mais bitcoin pode ter passado a ficar guardado” sugere uma decisão de guardar, enquanto a hipótese é que o estoque das moedas intermediárias aumentou sem que ninguém precisasse mudar sua frequência de gasto.",
+   "fix": "Ou a quantidade de bitcoin contida nas moedas de tamanho intermediário pode ter aumentado, sem nenhuma mudança na frequência com que alguém gasta."
   },
   {
    "id": "F26",
-   "severity": "critical",
-   "segment": 108,
-   "problem": "“Cada saída criada e gasta” can imply that only outputs satisfying both conditions were included in the stock reconstruction, excluding outputs not yet spent.",
-   "fix": "Estoque reconstruído contabilizando todas as criações e todos os gastos de saídas do bloco 0 ao 979.414 (9 de dezembro de 2026)"
+   "severity": "major",
+   "segment": 292,
+   "problem": "“Quantia guardada” pode ser entendida como poupança. O segundo componente da medida é o estoque de bitcoin contido nas moedas, independentemente da finalidade.",
+   "fix": "Alguns desses fatores alteram o bitcoin gasto, outros a quantidade de bitcoin contida nas moedas da faixa, e outros ambos; nenhum deles é testado aqui."
   },
   {
    "id": "F27",
    "severity": "critical",
-   "segment": 123,
-   "problem": "“Valor gasto em moedas” can mean money spent to buy coins, rather than bitcoin spent from those coins. “Alta em 2014–19” also puts the increase in the baseline period instead of comparing it with that period.",
-   "fix": "Use “responderam por 54% do valor em bitcoin gasto a partir de moedas de 100 BTC ou mais em 2020–22” and “(um limite para esse nível, não para a parcela da alta em relação a 2014–19 atribuível a essas moedas)”."
+   "segment": 293,
+   "problem": "“As moedas passaram a conter mais bitcoin” pode significar que as moedas individuais aumentaram de tamanho ou que aumentou o tamanho médio das moedas. O achado é que cresceu a quantidade total de bitcoin contida nas moedas das faixas intermediárias.",
+   "fix": "Nossa decomposição ajuda um pouco: nas faixas intermediárias, a frequência de gasto caiu em grande parte porque aumentou a quantidade total de bitcoin contida nas moedas dessas faixas; nas faixas superiores, caiu sobretudo porque menos bitcoin foi gasto."
   },
   {
    "id": "F28",
-   "severity": "critical",
-   "segment": 127,
-   "problem": "“Preço de fechamento médio diário de cada ano” does not clearly identify the statistic as the annual average of the daily closing prices.",
-   "fix": "Pela média dos preços diários de fechamento de cada ano, 1.000–10.000 sats valiam cerca de meio centavo de dólar a cinco centavos de dólar em 2014 e cerca de US$ 1 a US$ 10 em 2025."
+   "severity": "major",
+   "segment": 360,
+   "problem": "“As maiores moedas de bitcoin como proporção de todo o bitcoin gasto” pode ser lido como uma contagem de moedas dividida por uma quantidade de bitcoin. A proporção compara duas quantidades de bitcoin gasto.",
+   "fix": "Parcela do bitcoin gasto a partir de moedas grandes de bitcoin que veio das moedas de maior tamanho; os dados são de moedas, não de pessoas"
   },
   {
    "id": "F29",
    "severity": "major",
-   "segment": 131,
-   "problem": "“Incluindo a coinbase” leaves the required first-use gloss of “coinbase” out of the definition.",
-   "fix": "<b>Moeda:</b> uma saída de transação gastável de 1.000 sats ou mais, de qualquer transação, incluindo a coinbase (a transação que atribui a recompensa do bloco)."
+   "segment": 380,
+   "problem": "“As moedas são gastas de novo” sugere um segundo gasto da mesma saída. A dificuldade é estimar o estoque das moedas que foram gastas poucas horas depois de criadas.",
+   "fix": "Quando as moedas são gastas poucas horas depois de criadas, é difícil estimar quanto bitcoin elas representavam no estoque com base em registros datados por semana e por mês."
   },
   {
    "id": "F30",
    "severity": "major",
-   "segment": 137,
-   "problem": "“Data ... o gasto em um mês” can be read as saying the coin was spent within a month. The source specifies the time resolution of the records, not a time-to-spending limit.",
-   "fix": "Os limites para moedas criadas com 10.000 BTC ou mais vêm de uma passagem separada por toda a cadeia (até o bloco 979.718) que registra a criação por intervalo de 1.000 blocos e o gasto por mês."
+   "segment": 384,
+   "problem": "“Cada tamanho de moeda foi gasto” faz do tamanho o objeto do gasto. O subtítulo precisa deixar claro que compara a frequência de gasto das moedas de cada tamanho, levando em conta o bitcoin contido nelas.",
+   "fix": "Quantas vezes por ano as moedas de bitcoin de cada tamanho foram gastas, para a mesma quantidade de bitcoin, em três períodos"
   },
   {
    "id": "F31",
-   "severity": "major",
-   "segment": 142,
-   "problem": "“Cada um é gasto” makes “tamanho” the thing spent and leaves “moedas” unqualified in the heading.",
-   "fix": "Como medimos a frequência de gasto das moedas de bitcoin por tamanho"
+   "severity": "critical",
+   "segment": 418,
+   "problem": "“Cresceu entre cerca de 2,7 e 4,6 vezes” pode ser lido como o acréscimo, e não como a razão entre o estoque final e o inicial. O número também se refere ao estoque total de cada faixa, não ao tamanho de uma moeda.",
+   "fix": "Nas faixas de 0,001 a 1 BTC, a quantidade total de bitcoin contida nas moedas de cada faixa passou a ser de cerca de 2,7 a 4,6 vezes a quantidade inicial."
   },
   {
    "id": "F32",
-   "severity": "major",
-   "segment": 143,
-   "problem": "“Cada faixa detinha” makes a size category the holder of bitcoin. The calculation measures the amount in the category, not anyone’s holdings.",
-   "fix": "sabemos quanto bitcoin estava contido nas moedas de cada faixa em cada dia"
+   "severity": "critical",
+   "segment": 426,
+   "problem": "“O registro não mostra se uma moeda está sendo poupada ou gasta” pode afirmar que o registro nem sequer mostra se uma moeda foi gasta no sentido técnico. O estudo mede esse gasto; o registro é que não distingue poupança de uso econômico.",
+   "fix": "No Bitcoin, o registro não permite distinguir poupança de gasto no sentido econômico, e a relação entre o tamanho das moedas e a frequência com que são gastas mudou ao longo do tempo."
   },
   {
    "id": "F33",
    "severity": "major",
-   "segment": 144,
-   "problem": "“A faixa gastou dez vezes o seu estoque médio” makes a size category an economic actor and obscures the definition of the rate.",
-   "fix": "Uma rotatividade de 10 significa que a quantidade de bitcoin gasta a partir das moedas da faixa em um ano foi dez vezes o estoque médio da faixa."
+   "segment": 450,
+   "problem": "“Resultados” traduz “outputs” como um substantivo genérico, o que dificulta localizar o destino se “outputs” for o rótulo da seção ou da pasta indicada no link.",
+   "fix": "<b>Código (MIT):</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#code\">os scripts de análise congelados</a> e os scripts de reconstrução de cada tabela e gráfico em <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/materials/#outputs\">outputs</a>."
   },
   {
    "id": "F34",
-   "severity": "critical",
-   "segment": 169,
-   "problem": "“Diminuiu em 2023–25” places the decline within that period; “narrowed by 2023–25” says the gap was already smaller by the period observed. The standalone title also uses bare “moedas”.",
-   "fix": "Em 2023–25, já era menor a diferença na frequência de gasto entre moedas grandes e pequenas de bitcoin"
-  },
-  {
-   "id": "F35",
    "severity": "major",
-   "segment": 171,
-   "problem": "“Cada um de oito tamanhos ... foi gasto” makes the size itself the thing spent, and “moedas ... ficam muito mais próximas” does not say which measured quantities converge. The alt text does not identify Bitcoin.",
-   "fix": "Gráfico de pontos com as frequências anuais de gasto das moedas de bitcoin de oito tamanhos em três períodos. Em 2023–25, as frequências das moedas grandes e pequenas ficaram bem mais próximas."
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 181,
-   "problem": "The repeated alt text says sizes were spent and coins came closer, rather than identifying Bitcoin and the convergence of spending frequencies.",
-   "fix": "Gráfico de pontos com as frequências anuais de gasto das moedas de bitcoin de oito tamanhos em três períodos. Em 2023–25, as frequências das moedas grandes e pequenas ficaram bem mais próximas."
-  },
-  {
-   "id": "F37",
-   "severity": "major",
-   "segment": 191,
-   "problem": "“Os oito tamanhos ficam bem mais próximos” describes convergence of the sizes themselves. The chart shows convergence of their spending frequencies.",
-   "fix": "<b>Como ler:</b> em 2023–25 (os pontos mais destacados), as frequências de gasto das oito faixas de tamanho ficaram bem mais próximas do que antes."
-  },
-  {
-   "id": "F38",
-   "severity": "critical",
-   "segment": 218,
-   "problem": "“Limite inferior de 95% da rotatividade” can read as 95% of the turnover ratio, rather than the lower bound of its 95% interval. The same attachment problem occurs in segments 221, 280, 283 and 286.",
-   "fix": "Here, use “limite inferior do intervalo de 95% para a razão de rotatividade b8 ÷ b1”. In 221, use “limite inferior do intervalo de 95% para máx ÷ mín”; in 280, “limite inferior do intervalo de 95% para R padronizado”; in 283, “limite inferior do intervalo de 95%”; and in 286, “limite superior do intervalo de 95%”."
-  },
-  {
-   "id": "F39",
-   "severity": "critical",
-   "segment": 239,
-   "problem": "“Da emissão no bloco 979.414” can mean the bitcoin issued in that block alone. The denominator is cumulative issuance through that block.",
-   "fix": "T0: estoque reconstruído entre 99,9% e 100% do total de bitcoin emitido até o bloco 979.414"
-  },
-  {
-   "id": "F40",
-   "severity": "critical",
-   "segment": 273,
-   "problem": "“A diferença de tamanho não é uma característica fixa” substitutes a difference in coin sizes for the measured difference in spending frequency.",
-   "fix": "Mas a diferença na frequência de gasto entre moedas de tamanhos distintos variou muito; portanto, essa diferença não é uma característica fixa do sistema."
-  },
-  {
-   "id": "F41",
-   "severity": "major",
-   "segment": 274,
-   "problem": "“Verificação de construção” does not identify what is being checked and can suggest a check on data or model construction. Segment 233 already uses “verificação da estrutura das transações” for the same check.",
-   "fix": "Use “Verificação da estrutura das transações” here and the same term in segments 137, 138, 140, 298, 453, 454 and 460. In the test summaries in 103 and 105, use “estrutura das transações” where “construção” labels this check."
-  },
-  {
-   "id": "F42",
-   "severity": "major",
-   "segment": 276,
-   "problem": "“Simples de várias entradas” silently joins “simple, multi-input” into one category. The comma-separated English list does not make that grouping unambiguous.",
-   "fix": "Preserve the source list pending verification against the protocol: “simples de uma entrada, isto é, uma entrada e uma ou duas saídas; simples, de várias entradas, lote, consolidação, inscrição, outros”."
-  },
-  {
-   "id": "F43",
-   "severity": "major",
-   "segment": 289,
-   "problem": "“O gradiente sobrevive à construção” does not tell the reader what the gradient persists after. The same opaque result label recurs in 461.",
-   "fix": "Use “o gradiente se mantém após o ajuste pela estrutura das transações” in both segments, retaining the bold tags in 289."
-  },
-  {
-   "id": "F44",
-   "severity": "major",
-   "segment": 293,
-   "problem": "“Os tamanhos intermediários ficaram mais lentos” obscures which rate fell. “De modo que se a mudança ... continua em aberto” can then be read as an unfinished conditional instead of the study’s open question.",
-   "fix": "Nossa decomposição ajuda um pouco: nas faixas intermediárias, a frequência de gasto caiu em grande parte porque as moedas passaram a conter mais bitcoin; nas faixas superiores, sobretudo porque menos bitcoin foi gasto. A decomposição compara dois anos, por isso não permite datar a mudança nem dizer quem fez uma coisa ou outra. Continua em aberto a questão de saber se a mudança reflete o comportamento de detentores individuais."
-  },
-  {
-   "id": "F45",
-   "severity": "major",
-   "segment": 306,
-   "problem": "“Padrões de seleção ... e de troco” can mean patterns observed in wallet activity rather than the wallets’ default settings.",
-   "fix": "Configurações padrão das carteiras para a seleção de moedas e o troco"
-  },
-  {
-   "id": "F46",
-   "severity": "critical",
-   "segment": 316,
-   "problem": "“A diferença de tamanho diminuiu” says the coins became more similar in size. The finding concerns the frequency gap between size groups.",
-   "fix": "O estudo mostra que a diferença na frequência de gasto entre moedas grandes e pequenas diminuiu acentuadamente em 2023–25."
-  },
-  {
-   "id": "F47",
-   "severity": "critical",
-   "segment": 319,
-   "problem": "“Foram as que menos se moveram” can mean the smallest coins accounted for the least movement in absolute terms. The comparison is of turnover, which is relative to the bitcoin in each band.",
-   "fix": "A direção se manteve em todos os anos: de 2014 a 2025, as menores moedas tiveram, em cada ano, a menor frequência de gasto em relação à quantidade de bitcoin contida na faixa."
-  },
-  {
-   "id": "F48",
-   "severity": "major",
-   "segment": 320,
-   "problem": "The standalone chart title says “moedas grandes” without identifying them as pieces of bitcoin.",
-   "fix": "Moedas grandes de bitcoin tiveram a maior frequência de gasto em 8 de 12 anos"
-  },
-  {
-   "id": "F49",
-   "severity": "major",
-   "segment": 342,
-   "problem": "“O mesmo múltiplo de rapidez” can suggest faster transfers. The color steps represent roughly equal multipliers of spending frequency.",
-   "fix": "A cada tom mais escuro, a frequência de gasto aumenta aproximadamente pelo mesmo fator."
-  },
-  {
-   "id": "F50",
-   "severity": "major",
-   "segment": 359,
-   "problem": "“Gasto das moedas grandes” leaves unclear whether the share refers to a number of spends or to the quantity of bitcoin spent.",
-   "fix": "Em 2020–22, mais da metade do bitcoin gasto a partir de moedas grandes veio das maiores moedas de bitcoin"
-  },
-  {
-   "id": "F51",
-   "severity": "major",
-   "segment": 360,
-   "problem": "“Tudo o que as moedas grandes gastaram” makes coins the spenders. Together with “contando moedas”, it can make the share sound like a share of the coin count rather than of bitcoin spent.",
-   "fix": "Quanto do bitcoin gasto a partir de moedas grandes veio das maiores moedas de bitcoin. Os dados se referem a moedas, não a pessoas."
-  },
-  {
-   "id": "F52",
-   "severity": "major",
-   "segment": 361,
-   "problem": "“Todo o gasto das moedas grandes” leaves the quantity underlying the share unclear, and the standalone alt text does not identify Bitcoin.",
-   "fix": "Três colunas comparam períodos. As maiores moedas de bitcoin responderam por mais da metade da quantidade de bitcoin gasta a partir de moedas grandes em 2020–22 e por uma parcela bem menor nos outros dois períodos. Os dados se referem a moedas, não a pessoas."
-  },
-  {
-   "id": "F53",
-   "severity": "major",
-   "segment": 366,
-   "problem": "The repeated alt text leaves unclear that the share is of the amount of bitcoin spent, not a count of spends or coins.",
-   "fix": "Três colunas comparam períodos. As maiores moedas de bitcoin responderam por mais da metade da quantidade de bitcoin gasta a partir de moedas grandes em 2020–22 e por uma parcela bem menor nos outros dois períodos. Os dados se referem a moedas, não a pessoas."
-  },
-  {
-   "id": "F54",
-   "severity": "major",
-   "segment": 374,
-   "problem": "“Parcela do gasto de moedas” does not tell the table reader whether the denominator is a count or an amount of bitcoin.",
-   "fix": "Parcela do bitcoin gasto a partir de moedas de 100+ BTC que veio de moedas de 10.000+ BTC"
-  },
-  {
-   "id": "F55",
-   "severity": "major",
-   "segment": 380,
-   "problem": "“O bitcoin que detinham” and “o próprio saldo delas” make the coins sound like holders. The exclusion removes both the bitcoin spent from those coins and the bitcoin contained in them.",
-   "fix": "Use “Ao excluir essas moedas, tanto o bitcoin gasto a partir delas quanto o bitcoin nelas contido, a taxa de gasto das moedas de 100 BTC ou mais em 2020–22 cai no máximo 47%, de 74 para no mínimo 39.” Later, use “Quando as moedas são gastas novamente em poucas horas, é difícil determinar quanto bitcoin elas continham com base em registros datados por semana e por mês.”"
-  },
-  {
-   "id": "F56",
-   "severity": "major",
-   "segment": 385,
-   "problem": "“Gráfico de inclinação das vezes por ano” is not a clear standalone description in Brazilian Portuguese; it can suggest that the chart measures slope rather than comparing annual spending rates.",
-   "fix": "Gráfico de linhas que compara, em três períodos, a frequência anual de gasto das moedas de bitcoin de cada tamanho, por bitcoin contido nessas moedas. Moedas de 100 ou mais bitcoin: 43,7, 74,4 e 16,8. Menores moedas: 0,66, 0,65 e 1,95. As linhas se aproximam em 2023–25."
-  },
-  {
-   "id": "F57",
-   "severity": "major",
-   "segment": 395,
-   "problem": "The repeated alt text uses “gráfico de inclinação das vezes por ano”, which does not clearly name the measured annual frequencies.",
-   "fix": "Gráfico de linhas que compara, em três períodos, a frequência anual de gasto das moedas de bitcoin de cada tamanho, por bitcoin contido nessas moedas. Moedas de 100 ou mais bitcoin: 43,7, 74,4 e 16,8. Menores moedas: 0,66, 0,65 e 1,95. As linhas se aproximam em 2023–25."
-  },
-  {
-   "id": "F58",
-   "severity": "major",
-   "segment": 418,
-   "problem": "“Bitcoin guardado”, “quantia guardada” and “quantia que guardavam” turn an accounting measure of stock into apparent saving or custody by the coins.",
-   "fix": "Use “o bitcoin gasto e o bitcoin contido nas moedas” for the two components, “a quantidade de bitcoin contida nessas moedas cresceu entre cerca de 2,7 e 4,6 vezes” for the middle sizes, and “o bitcoin gasto a partir das menores moedas cresceu mais rapidamente que a quantidade de bitcoin nelas contida” for the smallest size."
-  },
-  {
-   "id": "F59",
-   "severity": "critical",
-   "segment": 422,
-   "problem": "“A diferença de tamanho diminuiu”, “esse tamanho mudou” and “os tamanhos ficam bem mais próximos” describe changes in the sizes, not in the plotted spending rates.",
-   "fix": "<b>A diferença na frequência de gasto entre moedas de bitcoin de tamanhos distintos diminuiu depois de 2022.</b> Cada linha representa um tamanho de moeda, e cada ponto mostra a frequência de gasto em um período. Pontos distantes na mesma linha indicam que a frequência mudou muito. A escala é multiplicativa: 1, 3, 10, 30, 100. Em 2023–25 (pontos escuros), as frequências das diferentes faixas ficaram bem mais próximas do que antes."
-  },
-  {
-   "id": "F60",
-   "severity": "major",
-   "segment": 426,
-   "problem": "“O registro não mostra qual das duas coisas uma moeda é” makes saving and spending sound like categories of coin, rather than things the record cannot distinguish about its use.",
-   "fix": "No Bitcoin, o registro não mostra se uma moeda está sendo poupada ou gasta, e a relação entre tamanho e frequência de gasto mudou com o tempo."
-  },
-  {
-   "id": "F61",
-   "severity": "critical",
-   "segment": 428,
-   "problem": "“Relatamos a diferença de tamanho como um único número” misidentifies the original reported figure as a difference in size rather than a frequency gap by size.",
-   "fix": "Primeiro apresentamos um único número para a diferença na frequência de gasto entre moedas de tamanhos distintos de 2014 a 2025."
-  },
-  {
-   "id": "F62",
-   "severity": "critical",
-   "segment": 429,
-   "problem": "“A diferença de tamanho diminuiu acentuadamente” changes the finding from a narrowing frequency gap to a narrowing size gap. The opening also replaces the source’s plain explanation of the measure with “rotatividade ... em relação ao estoque”.",
-   "fix": "<b>O que este estudo acrescenta:</b> Entre os trabalhos que revisamos, não encontramos nenhuma medição da frequência de gasto das moedas de cada tamanho em relação à quantidade de bitcoin nelas contida, de 2014 a 2025. Este estudo acrescenta essa medição para o período. Ele mostra que a diferença na frequência de gasto entre moedas grandes e pequenas diminuiu acentuadamente em 2023–25. Também delimita o quanto do pico de 2020–22 depende das maiores moedas."
+   "segment": 461,
+   "problem": "“O gradiente sobrevive à construção” não diz o que foi ajustado e não reproduz o rótulo da classe de resultado definido no segmento 289.",
+   "fix": "Feito (12 de dezembro de 2026): o gradiente se mantém após o ajuste pela estrutura das transações"
   }
  ],
  "could_not_verify": [
-  "Whether “simple, multi-input” in segment 276 denotes one transaction category or two in protocol P009b.",
-  "The exact translated headings on linked pages, and the rendering of chart text and tables, were not supplied."
+  "Segmento 232: “outside review” pode indicar uma revisão externa ou uma verificação feita fora da revisão. “Revisão externa” adota a primeira leitura; os segmentos fornecidos não estabelecem qual era a relação entre a verificação e a revisão. Se a segunda leitura for a pretendida, usar “Verificação posterior dos limites (fora da revisão)”.",
+  "Segmento 450: o link identifica a âncora #outputs, mas o material fornecido não mostra se “outputs” é um rótulo visível ou um nome de pasta. Se for apenas um substantivo genérico, “resultados” não precisa ser corrigido.",
+  "Não foi possível conferir a grafia dos títulos e dos nomes de seções nas páginas vinculadas que não foram fornecidas."
  ],
  "responses": {}
 }
