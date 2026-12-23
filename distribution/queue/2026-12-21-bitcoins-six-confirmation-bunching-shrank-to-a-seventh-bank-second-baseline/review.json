@@ -1,0 +1,49 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-second-baseline",
+ "post_sha256": "3f348efe4717fe0f95438f51bf94f7d241098a8569ff45fbb95c8ce49ddcdd18",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-23",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "5ad8d09b110559d76054d3b9de81caec543e5bd43fac149a9e0cd6288ab114cc",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0521,
+ "usage": {
+  "prompt_tokens": 24798,
+  "completion_tokens": 5464,
+  "total_tokens": 30262,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5103,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The claims are supported. The Bluesky version is too long, and the openings do not follow the house format.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1",
+   "problem": "The post is 315 characters including the link, over Bluesky’s 300-character limit.",
+   "fix": "Replace “Two ways of measuring now agree that has mostly gone.” with “By 2025 it had mostly gone.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The posts open with the finding or measurement rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Use: “Picture parcels leaving a warehouse. In 2015–18, Bitcoin coins were spent more often an hour after arriving than just before or after. By 2025, that difference mostly faded. The record cannot show why.” Keep the study link on Bluesky and Nostr."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
