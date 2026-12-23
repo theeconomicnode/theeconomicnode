@@ -958,6 +958,8 @@ def latest_publication():
         card += ('<div class="more-research"><p class="label">More research</p><ul>'
                  + ''.join(f'<li><a href="{h}">{e(t)}</a> <span class="muted">{long_date(d)}</span></li>' for d, _, h, t, _ in rest)
                  + '</ul></div>')
+    if QUESTIONS.live():  # one small link, only when the question pages exist (founder, December 23, 2026; reader test before launch)
+        card += '<p class="muted qlink"><a href="/questions/">Plain questions about Bitcoin\'s economy, answered from our studies</a></p>'
     return card
 
 def register_item(s):
@@ -3922,13 +3924,14 @@ def build():
     # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
     # tools/glossary.py). Booked releases come from the same source as /releases/, so a "Coming" step never shows a
     # study that the research program page does not.
+    pages.extend(QUESTIONS.pages(S, ROOT, REG))  # question list + answer pages, behind questions.json pages_live (tools/questions.py)
     pages.append(({'title': 'Start here', 'path': '/reading-paths/', 'nav': 'start',
                    'ld_list': RPATHS.ld(S, ROOT, REG, CHARTBOOK.releases(ROOT)),
                    'seo_title': f'Start here: Bitcoin as an economy | {S["name"]}',
                    'description': 'New here? Start with a plain question about money, like is bitcoin spent or saved, and see what our studies found and what they can\'t show.'},
-                  RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
+                  QUESTIONS.start_link(RPATHS.body(S, ROOT, REG, CHARTBOOK.releases(ROOT),
                               EXPLORER.card(sum(1 for x in REG['studies'] if x.get('published'))),
-                              home_signup('/reading-paths/', 'sub-email-start', ''))))
+                              home_signup('/reading-paths/', 'sub-email-start', '')))))
     pages.append(({'title': 'Glossary of Bitcoin and money terms', 'path': '/glossary/', 'nav': 'research',
                    'ld_list': GLOSSARY.ld(S, ROOT, REG['studies']),
                    'seo_title': f'Glossary of Bitcoin and money terms | {S["name"]}',
