@@ -130,4 +130,4 @@ Not that a checklist passes, but that a curious newcomer can state the question,
 
 ## Where it lives
 
-This file (not VOICE.md, whose edits must pass the post-reviewer eval first), with pointers from AGENTS.md and the checks above. A twelfth question joins VOICE.md section 9 when the eval allows.
+This file (not VOICE.md, whose edits must pass the post-reviewer eval first), with pointers from AGENTS.md, the editorial reviewer brief and the checks above. A twelfth question joins VOICE.md section 9 when the eval allows.
