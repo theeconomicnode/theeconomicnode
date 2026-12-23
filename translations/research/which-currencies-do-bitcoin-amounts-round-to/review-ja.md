@@ -1,79 +1,67 @@
 # Translation review: /ja/research/which-currencies-do-bitcoin-amounts-round-to/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `4df3a4bd6e3face41695d4a445ab93739605c9949bdf887fa63af706a97b95db`; 28250 tokens in, 13344 out; about $0.19.
-
-Segments reviewed this round: [1, 2, 4, 6, 7, 12, 15, 16, 17, 23, 26, 27, 33, 39, 46, 55, 56, 61, 66, 69, 76, 79, 83, 93, 95, 99, 102, 106, 118, 120, 122, 123, 126, 127, 130, 136, 138, 139, 145, 154, 155, 163, 173, 186, 193, 199, 297, 301, 311, 312, 315, 318, 329, 330, 333, 344, 349, 364, 365, 366, 368, 369, 370, 373, 395, 397] (flagged last round or edited since; the others had no finding and were not changed).
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `bcceddfc297f349ff404996f09926b234514ea6c9399cc9172ef201d43298ef5`; 47933 tokens in, 12877 out; about $0.22.
 
 ## Verdict
 
-Only after the fixes below. The Japanese should preserve the distinction between observed counts and inferred currency patterns, identify what the chart and test values actually measure, and state the limits on interpretation and on changing the recorded outcome.
+Publish as a labelled translation only after the fixes below. The most consequential problems are a misidentified counting band, a comparison period that appears to fall after the study, and wording that overstates how dominant the dollar and small amounts were.
 
 ## Findings
 
-- **F1** (critical, segment 2): 「主に米ドルで見られました」 replaces the English inference that the round amounts point mostly to the US dollar with a statement about where a pattern was observed.  
-  Proposed fix: 2020年から2026年までの約十億件のビットコインのトランザクションに見られた切りのいい金額は、主に米ドルを指し示す手がかりです。円、ポンド、人民元のパターンは検出されませんでした。
-- **F2** (major, segment 7): 「ドルは、はっきり見つかりました」 sounds like dollars themselves were found. 「隣り合う金額」 does not identify the round figures as the reference for the nearby amounts.  
-  Proposed fix: ドルのパターンははっきり見つかりました。10,000ドル未満の金額では、切りのいいドルの額に当てはまった件数が、そのすぐ前後の額から予想される件数より、100件あたり約2.7件多くありました。
-- **F3** (major, segment 12): 「隣り合う金額よりも」 leaves the comparison unanchored: the English compares the frequency at round dollar figures with the frequency at the figures immediately beside them.  
-  Proposed fix: <b>2020年以降の10,000ドル未満のビットコインの金額をドルで見ると、切りのいい額に当てはまる件数は、そのすぐ前後の額に当てはまる件数より多くなっています。ユーロ、円、ポンド、人民元で切りのいい額に当てはまる件数は、はるかに少数です。</b>
-- **F4** (critical, segment 15): 「件数より多くなりました」 implies that the count became higher over time. The English reports a higher count at round figures than at nearby figures, not a rise over time.  
-  Proposed fix: 2020年以降、ビットコインの金額をドルで見ると、50ドルのような切りのいい額に当てはまった件数は、そのすぐ前後の額に当てはまった件数より多かったです。
-- **F5** (major, segment 23): 「基本的な問いは、手がかりから読み取るしかありません」 makes the question itself what must be inferred. The English means that the answer—which unit people count in—must be inferred.  
-  Proposed fix: 人々がどの単位で数えているかは、どんなお金にも共通する基本的な問いです。その答えは、手がかりから読み取るしかありません。
-- **F6** (critical, segment 39): 「架空の為替レート16個のうち3個」 omits that these are the yuan’s own 16 comparison rates, not a common set for all currencies.  
-  Proposed fix: ユーロの0.19は、ユーロ用の架空の為替レートで得られた値と比べると、やや目立ちます。人民元の0.15は目立ちません。人民元用の架空の為替レート16個のうち3個で、この値以上が出ました。
-- **F7** (critical, segment 46): 「ユーロについては解釈できない2020〜22年」 attaches the limitation only to 2020–22, leaving 0.22% itself looking interpretable. The English can also be read as withholding interpretation of the displayed result because it includes those years.  
-  Proposed fix: Until the scope is confirmed, keep the two statements separate: 0.22%（2020–22年を含みます。ユーロについては解釈できません）
-- **F8** (major, segment 69): 「上乗せ件数の割合」 can be read as the share of all excess counts contributed by a size band. The label refers to the excess in the share of amounts that land on round dollar figures.  
-  Proposed fix: 切りのいいドルの額に当てはまった割合の上乗せ分
-- **F9** (major, segment 76): 「ソフトウェアの設定」 narrows the first hypothesis to settings. The English first allows for software more generally, then gives default settings as an example.  
-  Proposed fix: ドルの優位は、部分的には、人ではなくソフトウェアの動作を反映しているのかもしれません。
-- **F10** (critical, segment 99): 「そのまま残します」 says the test will be retained but does not say it is fixed. The English distinguishes locking the original test from retaining its version when a later update changes the verdict.  
-  Proposed fix: 2026年11月30日までのデータを対象とする検定は固定し、変更しません。
-- **F11** (major, segment 102): 「前提とする研究」 presents the prior study as a premise or prerequisite. “Builds on” says that the present study extends its work.  
-  Proposed fix: <b>もとになった研究：</b>
-- **F12** (major, segment 106): 「大きなビットコインのコインのほうが多く使われます」 leaves “big” open to physical size and “more” open to a larger quantity being spent. The linked title compares how often coins in the two value groups are spent.  
-  Proposed fix: [金額の大きいビットコインのコインは、小さいコインより使われる割合が高いものの、その差は縮まりました]
-- **F13** (critical, segment 120): After 「0.1パーセントポイントの下限を設けました」, 「これを満たします。ほかのセルは満たしません」 reads as saying only the euro clears that numerical floor. The euro is the only cell that meets the overall rule; clearing the floor alone is not enough.  
-  Proposed fix: 比較の判定条件を満たしたのは、2023–26年の10kドル未満の金額におけるユーロだけです（0.19ポイント、95%区間0.12〜0.27）。
-- **F14** (critical, segment 127): 「この期間の結果はそのまま残します」 promises retention but drops the statement that the original result is fixed.  
-  Proposed fix: <b>鮮度：</b>検定の対象は2026年11月30日までのデータで、この結果は固定し、変更しません。
-- **F15** (critical, segment 139): 「偶然を推定します」 obscures that the estimate is the count expected by chance. 「その規模」 can refer to the size of the amounts rather than the local scale around each round figure, changing the method’s assumption.  
-  Proposed fix: <b>偶然に見込まれる件数の推定方法。</b>この方法では、切りのいい数のすぐ前後にある金額から、偶然に見込まれる件数を推定します。これは、切りのいい数の周辺をその幅で見たときに、金額が滑らかに分布していることを前提にしています。そうでなければ、切りのいい金額の上乗せ件数の推定にずれが生じることになります。
-- **F16** (critical, segment 145): 「その日の終値と為替レートで換算したもの」 makes the round reference figures sound like the numbers being converted. The recorded amounts are converted and then compared with round figures in the resulting currency.  
-  Proposed fix: <b>切りのいい金額：</b>その日の終値と為替レートで換算した額を、換算先の通貨で見たときの、十のべき乗の1、2、2.5、5倍にあたる金額（…、1、2、2.5、5、10、20、…）。
-- **F17** (major, segment 154): 「どの通貨で決められたかもしれないことの手がかり」 is grammatically tangled and obscures the inference: the clue concerns which currency some amounts may have been set in.  
-  Proposed fix: これにより、誰が送ったかを知らなくても、一部の金額が設定された通貨を推測する手がかりが得られます。
-- **F18** (critical, segment 155): In 「偶然だけでどれだけそこに入るか」, 「そこ」 most naturally points to the 3%–5% band just mentioned. That band estimates how many would land in the near band, not in the 3%–5% band itself.  
-  Proposed fix: 切りのいい数から3%〜5%離れた金額の件数をもとに、偶然だけでその数の1%以内に入ると見込まれる件数を求めます。
-- **F19** (critical, segment 163): 「金額帯の組み合わせごとに」 can be read as a separate calculation for each currency–individual-bin pair. The English refers to a currency and a selected set of bins.  
-  Proposed fix: 一つの通貨と、対象に含める金額帯の集合について、検定対象の全日を通算すると：
-- **F20** (major, segment 297): 「上限が下限値より上」 can be read as comparing the upper and lower ends of the same interval, a condition that would not identify the intended cells. The lower comparator is the fixed 0.1-point threshold.  
-  Proposed fix: 「区間の上限が基準値を上回る」は、0.1ポイントの基準値と同じ大きさのパターンを排除できないセルを示します。
-- **F21** (major, segment 312): In standalone alt text, 「切りのいいドルの線」 and 「切りのいいユーロの線」 do not clearly identify the series as Bitcoin amounts that were round in those currencies. The figures can be read as raw counts rather than excesses above the comparison.  
-  Proposed fix: 2020年から2026年11月までの、10,000ドル未満のビットコインの金額を年別に示すグラフです。ドルで切りのいい額に当てはまった件数は、どの年も予想をはっきり上回り、100件につき1.9〜3.2件多くありました。ユーロでの上乗せは100件につき0.4件未満で、2020〜2022年の値は信頼できません。
-- **F22** (major, segment 315): In standalone alt text, 「切りのいいドルの線」 and 「切りのいいユーロの線」 do not clearly identify the series as Bitcoin amounts that were round in those currencies. The figures can be read as raw counts rather than excesses above the comparison.  
-  Proposed fix: 2020年から2026年11月までの、10,000ドル未満のビットコインの金額を年別に示すグラフです。ドルで切りのいい額に当てはまった件数は、どの年も予想をはっきり上回り、100件につき1.9〜3.2件多くありました。ユーロでの上乗せは100件につき0.4件未満で、2020〜2022年の値は信頼できません。
-- **F23** (critical, segment 330): 「影響から切り離しています」 claims that the influence of dollar rounding was isolated. The English describes separating the observations from dollar-round amounts, not establishing that all influence was removed.  
-  Proposed fix: この研究では、2020年から2026年についてそうした検定を行い、ドル以外の通貨を調べる際には、ドルで切りのいい金額を除きました。
-- **F24** (critical, segment 349): 「実際のレートの値以上」 explicitly compares exchange-rate levels. The table counts invented rates whose resulting estimate was at least as large as the estimate obtained with the real rate.  
-  Proposed fix: 実際の為替レートで得た推定値以上の値が出た架空の為替レートの数
-- **F25** (critical, segment 364): 「これらの後の年」 can mean years after the just-mentioned 2020–2026 period, rather than the later years within it.  
-  Proposed fix: （ドルの数値は、2020年から2026年の全期間では2.7%、そのうち後半の2023年から2026年11月までは2.57%です。）
-- **F26** (critical, segment 364): 「見分けられるパターンではありません」 turns what the study could not distinguish into an unqualified statement. 「わずかです」 can describe the euro estimate itself rather than how slightly it stands out from the comparisons.  
-  Proposed fix: 人民元の0.15%は、今回の比較ではパターンとして見分けられませんでした（16個の架空の為替レートのうち3個で、この値以上の結果が出ました）。架空の為替レートで得られた値と比べて目立ったのはユーロの0.19%だけで、その差もわずかでした。
-- **F27** (major, segment 369): 「ビットコイン自身の切りのいい単位に偏っていました」 sounds like a preference for particular units of denomination. The earlier finding was a tendency for large amounts to land on round numerical values when expressed in bitcoin.  
-  Proposed fix: その研究では、大きな金額は、ビットコイン建てで切りのいい額に当てはまる傾向が見られました。
-- **F28** (major, segment 370): 「ソフトウェアの設定」 narrows the hypothesis to settings, although the passage also discusses amounts generated by large services and affected by other software operations.  
-  Proposed fix: ドルの優位は、部分的には、人ではなくソフトウェアの動作を反映しているのかもしれません。
-- **F29** (major, segment 370): 「どの金額が現れるかは変わり得ます」 leaves the listed mechanisms without a working grammatical link to the change. 「どちらの方向」 also suggests two predefined directions, when the English leaves the direction unspecified.  
-  Proposed fix: おつり、手数料の差し引き、バッチ、取引所の出金ルールによって、どの金額が現れるかは変わり得ますが、どう変わるかはデータからは分かりません。
-- **F30** (major, segment 373): 「ユーロは架空のレートから目立ちますが、わずかです」 compares the euro itself with exchange rates and does not make clear that the small difference is between the measured result and results obtained using invented rates.  
-  Proposed fix: 探索用の標本に含まれない99%のデータを、調べる前に規則を固定して分析したところ、2023〜2026年のユーロの推定値は、架空の為替レートで得られた値をわずかに上回りました。
-- **F31** (critical, segment 395): 「どれも研究結果を変えられません」 can read as saying that the checks cannot alter the empirical findings. The English limits what the post-run checks can do to the formal research outcome.  
-  Proposed fix: いずれの確認によっても、この研究の結果区分が変更されることはありません。
+- **F1** (major, segment 2): The standalone description uses 「トランザクション」 without explaining what was counted, and 「主に米ドルを指し示す手がかり」 does not plainly say what pattern was found.  
+  Proposed fix: 2020年から2026年までのビットコインのトランザクション（公開記録に載る取引データ）約十億件を調べたところ、切りのいい金額が多く現れる傾向は主に米ドル換算で見られました。円、ポンド、人民元では、この傾向は検出されませんでした。
+- **F2** (major, segment 17): In this standalone bullet, 「上乗せ件数」 is unexplained shorthand and can sound like a count of deliberately added charges rather than the number of amounts above an expected count.  
+  Proposed fix: ビットコインの金額がドルで切りのいい額に当てはまった件数は、すぐ前後の額から予想される件数を上回りました。その差のほとんどは3,000ドル未満で、非常に大きな金額ではほとんど差が見られませんでした。
+- **F3** (major, segment 93): 「ドル建てのアプリや取引所」 can sound as though the apps or exchanges themselves are priced in dollars. The English refers to tools and services that use dollars as their basis.  
+  Proposed fix: 世界中の人がドルを基準にしたアプリや取引所を使っており、記録は誰がどこに住んでいるかを示しません。
+- **F4** (critical, segment 106): The Japanese rendering of the cited title replaces the specified period, “2014–25,” with 「この期間」. It also uses 「大きなコインほど」, suggesting a size gradient rather than the stated comparison for big coins.  
+  Proposed fix: Replace 「[この期間、大きなコインほど多く使われましたが、近ごろはその差が小さくなっています]」 with 「[2014–25年には、ビットコインの大きなコインのほうがよく使われましたが、近年はその差が縮まりました]」, keeping the English link title unchanged.
+- **F5** (major, segment 112): 「新しい研究をメールでお届けします」 drops “each”: it promises emails about new studies, but not that every new study will be sent.  
+  Proposed fix: 新しい研究を公開するたびに、問い一つ、一文の答え、グラフ一枚をメールでお届けします。
+- **F6** (major, segment 120): The first use of the technical term 「出力」 omits the required first-use form 「出力（アウトプット）」, which identifies the unit counted as a transaction output rather than generic output.  
+  Proposed fix: 対象は、1,000 sats（satは、ビットコインの一億分の一）以上で、OP_RETURNではない出力（アウトプット）です。
+- **F7** (major, segment 141): The bold label 「ドルを除くこと」 suggests excluding the dollar itself. The limitation concerns setting aside amounts that are round in dollars when measuring other currencies.  
+  Proposed fix: <b>ドルで切りのいい金額を除くこと。</b>
+- **F8** (critical, segment 145): 「十のべき乗の1、2、2.5、5倍……で、その日の終値と為替レートで換算した額を、換算先の通貨で見たときの金額」 can be read as converting the round reference numbers themselves. The definition puts those reference numbers in the currency into which the bitcoin amounts are converted.  
+  Proposed fix: <b>切りのいい金額：</b>ビットコインの金額をその日の終値と為替レートで換算した先の通貨で、十のべき乗の1、2、2.5、5倍（…、1、2、2.5、5、10、20、…）に当たる額です。
+- **F9** (major, segment 152): 「このため、分析はパッケージから再構築できます」 makes the nonpublication of the histograms and input files sound like the reason the analysis can be rebuilt. The English distinguishes what can be rebuilt from the package from what requires a new extraction with the reader's own files.  
+  Proposed fix: <b>公開しないもの：</b>収集ツールが書き出した出力ごとのヒストグラムと、使用した価格・為替レートのファイル。分析は公開パッケージから再構築できます。一方、抽出は、ご自身で用意した価格・為替レートのファイルを使って、フルノードで再実行できます。
+- **F10** (critical, segment 155): 「その範囲に入ると見込まれる件数」 points back to the 3%–5% comparison bands. Those bands are used to estimate the expected count in the 1% band, not in the 3%–5% bands themselves.  
+  Proposed fix: 切りのいい数から3%〜5%離れた金額の件数をもとに、偶然だけでその数の1%以内に入ると見込まれる件数を求めました。
+- **F11** (major, segment 156): 「ビットコイン自身の切りのいい単位」 sounds like a comparison of currency units or denominations. The earlier study compared amounts that were round in dollars with amounts that were round in bitcoin.  
+  Proposed fix: 私たちの前の研究<a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのか、それともすべてドル建てなのか？] は、ドルで切りのいい金額と、ビットコインで切りのいい金額を比べました。
+- **F12** (major, segment 186): 「実測値以上」 makes the comparison value sound like a direct measurement. The table counts how many placebo estimates were at least as large as the estimate obtained using the real exchange rate.  
+  Proposed fix: 実際の為替レートでの推定値以上となったプラセボの数
+- **F13** (major, segment 211): 「上限が下限値より上」 sounds like a tautology about the two ends of one interval. It compares the interval's upper end with a separate detection threshold. It also does not match the label explained in segment 297.  
+  Proposed fix: 検出なし（区間の上限が基準値を上回る）
+- **F14** (major, segment 229): 「上限が下限値より上」 does not distinguish the interval's upper end from the separate detection threshold and does not match the label explained in segment 297.  
+  Proposed fix: 検出なし（区間の上限が基準値を上回る）
+- **F15** (major, segment 265): 「上限が下限値より上」 does not distinguish the interval's upper end from the separate detection threshold and does not match the label explained in segment 297.  
+  Proposed fix: 検出なし（区間の上限が基準値を上回る）
+- **F16** (major, segment 304): 「組み合わせ十四個を読みました」 sounds like the authors simply read fourteen entries. “Were read” here distinguishes the cells interpreted from those explicitly left uninterpreted.  
+  Proposed fix: 通貨・期間・金額帯の組み合わせのうち、十四の区分を解釈の対象としました。
+- **F17** (critical, segment 305): 「週末にいくらか高くなります」 reads as a recurring rise when the weekend arrives. The English reports a difference observed in the exploratory comparison, not a general rule about what happens on weekends.  
+  Proposed fix: 今回のデータでは、ドルの超過は平日より週末のほうがやや大きくなっていました。
+- **F18** (critical, segment 310): In the standalone chart title, 「ビットコインのどの年にも」 can mean every year of Bitcoin's existence rather than every year covered by the chart.  
+  Proposed fix: 調査対象の各年で、ビットコインの金額をドルに換算すると、50ドルのような切りのいい額がよく見られました
+- **F19** (critical, segment 312): 「ユーロでの上乗せは0.4件未満」 attaches a count unit without carrying over the denominator. In standalone alt text, it can be read as fewer than 0.4 amounts in total rather than fewer than 0.4 extra per 100.  
+  Proposed fix: ユーロで切りのいい額に当てはまった件数の上乗せ分は、100件あたり0.4件未満でした。ユーロの2020年から2022年までの値は信頼できません。
+- **F20** (critical, segment 315): 「ユーロでの上乗せは0.4件未満」 can be read as an absolute count. The figure uses the same per-100 scale as the dollar series.  
+  Proposed fix: ユーロで切りのいい額に当てはまった件数の上乗せ分は、100件あたり0.4件未満でした。ユーロの2020年から2022年までの値は信頼できません。
+- **F21** (critical, segment 364): After 「2020年から2026年の全期間」, 「これより後の年」 points to years after that full period. The 2.57% refers to the later years within the study, 2023 to November 2026.  
+  Proposed fix: （ドルの数値は、2020年から2026年の全期間では2.7%、そのうち2023年から2026年11月まででは2.57%です。）
+- **F22** (critical, segment 368): 「ほとんどがドルで、しかもほとんどが少額」 reads as “almost all” in both places. The English says “mostly” and does not make either near-total claim.  
+  Proposed fix: それでも、ビットコインの金額が各国の通貨で切りのいい額に当てはまる場合、その大半はドルで切りがよく、金額も大半は少額です。
+- **F23** (major, segment 370): 「ウォレットの世代ごとに」 suggests generations of wallet products or software. “Between wallet eras” refers to differences across time periods, not across product generations.  
+  Proposed fix: ウォレットに関する時期の区分によって、手数料の水準やトランザクションの構成も異なるかもしれませんが、この点も検定していません。
+- **F24** (major, segment 378): 「計画のビットコインのタイムスタンプ」 leaves the relationship between the plan and Bitcoin unclear. The label identifies the timestamp placed on Bitcoin for the plan.  
+  Proposed fix: 計画にビットコイン上で付けたタイムスタンプ
+- **F25** (major, segment 393): 「例のパス名」 normally reads as “those paths we already know about,” not “example paths.” It obscures what was replaced in the published code.  
+  Proposed fix: （サンプルのパスは置き換え済み）
+- **F26** (major, segment 415): 「公開に向けた編集者の承認」 can mean approval of a step toward publication rather than the editor's approval to release the study.  
+  Proposed fix: 編集者による公開の承認
 
 ## Could not verify
 
-- Segment 6: The antecedent of “those” was not supplied, so I could not verify whether 「そうした送金」 preserves it or introduces the idea of transfers.
-- Segment 46: The table heading and neighboring cells were not supplied. The English is ambiguous about whether “not readable for the euro” applies only to 2020–22 or to the displayed 0.22% because it includes those years.
+- Segments 334 and 339 leave the scope of the 0.06 maximum unclear in English. The table gives 0.06 as the maximum for the euro's comparison rates, but gives higher maxima for other currencies. The Japanese inherits the ambiguity; the intended scope needs author confirmation.
+- The supplied segments do not show the rendered charts or linked pages, so chart-label placement and the wording of titles or headings on other pages could not be verified independently.
