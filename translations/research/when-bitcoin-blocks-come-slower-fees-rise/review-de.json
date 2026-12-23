@@ -1,214 +1,226 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "de",
- "translation_sha256": "1dfa7442f539ca308b7bc53f4aa5c5c01fd37eb984453923d40b412e894b3229",
+ "translation_sha256": "86ab5c14d366cef6dcc884aa5af086205011fd6c6dfb5765f649efba2d85b2a5",
  "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 161719,
- "tokens_in": 40710,
- "tokens_out": 9268,
- "cost_usd": 0.1741,
+ "bytes_sent": 70042,
+ "tokens_in": 16591,
+ "tokens_out": 8562,
+ "cost_usd": 0.1188,
  "usage": {
-  "prompt_tokens": 40710,
-  "completion_tokens": 9268,
-  "total_tokens": 49978,
+  "prompt_tokens": 16591,
+  "completion_tokens": 8562,
+  "total_tokens": 25153,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6008,
+   "reasoning_tokens": 5470,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The German description drops part of an unresolved question, and several passages blur what was measured, what the tests could establish, or what the chart values refer to.",
+ "verdict": "Only after the fixes below. The German description drops context needed to understand the finding on its own, and several passages change what a statistic refers to or add assumptions about the analysis or miners’ intentions.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 2,
-   "problem": "“Bei langsameren Blöcken” drops the explanation that blocks are batches of transactions and leaves it unclear whether blocks took longer to arrive or to process. “Volle Blöcke, Miner: offen” drops “big” and does not say what remains unresolved: whether these factors matter to the fee response.",
-   "fix": "Von 2016 bis 2024 stiegen bei Bitcoin die Gebühren je Einheit Blockplatz, wenn die Gruppen von Transaktionen (Blöcke) in größeren Abständen eintrafen. Bei kürzeren Abständen sanken sie. Am stärksten veränderten sich die Gebühren für den günstigsten Platz. Ob volle Blöcke oder große Miner dabei eine Rolle spielten, blieb ungeklärt."
+   "problem": "„Gebühr je Platzeinheit“ and „günstigster Platz“ do not tell a reader what the space is for, and the explanation that blocks are groups of transactions is missing. „Volle Blöcke, Großminer: offen“ uses an unexplained label and drops the question of whether either factor mattered.",
+   "fix": "Von 2016 bis 2024 stiegen bei Bitcoin die Gebühren je Einheit an Platz für Transaktionen, wenn Blöcke (Gruppen von Transaktionen) seltener eintrafen, und sanken, wenn sie häufiger eintrafen. Am stärksten war das beim günstigsten Platz für Transaktionen. Ob volle Blöcke oder große Betreiber, die Bitcoin-Blöcke erzeugen, dabei eine Rolle spielten, blieb offen."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 23,
-   "problem": "“Als Bitcoin 10 % langsamer lief” reads like one particular slowdown and does not tell a standalone reader what was 10% lower. The chart summarizes a comparison across periods based on blocks per day.",
-   "fix": "Bei 10 % weniger Bitcoin-Blöcken pro Tag lag die typische Gebühr etwa 36 % höher"
+   "severity": "critical",
+   "segment": 53,
+   "problem": "„Im Verhältnis zur Periode davor“ adds a specific reference period to the description of the horizontal axis. The English says only that dots farther right represent slower periods.",
+   "fix": "Punkte weiter rechts stehen für Perioden, in denen Bitcoin-Blöcke seltener eintrafen."
   },
   {
    "id": "F3",
-   "severity": "major",
-   "segment": 25,
-   "problem": "“Günstiges Ende” and “teures Ende” are literal labels that do not tell a standalone reader that the chart is distinguishing parts of the fee market. “Jeweils mit seinem 95-%-Intervall” also leaves the owner of the interval unclear.",
-   "fix": "Balkendiagramm zu Bitcoin: Es zeigt, um wie viel die Gebühr je Einheit Blockplatz in Zweiwochenzeiträumen mit 10 % weniger Blöcken pro Tag höher lag, 2016 bis 2024. Die Schätzwerte mit ihren jeweiligen 95-%-Intervallen: im günstigen Gebührenbereich +79 % (46 % bis 104 %), in der Mitte beim typischen Gebührensatz +36 % (21 % bis 46 %), im teuren Gebührenbereich +16 % (8 % bis 24 %)."
+   "severity": "critical",
+   "segment": 68,
+   "problem": "„Im Verhältnis zur Periode davor“ adds a specific reference period to the description of the horizontal axis. The English says only that dots farther right represent slower periods.",
+   "fix": "Punkte weiter rechts stehen für Perioden, in denen Bitcoin-Blöcke seltener eintrafen."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 30,
-   "problem": "“Günstiges Ende” and “teures Ende” are literal labels that do not tell a standalone reader that the chart is distinguishing parts of the fee market. “Jeweils mit seinem 95-%-Intervall” also leaves the owner of the interval unclear.",
-   "fix": "Balkendiagramm zu Bitcoin: Es zeigt, um wie viel die Gebühr je Einheit Blockplatz in Zweiwochenzeiträumen mit 10 % weniger Blöcken pro Tag höher lag, 2016 bis 2024. Die Schätzwerte mit ihren jeweiligen 95-%-Intervallen: im günstigen Gebührenbereich +79 % (46 % bis 104 %), in der Mitte beim typischen Gebührensatz +36 % (21 % bis 46 %), im teuren Gebührenbereich +16 % (8 % bis 24 %)."
+   "segment": 88,
+   "problem": "„Gängige Knappheit“ suggests a common type of shortage rather than ordinary scarcity as distinct from space being withheld. „Irgendein Miner Platz beschränkt hat“ does not clearly say that the question concerns a restriction on the supply of block space.",
+   "fix": "Use „Um gewöhnliche Knappheit an Blockplatz davon zu unterscheiden, dass Blockplatz zurückgehalten wird, haben wir zwei Vorhersagen getestet.“ and „Offen bleibt also, ob irgendein Miner das Angebot an Blockplatz eingeschränkt hat, und warum.“"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 53,
-   "problem": "“Desto stärker war die Zahl der Blöcke pro Tag ... gesunken” implies that the number fell at every plotted point. The English describes the direction of the horizontal axis, which also contains periods with increases.",
-   "fix": "Je weiter rechts ein Punkt liegt, desto geringer war die Zahl der Blöcke pro Tag im Verhältnis zur vorherigen Periode."
+   "segment": 130,
+   "problem": "„Über das Blockgewicht … berechnet“ does not clearly convey that the fee-rate percentiles are determined by transaction weight within each block, excluding the coinbase transaction.",
+   "fix": "getblockstats-Gebührensatz-Perzentile, die Bitcoin Core nach dem Gewicht der Transaktionen im Block bestimmt, ohne die Coinbase-Transaktion (die erste Transaktion des Blocks) einzubeziehen"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 68,
-   "problem": "“Desto stärker war die Zahl der Blöcke pro Tag ... gesunken” implies that the number fell at every plotted point. The English describes the direction of the horizontal axis, which also contains periods with increases.",
-   "fix": "Je weiter rechts ein Punkt liegt, desto geringer war die Zahl der Blöcke pro Tag im Verhältnis zur vorherigen Periode."
+   "severity": "critical",
+   "segment": 130,
+   "problem": "„Median-Steigung“ can mean the median of multiple slopes. Both reported values are slopes for the median fee rate.",
+   "fix": "Replace both instances of „Median-Steigung“ with „Steigung für den medianen Gebührensatz“."
   },
   {
    "id": "F7",
    "severity": "critical",
-   "segment": 88,
-   "problem": "“Der mittlere Wert” can be read as the arithmetic mean. The English “the middle” refers to the median share of full blocks, as the definition in segment 159 specifies. The distinction changes which periods go in each group.",
-   "fix": "War der Effekt stärker, wenn Blöcke voller waren (wenn der Anteil voller Blöcke über dem Median für die untersuchten Jahre lag)?"
+   "segment": 130,
+   "problem": "„Füllgrad-Differenz“ makes −49 % sound like a difference in block fullness. H2 reports a difference in slope by fullness, expressed relative to the absolute slope.",
+   "fix": "H2 Steigungsdifferenz nach Füllgrad, ausgedrückt als Anteil von |Steigung|: -49 % (-144 % bis +14 %): <b>nicht geklärt</b>."
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 110,
-   "problem": "“Verknappung” can mean space becoming scarcer for any reason, while “restriction” here means miners holding back space. The study distinguishes that hypothesis from ordinary scarcity.",
-   "fix": "Unsere Prüfung der Vorhersage, dass die Gebühren bei konzentriertem Mining empfindlicher reagieren würden, wenn Miner Blockplatz zurückhalten, ergab kein eindeutiges Ergebnis. Nichts in dieser Studie misst die Absichten von Minern."
+   "severity": "critical",
+   "segment": 130,
+   "problem": "„Untere Grenze“ and „obere Grenze“ can be read as interval endpoints. Each is a concentration bound with its own estimate and interval.",
+   "fix": "H3 Konzentrationsinteraktion über den HHI-Interquartilsabstand, ausgedrückt als Anteil von |Steigung|: bei der unteren Konzentrationsgrenze +44 % (-13 % bis +148 %), nicht geklärt; bei der oberen Konzentrationsgrenze +28 % (+12 % bis +199 %), entgegengesetzte Richtung; insgesamt <b>nicht geklärt</b>."
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 130,
-   "problem": "“2.000 Ziehungen” can be read as 2,000 individual draws of blocks of 8 pairs. The English counts 2,000 bootstrap resamples, not the individual draws used to build them.",
-   "fix": "Die Intervalle stammen aus einem zirkulären Moving-Block-Bootstrap (Blöcke von 8 Paaren, 2.000 Bootstrap-Stichproben, Perzentilmethode)."
+   "severity": "major",
+   "segment": 141,
+   "problem": "„Bündelung von Transaktionen durch Börsen“ describes grouping transactions rather than combining payments in a transaction. „Erhöhen der Gebühr bereits gesendeter Transaktionen“ can also narrow fee-bumping to raising the original transaction’s own fee, although the English does not specify a method.",
+   "fix": "Use „das Bündeln mehrerer Zahlungen in einer Transaktion durch Börsen“ and „nachträgliche Gebührenanhebungen“."
   },
   {
    "id": "F10",
    "severity": "critical",
-   "segment": 139,
-   "problem": "“Aus bestätigten Blöcken herausfallen” suggests that transactions already in confirmed blocks were removed. The mechanism under discussion is selection: low-fee transactions not making it into the blocks in the first place.",
-   "fix": "Wenn Transaktionen mit niedrigeren Gebührensätzen nicht in bestätigte Blöcke aufgenommen werden, kann der p10-Gebührensatz des Blocks steigen, selbst wenn niemand sein Gebot ändert; Gebote und Auswahl sind also beide mögliche Mechanismen."
+   "segment": 141,
+   "problem": "„Die Preisrendite der zweiten Periode“ omits Bitcoin, the asset whose price return is used as the control variable.",
+   "fix": "Die Bitcoin-Preisrendite der zweiten Periode ist keine Kontrolle für Transaktionsnachfrage, Volatilität oder Regimewechsel, gemeinsame Nachfrageschocks oder Unterschiede zwischen Epochen."
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 139,
-   "problem": "“sat/vB” is the first appearance of the unit, but “sat” is not yet explained. The glossary requires the first-use gloss; the definition in segment 217 comes later.",
-   "fix": "… keine größere Änderung in sat/vB (sats pro virtuellem Byte; ein sat ist ein Hundertmillionstel eines Bitcoins) oder bei den Gesamtgebühren bedeuten."
+   "severity": "critical",
+   "segment": 142,
+   "problem": "„Keine Stichprobenintervalle einer Grundgesamtheit“ obscures the limitation: all eligible periods are included, so these intervals do not measure uncertainty from sampling a population. „Nach der Untersuchung derselben Geschichte“ also makes it hard to see that the model and thresholds were chosen after exploring the very same data.",
+   "fix": "Die Intervalle zeigen, wie stark die Schätzungen von bestimmten Abschnitten des Untersuchungszeitraums abhängen (Blöcke von etwa 16 Wochen). Alle Perioden, die die Kriterien erfüllen, sind enthalten. Die Intervalle geben daher nicht die Unsicherheit an, die bei einer Stichprobe aus einer Grundgesamtheit entsteht. Das Resampling gleicht auch nicht aus, dass Modell und Schwellenwerte erst nach der explorativen Auswertung derselben historischen Daten gewählt wurden."
   },
   {
    "id": "F12",
-   "severity": "major",
-   "segment": 141,
-   "problem": "“Neubepreisung von Wallets” reads as changing the price of wallets, not adjusting the fees they set. “Gebührenerhöhung” also loses the specific meaning of fee-bumping: increasing the fee on a transaction already submitted.",
-   "fix": "Voreingestellte und nachträglich angepasste Gebührensätze in Wallets, die Bündelung von Transaktionen durch Börsen und die Nachfrage nach Diensten, das nachträgliche Erhöhen der Gebühr bereits gesendeter Transaktionen und die Auswahl von Transaktionspaketen"
+   "severity": "critical",
+   "segment": 142,
+   "problem": "„Rangdefiziente Schätzungen“ attributes rank deficiency to the estimates rather than to the draws, and „2,5 % undefinierte Bootstrap-Schätzungen“ changes what the protocol counts from draws to estimates.",
+   "fix": "Bei einer Prüfung, die die 2.000 Bootstrap-Ziehungen (und die Varianten für Blocklänge und Füllgrad) erneut durchspielte, gab es weder Ziehungen mit undefiniertem Ergebnis noch Ziehungen mit Rangdefizit. Die 2,5-%-Regel des Protokolls für undefinierte Ziehungen griff daher nicht, und keine Ergebnisklasse änderte sich."
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 142,
-   "problem": "“Die 2.000 Ziehungen” does not distinguish complete bootstrap resamples from individual draws. The audit replayed 2,000 resamples, and the undefined-draw rule concerns whether a resample yields a defined estimate.",
-   "fix": "Eine Prüfung, die die 2.000 Bootstrap-Stichproben (sowie die Varianten für Blocklänge und Füllgrad) erneut auswertete, fand keine Stichproben mit undefinierten Schätzungen oder Rangdefizit. Die Protokollregel für 2,5 % undefinierte Bootstrap-Schätzungen kam daher nicht zur Anwendung; keine Einstufung änderte sich."
+   "severity": "major",
+   "segment": 164,
+   "problem": "„Über das Blockgewicht gebildet“ leaves the weighting of the fee-rate percentiles unclear, and „seine Zeit“ does not clearly identify the block time returned by the call.",
+   "fix": "<b>Extraktion:</b> Ein Standardaufruf je Block, <code>getblockstats</code>, liefert die Gebührensatz-Perzentile des Blocks in sats pro virtuellem Byte (nach dem Gewicht der Transaktionen im Block bestimmt, ohne die Coinbase-Transaktion), sein Gewicht, die Zahl seiner Transaktionen und seinen Zeitstempel."
   },
   {
    "id": "F14",
-   "severity": "major",
-   "segment": 164,
-   "problem": "“Der Nachbau läuft aus der Periodentabelle” is a calque that can be read as “läuft aus” (‘expires’). It obscures the reproducibility detail that the rebuild takes the period table, not per-block data, as input.",
-   "fix": "Das Skript zur Reproduktion verwendet die Periodentabelle als Eingabe, nicht die Daten zu einzelnen Blöcken; Extraktion und Periodenbildung sind getrennte Schritte."
+   "severity": "critical",
+   "segment": 186,
+   "problem": "„Absichtlich zurückgehaltener Blockplatz“ adds an inference about intent to a decision rule that refers only to the predicted direction under restriction. „Konsistent“ also leaves unstated what the result must agree with.",
+   "fix": "H3: Veränderung der Steigung über den HHI-Interquartilsabstand, ausgedrückt als Anteil von |Steigung|, für jede Konzentrationsgrenze (negative Werte entsprechen der Vorhersage bei einer Einschränkung des Blockplatzangebots). Fünf einander ausschließende Klassen je Grenze; insgesamt „mit der Vorhersage vereinbar“ nur, wenn beide Grenzen eine relevante Interaktion in der bei einer Einschränkung vorhergesagten Richtung zeigen; „nicht gestützt“ nur, wenn beide in die entgegengesetzte Richtung weisen oder keine relevante Interaktion zeigen; andernfalls nicht geklärt."
   },
   {
    "id": "F15",
    "severity": "critical",
-   "segment": 165,
-   "problem": "“Gebühren-Perzentil von null” can refer to a percentile of absolute fees. The exclusion is based on a zero fee-rate percentile, as specified in segment 158.",
-   "fix": "Paare mit fehlender Preisrendite oder einem Gebührensatz-Perzentil von null."
+   "segment": 193,
+   "problem": "„Absichtlich zurückgehaltenem Blockplatz“ adds intent to the restriction prediction. The bare labels „untere Grenze“ and „obere Grenze“ also risk being read as interval endpoints rather than concentration bounds with separate estimates.",
+   "fix": "Bei der unteren Konzentrationsgrenze: +102 % (+16 % bis +293 %); bei der oberen Konzentrationsgrenze: +31 % (+8 % bis +198 %). Beide Intervalle liegen über null, also in der entgegengesetzten Richtung zu der, die bei einer Einschränkung des Blockplatzangebots vorhergesagt wird. Diese Sensitivitätsprüfung ändert die Einstufung nach dem eingefrorenen Protokoll nicht."
   },
   {
    "id": "F16",
    "severity": "critical",
-   "segment": 173,
-   "problem": "“2.000 Ziehungen” can be read as a count of individual draws rather than of complete bootstrap resamples.",
-   "fix": "Die Intervalle sind 95-%-Intervalle eines zirkulären Moving-Block-Bootstraps (Blöcke von 8 Paaren, 2.000 Bootstrap-Stichproben, Perzentilmethode)."
+   "segment": 197,
+   "problem": "„Ihr Kehrwert“ refers grammatically to „Steigung“ rather than to „Betrag“. The reported positive reciprocal, about 0.35, is the reciprocal of the magnitude, not of the negative slope reported earlier.",
+   "fix": "Der Betrag der für den medianen Gebührensatz geschätzten Steigung liegt mit 2,9 über diesem Bereich (der Kehrwert dieses Betrags, etwa 0,35, ergibt sich rein rechnerisch und ist keine identifizierte Nachfrageelastizität)"
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 186,
-   "problem": "“Verknappungsvorhersage” and “von der Verknappung vorhergesagten Richtung” blur the distinction between space becoming scarce and miners deliberately withholding it. The negative direction is the prediction of the latter mechanism.",
-   "fix": "Replace “negativ = die Verknappungsvorhersage” with “ein negativer Wert entspricht der Vorhersage bei absichtlich zurückgehaltenem Blockplatz”, and “in der von der Verknappung vorhergesagten Richtung” with “in der Richtung, die bei absichtlich zurückgehaltenem Blockplatz zu erwarten wäre”."
+   "segment": 197,
+   "problem": "„Dies ist keine erste Schätzung“ can sound as if the estimate is not preliminary. The English says that the relationship had already been estimated before this study.",
+   "fix": "Der Zusammenhang zwischen Blockangebot und Gebühren wurde also schon zuvor geschätzt."
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 193,
-   "problem": "“Entgegengesetzt zur Verknappungsvorhersage” can be read as contrary to a prediction about scarcity in general. The comparison is specifically with the direction predicted if miners withhold space.",
-   "fix": "Beide Intervalle liegen über null, also in der entgegengesetzten Richtung zu der, die bei absichtlich zurückgehaltenem Blockplatz zu erwarten wäre."
+   "severity": "critical",
+   "segment": 231,
+   "problem": "„Perioden mit langsameren Blöcken“ can mean that individual blocks took longer to process. The finding is about how frequently blocks arrived.",
+   "fix": "In diesen Jahren lagen die Gebührensätze in Perioden, in denen die Blöcke seltener eintrafen, deutlich höher; das ist ein Zusammenhang, kein Nachweis dafür, dass das seltenere Eintreffen der Blöcke den Gebührenanstieg verursacht hat."
   },
   {
    "id": "F19",
-   "severity": "critical",
-   "segment": 197,
-   "problem": "“Unsere mediane Steigung von 2,9” can mean the median of several slopes. The number is the magnitude of the slope estimated for the median fee rate, not a median taken over slopes.",
-   "fix": "Der Betrag der für den medianen Gebührensatz geschätzten Steigung liegt mit 2,9 über diesem Bereich (ihr Kehrwert, etwa 0,35, ergibt sich rechnerisch und ist keine identifizierte Nachfrageelastizität)."
+   "severity": "major",
+   "segment": 242,
+   "problem": "„Einige wenige große Miner die meisten fanden“ leaves an unexplained loanword in standalone alt text and can suggest that the operators discovered blocks that already existed, rather than producing most of them.",
+   "fix": "Die Gebühren stiegen nicht eindeutig stärker, wenn die Bitcoin-Blöcke (Gruppen von Transaktionen) voller waren oder wenige große Betreiber die meisten Blöcke erzeugten."
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 231,
-   "problem": "“Kein Beleg dafür” can rule out any evidential support for the causal explanation. “Not proof” says the association does not establish causation, not that it provides no evidence at all.",
-   "fix": "Das ist ein Zusammenhang, kein Nachweis dafür, dass das langsamere Eintreffen der Blöcke den Gebührenanstieg verursacht hat."
+   "severity": "major",
+   "segment": 248,
+   "problem": "„Einige wenige große Miner die meisten fanden“ leaves an unexplained loanword in standalone alt text and can suggest that the operators discovered blocks that already existed, rather than producing most of them.",
+   "fix": "Die Gebühren stiegen nicht eindeutig stärker, wenn die Bitcoin-Blöcke (Gruppen von Transaktionen) voller waren oder wenige große Betreiber die meisten Blöcke erzeugten."
   },
   {
    "id": "F21",
    "severity": "major",
-   "segment": 242,
-   "problem": "“Sodass kein Bereich es entscheidet” is not an idiomatic rendering of “no range settles it.” In standalone alt text, “es” does not clearly refer to either of the two questions.",
-   "fix": "Replace “, sodass kein Bereich es entscheidet” with “. Die Intervalle erlauben keine eindeutige Antwort auf diese beiden Fragen.”"
+   "segment": 254,
+   "problem": "„Mit ihrem Bereich“ attaches the range to the usual fee response rather than to the estimated change in that response. „Oberes/unteres Zuordnungsszenario“ also introduces an unexplained assignment scenario where the English refers to two measures of concentration.",
+   "fix": "Use „Jeder Punkt zeigt, wie stark sich die übliche Gebührenreaktion ändert, zusammen mit dem Bereich für diese Veränderung.“ Replace „das obere Zuordnungsszenario“ and „das untere Zuordnungsszenario“ with „das obere Konzentrationsmaß“ and „das untere Konzentrationsmaß“."
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 248,
-   "problem": "“Sodass kein Bereich es entscheidet” is not an idiomatic rendering of “no range settles it.” In standalone alt text, “es” does not clearly refer to either of the two questions.",
-   "fix": "Replace “, sodass kein Bereich es entscheidet” with “. Die Intervalle erlauben keine eindeutige Antwort auf diese beiden Fragen.”"
+   "segment": 276,
+   "problem": "„Während Blöcke teilweise leer bleiben“ describes unused space without preserving the distinction that the blocks were left partly empty while transactions were waiting. That distinction matters because this is proposed evidence for telling scarcity from restriction, not a finding of the study.",
+   "fix": "Um beides zu unterscheiden, könnte man etwa prüfen, ob die Gebühren steigen, während Blöcke teilweise leer gelassen werden und Transaktionen auf ihre Aufnahme warten – das hat diese Studie nicht geprüft – und ob der Effekt mit der Konzentration der Mining-Pools stärker wird."
   },
   {
    "id": "F23",
    "severity": "major",
-   "segment": 254,
-   "problem": "“Das hohe Maß ... liegt vollständig rechts” and “das niedrige Maß ... umfasst Werte” can be read as referring to the concentration measures themselves. It is the intervals for the estimated changes in fee response that lie on one side of zero or cross it.",
-   "fix": "Das Intervall für das obere Zuordnungsszenario liegt vollständig rechts von null (eine schwächere Reaktion, also das Gegenteil dessen, was bei zurückgehaltenem Blockplatz zu erwarten wäre). Das Intervall für das untere Zuordnungsszenario reicht dagegen von Werten unter null bis zu Werten über null. Daher bleibt auch diese Frage offen."
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 276,
-   "problem": "“Wies in die andere Richtung als eine Beschränkung” compares the estimate with an actual restriction. The English compares its direction with the prediction of the restriction hypothesis; the check did not establish what miners did.",
-   "fix": "Unser Test zur Konzentration blieb ungeklärt. Eine zusätzliche Prüfung mit einem Term für Angebot mal Jahr (der Zeiteffekte nicht herausrechnet) deutete in die entgegengesetzte Richtung zu der, die bei zurückgehaltenem Blockplatz zu erwarten wäre."
-  },
-  {
-   "id": "F25",
-   "severity": "major",
    "segment": 319,
-   "problem": "“Freigabe des Herausgebers” attributes the approval to the publisher or issuing editor. The English identifies it as the editor’s approval, not a separate publisher approval.",
-   "fix": "Redaktionelle Freigabe zur Veröffentlichung"
+   "problem": "„Redaktionelle Freigabe“ names a type of approval but does not preserve the attribution to the editor who approves publication.",
+   "fix": "Freigabe zur Veröffentlichung durch die redaktionell verantwortliche Person"
   }
  ],
  "could_not_verify": [
-  "The exact titles and German headings of linked TEN pages not reproduced in the segments, where the glossary requires an exact title or heading match.",
-  "Whether the H3 rule in segment 186 allows one scenario in the opposite-direction class and the other in the no-material-interaction class to yield “not supported” overall. The English wording admits both readings, and protocol P020 was not supplied."
+  "Without the chart or its axis label, I could not verify whether the horizontal axis in segments 53 and 68 actually uses the immediately preceding period as its reference.",
+  "The English in segment 186 does not specify unambiguously whether one bound pointing in the opposite direction and the other showing no material interaction together qualify as “not supported.” That case would need to be checked against the protocol."
  ],
- "responses": {}
+ "responses": {},
+ "scope_segments": [
+  2,
+  23,
+  25,
+  30,
+  53,
+  68,
+  88,
+  110,
+  130,
+  139,
+  141,
+  142,
+  164,
+  165,
+  173,
+  186,
+  193,
+  197,
+  231,
+  242,
+  248,
+  254,
+  276,
+  319
+ ]
 }
