@@ -1,121 +1,79 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "pt-BR",
- "translation_sha256": "c8cd899bb6962b3d9a06d7eb3ca909243f64e31cbab9ae216480d448aad5699c",
+ "translation_sha256": "9d35e8d56acd3f16e3daa70c1edb4c27d5d00444fdbf773161938fdaeb2ea026",
  "source_sha256": "07e69e8974e928adf999f4ef603ca460f281f5a14e68f898785b1cb0da48eebb",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 62094,
- "tokens_in": 14774,
- "tokens_out": 6023,
- "cost_usd": 0.0898,
+ "bytes_sent": 59545,
+ "tokens_in": 14065,
+ "tokens_out": 6699,
+ "cost_usd": 0.0951,
  "usage": {
-  "prompt_tokens": 14774,
-  "completion_tokens": 6023,
-  "total_tokens": 20797,
+  "prompt_tokens": 14065,
+  "completion_tokens": 6699,
+  "total_tokens": 20764,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4643,
+   "reasoning_tokens": 5907,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publish as a labelled translation only after the fixes below. The translation obscures what remains unresolved about age, changes one proposed explanation, and blurs some period and measurement references.",
+ "verdict": "Somente após as correções abaixo. Nos segmentos revistos, a descrição precisa distinguir a frequência de gasto das moedas da quantidade de bitcoin gasta, e as duas citações precisam manter o período exato do estudo citado.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "“O papel da idade é incerto” makes the role of age itself sound uncertain. The English leaves open how much of the reduction age explains.",
-   "fix": "Gastou-se menos bitcoin; ainda não está estabelecido quanto dessa redução se explica pela idade das moedas."
+   "problem": "Na descrição isolada, «moedas pequenas foram gastas mais» pode indicar uma quantidade maior de bitcoin, quando a primeira frase trata da frequência de gasto. «Moedas pequenas» também não identifica de saída que se trata de moedas de bitcoin.",
+   "fix": "No período mais recente, moedas pequenas de bitcoin foram gastas (isto é, movidas, não necessariamente para fazer um pagamento) com mais frequência do que moedas pequenas da mesma idade em 2013–16. A quantidade de bitcoin gasta foi menor; não está estabelecido em que medida a idade das moedas explica esses resultados."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 69,
-   "problem": "In “tipos de moedas pequenas que estão sendo criados,” the masculine “criados” says that new types are being created. The hypothesis concerns which types of small coins are being created, not whether new types are appearing.",
-   "fix": "O resultado para as moedas pequenas poderia se dever aos tipos de moedas pequenas que estão sendo criadas, e não ao fato de moedas semelhantes serem gastas mais depressa."
+   "segment": 101,
+   "problem": "Na tradução do título citado, «Ao longo de mais de uma década» substitui o período exato «In 2014–25», embora as datas permaneçam no título em inglês.",
+   "fix": "[No período de 2014–25, as moedas grandes de bitcoin foram gastas mais do que as menores, mas a diferença diminuiu no período mais recente]"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 101,
-   "problem": "The bracketed translation replaces “In 2014–25” with “Em todo o período estudado,” which omits the dates and can imply that the comparison held throughout the period.",
-   "fix": "[Em 2014–25, as moedas grandes de bitcoin foram gastas mais do que as menores, mas a diferença diminuiu no período mais recente]"
+   "segment": 105,
+   "problem": "Na tradução do título citado, «Ao longo de mais de uma década» substitui o período exato «In 2014–25», embora as datas permaneçam no título em inglês.",
+   "fix": "[No período de 2014–25, as moedas grandes de bitcoin foram gastas mais do que as menores, mas a diferença diminuiu no período mais recente]"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 105,
-   "problem": "The bracketed translation replaces “In 2014–25” with “Em todo o período estudado,” which omits the dates and can imply that the comparison held throughout the period.",
-   "fix": "[Em 2014–25, as moedas grandes de bitcoin foram gastas mais do que as menores, mas a diferença diminuiu no período mais recente]"
+   "severity": "major",
+   "segment": 118,
+   "problem": "«Previsão M baseada apenas na mudança da composição por idade» dá a entender que o cálculo usa a diferença entre duas composições etárias. A fórmula usa a composição do próprio trimestre e mantém fixas as taxas H do período-base.",
+   "fix": "uma previsão M em que só varia a composição por idade (composição por idade do trimestre × H)"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 118,
-   "problem": "“Bootstrap de blocos de trimestres” leaves the block length unspecified. The first interval uses one-quarter blocks, in contrast to the four-quarter blocks mentioned later.",
-   "fix": "intervalo de 95% por bootstrap com blocos de um trimestre: 0,39–0,96"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 125,
-   "problem": "“Gastos feitos em 2009” can be read as expenditures or purchases. The error concerned spent transaction outputs whose value had not been deducted from stock.",
-   "fix": "Os totais do estoque não foram conferidos com a emissão em cada início de trimestre; essa verificação, feita depois da publicação, revelou que o carregador não tinha deduzido do estoque o valor das saídas gastas em 2009."
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 126,
-   "problem": "“Não às cegas” can sound like reassurance that the analysts knew what they were doing. “Not blind” labels a methodological limitation: they had already seen the primary series when they set the thresholds.",
-   "fix": "<b>Análise não cega:</b>"
-  },
-  {
-   "id": "F8",
    "severity": "major",
    "segment": 194,
-   "problem": "“Menor ritmo de gasto” narrows “less spending” to a slower rate. The English heading does not specify a rate.",
-   "fix": "Menos gasto ou moedas de bitcoin mais antigas?"
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 205,
-   "problem": "“Proporção do bitcoin existente em cada grupo” can be read as using the bitcoin within each group as the denominator. The chart divides all existing bitcoin among groups defined by how long the coins had gone unspent.",
-   "fix": "De 2012 a 2026, como o total de bitcoin existente se distribuía entre grupos de moedas definidos pelo tempo que elas estavam sem ser gastas."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 270,
-   "problem": "“Valor de cada faixa de tempo sem gasto” can sound like a value for calendar periods without expenditure, rather than the share of bitcoin value spent within a year for coins grouped by how long they had gone unspent. The standalone text also does not name bitcoin.",
-   "fix": "Gráfico de linhas que compara três períodos. Mostra a parcela do valor em bitcoin gasta em um ano, com as moedas agrupadas pelo tempo que estavam sem ser gastas. Cada linha da grade marca dez vezes o valor da linha anterior. Para as moedas que estavam havia quatro a oito anos sem ser gastas, a parcela foi de cerca de 2% ao ano em 2013–16 e de 22% em 2022–25."
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 278,
-   "problem": "“Valor de cada faixa de tempo sem gasto” can sound like a value for calendar periods without expenditure, rather than the share of bitcoin value spent within a year for coins grouped by how long they had gone unspent. The standalone text also does not name bitcoin.",
-   "fix": "Gráfico de linhas que compara três períodos. Mostra a parcela do valor em bitcoin gasta em um ano, com as moedas agrupadas pelo tempo que estavam sem ser gastas. Cada linha da grade marca dez vezes o valor da linha anterior. Para as moedas que estavam havia quatro a oito anos sem ser gastas, a parcela foi de cerca de 2% ao ano em 2013–16 e de 22% em 2022–25."
+   "problem": "Em um título isolado, «Menos gasto» pode ser lido como redução de despesas ou compras, e não como menor movimentação de bitcoin.",
+   "fix": "Menos movimentação de bitcoin ou moedas de bitcoin mais antigas?"
   }
  ],
  "could_not_verify": [
-  "The excerpts do not show whether the required first-use glosses for “moeda” and “gasta” appear earlier on the page.",
-  "In segment 118, “the larger of the other sizes” could mean the larger residual among the other size classes or the residual for the larger size class. The translation chooses the former; the excerpt does not settle the reference."
+  "No segmento 118, «the larger of the other sizes» não deixa claro se a referência é ao maior resíduo entre as demais faixas ou à maior das demais faixas de tamanho. A tradução adota a primeira leitura.",
+  "Nos segmentos 270 e 278, sem o gráfico não é possível confirmar se «jumps by ten» indica um fator de dez, como diz a tradução, ou um incremento de dez unidades.",
+  "Como só foram fornecidos os segmentos do retorno, não foi possível conferir as explicações obrigatórias na primeira ocorrência dos termos ao longo da página."
  ],
  "responses": {},
  "scope_segments": [
   2,
-  24,
   69,
   101,
   105,
@@ -123,15 +81,7 @@
   125,
   126,
   194,
-  204,
   205,
-  206,
-  214,
-  235,
-  236,
-  259,
-  260,
-  261,
   270,
   278
  ]
