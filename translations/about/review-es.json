@@ -1,92 +1,74 @@
 {
  "page": "/about/",
  "lang": "es",
- "translation_sha256": "9e7193db282d0a9684ec3af1df5413bdbf5fbff5f74a1d0dc4cbc224837a00c8",
+ "translation_sha256": "b483d46894e7ea8598e454bfbd44ec6d0b87417b543f057a3cc2b473b649ef23",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 64877,
- "tokens_in": 14852,
- "tokens_out": 5258,
- "cost_usd": 0.0823,
+ "bytes_sent": 51825,
+ "tokens_in": 11801,
+ "tokens_out": 3253,
+ "cost_usd": 0.0561,
  "usage": {
-  "prompt_tokens": 14852,
-  "completion_tokens": 5258,
-  "total_tokens": 20110,
+  "prompt_tokens": 11801,
+  "completion_tokens": 3253,
+  "total_tokens": 15054,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4423,
+   "reasoning_tokens": 2710,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publish as a labelled translation only after the fixes below. Clarify what the public record contains and how it was observed, distinguish published reviews from revisions, and correct the terminology for on-chain research, exchange products and credit underwriting.",
+ "verdict": "Only after the fixes below. The translation should distinguish publicly available research from public-sector research, make clear that the study observes transactions in the public record, and avoid implying that the reviews were conducted by human reviewers.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 18,
-   "problem": "“investigación en la cadena (on-chain)” leaves the first use of “cadena” unexplained. The English term in parentheses does not tell a Spanish-speaking newcomer what the chain is.",
-   "fix": "investigación con datos registrados en la cadena de bloques"
+   "segment": 20,
+   "problem": "«La investigación pública» can mean public-sector research. The English refers to the project's publicly available research, not who conducts or funds it.",
+   "fix": "Nuestra investigación de acceso público es gratuita y seguirá siéndolo."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 18,
-   "problem": "“evaluación de riesgo crediticio” narrows “credit underwriting” to risk assessment. Underwriting is the evaluation used to decide whether to grant credit and on what terms.",
-   "fix": "evaluación de solicitudes para decidir si se concede crédito y en qué condiciones"
+   "segment": 35,
+   "problem": "«No solo en una muestra» blurs the contrast between a complete record and a sample. «La información se obtiene por observación directa» also leaves the object of observation vague; the English refers specifically to confirmed transactions observed in the record, not to direct observation beyond it.",
+   "fix": "Eso hace de Bitcoin uno de los pocos sistemas monetarios en los que todas las transacciones confirmadas figuran en un registro público completo, no en una muestra. Las transacciones se observan en ese registro, en lugar de conocerse por lo que declaran los participantes."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 20,
-   "problem": "“productos […] de exchange” can be read as products offered by a trading platform rather than products for exchange. It also leaves the category in English.",
-   "fix": "The Economic Node no vende los productos financieros, de intercambio, de custodia ni de analítica que investiga."
+   "segment": 45,
+   "problem": "«Las evaluaciones de los revisores» suggests that human reviewers conducted the reviews. The English says only that the reviews are published.",
+   "fix": "<b>Materiales abiertos</b><span>Cada estudio se publica con su código de análisis, sus datos agregados, las evaluaciones del estudio y nuestras respuestas.</span>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 31,
-   "problem": "“analítica on-chain convencional” leaves “on-chain” in English instead of using the glossary term. A reader unfamiliar with the term cannot tell what kind of analysis is being distinguished.",
-   "fix": "<b>No es el análisis convencional de datos registrados en la cadena de bloques.</b>"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 35,
-   "problem": "In “no en una muestra, observada y no declarada por los propios participantes”, “observada” can attach to “muestra”. The English contrasts a complete record with a sample, and separately contrasts direct observation with self-reporting.",
-   "fix": "Eso hace de Bitcoin uno de los pocos sistemas monetarios en los que todas las transacciones confirmadas figuran en un registro público completo, no solo en una muestra. La información se obtiene por observación directa, no de lo que declaran los propios participantes."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“monedas” lacks the required first-use gloss. Readers can take it to mean currencies or whole bitcoins rather than separate pieces of bitcoin of any size.",
-   "fix": "monedas de bitcoin (porciones separadas de bitcoin, de cualquier tamaño)"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 45,
-   "problem": "“sus revisiones” can mean revised versions of the study. The English says the reviewers’ assessments are published along with the authors’ responses.",
-   "fix": "<b>Materiales abiertos</b><span>Cada estudio se publica con su código de análisis, sus datos agregados, las evaluaciones de los revisores y nuestras respuestas.</span>"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
    "segment": 46,
-   "problem": "“las revisiones” can be read as changes to the work, whereas “reviews” here means the reviewers’ assessments are among the materials documented for inspection.",
-   "fix": "los protocolos, el código, los datos agregados, las evaluaciones de los revisores y los hallazgos se documentan"
+   "problem": "«Las evaluaciones de los revisores» implies human reviewers where the English leaves the reviewers unspecified. The human role explicitly stated in this segment is editorial approval.",
+   "fix": "El proceso está diseñado para poder inspeccionarse: los protocolos, el código, los datos agregados, las evaluaciones y los hallazgos se documentan para que otros puedan examinar, reproducir y ampliar el trabajo."
   }
  ],
- "could_not_verify": [],
- "responses": {}
+ "could_not_verify": [
+  "Whether segment 35 is the first use of «monedas de bitcoin» on the page, where the glossary requires the definition."
+ ],
+ "responses": {},
+ "scope_segments": [
+  18,
+  20,
+  31,
+  35,
+  45,
+  46
+ ]
 }

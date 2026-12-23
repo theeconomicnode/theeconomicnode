@@ -1,71 +1,62 @@
 {
  "page": "/about/",
  "lang": "ja",
- "translation_sha256": "51a005858b8e32879b923299ee8c311d88e6cd1d8a03a8071d7621b766044124",
+ "translation_sha256": "0aeb635c1aaa5634f4f84a4f8906e1799aa8b76c2426afcc7c369a94bb651abc",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 54209,
- "tokens_in": 12504,
- "tokens_out": 2525,
- "cost_usd": 0.0503,
+ "bytes_sent": 49421,
+ "tokens_in": 11382,
+ "tokens_out": 2393,
+ "cost_usd": 0.0467,
  "usage": {
-  "prompt_tokens": 12504,
-  "completion_tokens": 2525,
-  "total_tokens": 15029,
+  "prompt_tokens": 11382,
+  "completion_tokens": 2393,
+  "total_tokens": 13775,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2079,
+   "reasoning_tokens": 1962,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation leaves the AI reviewer’s separate developer unclear, narrows the restriction on funder and client control, and weakens the distinction between what the evidence establishes and what it might suggest.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish who makes design decisions from who is consulted, preserve the precise limit on funder and client control, and clarify what the Bitcoin evidence might suggest for economics more broadly.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 16,
-   "problem": "「研究を点検する AI システムは、とは別の開発元のものです」 leaves the comparison blank and fails to state clearly that the reviewing AI systems come from a second, separate developer.",
-   "fix": "研究をレビューする AI システムは、一つ目の開発元とは別の開発元のものです。"
+   "problem": "「自らに諮られた設計上の判断も行います」 frames the matters as being put to the director for consultation. The English says the director makes the design decisions referred to them.",
+   "fix": "また、設計上の事項のうち、決定を求められたものについては、自ら決定を下します。"
   },
   {
    "id": "F2",
    "severity": "critical",
    "segment": 20,
-   "problem": "「方法、知見、公開について決定を下すことはありません」 says funders and clients do not make the decisions. The English rules out control, including control exercised without formally making the decisions.",
-   "fix": "資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、研究の方法、知見、公開を左右することは一切ありません。"
+   "problem": "「研究の方法、知見、公開を左右することは決してありません」 can be read as a promise that funders and clients never exert substantial influence. The English specifically rules out their control over methods, findings or publication.",
+   "fix": "資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、研究の方法、知見、公開を決めるのは、決して資金提供者やクライアントではありません。"
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "segment": 39,
-   "problem": "「証拠に基づいて言えること」 is broader and weaker than “what the Bitcoin evidence establishes”: it can include qualified interpretations, blurring the distinction from what the evidence might suggest.",
-   "fix": "ビットコインから得られた証拠が明らかにすること"
+   "problem": "「経済学のより広い範囲に示唆しうる」 makes the broader scope of economics sound like the recipient of a suggestion, rather than the context in which the Bitcoin evidence might have implications.",
+   "fix": "その証拠が経済学のより広い文脈で示唆しうること"
   }
  ],
- "could_not_verify": [
-  "Segment 18: “Bitcoin and technology companies” can mean Bitcoin itself and technology companies, or Bitcoin companies and technology companies. The supplied text does not resolve that ambiguity."
- ],
+ "could_not_verify": [],
  "responses": {},
  "scope_segments": [
-  5,
-  6,
-  7,
   16,
-  18,
-  19,
   20,
-  21,
-  35,
   39
  ]
 }

@@ -1,30 +1,24 @@
 # Translation review: /es/about/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `9e7193db282d0a9684ec3af1df5413bdbf5fbff5f74a1d0dc4cbc224837a00c8`; 14852 tokens in, 5258 out; about $0.08.
+Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `b483d46894e7ea8598e454bfbd44ec6d0b87417b543f057a3cc2b473b649ef23`; 11801 tokens in, 3253 out; about $0.06.
+
+Segments reviewed this round: [18, 20, 31, 35, 45, 46] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Publish as a labelled translation only after the fixes below. Clarify what the public record contains and how it was observed, distinguish published reviews from revisions, and correct the terminology for on-chain research, exchange products and credit underwriting.
+Only after the fixes below. The translation should distinguish publicly available research from public-sector research, make clear that the study observes transactions in the public record, and avoid implying that the reviews were conducted by human reviewers.
 
 ## Findings
 
-- **F1** (major, segment 18): “investigación en la cadena (on-chain)” leaves the first use of “cadena” unexplained. The English term in parentheses does not tell a Spanish-speaking newcomer what the chain is.  
-  Proposed fix: investigación con datos registrados en la cadena de bloques
-- **F2** (major, segment 18): “evaluación de riesgo crediticio” narrows “credit underwriting” to risk assessment. Underwriting is the evaluation used to decide whether to grant credit and on what terms.  
-  Proposed fix: evaluación de solicitudes para decidir si se concede crédito y en qué condiciones
-- **F3** (major, segment 20): “productos […] de exchange” can be read as products offered by a trading platform rather than products for exchange. It also leaves the category in English.  
-  Proposed fix: The Economic Node no vende los productos financieros, de intercambio, de custodia ni de analítica que investiga.
-- **F4** (major, segment 31): “analítica on-chain convencional” leaves “on-chain” in English instead of using the glossary term. A reader unfamiliar with the term cannot tell what kind of analysis is being distinguished.  
-  Proposed fix: <b>No es el análisis convencional de datos registrados en la cadena de bloques.</b>
-- **F5** (major, segment 35): In “no en una muestra, observada y no declarada por los propios participantes”, “observada” can attach to “muestra”. The English contrasts a complete record with a sample, and separately contrasts direct observation with self-reporting.  
-  Proposed fix: Eso hace de Bitcoin uno de los pocos sistemas monetarios en los que todas las transacciones confirmadas figuran en un registro público completo, no solo en una muestra. La información se obtiene por observación directa, no de lo que declaran los propios participantes.
-- **F6** (major, segment 35): “monedas” lacks the required first-use gloss. Readers can take it to mean currencies or whole bitcoins rather than separate pieces of bitcoin of any size.  
-  Proposed fix: monedas de bitcoin (porciones separadas de bitcoin, de cualquier tamaño)
-- **F7** (major, segment 45): “sus revisiones” can mean revised versions of the study. The English says the reviewers’ assessments are published along with the authors’ responses.  
-  Proposed fix: <b>Materiales abiertos</b><span>Cada estudio se publica con su código de análisis, sus datos agregados, las evaluaciones de los revisores y nuestras respuestas.</span>
-- **F8** (major, segment 46): “las revisiones” can be read as changes to the work, whereas “reviews” here means the reviewers’ assessments are among the materials documented for inspection.  
-  Proposed fix: los protocolos, el código, los datos agregados, las evaluaciones de los revisores y los hallazgos se documentan
+- **F1** (major, segment 20): «La investigación pública» can mean public-sector research. The English refers to the project's publicly available research, not who conducts or funds it.  
+  Proposed fix: Nuestra investigación de acceso público es gratuita y seguirá siéndolo.
+- **F2** (major, segment 35): «No solo en una muestra» blurs the contrast between a complete record and a sample. «La información se obtiene por observación directa» also leaves the object of observation vague; the English refers specifically to confirmed transactions observed in the record, not to direct observation beyond it.  
+  Proposed fix: Eso hace de Bitcoin uno de los pocos sistemas monetarios en los que todas las transacciones confirmadas figuran en un registro público completo, no en una muestra. Las transacciones se observan en ese registro, en lugar de conocerse por lo que declaran los participantes.
+- **F3** (major, segment 45): «Las evaluaciones de los revisores» suggests that human reviewers conducted the reviews. The English says only that the reviews are published.  
+  Proposed fix: <b>Materiales abiertos</b><span>Cada estudio se publica con su código de análisis, sus datos agregados, las evaluaciones del estudio y nuestras respuestas.</span>
+- **F4** (major, segment 46): «Las evaluaciones de los revisores» implies human reviewers where the English leaves the reviewers unspecified. The human role explicitly stated in this segment is editorial approval.  
+  Proposed fix: El proceso está diseñado para poder inspeccionarse: los protocolos, el código, los datos agregados, las evaluaciones y los hallazgos se documentan para que otros puedan examinar, reproducir y ampliar el trabajo.
 
 ## Could not verify
 
-Nothing listed.
+- Whether segment 35 is the first use of «monedas de bitcoin» on the page, where the glossary requires the definition.
