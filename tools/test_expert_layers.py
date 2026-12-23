@@ -181,8 +181,7 @@ class LabelKey(unittest.TestCase):
         shown = {x['id'] for x in build.GLOSSARY.entries(build.ROOT, build.REG['studies'])}
         for i in re.findall(r'/glossary/#([a-z0-9-]+)', build.label_key_block()): self.assertIn(i, shown)
         every = {x['id'] for x in build.GLOSSARY.load(build.ROOT)['entries']}
-        late = {'research-outcome', 'confirmed-narrower', 'territory'}           # added with the labels group
-        self.assertTrue(set(build.LABEL_KEY) - late <= every)
+        self.assertTrue(set(build.LABEL_KEY) <= every)
 
 
 class EmailFieldWarnings(unittest.TestCase):
