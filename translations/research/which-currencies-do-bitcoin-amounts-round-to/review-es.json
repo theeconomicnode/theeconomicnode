@@ -1,415 +1,212 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "es",
- "translation_sha256": "6e891e0be247621f00787de083100dee4d2a184d3556efc568367a909e96ade1",
+ "translation_sha256": "ff22e19311d376574651121dae258f2f17f7afec331192f5b3841fb981a52661",
  "source_sha256": "126430d4bf3e6580996dc3dbe19b445e6704c8405c83fb1c6faf6bd79cfd8056",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 164068,
- "tokens_in": 43495,
- "tokens_out": 12719,
- "cost_usd": 0.1071,
+ "bytes_sent": 91192,
+ "tokens_in": 22609,
+ "tokens_out": 8799,
+ "cost_usd": 0.1332,
  "usage": {
-  "prompt_tokens": 43495,
-  "completion_tokens": 12719,
-  "total_tokens": 56214,
+  "prompt_tokens": 22609,
+  "completion_tokens": 8799,
+  "total_tokens": 31408,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 10691,
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5822,
+   "reasoning_tokens": 5904,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Several passages blur the difference between the observed frequency of round amounts and the excess over the expected frequency. The translation also changes how some comparison counts, methodological limits and checks are described.",
+ "verdict": "Solo después de aplicar las correcciones indicadas. En los segmentos revisados, algunos pasajes pueden confundir el exceso estimado con la proporción observada, alterar la descripción del método o presentar como falta de evidencia lo que en inglés es la ausencia de una prueba comparable en la bibliografía revisada.",
  "findings": [
   {
    "id": "F1",
+   "severity": "major",
+   "segment": 76,
+   "problem": "«El papel del software más que el de las personas» puede sugerir que el software pesa más que las personas. El inglés plantea que el software podría explicar parte de la ventaja, sin comparar el peso de ambas explicaciones. Además, «aplicaciones que contienen bitcoin» sugiere que el bitcoin está almacenado dentro de la aplicación.",
+   "fix": "La ventaja del dólar puede reflejar en parte el funcionamiento del software en lugar del comportamiento de las personas. Muchas billeteras (aplicaciones que permiten guardar y enviar bitcoin) y plataformas de intercambio muestran los saldos en dólares por defecto"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 85,
+   "problem": "«La negociación dentro de un exchange» puede entenderse como las conversaciones para acordar un precio. La limitación abarca las operaciones de compraventa efectuadas dentro de la plataforma.",
+   "fix": "Las operaciones de compraventa realizadas dentro de una plataforma de intercambio no se registran allí y no dejan rastro aquí."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 120,
+   "problem": "«Excluyendo el límite inferior de 1000 sats» puede leerse como si se descartara el propio umbral o se excluyeran las salidas de exactamente 1000 sats. El mínimo se aplica al ancho utilizable y las salidas de exactamente 1000 sats cumplen el requisito de elegibilidad.",
+   "fix": "recuento esperado en la banda cercana = recuento de fondo × razón de anchos utilizables, sin contar las partes de las bandas por debajo del mínimo de 1000 sats ni, para las divisas distintas del dólar, las zonas a una distancia de hasta el 5 % de un importe redondo en dólares"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 120,
+   "problem": "«Por debajo de 10k», «por debajo de 3k menos 30k+» y «el euro por debajo de 10k» omiten la unidad de los umbrales justo donde se identifican los tramos de cada prueba y del resultado descriptivo. En el caso del euro, el límite podría leerse como 10 000 euros.",
+   "fix": "Use «H1: exceso del dólar en el tramo de menos de 10 000 dólares», «H3: exceso del dólar en el tramo de menos de 3000 dólares menos el exceso del dólar en el tramo de 30 000 dólares o más» y «el euro en el tramo de menos de 10 000 dólares en 2023–26»."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 120,
+   "problem": "«16 nulos de tipo de cambio emparejado» puede entenderse como 16 resultados nulos. Son 16 comparaciones con tipos de cambio de control derivados del tipo diario de cada divisa.",
+   "fix": "cada divisa por periodo (2020–22, 2023–26) y tamaño, frente a los resultados de 16 tipos de cambio de control emparejados"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 143,
+   "problem": "«La negociación dentro de un exchange» puede entenderse como las conversaciones para acordar un precio, no como las operaciones de compraventa que quedan fuera del registro público.",
+   "fix": "Las operaciones de compraventa realizadas dentro de una plataforma de intercambio no se registran allí y no dejan rastro aquí."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 145,
+   "problem": "«Un recálculo en paralelo necesita histogramas por salida que permanecen en nuestra máquina y no se ejecutó» sugiere cómputo en paralelo y no deja claro de inmediato qué no se ejecutó. El inglés dice que no se hizo un nuevo cálculo para comparar los resultados de ambas definiciones de las bandas.",
+   "fix": "Para recalcular el resultado y comparar ambas definiciones se necesitan histogramas por salida que permanecen en nuestra máquina; ese recálculo no se hizo."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 145,
+   "problem": "«Las asignaciones a los tramos pueden diferir ligeramente» vuelve hipotética una distinción que el inglés afirma: las dos formas de asignar los importes a los tramos son parecidas, pero no idénticas.",
+   "fix": "una banda puede cruzar el límite de un tramo, por lo que las dos formas de asignar los importes a los tramos son parecidas, pero no idénticas"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 145,
+   "problem": "«Nulos de tipo de cambio emparejado» puede confundirse con resultados nulos. Además, en «se mueven exactamente como la divisa» no queda claro que lo que varía son los tipos de control, no las 16 constantes.",
+   "fix": "<b>Tipos de cambio de control emparejados:</b> se obtienen multiplicando el tipo de cambio diario de cada divisa por 16 constantes elegidas de modo que, al aplicar esos tipos, ningún número redondo quede cerca de otro. Los tipos de control varían exactamente igual que el tipo de la divisa, pero sus cifras redondas no tienen un significado propio."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 297,
+   "problem": "«El yuan por debajo de 10 000 dólares [...] es de 0.154 puntos» y «La libra por debajo de 10 000 dólares [...] es de −0.095 puntos» atribuyen las cifras a las divisas, no a las estimaciones para ese tramo. «Su estimación está por encima de los 16 placebos» tampoco identifica explícitamente las magnitudes que se comparan.",
+   "fix": "Use «su estimación supera las obtenidas con los 16 tipos de cambio de control». En las dos filas, use «Para los importes de menos de 10 000 dólares en 2023–26, la estimación para el yuan es de 0.154 puntos» y «Para los importes de menos de 10 000 dólares en 2023–26, la estimación para la libra es de −0.095 puntos»."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 299,
+   "problem": "«Solo contaba los importes correspondientes a cifras redondas» puede leerse como si la versión más estricta contara únicamente importes exactamente redondos. El inglés restringe las cifras redondas de referencia que se incluyen: solo las que tienen un fondo claro en los importes cercanos.",
+   "fix": "una versión más estricta de la medida (que solo incluía las cifras redondas de referencia para las que había un nivel de fondo claro en los importes cercanos)"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 299,
+   "problem": "«Por encima de los 16 nulos» puede sugerir 16 resultados nulos. La condición es que la estimación supere los 16 resultados obtenidos con los tipos de cambio de control.",
+   "fix": "por encima de cero, por encima de las estimaciones obtenidas con los 16 tipos de cambio de control y al menos igual al umbral mínimo"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 312,
+   "problem": "El texto alternativo sustituye «the round dollar line» y «the round euro line» por «el exceso» y omite que el gráfico presenta una línea para cada divisa.",
+   "fix": "Gráfico de importes de Bitcoin de menos de 10 000 dólares por año, de 2020 a noviembre de 2026. La línea de los importes redondos en dólares queda claramente por encima de cero todos los años, entre 1.9 y 3.2 de cada 100 importes. La línea de los importes redondos en euros se mantiene por debajo de 0.4, y sus puntos de 2020 a 2022 son demasiado inciertos para ser fiables."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 315,
+   "problem": "El texto alternativo sustituye «the round dollar line» y «the round euro line» por «el exceso» y omite que el gráfico presenta una línea para cada divisa.",
+   "fix": "Gráfico de importes de Bitcoin de menos de 10 000 dólares por año, de 2020 a noviembre de 2026. La línea de los importes redondos en dólares queda claramente por encima de cero todos los años, entre 1.9 y 3.2 de cada 100 importes. La línea de los importes redondos en euros se mantiene por debajo de 0.4, y sus puntos de 2020 a 2022 son demasiado inciertos para ser fiables."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 329,
+   "problem": "«Qué salida es cambio» no deja claro que se trata de la salida que devuelve el sobrante, no de una conversión de divisas ni de una variación.",
+   "fix": "usaron los importes redondos en bitcoin como pista para identificar la salida de cambio (vuelto), de nuevo en unidades de bitcoin"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 329,
+   "problem": "«Ningún estudio que pruebe importes redondos» puede entenderse como que ningún estudio demuestra su existencia. El inglés dice que no se encontró ningún estudio que hiciera esa prueba con el método y el alcance descritos.",
+   "fix": "No encontramos ningún estudio que buscara importes redondos en varias divisas nacionales en las salidas de Bitcoin, usando tipos de cambio diarios y divisas placebo; nuestra búsqueda no fue exhaustiva, así que no afirmamos ser los primeros."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 330,
+   "problem": "«No encontramos ninguna prueba de importes redondos» se lee como ausencia de evidencia de esos importes. El inglés dice que, entre los trabajos revisados, no se encontró ninguno que hiciera ese análisis.",
+   "fix": "Entre los trabajos que revisamos, no encontramos ninguno que buscara importes redondos en varias divisas nacionales entre los importes de Bitcoin, usando tipos de cambio diarios y tipos de cambio inventados para la comparación; este estudio aporta ese análisis para el periodo de 2020 a 2026, dejando de lado los importes redondos en dólares al analizar las demás divisas."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 366,
+   "problem": "«La proporción de importes redondos por encima de la esperada por azar» puede entenderse como la proporción total observada, calificada como superior a la esperada. Cada punto representa la diferencia respecto de lo esperado, no la proporción total.",
+   "fix": "Cada punto muestra, para un año, la diferencia entre la proporción observada de importes redondos y la proporción esperada por azar. Para el dólar, esa diferencia estuvo entre 1.9 % y 3.2 % todos los años de 2020 a 2026, con un descenso en 2024."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 370,
+   "problem": "«El papel del software más que el de las personas» puede sugerir que el software pesa más que las personas, en lugar de presentarlo como una explicación parcial alternativa. «Aplicaciones que contienen bitcoin» sugiere que el bitcoin está almacenado dentro de la aplicación.",
+   "fix": "La ventaja del dólar puede reflejar en parte el funcionamiento del software en lugar del comportamiento de las personas. Muchas billeteras (aplicaciones que permiten guardar y enviar bitcoin) y plataformas de intercambio muestran los saldos en dólares por defecto"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 370,
+   "problem": "«Entre épocas de las billeteras» puede leerse como distintas etapas de la vida de cada billetera. El inglés se refiere a periodos históricos asociados con la evolución de las billeteras.",
+   "fix": "Los niveles de comisión y la composición de las transacciones también pueden diferir entre distintas etapas en la evolución de las billeteras; tampoco comprobamos si era así."
+  },
+  {
+   "id": "F1@r1",
    "severity": "major",
    "segment": 2,
    "problem": "The standalone description reduces “the US dollar” to “el dólar,” leaving the currency less specific for Latin American readers.",
    "fix": "Los importes redondos en unos mil millones de transacciones de Bitcoin entre 2020 y 2026 apuntan sobre todo al dólar estadounidense. No se detectó ningún patrón para el yen, la libra ni el yuan."
   },
   {
-   "id": "F2",
-   "severity": "major",
-   "segment": 6,
-   "problem": "“Sumadas, las cifras redondas” suggests adding up the monetary values. The English refers to a pattern that may emerge when many cases are viewed together.",
-   "fix": "Al observar todos esos casos en conjunto, las cifras redondas en una divisa, como 50 dólares o 100 euros, podrían dejar una pequeña marca en el registro, un poco como una huella dactilar."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "segment": 7,
-   "problem": "“Unos 2.7 de cada 100 importes […] cayeron […] con más frecuencia” can be read as saying that 2.7 in 100 was the total frequency. It is the excess over the frequency predicted from nearby amounts.",
-   "fix": "Encontramos un patrón claro para el dólar: entre los importes de menos de 10 000 dólares, unos 2.7 más de cada 100 coincidieron con cifras redondas en dólares de lo que cabría esperar a partir de los importes cercanos. Es una pista sobre la unidad en que pudieron fijarse algunos importes, no sobre quién usa Bitcoin ni dónde vive."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "segment": 12,
-   "problem": "“Caen en cifras redondas en dólares más que los importes vecinos” makes the nearby amounts sound like a second group that also lands on round figures. In English, nearby figures are the comparison points.",
-   "fix": "<b>Desde 2020, los importes de Bitcoin inferiores a 10 000 dólares coincidieron más a menudo con cifras redondas en dólares que con cifras cercanas a ellas; las cifras redondas en euros, yenes, libras y yuanes fueron mucho menos frecuentes.</b>"
-  },
-  {
-   "id": "F5",
-   "severity": "critical",
-   "segment": 15,
-   "problem": "“Tuvo un repunte” suggests an increase over time. The finding is a higher frequency at round dollar figures than at figures immediately beside them.",
-   "fix": "Desde 2020, los importes de Bitcoin coincidieron más a menudo con cifras redondas en dólares, como 50 dólares, que con cifras muy cercanas a ellas. El registro muestra los importes, no quién los eligió."
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 16,
-   "problem": "“Unas 13 veces más” can be read as 13 times the euro count in addition to that count. The English gives a ratio of about 13 to 1 between the two excess counts.",
-   "fix": "Desde 2023, el exceso de importes redondos en dólares fue unas 13 veces el de los importes redondos en euros. Para el yen, la libra y el yuan hubo poco o ningún exceso."
-  },
-  {
-   "id": "F7",
-   "severity": "critical",
-   "segment": 27,
-   "problem": "“Los importes redondos en dólares superaron a los importes cercanos en 2.57 de cada 100” does not clearly say that 2.57 is an excess count per 100 amounts, rather than a difference in the amounts themselves.",
-   "fix": "Gráfico de barras, de 2023 a noviembre de 2026. Por cada 100 importes, hubo 2.57 importes redondos en dólares más de los que cabría esperar a partir de los importes cercanos. La diferencia fue de 0.19 para el euro, 0.15 para el yuan (demasiado pequeña para estar seguros), −0.01 para el yen y −0.09 para la libra; en estos dos últimos casos no hubo exceso. Solo se incluyen importes de Bitcoin de menos de 10 000 dólares."
-  },
-  {
-   "id": "F8",
-   "severity": "critical",
-   "segment": 33,
-   "problem": "“Superaron a los importes cercanos en 2.57 de cada 100” obscures that the chart compares frequencies and that 2.57 is the excess per 100 amounts.",
-   "fix": "Gráfico de barras, de 2023 a noviembre de 2026. Por cada 100 importes, hubo 2.57 importes redondos en dólares más de los que cabría esperar a partir de los importes cercanos. La diferencia fue de 0.19 para el euro, 0.15 para el yuan (demasiado pequeña para estar seguros), −0.01 para el yen y −0.09 para la libra; en estos dos últimos casos no hubo exceso. Solo se incluyen importes de Bitcoin de menos de 10 000 dólares."
-  },
-  {
-   "id": "F9",
-   "severity": "major",
-   "segment": 39,
-   "problem": "“3 de sus 16 dieron tanto” leaves the counted items implicit and can suggest exact equality. The count is of invented rates whose results were at least as high as the yuan's.",
-   "fix": "El 0.15 del yuan no destaca: 3 de sus 16 tipos de cambio inventados dieron un resultado igual o superior."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 46,
-   "problem": "“No se puede leer para el euro” sounds like a display or legibility problem. It is the euro result for 2020–22 that cannot be interpreted.",
-   "fix": "0.22 % (incluye el periodo 2020–22, cuyo resultado para el euro no es interpretable)"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 76,
-   "problem": "“Aplicaciones para enviar y recibir bitcoin” adds receiving and omits holding. Also, “y no a las personas” can be read as ruling out a role for people altogether, rather than contrasting possible explanations for part of the lead.",
-   "fix": "Parte de la ventaja del dólar puede reflejar el papel del software en lugar del de las personas. Muchas billeteras (aplicaciones que guardan y envían bitcoin) y plataformas de intercambio muestran los saldos en dólares por defecto, y los servicios de pago convierten facturas en dólares a bitcoin."
-  },
-  {
-   "id": "F12",
-   "severity": "critical",
-   "segment": 85,
-   "problem": "“Importes registrados solo en el registro público” implies that an amount is excluded if it is also recorded somewhere else. The English limits the study to what is recorded in Bitcoin's public record.",
-   "fix": "<b>Alcance.</b> La prueba se limita a cinco divisas y a los importes que figuran en el registro público de Bitcoin. Las operaciones dentro de una plataforma de intercambio no se registran allí y no dejan rastro en estos datos."
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 90,
-   "problem": "“La firma del dólar” is an unexplained literal rendering that obscures the subject of the question: the pattern of round dollar amounts, not a signature in the record.",
-   "fix": "¿Qué parte del patrón de importes redondos en dólares procede de servicios de pago que convierten facturas en dólares a bitcoin?"
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 102,
-   "problem": "“El nivel del dólar repite su medida” obscures what is repeated and whose measure it is. This study repeats the earlier study's measure of dollar rounding.",
-   "fix": "Extiende a cinco divisas nacionales la comparación del redondeo en dólares y en bitcoin del primer estudio. Como comprobación de coherencia, vuelve a medir el redondeo en dólares con un estimador refinado."
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 106,
-   "problem": "“No necesariamente se pagan” makes the coins themselves what is paid, rather than explaining that moving them need not constitute a payment. “Monedas en importes irregulares” also obscures that the comparison is with coins created at non-round dollar amounts.",
-   "fix": "¿Se gastan antes (es decir, se mueven antes, sin que eso implique necesariamente un pago) las monedas (piezas separadas de bitcoin) creadas con importes redondos en dólares que las creadas con importes no redondos en dólares? <span class=\"muted\">Con <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">Big bitcoin coins are spent more, but the gap shrank</a> [Las monedas grandes de bitcoin se gastan más, pero la brecha se redujo].</span>"
-  },
-  {
-   "id": "F16",
-   "severity": "critical",
-   "segment": 120,
-   "problem": "“A menos del 5 %” states a strict exclusion boundary where the English defines the zones as being “within 5%.”",
-   "fix": "las zonas situadas a una distancia de hasta el 5 % de un importe redondo en dólares"
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 126,
-   "problem": "“Una medida publicada en […] sobre la misma cadena” can attach “sobre la misma cadena” to publication. It is the measurement that uses the same blockchain, not the publication.",
-   "fix": "<b>Solapamiento con un estudio anterior:</b> H1 repite en la misma cadena de bloques una medición del redondeo en dólares publicada en <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?]. Lo hace con un estimador refinado y con todas las salidas en lugar de las transacciones simples, así que es una comprobación de coherencia, no evidencia nueva."
-  },
-  {
-   "id": "F18",
-   "severity": "critical",
-   "segment": 127,
-   "problem": "“La repetición de actualidad” obscures the purpose of the rerun, and “muy dentro del cuarto del protocolo” leaves the reader unable to tell that a quarter is the allowed relative change.",
-   "fix": "<b>Actualidad:</b> las pruebas abarcan datos hasta el 30 de noviembre de 2026, y ese resultado está fijado. Actualización del 14 de diciembre de 2026: la nueva ejecución prevista por el protocolo para comprobar la vigencia del resultado, con el mismo código congelado y las mismas reglas y cambiando solo la fecha final al 13 de diciembre de 2026 (2539 días), da 2.72 puntos para H1, 2.47 para H2 y 2.76 para H3. Cada estimación varió menos del 0.4 % de su valor, muy por debajo del límite de un cuarto de ese valor fijado por el protocolo, y las tres pruebas se siguen superando."
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 130,
-   "problem": "“Exceso en dólares redondos” makes “redondos” modify the currency rather than the amounts and obscures what share of outputs is being measured.",
-   "fix": "Por debajo de 10 000 dólares, de 2020 a noviembre de 2026, el exceso de salidas con importes redondos en dólares fue de 2.72 puntos porcentuales (intervalo del 95 % de 2.57 a 2.88)."
-  },
-  {
-   "id": "F20",
-   "severity": "critical",
-   "segment": 133,
-   "problem": "“El recuento cercano menos esperado del dólar” does not identify what is near a round figure or which counts are subtracted. Those counts define the denominator of the reported 97 % share.",
-   "fix": "Resultado descriptivo: el 97 % de la diferencia entre el número de salidas con importes cercanos a cifras redondas en dólares y el número esperado (55.4 de 57.1 millones) corresponde al tramo de menos de 3000 dólares. Es una proporción del exceso total estimado, no una tasa ni un recuento de salidas identificables."
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 136,
-   "problem": "“Los valores por defecto en dólares” can mean preset dollar amounts. The alternative explanation is that wallets and payment services use the dollar as their default currency.",
-   "fix": "Los importes redondos en dólares son compatibles con importes fijados en dólares. Sigue sin resolverse si eso refleja la unidad de cuenta de las personas o el uso del dólar como divisa predeterminada en las billeteras y los servicios de pago."
-  },
-  {
-   "id": "F22",
-   "severity": "major",
-   "segment": 142,
-   "problem": "“Cuán pequeño es el patrón que el método puede captar” can be read as describing the size of a particular pattern. The limitation is about the smallest pattern the method can detect.",
-   "fix": "El tamaño mínimo de un patrón detectable con este método varía según la divisa y el periodo."
-  },
-  {
-   "id": "F23",
-   "severity": "critical",
-   "segment": 143,
-   "problem": "“Importes registrados solo en el registro público” wrongly suggests an exclusivity requirement on each amount, rather than a limit on the study's data source.",
-   "fix": "<b>Alcance.</b> La prueba se limita a cinco divisas y a los importes que figuran en el registro público de Bitcoin. Las operaciones dentro de una plataforma de intercambio no se registran allí y no dejan rastro en estos datos."
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 145,
-   "problem": "“A menos del 5 %” makes the exclusion boundary strict. Separately, “ambos son cercanos pero no idénticos” can suggest that the numerator and denominator themselves are numerically close, rather than that a band can be assigned differently under the two binning rules.",
-   "fix": "Replace “una banda puede cruzar el borde de un tramo, así que ambos son cercanos pero no idénticos” with “una banda puede cruzar el límite de un tramo, por lo que las asignaciones a los tramos pueden diferir ligeramente”. Replace “las salidas a menos del 5 % de un importe redondo en dólares” with “las salidas con importes situados a una distancia de hasta el 5 % de un importe redondo en dólares”."
-  },
-  {
-   "id": "F25",
-   "severity": "major",
-   "segment": 150,
-   "problem": "“Recuentos cercanos” makes the counts, rather than the amounts being counted, sound close to something. It obscures what the published data contain.",
-   "fix": "por día, divisa o placebo y tramo de tamaño, el recuento de salidas con importes cercanos a cifras redondas, el recuento esperado y el número de salidas elegibles"
-  },
-  {
-   "id": "F26",
+   "id": "F26@r1",
    "severity": "major",
    "segment": 158,
    "problem": "“Se sellaron en el tiempo” is an opaque calque that obscures the documented timestamp, a distinct step from fixing the analysis rules.",
    "fix": "Las tres pruebas, el estimador, los nulos, el umbral mínimo de 0.1 puntos porcentuales para una «firma» secundaria, el bootstrap y la regla de decisión se fijaron y se les puso un sello de tiempo antes de leer los datos de confirmación."
   },
   {
-   "id": "F27",
+   "id": "F27@r1",
    "severity": "major",
    "segment": 159,
    "problem": "“El protocolo sellado en el tiempo” obscures that the unchanged protocol has a timestamp.",
    "fix": "<b>Aclaraciones al protocolo, registradas después de la ejecución</b> (el protocolo con sello de tiempo no se edita; estas notas se incluyen junto a él en los materiales):"
   },
   {
-   "id": "F28",
-   "severity": "critical",
-   "segment": 160,
-   "problem": "“Días laborables” can exclude weekday holidays. “Weekdays-only” means Monday through Friday, distinct from the separate check on days with newly published rates.",
-   "fix": "Más abajo se presenta una comprobación limitada a los días de lunes a viernes: las tres pruebas se siguen superando, con H1 en 2.54 puntos."
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 173,
-   "problem": "“La suma del euro, el yen, la libra y el yuan” does not identify what is summed. H2 subtracts the estimated excesses, not currency values or raw counts.",
-   "fix": "H2: exceso del dólar menos la suma de los excesos del euro, el yen, la libra y el yuan, para importes inferiores a 10 000 dólares"
-  },
-  {
-   "id": "F30",
-   "severity": "critical",
-   "segment": 186,
-   "problem": "“Placebos igual de grandes” labels the column as counting exact ties. It counts placebo estimates equal to or greater than the corresponding observed estimate.",
-   "fix": "Placebos con un resultado igual o superior al observado"
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 193,
-   "problem": "“No se lee” suggests an unread or illegible value. The result is deliberately not interpreted because of a known estimator artefact.",
-   "fix": "no se interpreta (artefacto conocido del estimador, indicado en el protocolo)"
-  },
-  {
-   "id": "F32",
-   "severity": "major",
-   "segment": 199,
-   "problem": "“No se lee” does not communicate that the estimate is excluded from interpretation under the protocol.",
-   "fix": "no se interpreta (artefacto conocido del estimador, indicado en el protocolo)"
-  },
-  {
-   "id": "F33",
-   "severity": "critical",
-   "segment": 297,
-   "problem": "“3 de sus 16 placebos son igual de grandes” says the three estimates exactly match 0.154 points. The comparison counts estimates at least as large.",
-   "fix": "pero 3 de sus 16 placebos dan un resultado igual o superior (rango de los placebos de −0.262 a 0.394), así que se clasifica como «no se detectó ninguna»"
-  },
-  {
-   "id": "F34",
-   "severity": "major",
-   "segment": 299,
-   "problem": "“Puntos redondos con un fondo claro” can sound like round markers on a chart. The stricter measure counted only round values for which the surrounding amounts gave a clear comparison.",
-   "fix": "Durante la exploración con la muestra del 1 %, una versión más estricta de la medida (que solo contaba los importes correspondientes a cifras redondas con una referencia clara en los importes cercanos) había situado el resultado del euro dentro del rango de los placebos, por lo que esperábamos que quizá no cumpliera la regla."
-  },
-  {
-   "id": "F35",
-   "severity": "critical",
-   "segment": 301,
-   "problem": "“Tres de sus 16 nulos son igual de grandes” states exact equality instead of counting comparison estimates that reach or exceed the yuan estimate.",
-   "fix": "<b>El yuan, 2023–26, por debajo de 10 000 dólares:</b> 0.15 puntos; tres de sus 16 tipos de cambio de control dan un resultado igual o superior, así que no se distingue de los placebos."
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 304,
-   "problem": "“Se leyeron catorce celdas” sounds like data were read from fourteen cells. The distinction here is that fourteen combinations were interpreted, unlike the euro cells that were not interpreted.",
-   "fix": "<b>Varias celdas secundarias:</b> se interpretaron catorce combinaciones de divisa, periodo y tramo de tamaño."
-  },
-  {
-   "id": "F37",
-   "severity": "critical",
-   "segment": 305,
-   "problem": "“Días laborables (1804 días)” can be read as excluding weekday holidays, changing what the 1804 days refer to.",
-   "fix": "<b>Fines de semana</b> (exploratorio, véase la desviación indicada arriba): contando solo los días de lunes a viernes (1804 días), H1 es de 2.54 puntos, H2 de 2.31 puntos y H3 de 2.58 puntos; en los días con un tipo de cambio recién publicado (1772), H1 es de 2.53 puntos."
-  },
-  {
-   "id": "F38",
-   "severity": "critical",
-   "segment": 307,
-   "problem": "“El recuento cercano menos esperado del dólar” obscures that 55.4 million is a difference between an observed count and an expected count, not the number of observed round amounts.",
-   "fix": "<b>Recuentos por tramo:</b> en el tramo más pequeño, la diferencia entre el número de salidas con importes cercanos a cifras redondas en dólares y el número esperado es de 55.4 millones, frente a unos 1.7 millones en los otros tres tramos juntos. Así, cerca del 97 % de esa diferencia total corresponde al tramo más pequeño. Los denominadores por tramo están en los agregados diarios (n_all)."
-  },
-  {
-   "id": "F39",
-   "severity": "major",
-   "segment": 312,
-   "problem": "The standalone alt text introduces “dólar redondo” and “euro redondo,” which sound like types of currency rather than chart lines showing excess counts of round amounts.",
-   "fix": "Gráfico anual de importes de Bitcoin inferiores a 10 000 dólares, de 2020 a noviembre de 2026. El exceso de importes redondos en dólares quedó claramente por encima de cero todos los años, entre 1.9 y 3.2 por cada 100 importes. El exceso en euros se mantuvo por debajo de 0.4 por cada 100, y los datos del euro de 2020 a 2022 son demasiado inciertos para considerarlos fiables."
-  },
-  {
-   "id": "F40",
-   "severity": "major",
-   "segment": 315,
-   "problem": "“La línea del dólar redondo” and “la línea del euro redondo” do not tell a standalone reader that the lines show the excess of Bitcoin amounts that are round in each currency.",
-   "fix": "Gráfico anual de importes de Bitcoin inferiores a 10 000 dólares, de 2020 a noviembre de 2026. El exceso de importes redondos en dólares quedó claramente por encima de cero todos los años, entre 1.9 y 3.2 por cada 100 importes. El exceso en euros se mantuvo por debajo de 0.4 por cada 100, y los datos del euro de 2020 a 2022 son demasiado inciertos para considerarlos fiables."
-  },
-  {
-   "id": "F41",
-   "severity": "major",
-   "segment": 318,
-   "problem": "“Sus puntos huecos […] no pueden leerse” suggests that the markers are illegible. The limitation concerns the interpretation of the values represented by those markers.",
-   "fix": "Los valores del euro de 2023 a 2026 se mantuvieron por debajo de medio por ciento; los de 2020 a 2022, marcados con puntos huecos, no se pueden interpretar (el motivo se explica en la tabla anterior, desglosada por divisa, periodo y tamaño)."
-  },
-  {
-   "id": "F42",
-   "severity": "major",
-   "segment": 329,
-   "problem": "“Para formar grupos de salidas” adds that Kappos and co-authors grouped outputs; the English does not specify the objects of the clustering. Later, “por el lugar de operación” can imply physical location rather than the exchange where the trades took place.",
-   "fix": "Replace “como heurística para formar grupos de salidas” with “como regla heurística de agrupación”. Replace “la divisa se conocía por el lugar de operación” with “la divisa se conocía por la plataforma en la que se efectuaban las operaciones”."
-  },
-  {
-   "id": "F43",
-   "severity": "major",
-   "segment": 330,
-   "problem": "“Separando cada divisa de los importes” obscures the methodological distinction: dollar-round amounts are set aside when assessing other currencies.",
-   "fix": "este estudio aporta una para el periodo de 2020 a 2026, dejando de lado los importes redondos en dólares al analizar las demás divisas."
-  },
-  {
-   "id": "F44",
-   "severity": "major",
-   "segment": 333,
-   "problem": "“Tipos inventados” can mean invented categories. The standalone chart subtitle must say what the small dots represent: invented exchange rates.",
-   "fix": "Más importes redondos de los que daría el azar, de 2023 a noviembre de 2026: puntos grandes para las divisas y pequeños para los tipos de cambio inventados."
-  },
-  {
-   "id": "F45",
-   "severity": "critical",
-   "segment": 344,
-   "problem": "“Tres de ellos son igual de grandes” implies three exact ties and makes the rates themselves the comparison. It is their resulting estimates that reach or exceed the yuan estimate.",
-   "fix": "El 0.15 % del yuan está dentro del rango de resultados de sus tipos de cambio inventados (tres dan un resultado igual o superior)"
-  },
-  {
-   "id": "F46",
-   "severity": "major",
-   "segment": 348,
-   "problem": "“Tipos inventados, de menor a mayor” can be read as a range of exchange-rate values. The table reports the range of excess estimates obtained with those rates.",
-   "fix": "Resultados con tipos de cambio inventados, de menor a mayor"
-  },
-  {
-   "id": "F47",
-   "severity": "critical",
-   "segment": 349,
-   "problem": "“Tipos inventados tan grandes como el real” suggests a comparison between exchange-rate levels and does not say that higher results also count.",
-   "fix": "Tipos de cambio inventados con un resultado igual o superior al obtenido con el tipo real"
-  },
-  {
-   "id": "F48",
-   "severity": "critical",
-   "segment": 364,
-   "problem": "“Unos 2.6 de cada 100 cayeron […] más de lo que pondría allí el azar” can make 2.6 sound like the total observed count, not the excess over chance.",
-   "fix": "2.57 % significa que, por cada 100 importes inferiores a 10 000 dólares, unos 2.6 importes más de los que cabría esperar por azar coincidieron con una cifra redonda en dólares."
-  },
-  {
-   "id": "F49",
-   "severity": "major",
-   "segment": 366,
-   "problem": "“La proporción de un año de importes” obscures what each dot measures, and “no pueden leerse” turns a methodological limitation into an apparent display problem.",
-   "fix": "Replace “Cada punto es la proporción de un año de importes que fueron redondos por encima de lo que daría el azar” with “Cada punto muestra, para un año, la proporción de importes redondos por encima de la esperada por azar”. Replace “sus valores de 2020 a 2022, dibujados huecos, no pueden leerse” with “sus valores de 2020 a 2022, marcados con puntos huecos, no se pueden interpretar”."
-  },
-  {
-   "id": "F50",
-   "severity": "major",
-   "segment": 370,
-   "problem": "“Para enviar y recibir bitcoin” substitutes receiving for holding, and “y no a las personas” can imply that the possible software explanation excludes a role for people altogether.",
-   "fix": "Parte de la ventaja del dólar puede reflejar el papel del software en lugar del de las personas. Muchas billeteras (aplicaciones que guardan y envían bitcoin) y plataformas de intercambio muestran los saldos en dólares por defecto, y los servicios de pago convierten facturas en dólares a bitcoin."
-  },
-  {
-   "id": "F51",
-   "severity": "major",
-   "segment": 373,
-   "problem": "“El euro pareció […] grande” and “el euro reciente” make the currency, rather than the measured pattern, the subject of the exploratory assessment.",
-   "fix": "Al explorar una muestra de 1 de cada 100, el patrón del euro pareció al principio pronunciado. Gran parte de ese efecto se debía a una particularidad del método, que corregimos. Una versión más estricta de la medida situó entonces el patrón del euro de los años recientes dentro de lo que cabría esperar por azar."
-  },
-  {
-   "id": "F52",
+   "id": "F52@r1",
    "severity": "major",
    "segment": 374,
    "problem": "“El protocolo sellado en el tiempo” obscures that the materials include a protocol with a documented timestamp.",
    "fix": "<span class=\"lt\">Materiales de investigación, código y datos</span><span class=\"ld\">Los datos, el código, el protocolo con sello de tiempo y todas las revisiones con nuestras respuestas, además de la información para citar este estudio.</span>"
   },
   {
-   "id": "F53",
-   "severity": "major",
-   "segment": 392,
-   "problem": "“Los recuentos cercanos y esperados en importes redondos” does not distinguish the observed count of amounts near round figures from the expected count. It can be read as describing counts of exactly round amounts.",
-   "fix": "para cada día, divisa o tipo de cambio inventado y tramo de tamaño, el recuento de salidas con importes cercanos a cifras redondas, el recuento esperado y el número de salidas elegibles"
-  },
-  {
-   "id": "F54",
+   "id": "F54@r1",
    "severity": "major",
    "segment": 401,
    "problem": "“Sellado en el tiempo en Bitcoin” obscures the separate claim that a timestamp was placed on Bitcoin before the confirmation data were read.",
    "fix": "Protocolo P006 congelado y con sello de tiempo en Bitcoin antes de la lectura de los datos de confirmación"
   },
   {
-   "id": "F55",
+   "id": "F55@r1",
    "severity": "major",
    "segment": 414,
    "problem": "“Cada hallazgo respondido” uses the glossary's term for a research finding. Here “finding” is an issue raised by the reviewers, not a result of the study.",
@@ -417,15 +214,65 @@
   }
  ],
  "could_not_verify": [
-  "In segments 334 and 339, the English does not specify whether the maximum of 0.06 per 100 applies only to the euro's invented rates. The later table gives 0.06 as the euro maximum and higher maxima for other currencies, so the intended scope needs confirmation before the alt text can be made more specific.",
-  "The rendered charts and linked pages were not supplied. The review could check the supplied chart text, link markup and repeated headings, but not how the charts render or how titles and headings appear at linked destinations."
+  "Los extractos no permiten comprobar cuáles son las primeras apariciones de los términos que requieren glosa en la página completa."
  ],
  "responses": {
-  "F1": "rejected: the fix would push the description past the 160-character limit; the title already names dollars and the body says US dollar at first use.",
-  "F26": "rejected: the glossary fixes 'sellar (en el tiempo)'; the wording is accurate and the nitpick adds nothing.",
-  "F27": "rejected: glossary-fixed term 'sellado en el tiempo'; the English says 'timestamped protocol' and so does our wording.",
-  "F52": "rejected: glossary-fixed term 'sellado en el tiempo'; the translation matches the English 'timestamped protocol'.",
-  "F54": "rejected: glossary-fixed 'sellado en el tiempo'; the sentence says the protocol was frozen and timestamped on Bitcoin, as the English does.",
-  "F55": "rejected: the glossary fixes 'finding' as 'hallazgo', and the English line reads 'every finding answered'; 'observación' would clash with the page's finding-type labels."
- }
+  "F1@r1": "rejected: the fix would push the description past the 160-character limit; the title already names dollars and the body says US dollar at first use.",
+  "F26@r1": "rejected: the glossary fixes 'sellar (en el tiempo)'; the wording is accurate and the nitpick adds nothing.",
+  "F27@r1": "rejected: glossary-fixed term 'sellado en el tiempo'; the English says 'timestamped protocol' and so does our wording.",
+  "F52@r1": "rejected: glossary-fixed term 'sellado en el tiempo'; the translation matches the English 'timestamped protocol'.",
+  "F54@r1": "rejected: glossary-fixed 'sellado en el tiempo'; the sentence says the protocol was frozen and timestamped on Bitcoin, as the English does.",
+  "F55@r1": "rejected: the glossary fixes 'finding' as 'hallazgo', and the English line reads 'every finding answered'; 'observación' would clash with the page's finding-type labels."
+ },
+ "scope_segments": [
+  6,
+  7,
+  12,
+  15,
+  16,
+  27,
+  33,
+  39,
+  46,
+  76,
+  85,
+  90,
+  102,
+  106,
+  120,
+  126,
+  127,
+  130,
+  133,
+  136,
+  142,
+  143,
+  145,
+  150,
+  160,
+  173,
+  186,
+  193,
+  199,
+  297,
+  299,
+  301,
+  304,
+  305,
+  307,
+  312,
+  315,
+  318,
+  329,
+  330,
+  333,
+  344,
+  348,
+  349,
+  364,
+  366,
+  370,
+  373,
+  392
+ ]
 }
