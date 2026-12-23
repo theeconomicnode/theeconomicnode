@@ -1,596 +1,480 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "es",
- "translation_sha256": "bfb8af21dd2f4abbcdf39ce3b9c1b66148a0c12e4450bfebdbedb29c44806736",
+ "translation_sha256": "1a85fa5c841c01e95dfab45fcfcce9a405a068b866f993eddaf0664cb974989d",
  "source_sha256": "37015b831c7c7a797779548a2ec8e5bceb42e1df41d0075772aeb48e364f2c1a",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 148852,
- "tokens_in": 38569,
- "tokens_out": 7067,
- "cost_usd": 0.0739,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 190849,
+ "tokens_in": 49042,
+ "tokens_out": 14936,
+ "cost_usd": 0.2474,
  "usage": {
-  "prompt_tokens": 38569,
-  "completion_tokens": 7067,
-  "total_tokens": 45636,
+  "prompt_tokens": 49042,
+  "completion_tokens": 14936,
+  "total_tokens": 63978,
   "prompt_tokens_details": {
-   "cached_tokens": 7920,
+   "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5653,
+   "reasoning_tokens": 6713,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs corrections to the search description, the distinction between recorded amounts and payments, and the wording of several findings and chart descriptions before it can be published as a labelled translation.",
+ "verdict": "Only after the fixes below. Several passages obscure which amounts were counted, which groups were compared, or what the percentages represent. The description also omits that the predictions were tested, and several standalone chart texts need clearer wording to preserve the English comparison.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "The standalone description says only «los importes pequeños», omitting that these are bitcoin amounts. «Usamos todos los bloques desde 2010 y predicciones» also leaves unstated that the block data were used to test those predictions.",
-   "fix": "¿Los importes pequeños en bitcoin son hoy redondos en dólares o en bitcoin? Analizamos todos los bloques desde 2010 para poner a prueba predicciones que habíamos fijado antes de abrir los datos."
+   "problem": "«Todos los bloques desde 2010, con predicciones congeladas» omits that the predictions were tested.",
+   "fix": "¿En qué unidad son redondos hoy los importes pequeños de bitcoin: en dólares o en bitcoin? Se analizaron todos los bloques desde 2010 para poner a prueba predicciones que se habían fijado antes de abrir los datos."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "«Cada cantidad que sus transacciones han pagado» suggests that every recorded amount is a payment. The English explicitly includes amounts that are not payments. In this context, «un cambio» can also be mistaken for a currency exchange rather than money returned to the sender.",
-   "fix": "El registro público de Bitcoin conserva cada importe que sale de una transacción, ya sea un pago, el vuelto o una transferencia entre billeteras de una misma persona."
+   "segment": 8,
+   "problem": "The first use of «monedas pequeñas de bitcoin» does not explain that a coin is a separate piece of bitcoin, not a whole bitcoin or a physical coin. This finding also travels on its own.",
+   "fix": "<b>En 2025, las monedas de bitcoin de menos de 100 dólares (cada moneda es una pieza separada de bitcoin) tenían a menudo importes en dólares enteros, pero sus importes eran redondos en bitcoin con la misma frecuencia.</b>"
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "segment": 11,
-   "problem": "«Se desvanecieron» suggests the amounts vanished. The English says they became less frequent, and the figures show that they persisted.",
-   "fix": "<b>Los importes redondos en bitcoin se volvieron menos frecuentes:</b>"
+   "problem": "«Eso superó a los escalones gruesos de bitcoin, pero los escalones finos de bitcoin lo hicieron igual de bien» makes the steps themselves the competitors and does not tell a standalone reader that the comparison is between frequencies of amounts that are multiples of two different bitcoin units.",
+   "fix": "En 2025, las monedas de bitcoin de menos de 100 dólares tenían a menudo importes redondos en dólares. Estos eran más frecuentes que los importes que eran múltiplos de la unidad de bitcoin más grande de la comparación, pero igual de frecuentes que los múltiplos de la unidad más pequeña."
   },
   {
    "id": "F4",
    "severity": "major",
    "segment": 12,
-   "problem": "«Dónde están las cantidades pequeñas» reads as a question about where the amounts are located, not as a label for the 2025 comparison. «Contando también los múltiplos de 1000 sats» can also read as adding a separate group rather than applying a broader criterion that already includes multiples of 10 000 sats.",
-   "fix": "<b>Comparación de los importes pequeños en 2025:</b> el 3.9 % eran redondos en dólares y el 2.0 % eran múltiplos exactos de 10 000 sats. Con el criterio más amplio de los múltiplos exactos de 1000 sats, el 5.6 % eran redondos en bitcoin."
+   "problem": "«Un valor redondo en dólares apareció […] que un escalón grueso» compares an observed value with the step itself, and «un escalón fino […] no quedó atrás» leaves the comparison unclear.",
+   "fix": "Entre las monedas de bitcoin de poco valor del año pasado, los importes redondos en dólares se observaron aproximadamente el doble de veces que los múltiplos de la unidad de bitcoin más grande de la comparación. Los múltiplos de la unidad más pequeña fueron al menos tan frecuentes como los importes redondos en dólares."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 18,
-   "problem": "In the standalone alt text, «Redondo en dólares se mantiene» reads like an unexplained chart label. It does not clearly identify the percentage as a share of outputs or make that share the subject of the comparison that follows.",
-   "fix": "Gráfico de líneas en escala logarítmica sobre los importes de las salidas pequeñas de Bitcoin. La proporción de salidas con importes que son múltiplos exactos de 1000 sats cae del 37 % en 2014 al 2.5 % en 2026. La de múltiplos exactos de 10 000 sats cae del 31 % al 0.9 %. La proporción de salidas con importes redondos en dólares se mantiene entre el 1.7 % y el 5.1 %, sin una tendencia clara. Supera la proporción de múltiplos de 10 000 sats en 2021–22, queda por debajo en 2023–24 y vuelve a superarla en 2025 y 2026."
+   "severity": "critical",
+   "segment": 13,
+   "problem": "«El bitcoin redondeado a un escalón equivalente a un dólar, con el 5.6 %» sounds as if the study rounded bitcoin amounts. The 5.6 % is the share of small amounts that already met the finer bitcoin criterion.",
+   "fix": "En 2025, los importes pequeños redondos en dólares fueron más frecuentes que los múltiplos de una unidad de bitcoin equivalente a diez dólares. Los múltiplos de una unidad de bitcoin equivalente a un dólar representaron el 5.6 % de los importes pequeños, una proporción que los importes redondos en dólares no superaron."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 33,
-   "problem": "«La principal medida de bitcoin redondo» can read as a measure of bitcoin itself. The comparison is with the number of amounts that meet the main criterion for being round in bitcoin.",
-   "fix": "La evidencia sugiere que, entre las salidas pequeñas en la cadena, los importes redondos en bitcoin se han vuelto raros y que los importes redondos en dólares ya superan en número a los que cumplen el criterio principal para contar como redondos en bitcoin."
+   "segment": 14,
+   "problem": "«Las monedas grandes fueron en sentido contrario» can suggest movement, and «valores redondos en dólares con más frecuencia que escalones gruesos» leaves out what was counted on the bitcoin side.",
+   "fix": "Entre las monedas de bitcoin de mayor valor predominó el redondeo en bitcoin frente al redondeo en dólares. En 2025, entre las monedas de bitcoin de menos de 100 dólares, los importes redondos en dólares fueron más frecuentes que los múltiplos de la unidad de bitcoin más grande de la comparación, pero no que los múltiplos de la unidad más pequeña."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 70,
-   "problem": "«Los dólares se adelantaron antes, en 2020–22» makes the range sound like the date of an overtaking. The English says dollars were already ahead in those years, not that the range dates an earlier crossover.",
-   "fix": "En los días tranquilos, los dólares ya iban por delante en 2020–22, pero en 2023–24 las dos medidas estuvieron demasiado igualadas para determinar cuál iba por delante, así que la regla que fijamos de antemano sitúa el inicio de la ventaja duradera en 2025."
+   "severity": "major",
+   "segment": 15,
+   "problem": "«Con más frecuencia que escalones gruesos» and «los escalones finos […] igualaron ese resultado» compare amounts with steps rather than with the frequency of amounts meeting each bitcoin criterion.",
+   "fix": "Un indicio, no una prueba. En 2025, entre las monedas de bitcoin de menos de 100 dólares, los importes redondos en dólares fueron más frecuentes que los múltiplos de la unidad de bitcoin más grande de la comparación. Los múltiplos de la unidad más pequeña fueron igual de frecuentes que los importes redondos en dólares."
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 99,
-   "problem": "The citation gives only «¿En qué monedas son redondos los importes en bitcoin?», dropping the official English title. The glossary requires the English title followed by the translation in square brackets for citations of the project’s own pages.",
-   "fix": "<b>Estudios que se basan en este:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Which currencies do Bitcoin amounts round to? [¿En qué monedas son redondos los importes en bitcoin?]</a>."
+   "severity": "critical",
+   "segment": 21,
+   "problem": "«En escalones de un dólar» can be read as a criterion applied in dollars rather than a bitcoin step worth a dollar. «No es lo que cobra ningún comercio» can also read as a claim about what shops actually charge, rather than a limit on what the study observes.",
+   "fix": "Si oye que nadie hace sus cuentas en bitcoin, el redondeo tampoco permite zanjarlo: con una unidad de bitcoin equivalente a un dólar, los múltiplos de esa unidad siguen siendo más frecuentes que los importes redondos en dólares. Lo que se observa no son los precios que cobran los comercios."
   },
   {
    "id": "F9",
    "severity": "critical",
-   "segment": 265,
-   "problem": "«Con precisión de un satoshi» can describe the precision available for any output amount. The percentages refer to amounts that actually used the full decimal precision down to the satoshi.",
-   "fix": "La proporción de salidas cuyos importes se escribían usando toda la precisión decimal, hasta el satoshi, pasó de alrededor del 40 % en 2012 a más del 70 % en los últimos años que analizó (60.1 % en el conjunto de todos los años)"
+   "segment": 22,
+   "problem": "«Los importes […] bajaron» can make a standalone reader think the amounts themselves decreased. The percentages refer to the share of small amounts meeting the bitcoin criterion.",
+   "fix": "La proporción de importes pequeños redondos en bitcoin bajó del 21.5 % al 6.7 %"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 23,
+   "problem": "«Encajan en escalones finos de bitcoin» does not explain to a standalone reader what qualifies for the plotted series.",
+   "fix": "Proporción anual de monedas pequeñas de bitcoin cuyos importes eran múltiplos de 0.00001 bitcoin, con promedios de los primeros años y de los años recientes"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "«El redondeo a 0.00001 bitcoin baja» describes a rounding operation rather than the share of amounts that meet the criterion. The same problem recurs for 0.0001 bitcoin.",
+   "fix": "Gráfico de líneas, con escala logarítmica. La proporción de importes pequeños que eran múltiplos de 0.00001 bitcoin baja del 37 % en 2014 al 2.5 % en 2026. La proporción de múltiplos de 0.0001 bitcoin baja del 31 % al 0.9 %. La proporción de importes redondos en dólares se mantiene entre el 1.7 % y el 5.1 %, sin una tendencia clara. Supera la serie de múltiplos de 0.0001 bitcoin en 2021–22, queda por debajo en 2023–24 y vuelve a superarla en 2025 y 2026."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "«Importes de bitcoin redondos a unos 10 dólares […] y a aproximadamente 1 dólar» sounds like amounts close to those dollar values. The two lines count multiples of bitcoin units worth approximately those values.",
+   "fix": "<b>Cómo leer esto:</b> las dos líneas naranjas muestran la proporción de importes pequeños que eran múltiplos de una unidad de bitcoin equivalente a unos 10 dólares (línea continua) o a aproximadamente 1 dólar (línea discontinua). Ambas terminan muy por debajo de donde empezaron. En 2025, la línea azul, de importes redondos en dólares (3.9 %), está por encima de la naranja continua (2.0 %) y por debajo de la discontinua (5.6 %). El 21.5 % y el 6.7 % son promedios de las proporciones anuales de la línea discontinua. Los datos de 2026 abarcan solo parte del año."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 30,
+   "problem": "«Los dólares subieron 2.3 puntos y el bitcoin bajó 0.7» can be read as price movements. The figures are percentage-point changes in the two shares, and the three-quarters figure is an arithmetic contribution to the change in the gap.",
+   "fix": "El último cambio, de 2024 a 2025, se debió aritméticamente a ambas proporciones: la de importes redondos en dólares subió 2.3 puntos porcentuales y la de importes redondos en bitcoin con el criterio menos fino bajó 0.7 puntos porcentuales. La subida de la primera proporción representa alrededor de tres cuartas partes de ese cambio en la diferencia."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 31,
+   "problem": "«Redondos en escalones de bitcoin equivalentes a diez dólares» leaves a standalone reader to infer that the chart counts multiples of a bitcoin unit.",
+   "fix": "Entre los importes grandes, el 10.9 % eran múltiplos de una unidad de bitcoin equivalente a diez dólares y el 0.4 % eran redondos en dólares"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "«Con escalones de un dólar en el 12.2 %» does not identify the 12.2 % as the share of large amounts meeting the finer bitcoin criterion. It can be read as another dollar-rounding figure.",
+   "fix": "Proporción de importes redondos en dólares o en bitcoin en 2025, por tamaño del importe. Entre los importes grandes, el 12.2 % eran múltiplos de una unidad de bitcoin equivalente a un dólar."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 33,
+   "problem": "«Redondo a 0.0001 bitcoin» can be read as rounding an amount to that value, and «naranja continuo» describes a line rather than the solid orange bar.",
+   "fix": "<b>Cómo leer esto:</b> en cada grupo de tamaño, compare la barra azul (importes redondos en dólares) con las barras naranjas (múltiplos de 0.0001 bitcoin, unos 10 dólares, en naranja sólido; múltiplos de 0.00001 bitcoin en la barra más clara). Los dólares van por delante solo por debajo de 100 dólares y solo frente a la barra de color naranja sólido. Parte del patrón puede deberse a la prueba en bitcoin: un importe inferior a la unidad que se usa como criterio no puede cumplirlo, y la prueba no es igual de estricta para todos los tamaños."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 38,
+   "problem": "«La elección de grupo de nuestro código» makes it unclear that the disclosure concerns the population selected for analysis by the code.",
+   "fix": "El grupo que analiza nuestro código se definió antes de la ejecución, pero no figura en la enmienda escrita (véase <a href=\"#calm-day\">la comprobación en días tranquilos</a>)."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "«A menos de un 1 %» makes the English tolerance explicitly strict. Also, «y no un importe formado a partir de tres o más entradas» does not make clear that the exclusion is for transactions producing a single amount from three or more inputs.",
+   "fix": "Un importe dentro de un margen del 1 % respecto de 50 dólares, al precio de cierre de ese día, cuenta como redondo en dólares. […] Las transacciones simples son las que generan uno o dos importes, salvo las que generan un solo importe a partir de tres o más entradas."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 53,
+   "problem": "«Salidas simples pequeñas» assigns the structural class to outputs instead of transactions. «Llega al 5.6 %, desde un promedio» also obscures that the 5.6 % is lower than the earlier annual average.",
+   "fix": "En 2025, el 2.0 % de las salidas pequeñas en transacciones simples eran múltiplos exactos de 0.0001 bitcoin, frente al 3.9 % de salidas redondas en dólares. Si se cuentan también los múltiplos de 0.00001 bitcoin, la proporción redonda en bitcoin llega al 5.6 %, por debajo del promedio anual de alrededor del 21 % en 2015–19."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 55,
+   "problem": "«A menos de un 1 %» replaces the stated tolerance with an explicitly strict cutoff.",
+   "fix": "Una salida cuyo importe, al precio de cierre de ese día, esté dentro de un margen del 1 % respecto de una cifra redonda en dólares (1, 2, 2.5 o 5 × 10ⁿ dólares) cuenta como redonda en dólares, tras restar el número que se esperaría dentro de ese margen por azar."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "«Salidas simples grandes» assigns the classification to the outputs rather than to their transactions, changing the stated population for the first comparison.",
+   "fix": "Alrededor del 11 % de las salidas grandes en transacciones simples son múltiplos exactos de 0.0001 bitcoin, como 0.25 o 1.5 bitcoin, frente al 0.4 % de salidas redondas en dólares."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 79,
+   "problem": "Placing «en días con precio» inside «excluidas las salidas OP_RETURN y coinbase» makes the availability of a price sound like a condition on the exclusions, rather than on the entire population. The first uses of «sats» and «coinbase» are also unglossed.",
+   "fix": "Usamos todos los bloques del 0 al 979 414. En los días con precio, clasificamos las salidas de 1000 sats o más como redondas en dólares o en bitcoin (un sat es una cienmillonésima parte de un bitcoin). Excluimos las salidas OP_RETURN y las salidas coinbase (las de la transacción que asigna la recompensa por minar el bloque)."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 79,
+   "problem": "«Abrir las salidas del segundo escaneo» uses the glossary term for Bitcoin transaction outputs to refer to results generated by the scan.",
+   "fix": "Las predicciones se congelaron y se sellaron en el tiempo antes de abrir los resultados generados por el segundo escaneo, y se pusieron a prueba en una sola ejecución."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 79,
+   "problem": "«Con una sensibilidad exploratoria del denominador para salidas de tokens» does not make clear that this is a check in which the denominator is varied to examine the possible effect of token outputs.",
+   "fix": "y también en un análisis exploratorio que modifica el denominador para examinar el posible efecto de las salidas de tokens."
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 82,
+   "problem": "«Las salidas cercanas […] menos la proporción» reads as subtracting a proportion from outputs rather than subtracting one share from another.",
+   "fix": "«Redondo en dólares» se refiere siempre a la proporción neta: la proporción de salidas cercanas a una cifra redonda en dólares menos la proporción que cabría esperar en ese intervalo por azar."
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 87,
+   "problem": "«Una ventana de calendario, no spam identificado» does not clearly say that the exclusions were made by date, not by identifying individual outputs as spam.",
+   "fix": "también al excluir julio–septiembre de 2015 (la exclusión se hizo por fecha, no identificando salidas como spam) y al iniciar la comparación en 2016."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "«Para todas las formas excepto las consolidaciones» can be read as a result for each transaction shape separately. The secondary group pooled the shapes other than consolidations.",
+   "fix": "El año de cruce fue el mismo, 2025, tanto en el grupo principal (transacciones simples) como en el grupo que reúne todas las formas de transacción salvo las consolidaciones."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 95,
+   "problem": "«Salidas simples pequeñas redondas a 1000 sats» makes «simple» a property of the outputs and can be read as a rounding operation rather than a test for exact multiples.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-F2\">Hallazgo 3</a> · Observación · <b>Respaldado</b></span><br>Entre las salidas pequeñas en transacciones simples, la proporción de múltiplos exactos de 1000 sats, calculada como promedio de las proporciones anuales, fue del 21.5 % en 2015–19 y del 6.7 % en 2022–26 (2026 parcial)."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 96,
+   "problem": "«No spam identificado» leaves it unclear whether spam was identified and then excluded. The check excludes a period, not outputs identified as spam.",
+   "fix": "El descenso se mantiene al excluir julio–septiembre de 2015 (la exclusión se hizo por fecha, no identificando salidas como spam) y al iniciar la comparación en 2016."
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 98,
+   "problem": "«Tanto en todos los días como en los días tranquilos» can imply that the lead held on each individual day. The finding compares annual results that include all days with annual results restricted to calm days.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-I4\">Hallazgo 6</a> · Inferencia · <b>Respaldado</b></span><br>Dentro de los años observados, la ventaja sostenida de los dólares empieza en 2025 tanto al incluir todos los días como al analizar solo los días tranquilos, según la regla de fechado implementada en nuestro código. En el análisis de días tranquilos, los dólares también iban por delante en 2020–22; en 2023–24, las diferencias fueron demasiado pequeñas para determinar qué medida iba por delante."
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 100,
+   "problem": "«Con escalones de un dólar» no longer identifies the finer criterion as a bitcoin criterion. It can be read as a test in dollar increments.",
+   "fix": "al usar una unidad de bitcoin equivalente a un dólar, fueron más frecuentes los importes redondos en bitcoin."
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "«En todos los días, los dólares van por delante en cada año» can imply a dollar lead on every individual day, instead of a lead in each annual comparison using all days.",
+   "fix": "<b>¿Cuándo se adelantaron los dólares?</b> Al incluir todos los días en la comparación, los dólares van por delante en cada año desde 2025 (2026 parcial) y también fueron por delante en 2021 y 2022."
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 108,
+   "problem": "«Toda salida por encima del nivel de 2022» can refer to the value of an individual output. The assumption applies to outputs in excess of the 2022 count.",
+   "fix": "Si se supone que ninguna de las salidas que exceden el recuento de salidas pequeñas de 2022 es redonda en bitcoin, el descenso se mantiene: 21.5 % en 2015–19 frente a 8.7 % en 2022–26."
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 134,
+   "problem": "«A menos de un 1 %» stipulates a strict inequality that the English «within 1%» does not explicitly state. «Objetivos más pequeños» also obscures that the floor applies to target dollar figures, not research objectives.",
+   "fix": "<b>Relativa frente a absoluta.</b> La prueba en dólares es relativa: el importe debe estar dentro de un margen del 1 % respecto de una cifra redonda, y la menor cifra redonda que se toma como referencia es de 0.50 dólares."
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 137,
+   "problem": "«Importes de 1000 sats» means amounts of exactly 1000 sats rather than multiples of 1000 sats. «Prácticamente significativo» can mean almost statistically significant; the English says the difference is not meaningful in practice.",
+   "fix": "El ajuste del protocolo para el azar uniforme en bitcoin (restar 0.01 % con el criterio de 10 000 sats y 0.1 % con el de 1000 sats) no invierte ningún resultado, pero reduce a 0.03 puntos porcentuales la ventaja de los múltiplos de 1000 sats sobre los importes redondos en dólares en 2026. No consideramos que una diferencia de ese tamaño tenga importancia práctica."
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 174,
+   "problem": "«No spam identificado» obscures that A1 excludes all outputs in the specified date window, not a set of outputs identified as spam.",
+   "fix": "T5 sigue cumpliéndose al excluir julio–septiembre de 2015 (la exclusión se hizo por fecha, no identificando salidas como spam) y al iniciar la comparación en 2016."
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 181,
+   "problem": "«2025 en todos los días» can be read as a result for each individual day instead of a crossover year calculated using all days.",
+   "fix": "Clase C1 (tal como se implementó): 2025 tanto al incluir todos los días como al restringir el análisis a los días tranquilos o a los muy tranquilos"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 182,
+   "problem": "«Se cuenta a 10 000 sats o más» reads like an eligibility threshold on the amount, not the size of the unit whose multiples are counted. «El descenso de 10 000 sats» likewise sounds like a decrease of that many sats rather than a fall in a share.",
+   "fix": "La ventaja del dólar se mantiene solo cuando se cuentan como redondos en bitcoin los múltiplos de una unidad de 10 000 sats o mayor, el resultado de 1000 sats se indica junto a la cifra principal y el descenso se sostiene. Ningún resultado de aquí muestra que bienes o servicios tengan precio en dólares. El descenso de la proporción de múltiplos de 10 000 sats (16.24 % en 2015–19 frente a 2.99 % en 2022–26) no se incluyó en las pruebas congeladas y es solo descriptivo."
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 185,
+   "problem": "«Recorrió las salidas línea por línea» and «el protocolo, el código y las salidas» make the objects of review sound like transaction outputs rather than generated results.",
+   "fix": "Una revisión técnica examinó línea por línea los resultados generados, y después un equipo rojo de IA independiente de esa revisión cotejó el borrador de la página con el protocolo, el código y los resultados generados."
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 188,
+   "problem": "«Cuántas monedas […] tenían valores redondos en dólares que escalones gruesos de bitcoin» is not a readable standalone comparison: it does not say what amounts count on the bitcoin side.",
+   "fix": "De cada 100 monedas de bitcoin de poco valor, cuántas más tenían importes redondos en dólares que importes múltiplos de 0.0001 bitcoin, año a año"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 191,
+   "problem": "«Más dólares» and «más bitcoin» suggest quantities of currency instead of higher shares. «Cuenta solo los días tranquilos» suggests a count of days, and «en todos los días de 2025» can imply that bitcoin led on every individual day.",
+   "fix": "A la derecha: mayor proporción de importes redondos en dólares; a la izquierda: mayor proporción de importes redondos en bitcoin. La segunda barra de cada año usa solo las salidas de los días tranquilos. […] Con el criterio de 1000 sats, el redondeo en bitcoin iba por delante en el análisis de 2025 que incluye todos los días (no se comprobó en días tranquilos). Antes de 2018, la ventaja del redondeo en bitcoin era mucho mayor: véase el gráfico «La proporción de importes pequeños redondos en bitcoin bajó del 21.5 % al 6.7 %» en el artículo."
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 195,
+   "problem": "«La proporción de bitcoin en días tranquilos» can be mistaken for a share of the amount of bitcoin, not a share of outputs that are round in bitcoin.",
+   "fix": "La última columna compara la proporción de salidas redondas en bitcoin en días tranquilos con la proporción calculada al incluir todos los días."
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 243,
+   "problem": "«Igual que en todos los días» and «en todos los días, lo hace el bitcoin» can be read as claims about every individual day. The comparison is between annual results with and without the calm-day restriction.",
+   "fix": "El año a partir del cual los dólares van por delante en todos los años posteriores es 2025 tanto al analizar solo los días tranquilos como al incluir todos los días (clase C1 de la tabla de la enmienda). […] En 2020, los dólares van por delante si se incluyen solo los días tranquilos; el bitcoin va por delante si se incluyen todos los días."
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 244,
+   "problem": "«Van por delante por primera vez en todos los años posteriores desde 2025» obscures that 2025 begins a sustained lead, not necessarily the first lead. «Tanto en todos los días» can also be read as referring to each day individually.",
+   "fix": "Al agrupar todas las formas salvo las consolidaciones, 2025 es el primer año a partir del cual los dólares van por delante en todos los años posteriores, tanto al incluir todos los días (3.66 % frente a 2.34 %) como al analizar solo los días tranquilos (4.74 % frente a 2.30 %), y no se activa ninguna alerta de composición."
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 244,
+   "problem": "«Los primeros días de Kraken […] son escasos» suggests that few dates are available. «Thin» refers to sparse trading on those days.",
+   "fix": "En los primeros días de <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a> (octubre de 2013) hubo pocas operaciones, y los días con una sola operación cuentan como tranquilos."
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 266,
+   "problem": "«En todos los días y en días tranquilos» can imply a result on each day. The finding is based on annual comparisons using all days or only calm days.",
+   "fix": "Entre las salidas pequeñas en transacciones simples, la proporción neta de importes redondos en dólares supera la proporción de múltiplos de 10 000 sats en 2025 y en lo que va de 2026, tanto al incluir todos los días como al analizar solo los días tranquilos. No supera la proporción de múltiplos de 1000 sats; la comprobación en días tranquilos solo se hizo con el criterio de 10 000 sats."
+  },
+  {
+   "id": "F47",
+   "severity": "critical",
+   "segment": 269,
+   "problem": "«Las que pagan uno o dos importes» presents the outputs as payments. The study defines a transaction shape and explicitly does not identify which recorded amounts are payments. «Se desvanecieron» can also imply that the amounts disappeared, rather than becoming less frequent.",
+   "fix": "Use «<b>Los importes redondos en bitcoin se hicieron menos frecuentes:</b>» and «Aquí, pequeño significa menos de 100 dólares, en transacciones simples (las que generan uno o dos importes)»."
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 277,
+   "problem": "«Fueron redondos en dólares el 5.5 % en días tranquilos» leaves it unclear whether the percentages are shares of amounts or shares of days.",
+   "fix": "El 5.5 % de los importes pequeños eran redondos en dólares en días tranquilos, frente al 1.2 % en los días más volátiles"
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 281,
+   "problem": "«A 0.0001 bitcoin 1.9%» can be read as a price or an individual amount, not as a share of amounts meeting the bitcoin criterion.",
+   "fix": "<i style=\"width:19.2%;background:var(--btc)\"></i><span>Múltiplos de 0.0001 bitcoin: 1.9 %</span>"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 284,
+   "problem": "«A 0.0001 bitcoin 2.1%» does not identify the criterion as being a multiple of that bitcoin amount.",
+   "fix": "<i style=\"width:21.5%;background:var(--btc)\"></i><span>Múltiplos de 0.0001 bitcoin: 2.1 %</span>"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 287,
+   "problem": "«A 0.0001 bitcoin 2.1%» does not identify the criterion as being a multiple of that bitcoin amount.",
+   "fix": "<i style=\"width:21.8%;background:var(--btc)\"></i><span>Múltiplos de 0.0001 bitcoin: 2.1 %</span>"
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 290,
+   "problem": "«A 0.0001 bitcoin 2.8%» does not identify the criterion as being a multiple of that bitcoin amount.",
+   "fix": "<i style=\"width:28.6%;background:var(--btc)\"></i><span>Múltiplos de 0.0001 bitcoin: 2.8 %</span>"
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 291,
+   "problem": "«Que se pierdan importes en dólares» can suggest that money is lost. The proposed explanation is that some dollar-round amounts go undetected by the measurement.",
+   "fix": "Eso es compatible con que algunos importes redondos en dólares queden sin detectar cuando el precio oscila, pero esta comprobación no permite distinguir ese efecto de un cambio en la composición de la actividad: las barras naranjas también crecen un poco."
+  },
+  {
+   "id": "F54",
+   "severity": "critical",
+   "segment": 296,
+   "problem": "«Los importes […] bajaron» can suggest a decrease in the amounts themselves rather than in their share. This repeated title should match segment 22.",
+   "fix": "<b>La proporción de importes pequeños redondos en bitcoin bajó del 21.5 % al 6.7 %</b>"
+  },
+  {
+   "id": "F55",
+   "severity": "critical",
+   "segment": 297,
+   "problem": "«A menos de un 1 %» makes the cutoff explicitly strict rather than preserving the English tolerance.",
+   "fix": "La línea azul cuenta las salidas cuyo importe, al precio de ese día, está dentro de un margen del 1 % respecto de una cifra redonda en dólares, menos las que se esperarían dentro de ese margen por azar."
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 298,
+   "problem": "«Redondos en escalones de bitcoin equivalentes a diez dólares» leaves the qualifying bitcoin multiples implicit. This repeated title should match segment 31.",
+   "fix": "<b>Entre los importes grandes, el 10.9 % eran múltiplos de una unidad de bitcoin equivalente a diez dólares y el 0.4 % eran redondos en dólares</b>"
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 299,
+   "problem": "«El naranja continuo es redondo a 10 000 sats» sounds like a continuous line or a rounding operation, not a bar for exact multiples.",
+   "fix": "La barra de color naranja sólido corresponde a los múltiplos exactos de 10 000 sats, y la barra más clara cuenta también los múltiplos de 1000 sats."
+  },
+  {
+   "id": "F58",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "«Demostrarlo requeriría» strengthens «Showing that would need» to a proof claim. The preceding «no lo demuestra» is appropriate for the separate English phrase «doesn't prove it».",
+   "fix": "Para mostrarlo harían falta datos de fuera de la cadena, como listas de precios de comercios y configuraciones predeterminadas de las billeteras."
+  },
+  {
+   "id": "F59",
+   "severity": "critical",
+   "segment": 303,
+   "problem": "«Los dólares subieron 2.3 puntos y el bitcoin bajó 0.7» can be read as a change in exchange rates rather than a change in rounding shares.",
+   "fix": "El último cambio, de 2024 a 2025, abarcó ambas proporciones: la de importes redondos en dólares subió 2.3 puntos porcentuales y la de múltiplos de 10 000 sats bajó 0.7 puntos porcentuales."
+  },
+  {
+   "id": "F60",
+   "severity": "critical",
+   "segment": 304,
+   "problem": "«Importes escritos en billeteras» and «qué se escribió» blur the distinction between what was entered in a wallet and what was recorded on the chain. «No es lo que cobra ningún comercio» can read as a claim that no shop charges those amounts.",
+   "fix": "Los importes introducidos en las billeteras son una posible fuente de los importes registrados, pero el registro contable no muestra qué importes se introdujeron. Lo que podemos mostrar es cómo quedaron registrados los importes en la cadena, no los precios que cobran los comercios."
+  },
+  {
+   "id": "F61",
+   "severity": "major",
+   "segment": 315,
+   "problem": "«La primera ejecución de la prueba» points to a single test, whereas the comparison is with the first run of the tests.",
+   "fix": "Sello de tiempo frente a la primera ejecución de las pruebas"
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 316,
+   "problem": "«Antes de la primera ejecución de la prueba» identifies one test rather than the first run of the tests.",
+   "fix": "Antes de la primera ejecución de las pruebas"
+  },
+  {
+   "id": "F63",
+   "severity": "major",
+   "segment": 319,
+   "problem": "«Protocolo y pruebas» can be read as linking to the protocol and statistical tests. Here «proofs» means the timestamp attestations.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/materials/#protocol\">Protocolo y comprobantes de los sellos de tiempo</a> · <a href=\"/methods/timestamps/\">Registro de sellos de tiempo</a>"
   }
  ],
  "could_not_verify": [
-  "The rendered charts and any labels or other text not included in the numbered segments."
+  "The text alone does not establish how the implementation treats amounts exactly at the 1 % boundary. The proposed wording preserves the English tolerance without specifying a strict inequality.",
+  "The rendered charts and linked pages were not supplied, so their visual labels and any established Spanish titles on those pages could not be checked."
  ],
- "responses": {
-  "F1": "fixed: description now says «los importes pequeños de bitcoin», within the 160 limit.",
-  "F2": "fixed: already resolved by the v1.5 retranslation (now «cada importe que crean sus transacciones, ya sea un pago, un cambio (vuelto)... o un movimiento entre billeteras»).",
-  "F3": "rejected: the English v1.5 reads \"Round bitcoin amounts faded\"; \"se desvanecieron\" renders it faithfully and the same sentence gives the 21.5 % to 6.7 % figures, so it does not claim they vanished.",
-  "F4": "fixed: already resolved by the v1.5 retranslation (the 2025 comparison bullet was rewritten and the old wording is gone).",
-  "F5": "rejected: the alt text translates the English line labels literally (\"Round in dollars stays between...\"); rewording it as the proposed fix would add content the English does not have.",
-  "F6": "fixed: «la principal medida de bitcoin redondo» changed to «la principal medida de redondeo en bitcoin».",
-  "F7": "fixed: already resolved by the v1.5 retranslation (now «los dólares iban por delante también en 2020–22», 2023–24 too close, rule dates 2025).",
-  "F8": "fixed: already resolved by the v1.5 retranslation (citation now gives the English title followed by the translation in square brackets).",
-  "F9": "fixed: «con precisión de un satoshi» changed to «con toda la precisión, hasta el satoshi»."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "e164e7963b580218a8caf7efaa5c2e2f594b91e63fc96f1740f8556dbdea288d",
-   "date": "2026-12-20",
-   "segments": 3,
-   "reason": "Founder decision, December 20, 2026: the promise line in the subscribe box changed and two where-next lines left the page; the one sentence was updated by Claude, and translated study pages are not sent for a new outside review"
-  },
-  {
-   "from_translation_sha256": "a886eb176374cf23a948de1f819457b7a5d134428daa49947c248951b5ccc35a",
-   "date": "2026-12-20",
-   "segments": 2,
-   "reason": "Founder decision, December 20, 2026: the English gained one paragraph in \"What this means for you\" and plainer wording in the first \"In 30 seconds\" bullet; Claude translated the two changed segments; only those two segments go to the outside review (minimal-diff review), not the whole page"
-  },
-  {
-   "from_translation_sha256": "faa8a7fd50fca96d2b87d208ce4cb2a64bc5bb4e5e5de4c1a524714ab5e5f7ac",
-   "date": "2026-12-20",
-   "segments": 4,
-   "delta": [
-    11,
-    84,
-    106,
-    108
-   ],
-   "reason": "Founder decision, December 20, 2026: minimal-diff review of the segments changed by the framing edits (#629, #636, #637); the rest of the page keeps its review"
-  },
-  {
-   "from_translation_sha256": "faa8a7fd50fca96d2b87d208ce4cb2a64bc5bb4e5e5de4c1a524714ab5e5f7ac",
-   "date": "2026-12-20",
-   "segments": 3,
-   "delta": [
-    5,
-    11,
-    84
-   ],
-   "reason": "Founder approval, December 20, 2026 (newcomer re-audit): the English gained one sentence in the opening paragraph, a reordered first \"In 30 seconds\" bullet and a reworded paragraph in \"What this means for you\"; Claude translated the three changed segments; only those go to the outside review (minimal-diff review)"
-  },
-  {
-   "from_translation_sha256": "9424d2b9c38fe838493c891f78c5ac3e840ab6942ba559c403c9b3504fe43d7c",
-   "date": "2026-12-20",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Reading audit Dec 20: lede shortened (one sentence dropped), no other English change"
-  },
-  {
-   "from_translation_sha256": "374a2c9cbc6ba4fb266bbf067a54de7468e43f99447f758ab6abe931ac2abfa0",
-   "date": "2026-12-20",
-   "segments": 2,
-   "delta": [
-    5,
-    12
-   ],
-   "reason": "Reading audit Dec 20: lede shortened by one sentence; one sentence added to the 2025 bullet in the top section"
-  },
-  {
-   "from_translation_sha256": "41613cdf80042b35762373c2d86bf1802c9d4a4ca8b50b937a6092d3806f246f",
-   "date": "2026-12-20",
-   "segments": 30,
-   "delta": [
-    11,
-    14,
-    15,
-    19,
-    20,
-    24,
-    28,
-    29,
-    32,
-    36,
-    37,
-    38,
-    39,
-    40,
-    42,
-    43,
-    44,
-    45,
-    46,
-    229,
-    232,
-    234,
-    259,
-    264,
-    267,
-    268,
-    270,
-    272,
-    278,
-    286
-   ],
-   "reason": "Reading order rebuild Dec 20: article shortened and reordered; only new or reworded sentences translated"
-  },
-  {
-   "from_translation_sha256": "8b7cf745a719522cf17207c49714b915e3bd46c45eaea64dafe237c3af9bac08",
-   "date": "2026-12-21",
-   "segments": 3,
-   "delta": [
-    1,
-    4,
-    65
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "18637026170c8e6ea8a1583a005fc07ff492652b847ede1a2e5fc190a01e4e67",
-   "date": "2026-12-21",
-   "segments": 30,
-   "delta": [
-    3,
-    20,
-    21,
-    30,
-    81,
-    82,
-    116,
-    117,
-    118,
-    119,
-    120,
-    121,
-    122,
-    140,
-    141,
-    142,
-    171,
-    253,
-    272,
-    288,
-    312,
-    316,
-    317,
-    318,
-    319,
-    334,
-    336,
-    338,
-    341,
-    356
-   ],
-   "reason": "Version 1.3 (audit round, light touch): four chart titles, one sentence removed, methods card and data-source section"
-  },
-  {
-   "from_translation_sha256": "4288ec2589bf5ac3dba19b3726f707167f6a7e2a153f323bf9b5e5d1670a70f8",
-   "date": "2026-12-21",
-   "segments": 31,
-   "delta": [
-    3,
-    20,
-    21,
-    30,
-    81,
-    82,
-    97,
-    116,
-    117,
-    118,
-    119,
-    120,
-    121,
-    122,
-    140,
-    141,
-    142,
-    171,
-    253,
-    272,
-    288,
-    312,
-    316,
-    317,
-    318,
-    319,
-    334,
-    336,
-    338,
-    341,
-    356
-   ],
-   "reason": "Version 1.3 (audit round, light touch): four chart titles, one sentence removed, methods card and data-source section, finding 6 wording"
-  },
-  {
-   "from_translation_sha256": "6ec21788a3e7d0881f3c3472ee82bd268e3a77f04a17a493319355c7a0d0ddc7",
-   "date": "2026-12-21",
-   "segments": 2,
-   "delta": [
-    71,
-    73
-   ],
-   "reason": "Monday site change Dec 21: one email promise and sign-up box wording; live chart size in the charts guide"
-  },
-  {
-   "from_translation_sha256": "4fe60b0b8a75f378f7bc420d90380d68bf1d5eee1bf474083f129c727142dd77",
-   "date": "2026-12-21",
-   "segments": 17,
-   "delta": [
-    312,
-    313,
-    314,
-    315,
-    316,
-    317,
-    318,
-    319,
-    320,
-    321,
-    322,
-    323,
-    324,
-    325,
-    326,
-    327,
-    328
-   ],
-   "reason": "New Check this claim box: fixed labels only"
-  },
-  {
-   "from_translation_sha256": "6a4653cb33d52d9fe74d9b58fa4f8fefd1d8a963391e216b44e09b37f2a5440d",
-   "date": "2026-12-21",
-   "segments": 2,
-   "delta": [
-    3,
-    62
-   ],
-   "reason": "Wording correction: no weekly check runs on this study; version label 1.4"
-  },
-  {
-   "from_translation_sha256": "311a51a5c113455b4415bfaaa399533f2e43afd0c90b844cdc5309e5594d8148",
-   "date": "2026-12-21",
-   "segments": 77,
-   "delta": [
-    3,
-    5,
-    8,
-    11,
-    12,
-    13,
-    14,
-    15,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    27,
-    29,
-    30,
-    31,
-    32,
-    33,
-    35,
-    37,
-    38,
-    40,
-    44,
-    50,
-    53,
-    55,
-    57,
-    61,
-    79,
-    87,
-    90,
-    95,
-    96,
-    98,
-    100,
-    101,
-    104,
-    107,
-    108,
-    131,
-    134,
-    135,
-    137,
-    141,
-    174,
-    181,
-    182,
-    185,
-    187,
-    188,
-    191,
-    193,
-    243,
-    244,
-    252,
-    266,
-    269,
-    274,
-    277,
-    278,
-    281,
-    284,
-    287,
-    290,
-    291,
-    296,
-    297,
-    298,
-    299,
-    301,
-    303,
-    304,
-    305,
-    308,
-    372
-   ],
-   "reason": "v1.5 English rewrite (PR 766): finding sentence, search title, short answer, 30-second lines, chart titles, methods text"
-  },
-  {
-   "from_translation_sha256": "5f838ca9b2228ed44907a492ab82b0b2c238f0b7e4b9bddc4374a3dbaf660999",
-   "date": "2026-12-21",
-   "segments": 80,
-   "delta": [
-    2,
-    3,
-    5,
-    8,
-    11,
-    12,
-    13,
-    14,
-    15,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    27,
-    29,
-    30,
-    31,
-    32,
-    33,
-    35,
-    37,
-    38,
-    40,
-    44,
-    50,
-    53,
-    55,
-    57,
-    61,
-    79,
-    87,
-    90,
-    95,
-    96,
-    98,
-    100,
-    101,
-    104,
-    107,
-    108,
-    131,
-    134,
-    135,
-    137,
-    141,
-    174,
-    181,
-    182,
-    185,
-    187,
-    188,
-    191,
-    193,
-    243,
-    244,
-    252,
-    263,
-    266,
-    269,
-    271,
-    274,
-    277,
-    278,
-    281,
-    284,
-    287,
-    290,
-    291,
-    296,
-    297,
-    298,
-    299,
-    301,
-    303,
-    304,
-    305,
-    308,
-    372
-   ],
-   "reason": "v1.5 English rewrite (PR 766) plus round 1 findings fixed"
-  },
-  {
-   "from_translation_sha256": "f55718f7a4accef018098eb5de5dc2cdc5428c4dc85b965eb25cf1a76d57aa76",
-   "date": "2026-12-21",
-   "segments": 68,
-   "delta": [
-    2,
-    5,
-    8,
-    11,
-    12,
-    13,
-    14,
-    15,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    29,
-    30,
-    31,
-    32,
-    33,
-    35,
-    37,
-    38,
-    40,
-    44,
-    53,
-    55,
-    57,
-    61,
-    66,
-    79,
-    87,
-    90,
-    96,
-    98,
-    100,
-    104,
-    107,
-    108,
-    131,
-    134,
-    135,
-    137,
-    141,
-    181,
-    182,
-    185,
-    187,
-    188,
-    191,
-    193,
-    243,
-    244,
-    263,
-    266,
-    269,
-    271,
-    274,
-    277,
-    291,
-    296,
-    297,
-    298,
-    299,
-    301,
-    303,
-    304,
-    305,
-    308
-   ],
-   "reason": "v1.5 finding sentence and layers (PR 766), v1.4 wording (PR 867), #6 title link (PR 767)"
-  },
-  {
-   "from_translation_sha256": "744460bdfc5abc1fde92286615639fd78d49c35ff2188096a23e1751f7b171bb",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    137
-   ],
-   "reason": "One sentence direction fixed in English (harder to show, review major)"
-  }
- ]
+ "responses": {}
 }
