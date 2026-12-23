@@ -611,5 +611,21 @@ class HookShortTests(unittest.TestCase):
         self.assertEqual(sc['finding']['lines'][0][0], 'Does X rise?')
         self.assertEqual(sc['finding']['outro'], shorts.OUTRO)
 
+
+class KaggleCreateFallback(unittest.TestCase):
+    def test_existing_dataset_gets_a_version(self):
+        import subprocess, datasets
+        from unittest import mock
+        calls = []
+        def fake(cmd, **kw):
+            calls.append(cmd[2])
+            if cmd[2] == 'create':
+                return subprocess.CompletedProcess(cmd, 1, '', 'The requested slug "x" is already in use by a dataset.')
+            return subprocess.CompletedProcess(cmd, 0, '', '')
+        with mock.patch('subprocess.run', fake):
+            datasets.upload_kaggle('/tmp/x', 'a-study', {'KAGGLE_API_TOKEN': 't', 'KAGGLE_USERNAME': 'u'}, True)
+        self.assertEqual(calls, ['create', 'version'])
+
+
 if __name__ == '__main__':
     unittest.main()
