@@ -600,7 +600,7 @@
   {
    "kind": "text",
    "en": "Data: every transaction from block 610,000 to 979,414 outside our 1-in-100 discovery sample (1,005,929,363 transactions in the range; 10,059,755 sample transactions excluded; 995,869,608 read), outputs of at least 1,000 sats that are not OP_RETURN; UTC days 2020-01-01 to 2026-11-30 (2,526 days, 83 months); the block range runs a few days past November 30, 2026, and the analysis script drops those days. Conversion at the daily USD close (<a href=\"https://bitview.space\">Bitview</a>) and <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB reference rates</a> (last rate carried over weekends and holidays). Round amounts R = 1, 2, 2.5 or 5 times a power of ten (…, 10, 20, 25, 50, 100, …); near band ±1% of R and background bands 3–5% either side, both symmetric in log terms as implemented (for example R/1.05 to R/1.03 below); expected near count = background × usable width ratio, excluding the 1,000-sat floor and, for non-dollar currencies, zones within 5% of a round dollar amount (and multiples of 0.001 BTC are removed from their pool). Excess = Σ(near − expected) / eligible outputs; numerators are binned by the round amount's dollar value and denominators by each output's own dollar value (under $3k, $3k–10k, $10k–30k, $30k+), and every currency's denominator counts all eligible outputs. Three tests set in advance, one-sided, Holm at 5%, bootstrap resampling individual calendar months with replacement (10,000 draws; p adds one to numerator and denominator): H1 dollar excess under $10k = 2.72 percentage points (95% interval 2.57 to 2.88), H2 dollar minus the signed sum of euro, yen, pound and yuan = 2.48 percentage points (95% interval 2.27 to 2.68), H3 dollar under $3k minus $30k+ = 2.77 percentage points (95% interval 2.59 to 2.94); no draw at or below zero, so each p = 1/10,001. Outcome: confirmed. Secondary, descriptive (2,000 draws each): each currency by period (2020–22, 2023–26) and size against 16 matched-rate nulls, with a 0.1 percentage-point floor; the euro under $10k in 2023–26 meets it (0.19 points, 95% interval 0.12 to 0.27); no other cell does; the euro in 2020–22 is not interpreted because the method leaves a known artefact there.",
-   "tr": "데이터: 우리의 100분의 1 탐색 표본을 제외한 블록 610,000부터 979,414까지의 모든 트랜잭션(범위 안 트랜잭션 1,005,929,363건 가운데 표본 트랜잭션 10,059,755건을 제외하고 995,869,608건을 읽음). 대상은 1,000 sats(sat은 비트코인의 일억분의 일) 이상이며 OP_RETURN이 아닌 출력입니다. 기간은 UTC 기준 2020-01-01부터 2026-11-30까지(2,526일, 83개월)이며, 블록 범위는 2026년 11월 30일을 며칠 넘기지만 분석 스크립트는 그 날들을 제외합니다. 환산에는 일일 USD 종가(<a href=\"https://bitview.space\">Bitview</a>)와 <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB 기준 환율</a>을 사용했습니다(주말과 공휴일에는 마지막 환율을 이어 씀). 딱 떨어지는 금액 R = 십의 거듭제곱의 1, 2, 2.5 또는 5배(…, 10, 20, 25, 50, 100, …). 근접 구간은 R의 ±1%, 배경 구간은 양쪽 3–5%이며, 둘 다 구현된 대로 로그 기준으로 대칭입니다(예를 들어 아래쪽은 R/1.05부터 R/1.03). 기대 근접 수 = 배경 구간의 출력 개수 × 사용 가능한 폭의 비율이며, 1,000 sats 미만인 부분과, 달러 이외 통화의 경우 딱 떨어지는 달러 금액의 5% 이내 구역은 제외합니다(0.001 BTC의 배수도 그 모집단에서 제거합니다). 초과분 = Σ(근접 − 기대) / 대상 출력 수. 분자는 딱 떨어지는 금액의 달러 가치로, 분모는 각 출력 자신의 달러 가치로 구간에 나누며($3k 미만, $3k–10k, $10k–30k, $30k 이상), 모든 통화의 분모는 대상 출력 전체를 셉니다. 사전에 정한 세 가지 검정은 단측 검정이며, 유의수준 5%에서 홈(Holm) 보정을 적용했습니다. 부트스트랩은 개별 달력월을 복원추출합니다(10,000회 추출, p값은 분자와 분모에 하나를 더함). H1 $10k 미만의 달러 초과분 = 2.72퍼센트포인트(95% 구간 2.57~2.88), H2 달러 초과분에서 유로, 엔, 파운드, 위안의 초과분을 부호 있게 합한 값을 뺀 값 = 2.48퍼센트포인트(95% 구간 2.27~2.68), H3 $3k 미만의 달러 초과분에서 $30k 이상의 달러 초과분을 뺀 값 = 2.77퍼센트포인트(95% 구간 2.59~2.94). 영 이하인 추출은 없었으므로 각 p = 1/10,001입니다. 결과: 확인됨. 보조 분석(관찰된 양상을 설명하기 위한 결과이며, 각 2,000회 추출): 통화·기간(2020–22, 2023–26)·규모 조합별로, 실제 환율처럼 움직이는 가상의 비교 환율 16개에서 나온 값과 비교하며 0.1퍼센트포인트의 하한을 둡니다. 2023–26년 $10k 미만의 유로가 이를 충족합니다(0.19포인트, 95% 구간 0.12~0.27). 그 밖에 이 기준을 충족한 통화·기간·금액 구간 조합은 없습니다. 2020–22년의 유로는 방법 자체가 그 구간에 만들어 내는 효과가 알려져 있으므로 해석하지 않습니다."
+   "tr": "데이터: 우리의 100분의 1 탐색 표본을 제외한 블록 610,000부터 979,414까지의 모든 트랜잭션(범위 안 트랜잭션 1,005,929,363건 가운데 표본 트랜잭션 10,059,755건을 제외하고 995,869,608건을 읽음). 대상은 1,000 sats(sat은 비트코인의 일억분의 일) 이상이며 OP_RETURN이 아닌 출력입니다. 기간은 UTC 기준 2020-01-01부터 2026-11-30까지(2,526일, 83개월)이며, 블록 범위는 2026년 11월 30일을 며칠 넘기지만 분석 스크립트는 그 날들을 제외합니다. 환산에는 일일 USD 종가(<a href=\"https://bitview.space\">Bitview</a>)와 <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB 기준 환율</a>을 사용했습니다(주말과 공휴일에는 마지막 환율을 이어 씀). 딱 떨어지는 금액 R = 십의 거듭제곱의 1, 2, 2.5 또는 5배(…, 10, 20, 25, 50, 100, …). 근접 구간은 R의 ±1%, 배경 구간은 양쪽 3–5%이며, 둘 다 구현된 대로 로그 기준으로 대칭입니다(예를 들어 아래쪽은 R/1.05부터 R/1.03). 기대 근접 수 = 배경 구간의 출력 개수 × 사용 가능한 폭의 비율이며, 1,000 sats 미만인 부분과, 달러 이외 통화의 경우 딱 떨어지는 달러 금액의 5% 이내 구역은 제외합니다(0.001 BTC의 배수도 그 모집단에서 제거합니다). 초과분 = Σ(근접 − 기대) / 대상 출력 수. 분자는 딱 떨어지는 금액의 달러 가치로, 분모는 각 출력 자신의 달러 가치로 구간에 나누며($3k 미만, $3k–10k, $10k–30k, $30k 이상), 모든 통화의 분모는 대상 출력 전체를 셉니다. 사전에 정한 세 가지 검정은 단측 검정이며, 유의수준 5%에서 홈(Holm) 보정을 적용했습니다. 부트스트랩은 개별 달력월을 복원추출합니다(10,000회 추출, p값은 분자와 분모에 하나를 더함). H1 $10k 미만의 달러 초과분 = 2.72퍼센트포인트(95% 구간 2.57~2.88), H2 달러 초과분에서 유로, 엔, 파운드, 위안의 초과분을 부호 있게 합한 값을 뺀 값 = 2.48퍼센트포인트(95% 구간 2.27~2.68), H3 $3k 미만의 달러 초과분에서 $30k 이상의 달러 초과분을 뺀 값 = 2.77퍼센트포인트(95% 구간 2.59~2.94). 영 이하인 추출은 없었으므로 각 p = 1/10,001입니다. 결과: 확인됨. 보조 분석(관찰된 양상을 설명하기 위한 결과이며, 각 2,000회 추출): 통화·기간(2020–22, 2023–26)·규모 조합별로, 환율을 맞춰 구성한 귀무 비교 기준 16개에서 얻은 값과 비교하며 0.1퍼센트포인트의 하한을 둡니다. 2023–26년 $10k 미만의 유로가 이를 충족합니다(0.19포인트, 95% 구간 0.12~0.27). 그 밖에 이 기준을 충족한 통화·기간·금액 구간 조합은 없습니다. 2020–22년의 유로는 방법 자체가 그 구간에 만들어 내는 효과가 알려져 있으므로 해석하지 않습니다."
   },
   {
    "kind": "text",
@@ -675,7 +675,7 @@
   {
    "kind": "text",
    "en": "<span class=\"fmeta\"><a href=\"#finding-F4\">Finding 6</a> · Observation · <b>Supported</b></span><br>Descriptive secondary: the euro under $10,000 in 2023–26 was 0.19 points (0.12 to 0.27), above all 16 placebo currencies and the 0.1-point floor; no yen, pound or yuan cell met the rule.",
-   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">발견 6</a> · 관찰 · <b>뒷받침됨</b></span><br>관찰된 양상을 설명하는 보조 결과: 2023–26년 10,000달러 미만의 유로는 0.19포인트(0.12~0.27)로, 가상의 비교 환율 16개에서 나온 추정치를 모두 웃돌았고 0.1포인트 하한선도 넘었습니다. 엔, 파운드, 위안에서는 검정한 기간과 금액 구간의 어떤 조합도 이 규칙을 충족하지 못했습니다."
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">발견 6</a> · 관찰 · <b>뒷받침됨</b></span><br>관찰된 양상을 설명하는 보조 결과: 2023–26년 10,000달러 미만의 유로는 0.19포인트(0.12~0.27)로, 비교용 가상 통화 16개에서 얻은 추정치를 모두 웃돌았고 0.1포인트 하한선도 넘었습니다. 엔, 파운드, 위안에서는 어느 기간·금액 구간 조합도 이 기준을 충족하지 못했습니다."
   },
   {
    "kind": "text",
@@ -1650,7 +1650,7 @@
   {
    "kind": "text",
    "en": "Among the work we reviewed, we found no test of round amounts in several national currencies, at daily exchange rates, on Bitcoin amounts, with invented comparison exchange rates; this study adds one for 2020 to 2026, separating each currency from dollar-round amounts.",
-   "tr": "검토한 연구에서는 일별 환율과 가상의 비교 환율을 사용해, 비트코인 금액이 여러 국가 통화로 딱 떨어지는지를 검정한 사례를 찾지 못했습니다. 이 연구는 각 통화의 패턴을 달러로 딱 떨어지는 금액의 패턴과 구분하여, 2020년부터 2026년까지의 비트코인 금액에 대해 그런 검정을 하나 추가합니다."
+   "tr": "검토한 연구에서는 일별 환율과 가상의 비교 환율을 사용해, 비트코인 금액이 여러 국가 통화로 딱 떨어지는지를 검정한 사례를 찾지 못했습니다. 이 연구는 달러로 딱 떨어지는 금액을 달러 이외의 각 통화에 대한 검정에서 분리해, 2020년부터 2026년까지의 비트코인 금액에 대해 그런 검정을 하나 추가합니다."
   },
   {
    "kind": "text",
@@ -1670,7 +1670,7 @@
   {
    "kind": "attr",
    "en": "A dot chart of Bitcoin amounts, 2023 to November 2026. Sixteen made-up currencies show what luck alone gives, at most 0.06 extra in every 100. Euro is far above that at 0.19. Yuan and yen are within what luck gives; pound is under it.",
-   "tr": "2023년부터 2026년 11월까지 비트코인 금액이 각 통화로 딱 떨어진 경우가 우연만으로 예상한 것보다 얼마나 많았는지 점으로 보여 주는 그래프입니다. 유로와 비교한 가상의 통화 열여섯 개에서는 비트코인 금액 100개당 많아야 0.06개 더 나왔습니다. 실제 유로에서는 같은 기준으로 0.19개 더 나와 이보다 훨씬 많았습니다. 위안과 엔은 각각 우연으로 예상되는 범위 안에 있었고, 파운드는 그 범위보다 낮았습니다."
+   "tr": "2023년부터 2026년 11월까지 비트코인 금액이 각 통화로 딱 떨어진 경우가 우연만으로 예상한 것보다 얼마나 많았는지 점으로 보여 주는 그래프입니다. 가상의 통화 열여섯 개는 우연만으로 얼마나 더 나올 수 있는지를 보여 줍니다. 비트코인 금액 100개당 많아야 0.06개 더 나왔습니다. 유로에서는 0.19개 더 나와 이보다 훨씬 많았습니다. 위안과 엔은 각각 우연으로 예상되는 범위 안에 있었고, 파운드는 그 범위보다 낮았습니다."
   },
   {
    "kind": "text",
@@ -1695,7 +1695,7 @@
   {
    "kind": "attr",
    "en": "A dot chart of Bitcoin amounts, 2023 to November 2026. Sixteen made-up currencies show what luck alone gives, at most 0.06 extra in every 100. Euro is far above that at 0.19. Yuan and yen are within what luck gives; pound is under it.",
-   "tr": "2023년부터 2026년 11월까지 비트코인 금액이 각 통화로 딱 떨어진 경우가 우연만으로 예상한 것보다 얼마나 많았는지 점으로 보여 주는 그래프입니다. 유로와 비교한 가상의 통화 열여섯 개에서는 비트코인 금액 100개당 많아야 0.06개 더 나왔습니다. 실제 유로에서는 같은 기준으로 0.19개 더 나와 이보다 훨씬 많았습니다. 위안과 엔은 각각 우연으로 예상되는 범위 안에 있었고, 파운드는 그 범위보다 낮았습니다."
+   "tr": "2023년부터 2026년 11월까지 비트코인 금액이 각 통화로 딱 떨어진 경우가 우연만으로 예상한 것보다 얼마나 많았는지 점으로 보여 주는 그래프입니다. 가상의 통화 열여섯 개는 우연만으로 얼마나 더 나올 수 있는지를 보여 줍니다. 비트코인 금액 100개당 많아야 0.06개 더 나왔습니다. 유로에서는 0.19개 더 나와 이보다 훨씬 많았습니다. 위안과 엔은 각각 우연으로 예상되는 범위 안에 있었고, 파운드는 그 범위보다 낮았습니다."
   },
   {
    "kind": "text",
@@ -1865,7 +1865,7 @@
   {
    "kind": "text",
    "en": "We expected the dollar to lead. The size of its lead went further than we thought: the dollar's excess was about 13 times the euro's in 2023 to 2026, and no yen, pound or yuan pattern was detected. While exploring a 1-in-100 sample, the euro first looked large. Much of that turned out to be a quirk of our method, which we corrected. A stricter version of the measure then put the recent euro within what chance would produce. On the 99% of the data outside the discovery sample, with the rule fixed before we looked, the euro in 2023 to 2026 does stand out from its invented rates, but only slightly. The stricter version was not rerun there.",
-   "tr": "우리는 달러가 앞설 것으로 예상했습니다. 그 격차의 크기는 생각보다 컸습니다. 2023~2026년 달러 초과분은 유로의 약 13배였고, 엔, 파운드, 위안의 패턴은 감지되지 않았습니다. 100분의 1 표본을 탐색할 때는 유로가 처음에 크게 보였습니다. 처음에 보인 유로 패턴의 상당 부분은 측정 방법 자체가 만들어 낸 인위적 왜곡으로 드러났고, 이를 바로잡았습니다. 이어 더 엄격한 측정 방식에서는 최근 유로가 우연으로 나올 수 있는 범위 안에 들어갔습니다. 전체 데이터에서 탐색 표본을 뺀 나머지 99%에 데이터를 살펴보기 전에 정한 규칙을 적용하니, 2023~2026년의 유로 추정치는 가상의 환율로 얻은 값보다 높았지만 그 차이는 작았습니다. 더 엄격한 측정 방식은 거기서 다시 실행하지 않았습니다."
+   "tr": "우리는 달러가 앞설 것으로 예상했습니다. 그 격차의 크기는 생각보다 컸습니다. 2023~2026년 달러 초과분은 유로의 약 13배였고, 엔, 파운드, 위안의 패턴은 감지되지 않았습니다. 100분의 1 표본을 탐색할 때는 유로가 처음에 크게 보였습니다. 처음에 보인 유로 패턴의 상당 부분은 측정 방법 자체가 만들어 낸 인위적 왜곡으로 드러났고, 이를 바로잡았습니다. 이어 더 엄격한 측정 방식에서는 최근 유로가 우연으로 나올 수 있는 범위 안에 들어갔습니다. 전체 데이터에서 탐색 표본을 뺀 나머지 99%에 데이터를 살펴보기 전에 정한 규칙을 적용하니, 2023년부터 2026년까지의 유로 추정치는 유로와 비교하기 위해 만든 가상의 환율에서 얻은 값들의 범위를 웃돌았지만, 그 차이는 작았습니다. 더 엄격한 측정 방식은 거기서 다시 실행하지 않았습니다."
   },
   {
    "kind": "text",
