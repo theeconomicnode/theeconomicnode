@@ -133,7 +133,7 @@ def json_feed(root, site, reg, notes):
                           'summary': f'Newer data run through the same code as the published study "{s["title"]}". The published result stays as it was unless a reviewed new version of the study says otherwise.', 'date_published': f'{d.get("data_through")}T00:00:00Z',
                           'tags': ['Reassessment'], '_economicnode': {'type': 'data-through', 'study': url}})
     for m in notes:
-        items.append({'id': b + m['path'], 'url': b + m['path'], 'title': f'Methods note: {m["title"]}', 'summary': m['description'],
+        items.append({'id': b + m['path'], 'url': b + m['path'], 'title': f'Methods note: {m["title"]}', 'summary': m.get('feed_summary') or m['description'],
                       'date_published': m['date'] + 'T00:00:00Z', 'tags': ['Methods note'],
                       '_economicnode': {'type': 'methods-note'}})
     for i, c in enumerate(reg.get('corrections', [])):
