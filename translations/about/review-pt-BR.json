@@ -1,59 +1,57 @@
 {
  "page": "/about/",
  "lang": "pt-BR",
- "translation_sha256": "b6896c1cf42b16b040886b6332a390aa13fb9fa597653d023260487fca2111ad",
+ "translation_sha256": "5076e487c7cfb0dfa37470674e0aa147a1000c9304737262ed0e7e11089c6e97",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 49983,
- "tokens_in": 11425,
- "tokens_out": 1380,
- "cost_usd": 0.0367,
+ "bytes_sent": 48034,
+ "tokens_in": 11043,
+ "tokens_out": 606,
+ "cost_usd": 0.0281,
  "usage": {
-  "prompt_tokens": 11425,
-  "completion_tokens": 1380,
-  "total_tokens": 12805,
+  "prompt_tokens": 11043,
+  "completion_tokens": 606,
+  "total_tokens": 11649,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1213,
+   "reasoning_tokens": 447,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation should preserve the distinction between the timing information visible in Bitcoin’s public record and when the transactions themselves took place.",
+ "verdict": "Only after the fix below.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 35,
-   "problem": "“Quando ocorreram as transações” implies that the record shows when the transactions actually took place. The English says only “timing” and does not specify that the recorded timing is the time of occurrence.",
-   "fix": "Replace “e quando ocorreram as transações” with “e informações sobre os tempos registrados”."
+   "problem": "“Informações sobre os tempos registrados” can be read as information about measured durations. Here, “timing” means when the transactions were recorded.",
+   "fix": "O registro mostra moedas (porções separadas de bitcoin, de qualquer tamanho), valores, taxas e quando as transações foram registradas, mas não mostra as pessoas nem seus motivos."
   },
   {
-   "id": "F2@r2",
+   "id": "F2@r2@r3",
    "severity": "major",
    "segment": 18,
    "problem": "“Em empresas em estágio inicial dos setores de Bitcoin e de tecnologia” commits to investments in companies only. The English can also mean early investments in Bitcoin itself alongside investments in early-stage technology companies. The two readings describe different credentials.",
    "fix": "If Bitcoin itself is meant, use “e tem experiência com investimentos nas fases iniciais do Bitcoin e em empresas de tecnologia em estágio inicial.” If both refer to company sectors, retain the current wording."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the gloss for “moedas” appears at the term’s first use on the page."
+ ],
  "responses": {
-  "F2@r2": "rejected: the English is equally ambiguous (\"investor in Bitcoin and technology companies\"); the current wording keeps that scope without adding a claim",
-  "F1": "fixed: replaced with \"informações sobre os tempos registrados\""
+  "F2@r2@r3": "rejected: the English is equally ambiguous (\"investor in Bitcoin and technology companies\"); the current wording keeps that scope without adding a claim"
  },
  "scope_segments": [
-  16,
-  21,
-  31,
   35
  ]
 }

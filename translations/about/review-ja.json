@@ -1,51 +1,58 @@
 {
  "page": "/about/",
  "lang": "ja",
- "translation_sha256": "0aeb635c1aaa5634f4f84a4f8906e1799aa8b76c2426afcc7c369a94bb651abc",
+ "translation_sha256": "1f0771dd8320db78547b5ff19fe86d678129c10244b380ed548610196c201bd0",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 49421,
- "tokens_in": 11382,
- "tokens_out": 2393,
- "cost_usd": 0.0467,
+ "bytes_sent": 48760,
+ "tokens_in": 11227,
+ "tokens_out": 1437,
+ "cost_usd": 0.0368,
  "usage": {
-  "prompt_tokens": 11382,
-  "completion_tokens": 2393,
-  "total_tokens": 13775,
+  "prompt_tokens": 11227,
+  "completion_tokens": 1437,
+  "total_tokens": 12664,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1962,
+   "reasoning_tokens": 1024,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish who makes design decisions from who is consulted, preserve the precise limit on funder and client control, and clarify what the Bitcoin evidence might suggest for economics more broadly.",
+ "verdict": "Only after the fixes below. The translation should distinguish decisions referred to the Founder from delegated authority, preserve the distinction between AI review and individual checks, and state plainly that funders and clients have no decision-making authority over the research.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 16,
-   "problem": "「自らに諮られた設計上の判断も行います」 frames the matters as being put to the director for consultation. The English says the director makes the design decisions referred to them.",
-   "fix": "また、設計上の事項のうち、決定を求められたものについては、自ら決定を下します。"
+   "problem": "「自らに委ねられた」 suggests that design authority was delegated to the Founder. The English says the Founder makes the design decisions brought to them for a decision.",
+   "fix": "創設者兼研究ディレクターは、私たちが公開するものに責任を負います。また、判断を求められた設計上の事項について決定を下します。"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 20,
-   "problem": "「研究の方法、知見、公開を左右することは決してありません」 can be read as a promise that funders and clients never exert substantial influence. The English specifically rules out their control over methods, findings or publication.",
-   "fix": "資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、研究の方法、知見、公開を決めるのは、決して資金提供者やクライアントではありません。"
+   "severity": "major",
+   "segment": 16,
+   "problem": "「研究を点検する」 uses the same term as 「実際に受けた点検」, making the broader AI review sound like the individual checks listed for each study.",
+   "fix": "研究をレビューする AI システムは、二つ目の別の開発元のものです。"
   },
   {
    "id": "F3",
+   "severity": "major",
+   "segment": 20,
+   "problem": "「研究の方法、知見、公開を支配することは決してありません」 can be read as ruling out outright domination while leaving room for some decision-making control. The English rules out funder or client control over all three.",
+   "fix": "資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、研究の方法、知見、公開に関する決定権は一切ありません。"
+  },
+  {
+   "id": "F3@r3",
    "severity": "major",
    "segment": 39,
    "problem": "「経済学のより広い範囲に示唆しうる」 makes the broader scope of economics sound like the recipient of a suggestion, rather than the context in which the Bitcoin evidence might have implications.",
@@ -54,11 +61,10 @@
  ],
  "could_not_verify": [],
  "responses": {
-  "F3": "rejected: round 3, nuance only; the English says 'for economics more widely' and the current wording already keeps the three-way split."
+  "F3@r3": "rejected: round 3, nuance only; the English says 'for economics more widely' and the current wording already keeps the three-way split."
  },
  "scope_segments": [
   16,
-  20,
-  39
+  20
  ]
 }

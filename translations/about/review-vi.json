@@ -1,75 +1,40 @@
 {
  "page": "/about/",
  "lang": "vi",
- "translation_sha256": "49ff58ff0b23e2b104b38b2141f1fc124979d6e6541587c94f345543f4322fca",
+ "translation_sha256": "f5deb8b464e57ac9f2b3c440ad2c4646a8894ea6a1f26de9532c7938433dd12c",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 51429,
- "tokens_in": 11726,
- "tokens_out": 1923,
- "cost_usd": 0.0427,
+ "bytes_sent": 50528,
+ "tokens_in": 11549,
+ "tokens_out": 1066,
+ "cost_usd": 0.0338,
  "usage": {
-  "prompt_tokens": 11726,
-  "completion_tokens": 1923,
-  "total_tokens": 13649,
+  "prompt_tokens": 11549,
+  "completion_tokens": 1066,
+  "total_tokens": 12615,
   "prompt_tokens_details": {
-   "cached_tokens": 10691,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 10691,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1436,
+   "reasoning_tokens": 976,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation narrows the disclosure of relevant interests and the claim about the kinds of research AI could support. It also narrows the contrast with self-reporting and the label for what is made public.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“Quyền lợi” suggests an entitlement or benefit. “An interest relevant to a study” is broader and includes financial stakes and other interests relevant to the research.",
-   "fix": "Lợi ích có liên quan đến một nghiên cứu được công bố cho độc giả trên trang của nghiên cứu đó và được thông báo cho khách hàng trước khi bắt đầu công việc với họ."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“Do người dùng tự báo cáo” adds “by users.” The English contrasts observation with self-reporting without limiting who might do the reporting.",
-   "fix": "Dữ liệu về các giao dịch này thu được qua quan sát, chứ không phải từ thông tin tự báo cáo."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 45,
-   "problem": "“Tài liệu nghiên cứu công khai” refers to public research materials. “Open outputs” is broader: it also covers the published studies themselves, not just the materials that accompany them.",
-   "fix": "<b>Sản phẩm nghiên cứu công khai</b>"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 46,
-   "problem": "“Nghiên cứu … dựa trên dữ liệu quan sát” reads as observational research. “Empirical research” also includes research using experimental data; the English does not restrict the claim to observational designs.",
-   "fix": "Chúng tôi cho rằng AI có thể giúp thực hiện những nghiên cứu thực chứng đầy tham vọng ở quy mô nhỏ hơn nhiều"
-  }
- ],
+ "verdict": "Yes. The four segments reviewed are faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
+ "findings": [],
  "could_not_verify": [
-  "Whether segment 35 is the first occurrence of “chuỗi khối” on this page, where the glossary calls for “chuỗi khối (blockchain)”."
+  "Whether the gloss for “coin” in segment 35 appears at the term’s first use on the full page."
  ],
- "responses": {
-  "F1": "fixed",
-  "F2": "fixed",
-  "F3": "fixed",
-  "F4": "fixed"
- },
+ "responses": {},
  "scope_segments": [
-  16,
   19,
   35,
   45,
