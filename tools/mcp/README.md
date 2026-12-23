@@ -32,3 +32,15 @@ Technical details. Transport: Streamable HTTP, stateless JSON, protocol 2026-07-
 
 `read_data` reads CSV files in byte ranges (at most 512 KB scanned per call, with a cursor to continue), so the largest
 file stays inside the free plan's CPU limit.
+
+Registry listing: `tools/mcp/server.json` is the official MCP Registry entry (`io.github.theeconomicnode/research`). To publish a new version, raise `version` in it and in `worker.js` `SERVER` (the publish step checks they match), merge (this redeploys the Worker), then run `.github/workflows/mcp-registry-publish.yml` by hand on main with the same version (keyless GitHub sign-in, no stored secret).
+
+Approval gate (founder, December 23, 2026): the publish job runs in the GitHub Environment `mcp-registry-publish`, which must require the founder as reviewer, so nothing reaches the registry until he approves the run. An agent cannot create the environment; the founder does this once, signed in to GitHub:
+
+1. Open `https://github.com/theeconomicnode/theeconomicnode/settings/environments`.
+2. Click **New environment**, name it exactly `mcp-registry-publish`, click **Configure environment**.
+3. Tick **Required reviewers**, search for and select his own GitHub account, click **Save protection rules**.
+4. Leave **Allow administrators to bypass configured protection rules** unticked, and under **Deployment branches and tags** choose **Selected branches and tags**, then **Add deployment branch or tag rule** with `main`.
+5. After dispatching the workflow, open the run in the Actions tab, click **Review deployments**, tick `mcp-registry-publish`, click **Approve and deploy**.
+
+Until the environment exists, GitHub creates it on first run with no reviewer and the job runs without approval, so create it before the first dispatch.
