@@ -61,6 +61,19 @@ The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write man
 6. `brief_rubric.txt` is a single-rater screen to fill by hand ({ITEMS}, {OUT}); it gives only a prior and never replaces the six-reader read.
 7. A floor post is released only after its outside review has no critical and the founder has approved it (check.py reports the review; the approval is the founder's, recorded by adding the id to voice-released.txt).
 
+## Answer texts (founder, December 23, 2026; the question and answer pages)
+
+The card, "What the study found", "What it does not establish" and "How to interpret this finding" are each read on their own, so they follow these rules. Why: the 41 texts of the first answer pages took three rounds because they were shortened study sentences, not written for a reader who sees one sentence alone. Most failing reads got the claim right and stopped on a word they had not met ("block", "held", "an hour old") or on a sentence that carried the finding, its years and a limit at once.
+
+1. **One idea per sentence, 25 words at most** (`newcomer_precheck.py`, kind `answer_part`). Split a long sentence in two instead of adding a clause.
+2. **At most two figures or year ranges in a text.** The study page keeps the rest.
+3. **The card holds the result plus at most one limit.** Every other limit goes to "What it does not establish". A what-if or a method detail belongs only on the study page.
+4. **Define a Bitcoin word where it first appears in that text, with the glosses that passed:** block = a batch of payments; coin = one piece of bitcoin waiting to be spent; several keys = a shared lock; "an hour after it arrived", not "an hour old". Reuse the same gloss word for word.
+5. **Never name "the link", "the gap", "the pattern" or "this" without saying between what.**
+6. **Avoid the words that stopped readers:** point estimate, controlled for, network-wide average, fee rate, held (as in "bitcoin held"), coarse and fine steps, near the floor. The pre-check flags the first, second, third, fifth and last of these.
+7. **Write the study's own short answer and "does not show" in the same pass, in one-idea sentences,** so an answer text is a cut of them and a fact review of the study covers the answer too.
+8. **Order of work:** fact review first, then 3 variants per text, then one batch read of all variants. Two fix rounds per text are allowed (founder, December 23, 2026); the three-round cap above still holds for study titles and findings.
+
 ## Round cap and simplification rule (founder approved Dec 22, 2026)
 
 Wording work has a limit, so a sentence cannot loop for hours. It applies to every writer of reader-facing text.
@@ -79,5 +92,5 @@ Why: F12 used 23 texts (138 reads) in four rounds on Dec 22, with the same stop 
 Standing for every thread and writer of reader-facing text.
 
 1. **Run reads in parallel.** Start every reader batch of a job at once, one fresh session per batch (about 20 texts, 6 readers each) and one per grading batch; never run batches one after another. Writers draft all variants of all texts first, then launch every read in a single step. (Dec 23: 23 reader sessions plus 7 graders took about 5 minutes for 8 study bodies and 121 variants.)
-2. **One fix round per text.** A text that fails gets one rewrite and one re-read; if it still fails, the best true wording with no misread ships as borderline and is flagged. This replaces "up to 3 rounds" in the section above for every text except study titles and findings, which stay strict (5 of 6 and no misread beyond the title limit; the 3-round cap still applies to them).
+2. **Two fix rounds per text** (founder, December 23, 2026, 20:39Z: "allow 2 rounds always"; it was one). A text that fails gets up to two rewrites, each re-read; if it still fails, the best true wording with no misread ships as borderline and is flagged. This replaces "up to 3 rounds" in the section above for every text except study titles and findings, which stay strict (5 of 6 and no misread beyond the title limit; the 3-round cap still applies to them).
 3. **Review when written, not at the slot.** Every new or changed public text (study text, page, note, glossary entry, email, post, video, caption, card) gets its whole chain (precheck, newcomer read, outside review, chart check) in the same job that writes it, never later when its release slot nears. A text with an open step is not released.
