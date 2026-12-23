@@ -54,7 +54,7 @@ def payload(root, S, REG):
             'license': 'https://creativecommons.org/licenses/by/4.0/',
             'note': 'Plain questions with the answer each published study gives, an evidence status and what it does not show. '
                     'answered: the study answers it in the scope it states. partly: a pattern was found but the main open part (often why) is not settled. '
-                    'null: we looked for an effect big enough to matter and found none. record_cannot_say: the public record shows something nearby but cannot settle it. '
+                    'null: we looked for an effect big enough to matter and found none. record_cannot_say: the blockchain shows something nearby but cannot settle it. '
                     'Answers are copied from each study and say no more than it does.',
             'statuses': data.get('statuses', {}), 'questions': out, 'notAnsweredYet': pending}
 
@@ -173,7 +173,7 @@ def list_body(S, root, REG):
     pend = ''.join(f'<li><span>{_e(n["ask"])}</span>{_chip(data, n["state"])}</li>' for n in data['not_answered_yet'] if n.get('public'))
     nay = (f'<h2>Not answered yet</h2><p class="lede2">These come up often. We have not published a test of them.</p><ul class="qnay">{pend}</ul>' if pend else '')
     return ('<div class="qa"><p class="kicker-top">Questions</p><h1>What do you want to know about Bitcoin\'s economy?</h1>'
-            '<p class="lede">We answer only from our own published tests of Bitcoin\'s public record. Each answer says what the study found, what it does not establish, and how to interpret it.</p>'
+            '<p class="lede">We answer only from our own published tests of the Bitcoin blockchain. Each answer says what the study found, what it does not establish, and how to interpret it.</p>'
             f'<h2>Questions with published research</h2><div class="qgrid">{cards}</div>{nay}</div>')
 
 
