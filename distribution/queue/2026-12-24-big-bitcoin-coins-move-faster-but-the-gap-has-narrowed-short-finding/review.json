@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-24-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-short-finding",
+ "post_sha256": "e0591142c1554509c563a4d7750bf3ddcdf1149a36f8f42d2357c8fd51a25c7d",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-22",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "d777dd467175c3cf9ee71a5e5931fcc4adc1719c03a70607df6afc9abe7b106a",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.023,
+ "usage": {
+  "prompt_tokens": 34699,
+  "completion_tokens": 2241,
+  "total_tokens": 36940,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1888,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding is supported, but the opening and video title need more context for a newcomer. The chart’s on-screen presentation also needs verification.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "youtube part 1",
+   "problem": "“With cash, the size of a note is a clue” does not say what the note’s size is a clue to, leaving “Is bitcoin the same?” unclear.",
+   "fix": "Replace the opening with: “With cash, large euro banknotes were widely held as savings. Is bitcoin the same?”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "video title",
+   "problem": "“In 2014–25, big coins were spent more, but less so lately” does not name Bitcoin or say what the big coins are compared with.",
+   "fix": "Change the title to: “In 2014–25, Bitcoin’s big coins were spent more often than small ones, but less so by 2025”."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the on-screen chart retains its source, units, date ranges and meaningful caption; only a video description is provided."
+ ],
+ "responses": {}
+}

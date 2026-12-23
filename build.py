@@ -60,6 +60,7 @@ import research_index as RINDEX  # noqa: E402
 import reading_paths as RPATHS
 import explorer as EXPLORER  # noqa: E402
 import glossary as GLOSSARY  # noqa: E402
+import corrections_plain as CORR_PLAIN  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -250,6 +251,10 @@ def footer():
             # 2026). English-only so the footer of translated pages, and their reviews, stay as they are.
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
                                   '<!--/en-only--><li><a href="/releases/">', 1)
+        if head == 'About':
+            # Independent Research Review (founder, Dec 22, 2026): footer link only, English-only so the footers of
+            # translated pages, and their reviews, stay as they are.
+            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/review/">Independent Research Review</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -304,8 +309,8 @@ def subscribe_form(page='/subscribe/', fid='sub-email'):
             '<input type="hidden" name="utm_source" value="">'
             '<button type="submit">Subscribe</button></form>' + SUB_SOURCE_JS +
             f'<iframe name="{frame}" hidden tabindex="-1" aria-hidden="true"></iframe>'
-            '<!--en-only--><p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for a confirmation '
-            'email from us and click the link in it.</p><!--/en-only-->' +
+            '<!--en-only--><p class="sub-done" role="status" hidden><b>Almost done:</b> check your inbox for an email '
+            'from us and click the link in it to finish signing up.</p><!--/en-only-->' +
             f'<p class="muted">{html.escape(email_promise())} Unsubscribe in one click. We never sell addresses.</p>')
 
 def follow_box(slug):
@@ -875,6 +880,18 @@ def nostr_json():
     from platforms import bech32_decode
     return json.dumps({'names': {'_': bech32_decode(npub, 'npub').hex()}}) + '\n'
 
+def mark_404_page():
+    """GoatCounter names a page by its canonical address, so every missing address was counted as one page, /404.html,
+    and the analytics could not say which address people asked for. The 404 page now counts as /not-found/<address asked
+    for> (December 22, 2026)."""
+    f = os.path.join(DIST, '404.html')
+    if not os.path.isfile(f) or not S.get('goatcounter'): return
+    d = open(f, encoding='utf-8').read()
+    tag = '<script data-goatcounter='
+    if tag in d and 'not-found' not in d:
+        d = d.replace(tag, "<script>window.goatcounter={path:function(){return '/not-found'+location.pathname}}</script>\n" + tag, 1)
+        open(f, 'w', encoding='utf-8').write(d)
+
 def analytics():
     gc = S.get('goatcounter')
     return f'\n<script data-goatcounter="https://{gc}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if gc else ''
@@ -1089,9 +1106,7 @@ def timestamps_body():
     return ('<p class="kicker"><a href="/methods/">Methods</a></p><h1>Protocol timestamp record</h1>'
             '<p><b>In short:</b> before we run a test we write the plan down. A timestamp on Bitcoin proves the plan existed by a certain date. When that date is before the test ran, the plan cannot have been written after seeing the results. '
             'It does not prove the plan was a good one or that the result is true. This table shows, for every plan, whether its timestamp came before or after the test ran, including the cases where it came after.</p>'
-            '<p class="lede">Every protocol we have frozen, from our own record: when it was frozen by an internal commit (our own claim), '
-            'when its first run started, and the Bitcoin block that timestamps it (the independent date). The "Bitcoin timestamp" column says whether '
-            'that timestamp came before or after the run. The full fingerprints are in the downloadable file below. No date here has been changed to look earlier.</p>'
+            '<p class="lede">Each test plan we locked in, with three dates: when we locked it, when its first run started, and the date Bitcoin\'s record proves it existed. No date has been changed to look earlier.</p>'
             f'<p>{len(rows)} freezes. {e(tally[0].upper() + tally[1:]) if tally else ""}.</p>'
             '<div class="tblwrap" tabindex="0"><table><thead><tr><th>SHA-256</th><th>Frozen (internal, UTC)</th><th>First run (UTC)</th>'
             '<th>Bitcoin block</th><th>Block time (UTC)</th><th>Bitcoin timestamp</th><th>Proof</th><th>Note</th></tr></thead>'
@@ -1128,9 +1143,7 @@ def materials_pages(entry):
             if f.endswith('.md'):
                 rp = base + f[:-3] + '/'
                 label, indexed = material_label(f, sj_policy)
-                ft = next((t for t in (f'{label}: {n}' for n in names) if len(t) <= 62), None) or \
-                     next((t for t in (f'{MATERIAL_SHORT.get(label, label)}: {n}' for n in names) if len(t) <= 62), None) or \
-                     clip_title(f'{MATERIAL_SHORT.get(label, label)}: {names[-1]}', 62)
+                ft = material_title(MATERIAL_SUFFIX.get(label, label.lower()), names)
                 pages.append(({'title': ft, 'noindex': not indexed,
                                'description': material_description(label, f, names),
                                'path': rp, 'nav': 'research'},
@@ -1153,9 +1166,8 @@ def materials_pages(entry):
             + (f'<p>Every file below is listed with its fingerprint in <a href="{base}SHA256SUMS">SHA256SUMS</a>, which is '
                f'<a href="{base}SHA256SUMS.sig">signed</a> by The Economic Node. <a href="/verify/">How to check a file came from us</a>.</p>'
                if SIGN.status(src) == 'signed' else '') + ''.join(groups))
-    mt = f'Research materials: {entry["title"]}'
-    pages.insert(0, ({'title': mt if len(mt) <= 62 else f'Materials: {entry["title"]}'[:62].rstrip(), 'nav': 'research', 'path': base + 'materials/',
-                      'description': f'Data, code, outputs, protocol and every review for the study "{entry["title"]}" by The Economic Node.'[:158]}, body))
+    pages.insert(0, ({'title': material_title('data and code', names), 'nav': 'research', 'path': base + 'materials/',
+                      'description': material_index_description(names)}, body))
     return pages
 
 def _match(ref, entry):
@@ -1357,8 +1369,7 @@ def measures_body():
     e = html.escape
     out = ['<h1>Measures</h1><p><b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. '
            'For the same words in plain language, use the <a href="/glossary/">glossary</a>.</p>'
-           '<p class="lede">The measures our studies use, each with a stable name and definition. When a definition '
-           'changes, it gets a new dated version and the earlier one stays listed, so a published number always points to the definition behind it.</p>'
+           '<p class="lede">Here is every measure our studies use, with its name and definition. Old definitions stay listed when new ones replace them.</p>'
            '<p>Plain-language versions, with how to cite each one: <a href="/glossary/">TEN operational definitions</a>.</p>']
     for m in MEASURES['measures']:
         users = measure_users(m['id'])
@@ -1640,13 +1651,20 @@ def corrections_body():
         items = []
         for k, c in sorted(enumerate(log), key=lambda kc: (kc[1].get('date', ''), kc[0]), reverse=True):
             label = change_label(c, k == fr)
+            ptext, paff, matched = CORR_PLAIN.plain_entry(s['slug'], k, c)
+            if not matched or CORR_PLAIN.leaks(ptext + ' ' + paff):
+                print(f'WARNING: corrections page: {s["slug"]} changelog entry {k} ({c["date"]}) has no plain wording in tools/corrections_plain.py', file=sys.stderr)
+            why = CORR_PLAIN.plain_why(c.get('why'))
+            if why is None:
+                print(f'WARNING: corrections page: {s["slug"]} changelog entry {k} has a "why" no rule in tools/corrections_plain.py recognises: {c.get("why")!r}', file=sys.stderr)
+                why = ''
             items.append(f'<li><div class="cmeta"><b>{long_date(c["date"])}</b> · <span class="ctype">{e(label)}</span>'
                          f'{" · version " + e(str(c["version"])) if c.get("version") else ""}'
                          + (' · <b class="caff">Affects the conclusion</b>' if c.get('affects_conclusion') else
                             ('' if k == fr else ' · does not affect the conclusion')) + '</div>'
-                         f'<p>{e(c["text"])}'
-                         + (f' {e(c["affects"])}' if c.get('affects') else '') + '</p>'
-                         + (f'<p class="muted">Why: {e(c["why"])}</p>' if c.get('why') else '') + '</li>')
+                         f'<p>{e(ptext)}'
+                         + (f' {e(paff)}' if paff and k != fr else '') + '</p>'
+                         + (f'<p class="muted">Why: {e(why)}</p>' if why else '') + '</li>')
         latest = max((c.get('date', '') for c in log), default='')
         summ = (f'{len(changes)} change{"" if len(changes) == 1 else "s"}' if changes else 'No changes since first publication')
         summ += f' · latest {long_date(latest)}' if latest else ''
@@ -1661,13 +1679,11 @@ def corrections_body():
                      '<ul class="corrections">' + ''.join(
             f'<li><div class="cmeta"><b>{long_date(c["date"]) if c.get("date") else ""}</b> · <span class="ctype">Correction</span></div><p>{e(c["text"])}</p></li>'
             for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul></details>')
-    body = ('<h1>Corrections and revisions</h1><p class="lede">Every change to our published research: what changed, when, why, '
-            'and whether it affects a conclusion. A correction never silently replaces a published number, and earlier versions '
-            'stay online at their own addresses.</p>' +
-            '<p><b>In short:</b> we change our published pages in the open. So far we have listed ' + f'{n_all} change{"" if n_all == 1 else "s"} across {n_studies} stud{"y" if n_studies == 1 else "ies"}, and '
-            + ('none of them changed a finding.' if not n_aff else f'{n_aff} of them changed a finding.') + ' Open a study below to see each one.</p>' +
-            '<p class="muted">Types: <b>Correction</b> fixes an error; <b>Revision</b> adds or changes content without changing a finding; '
-            '<b>Editorial</b> changes wording or presentation only; <b>Before first publication</b> marks changes made before release.</p>')
+    body = ('<h1>Corrections and revisions</h1>'
+            f'<p class="lede">Since they first appeared, we have made {n_all} change{"" if n_all == 1 else "s"} to our published studies. '
+            + ('None of those changes altered a finding.' if not n_aff else f'{n_aff} of those changes altered a finding.') + '</p>'
+            '<p>Each change is listed under its study, newest first, with its date, what changed and why. Earlier versions stay online at their own addresses, '
+            'and a correction never silently replaces a published number.</p>')
     css = ('<style>details.cstudy{border-top:1px solid var(--line);padding:4px 0}details.cstudy:last-of-type{border-bottom:1px solid var(--line)}'
            'details.cstudy>summary{cursor:pointer;padding:12px 0;list-style-position:outside}details.cstudy>summary .ctitle{display:block;font-weight:600;color:var(--acc)}'
            'details.cstudy>summary .csum{display:block;font-family:var(--sans);font-size:var(--t-small);color:var(--ink2);margin-top:2px}'
@@ -2282,8 +2298,7 @@ def chart_pages():
                 blocks.append(f'<div class="chart-study"><h3><a href="/research/{st["slug"]}/">{e(st["title"])}</a></h3>'
                               f'<ul class="chart-grid chart-key">{card(*first)}</ul>{more}</div>')
             sections.append(f'<section class="chart-topic" id="{tid}" data-topic="{tid}" data-legacy="{legacy}"><h2>{e(topic_label(name))}</h2>{"".join(blocks)}</section>')
-        body = ('<h1>Charts</h1><p class="lede">Every chart from our published Bitcoin economics studies, by topic. Each has its own page '
-                'with its caption, what it doesn\'t show, its data and how to reuse it.</p>'
+        body = ('<h1>Charts</h1><p class="lede">Our Bitcoin charts, by topic. Each page explains one chart and gives its numbers. You can use any of them for free with credit.</p>'
                 f'<p>All charts are free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study. '
                 'Journalists: the <a href="/media-kit/">media kit</a> has the findings behind them and how to cite us.</p>'
                 + chartbook_box() +
@@ -2427,10 +2442,12 @@ def chartbook_check():
 # Stage labels the pipeline export uses (research repo tools/pipeline/public_export.py), with what each means.
 PIPELINE_STAGES = [('Exploration', 'First looks at the data to find a question worth testing; nothing is concluded at this stage.'),
                    ('Protocol development', 'The test, its data and its decision rules are being written down.'),
-                   ('Frozen', 'The test and its decision rules are locked and timestamped before it is run.'),
+                   ('Frozen', 'The test and its decision rules are locked, with a dated proof on Bitcoin\'s public ledger, before it is run.'),
                    ('Confirmation', 'The locked test is running on data it has not seen.'),
                    ('Writing up', 'The result is in and the study page is being written and checked.'),
-                   ('Final review', 'Outside review and final checks before release.')]
+                   ('Final review', 'Independent reviewers and final checks before release.')]
+
+STAGE_SHOWN = {'Frozen': 'Test locked', 'Confirmation': 'Test running', 'Protocol development': 'Test plan being written'}   # plain stage names on the page (Dec 21, 2026)
 
 def pipeline_entries():
     f = os.path.join(ROOT, 'distribution', 'pipeline.json')
@@ -2444,7 +2461,7 @@ def releases_page():
     active = [p for p in pipe if p.get('section') == 'active' and p.get('stage') != 'Paused']
     pub = sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '', reverse=True)
     def qlist(items):
-        return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(p["stage"])}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
+        return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(STAGE_SHOWN.get(p["stage"], p["stage"]))}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
     body = ['<h1>Research program</h1>',
             '<p class="lede">The questions we are investigating about Bitcoin\'s economy: what is published, what comes next, and what is still being worked on.</p>',
             '<p class="note">Studies in progress are listed by their question and stage only. Findings, estimates and charts appear only when a '
@@ -2467,7 +2484,7 @@ def releases_page():
                 '<p>Questions we are working on now, with how far each has got. No dates until a study is finished and approved.</p>'
                 + (qlist(active) if active else '<p class="muted">None listed right now.</p>'))
     body.append('<details class="pipe-key"><summary>What the stages mean</summary><dl>'
-                + ''.join(f'<dt>{e(n)}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
+                + ''.join(f'<dt>{e(STAGE_SHOWN.get(n, n))}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
                 '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
     return ({'title': 'Research program', 'path': '/releases/', 'nav': 'research',
              'seo_title': f'Bitcoin and money: our research program | {S["name"]}',
@@ -2537,8 +2554,7 @@ def data_page():
             + f'<pre><code>pip install theeconomicnode\nimport theeconomicnode\ndf = theeconomicnode.load("{slug}")</code></pre>'
             + f'<pre><code>df &lt;- read.csv("{b}/research/{slug}/data/{first}")</code></pre></section>')
         items.append((f'{b}/research/{slug}/#dataset', st['title']))
-    body = ('<h1>Data for teaching and research</h1><p class="lede">The data behind every published study, ready to load in a class '
-            'or a project. Each dataset answers one plain economic question about Bitcoin, with every column explained.</p>'
+    body = ('<h1>Data for teaching and research</h1><p class="lede">Every study\'s numbers are here to download for free. Each set answers one plain question about Bitcoin, with every column explained.</p>'
             '<p>All of it is <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: use it in lectures, assignments, '
             'exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built '
             'from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.</p>'
@@ -2633,8 +2649,7 @@ def media_kit_body():
     charts = [{k: rel(v) for k, v in c.items()} for c in REUSE.charts_index(ROOT, S, REG, CORPUS.embed_charts, CORPUS.chart_stem)['charts']]
     mail = S.get('contact_email')
     out = [MEDIA_KIT_CSS, '<h1>Media kit</h1>',
-           '<p class="lede">For journalists, writers and editors covering Bitcoin, money and economics: our published findings, '
-           'charts you are free to use, and how to credit us and reach us.</p>',
+           '<p class="lede">Reporters and writers: find our findings with their limits, charts you may use, and how to credit and contact us.</p>',
            '<p>Everything here comes from our published studies and is quoted word for word. Each finding links to its study, '
            'which carries the full method, data and limitations.</p>',
            '<h2 id="boilerplate">Copy and paste</h2>',
@@ -2855,6 +2870,33 @@ def clip_title(t, n):
 MATERIAL_SHORT = {'Pre-registered protocol': 'Protocol', 'Our responses to reviews': 'Responses', 'Data guide': 'Data',
                   'Red-team review': 'Red team'}
 
+MATERIAL_SUFFIX = {'Pre-registered protocol': 'protocol', 'Data guide': 'data guide', 'Red-team review': 'red-team review',
+                   'Our responses to reviews': 'responses to reviews'}
+
+def material_title(suffix, names):
+    """<title> of a materials page, searcher intent first: the study's search title (names[-1]) or headline, then a short
+    marker ("data and code", "protocol"), at most 60 characters, never cut mid-word, never starting with a bare label.
+    The name alone when the marker does not fit; a name over 60 characters is clipped at a word boundary. Same rule for every study."""
+    base = (names[-1] if len(names) > 1 else names[0]).strip()
+    for n in ([base] + names[:1] if len(names) > 1 else [base]):
+        for t in (f'{n} ({suffix})', f'{n}: {suffix}'):
+            if len(t) <= 60: return t
+    if len(base) <= 60: return base
+    room = 60 - len(suffix) - 3
+    return f'{clip_title(base, room)} ({suffix})' if room >= 40 else clip_title(base, 60)
+
+def material_index_description(names):
+    """Description of /research/<slug>/materials/: the study's question, then what the page holds (70-160 characters)."""
+    q = (names[-1] if len(names) > 1 else names[0]).strip()
+    tail = ' Data, code, protocol and every review behind the study, free to download.'
+    q = q if q[-1:] in '?.!' else q + '.'
+    d = q + tail
+    if len(d) > 160:
+        d = q + ' Data, code, protocol and reviews for the study.'
+    if len(d) > 160:
+        d = clip_title(q, 160 - len(' Data, code and reviews.')) + ' Data, code and reviews.'
+    return d
+
 def material_description(label, f, names):
     """Search description for a materials page: the first of the study's names (headline, then search title) that fits in
     158 characters, else cut at a word boundary, never mid-word."""
@@ -3037,6 +3079,12 @@ def serve_versions():
             for card in glob.glob(os.path.join(folder, 'embed', 'finding-v*')):  # a published finding card never moves or changes
                 keep = os.path.join(DIST, 'research', s['slug'], 'embed', os.path.basename(card))
                 if not os.path.exists(keep): shutil.copy2(card, keep)
+            # Embed code and charts that this version published at the study's own embed address stay served there when the
+            # current version no longer writes them (a 404 on a chart someone embedded; link audit, Dec 22, 2026).
+            for emb in glob.glob(os.path.join(folder, 'embed', '*')):
+                keep = os.path.join(DIST, 'research', s['slug'], 'embed', os.path.basename(emb))
+                if os.path.isfile(emb) and not os.path.exists(keep):
+                    os.makedirs(os.path.dirname(keep), exist_ok=True); shutil.copy2(emb, keep)
             for g in glob.glob(os.path.join(dest, '**', 'index.html'), recursive=True):  # every page in the copy: noindex, self-canonical
                 url = S['base_url'] + '/' + os.path.relpath(os.path.dirname(g), DIST).replace(os.sep, '/') + '/'
                 d = open(g, encoding='utf-8').read()
@@ -3924,6 +3972,7 @@ def build():
     chartbook_redirect()
     removed_page_redirects()
     short_links()
+    mark_404_page()
     # Machine-readable corpus for research tools and AI systems (tools/corpus.py): JSON-LD catalog and JSON Feed.
     json.dump(relations_graph(), open(os.path.join(DIST, 'research', 'relations.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     json.dump(CORPUS.catalogue(ROOT, S, REG, NOTES), open(os.path.join(DIST, 'research', 'catalogue.json'), 'w', encoding='utf-8'),
@@ -3950,6 +3999,11 @@ def build():
         if s.get('published'):
             v = str(study_json(s['slug']).get('version') or s.get('version') or '1.0')
             open(os.path.join(DIST, REUSE.version_badge_path(s, v).lstrip('/')), 'w').write(REUSE.version_badge_svg(v))
+    for s in REG['studies']:  # a kept version's press kit links its own badge: write one for every kept version too
+        if s.get('published'):
+            for v, _ in superseded_versions(s['slug']):
+                bp = os.path.join(DIST, REUSE.version_badge_path(s, v).lstrip('/'))
+                if not os.path.exists(bp): open(bp, 'w').write(REUSE.version_badge_svg(v))
     atom, js = REUSE.data_feed(ROOT, S, REG)  # dataset change feed: releases, revisions, methodology changes, corrections
     open(os.path.join(DIST, 'data', 'feed.xml'), 'w', encoding='utf-8').write(atom)
     json.dump(js, open(os.path.join(DIST, 'data', 'feed.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -4272,6 +4326,7 @@ def seo_check(files):
         if rel.startswith('s/'): continue  # short-link redirects printed on chart images (short_links()), noindex
         if rel == 'chartbook/index.html' or rel in {k + '/index.html' for k in REMOVED_PAGES}: continue  # noindex redirects (chartbook_redirect(), removed_page_redirects())
         doc = open(f, encoding='utf-8').read()
+        if '<!--landing-stub-->' in doc: continue  # forward to the English homepage for a language whose landing page is not live yet (translation.landing_stub)
         head = doc.split('</head>')[0]
         noindex = 'content="noindex"' in head
         title = re.search(r'<title>(.*?)</title>', head, re.S)
@@ -4307,6 +4362,10 @@ def seo_check(files):
         url = b + '/' + rel[:-len('index.html')] if rel.endswith('index.html') else b + '/' + rel
         indexable.add(url)
         if not canon or canon.group(1) != url: bad.append(f'{rel}: canonical {canon.group(1) if canon else "missing"} != {url}')
+    # a translated URL that has ever been live (translations/ever-live.json) must never 404: live in its language or a forward
+    from translation import ever_live, tr_path as _trp
+    for lang, path in ever_live():
+        if not os.path.isfile(os.path.join(DIST, _trp(path, lang).strip('/'), 'index.html')): bad.append(f'translated URL would 404: {_trp(path, lang)}')
     for u in sorted(indexable - sitemap): bad.append(f'sitemap misses {u}')
     for u in sorted(sitemap - indexable): bad.append(f'sitemap lists {u}, which is not an indexable page')
     return bad
@@ -4371,6 +4430,24 @@ def anchor_check():
             got = page_ids(path or here)
             if got is not None and html.unescape(frag) not in got: bad.append(f'{rel.lstrip("/")} -> {path or here}#{frag}: no such section')
     return sorted(set(bad))
+
+def dead_link_check():
+    """Every internal link and image on every built page, kept earlier versions included, and every address inside the
+    embed-code text files, lands on a file in the build. A missing one is a 404 for a reader (link audit, Dec 22, 2026:
+    kept versions linked chart and badge files that the current build no longer wrote)."""
+    base = re.escape(S['base_url']); bad = set()
+    def found(path):
+        path = urllib.parse.unquote(html.unescape(path)).split('#')[0].split('?')[0]
+        f = os.path.join(DIST, path.strip('/'))
+        return not path or os.path.isfile(f) or os.path.isfile(os.path.join(f, 'index.html'))
+    for f in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True) + glob.glob(os.path.join(DIST, 'research', '*', '**', '*-embed.txt'), recursive=True):
+        rel = os.path.relpath(f, DIST).replace(os.sep, '/')
+        if rel == '404.html': continue
+        doc = open(f, encoding='utf-8').read()
+        for u in re.findall(r'(?:href|src)=(?:"|&quot;)(?:' + base + r')?(/[^"#&\s][^"&\s]*?)(?:"|&quot;|#)', doc):
+            if u.startswith('//'): continue
+            if not found(u): bad.add(f'{rel} -> {u}: no such file')
+    return sorted(bad)
 
 def media_kit_check():
     """The media kit is generated, so tools/consistency_check.py (which reads content/) never sees it: check its quoted
@@ -4483,6 +4560,25 @@ def search_title_check():
             bad.append(f'content/{os.path.basename(f)}: no seo_title (SEARCH-METADATA.md)')
     return bad
 
+def materials_title_check():
+    """build.py --check: every /research/<slug>/materials/ page (and its Markdown subpages) has a <title> of at most 60
+    characters, not cut mid-word and not opening with a bare label, and a description of 70-160 characters."""
+    bad = []
+    for f in glob.glob(os.path.join(DIST, 'research', '*', '**', 'index.html'), recursive=True):
+        rel = os.path.relpath(f, DIST); parts = rel.split(os.sep)
+        if re.match(r'v\d', parts[2]) or parts[2] not in ('materials', 'protocol', 'reviews', 'data', 'outputs'): continue   # archived versions keep their own snapshot
+        doc = open(f, encoding='utf-8').read()
+        m = re.search(r'<title>(.*?)</title>', doc, re.S)
+        if not m: continue
+        t = html.unescape(m.group(1)).split(' | ')[0].strip()
+        if len(t) > 60: bad.append(f'{rel}: title is {len(t)} characters (max 60): {t}')
+        if re.match(r'(Materials|Research materials|Protocol|Data|Responses|Red team|Data guide)\s*:', t):
+            bad.append(f'{rel}: title opens with a bare label, put the searcher question first: {t}')
+        d = re.search(r'<meta name="description" content="([^"]*)"', doc)
+        if d and not 70 <= len(html.unescape(d.group(1))) <= 160:
+            bad.append(f'{rel}: description is {len(html.unescape(d.group(1)))} characters (70-160)')
+    return bad
+
 def check():
     bad, files = [], []
     for d, _, fs in os.walk(DIST):
@@ -4518,11 +4614,13 @@ def check():
     bad += ['private path in ' + os.path.relpath(f, DIST) for f in leaks]
     bad += seo_check(files)
     bad += search_title_check()
+    bad += materials_title_check()
     bad += robots_check()
     bad += podcast_check()
     bad += embed_check()
     bad += internal_number_check()
     bad += anchor_check()
+    bad += dead_link_check()
     bad += SHORT.problems(REG)
     bad += media_kit_check()
     bad += latest_check()
