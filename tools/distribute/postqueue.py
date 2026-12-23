@@ -485,7 +485,7 @@ def check_post(post, published=None):
     return E, W
 
 
-VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic', 'mirror'}
+VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic', 'mirror', 'youtube_from'}
 
 
 def release_asset(release, name):
@@ -513,8 +513,12 @@ def check_video(post, vid):
     bad = [p for p in post.platforms or [] if p not in VIDEO_PLATFORMS]
     if bad:
         E.append(f'video posts go only to {", ".join(VIDEO_PLATFORMS)}, not {", ".join(bad)}')
-    if 'nostr' in (post.platforms or []) and 'youtube' not in post.platforms:
-        E.append('a video post on nostr links the YouTube upload: add "youtube" to platforms or remove "nostr"')
+    # youtube_from: the id of the post that uploads the same video to YouTube, when this post carries only its social copy
+    yf = vid.get('youtube_from')
+    if yf is not None and not os.path.isfile(os.path.join(QUEUE, str(yf), 'post.toml')):
+        E.append(f'video.youtube_from names no queued post: {yf}')
+    if 'nostr' in (post.platforms or []) and 'youtube' not in post.platforms and not yf:
+        E.append('a video post on nostr links the YouTube upload: add "youtube" to platforms, set video.youtube_from, or remove "nostr"')
     f = vid.get('file', '')
     if vid.get('release'):
         # A long narrated video (tools/media/make_media.py) lives in a GitHub release, not in the queue; publish.py fetches
