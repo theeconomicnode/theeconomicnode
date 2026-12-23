@@ -1,37 +1,52 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "pt-BR",
- "translation_sha256": "0704160b4f87a56a63e9cac1ad3101461975017bf4af053c882893879dc6f387",
- "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "translation_sha256": "7e83277c6217137d17068786c2c1105f5f8353dd1dce649b852d79009b7c31f5",
+ "source_sha256": "04662b7143f76cfb8cc7298cc06ef45f63891ce78ad687c96670fc41fcb2e609",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34514,
- "tokens_in": 8194,
- "tokens_out": 2017,
- "cost_usd": 0.0183,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65665,
+ "tokens_in": 15363,
+ "tokens_out": 2478,
+ "cost_usd": 0.0555,
  "usage": {
-  "prompt_tokens": 8194,
-  "completion_tokens": 2017,
-  "total_tokens": 10211,
+  "prompt_tokens": 15363,
+  "completion_tokens": 2478,
+  "total_tokens": 17841,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1892,
+   "reasoning_tokens": 2159,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Portuguese is faithful enough to publish as a labelled translation. No critical or major discrepancies were found in the supplied segments.",
- "findings": [],
+ "verdict": "Only after the fixes below. The translation needs to make clear that the script rebuilds all twelve files across tables and charts, and that the fingerprint in the data-verification step is the fingerprint of the data.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“Refaz as doze” points back to the feminine noun “tabelas” and can be read as saying the script rebuilds twelve tables, rather than all twelve files across tables and charts.",
+   "fix": "um script curto baixa os dados, o código e os doze arquivos que publicamos (tabelas e gráficos). Em seguida, recria todos esses arquivos no seu computador e diz se as suas cópias são idênticas às nossas."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 14,
+   "problem": "In “A impressão digital deles”, “deles” can refer to “os testes” rather than “os dados”. The English says the study records the fingerprint of the data.",
+   "fix": "A impressão digital dos dados está registrada no estudo."
+  }
+ ],
  "could_not_verify": [
-  "Segment 8: The linked page’s title is not supplied, so I could not tell whether “chatting with an AI about a study” is descriptive link text or a title that the glossary requires retaining in English."
+  "Whether the bracketed Portuguese titles match the titles used on the linked pages; those pages were not supplied."
  ],
  "responses": {}
 }

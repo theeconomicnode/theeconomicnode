@@ -1,87 +1,158 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "tr",
- "translation_sha256": "b86f4c50a413d18affbd1857fd97ec952deec12e1509edfbe6e936578f4e3bea",
- "source_sha256": "f0fc6f7cc2207b92c128ef88259e70a8c5f31a331422ca3a8ae57b4b284e9451",
- "round": 2,
+ "translation_sha256": "602e82cc01aa6ce77e93693160a0af4cf241559f59a5cd8cd7c2fd759eef1ce9",
+ "source_sha256": "283f28b3680380b058685b54325a5e9d8e7af14e05611a1bc7e73650c08c22c3",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 57254,
- "tokens_in": 13849,
- "tokens_out": 4118,
- "cost_usd": 0.0344,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 70839,
+ "tokens_in": 17202,
+ "tokens_out": 6328,
+ "cost_usd": 0.0977,
  "usage": {
-  "prompt_tokens": 13849,
-  "completion_tokens": 4118,
-  "total_tokens": 17967,
+  "prompt_tokens": 17202,
+  "completion_tokens": 6328,
+  "total_tokens": 23530,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3272,
+   "reasoning_tokens": 4652,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Turkish translation needs corrections where it changes what readers are asked to do, obscures the definition of a confirmatory finding, or makes a finding harder to identify.",
+ "verdict": "Publish only after the fixes below. The translation changes the scope of the title, turns “many” into “most,” and makes some of the guide’s instructions for checking AI answers less precise. The citation also needs to retain the exact English page title.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 5,
-   "problem": "“Baştan sona” adds a start-to-finish requirement, “sayfanın yanıtlamadığı” loses the reader-specific qualification in “didn't answer for you,” and “kendi örüntülerinizi” can mean patterns belonging to the reader rather than patterns the reader identifies in the data.",
-   "fix": "Çalışmalarımızdan herhangi birini ChatGPT, Claude veya kendi bilgisayarınızda çalışan bir yapay zekâ asistanıyla ele alabilirsiniz. Çalışmayı size uygun bir dille anlattırın, sayfada yanıtını bulamadığınız soruları sorun, verileri ayrıntılı biçimde inceleyin ve verilerde kendi başınıza örüntüler arayın."
+   "segment": 1,
+   "problem": "“Çalışmalarımızı” asks whether AI can explain the project’s studies collectively, rather than one of them.",
+   "fix": "Bir yapay zekâya çalışmalarımızdan birini açıklatabilir misiniz?"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 7,
-   "problem": "“Araştırmamızın nasıl kullanılacağı, ampirik bir bulgu değil” makes the non-finding qualification apply to how the research is used, rather than to the guide itself.",
-   "fix": "<b>Bu metin ampirik bir bulgu değil, araştırmamızı nasıl kullanacağınıza ilişkin bir rehberdir.</b>"
+   "segment": 4,
+   "problem": "“Çalışmalarımızı” drops the title’s explicit reference to one study.",
+   "fix": "Bir yapay zekâya çalışmalarımızdan birini açıklatabilir misiniz?"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 11,
-   "problem": "“Bulgudan gündelik bir örnek ver” asks for an example drawn from the finding rather than an everyday example that illustrates it.",
-   "fix": "\"Bulguyu açıklayan gündelik hayattan bir örnek ver.\""
+   "segment": 6,
+   "problem": "“Bitcoin'de yeniymişim” is an unnatural calque that leaves it unclear whether the reader is new to learning about Bitcoin or new to using it. The prompt is asking for a beginner-level explanation.",
+   "fix": "\"Bunu Bitcoin'i yeni öğrenmeye başlamışım gibi anlat\""
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Bulgunun kimliğini ver” does not clearly ask for the finding's reference identifier; readers may take it to mean identifying or describing the finding.",
-   "fix": "bir bulguyu aktarırken bulgunun kimlik kodunu belirt"
+   "segment": 9,
+   "problem": "“Kendi örüntülerinizi” makes the patterns sound like the reader’s own patterns. The English invites the reader to look independently for patterns in the study data.",
+   "fix": "Verileri ayrıntılı biçimde inceleyin ve bu verilerde kendi başınıza örüntüler arayın."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 27,
-   "problem": "“Bir öngörüye karşı ve karar kurallarıyla sınanmış” obscures the relationship: the prediction is what the finding is tested against, and the decision rules govern the test.",
-   "fix": "<b>Doğrulayıcı</b>, bir öngörüye göre, karar kuralları uygulanarak sınanmış demektir; hem öngörü hem de karar kuralları doğrulama testi yapılmadan önce belirlenmiştir."
+   "segment": 11,
+   "problem": "“Bitcoin'de yeniymişim” does not clearly express that the explanation should assume beginner-level knowledge of Bitcoin.",
+   "fix": "\"Bunu Bitcoin'i yeni öğrenmeye başlamışım gibi anlat.\""
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 32,
-   "problem": "“Bulgu kimliklerini alıntıla” does not make clear that the assistant must reproduce the findings' reference identifiers from the file.",
-   "fix": "bulguların kimlik kodlarını dosyada geçtiği biçimiyle belirt"
+   "segment": 13,
+   "problem": "“Bulgudan gündelik bir örnek ver” can ask for an example taken from the finding itself, whereas the English asks for an everyday example that illustrates it.",
+   "fix": "\"Bulguyu gündelik hayattan bir örnekle açıkla.\""
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 47,
-   "problem": "“Bitcoin yuvarlama çalışması” can sound like a study about rounding bitcoin itself rather than a study of round amounts in Bitcoin data.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">Bitcoin verilerindeki yuvarlak tutarları inceleyen çalışmanın 1 numaralı bulgusu</a>"
+   "segment": 16,
+   "problem": "“Bitcoin'de yeniymişim” obscures the intended knowledge level in the first example prompt.",
+   "fix": "\"Bunu Bitcoin'i yeni öğrenmeye başlamışım gibi anlat.\""
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Çıktı (output) tutarı” interprets “output size” specifically as a monetary amount. The English leaves the dimension of size unspecified.",
+   "fix": "örneğin başka bir yıl, farklı bir çıktı büyüklüğü ya da başka bir sayım yöntemi"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Bulgunun kimliğini ver” is a literal rendering that does not clearly ask the assistant for the finding’s reference ID.",
+   "fix": "bir bulguyu belirtirken bulgu kodunu da ver"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Kanıt etiketleri” suggests proof labels. These labels distinguish the basis for different findings, including exploratory and interpretive ones, rather than indicating that each finding is proven.",
+   "fix": "bulguların dayanağını belirten etiketleri birbirine karıştırma"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Bir öngörüye karşı ve karar kurallarıyla sınanmış” can sound as though the test was opposed to the prediction. The prediction and decision rules were the pre-specified basis for the test.",
+   "fix": "<b>Doğrulayıcı</b>, bir bulgunun, doğrulama testi yapılmadan önce belirlenmiş bir öngörü ve karar kuralları esas alınarak sınandığı anlamına gelir."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Bunların çoğu” says that a majority of those models cannot browse the web. “Many of which” does not establish a majority.",
+   "fix": "bu modellerin birçoğu web'de gezinemez"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Bulgu kimliklerini alıntıla” does not clearly tell the assistant to reproduce the reference codes the reader needs to look up the findings.",
+   "fix": "\"Yalnızca bu dosyaya dayanarak yanıtla; bulgu kodlarını aynen yaz; sorumun yanıtı çalışmada yoksa bunu bana söyle.\""
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "After several generic instructions about study files, “bu çalışma için” can refer to whichever study the reader has open. The approximately 1,800 words refer to the example study introduced earlier.",
+   "fix": "Örnek verilen çalışmanın dosyası yaklaşık 1.800 sözcük uzunluğundadır; güncel her modelin işleyebileceği kadar kısadır."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Bitcoin yuvarlama çalışması” can sound like a study that rounds bitcoin values itself. The link points to a study about whether recorded bitcoin amounts correspond to round values.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">Bitcoin tutarlarının yuvarlak değerlere denk gelip gelmediğini inceleyen çalışmadaki Bulgu 1</a>"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Kanıt etiketi” presents an evidence label as a proof label, obscuring the distinction between evidentiary categories in the cross-study file.",
+   "fix": "yayımlanmış her bulguyu, dayanağını belirten etiket, durumu, sınırlılıkları ve ölçüt tanımlarımızla birlikte tek bir düz metin dosyasında listeler"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 73,
+   "problem": "The citation replaces the exact English page title with “Bir yapay zekâya çalışmalarımızı açıklatabilir misiniz?” The glossary requires the original title followed by the Turkish translation in square brackets.",
+   "fix": "The Economic Node (2026). Can you ask an AI to explain one of our studies? [Bir yapay zekâya çalışmalarımızdan birini açıklatabilir misiniz?]. Rehber. https://theeconomicnode.com/methods/notes/asking-an-ai-about-a-study/"
   }
  ],
  "could_not_verify": [
-  "The script and example answer referenced in segments 48–50 were not supplied, so the displayed output could not be checked against them."
+  "The example answer referred to in segments 51–52 and the Python script introduced in segment 50 were not included, so their reproduction could not be checked.",
+  "The study pages themselves were not supplied, so the button labels and linked titles could not be checked against what readers see on those pages."
  ],
  "responses": {}
 }

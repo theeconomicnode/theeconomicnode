@@ -193,7 +193,8 @@ def long_date(iso):
 
 
 # The sections the narrated video reads (cut "top"), matched on the h2 text; a page's other sections are left out.
-VIDEO_SECTIONS = ('The finding in one sentence', 'In 30 seconds', 'What it means')
+VIDEO_SECTIONS = ('The finding in one sentence', 'In 30 seconds', 'What it means', 'What this means for you')
+# 'What it means' is the older heading of the same section (VOICE.md renamed it); a page carries one of the two.
 
 
 def top_blocks(blocks):

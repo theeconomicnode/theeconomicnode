@@ -3,11 +3,14 @@
 postcards.py: big-number cards for queued bank posts (founder, Dec 20, 2026: the reader simulation found a card with one
 big number and one plain line stopped 10 of 12 readers, a text-only post 0.6; distribution/READING-ORDER.md "Social posts").
 
-  python3 tools/distribute/postcards.py build      render every card in distribution/postcards.toml and attach it
+  python3 tools/distribute/postcards.py build [NAME ...]   render every card in distribution/postcards.toml (or only the named ones) and attach it
   python3 tools/distribute/postcards.py check      every card file exists, its numbers are on the published page
 
 Each [[card]] in distribution/postcards.toml names a queued post (id), its study (slug) and the card's sentence (the post's own
-claim: a plain-sentence card, social voice rule S4); with a `number` and `caveat` it is the older big-number discovery card. build renders the PNG with tools/cards/card.py (the discovery card), writes it to the post folder (card.png, what
+claim: a plain-sentence card, social voice rule S4); with a `number` and `caveat` it is the older big-number discovery card.
+With `picture` ("dots" or "bars"), `title`, `sub`, `limit` and [[card.rows]] it is a PICTURE card: the post's own numbers drawn as
+a picture (founder, December 23, 2026: "the graphic should be the most interesting part of the post"). New cards are picture
+cards whenever the post has two or three figures to compare; a plain-sentence card is for a post with no figure to draw. build renders the PNG with tools/cards/card.py (the discovery card), writes it to the post folder (card.png, what
 Bluesky, Nostr and X upload) and to static/social/<name>.png (the public address https://theeconomicnode.com/social/<name>.png
 that Instagram and Threads fetch; the site build copies static/), and sets the post's image to it. Figures on a card must be on
 the study's published page (the same rule as bank cards). The founder approves every card in the post pull request.
@@ -31,6 +34,9 @@ def spec_of(c):
     sd = bank.study_dir(c['slug'])
     import json
     st = json.load(open(os.path.join(sd, 'study.json'), encoding='utf-8'))
+    if c.get('picture'):   # a picture card: the post's own numbers as dots or bars (card.py picture_card)
+        return {k: c.get(k) for k in ('title', 'sub', 'picture', 'scale', 'whole', 'total', 'rows', 'limit')} | {
+            'source': c.get('source') or st.get('title') or c['slug'], 'url': f'{SITE}/research/{c["slug"]}/'}
     return {'number': c.get('number'), 'sentence': c['sentence'], 'caveat': c.get('caveat'),
             'title': c.get('title') or st.get('title') or c['slug'], 'version': st.get('version'),
             'url': f'{SITE}/research/{c["slug"]}/'}
@@ -40,10 +46,13 @@ def problems(c):
     import bank
     E = []
     page = bank.page_text(c['slug'])
-    for k in ('number', 'sentence', 'caveat'):
-        if not c.get(k):
+    texts = {k: c.get(k) for k in ('number', 'sentence', 'caveat', 'title', 'sub', 'limit')}
+    for i, r in enumerate(c.get('rows') or []):
+        texts[f'row {i + 1}'] = f'{r.get("label", "")} {r.get("big", "")} {r.get("small", "")}'
+    for k, v in texts.items():
+        if not v or (k == 'title' and not c.get('picture')):
             continue
-        miss = bank.missing_numbers(c[k], page)
+        miss = bank.missing_numbers(v, page)
         if miss:
             E.append(f'{c["id"]}: {k} has figures not on the published page: {", ".join(miss)}')
     return E
@@ -61,7 +70,8 @@ def mismatches(c):
     text = parts[0].get('text', '')
     fig = re.compile(r'\d[\d,.]*%?')
     said = {n.rstrip('.,') for n in fig.findall(text)}   # whole figures: "2%" is not in a post that only says "22%"
-    miss = [n for n in (x.rstrip('.,') for x in fig.findall(c.get('number') or '')) if n not in said]
+    big = ' '.join([c.get('number') or ''] + [str(r.get('big', '')) for r in c.get('rows') or []])
+    miss = [n for n in (x.rstrip('.,') for x in fig.findall(big)) if n not in said]
     return [f'{c["id"]}: the card\'s big line has {", ".join(miss)}, which the post\'s first part does not say; a card repeats '
             'the post\'s own claim (PLAYBOOK 7f rule 7)'] if miss else []
 
@@ -84,15 +94,16 @@ def attach(post_path, name, alt, url):
     open(post_path, 'w', encoding='utf-8').write(s)
 
 
-def build():
+def build(only=()):
     import card as C
+    cards = [c for c in load() if not only or c['id'] in only or c['name'] in only]
     errs = []
-    for c in load():
+    for c in cards:
         errs += problems(c)
     if errs:
         print('\n'.join(errs)); return 1
-    for c in load():
-        doc, size, alt = (C.discovery_card if c.get('number') else C.sentence_card)(spec_of(c))
+    for c in cards:
+        doc, size, alt = (C.picture_card if c.get('picture') else C.discovery_card if c.get('number') else C.sentence_card)(spec_of(c))
         qdir = os.path.join(ROOT, 'distribution', 'queue', c['id'])
         pub = os.path.join(ROOT, 'static', 'social')
         os.makedirs(pub, exist_ok=True)
@@ -119,4 +130,4 @@ def check():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
-    sys.exit(build() if cmd == 'build' else check() if cmd == 'check' else print(__doc__) or 2)
+    sys.exit(build(sys.argv[2:]) if cmd == 'build' else check() if cmd == 'check' else print(__doc__) or 2)

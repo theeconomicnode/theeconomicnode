@@ -1,48 +1,41 @@
 {
  "page": "/subscribe/",
  "lang": "de",
- "translation_sha256": "d47144ca00f289621a30de2ff8dd2ec8f8e3a9273cd0ec24266c16dfcd2ba99a",
- "source_sha256": "7be2df15ba16278f79ea8d3a12dad8e13c74e23b1e67fdef26efd7631afb9658",
- "round": 2,
+ "translation_sha256": "f03bf362939275023baecc5075033a6bcd9a3ac82f809bd853588c0b7c45d33f",
+ "source_sha256": "12ce453468371fc3f815f12e317c3d4a24a333e8070a6753b994e5ac1d368209",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 40041,
- "tokens_in": 9359,
- "tokens_out": 1224,
- "cost_usd": 0.0155,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51887,
+ "tokens_in": 12241,
+ "tokens_out": 1011,
+ "cost_usd": 0.0346,
  "usage": {
-  "prompt_tokens": 9359,
-  "completion_tokens": 1224,
-  "total_tokens": 10583,
+  "prompt_tokens": 12241,
+  "completion_tokens": 1011,
+  "total_tokens": 13252,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1006,
+   "reasoning_tokens": 879,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The German should make clear that the project uses Bitcoin to study money and that only the English version is official.",
+ "verdict": "Only after the fix below. The German version should preserve the English source’s explicit statement about which version is official.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 4,
-   "problem": "“Geld über Bitcoin verstehen” can sound as though the page is about money handled via Bitcoin. The English presents Bitcoin as a way to understand money.",
-   "fix": "Geld am Beispiel von Bitcoin verstehen, Befund für Befund."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Die englische Version ist die maßgebliche” says that the English version takes precedence, but leaves open whether the translations are also official. The English identifies only the English version as official.",
-   "fix": "Nur die englische Fassung ist offiziell."
+   "segment": 21,
+   "problem": "“Die englische Version ist die maßgebliche” says the English version takes precedence, but does not state that it is the official version.",
+   "fix": "Die englische Version ist die offizielle Fassung."
   }
  ],
  "could_not_verify": [],
