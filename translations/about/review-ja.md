@@ -1,24 +1,24 @@
 # Translation review: /ja/about/
 
-Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `1f0771dd8320db78547b5ff19fe86d678129c10244b380ed548610196c201bd0`; 11227 tokens in, 1437 out; about $0.04.
-
-Segments reviewed this round: [16, 20] (flagged last round or edited since; the others had no finding and were not changed).
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `e062eb3d373a1300b9776f1062169e64b262a52bf048b45050f68ece6884104d`; 15953 tokens in, 5449 out; about $0.09.
 
 ## Verdict
 
-Only after the fixes below. The translation should distinguish decisions referred to the Founder from delegated authority, preserve the distinction between AI review and individual checks, and state plainly that funders and clients have no decision-making authority over the research.
+Only after the fixes below. The translation should state the founder’s current holdings and the limits on funder and client control more explicitly, and preserve the scope of the testing and timestamp disclosures.
 
 ## Findings
 
-- **F1** (major, segment 16): 「自らに委ねられた」 suggests that design authority was delegated to the Founder. The English says the Founder makes the design decisions brought to them for a decision.  
-  Proposed fix: 創設者兼研究ディレクターは、私たちが公開するものに責任を負います。また、判断を求められた設計上の事項について決定を下します。
-- **F2** (major, segment 16): 「研究を点検する」 uses the same term as 「実際に受けた点検」, making the broader AI review sound like the individual checks listed for each study.  
-  Proposed fix: 研究をレビューする AI システムは、二つ目の別の開発元のものです。
-- **F3** (major, segment 20): 「研究の方法、知見、公開を支配することは決してありません」 can be read as ruling out outright domination while leaving room for some decision-making control. The English rules out funder or client control over all three.  
-  Proposed fix: 資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、研究の方法、知見、公開に関する決定権は一切ありません。
-- **F3@r3** (major, segment 39): 「経済学のより広い範囲に示唆しうる」 makes the broader scope of economics sound like the recipient of a suggestion, rather than the context in which the Bitcoin evidence might have implications.  
-  Proposed fix: その証拠が経済学のより広い文脈で示唆しうること
+- **F1** (major, segment 19): 「ビットコイン関連企業にも投資しています」 can describe an investment activity without clearly disclosing that the founder currently holds investments in those companies.  
+  Proposed fix: 創設者の保有資産には、ビットコインに加え、ビットコイン関連企業への投資も含まれます。
+- **F2** (critical, segment 20): 「研究の方法、知見、公開を支配することは決してありません」 can be read as ruling out domination while still allowing funders or clients to make some of those decisions. The English rules out their control over all three.  
+  Proposed fix: 資金提供者やクライアントは問いを提案したり調査に資金を提供したりできますが、研究の方法、知見、公開について決定権を持つことはありません。
+- **F3** (major, segment 24): 「検定の計画」 suggests a plan specifically for formal statistical tests. The English says “test plan” without that restriction, and the heading correctly uses 「テスト」.  
+  Proposed fix: 各研究のテスト計画は、結果を確認するための実行に先立って文書化・固定され、研究とともに公開されます。
+- **F4** (major, segment 24): In 「記録した場合（タイムスタンプ）」, the parenthesis follows the condition rather than the dated proof. This obscures what the timestamp is.  
+  Proposed fix: 計画の日付入りの証明（タイムスタンプ）をビットコインの公開台帳にも記録した場合は、その証明でいつ記録したかを確認できます。
+- **F5** (major, segment 47): 「固定した検定の計画は現在稼働しています」 both narrows the tests to formal statistical tests and makes the plans themselves sound like running software. The point is that the fixed plans are already being put into practice.  
+  Proposed fix: 現在、フルノードを稼働させ、データをスキャンし、固定済みの計画に沿ってテストを実施しています。
 
 ## Could not verify
 
-Nothing listed.
+- Segment 18: The English phrase “an early-stage investor in Bitcoin and technology companies” does not unambiguously say whether “Bitcoin” is a separate investment or modifies “companies.” The Japanese can likewise be read as referring to bitcoin itself and technology companies; the intended scope needs author confirmation.

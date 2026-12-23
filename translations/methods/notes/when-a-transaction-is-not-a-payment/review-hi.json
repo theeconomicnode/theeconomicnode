@@ -1,85 +1,144 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "hi",
- "translation_sha256": "e9a4b7a234a0f5268cd775e271c8f1a5a86bd1634dd37a1df687966c9fc56a9a",
- "source_sha256": "5d45784438aacde74eb5cf1aa64b91ed80215489b89cbffc84936e358e842311",
- "round": 3,
+ "translation_sha256": "716df6e1d7339a1e719c824a9c3028524686ce1ead4dec210c3c7142015a6df5",
+ "source_sha256": "51ce55dabcea20cb5bb559f8759ad406aabaccef7e3421682d037eee772e5563",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 44887,
- "tokens_in": 9013,
- "tokens_out": 2331,
- "cost_usd": 0.0207,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 77397,
+ "tokens_in": 16269,
+ "tokens_out": 6473,
+ "cost_usd": 0.0973,
  "usage": {
-  "prompt_tokens": 9013,
-  "completion_tokens": 2331,
-  "total_tokens": 11344,
+  "prompt_tokens": 16269,
+  "completion_tokens": 6473,
+  "total_tokens": 22742,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2028,
+   "reasoning_tokens": 4690,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The reported percentages should clearly refer to eligible outputs, and the translation should explicitly state that counting change reduces precision.",
+ "verdict": "Only after the fixes below. The Hindi description drops the fact that the record is public, and the body makes several key distinctions unclear: spending versus paying, what can be inferred about change, and why using change-detection rules could introduce a trend.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“सभी आउटपुट में से” can make the reported percentages read as shares of all on-chain outputs, rather than shares of the eligible outputs in the table described in segment 17.",
-   "fix": "पात्र आउटपुट में से बैच श्रेणी के लेनदेन वाले आउटपुट का हिस्सा 2013 में 16% से बढ़कर 2021 में 42% हो गया, फिर 2025 में घटकर 30% रह गया।"
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Bitcoin के रिकॉर्ड” omits “public.” In this standalone description, “सिक्के हिला सकता है” suggests physically moving coins and does not explain that each coin is a separate piece of bitcoin. “भेजने वाले को ही लौटा सकता है” also leaves out what is returned.",
+   "fix": "बिटकॉइन के सार्वजनिक रिकॉर्ड में दर्ज राशियाँ भुगतान क्यों नहीं हैं: एक लेनदेन कई लोगों को भुगतान कर सकता है, भेजने वाले को ही रकम लौटा सकता है, या बस आपके अपने सिक्के (बिटकॉइन के अलग-अलग हिस्से) एक जगह से दूसरी जगह भेज सकता है।"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 30,
-   "problem": "“इस चुनाव की कीमत सटीकता है” leaves the direction of the trade-off unclear. The English says that this choice makes the measure less precise.",
+   "segment": 5,
+   "problem": "At first use, “भुगतान और चेंज” leaves “चेंज” open to the everyday Hindi readings of loose change or a modification. Here it means an amount returned to the sender.",
+   "fix": "भुगतान से अक्सर दो राशियाँ बनती हैं: भुगतान की राशि और चेंज (भेजने वाले को लौटने वाली बाकी राशि)।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“हर माप यह अंतर साथ लेकर चलता है” does not clearly convey that every measure built from the record has the same limitation: it cannot tell which recorded amounts are payments.",
+   "fix": "इस रिकॉर्ड पर आधारित हर माप की भी यही सीमा है"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "In the bracketed study title, “bitcoin में आँका जाता है” suggests valuation or estimation rather than the currency in which a price is set.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“चेन” first appears without the required gloss, so a reader unfamiliar with Bitcoin may not know that the heading refers to Bitcoin’s public record.",
+   "fix": "बिटकॉइन की चेन (सार्वजनिक रिकॉर्ड) असल में क्या दर्ज करती है"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“आउटपुट खर्च करता है” lacks the first-use gloss for “spent.” In ordinary Hindi, “खर्च” suggests paying for something, which is precisely what the note says cannot be inferred.",
+   "fix": "एक बिटकॉइन लेनदेन में पहले के आउटपुट खर्च होते हैं (यानी उनकी राशि चेन पर आगे भेजी जाती है, ज़रूरी नहीं कि किसी को भुगतान किया जाए)। ये आउटपुट उस लेनदेन के इनपुट होते हैं, और लेनदेन नए आउटपुट बनाता है।"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“sats” is used for the first time without defining the unit, leaving readers unfamiliar with Bitcoin unable to place the amounts in the example.",
+   "fix": "“100,000 sats के एक सिक्के से” की जगह “100,000 sats (एक sat बिटकॉइन का सौ मिलियनवाँ हिस्सा है) के एक सिक्के से” लिखें।"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“कौन सा, यदि कोई है” can be read as questioning whether either of the two recorded outputs exists. “If either” qualifies whether either output represents a payment, not whether the outputs exist.",
+   "fix": "हो सकता है एक ही भुगतान का इरादा हो, लेकिन चेन दो आउटपुट दर्ज करती है। वह यह नहीं बता सकती कि उनमें से कोई आउटपुट भुगतान दर्शाता भी है या नहीं, और अगर हाँ, तो कौन-सा।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“अपने ही वॉलेट के बीच” reads as singular and obscures that this example is a transfer between two or more wallets belonging to the same person.",
+   "fix": "अपने ही वॉलेटों के बीच"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Lightning” is not glossed at first use, and “कस्टोडियल खातों” leaves it unclear that these are accounts managed by a service. These terms identify the two kinds of payments that do not appear directly on the chain.",
+   "fix": "और कुछ भुगतान चेन पर दर्ज ही नहीं होते: Lightning (चेन के बाहर बिटकॉइन भुगतान का एक नेटवर्क) पर या किसी सेवा की देखरेख वाले खातों के भीतर किए गए भुगतान केवल उन लेनदेन के ज़रिए दिखते हैं जो उनके लिए रकम उपलब्ध कराते हैं या उनका निपटान करते हैं।"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“गोल राशियों” suggests a physical shape rather than amounts that are round numbers. It also breaks the connection to “राउंड फ़िगर” later in the note.",
+   "fix": "राउंड फ़िगर वाली राशियों पर किए गए अध्ययन की दैनिक तालिका"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“एक रुझान जोड़ देगा” turns the conditional “would introduce a trend of its own” into a future claim. The trend is a consequence that would arise if the researchers used these guesses.",
+   "fix": "पहला, ये अनुमान ही हैं: आधुनिक वॉलेट इन्हें नाकाम करने के उपाय करते हैं, और वॉलेट सॉफ़्टवेयर बदलने के साथ इनकी त्रुटि दरें भी समय के साथ बदलती हैं। अगर हम इन अनुमानों का इस्तेमाल करते, तो त्रुटि दरों में बदलाव से हमारे माप में एक अलग रुझान आ जाता।"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“इस चुनाव की कीमत सटीकता है” does not clearly say what is lost. The English explicitly says that the choice makes the measure less precise.",
    "fix": "इस चुनाव से माप की सटीकता घटती है।"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“प्रमाण” can be read as proof, raising the threshold above the English “evidence” for when the authors use “payments” or “people.”",
+   "fix": "हम <b>आउटपुट</b> और <b>लेनदेन</b> लिखते हैं, “भुगतान” या “लोग” नहीं, जब तक कि साक्ष्य चेन पर दर्ज जानकारी से ज़्यादा न बताते हों।"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 43,
+   "problem": "The bracketed title repeats “bitcoin में आँका जाता है,” which suggests valuation or estimation rather than the currency in which a price is set.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सारी कीमतें डॉलर में तय होती हैं?]"
   }
  ],
  "could_not_verify": [
-  "The table rows and the body of the Python script were not included in the supplied segments."
+  "Whether the bracketed Hindi title in segments 9 and 43 matches the title on the linked Hindi study page.",
+  "Whether “यह क्या नहीं दिखाता” in segment 36 exactly matches the heading used on the Hindi study pages."
  ],
- "responses": {
-  "F1": "rejected: the English itself says 'share of outputs in batch-shaped transactions' and the Hindi matches, with the same 16%, 42%, 30% figures; the table context is in the preceding segments; no number or meaning error; round 3.",
-  "F2": "rejected: 'इस चुनाव की कीमत सटीकता है' renders 'This choice costs precision' directly; round 3."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "937af577d5e2f501d4d2a518dc77b41b3fad99f4771890ef1944e74d96dd5519",
-   "date": "2026-12-21",
-   "segments": 11,
-   "delta": [
-    1,
-    4,
-    5,
-    6,
-    8,
-    9,
-    19,
-    43,
-    49,
-    50,
-    58
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "2ad7382530db9bf63c5754bdf0b5fa41c182c918884b51d1ed9c36066b019d61",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
-  }
- ]
+ "responses": {}
 }

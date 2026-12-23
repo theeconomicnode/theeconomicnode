@@ -1,0 +1,115 @@
+{
+ "page": "/methods/notes/why-we-timestamp-protocols/",
+ "lang": "id",
+ "translation_sha256": "ed5a75c5ef1ebefeb3c7cd2741262556fc4e5e1d97a54272f1a1f31b8a074353",
+ "source_sha256": "94c24b3e19fa6d3f2eb73fb2d908dc907b009a166dddcdac20dfcda08caafca0",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 68007,
+ "tokens_in": 16184,
+ "tokens_out": 5906,
+ "cost_usd": 0.0914,
+ "usage": {
+  "prompt_tokens": 16184,
+  "completion_tokens": 5906,
+  "total_tokens": 22090,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4583,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description misstates what the note explains about proof, and the translation needs to make clear when a change triggers relabelling and what a timestamp made after a test can establish. The citations also need to retain the English titles.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Apa buktinya” asks what the evidence is, not what timestamping proves. The standalone description also leaves “putaran konfirmasi” unexplained.",
+   "fix": "Mengapa kami mencatat pengujian tiap studi sebelum menjalankan pengujian untuk mengonfirmasi hasil dan mengapa kami memberi cap waktu pada catatan itu di Bitcoin; apa yang dibuktikan oleh cap waktu itu; dan dalam hal apa praktik kami belum memadai."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Tidak dikendalikan kedua belah pihak” can mean the two sides do not jointly control the person. The English rules out control by either side.",
+   "fix": "dengan tanggal yang dicap oleh seseorang yang tidak berada di bawah kendali pihak mana pun dalam pertandingan itu"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Perubahan setelah dibekukan” leaves the subject of “dibekukan” unstated, so the heading can read as though the changes themselves were frozen.",
+   "fix": "Perubahan setelah protokol dibekukan"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Setelah hasil terlihat” can mean after the results became visible. The English makes seeing the results the trigger for logging the change and relabelling the analysis.",
+   "fix": "Setiap perubahan yang dibuat setelah hasil dilihat akan dicatat, dan analisis yang terdampak akan diberi label ulang sebagai eksploratif."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Memeriksanya terhadap Bitcoin” is a literal rendering that obscures what readers can check the materials against: Bitcoin’s record.",
+   "fix": "sehingga siapa pun dapat memeriksanya dengan merujuk pada catatan Bitcoin."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Adakah yang dihargai dalam bitcoin, atau semuanya dolar?” replaces the English study title instead of retaining it and adding the Indonesian translation in brackets. “Dihargai” can also mean ‘valued’ rather than ‘priced.’",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Adakah yang ditetapkan harganya dalam bitcoin, atau semuanya dalam dolar?]"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“Penjalanan” and “penjalanannya” do not clearly identify the confirming test run. That obscures the timeline of when the protocols were frozen, when the timestamps were made, and when a run may now begin.",
+   "fix": "Replace “sepuluh detik sebelum penjalanan” with “sepuluh detik sebelum pengujian konfirmasi dimulai”; “setelah penjalanan” with “setelah pengujian itu selesai”; “setelah penjalanannya” with “setelah pengujian masing-masing selesai”; “apakah cap waktunya datang sebelum atau sesudah penjalanan” with “apakah cap waktunya dibuat sebelum atau sesudah pengujian”; and “penjalanan tidak dapat dimulai” with “pengujian konfirmasi tidak dapat dimulai”."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“Sudah ada pada tanggal yang lebih akhir tersebut” leaves the deadline implied. The proof establishes only that the protocol existed no later than that later date, not exactly when it came into existence.",
+   "fix": "Bukti itu hanya menunjukkan bahwa protokol tersebut sudah ada paling lambat pada tanggal yang lebih akhir itu."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 39,
+   "problem": "The first use of “dibelanjakan” lacks the required gloss. Readers could take the title to be about purchases rather than bitcoin being moved.",
+   "fix": "At first use, write “dibelanjakan (dipindahkan, tidak harus sebagai pembayaran)”."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 45,
+   "problem": "The linked study title “Adakah yang dihargai dalam bitcoin, atau semuanya dolar?” omits the English title required for citations to the project’s own pages.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Adakah yang ditetapkan harganya dalam bitcoin, atau semuanya dalam dolar?]"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 60,
+   "problem": "The recommended citation replaces “Why do we fix our tests before we see the results?” with its Indonesian translation, leaving out the original title.",
+   "fix": "The Economic Node (2026). Why do we fix our tests before we see the results? [Mengapa kami menetapkan uji sebelum melihat hasilnya?]. Catatan metode. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 39: The English title alone does not specify whether “more or less” means frequency, amount, or another measure. The Indonesian “lebih sering atau lebih jarang” selects frequency; the supplied material does not establish whether that is the intended reading."
+ ],
+ "responses": {}
+}

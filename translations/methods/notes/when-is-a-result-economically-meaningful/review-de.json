@@ -1,105 +1,129 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "de",
- "translation_sha256": "250b010c4d0bd528327dc569eb058902a565b608aea6b1cb14979ce9d3a19d5c",
- "source_sha256": "e729fcea08e5004cbac2ec1893e4e31b22d21ea804903d92fe5e5af2fc5fc9ed",
- "round": 3,
+ "translation_sha256": "116af3adb3cccb6151231edb1988c82b0f52b019d91d2dbd5e8cd746661bfd9e",
+ "source_sha256": "51c7d3e2acdf9cbd46f000f98e3acc40919916f86d1bcbb650d95f033516c5a6",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34510,
- "tokens_in": 8221,
- "tokens_out": 3808,
- "cost_usd": 0.0273,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65865,
+ "tokens_in": 15429,
+ "tokens_out": 5442,
+ "cost_usd": 0.0853,
  "usage": {
-  "prompt_tokens": 8221,
-  "completion_tokens": 3808,
-  "total_tokens": 12029,
+  "prompt_tokens": 15429,
+  "completion_tokens": 5442,
+  "total_tokens": 20871,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3155,
+   "reasoning_tokens": 3889,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish more clearly between setting the effect threshold and documenting what the test can detect, and to preserve what a result can establish without implying that it resolves an open question.",
+ "verdict": "Only after the fixes below. The translation needs to state the comparison factors unambiguously, distinguish the result of excluding coins from a decline observed over time, and preserve the specific limits on what the tests can establish.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Vor der Dateneinsicht legen wir den kleinsten bedeutsamen Effekt fest und was der Test erkennen kann” omits the explicit reference to the studies and makes it sound as though detection capability is set by choice, just like the effect threshold.",
-   "fix": "Warum ein statistisch reales Ergebnis nicht genügt: Wie wir in unseren Studien vor der Dateneinsicht den kleinsten bedeutsamen Effekt festlegen und festhalten, was der Test nachweisen kann."
+   "problem": "In the standalone description, „statistisch reales Ergebnis“ does not clearly convey statistical detectability, and „legen wir“ drops the explicit scope „our studies“.",
+   "fix": "Warum ein statistisch nachweisbares Ergebnis allein nicht genügt: Wie wir für unsere Studien vor der Dateneinsicht festlegen, welcher Effekt gerade noch bedeutsam wäre und was der Test erkennen kann."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "“Das besagt nur” adds an exclusive claim about what statistical significance can tell us. The English states what it does tell us and then rules out one specific inference: that the difference is large enough to matter.",
-   "fix": "Das besagt, dass sich die Daten nur schwer mit der Annahme vereinbaren lassen, es gebe gar keinen Unterschied."
+   "severity": "critical",
+   "segment": 6,
+   "problem": "„Um das Zweifache“ can be read as a change by twice the starting amount rather than a change by a factor of two. „Die gemessene Änderung lag bei etwa dem Achtfachen“ leaves the same distinction unclear for the measured factor.",
+   "fix": "<b>Zum Beispiel:</b> Eine Studie legte vorab fest, dass sich ein Abstand um mindestens den Faktor zwei ändern musste, damit das Ergebnis die Schwelle erreichte. Der gemessene Faktor lag bei etwa acht, sodass die Schwelle erreicht war."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 9,
-   "problem": "“auf der Chain” uses jargon in place of the glossary term “Blockchain,” even though this sentence defines which coins make up the full population.",
-   "fix": "Wenn eine Studie jeden Coin auf der Blockchain zählt, gibt es keine größere Grundgesamtheit, aus der die Daten gezogen wurden:"
+   "segment": 6,
+   "problem": "„Dieses knappe Verfehlen wurde als nicht erfüllt berichtet“ makes the near miss, rather than the threshold requirement, the thing that was not met.",
+   "fix": "Die Senkung blieb knapp unter der Schwelle; die Anforderung wurde daher als „nicht erfüllt“ ausgewiesen."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 10,
-   "problem": "“klären, was wir nicht verstehen” can mean resolving what we do not understand. The English gives a separate criterion: a result can establish where our understanding is incomplete without closing that gap.",
-   "fix": "Es muss unser Verständnis wesentlich verbessern oder in substanzieller Weise aufzeigen, wo die Grenzen unseres Verständnisses liegen (<a href=\"/methods/\">wie unsere Methoden funktionieren</a>)."
+   "severity": "critical",
+   "segment": 9,
+   "problem": "„Das besagt nur, dass …“ adds an exclusive limit on what the test tells the reader. The English gives one specific limit in the next sentence: the test does not say whether the difference is large enough to matter.",
+   "fix": "Das besagt, dass sich die Daten nur schwer mit der Annahme vereinbaren lassen, es gebe gar keinen Unterschied."
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 25,
-   "problem": "“ihr Test wurde daher durch diese Schranken entschieden” can read as saying that the bounds settled the question. The English says that the bounds determined how the test was decided, with an unresolved result explicitly allowed.",
-   "fix": "In dieser Studie ist für den Bestand der größten Coins kein exakter Wert bekannt; es gibt nur Schranken. Diese Schranken waren daher für die Auswertung des Tests maßgeblich, und das Protokoll sah „anhand der Schranken nicht entscheidbar“ bereits vorab als mögliches Ergebnis vor."
-  }
- ],
- "could_not_verify": [],
- "responses": {
-  "F1": "rejected: round 3, description limit leaves no room for 'unsere Studien'; the body explains who fixes the effect size and detectability.",
-  "F2": "rejected: round 3, 'Das besagt nur' keeps the contrast with the next sentence; the English meaning (significance does not show size) is preserved.",
-  "F3": "rejected: round 3, 'auf der Chain' is accepted German usage for the on-chain population; not a meaning error.",
-  "F4": "rejected: round 3, 'klären, was wir nicht verstehen' is acceptable for 'establish what we don't'; wording preference.",
-  "F5": "rejected: round 3, 'durch diese Schranken entschieden' is followed by the unresolved-by-bounds outcome in the same sentence, so the possibility of no decision is kept."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "e825f0a920a46c56a8d5aa0deade1c21441e8a6c98f51e012321fb4490a3d2a9",
-   "date": "2026-12-21",
-   "segments": 9,
-   "delta": [
-    5,
-    6,
-    8,
-    17,
-    26,
-    27,
-    32,
-    38,
-    39
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "segment": 11,
+   "problem": "„Jede Coin auf der Chain“ uses the wrong gender for „Coin“, substitutes „Chain“ for the fixed term „Blockchain“, and leaves both terms unexplained at first use. Without the coin gloss, readers may take the count to mean whole bitcoins.",
+   "fix": "Wenn eine Studie auf der Blockchain (dem öffentlichen Transaktionsregister von Bitcoin) jeden Coin (ein einzelnes Stück Bitcoin beliebiger Größe) zählt, gibt es keine größere Grundgesamtheit, aus der die Daten gezogen wurden: Der Unterschied zwischen 2015 und 2025 ist schlicht der Unterschied."
   },
   {
-   "from_translation_sha256": "175aa670dde2ca7049b43bba4f1438ae2a0651c7feeaf814c8c59dca707644a4",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "„Klären, was wir nicht verstehen“ can mean resolving what is unknown. The English distinguishes improving understanding from establishing what remains unknown.",
+   "fix": "Es muss unser Verständnis wesentlich verbessern oder in wesentlichen Punkten klären, was offenbleibt (<a href=\"/methods/\">wie unsere Methoden funktionieren</a>)."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 18,
+   "problem": "„Coin-Größe und Umschlag“ leaves the subject unnamed in a heading: the glossary requires headings that use „Coin“ to identify Bitcoin.",
+   "fix": "Ein durchgerechnetes Beispiel: Größe und Umschlag von Bitcoin-Coins"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 19,
+   "problem": "„In Coins unterschiedlicher Größe gehaltenen Bitcoin“ suggests that someone is holding the bitcoin rather than describing what the coins contain. At first use, „ausgegeben“ also needs the required gloss so readers do not take the measurement to count payments or purchases.",
+   "fix": "fragt, wie schnell die in Coins unterschiedlicher Größe enthaltenen Bitcoin ausgegeben werden (das heißt: auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung) und ob sich das über drei Zeiträume verändert hat: 2014–19, 2020–22 und 2023–25."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "„Er sank um höchstens 47,2 %“ can be read as a decline observed over time. The English attributes the difference to excluding the largest coins in the test.",
+   "fix": "Der Ausschluss der allergrößten Coins verringerte den berechneten Umschlag um höchstens 47,2 %."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "„Keine Aussage möglich“ is broader than „could not tell“: it suggests nothing can be said, rather than that the test could not determine whether an effect was present.",
+   "fix": "Nachweisfähigkeit: Wenn „nichts gefunden“ heißt „ob ein Effekt vorlag, ließ sich mit dem Test nicht feststellen“"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The reporting label „keine Aussage möglich“ makes the limitation categorical. The English rule limits the conclusion to whether the test could tell if an effect was present.",
+   "fix": "Unsere Regel lautet: Kann der Test einen Effekt von bedeutsamer Größe nicht erkennen, wird ein Nullergebnis als „ob ein Effekt vorlag, ließ sich mit dem Test nicht feststellen“ ausgewiesen, niemals als „kein Effekt“."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "„Größenverhältnisse von etwa 8 bis über 100“ reads as a ratio of the sizes of the coins themselves. In context, the numbers refer to the measured turnover ratios between coin-size groups.",
+   "fix": "die in der Exploration beobachteten Effekte (Umschlagsverhältnisse zwischen den Coin-Größengruppen von etwa 8 bis über 100)"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 27,
+   "problem": "„Durch Schranken ungeklärt“ can mean that the bounds caused the uncertainty, rather than that the bounds were insufficient to resolve the result. The wording also departs from the fixed result label „nicht geklärt“.",
+   "fix": "Der betreffende Test wurde daher anhand dieser Schranken beurteilt. Das Protokoll sah „anhand der Schranken nicht geklärt“ vorab als mögliches Ergebnis vor. Ein Ergebnis zwischen den Schranken wird als „nicht geklärt“ ausgewiesen, ohne ein eindeutiges Urteil zu erzwingen."
   }
- ]
+ ],
+ "could_not_verify": [
+  "Whether the bracketed German titles in segments 17, 19, and 32 match the titles on the linked German pages; those pages were not supplied."
+ ],
+ "responses": {}
 }

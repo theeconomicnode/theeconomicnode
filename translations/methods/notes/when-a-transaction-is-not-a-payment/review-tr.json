@@ -1,85 +1,158 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "tr",
- "translation_sha256": "084e862c5c71f75ef04bf537f7a21fed7c8609bdac28666283f42be20e5de3d3",
- "source_sha256": "5d45784438aacde74eb5cf1aa64b91ed80215489b89cbffc84936e358e842311",
- "round": 3,
+ "translation_sha256": "8c859f9579616094898fe3b6b5b7d718b1bc1778dfe8653d5ce6468b906feb89",
+ "source_sha256": "51ce55dabcea20cb5bb559f8759ad406aabaccef7e3421682d037eee772e5563",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35427,
- "tokens_in": 8825,
- "tokens_out": 2785,
- "cost_usd": 0.0227,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66836,
+ "tokens_in": 16066,
+ "tokens_out": 7505,
+ "cost_usd": 0.1072,
  "usage": {
-  "prompt_tokens": 8825,
-  "completion_tokens": 2785,
-  "total_tokens": 11610,
+  "prompt_tokens": 16066,
+  "completion_tokens": 7505,
+  "total_tokens": 23571,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 4098,
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2388,
+   "reasoning_tokens": 5520,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description omits what the measurements concern, and the discussion of change outputs leaves two key measures open to being read as currency shares.",
+ "verdict": "Only after the fixes below. The Turkish needs to preserve the scope of the title question, make the standalone description clear about money returning to the sender, and distinguish the study’s output shares from shares of money held in either currency.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“Ölçümleri bozmaları” drops “Bitcoin” and does not say how the patterns distort the measures. “Çalışmalarımızın yaklaşımı” likewise leaves implicit how the studies handle those patterns.",
-   "fix": "Zincir üzerindeki çıktılar neden ödeme değildir: para üstü, ödemelerin toplu işlenmesi, birleştirme ve kendine aktarım; bu örüntülerin Bitcoin’e ilişkin ölçümleri nasıl çarpıttığı ve çalışmalarımızda bunları nasıl ele aldığımız."
+   "segment": 1,
+   "problem": "“Her Bitcoin işlemi neden bir ödeme değildir?” can be read as asking why no Bitcoin transaction is a payment. The English asks why a Bitcoin transaction is not always a payment.",
+   "fix": "Bir Bitcoin işlemi neden her zaman ödeme değildir?"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 29,
-   "problem": "“Dolar payını ya da bitcoin payını” can be read as the proportions held or paid in each currency. Here the two shares are proportions of outputs with amounts that are round in dollars or in bitcoin, respectively.",
-   "fix": "Bu nedenle çalışma, para üstü dahil her çıktıyı sayar ve para üstünün, tutarı dolar cinsinden yuvarlak olan çıktıların payını ya da tutarı bitcoin cinsinden yuvarlak olan çıktıların payını değiştirebileceğini ve verilerden hangi çıktıların para üstü olduğunun anlaşılamadığını açıkça belirtir."
+   "segment": 2,
+   "problem": "“Bitcoin kaydındaki” drops “public,” and “göndericisine para yollayabilir” drops “back,” obscuring the example of money returning to the sender. “Coin'lerinizi taşıyabilir” also leaves the standalone reader without a gloss and can suggest physically carrying coins.",
+   "fix": "Bitcoin'in herkese açık kaydındaki tutarlar neden ödeme değildir? Bir işlem birçok kişiye ödeme yapabilir, göndericisine geri para gönderebilir ya da yalnızca kendi coin'lerinizi (size ait ayrı bitcoin parçalarını) aktarabilir."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Her Bitcoin işlemi neden bir ödeme değildir?” has the same scope ambiguity as the page title: “not every” can be read as “none.”",
+   "fix": "Bir Bitcoin işlemi neden her zaman ödeme değildir?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "In the translated study title, “yoksa her şey dolar mı?” can be read as asking whether everything is dollars, rather than whether all prices are stated in dollars.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Zincir” is not glossed at its first use, so a reader unfamiliar with Bitcoin has to infer that it means Bitcoin’s public transaction record.",
+   "fix": "Bitcoin zincirinde (herkese açık işlem kaydında) aslında ne yer alır?"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Önceki çıktıları harcar (girdileri)” gives no first-use gloss for spending. In a note about why transactions are not necessarily payments, ordinary “harcamak” can sound like paying someone.",
+   "fix": "Bir Bitcoin işleminde önceki çıktılar (işlemin girdileri) harcanır (yani içerdikleri bitcoin zincir üzerinde aktarılır; bu, mutlaka bir ödeme anlamına gelmez) ve yeni çıktılar oluşturulur."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Herhangi bir mal ya da hizmetin el değiştirip değiştirmediğini” can suggest that ownership of a service changed. The English limitation also covers whether a service was provided.",
+   "fix": "veya herhangi bir malın el değiştirip değiştirmediğini ya da bir hizmetin verilip verilmediğini"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“100.000 sats” introduces the unit without the required first-use definition, leaving a general reader unable to place the amounts in the example.",
+   "fix": "100.000 sats (bir sat, bir bitcoin'in yüz milyonda biridir) içeren bir coin'den 30.000 sats ödemek için"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Lightning üzerinden” leaves the first use of Lightning unexplained, although the distinction here depends on readers understanding that it can carry Bitcoin payments off the chain.",
+   "fix": "Lightning (Bitcoin ödemelerinin zincir dışında yapılmasını sağlayan ağ) üzerinden"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Madenciye yeni bitcoin yaratan ilk işlem” makes creation of new bitcoin sound like a necessary feature of every coinbase transaction. The exclusion is based on the transaction type, not on whether it creates new bitcoin.",
+   "fix": "coinbase işleminde (bloğun ilk işleminde; madenci işlem ücretlerini ve varsa yeni bitcoin ödülünü bu işlemle alabilir) yer almayan"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Ana sayılarını” does not clearly identify the figures highlighted by the study, and “toplu işlemleri ile diğer biçimleri” obscures the comparison: results for batch transactions and other shapes are reported separately.",
+   "fix": "Çalışma bu nedenle öne çıkardığı sayısal sonuçları yalnızca basit işlemler için verir; toplu işlemlere ve diğer işlem biçimlerine ilişkin sonuçları ayrı ayrı bildirir."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Dolar payını ya da bitcoin payını” can be read as the share of money held in each currency. The limitation concerns the measured shares of outputs with round amounts in each currency. The sentence must also remain clear that the data cannot distinguish change outputs.",
+   "fix": "Bu nedenle çalışma, para üstü dahil her çıktıyı sayar ve para üstünün dolar cinsinden yuvarlak tutarlı çıktıların payını ya da bitcoin cinsinden yuvarlak tutarlı çıktıların payını değiştirebileceğini, ancak verilerden hangi çıktıların para üstü olduğunun ayırt edilemediğini açıkça belirtir."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Ölçülen bir pay ... çıktıları tanımlar” says the measured share defines the outputs. The English says the share describes what was observed in the outputs, not what people intended to pay.",
+   "fix": "Ölçülen pay, insanların ödemeyi amaçladığı tutarlar hakkında değil, ödeme, para üstü ve aktarım çıktılarının bir arada bulunduğu grup hakkında bilgi verir."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Ana sayılar” is an unclear calque for “headline numbers.” The instruction is that the figures highlighted in the study must identify the population they cover.",
+   "fix": "Öne çıkarılan sayısal sonuçlarda hangi grubun kapsandığı belirtilir; örneğin “basit işlemlerde değeri 100 doların altında olan çıktılar”."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 43,
+   "problem": "The translated title repeats “yoksa her şey dolar mı?”, which can be read as a question about what things are rather than the currency in which they are priced.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“Her yayınla birlikte ... listelenir” can read as saying that the note is listed anew whenever anything is published. The intended relationship is that the register lists this note alongside the other publications.",
+   "fix": "Diğer tüm yayınlarla birlikte <a href=\"/research/#methods-notes\">araştırma kaydında</a> listelenir."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 58,
+   "problem": "The citation replaces the English title with the Turkish title. The glossary requires the exact English title followed by its Turkish translation in square brackets.",
+   "fix": "The Economic Node (2026). Why isn&#x27;t every Bitcoin transaction a payment? [Bir Bitcoin işlemi neden her zaman ödeme değildir?]. Yöntem notu. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/"
   }
  ],
  "could_not_verify": [
-  "The annual table’s data rows and the body of the Python script were not supplied."
+  "Whether “Neyi göstermiyor” in segment 36 exactly matches the heading used in the Turkish studies; those headings were not supplied.",
+  "Whether the script is actually below segment 39, as “Aşağıdaki betik” says; the script body and rendered layout were not supplied."
  ],
- "responses": {
-  "F1": "rejected: longer description would exceed the length limit; round 3.",
-  "F2": "rejected: the sentence already refers to shares of round-dollar and round-bitcoin outputs defined earlier in the page; wording only; round 3."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "d87b07ced2558be8962e60f617a54eea2a977931c3b2f1d2b6f3dd227a3fcfa0",
-   "date": "2026-12-21",
-   "segments": 11,
-   "delta": [
-    1,
-    4,
-    5,
-    6,
-    8,
-    9,
-    19,
-    43,
-    49,
-    50,
-    58
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "6931f6586be4bb8232ade3e1b01992dd1ef00c8b4585e406da27b5af2775e9e8",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
-  }
- ]
+ "responses": {}
 }

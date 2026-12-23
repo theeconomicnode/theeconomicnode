@@ -1,45 +1,87 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "vi",
- "translation_sha256": "02e1e6d32859357e02318cc97f7d067aa59dc7efa3812a6ee5b581919960a850",
- "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
- "round": 3,
+ "translation_sha256": "c8a2837ba6a2ed7e6497147a8dbda69d482ba737bd62d55c70f44e57c57d541a",
+ "source_sha256": "d4f546babfac159f2573b6903ad96f6b2677bb20fdfa32379952a0045a17be56",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 55447,
- "tokens_in": 13228,
- "tokens_out": 2662,
- "cost_usd": 0.0265,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 69090,
+ "tokens_in": 16584,
+ "tokens_out": 4885,
+ "cost_usd": 0.082,
  "usage": {
-  "prompt_tokens": 13228,
-  "completion_tokens": 2662,
-  "total_tokens": 15890,
+  "prompt_tokens": 16584,
+  "completion_tokens": 4885,
+  "total_tokens": 21469,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2441,
+   "reasoning_tokens": 4003,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The Vietnamese should not specify a metric for the study’s decision rule that the English leaves unstated.",
+ "verdict": "Only after the fixes below. The translation narrows some instructions to code or downloading, leaves a spreadsheet calculation open to misreading, and does not adequately explain several terms that readers need to interpret the data.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description adds «mã» to «bằng vài dòng mã». The English says «in a few lines» without specifying code, and the guide also shows how to reproduce a published number without code.",
+   "fix": "Tự xem các con số đằng sau một nghiên cứu về Bitcoin: tải dữ liệu, tái lập một phát hiện đã công bố trong vài dòng và thử tìm lời giải cho những câu hỏi của riêng bạn."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "«Cộng ba cột» can be read as adding the three columns together. The worked example requires a separate total for each column.",
+   "fix": "Trong bảng tính, hãy lọc lấy các hàng thuộc năm 2025 và nhóm số tiền nhỏ, tính tổng riêng cho từng cột trong ba cột, rồi làm một phép tính đơn giản. Kết quả là 3,9%, đúng con số mà nghiên cứu báo cáo."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "«Cách tải dữ liệu» reads as instructions for downloading the file, whereas «how to load it» means bringing the data into the tool being used. The guide includes tools that read the file directly from the site.",
+   "fix": "Replace «cách tải dữ liệu» with «cách nạp dữ liệu vào công cụ đang dùng»."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "The first-use gloss «đồng tiền riêng lẻ» can mean an individual currency or a whole coin. The 3.9% is a share of the count of separate pieces of bitcoin, not a share of currencies, whole bitcoins, or the amount of bitcoin.",
+   "fix": "Replace «tỷ lệ các coin (đồng tiền riêng lẻ) này» with «tỷ lệ trong số các coin này (mỗi coin là một phần bitcoin riêng biệt, có thể lớn hoặc nhỏ)»."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 25,
+   "problem": "«Sats» is not defined at its first use, leaving readers without the unit they need to interpret the two rounding thresholds.",
+   "fix": "Insert «Một sat là một phần trăm triệu của một bitcoin.» before the sentence beginning «Bội số của 10.000 sats»."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
    "segment": 41,
-   "problem": "“Tỷ trọng đầu ra tròn theo đô la dẫn trước” identifies the share of dollar-round outputs as the metric used in the decision rule. The English says only “the year in which dollars first lead.”",
-   "fix": "Các quy tắc ra quyết định của chính nghiên cứu, chẳng hạn quy tắc xác định năm đầu tiên đô la dẫn trước, được nêu trong giao thức của nghiên cứu."
+   "problem": "«Các giao dịch gộp» can suggest transactions that consolidate outputs, which is a separate category in the table. Here the comparison is specifically for the <code>batch</code> category.",
+   "fix": "Replace «để xem các giao dịch gộp khác ra sao» with «để xem các giao dịch theo lô khác ra sao»."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 44,
+   "problem": "«Lightning» is left unexplained at its first use, so a reader unfamiliar with it cannot tell which payments this limitation excludes.",
+   "fix": "Replace «qua Lightning» with «qua Lightning (mạng thanh toán Bitcoin không ghi từng khoản thanh toán vào sổ cái công khai)»."
   }
  ],
  "could_not_verify": [
-  "The study protocol was not supplied, so the exact metric used to determine when dollars first lead could not be verified."
+  "Segment 44: The Vietnamese version of the linked study was not supplied, so I could not verify that «Những gì nghiên cứu không cho thấy» exactly matches its published section heading."
  ],
  "responses": {}
 }

@@ -1,68 +1,81 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "pt-BR",
- "translation_sha256": "aee2f9e482ad5a5061e2a56b1a60529f1f5938b0e1ddce2cf90eeb18f3fe3cb4",
- "source_sha256": "3d305c4107dd316d299a745f7d3e58db0804401b827509f9ce1dc07c545eff5a",
+ "translation_sha256": "43d3b1c2db8f00c67a2d59bac368184d725bc6da726c125da5c8e8fc2c2c7851",
+ "source_sha256": "d4f546babfac159f2573b6903ad96f6b2677bb20fdfa32379952a0045a17be56",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-17",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33169,
- "tokens_in": 8302,
- "tokens_out": 883,
- "cost_usd": 0.0127,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67002,
+ "tokens_in": 16236,
+ "tokens_out": 3716,
+ "cost_usd": 0.0696,
  "usage": {
-  "prompt_tokens": 8302,
-  "completion_tokens": 883,
-  "total_tokens": 9185,
+  "prompt_tokens": 16236,
+  "completion_tokens": 3716,
+  "total_tokens": 19952,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 783,
+   "reasoning_tokens": 2855,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The translation is faithful enough to publish as a labelled translation. No critical or major discrepancies were found in the supplied segments.",
- "findings": [],
- "could_not_verify": [
-  "The full code examples and the contents of linked pages and files were not supplied. Only the provided text, link targets, and inline code could be compared."
- ],
- "responses": {},
- "carried_over": [
+ "verdict": "Only after the fixes below. The Portuguese needs to distinguish the three column totals, explain what the reported 3,9% measures, and state the study’s valuation method and limitations unambiguously.",
+ "findings": [
   {
-   "from_translation_sha256": "a6adbb21b0cf0ef46ee7108e955599df386adbad0433009b2d46dd96639e0402",
-   "date": "2026-12-21",
-   "segments": 12,
-   "delta": [
-    1,
-    4,
-    5,
-    6,
-    8,
-    9,
-    16,
-    44,
-    47,
-    53,
-    54,
-    62
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "id": "F1",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Some três colunas” can be read as adding the three columns together. The example needs a separate total for each column before the final calculation.",
+   "fix": "Em uma planilha, separe as linhas de 2025 referentes a valores pequenos, some os valores de cada uma das três colunas separadamente, faça uma pequena conta e você chega a 3,9%, o mesmo número que o estudo informa."
   },
   {
-   "from_translation_sha256": "2aeffdf57148b65a5356abdb8e0ee5ae355be68f1daad8135264b1f1409a2f13",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "id": "F2",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Some as colunas” can be read as an instruction to add the columns together rather than to calculate a separate total for each one.",
+   "fix": "Some separadamente os valores de cada uma destas colunas: <code>n</code>, <code>usd_near</code> e <code>usd_bg</code>."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Moedas que eram redondas em dólares, depois de corrigir pelo acaso” obscures what the 3,9% measures. It is the amounts that were round in dollars, and the calculation discounts the effect of chance; it is not a correction made by chance. “Moedas” also lacks the required first-use gloss distinguishing pieces of bitcoin from currencies or whole bitcoins.",
+   "fix": "Calcule (<code>usd_near</code> menos metade de <code>usd_bg</code>) dividido por <code>n</code>. Você deve obter 3,9%: a proporção dessas moedas (cada uma é uma porção separada de bitcoin, de qualquer tamanho) com valores redondos em dólares, descontado o efeito do acaso. Esse é o número informado no estudo."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“10.000 sats” is the first use of “sats” on the page, but the translation does not explain what the unit measures.",
+   "fix": "Antes de “Múltiplo de 10.000 sats”, acrescente: “Um sat é um cem milionésimo de um bitcoin.”"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 44,
+   "problem": "“As valoriza pelo preço de fechamento diário” can suggest that the table increases the outputs’ value. The English states a measurement convention: the table uses the daily closing price to calculate their value.",
+   "fix": "Substitua “as valoriza pelo preço de fechamento diário” por “calcula o valor dessas saídas com base no preço de fechamento diário”."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Fora da cadeia” introduces “cadeia” without the required first-use gloss. “A partir dela” can also point to the quoted section rather than to the data, obscuring what the limitations apply to.",
+   "fix": "Use “pagamentos feitos pela Lightning (rede de pagamentos fora da cadeia, ou seja, fora do registro público de transações do Bitcoin) ou dentro de contas de custódia”. Na última frase, substitua “a partir dela” por “a partir desses dados”."
   }
- ]
+ ],
+ "could_not_verify": [
+  "Whether “O que não mostra” in segment 44 exactly matches the heading on the Portuguese study page; that heading was not supplied.",
+  "Whether the full code examples were preserved; only inline code was supplied."
+ ],
+ "responses": {}
 }

@@ -1,89 +1,101 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "pt-BR",
- "translation_sha256": "a777e512d4eee1da2ca331b552f2514497cee0e949fedff30ddc66fb4b34fcab",
- "source_sha256": "e729fcea08e5004cbac2ec1893e4e31b22d21ea804903d92fe5e5af2fc5fc9ed",
- "round": 3,
+ "translation_sha256": "f8ddafef4dd40ea0af13e45e954935365d88c6493760138620a59916fe9d79c9",
+ "source_sha256": "51c7d3e2acdf9cbd46f000f98e3acc40919916f86d1bcbb650d95f033516c5a6",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33734,
- "tokens_in": 8050,
- "tokens_out": 2874,
- "cost_usd": 0.0224,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65006,
+ "tokens_in": 15252,
+ "tokens_out": 3632,
+ "cost_usd": 0.0668,
  "usage": {
-  "prompt_tokens": 8050,
-  "completion_tokens": 2874,
-  "total_tokens": 10924,
+  "prompt_tokens": 15252,
+  "completion_tokens": 3632,
+  "total_tokens": 18884,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2411,
+   "reasoning_tokens": 2373,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish what a test can detect from what it actually detects, make clear that the coin count is not drawn from a wider population, and identify the fitted ratios as model estimates.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish what a test can detect from what it actually detects, make clear which quantities are compared, and explain that moving bitcoin on the chain does not necessarily mean making a payment.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "“O que o teste detecta” says what the test detects, whereas “what the test can detect” refers to its detection capability, not to anything actually detected.",
-   "fix": "o que o teste consegue detectar"
+   "problem": "“O que o teste detecta” says what the test actually detects. The English says what it can detect, a capability specified before the data are examined.",
+   "fix": "Por que um resultado estatisticamente real não basta: como nossos estudos fixam, antes de ver os dados, o menor efeito que importa e o que o teste é capaz de detectar."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 9,
-   "problem": "“Da cadeia” does not clearly identify the blockchain or use the glossary term. In “da qual elas foram tiradas,” “elas” refers to the coins, which makes the sentence sound as though it concerns where the coins were taken from rather than whether the study data were drawn from a wider population.",
-   "fix": "Quando um estudo conta todas as moedas na blockchain, não há uma população mais ampla da qual os dados dessa contagem tenham sido extraídos: a diferença entre 2015 e 2025 simplesmente é a diferença."
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“Mudar pelo menos o dobro” and “a mudança medida foi de cerca de oito vezes” can be read as describing the size of an increase, rather than the ratio between the two values of the gap. “Esse resultado […] foi relatado como não atingido” also misidentifies what was not met: it was the threshold, not the result.",
+   "fix": "<b>Por exemplo:</b> um estudo definiu de antemão que, para a mudança ser considerada relevante, o maior valor da diferença tinha de ser pelo menos o dobro do menor. Na medição, o maior valor foi cerca de oito vezes o menor, por isso a mudança foi considerada relevante. Em outro teste, o patamar era uma redução de pelo menos 50%, e a redução medida foi de no máximo 47,2%. O resultado ficou perto, mas foi registrado como abaixo do patamar exigido."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 19,
-   "problem": "“Razão ajustada” can be read as a ratio adjusted for other variables. “Fitted ratio” identifies the ratio as estimated by fitting a model; it does not itself assert such an adjustment.",
-   "fix": "A razão estimada pelo modelo na comparação entre as moedas de maior e de menor tamanho foi de cerca de 54 em 2014–19, 38 em 2020–22 e 6,5 em 2023–25. O teste avaliou se essa razão, no período em que foi mais alta, era pelo menos 2 vezes a do período em que foi mais baixa, tomando como referência o limite inferior do intervalo."
-  }
- ],
- "could_not_verify": [],
- "responses": {
-  "F1": "rejected: round 3, nuance wording; 'o que o teste detecta' mirrors the English phrase; no wrong fact.",
-  "F2": "rejected: round 3, nuance wording; 'cadeia' is the site glossary term for the blockchain context; the sentence follows the English structure.",
-  "F3": "rejected: round 3, nuance wording; 'razão ajustada' is the glossary rendering of 'fitted ratio' and the surrounding text states it comes from a model."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "22810dc74f3cdc5ec2dba65cdcc34635d80a8e4a0b4765f30d0f5a85609dd5a7",
-   "date": "2026-12-21",
-   "segments": 9,
-   "delta": [
-    5,
-    6,
-    8,
-    17,
-    26,
-    27,
-    32,
-    38,
-    39
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "segment": 11,
+   "problem": "“Todas as moedas da cadeia” is the first use of both terms and explains neither. Readers may take “moedas” to mean whole bitcoins or currencies rather than separate pieces of bitcoin of any size.",
+   "fix": "Quando um estudo conta todas as moedas de bitcoin (porções separadas de bitcoin, de qualquer tamanho) registradas na cadeia (o registro público das transações do Bitcoin), não há uma população mais ampla da qual essas moedas tenham sido selecionadas: a diferença entre 2015 e 2025 simplesmente é a diferença."
   },
   {
-   "from_translation_sha256": "394479af100c0f7622a3e4a8cd8496ed0050e4eba7e70e6b855320409238e8c6",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "id": "F4",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Estabelecer de forma relevante o que não entendemos” reads as establishing the thing that is not understood. The English is elliptical: in context, it means establishing the limits of what is understood.",
+   "fix": "Ele tem de ampliar de modo substancial o que entendemos ou estabelecer de modo substancial os limites desse entendimento (<a href=\"/methods/\">como funcionam nossos métodos</a>)."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Carimbamos nossos testes” can suggest stamping or approving the tests. It omits the time component of “timestamp”, which matters to the explanation of how the plans are fixed in advance.",
+   "fix": "<a href=\"/methods/notes/why-we-timestamp-protocols/\">por que carimbamos nossos testes com data e hora</a>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Tamanho das moedas e rotatividade” does not identify Bitcoin. Read on its own, the heading could be about physical coins or different currencies.",
+   "fix": "Um exemplo prático: tamanho e rotatividade das moedas de bitcoin"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Bitcoin guardado” can suggest deliberate saving rather than bitcoin contained in coins. At the first use of “gasto”, the translation also omits the gloss that distinguishes movement on the chain from a payment.",
+   "fix": "pergunta com que velocidade o bitcoin contido em moedas de diferentes tamanhos é gasto (isto é, movido na cadeia, não necessariamente em um pagamento) e se essa velocidade mudou entre três períodos: 2014–19, 2020–22 e 2023–25."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“Razões de tamanho” makes the values from about 8 to over 100 sound like ratios of the coin sizes themselves. In context, they are turnover ratios comparing coins of different sizes. “Uma falha” can also be read as a malfunction rather than a failure to meet the threshold.",
+   "fix": "Seu protocolo observa que os efeitos vistos na exploração (razões de rotatividade entre moedas de diferentes tamanhos, de cerca de 8 a mais de 100) superam em muito um fator de 2, de modo que não atingir esse limiar teria sido informativo."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Seu teste foi decidido por esses limites” can mean that the bounds determined which test to run. The English means that the bounds were used to judge the test result and might not suffice to resolve it.",
+   "fix": "No mesmo estudo, conhece-se apenas o intervalo em que está o estoque das maiores moedas, não seu valor exato. Por isso, o resultado do teste foi avaliado com base nesses limites, e o protocolo já previa um desfecho possível: “em aberto porque os limites não permitem decidir”."
   }
- ]
+ ],
+ "could_not_verify": [
+  "Whether the bracketed Portuguese study titles in segments 17, 19 and 32 match the titles on the linked pages, which were not supplied."
+ ],
+ "responses": {}
 }
