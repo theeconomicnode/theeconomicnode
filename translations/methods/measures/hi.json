@@ -1,0 +1,1246 @@
+{
+ "lang": "hi",
+ "source": "/methods/measures/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Measures",
+   "tr": "हमारे अध्ययनों में इस्तेमाल होने वाले माप"
+  },
+  {
+   "kind": "description",
+   "en": "The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.",
+   "tr": "हमारे Bitcoin अध्ययन जिन मापों का उपयोग करते हैं, स्थिर नामों, संस्करणबद्ध परिभाषाओं और हर माप का उपयोग करने वाले अध्ययनों के साथ।"
+  },
+  {
+   "kind": "text",
+   "en": "Measures",
+   "tr": "माप"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. For the same words in plain language, use the <a href=\"/glossary/\">glossary</a>.",
+   "tr": "<b>संक्षेप में:</b> इस पृष्ठ पर हमारे अध्ययन जो भी चीज़ गिनते हैं उसकी सटीक, तकनीकी परिभाषा है, उनके लिए जो किसी संख्या की जाँच करना या उसे दोबारा इस्तेमाल करना चाहते हैं। यही शब्द सरल भाषा में पढ़ने के लिए <a href=\"/glossary/\">शब्दावली</a> देखें।"
+  },
+  {
+   "kind": "text",
+   "en": "Here is every measure our studies use, with its name and definition. Old definitions stay listed when new ones replace them.",
+   "tr": "यहाँ हमारे अध्ययनों में इस्तेमाल हुआ हर माप उसके नाम और परिभाषा के साथ है। जब नई परिभाषाएँ पुरानी की जगह लेती हैं, तब भी पुरानी परिभाषाएँ सूचीबद्ध रहती हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "Plain-language versions, with how to cite each one: <a href=\"/glossary/\">TEN operational definitions</a>.",
+   "tr": "सरल भाषा के रूप, हर एक का हवाला कैसे दें इसके साथ: <a href=\"/glossary/\">TEN की संचालन-परिभाषाएँ</a>।"
+  },
+  {
+   "kind": "text",
+   "en": "Round in dollars, net of chance",
+   "tr": "डॉलर में गोल, संयोग घटाकर"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-usd-net</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-usd-net</code> · संस्करण 1, 10 दिसंबर 2026 · गिने गए आउटपुट का प्रतिशत"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day&#x27;s closing price, from $0.50, minus half the share in the bands 3–5% away (which are about twice as wide). A net estimate of amounts written in round dollars beyond chance, not a count of identified outputs. Outputs under $0.50 are never tagged but stay in the denominator.",
+   "tr": "गिने गए आउटपुट का वह हिस्सा जो दिन की समापन कीमत पर $0.50 से शुरू होकर 1, 2, 2.5 या 5 × 10ⁿ डॉलर के ±1% (लॉग-सममित) के भीतर है, घटा उन पट्टियों के हिस्से का आधा जो 3–5% दूर हैं (जो लगभग दोगुनी चौड़ी हैं)। यह संयोग से अधिक, गोल डॉलर में लिखी राशियों का शुद्ध अनुमान है, पहचाने गए आउटपुट की गिनती नहीं। $0.50 से कम के आउटपुट पर कभी निशान नहीं लगता, पर वे हर में बने रहते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> near(±1%) − 0.5 × band(3–5% away), each as a share of counted outputs, over the round points 1, 2, 2.5, 5 × 10ⁿ dollars from $0.50",
+   "tr": "<b>सूत्र:</b> near(±1%) − 0.5 × band(3–5% दूर), हर एक गिने गए आउटपुट के हिस्से के रूप में, गोल बिंदुओं 1, 2, 2.5, 5 × 10ⁿ डॉलर पर, $0.50 से"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group (outputs under $0.50 included, never tagged)",
+   "tr": "<b>भाजक:</b> समूह के सभी गिने गए आउटपुट ($0.50 से कम के आउटपुट शामिल, उन पर कभी निशान नहीं)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>कवरेज:</b> जेनेसिस ब्लॉक से 979,414 तक का हर ब्लॉक (UTC दिन 2010-08-16 से 2026-12-09) जिनकी दैनिक समापन कीमत उपलब्ध है; 1,000 sats या अधिक के आउटपुट, OP_RETURN नहीं, coinbase (ब्लॉक का वह पहला लेनदेन जो नए बिटकॉइन बनाता है) नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A net estimate, not a count of identified outputs; daily closing prices miss some round amounts on volatile days; outputs, not payments (change included).",
+   "tr": "<b>सीमाएँ:</b> यह शुद्ध अनुमान है, पहचाने गए आउटपुट की गिनती नहीं; दैनिक समापन कीमतें अस्थिर दिनों में कुछ गोल राशियाँ चूक जाती हैं; आउटपुट, भुगतान नहीं (चेंज शामिल)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>ज्ञात संवेदनशीलताएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Calm days only (calm-day) keep the 2025 crossover with sats rounding.",
+   "tr": "केवल शांत दिन (calm-day) sats में राउंडिंग के साथ 2025 का क्रॉसओवर बनाए रखते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "Window and background band widths were fixed before the run; other widths are untested.",
+   "tr": "खिड़की और पृष्ठभूमि पट्टियों की चौड़ाइयाँ रन से पहले तय की गई थीं; अन्य चौड़ाइयाँ परखी नहीं गई हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Mask-aware version with an expected-near baseline per round point (used for currencies near round ratios to the dollar in the currency-rounding study).",
+   "tr": "हर गोल बिंदु के लिए अपेक्षित-निकट आधार रेखा वाला मास्क-सजग संस्करण (मुद्रा-राउंडिंग अध्ययन में उन मुद्राओं के लिए इस्तेमाल हुआ जो डॉलर के गोल अनुपातों के पास हैं)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin (10,000 sats)",
+   "tr": "बिटकॉइन में गोल (10,000 sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-sats-10k</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-sats-10k</code> · संस्करण 1, 10 दिसंबर 2026 · गिने गए आउटपुट का प्रतिशत"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs whose amount is an exact multiple of 10,000 sats. Outputs below 10,000 sats cannot pass.",
+   "tr": "गिने गए आउटपुट का वह हिस्सा जिसकी राशि 10,000 sats का ठीक गुणज है। 10,000 sats से कम के आउटपुट इसमें पास नहीं हो सकते।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(amount mod 10,000 sats = 0) ÷ counted outputs",
+   "tr": "<b>सूत्र:</b> count(amount mod 10,000 sats = 0) ÷ counted outputs"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group",
+   "tr": "<b>भाजक:</b> समूह के सभी गिने गए आउटपुट"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>कवरेज:</b> जेनेसिस ब्लॉक से 979,414 तक का हर ब्लॉक (UTC दिन 2010-08-16 से 2026-12-09) जिनकी दैनिक समापन कीमत उपलब्ध है; 1,000 sats या अधिक के आउटपुट, OP_RETURN नहीं, coinbase नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A fixed sat step: it grows stricter for small outputs as the price rises; outputs below 10,000 sats cannot pass.",
+   "tr": "<b>सीमाएँ:</b> sats का एक निश्चित कदम: कीमत बढ़ने पर यह छोटे आउटपुट के लिए और सख़्त हो जाता है; 10,000 sats से कम के आउटपुट पास नहीं हो सकते।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>ज्ञात संवेदनशीलताएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The 1,000-sat version (round-sats-1k) reverses the 2025 comparison with dollars for small outputs.",
+   "tr": "1,000-sat संस्करण (round-sats-1k) छोटे आउटपुट के लिए डॉलर के साथ 2025 की तुलना को पलट देता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-sats-1k",
+   "tr": "round-sats-1k"
+  },
+  {
+   "kind": "text",
+   "en": "A step that scales with the amount (open question scaling-rounding-test).",
+   "tr": "राशि के साथ बढ़ने वाला कदम (खुला सवाल scaling-rounding-test)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin (1,000 sats)",
+   "tr": "बिटकॉइन में गोल (1,000 sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-sats-1k</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-sats-1k</code> · संस्करण 1, 10 दिसंबर 2026 · गिने गए आउटपुट का प्रतिशत"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs whose amount is an exact multiple of 1,000 sats.",
+   "tr": "गिने गए आउटपुट का वह हिस्सा जिसकी राशि 1,000 sats का ठीक गुणज है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(amount mod 1,000 sats = 0) ÷ counted outputs",
+   "tr": "<b>सूत्र:</b> count(amount mod 1,000 sats = 0) ÷ counted outputs"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group",
+   "tr": "<b>भाजक:</b> समूह के सभी गिने गए आउटपुट"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>कवरेज:</b> जेनेसिस ब्लॉक से 979,414 तक का हर ब्लॉक (UTC दिन 2010-08-16 से 2026-12-09) जिनकी दैनिक समापन कीमत उपलब्ध है; 1,000 sats या अधिक के आउटपुट, OP_RETURN नहीं, coinbase नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Includes amounts that are round only by chance more often than the 10,000-sat test; no chance correction.",
+   "tr": "<b>सीमाएँ:</b> इसमें ऐसी राशियाँ 10,000-sat परीक्षण से ज़्यादा बार शामिल होती हैं जो केवल संयोग से गोल हैं; संयोग का कोई सुधार नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-sats-10k",
+   "tr": "round-sats-10k"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Size class of an output (dollars)",
+   "tr": "आउटपुट का साइज़ वर्ग (डॉलर)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size-class-output-usd</code> · version 1, December 10, 2026 · class",
+   "tr": "<code>size-class-output-usd</code> · संस्करण 1, 10 दिसंबर 2026 · वर्ग"
+  },
+  {
+   "kind": "text",
+   "en": "A single output&#x27;s dollar value at the day&#x27;s closing price: small under $100, mid $100 to $10,000, large over $10,000.",
+   "tr": "किसी एक आउटपुट का डॉलर मूल्य दिन की समापन कीमत पर: छोटा $100 से कम, मध्यम $100 से $10,000, बड़ा $10,000 से ऊपर।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000",
+   "tr": "<b>सूत्र:</b> value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>कवरेज:</b> जेनेसिस ब्लॉक से 979,414 तक का हर ब्लॉक (UTC दिन 2010-08-16 से 2026-12-09) जिनकी दैनिक समापन कीमत उपलब्ध है; 1,000 sats या अधिक के आउटपुट, OP_RETURN नहीं, coinbase नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Uses the daily close, so classes near a boundary shift with intraday moves.",
+   "tr": "<b>सीमाएँ:</b> दैनिक समापन का उपयोग करता है, इसलिए सीमा के पास के वर्ग दिन के भीतर की चाल से खिसक जाते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-transaction-usd (whole transactions)",
+   "tr": "size-class-transaction-usd (पूरे लेनदेन)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Same dollar bands as size-class-transaction-usd, applied to single outputs rather than whole transactions.",
+   "tr": "size-class-transaction-usd जैसी ही डॉलर पट्टियाँ, पर पूरे लेनदेनों की जगह अलग-अलग आउटपुट पर लागू।"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Size class of a transaction (dollars)",
+   "tr": "लेनदेन का साइज़ वर्ग (डॉलर)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size-class-transaction-usd</code> · version 1, December 10, 2026 · class",
+   "tr": "<code>size-class-transaction-usd</code> · संस्करण 1, 10 दिसंबर 2026 · वर्ग"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction&#x27;s recorded value (the sum of its outputs of 1,000 sats or more, excluding OP_RETURN, change included) at the day&#x27;s closing price, truncated to whole dollars: small under $100, mid $100 to under $10,000, large $10,000 or more.",
+   "tr": "किसी लेनदेन का दर्ज मूल्य (उसके 1,000 sats या अधिक के आउटपुट का योग, OP_RETURN को छोड़कर, चेंज शामिल) दिन की समापन कीमत पर, पूरे डॉलर तक काटा हुआ: छोटा $100 से कम, मध्यम $100 से $10,000 से कम, बड़ा $10,000 या अधिक।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> floor(sum of eligible output values in sats × close_usd ÷ 100,000,000), classed &lt;100, 100–10,000, ≥10,000",
+   "tr": "<b>सूत्र:</b> floor(पात्र आउटपुट मूल्यों का sats में योग × close_usd ÷ 100,000,000), वर्ग &lt;100, 100–10,000, ≥10,000"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>कवरेज:</b> 979,414 तक का हर ब्लॉक; वार्षिक परिणाम 2012 से 2025; ऐसे गैर-coinbase लेनदेन जिनमें कम से कम एक आउटपुट 1,000 sats या अधिक का हो (OP_RETURN को छोड़कर), उन UTC दिनों पर जिनकी समापन कीमत है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Change is included, so a payment and its change count together; a batch is classed by its total; values truncated to whole dollars.",
+   "tr": "<b>सीमाएँ:</b> चेंज शामिल है, इसलिए भुगतान और उसका चेंज साथ गिने जाते हैं; बैच को उसके कुल योग से वर्गीकृत किया जाता है; मूल्य पूरे डॉलर तक काटे जाते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-output-usd (single outputs)",
+   "tr": "size-class-output-usd (अलग-अलग आउटपुट)"
+  },
+  {
+   "kind": "text",
+   "en": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
+   "tr": "size-class-output-usd जैसी ही डॉलर पट्टियाँ, पर अलग-अलग आउटपुट की जगह पूरे लेनदेनों पर लागू।"
+  },
+  {
+   "kind": "text",
+   "en": "Calm day",
+   "tr": "शांत दिन"
+  },
+  {
+   "kind": "text",
+   "en": "<code>calm-day</code> · version 1, December 10, 2026 · day classification",
+   "tr": "<code>calm-day</code> · संस्करण 1, 10 दिसंबर 2026 · दिन का वर्गीकरण"
+  },
+  {
+   "kind": "text",
+   "en": "A UTC day on which the natural log of the Kraken XBTUSD daily high over the daily low is 0.03 or less, so the price moved about 3% or less during the day.",
+   "tr": "ऐसा UTC दिन जिसमें Kraken XBTUSD के दैनिक उच्च और निम्न के अनुपात का प्राकृतिक लॉग 0.03 या उससे कम हो, यानी दिन भर में कीमत लगभग 3% या उससे कम चली।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ln(high ÷ low) ≤ 0.03 on the Kraken XBTUSD daily bar",
+   "tr": "<b>सूत्र:</b> Kraken XBTUSD दैनिक बार पर ln(high ÷ low) ≤ 0.03"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> UTC days with a Kraken XBTUSD daily bar (from 2013-09); earlier days are not classified.",
+   "tr": "<b>कवरेज:</b> वे UTC दिन जिनका Kraken XBTUSD दैनिक बार है (2013-09 से); उससे पहले के दिन वर्गीकृत नहीं हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> One exchange&#x27;s range; a calm day can still have a large move outside its trading.",
+   "tr": "<b>सीमाएँ:</b> एक एक्सचेंज की रेंज; शांत दिन में भी उसके कारोबार से बाहर बड़ी चाल हो सकती है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Fee burden (fee rate)",
+   "tr": "शुल्क का बोझ (शुल्क दर)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee-burden</code> · version 1, December 10, 2026 · percent of recorded value",
+   "tr": "<code>fee-burden</code> · संस्करण 1, 10 दिसंबर 2026 · दर्ज मूल्य का प्रतिशत"
+  },
+  {
+   "kind": "text",
+   "en": "Total fees divided by total recorded value, per size class and year (value-weighted), for non-coinbase transactions with at least one output of 1,000 sats or more on days with a closing price.",
+   "tr": "कुल शुल्क को कुल दर्ज मूल्य से भाग, साइज़ वर्ग और वर्ष के अनुसार (मूल्य-भारित), उन गैर-coinbase लेनदेनों के लिए जिनमें कम से कम एक आउटपुट 1,000 sats या अधिक का है और जिन दिनों समापन कीमत है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> Σ fees ÷ Σ recorded value, per size class and year",
+   "tr": "<b>सूत्र:</b> Σ शुल्क ÷ Σ दर्ज मूल्य, साइज़ वर्ग और वर्ष के अनुसार"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Total recorded value of eligible transactions in the class (change included)",
+   "tr": "<b>भाजक:</b> उस वर्ग के पात्र लेनदेनों का कुल दर्ज मूल्य (चेंज शामिल)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>कवरेज:</b> 979,414 तक का हर ब्लॉक; वार्षिक परिणाम 2012 से 2025; ऐसे गैर-coinbase लेनदेन जिनमें कम से कम एक आउटपुट 1,000 sats या अधिक का हो (OP_RETURN को छोड़कर), उन UTC दिनों पर जिनकी समापन कीमत है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Value-weighted, so large transactions in a class dominate it; change raises recorded value; truncation to whole dollars raises the rate slightly.",
+   "tr": "<b>सीमाएँ:</b> मूल्य-भारित है, इसलिए वर्ग में बड़े लेनदेन उस पर हावी होते हैं; चेंज दर्ज मूल्य को बढ़ाता है; पूरे डॉलर तक काटना दर को थोड़ा बढ़ाता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>ज्ञात संवेदनशीलताएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Share-of-transactions version (high-fee-share) tells the same ordering.",
+   "tr": "लेनदेनों के हिस्से वाला संस्करण (high-fee-share) वही क्रम बताता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Median fee as a share of value per transaction (not computed).",
+   "tr": "प्रति लेनदेन मूल्य के हिस्से के रूप में माध्य शुल्क (गणना नहीं की गई)।"
+  },
+  {
+   "kind": "text",
+   "en": "High-fee share (fee of 1% or more)",
+   "tr": "ऊँचे शुल्क का हिस्सा (1% या अधिक शुल्क)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>high-fee-share</code> · version 1, December 10, 2026 · percent of transactions",
+   "tr": "<code>high-fee-share</code> · संस्करण 1, 10 दिसंबर 2026 · लेनदेनों का प्रतिशत"
+  },
+  {
+   "kind": "text",
+   "en": "Share of transactions whose fee is at least 1% of their recorded value, computed in sats; exactly 1% counts.",
+   "tr": "उन लेनदेनों का हिस्सा जिनका शुल्क उनके दर्ज मूल्य का कम से कम 1% है, sats में गणना की गई; ठीक 1% गिना जाता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(fee ≥ 0.01 × value, in sats) ÷ eligible transactions",
+   "tr": "<b>सूत्र:</b> count(शुल्क ≥ 0.01 × मूल्य, sats में) ÷ पात्र लेनदेन"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Eligible transactions in the class",
+   "tr": "<b>भाजक:</b> उस वर्ग के पात्र लेनदेन"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>कवरेज:</b> 979,414 तक का हर ब्लॉक; वार्षिक परिणाम 2012 से 2025; ऐसे गैर-coinbase लेनदेन जिनमें कम से कम एक आउटपुट 1,000 sats या अधिक का हो (OP_RETURN को छोड़कर), उन UTC दिनों पर जिनकी समापन कीमत है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A threshold measure: says nothing about how far above 1% the fee is.",
+   "tr": "<b>सीमाएँ:</b> यह सीमा-आधारित माप है: यह नहीं बताता कि शुल्क 1% से कितना ऊपर है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "fee-burden (value-weighted rate)",
+   "tr": "fee-burden (मूल्य-भारित दर)"
+  },
+  {
+   "kind": "text",
+   "en": "Value spending velocity of the existing stock",
+   "tr": "पहले से मौजूद स्टॉक की मूल्य खर्च-गति"
+  },
+  {
+   "kind": "text",
+   "en": "<code>value-velocity-existing-stock</code> · version 1, December 13, 2026 · times per year",
+   "tr": "<code>value-velocity-existing-stock</code> · संस्करण 1, 13 दिसंबर 2026 · प्रति वर्ष बार"
+  },
+  {
+   "kind": "text",
+   "en": "For each calendar quarter, 4 × (sats spent during the quarter from outputs that existed at its start) ÷ (sats in those outputs); outputs of 1,000 sats or more; a window figure is the mean of its quarters.",
+   "tr": "हर कैलेंडर तिमाही के लिए, 4 × (तिमाही के दौरान उन आउटपुट से खर्च हुए sats जो उसकी शुरुआत में मौजूद थे) ÷ (उन आउटपुट में sats); 1,000 sats या अधिक के आउटपुट; किसी खिड़की का आँकड़ा उसकी तिमाहियों का माध्य है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 4 × Σ sats spent in Q from the Q-start stock ÷ Σ sats in the Q-start stock",
+   "tr": "<b>सूत्र:</b> 4 × Σ तिमाही Q में तिमाही-शुरुआत के स्टॉक से खर्च हुए sats ÷ Σ तिमाही-शुरुआत के स्टॉक में sats"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Sats in unspent outputs at the quarter start",
+   "tr": "<b>भाजक:</b> तिमाही की शुरुआत में बिना खर्च हुए आउटपुट में sats"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every output of 1,000 sats or more from block 0 to 979,718, quarters 2012 to 2026, creation bins split at quarter starts.",
+   "tr": "<b>कवरेज:</b> ब्लॉक 0 से 979,718 तक 1,000 sats या अधिक का हर आउटपुट, तिमाहियाँ 2012 से 2026, निर्माण-बिन तिमाही की शुरुआत पर बाँटे गए।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Leaves out everything created and spent within a quarter; includes own-wallet moves, change and consolidation; outputs, not people.",
+   "tr": "<b>सीमाएँ:</b> जो तिमाही के भीतर ही बना और खर्च हुआ, वह सब छूट जाता है; अपने ही वॉलेटों के बीच की चाल, चेंज और समेकन शामिल हैं; आउटपुट, लोग नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>ज्ञात संवेदनशीलताएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts roughly doubles the level (version 1 of the study that introduced this measure).",
+   "tr": "आउटपुट की तारीख़ ठीक तिमाही की शुरुआत की जगह उनके 1,000-ब्लॉक बिन की शुरुआत पर रखने से स्तर लगभग दोगुना हो जाता है (उस अध्ययन का संस्करण 1 जिसने यह माप शुरू किया)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "count-velocity-existing-stock",
+   "tr": "count-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [क्या बिटकॉइन पहले की तुलना में ज़्यादा या कम खर्च होता है?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [क्या बिटकॉइन पहले की तुलना में ज़्यादा या कम खर्च होता है?]"
+  },
+  {
+   "kind": "text",
+   "en": "Count spending velocity of the existing stock",
+   "tr": "पहले से मौजूद स्टॉक की संख्या-आधारित खर्च-गति"
+  },
+  {
+   "kind": "text",
+   "en": "<code>count-velocity-existing-stock</code> · version 1, December 13, 2026 · times per year per output",
+   "tr": "<code>count-velocity-existing-stock</code> · संस्करण 1, 13 दिसंबर 2026 · प्रति वर्ष, प्रति आउटपुट बार"
+  },
+  {
+   "kind": "text",
+   "en": "As value spending velocity of the existing stock, with numbers of outputs instead of sats: 4 × (outputs spent during the quarter from the quarter-start stock) ÷ (number of outputs in that stock).",
+   "tr": "पहले से मौजूद स्टॉक की मूल्य खर्च-गति की तरह, पर sats की जगह आउटपुट की संख्या के साथ: 4 × (तिमाही-शुरुआत के स्टॉक से तिमाही में खर्च हुए आउटपुट) ÷ (उस स्टॉक में आउटपुट की संख्या)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 4 × outputs spent in Q from the Q-start stock ÷ outputs in the Q-start stock",
+   "tr": "<b>सूत्र:</b> 4 × तिमाही Q में तिमाही-शुरुआत के स्टॉक से खर्च हुए आउटपुट ÷ तिमाही-शुरुआत के स्टॉक में आउटपुट"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Number of unspent outputs at the quarter start",
+   "tr": "<b>भाजक:</b> तिमाही की शुरुआत में बिना खर्च हुए आउटपुट की संख्या"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-velocity-existing-stock.",
+   "tr": "<b>कवरेज:</b> जैसा value-velocity-existing-stock में।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Each output counts once whatever its value; an output can be spent only once, so this is a rate per starting output, not repeated spends.",
+   "tr": "<b>सीमाएँ:</b> हर आउटपुट एक बार गिना जाता है, उसका मूल्य कुछ भी हो; एक आउटपुट केवल एक बार खर्च हो सकता है, इसलिए यह प्रति शुरुआती आउटपुट की दर है, बार-बार के खर्च नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-velocity-existing-stock",
+   "tr": "value-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [क्या बिटकॉइन पहले की तुलना में ज़्यादा या कम खर्च होता है?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [क्या बिटकॉइन पहले की तुलना में ज़्यादा या कम खर्च होता है?]"
+  },
+  {
+   "kind": "text",
+   "en": "Age-standardized spending velocity (aging-only and fixed-mix)",
+   "tr": "आयु-मानकीकृत खर्च-गति (केवल-आयुवृद्धि और स्थिर-मिश्रण)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age-standardised-velocity</code> · version 1, December 13, 2026 · times per year",
+   "tr": "<code>age-standardised-velocity</code> · संस्करण 1, 13 दिसंबर 2026 · प्रति वर्ष बार"
+  },
+  {
+   "kind": "text",
+   "en": "With base-period (2013–16) hazards H_b and age mix MIX_b by age band b, for each quarter: actual A = Σ mix_b h_b; ageing-only M = Σ mix_b H_b; fixed-mix F = Σ MIX_b h_b; residual R = A − M. Base parameters pool base-quarter stock and spends; a band under 0.5% of base stock borrows the next younger band&#x27;s hazard.",
+   "tr": "आयु पट्टी b के अनुसार आधार-अवधि (2013–16) के हैज़र्ड H_b और आयु मिश्रण MIX_b के साथ, हर तिमाही के लिए: वास्तविक A = Σ mix_b h_b; केवल-आयुवृद्धि M = Σ mix_b H_b; स्थिर-मिश्रण F = Σ MIX_b h_b; अवशेष R = A − M। आधार मापदंड आधार-तिमाही के स्टॉक और खर्चों को मिलाते हैं; जो पट्टी आधार स्टॉक के 0.5% से कम है, वह अगली कम उम्र वाली पट्टी का हैज़र्ड उधार लेती है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> A = Σ mix_b h_b; M = Σ mix_b H_b; F = Σ MIX_b h_b; R = A − M",
+   "tr": "<b>सूत्र:</b> A = Σ mix_b h_b; M = Σ mix_b H_b; F = Σ MIX_b h_b; R = A − M"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Stock in each age band at the quarter start (value or count)",
+   "tr": "<b>भाजक:</b> तिमाही की शुरुआत में हर आयु पट्टी का स्टॉक (मूल्य या संख्या)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-velocity-existing-stock; age bands under 3 months, 3–12 months, 1–2, 2–4, 4–8, 8+ years (primary).",
+   "tr": "<b>कवरेज:</b> जैसा value-velocity-existing-stock में; आयु पट्टियाँ 3 महीने से कम, 3–12 महीने, 1–2, 2–4, 4–8, 8+ वर्ष (प्राथमिक)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Reference-based standardization, not an exact two-term decomposition; results depend on the base period and the age grouping; residuals are not measures of behavior.",
+   "tr": "<b>सीमाएँ:</b> संदर्भ-आधारित मानकीकरण, सटीक दो-पद विभाजन नहीं; परिणाम आधार-अवधि और आयु समूहन पर निर्भर करते हैं; अवशेष व्यवहार के माप नहीं हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>ज्ञात संवेदनशीलताएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Age grouping changes the aging share of the 2016–17 to 2023–25 value fall from 53–60% to 37–43%.",
+   "tr": "आयु समूहन 2016–17 से 2023–25 तक की मूल्य गिरावट में आयुवृद्धि का हिस्सा 53–60% से बदलकर 37–43% कर देता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-velocity-existing-stock",
+   "tr": "value-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [क्या बिटकॉइन पहले की तुलना में ज़्यादा या कम खर्च होता है?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [क्या बिटकॉइन पहले की तुलना में ज़्यादा या कम खर्च होता है?]"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover by output size band",
+   "tr": "आउटपुट साइज़ पट्टी के अनुसार मूल्य टर्नओवर"
+  },
+  {
+   "kind": "text",
+   "en": "<code>value-turnover-by-band</code> · version 1, December 11, 2026 · times per year",
+   "tr": "<code>value-turnover-by-band</code> · संस्करण 1, 11 दिसंबर 2026 · प्रति वर्ष बार"
+  },
+  {
+   "kind": "text",
+   "en": "For an output size band in sats, the sats spent from the band over a period divided by the number of years, over the mean of the band&#x27;s yearly average daily stock in sats (stock = cumulative sats created minus spent in the band, rebuilt from the first block).",
+   "tr": "sats में किसी आउटपुट साइज़ पट्टी के लिए: अवधि में पट्टी से खर्च हुए sats को वर्षों की संख्या से भाग, फिर पट्टी के sats में वार्षिक औसत दैनिक स्टॉक के माध्य से भाग (स्टॉक = पट्टी में बने कुल sats घटा खर्च हुए, पहले ब्लॉक से दोबारा बनाया गया)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> (Σ sats spent from band over the period ÷ years) ÷ mean of yearly average daily stock in sats",
+   "tr": "<b>सूत्र:</b> (अवधि में पट्टी से खर्च हुए Σ sats ÷ वर्ष) ÷ sats में वार्षिक औसत दैनिक स्टॉक का माध्य"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean yearly average daily stock of the band, in sats",
+   "tr": "<b>भाजक:</b> पट्टी का वार्षिक औसत दैनिक स्टॉक का माध्य, sats में"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every output of 1,000 sats or more from block 0 to 979,414; flows 2014 to 2025; stock rebuilt from genesis.",
+   "tr": "<b>कवरेज:</b> ब्लॉक 0 से 979,414 तक 1,000 sats या अधिक का हर आउटपुट; प्रवाह 2014 से 2025; स्टॉक जेनेसिस से दोबारा बनाया गया।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Turnover of outputs, not of people; one operator moving a working balance many times raises a band&#x27;s turnover; bands are fixed in sats, so their dollar value drifts with the price.",
+   "tr": "<b>सीमाएँ:</b> आउटपुट का टर्नओवर, लोगों का नहीं; एक ऑपरेटर अपनी कार्यशील शेष राशि को कई बार चलाए तो पट्टी का टर्नओवर बढ़ता है; पट्टियाँ sats में तय हैं, इसलिए उनका डॉलर मूल्य कीमत के साथ बहता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>ज्ञात संवेदनशीलताएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover (count-turnover-by-band) gives the same ordering of bands.",
+   "tr": "संख्या टर्नओवर (count-turnover-by-band) पट्टियों का वही क्रम देता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "count-turnover-by-band",
+   "tr": "count-turnover-by-band"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा खर्च हुए, अब कम</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा खर्च हुए, अब कम</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover by output size band",
+   "tr": "आउटपुट साइज़ पट्टी के अनुसार संख्या टर्नओवर"
+  },
+  {
+   "kind": "text",
+   "en": "<code>count-turnover-by-band</code> · version 1, December 11, 2026 · times per year",
+   "tr": "<code>count-turnover-by-band</code> · संस्करण 1, 11 दिसंबर 2026 · प्रति वर्ष बार"
+  },
+  {
+   "kind": "text",
+   "en": "As value turnover by output size band, with numbers of outputs instead of sats: outputs used up per year over the mean of the band&#x27;s yearly average daily number of unspent outputs.",
+   "tr": "आउटपुट साइज़ पट्टी के अनुसार मूल्य टर्नओवर की तरह, पर sats की जगह आउटपुट की संख्या के साथ: प्रति वर्ष इस्तेमाल हुए आउटपुट, पट्टी में बिना खर्च हुए आउटपुट की वार्षिक औसत दैनिक संख्या के माध्य से भाग।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> (outputs used up per year) ÷ mean yearly average daily number of unspent outputs in the band",
+   "tr": "<b>सूत्र:</b> (प्रति वर्ष इस्तेमाल हुए आउटपुट) ÷ पट्टी में बिना खर्च हुए आउटपुट की वार्षिक औसत दैनिक संख्या का माध्य"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean yearly average daily number of unspent outputs in the band",
+   "tr": "<b>भाजक:</b> पट्टी में बिना खर्च हुए आउटपुट की वार्षिक औसत दैनिक संख्या का माध्य"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-turnover-by-band.",
+   "tr": "<b>कवरेज:</b> जैसा value-turnover-by-band में।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Each output counts once whatever its value; dust and spam waves move it.",
+   "tr": "<b>सीमाएँ:</b> हर आउटपुट एक बार गिना जाता है, उसका मूल्य कुछ भी हो; डस्ट और स्पैम की लहरें इसे हिलाती हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-turnover-by-band",
+   "tr": "value-turnover-by-band"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा खर्च हुए, अब कम</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा खर्च हुए, अब कम</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending",
+   "tr": "खर्च के समय औसत आयु"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age-at-spending</code> · version 1, December 11, 2026 · days",
+   "tr": "<code>age-at-spending</code> · संस्करण 1, 11 दिसंबर 2026 · दिन"
+  },
+  {
+   "kind": "text",
+   "en": "For outputs used up in a period, the mean of (spending block height minus creating block height), each output weighted equally, divided by 144 blocks per day.",
+   "tr": "किसी अवधि में इस्तेमाल हुए आउटपुट के लिए, (खर्च करने वाले ब्लॉक की ऊँचाई घटा बनाने वाले ब्लॉक की ऊँचाई) का माध्य, हर आउटपुट को बराबर भार देकर, प्रति दिन 144 ब्लॉक से भाग।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean(spending height − creating height) ÷ 144",
+   "tr": "<b>सूत्र:</b> mean(spending height − creating height) ÷ 144"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Outputs used up in the period (equal weights)",
+   "tr": "<b>भाजक:</b> अवधि में इस्तेमाल हुए आउटपुट (बराबर भार)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-turnover-by-band.",
+   "tr": "<b>कवरेज:</b> जैसा value-turnover-by-band में।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A mean only (the scan keeps a daily sum per band, no distribution); 144 blocks a day is an approximation.",
+   "tr": "<b>सीमाएँ:</b> केवल माध्य (स्कैन प्रति पट्टी एक दैनिक योग रखता है, वितरण नहीं); प्रति दिन 144 ब्लॉक एक अनुमान है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Median age at spending (needs a per-output scan, not computed).",
+   "tr": "खर्च के समय माध्यिका आयु (प्रति-आउटपुट स्कैन चाहिए, गणना नहीं की गई)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा खर्च हुए, अब कम</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा खर्च हुए, अब कम</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks per day in a difficulty period",
+   "tr": "कठिनाई अवधि में प्रति दिन ब्लॉक"
+  },
+  {
+   "kind": "text",
+   "en": "<code>blocks-per-day-period</code> · version 1, December 13, 2026 · blocks per day",
+   "tr": "<code>blocks-per-day-period</code> · संस्करण 1, 13 दिसंबर 2026 · प्रति दिन ब्लॉक"
+  },
+  {
+   "kind": "text",
+   "en": "For a complete 2,016-block difficulty period: 2,015 block intervals divided by the span in days from the first to the last block&#x27;s timestamp.",
+   "tr": "2,016 ब्लॉक की पूरी कठिनाई अवधि के लिए: 2,015 ब्लॉक अंतराल, पहले से आख़िरी ब्लॉक के टाइमस्टैम्प तक के दिनों में फैलाव से भाग।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 2015 / ((t_last − t_first) / 86400)",
+   "tr": "<b>सूत्र:</b> 2015 / ((t_last − t_first) / 86400)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> One complete difficulty period (2,016 blocks)",
+   "tr": "<b>भाजक:</b> एक पूरी कठिनाई अवधि (2,016 ब्लॉक)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every complete difficulty period from block 1; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped.",
+   "tr": "<b>कवरेज:</b> ब्लॉक 1 से हर पूरी कठिनाई अवधि; जिन अवधियों का समय-फैलाव धनात्मक नहीं है या जिनमें कम से कम दो लेनदेन वाले 100 से कम ब्लॉक हैं, वे हटा दी जाती हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Block timestamps are set by miners and can be out of order by up to about two hours; small against a two-week span. Measures the pace of blocks, not capacity actually used.",
+   "tr": "<b>सीमाएँ:</b> ब्लॉक टाइमस्टैम्प माइनर तय करते हैं और वे लगभग दो घंटे तक क्रम से बाहर हो सकते हैं; दो हफ़्ते के फैलाव के सामने यह छोटा है। यह ब्लॉकों की गति मापता है, वास्तव में इस्तेमाल हुई क्षमता नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [Bitcoin कभी-कभी धीमा चला। क्या उस दौरान इसके शुल्क बढ़े?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [Bitcoin कभी-कभी धीमा चला। क्या उस दौरान इसके शुल्क बढ़े?]"
+  },
+  {
+   "kind": "text",
+   "en": "Period fee-rate percentile (median over blocks)",
+   "tr": "अवधि की शुल्क-दर पर्सेंटाइल (ब्लॉकों पर माध्यिका)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period-fee-rate-percentile</code> · version 1, December 13, 2026 · sats per virtual byte",
+   "tr": "<code>period-fee-rate-percentile</code> · संस्करण 1, 13 दिसंबर 2026 · sats प्रति वर्चुअल बाइट"
+  },
+  {
+   "kind": "text",
+   "en": "For a difficulty period and percentile q in {10, 50, 90}: the median, over the period&#x27;s blocks with at least two transactions, of each block&#x27;s q-th percentile fee rate over all its transactions (getblockstats).",
+   "tr": "किसी कठिनाई अवधि और पर्सेंटाइल q ∈ {10, 50, 90} के लिए: अवधि के उन ब्लॉकों पर माध्यिका जिनमें कम से कम दो लेनदेन हैं, हर ब्लॉक के सभी लेनदेनों की q-वीं पर्सेंटाइल शुल्क दर की (getblockstats)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> median_blocks( feerate_percentile_q(block) )",
+   "tr": "<b>सूत्र:</b> median_blocks( feerate_percentile_q(block) )"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Blocks in the period with at least two transactions",
+   "tr": "<b>भाजक:</b> अवधि में वे ब्लॉक जिनमें कम से कम दो लेनदेन हैं"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every complete difficulty period from block 1 to 979,892.",
+   "tr": "<b>कवरेज:</b> ब्लॉक 1 से 979,892 तक हर पूरी कठिनाई अवधि।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
+   "tr": "<b>सीमाएँ:</b> हर ब्लॉक के भीतर ब्लॉक स्पेस की प्रति इकाई पेश की गई शुल्क दरें, किसी उपयोगकर्ता ने कुल कितना चुकाया यह नहीं; पर्सेंटाइल लेनदेनों पर हैं, साइज़ से भारित नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [Bitcoin कभी-कभी धीमा चला। क्या उस दौरान इसके शुल्क बढ़े?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [Bitcoin कभी-कभी धीमा चला। क्या उस दौरान इसके शुल्क बढ़े?]"
+  },
+  {
+   "kind": "text",
+   "en": "Last-day slowdown before a difficulty reset",
+   "tr": "कठिनाई रीसेट से पहले आख़िरी दिन की धीमापन"
+  },
+  {
+   "kind": "text",
+   "en": "<code>difficulty-reset-last-day-excess</code> · version 1, December 17, 2026 · log ratio (per period)",
+   "tr": "<code>difficulty-reset-last-day-excess</code> · संस्करण 1, 17 दिसंबर 2026 · लॉग अनुपात (प्रति अवधि)"
+  },
+  {
+   "kind": "text",
+   "en": "For one difficulty period: ln of the time its last 144 block intervals took, minus a straight line through the five previous one-day windows (in logs) evaluated at the last window; minus the same quantity for window 7 from windows 2 to 6 (placebo).",
+   "tr": "एक कठिनाई अवधि के लिए: उसके आख़िरी 144 ब्लॉक अंतरालों में लगे समय का ln, घटा पिछली पाँच एक-दिवसीय खिड़कियों (लॉग में) से गुज़रती सीधी रेखा का आख़िरी खिड़की पर मान; घटा खिड़कियों 2 से 6 से खिड़की 7 के लिए वही राशि (प्लेसीबो)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]",
+   "tr": "<b>सूत्र:</b> ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "tr": "<b>कवरेज:</b> कठिनाई अवधियाँ 16 से 485 (ब्लॉक 32,256 से 979,776; 30 दिसंबर 2009 से 12 दिसंबर 2026); सम अवधियाँ पुष्टि वाली, विषम अन्वेषण वाली।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Computing power inferred from random block times; network-wide, so offsetting behaviour by different miners is invisible.",
+   "tr": "<b>सीमाएँ:</b> कंप्यूटिंग पावर यादृच्छिक ब्लॉक समयों से अनुमानित; नेटवर्क-व्यापी, इसलिए अलग-अलग माइनरों का एक-दूसरे को संतुलित करने वाला व्यवहार दिखता नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [माइनर मिलकर बिटकॉइन को धीमा कर सकते थे। क्या उन्होंने किया?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [माइनर मिलकर बिटकॉइन को धीमा कर सकते थे। क्या उन्होंने किया?]"
+  },
+  {
+   "kind": "text",
+   "en": "Forward shift of the last timestamp before a difficulty reset",
+   "tr": "कठिनाई रीसेट से पहले आख़िरी टाइमस्टैम्प का आगे की ओर खिसकाव"
+  },
+  {
+   "kind": "text",
+   "en": "<code>difficulty-reset-timestamp-shift</code> · version 1, December 17, 2026 · seconds (per period)",
+   "tr": "<code>difficulty-reset-timestamp-shift</code> · संस्करण 1, 17 दिसंबर 2026 · सेकंड (प्रति अवधि)"
+  },
+  {
+   "kind": "text",
+   "en": "For one difficulty period with last block h: ((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2, r the retarget ratio from the consensus rule; minus the same unscaled quantity averaged over the period&#x27;s other blocks.",
+   "tr": "आख़िरी ब्लॉक h वाली एक कठिनाई अवधि के लिए: ((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2, जहाँ r सहमति नियम से रीटारगेट अनुपात है; घटा अवधि के अन्य ब्लॉकों पर औसत की गई वही बिना-स्केल राशि।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2",
+   "tr": "<b>सूत्र:</b> S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "tr": "<b>कवरेज:</b> कठिनाई अवधियाँ 16 से 485 (ब्लॉक 32,256 से 979,776; 30 दिसंबर 2009 से 12 दिसंबर 2026); सम अवधियाँ पुष्टि वाली, विषम अन्वेषण वाली।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Header timestamps can differ from true time by up to about two hours; network-wide average.",
+   "tr": "<b>सीमाएँ:</b> हेडर टाइमस्टैम्प असली समय से लगभग दो घंटे तक अलग हो सकते हैं; नेटवर्क-व्यापी औसत।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [माइनर मिलकर बिटकॉइन को धीमा कर सकते थे। क्या उन्होंने किया?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [माइनर मिलकर बिटकॉइन को धीमा कर सकते थे। क्या उन्होंने किया?]"
+  },
+  {
+   "kind": "text",
+   "en": "Six-confirmation bunching (W)",
+   "tr": "छह-पुष्टि गुच्छा (W)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>six-confirmation-bunching</code> · version 1, December 29, 2026 · percentage points",
+   "tr": "<code>six-confirmation-bunching</code> · संस्करण 1, 29 दिसंबर 2026 · प्रतिशत अंक"
+  },
+  {
+   "kind": "text",
+   "en": "For each year (or month): the excess of coin spends at ages six and seven blocks over the counts the neighbouring ages five and eight predict, E67 = (n6 + n7) / (e6 + e7) - 1 with e6 = n5^(2/3) n8^(1/3) and e7 = n5^(1/3) n8^(2/3), minus the mean of the same single-age excess at placebo ages 4, 9, 10 and 11 (W), in percentage points.",
+   "tr": "हर वर्ष (या महीने) के लिए: उम्र छह और सात ब्लॉक पर सिक्कों के खर्च की वह अधिकता जो पड़ोसी उम्र पाँच और आठ से अनुमानित गिनतियों के ऊपर है, E67 = (n6 + n7) / (e6 + e7) - 1, जहाँ e6 = n5^(2/3) n8^(1/3) और e7 = n5^(1/3) n8^(2/3), घटा प्लेसीबो उम्र 4, 9, 10 और 11 पर इसी एकल-उम्र अधिकता का माध्य (W), प्रतिशत अंकों में।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]",
+   "tr": "<b>सूत्र:</b> W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Counts the neighbouring ages predict (geometric interpolation between ages 5 and 8)",
+   "tr": "<b>भाजक:</b> वे गिनतियाँ जो पड़ोसी उम्र अनुमानित करती हैं (उम्र 5 और 8 के बीच ज्यामितीय अंतर्वेशन)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Monthly and yearly, January 2015 to November 2026, every spend of an earlier output outside the 1-in-100 discovery sample, ages 0 to 24 blocks.",
+   "tr": "<b>कवरेज:</b> मासिक और वार्षिक, जनवरी 2015 से नवंबर 2026, 1-में-100 खोज नमूने से बाहर किसी पहले के आउटपुट का हर खर्च, उम्र 0 से 24 ब्लॉक।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Spends, not decisions; depends on the baseline (a second baseline sits 3 to 4 points lower in 2022-25); one large automated spender can create bunching; coin value is not payment value.",
+   "tr": "<b>सीमाएँ:</b> खर्च, निर्णय नहीं; आधार रेखा पर निर्भर (2022-25 में दूसरी आधार रेखा 3 से 4 अंक नीचे है); एक बड़ा स्वचालित खर्च करने वाला गुच्छा बना सकता है; सिक्के का मूल्य भुगतान का मूल्य नहीं है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [एक घंटे बाद क्या बिटकॉइन सामान्य से ज़्यादा बार खर्च हुआ?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [एक घंटे बाद क्या बिटकॉइन सामान्य से ज़्यादा बार खर्च हुआ?]"
+  },
+  {
+   "kind": "text",
+   "en": "Round in a currency, net of chance (mask-aware)",
+   "tr": "मुद्रा में गोल, संयोग घटाकर (मास्क-सजग)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-currency-net-masked</code> · version 1, December 19, 2026 · percentage points of eligible outputs",
+   "tr": "<code>round-currency-net-masked</code> · संस्करण 1, 19 दिसंबर 2026 · पात्र आउटपुट के प्रतिशत अंक"
+  },
+  {
+   "kind": "text",
+   "en": "For a currency and size bins, the sum over UTC days and round amounts (1, 2, 2.5 or 5 × 10ⁿ units at the day&#x27;s closing bitcoin price and ECB reference rate) of outputs within ±1% (log-symmetric) of the round amount minus the expected count (outputs in the bands 3–5% either side times the ratio of usable near to background widths), divided by all eligible outputs (at least 1,000 sats, not OP_RETURN) in the same bins. For currencies other than the US dollar, outputs within 5% of a round dollar amount and multiples of 0.001 BTC are set aside first and the bands masked to match.",
+   "tr": "किसी मुद्रा और साइज़ बिनों के लिए, UTC दिनों और गोल राशियों (दिन की समापन बिटकॉइन कीमत और ECB संदर्भ दर पर 1, 2, 2.5 या 5 × 10ⁿ इकाइयाँ) पर योग, गोल राशि के ±1% (लॉग-सममित) के भीतर के आउटपुट घटा अपेक्षित संख्या (दोनों ओर 3–5% पट्टियों के आउटपुट गुणा उपयोगी निकट और पृष्ठभूमि चौड़ाइयों का अनुपात), उन्हीं बिनों के सभी पात्र आउटपुट (कम से कम 1,000 sats, OP_RETURN नहीं) से भाग। अमेरिकी डॉलर के अलावा अन्य मुद्राओं के लिए, गोल डॉलर राशि के 5% के भीतर के आउटपुट और 0.001 BTC के गुणज पहले अलग कर दिए जाते हैं और पट्टियाँ उसी के अनुसार मास्क की जाती हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> Σ_days,round points (near(±1%) − background(3–5% either side) × usable near ÷ background width) ÷ eligible outputs",
+   "tr": "<b>सूत्र:</b> Σ_दिन,गोल बिंदु (near(±1%) − background(दोनों ओर 3–5%) × उपयोगी निकट ÷ पृष्ठभूमि चौड़ाई) ÷ पात्र आउटपुट"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All eligible outputs (1,000 sats or more, not OP_RETURN) in the size bin",
+   "tr": "<b>भाजक:</b> साइज़ बिन के सभी पात्र आउटपुट (1,000 sats या अधिक, OP_RETURN नहीं)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Blocks 610,000 to 979,414 (2020-01-01 to 2026-11-30), outside the 1-in-100 discovery sample; days with a closing price and an ECB reference rate.",
+   "tr": "<b>कवरेज:</b> ब्लॉक 610,000 से 979,414 (2020-01-01 से 2026-11-30), 1-में-100 खोज नमूने से बाहर; वे दिन जिनकी समापन कीमत और ECB संदर्भ दर है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Outputs, not payments; a net excess over chance, not a count; dollar-lookalike masking removes part of each currency&#x27;s window, which the expected count corrects for.",
+   "tr": "<b>सीमाएँ:</b> आउटपुट, भुगतान नहीं; संयोग से ऊपर की शुद्ध अधिकता, गिनती नहीं; डॉलर-जैसी राशियों का मास्क हर मुद्रा की खिड़की का एक हिस्सा हटा देता है, जिसे अपेक्षित संख्या सुधारती है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>ज्ञात संवेदनशीलताएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Weekdays only and published-rate days only leave the dollar results unchanged.",
+   "tr": "केवल कार्यदिवस और केवल प्रकाशित-दर वाले दिन डॉलर के परिणाम नहीं बदलते।"
+  },
+  {
+   "kind": "text",
+   "en": "Unmasked estimators inflate currencies near round ratios to the dollar (euro, Swiss franc, pound).",
+   "tr": "बिना-मास्क वाले अनुमानक उन मुद्राओं को बढ़ा देते हैं जो डॉलर के गोल अनुपातों के पास हैं (यूरो, स्विस फ़्रैंक, पाउंड)।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-usd-net (dollars only, unmasked; Is anything priced in bitcoin, or is it all dollars?)",
+   "tr": "round-usd-net (केवल डॉलर, बिना मास्क; Is anything priced in bitcoin, or is it all dollars?) [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">क्या बिटकॉइन राशियाँ $50 जैसे राउंड डॉलर आँकड़ों पर बैठती हैं?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">क्या बिटकॉइन राशियाँ $50 जैसे राउंड डॉलर आँकड़ों पर बैठती हैं?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Size bin of a round amount (dollars)",
+   "tr": "गोल राशि का साइज़ बिन (डॉलर)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-amount-size-bin-usd</code> · version 1, December 19, 2026 · bin",
+   "tr": "<code>round-amount-size-bin-usd</code> · संस्करण 1, 19 दिसंबर 2026 · बिन"
+  },
+  {
+   "kind": "text",
+   "en": "The dollar value of the round amount at the day&#x27;s close: under $3,000; $3,000 to $10,000; $10,000 to $30,000; $30,000 or more. Denominators use the same bins applied to each output&#x27;s own dollar value.",
+   "tr": "दिन की समापन कीमत पर गोल राशि का डॉलर मूल्य: $3,000 से कम; $3,000 से $10,000; $10,000 से $30,000; $30,000 या अधिक। भाजक उन्हीं बिनों का उपयोग करते हैं, जो हर आउटपुट के अपने डॉलर मूल्य पर लागू किए जाते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars",
+   "tr": "<b>सूत्र:</b> गोल राशि × close_usd, बिनों में &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 डॉलर"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As round-currency-net-masked.",
+   "tr": "<b>कवरेज:</b> जैसा round-currency-net-masked में।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Numerators use the round amount&#x27;s dollar value, denominators each output&#x27;s own; the two differ by up to 1%.",
+   "tr": "<b>सीमाएँ:</b> अंश गोल राशि का डॉलर मूल्य इस्तेमाल करते हैं, भाजक हर आउटपुट का अपना; दोनों में 1% तक का अंतर होता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>वैकल्पिक परिभाषाएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-output-usd",
+   "tr": "size-class-output-usd"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">क्या बिटकॉइन राशियाँ $50 जैसे राउंड डॉलर आँकड़ों पर बैठती हैं?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">क्या बिटकॉइन राशियाँ $50 जैसे राउंड डॉलर आँकड़ों पर बैठती हैं?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Revealed multisig share by coin size",
+   "tr": "सिक्के के साइज़ के अनुसार प्रकट मल्टीसिग हिस्सा"
+  },
+  {
+   "kind": "text",
+   "en": "<code>revealed-multisig-share-by-coin-size</code> · version 1, December 29, 2026 · share of spends",
+   "tr": "<code>revealed-multisig-share-by-coin-size</code> · संस्करण 1, 29 दिसंबर 2026 · खर्चों का हिस्सा"
+  },
+  {
+   "kind": "text",
+   "en": "For each period and coin-size band: the share of inputs of single-input (one-coin) transactions whose revealed spending script is classified as multisig (2-of-2, 2-of-3 or other m-of-n patterns) by the frozen spend classifier. Bands by the input&#x27;s value in bitcoin: under 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+. Count-weighted.",
+   "tr": "हर अवधि और सिक्का-साइज़ पट्टी के लिए: एकल-इनपुट (एक-सिक्के वाले) लेनदेनों के उन इनपुट का हिस्सा जिनकी प्रकट खर्च स्क्रिप्ट को फ़्रीज़ किए गए खर्च वर्गीकारक द्वारा मल्टीसिग (2-of-2, 2-of-3 या अन्य m-of-n पैटर्न) के रूप में वर्गीकृत किया गया। पट्टियाँ बिटकॉइन में इनपुट के मूल्य के अनुसार: 0.01 से कम, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+। संख्या-भारित।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(b, era) = #single-input spends in band b revealing multisig / #single-input spends in band b",
+   "tr": "<b>सूत्र:</b> share(b, era) = पट्टी b में मल्टीसिग प्रकट करने वाले एकल-इनपुट खर्च ÷ पट्टी b में एकल-इनपुट खर्च"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Single-input spends (inputs of one-coin transactions) in that coin-size band and period",
+   "tr": "<b>भाजक:</b> उस सिक्का-साइज़ पट्टी और अवधि में एकल-इनपुट खर्च (एक-सिक्के वाले लेनदेनों के इनपुट)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Spends from 2013-01-01 to 2025-12-17, about 99 in 100 transactions (those outside the 1-in-100 discovery sample); four periods.",
+   "tr": "<b>कवरेज:</b> 2013-01-01 से 2025-12-17 तक के खर्च, लगभग 100 में से 99 लेनदेन (जो 1-में-100 खोज नमूने से बाहर हैं); चार अवधियाँ।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Reads the written lock pattern, not how many keys signed; Taproot can hide multisig spends (most in 2023–25); a coin is not a holding and only spent coins are seen.",
+   "tr": "<b>सीमाएँ:</b> लिखा हुआ लॉक पैटर्न पढ़ता है, यह नहीं कि कितनी चाबियों ने हस्ताक्षर किए; Taproot मल्टीसिग खर्चों को छिपा सकता है (सबसे ज़्यादा 2023–25 में); सिक्का किसी की होल्डिंग नहीं है और केवल खर्च हुए सिक्के दिखते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>ज्ञात संवेदनशीलताएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "2-of-2 not counted",
+   "tr": "2-of-2 नहीं गिना गया"
+  },
+  {
+   "kind": "text",
+   "en": "value-weighted",
+   "tr": "मूल्य-भारित"
+  },
+  {
+   "kind": "text",
+   "en": "Taproot ceiling",
+   "tr": "Taproot की ऊपरी सीमा"
+  },
+  {
+   "kind": "text",
+   "en": "dollar bands",
+   "tr": "डॉलर पट्टियाँ"
+  },
+  {
+   "kind": "text",
+   "en": "spends of several coins",
+   "tr": "कई सिक्कों के खर्च"
+  },
+  {
+   "kind": "text",
+   "en": "P2WSH only",
+   "tr": "केवल P2WSH"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [क्या बड़े बिटकॉइन सिक्कों पर ज़्यादा चाबियों वाले ताले होते हैं?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [क्या बड़े बिटकॉइन सिक्कों पर ज़्यादा चाबियों वाले ताले होते हैं?]"
+  }
+ ]
+}
