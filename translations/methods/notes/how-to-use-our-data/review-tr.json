@@ -1,0 +1,45 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "tr",
+ "translation_sha256": "eddbe5bc3c85eb0e736d74f88ef0bcb99758258b96a449088a640a3c18ad98fa",
+ "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 54249,
+ "tokens_in": 13290,
+ "tokens_out": 2115,
+ "cost_usd": 0.0239,
+ "usage": {
+  "prompt_tokens": 13290,
+  "completion_tokens": 2115,
+  "total_tokens": 15405,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1883,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The standalone description should make clear that readers can reproduce a finding already published in the study.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Bir bulguyu” omits “published,” so the description no longer makes clear that the exercise reproduces a result readers can check against the published study. “Bir Bitcoin çalışmasının sayılarına” also obscures that the numbers are the data underlying the study.",
+   "fix": "Bir Bitcoin çalışmasının dayandığı sayıları kendiniz inceleyin: çalışmanın verilerini indirin, yayımlanmış bir bulguyu birkaç satırda yeniden elde edin ve kendi sorularınızı araştırın."
+  }
+ ],
+ "could_not_verify": [
+  "Whether “What it doesn't show” in segment 42 matches the heading readers see on the Turkish version of the study."
+ ],
+ "responses": {}
+}

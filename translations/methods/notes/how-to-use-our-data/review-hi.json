@@ -1,0 +1,59 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "hi",
+ "translation_sha256": "825b1dc95bff3ca4ac6b9c03970c87ba9c82046d722dda86fac7d347a21801fd",
+ "source_sha256": "df34fa2888ea0d7ac17e4cb02b727c2b6a6c8c891722627f19100f4efb5ff2cd",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 62656,
+ "tokens_in": 13368,
+ "tokens_out": 3177,
+ "cost_usd": 0.0293,
+ "usage": {
+  "prompt_tokens": 13368,
+  "completion_tokens": 3177,
+  "total_tokens": 16545,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2711,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to preserve what the AI guide teaches, distinguish reading a file over the web from running a query on the web, and make clear that the exploratory caution also applies when readers select a different subset without regrouping the data.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“किसी अध्ययन का डेटा बातचीत में कैसे समझाया जाए” reads as instructions for explaining the data. The English says the guide shows readers how to get an AI assistant to explain the data to them.",
+   "fix": "<a href=\"/methods/notes/asking-an-ai-about-a-study/\">AI मार्गदर्शिका</a> बताती है कि बातचीत में किसी AI सहायक से अध्ययन का डेटा समझाने के लिए कैसे कहें।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“वेब पर ही क्वेरी कर सकता है” makes the web sound like where the query runs. The English says that DuckDB runs on the laptop and can query a file hosted on the web without first downloading it.",
+   "fix": "यह वेब पर उपलब्ध Parquet फ़ाइल को पहले डाउनलोड किए बिना उस पर क्वेरी चला सकता है:"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“डेटा को नए तरीके से बाँटकर” limits the heading to regrouping the data. “A new cut” also covers selecting a different subset within the existing groups, such as switching from small to large outputs.",
+   "fix": "<b>डेटा को नए आधार पर चुनकर या समूहों में बाँटकर किया गया विश्लेषण अन्वेषणात्मक है।</b>"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the reference to “What it doesn't show” in segment 42 matches the corresponding heading in the Hindi version of the linked study."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,45 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "ja",
+ "translation_sha256": "301f81bbd980b661457a20d046e296a35464d5ea50e1e3beda7a819fb8f1ad04",
+ "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 54237,
+ "tokens_in": 12786,
+ "tokens_out": 1599,
+ "cost_usd": 0.0208,
+ "usage": {
+  "prompt_tokens": 12786,
+  "completion_tokens": 1599,
+  "total_tokens": 14385,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1410,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The passage for readers who do not use the command line should make clear that they can still check the study materials without running anything.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「コマンドラインを使えませんか。それでも確認できます。」 can sound like a suggestion to use the command line. The English is reassuring readers that they can check without it.",
+   "fix": "コマンドラインを使わなくても確認できます。"
+  }
+ ],
+ "could_not_verify": [
+  "The script and sample output introduced in segments 18–19 were not included, so any text within those blocks could not be reviewed."
+ ],
+ "responses": {}
+}

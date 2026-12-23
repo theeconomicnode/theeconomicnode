@@ -1,0 +1,80 @@
+{
+ "page": "/methods/notes/asking-an-ai-about-a-study/",
+ "lang": "zh-Hans",
+ "translation_sha256": "c022f6f67a795147aaf9391c0cfd7bd6a5e934e4bee79e9f235833bbca9a4292",
+ "source_sha256": "f0fc6f7cc2207b92c128ef88259e70a8c5f31a331422ca3a8ae57b4b284e9451",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-19",
+ "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
+ "bytes_sent": 37635,
+ "tokens_in": 9398,
+ "tokens_out": 4930,
+ "cost_usd": 0.034,
+ "usage": {
+  "prompt_tokens": 9398,
+  "completion_tokens": 4930,
+  "total_tokens": 14328,
+  "prompt_tokens_details": {
+   "cached_tokens": 4098,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4225,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish round amounts from whole-dollar amounts and make clear that an exploratory finding lacks a prior confirmation design, not prior approval of that design.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“之后想深入多少都可以” says there is no limit to how far the reader can go. “Go further whenever you like” is about when the reader chooses to continue, not how far.",
+   "fix": "之后可以随时继续深入了解。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“按美元计是否为整额” can be read as asking whether the amounts have no cents. The English asks whether the amounts are round when expressed in dollars, not merely whether they are whole-dollar amounts.",
+   "fix": "\"金额以美元表示时是否为圆整数，为什么重要？\""
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“另一种输出大小” can mean the size of an output in bytes. Here the example refers to the amount of the output.",
+   "fix": "例如换一个年份、考察不同金额的输出，或改用另一种计数方式。"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“没有这种事先确认设计” can be read as saying the design was not approved or confirmed in advance. The distinction is whether a design for the confirmation test was specified in advance.",
+   "fix": "<b>探索性</b>是指在没有事先制定上述确认检验设计的情况下注意到或考察的内容。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 41,
+   "problem": "“关于金额按美元计为整额的结果” makes the referenced result sound like a finding about whole-dollar amounts. The English refers to a result about the roundness of amounts expressed in dollars, which is separate from whether prices are set in dollars.",
+   "fix": "\"为什么关于金额以美元表示时是否为圆整数的结果，并不能表明价格是以美元设定的？\""
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“比特币取整研究” suggests that the study rounds bitcoin amounts to integers. The link refers to a study of round amounts, not a procedure for rounding them.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">比特币金额圆整性研究的发现 1</a>"
+  }
+ ],
+ "could_not_verify": [
+  "The Python script body and the example answer referred to in segments 48–50 were not supplied, so their preservation in the translation could not be checked."
+ ],
+ "responses": {}
+}
