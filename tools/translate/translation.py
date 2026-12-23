@@ -821,9 +821,17 @@ def mark_english(doc, path, base, langs):
 def dist_file(dist, path):
     return os.path.join(dist, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(dist, path.strip('/'))
 
-def landing_stub(base, lang):
-    """Placeholder for a language landing page that is not live yet: forwards to the English homepage. Not in the sitemap."""
-    L = LANGS[lang]; home = base + '/'
+def ever_live():
+    """(lang, English path) of every translated page that has been live: translations/ever-live.json. Add a page here when it
+    first goes live; a translation file deleted later must not turn its old URL into a 404."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'translations', 'ever-live.json')
+    data = load(f) or {}
+    return [(l, p) for p, ls in data.items() for l in ls if l in LANGS]
+
+def landing_stub(base, lang, en_path='/'):
+    """Placeholder for a translated page that is not live (dropped for review, or not translated yet): forwards to its English
+    page (the homepage for a landing page). noindex, not in the sitemap. Any translated URL that was ever live must resolve."""
+    L = LANGS[lang]; home = base + en_path
     return ('<!DOCTYPE html>\n<!--landing-stub-->\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>The Economic Node</title>\n'
             f'<meta name="robots" content="noindex,follow">\n<meta http-equiv="refresh" content="0; url={home}">\n<link rel="canonical" href="{home}">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n</head>\n<body>\n'
@@ -879,13 +887,16 @@ def build_translations(dist, base, log=print):
             f = os.path.join(dist, 'index.html')
             english = open(f, encoding='utf-8').read()   # read before opening for writing, which empties the file
             open(f, 'w', encoding='utf-8').write(mark_english(english, '/', base, ready))
-    for lang in LANGS:
-        # a language whose landing page is not published (not reviewed, or no translation yet) must still resolve: the
-        # footer language menu and old search results link to it, so it forwards to the English homepage (never a 404)
-        out = dist_file(dist, tr_path(HOME, lang))
-        if lang not in ready and not os.path.exists(out):
-            os.makedirs(os.path.dirname(out), exist_ok=True)
-            open(out, 'w', encoding='utf-8').write(landing_stub(base, lang))
+    # every translated URL that exists or ever was live must resolve: one that is not published (not reviewed, or its
+    # review went stale after an English edit) forwards to the English page instead of returning a 404
+    ever = {(l, p) for l, p in ever_live()} | {(l, p) for p in pages_with_translations() for l in LANGS if os.path.exists(tfile(p, l))}
+    for lang, path in sorted(ever):
+        out = dist_file(dist, tr_path(path, lang))
+        en_path = '/' if path == HOME else path
+        if os.path.exists(out) or not os.path.isfile(dist_file(dist, en_path)): continue
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, 'w', encoding='utf-8').write(landing_stub(base, lang, en_path))
+        log(f'Forwarding to English: {tr_path(path, lang)} is not live in its language')
     for lang in LANGS:
         targets = set(live[lang]) | ({'/'} if lang in ready else set())
         for out in written[lang]:
