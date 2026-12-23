@@ -1,45 +1,75 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "de",
- "translation_sha256": "9fc16709aa69a631e20e954b71fdb7858aaf24dca8c66bd49ca66831abe0740c",
- "source_sha256": "26018450b6ad8e2ef65b003ee2ede7c6ca3b131d560f56236f280e4c5e966ceb",
- "round": 3,
+ "translation_sha256": "9569f4917c3836affae6a6731fa80a88fb8f1e8b7dd89f20d1ef54d0808c05b8",
+ "source_sha256": "9060da1204c27ac2dfeb76b4a1e7d715679b16d3cf9e9be62bdc177780e84438",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 50552,
- "tokens_in": 11946,
- "tokens_out": 1162,
- "cost_usd": 0.0178,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 63793,
+ "tokens_in": 15220,
+ "tokens_out": 2987,
+ "cost_usd": 0.0603,
  "usage": {
-  "prompt_tokens": 11946,
-  "completion_tokens": 1162,
-  "total_tokens": 13108,
+  "prompt_tokens": 15220,
+  "completion_tokens": 2987,
+  "total_tokens": 18207,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 970,
+   "reasoning_tokens": 2409,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The standalone page title should make clear that the guide explains how readers can use the charts.",
+ "verdict": "Only after the fixes below. The German needs to restore the reader’s website in the standalone title, preserve the references to the example study, and clarify the instructions about attribution and use of the caveat.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "“Unsere Diagramme auf Ihrer Website oder in Ihren Folien” omits the action in “Put our charts …”. On its own, the German title can read as an announcement of where the charts appear rather than as a guide to using them.",
-   "fix": "Unsere Diagramme auf Ihrer Website oder in Ihren Folien verwenden"
+   "problem": "“auf Website” drops “your” and reads as an incomplete phrase in the standalone title.",
+   "fix": "Können Sie unsere Diagramme auf Ihrer Website oder in Folien nutzen?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“das Hauptdiagramm einer Studie” makes the source any study; “that study” refers to the particular study used in the example.",
+   "fix": "das Hauptdiagramm der betreffenden Studie"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“den drei Quellenzeilen vollständig am unteren Rand” makes “vollständig” read as describing the placement of the lines rather than saying that their text appears in full.",
+   "fix": "Das ergibt ein Bild des Hauptdiagramms dieser Studie mit 1.200 mal 1.604 Pixeln. Am unteren Rand stehen alle drei Quellenzeilen in voller Länge; bei einer Druckbreite von sechs Zoll sind sie etwa so groß wie normaler Fließtext."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Wenn ein Diagramm ein Argument stützen soll” makes the condition the intended use of the chart. The English refers to a chart actually being used to support an argument.",
+   "fix": "Wenn ein Diagramm zur Stützung eines Arguments verwendet wird"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Ihre Diagramme” can be read as “your charts” after the linked question title. The English refers to the cited study’s charts.",
+   "fix": "Die Diagramme dieser Studie dienen auf dieser Seite als Beispiele."
   }
  ],
  "could_not_verify": [
-  "The example chart’s credit band and alt text, and the HTML, Python, Markdown and command examples referred to in the text, were not supplied for review."
+  "Whether the quoted control labels match the labels displayed to German-language users.",
+  "Whether “Was dies nicht zeigt” and the caveat quoted in segment 35 match the wording on the cited German study page.",
+  "Whether the decline described in segment 35 concerns a count, a share, or another measure: the English phrase “bitcoin-round amounts falling” does not specify, and the chart was not supplied."
  ],
  "responses": {}
 }

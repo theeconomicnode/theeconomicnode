@@ -1,343 +1,507 @@
 {
  "page": "/glossary/",
  "lang": "vi",
- "translation_sha256": "027c8fc025d74d21769d5e5b0057432ae852b25e27b5d4bdc32775234252dde3",
- "source_sha256": "5572a4a1f1ef9302346281a77f4008f3e2387865a497a7b2a500c89652fbb84b",
- "round": 3,
+ "translation_sha256": "0daad5ae36959213f7a5230825cd4ab07d377f2efa8ca559889aabaf800e12bb",
+ "source_sha256": "15cd1dafa6c894b16283694973ffd971ea9d5ebce4c1e1c5de30724323ed5a27",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 88640,
- "tokens_in": 23687,
- "tokens_out": 10019,
- "cost_usd": 0.0738,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 151861,
+ "tokens_in": 39254,
+ "tokens_out": 13981,
+ "cost_usd": 0.2183,
  "usage": {
-  "prompt_tokens": 23687,
-  "completion_tokens": 10019,
-  "total_tokens": 33706,
+  "prompt_tokens": 39254,
+  "completion_tokens": 13981,
+  "total_tokens": 53235,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7646,
+   "reasoning_tokens": 6601,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation changes protected formula text and leaves several definitions open to materially different readings, including what counts as prior data exploration, which coin stock is measured, and how the fee-rate groups are ranked.",
+ "verdict": "Only after the fixes below. The Vietnamese translation omits the study period from a repeated title, makes several measurement definitions easier to misread, and does not consistently distinguish on-chain spending from payment. The cited results and their qualifications need to be clear in Vietnamese without relying on the adjacent English.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 1,
-   "problem": "“Các định nghĩa vận hành của TEN” can read as definitions about how TEN operates. The title refers to definitions that specify how terms and measures are applied in the research.",
-   "fix": "Các định nghĩa thao tác của TEN"
+   "segment": 2,
+   "problem": "In the standalone description, “từ khóa” suggests search keywords rather than the key terms the glossary defines.",
+   "fix": "Các thước đo và thuật ngữ chính trong nghiên cứu về Bitcoin của chúng tôi: ý nghĩa bằng lời dễ hiểu, cách tính chính xác, giới hạn và cách trích dẫn từng mục."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 4,
-   "problem": "“Các định nghĩa vận hành của TEN” repeats the misleading title: “operational” describes the definitions, not TEN's operations.",
-   "fix": "Các định nghĩa thao tác của TEN"
+   "problem": "“Đếm từng thước đo” says the measures themselves are counted, rather than telling readers that the glossary gives the exact counting method for each measure.",
+   "fix": "Giải thích bằng lời dễ hiểu các thuật ngữ trong các nghiên cứu về Bitcoin của chúng tôi và nêu chính xác cách đếm dùng cho từng thước đo. Bạn có thể liên kết đến bất kỳ mục nào."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 18,
-   "problem": "“Lấy mẫu lại các đoạn lịch sử” reads as resampling portions of history rather than stretches of the historical data. The latter is the procedure being defined.",
-   "fix": "Trong các nghiên cứu của chúng tôi, đó là khoảng giá trị phù hợp với dữ liệu, được tạo ra bằng cách lấy mẫu lại các đoạn dữ liệu lịch sử."
+   "segment": 8,
+   "problem": "“Chi tiêu,” the page’s first use of the spending term, has no required gloss. On its own it ordinarily suggests spending money on something, not moving bitcoin without necessarily paying anyone.",
+   "fix": "In the spending button, replace “Chi tiêu” with “Chi tiêu (di chuyển bitcoin, không nhất thiết để thanh toán)”; leave the tags and attributes unchanged."
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 31,
-   "problem": "“Chỉ-theo-tuổi” sounds like spending broken down by age. “Aging-only” is a counterfactual in which only the age mix changes and the spending rate in each band stays at its base-period value.",
-   "fix": "Kịch bản chỉ thay đổi cơ cấu tuổi cho biết mức chi tiêu sẽ quan sát được nếu mỗi dải tuổi giữ nguyên tốc độ chi tiêu của giai đoạn 2013–16 trong khi cơ cấu tuổi thay đổi. Kịch bản cơ cấu tuổi cố định áp dụng tốc độ chi tiêu thực tế của từng dải cho cơ cấu tuổi của giai đoạn 2013–16."
+   "segment": 28,
+   "problem": "“Coin cũ và coin mới” introduces “coin” without the required gloss. “Nhiều coin cũ hơn không trông như chi tiêu ít hơn” also obscures the point: a different age mix can make spending look lower.",
+   "fix": "Đây là cách so sánh mức chi tiêu giữa các năm trên cùng một cơ sở. Mỗi coin là một phần bitcoin riêng biệt. Cách này giữ nguyên tỷ trọng coin đã tồn tại lâu và coin mới tạo, để việc có nhiều coin đã tồn tại lâu hơn không tạo ấn tượng rằng mức chi tiêu thấp hơn."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 44,
-   "problem": "“Một chu kỳ độ khó (khoảng hai tuần)” adds “khoảng” to the English description “one two-week difficulty period.” The English uses the nominal two-week period here; it states the approximation separately in segment 114.",
-   "fix": "Tốc độ xuất hiện của các khối trong một chu kỳ độ khó hai tuần. Bitcoin đặt mục tiêu 144 khối mỗi ngày."
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Chỉ-theo-tuổi” sounds like a calculation based solely on age. The scenario instead changes the age mix while holding each age band’s spending rate fixed. The label also needs to match the explanation in segment 198.",
+   "fix": "Chúng tôi chia coin thành các nhóm tuổi và dùng giai đoạn 2013–16 làm cơ sở. Kịch bản chỉ thay đổi cơ cấu tuổi cho biết mức chi tiêu sẽ là bao nhiêu nếu mỗi nhóm giữ nguyên tỷ lệ chi tiêu của giai đoạn 2013–16 trong khi cơ cấu tuổi thay đổi. Kịch bản cơ cấu tuổi cố định dùng tỷ lệ chi tiêu thực tế của từng nhóm với cơ cấu tuổi của giai đoạn 2013–16. Phần còn lại là phần dư."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 70,
-   "problem": "The glossary entry names the technical term “output” as “đầu ra giao dịch” instead of using the fixed bilingual label “đầu ra (output).”",
-   "fix": "Coin — đầu ra (output)<a class=\"perm\" href=\"#coin\" aria-label=\"Link to Coin (output)\">#</a>"
+   "segment": 43,
+   "problem": "“Xác định thời điểm của các coin” does not say which event is being dated. The next segment makes clear that the shortcut assigned creation times.",
+   "fix": "Một cách tính nhanh thời điểm tạo coin mà nghiên cứu về chi tiêu của chúng tôi ban đầu sử dụng rồi thay thế."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 71,
-   "problem": "“Coin (đầu ra giao dịch)” repeats the non-glossary label in the accessible link text.",
-   "fix": "Liên kết đến mục Coin — đầu ra (output)"
+   "segment": 45,
+   "problem": "“Lượng tồn đầu quý đó” can read as a bitcoin balance. The error here was that the procedure classified particular outputs as already present at the start of the quarter.",
+   "fix": "Lần quét đầu tiên &quot;gán thời điểm cho mọi đầu ra (output) theo điểm bắt đầu của nhóm 1.000 khối chứa đầu ra đó (nếu nhóm kéo dài qua mốc đầu quý thì các đầu ra được tạo ngay sau mốc đó bị tính vào tập hợp đầu ra đã có ở đầu quý)&quot;. Thay vào đó, phiên bản được công bố tách các nhóm đúng tại từng mốc đầu quý."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 75,
-   "problem": "The sentence that explicitly tells readers what label the project uses quotes only “đầu ra,” omitting “output” from the fixed bilingual term.",
-   "fix": "Chúng tôi dùng &quot;đầu ra&quot; (output) khi đếm những gì giao dịch tạo ra, và dùng &quot;coin&quot; khi theo dõi một đầu ra cho đến lúc nó được chi tiêu."
+   "segment": 93,
+   "problem": "The heading “Tiền thối” conflicts with the fixed term “tiền thừa,” already used in the definition of how change is counted.",
+   "fix": "Tiền thừa<a class=\"perm\" href=\"#change\" aria-label=\"Link to Change\">#</a>"
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 89,
-   "problem": "The divisor “100,000,000” and the class thresholds “10,000” were changed to dotted numerals inside protected inline code. Vietnamese number formatting applies to prose, not to this formula.",
-   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+   "severity": "major",
+   "segment": 94,
+   "problem": "The accessible link label “Tiền thối” uses a different term from the glossary’s required heading.",
+   "fix": "Liên kết đến mục Tiền thừa"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 124,
-   "problem": "“Giao thức đóng băng” can mean a protocol for freezing something. “Frozen” describes the state of the protocol itself.",
-   "fix": "Giao thức đã được đóng băng<a class=\"perm\" href=\"#frozen-protocol\" aria-label=\"Link to Frozen protocol\">#</a>"
+   "segment": 100,
+   "problem": "“Tiền thối” and “đã tiêu” break the glossary terminology at the point where the definition distinguishes on-chain spending from a change of owner.",
+   "fix": "Tiền thừa khiến một coin được tính là đã được chi tiêu ngay cả khi phần lớn lượng bitcoin trong coin đó vẫn thuộc về cùng một chủ sở hữu."
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 125,
-   "problem": "“Giao thức đóng băng” repeats the ambiguous label in the accessible link text.",
-   "fix": "Liên kết đến mục Giao thức đã được đóng băng"
+   "severity": "critical",
+   "segment": 102,
+   "problem": "“Trong những năm đó” omits 2014–25 from the Vietnamese title. “Gần đây ít hơn” can mean that large coins were spent less in absolute terms, rather than that the difference narrowed.",
+   "fix": "Replace only the bracketed translation with “[Trong giai đoạn 2014–25, coin bitcoin lớn được chi tiêu thường xuyên hơn, nhưng chênh lệch nhỏ hơn trong thời gian gần đây]”."
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 131,
-   "problem": "“Dữ liệu đã được khám phá trước đó” can mean that the data had already been discovered. The limitation concerns prior exploratory analysis of the data, which weakens the evidential weight of the result.",
-   "fix": "Nếu dữ liệu đã qua phân tích thăm dò, nghiên cứu sẽ nêu rõ điều đó, và kết quả có sức nặng bằng chứng thấp hơn."
+   "severity": "major",
+   "segment": 105,
+   "problem": "“Ngày yên ả” introduces a second name for the specifically defined “Ngày yên ắng” used by the C1 check.",
+   "fix": "Loại C1 (kiểm tra trên các ngày yên ắng)<a class=\"perm\" href=\"#class-c1\" aria-label=\"Link to Class C1 (calm-day check)\">#</a>"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 146,
-   "problem": "“Nó nhìn thấy toàn mạng” does not clearly convey that the measure aggregates across the network, and “chúng sẽ triệt tiêu lẫn nhau” leaves unclear what cancels out. It is the effects of opposing actions.",
-   "fix": "Chỉ số này đo ở cấp toàn mạng. Nếu các thợ đào khác nhau hành động theo những hướng trái ngược, tác động của các hành động đó sẽ triệt tiêu lẫn nhau."
+   "segment": 106,
+   "problem": "“Ngày yên ả” in the accessible label does not match the defined term “Ngày yên ắng.”",
+   "fix": "Liên kết đến mục Loại C1 (kiểm tra trên các ngày yên ắng)"
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 166,
-   "problem": "“Tuổi trung bình khi chi tiêu” can be read on its own as the average age of the people spending. The measure is the age of the coins when they are spent.",
-   "fix": "Tuổi trung bình của coin tại thời điểm được chi tiêu<a class=\"perm\" href=\"#age-at-spending\" aria-label=\"Link to Mean age at spending\">#</a>"
+   "segment": 108,
+   "problem": "“Đáp án ra cùng năm như trước” can mean that the answer was produced in the same calendar year. C1 means that the repeated count identified the same year.",
+   "fix": "Một nhãn từ nghiên cứu đầu tiên của chúng tôi. Chúng tôi đếm lại, chỉ dùng những ngày giá bitcoin ổn định. C1 nghĩa là lần đếm lại cho ra cùng một năm như lần đếm trước."
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 167,
-   "problem": "“Tuổi trung bình khi chi tiêu” leaves the subject of the age measure unclear in the accessible link text as well.",
-   "fix": "Liên kết đến mục Tuổi trung bình của coin tại thời điểm được chi tiêu"
+   "segment": 110,
+   "problem": "“Được xác nhận trong những ngày yên ả” can describe when the confirmation happened, not which days supplied the data. The passage also renames the defined “ngày yên ắng” and uses “năm giao nhau” for a year when dollars moved ahead.",
+   "fix": "Theo mục &quot;Quy tắc cho trang&quot; trong bản sửa đổi giao thức: &quot;C1: Y_calm bằng Y_frozen&quot; nghĩa là &quot;Có thể nêu năm đô la vượt lên, với kết quả đã được xác nhận bằng dữ liệu của các ngày yên ắng&quot;. Y_frozen là năm đô la vượt lên theo kết quả của các phép kiểm tra đã được đóng băng; Y_calm là năm đầu tiên mà từ đó mọi năm sau đều có kết quả &quot;đô la dẫn trước&quot; khi chỉ xét các ngày yên ắng. Các loại còn lại là C2 (vượt lên sớm hơn khi chỉ xét các ngày yên ắng), C3 (vượt lên muộn hơn hoặc không vượt lên khi chỉ xét các ngày yên ắng) và C4 (không xác định được)."
   },
   {
    "id": "F16",
-   "severity": "critical",
-   "segment": 188,
-   "problem": "The modulus in the protected formula was changed from “1,000” to “1.000,” which can be read as a decimal value in code notation.",
-   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+   "severity": "major",
+   "segment": 115,
+   "problem": "“Coin (đầu ra giao dịch)” leaves the loanword in a heading without identifying it as a piece of bitcoin, as the glossary requires.",
+   "fix": "Coin bitcoin (đầu ra giao dịch)<a class=\"perm\" href=\"#coin\" aria-label=\"Link to Coin (output)\">#</a>"
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 202,
-   "problem": "The modulus in the protected formula was changed from “10,000” to “10.000,” which can be read as a decimal value in code notation.",
-   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+   "severity": "major",
+   "segment": 116,
+   "problem": "The accessible heading “Coin (đầu ra giao dịch)” likewise omits Bitcoin as the subject.",
+   "fix": "Liên kết đến mục Coin bitcoin (đầu ra giao dịch)"
   },
   {
    "id": "F18",
-   "severity": "critical",
-   "segment": 214,
-   "problem": "“Quanh 1, 2, 2,5 hoặc 5 × 10ⁿ đô la, từ $0,50” can attach the multiplier only to 5 and leaves the reference for the $0.50 floor unclear. That changes which amounts qualify. The English notation is also compressed; the proposed wording assumes the multiplier applies to all four coefficients.",
-   "fix": "Một coin đạt điều kiện số tròn nếu giá trị của nó theo giá đóng cửa trong ngày chênh không quá 1% so với một mốc tròn. Các mốc tròn có dạng k × 10ⁿ đô la Mỹ, với k là 1; 2; 2,5 hoặc 5, và chỉ dùng các mốc từ $0,50 trở lên."
+   "severity": "major",
+   "segment": 120,
+   "problem": "The exclusion at “1.000 sats” is the page’s first use of sats, but the unit is not explained there. “Chưa tiêu” also uses everyday spending language in the technical definition of a coin.",
+   "fix": "Use “Về mặt kỹ thuật, đó là một đầu ra giao dịch chưa được chi tiêu (unspent transaction output).” and “Các nghiên cứu của chúng tôi không tính coin dưới 1.000 sats. Một sat là một phần trăm triệu của một bitcoin.”"
   },
   {
    "id": "F19",
    "severity": "major",
-   "segment": 263,
-   "problem": "“Trong giao thức đóng băng” repeats the ambiguous name where the definition relies on the protocol already having been frozen.",
-   "fix": "Được ghi trong giao thức đã được đóng băng trước lần chạy xác nhận."
+   "segment": 127,
+   "problem": "“Nhóm kích cỡ coin (đô la)” leaves “coin” unidentified and puts the dollar unit in parentheses without making clear that dollar value determines the classification.",
+   "fix": "Nhóm coin bitcoin theo giá trị tính bằng đô la<a class=\"perm\" href=\"#size-class-coin\" aria-label=\"Link to Coin size class (dollars)\">#</a>"
   },
   {
    "id": "F20",
-   "severity": "critical",
-   "segment": 287,
-   "problem": "“Bitcoin hiện đang tồn tại” points to the stock that exists now. The measure concerns bitcoin that was already in existence at the start of the measurement window, as specified in segment 289.",
-   "fix": "Bao nhiêu trong số bitcoin đã có từ trước được chi tiêu trong một năm."
+   "severity": "major",
+   "segment": 128,
+   "problem": "The accessible label “Nhóm kích cỡ coin (đô la)” likewise needs to identify the subject and the basis of the classification.",
+   "fix": "Liên kết đến mục Nhóm coin bitcoin theo giá trị tính bằng đô la"
   },
   {
    "id": "F21",
-   "severity": "major",
-   "segment": 303,
-   "problem": "“Dữ liệu không thể giải quyết” does not say what the data cannot resolve. The label means the result does not allow a conclusion, not that the underlying question cannot be resolved.",
-   "fix": "Chưa phân định: khoảng ước lượng quá rộng hoặc cắt qua ngưỡng, nên không thể kết luận từ dữ liệu."
+   "severity": "critical",
+   "segment": 134,
+   "problem": "The translation changes the divisor and two classification boundaries inside protected inline code, replacing the English grouping marks with periods. This makes the formula ambiguous outside Vietnamese number formatting and violates the requirement to preserve code verbatim.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
   },
   {
    "id": "F22",
    "severity": "critical",
-   "segment": 314,
-   "problem": "“Nhóm một phần mười số giao dịch có mức phí thấp nhất, ở giữa” can be read as ranking by total fees or as describing a middle tenth. The measure refers to positions in the distribution of fees per unit of block space: the lower tenth cutoff, the middle, and the upper tenth cutoff.",
-   "fix": "Trong một chu kỳ hai tuần, mức phí trên mỗi đơn vị không gian khối tại một trong ba mốc của phân bố mức phí đó theo giao dịch: ngưỡng của nhóm một phần mười thấp nhất, mức ở giữa hoặc ngưỡng của nhóm một phần mười cao nhất."
+   "segment": 146,
+   "problem": "“Việc làm tròn … ở 10.000 sats trở lên” suggests actively rounding values or applying a minimum coin amount, not counting round amounts at a step of 10,000 sats or above. “Bên cạnh kết quả chính” changes the reference from the headline to the main result, and “xu hướng vẫn giữ nguyên” says the trend was unchanged rather than that it still held.",
+   "fix": "Từ bảng &quot;Cách phân loại kết quả&quot; của giao thức: &quot;Đã xác nhận, hẹp hơn&quot; áp dụng khi &quot;T2, T5 đạt; T3 không đạt&quot;. Hệ quả được ghi trong bảng: &quot;Đô la chỉ giữ vị trí dẫn trước khi đếm các số tiền tròn theo bitcoin với bước từ 10.000 sats trở lên; kết quả ở bước 1.000 sats được nêu ngay cạnh tiêu đề. Xu hướng vẫn đứng vững.&quot;"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 148,
+   "problem": "“Trang này đọc loại kết quả ấy như” is a literal rendering that obscures how the study interprets the result label. The distinction between already explored data and held-out data needs to stay explicit.",
+   "fix": "Trong nghiên cứu đó, dữ liệu đã được khám phá từ trước. Vì vậy, trang này diễn giải nhãn kết quả là một kiểm tra định trước trên dữ liệu đã khám phá, chứ không phải là xác nhận bằng dữ liệu giữ lại."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 162,
+   "problem": "“Đầu ra có số tiền nhỏ” can describe ordinary small outputs, including the study’s small-coin categories. Here “dust” refers to outputs with very small amounts.",
+   "fix": "Mỗi coin được tính một lần bất kể giá trị. Những đợt xuất hiện nhiều đầu ra có số tiền rất nhỏ (dust) và nhiều giao dịch spam làm thay đổi chỉ số này."
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 164,
+   "problem": "“Trong những năm đó” omits 2014–25, and “gần đây ít hơn” can imply less spending rather than a smaller difference.",
+   "fix": "Replace only the bracketed translation with “[Trong giai đoạn 2014–25, coin bitcoin lớn được chi tiêu thường xuyên hơn, nhưng chênh lệch nhỏ hơn trong thời gian gần đây]”."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 186,
+   "problem": "“Đo phí dưới dạng mức phí” does not distinguish the total fee from the fee rate. The distinction is the point of the definition.",
+   "fix": "Chúng tôi đo mức phí trên mỗi đơn vị không gian khối: số sats trả cho mỗi đơn vị không gian khối mà giao dịch chiếm (sats trên mỗi byte ảo)."
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 198,
+   "problem": "“Chỉ do già đi M” makes the label sound like a claim that individual coins getting older caused the result. This is a scenario that varies the mix of age groups while using the base-period rates.",
+   "fix": "Theo giao thức: &quot;cơ cấu tuổi cố định F (cơ cấu tuổi của giai đoạn cơ sở × các tỷ lệ chi tiêu của quý này)&quot;, bên cạnh &quot;giá trị thực tế A&quot; và &quot;chỉ thay đổi cơ cấu tuổi M (cơ cấu tuổi của quý này × H)&quot;, với &quot;các tỷ lệ chi tiêu H và cơ cấu tuổi của giai đoạn cơ sở&quot;. Hazard là tỷ lệ chi tiêu của một nhóm tuổi."
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 218,
+   "problem": "“Trước kỳ đặt lại” suggests a period of resetting. The measure is for the last day before the difficulty adjustment, a single boundary.",
+   "fix": "Mức chậm lại trong ngày cuối trước lần điều chỉnh độ khó<a class=\"perm\" href=\"#last-day-slowdown\" aria-label=\"Link to Last-day slowdown before a reset\">#</a>"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 219,
+   "problem": "The accessible label likewise uses “kỳ đặt lại” for a single adjustment.",
+   "fix": "Liên kết đến mục Mức chậm lại trong ngày cuối trước lần điều chỉnh độ khó"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 227,
+   "problem": "In “chúng sẽ triệt tiêu lẫn nhau,” the pronoun can point to the miners rather than to the effects that offset each other in the network-wide measure.",
+   "fix": "Thước đo này phản ánh toàn mạng. Nếu các thợ đào có những hành động theo hai hướng ngược nhau, tác động của các hành động đó sẽ triệt tiêu lẫn nhau."
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 232,
+   "problem": "“Độ lệch dấu thời gian cuối trước kỳ đặt lại” does not identify the timestamp as the one on the final block and suggests a reset period rather than an adjustment boundary.",
+   "fix": "Độ lệch dấu thời gian của khối cuối trước lần điều chỉnh độ khó<a class=\"perm\" href=\"#timestamp-shift\" aria-label=\"Link to Last-timestamp shift before a reset\">#</a>"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 233,
+   "problem": "The accessible label has the same ambiguity about which timestamp and which boundary are meant.",
+   "fix": "Liên kết đến mục Độ lệch dấu thời gian của khối cuối trước lần điều chỉnh độ khó"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 237,
+   "problem": "“Khoảng cách giữa khối cuối cùng và các khối lân cận” can mean distance in block height. The inputs are gaps in time.",
+   "fix": "Thước đo tính bằng giây cho mỗi chu kỳ. Nó so sánh chênh lệch thời gian giữa khối cuối và các khối lân cận với đại lượng tương ứng của các khối khác trong chu kỳ."
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 247,
+   "problem": "“Giá trị đối chứng” suggests individual numeric values, and “loại tiền placebo” leaves the control unexplained in Vietnamese. The controls are hypothetical currencies whose exchange rates follow the same movements.",
+   "fix": "Đối chứng có cùng biến động tỷ giá (đồng tiền giả định)<a class=\"perm\" href=\"#matched-rate-nulls\" aria-label=\"Link to Matched-rate nulls (placebo currencies)\">#</a>"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 248,
+   "problem": "The accessible label “Giá trị đối chứng … (loại tiền placebo)” repeats the same misleading description of the controls.",
+   "fix": "Liên kết đến mục Đối chứng có cùng biến động tỷ giá (đồng tiền giả định)"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 252,
+   "problem": "“Từng giá trị trong 16 giá trị đối chứng” describes 16 scalar values, not 16 hypothetical currency controls. “Phần vượt của số tiền tròn” can also be read as an excess monetary amount rather than excess frequency.",
+   "fix": "Theo giao thức: &quot;16 đối chứng có cùng biến động tỷ giá của đồng tiền đó (tỷ giá của chính đồng tiền ấy × các hằng số cố định được chọn sao cho không có số tròn nào được ánh xạ đến gần một số tròn khác)&quot;. Phần tỷ lệ số tiền tròn vượt mức ngẫu nhiên của một đồng tiền được so sánh với cùng thước đo tính cho từng đối chứng trong số 16 đối chứng của đồng tiền đó."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 254,
+   "problem": "“Vượt qua cả 16 placebo” can sound like passing 16 tests, which is precisely what the limitation says was not established. It means the measured value was higher than for each control.",
+   "fix": "Việc thước đo cho giá trị cao hơn cả 16 đối chứng tự nó không phải là một kiểm định ý nghĩa thống kê, vì không có gì bảo đảm các đồng tiền giả định biến động theo cùng cách như đồng tiền thật."
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 256,
+   "problem": "“Số tiền Bitcoin” does not clearly distinguish the amounts denominated in bitcoin from the dollar figures they are compared with. The bracketed translation also spells out the source’s numeric example “$50.”",
+   "fix": "Replace only the bracketed translation with “[Các số tiền tính bằng bitcoin có khớp với các mốc tròn tính bằng đô la, chẳng hạn $50, không?]”."
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 259,
+   "problem": "“Tuổi trung bình khi chi tiêu” can be read as the average age of people when they spend. The measure concerns how long coins had existed when they were used up.",
+   "fix": "Tuổi trung bình của coin bitcoin khi được chi tiêu<a class=\"perm\" href=\"#age-at-spending\" aria-label=\"Link to Mean age at spending\">#</a>"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 260,
+   "problem": "The accessible label “Tuổi trung bình khi chi tiêu” likewise leaves whose age is measured unclear.",
+   "fix": "Liên kết đến mục Tuổi trung bình của coin bitcoin khi được chi tiêu"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 270,
+   "problem": "“Trong những năm đó” omits 2014–25, and “gần đây ít hơn” can imply less spending rather than a smaller difference.",
+   "fix": "Replace only the bracketed translation with “[Trong giai đoạn 2014–25, coin bitcoin lớn được chi tiêu thường xuyên hơn, nhưng chênh lệch nhỏ hơn trong thời gian gần đây]”."
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 301,
+   "problem": "“Một số nguyên lần nghìn sats” is a mechanically assembled phrase that obscures the divisibility condition in the definition.",
+   "fix": "Tỷ lệ coin có số tiền là bội số của một nghìn sats. Một sat là một phần trăm triệu của một bitcoin."
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 305,
+   "problem": "The protected code changes the modulus from “1,000” to “1.000,” which can be read as a decimal in code notation.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 315,
+   "problem": "“Có số tiền tròn 10.000 sats” can mean coins containing exactly 10,000 sats. The definition covers all whole multiples of 10,000 sats, including the examples.",
+   "fix": "Tỷ lệ coin có số tiền là bội số của 10.000 sats, chẳng hạn đúng 50.000 hoặc 120.000 sats. Một sat là một phần trăm triệu của một bitcoin."
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 319,
+   "problem": "The protected code changes the modulus from “10,000” to “10.000,” which can be read as a decimal in code notation.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 329,
+   "problem": "“Mức chỉ riêng may rủi sẽ cho” reads like a future outcome and obscures that the measure takes away an expected chance component.",
+   "fix": "Tỷ lệ coin có giá trị tính bằng đô la gần một mốc tròn như $20, sau khi trừ phần tỷ lệ dự kiến nếu chỉ do ngẫu nhiên."
+  },
+  {
+   "id": "F47",
+   "severity": "critical",
+   "segment": 331,
+   "problem": "In “1, 2, 2,5 hoặc 5 × 10ⁿ đô la,” commas serve as both list and decimal separators, and the multiplication can appear to apply only to 5. All four coefficients generate dollar reference points.",
+   "fix": "Một coin được tính nếu giá trị của nó theo giá đóng cửa trong ngày cách một mốc tròn không quá 1%. Các mốc tròn được tạo bằng cách nhân từng hệ số — 1; 2; 2,5; 5 — với 10ⁿ đô la, bắt đầu từ $0,50. Chúng tôi trừ đi một nửa tỷ lệ coin có giá trị cách các mốc đó 3–5%, dùng phần bị trừ để ước tính tỷ lệ trùng hợp do ngẫu nhiên. Các coin dưới $0,50 vẫn được tính vào tổng số coin nhưng không bao giờ được tính là tròn."
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 372,
+   "problem": "“Trong những năm đó” omits 2014–25, and “gần đây ít hơn” can imply less spending rather than a smaller difference.",
+   "fix": "Replace only the bracketed translation with “[Trong giai đoạn 2014–25, coin bitcoin lớn được chi tiêu thường xuyên hơn, nhưng chênh lệch nhỏ hơn trong thời gian gần đây]”."
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 387,
+   "problem": "“Theo số lượng” leaves it unclear what is counted, and “các coin hiện có” does not identify the coins as pieces of bitcoin in the heading.",
+   "fix": "Tỷ lệ chi tiêu tính theo số coin bitcoin hiện có<a class=\"perm\" href=\"#count-spending-rate\" aria-label=\"Link to Spending rate by count (existing coins)\">#</a>"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 388,
+   "problem": "The accessible label likewise leaves the counted unit unclear.",
+   "fix": "Liên kết đến mục Tỷ lệ chi tiêu tính theo số coin bitcoin hiện có"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 401,
+   "problem": "“Theo giá trị” can be understood as weighting by market value in dollars. This measure uses the amount of bitcoin rather than the number of coins or their dollar value.",
+   "fix": "Tỷ lệ chi tiêu tính theo lượng bitcoin trong các coin hiện có<a class=\"perm\" href=\"#value-spending-rate\" aria-label=\"Link to Spending rate by value (existing coins)\">#</a>"
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 402,
+   "problem": "The accessible label “theo giá trị” also leaves the weighting unit open to a dollar-value reading.",
+   "fix": "Liên kết đến mục Tỷ lệ chi tiêu tính theo lượng bitcoin trong các coin hiện có"
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 406,
+   "problem": "“40% … sẽ được chi tiêu trong một năm với nhịp độ ấy” can read as a forecast. The English describes a conditional annual equivalent, not what will be spent.",
+   "fix": "Giá trị 0,4 nghĩa là nếu nhịp độ đó được giữ nguyên trong một năm, lượng bitcoin được chi tiêu sẽ bằng 40% lượng bitcoin trong các coin ấy."
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 415,
+   "problem": "“Chưa phân định” suggests that categories could not be distinguished and does not use the fixed result label “chưa xác định.”",
+   "fix": "Được ủng hộ, chưa xác định và bị loại trừ<a class=\"perm\" href=\"#supported-unresolved\" aria-label=\"Link to Supported, unresolved and ruled out\">#</a>"
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 416,
+   "problem": "The accessible label uses “chưa phân định” instead of the fixed result label.",
+   "fix": "Liên kết đến mục Được ủng hộ, chưa xác định và bị loại trừ"
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 420,
+   "problem": "“Chưa phân định … dữ liệu không thể giải quyết” obscures both the result label and the reason: the data did not suffice to settle the result under the threshold rule.",
+   "fix": "Chưa xác định: khoảng ước lượng quá rộng hoặc cắt qua ngưỡng, nên dữ liệu không đủ để đưa ra kết luận."
+  },
+  {
+   "id": "F57",
+   "severity": "critical",
+   "segment": 422,
+   "problem": "“Chúng tôi không thể biết” can imply that the answer is unknowable. “We could not tell” refers to what could be determined from this test, and the glossary uses “chưa xác định” for the label.",
+   "fix": "Chưa xác định không có nghĩa là không có hiệu ứng. Điều đó có nghĩa là chúng tôi không thể đưa ra kết luận từ dữ liệu này."
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 428,
+   "problem": "“Lãnh địa” suggests a domain someone controls rather than one of the project’s research categories.",
+   "fix": "Mảng nghiên cứu<a class=\"perm\" href=\"#territory\" aria-label=\"Link to Territory\">#</a>"
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 429,
+   "problem": "The accessible label “Lãnh địa” repeats the misleading category name.",
+   "fix": "Liên kết đến mục Mảng nghiên cứu"
+  },
+  {
+   "id": "F60",
+   "severity": "major",
+   "segment": 431,
+   "problem": "“Lãnh địa nghiên cứu” does not convey the plain category meaning of “research areas.”",
+   "fix": "Một trong năm mảng nghiên cứu mà chúng tôi dùng để phân loại mọi nghiên cứu."
+  },
+  {
+   "id": "F61",
+   "severity": "major",
+   "segment": 433,
+   "problem": "“Trỗi dậy và phối hợp” suggests a rise to power or prominence, not the emergence of order without a central authority. “Năm lãnh địa” also repeats the misleading category name.",
+   "fix": "Replace “Năm lãnh địa và mô tả của chúng:” with “Năm mảng nghiên cứu và nội dung của từng mảng:” and “Trỗi dậy và phối hợp” with “Sự hình thành tự phát và phối hợp”."
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 435,
+   "problem": "“Lãnh địa” in the limitation does not match the intended internal research classification.",
+   "fix": "Mảng nghiên cứu là cách chúng tôi phân nhóm các nghiên cứu trong sổ đăng ký nghiên cứu. Đây không phải là một lĩnh vực của kinh tế học và không nói lên điều gì về kết quả của một nghiên cứu."
+  },
+  {
+   "id": "F63",
+   "severity": "major",
+   "segment": 443,
+   "problem": "The compressed list “ở nhóm một phần mười … ở giữa, hoặc ở nhóm một phần mười” can be read as defining a middle tenth. The middle is the median, not a group of that size.",
+   "fix": "Trong một chu kỳ hai tuần, mức phí trả trên mỗi đơn vị không gian khối ở nhóm một phần mười giao dịch có mức phí thấp nhất, ở mức giữa (trung vị), hoặc ở nhóm một phần mười giao dịch có mức phí cao nhất."
+  },
+  {
+   "id": "F64",
+   "severity": "major",
+   "segment": 445,
+   "problem": "“Đơn vị của mức phí là sats trên mỗi byte ảo” assigns the unit to the fee itself rather than explicitly to the fee rate.",
+   "fix": "Mức phí trên mỗi đơn vị không gian khối được tính bằng sats trên mỗi byte ảo; byte ảo là một đơn vị đo không gian khối."
+  },
+  {
+   "id": "F65",
+   "severity": "critical",
+   "segment": 458,
+   "problem": "“Nó đã chi tiêu gấp mười lần lượng nó có” makes the size group an actor that spends bitcoin. The example describes a ratio of bitcoin measured in the group, not the behavior of a spender.",
+   "fix": "Lượng bitcoin được chi tiêu từ các coin trong một nhóm kích cỡ trong một năm, chia cho lượng bitcoin có trong nhóm. Giá trị 10 nghĩa là lượng bitcoin được chi tiêu bằng mười lần lượng bitcoin có trong nhóm."
+  },
+  {
+   "id": "F66",
+   "severity": "critical",
+   "segment": 460,
+   "problem": "“Dải đó nắm giữ” and “dải đã chi tiêu” turn a statistical group into a holder and spender. The numerator and denominator are quantities of sats, not actions by the group.",
+   "fix": "Lấy số sats được chi tiêu từ các coin trong dải trong một năm, chia cho số sats bình quân mỗi ngày có trong các coin thuộc dải đó. Vòng quay bằng 10 nghĩa là số sats được chi tiêu bằng mười lần số sats bình quân có trong dải. Điều đó không có nghĩa là mỗi coin được chuyển đi mười lần."
+  },
+  {
+   "id": "F67",
+   "severity": "critical",
+   "segment": 466,
+   "problem": "“Trong những năm đó” omits 2014–25, and “gần đây ít hơn” can imply less spending rather than a smaller difference.",
+   "fix": "Replace only the bracketed translation with “[Trong giai đoạn 2014–25, coin bitcoin lớn được chi tiêu thường xuyên hơn, nhưng chênh lệch nhỏ hơn trong thời gian gần đây]”."
   }
  ],
  "could_not_verify": [
-  "The English in segments 214 and 216 does not explicitly group all four coefficients before × 10ⁿ. Confirm that the multiplier applies to all four before adopting the proposed wording in segment 214."
+  "Whether the Vietnamese renderings of quoted protocol headings and outcome labels in segments 110, 146 and 291 match the exact wording used on the referenced pages. The Vietnamese versions of those pages and protocols were not supplied."
  ],
- "responses": {
-  "F1": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F2": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F3": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F4": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F5": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F6": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F7": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F8": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F9": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F10": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F11": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F12": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F13": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F14": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F15": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F16": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F17": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F18": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F19": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F20": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F21": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F22": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "938fae6384e21a4357068e15d717d4797e765b15859d54aeef99b54af9378aa5",
-   "date": "2026-12-21",
-   "segments": 34,
-   "delta": [
-    21,
-    36,
-    49,
-    63,
-    78,
-    86,
-    98,
-    100,
-    102,
-    116,
-    122,
-    124,
-    128,
-    143,
-    156,
-    168,
-    183,
-    197,
-    224,
-    239,
-    253,
-    265,
-    267,
-    278,
-    290,
-    308,
-    314,
-    328,
-    342,
-    348,
-    354,
-    369,
-    382,
-    397
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "7753b70861bf59e918b1aed4801313ff7cc9d02715cdb8bde6a9c04e55cd7b44",
-   "date": "2026-12-21",
-   "segments": 6,
-   "delta": [
-    143,
-    168,
-    183,
-    197,
-    224,
-    314
-   ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
-  },
-  {
-   "from_translation_sha256": "f14520cb66b2070282b6f03f4f8dee494ea0b3e906b10172f89ee3381dbca7cf",
-   "date": "2026-12-21",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "#9 headline link text and #6 title"
-  },
-  {
-   "from_translation_sha256": "9371440489b8a3f049765864a95b5888e91a48006999a52d0f3c0d36b3f62e5d",
-   "date": "2026-12-22",
-   "segments": 14,
-   "delta": [
-    15,
-    96,
-    122,
-    137,
-    175,
-    189,
-    231,
-    245,
-    259,
-    320,
-    334,
-    348,
-    376,
-    391
-   ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
-  },
-  {
-   "from_translation_sha256": "8a071b8f63bae6900e75084f2b7eb41502da606e7fd40c719b1d1546acf7ff2c",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    4,
-    28,
-    55,
-    204,
-    284
-   ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
-  },
-  {
-   "from_translation_sha256": "c7307916b7bae31a528b160904f0cdf330a5ddd81cf205926beaf64090a8f93e",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    284
-   ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
-  },
-  {
-   "from_translation_sha256": "3b4f5f7d933c072e90da769338ea3400bbf8e6d231b5671c293989eb0dd67cca",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
-  }
- ]
+ "responses": {}
 }

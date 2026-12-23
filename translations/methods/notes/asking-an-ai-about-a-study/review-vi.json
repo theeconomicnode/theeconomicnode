@@ -1,60 +1,109 @@
 {
  "page": "/methods/notes/asking-an-ai-about-a-study/",
  "lang": "vi",
- "translation_sha256": "eb6b1e51aed92ede1c2f82040033776c2a7c05b81fec4ddcb32b8ee59093c3c1",
- "source_sha256": "f0fc6f7cc2207b92c128ef88259e70a8c5f31a331422ca3a8ae57b4b284e9451",
- "round": 2,
+ "translation_sha256": "63b58c1a661ec5b59ac3b1177e9bf7b6ea2f499c67feefa63e38ff86de9dc659",
+ "source_sha256": "283f28b3680380b058685b54325a5e9d8e7af14e05611a1bc7e73650c08c22c3",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 59441,
- "tokens_in": 13838,
- "tokens_out": 2339,
- "cost_usd": 0.0255,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 73329,
+ "tokens_in": 17232,
+ "tokens_out": 4398,
+ "cost_usd": 0.0784,
  "usage": {
-  "prompt_tokens": 13838,
-  "completion_tokens": 2339,
-  "total_tokens": 16177,
+  "prompt_tokens": 17232,
+  "completion_tokens": 4398,
+  "total_tokens": 21630,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1872,
+   "reasoning_tokens": 3205,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should clarify the terms of data use, avoid implying that the linked study measures roundness only in bitcoin, and make clear which numbers the script flags.",
+ "verdict": "Publish as a labelled translation only after the fixes below. The translation repeatedly calls the AI briefing a set of instructions, makes two hypothetical questions sound like questions about future events, and misstates what the linked rounding study is about.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 16,
-   "problem": "“Để dùng tự do” can imply unrestricted use without making clear that the data can be used at no cost.",
-   "fix": "Mỗi nghiên cứu công bố dữ liệu và cho phép mọi người sử dụng dữ liệu đó miễn phí."
+   "segment": 6,
+   "problem": "“Một bản hướng dẫn ngắn” suggests an instruction guide. The briefing is the source of study information the assistant uses to answer.",
+   "fix": "Trợ lý trả lời dựa trên một bản thông tin tóm tắt mà chúng tôi công bố cùng mỗi nghiên cứu, nên câu trả lời bám sát những gì nghiên cứu đã tìm thấy."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 47,
-   "problem": "“Nghiên cứu về các số tiền bitcoin tròn” suggests that roundness was measured only for amounts expressed in bitcoin. The English link label does not specify the denomination used to assess roundness.",
-   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">Phát hiện 1 của nghiên cứu về việc số tiền trong các giao dịch Bitcoin có tròn hay không</a>"
+   "segment": 9,
+   "problem": "“Một bản hướng dẫn ngắn cho trợ lý” makes the study briefing sound like operating instructions rather than a summary that grounds the conversation in the findings.",
+   "fix": "Mỗi nghiên cứu đi kèm một bản thông tin tóm tắt dành cho trợ lý của bạn, để cuộc trò chuyện bám sát những gì chúng tôi thực sự tìm thấy."
   },
   {
    "id": "F3",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“Điều gì sẽ làm thay đổi kết luận?” uses an unqualified future. The English asks under what hypothetical conditions the conclusion would change.",
+   "fix": "\"Kết luận sẽ thay đổi nếu điều gì xảy ra?\""
+  },
+  {
+   "id": "F4",
    "severity": "major",
-   "segment": 48,
-   "problem": "In “mọi con số trong một câu trả lời mà không xuất hiện ở đâu”, the relative clause can attach to “câu trả lời”. The script flags individual numbers absent from the context file, not every number in an answer that is absent from the file.",
-   "fix": "<b>Mỗi con số đều đã được công bố.</b> Đoạn mã Python ngắn này, chỉ dùng thư viện chuẩn, liệt kê mọi con số xuất hiện trong câu trả lời nhưng không có ở bất kỳ đâu trong tệp ngữ cảnh của nghiên cứu:"
+   "segment": 21,
+   "problem": "“Bản hướng dẫn của nó” misidentifies the briefing the prompt points to. The prompt points to the study and its briefing; the briefing is not simply an instruction guide.",
+   "fix": "Lời nhắc hướng trợ lý của bạn tới nghiên cứu và bản thông tin tóm tắt đi kèm, yêu cầu một bản tóm tắt ngắn bằng ngôn ngữ dễ hiểu, rồi để bạn dẫn dắt."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Bản hướng dẫn” makes the passage sound as though it will explain the contents of an instruction guide rather than the study briefing readers can supply to an assistant.",
+   "fix": "Phần còn lại của ghi chú này giải thích bản thông tin tóm tắt chứa những gì, cách dùng bản này với các trợ lý không mở được liên kết web và cách kiểm tra một câu trả lời."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“Cách dễ mang theo nhất” suggests something physically easy to carry. “Most portable” here refers to a method that works across assistants.",
+   "fix": "Cách linh hoạt nhất là cách dùng được với mọi trợ lý, kể cả các mô hình có trọng số công khai chạy trên máy tính của bạn bằng công cụ miễn phí. Nhiều mô hình trong số đó không thể duyệt web:"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“Dữ liệu nào sẽ trả lời được?” uses an unqualified future. The English asks what data would make it possible to answer the open question, not what data will answer it.",
+   "fix": "\"Nghiên cứu còn bỏ ngỏ điều gì, và có thể trả lời câu hỏi đó nếu có dữ liệu nào?\""
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Mỗi phát hiện đều được trích dẫn theo số của nó” reads as an assurance rather than something the reader should check. “Các số tiền bitcoin tròn” also makes the linked study sound as though it concerns amounts that are round when denominated in bitcoin.",
+   "fix": "<b>Kiểm tra xem mỗi phát hiện có được dẫn theo số hay không.</b> Dùng số đó để tìm phát hiện trên trang nghiên cứu (ví dụ <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">Phát hiện 1 của nghiên cứu về các số tiền tròn trong Bitcoin</a>) rồi so sánh cách diễn đạt."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Mỗi con số đều đã được công bố” reads as an assurance that all the numbers in the answer are published. The English gives the reader a criterion to check, not a guarantee.",
+   "fix": "<b>Kiểm tra xem mọi con số trong câu trả lời đã được công bố hay chưa.</b>"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Nhà xuất bản” can identify The Economic Node as a publishing house. The English metadata label identifies the organization that published the guide without classifying it as a publishing house.",
+   "fix": "Đơn vị xuất bản"
   }
  ],
  "could_not_verify": [
-  "Whether “output size” in segment 17 and “large outputs” in segment 42 specifically refer to monetary value, as the Vietnamese assumes.",
-  "The Python script and example answer referenced in segments 48–50 were not included."
+  "The example answer referred to in segments 51–52 is absent, so its translation and the references to its first and second sentences could not be checked.",
+  "No Vietnamese study pages or interface labels were supplied, so I could not verify that the bracketed study-title translations and translated button labels match the wording readers see on those pages."
  ],
  "responses": {}
 }
