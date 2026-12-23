@@ -1,49 +1,67 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery",
- "post_sha256": "d7cbba94f1faa1463e9aac74f7e3a8e147b5c8a4829b6f07be233a7a10cf9d46",
+ "post_sha256": "b53beeafaa62fea78183574876e8d45b422781e7828134e6e8132f580080d20d",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
+ "source_sha256": "57cf970c248612397753c8a5b2617564d91951f547cf83b9e03d917d413c8a94",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0456,
+ "cost_usd": 0.0545,
  "usage": {
-  "prompt_tokens": 33401,
-  "completion_tokens": 2437,
-  "total_tokens": 35838,
+  "prompt_tokens": 33616,
+  "completion_tokens": 4177,
+  "total_tokens": 37793,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 8999,
+   "cache_write_tokens": 9478,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2102,
+   "reasoning_tokens": 3584,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and its caveat reflect the source. The opening does not use the required everyday comparison or expectation and turn.",
+ "verdict": "Hold the Bluesky and Nostr versions: their image descriptions misstate the larger-coin lines in 2017. The X text is supported.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post opens directly with “Small amounts of bitcoin were moved” rather than an everyday comparison or an expectation and its turn.",
-   "fix": "You may have read that bitcoin is moving less. But small coins moved a little more often in 2023–25 than small coins that had sat still just as long in 2013–16. We cannot see why: a move is not always a purchase, and sending it to yourself counts."
+   "severity": "critical",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“0.01–1 BTC and 1 BTC or more stay near or below zero” overlooks the 2017 values of +0.36 and +0.38, near the top of the chart’s observed range.",
+   "fix": "Replace with: “Larger coins rose above zero in 2017 and stayed near or below zero afterwards.”"
   },
   {
    "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“0.01–1 BTC” uses an unexplained range, and “actual minus what 2013–16 rates by age predict” is statistical language without a plain explanation.",
+   "fix": "Use “small coins” and “larger coins” for the size groups, and replace the comparison with “compared with coins that had sat still just as long in 2013–16.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Small amounts of bitcoin were moved…” leads directly with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “Bitcoin just sits there? Not always.” Keep the finding, and cut “We can see that they moved.”"
+  },
+  {
+   "id": "F4",
    "severity": "note",
    "rule": 10,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The statement “were moved a little more often” does not mention that the study calls the result narrowly supported and not firmly established.",
-   "fix": "No change needed: the post already gives a limit."
+   "problem": "For human approval: the study says the small-coin result passed its check narrowly and is not firmly established. The post already gives a limit about what movement does not show.",
+   "fix": "No change required."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The Bluesky and Nostr chart images themselves were not supplied, so their source lines, labels, units, date ranges and captions cannot be checked."
+ ],
  "responses": {}
 }
