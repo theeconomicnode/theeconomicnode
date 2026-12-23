@@ -1,3 +1,5 @@
+# Cards for queued bank posts. PICTURE cards (picture, title, sub, limit, rows) draw the post's own numbers and are the
+# standard since December 23, 2026 (founder: "the graphic should be the most interesting part of the post").
 # Plain-sentence cards for queued bank posts (tools/distribute/postcards.py; social voice rule S4, founder Dec 20, 2026).
 # The big line is the post's own claim. Figures must be on the study's published page. `name` is static/social/<name>.png.
 
@@ -5,7 +7,22 @@
 id = "2026-12-13-small-bitcoin-coins-are-spent-more-often-bank-old-coins-spent-more"
 slug = "small-bitcoin-coins-are-spent-more-often"
 name = "old-coins-spent-more"
-sentence = "Bitcoin coins four to eight years old were spent far more in 2022–25 than in 2013–16."
+picture = "bars"
+scale = 30
+title = "Bitcoin that sat still for years began to move more"
+sub = "Of every 100 bitcoin that had not moved for four to eight years, how many moved in a year"
+limit = "Moved does not mean sold: sending it to another account of your own counts."
+[[card.rows]]
+label = "In 2013–16"
+value = 2
+big = "about 2"
+small = "of every 100"
+pale = true
+[[card.rows]]
+label = "In 2022–25"
+value = 22
+big = "about 22"
+small = "of every 100"
 
 [[card]]
 id = "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-construction"
@@ -41,7 +58,22 @@ sentence = "More of Bitcoin now sits in old coins. A coin's age is not how long 
 id = "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-what-changed"
 slug = "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"
 name = "biggest-coins-slowed"
-sentence = "Bitcoin's biggest coins moved far less in 2023–25 than in 2020–22. A coin moving is not a person spending."
+picture = "bars"
+scale = 80
+title = "The largest amounts of bitcoin were moved far less often"
+sub = "Bitcoin held in single amounts of 100 bitcoin or more: how many times a year it was moved, on average"
+limit = "This shows amounts moving. Not who owns them, and not whether a move was a sale."
+[[card.rows]]
+label = "In 2020–22"
+value = 74
+big = "about 74"
+small = "times a year"
+pale = true
+[[card.rows]]
+label = "In 2023–25"
+value = 17
+big = "about 17"
+small = "times a year"
 
 [[card]]
 id = "2026-12-15-when-bitcoin-blocks-come-slower-fees-rise-bank-supply-drifts"
