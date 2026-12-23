@@ -144,6 +144,7 @@ def main():
                 word = 'WAIT'; details = [held_note(path, lang)] + list(details)
             elif st == 'incomplete' and (path, lang) in stale:
                 word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
+            if st == 'unreviewed' and lang in T.interim_langs(path): details = ['published as an INTERIM page (machine-translated, review pending; translations/interim.json)'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
