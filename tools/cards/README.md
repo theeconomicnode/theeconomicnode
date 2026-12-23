@@ -71,7 +71,7 @@ serves only a current phone version and `--check` warns about a missing or out-o
 
 ## Picture cards (the standard for post graphics since December 23, 2026)
 
-The founder's rule: the graphic is the most interesting part of a post. A picture card draws the post's own numbers:
+The founder's rule: the graphic is the most interesting part of a post. It shows the study's most interesting finding as a picture, never a conclusion or a caveat in big type, and it need not repeat the post's own sentence: the post text carries the finding and its qualifications (founder, December 23, 2026). A picture card draws the post's own numbers:
 
 - `picture = "dots"`: one or two blocks of 100 dots, `value` of them filled. For "about N of every 100". With `total` (2 to 16) each row is one line of that many dots, for counts such as "8 of 12 years".
 - `picture = "bars"`: up to three bars on one shared scale from zero to `scale`. For two figures that are compared. Set `whole = true` (and `scale = 100`) when the figures are parts of a whole ("of every 100"): a grey track then shows the whole. Otherwise no track is drawn.

@@ -2972,11 +2972,9 @@ def share_tags(head, url, sj, kind):
 BYLINE = 'By The Economic Node'   # one byline on every piece, never a personal name (founder decision, December 10, 2026)
 
 def add_byline(doc):
-    """Adds the byline under a study page's title and lede, unless the page already carries one."""
-    if 'class="byline"' in doc:
-        return doc
-    return re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + f'\n<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->',
-                  doc, count=1, flags=re.S)
+    """No byline on study pages (founder, Dec 23, 2026: "By The Economic Node" under the title is obvious and repeats the
+    site name). Strips one a package source or an earlier build carries. Methods notes keep theirs (note_page)."""
+    return re.sub(r'<!--tr--><p class="byline muted">[^<]*</p><!--/tr-->\n?|<p class="byline[^"]*">[^<]*</p>\n?', '', doc)
 
 def shared_line(slug):
     """'Watch' line: a link to the study's narrated video on YouTube, read from the publishing Action's sent records
@@ -3147,7 +3145,7 @@ def finish_study_pages():
             doc = open(f, encoding='utf-8').read(); new = label.sub(r'\1', doc)
             # (3) The site footer as it is today, not as it was when the page was signed (site chrome, not study text).
             new = re.sub(r'<footer>.*?</footer>', lambda m: footer(), new, count=1, flags=re.S)
-            new = add_read_time(standard_version_line(new))
+            new = move_listen_up(add_read_time(standard_version_line(new)))
             if os.path.relpath(f, DIST) == os.path.join('research', s['slug'], 'index.html'):
                 lr = last_revised(sj, s.get('date'))
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
@@ -3184,6 +3182,19 @@ def read_minutes(doc):
     t = re.sub(r'<details class="toc">.*?</details>', ' ', t, flags=re.S)
     t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
     return max(1, round(len(re.findall(r"[^\W_][\w'’-]*", t)) / READ_WPM))
+
+LISTEN_BLOCK = re.compile(r'<!--tr--><details class="listen">.*?</details><!--/tr-->\n?(?:<!--tr--><p class="shared[^>]*>.*?</p><!--/tr-->\n?)?', re.S)
+
+def move_listen_up(doc):
+    """Listen player directly under the "N-minute read" line on every study page (founder, Dec 23, 2026), before the
+    standfirst and the lede. Display only: the block is already skipped by translations (<!--tr-->), so no segment changes."""
+    m = LISTEN_BLOCK.search(doc)
+    r = re.search(r'<p class="readtime[^>]*>[^<]*</p><!--/tr-keep-->', doc)
+    if not m or not r or m.start() < r.end(): return doc
+    block = m.group(0)
+    doc = doc[:m.start()] + doc[m.end():]
+    r = re.search(r'<p class="readtime[^>]*>[^<]*</p><!--/tr-keep-->', doc)
+    return doc[:r.end()] + '\n' + block.rstrip('\n') + doc[r.end():]
 
 def add_read_time(doc):
     """"N-minute read" under a study's title. Kept as it is by the translations (<!--tr-keep:inline-->), so no
@@ -4196,14 +4207,14 @@ def add_language_menu():
                 # Not reviewed in this language yet: Google machine translation of the English page, marked as such
                 # (the same offer lang.js makes in the reader notice; the English page stays the official one).
                 mt = f'https://{host}.translate.goog{en_path}?_x_tr_sl=en&_x_tr_tl={v["gt"]}&_x_tr_hl={v["gt"]}'
-                links.append(f'<a class="mt" href="{mt}" lang="{h}" rel="nofollow noopener" title="Machine translation by Google, not reviewed by The Economic Node">{v["name"]}*</a>')
+                links.append(f'<a class="mt" href="{mt}" lang="{h}" rel="nofollow noopener" title="Machine translation by Google, not reviewed by The Economic Node">{v["name"]}</a>')
                 machine = True
             elif u == canon: links.append(f'<span aria-current="true" lang="{h}">{v["name"]}</span>')
             else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{v["name"]}</a>')
         en = (f'<span aria-current="true" lang="en">English</span>' if en_url == canon
               else f'<a href="{en_path}" hreflang="en" lang="en">English</a>')
         links.insert(0, en)
-        note = ' <span class="flang-note">* Machine translation by Google, not reviewed by The Economic Node. The English page is the official one.</span>' if machine else ''
+        note = ''   # no footer line about machine translation (founder, Dec 23, 2026): the page's own notice is enough
         menu = f'<p class="flang" role="group" aria-label="Languages"><span>Languages:</span> {" · ".join(links)}{note}</p>'
         doc = doc.replace('<p class="flinks">', menu + '<p class="flinks">', 1)
         if '.flang{' not in doc: doc = doc.replace('</head>', f'<style>{FLANG_CSS}</style></head>', 1)
