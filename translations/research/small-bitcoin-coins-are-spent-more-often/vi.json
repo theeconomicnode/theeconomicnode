@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Lately, small coins were spent more than equally old coins were in 2013–16. Less bitcoin was spent; how much age explains is not settled.",
-   "tr": "Gần đây, coin chứa ít bitcoin được chi tiêu thường xuyên hơn coin cùng tuổi năm 2013–16. Tổng bitcoin chi tiêu giảm; chưa xác định tuổi giải thích bao nhiêu."
+   "tr": "Gần đây, coin chứa ít bitcoin được chi tiêu (tức chuyển đi) nhiều hơn coin cùng tuổi năm 2013–16. Bitcoin chi tiêu giảm; chưa rõ tuổi giải thích bao nhiêu."
   },
   {
    "kind": "text",
@@ -70,7 +70,7 @@
   {
    "kind": "text",
    "en": "Is the drop in spending just coins getting older? Perhaps about half of it. That is a hint, not proof.",
-   "tr": "Mức chi tiêu giảm có phải chỉ vì các coin đã tồn tại lâu hơn không? Có lẽ điều đó giải thích khoảng một nửa mức giảm. Đó là một gợi ý, không phải bằng chứng."
+   "tr": "Mức chi tiêu giảm có phải chỉ vì các coin đã tồn tại lâu hơn không? Có lẽ điều đó giải thích khoảng một nửa mức giảm. Đó là một gợi ý, chưa đủ để chứng minh."
   },
   {
    "kind": "text",
@@ -295,7 +295,7 @@
   {
    "kind": "text",
    "en": "<b>How to read this:</b> the orange line is what happened. The dashed grey line is what older coins alone would have produced, if coins of each age had been spent as often as in 2013–16. Older coins alone would explain about half of the fall, though it could be anywhere from two fifths to nearly all. The pale grey line is a second comparison, explained in \"Methods and full results\".",
-   "tr": "<b>Cách đọc biểu đồ:</b> đường màu cam là điều đã xảy ra. Đường xám đứt nét biểu thị mức chi tiêu ước tính nếu các coin ở mỗi độ tuổi vẫn được chi tiêu thường xuyên như trong giai đoạn 2013–16. Theo giả định đó, riêng thay đổi về cơ cấu độ tuổi sẽ giải thích khoảng một nửa mức giảm, dù tỷ phần này có thể ở bất kỳ mức nào từ hai phần năm đến gần như toàn bộ. Đường xám nhạt là phép so sánh thứ hai, được giải thích trong \"Phương pháp và kết quả đầy đủ\"."
+   "tr": "<b>Cách đọc biểu đồ:</b> đường màu cam là điều đã xảy ra. Đường xám đứt nét biểu thị mức chi tiêu sẽ là bao nhiêu nếu chỉ cơ cấu độ tuổi thay đổi và các coin ở mỗi độ tuổi vẫn được chi tiêu thường xuyên như trong giai đoạn 2013–16. Theo giả định đó, riêng thay đổi về cơ cấu độ tuổi sẽ giải thích khoảng một nửa mức giảm, dù tỷ phần này có thể ở bất kỳ mức nào từ hai phần năm đến gần như toàn bộ. Đường xám nhạt là phép so sánh thứ hai, được giải thích trong \"Phương pháp và kết quả đầy đủ\"."
   },
   {
    "kind": "text",
@@ -345,7 +345,7 @@
   {
    "kind": "text",
    "en": "Other things could produce the same results. The small-coin result could come from what kinds of small coins are being created, rather than from coins like them being spent faster. Changes in how wallets return the remainder of a transaction (called change) are one example. Coins that carry data are another.",
-   "tr": "Những yếu tố khác cũng có thể tạo ra cùng các kết quả này. Một khả năng là kết quả về các coin chứa ít bitcoin phản ánh những loại coin đang được tạo ra, chứ không nhất thiết là các coin tương tự được chi tiêu nhanh hơn. Thay đổi trong cách ví trả lại phần còn lại của một giao dịch (gọi là tiền thừa) là một ví dụ. Các coin mang dữ liệu là một ví dụ khác."
+   "tr": "Những yếu tố khác cũng có thể tạo ra cùng các kết quả này. Một khả năng là kết quả về các coin chứa ít bitcoin xuất phát từ những loại coin chứa ít bitcoin đang được tạo ra, thay vì do các coin tương tự được chi tiêu nhanh hơn. Thay đổi trong cách ví trả lại phần còn lại của một giao dịch (gọi là tiền thừa) là một ví dụ. Các coin mang dữ liệu là một ví dụ khác."
   },
   {
    "kind": "text",
@@ -590,7 +590,7 @@
   {
    "kind": "text",
    "en": "From a full-chain cohort scan (blocks 0 to 979,718) with every 1,000-block creation bin split at each calendar-quarter start (so that outputs created after a quarter start are left out of its starting stock; what this was checked against, and what was not, is under \"Validation limits\"), quarterly spending velocity of the existing stock is computed by age band: 4 × value spent during the quarter from outputs existing at its start ÷ that value. Spending from outputs created after the quarter start is outside the measure. With base-period (2013–16) hazards H and age mix, each quarter's velocity A is compared with an ageing-only prediction M (this quarter's age mix × H) and a fixed-mix velocity F (base mix × this quarter's hazards); R = A − M is a residual relative to the reference hazards, not a measure of behavior (reference-based direct standardization, after <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa</a>). Version 2.1: the frozen loader never deducted spends made in 2009, so every published stock from 2010 includes 352,633 BTC already spent and exceeds scheduled issuance; a loader-corrected companion deducting them gives H1 0.542 (0.389–0.955), H2 0.815 (0.673–0.986), H3(a) +0.128 (0.052–0.213), no verdict changed; the frozen output is kept as published. Protocol P016c (frozen December 12, 2026) compared 2016–17 with 2023–25 for outputs of 1,000 sats or more. Its first run used the bin-start proxy; an outside review (finding 11) showed the proxy put post-quarter-start outputs into the starting stock, and the exact files replaced it. The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. Corrected: H1 share 0.54 (95% quarter-block bootstrap 0.39–0.96; bar lower bound ≥ 0.5), unresolved, ≥ 0.5 in 12/27 specifications (v1: 0.74, 0.63–0.88, supported). H2: F late ÷ early 0.82 (0.68–0.99; bar 0.75), unresolved (v1 0.85, supported); against 2020–22 0.97. H3: count residual 2023–25 +0.13 (+0.05 to +0.21); outputs under 0.01 BTC +0.18, gap to the larger of the other sizes +0.22 (+0.14 to +0.33), supported (both conditions pass), narrowly: condition (a)'s lower bound clears 0.05 by 0.002 and falls to 0.042 (unresolved) with four-quarter bootstrap blocks. Intervals describe dependence on particular quarters, not population sampling.",
-   "tr": "Từ một lần quét cohort toàn chuỗi (khối 0 đến 979.718), với mỗi nhóm gồm 1.000 khối dùng để phân loại đầu ra theo thời điểm tạo được tách tại mỗi thời điểm bắt đầu quý lịch (để các đầu ra được tạo sau thời điểm bắt đầu quý bị loại khỏi lượng tồn ban đầu của quý đó; những gì điều này được đối chiếu và những gì không được đối chiếu nằm trong mục \"Giới hạn xác thực\"), với mỗi nhóm tuổi, vận tốc chi tiêu theo quý của lượng tồn hiện có được tính như sau: 4 × (giá trị được chi tiêu trong quý từ các đầu ra thuộc nhóm đó đã tồn tại vào đầu quý) ÷ (tổng giá trị đầu quý của chính các đầu ra thuộc nhóm đó). Việc chi tiêu từ các đầu ra được tạo sau thời điểm bắt đầu quý nằm ngoài phép đo. Với các tỷ suất chi tiêu có điều kiện theo nhóm tuổi (hazard) H và cơ cấu độ tuổi của cùng giai đoạn cơ sở (2013–16), vận tốc A của mỗi quý được so sánh với một mức dự tính chỉ tính thay đổi về cơ cấu độ tuổi M (cơ cấu độ tuổi của quý này × H) và một vận tốc cơ cấu cố định F (cơ cấu cơ sở × các tỷ suất chi tiêu có điều kiện theo nhóm tuổi của quý này); R = A − M là một phần dư so với các tỷ suất chi tiêu có điều kiện dùng làm mốc, không phải một phép đo hành vi (chuẩn hóa trực tiếp theo tham chiếu, theo <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa</a>). Phiên bản 2.1: trình nạp đã đóng băng không trừ các đầu ra đã được chi tiêu trong năm 2009, nên mọi số liệu đã công bố về lượng tồn của các kỳ từ năm 2010 trở đi đều tính cả 352.633 BTC đã được chi tiêu và vượt quá lượng phát hành theo lịch; một bản đối chiếu đã hiệu chỉnh trình nạp, có trừ các khoản đó, cho H1 0,542 (0,389–0,955), H2 0,815 (0,673–0,986), H3(a) +0,128 (0,052–0,213), không có kết luận kiểm định nào thay đổi; kết quả đã đóng băng được giữ nguyên như đã công bố. Giao thức P016c (đóng băng ngày 12 tháng 12 năm 2026) so sánh giai đoạn 2016–17 với 2023–25 cho các đầu ra từ 1.000 sats trở lên (một sat bằng một phần trong một trăm triệu phần bằng nhau của một bitcoin). Lần chạy đầu tiên dùng phép xấp xỉ lấy thời điểm bắt đầu nhóm khối làm mốc; một đợt rà soát bên ngoài (phát hiện 11) cho thấy phép xấp xỉ đó đưa các đầu ra tạo sau thời điểm bắt đầu quý vào lượng tồn ban đầu, và các tệp chính xác đã thay thế nó. Cùng mã đã đóng băng được chạy lại trên dữ liệu đã hiệu chỉnh về các đầu ra tồn tại vào đầu mỗi quý. Đây là một hiệu chỉnh dữ liệu đầu vào, không phải thay đổi giao thức, giả thuyết, ngưỡng hay cửa sổ kiểm tra. Đã hiệu chỉnh: tỷ lệ H1 0,54 (khoảng 95% theo bootstrap theo khối gồm hai quý: 0,39–0,96; ngưỡng cận dưới ≥ 0,5), chưa xác định, ≥ 0,5 trong 12/27 cấu hình (v1: 0,74, 0,63–0,88, được ủng hộ). H2: F của giai đoạn sau ÷ F của giai đoạn đầu 0,82 (0,68–0,99; ngưỡng 0,75), chưa xác định (v1 0,85, được ủng hộ); so với 2020–22 là 0,97. H3: phần dư tần suất chi tiêu (đếm từng đầu ra) 2023–25 +0,13 (+0,05 đến +0,21); các đầu ra dưới 0,01 BTC +0,18, chênh lệch so với phần dư lớn hơn trong hai nhóm kích thước còn lại +0,22 (+0,14 đến +0,33), được ủng hộ (cả hai điều kiện đều đạt), sát ngưỡng: cận dưới của điều kiện (a) vượt 0,05 chỉ 0,002 và rơi xuống 0,042 (chưa xác định) khi bootstrap dùng các khối gồm bốn quý. Các khoảng ước lượng cho thấy kết quả phụ thuộc ra sao vào những quý cụ thể được đưa vào phân tích, chứ không phản ánh biến thiên do lấy mẫu từ tổng thể."
+   "tr": "Từ một lần quét cohort toàn chuỗi (khối 0 đến 979.718), với mỗi nhóm gồm 1.000 khối dùng để phân loại đầu ra theo thời điểm tạo được tách tại mỗi thời điểm bắt đầu quý lịch (để các đầu ra được tạo sau thời điểm bắt đầu quý bị loại khỏi lượng tồn ban đầu của quý đó; những gì điều này được đối chiếu và những gì không được đối chiếu nằm trong mục \"Giới hạn xác thực\"), với mỗi nhóm tuổi, vận tốc chi tiêu theo quý của lượng tồn hiện có được tính như sau: 4 × (giá trị được chi tiêu trong quý từ các đầu ra thuộc nhóm đó đã tồn tại vào đầu quý) ÷ (tổng giá trị đầu quý của chính các đầu ra thuộc nhóm đó). Việc chi tiêu từ các đầu ra được tạo sau thời điểm bắt đầu quý nằm ngoài phép đo. Với các tỷ suất chi tiêu có điều kiện theo nhóm tuổi (hazard) H và cơ cấu độ tuổi của cùng giai đoạn cơ sở (2013–16), vận tốc A của mỗi quý được so sánh với một mức dự tính chỉ tính thay đổi về cơ cấu độ tuổi M (cơ cấu độ tuổi của quý này × H) và một vận tốc cơ cấu cố định F (cơ cấu cơ sở × các tỷ suất chi tiêu có điều kiện theo nhóm tuổi của quý này); R = A − M là một phần dư so với các tỷ suất chi tiêu có điều kiện dùng làm mốc, không phải một phép đo hành vi (chuẩn hóa trực tiếp theo tham chiếu, theo <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa</a>). Phiên bản 2.1: trình nạp đã đóng băng không trừ các đầu ra đã được chi tiêu trong năm 2009, nên mọi số liệu đã công bố về lượng tồn của các kỳ từ năm 2010 trở đi đều tính cả 352.633 BTC đã được chi tiêu và vượt quá lượng phát hành theo lịch; một bản đối chiếu đã hiệu chỉnh trình nạp, có trừ các khoản đó, cho H1 0,542 (0,389–0,955), H2 0,815 (0,673–0,986), H3(a) +0,128 (0,052–0,213), không có kết luận kiểm định nào thay đổi; kết quả đã đóng băng được giữ nguyên như đã công bố. Giao thức P016c (đóng băng ngày 12 tháng 12 năm 2026) so sánh giai đoạn 2016–17 với 2023–25 cho các đầu ra từ 1.000 sats trở lên (một sat bằng một phần trong một trăm triệu phần bằng nhau của một bitcoin). Lần chạy đầu tiên dùng phép xấp xỉ lấy thời điểm bắt đầu nhóm khối làm mốc; một đợt rà soát bên ngoài (phát hiện 11) cho thấy phép xấp xỉ đó đưa các đầu ra tạo sau thời điểm bắt đầu quý vào lượng tồn ban đầu, và các tệp chính xác đã thay thế nó. Cùng mã đã đóng băng được chạy lại trên dữ liệu đã hiệu chỉnh về các đầu ra tồn tại vào đầu mỗi quý. Đây là một hiệu chỉnh dữ liệu đầu vào, không phải thay đổi giao thức, giả thuyết, ngưỡng hay cửa sổ kiểm tra. Đã hiệu chỉnh: tỷ lệ H1 0,54 (khoảng 95% theo bootstrap theo khối gồm hai quý: 0,39–0,96; điều kiện để đạt ngưỡng: cận dưới của khoảng ước lượng ≥ 0,5), chưa xác định, ≥ 0,5 trong 12/27 cấu hình (v1: 0,74, 0,63–0,88, được ủng hộ). H2: F của giai đoạn sau ÷ F của giai đoạn đầu 0,82 (0,68–0,99; ngưỡng 0,75), chưa xác định (v1 0,85, được ủng hộ); so với 2020–22 là 0,97. H3: phần dư tần suất chi tiêu (đếm từng đầu ra) 2023–25 +0,13 (+0,05 đến +0,21); các đầu ra dưới 0,01 BTC +0,18, chênh lệch so với phần dư lớn hơn trong hai nhóm kích thước còn lại +0,22 (+0,14 đến +0,33), được ủng hộ (cả hai điều kiện đều đạt), sát ngưỡng: cận dưới của điều kiện (a) vượt 0,05 chỉ 0,002 và rơi xuống 0,042 (chưa xác định) khi bootstrap dùng các khối gồm bốn quý. Các khoảng ước lượng cho thấy kết quả phụ thuộc ra sao vào những quý cụ thể được đưa vào phân tích, chứ không phản ánh biến thiên do lấy mẫu từ tổng thể."
   },
   {
    "kind": "text",
@@ -625,7 +625,7 @@
   {
    "kind": "text",
    "en": "<b>Validation limits:</b> the scan's terminal balances were compared with a UTXO snapshot at block 979,718, by creation bin, size and coinbase flag. That comparison cannot test which quarter an output was assigned to, skips blank snapshot cells (about 3.6 million BTC of the scan total is not compared), and 2,776 keys differ (the scan's <code>validation_ok</code> field counts differences; it is not a pass). Quarter boundaries were found from block header times, which are not always in height order, and missing previous outputs are skipped rather than counted. The stock totals were not checked against issuance at each quarter start; that check, made after publication, found the 2009 loader error. A node-level reconciliation of quarter boundaries, previous outputs and the full snapshot is still outstanding; if it changes anything material, a new version follows.",
-   "tr": "<b>Giới hạn xác thực:</b> số dư cuối của lần quét được so sánh với một ảnh chụp UTXO tại khối 979.718, theo nhóm khối mà đầu ra được tạo trong đó, kích thước của đầu ra và cờ coinbase (giao dịch tạo coin mới của mỗi khối). Phép so sánh đó không thể kiểm tra một đầu ra được gán cho quý nào, bỏ qua các ô trống của ảnh chụp (khoảng 3,6 triệu BTC trong tổng của lần quét không được so sánh), và có 2.776 khóa cho kết quả không khớp giữa hai bên (trường <code>validation_ok</code> của lần quét đếm các khác biệt; đó không phải là kết quả đạt). Ranh giới quý được xác định từ dấu thời gian ở phần đầu các khối. Các dấu thời gian này không phải lúc nào cũng tăng theo chiều cao khối, và các đầu ra trước đó mà giao dịch tham chiếu nhưng không tìm thấy bị bỏ qua thay vì được đếm. Các tổng lượng tồn không được kiểm tra với lượng phát hành tại mỗi thời điểm bắt đầu quý; phép kiểm tra đó, thực hiện sau khi công bố, đã tìm ra lỗi trình nạp không trừ các khoản chi tiêu trong năm 2009. Việc đối chiếu ở cấp nút cho các ranh giới quý, các đầu ra trước và toàn bộ ảnh chụp vẫn chưa hoàn tất; nếu nó làm thay đổi điều gì quan trọng, một phiên bản mới sẽ được công bố."
+   "tr": "<b>Giới hạn xác thực:</b> số dư cuối của lần quét được so sánh với một ảnh chụp UTXO tại khối 979.718, theo nhóm khối mà đầu ra được tạo trong đó, kích thước của đầu ra và cờ coinbase (cho biết đầu ra có thuộc giao dịch nhận phần thưởng khối hay không). Phép so sánh đó không thể kiểm tra một đầu ra được gán cho quý nào, bỏ qua các ô trống của ảnh chụp (khoảng 3,6 triệu BTC trong tổng của lần quét không được so sánh), và có 2.776 khóa cho kết quả không khớp giữa hai bên (trường <code>validation_ok</code> của lần quét đếm các khác biệt; đó không phải là kết quả đạt). Ranh giới quý được xác định từ dấu thời gian ở phần đầu các khối. Các dấu thời gian này không phải lúc nào cũng tăng theo chiều cao khối, và các đầu ra trước đó mà giao dịch tham chiếu nhưng không tìm thấy bị bỏ qua thay vì được đếm. Các tổng lượng tồn không được kiểm tra với lượng phát hành tại mỗi thời điểm bắt đầu quý; phép kiểm tra đó, thực hiện sau khi công bố, đã tìm ra lỗi trình nạp không trừ các khoản chi tiêu trong năm 2009. Việc đối chiếu ở cấp nút cho các ranh giới quý, các đầu ra trước và toàn bộ ảnh chụp vẫn chưa hoàn tất; nếu nó làm thay đổi điều gì quan trọng, một phiên bản mới sẽ được công bố."
   },
   {
    "kind": "text",
@@ -805,7 +805,7 @@
   {
    "kind": "text",
    "en": "H1: share of the 2016–17 → 2023–25 fall in value velocity predicted by aging alone. Supported if lower 95% bound ≥ 0.5; not supported if upper bound &lt; 0.5; otherwise unresolved. Robust if point ≥ 0.5 in at least 18 of 27 specifications",
-   "tr": "H1: tỷ phần của mức giảm vận tốc chi tiêu theo giá trị bitcoin từ giai đoạn 2016–17 đến 2023–25 mà mô hình dự đoán nếu chỉ thay đổi cơ cấu độ tuổi. Được ủng hộ nếu cận dưới 95% ≥ 0,5; không được ủng hộ nếu cận trên &lt; 0,5; còn lại là chưa xác định. Vững nếu ước lượng điểm ≥ 0,5 trong ít nhất 18 trên 27 cấu hình"
+   "tr": "H1: trong mức giảm quan sát được của vận tốc chi tiêu theo giá trị bitcoin từ giai đoạn 2016–17 đến 2023–25, tỷ phần mà mô hình dự đoán được khi chỉ cho cơ cấu độ tuổi thay đổi. Được ủng hộ nếu cận dưới 95% ≥ 0,5; không được ủng hộ nếu cận trên &lt; 0,5; còn lại là chưa xác định. Vững nếu ước lượng điểm ≥ 0,5 trong ít nhất 18 trên 27 cấu hình"
   },
   {
    "kind": "text",
@@ -860,7 +860,7 @@
   {
    "kind": "text",
    "en": "Value velocity by window (exact quarter starts)",
-   "tr": "Vận tốc chi tiêu theo giá trị bitcoin theo từng giai đoạn (xác định chính xác các đầu ra đã tồn tại vào đầu quý)"
+   "tr": "Vận tốc chi tiêu theo giá trị bitcoin theo từng giai đoạn (dùng đúng mốc đầu quý)"
   },
   {
    "kind": "text",
@@ -910,7 +910,7 @@
   {
    "kind": "text",
    "en": "<b>Versions:</b> this page is version 2.4: version 2, built on the exact quarter-start data, with the corrections listed below (2.1), the literature added in 2.2 and the \"What survives the alternatives\" table added in 2.3. Version 1 was the preview built on the first run (bin-start proxy); it was never published, and its text and output are kept in the materials. The protocol, P016c, is one version, frozen on December 12, 2026, and unchanged: the correction changed the data, not the test.",
-   "tr": "<b>Các phiên bản:</b> trang này là phiên bản 2.4: phiên bản 2, được dựng trên dữ liệu đầu quý chính xác, với các hiệu chỉnh được liệt kê bên dưới (2.1), phần tài liệu tham khảo được bổ sung trong 2.2 và bảng \"What survives the alternatives\" [Kết quả nào còn giữ được khi đổi cách phân tích] được thêm trong 2.3. Phiên bản 1 là bản xem trước dựng trên lần chạy đầu tiên (đại lượng xấp xỉ theo điểm bắt đầu của ngăn); nó chưa bao giờ được công bố, và văn bản cùng kết quả của nó được giữ trong tài liệu nghiên cứu. Giao thức P016c là một phiên bản duy nhất, được đóng băng vào ngày 12 tháng 12 năm 2026, và không thay đổi: hiệu chỉnh đã thay đổi dữ liệu, không phải phép kiểm tra."
+   "tr": "<b>Các phiên bản:</b> trang này là phiên bản 2.4: phiên bản 2, được dựng trên dữ liệu đầu quý chính xác, với các hiệu chỉnh được liệt kê bên dưới (2.1), phần tài liệu tham khảo được bổ sung trong 2.2 và bảng \"What survives the alternatives\" [Kết quả nào còn giữ được khi đổi cách phân tích] được thêm trong 2.3. Phiên bản 1 là bản xem trước dựng trên lần chạy đầu tiên (dùng phép xấp xỉ lấy thời điểm bắt đầu nhóm khối làm mốc); nó chưa bao giờ được công bố, và văn bản cùng kết quả của nó được giữ trong tài liệu nghiên cứu. Giao thức P016c là một phiên bản duy nhất, được đóng băng vào ngày 12 tháng 12 năm 2026, và không thay đổi: hiệu chỉnh đã thay đổi dữ liệu, không phải phép kiểm tra."
   },
   {
    "kind": "text",
@@ -995,7 +995,7 @@
   {
    "kind": "text",
    "en": "Counting coins one by one, whatever their size, existing coins are spent less often than they used to be. There were about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25 (count rates 0.60 and 0.47, the averages of the yearly \"count_all\" series in outputs/yearly.csv). But that is partly because coins got older. Compared with coins of the same age in 2013–16, small coins are now spent more often, not less.",
-   "tr": "Nếu đếm từng coin một, bất kể lượng bitcoin trong đó, các coin đã tồn tại vào đầu mỗi kỳ được chi tiêu ít thường xuyên hơn trước. Có khoảng 60 lần chi tiêu mỗi năm cho mỗi 100 coin trong giai đoạn 2016–17, và khoảng 47 lần trong giai đoạn 2023–25 (tỷ lệ theo số lần 0,60 và 0,47, là trung bình của chuỗi hằng năm \"count_all\" trong outputs/yearly.csv). Nhưng điều đó một phần là do các coin đã già đi. So với các coin cùng tuổi trong giai đoạn 2013–16, các coin nhỏ hiện được chi tiêu thường xuyên hơn, chứ không phải ít hơn."
+   "tr": "Nếu đếm từng coin một, bất kể lượng bitcoin trong đó, các coin đã tồn tại vào đầu mỗi kỳ được chi tiêu ít thường xuyên hơn trước. Có khoảng 60 lần chi tiêu mỗi năm cho mỗi 100 coin trong giai đoạn 2016–17, và khoảng 47 lần trong giai đoạn 2023–25 (tỷ lệ theo số lần 0,60 và 0,47, là trung bình của chuỗi hằng năm \"count_all\" trong outputs/yearly.csv). Nhưng điều đó một phần là do các coin đã tồn tại lâu hơn. So với các coin cùng tuổi trong giai đoạn 2013–16, các coin nhỏ hiện được chi tiêu thường xuyên hơn, chứ không phải ít hơn."
   },
   {
    "kind": "text",
@@ -1005,7 +1005,7 @@
   {
    "kind": "text",
    "en": "The difference between small coins and the other sizes passed the bar we set before the final run (small coins +0.22 a year ahead of the larger of the other two, range +0.14 to +0.33). We chose that bar after we had seen rough estimates, so this was not a blind prediction. The test also required coins of all sizes together, counted one by one, to be spent at least 0.05 a year more often than their ages alone would predict. That condition passed only just: the low end of its range was 0.052. Had we worked out the range from runs of four quarters instead of two, the low end would have been 0.042, and the result would have been unsettled. So the small-coin result passed the test we set, but narrowly, and it is not firmly established. This shows that small coins behave differently. It does not show why. Wallets might be gathering small coins together more often. Fees might make them cheaper or dearer to move at different times. Or different kinds of small coins might be created now. These data cannot tell these apart.",
-   "tr": "Sự khác biệt giữa coin nhỏ và các kích thước còn lại đã vượt qua ngưỡng chúng tôi đặt ra trước lần chạy cuối cùng (nhóm coin nhỏ cao hơn +0,22 lần chi tiêu trên mỗi coin mỗi năm so với mức chênh lệch cao hơn trong hai nhóm còn lại, với khoảng ước lượng từ +0,14 đến +0,33). Chúng tôi chọn ngưỡng đó sau khi đã thấy các ước lượng thô, nên đây không phải là một dự đoán mù. Phép kiểm tra cũng yêu cầu các coin thuộc mọi kích thước gộp lại, đếm từng coin một, được chi tiêu thường xuyên hơn ít nhất 0,05 mỗi năm so với mức mà riêng độ tuổi của chúng dự đoán. Điều kiện đó chỉ vừa đủ vượt qua: cận dưới của khoảng ước lượng là 0,052. Nếu chúng tôi tính khoảng ước lượng từ các khối gồm bốn quý thay vì hai quý, cận dưới sẽ là 0,042, và kết quả sẽ là chưa ngã ngũ. Vì vậy, kết quả về coin nhỏ đã vượt qua phép kiểm tra chúng tôi đặt ra, nhưng sát ngưỡng, và không được xác lập vững chắc. Kết quả này cho thấy mô hình chi tiêu của coin nhỏ khác với các nhóm kích thước còn lại. Nó không cho thấy tại sao. Có thể các ví gom các coin nhỏ lại với nhau thường xuyên hơn. Chi phí chuyển các coin này có thể cao hơn hoặc thấp hơn vào những thời điểm khác nhau, tùy theo mức phí. Hoặc các loại coin nhỏ được tạo ra hiện nay có thể khác với trước đây. Những dữ liệu này không thể phân biệt các khả năng đó."
+   "tr": "Sự khác biệt giữa coin nhỏ và các kích thước còn lại đã vượt qua ngưỡng chúng tôi đặt ra trước lần chạy cuối cùng (mức chênh lệch so với dự kiến theo độ tuổi của nhóm coin nhỏ cao hơn +0,22 lần chi tiêu trên mỗi coin mỗi năm so với mức chênh lệch cao hơn trong hai nhóm còn lại, với khoảng ước lượng từ +0,14 đến +0,33). Chúng tôi chọn ngưỡng đó sau khi đã thấy các ước lượng thô, nên đây không phải là một dự đoán mù. Phép kiểm tra cũng yêu cầu rằng, khi gộp mọi kích cỡ và đếm từng coin một, số lần chi tiêu trên mỗi coin mỗi năm phải cao hơn ít nhất 0,05 so với mức dự kiến nếu chỉ xét độ tuổi. Điều kiện đó chỉ vừa đủ vượt qua: cận dưới của khoảng ước lượng là 0,052. Nếu chúng tôi tính khoảng ước lượng từ các khối gồm bốn quý thay vì hai quý, cận dưới sẽ là 0,042, và kết quả sẽ là chưa ngã ngũ. Vì vậy, kết quả về coin nhỏ đã vượt qua phép kiểm tra chúng tôi đặt ra, nhưng sát ngưỡng, và không được xác lập vững chắc. Kết quả này cho thấy mô hình chi tiêu của coin nhỏ khác với các nhóm kích thước còn lại. Nó không cho thấy tại sao. Có thể các ví gom các coin nhỏ lại với nhau thường xuyên hơn. Chi phí chuyển các coin này có thể cao hơn hoặc thấp hơn vào những thời điểm khác nhau, tùy theo mức phí. Hoặc các loại coin nhỏ được tạo ra hiện nay có thể khác với trước đây. Những dữ liệu này không thể phân biệt các khả năng đó."
   },
   {
    "kind": "text",
@@ -1020,7 +1020,7 @@
   {
    "kind": "text",
    "en": "Coins unspent for four years or more now hold more bitcoin",
-   "tr": "Tỷ trọng bitcoin trong các coin chưa được chi tiêu (tức chưa được chuyển đi) từ bốn năm trở lên đã tăng"
+   "tr": "Lượng bitcoin trong các coin chưa được chi tiêu (tức chưa được chuyển đi) từ bốn năm trở lên nay lớn hơn trước"
   },
   {
    "kind": "text",
@@ -1110,7 +1110,7 @@
   {
    "kind": "text",
    "en": "<b>How to read this:</b> each layer is one age group, from coins under three months old at the bottom to coins eight or more years old at the top. The top layers, the oldest coins, grow over time. 2026 is to December 11, a partial year.",
-   "tr": "<b>Cách đọc biểu đồ:</b> mỗi lớp là một nhóm độ tuổi, từ các coin dưới ba tháng tuổi ở dưới cùng đến các coin từ tám năm tuổi trở lên ở trên cùng. Tỷ trọng bitcoin ở các lớp trên cùng, tương ứng với các nhóm coin đã tồn tại lâu nhất, tăng theo thời gian. 2026 tính đến ngày 11 tháng 12, một năm chưa trọn."
+   "tr": "<b>Cách đọc biểu đồ:</b> mỗi lớp là một nhóm độ tuổi, từ các coin dưới ba tháng tuổi ở dưới cùng đến các coin từ tám năm tuổi trở lên ở trên cùng. Các lớp trên cùng, tương ứng với những coin đã tồn tại lâu nhất, dày lên theo thời gian. 2026 tính đến ngày 11 tháng 12, một năm chưa trọn."
   },
   {
    "kind": "text",
@@ -1205,7 +1205,7 @@
   {
    "kind": "attr",
    "en": "Dot chart with one dot for each of 27 ways of sorting coins by age. Every dot lands between 37% and 60%, the share of the fall in bitcoin spent that coins sitting longer could explain.",
-   "tr": "Biểu đồ chấm, mỗi chấm ứng với một trong 27 cách phân nhóm coin theo độ tuổi. Các chấm đều nằm trong khoảng từ 37% đến 60%, cho biết cơ cấu coin lâu năm hơn có thể giải thích bao nhiêu phần của mức giảm trong tỷ lệ bitcoin được chi tiêu (tức được chuyển đi)."
+   "tr": "Biểu đồ chấm, mỗi chấm ứng với một trong 27 cách phân nhóm coin theo độ tuổi. Các chấm đều nằm trong khoảng từ 37% đến 60%, cho biết việc các coin đã tồn tại lâu hơn có thể giải thích bao nhiêu phần của mức giảm về lượng bitcoin được chi tiêu (tức được chuyển đi)."
   },
   {
    "kind": "text",
@@ -1235,7 +1235,7 @@
   {
    "kind": "attr",
    "en": "Dot chart with one dot for each of 27 ways of sorting coins by age. Every dot lands between 37% and 60%, the share of the fall in bitcoin spent that coins sitting longer could explain.",
-   "tr": "Biểu đồ chấm, mỗi chấm ứng với một trong 27 cách phân nhóm coin theo độ tuổi. Các chấm đều nằm trong khoảng từ 37% đến 60%, cho biết cơ cấu coin lâu năm hơn có thể giải thích bao nhiêu phần của mức giảm trong tỷ lệ bitcoin được chi tiêu (tức được chuyển đi)."
+   "tr": "Biểu đồ chấm, mỗi chấm ứng với một trong 27 cách phân nhóm coin theo độ tuổi. Các chấm đều nằm trong khoảng từ 37% đến 60%, cho biết việc các coin đã tồn tại lâu hơn có thể giải thích bao nhiêu phần của mức giảm về lượng bitcoin được chi tiêu (tức được chuyển đi)."
   },
   {
    "kind": "text",
@@ -1515,7 +1515,7 @@
   {
    "kind": "text",
    "en": "But other things could produce the same results. The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster. For the slowdown, lost coins grow older without anyone choosing it. A large custodian moving its own coins makes old coins look young. And comparing with 2013–16 builds in the habits of that period.",
-   "tr": "Nhưng những yếu tố khác cũng có thể tạo ra cùng các kết quả này. Một khả năng là kết quả về các coin chứa ít bitcoin phản ánh những loại coin đang được tạo ra (chẳng hạn do ví thay đổi cách trả tiền thừa, hoặc do có các coin mang dữ liệu), chứ không nhất thiết là các coin tương tự được chi tiêu nhanh hơn. Với sự chậm lại, coin bị mất già đi mà không ai chủ ý chọn. Một đơn vị lưu ký lớn di chuyển coin của chính mình khiến các coin cũ hiện lên trong dữ liệu như những coin ít tuổi. Và việc so sánh với năm 2013–16 mang theo cả thói quen của giai đoạn đó."
+   "tr": "Nhưng những yếu tố khác cũng có thể tạo ra cùng các kết quả này. Một khả năng là kết quả về các coin chứa ít bitcoin xuất phát từ những loại coin chứa ít bitcoin đang được tạo ra (chẳng hạn do ví thay đổi cách trả tiền thừa, hoặc do có các coin mang dữ liệu), thay vì do các coin tương tự được chi tiêu nhanh hơn. Còn về mức chậm lại, độ tuổi của các coin bị mất vẫn tăng mà không phải do ai quyết định. Một đơn vị lưu ký lớn di chuyển coin của chính mình khiến các coin cũ hiện lên trong dữ liệu như những coin ít tuổi. Và việc so sánh với năm 2013–16 mang theo cả thói quen của giai đoạn đó."
   },
   {
    "kind": "text",
@@ -1685,7 +1685,7 @@
   {
    "kind": "text",
    "en": "Full-chain cohort scan (blocks 0–979,718) checked against a UTXO snapshot at its last block (terminal balances only; see Validation limits)",
-   "tr": "Lần quét cohort toàn chuỗi (khối 0–979.718) được đối chiếu với một ảnh chụp UTXO tại khối cuối cùng của nó (chỉ đối chiếu số dư cuối kỳ; xem Giới hạn xác thực)"
+   "tr": "Lần quét cohort toàn chuỗi (khối 0–979.718) được đối chiếu với ảnh chụp trạng thái UTXO tại khối cuối của lần quét (chỉ đối chiếu số dư tại khối đó; xem Giới hạn xác thực)"
   },
   {
    "kind": "text",
@@ -1810,7 +1810,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/methods/measures/#age-standardised-velocity\">Age-standardized spending velocity (aging-only and fixed-mix)</a> <span class=\"muted\">(version 1)</span>",
-   "tr": "<a href=\"/methods/measures/#age-standardised-velocity\">Vận tốc chi tiêu chuẩn hóa theo độ tuổi (chỉ thay đổi cơ cấu độ tuổi và giữ nguyên cơ cấu độ tuổi)</a> <span class=\"muted\">(phiên bản 1)</span>"
+   "tr": "<a href=\"/methods/measures/#age-standardised-velocity\">Vận tốc chi tiêu chuẩn hóa theo độ tuổi (hai cách tính: chỉ cho cơ cấu độ tuổi thay đổi, hoặc giữ cơ cấu độ tuổi cố định)</a> <span class=\"muted\">(phiên bản 1)</span>"
   },
   {
    "kind": "text",
