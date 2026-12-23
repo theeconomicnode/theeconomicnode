@@ -121,7 +121,7 @@ Founder rule, December 10, 2026: every chart reads on a 390px-wide phone screen,
 
 ## Header order on every study page (founder, December 23, 2026)
 
-Title, "N-minute read", then the **Listen player** ("Listen · read by an AI voice") directly under the read-time line, then the standfirst, the lede, the byline and the article. Readers see the player before the long opening paragraph, not after it. `build.py` `move_listen_up` does this for every study page, published and future, so a package needs nothing extra; never place a Listen line inside the article source. Test: `python3 -m unittest tools/test_listen_order.py`.
+Title, "N-minute read", then the **Listen player** ("Listen · read by an AI voice") directly under the read-time line, then the standfirst, the lede and the article. There is no "By The Economic Node" byline on study pages (founder, December 23, 2026: obvious and repetitive); `add_byline` strips one. Readers see the player before the long opening paragraph, not after it. `build.py` `move_listen_up` does this for every study page, published and future, so a package needs nothing extra; never place a Listen line inside the article source. Test: `python3 -m unittest tools/test_listen_order.py`.
 
 ## Narration (podcast and long video)
 

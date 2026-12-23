@@ -2972,11 +2972,9 @@ def share_tags(head, url, sj, kind):
 BYLINE = 'By The Economic Node'   # one byline on every piece, never a personal name (founder decision, December 10, 2026)
 
 def add_byline(doc):
-    """Adds the byline under a study page's title and lede, unless the page already carries one."""
-    if 'class="byline"' in doc:
-        return doc
-    return re.sub(r'(<h1[ >].*?</h1>\s*(?:<p class="lede">.*?</p>)?)', lambda m: m.group(1) + f'\n<!--tr--><p class="byline muted">{BYLINE}</p><!--/tr-->',
-                  doc, count=1, flags=re.S)
+    """No byline on study pages (founder, Dec 23, 2026: "By The Economic Node" under the title is obvious and repeats the
+    site name). Strips one a package source or an earlier build carries. Methods notes keep theirs (note_page)."""
+    return re.sub(r'<!--tr--><p class="byline muted">[^<]*</p><!--/tr-->\n?|<p class="byline[^"]*">[^<]*</p>\n?', '', doc)
 
 def shared_line(slug):
     """'Watch' line: a link to the study's narrated video on YouTube, read from the publishing Action's sent records
