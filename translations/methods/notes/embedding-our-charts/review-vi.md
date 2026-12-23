@@ -1,16 +1,19 @@
 # Translation review: /vi/methods/notes/embedding-our-charts/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `1705d22f161af8087c912f617403002850e9c92ff68d87aad96a04b25b7a9c72`; 12119 tokens in, 2029 out; about $0.02.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `9b64c7f8a6a973389cb11e214d0d560aebaaf4db18413f8545abab2d3758b0cb`; 15387 tokens in, 1662 out; about $0.05.
 
 ## Verdict
 
-Only after the fix below. The translation should describe the chart’s decline without implying that it measures a steadily falling count of outputs.
+Only after the fixes below. The translation misstates the print-size comparison and makes the chart’s finding more specific than the supplied English supports.
 
 ## Findings
 
-- **F1** (critical, segment 33): “Các đầu ra (output) có số tiền tròn khi tính bằng bitcoin ngày càng ít đi” reads as a steadily falling count of outputs. The English says that bitcoin-round amounts declined, without specifying a raw count or saying that the decline was steady.  
-  Proposed fix: Biểu đồ chính của nghiên cứu cho thấy các số tiền tròn khi tính bằng bitcoin xuất hiện ít hơn
+- **F1** (major, segment 29): “Chữ thường của phần nội dung” can mean lowercase letters. The English compares the size of the three credit lines with the usual type size of body text.  
+  Proposed fix: khi hình được in với chiều rộng sáu inch, cỡ chữ của ba dòng ghi nguồn này gần bằng cỡ chữ thông thường của phần nội dung.
+- **F2** (critical, segment 35): “Các đầu ra (output) có số tiền tròn khi tính bằng bitcoin ngày càng ít đi” says that the number of qualifying outputs fell. The English says “bitcoin-round amounts falling” without specifying whether the chart measures a count, a share, or another statistic.  
+  Proposed fix: Biểu đồ chính của nghiên cứu cho thấy xu hướng giảm đối với các số tiền tròn khi tính bằng bitcoin
 
 ## Could not verify
 
-- The supplied text does not specify whether the main chart plots a count, a share, or another measure of how often bitcoin-round amounts appeared.
+- The exact measure plotted in segment 35 and whether the quoted caveat matches the wording in the published Vietnamese study.
+- Whether the interface labels match the live controls on the Vietnamese study pages.

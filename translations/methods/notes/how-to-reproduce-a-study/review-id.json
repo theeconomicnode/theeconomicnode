@@ -1,52 +1,87 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "id",
- "translation_sha256": "fe73480f8b3e2d70dee4ad7ef65540d502f4bd0d767ee10cc08ecc02c7a9cb24",
- "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
- "round": 2,
+ "translation_sha256": "5f2f0affe9a9823b36fb7594fba94a88dd0728a556438d69d86afb57e31271fc",
+ "source_sha256": "04662b7143f76cfb8cc7298cc06ef45f63891ce78ad687c96670fc41fcb2e609",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 52316,
- "tokens_in": 12199,
- "tokens_out": 2546,
- "cost_usd": 0.0249,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65763,
+ "tokens_in": 15512,
+ "tokens_out": 4421,
+ "cost_usd": 0.0752,
  "usage": {
-  "prompt_tokens": 12199,
-  "completion_tokens": 2546,
-  "total_tokens": 14745,
+  "prompt_tokens": 15512,
+  "completion_tokens": 4421,
+  "total_tokens": 19933,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2133,
+   "reasoning_tokens": 3615,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The search description should make clear that readers can verify the published results rather than take them on trust, and the opening paragraph should unambiguously state how the tables and charts were produced.",
+ "verdict": "Only after the fixes below. Restore the conditional wording of the weekly detection claim, state what reproduction establishes without weakening it, and clarify the wording that could mislead readers about verification or pricing.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Tak perlu langsung percaya” says readers need not believe the numbers right away, rather than that they need not accept them without verification. In the standalone description, “lalu membandingkan” also leaves the reader to guess what to compare.",
-   "fix": "Anda tidak perlu begitu saja memercayai angka kami: panduan ini menunjukkan cara membuat ulang setiap tabel dan grafik dalam sebuah studi Bitcoin dari data dan kode yang dipublikasikan, lalu membandingkan hasilnya dengan tabel dan grafik yang dipublikasikan."
+   "problem": "“Tak perlu langsung percaya” says readers need not believe the numbers right away, rather than that they need not take the numbers on trust. “Lalu membandingkan” leaves the comparison unclear in the standalone description.",
+   "fix": "Anda tidak perlu memercayai angka kami begitu saja: berikut cara membuat ulang setiap tabel dan grafik dalam sebuah studi Bitcoin dari data dan kode yang dipublikasikan, lalu membandingkan hasilnya dengan tabel dan grafik yang kami terbitkan."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 5,
-   "problem": "In “dihasilkan oleh kode yang dipublikasikan dari data yang dipublikasikan,” the phrase “dari data yang dipublikasikan” can read as modifying how the code was published, rather than identifying the data the code uses to produce the tables and charts.",
-   "fix": "Setiap tabel dan grafik dalam studi kami dihasilkan dengan menjalankan kode yang dipublikasikan pada data yang juga dipublikasikan, sehingga Anda dapat membuat ulang tabel dan grafik tersebut di komputer Anda sendiri dan memeriksa apakah salinan Anda sama persis dengan salinan kami, byte demi byte."
+   "segment": 6,
+   "problem": "“Dihargai dalam bitcoin, atau semuanya dolar?” can be read as asking about monetary value or payment currency, rather than the currency in which prices are stated.",
+   "fix": "[Adakah yang harganya dinyatakan dalam bitcoin, atau semua harga dinyatakan dalam dolar?]"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Dihargai dalam bitcoin, atau semuanya dolar?” does not clearly distinguish price denomination from valuation or payment currency.",
+   "fix": "[Adakah yang harganya dinyatakan dalam bitcoin, atau semua harga dinyatakan dalam dolar?]"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Sebuah command line” leaves a prerequisite in unexplained English and obscures that it is the same “baris perintah” mentioned earlier.",
+   "fix": "Python 3 dan akses ke baris perintah."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Grafik yang telah dipublikasikan tetapi tidak lagi berhasil dibangun ulang … akan ketahuan” can read as a future statement about a chart that already fails to rebuild. The English describes what would happen if a published chart stopped rebuilding.",
+   "fix": "Kegagalan menghentikan pembaruan situs, dan audit harian kami menandai kegagalan pemeriksaan mingguan. Jadi, jika grafik yang sudah dipublikasikan tidak lagi dapat dibangun ulang, kegagalan itu akan terdeteksi dalam waktu satu minggu."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Dapat diperoleh” says the results can be obtained from the published data and code. The English says reproduction shows that the published results follow from those materials, not merely that obtaining them is possible.",
+   "fix": "Mereproduksi sebuah studi menunjukkan bahwa hasil yang dipublikasikan dihasilkan oleh kode yang dipublikasikan dengan menggunakan data yang dipublikasikan."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Dihargai dalam bitcoin, atau semuanya dolar?” again leaves unclear whether the study asks about stated prices, valuation, or payment currency.",
+   "fix": "[Adakah yang harganya dinyatakan dalam bitcoin, atau semua harga dinyatakan dalam dolar?]"
   }
  ],
  "could_not_verify": [
-  "The example script and its printed output referred to in segments 18–19 were not supplied, so their preservation in the translation could not be checked."
+  "For linked pages whose link text is descriptive, the canonical English titles and any approved Indonesian titles were not supplied."
  ],
  "responses": {}
 }

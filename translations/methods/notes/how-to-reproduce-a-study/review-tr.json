@@ -1,59 +1,115 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "tr",
- "translation_sha256": "427ae9497702b06f6a4894eca87bfc227cdcf0b43cd064d933d11e1869c6d5db",
- "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
- "round": 2,
+ "translation_sha256": "8e9d6c3d57a56d0e3cb828fc38c1946b397d4a6acb11d2995f445cd81e400b1d",
+ "source_sha256": "04662b7143f76cfb8cc7298cc06ef45f63891ce78ad687c96670fc41fcb2e609",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 52849,
- "tokens_in": 12447,
- "tokens_out": 3253,
- "cost_usd": 0.0287,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66309,
+ "tokens_in": 15769,
+ "tokens_out": 4804,
+ "cost_usd": 0.0796,
  "usage": {
-  "prompt_tokens": 12447,
-  "completion_tokens": 3253,
-  "total_tokens": 15700,
+  "prompt_tokens": 15769,
+  "completion_tokens": 4804,
+  "total_tokens": 20573,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2787,
+   "reasoning_tokens": 3594,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should explain what the guide covers rather than direct readers to run the check, and the body should distinguish inspecting how a study was produced from installing software, and an optional reader check from the publisher’s automatic check.",
+ "verdict": "Only after the fixes below. The translation changes a limitation on what reproduction can establish, turns a conditional assurance into a flat statement, and misstates the pricing comparison in the cited study title.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Körü körüne” adds an accusation of blind trust that the English does not make. “Yeniden oluşturup karşılaştırın” turns the standalone description of what the guide teaches into a command to do it.",
-   "fix": "Rakamlarımızı doğrulamadan kabul etmek zorunda değilsiniz. Bu rehber, bir Bitcoin çalışmasının her tablosunu ve grafiğini, çalışmanın yayımlanmış verilerini ve kodunu kullanarak nasıl yeniden oluşturacağınızı ve yayımlananlarla nasıl karşılaştıracağınızı gösterir."
+   "problem": "The standalone description turns the guide’s description of what it explains into a command («yeniden oluşturup karşılaştırın»). «Körü körüne» also adds a reproachful tone to «take our numbers on trust».",
+   "fix": "Sayılarımızı kontrol etmeden kabul etmek zorunda değilsiniz: Bu rehber, bir Bitcoin çalışmasının her tablosunu ve grafiğini, çalışmanın yayımlanmış verilerini ve kodunu kullanarak nasıl yeniden oluşturup yayımlananlarla karşılaştırabileceğinizi gösterir."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 8,
-   "problem": "“Bir çalışmanın nasıl kurulduğunu” can read as how to set up or install the study in this command-line context. The English says readers can inspect how the study was produced without running anything.",
-   "fix": "Bir çalışmanın nasıl hazırlandığını görmek için hiçbir şey çalıştırmanız gerekmez:"
+   "segment": 5,
+   "problem": "«Sayılarımıza öylece güvenmeyin: yeniden kurun» leaves it unclear what the reader is to rebuild. «Kurmak» does not naturally mean reproducing numerical results here.",
+   "fix": "Sayılarımıza güvenmekle yetinmeyin: onları yeniden üretin."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 27,
-   "problem": "“Bu yalnızca okurun seçebileceği bir şey değildir” puts the emphasis on who can choose to run the check. The English contrasts a check readers can run if they wish with one the publisher runs automatically.",
-   "fix": "Okurlar isterlerse bu kontrolü kendileri yapabilir; biz de aynı kontrolü otomatik olarak yapıyoruz."
+   "segment": 6,
+   "problem": "«Yoksa her şey dolar mı?» asks whether everything is dollars, rather than whether everything is priced in dollars.",
+   "fix": "Replace only the bracketed title with «[Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]». Keep the English link unchanged."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "The bracketed study title again omits the pricing relationship in «yoksa her şey dolar mı?».",
+   "fix": "Replace only the bracketed title with «[Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]». Keep the English link unchanged."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "«Bir çalışmanın nasıl kurulduğunu» suggests how a study was set up or designed. Here the guide is explaining how readers can see how the study was put together from its materials without running anything.",
+   "fix": "Bir çalışmanın nasıl oluşturulduğunu görmek için hiçbir şey çalıştırmanız gerekmez:"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 15,
+   "problem": "«Dışarıdaki bir araştırmacı» can read as a researcher who is physically elsewhere. The English distinguishes researchers outside the project from its own researchers.",
+   "fix": "Bu en güçlü kontroldür ve bu kontrolü yalnızca proje dışından bir araştırmacı yapabilir."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 29,
+   "problem": "«Bu yalnızca okurun seçebileceği bir şey değildir» can mean that the reader is not the only one entitled to choose. The point is that the check is not merely an option offered to readers: the project also runs it automatically.",
+   "fix": "Bu kontrol, okurlara sunulan bir seçenekten ibaret değildir."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "«En geç bir hafta içinde yakalanır» turns the hypothetical «would be caught» into a flat assurance. The English specifies what would happen if a published chart stopped rebuilding.",
+   "fix": "Böylece yayımlanmış bir grafik artık yeniden oluşturulamasaydı, sorun en geç bir hafta içinde tespit edilirdi."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "«Verinin blokzincirden çıkarılmasının doğru olduğunu» can mean that extracting the data was the right thing to do. The limitation is that reproduction does not establish whether the extraction was performed correctly.",
+   "fix": "Verinin blokzincirden doğru biçimde çıkarıldığını ya da çalışmanın yorumunun doğru olduğunu göstermez."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 34,
+   "problem": "The bracketed title repeats «yoksa her şey dolar mı?», which drops the distinction between being dollars and being priced in dollars.",
+   "fix": "Replace only the bracketed title with «[Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]». Keep the English link unchanged."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 49,
+   "problem": "The recommended citation replaces the publication’s English title with its Turkish translation. The glossary requires the exact English title followed by the translation in square brackets.",
+   "fix": "The Economic Node (2026). How can you check our numbers yourself? [Sayılarımızı kendiniz nasıl kontrol edebilirsiniz?]. Rehber. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/"
   }
  ],
  "could_not_verify": [
-  "The script and sample terminal output introduced in segments 18 and 19 were not included, so their preservation in the translation could not be checked."
+  "The official titles of the linked notes in segments 10 and 26 are not supplied separately from the descriptive link text, so exact title matching could not be verified."
  ],
  "responses": {}
 }

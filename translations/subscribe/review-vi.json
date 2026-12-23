@@ -1,35 +1,43 @@
 {
  "page": "/subscribe/",
  "lang": "vi",
- "translation_sha256": "2a92c8e513696a4bdbfd626a90eff53918c254e0784b9825c88802525d41f395",
- "source_sha256": "7be2df15ba16278f79ea8d3a12dad8e13c74e23b1e67fdef26efd7631afb9658",
+ "translation_sha256": "3c9d497d918f5f4d845301a89662d2fe27bb13d56fd12a083aa1601c47b8438c",
+ "source_sha256": "12ce453468371fc3f815f12e317c3d4a24a333e8070a6753b994e5ac1d368209",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 40521,
- "tokens_in": 9450,
- "tokens_out": 342,
- "cost_usd": 0.0112,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52404,
+ "tokens_in": 12337,
+ "tokens_out": 520,
+ "cost_usd": 0.0299,
  "usage": {
-  "prompt_tokens": 9450,
-  "completion_tokens": 342,
-  "total_tokens": 9792,
+  "prompt_tokens": 12337,
+  "completion_tokens": 520,
+  "total_tokens": 12857,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 286,
+   "reasoning_tokens": 412,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Vietnamese translation is faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
- "findings": [],
+ "verdict": "Only after the fix below. The translation adds a morning delivery time that the English does not specify.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“Vào các sáng thứ Hai” tells readers to expect the email on Monday mornings. The English says “on Mondays” without specifying a time of day.",
+   "fix": "Một email ngắn vào thứ Hai, chỉ trong những tuần có nghiên cứu mới."
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }

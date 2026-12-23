@@ -1,67 +1,116 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "ja",
- "translation_sha256": "95dc7ea69c09ce92a55f42d2967e1018a9ee6a0201057c4cfe1936316b6faab2",
- "source_sha256": "48cb51a3ce21e7fa1b02677f09867a78d01a1cfa6dc98727424fa8c14945cb19",
+ "translation_sha256": "7df13ce98a0f29b241d419ca54f391ccc74559c9955dac0802fc41d70472ffa2",
+ "source_sha256": "fe503d6cc38d1402d943109197a75058a4f557b068a25a34774d406de81d16b4",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 40095,
- "tokens_in": 9966,
- "tokens_out": 3067,
- "cost_usd": 0.0253,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 71945,
+ "tokens_in": 17300,
+ "tokens_out": 5619,
+ "cost_usd": 0.0908,
  "usage": {
-  "prompt_tokens": 9966,
-  "completion_tokens": 3067,
-  "total_tokens": 13033,
+  "prompt_tokens": 17300,
+  "completion_tokens": 5619,
+  "total_tokens": 22919,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2410,
+   "reasoning_tokens": 3939,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish the observed decline in round bitcoin amounts from a decline in rounding activity and clarify the instructions for citing and locating research materials.",
+ "verdict": "Only after the fixes below. The Japanese should distinguish direct quotation from citing a source, correctly identify what each part of the citation key refers to, and describe the rounding finding as an observed pattern rather than a rounding operation.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 17,
-   "problem": "「このファイルを参考文献に加え」 reads as an instruction to list the .bib file itself as a reference, rather than to use it as the bibliography data source.",
-   "fix": "このファイルを BibTeX の参考文献データとして指定し、<code>\\cite{economicnode1v10}</code> で引用してください。"
+   "segment": 1,
+   "problem": "「どのように引用すればよいですか？」 collapses “quote or cite” into one action. The title no longer explicitly covers both quoting material directly and citing the study as a source.",
+   "fix": "私たちの研究から直接引用したり、研究を出典として示したりするには、どうすればよいですか？"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 23,
-   "problem": "「ビットコインの端数丸めの減少」 describes a decline in the act of rounding off fractions. The finding concerns how often amounts are round in bitcoin terms, not whether anyone rounded them.",
-   "fix": "その研究では、ビットコイン建てで切りのよい金額が見られる頻度の低下が番号付きの知見の一つで、<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">専用のリンク</a>があります。"
+   "severity": "major",
+   "segment": 4,
+   "problem": "「どのように引用すればよいですか？」 drops the distinction between direct quotation and citing the study as a source.",
+   "fix": "私たちの研究から直接引用したり、研究を出典として示したりするには、どうすればよいですか？"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 30,
-   "problem": "「正確なバージョン用」 suggests a correct or accurate version rather than one specific version. 「継続中の作業として」 suggests that the study is unfinished, rather than that the citation refers to the study as a whole across versions.",
-   "fix": "一つは特定のバージョンを指す DOI で、もう一つは常に最新版に行き着く「全バージョン」の DOI です。主張が特定の数字に左右されるとき（ほとんどの場合そうです）は、バージョン DOI を引用してください。全バージョン DOI は、個別のバージョンではなく、版を重ねていく研究全体を指すときだけ使ってください。"
+   "segment": 5,
+   "problem": "「報告書、レポート」 reads as two general terms for reports and loses the explicit reference to a school assignment in “a school paper.”",
+   "fix": "記事、報告書、学校の課題レポート、投稿などで"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 31,
-   "problem": "「データのダウンロード」 names the act of downloading, not the downloadable research material that is saved to the Internet Archive.",
-   "fix": "「データのダウンロード」を「ダウンロード用のデータ」に置き換えてください。"
+   "segment": 9,
+   "problem": "「同じバージョン、同じ数字、同じ但し書きで見つけられる」 makes the version, numbers and qualifications sound like means of finding the study rather than details readers will find unchanged. 「を例に」 also omits that the same example is used throughout the note.",
+   "fix": "私たちの研究を踏まえた論文、記事、投稿、報告書を書いていますか。どの研究にも、研究全体、そのデータ、番号付きの各知見について、そのままコピーできる引用表記が付いています。読者はその引用表記をたどれば、あなたが読んだものと同じバージョンを見つけ、同じ数字と但し書きを確認できます。このノートでは、研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか] を一貫して例に使い、引用表記の使い方を示します。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "「1 と v14 はバージョン 1.4 を表す」 assigns both parts of the key to the version. The first part is the study number; only v14 identifies version 1.4.",
+   "fix": "キーには研究番号とバージョンが含まれます。この例では、1 が研究番号、v14 がバージョン 1.4 を表します。そのため、後のバージョンでは別のキーになり、古い引用が知らないうちに新しい数字を指すことはありません。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "「ビットコインの端数丸めの減少」 sounds like a decline in the practice of rounding off fractions. The finding is that amounts were less often round when expressed in bitcoin, not that someone performed fewer rounding operations.",
+   "fix": "その研究では、ビットコイン建てで切りのよい金額の割合が低下したことが、番号付きの知見の一つです。この知見には<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">専用のリンク</a>があります。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 32,
+   "problem": "「正確なバージョン用」 can imply a correct version rather than a particular version. 「継続中の作業」 suggests unfinished work, which changes when readers are told to use the all-versions DOI: it is for referring to the study across versions, not for indicating that work is still in progress.",
+   "fix": "一つはその特定のバージョンを指し、もう一つは常に最新版に行き着く「全バージョン」用です。主張が特定の数字に左右されるとき（ほとんどの場合そうです）は、バージョン DOI を引用してください。全バージョン DOI は、特定のバージョンではなく、複数のバージョンを通じて一つの研究として言及するときに限り使ってください。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 33,
+   "problem": "「データのダウンロード」 reads as the act of downloading, but the sentence is listing archived materials.",
+   "fix": "ダウンロード用のデータ"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 35,
+   "problem": "「10,000 sats」 is the first appearance of the unit on the page, but it lacks the required gloss. A reader unfamiliar with Bitcoin cannot place the unit used in either comparison.",
+   "fix": "10,000 sats（sats は sat の複数形で、sat はビットコインの一億分の一に当たる単位です）"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 37,
+   "problem": "「お釣りや、同じトランザクションにまとめられた送金も含まれます」 can be read as counting transfers themselves, obscuring the distinction this paragraph is meant to teach. The glossary spelling is also 「おつり」.",
+   "fix": "私たちの指標が数えているのはトランザクションの出力です。おつりの出力や、同じトランザクションにまとめられた送金に対応する出力も含めて数えています。"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 55,
+   "problem": "The bracketed title 「私たちの研究は、どのように引用すればよいですか？」 repeats the loss of the distinction between directly quoting and citing. The English title should remain unchanged.",
+   "fix": "The Economic Node (2026). How do you quote or cite one of our studies? [私たちの研究から直接引用したり、研究を出典として示したりするには、どうすればよいですか？]. ガイド. https://theeconomicnode.com/methods/notes/how-to-cite-our-research/"
   }
  ],
  "could_not_verify": [
-  "The BibTeX and dataset citation examples and the Python snippet and its output are not included in the supplied segments.",
-  "The supplied text does not show which label the live Japanese study pages use for “Cite this study.”"
+  "The linked study page was not supplied, so the exact wording displayed for “Cite this study” and any localized label for the “does not show” line could not be checked.",
+  "The BibTeX examples and the Python snippet and output referred to in the prose were not included in the supplied segments."
  ],
  "responses": {}
 }
