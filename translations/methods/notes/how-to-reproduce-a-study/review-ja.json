@@ -1,45 +1,102 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "ja",
- "translation_sha256": "301f81bbd980b661457a20d046e296a35464d5ea50e1e3beda7a819fb8f1ad04",
- "source_sha256": "95783c16e6b8baa282b0db854cadbb893057791f1ce28d1f61fc819921765f1d",
- "round": 2,
+ "translation_sha256": "e05d15071aa20d493c34a16ffe8bcf7fc6684db689c3f6aaa4064832a70c567a",
+ "source_sha256": "04662b7143f76cfb8cc7298cc06ef45f63891ce78ad687c96670fc41fcb2e609",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 54237,
- "tokens_in": 12786,
- "tokens_out": 1599,
- "cost_usd": 0.0208,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67989,
+ "tokens_in": 16149,
+ "tokens_out": 5120,
+ "cost_usd": 0.0835,
  "usage": {
-  "prompt_tokens": 12786,
-  "completion_tokens": 1599,
-  "total_tokens": 14385,
+  "prompt_tokens": 16149,
+  "completion_tokens": 5120,
+  "total_tokens": 21269,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1410,
+   "reasoning_tokens": 4015,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The passage for readers who do not use the command line should make clear that they can still check the study materials without running anything.",
+ "verdict": "Only after the fixes below. The translation should make clear what is reproduced, that the example covers twelve tables and charts in total, and which statements describe hypothetical outcomes.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 8,
-   "problem": "「コマンドラインを使えませんか。それでも確認できます。」 can sound like a suggestion to use the command line. The English is reassuring readers that they can check without it.",
-   "fix": "コマンドラインを使わなくても確認できます。"
+   "segment": 5,
+   "problem": "「私たちの数字をそのまま信じず、作り直してみてください」 can sound like an invitation to make up replacement figures. The English asks readers to reproduce the figures by running the published code.",
+   "fix": "私たちの数字をそのまま信じるのではなく、自分で計算し直してみてください。"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "「公開した十二の表とグラフ」 can be read as twelve tables plus an unspecified number of charts. Twelve is the combined total.",
+   "fix": "「公開した十二の表とグラフをダウンロードします。そのうえで、十二すべてを」を「公開した表とグラフを合わせて十二点ダウンロードします。そのうえで、その十二点すべてを」に置き換えます。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「検定を実行したデータ」 narrows “the data the tests were run on” to data used for formal statistical tests. The English does not specify that kind of test.",
+   "fix": "あなたがダウンロードしたデータが、研究のテストに使われたデータと同じであること。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 22,
+   "problem": "「検定結果」 makes “test results” specifically the results of formal statistical tests, a restriction not present in the English.",
+   "fix": "テスト結果"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 24,
+   "problem": "「検定コード」 and 「検定に使ったもの」 both narrow the study's tests to formal statistical tests.",
+   "fix": "「検定コードの指紋」を「テスト用コードの指紋」に、「検定に使ったものと同じテーブル」を「テストに使ったものと同じテーブル」に置き換えます。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "「変わっていれば、指紋はまったく違うものになります」 reads as a general rule. The English asks the reader to imagine that one count in this particular table had been different and states what the fingerprint would then have been.",
+   "fix": "仮にこのテーブルのカウント値が一つでも変わっていたとすれば、指紋はまったく異なる値になるはずです。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 26,
+   "problem": "「検定スクリプト」 and 「検定にタイムスタンプを付ける理由」 imply formal statistical hypothesis testing where the English says only “test script” and “tests.”",
+   "fix": "「研究の検定スクリプト」を「研究のテスト用スクリプト」に、リンク後の「[検定にタイムスタンプを付ける理由]」を「[テストにタイムスタンプを付ける理由]」に置き換えます。"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "「再構築できなくなった公開グラフは一週間以内に見つかります」 phrases detection within a week as a categorical assurance. The English gives it as the consequence if a published chart were to stop rebuilding.",
+   "fix": "仮に公開済みのグラフを再構築できなくなった場合は、一週間以内にその問題が見つかることになります。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 34,
+   "problem": "「作り直している研究」 can suggest that the study itself is being revised or conducted again. The English refers to reproducing its published results from the existing materials, not to conducting a new study.",
+   "fix": "このページでは、この研究の結果を再現する手順を一つずつ示しています。"
   }
  ],
  "could_not_verify": [
-  "The script and sample output introduced in segments 18–19 were not included, so any text within those blocks could not be reviewed."
+  "The destination pages were not supplied, so their official titles and the consistency of the bracketed translations across pages could not be checked.",
+  "The script and sample output introduced in segments 20–21 were not included, so those blocks could not be reviewed."
  ],
  "responses": {}
 }

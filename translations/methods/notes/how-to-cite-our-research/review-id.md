@@ -1,23 +1,31 @@
 # Translation review: /id/methods/notes/how-to-cite-our-research/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-20; brief sha256 `f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344`; translation sha256 `b46ccb71739a7f5b732cb5b4748b540c676d0f02dd118e53916098c48f9698b2`; 13121 tokens in, 3319 out; about $0.03.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `32b33eb7834dedbaf438e6624a449d9b7f0af23fb1bd8e32665503446e069ff2`; 16514 tokens in, 4910 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The translation should clarify which citation format to select, when to cite the dataset, and how the publisher handles corrections to its citation information.
+Only after the fixes below. The Indonesian title collapses the distinction between quoting a study and citing it, the description obscures that this is a citation guide, and the licence line does not clearly state that the note’s code is licensed under MIT.
 
 ## Findings
 
-- **F1** (major, segment 8): In the instructions for selecting a citation style, “polos” can read as a description of appearance rather than the simple citation format offered alongside APA and Chicago.  
-  Proposed fix: pilih format sitasi (sederhana, APA, atau Chicago)
-- **F2** (major, segment 13): “Bentuk polos” does not clearly identify the simple citation format as one of the three options in the citation panel.  
-  Proposed fix: memuat sitasi dalam tiga format (sederhana, APA, dan Chicago), tombol untuk menyalinnya, dan dua berkas:
-- **F3** (major, segment 21): “Angka-angkanya sendiri” can be read as referring to someone's own figures. The English says to use the dataset citation when working directly with the figures in that dataset.  
-  Proposed fix: Gunakan entri ini saat Anda memakai langsung angka dalam dataset, misalnya untuk membuat grafik baru, melakukan regresi, atau membandingkannya dengan sumber lain.
-- **F4** (major, segment 37): “Kesalahan pada cara kami dapat dikutip diperbaiki seperti kesalahan lainnya” can suggest that the publisher fixes errors readers make when citing it. The English says that corrections to the publisher's own citation information are handled like other corrections.  
-  Proposed fix: Jika berkas sitasi salah atau ada yang kurang, <a href="/contact/">beri tahu kami</a>: koreksi atas informasi sitasi yang kami sediakan ditangani dengan cara yang sama seperti koreksi lainnya.
+- **F1** (major, segment 1): “Mengutip” is used for both “quote” and “cite,” so the standalone title does not say that the guide covers both quoting a study and providing a reference to it.  
+  Proposed fix: Bagaimana cara mengutip langsung salah satu studi kami atau mencantumkan rujukannya?
+- **F2** (major, segment 2): “Cara mengutipnya, datanya, atau satu temuan bernomor” can be read as instructions for reproducing words or figures. The English offers instructions for citing each of those sources.  
+  Proposed fix: Menulis tentang studi Bitcoin? Berikut cara mencantumkan rujukan ke studi tersebut, datanya, atau salah satu temuan bernomornya, dengan sitasi siap pakai, berkas BibTeX dan RIS, serta tautan ke temuan.
+- **F3** (major, segment 4): “Mengutip” collapses “quote or cite” into one action, leaving the heading without an explicit reference to citing the study.  
+  Proposed fix: Bagaimana cara mengutip langsung salah satu studi kami atau mencantumkan rujukannya?
+- **F4** (major, segment 9): “Catatan batasan yang sama” suggests separate limitation notes. “The same qualifications” also covers wording that limits the scope or certainty of the claims themselves.  
+  Proposed fix: versi yang sama, angka yang sama, serta keterangan yang sama tentang cakupan dan tingkat kepastian klaimnya
+- **F5** (major, segment 23): “Bekerja dengan angka-angkanya sendiri” can sound like working with one’s own figures. The instruction applies when the reader works directly with the figures from the cited dataset.  
+  Proposed fix: Gunakan entri ini saat Anda menggunakan langsung angka dari dataset tersebut, misalnya untuk membuat grafik baru, melakukan regresi, atau membandingkannya dengan sumber lain.
+- **F6** (major, segment 35): “10.000 sat” introduces the unit without the required first-use gloss, leaving a general reader without the meaning of the unit in either comparison.  
+  Proposed fix: After the sentence comparing the two multiples, insert: “Satu sat adalah seperseratus juta dari satu bitcoin.”
+- **F7** (major, segment 51): “Kode dalam catatan MIT” can be read as “code in the MIT note,” rather than as a statement that the code in this note is licensed under MIT.  
+  Proposed fix: Teks berlisensi <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; kode dalam catatan ini berlisensi MIT. <a href="/licence/">Rincian</a>
+- **F8** (major, segment 55): The bracketed Indonesian title uses only “mengutip,” omitting the distinction between quoting and citing that the English title makes.  
+  Proposed fix: [Bagaimana cara mengutip langsung salah satu studi kami atau mencantumkan rujukannya?]
 
 ## Could not verify
 
-- The live citation controls and their displayed labels were not provided.
-- The BibTeX entry, dataset citation entry, Python snippet, and sample output introduced in segments 16, 20, 26, and 27 were not provided.
+- The official Indonesian title of the linked study and the exact wording of its citation-section heading were not supplied.
+- The BibTeX, dataset citation, and Python examples introduced in segments 18, 22, and 28–29 were not included, so their preservation could not be checked.

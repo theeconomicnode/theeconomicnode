@@ -1,45 +1,82 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "tr",
- "translation_sha256": "4d5f8c7c18fcb2e513e581b4b1a08351037cc6906d479e0be691a4cd3c9dac10",
- "source_sha256": "26018450b6ad8e2ef65b003ee2ede7c6ca3b131d560f56236f280e4c5e966ceb",
- "round": 3,
+ "translation_sha256": "014ad054e3bad1abcd62495b6851d0caa107597eaf836dcb7ca00ab15cf4f426",
+ "source_sha256": "9060da1204c27ac2dfeb76b4a1e7d715679b16d3cf9e9be62bdc177780e84438",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-20",
- "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
- "bytes_sent": 50521,
- "tokens_in": 12169,
- "tokens_out": 1737,
- "cost_usd": 0.0209,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 63678,
+ "tokens_in": 15425,
+ "tokens_out": 3753,
+ "cost_usd": 0.0684,
  "usage": {
-  "prompt_tokens": 12169,
-  "completion_tokens": 1737,
-  "total_tokens": 13906,
+  "prompt_tokens": 15425,
+  "completion_tokens": 3753,
+  "total_tokens": 19178,
   "prompt_tokens_details": {
-   "cached_tokens": 7974,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1509,
+   "reasoning_tokens": 2859,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The translation is otherwise faithful enough to publish as a labelled translation, but segment 33 changes what the example chart is said to show.",
+ "verdict": "Only after the fixes below. The translation needs to preserve the permission to reuse the charts, make clear what the print width and the reported decline refer to, and retain the English title in the recommended citation.",
  "findings": [
   {
    "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Ücretsiz kullanabilirsiniz” says there is no charge, but “free to use anywhere” is also a grant of permission to reuse the charts in any medium.",
+   "fix": "Evet, grafiklerimizi baskı dâhil her yerde serbestçe kullanabilirsiniz. Bizi kaynak olarak gösteren satır zaten görselin içinde yer alır; bu satırı koruyun."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "In the cited title, “yoksa her şey dolar mı?” does not clearly refer to pricing. The English asks whether everything is priced in dollars, not whether everything is dollars.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa tüm fiyatlar dolar cinsinden mi?]"
+  },
+  {
+   "id": "F3",
    "severity": "critical",
-   "segment": 33,
-   "problem": "“bitcoin cinsinden yuvarlak tutarlı çıktıların azaldığını” says that outputs with round bitcoin amounts declined, which reads as a decline in the number of those outputs. The English says “bitcoin-round amounts falling” without specifying an output count.",
-   "fix": "Çalışmanın ana grafiği, bitcoin cinsinden yuvarlak tutarların azaldığını gösterir"
+   "segment": 29,
+   "problem": "In “üç kaynak satırı altta eksiksiz yer alır ve altı inç genişliğinde basıldığında,” the credit lines can be read as the thing printed six inches wide. The width applies to the whole image.",
+   "fix": "Bu komut, o çalışmanın ana grafiğini 1.200 × 1.604 piksel boyutunda bir görsel olarak verir; üç kaynak satırı da görselin altında eksiksiz yer alır. Görsel altı inç genişliğinde basıldığında, bu satırlar yaklaşık olarak normal gövde metni boyutunda olur."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Yuvarlak tutarlı çıktıların azaldığını” reads as a decline in the number of outputs. “Bitcoin-round amounts falling” does not specify whether the chart shows a count, a share, or another measure of how often those amounts appeared.",
+   "fix": "Çalışmanın ana grafiği, bitcoin cinsinden yuvarlak tutarların daha az görüldüğünü gösterir"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Yoksa her şey dolar mı?” again loses the reference to pricing in the translated study title.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa tüm fiyatlar dolar cinsinden mi?]"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 53,
+   "problem": "The recommended citation replaces “Can you use our charts on your website or in slides?” with the Turkish title. The glossary requires the exact English title followed by the translation in square brackets.",
+   "fix": "The Economic Node (2026). Can you use our charts on your website or in slides? [Grafiklerimizi sitenizde veya slaytlarda kullanabilir misiniz?]. Rehber. https://theeconomicnode.com/methods/notes/embedding-our-charts/"
   }
  ],
  "could_not_verify": [
-  "The example chart and its data were not supplied, so the exact measure that declined in segment 33 could not be verified. The proposed wording preserves the scope of the English rather than choosing a measure."
+  "Whether the control labels match the live interface, including any official Turkish labels.",
+  "The exact measure plotted in the linked study’s main chart; segment 35 does not say whether it is a count, a share, or another measure.",
+  "Whether the quoted caveat in segment 35 matches the wording on the Turkish study page, which was not supplied."
  ],
  "responses": {}
 }
