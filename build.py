@@ -401,11 +401,11 @@ def not_yet_in_place():
     t = [study_trust(x) for x in published_studies()]; n = len(t); items = []
     k = sum(1 for r in t if r['stamp'] == 'before')
     if t and k < n:
-        items.append('a dated proof on Bitcoin\'s public ledger (a timestamp) made before the run for every published study (' +
+        items.append('a Bitcoin timestamp made before the run for every published study (' +
                      (f'only {_n(k)} of our {_n(n)} studies {"has" if k == 1 else "have"} one' if k else 'none has one yet') +
                      '; from December 13, 2026 a run cannot start without one)')
     if t and not any(r['held_out'] for r in t) and all(r['held_out'] is not None for r in t):
-        items.append('a test on data kept back from the analysis')
+        items.append('a test on held-out data')
     items += S.get('not_yet_in_place') or []
     if t and not any(r['human_reviews'] for r in t): items.append('review of any study by an outside human expert')
     if t and any(not r['doi'] for r in t): items.append('DOIs' if not any(r['doi'] for r in t) else 'DOIs for every study')
