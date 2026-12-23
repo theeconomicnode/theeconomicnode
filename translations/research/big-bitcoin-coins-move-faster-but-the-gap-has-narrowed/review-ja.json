@@ -1,100 +1,93 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "ja",
- "translation_sha256": "450946c222b108777550d6acfea5b8f14c79c0352a733200d2780a332061a103",
+ "translation_sha256": "66ce9ef786fc36bced98664c58218e099a1e844a4a0f0892cbefd5799a46df66",
  "source_sha256": "cc4351c39b2c922b05b7299407c702145bee98322ad37b210cad8ee477cc4991",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 58038,
- "tokens_in": 14061,
- "tokens_out": 6510,
- "cost_usd": 0.0932,
+ "bytes_sent": 54302,
+ "tokens_in": 13015,
+ "tokens_out": 5871,
+ "cost_usd": 0.0847,
  "usage": {
-  "prompt_tokens": 14061,
-  "completion_tokens": 6510,
-  "total_tokens": 20571,
+  "prompt_tokens": 13015,
+  "completion_tokens": 5871,
+  "total_tokens": 18886,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5250,
+   "reasoning_tokens": 4591,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish the fitted comparison from a direct comparison, make the stock and period references explicit, and preserve the scope of the result about the very largest coins.",
+ "verdict": "Only after the fixes below. The title drops the timing of the narrowing, and several passages need to distinguish more clearly between what was measured and what the analysis bounds.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 1,
-   "problem": "The standalone title says 「高額コインは少額より」, comparing high-value coins with a small amount rather than explicitly comparing two sizes of Bitcoin coins.",
-   "fix": "2014–25 年、ビットコインでは、少額のコインより高額のコインのほうが頻繁に使われましたが、近年はその差が縮まりました"
+   "problem": "「差が縮小」 omits “lately,” so the title no longer says that the gap narrowed toward the end of the period. 「ビットコインは高額コインが少額より」 also leaves the comparison grammatically unclear: the English compares two groups of Bitcoin coins, not coins with an amount.",
+   "fix": "2014–25年、ビットコインでは高額のコインのほうが少額のコインより頻繁に使われましたが、期間の終盤にはその差が縮まりました"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 35,
-   "problem": "「推定した頻度の比」 says the ratio was estimated but does not distinguish the ratio obtained by fitting the data from the observed ratio between the two end bands.",
-   "fix": "当てはめで求めた頻度の比：最も高額なコインは最も少額なコインの何倍の頻度で使われたか（各区分にあるビットコインの量を基準に比較）"
+   "segment": 57,
+   "problem": "「使用頻度」 specifies frequency of use in both periods. The English leaves the measure implicit, and the corresponding comparison in segment 103 is of turnover, not an unqualified frequency of use.",
+   "fix": "100 ビットコイン以上のコインについては、2026 年 12 月 8 日までの結果は、2023–25 年の結果と整合的です。年の途中までしかない単年のデータでは、この傾向が続いてきたとは言えません。"
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 57,
-   "problem": "「まだ終わっていない一年分のデータ」 can be read as a full year's worth of data, even though the limitation is that the evidence covers only part of a single year.",
-   "fix": "年の途中までしかない単年のデータでは、この傾向が続いてきたとは言えません。"
+   "segment": 103,
+   "problem": "「2014–2025 年には」 followed by 「平均年齢は 96 日から 7–8 日に下がりました」 can read as a decline over time. The figures compare coin-size bands within 2014–2025. The turnover figures are annual rates, which 「年 1.14 から 44.7」 does not express clearly.",
+   "fix": "P09（2026年12月）：2014–2025 年のデータでは、コインの金額区分が大きいほど、回転率は年 1.14 回から年 44.7 回へと高くなり（Spearman ρ +1.00）、作成から使用までの平均経過日数は 96 日から 7–8 日へと短くなりました。"
   },
   {
    "id": "F4",
-   "severity": "critical",
+   "severity": "major",
    "segment": 103,
-   "problem": "In 「ジェネシス以降の累積の作成量から使用量を引いた」, only creation is explicitly cumulative. The stock calculation subtracts cumulative spending over the same period, not just spending on the day.",
-   "fix": "各帯のストックは、ジェネシスブロック以降の作成量の累計から、同じ期間の使用量の累計を引いたものです。"
+   "problem": "「紙幣で見られるパターンから」 adds that the prediction was derived from an observed pattern in banknotes. The English names the banknote prediction without making that additional empirical claim here.",
+   "fix": "紙幣をもとにした予測とは逆です。"
   },
   {
    "id": "F5",
    "severity": "major",
    "segment": 103,
-   "problem": "「紙幣の予測とは逆です」 does not make clear that the result ran opposite to the prediction based on the pattern for banknotes.",
-   "fix": "紙幣で見られるパターンから予測される結果とは逆です。"
+   "problem": "「月ごとのデータを再標本化」 can be read as resampling observations within each month. In a month-bootstrap interval, months are the resampling units.",
+   "fix": "（月を単位に再標本化して求めた 95% のブートストラップ区間 3.91–5.99）"
   },
   {
    "id": "F6",
    "severity": "critical",
    "segment": 103,
-   "problem": "「同じ日のうちの出入り」 can mean ordinary inflows and outflows on a given day. The limitation concerns coins created and spent within the same day: their movement counts toward turnover, but they do not contribute to the day-end stock.",
-   "fix": "保有量は日末の合計なので、同じ日のうちに作られて使われたコインは回転率を押し上げ、長く動かないコインは回転率を押し下げます。"
+   "problem": "「コインの動きを数えて」 suggests counting movements as events, whereas the formula uses the amount of bitcoin moved. 「内部の送金」 can also suggest a remittance, where the English says internal transfers.",
+   "fix": "回転率の計算では、内部移動やおつりを含め、移動したビットコインの量を計上します。"
   },
   {
    "id": "F7",
    "severity": "major",
    "segment": 316,
-   "problem": "「特に高額なコイン」 can refer to high-value coins more broadly. The bound applies to the group at the very top end, not to high-value coins generally.",
-   "fix": "また、金額が最も大きい一群のコインを除いた場合に、2020–22 年のピーク時の回転率がどこまで低下し得るか、その上限を求めています。"
+   "problem": "「回転率がどこまで低下し得るか、その上限」 leaves it unclear whether the bound is on the remaining turnover rate or on the size of the drop. The English bounds how much of the 2020–22 peak level is attributable to the largest coins; the limit is on the drop from that level.",
+   "fix": "また、金額が最も大きい一群のコインを除いた場合に、2020–22 年のピーク水準から回転率がどれだけ低下し得るか、その低下幅の上限も求めています。"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 429,
-   "problem": "「保有量を基準として」 leaves it unclear which stock is the denominator. The English measures spending frequency relative to the amount of bitcoin in each corresponding size band, not overall holdings or an individual's holdings.",
-   "fix": "<b>この研究が加えるもの：</b>私たちが確認した研究の中に、2014 年から 2025 年について、コインの金額区分ごとに、その区分にあるビットコインの量を基準としてコインが使われた頻度を測ったものは見つかりませんでした。この研究では、その期間についてこの尺度を算出しました。"
-  },
-  {
-   "id": "F9",
    "severity": "major",
    "segment": 429,
-   "problem": "「特に高額なコイン」 can refer to high-value coins more broadly. The bound applies to the group at the very top end.",
-   "fix": "また、金額が最も大きい一群のコインを除いた場合に、2020–22 年のピーク時の回転率がどこまで低下し得るか、その上限を求めています。"
+   "problem": "「回転率がどこまで低下し得るか、その上限」 again blurs the distinction between a limit on the resulting turnover rate and a limit on the size of the drop from the 2020–22 peak.",
+   "fix": "また、金額が最も大きい一群のコインを除いた場合に、2020–22 年のピーク水準から回転率がどれだけ低下し得るか、その低下幅の上限も求めています。"
   },
   {
-   "id": "F41@r1@r2",
+   "id": "F41@r1@r2@r3",
    "severity": "critical",
    "segment": 425,
    "problem": "「ビットコインの歴史全体にわたる」 explicitly claims coverage of the whole history. The study's coin-size results cover specified periods, not every year since Bitcoin began.",
@@ -102,32 +95,18 @@
   }
  ],
  "could_not_verify": [
-  "Segment 232: The English does not explicitly identify the two values meant by “Both figures.” The likely referents are the finite upper limits from the original calculation and the day-end recalculation, not the two bounds discussed immediately before that sentence.",
-  "The excerpts do not establish where terms first appear in the page body, so the placement of first-use glosses could not be verified."
+  "Whether the required first-use glosses and the first-use form 出力（アウトプット） are present on the full page.",
+  "Whether segment 35 is reused on its own or appears only as a label alongside the analysis.",
+  "Whether the 54% share of b8 spending in segment 103 is explicitly defined elsewhere as a share by bitcoin amount rather than by count. The translation specifies amount, which the turnover context suggests but the English phrase itself does not state."
  ],
  "responses": {
-  "F41@r1@r2": "rejected: the English itself says \"across its history\"; the Japanese keeps that claim without adding to it",
-  "F3": "fixed",
-  "F4": "fixed",
-  "F5": "fixed",
-  "F6": "fixed",
-  "F8": "fixed",
-  "F1": "fixed",
-  "F2": "fixed",
-  "F7": "fixed",
-  "F9": "fixed"
+  "F41@r1@r2@r3": "rejected: the English itself says \"across its history\"; the Japanese keeps that claim without adding to it"
  },
  "scope_segments": [
   1,
-  26,
-  29,
   35,
   57,
   103,
-  142,
-  148,
-  205,
-  232,
   316,
   429
  ]

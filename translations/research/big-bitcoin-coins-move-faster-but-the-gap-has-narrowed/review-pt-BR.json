@@ -1,114 +1,65 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "pt-BR",
- "translation_sha256": "6d5698560b18e221a9d2849659bfbc85fa5bef096df6dc5b63dbabdea9d0850e",
+ "translation_sha256": "8bd6f3bff1a578b94fb8862d27759fbd96aabfce9419266fe6613c19ff8650c1",
  "source_sha256": "cc4351c39b2c922b05b7299407c702145bee98322ad37b210cad8ee477cc4991",
- "round": 3,
+ "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 65355,
- "tokens_in": 15662,
- "tokens_out": 6409,
- "cost_usd": 0.0954,
+ "bytes_sent": 57959,
+ "tokens_in": 13918,
+ "tokens_out": 4990,
+ "cost_usd": 0.0777,
  "usage": {
-  "prompt_tokens": 15662,
-  "completion_tokens": 6409,
-  "total_tokens": 22071,
+  "prompt_tokens": 13918,
+  "completion_tokens": 4990,
+  "total_tokens": 18908,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4956,
+   "reasoning_tokens": 4350,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The title and description change or weaken the main finding, and several chart and methods segments need to identify the comparisons, units or data more precisely.",
+ "verdict": "Only after the fixes below. The title and description do not clearly preserve the comparison in spending frequency, and the methods and results passages need more precise wording about when a check was performed and what increased for the smallest coins.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 1,
-   "problem": "“Se movem mais” turns a past finding about how often coins were spent into a present-tense claim about movement. “Menos hoje” can mean that large coins now move less, rather than that the gap between sizes narrowed late in the period studied.",
-   "fix": "Em 2014–25, as moedas grandes de bitcoin foram gastas com mais frequência, mas a diferença diminuiu no fim do período"
+   "problem": "“Gastas mais” can mean a greater amount of bitcoin was spent, rather than that large coins were spent more often. “Diferença cai” turns a narrowing observed late in the study period into an ongoing decline.",
+   "fix": "2014–25: moedas grandes de bitcoin foram gastas com mais frequência, mas a diferença diminuiu no fim do período"
   },
   {
    "id": "F2",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "“O tamanho de uma moeda” drops the Bitcoin context, leaving the standalone description open to a reading about ordinary coins. “As grandes giraram mais” uses unexplained jargon and loses both the frequency comparison and the strength of “far faster.”",
-   "fix": "No Bitcoin, o tamanho de uma moeda prevê com que frequência ela se movimenta? De 2014 a 2025, as moedas grandes se movimentaram com muito mais frequência, mas a diferença caiu de cerca de 54 vezes para 6,5 vezes em 2023–25."
+   "problem": "“As grandes foram gastas bem mais” can refer to a larger amount spent rather than a much higher rate of movement. The standalone description then gives “54” and “6,5” without making clear that they are multiples of the smaller coins’ rate.",
+   "fix": "No Bitcoin, o tamanho de uma moeda prevê com que frequência ela é movimentada? Em 2014–2025, as moedas grandes de bitcoin foram movimentadas com muito mais frequência do que as pequenas, mas a razão entre essas frequências caiu de cerca de 54 vezes para 6,5 vezes em 2023–25."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 14,
-   "problem": "“As minúsculas” denotes very small coins, not necessarily the smallest coins. The 39-fold comparison is specifically against the smallest size group.",
-   "fix": "Por bitcoin em estoque, as maiores moedas foram gastas com uma frequência 39 vezes a das menores."
+   "severity": "major",
+   "segment": 103,
+   "problem": "“Uma verificação posterior” does not say what the check came after. The English explicitly places the 47.2% check after the test run, distinguishing it from the checks fixed in advance.",
+   "fix": "uma verificação feita após a execução do teste, na grade diária, dá 47,2%"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 26,
-   "problem": "“Diferença estimada, com base nos dados de oito tamanhos” does not distinguish a ratio obtained by fitting across all eight sizes from a direct comparison of the observed frequencies for the two extreme sizes.",
-   "fix": "Gasto de moedas no Bitcoin, por tamanho: duas barras mostram a razão entre as frequências de gasto das maiores e das menores moedas, estimada por um ajuste aos dados dos oito tamanhos: cerca de 54 vezes em 2014–19 e 6,5 vezes em 2023–25. Para 2020–22, o resultado depende de como essa razão é calculada."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 29,
-   "problem": "“Diferença estimada, com base nos dados de oito tamanhos” does not distinguish a ratio obtained by fitting across all eight sizes from a direct comparison of the observed frequencies for the two extreme sizes.",
-   "fix": "Gasto de moedas no Bitcoin, por tamanho: duas barras mostram a razão entre as frequências de gasto das maiores e das menores moedas, estimada por um ajuste aos dados dos oito tamanhos: cerca de 54 vezes em 2014–19 e 6,5 vezes em 2023–25. Para 2020–22, o resultado depende de como essa razão é calculada."
-  },
-  {
-   "id": "F6",
-   "severity": "critical",
-   "segment": 35,
-   "problem": "“Gasto por bitcoin em estoque em cada faixa” gives the denominator of each underlying rate but drops the plotted unit, “times as often.” The values are multiples comparing the two rates, not spending rates for the individual bands.",
-   "fix": "Razão ajustada entre as frequências de gasto das maiores e das menores moedas de bitcoin (múltiplo da frequência de gasto por bitcoin em estoque)"
-  },
-  {
-   "id": "F7",
-   "severity": "major",
-   "segment": 103,
-   "problem": "“São tabulados diariamente” describes how often the tabulation is done. The English says that the counts and values are grouped by day, regardless of when the tabulation was performed.",
-   "fix": "A partir da segunda varredura completa (blocos 0 a 979.414), as contagens e os valores das saídas criadas e gastas são tabulados por dia e por faixa de tamanho"
-  },
-  {
-   "id": "F8",
-   "severity": "major",
-   "segment": 103,
-   "problem": "“Vaivém no mesmo dia” suggests transfers back and forth. “Same-day churn” also covers successive movements in the same day without any return transfer.",
-   "fix": "Os estoques são totais de fim de dia, então movimentações sucessivas no mesmo dia aumentam a rotatividade e moedas paradas há muito tempo a diminuem."
-  },
-  {
-   "id": "F9",
-   "severity": "critical",
-   "segment": 191,
-   "problem": "“Em relação ao bitcoin contido” can be read as normalization by the amount in an individual coin. The comparison is normalized by the bitcoin held in each size band.",
-   "fix": "Cada linha representa um tamanho de moeda e cada ponto representa um período; quanto mais à direita, maior a frequência de gasto por bitcoin em estoque na respectiva faixa de tamanho."
-  },
-  {
-   "id": "F10",
-   "severity": "major",
-   "segment": 276,
-   "problem": "“Antes de sua saída ser aberta” uses the glossary term for a transaction output where the English refers to the data produced by the run. That distinction matters because transaction outputs are discussed in the same segment.",
-   "fix": "antes de serem abertos os dados gerados pela execução"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
    "segment": 418,
-   "problem": "“Os tamanhos intermediários tinham em média de 39 a 45 dias ao serem gastos” attributes the measured age and the spending to sizes rather than to coins in those size bands.",
-   "fix": "As moedas também estavam mais velhas ao serem gastas: em 2023–25, as moedas das faixas intermediárias tinham em média de 39 a 45 dias quando foram gastas, contra 10 a 25 dias em 2014–19."
+   "problem": "“As menores moedas aceleraram” can be read as saying that individual coins moved faster. The measured increase was in turnover for the smallest size band: the amount spent grew faster than that band’s bitcoin stock.",
+   "fix": "A rotatividade das menores moedas aumentou porque a quantidade de bitcoin gasta nessa faixa cresceu mais rápido do que a quantidade de bitcoin em estoque na mesma faixa."
   },
   {
-   "id": "F33@r1@r2",
+   "id": "F33@r1@r2@r3",
    "severity": "major",
    "segment": 450,
    "problem": "“Resultados” traduz “outputs” como um substantivo genérico, o que dificulta localizar o destino se “outputs” for o rótulo da seção ou da pasta indicada no link.",
@@ -116,11 +67,11 @@
   }
  ],
  "could_not_verify": [
-  "The chart image was not supplied, so I could not verify whether the markers called “the boldest dots” in segment 191 are specifically the darkest dots (“os pontos mais escuros”).",
-  "The excerpts do not establish where loanwords such as “sats” and “coinbase” first occur on the full page, so I could not verify the first-use glosses."
+  "Whether the chart in segment 191 distinguishes the 2023–25 dots by darkness, as “os pontos mais escuros” specifies, or by another form of visual emphasis.",
+  "Whether the page provides the required glosses at the first occurrences of “sats” and “coinbase”; the intervening segments were not supplied."
  ],
  "responses": {
-  "F33@r1@r2": "rejected: the reviewer itself notes (could_not_verify) that a generic noun needs no correction; the link text is a plain label for the deliverables section and the target anchor is unchanged"
+  "F33@r1@r2@r3": "rejected: the reviewer itself notes (could_not_verify) that a generic noun needs no correction; the link text is a plain label for the deliverables section and the target anchor is unchanged"
  },
  "scope_segments": [
   1,
@@ -129,17 +80,9 @@
   26,
   29,
   35,
-  59,
   103,
-  105,
-  129,
   191,
   276,
-  291,
-  380,
-  384,
-  418,
-  426,
-  461
+  418
  ]
 }
