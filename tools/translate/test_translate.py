@@ -534,6 +534,8 @@ class TestEnglishWindow(unittest.TestCase):
         translate.WINDOW_DAY = 0
         try:
             self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (False, 'Tuesday'))
+            self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 20, 23, 30, tzinfo=ny)), (False, 'Sunday'))
+            self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 21, 9, tzinfo=ny)), (True, 'Monday'))
         finally: translate.WINDOW_DAY = old
 
 class TestFlaggedScope(Base):

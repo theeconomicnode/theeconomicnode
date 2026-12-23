@@ -52,14 +52,14 @@ Founder message `cmsg_011BnJ5tAnfuVfuTHmDrERt72BMFKvbyBNa3Lr1cCRqNyx` (project t
 > * The chartbook.
 > * Maintenance edits to a live, signed study package that do not change its findings, numbers or published article text, including media entries, DOI write-backs and synchronisation with already-approved and published wording. Such changes must be re-signed.
 >
-> New studies, methods notes, guides and any change to a published finding or article text still require my explicit approval on the preview.
+> New studies, methods notes and guides whose claims change, and any change to a published finding or article text, still require my explicit approval on the preview (methods notes and guides whose claims do not change: see the December 23, 2026 lift below, which overrides this line).
 > This is standing merge authority, not permission to publish new research or make substantive editorial changes without the required approval.
 
 > **Lifted December 23, 2026** (founder message `cmsg_011BnJ5tAnfuVfuTHmDrERt71azS4enunBsUq7ZK8CTYow`, this thread "Make lifted merge rules operative"; it amends the last paragraph above):
 >
 > * Methods notes and guides whose claims, findings and numbers do not change merge on their own once all required checks pass, with no preview approval. A note or guide whose claims change, a new study, and any change to a published finding or study article text still need my explicit approval on the preview.
 > * English edits to a page that has translations merge on any day, not only Mondays (from the week of December 21, 2026). Those pages' translations stay offline and show the English version until they are re-reviewed.
-> * The founder will put the Monday-only rule back after the translation backlog is caught up (to restore: set `WINDOW_DAY = 0` in `tools/translate/translate.py`, which is the one switch, and re-read the Dec 20 wording in `translations/README.md`).
+> * The founder will put the Monday-only rule back after the translation backlog is caught up; the coordinator holds the founder's reminder, and a pull request that restores it is requested then (to restore: set `WINDOW_DAY = 0` in `tools/translate/translate.py`, which is the one switch, and re-read the Dec 20 wording in `translations/README.md`).
 > * Translation reviews are no longer limited to one batch a day: they run whenever pages are ready, within the review spend ceiling and the three-round cap.
 
 - A study's release package merges under the founder's "approve" on its final preview (December 14, 2026, `cmsg_011BnJ5tAnfuVfuTHmDrERt7WkhjNQ6o4N77j8Bs9ywM7S`); merging it is not a separate decision.
