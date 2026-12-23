@@ -1,16 +1,74 @@
 <!--{"title": "Standard review sample: slower blocks and fees", "description": "A sample Standard review, written on our own published study of whether fees rise when blocks come slower.", "path": "/review/sample-standard/", "nav": "about", "seo_title": "Sample Standard Bitcoin claim review | The Economic Node"}-->
-<p class="lede">This is a Standard-review sample for the Independent Research Review. It reviews one of our own published studies, so it is not a client review. <a href="/review/">See the sizes and how a review works</a>.</p>
+<div class="rr">
+<header class="rr-head">
+<p class="rr-org">The Economic Node · Independent Research Review</p>
+<p class="rr-type">Standard review · Sample report · Not a client review</p>
+<p class="rr-intro">This is a Standard-review sample for the Independent Research Review. It reviews one of our own published studies, so it is not a client review. <a href="/review/">See the sizes and how a review works</a>.</p>
+<p class="label rr-cl">Claim reviewed</p>
 <h1>“From 2016 to 2024, when Bitcoin’s blocks came slower, fee rates went up.”</h1>
-<p>Prepared by The Economic Node. A client review is delivered with the reproduction code, the data extracts and sources, and a 30-minute call. Advisory only: not an audit, a certification, an assurance, a rating, or investment, legal, accounting or security advice.</p>
-<div><p><strong>Read this first: timing of the protocol.</strong> The protocol was frozen by an internal commit about a minute before the run. Its Bitcoin timestamp was submitted after the run, so the timestamp does not show that the protocol existed before the result. The study had also explored the same data before the run, so this is not a blind test.</p></div>
-<div><h2>1. Summary</h2>
-<div>
-<div><p>Does the evidence support the claim?</p><p><strong>Supported</strong></p><p>From 2016 to 2024, in two-week stretches where blocks came slower than in the stretch before, the fee per unit of space was higher, most for the cheapest space. This is a pattern, not a cause. 2025 and 2026 are reported separately and are not evidence either way: the typical-fee response there was near zero and uncertain.</p></div>
-<div><p>Could we rebuild the number?</p><p><strong>Reproduced exactly</strong></p><p>Rerunning the frozen code on the published period table gave the published results file byte for byte. The rebuild from the chain itself was not done here.</p></div>
+<p class="rr-meta">Prepared by The Economic Node · Report date December 22, 2026 · Version 1</p>
+<p class="rr-fine">A client review is delivered with the reproduction code, the data extracts and sources, and an optional 30-minute call. Advisory only: not an audit, a certification, an assurance, a rating, or investment, legal, accounting or security advice.</p>
+</header>
+<aside class="rr-warn" role="note"><p><strong>Read this first: timing of the protocol.</strong> The protocol was frozen by an internal commit about a minute before the run. Its Bitcoin timestamp was submitted after the run, so the timestamp does not show that the protocol existed before the result. The study had also explored the same data before the run, so this is not a blind test.</p></aside>
+<h2 id="s-summary">1. Summary</h2>
+<div class="rr-verdicts">
+<div class="rr-v"><p class="label">Does the evidence support the claim?</p><p class="rr-verdict"><strong>Supported</strong></p><p>From 2016 to 2024, in two-week stretches where blocks came slower than in the stretch before, the fee per unit of space was higher, most for the cheapest space. This is a pattern, not a cause. 2025 and 2026 are reported separately and are not evidence either way: the typical-fee response there was near zero and uncertain.</p></div>
+<div class="rr-v"><p class="label">Could we rebuild the number?</p><p class="rr-verdict"><strong>Reproduced exactly</strong></p><p>Rerunning the frozen code on the published period table gave the published results file byte for byte. The rebuild from the chain itself was not done here.</p></div>
 </div>
 <p>In short: the claim says that fees rise when blocks come less often. The incentive to look is plain, because the size of each block is capped by rule, so fewer blocks a day means less room a day. In the 241 pairs of consecutive two-week stretches from 2016 to 2024, a 10% fall in blocks per day went with a typical (median) fee rate about 36% higher, a fitted estimate that allows for the move in the bitcoin price, with an interval from 21% to 46%. The cheapest tenth of space moved most, about 79% higher, and the dearest tenth least, about 16% higher. The study could not settle why, and two further questions it asked, whether fuller blocks or more concentrated mining made the response stronger, stayed unresolved.</p>
+<figure class="rr-fig">
+<svg class="rr-svg" viewBox="0 0 360 306" role="img" aria-label="Slope of the fee rate on the change in blocks per day, 2016 to 2024. Cheapest tenth −5.53, interval −6.76 to −3.60. Median −2.89, interval −3.62 to −1.82. Dearest tenth −1.44, interval −2.02 to −0.72. Smallest slope that would matter, set for the median: −0.5." xmlns="http://www.w3.org/2000/svg">
+<text x="12" y="18" class="t1">Cheapest tenth of block space</text>
+<text x="12" y="35" class="t2">Slope −5.53 (95% interval −6.76 to −3.60)</text>
+<line x1="12" x2="348" y1="64" y2="64" class="ax"/>
+<line x1="33.0" x2="33.0" y1="64" y2="68" class="ax"/><text x="33.0" y="81" text-anchor="middle" class="tk">−7</text>
+<line x1="75.0" x2="75.0" y1="64" y2="68" class="ax"/><text x="75.0" y="81" text-anchor="middle" class="tk">−6</text>
+<line x1="117.0" x2="117.0" y1="64" y2="68" class="ax"/><text x="117.0" y="81" text-anchor="middle" class="tk">−5</text>
+<line x1="159.0" x2="159.0" y1="64" y2="68" class="ax"/><text x="159.0" y="81" text-anchor="middle" class="tk">−4</text>
+<line x1="201.0" x2="201.0" y1="64" y2="68" class="ax"/><text x="201.0" y="81" text-anchor="middle" class="tk">−3</text>
+<line x1="243.0" x2="243.0" y1="64" y2="68" class="ax"/><text x="243.0" y="81" text-anchor="middle" class="tk">−2</text>
+<line x1="285.0" x2="285.0" y1="64" y2="68" class="ax"/><text x="285.0" y="81" text-anchor="middle" class="tk">−1</text>
+<line x1="327.0" x2="327.0" y1="64" y2="68" class="ax"/><text x="327.0" y="81" text-anchor="middle" class="tk">0</text>
+<line x1="306.0" x2="306.0" y1="50" y2="70" class="thr"/>
+<text x="306.0" y="96" text-anchor="end" class="th">Smallest slope that would matter: −0.5</text>
+<line x1="43.1" x2="175.8" y1="57" y2="57" class="iv"/><line x1="43.1" x2="43.1" y1="52" y2="62" class="iv"/><line x1="175.8" x2="175.8" y1="52" y2="62" class="iv"/>
+<circle cx="94.7" cy="57" r="5" class="pt"/>
+<text x="12" y="116" class="t1">Typical (median) fee rate</text>
+<text x="12" y="133" class="t2">Slope −2.89 (95% interval −3.62 to −1.82)</text>
+<line x1="12" x2="348" y1="162" y2="162" class="ax"/>
+<line x1="33.0" x2="33.0" y1="162" y2="166" class="ax"/><text x="33.0" y="179" text-anchor="middle" class="tk">−7</text>
+<line x1="75.0" x2="75.0" y1="162" y2="166" class="ax"/><text x="75.0" y="179" text-anchor="middle" class="tk">−6</text>
+<line x1="117.0" x2="117.0" y1="162" y2="166" class="ax"/><text x="117.0" y="179" text-anchor="middle" class="tk">−5</text>
+<line x1="159.0" x2="159.0" y1="162" y2="166" class="ax"/><text x="159.0" y="179" text-anchor="middle" class="tk">−4</text>
+<line x1="201.0" x2="201.0" y1="162" y2="166" class="ax"/><text x="201.0" y="179" text-anchor="middle" class="tk">−3</text>
+<line x1="243.0" x2="243.0" y1="162" y2="166" class="ax"/><text x="243.0" y="179" text-anchor="middle" class="tk">−2</text>
+<line x1="285.0" x2="285.0" y1="162" y2="166" class="ax"/><text x="285.0" y="179" text-anchor="middle" class="tk">−1</text>
+<line x1="327.0" x2="327.0" y1="162" y2="166" class="ax"/><text x="327.0" y="179" text-anchor="middle" class="tk">0</text>
+<line x1="306.0" x2="306.0" y1="148" y2="168" class="thr"/>
+<text x="306.0" y="194" text-anchor="end" class="th">Smallest slope that would matter: −0.5</text>
+<line x1="175.0" x2="250.6" y1="155" y2="155" class="iv"/><line x1="175.0" x2="175.0" y1="150" y2="160" class="iv"/><line x1="250.6" x2="250.6" y1="150" y2="160" class="iv"/>
+<circle cx="205.6" cy="155" r="5" class="pt"/>
+<text x="12" y="214" class="t1">Dearest tenth of block space</text>
+<text x="12" y="231" class="t2">Slope −1.44 (95% interval −2.02 to −0.72)</text>
+<line x1="12" x2="348" y1="260" y2="260" class="ax"/>
+<line x1="33.0" x2="33.0" y1="260" y2="264" class="ax"/><text x="33.0" y="277" text-anchor="middle" class="tk">−7</text>
+<line x1="75.0" x2="75.0" y1="260" y2="264" class="ax"/><text x="75.0" y="277" text-anchor="middle" class="tk">−6</text>
+<line x1="117.0" x2="117.0" y1="260" y2="264" class="ax"/><text x="117.0" y="277" text-anchor="middle" class="tk">−5</text>
+<line x1="159.0" x2="159.0" y1="260" y2="264" class="ax"/><text x="159.0" y="277" text-anchor="middle" class="tk">−4</text>
+<line x1="201.0" x2="201.0" y1="260" y2="264" class="ax"/><text x="201.0" y="277" text-anchor="middle" class="tk">−3</text>
+<line x1="243.0" x2="243.0" y1="260" y2="264" class="ax"/><text x="243.0" y="277" text-anchor="middle" class="tk">−2</text>
+<line x1="285.0" x2="285.0" y1="260" y2="264" class="ax"/><text x="285.0" y="277" text-anchor="middle" class="tk">−1</text>
+<line x1="327.0" x2="327.0" y1="260" y2="264" class="ax"/><text x="327.0" y="277" text-anchor="middle" class="tk">0</text>
+<line x1="306.0" x2="306.0" y1="246" y2="266" class="thr"/>
+<text x="306.0" y="292" text-anchor="end" class="th">Smallest slope that would matter: −0.5</text>
+<line x1="242.2" x2="296.8" y1="253" y2="253" class="iv"/><line x1="242.2" x2="242.2" y1="248" y2="258" class="iv"/><line x1="296.8" x2="296.8" y1="248" y2="258" class="iv"/>
+<circle cx="266.5" cy="253" r="5" class="pt"/>
+</svg>
+<figcaption>Dot: estimate. Bar: 95% interval. Dashed line: the smallest slope that would matter (set for the median). A more negative slope means a bigger fee-rate rise when blocks came slower. A pattern, not a cause. 2025 and 2026 are not shown.</figcaption>
+</figure>
 
-<h2>2. The claim and the agreed scope</h2>
+<nav class="rr-toc" aria-label="Report contents"><strong>In this report</strong> <a href="#s-scope">Scope</a> <a href="#s-did">What we did</a> <a href="#s-found">Findings</a> <a href="#s-repro">Reproduction</a> <a href="#s-limits">Limits</a></nav>
+<h2 id="s-scope">2. The claim and the agreed scope</h2>
 <ul>
 <li><strong>Claim.</strong> From 2016 to 2024, when Bitcoin made blocks less often, the fee rate paid for room in them went up. We read it as a statement about a pattern in the record, not about a cause.</li>
 <li><strong>Question.</strong> Between consecutive two-week difficulty periods, how does the change in the fee rate (at the 10th, 50th and 90th percentile of each block’s room) relate to the change in blocks per day, allowing for the bitcoin price return?</li>
@@ -19,7 +77,7 @@
 <li><strong>Metric.</strong> Blocks per day, and the median over a period’s blocks of each block’s 10th, 50th and 90th percentile fee rate, in sats per virtual byte. Changes are measured in logs from one period to the next.</li>
 </ul>
 
-<h2>3. What we did</h2>
+<h2 id="s-did">3. What we did</h2>
 <p>The Quick-check sample reads the published result and reruns the package. A Standard review goes further, in the steps below.</p>
 <ol>
 <li><strong>Read the frozen protocol</strong>, which fixed the definitions, the model, the intervals and the smallest effect that would matter before the single run on December 13, 2026. The freeze manifest lists the hashes of the protocol file and the test script; the protocol file’s hash matches the manifest in the source pack. We did not have the test script in the pack to check its hash.</li>
@@ -30,36 +88,29 @@
 <li><strong>Checked the wording</strong> of the published conclusion against the numbers.</li>
 </ol>
 
-<h2>4. What we found</h2>
-<p><strong>Slower blocks went with higher fee rates.</strong> The slope of the median fee rate on the change in blocks per day was −2.89, with a 95% interval from −3.62 to −1.82. The study had set −0.5 as the smallest slope that would matter, and the whole interval lies far below it. In plain terms, with 10% fewer blocks a day, the typical fee rate was about 36% higher.</p>
-<p><strong>The cheap end moved most.</strong> The slope at the 10th percentile was −5.53 (−6.76 to −3.60) and at the 90th −1.44 (−2.02 to −0.72). The gap between them was −4.10 (−5.11 to −2.53), and the study’s rule, fixed in advance, called it supported.</p>
+<h2 id="s-found">4. What we found</h2>
+<p class="rr-finding"><strong>Slower blocks went with higher fee rates.</strong> The slope of the median fee rate on the change in blocks per day was −2.89, with a 95% interval from −3.62 to −1.82. The study had set −0.5 as the smallest slope that would matter, and the whole interval lies far below it. In plain terms, with 10% fewer blocks a day, the typical fee rate was about 36% higher.</p>
+<p class="rr-finding"><strong>The cheap end moved most.</strong> The slope at the 10th percentile was −5.53 (−6.76 to −3.60) and at the 90th −1.44 (−2.02 to −0.72). The gap between them was −4.10 (−5.11 to −2.53), and the study’s rule, fixed in advance, called it supported.</p>
+<section class="rr-support">
+<h3>Supporting evidence</h3>
 <p><strong>How the claim’s words match the study’s definitions.</strong></p>
-<div><table><tr><th>In the claim</th><th>In the study</th><th>Match</th></tr>
-<tr><td>“Blocks come slower”</td><td>Blocks per day in a 2,016-block period: 2,015 intervals divided by the days between the first and last block’s timestamp. Compared with the period before.</td><td>Yes. Timestamps are set by miners and can be out of order by about two hours, small against two weeks.</td></tr>
-<tr><td>“Fees”</td><td>Fee rate per unit of space: median over a period’s blocks of each block’s 10th, 50th and 90th percentile, in sats per virtual byte. Blocks with fewer than two transactions are left out.</td><td>Partly. It is a price per unit of room, not the total a sender paid, and not a pool of all transactions.</td></tr>
-<tr><td>“Go up”</td><td>A higher fee rate in the later period of a pair, from a fitted line that allows for the price return.</td><td>Yes, as an association. The study says it does not show a cause.</td></tr>
-<tr><td>“Bitcoin”</td><td>Every complete difficulty period from block 1 to 979,892 (486 periods, 462 retained after the exclusion rules), read from our own full node. Test window 2016 to 2024.</td><td>Yes for 2016 to 2024. 2025 and 2026 are reported separately and are not evidence either way; see below.</td></tr>
-<tr><td>How much</td><td>With 10% fewer blocks a day, about 36% higher (21% to 46%) at the median.</td><td>The claim gives no size, so the size comes from the study.</td></tr></table></div>
+<div class="tblwrap"><table class="rr-t"><caption>How the claim’s words match the study’s definitions</caption><tr><th scope="col">In the claim</th><th scope="col">In the study</th><th scope="col">Match</th></tr><tr><td>“Blocks come slower”</td><td>Blocks per day in a 2,016-block period: 2,015 intervals divided by the days between the first and last block’s timestamp. Compared with the period before.</td><td>Yes. Timestamps are set by miners and can be out of order by about two hours, small against two weeks.</td></tr><tr><td>“Fees”</td><td>Fee rate per unit of space: median over a period’s blocks of each block’s 10th, 50th and 90th percentile, in sats per virtual byte. Blocks with fewer than two transactions are left out.</td><td>Partly. It is a price per unit of room, not the total a sender paid, and not a pool of all transactions.</td></tr><tr><td>“Go up”</td><td>A higher fee rate in the later period of a pair, from a fitted line that allows for the price return.</td><td>Yes, as an association. The study says it does not show a cause.</td></tr><tr><td>“Bitcoin”</td><td>Every complete difficulty period from block 1 to 979,892 (486 periods, 462 retained after the exclusion rules), read from our own full node. Test window 2016 to 2024.</td><td>Yes for 2016 to 2024. 2025 and 2026 are reported separately and are not evidence either way; see below.</td></tr><tr><td>How much</td><td>With 10% fewer blocks a day, about 36% higher (21% to 46%) at the median.</td><td>The claim gives no size, so the size comes from the study.</td></tr></table></div></div>
 <p><strong>Sensitivity checks the study already reports.</strong> We did not rerun these with new choices. They are the study’s own published figures, set beside the main result.</p>
-<div><table><tr><th>Check</th><th>Median slope (95% interval)</th><th>Cheap minus dear</th><th>Decisions</th></tr>
-<tr><td>Main result (blocks of 8 pairs)</td><td>−2.89 (−3.62 to −1.82)</td><td>−4.10 (−5.11 to −2.53)</td><td>Supported</td></tr>
-<tr><td>Bootstrap blocks of 4 pairs</td><td>−3.59 to −2.04</td><td>−5.06 to −2.81</td><td>Unchanged</td></tr>
-<tr><td>Bootstrap blocks of 16 pairs</td><td>−3.77 to −1.65</td><td>−5.22 to −2.31</td><td>Unchanged</td></tr>
-<tr><td>Normal intervals (HC1)</td><td>−3.56 to −2.22</td><td>Not reported</td><td>Not applicable</td></tr>
-<tr><td>Drop each year 2016 to 2024 in turn</td><td>−2.41 to −3.11 (point estimates)</td><td>−3.55 to −4.41</td><td>Direction unchanged</td></tr></table>
-<p>Every interval for the median slope stays below the −0.5 bar. The year-by-year line is a range of point estimates, not intervals.</p></div>
+<div class="tblwrap"><table class="rr-t"><caption>Sensitivity checks the study already reports, set beside the main result</caption><tr><th scope="col">Check</th><th scope="col">Median slope (95% interval)</th><th scope="col">Cheap minus dear</th><th scope="col">Decisions</th></tr><tr class="main"><td>Main result (blocks of 8 pairs)</td><td>−2.89 (−3.62 to −1.82)</td><td>−4.10 (−5.11 to −2.53)</td><td>Supported</td></tr><tr><td>Bootstrap blocks of 4 pairs</td><td>−3.59 to −2.04</td><td>−5.06 to −2.81</td><td>Unchanged</td></tr><tr><td>Bootstrap blocks of 16 pairs</td><td>−3.77 to −1.65</td><td>−5.22 to −2.31</td><td>Unchanged</td></tr><tr><td>Normal intervals (HC1)</td><td>−3.56 to −2.22</td><td>Not reported</td><td>Not applicable</td></tr><tr><td>Drop each year 2016 to 2024 in turn</td><td>−2.41 to −3.11 (point estimates)</td><td>−3.55 to −4.41</td><td>Direction unchanged</td></tr></table></div>
+<p class="rr-note">Every interval for the median slope stays below the −0.5 bar. The year-by-year line is a range of point estimates, not intervals.</p>
+</section>
 <p><strong>The 2025 to 2026 years are not evidence either way.</strong> In the 26 pairs of those years the slopes were −0.85 at the cheap end, +0.00 at the median and −1.11 at the dear end, each uncertain. The study explains that fees sat near the floor, the lowest rate seen, where they may have had little room to respond, and it does not count these years as evidence either way. A reader who takes the claim to hold in every year should read this as a limit.</p>
 <p><strong>The two extra questions.</strong> The study asked whether the response was stronger when blocks were fuller, which would fit ordinary competition, and when a few large pools found most blocks, which would fit capacity restriction. Fullness came out −49% (−144% to +14%), unresolved, and the sign reverses under a second definition of a full block (+31%), so the direction is not a finding. Concentration was unresolved overall: the lower-bound scenario gave +44% (−13% to +148%) and the upper-bound scenario +28% (+12% to +199%). Only the upper-bound scenario came out opposite to the restriction prediction; the lower-bound result is simply unresolved. With the adjustment for the rise of concentration over time, both intervals lie above zero. None of this changes the main result, and none of it is part of the claim.</p>
 
-<h2>5. Reproduction note</h2>
-<ul>
+<h2 id="s-repro">5. Reproduction note</h2>
+<ul class="rr-record">
 <li>Command, run from the study folder: <span>python3 -I code/rebuild.py &lt;output folder&gt;</span>. It runs the frozen script <span>study020.py</span> on <span>data/periods020.csv</span> and checks the output against <span>data/results020.json</span>.</li>
 <li>The script reported that the results file “matches the published output”. The rerun log in the source pack also records a direct comparison of the frozen run’s output with the published file: both are 8,015 bytes and the SHA-256 is the same. The decisions were H1 supported, H1b supported, H2 unresolved, H3 unresolved.</li>
 <li>The script’s own check allows a tiny rounding tolerance (1e-9); the direct comparison did not need it.</li>
 <li>We reran the published package, not an independent rebuild from the chain. The per-block file the period table is built from is not published, because it carries the pool labels written in each block, and no per-block rebuild was done in this review. In a client review we rebuild the number from public data where it exists and fits the size agreed, and the code and data extracts are delivered with the report. The study also offers a check without its files: a period’s blocks per day is 2,015 divided by the days between its first and last block’s timestamp, which any block explorer shows. We did not do that check here.</li>
 </ul>
 
-<h2>6. What this evidence cannot tell</h2>
+<h2 id="s-cannot">6. What this evidence cannot tell</h2>
 <ul>
 <li>Why. Miners or pools holding back room could also raise fees and hit the cheapest space first. One group doing so might not show up in these totals, and the study cannot say whether any did.</li>
 <li>Cause. Block supply is set by mining, which also responds to the bitcoin price. The price return is controlled, but demand shocks, wallet fee defaults, batching by services, fee bumping and protocol changes such as SegWit are not.</li>
@@ -69,13 +120,14 @@
 <li>Timing of the freeze. The protocol was frozen by an internal commit about a minute before the run. Its Bitcoin timestamp was submitted after the run, so it does not show the protocol existed before the result.</li>
 </ul>
 
-<h2>7. What would test it further</h2>
+<h2 id="s-next">7. What would test it further</h2>
 <p>The planned test on the periods of 2027, with its own rules fixed before those periods are seen, would be the first check outside the explored years. About 26 pairs is far fewer than 241, so only the main relationship is likely to be decidable. To tell ordinary scarcity from held-back room, a test would also need a measure of how much room went unused while fees sat above the floor, set in advance. This review did not run it.</p>
 
-<h2>8. Limits of this review</h2>
+<h2 id="s-limits">8. Limits of this review</h2>
 <ul>
 <li>It checks the published package and the study’s own reported checks. It does not run new analyses, and it did not rebuild the per-block data from the chain.</li>
 <li>It judges the claim as scoped in section 2, 2016 to 2024. It does not extend it to other years, other markets or the long run.</li>
 <li>No adjustment was made for looking at many hypotheses together; each was judged on its own 95% interval.</li>
 <li>It is an assessment of the evidence. It is not an audit, a certification, a rating or investment advice.</li>
 </ul>
+</div>
