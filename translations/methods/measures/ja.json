@@ -1,0 +1,1246 @@
+{
+ "lang": "ja",
+ "source": "/methods/measures/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Measures",
+   "tr": "研究で使う指標"
+  },
+  {
+   "kind": "description",
+   "en": "The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.",
+   "tr": "当サイトのビットコイン研究が使う指標を、固定した名前、版管理した定義、各指標を使う研究とともに示します。"
+  },
+  {
+   "kind": "text",
+   "en": "Measures",
+   "tr": "指標"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. For the same words in plain language, use the <a href=\"/glossary/\">glossary</a>.",
+   "tr": "<b>要点：</b>このページには、研究が数えているものそれぞれの、正確で技術的な定義があります。数値を確かめたい人や再利用したい人のためのものです。同じ言葉の平易な説明は、<a href=\"/glossary/\">用語集</a>をご覧ください。"
+  },
+  {
+   "kind": "text",
+   "en": "Here is every measure our studies use, with its name and definition. Old definitions stay listed when new ones replace them.",
+   "tr": "当サイトの研究が使うすべての指標を、名前と定義とともに掲載しています。新しい定義に置き換えた後も、古い定義は一覧に残します。"
+  },
+  {
+   "kind": "text",
+   "en": "Plain-language versions, with how to cite each one: <a href=\"/glossary/\">TEN operational definitions</a>.",
+   "tr": "平易な言葉による説明と、それぞれの引用のしかた：<a href=\"/glossary/\">TEN operational definitions</a>［TENの操作的定義］。"
+  },
+  {
+   "kind": "text",
+   "en": "Round in dollars, net of chance",
+   "tr": "ドルで切りのよい金額（偶然分を差し引いたもの）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-usd-net</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-usd-net</code> · バージョン1、2026年12月10日 · カウント対象の出力（アウトプット）に占める割合（%）"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day&#x27;s closing price, from $0.50, minus half the share in the bands 3–5% away (which are about twice as wide). A net estimate of amounts written in round dollars beyond chance, not a count of identified outputs. Outputs under $0.50 are never tagged but stay in the denominator.",
+   "tr": "その日の終値で、1、2、2.5、5 × 10ⁿドル（0.50ドルから）の±1%（対数で対称）以内にあるカウント対象の出力の割合から、3〜5%離れた帯（幅は約二倍）にある割合の半分を差し引いたもの。切りのよいドル額で書かれた金額の、偶然を超える分の純推定値であり、特定できた出力の数ではありません。0.50ドル未満の出力にはタグを付けませんが、分母には含めます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> near(±1%) − 0.5 × band(3–5% away), each as a share of counted outputs, over the round points 1, 2, 2.5, 5 × 10ⁿ dollars from $0.50",
+   "tr": "<b>計算式：</b>near(±1%) − 0.5 × band(3〜5%離れた帯)、それぞれカウント対象の出力に占める割合。切りのよい点は、0.50ドルからの1、2、2.5、5 × 10ⁿドル"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group (outputs under $0.50 included, never tagged)",
+   "tr": "<b>分母：</b>グループ内のカウント対象のすべての出力（0.50ドル未満の出力を含み、タグは付けません）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>対象範囲：</b>ジェネシスブロックから979,414までのすべてのブロック（UTC日で2010-08-16から2026-12-09まで）のうち、日次終値のある日のもの。対象は、1,000 sats（satは一億分の一ビットコインです）以上の出力で、OP_RETURNとコインベース（採掘報酬を生成するトランザクション）は除きます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A net estimate, not a count of identified outputs; daily closing prices miss some round amounts on volatile days; outputs, not payments (change included).",
+   "tr": "<b>限界：</b>純推定値であり、特定できた出力の数ではありません。日次の終値では、値動きの大きい日の切りのよい金額の一部を捉えきれません。扱っているのは出力であって支払いではありません（おつりを含みます）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Calm days only (calm-day) keep the 2025 crossover with sats rounding.",
+   "tr": "落ち着いた日だけ（calm-day）に絞ると、2025年にsatsの切りのよさと入れ替わる点は変わりません。"
+  },
+  {
+   "kind": "text",
+   "en": "Window and background band widths were fixed before the run; other widths are untested.",
+   "tr": "ウィンドウと背景帯の幅は、実行の前に固定しました。他の幅は検証していません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Mask-aware version with an expected-near baseline per round point (used for currencies near round ratios to the dollar in the currency-rounding study).",
+   "tr": "切りのよい点ごとに、近傍の期待値を基準にした、マスクを考慮する版（通貨の丸め研究で、ドルとの切りのよい比率に近い通貨に使用）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "使用している研究：<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin (10,000 sats)",
+   "tr": "ビットコインで切りのよい金額（10,000 sats）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-sats-10k</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-sats-10k</code> · バージョン1、2026年12月10日 · カウント対象の出力（アウトプット）に占める割合（%）"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs whose amount is an exact multiple of 10,000 sats. Outputs below 10,000 sats cannot pass.",
+   "tr": "金額が10,000 satsのちょうど倍数であるカウント対象の出力の割合。10,000 sats未満の出力は該当しません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(amount mod 10,000 sats = 0) ÷ counted outputs",
+   "tr": "<b>計算式：</b>count(金額 mod 10,000 sats = 0) ÷ カウント対象の出力"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group",
+   "tr": "<b>分母：</b>グループ内のカウント対象のすべての出力"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>対象範囲：</b>ジェネシスブロックから979,414までのすべてのブロック（UTC日で2010-08-16から2026-12-09まで）のうち、日次終値のある日のもの。対象は、1,000 sats（satは一億分の一ビットコインです）以上の出力で、OP_RETURNとコインベース（採掘報酬を生成するトランザクション）は除きます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A fixed sat step: it grows stricter for small outputs as the price rises; outputs below 10,000 sats cannot pass.",
+   "tr": "<b>限界：</b>sats単位で固定した刻みであるため、価格が上がるほど、少額の出力には厳しくなります。10,000 sats未満の出力は該当しません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The 1,000-sat version (round-sats-1k) reverses the 2025 comparison with dollars for small outputs.",
+   "tr": "1,000 satsの版（round-sats-1k）では、少額の出力についての、2025年のドルとの比較が逆になります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-sats-1k",
+   "tr": "round-sats-1k"
+  },
+  {
+   "kind": "text",
+   "en": "A step that scales with the amount (open question scaling-rounding-test).",
+   "tr": "金額に応じて大きさが変わる刻み（未解決の問いscaling-rounding-test）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "使用している研究：<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin (1,000 sats)",
+   "tr": "ビットコインで切りのよい金額（1,000 sats）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-sats-1k</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-sats-1k</code> · バージョン1、2026年12月10日 · カウント対象の出力（アウトプット）に占める割合（%）"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs whose amount is an exact multiple of 1,000 sats.",
+   "tr": "金額が1,000 satsのちょうど倍数であるカウント対象の出力の割合。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(amount mod 1,000 sats = 0) ÷ counted outputs",
+   "tr": "<b>計算式：</b>count(金額 mod 1,000 sats = 0) ÷ カウント対象の出力"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group",
+   "tr": "<b>分母：</b>グループ内のカウント対象のすべての出力"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>対象範囲：</b>ジェネシスブロックから979,414までのすべてのブロック（UTC日で2010-08-16から2026-12-09まで）のうち、日次終値のある日のもの。対象は、1,000 sats（satは一億分の一ビットコインです）以上の出力で、OP_RETURNとコインベース（採掘報酬を生成するトランザクション）は除きます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Includes amounts that are round only by chance more often than the 10,000-sat test; no chance correction.",
+   "tr": "<b>限界：</b>偶然だけで切りのよくなった金額が、10,000 satsのテストより多く含まれます。偶然分の補正はありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-sats-10k",
+   "tr": "round-sats-10k"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "使用している研究：<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Size class of an output (dollars)",
+   "tr": "出力のサイズ区分（ドル）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size-class-output-usd</code> · version 1, December 10, 2026 · class",
+   "tr": "<code>size-class-output-usd</code> · バージョン1、2026年12月10日 · 区分"
+  },
+  {
+   "kind": "text",
+   "en": "A single output&#x27;s dollar value at the day&#x27;s closing price: small under $100, mid $100 to $10,000, large over $10,000.",
+   "tr": "一つの出力のドル価値を、その日の終値で換算したもの。小：100ドル未満、中：100ドルから10,000ドル、大：10,000ドル超。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000",
+   "tr": "<b>計算式：</b>value_sats × close_usd ÷ 100,000,000、区分は &lt;100、100–10,000、&gt;10,000"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days 2010-08-16 to 2026-12-09) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>対象範囲：</b>ジェネシスブロックから979,414までのすべてのブロック（UTC日で2010-08-16から2026-12-09まで）のうち、日次終値のある日のもの。対象は、1,000 sats（satは一億分の一ビットコインです）以上の出力で、OP_RETURNとコインベース（採掘報酬を生成するトランザクション）は除きます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Uses the daily close, so classes near a boundary shift with intraday moves.",
+   "tr": "<b>限界：</b>日次の終値を使うため、境界に近い区分は、日中の値動きによって入れ替わります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-transaction-usd (whole transactions)",
+   "tr": "size-class-transaction-usd（トランザクション全体）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Same dollar bands as size-class-transaction-usd, applied to single outputs rather than whole transactions.",
+   "tr": "size-class-transaction-usdと同じドルの区分を、トランザクション全体ではなく、一つの出力に当てはめたもの。"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "使用している研究：<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Size class of a transaction (dollars)",
+   "tr": "トランザクションのサイズ区分（ドル）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size-class-transaction-usd</code> · version 1, December 10, 2026 · class",
+   "tr": "<code>size-class-transaction-usd</code> · バージョン1、2026年12月10日 · 区分"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction&#x27;s recorded value (the sum of its outputs of 1,000 sats or more, excluding OP_RETURN, change included) at the day&#x27;s closing price, truncated to whole dollars: small under $100, mid $100 to under $10,000, large $10,000 or more.",
+   "tr": "トランザクションの記録された価値（1,000 sats以上の出力のうちOP_RETURNを除いたものの合計で、おつりを含みます）を、その日の終値で換算し、ドル未満を切り捨てたもの。小：100ドル未満、中：100ドル以上10,000ドル未満、大：10,000ドル以上。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> floor(sum of eligible output values in sats × close_usd ÷ 100,000,000), classed &lt;100, 100–10,000, ≥10,000",
+   "tr": "<b>計算式：</b>floor(対象となる出力の価値（sats）の合計 × close_usd ÷ 100,000,000)、区分は &lt;100、100–10,000、≥10,000"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>対象範囲：</b>ブロック979,414までのすべてのブロック。年次の結果は2012年から2025年。1,000 sats以上の出力を少なくとも一つ持つ、コインベース以外のトランザクション（OP_RETURNは除く）で、終値のあるUTC日のもの。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Change is included, so a payment and its change count together; a batch is classed by its total; values truncated to whole dollars.",
+   "tr": "<b>限界：</b>おつりを含むため、支払いとそのおつりは合わせて数えられます。バッチは合計額で区分します。価値はドル未満を切り捨てています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-output-usd (single outputs)",
+   "tr": "size-class-output-usd（一つの出力）"
+  },
+  {
+   "kind": "text",
+   "en": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
+   "tr": "size-class-output-usdと同じドルの区分を、一つの出力ではなくトランザクション全体に当てはめたもの。"
+  },
+  {
+   "kind": "text",
+   "en": "Calm day",
+   "tr": "落ち着いた日"
+  },
+  {
+   "kind": "text",
+   "en": "<code>calm-day</code> · version 1, December 10, 2026 · day classification",
+   "tr": "<code>calm-day</code> · バージョン1、2026年12月10日 · 日の分類"
+  },
+  {
+   "kind": "text",
+   "en": "A UTC day on which the natural log of the Kraken XBTUSD daily high over the daily low is 0.03 or less, so the price moved about 3% or less during the day.",
+   "tr": "KrakenのXBTUSDの日次高値を安値で割った値の自然対数が0.03以下となるUTC日。つまり、その日のうちの価格の動きが約3%以下だった日です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ln(high ÷ low) ≤ 0.03 on the Kraken XBTUSD daily bar",
+   "tr": "<b>計算式：</b>KrakenのXBTUSDの日足で ln(高値 ÷ 安値) ≤ 0.03"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> UTC days with a Kraken XBTUSD daily bar (from 2013-09); earlier days are not classified.",
+   "tr": "<b>対象範囲：</b>KrakenのXBTUSDの日足があるUTC日（2013-09から）。それ以前の日は分類しません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> One exchange&#x27;s range; a calm day can still have a large move outside its trading.",
+   "tr": "<b>限界：</b>一つの取引所の値幅であり、落ち着いた日でも、その取引所の外で大きな値動きがあることがあります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "使用している研究：<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Fee burden (fee rate)",
+   "tr": "手数料の負担（手数料率）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee-burden</code> · version 1, December 10, 2026 · percent of recorded value",
+   "tr": "<code>fee-burden</code> · バージョン1、2026年12月10日 · 記録された価値に占める割合（%）"
+  },
+  {
+   "kind": "text",
+   "en": "Total fees divided by total recorded value, per size class and year (value-weighted), for non-coinbase transactions with at least one output of 1,000 sats or more on days with a closing price.",
+   "tr": "終値のある日の、1,000 sats以上の出力を少なくとも一つ持つ、コインベース以外のトランザクションについて、手数料の合計を記録された価値の合計で割ったもの。サイズ区分と年ごと（価値で加重）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> Σ fees ÷ Σ recorded value, per size class and year",
+   "tr": "<b>計算式：</b>Σ 手数料 ÷ Σ 記録された価値、サイズ区分と年ごと"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Total recorded value of eligible transactions in the class (change included)",
+   "tr": "<b>分母：</b>その区分の対象トランザクションの記録された価値の合計（おつりを含みます）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>対象範囲：</b>ブロック979,414までのすべてのブロック。年次の結果は2012年から2025年。1,000 sats以上の出力を少なくとも一つ持つ、コインベース以外のトランザクション（OP_RETURNは除く）で、終値のあるUTC日のもの。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Value-weighted, so large transactions in a class dominate it; change raises recorded value; truncation to whole dollars raises the rate slightly.",
+   "tr": "<b>限界：</b>価値で加重するため、その区分の大きなトランザクションが結果を左右します。おつりは記録された価値を押し上げます。ドル未満の切り捨ては、率をわずかに押し上げます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Share-of-transactions version (high-fee-share) tells the same ordering.",
+   "tr": "トランザクション数の割合で見る版（high-fee-share）でも、順序は同じです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Median fee as a share of value per transaction (not computed).",
+   "tr": "トランザクションごとの、価値に占める手数料の割合の中央値（計算していません）。"
+  },
+  {
+   "kind": "text",
+   "en": "High-fee share (fee of 1% or more)",
+   "tr": "高手数料の割合（手数料が1%以上）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>high-fee-share</code> · version 1, December 10, 2026 · percent of transactions",
+   "tr": "<code>high-fee-share</code> · バージョン1、2026年12月10日 · トランザクションに占める割合（%）"
+  },
+  {
+   "kind": "text",
+   "en": "Share of transactions whose fee is at least 1% of their recorded value, computed in sats; exactly 1% counts.",
+   "tr": "手数料が記録された価値の1%以上であるトランザクションの割合。sats単位で計算し、ちょうど1%も含めます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(fee ≥ 0.01 × value, in sats) ÷ eligible transactions",
+   "tr": "<b>計算式：</b>count(手数料 ≥ 0.01 × 価値、sats単位) ÷ 対象トランザクション"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Eligible transactions in the class",
+   "tr": "<b>分母：</b>その区分の対象トランザクション"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>対象範囲：</b>ブロック979,414までのすべてのブロック。年次の結果は2012年から2025年。1,000 sats以上の出力を少なくとも一つ持つ、コインベース以外のトランザクション（OP_RETURNは除く）で、終値のあるUTC日のもの。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A threshold measure: says nothing about how far above 1% the fee is.",
+   "tr": "<b>限界：</b>しきい値による指標であり、手数料が1%をどれだけ上回っているかは示しません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "fee-burden (value-weighted rate)",
+   "tr": "fee-burden（価値で加重した率）"
+  },
+  {
+   "kind": "text",
+   "en": "Value spending velocity of the existing stock",
+   "tr": "既存の保有量の価値ベースの使用速度"
+  },
+  {
+   "kind": "text",
+   "en": "<code>value-velocity-existing-stock</code> · version 1, December 13, 2026 · times per year",
+   "tr": "<code>value-velocity-existing-stock</code> · バージョン1、2026年12月13日 · 年あたりの回数"
+  },
+  {
+   "kind": "text",
+   "en": "For each calendar quarter, 4 × (sats spent during the quarter from outputs that existed at its start) ÷ (sats in those outputs); outputs of 1,000 sats or more; a window figure is the mean of its quarters.",
+   "tr": "暦の四半期ごとに、4 ×（四半期の開始時点に存在した出力から、その四半期中に使われたsats。使われたとは、支払いに限らず移動したという意味です）÷（それらの出力に含まれるsats）。対象は1,000 sats以上の出力で、期間全体の値は、その四半期の平均です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 4 × Σ sats spent in Q from the Q-start stock ÷ Σ sats in the Q-start stock",
+   "tr": "<b>計算式：</b>4 × 四半期Qの開始時点の保有量から、Qのうちに使われたsatsの合計 ÷ Qの開始時点の保有量のsatsの合計"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Sats in unspent outputs at the quarter start",
+   "tr": "<b>分母：</b>四半期の開始時点で未使用の出力に含まれるsats"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every output of 1,000 sats or more from block 0 to 979,718, quarters 2012 to 2026, creation bins split at quarter starts.",
+   "tr": "<b>対象範囲：</b>ブロック0から979,718までの、1,000 sats以上のすべての出力。四半期は2012年から2026年で、作成時のビンは四半期の開始で分割。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Leaves out everything created and spent within a quarter; includes own-wallet moves, change and consolidation; outputs, not people.",
+   "tr": "<b>限界：</b>同じ四半期内に作られて使われたものはすべて除かれます。自分のウォレット間の移動、おつり、統合を含みます。扱っているのは出力であって人ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts roughly doubles the level (version 1 of the study that introduced this measure).",
+   "tr": "出力の日付を、四半期の開始ちょうどではなく、1,000ブロックのビンの開始に置くと、水準はおよそ倍になります（この指標を導入した研究の版1）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "count-velocity-existing-stock",
+   "tr": "count-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［ビットコインは、以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "使用している研究：<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［ビットコインは、以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Count spending velocity of the existing stock",
+   "tr": "既存の保有量の件数ベースの使用速度"
+  },
+  {
+   "kind": "text",
+   "en": "<code>count-velocity-existing-stock</code> · version 1, December 13, 2026 · times per year per output",
+   "tr": "<code>count-velocity-existing-stock</code> · バージョン1、2026年12月13日 · 出力一つあたりの年間回数"
+  },
+  {
+   "kind": "text",
+   "en": "As value spending velocity of the existing stock, with numbers of outputs instead of sats: 4 × (outputs spent during the quarter from the quarter-start stock) ÷ (number of outputs in that stock).",
+   "tr": "既存の保有量の価値ベースの使用速度と同じですが、satsではなく出力の数で数えます。4 ×（四半期の開始時点の保有量から、その四半期中に使われた出力）÷（その保有量にある出力の数）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 4 × outputs spent in Q from the Q-start stock ÷ outputs in the Q-start stock",
+   "tr": "<b>計算式：</b>4 × 四半期Qの開始時点の保有量から、Qのうちに使われた出力 ÷ Qの開始時点の保有量にある出力"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Number of unspent outputs at the quarter start",
+   "tr": "<b>分母：</b>四半期の開始時点で未使用の出力の数"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-velocity-existing-stock.",
+   "tr": "<b>対象範囲：</b>value-velocity-existing-stockと同じ。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Each output counts once whatever its value; an output can be spent only once, so this is a rate per starting output, not repeated spends.",
+   "tr": "<b>限界：</b>どの出力も、価値にかかわらず一つと数えます。出力は一度しか使われないため、これは開始時点の出力一つあたりの率であり、繰り返しの使用ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-velocity-existing-stock",
+   "tr": "value-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［ビットコインは、以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "使用している研究：<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［ビットコインは、以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Age-standardized spending velocity (aging-only and fixed-mix)",
+   "tr": "年齢で標準化した使用速度（年齢のみ、構成固定）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age-standardised-velocity</code> · version 1, December 13, 2026 · times per year",
+   "tr": "<code>age-standardised-velocity</code> · バージョン1、2026年12月13日 · 年あたりの回数"
+  },
+  {
+   "kind": "text",
+   "en": "With base-period (2013–16) hazards H_b and age mix MIX_b by age band b, for each quarter: actual A = Σ mix_b h_b; ageing-only M = Σ mix_b H_b; fixed-mix F = Σ MIX_b h_b; residual R = A − M. Base parameters pool base-quarter stock and spends; a band under 0.5% of base stock borrows the next younger band&#x27;s hazard.",
+   "tr": "基準期間（2013–16年）の年齢帯bごとのハザードH_bと年齢構成MIX_bを使い、四半期ごとに、実際A = Σ mix_b h_b、年齢のみM = Σ mix_b H_b、構成固定F = Σ MIX_b h_b、残差R = A − Mとします。基準パラメータは、基準四半期の保有量と使用を合算して求めます。基準の保有量の0.5%未満の帯は、一つ若い帯のハザードを借ります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> A = Σ mix_b h_b; M = Σ mix_b H_b; F = Σ MIX_b h_b; R = A − M",
+   "tr": "<b>計算式：</b>A = Σ mix_b h_b、M = Σ mix_b H_b、F = Σ MIX_b h_b、R = A − M"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Stock in each age band at the quarter start (value or count)",
+   "tr": "<b>分母：</b>四半期の開始時点での、各年齢帯の保有量（価値または件数）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-velocity-existing-stock; age bands under 3 months, 3–12 months, 1–2, 2–4, 4–8, 8+ years (primary).",
+   "tr": "<b>対象範囲：</b>value-velocity-existing-stockと同じ。年齢帯は、3か月未満、3〜12か月、1〜2年、2〜4年、4〜8年、8年以上（主要な設定）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Reference-based standardization, not an exact two-term decomposition; results depend on the base period and the age grouping; residuals are not measures of behavior.",
+   "tr": "<b>限界：</b>基準に基づく標準化であり、厳密な二項の分解ではありません。結果は基準期間と年齢の区切り方に左右されます。残差は行動の指標ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Age grouping changes the aging share of the 2016–17 to 2023–25 value fall from 53–60% to 37–43%.",
+   "tr": "年齢の区切り方を変えると、2016–17年から2023–25年にかけての価値の低下のうち、年齢によって説明される割合は、53〜60%から37〜43%に変わります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-velocity-existing-stock",
+   "tr": "value-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［ビットコインは、以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "使用している研究：<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［ビットコインは、以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover by output size band",
+   "tr": "出力のサイズ帯ごとの価値の回転率"
+  },
+  {
+   "kind": "text",
+   "en": "<code>value-turnover-by-band</code> · version 1, December 11, 2026 · times per year",
+   "tr": "<code>value-turnover-by-band</code> · バージョン1、2026年12月11日 · 年あたりの回数"
+  },
+  {
+   "kind": "text",
+   "en": "For an output size band in sats, the sats spent from the band over a period divided by the number of years, over the mean of the band&#x27;s yearly average daily stock in sats (stock = cumulative sats created minus spent in the band, rebuilt from the first block).",
+   "tr": "sats単位の出力のサイズ帯について、期間中にその帯から使われたsatsを年数で割り、帯の年平均の日次保有量（sats）の平均で割ったもの（保有量 = その帯で作られたsatsの累計から使われた分を引いたもの。最初のブロックから再構築）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> (Σ sats spent from band over the period ÷ years) ÷ mean of yearly average daily stock in sats",
+   "tr": "<b>計算式：</b>（期間中にその帯から使われたsatsの合計 ÷ 年数）÷ 年平均の日次保有量（sats）の平均"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean yearly average daily stock of the band, in sats",
+   "tr": "<b>分母：</b>その帯の年平均の日次保有量の平均（sats単位）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every output of 1,000 sats or more from block 0 to 979,414; flows 2014 to 2025; stock rebuilt from genesis.",
+   "tr": "<b>対象範囲：</b>ブロック0から979,414までの、1,000 sats以上のすべての出力。フローは2014年から2025年。保有量はジェネシスから再構築。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Turnover of outputs, not of people; one operator moving a working balance many times raises a band&#x27;s turnover; bands are fixed in sats, so their dollar value drifts with the price.",
+   "tr": "<b>限界：</b>出力の回転率であり、人の回転率ではありません。一つの運用者が運用中の残高を何度も動かすと、その帯の回転率が上がります。帯はsats単位で固定されているため、そのドル価値は価格とともにずれていきます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover (count-turnover-by-band) gives the same ordering of bands.",
+   "tr": "件数ベースの回転率（count-turnover-by-band）でも、帯の順序は同じです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "count-turnover-by-band",
+   "tr": "count-turnover-by-band"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［大きなコインのほうがより多く使われたが、最近はその差が小さくなっている］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "使用している研究：<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［大きなコインのほうがより多く使われたが、最近はその差が小さくなっている］"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover by output size band",
+   "tr": "出力のサイズ帯ごとの件数の回転率"
+  },
+  {
+   "kind": "text",
+   "en": "<code>count-turnover-by-band</code> · version 1, December 11, 2026 · times per year",
+   "tr": "<code>count-turnover-by-band</code> · バージョン1、2026年12月11日 · 年あたりの回数"
+  },
+  {
+   "kind": "text",
+   "en": "As value turnover by output size band, with numbers of outputs instead of sats: outputs used up per year over the mean of the band&#x27;s yearly average daily number of unspent outputs.",
+   "tr": "出力のサイズ帯ごとの価値の回転率と同じですが、satsではなく出力の数で数えます。年間に使い切られた出力を、その帯の未使用の出力の年平均の日次の数の平均で割ったもの。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> (outputs used up per year) ÷ mean yearly average daily number of unspent outputs in the band",
+   "tr": "<b>計算式：</b>（年間に使い切られた出力）÷ その帯の未使用の出力の年平均の日次の数の平均"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean yearly average daily number of unspent outputs in the band",
+   "tr": "<b>分母：</b>その帯の未使用の出力の年平均の日次の数の平均"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-turnover-by-band.",
+   "tr": "<b>対象範囲：</b>value-turnover-by-bandと同じ。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Each output counts once whatever its value; dust and spam waves move it.",
+   "tr": "<b>限界：</b>どの出力も、価値にかかわらず一つと数えます。ダストやスパムの波で動きます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-turnover-by-band",
+   "tr": "value-turnover-by-band"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［大きなコインのほうがより多く使われたが、最近はその差が小さくなっている］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "使用している研究：<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［大きなコインのほうがより多く使われたが、最近はその差が小さくなっている］"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending",
+   "tr": "使われた時点の平均年齢"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age-at-spending</code> · version 1, December 11, 2026 · days",
+   "tr": "<code>age-at-spending</code> · バージョン1、2026年12月11日 · 日"
+  },
+  {
+   "kind": "text",
+   "en": "For outputs used up in a period, the mean of (spending block height minus creating block height), each output weighted equally, divided by 144 blocks per day.",
+   "tr": "ある期間に使い切られた出力について、（使われたブロックの高さ − 作られたブロックの高さ）の平均を、一日144ブロックで割ったもの。各出力は同じ重みで扱います。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean(spending height − creating height) ÷ 144",
+   "tr": "<b>計算式：</b>mean(使われた高さ − 作られた高さ) ÷ 144"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Outputs used up in the period (equal weights)",
+   "tr": "<b>分母：</b>その期間に使い切られた出力（同じ重み）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-turnover-by-band.",
+   "tr": "<b>対象範囲：</b>value-turnover-by-bandと同じ。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A mean only (the scan keeps a daily sum per band, no distribution); 144 blocks a day is an approximation.",
+   "tr": "<b>限界：</b>平均のみです（スキャンは帯ごとの日次の合計だけを保持し、分布は保持しません）。一日144ブロックは近似値です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Median age at spending (needs a per-output scan, not computed).",
+   "tr": "使われた時点の年齢の中央値（出力ごとのスキャンが必要で、計算していません）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［大きなコインのほうがより多く使われたが、最近はその差が小さくなっている］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "使用している研究：<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［大きなコインのほうがより多く使われたが、最近はその差が小さくなっている］"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks per day in a difficulty period",
+   "tr": "難易度期間のブロック数（一日あたり）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>blocks-per-day-period</code> · version 1, December 13, 2026 · blocks per day",
+   "tr": "<code>blocks-per-day-period</code> · バージョン1、2026年12月13日 · 一日あたりのブロック数"
+  },
+  {
+   "kind": "text",
+   "en": "For a complete 2,016-block difficulty period: 2,015 block intervals divided by the span in days from the first to the last block&#x27;s timestamp.",
+   "tr": "2,016ブロックからなる完全な難易度期間について、2,015のブロック間隔を、最初のブロックから最後のブロックまでのタイムスタンプの間隔（日数）で割ったもの。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 2015 / ((t_last − t_first) / 86400)",
+   "tr": "<b>計算式：</b>2015 / ((t_last − t_first) / 86400)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> One complete difficulty period (2,016 blocks)",
+   "tr": "<b>分母：</b>完全な難易度期間一つ（2,016ブロック）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every complete difficulty period from block 1; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped.",
+   "tr": "<b>対象範囲：</b>ブロック1以降の、完全なすべての難易度期間。時間の間隔が正でない期間と、トランザクションが二つ以上あるブロックが100未満の期間は除きます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Block timestamps are set by miners and can be out of order by up to about two hours; small against a two-week span. Measures the pace of blocks, not capacity actually used.",
+   "tr": "<b>限界：</b>ブロックのタイムスタンプはマイナーが設定するもので、約二時間までは順序が前後することがあります。二週間の間隔に比べると小さな値です。測っているのはブロックのペースであり、実際に使われた容量ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>［ビットコインが遅くなることがありました。そのとき手数料は上がったのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "使用している研究：<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>［ビットコインが遅くなることがありました。そのとき手数料は上がったのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Period fee-rate percentile (median over blocks)",
+   "tr": "期間の手数料率のパーセンタイル（ブロックごとの中央値）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period-fee-rate-percentile</code> · version 1, December 13, 2026 · sats per virtual byte",
+   "tr": "<code>period-fee-rate-percentile</code> · バージョン1、2026年12月13日 · 仮想バイトあたりのsats"
+  },
+  {
+   "kind": "text",
+   "en": "For a difficulty period and percentile q in {10, 50, 90}: the median, over the period&#x27;s blocks with at least two transactions, of each block&#x27;s q-th percentile fee rate over all its transactions (getblockstats).",
+   "tr": "難易度期間とパーセンタイルq（{10, 50, 90}のいずれか）について、期間内のトランザクションが二つ以上あるブロックごとの、全トランザクションにわたるq番目のパーセンタイルの手数料率（getblockstats）の中央値。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> median_blocks( feerate_percentile_q(block) )",
+   "tr": "<b>計算式：</b>median_blocks( feerate_percentile_q(block) )"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Blocks in the period with at least two transactions",
+   "tr": "<b>分母：</b>期間内の、トランザクションが二つ以上あるブロック"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every complete difficulty period from block 1 to 979,892.",
+   "tr": "<b>対象範囲：</b>ブロック1から979,892までの、完全なすべての難易度期間。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
+   "tr": "<b>限界：</b>各ブロック内で、ブロックスペースの単位あたりに提示された手数料率であり、利用者が総額でいくら支払ったかではありません。パーセンタイルはトランザクションを対象とし、サイズでは加重していません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>［ビットコインが遅くなることがありました。そのとき手数料は上がったのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "使用している研究：<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>［ビットコインが遅くなることがありました。そのとき手数料は上がったのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Last-day slowdown before a difficulty reset",
+   "tr": "難易度リセット前の最終日の遅れ"
+  },
+  {
+   "kind": "text",
+   "en": "<code>difficulty-reset-last-day-excess</code> · version 1, December 17, 2026 · log ratio (per period)",
+   "tr": "<code>difficulty-reset-last-day-excess</code> · バージョン1、2026年12月17日 · 対数比（期間ごと）"
+  },
+  {
+   "kind": "text",
+   "en": "For one difficulty period: ln of the time its last 144 block intervals took, minus a straight line through the five previous one-day windows (in logs) evaluated at the last window; minus the same quantity for window 7 from windows 2 to 6 (placebo).",
+   "tr": "一つの難易度期間について、最後の144ブロックの間隔にかかった時間の自然対数から、その前の五つの一日ごとの窓を通る直線（対数）を最後の窓で評価した値を引き、さらに、窓2から6による窓7の同じ量（プラセボ）を引いたもの。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]",
+   "tr": "<b>計算式：</b>ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "tr": "<b>対象範囲：</b>難易度期間16から485（ブロック32,256から979,776。2009年12月30日から2026年12月12日）。偶数の期間は確認用、奇数の期間は探索用。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Computing power inferred from random block times; network-wide, so offsetting behaviour by different miners is invisible.",
+   "tr": "<b>限界：</b>計算能力は、ランダムなブロック時間から推定したものです。ネットワーク全体の値であるため、異なるマイナーが互いに打ち消し合う動きは見えません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>［ビットコインのマイナーは、協力してブロックの生成を遅らせることができました。実際にそうしたのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "使用している研究：<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>［ビットコインのマイナーは、協力してブロックの生成を遅らせることができました。実際にそうしたのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Forward shift of the last timestamp before a difficulty reset",
+   "tr": "難易度リセット前の最後のタイムスタンプの前方へのずれ"
+  },
+  {
+   "kind": "text",
+   "en": "<code>difficulty-reset-timestamp-shift</code> · version 1, December 17, 2026 · seconds (per period)",
+   "tr": "<code>difficulty-reset-timestamp-shift</code> · バージョン1、2026年12月17日 · 秒（期間ごと）"
+  },
+  {
+   "kind": "text",
+   "en": "For one difficulty period with last block h: ((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2, r the retarget ratio from the consensus rule; minus the same unscaled quantity averaged over the period&#x27;s other blocks.",
+   "tr": "最後のブロックがhである一つの難易度期間について、((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2（rはコンセンサスルールの再調整比率）から、その期間の他のブロックで平均した、同じ量（スケールなし）を引いたもの。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2",
+   "tr": "<b>計算式：</b>S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "tr": "<b>対象範囲：</b>難易度期間16から485（ブロック32,256から979,776。2009年12月30日から2026年12月12日）。偶数の期間は確認用、奇数の期間は探索用。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Header timestamps can differ from true time by up to about two hours; network-wide average.",
+   "tr": "<b>限界：</b>ブロックヘッダーのタイムスタンプは、実際の時刻と約二時間まで異なることがあります。ネットワーク全体の平均です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>［ビットコインのマイナーは、協力してブロックの生成を遅らせることができました。実際にそうしたのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "使用している研究：<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>［ビットコインのマイナーは、協力してブロックの生成を遅らせることができました。実際にそうしたのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Six-confirmation bunching (W)",
+   "tr": "六回承認前後の集中（W）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>six-confirmation-bunching</code> · version 1, December 29, 2026 · percentage points",
+   "tr": "<code>six-confirmation-bunching</code> · バージョン1、2026年12月29日 · パーセントポイント"
+  },
+  {
+   "kind": "text",
+   "en": "For each year (or month): the excess of coin spends at ages six and seven blocks over the counts the neighbouring ages five and eight predict, E67 = (n6 + n7) / (e6 + e7) - 1 with e6 = n5^(2/3) n8^(1/3) and e7 = n5^(1/3) n8^(2/3), minus the mean of the same single-age excess at placebo ages 4, 9, 10 and 11 (W), in percentage points.",
+   "tr": "年（または月）ごとに、年齢が六ブロックと七ブロックのコインの使用の、隣り合う年齢の五と八から予測される件数に対する超過分、E67 = (n6 + n7) / (e6 + e7) - 1（e6 = n5^(2/3) n8^(1/3)、e7 = n5^(1/3) n8^(2/3)）から、プラセボの年齢4、9、10、11での同様の単一年齢の超過分の平均を引いたもの（W）。単位はパーセントポイントです。ここでコインとは、ビットコインの一つひとつの断片のことです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]",
+   "tr": "<b>計算式：</b>W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Counts the neighbouring ages predict (geometric interpolation between ages 5 and 8)",
+   "tr": "<b>分母：</b>隣り合う年齢から予測される件数（年齢5と8の間の幾何補間）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Monthly and yearly, January 2015 to November 2026, every spend of an earlier output outside the 1-in-100 discovery sample, ages 0 to 24 blocks.",
+   "tr": "<b>対象範囲：</b>2015年1月から2026年11月まで、月ごとと年ごと。100分の1の探索用標本の外にある、それ以前の出力の使用すべて。年齢は0から24ブロック。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Spends, not decisions; depends on the baseline (a second baseline sits 3 to 4 points lower in 2022-25); one large automated spender can create bunching; coin value is not payment value.",
+   "tr": "<b>限界：</b>見ているのは使用であって、判断ではありません。基準の取り方に左右されます（二つ目の基準では、2022–25年に3〜4ポイント低くなります）。大きな自動化された使用者が一つあれば、集中が生じることがあります。コインの価値は支払いの価値ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>［一時間後、ビットコインは通常より頻繁に使われたのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
+   "tr": "使用している研究：<a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>［一時間後、ビットコインは通常より頻繁に使われたのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Round in a currency, net of chance (mask-aware)",
+   "tr": "通貨で切りのよい金額（偶然分を差し引いたもの、マスクを考慮）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-currency-net-masked</code> · version 1, December 19, 2026 · percentage points of eligible outputs",
+   "tr": "<code>round-currency-net-masked</code> · バージョン1、2026年12月19日 · 対象となる出力に占めるパーセントポイント"
+  },
+  {
+   "kind": "text",
+   "en": "For a currency and size bins, the sum over UTC days and round amounts (1, 2, 2.5 or 5 × 10ⁿ units at the day&#x27;s closing bitcoin price and ECB reference rate) of outputs within ±1% (log-symmetric) of the round amount minus the expected count (outputs in the bands 3–5% either side times the ratio of usable near to background widths), divided by all eligible outputs (at least 1,000 sats, not OP_RETURN) in the same bins. For currencies other than the US dollar, outputs within 5% of a round dollar amount and multiples of 0.001 BTC are set aside first and the bands masked to match.",
+   "tr": "通貨とサイズのビンについて、UTC日と切りのよい金額（その日のビットコインの終値とECBの参照レートで換算した、1、2、2.5、5 × 10ⁿ単位）にわたって合計した、切りのよい金額の±1%（対数で対称）以内にある出力から、期待される件数（両側3〜5%の帯の出力に、使える近傍の幅と背景の幅の比を掛けたもの）を引いた値を、同じビンにある対象のすべての出力（1,000 sats以上、OP_RETURNを除く）で割ったもの。米ドル以外の通貨では、切りのよいドル額の5%以内にある出力と0.001 BTCの倍数を先に除き、それに合わせて帯をマスクします。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> Σ_days,round points (near(±1%) − background(3–5% either side) × usable near ÷ background width) ÷ eligible outputs",
+   "tr": "<b>計算式：</b>Σ_日,切りのよい点 (near(±1%) − background(両側3〜5%) × 使える近傍 ÷ 背景の幅) ÷ 対象の出力"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All eligible outputs (1,000 sats or more, not OP_RETURN) in the size bin",
+   "tr": "<b>分母：</b>そのサイズのビンにある、対象のすべての出力（1,000 sats以上、OP_RETURNを除く）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Blocks 610,000 to 979,414 (2020-01-01 to 2026-11-30), outside the 1-in-100 discovery sample; days with a closing price and an ECB reference rate.",
+   "tr": "<b>対象範囲：</b>ブロック610,000から979,414まで（2020-01-01から2026-11-30）。100分の1の探索用標本の外で、終値とECBの参照レートがある日。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Outputs, not payments; a net excess over chance, not a count; dollar-lookalike masking removes part of each currency&#x27;s window, which the expected count corrects for.",
+   "tr": "<b>限界：</b>扱っているのは出力であって支払いではありません。数ではなく、偶然を超える純超過分です。ドルに似た金額のマスクは、各通貨の窓の一部を除きますが、期待される件数がそれを補正します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Weekdays only and published-rate days only leave the dollar results unchanged.",
+   "tr": "平日だけ、および公表レートのある日だけに絞っても、ドルの結果は変わりません。"
+  },
+  {
+   "kind": "text",
+   "en": "Unmasked estimators inflate currencies near round ratios to the dollar (euro, Swiss franc, pound).",
+   "tr": "マスクしない推定量では、ドルとの切りのよい比率に近い通貨（ユーロ、スイスフラン、ポンド）が過大になります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-usd-net (dollars only, unmasked; Is anything priced in bitcoin, or is it all dollars?)",
+   "tr": "round-usd-net（ドルのみ、マスクなし。Is anything priced in bitcoin, or is it all dollars?［ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか］）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>［ビットコインの金額は、切りのよいドル額と一致するのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "使用している研究：<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>［ビットコインの金額は、切りのよいドル額と一致するのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Size bin of a round amount (dollars)",
+   "tr": "切りのよい金額のサイズのビン（ドル）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-amount-size-bin-usd</code> · version 1, December 19, 2026 · bin",
+   "tr": "<code>round-amount-size-bin-usd</code> · バージョン1、2026年12月19日 · ビン"
+  },
+  {
+   "kind": "text",
+   "en": "The dollar value of the round amount at the day&#x27;s close: under $3,000; $3,000 to $10,000; $10,000 to $30,000; $30,000 or more. Denominators use the same bins applied to each output&#x27;s own dollar value.",
+   "tr": "切りのよい金額のドル価値を、その日の終値で換算したもの。3,000ドル未満、3,000ドルから10,000ドル、10,000ドルから30,000ドル、30,000ドル以上。分母は、各出力自身のドル価値に同じビンを当てはめます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars",
+   "tr": "<b>計算式：</b>切りのよい金額 × close_usd、ビンは &lt;3,000、3,000–10,000、10,000–30,000、≥30,000ドル"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As round-currency-net-masked.",
+   "tr": "<b>対象範囲：</b>round-currency-net-maskedと同じ。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Numerators use the round amount&#x27;s dollar value, denominators each output&#x27;s own; the two differ by up to 1%.",
+   "tr": "<b>限界：</b>分子は切りのよい金額のドル価値を、分母は各出力自身のドル価値を使うため、二つは最大で1%異なります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>代替の定義：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-output-usd",
+   "tr": "size-class-output-usd"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>［ビットコインの金額は、切りのよいドル額と一致するのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "使用している研究：<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>［ビットコインの金額は、切りのよいドル額と一致するのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Revealed multisig share by coin size",
+   "tr": "コインのサイズ別の、公開されたマルチシグの割合"
+  },
+  {
+   "kind": "text",
+   "en": "<code>revealed-multisig-share-by-coin-size</code> · version 1, December 29, 2026 · share of spends",
+   "tr": "<code>revealed-multisig-share-by-coin-size</code> · バージョン1、2026年12月29日 · 使用に占める割合"
+  },
+  {
+   "kind": "text",
+   "en": "For each period and coin-size band: the share of inputs of single-input (one-coin) transactions whose revealed spending script is classified as multisig (2-of-2, 2-of-3 or other m-of-n patterns) by the frozen spend classifier. Bands by the input&#x27;s value in bitcoin: under 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+. Count-weighted.",
+   "tr": "期間とコインのサイズ帯ごとに、入力が一つのトランザクション（コインが一つ）の入力のうち、公開された使用スクリプトが、凍結した使用の分類器によってマルチシグ（2-of-2、2-of-3、またはその他のm-of-nの形）に分類されるものの割合。帯は、入力の価値（ビットコイン）で分け、0.01未満、0.01–0.1、0.1–1、1–10、10–100、100以上。件数で加重。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(b, era) = #single-input spends in band b revealing multisig / #single-input spends in band b",
+   "tr": "<b>計算式：</b>share(b, era) = 帯bで、マルチシグを公開している入力一つの使用の数 / 帯bの入力一つの使用の数"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Single-input spends (inputs of one-coin transactions) in that coin-size band and period",
+   "tr": "<b>分母：</b>そのコインのサイズ帯と期間の、入力が一つの使用（コインが一つのトランザクションの入力）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Spends from 2013-01-01 to 2025-12-17, about 99 in 100 transactions (those outside the 1-in-100 discovery sample); four periods.",
+   "tr": "<b>対象範囲：</b>2013-01-01から2025-12-17までの使用で、トランザクション100件のうち約99件（100分の1の探索用標本の外のもの）。四つの期間。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Reads the written lock pattern, not how many keys signed; Taproot can hide multisig spends (most in 2023–25); a coin is not a holding and only spent coins are seen.",
+   "tr": "<b>限界：</b>書かれたロックの形を読むものであり、署名した鍵の数は分かりません。Taprootではマルチシグの使用が見えなくなることがあります（2023–25年に最も多い）。コインは保有ではなく、見えるのは使われたコインだけです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "2-of-2 not counted",
+   "tr": "2-of-2は数えない"
+  },
+  {
+   "kind": "text",
+   "en": "value-weighted",
+   "tr": "価値で加重"
+  },
+  {
+   "kind": "text",
+   "en": "Taproot ceiling",
+   "tr": "Taprootの上限"
+  },
+  {
+   "kind": "text",
+   "en": "dollar bands",
+   "tr": "ドルの帯"
+  },
+  {
+   "kind": "text",
+   "en": "spends of several coins",
+   "tr": "複数のコインを使う使用"
+  },
+  {
+   "kind": "text",
+   "en": "P2WSH only",
+   "tr": "P2WSHのみ"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>［ビットコインの大きなコインには、より多くの鍵が必要なロックがかかっているのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "使用している研究：<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>［ビットコインの大きなコインには、より多くの鍵が必要なロックがかかっているのでしょうか］"
+  }
+ ]
+}
