@@ -3,6 +3,7 @@
 # merge (mcp-server.yml redeploys the Worker), then dispatch this by hand.
 # Publishes tools/mcp/server.json to the official MCP Registry with GitHub OIDC (no secret stored anywhere).
 # Namespace io.github.theeconomicnode/* is proven by the repository owner (the organization) in the OIDC token.
+# The publish job runs in the GitHub Environment mcp-registry-publish, which requires the founder's approval.
 # Remote-only server: no npm/package step, no ownership marker.
 name: mcp-registry-publish
 
@@ -29,6 +30,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Approval gate (founder, December 23, 2026): the job waits here until a required reviewer approves it in the
+    # Actions run. The environment and its reviewer are set in repository settings (tools/mcp/README.md).
+    environment: mcp-registry-publish
     steps:
       - uses: actions/checkout@v4
 
