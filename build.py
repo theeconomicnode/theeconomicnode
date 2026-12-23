@@ -276,7 +276,7 @@ SUB_SOURCE_JS = ("<script>(function(){var f=document.currentScript.previousEleme
                  "r=s.get('ref')||s.get('utm_source')||'';if(!r&&document.referrer){try{var h=new URL(document.referrer).hostname;"
                  "if(h!==location.hostname)r=h.replace(/^www\\./,'')}catch(e){}}if(r&&f)f.querySelector('[name=utm_source]').value=r.slice(0,60)})()</script>")
 
-EMAIL_PROMISE_DEFAULT = 'One short email on Mondays, only in weeks with a new study.'
+EMAIL_PROMISE_DEFAULT = 'We email once on Monday, and only in weeks when a new study is out. It is short.'
 SIGNUP_LEAD = ('Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. '
                'Or follow by <a href="/feed.xml">RSS</a> and <a href="/subscribe/">our other channels</a>.')
 

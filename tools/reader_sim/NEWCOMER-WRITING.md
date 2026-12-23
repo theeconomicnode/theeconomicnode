@@ -73,3 +73,11 @@ Wording work has a limit, so a sentence cannot loop for hours. It applies to eve
 6. Budget: about 40 texts read per study for page wording; ask before going past it.
 
 Why: F12 used 23 texts (138 reads) in four rounds on Dec 22, with the same stop phrases ("miners", "5.3 times", year ranges, "bitcoin moving") coming back each round. The table is in project files research/study-F12/F12-page-wording-attempts-2026-12-22.md.
+
+## Three speed rules (founder, December 23, 2026)
+
+Standing for every thread and writer of reader-facing text.
+
+1. **Run reads in parallel.** Start every reader batch of a job at once, one fresh session per batch (about 20 texts, 6 readers each) and one per grading batch; never run batches one after another. Writers draft all variants of all texts first, then launch every read in a single step. (Dec 23: 23 reader sessions plus 7 graders took about 5 minutes for 8 study bodies and 121 variants.)
+2. **One fix round per text.** A text that fails gets one rewrite and one re-read; if it still fails, the best true wording with no misread ships as borderline and is flagged. This replaces "up to 3 rounds" in the section above for every text except study titles and findings, which stay strict (5 of 6 and no misread beyond the title limit; the 3-round cap still applies to them).
+3. **Review when written, not at the slot.** Every new or changed public text (study text, page, note, glossary entry, email, post, video, caption, card) gets its whole chain (precheck, newcomer read, outside review, chart check) in the same job that writes it, never later when its release slot nears. A text with an open step is not released.
