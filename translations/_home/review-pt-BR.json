@@ -1,35 +1,50 @@
 {
  "page": "/_home/",
  "lang": "pt-BR",
- "translation_sha256": "1ffb627f9458ccb5b48ddc8355196e9cb62e6fd8ee6cd3fc93d0219700f0bb61",
- "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
- "round": 2,
+ "translation_sha256": "c756f788ec014ad4114425442e18d7ddc576c4ecdefef37abf8733f607965c38",
+ "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 13525,
- "tokens_in": 3223,
- "tokens_out": 388,
- "cost_usd": 0.0052,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 49888,
+ "tokens_in": 11489,
+ "tokens_out": 1214,
+ "cost_usd": 0.0351,
  "usage": {
-  "prompt_tokens": 3223,
-  "completion_tokens": 388,
-  "total_tokens": 3611,
+  "prompt_tokens": 11489,
+  "completion_tokens": 1214,
+  "total_tokens": 12703,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 333,
+   "reasoning_tokens": 961,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Brazilian Portuguese text can be published as a labelled translation. No critical or major discrepancies were found.",
- "findings": [],
+ "verdict": "Only after the fixes below. The opening should identify Bitcoin’s public record as a ledger and clarify that bitcoin described as spent was moved, not necessarily used for a payment.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Seu registro público” renders “its public ledger” as a generic public record, omitting the accounting sense of “ledger” and the fixed term “registro contábil”.",
+   "fix": "seu registro contábil público documenta todas as transações confirmadas desde 2009"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“O bitcoin é gasto ou poupado?” leaves “gasto” unexplained at first use. A general reader could take it to mean used for a purchase rather than moved, which does not necessarily involve a payment.",
+   "fix": "O bitcoin é gasto (isto é, movimentado, não necessariamente em um pagamento) ou poupado?"
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }

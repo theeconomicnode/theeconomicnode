@@ -1,0 +1,71 @@
+{
+ "page": "/_home/",
+ "lang": "tr",
+ "translation_sha256": "ad95b02fe0bad76d3103168258cecfee80f3672835ef787d23c74cee82f63e9f",
+ "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 49971,
+ "tokens_in": 11590,
+ "tokens_out": 1989,
+ "cost_usd": 0.0431,
+ "usage": {
+  "prompt_tokens": 11590,
+  "completion_tokens": 1989,
+  "total_tokens": 13579,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1444,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description and opening heading blur who conducts the research, and the introduction needs to distinguish moving bitcoin from making a payment, the cost of making a payment from its amount, and a hypothetical gain from an expected one.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Bitcoin'in ekonomik bir sistem olarak bağımsız araştırması” can read as Bitcoin's own research. The English makes Bitcoin, considered as an economic system, the subject of independent research.",
+   "fix": "Ekonomik bir sistem olarak Bitcoin üzerine bağımsız araştırma: herkese açık blokzincirin para, insan davranışı ve ekonomi hakkında gösterdikleri."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 3,
+   "problem": "“Bitcoin'in ekonomik bir sistem olarak bağımsız araştırması” again makes the relationship possessive rather than clearly identifying Bitcoin as the subject of the research.",
+   "fix": "Ekonomik bir sistem olarak Bitcoin üzerine bağımsız araştırma"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Bitcoin harcanıyor mu” omits the required first-use gloss. Without it, readers can take “harcanıyor” to mean paying for something rather than moving bitcoin on the blockchain, whether or not a payment is made.",
+   "fix": "Bitcoin harcanıyor mu (yani ödeme olsun ya da olmasın blokzincir üzerinde aktarılıyor mu), yoksa biriktiriliyor mu?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Bir ödeme ne kadar tutuyor?” can ask how much is being paid. The English asks what it costs to make the payment.",
+   "fix": "Ağda daha az yer varken ödeme yapmanın maliyeti nedir?"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“Kuralları çiğnemek kazandıracakken” uses a future form that can present the gain as expected. “Would pay” makes the gain conditional on breaking the rules.",
+   "fix": "Ağı çalışır durumda tutan madenciler, kuralları çiğnemek kazançlı olsa bile kurallara uyuyor mu?"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

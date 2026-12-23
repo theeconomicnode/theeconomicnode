@@ -1,35 +1,57 @@
 {
  "page": "/_home/",
  "lang": "ja",
- "translation_sha256": "770af601ed53b62376d5494163e4d653546d9ad1fbb46636fdf24f8a4802d32b",
- "source_sha256": "17bf7be0dfbb9c793c9dc742036921c7addd446ca0d253d52e0b5db3edd5d5ae",
- "round": 2,
+ "translation_sha256": "541c410563c00ce6d8dccf9fe9a5d0d97d6ac36b57b6b5c1f88d340a5efd2e93",
+ "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-16",
- "brief_sha256": "ceeb0ffa96756eafffb4420bea8d2091e0d551219f9e4754c50366f84359f87d",
- "bytes_sent": 13954,
- "tokens_in": 3383,
- "tokens_out": 559,
- "cost_usd": 0.0062,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50448,
+ "tokens_in": 11699,
+ "tokens_out": 2227,
+ "cost_usd": 0.0457,
  "usage": {
-  "prompt_tokens": 3383,
-  "completion_tokens": 559,
-  "total_tokens": 3942,
+  "prompt_tokens": 11699,
+  "completion_tokens": 2227,
+  "total_tokens": 13926,
   "prompt_tokens_details": {
-   "cached_tokens": 2546,
+   "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 512,
+   "reasoning_tokens": 1772,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Japanese is faithful enough to publish as a labelled translation.",
- "findings": [],
+ "verdict": "Only after the fixes below. Segment 4 needs to distinguish recorded transactions from economic dealings, explain what “spent” means on the ledger, and make clear that the question about bitcoin and dollars concerns the unit used to reckon monetary amounts.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「承認されたすべての取引」 uses 「取引」 instead of the fixed term 「トランザクション」, which can make the ledger sound like a record of commercial dealings. 「承認」 can also suggest authorization rather than network confirmation.",
+   "fix": "ビットコインは管理者のいない通貨システムで、その公開台帳には 2009 年以降にネットワークで確認されたすべてのトランザクションが記録されています。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「ビットコインは使われているのか」 omits the required first-use gloss for “spent.” A reader could take it to mean bitcoin was used to pay someone, whereas the ledger shows that it moved.",
+   "fix": "ビットコインは使われているのでしょうか、それとも貯められているのでしょうか。ここで「使われる」とは、台帳上で移動することで、必ずしも支払いを意味しません。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「ビットコインで数えるのか、ドルで数えるのか」 can be read as literal counting. The English asks which unit people use to reckon monetary amounts.",
+   "fix": "人々は金額を計算するとき、ビットコインとドルのどちらを単位にするのでしょうか。"
+  }
+ ],
  "could_not_verify": [],
  "responses": {}
 }
