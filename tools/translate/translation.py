@@ -894,7 +894,7 @@ def build_translations(dist, base, log=print):
         for lang in LANGS:
             st, details = status(HOME, doc, lang)
             if st == 'ready' and live[lang]: ready.append(lang)
-            elif st == 'unreviewed' and lang in interim_langs(HOME) and live[lang]:
+            elif st in ('unreviewed', 'blocked') and lang in interim_langs(HOME) and live[lang]:   # blocked = a review came back with findings still open
                 ready.append(lang); interim.append(lang)
                 log(f'Landing page published as INTERIM (machine-translated, review pending): {tr_path(HOME, lang)}')
             elif st == 'ready': log(f'Landing page not published: {tr_path(HOME, lang)} has no live translated page yet')
