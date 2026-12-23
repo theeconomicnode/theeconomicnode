@@ -26,10 +26,10 @@ def problems(text, kind=''):
     if kind in LIMITS and n > LIMITS[kind]: out.append(f'{n} words (aim for {LIMITS[kind]} or fewer)')
     if kind in ('chart_subtitle', 'chart_title') and re.search(r'[;:(]|\band\b.*\band\b', t): out.append('more than one clause (one clause, no brackets)')
     if kind in ('chart_title', 'study_title') and re.match(r'(?:extra|share|change|rise|ratio|count)\b', t, re.I): out.append('opens with a measure, not the subject')
-    if kind == 'answer_part':  # answer-page texts: one idea per sentence (founder, Dec 23, 2026; NEWCOMER-WRITING.md "Answer texts")
+    if kind in ('answer_part', 'answer_page'):  # answer-page texts: one idea per sentence (founder, Dec 23, 2026; NEWCOMER-WRITING.md "Answer texts")
         for sent in re.split(r'(?<=[.?!])\s+', t):
             if len(sent.split()) > 25: out.append(f'a sentence of {len(sent.split())} words (25 at most, one idea): "{sent[:40]}..."')
-    if len(FIG.findall(t)) > 2 and kind not in ('chart_alt',): out.append(f'{len(FIG.findall(t))} figures (two at most)')
+    if len(FIG.findall(t)) > 2 and kind not in ('chart_alt', 'answer_page'): out.append(f'{len(FIG.findall(t))} figures (two at most)')
     return out
 
 
