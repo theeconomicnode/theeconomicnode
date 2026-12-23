@@ -613,6 +613,17 @@ class HeldLanguages(unittest.TestCase):
         os.remove(os.path.join(self.tmp, 'held.json'))
         self.assertFalse(self.TR.is_held('/research/t/', 'hi'))
 
+class InterimLandingPages(unittest.TestCase):
+    def test_interim_list_covers_landing_pages_with_notice_text(self):
+        self.assertEqual(T.interim_langs('/_home/'), set(T.LANGS))
+        self.assertEqual(set(T.INTERIM), set(T.LANGS))
+        self.assertEqual(T.interim_langs('/about/'), set())
+
+    def test_stub_forwards_to_english_page(self):
+        html_ = T.landing_stub('https://example.org', 'es', '/about/')
+        self.assertIn('url=https://example.org/about/', html_)
+        self.assertIn('noindex', html_)
+
 
 if __name__ == '__main__':
     unittest.main()
