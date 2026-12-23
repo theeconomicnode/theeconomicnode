@@ -1,49 +1,36 @@
 # Translation review: /de/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `2291ebf102b358af6ee3b896b6941aa2c23f5680d1ba6d74d2c9c810fa4687ba`; 18107 tokens in, 7234 out; about $0.11.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `ceb138ce69a48270f0058cdd37945e9408cdf47f6ad1ce0a37710ac0b2de2bd0`; 14577 tokens in, 7807 out; about $0.11.
 
-Segments reviewed this round: [1, 2, 4, 25, 26, 29, 35, 43, 45, 48, 57, 76, 81, 82, 83, 103, 105, 142, 146, 230, 231, 273, 300, 308, 316, 319, 322, 332, 358, 361, 366, 394, 404, 422, 426, 428, 429] (flagged last round or edited since; the others had no finding and were not changed).
+Segments reviewed this round: [1, 2, 45, 48, 81, 83, 103, 105, 231, 319, 426] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fixes below. The translation drops material qualifications in the title and description, weakens the disclosure about the reserved 2026 data, and misstates what the 47% bound is compared with and which coins the code correction concerns.
+Only after the fixes below. The title can be read as reporting a decline in large-coin spending rather than a narrowing gap, and the description and methods need to make clear what their numerical comparisons refer to.
 
 ## Findings
 
-- **F1** (critical, segment 1): “Abstand kleiner” omits “lately.” The title no longer says that the gap was smaller in the later part of the period, and “Abstand” leaves the comparison implicit.  
-  Proposed fix: 2014–25: Große Bitcoin-Coins wurden öfter ausgegeben als kleine; zuletzt war der Abstand geringer
-- **F2** (critical, segment 2): “Große wurden … öfter bewegt” drops “far” from “turned over far faster.” The wording “der Abstand sank von etwa 54- auf 6,5-fach” also leaves it unclear that these figures are multiples of the rate for small coins.  
-  Proposed fix: Lässt sich aus der Größe eines Bitcoin-Coins vorhersagen, wie oft er bewegt wird? Von 2014–2025 wurden große Bitcoin-Coins sehr viel häufiger bewegt als kleine. Das Verhältnis sank von etwa dem 54-Fachen auf das 6,5-Fache in 2023–25.
-- **F3** (critical, segment 45): “Erst am Ende unserer Arbeit ausgewertet” says only when the data were analyzed. It does not disclose that the researchers deliberately held them back until then.  
-  Proposed fix: Die Daten für 2026 hielten wir bis zum Ende unserer Arbeit zurück.
-- **F4** (critical, segment 48): “Erst am Ende unserer Arbeit ausgewertet” says only when the data were analyzed. It does not disclose that the researchers deliberately held them back until then.  
-  Proposed fix: Die Daten für 2026 hielten wir bis zum Ende unserer Arbeit zurück.
-- **F5** (major, segment 81): “Der Bitcoin” can be read as one whole bitcoin. The English refers to the amount in the coin being spent, whatever its size.  
-  Proposed fix: Ein Coin zählt als ausgegeben, sobald eine Transaktion ihn verbraucht, auch wenn der Bitcoin-Betrag an die eigene Wallet des Absenders geht oder als Wechselgeld zurückkommt.
-- **F6** (major, segment 83): “Mehr als die Hälfte des Bitcoin …, der” can be read as a fraction of one bitcoin. The denominator is the total amount of bitcoin spent from coins in the stated size group.  
-  Proposed fix: Mehr als die Hälfte der Bitcoin-Menge, die in 2020–22 aus Coins von 100 BTC oder mehr ausgegeben wurde, entfiel auf diese Coins.
-- **F7** (critical, segment 83): In “die Umschlagshäufigkeit … bliebe damit unter dem … Rückgang um die Hälfte,” the turnover rate itself is compared with the threshold. The English compares the size of the reduction with the threshold.  
-  Proposed fix: Ohne diese Coins wäre die Umschlagshäufigkeit dieser Gruppe um höchstens 47 % niedriger. Der Rückgang läge damit unter der von uns festgelegten Schwelle einer Halbierung.
-- **F8** (major, segment 103): “Das angepasste Verhältnis von oben zu unten” does not clearly identify the numerator and denominator or distinguish a ratio estimated by fitting across all size bands from an adjusted observed ratio.  
-  Proposed fix: H2: Das anhand aller Größenklassen geschätzte Verhältnis der Umschlagshäufigkeit der größten Coins zu derjenigen der kleinsten Coins (exp(7 × Steigung von ln Umschlagshäufigkeit über b1–b8)) betrug 53,9, 38,5 und 6,5
-- **F9** (critical, segment 103): “Nicht eine Stichprobe aus einer Grundgesamtheit” says the intervals do not describe a sample. The limitation is that the intervals do not quantify uncertainty from sampling a population.  
-  Proposed fix: Die Intervalle zeigen, wie empfindlich die Ergebnisse gegenüber der Auswahl der Monate sind; sie geben keine Unsicherheit aus der Stichprobenziehung aus einer Grundgesamtheit an.
-- **F10** (major, segment 103): “Umschlag am selben Tag erhöht die Umschlagshäufigkeit” is circular and obscures the mechanism: repeated moves within a day count toward turnover without increasing the end-of-day stock.  
-  Proposed fix: Die Bestände werden jeweils am Tagesende erfasst. Wiederholte Bewegungen innerhalb desselben Tages erhöhen daher die Umschlagshäufigkeit, während Coins, die lange nicht bewegt wurden, sie senken.
-- **F11** (critical, segment 105): “Nach Bereinigung um den Transaktionsaufbau” adds the claim that the analysis removed the effect of transaction construction. The English summary says the gradient survived; the check standardized the mix of transaction types, not transaction construction as a whole.  
-  Proposed fix: P009b (Transaktionsaufbau: Das Gefälle bleibt bestehen)
-- **F12** (critical, segment 231): “Binnen eines Tages nach ihrer Erzeugung ausgegeben” replaces “re-spent within a day” with spending measured from creation and drops the qualification that the coins were spent again.  
-  Proposed fix: Für Coins, die innerhalb eines Tages erneut ausgegeben wurden, übersteigt die obere Bestandsgrenze den gesamten Bestand der Coins von 100 BTC oder mehr
-- **F13** (major, segment 319): “Coins … waren … das aktivste Band und nie schlechter als Dritte” shifts grammatically from one size band to plural coins. The ranking applies to the band, not individual coins.  
-  Proposed fix: Die Größenklasse ab 100 BTC lag in 8 der 12 Jahre bei der Umschlagshäufigkeit auf dem ersten Platz und in keinem Jahr unter dem dritten Platz.
-- **F14** (major, segment 426): “Bei jeder Währung” narrows the question to currencies, and “Größe eines Geldstücks” suggests physical dimensions in German. The question is about the monetary value of a piece of money.  
-  Proposed fix: Dahinter steht eine Frage, die sich bei jeder Form von Geld stellt: Lässt sich am Nennwert eines Geldstücks erkennen, ob es zum Sparen zurückgelegt oder ausgegeben wird?
-- **F15** (major, segment 426): “Das kann sein Eigentümer sein” makes the owner the referent of “das,” which points to the movement. The English gives a transfer between the owner's own wallets as one possible explanation for that movement.  
-  Proposed fix: Wird ein Coin bewegt, kann es sein, dass sein Eigentümer ihn zwischen den eigenen Wallets verschiebt.
-- **F4@r1** (major, segment 22): “Menschen mit großen Bitcoin-Beständen” restricts large holders to people. The English distinction also applies to organizations with large holdings.  
+- **F1** (critical, segment 1): “zuletzt weniger” can mean that large coins were spent less often lately. The English says that large coins were still spent more often than small ones, but by a smaller margin.  
+  Proposed fix: 2014–25: Große Bitcoin-Coins wurden öfter ausgegeben als kleine, doch der Abstand wurde zuletzt kleiner
+- **F2** (critical, segment 2): “das Verhältnis sank von etwa 54 auf 6,5 (2023–25)” does not name the two rates being compared, and the parentheses leave it unclear that 2023–25 is the period for the 6.5-fold ratio, not for the entire decline.  
+  Proposed fix: Sagt die Größe eines Bitcoin-Coins vorher, wie oft er bewegt wird? Große Bitcoin-Coins wurden 2014–2025 viel häufiger bewegt als kleine. Ihre Umschlagshäufigkeit war zunächst etwa 54-mal so hoch wie die der kleinen Coins, im Zeitraum 2023–25 noch 6,5-mal so hoch.
+- **F3** (major, segment 45): “bei gleichen Bitcoin-Mengen verglichen” does not clearly say that equal amounts of bitcoin are the basis of the comparison. Read on its own, the alt text also leaves “ausgegeben” open to being read as payment rather than movement.  
+  Proposed fix: Das Diagramm zeigt, wie oft die größten Bitcoin-Coins (mit mindestens 100 Bitcoin) pro Jahr ausgegeben, das heißt bewegt, wurden. Der Vergleich beruht auf gleich großen Bitcoin-Beträgen. Aus den Daten für 2026 bis zum 8. Dezember ergibt sich eine Rate von 18,0 pro Jahr, nahe am Wert von 16,8 pro Jahr für 2023–25. Die Daten für 2026 haben wir bis zum Ende unserer Arbeit zurückgehalten.
+- **F4** (major, segment 48): “bei gleichen Bitcoin-Mengen verglichen” does not clearly say that equal amounts of bitcoin are the basis of the comparison. Read on its own, the alt text also leaves “ausgegeben” open to being read as payment rather than movement.  
+  Proposed fix: Das Diagramm zeigt, wie oft die größten Bitcoin-Coins (mit mindestens 100 Bitcoin) pro Jahr ausgegeben, das heißt bewegt, wurden. Der Vergleich beruht auf gleich großen Bitcoin-Beträgen. Aus den Daten für 2026 bis zum 8. Dezember ergibt sich eine Rate von 18,0 pro Jahr, nahe am Wert von 16,8 pro Jahr für 2023–25. Die Daten für 2026 haben wir bis zum Ende unserer Arbeit zurückgehalten.
+- **F5** (major, segment 81): “Wir erfassen, wenn Coins durch Transaktionen verbraucht werden” leaves what is recorded unclear and can be read as saying that the study records when the events occur. The English names the event being measured: transactions using up coins.  
+  Proposed fix: Wir erfassen den Verbrauch von Coins durch Transaktionen, nicht, wer die Coins ausgibt oder warum.
+- **F6** (critical, segment 103): In “Über 2014–2025 steigt … von 1,14 auf 44,7 … und das mittlere Alter beim Ausgeben sinkt, von 96 auf 7–8 Tage,” the age figures in particular can be read as a decline over time. Both sets of figures compare size bands within the period.  
+  Proposed fix: P09 (Dezember 2026): Für den Zeitraum 2014–2025 steigt die Umschlagshäufigkeit mit der Größe der Coins von 1,14 auf 44,7 pro Jahr (Spearman ρ +1,00); zugleich sinkt mit zunehmender Coin-Größe das mittlere Alter beim Ausgeben von 96 auf 7–8 Tage. Beides läuft der Banknoten-Vorhersage entgegen.
+- **F7** (major, segment 105): “Größengefälle gestützt” can mean that differences in coin size were supported, rather than that the measured rates or ages varied systematically with coin size. “Zeitabhängigkeit” also loses the reference to the specific periods compared.  
+  Proposed fix: Gefälle nach Coin-Größe gestützt; Abhängigkeit vom betrachteten Zeitraum gestützt;
+- **F8** (critical, segment 231): “keine endliche Obergrenze der Umschlagshäufigkeit bedeutet, keine negative Umschlagshäufigkeit” leaves the scope of the negation unclear. The correction must state that there is no finite upper bound, not that the rate is negative.  
+  Proposed fix: Die Ausgabe des eingefrorenen Laufs bleibt unverändert erhalten; data/p009c_correction.json hält die korrigierten maschinenlesbaren Werte fest und stellt klar: Bei einem nicht positiven Restbestand gibt es keine endliche Obergrenze für die Umschlagshäufigkeit. Daraus folgt keine negative Umschlagshäufigkeit.
+- **F9** (major, segment 426): “am Nennwert eines Geldstücks” narrows the opening question to a minted coin with a face value. The English asks about the size of a discrete piece of money, including a Bitcoin coin whose amount is not a fixed denomination.  
+  Proposed fix: Dahinter steht eine Frage, die sich bei jeder Form von Geld stellt: Lässt sich am Betrag, den ein einzelnes Stück Geld enthält, erkennen, ob es zum Sparen zurückgelegt oder ausgegeben wird?
+- **F4@r1@r2** (major, segment 22): “Menschen mit großen Bitcoin-Beständen” restricts large holders to people. The English distinction also applies to organizations with large holdings.  
   Proposed fix: Dass große Coins bewegt werden, bedeutet nicht, dass Halter großer Bitcoin-Bestände Bitcoin ausgeben.
 
 ## Could not verify
 
-- Whether the required first-use glosses for Coin, sats, Blockchain and ausgegeben appear at the appropriate points in the full page; the intervening segments were not supplied.
-- Which segments marked only “text,” if any, are reused separately as chart titles, captions or other standalone texts.
+- Segment 319: The supplied text does not define “one-coin sends,” so it is not possible to verify that “mit nur einem Coin als Input” identifies the intended transaction subset.
