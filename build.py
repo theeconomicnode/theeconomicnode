@@ -4354,6 +4354,10 @@ def seo_check(files):
         url = b + '/' + rel[:-len('index.html')] if rel.endswith('index.html') else b + '/' + rel
         indexable.add(url)
         if not canon or canon.group(1) != url: bad.append(f'{rel}: canonical {canon.group(1) if canon else "missing"} != {url}')
+    # a translated URL that has ever been live (translations/ever-live.json) must never 404: live in its language or a forward
+    from translation import ever_live, tr_path as _trp
+    for lang, path in ever_live():
+        if not os.path.isfile(os.path.join(DIST, _trp(path, lang).strip('/'), 'index.html')): bad.append(f'translated URL would 404: {_trp(path, lang)}')
     for u in sorted(indexable - sitemap): bad.append(f'sitemap misses {u}')
     for u in sorted(sitemap - indexable): bad.append(f'sitemap lists {u}, which is not an indexable page')
     return bad
