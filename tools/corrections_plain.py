@@ -64,6 +64,51 @@ HAND = {
   'because 3 of its 16 made-up exchange rates gave as much. The note now says so. A statement that the program that read the blockchain was not published was also corrected: it has been public since December 20, 2026. '
   'The article was rewritten in shorter sentences with a new opening and a new one-sentence finding that names the period and the size limit, and the dollar is drawn in blue in every chart.',
   'Wording, chart presentation and added method detail. No number, finding or conclusion changed.'),
+
+ ('does-anyone-price-in-bitcoin', 18): (
+  'The answer to "Will these numbers change?" said a weekly check compares them with newer blocks. No such check runs on this study yet. '
+  'The answer now says we plan to compare them with newer blocks, and that any change would be published as a new, dated version with the original kept.',
+  'One sentence in one answer. No number, finding or conclusion changed.'),
+ ('does-anyone-price-in-bitcoin', 19): (
+  'Wording and chart titles. The one-sentence finding now gives the years and the $100 limit. The short summary at the top was shortened with its figures kept. '
+  'Bitcoin amounts are written as 0.0001 and 0.00001 bitcoin instead of "sats". Four chart titles now state a figure.',
+  'Wording and chart titles only. No number, finding or limit changed.'),
+ ('does-anyone-price-in-bitcoin', 20): (
+  'Wording, labels and three rounded figures. The one-sentence finding no longer says why bitcoin rounding fell, and names the year and the two bitcoin steps. '
+  'The short summary says which averages are meant. The page says plainly that rounding cannot show what anything is priced in, and that the long-run change in the gap is arithmetic, not a cause. '
+  'Years where the two sides tied are called inconclusive, possible explanations such as inscriptions and wallet defaults are marked as guesses, and three more limits were added. '
+  'Chart titles, notes and descriptions name their scope, and both 2026 bars are labeled "to December 8". Three displayed numbers were corrected from full precision (the 2019 gap, the 2020 dollar share and the 2025 calm-day share).',
+  'No test result, finding or main number changed.'),
+ ('big-bitcoin-coins-move-faster-but-the-gap-has-narrowed', 15): (
+  'Two rounded cells in the table by period were wrong: the 2020–22 turnover of the smallest coins is 0.6, not 0.7, and the 2023–25 mean age of coins of 1–10 BTC at spending is 27 days, not 28. Both had been rounded twice. '
+  'The main chart now says its two bars are estimates drawn from all eight sizes and why 2020–22 is left out. The 2026 chart names the December 8 cutoff. '
+  'The page no longer says that how transactions are built explains part of the gap, because only age at spending was tested.',
+  'Wording and two rounded table cells. No finding, chart value or conclusion changed.'),
+ ('big-bitcoin-coins-move-faster-but-the-gap-has-narrowed', 16): (
+  'The title now says what was measured and when: "In 2014–25, big coins were spent more, but less so lately". It had been in the present tense and did not say what big coins were compared with.',
+  'Title wording only. No number, finding or conclusion changed.'),
+ ('when-bitcoin-blocks-come-slower-fees-rise', 12): (
+  'Wording made more careful. The scatter chart is labeled as raw counts added after the test was run, with ties shown. Claims of stability, strong response and bidding were narrowed. '
+  'The 2027 check and the 2025–26 fee floor are described as planned or near zero and uncertain.',
+  'Wording only. No number, finding or chart value changed.'),
+ ('no-sign-of-miners-gaming-bitcoins-difficulty-clock', 11): (
+  'The article was shortened and put in a fixed reading order, with the short summary shorter and its figures and limits kept. Chart titles now state the number, and the reader question is in plainer words.',
+  'Wording and chart titles only. No number, finding or conclusion changed.'),
+ ('no-sign-of-miners-gaming-bitcoins-difficulty-clock', 12): (
+  'Wording and scope made more exact. The finding, short answer, reader question and chart text now say they are about the network-wide average in the tested half, '
+  'that the 1.6% figure is after subtracting a mid-period comparison, and that the study cannot say what any miner or group did or intended. '
+  'The page now says the first run computed its results before failing to save them, that the recorded order does not prove nobody looked at the data, and that the era, day-by-day and last-12-block comparisons only describe. '
+  'Corrected: the range for other eras, the check anyone can make with a block explorer, and the scope of the tested periods.',
+  'Wording, labels and scope statements only. No number, test, finding or conclusion changed.'),
+ ('which-currencies-do-bitcoin-amounts-round-to', 7): (
+  'The short summary was shortened with every number and limit kept. The opening of "What this means for you" and the short answer now lead with the finding. '
+  'Chart titles and captions are shorter plain sentences with a number. The year-by-year chart moved to "Methods and full results".',
+  'Wording and chart text only. No number, finding, limit or chart data changed.'),
+ ('which-currencies-do-bitcoin-amounts-round-to', 8): (
+  'The opening and "What this means for you" now say a Bitcoin amount is recorded in bitcoin, and that round dollar amounts are a clue, not an identification. '
+  'The 97% is described as a share of the estimated extra count and the 0.04 as a rate. Chart notes no longer say "showed none" or "zero means no pattern". '
+  'The study card lists the four currencies with invented rates, and two findings are marked as descriptive only.',
+  'Wording and labels only. No number, finding or chart data changed.'),
 }
 
 # (pattern on the entry text, plain text, plain "affects" or None to keep the entry's own when it is plain)
