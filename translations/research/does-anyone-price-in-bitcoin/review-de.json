@@ -1,492 +1,331 @@
 {
  "page": "/research/does-anyone-price-in-bitcoin/",
  "lang": "de",
- "translation_sha256": "e1bd622e241d5e1f17e7f3ff8334033d1f64c2bde7662d75f021629da9289a5f",
+ "translation_sha256": "6ecc1b98e476e6362d22c480a4ea28eba912c505fe56c954a19f5207911fc44b",
  "source_sha256": "37015b831c7c7a797779548a2ec8e5bceb42e1df41d0075772aeb48e364f2c1a",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 188682,
- "tokens_in": 48629,
- "tokens_out": 17632,
- "cost_usd": 0.1368,
+ "bytes_sent": 96491,
+ "tokens_in": 23501,
+ "tokens_out": 11035,
+ "cost_usd": 0.1574,
  "usage": {
-  "prompt_tokens": 48629,
-  "completion_tokens": 17632,
-  "total_tokens": 66261,
+  "prompt_tokens": 23501,
+  "completion_tokens": 11035,
+  "total_tokens": 34536,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 8214,
+   "reasoning_tokens": 6574,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Several passages blur the distinction between amounts that already match a Bitcoin increment and amounts that were rounded to a new value. Other passages misstate what a percentage measures, make annual comparisons sound like findings for every individual day, or obscure a limitation of the study.",
+ "verdict": "Only after the fixes below. Several passages leave the two rounding measures unclear, and others change which transactions qualify, how a protocol outcome is determined, or where a qualification is disclosed.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Ausgewertet wurde … mit … eingefrorenen Vorhersagen” says the blocks were analyzed but does not plainly say that the predictions were tested. “Eingefrorenen Vorhersagen” is also unexplained jargon in a standalone search description.",
-   "fix": "Sind kleine Bitcoin-Beträge heute in Dollar oder in Bitcoin rund? Für die Studie wurde jeder Block seit 2010 ausgewertet. Geprüft wurden Vorhersagen, die festgelegt worden waren, bevor die Daten geöffnet wurden."
+   "problem": "In the standalone description, “Jeder Block seit 2010, getestet mit Vorhersagen” makes the blocks sound like what was tested. The blocks supplied the data used to test the predictions.",
+   "fix": "Sind kleine Bitcoin-Beträge heute in Dollar oder in Bitcoin rund? Getestet wurden die Vorhersagen anhand sämtlicher Bitcoin-Blöcke seit 2010. Die Vorhersagen wurden eingefroren, bevor die Daten geöffnet wurden."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 8,
-   "problem": "The first use of “Bitcoin-Coins” lacks the required definition of a coin as a separate piece of bitcoin. “Ganze Dollarbeträge” can also mean full dollar amounts rather than values in whole dollars.",
-   "fix": "<b>2025 hatten kleine Bitcoin-Coins (einzelne Stücke Bitcoin im Wert von unter 100 $) oft einen Wert in ganzen Dollar. Ebenso oft waren ihre Beträge in Bitcoin rund.</b>"
+   "segment": 11,
+   "problem": "“Bei feinen Bitcoin-Schritten war es ebenso häufig” can mean that smooth dollar values occurred equally often within the fine-step group. The English compares how often the two rounding criteria were met.",
+   "fix": "Glatte Dollarwerte kamen häufiger vor als exakte Vielfache einer groben Bitcoin-Schrittweite. Exakte Vielfache einer feinen Bitcoin-Schrittweite kamen dagegen genauso häufig vor wie glatte Dollarwerte."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 11,
-   "problem": "“Das übertraf grobe Bitcoin-Schritte” compares dollar values with increments themselves, rather than saying how often amounts matched each increment. The comparison is hard to recover from this summary bullet on its own.",
-   "fix": "Kleine Bitcoin-Coins im Wert von unter 100 $ hatten 2025 oft einen glatten Dollarwert. Das kam häufiger vor als exakte Vielfache einer größeren Bitcoin-Schrittweite, aber ebenso oft wie exakte Vielfache einer kleineren."
+   "segment": 12,
+   "problem": "“Bei einem feinen Bitcoin-Schritt war es nicht seltener” does not identify what was no less frequent or what it was compared with.",
+   "fix": "Exakte Vielfache einer feinen Bitcoin-Schrittweite kamen nicht seltener vor als glatte Dollarwerte."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 12,
-   "problem": "“Ein grober Bitcoin-Schritt” is not what occurred among the coins; amounts that were exact multiples of that increment occurred. “Ein feiner Bitcoin-Schritt lag nicht zurück” leaves that same distinction unclear.",
-   "fix": "Bei kleinen Bitcoin-Coins kam im vergangenen Jahr ein glatter Dollarwert etwa doppelt so oft vor wie ein Betrag, der ein exaktes Vielfaches der größeren Bitcoin-Schrittweite war. Exakte Vielfache der kleineren Bitcoin-Schrittweite waren nicht seltener als glatte Dollarwerte."
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Kam Bitcoin bei kleinen Beträgen auf 5,6 %” does not say what the percentage measures. It is the share of small amounts that were round at the one-dollar-equivalent Bitcoin step.",
+   "fix": "2025 waren Beträge häufiger in Dollar rund als exakte Vielfache eines Bitcoin-Betrags im Wert von zehn Dollar. Bei einem Bitcoin-Betrag im Wert von einem Dollar waren 5,6 % der kleinen Beträge exakte Vielfache; der Anteil der in Dollar runden Beträge war nicht höher."
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 13,
-   "problem": "“Bei einem Wert von zehn Dollar” reads as a group of amounts worth ten dollars, and “auf einen Wert von einem Dollar gerundet” reads as rounding amounts to one dollar. Both dollar values refer to the sizes of Bitcoin increments.",
-   "fix": "2025 waren kleine Beträge häufiger in Dollar rund als exakte Vielfache einer Bitcoin-Schrittweite im Wert von zehn Dollar. Bei einer Bitcoin-Schrittweite im Wert von einem Dollar waren 5,6 % der kleinen Beträge exakte Vielfache; der Anteil der in Dollar runden Beträge lag nicht darüber."
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Aber nicht feiner” leaves the comparison unfinished and can be read as saying that the amounts were not exact multiples at the finer step.",
+   "fix": "Bei kleinen Coins (unter 100 $) kamen 2025 glatte Dollarwerte häufiger vor als exakte Vielfache einer groben Bitcoin-Schrittweite, aber nicht häufiger als exakte Vielfache einer feinen Bitcoin-Schrittweite."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 14,
-   "problem": "“Häufiger glatte Dollarwerte als grobe Bitcoin-Schritte” compares recorded values with increments, not with amounts that match those increments.",
-   "fix": "Bei großen Bitcoin-Coins war es umgekehrt. Kleine Bitcoin-Coins im Wert von unter 100 $ hatten 2025 häufiger einen glatten Dollarwert, als ihr Betrag ein exaktes Vielfaches der größeren Bitcoin-Schrittweite war. Für die kleinere Schrittweite galt dieser Vorsprung nicht."
+   "segment": 15,
+   "problem": "“Bei feinen Bitcoin-Schritten war der Anteil gleich hoch” leaves it unclear whether the fine-step share matched the dollar share or the coarse-step share.",
+   "fix": "Exakte Vielfache einer feinen Bitcoin-Schrittweite kamen genauso häufig vor wie glatte Dollarwerte."
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 15,
-   "problem": "“Feine Bitcoin-Schritte lagen gleichauf” does not say that what matched the dollar share was the frequency of amounts matching the finer increment.",
-   "fix": "Ein Hinweis, kein Beweis. Kleine Bitcoin-Coins im Wert von unter 100 $ hatten 2025 häufiger einen glatten Dollarwert, als ihr Betrag ein exaktes Vielfaches der größeren Bitcoin-Schrittweite war. Exakte Vielfache der kleineren Schrittweite kamen genauso oft vor wie glatte Dollarwerte."
+   "segment": 23,
+   "problem": "The standalone chart text uses “eines feinen Bitcoin-Schritts” without making clear that the step is a small fixed amount of Bitcoin used to check for exact multiples.",
+   "fix": "Anteil der kleinen Bitcoin-Coins, deren Beträge exakte Vielfache eines kleinen festen Bitcoin-Betrags sind – nach Jahr sowie im Durchschnitt der frühen und der jüngeren Jahre"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 21,
-   "problem": "“Bei Schritten von einem Dollar” can be read as a dollar-denominated test. The finding refers to a Bitcoin increment worth one dollar. “Das Runden” also suggests an action rather than a property of the recorded amounts.",
-   "fix": "Wenn Sie hören, Preise würden inzwischen in Bitcoin festgelegt, lässt sich das nicht daran bestätigen, in welcher Einheit die erfassten Beträge rund sind. Auch die Aussage, niemand rechne in Bitcoin, lässt sich damit nicht klären: Legt man eine Bitcoin-Schrittweite im Wert von einem Dollar zugrunde, sind in Bitcoin runde Beträge weiterhin häufiger als in Dollar runde Beträge. Was ein Geschäft tatsächlich verlangt, geht daraus nicht hervor."
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Rund in Dollar bleibt … Es zieht …” does not clearly name the series that stays in the stated range and crosses the 0,0001-Bitcoin line. The pronoun can point back to the diagram rather than the dollar-round share.",
+   "fix": "Der Anteil der in Dollar runden Beträge bleibt ohne klaren Trend zwischen 1,7 % und 5,1 %. Er liegt 2021–22 über der Linie für 0,0001 Bitcoin, fällt 2023–24 darunter und liegt 2025 und 2026 wieder darüber."
   },
   {
    "id": "F9",
    "severity": "critical",
-   "segment": 22,
-   "problem": "“Runde Bitcoin-Beträge sanken” can say that the amounts themselves fell in value. The figures refer to their share of small amounts.",
-   "fix": "Der Anteil kleiner Beträge, die in Bitcoin rund waren, sank von 21,5 % auf 6,7 %"
+   "segment": 32,
+   "problem": "“Anteil, der … rund ist” makes the share itself sound round, and “mit Bitcoin-Schritten … bei 12,2 %” attaches the percentage to the step rather than to the large amounts that meet the criterion.",
+   "fix": "Anteil der in Dollar oder in Bitcoin runden Beträge im Jahr 2025, nach Betragsgröße. Bei großen Beträgen waren 12,2 % exakte Vielfache eines Bitcoin-Betrags im Wert von einem Dollar."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 23,
-   "problem": "“Die zu feinen Bitcoin-Schritten passen” does not tell a standalone reader what qualifies a coin for the yearly share.",
-   "fix": "Jährlicher Anteil kleiner Bitcoin-Coins, deren Beträge exakte Vielfache einer kleinen Bitcoin-Schrittweite waren, dazu Mittelwerte für die frühen und die jüngsten Jahre"
+   "segment": 33,
+   "problem": "“Unterhalb seines Schritts kann ihn nicht bestehen” makes the step sound like a property of the amount and leaves “ihn” unclear. The cutoff belongs to the test. The translation also substitutes “dunkleren” for the source’s visual cue “solid.”",
+   "fix": "Nur bei Beträgen unter 100 $ ist der Anteil der in Dollar runden Beträge höher, und auch dort nur im Vergleich zum vollflächig orangefarbenen Balken. Ein Teil des Musters kann am Bitcoin-Test liegen: Ein Betrag unterhalb der Schrittweite des Tests kann dessen Kriterium nicht erfüllen, und der Test ist nicht bei jeder Betragsgröße gleich streng."
   },
   {
    "id": "F11",
    "severity": "critical",
-   "segment": 24,
-   "problem": "“Auf 0,00001 Bitcoin gerundet fällt” and “Auf 0,0001 Bitcoin gerundet fällt” leave the subject unstated and describe rounding amounts rather than measuring the share already on each grid.",
-   "fix": "Liniendiagramm mit logarithmischer Skala. Der Anteil der Beträge, die exakte Vielfache von 0,00001 Bitcoin waren, sank von 37 % im Jahr 2014 auf 2,5 % im Jahr 2026. Bei exakten Vielfachen von 0,0001 Bitcoin sank der Anteil von 31 % auf 0,9 %. Der Anteil der in Dollar runden Beträge lag ohne klaren Trend zwischen 1,7 % und 5,1 %. Er lag 2021–22 über der Linie für 0,0001 Bitcoin, 2023–24 darunter und 2025 und 2026 wieder darüber."
+   "segment": 40,
+   "problem": "“Innerhalb von 1 % von 50 $ zum Schlusskurs” does not clearly say that the amount’s dollar value, calculated at the daily closing price, may differ from $50 by up to 1%.",
+   "fix": "Ein Betrag gilt als in Dollar rund, wenn sein zum Schlusskurs dieses Tages berechneter Dollarwert um höchstens 1 % von 50 $ abweicht."
   },
   {
    "id": "F12",
    "severity": "critical",
-   "segment": 25,
-   "problem": "“Bitcoin-Beträge in Schritten von etwa 10 $ … und etwa 1 $” makes the orange lines sound like dollar grids. They show shares matching two increments in Bitcoin, worth about those dollar amounts.",
-   "fix": "<b>So lesen Sie das:</b> Die orangefarbenen Linien zeigen die Anteile der Beträge, die exakte Vielfache einer Bitcoin-Schrittweite im Wert von etwa 10 $ (durchgezogen) bzw. etwa 1 $ (gestrichelt) waren. Beide enden weit unter ihrem Ausgangspunkt. 2025 lag die blaue Linie für die in Dollar runden Beträge (3,9 %) über der durchgezogenen orangefarbenen Linie (2,0 %) und unter der gestrichelten (5,6 %). Die 21,5 % und 6,7 % sind Mittelwerte der Jahresanteile auf der gestrichelten Linie. Die Daten für 2026 decken nur einen Teil des Jahres ab."
+   "segment": 40,
+   "problem": "“Ohne Transaktionen, bei denen ein Betrag aus drei oder mehr Inputs entsteht” can exclude a two-amount transaction whenever one of its amounts meets that description. The English exclusion is for a transaction with a single amount made from three or more inputs.",
+   "fix": "Einfache Transaktionen haben einen oder zwei Beträge. Ausgenommen sind Transaktionen mit nur einem Betrag, der aus drei oder mehr Inputs entsteht."
   },
   {
    "id": "F13",
    "severity": "critical",
-   "segment": 30,
-   "problem": "“Verschwinden runder Bitcoin-Beträge” overstates “fading”: the share declined; the amounts did not disappear.",
-   "fix": "Eine zweite Überraschung: Langfristig erklärt sich der größte Teil der Veränderung des Abstands rechnerisch dadurch, dass in Bitcoin runde Beträge seltener wurden."
+   "segment": 53,
+   "problem": "“Das Runden in Bitcoin erreicht 5,6 %” presents the percentage as a rounding operation rather than the share of recorded amounts that meet the criterion. “Kleine einfache Outputs” also makes “einfach” a property of the output rather than the transaction.",
+   "fix": "2025 waren unter den kleinen Outputs in einfachen Transaktionen 2,0 % exakte Vielfache von 0,0001 Bitcoin; 3,9 % waren in Dollar rund. Zählt man auch Vielfache von 0,00001 Bitcoin, liegt der Anteil der in Bitcoin runden Beträge bei 5,6 %, nach einem Jahresdurchschnitt von etwa 21 % in 2015–19. Die Rundheit der Beträge zeigt, wie sie erfasst wurden, nicht, was Menschen beabsichtigten oder in welcher Einheit Preise angegeben werden."
   },
   {
    "id": "F14",
    "severity": "critical",
-   "segment": 31,
-   "problem": "“Bitcoin-Schritten von zehn Dollar” makes ten dollars sound like the unit of the increment rather than the value of an increment in Bitcoin.",
-   "fix": "Von den großen Beträgen waren 10,9 % exakte Vielfache einer Bitcoin-Schrittweite im Wert von zehn Dollar; 0,4 % waren in Dollar rund"
+   "segment": 79,
+   "problem": "After “ohne OP_RETURN- und Coinbase-Outputs,” the qualifier “an Tagen mit Preis” can be read as applying to the exclusions only. The price requirement applies to all eligible outputs.",
+   "fix": "Anhand aller Blöcke von 0 bis 979.414 klassifizieren wir Outputs von mindestens 1.000 sats (ein Sat ist ein Hundertmillionstel Bitcoin) als in Dollar rund oder in Bitcoin rund. Berücksichtigt werden nur Tage mit einem Preis; OP_RETURN- und Coinbase-Outputs (Outputs der Transaktion, über die die Blockbelohnung ausgezahlt wird) bleiben ausgeschlossen."
   },
   {
    "id": "F15",
-   "severity": "critical",
-   "segment": 32,
-   "problem": "“Mit Schritten von einem Dollar bei 12,2 %” leaves it unclear whether 12.2% is a dollar-rounding share or the share matching the finer Bitcoin increment.",
-   "fix": "Anteile der 2025 in Dollar oder in Bitcoin runden Beträge nach Betragsgröße. Bei den großen Beträgen waren 12,2 % exakte Vielfache einer Bitcoin-Schrittweite im Wert von einem Dollar."
+   "severity": "major",
+   "segment": 83,
+   "problem": "“Die Jahresanteile sind Zählungen” equates proportions with raw counts. The point is that the shares are calculated from counts covering the entire eligible population, not a sample.",
+   "fix": "Die Jahresanteile werden aus Zählungen ermittelt, die alle infrage kommenden Outputs erfassen. Sie haben daher keine stichprobenbedingten Unsicherheitsintervalle; nur der Vergleich an ruhigen Tagen hat Intervalle."
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 33,
-   "problem": "“Rund auf 0,0001 Bitcoin” does not clearly identify exact multiples, and “dem durchgezogenen Orange” is unclear for a bar chart.",
-   "fix": "<b>So lesen Sie das:</b> Vergleichen Sie in jeder Größenklasse die blauen Balken (in Dollar rund) mit den orangefarbenen Balken (exakte Vielfache von 0,0001 Bitcoin, etwa 10 $; beim helleren Balken exakte Vielfache von 0,00001 Bitcoin). Der Anteil in Dollar runder Beträge lag nur unter 100 $ vorn und auch dort nur gegenüber dem dunkleren orangefarbenen Balken. Ein Teil des Musters kann auf den Bitcoin-Test zurückgehen: Beträge unterhalb der jeweiligen Schrittweite können den Test nicht bestehen, und der Test ist nicht bei jeder Betragsgröße gleich streng."
+   "segment": 87,
+   "problem": "“Ein Kalenderfenster, kein identifizierter Spam” can be read as saying that no spam was identified in the period. The limitation is that the exclusion was based on dates, not on identifying outputs as spam.",
+   "fix": "auch wenn Juli–September 2015 ausgeschlossen wird (der Ausschluss betrifft einen Kalenderzeitraum, nicht gezielt als Spam identifizierte Outputs) und wenn der Vergleich 2016 beginnt."
   },
   {
    "id": "F17",
    "severity": "critical",
-   "segment": 40,
-   "problem": "“Einfache Transaktionen sind solche … nicht ein Betrag aus drei oder mehr Inputs” contrasts a transaction with an amount instead of clearly excluding transactions that create one amount from three or more inputs.",
-   "fix": "Einfache Transaktionen haben einen oder zwei Beträge. Ausgenommen sind Transaktionen, bei denen ein einzelner Betrag aus drei oder mehr Inputs entsteht."
+   "segment": 89,
+   "problem": "“Der Dollar-Vorsprung beim feineren Bitcoin-Maß aber ausbleibt” substitutes a particular observed comparison for the protocol criterion: the finer Bitcoin test did not pass.",
+   "fix": "<b>Warum „enger“:</b> Die Ergebnistabelle des Protokolls vergibt diese Bezeichnung, wenn sich der Wechsel zum Dollar-Vorsprung im Hauptvergleich und der Rückgang bestätigen, der feinere Bitcoin-Test aber nicht bestanden wird."
   },
   {
    "id": "F18",
-   "severity": "critical",
-   "segment": 44,
-   "problem": "“Das Runden von Bitcoin auf der Blockchain verringern” describes less rounding being performed. The hypothesis concerns a lower observed share of on-chain amounts that are round in bitcoin.",
-   "fix": "Menschen, die in kleinen Bitcoin-Einheiten rechnen, könnten ihre kleinen Zahlungen dorthin verlagert haben, als die Gebühren stiegen. Das würde den Anteil der auf der Blockchain erfassten Beträge senken, die in Bitcoin rund sind."
+   "severity": "major",
+   "segment": 100,
+   "problem": "“On-Chain-Outputs” leaves an unexplained English qualifier in a standalone finding and departs from the fixed German wording “auf der Blockchain.”",
+   "fix": "Bei Bitcoin-Schritten im Wert von zehn Dollar waren kleine auf der Blockchain erfasste Outputs 2025 häufiger in Dollar rund als in Bitcoin;"
   },
   {
    "id": "F19",
+   "severity": "major",
+   "segment": 104,
+   "problem": "“Dies sind nur kleine On-Chain-Outputs” can point back to the hypothesized payments or the funding transactions. The English limits the observations under study to small outputs on the blockchain.",
+   "fix": "Hier werden nur kleine Outputs <i>auf der Blockchain</i> betrachtet."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 107,
+   "problem": "“Dauerhafter Vorsprung” can imply permanence beyond the observed years. “Könnten 2023–24 beeinflusst haben” also leaves out what might have been affected.",
+   "fix": "Nach der vorab festgelegten Regel begann der bis zum Ende des Beobachtungszeitraums anhaltende Vorsprung damit 2025. Inskriptionen (auf der Blockchain gespeicherte Bilder und Texte) und Token könnten die Ergebnisse für 2023–24 beeinflusst haben; diese Hypothesen lassen sich mit den Daten nicht prüfen."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 108,
+   "problem": "“Jeder Output, der über die Zahl von 2022 hinausgeht, keine Bitcoin-Rundung trägt” does not clearly state the sensitivity check: all outputs in excess of the 2022 count are assumed to have amounts that are not round in Bitcoin.",
+   "fix": "Geht man davon aus, dass bei keinem der zusätzlichen Outputs gegenüber der Zahl von 2022 der Betrag in Bitcoin rund war, bleibt der Rückgang bestehen: 21,5 % in 2015–19 gegenüber 8,7 % in 2022–26."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 137,
+   "problem": "“In beiden Einheiten zählen” omits what the output qualifies as. “Dollar-Zahl” and “Bitcoin-Zahl” can then be mistaken for the amounts themselves rather than the two measured shares.",
+   "fix": "Ein Output kann in beiden Einheiten als rund zählen, wenn der Bitcoin-Preis nahe an einem runden Dollarwert liegt. Beim Anteil der in Dollar runden Beträge wird der zufällig zu erwartende Anteil abgezogen; der Anteil der in Bitcoin runden Beträge bleibt unbereinigt."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 182,
+   "problem": "“Neben der Kernzahl” changes the stated placement of the 1,000-sat qualification. The English says it is beside the headline, not beside a key number.",
+   "fix": "Das Ergebnis für 1.000 sats steht neben der Überschrift."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 188,
+   "problem": "“Um wie viele mehr hatten … als Beträge” is grammatically unfinished and appears to compare a count of coins with amounts. The chart compares two counts per 100 small Bitcoin coins.",
+   "fix": "Je 100 kleine Bitcoin-Coins: Zahl der Coins mit glattem Dollarwert minus Zahl der Coins, deren Betrag ein exaktes Vielfaches eines größeren festen Bitcoin-Betrags war, nach Jahr"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 243,
+   "problem": "“Bis zum letzten beobachteten Jahr, 8. Dezember 2026” treats a specific date as a year and does not clearly place the cutoff within that partial final year.",
+   "fix": "„Anhaltend“ bedeutet hier: bis zum Ende des Beobachtungszeitraums am 8. Dezember 2026. Über spätere Jahre sagt das nichts aus."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 244,
+   "problem": "“Das Überholjahr an allen Tagen … das Jahr an ruhigen Tagen” can be read as making a claim about each day. The two rules date a crossover using different pools of observations.",
+   "fix": "Bei Auswertung aller Tage wird das Jahr des Wechsels anhand der Punktschätzungen bestimmt, bei Auswertung nur der ruhigen Tage anhand des Bootstrap-Status."
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 263,
+   "problem": "“Bis zur letzten Satoshi-Stelle ausgeschriebenen Beträge” suggests a display convention, including the possibility of trailing zeros. The cited work measured the precision of output values.",
+   "fix": "Der Anteil der Beträge, für deren Angabe die volle Genauigkeit bis auf einen satoshi nötig war, stieg von etwa 40 % im Jahr 2012 auf über 70 % in den letzten Jahren der Untersuchung (60,1 % über alle Jahre)."
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 266,
+   "problem": "“Misst … das Runden” implies measuring a rounding operation rather than measuring how often recorded amounts are round. “Eine Prüfung der ruhigen Tage gegen Preisschwankungen” also makes calm days sound like what was tested rather than the subset used for the check.",
+   "fix": "<b>Was diese Studie hinzufügt.</b> Keine der Arbeiten, die wir gelesen haben, misst an denselben Bitcoin-Outputs, wie oft die Beträge in Dollar und wie oft sie in Bitcoin rund sind. Wir messen beides für sämtliche Blöcke seit 2010, unter Abzug des zufällig zu erwartenden Anteils auf der Dollarseite und aufgeschlüsselt nach Transaktionsform und Betragsgröße. Vor dem Bestätigungslauf legten wir die Vorhersagen fest und versahen sie mit einem Zeitstempel. Um den möglichen Einfluss von Preisschwankungen zu prüfen, werteten wir zusätzlich ruhige Tage aus."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 269,
+   "problem": "“Der Rückgang besteht in zwei … Prüfungen” can mean that the decline consists of the checks. The claim is that the decline still appears under each of them.",
+   "fix": "Der Rückgang zeigt sich auch bei zwei vorab festgelegten Prüfungen und einer nachträglich hinzugefügten Prüfung (Tabelle in <a href=\"#decline-checks\">Methoden und vollständige Ergebnisse</a>)."
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 297,
+   "problem": "“Innerhalb von 1 % von einer runden Dollarzahl zum Preis dieses Tages” does not clearly express the permitted deviation or say that the day’s price is used to value the output in dollars.",
+   "fix": "Die blaue Linie erfasst Outputs, deren zum Preis des jeweiligen Tages berechneter Dollarwert um höchstens 1 % von einem runden Dollarbetrag abweicht, abzüglich der dort zufällig zu erwartenden Outputs."
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 299,
+   "problem": "“Das dunklere Orange” substitutes shade for the source’s solid-fill cue. “Unterhalb des Schritts kann ihn nicht bestehen” also leaves it unclear that the comparison is between the output’s amount and the test’s step size.",
+   "fix": "Der vollflächig orangefarbene Balken zeigt exakte Vielfache von 10.000 sats; der hellere Balken zählt auch Vielfache von 1.000 sats. Nur bei Beträgen unter 100 $ ist der Anteil der in Dollar runden Beträge höher als der Anteil bei 10.000 sats. Ein Teil dieses Musters kann an der Funktionsweise des Bitcoin-Tests liegen: Liegt der Betrag eines Outputs unter der Schrittweite des Tests, erfüllt er das Kriterium nicht. Der Test ist daher nicht bei jeder Betragsgröße gleich streng (siehe <a href=\"#comparability\">Lassen sich die beiden Maße vergleichen?</a>)."
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 301,
+   "problem": "“Etwas, das sie ausgeben” describes what people spend rather than what they use to pay, while “Geldstufe” obscures the proposed stages of monetary development. The closing limitation also uses the unexplained “On-Chain-Outputs.”",
+   "fix": "zuerst etwas, in dem Menschen sparen, dann etwas, mit dem sie bezahlen, und erst danach etwas, in dem sie Preise angeben. Diese Vorstellung lässt sich mit der Studie nicht prüfen: An der Rundheit der Beträge lässt sich weder erkennen, welche Beträge Preise sind, noch in welcher Währung jemand denkt oder welche Entwicklungsstufe das Geld erreicht hat. Wir können nur sagen, dass dieses eine Maß bei kleinen Outputs auf der Blockchain keinen Anstieg des Anteils in Bitcoin runder Beträge zeigt."
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 304,
+   "problem": "“On-Chain-Beträge” introduces an unnecessary English label for the study population. “Es kann auch nicht ausschließen” then leaves the subject of a key limitation unclear.",
+   "fix": "Kleine auf der Blockchain erfasste Beträge sind beim Schritt von 10.000 sats selten in Bitcoin rund, und seltener als vor zehn Jahren. An der Rundheit der Beträge lässt sich aber nicht bestätigen, dass Preise in Bitcoin festgelegt werden. Sie schließt auch nicht aus, dass Menschen in Bitcoin rechnen:"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 308,
+   "problem": "“Wichtigsten Anteil” ranks one share as more important. The English refers to the share under the study’s main Bitcoin measure. “On-Chain-Outputs” also departs from the fixed German wording.",
+   "fix": "<b>Jetzt:</b> Wir können sagen, dass bei kleinen Outputs auf der Blockchain der um zufällig zu erwartende Treffer bereinigte Anteil der in Dollar runden Beträge höher liegt als der Anteil der in Bitcoin runden Beträge nach dem Hauptmaß der Studie."
+  },
+  {
+   "id": "F19@r1",
    "severity": "critical",
    "segment": 45,
    "problem": "The trailing “nicht auf einen Preis von 50 $” can be read as ruling out a price. The English presents non-price explanations as possibilities, not as a reason to exclude a price.",
    "fix": "<b>Bitcoin kaufen oder einen Preis zahlen?</b> Ein runder Betrag von 50 $ muss kein Preis von 50 $ sein: Er könnte auch auf einen Bitcoin-Kauf im Wert von 50 $ oder auf eine Wallet mit Betragseingabe in Dollar zurückgehen."
   },
   {
-   "id": "F20",
-   "severity": "major",
-   "segment": 50,
-   "problem": "“Bleiben wiederkehrende Zahlungen … fest?” does not clearly identify what stays fixed: the amount of the recurring payments in one of the two units.",
-   "fix": "Bleibt der Betrag wiederkehrender Zahlungen in Dollar oder in Bitcoin gleich?"
-  },
-  {
-   "id": "F21",
-   "severity": "major",
-   "segment": 53,
-   "problem": "“Kleine einfache Outputs” presents “simple” as a property of the outputs, not their transactions. “Nach einem Jahresdurchschnitt” also leaves the stated decline implicit.",
-   "fix": "Diese einzelne Messgröße beantwortet die Frage nicht. 2025 waren 2,0 % der kleinen Outputs in einfachen Transaktionen exakte Vielfache von 0,0001 Bitcoin; 3,9 % waren in Dollar rund. Zählt man auch Vielfache von 0,00001 Bitcoin, liegt der Anteil der in Bitcoin runden Beträge bei 5,6 %, gegenüber einem Jahresdurchschnitt von etwa 21 % in 2015–19. Ob ein Betrag rund ist, zeigt, wie er erfasst wurde, nicht, was Menschen beabsichtigten oder in welcher Einheit Preise festgelegt wurden."
-  },
-  {
-   "id": "F22",
+   "id": "F22@r1",
    "severity": "major",
    "segment": 61,
    "problem": "“Große einfache Outputs” puts the structural classification on the outputs instead of on their transactions. “Preisgestaltung” in the conclusion can also suggest a pricing strategy rather than the unit in which prices are set.",
    "fix": "Use “Etwa 11 % der großen Outputs in einfachen Transaktionen” at the start and “Daher werten wir das weder als Beleg für in Bitcoin noch für in Dollar festgelegte Preise.” at the end."
   },
   {
-   "id": "F23",
-   "severity": "major",
-   "segment": 79,
-   "problem": "At first use, “sats” has no gloss. “Die Outputs des zweiten Scans” also reuses the fixed term for transaction outputs to mean the data produced by the scan.",
-   "fix": "Use “1.000 sats oder mehr (ein Sat ist ein Hundertmillionstel Bitcoin)” at first mention, and “bevor die Ausgabedaten des zweiten Scans geöffnet wurden” for the timing condition."
-  },
-  {
-   "id": "F24",
-   "severity": "critical",
-   "segment": 79,
-   "problem": "“Er bleibt niedrig” loses the comparison with the earlier period, and “unter einer explorativen Sensitivität des Nenners” does not intelligibly say how the decline was checked.",
-   "fix": "Der Rückgang bleibt bestehen, wenn Juli–September 2015 ausgeschlossen wird (ein Kalenderfenster; Glücksspiel-, Faucet- und Spam-Outputs wurden nicht nach Typ identifiziert) oder der Vergleichszeitraum erst 2016 beginnt (beides präregistriert). Er bleibt auch bei einer explorativen Sensitivitätsprüfung bestehen, bei der der Nenner im Hinblick auf mögliche Token-Outputs variiert wird."
-  },
-  {
-   "id": "F25",
-   "severity": "critical",
-   "segment": 82,
-   "problem": "“Outputs nahe einer runden Dollarzahl abzüglich des Anteils” subtracts a share from outputs. The net measure subtracts one share from another.",
-   "fix": "„In Dollar rund“ bezeichnet immer den Nettoanteil: den Anteil der Outputs nahe einem runden Dollarbetrag abzüglich des Anteils, der dort zufällig zu erwarten ist."
-  },
-  {
-   "id": "F26",
-   "severity": "major",
-   "segment": 83,
-   "problem": "“Kein Stichprobenintervall” can mean there is no interval at which sampling took place. Here it means the annual shares have no uncertainty interval based on sampling.",
-   "fix": "Die Jahresanteile beruhen auf Zählungen aller infrage kommenden Outputs und haben daher keine auf Stichproben beruhenden Unsicherheitsintervalle; nur der Vergleich an ruhigen Tagen hat solche Intervalle."
-  },
-  {
-   "id": "F27",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "“Sank von 2015–19 bis 2022–26” reads as a continuous time span rather than a comparison of two periods. “Kein identifizierter Spam” can be read as saying the excluded activity was not spam, rather than that spam outputs were not individually identified for exclusion.",
-   "fix": "Der Anteil bei 1.000 sats lag 2022–26 niedriger als 2015–19. Das gilt auch, wenn Juli–September 2015 ausgeschlossen wird (ein Kalenderfenster; es wurden keine einzelnen Outputs als Spam identifiziert und ausgeschlossen) oder der Vergleich erst 2016 beginnt."
-  },
-  {
-   "id": "F28",
-   "severity": "critical",
-   "segment": 89,
-   "problem": "“Der Dollar-Vorsprung im Hauptvergleich” keeps only the existence of a lead and drops “crossover,” the change in which measure led that is named in the rule.",
-   "fix": "<b>Warum „enger“:</b> Die Ergebnistabelle des Protokolls vergibt diese Einstufung, wenn sich im Hauptvergleich der Wechsel zu einem Dollar-Vorsprung und der Rückgang bestätigen, der Dollar-Vorsprung beim feineren Bitcoin-Maß aber ausbleibt."
-  },
-  {
-   "id": "F29",
+   "id": "F29@r1",
    "severity": "major",
    "segment": 95,
    "problem": "“Kleiner einfacher Outputs” attaches “simple” to the outputs themselves, obscuring which transactions enter this finding.",
    "fix": "<span class=\"fmeta\"><a href=\"#finding-F2\">Befund 3</a> · Beobachtung · <b>Gestützt</b></span><br>Der über die Jahresanteile gemittelte Anteil kleiner Outputs in einfachen Transaktionen, deren Beträge exakte Vielfache von 1.000 sats waren, lag 2015–19 bei 21,5 % und 2022–26 bei 6,7 % (2026 nur teilweise erfasst)."
   },
   {
-   "id": "F30",
+   "id": "F30@r1",
    "severity": "critical",
    "segment": 96,
    "problem": "“Kein identifizierter Spam” does not plainly preserve the limitation that the exclusion used dates, not individual outputs identified as spam.",
    "fix": "Der Rückgang bleibt bestehen, wenn Juli–September 2015 ausgeschlossen wird (ein Kalenderfenster; es wurden keine einzelnen Outputs als Spam identifiziert und ausgeschlossen) oder der Vergleich erst 2016 beginnt."
   },
   {
-   "id": "F31",
-   "severity": "critical",
-   "segment": 98,
-   "problem": "“An allen Tagen und an ruhigen Tagen gleichermaßen” can claim a dollar lead on every individual day. The inference compares annual results when all days are included with annual results when only calm days are included.",
-   "fix": "Innerhalb des Beobachtungszeitraums setzte der anhaltende Vorsprung des Dollar-Anteils 2025 ein, sowohl bei der Auswertung aller Tage als auch bei der Auswertung nur der ruhigen Tage (nach der von uns umgesetzten Datierungsregel). In der Auswertung der ruhigen Tage lag der Dollar-Anteil auch 2020–22 vorn; für 2023–24 ließ sich kein eindeutiger Vorsprung feststellen."
-  },
-  {
-   "id": "F32",
-   "severity": "critical",
-   "segment": 100,
-   "problem": "“Bitcoin-Schritten von zehn Dollar” and “Schritten von einem Dollar” can be read as dollar increments, obscuring which Bitcoin comparison each result comes from.",
-   "fix": "2025 waren kleine Outputs auf der Blockchain häufiger in Dollar rund als exakte Vielfache einer Bitcoin-Schrittweite im Wert von zehn Dollar. Bei einer Bitcoin-Schrittweite im Wert von einem Dollar lag der Bitcoin-Anteil vorn. Das ist kein Beleg für in Dollar gewählte Beträge oder für in Dollar festgelegte Preise."
-  },
-  {
-   "id": "F33",
+   "id": "F33@r1",
    "severity": "major",
    "segment": 101,
    "problem": "“Bewegungen von Verwahrstellen, Börsen und Unternehmenskassen” can read as movements of those organizations and narrows “treasury” to corporate treasuries. “Preisgestaltung” does not make clear that the caveat concerns the unit in which prices are set.",
    "fix": "Transfers im Zusammenhang mit Verwahrung, Börsen oder der Verwaltung von Geldbeständen sind mögliche Ursachen dafür, dass große Outputs in Bitcoin rund sind. Daneben kommen andere Ursachen infrage. Keine davon wird hier identifiziert, und das Muster ist kein Beleg dafür, in welcher Einheit Preise festgelegt werden."
   },
   {
-   "id": "F34",
-   "severity": "critical",
-   "segment": 104,
-   "problem": "“Das Runden von Bitcoin auf der Blockchain verringern” turns a hypothesized change in the observed share into a change in the act of rounding bitcoin amounts.",
-   "fix": "Menschen, die in sats rechnen, könnten ihre kleinen Zahlungen dorthin verlagert haben, als die Gebühren stiegen. Das würde den Anteil der auf der Blockchain erfassten Beträge senken, die in Bitcoin rund sind. Das ist eine Hypothese, kein Befund."
-  },
-  {
-   "id": "F35",
-   "severity": "critical",
-   "segment": 107,
-   "problem": "“An allen Tagen liegen die Dollar in jedem Jahr … vorn” can assert a daily lead in every year named. The underlying comparison is annual, with all days included.",
-   "fix": "Bei der Auswertung aller Tage lag der Dollar-Anteil in jedem Jahr seit 2025 vorn (2026 nur teilweise erfasst), ebenso 2021 und 2022. In der Auswertung nur der ruhigen Tage lag er auch 2020–22 vorn; für 2023–24 ließ sich kein eindeutiger Vorsprung feststellen."
-  },
-  {
-   "id": "F36",
-   "severity": "critical",
-   "segment": 108,
-   "problem": "“Jeder Output über dem Niveau von 2022” can mean each output whose amount exceeds a value threshold. The assumption applies to outputs in excess of the 2022 count.",
-   "fix": "Unter der Annahme, dass keiner der über die Anzahl von 2022 hinausgehenden Outputs in Bitcoin rund war, bleibt der Rückgang bestehen: 21,5 % in 2015–19 gegenüber 8,7 % in 2022–26."
-  },
-  {
-   "id": "F37",
-   "severity": "major",
-   "segment": 109,
-   "problem": "“Dieselbe Chain, zweite Lesung” introduces an unexplained English label for the Blockchain and makes the heading sound like a procedural reading rather than a second scan of the same data source.",
-   "fix": "Dieselbe Blockchain, ein zweiter Scan"
-  },
-  {
-   "id": "F38",
-   "severity": "critical",
-   "segment": 137,
-   "problem": "“Vorsprung der Beträge bei 1.000 sats … auf 0,03 Punkte” can refer to amounts of exactly 1,000 sats, and it does not identify the units of the difference as percentage points.",
-   "fix": "Die Protokollkorrektur unter der Annahme einer gleichmäßigen Zufallsverteilung (Abzug von 0,01 % bei 10.000 sats und von 0,1 % bei 1.000 sats) kehrt kein Ergebnis um. Sie verkleinert aber 2026 den Vorsprung des Anteils exakter Vielfacher von 1.000 sats gegenüber dem Anteil in Dollar runder Beträge auf 0,03 Prozentpunkte. Diesen Abstand halten wir praktisch nicht für bedeutsam."
-  },
-  {
-   "id": "F39",
+   "id": "F39@r1",
    "severity": "critical",
    "segment": 174,
    "problem": "“Und ab 2016” can say that T5 holds from that year onward rather than that this check starts the comparison in 2016. “Kein identifizierter Spam” obscures what was and was not identified for the date-based exclusion.",
    "fix": "T5 gilt weiterhin, wenn Juli–September 2015 ausgeschlossen wird (ein Kalenderfenster; es wurden keine einzelnen Outputs als Spam identifiziert und ausgeschlossen) oder wenn der Vergleich erst 2016 beginnt."
   },
   {
-   "id": "F40",
-   "severity": "critical",
-   "segment": 181,
-   "problem": "“2025 an allen Tagen, an ruhigen Tagen und an sehr ruhigen Tagen” can be read as a result for every individual day rather than a crossover year found in three separate sets of days.",
-   "fix": "Klasse C1 (wie umgesetzt): 2025 bei der Auswertung aller Tage, nur der ruhigen Tage und nur der sehr ruhigen Tage"
-  },
-  {
-   "id": "F41",
-   "severity": "critical",
-   "segment": 182,
-   "problem": "“Bei 10.000 sats oder darüber gezählt” can describe a minimum output size rather than the Bitcoin grid used for counting. “Die grobe … Berechnung” then sounds like a rough estimate rather than the added calculation using the coarser grid.",
-   "fix": "Der Dollar-Vorsprung besteht nur, wenn für in Bitcoin runde Beträge eine Schrittweite von 10.000 sats oder mehr zugrunde gelegt wird. Das Ergebnis bei 1.000 sats steht neben der Kernzahl, und der Rückgang bleibt bestehen. Kein Ergebnis hier zeigt, dass Waren oder Dienstleistungen in Dollar bepreist werden. Der Rückgang beim Maß mit einer Schrittweite von 10.000 sats (16,24 % in 2015–19 gegenüber 2,99 % in 2022–26) war kein eingefrorener Test und ist rein beschreibend. Diese zusätzliche Berechnung für die gröbere Schrittweite und die übrigen ergänzenden Berechnungen sind beschreibend oder explorativ und bestimmen die Ergebnisklasse nicht."
-  },
-  {
-   "id": "F42",
+   "id": "F42@r1",
    "severity": "major",
    "segment": 185,
    "problem": "“Prüfung auf technische Artefakte” makes the review sound like a search for spurious technical effects, rather than a review of technical materials. “Outputs” then conflates the files reviewed line by line with Bitcoin transaction outputs.",
    "fix": "Bei einer Prüfung der technischen Materialien wurden die Ausgabedateien Zeile für Zeile durchgesehen. Anschließend prüfte ein separates KI-Red-Team den Seitenentwurf anhand des Protokolls, des Codes und der Ausgabedateien."
   },
   {
-   "id": "F43",
-   "severity": "major",
-   "segment": 188,
-   "problem": "“Um wie viele mehr von je 100 … hatten … als grobe Bitcoin-Schritte” is not a readable standalone description of the difference per 100 coins.",
-   "fix": "Je 100 kleine Bitcoin-Coins und nach Jahr: Um wie viele überstieg die Zahl mit glattem Dollarwert die Zahl mit Beträgen, die exakte Vielfache der größeren Bitcoin-Schrittweite waren?"
-  },
-  {
-   "id": "F44",
-   "severity": "critical",
-   "segment": 191,
-   "problem": "“Der zweite Balken je Jahr zählt nur ruhige Tage” says the bar counts days, not that it compares output shares using only those days. “An allen Tagen vorn” can also turn the separate annual result into a claim about every day.",
-   "fix": "Der zweite Balken für jedes Jahr zeigt dieselbe Anteilsdifferenz, berechnet nur aus Outputs an ruhigen Tagen. In dieser Auswertung lag der Dollar-Anteil 2020–22 vorn; für 2023–24 war der Unterschied zu gering für eine eindeutige Aussage. Nach unserer Datierungsregel setzte der anhaltende Vorsprung innerhalb des Beobachtungszeitraums 2025 ein. Beim Maß mit einer Schrittweite von 1.000 sats lag der Bitcoin-Anteil 2025 in der Auswertung aller Tage vorn (für ruhige Tage nicht getestet). Vor 2018 war der Bitcoin-Vorsprung wesentlich größer: siehe das Diagramm „Der Anteil kleiner Beträge, die in Bitcoin rund waren, sank von 21,5 % auf 6,7 %“ im Artikel."
-  },
-  {
-   "id": "F45",
-   "severity": "critical",
-   "segment": 243,
-   "problem": "“An ruhigen Tagen … wie an allen Tagen” can sound like a day-by-day result instead of two annual analyses. “Bis zum letzten beobachteten Jahr, 8. Dezember 2026” also calls a specific cutoff date a year.",
-   "fix": "Nach der von unserem Code umgesetzten Datierungsregel (T1–T6 definieren keinen Algorithmus für das Jahr des Wechsels bei der Auswertung aller Tage; die Regel stammt daher von uns) ist 2025 das erste Jahr, ab dem der Dollar-Anteil in jedem folgenden beobachteten Jahr vorn liegt. Das gilt sowohl für die Auswertung nur der ruhigen Tage als auch für die Auswertung aller Tage (Klasse C1 in der Tabelle der Änderung). „Anhaltend“ bedeutet bis zum Ende des beobachteten Zeitraums am 8. Dezember 2026; über spätere Jahre sagt es nichts aus. Auch bei Auswertung nur der sehr ruhigen Tage (Tagesspanne höchstens 2 %) ergibt sich 2025. In dieser Auswertung gibt es für 2021 zu wenige Tage für eine Aussage; 2023 lag der Dollar-Anteil vorn. Zwei Unterschiede gegenüber der Auswertung aller Tage fallen auf: Bei Auswertung nur der ruhigen Tage lag 2020 der Dollar-Anteil vorn, bei Auswertung aller Tage der Bitcoin-Anteil. Und die beiden Jahre ohne eindeutigen Vorsprung, 2023–24, sind die Jahre, für die wir eine Verzerrung vermuten."
-  },
-  {
-   "id": "F46",
-   "severity": "critical",
-   "segment": 244,
-   "problem": "“Ab 2025 in jedem späteren Jahr zum ersten Mal vorn” makes it sound as if the dollar measure first led in each successive year. The figures compare the two shares in the first year of a sustained lead, using two different sets of days.",
-   "fix": "Bei gemeinsamer Auswertung aller Transaktionsformen außer Zusammenführungen ist 2025 das erste Jahr, ab dem der Dollar-Anteil auch in jedem folgenden beobachteten Jahr vorn liegt. Das gilt bei Auswertung aller Tage (3,66 % gegenüber 2,34 %) ebenso wie bei Auswertung nur der ruhigen Tage (4,74 % gegenüber 2,30 %). Die Warnschwelle für Unterschiede in der Zusammensetzung wird nicht erreicht."
-  },
-  {
-   "id": "F47",
-   "severity": "critical",
-   "segment": 263,
-   "problem": "“Ganze Bitcoin-Beträge sanken” says the amounts fell rather than their share of outputs. “In den letzten Jahren” can also relocate the earlier study’s result to the years immediately before this page was published.",
-   "fix": "Der Anteil der Beträge mit voller satoshi-Genauigkeit stieg von etwa 40 % im Jahr 2012 auf über 70 % in den jüngsten Jahren des damaligen Untersuchungszeitraums (60,1 % über alle Jahre). Der Anteil der Outputs mit einem Betrag in ganzen Bitcoin sank von etwa 10 % im Jahr 2012 auf etwa 0,6 % ab 2019."
-  },
-  {
-   "id": "F48",
-   "severity": "critical",
-   "segment": 266,
-   "problem": "“Prüfung der ruhigen Tage gegen Preisschwankungen” obscures what the check tests. “An allen Tagen und an ruhigen Tagen” can make the result sound daily rather than annual, and “Verschwinden” overstates the decline.",
-   "fix": "Wir messen beides bei denselben Outputs: beim Dollar-Anteil um zufällig erwartete Treffer bereinigt, aufgeschlüsselt nach Transaktionsform und Größe, über alle Blöcke seit 2010. Die Vorhersagen wurden vor dem Bestätigungslauf festgelegt und mit einem Zeitstempel versehen. Eine zusätzliche Prüfung anhand ruhiger Tage untersucht den Einfluss von Kursschwankungen. Das neue Ergebnis ist begrenzt: Für kleine Outputs in einfachen Transaktionen liegt der Nettoanteil der in Dollar runden Beträge 2025 und im bisher erfassten Teil von 2026 über dem Anteil der exakten Vielfachen von 10.000 sats. Das gilt bei Auswertung aller Tage ebenso wie bei Auswertung nur der ruhigen Tage; die Prüfung an ruhigen Tagen erfasst nur diese gröbere Schrittweite. Über dem Anteil der exakten Vielfachen von 1.000 sats liegt der Nettoanteil nicht. Der größte Teil der langfristigen Veränderung des Abstands ergibt sich rechnerisch daraus, dass in Bitcoin runde Beträge seltener wurden. Diesen Rückgang hatte <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> auf der Bitcoin-Seite bereits beobachtet."
-  },
-  {
-   "id": "F49",
-   "severity": "critical",
-   "segment": 269,
-   "problem": "“Auf 1.000 sats gerundeten” says the amounts were rounded to 1,000 sats. The percentages describe amounts that were already exact multiples of 1,000 sats.",
-   "fix": "<b>In Bitcoin runde Beträge wurden seltener:</b> Bei den kleinen im Bitcoin-Netzwerk erfassten Beträgen lag der Anteil der exakten Vielfachen von 1.000 sats (ein Sat ist ein Hundertmillionstel Bitcoin) im Jahresmittel bei 21,5 % in 2015–19 und bei 6,7 % in 2022–26."
-  },
-  {
-   "id": "F50",
-   "severity": "major",
-   "segment": 275,
-   "problem": "“Runde Dollar-Beträge” can mean amounts denominated in dollars. The check concerns recorded Bitcoin amounts that look round when valued in dollars.",
-   "fix": "Um die Erfassung zu prüfen, wiederholt man den Vergleich für ruhige Tage. An diesen Tagen schwankt der Kurs weniger, und weniger Beträge, die in Dollar rund sind, werden übersehen (weniger, nicht gar keine)."
-  },
-  {
-   "id": "F51",
-   "severity": "critical",
-   "segment": 281,
-   "problem": "“Auf 0,0001 Bitcoin 1,9 %” does not identify 0.0001 Bitcoin as the increment; it can read as the value to which amounts were rounded.",
-   "fix": "<i style=\"width:19.2%;background:var(--btc)\"></i><span>Exakte Vielfache von 0,0001 Bitcoin: 1,9 %</span>"
-  },
-  {
-   "id": "F52",
-   "severity": "critical",
-   "segment": 284,
-   "problem": "“Auf 0,0001 Bitcoin 2,1 %” does not identify 0.0001 Bitcoin as the increment; it can read as the value to which amounts were rounded.",
-   "fix": "<i style=\"width:21.5%;background:var(--btc)\"></i><span>Exakte Vielfache von 0,0001 Bitcoin: 2,1 %</span>"
-  },
-  {
-   "id": "F53",
-   "severity": "critical",
-   "segment": 287,
-   "problem": "“Auf 0,0001 Bitcoin 2,1 %” does not identify 0.0001 Bitcoin as the increment; it can read as the value to which amounts were rounded.",
-   "fix": "<i style=\"width:21.8%;background:var(--btc)\"></i><span>Exakte Vielfache von 0,0001 Bitcoin: 2,1 %</span>"
-  },
-  {
-   "id": "F54",
-   "severity": "critical",
-   "segment": 290,
-   "problem": "“Auf 0,0001 Bitcoin 2,8 %” does not identify 0.0001 Bitcoin as the increment; it can read as the value to which amounts were rounded.",
-   "fix": "<i style=\"width:28.6%;background:var(--btc)\"></i><span>Exakte Vielfache von 0,0001 Bitcoin: 2,8 %</span>"
-  },
-  {
-   "id": "F55",
-   "severity": "major",
-   "segment": 291,
-   "problem": "“Dollar-Beträge … übersehen” suggests that amounts denominated in dollars are missing. The blue bars concern whether recorded amounts are detected as round when valued in dollars.",
-   "fix": "Die blauen Balken werden kleiner, je stärker der Kurs schwankt. Das passt dazu, dass bei stärkeren Kursschwankungen Beträge, die in Dollar rund sind, seltener als solche erfasst werden. Diese Prüfung kann diesen Effekt aber nicht von einer anderen Zusammensetzung der Aktivität unterscheiden: Auch die orangefarbenen Balken werden etwas höher."
-  },
-  {
-   "id": "F56",
-   "severity": "critical",
-   "segment": 296,
-   "problem": "“Runde Bitcoin-Beträge sanken” can describe a fall in the values of the amounts rather than a decline in their share of small amounts.",
-   "fix": "<b>Der Anteil kleiner Beträge, die in Bitcoin rund waren, sank von 21,5 % auf 6,7 %</b>"
-  },
-  {
-   "id": "F57",
-   "severity": "major",
-   "segment": 297,
-   "problem": "The dangling “in Bitcoin geschrieben” can modify the coins rather than the data they carry. “Die Skala dehnt kleine Zahlen” can suggest that the values were changed rather than displayed with different spacing.",
-   "fix": "Das Ergebnis auf der Bitcoin-Seite könnte 2023 durch Outputs mit <dfn>Inskriptionen</dfn> beeinflusst worden sein, also durch kleine Coins, die in Bitcoin gespeicherte Daten wie Bilder enthalten. Diese Hypothese lässt sich mit den vorliegenden Daten nicht prüfen. Wir können diese Outputs hier nicht gesondert identifizieren. In den frühen Jahren gab es Würfelglücksspiel und Spam. Die Skala stellt kleine Werte weiter auseinander dar, damit alle drei Linien sichtbar bleiben."
-  },
-  {
-   "id": "F58",
-   "severity": "critical",
-   "segment": 298,
-   "problem": "“Bitcoin-Schritten von zehn Dollar” makes the ten dollars sound like the currency of the increment rather than its equivalent value.",
-   "fix": "<b>Von den großen Beträgen waren 10,9 % exakte Vielfache einer Bitcoin-Schrittweite im Wert von zehn Dollar; 0,4 % waren in Dollar rund</b>"
-  },
-  {
-   "id": "F59",
-   "severity": "major",
-   "segment": 299,
-   "problem": "“Das durchgezogene Orange ist rund auf 10.000 sats” neither identifies the bar clearly nor states that its share is based on exact multiples.",
-   "fix": "Die blauen Balken zeigen den Anteil der in Dollar runden Beträge. Die dunkleren orangefarbenen Balken zeigen den Anteil der exakten Vielfachen von 10.000 sats; für die helleren zählen auch Vielfache von 1.000 sats. Nur unter 100 $ liegt der Anteil der in Dollar runden Beträge über dem Anteil der exakten Vielfachen von 10.000 sats."
-  },
-  {
-   "id": "F60",
-   "severity": "major",
-   "segment": 301,
-   "problem": "“Meinungsbeitrag” drops the source’s distinction that the cited essay advocates for Bitcoin. “Das Runden identifiziert” also presents an act of rounding as the measurement.",
-   "fix": "Ein einflussreicher Essay, der für Bitcoin eintritt, stammt von <a href=\"https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/\">Vijay Boyapati</a> (2018). Unter Berufung auf <a href=\"https://mises.org/library/book/origins-money\">Menger</a> und <a href=\"https://mises.org/library/book/theory-money-and-credit\">Mises</a> vertritt er die These, dass sich Geld in Stufen entwickelt: Zuerst sparen Menschen darin, dann bezahlen sie damit, und erst danach legen sie Preise darin fest. Diese These kann die Studie nicht prüfen: Runde Beträge verraten weder Preise noch die Währung, in der jemand denkt, noch die Entwicklungsstufe des Geldes."
-  },
-  {
-   "id": "F61",
-   "severity": "critical",
-   "segment": 303,
-   "problem": "“Verschwinden runder Bitcoin-Beträge” overstates “fading.” The contribution to the gap comes from a declining share, not from the amounts disappearing.",
-   "fix": "Eine zweite Überraschung: Langfristig erklärt sich der größte Teil der Veränderung des Abstands rechnerisch dadurch, dass in Bitcoin runde Beträge seltener wurden."
-  },
-  {
-   "id": "F62",
-   "severity": "major",
-   "segment": 304,
-   "problem": "“Das Runden kann nicht bestätigen” makes the limitation sound as if it concerns an act of rounding. The study observes whether already recorded amounts are round; it does not observe how they were chosen.",
-   "fix": "Kleine Beträge auf der Blockchain waren beim Maß mit einer Schrittweite von 10.000 sats selten in Bitcoin rund, und seltener als vor zehn Jahren. Ob die erfassten Beträge rund sind, kann aber nicht bestätigen, dass Preise in Bitcoin festgelegt werden. Es lässt sich damit auch nicht ausschließen, dass Menschen in Bitcoin rechnen: Nach dem feineren Maß mit einer Schrittweite von 1.000 sats sind in Bitcoin runde Beträge weiterhin häufiger als in Dollar runde Beträge."
-  },
-  {
-   "id": "F63",
-   "severity": "critical",
-   "segment": 308,
-   "problem": "“Verschwinden” strengthens a decline into disappearance. “Keiner von beiden” then points to the two shares, rather than distinguishing the limits of the long-run and final-step comparisons.",
-   "fix": "Über zehn Jahre ergibt sich der größte Teil der Veränderung des Abstands rechnerisch daraus, dass in Bitcoin runde Beträge seltener wurden. Beim letzten Schritt 2024–25 änderten sich beide Anteile. Keiner der beiden Vergleiche zeigt, warum sich ein Anteil verändert hat."
-  },
-  {
-   "id": "F64",
-   "severity": "major",
-   "segment": 309,
-   "problem": "“Runde Dollarbeträge” can mean dollar-denominated amounts rather than recorded Bitcoin amounts that are round in dollar terms. “Chain” switches away from the established German term “Blockchain” in a summary of what is unknown.",
-   "fix": "<b>Noch unbekannt:</b> wie viel des Musters die feste Schrittweite in sats erklärt, ob in Dollar runde Beträge Preise oder Käufe darstellen und was außerhalb der Blockchain geschieht."
-  },
-  {
-   "id": "F65",
+   "id": "F65@r1",
    "severity": "major",
    "segment": 349,
    "problem": "“Prüfung auf technische Artefakte” labels this as a check for spurious effects rather than a review of the technical materials.",
    "fix": "Prüfung der technischen Materialien"
   },
   {
-   "id": "F66",
+   "id": "F66@r1",
    "severity": "major",
    "segment": 361,
    "problem": "“Artefaktprüfung” does not clearly identify the review of technical materials and can instead refer to a check for spurious artefacts.",
@@ -494,17 +333,76 @@
   }
  ],
  "could_not_verify": [
-  "In segments 55, 79 and 120, the English notation does not explicitly group the four coefficients before × 10ⁿ. The German follows the same notation; the intended grouping could not be verified from the notation alone."
+  "The rendered charts were not supplied, so I could not verify whether the solid orange bars are also darker.",
+  "The headings linked from segments 108, 269 and 299 were not supplied for comparison, so I could not verify that the translated link labels match those headings exactly."
  ],
  "responses": {
-  "F19": "rejected: the English says the round $50 could be a bitcoin purchase or a dollar-entry wallet, 'not a $50 price'; the German mirrors this and adds no claim.",
-  "F22": "rejected: 'small simple outputs' and 'pricing' are the English wording; simple is the page's own defined transaction shape and the sentence already says 'we don't read this as evidence of pricing'.",
-  "F29": "rejected: 'small simple outputs' is the English phrase and 'simple' is defined on the page as a transaction shape; repeats F21/F22.",
-  "F30": "rejected: the German 'kein identifizierter Spam' mirrors the English 'a calendar window, not identified spam'; the exclusion is stated as a calendar window.",
-  "F39": "rejected: repeats F30; 'und ab 2016' mirrors the English 'and from 2016' (comparison starting in 2016), and the spam wording matches the English.",
-  "F33": "rejected: 'Verwahrstellen, Börsen und Unternehmenskassen' and 'Preisgestaltung' follow the English 'custody, exchange and treasury movements' and 'evidence of pricing'; the sentence is not about organizations moving.",
-  "F42": "rejected: 'technical-artefact review' is the English name of the review and 'outputs' is the English word used for the files; the fix would rename a section without the English supporting it.",
-  "F65": "rejected: repeats F42; the English title is 'technical-artefact review'.",
-  "F66": "rejected: repeats F42; the link text follows the English 'artefact review'."
- }
+  "F19@r1": "rejected: the English says the round $50 could be a bitcoin purchase or a dollar-entry wallet, 'not a $50 price'; the German mirrors this and adds no claim.",
+  "F22@r1": "rejected: 'small simple outputs' and 'pricing' are the English wording; simple is the page's own defined transaction shape and the sentence already says 'we don't read this as evidence of pricing'.",
+  "F29@r1": "rejected: 'small simple outputs' is the English phrase and 'simple' is defined on the page as a transaction shape; repeats F21/F22.",
+  "F30@r1": "rejected: the German 'kein identifizierter Spam' mirrors the English 'a calendar window, not identified spam'; the exclusion is stated as a calendar window.",
+  "F33@r1": "rejected: 'Verwahrstellen, Börsen und Unternehmenskassen' and 'Preisgestaltung' follow the English 'custody, exchange and treasury movements' and 'evidence of pricing'; the sentence is not about organizations moving.",
+  "F39@r1": "rejected: repeats F30; 'und ab 2016' mirrors the English 'and from 2016' (comparison starting in 2016), and the spam wording matches the English.",
+  "F42@r1": "rejected: 'technical-artefact review' is the English name of the review and 'outputs' is the English word used for the files; the fix would rename a section without the English supporting it.",
+  "F65@r1": "rejected: repeats F42; the English title is 'technical-artefact review'.",
+  "F66@r1": "rejected: repeats F42; the link text follows the English 'artefact review'."
+ },
+ "scope_segments": [
+  2,
+  8,
+  11,
+  12,
+  13,
+  14,
+  15,
+  21,
+  22,
+  23,
+  24,
+  25,
+  30,
+  31,
+  32,
+  33,
+  40,
+  44,
+  50,
+  53,
+  79,
+  82,
+  83,
+  87,
+  89,
+  98,
+  100,
+  104,
+  107,
+  108,
+  109,
+  137,
+  181,
+  182,
+  188,
+  191,
+  243,
+  244,
+  263,
+  266,
+  269,
+  275,
+  281,
+  284,
+  287,
+  290,
+  291,
+  296,
+  297,
+  298,
+  299,
+  301,
+  303,
+  304,
+  308,
+  309
+ ]
 }
