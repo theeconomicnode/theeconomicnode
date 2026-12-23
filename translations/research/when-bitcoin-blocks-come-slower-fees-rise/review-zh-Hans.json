@@ -1,219 +1,169 @@
 {
  "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
  "lang": "zh-Hans",
- "translation_sha256": "c233e3ba88cf65924d2b2bc3717da0d9213e2ba277511189318d496572381e51",
+ "translation_sha256": "08815a9cec93f61a77cd8d66f8a04ea57a512e354086a33d58e83ddbcf1ce2d5",
  "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 70504,
- "tokens_in": 16942,
- "tokens_out": 7902,
- "cost_usd": 0.1129,
+ "bytes_sent": 63015,
+ "tokens_in": 14897,
+ "tokens_out": 7241,
+ "cost_usd": 0.1022,
  "usage": {
-  "prompt_tokens": 16942,
-  "completion_tokens": 7902,
-  "total_tokens": 24844,
+  "prompt_tokens": 14897,
+  "completion_tokens": 7241,
+  "total_tokens": 22138,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 10838,
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5869,
+   "reasoning_tokens": 4974,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation changes two observation disclosures, adds an absolute-value claim to a reported slope, and misstates what the lower- and upper-bound chart labels refer to.",
+ "verdict": "Only after the fixes below. In the supplied segments, some wording obscures what was measured, how to read the charts, or how the proposed explanations differ from the findings.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 87,
-   "problem": "“哪些交易被纳入区块” describes the outcome of selection, not selection as a mechanism. “矿工有意少提供一部分区块空间” also specifies an actor where this list leaves the actor unspecified; the next sentence names miners or pools.",
-   "fix": "在这里，出价、筛选纳入区块的交易，以及限制区块空间的供给，都是可能的机制"
+   "problem": "“便宜的一端” does not tell readers that the comparison is between fee-rate levels, not total transaction fees. “限制区块空间的供给” can also mean a general capacity limit, whereas the proposed mechanism is withholding space that could have been made available.",
+   "fix": "一种解读是通常的供给紧张：区块供应紧张时，手续费费率上升，其中低费率端升幅最大。出价、筛选哪些交易能纳入区块，以及留出一部分可用的区块空间不予使用，都可能是造成这一结果的机制；本研究没有观测到其中任何一种。"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "“没有直接观测” leaves open whether any of the mechanisms was observed indirectly. The English says none was observed, without that qualification.",
-   "fix": "本研究没有观测到其中任何一种机制。"
+   "severity": "major",
+   "segment": 136,
+   "problem": "“满载分组”和“固定的满载划分” can be read as referring only to full blocks, rather than a split by how full blocks were. “满载分组斜率相对差异的区间” also expands the source label “relative-fullness intervals” into a specific definition involving slope differences that the supplied text does not give.",
+   "fix": "Use “按区块填充程度分组所得的点估计” for the point estimates of the split, “固定的区块填充程度分组” for the fixed split, and “相对填充程度（relative fullness）所对应的区间” for the interval label without expanding its definition."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 95,
-   "problem": "“是手续费费率，不是人” reads as a contrast between what something is and is not, rather than between what was measured and what was not.",
-   "fix": "<b>衡量的是手续费费率，不是个人的支付情况。</b>"
+   "segment": 141,
+   "problem": "“批量处理” can mean generic exchange back-office processing, and “手续费加价” can mean a surcharge rather than an increase to the fee on an already-sent transaction. “便宜的一端” again leaves the reader unsure whether the comparison is by total fee or fee rate.",
+   "fix": "钱包的默认手续费设置和重新定价、交易所将多笔转账合并到一笔交易中及其服务需求、上调已发出交易的手续费和选择交易包，以及 SegWit 等协议变更，都可能改变已确认交易的手续费费率分布或一个区块所容纳的交易数据量；其中一些因素主要影响低费率端。"
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 136,
-   "problem": "“低费率端与高费率端斜率之差” does not make the subtraction order explicit. “Cheap-minus-dear” specifies low minus high, not an unsigned gap or a difference in either direction.",
-   "fix": "低费率端减去高费率端所得差值的区间"
+   "severity": "critical",
+   "segment": 164,
+   "problem": "“按区块权重计算” can be read as using the block's total weight to calculate the percentiles. The percentiles are weighted by the contributions of the included transactions to block weight.",
+   "fix": "手续费费率百分位数（按区块内各笔交易的权重计算，不计区块的第一笔交易（coinbase 交易），以 sats／虚拟字节为单位；一个 sat 是一个比特币的一亿分之一）"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 141,
-   "problem": "“交易所的批量支付” narrows “exchange batching” to payments. The English does not say that what the exchanges batch is necessarily payments.",
-   "fix": "交易所的批量处理与服务需求"
+   "segment": 197,
+   "problem": "“便宜和昂贵的两端” does not specify what is ranked and can be read as comparing transactions with low and high total fees. The two ends are those of the fee-rate distribution.",
+   "fix": "并且分别测量手续费费率分布的低端和高端。"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 151,
-   "problem": "“是手续费费率，不是人” reads as a contrast between what something is and is not, rather than between what was measured and what was not.",
-   "fix": "<b>衡量的是手续费费率，不是个人的支付情况。</b>"
+   "severity": "critical",
+   "segment": 235,
+   "problem": "“留下来的交易的手续费费率也会因此抬高” can imply that the remaining transactions' own fee rates go up. The proposed mechanism is a change in which transactions are included, so the remaining transactions have higher fee rates as a group even without changed bids. “可能提高了出价” also frames the second mechanism as a possibly completed action rather than a hypothetical response.",
+   "fix": "一种可能是，区块空间紧张时，出价最低的交易可能最先被挤出去；这样一来，即使没有人改变出价，留下来的交易整体上的手续费费率也会更高。另一种可能是，有些发送者可能会提高出价，争取让交易被纳入区块。"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 164,
-   "problem": "“不含 coinbase” leaves the excluded item implicit when it first appears. The calculation excludes the block’s entire first transaction, not just the subsidy or a field in that transaction.",
-   "fix": "按区块权重计算，不计区块的第一笔交易（coinbase 交易）"
+   "segment": 235,
+   "problem": "“服务商的批量处理” does not identify the alternative as batching transfers in transactions and can be read as generic service processing.",
+   "fix": "服务商将多笔转账合并到一笔交易中"
   },
   {
    "id": "F8",
-   "severity": "critical",
-   "segment": 197,
-   "problem": "“斜率的绝对值为 2.9” makes 2.9 the slope’s magnitude. The English gives 2.9 as the slope itself, which is also the quantity whose reciprocal is about 0.35.",
-   "fix": "我们对手续费费率中位数得出的斜率为 2.9，高于这一范围（其倒数约为 0.35，这只是算术结果，并不是识别出的需求弹性）"
+   "severity": "major",
+   "segment": 242,
+   "problem": "“数据仍容许的范围（95% 区间）” leaves a standalone reader guessing what the 95% applies to. The translation also gives only the conclusion that the ranges do not settle the question, omitting the explicit observation that neither comparison showed a clearly larger rise.",
+   "fix": "2016–2024 年比特币数据：点表示估计值，线段表示按 95% 的置信水平算出的不确定范围。不论是区块（每个区块包含一批交易）更满，还是少数大型矿工生成了大部分区块，数据都没有清楚显示手续费涨得更多；没有哪条线段所示的范围足以确定这一点。"
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 235,
-   "problem": "“没有采集……的数据” claims that the study did not collect those data. The English states an observation limit, not a claim about what data were collected.",
-   "fix": "本研究没有观测到出价、等待中的交易或延迟"
+   "severity": "major",
+   "segment": 245,
+   "problem": "“大型矿工群体（下界）” can be read as a group of individually large miners and does not say what the lower bound applies to. The label refers to large mining groups under the lower bound for mining concentration.",
+   "fix": "大型矿池（按挖矿集中度下限估算）"
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 235,
-   "problem": "“服务商的批量支付” narrows “service batching” to payments, a distinction the English does not make.",
-   "fix": "服务商的批量处理"
+   "segment": 246,
+   "problem": "“大型矿工群体（上界）” can be read as a group of individually large miners and does not say what the upper bound applies to. The label refers to large mining groups under the upper bound for mining concentration.",
+   "fix": "大型矿池（按挖矿集中度上限估算）"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 239,
-   "problem": "“与限制预测的方向相反” can read as the reverse of a prediction being restricted. The finding is that the estimates ran opposite to what the hypothesis of miners restricting space predicted.",
-   "fix": "两种衡量方式得到的估计方向，都与矿工限制区块空间这一假设所预测的方向相反"
+   "segment": 248,
+   "problem": "“数据仍容许的范围（95% 区间）” leaves a standalone reader guessing what the 95% applies to. The translation also gives only the conclusion that the ranges do not settle the question, omitting the explicit observation that neither comparison showed a clearly larger rise.",
+   "fix": "2016–2024 年比特币数据：点表示估计值，线段表示按 95% 的置信水平算出的不确定范围。不论是区块（每个区块包含一批交易）更满，还是少数大型矿工生成了大部分区块，数据都没有清楚显示手续费涨得更多；没有哪条线段所示的范围足以确定这一点。"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 242,
-   "problem": "“区块（成批处理的交易）” describes transactions that undergo batch processing, rather than explaining that a block is a batch of transactions. That distinction matters when the alt text is read on its own.",
-   "fix": "比特币区块（每个区块是一批交易）"
+   "segment": 251,
+   "problem": "“大型矿工群体（下界）” can be read as a group of individually large miners and leaves the quantity being bounded unnamed.",
+   "fix": "大型矿池（按挖矿集中度下限估算）"
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 245,
-   "problem": "“出块集中在少数大型矿池的程度” makes the label a measure of how much block production is concentrated in a few large pools. The source labels the miner grouping under the lower bound; it does not restrict the measure to a few identified pools.",
-   "fix": "大型矿工群体（下界）"
+   "segment": 252,
+   "problem": "“大型矿工群体（上界）” can be read as a group of individually large miners and leaves the quantity being bounded unnamed.",
+   "fix": "大型矿池（按挖矿集中度上限估算）"
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 246,
-   "problem": "“出块集中在少数大型矿池的程度” makes the label a measure of how much block production is concentrated in a few large pools. The source labels the miner grouping under the upper bound; it does not restrict the measure to a few identified pools.",
-   "fix": "大型矿工群体（上界）"
+   "segment": 261,
+   "problem": "“大型矿工群体（下界）” can be read as a group of individually large miners and leaves the quantity being bounded unnamed.",
+   "fix": "大型矿池（按挖矿集中度下限估算）"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 248,
-   "problem": "“区块（成批处理的交易）” describes transactions that undergo batch processing, rather than explaining that a block is a batch of transactions. That distinction matters when the alt text is read on its own.",
-   "fix": "比特币区块（每个区块是一批交易）"
+   "segment": 263,
+   "problem": "“大型矿工群体（上界）” can be read as a group of individually large miners and leaves the quantity being bounded unnamed.",
+   "fix": "大型矿池（按挖矿集中度上限估算）"
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 251,
-   "problem": "“出块集中在少数大型矿池的程度” changes the lower-bound miner-group label into a measure restricted to a few large pools.",
-   "fix": "大型矿工群体（下界）"
+   "segment": 271,
+   "problem": "“从左到右，区块比前一个周期来得更慢……；向上，手续费费率中位数上升” does not clearly tell a standalone reader that the axes show the direction and size of changes within each pair. It can be read as saying that all pairs show a slowdown and a fee-rate increase.",
+   "fix": "每个点代表一对连续的周期。点越靠右，表示相对前一周期，日均区块数降得越多或增得越少；点越靠上，表示手续费费率中位数升得越多或降得越少。"
   },
   {
    "id": "F17",
    "severity": "major",
-   "segment": 252,
-   "problem": "“出块集中在少数大型矿池的程度” changes the upper-bound miner-group label into a measure restricted to a few large pools.",
-   "fix": "大型矿工群体（上界）"
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 261,
-   "problem": "“出块集中在少数大型矿池的程度” changes the lower-bound miner-group label into a measure restricted to a few large pools.",
-   "fix": "大型矿工群体（下界）"
-  },
-  {
-   "id": "F19",
-   "severity": "major",
-   "segment": 263,
-   "problem": "“出块集中在少数大型矿池的程度” changes the upper-bound miner-group label into a measure restricted to a few large pools.",
-   "fix": "大型矿工群体（上界）"
-  },
-  {
-   "id": "F20",
-   "severity": "major",
-   "segment": 271,
-   "problem": "“区块更慢” can be read as individual blocks taking longer to process. The chart compares how frequently blocks arrived.",
-   "fix": "In the heading, use “<b>区块生成较慢时，手续费较高。</b>”. In the later summary, use “区块生成较慢时，手续费也较高。”"
-  },
-  {
-   "id": "F21",
-   "severity": "major",
    "segment": 274,
-   "problem": "“哪些交易被纳入区块” describes the outcome rather than the selection mechanism. “矿工有意少提供一部分区块空间” adds a specific actor to a list that does not name one.",
-   "fix": "在这里，出价、筛选纳入区块的交易，以及限制区块空间的供给，都是可能的机制"
-  },
-  {
-   "id": "F22",
-   "severity": "critical",
-   "segment": 274,
-   "problem": "“没有直接观测” leaves open whether any mechanism was observed indirectly. The English says none was observed.",
-   "fix": "本研究没有观测到其中任何一种机制。"
+   "problem": "“便宜的一端” does not tell readers that the comparison is between fee-rate levels, not total transaction fees. “限制区块空间的供给” can mean a general capacity limit rather than withholding available space.",
+   "fix": "一种解读是通常的供给紧张：区块供应紧张时，手续费费率上升，其中低费率端升幅最大。出价、筛选哪些交易能纳入区块，以及留出一部分可用的区块空间不予使用，都可能是造成这一结果的机制；本研究没有观测到其中任何一种。"
   }
  ],
  "could_not_verify": [
-  "The exact statistic abbreviated as “relative-fullness” in segment 136 is not defined in the supplied excerpts, so I could not verify whether “满载分组斜率相对差异” is the correct expansion.",
-  "Whether glossary terms were explained at their first use on the full page cannot be verified from the follow-up excerpts."
+  "Segment 136: The supplied excerpts do not define the relative-fullness interval, so they do not establish whether it is specifically an interval for a relative difference in slopes."
  ],
  "responses": {},
  "scope_segments": [
-  2,
-  10,
-  23,
-  24,
-  25,
-  30,
-  34,
-  51,
-  53,
-  68,
   87,
   95,
   136,
   141,
   151,
-  156,
   164,
   197,
   235,
-  237,
-  238,
   239,
-  240,
   242,
   245,
   246,
@@ -222,7 +172,6 @@
   252,
   261,
   263,
-  269,
   271,
   274
  ]
