@@ -202,6 +202,18 @@ SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/gloss
               '/contact/', '/privacy/', '/terms/', '/licence/', '/media-kit/', '/support/', '/podcast/', '/ai/', '/verify/',
               '/research/open-questions/', '/research/extraction/')
 
+def _question_pages():
+    """/questions/ and one answer page per entry of questions.json (founder, Dec 23, 2026: every new page goes into the
+    translation queue). The pages exist in dist only once the question layer is live (questions.json pages_live, or the
+    TEN_QUESTIONS_PREVIEW preview), so while it is off source_doc finds no English page and `todo` skips them."""
+    try:
+        with open(os.path.join(ROOT, 'questions.json'), encoding='utf-8') as f: data = json.load(f)
+    except (OSError, ValueError): return ()
+    ids = sorted(e['id'] for e in data.get('studies', {}).values() if e.get('id'))
+    return ('/questions/',) + tuple('/questions/' + (i[2:] if i.startswith('q-') else i) + '/' for i in ids)
+
+SITE_PAGES = SITE_PAGES + _question_pages()
+
 def strip_keep(doc):
     """The page with every kept block replaced by an empty numbered slot (a block element, so it never joins a segment)."""
     n = iter(range(10 ** 6))
