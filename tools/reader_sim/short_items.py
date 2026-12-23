@@ -230,13 +230,16 @@ def packed(items, size=20, kinds=None):
 
 def briefs(items, folder, size=20, n=6, seed=20261220, kinds=None):
     os.makedirs(folder, exist_ok=True)
-    tpl = open(os.path.join(HERE, 'brief_short.txt'), encoding='utf-8').read()
+    tpl_main = open(os.path.join(HERE, 'brief_short.txt'), encoding='utf-8').read()
+    tpl_little = open(os.path.join(HERE, 'brief_short_little.txt'), encoding='utf-8').read()
     readers = '\n'.join(personas.draw(n, seed))
     _dump(items, os.path.join(folder, 'items.json'))
     paths = []
     for b, chunk in enumerate(packed(items, size, kinds), 1):
         name = f'batch_{b:03d}'
         block = '\n\n'.join(f'Q{i}  [{KINDS.get(it["kind"], it["kind"])}]\n{it["text"]}' for i, it in enumerate(chunk, 1))
+        # answer pages are read by people who know a little Bitcoin (founder, Dec 23, 2026), everything else by total newcomers
+        tpl = tpl_little if all(it['kind'] == 'answer_page' for it in chunk) else tpl_main
         txt = tpl.replace('{READERS}', readers).replace('{NREADERS}', str(n)).replace('{ITEMS}', block) \
                  .replace('{OUT}', os.path.join(folder, f'out_{name}.json'))
         open(os.path.join(folder, name + '.txt'), 'w', encoding='utf-8').write(txt)
