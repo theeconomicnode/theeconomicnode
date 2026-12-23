@@ -29,6 +29,13 @@ on:
         description: 'Also submit new review batches now (normally once a day)'
         type: boolean
         default: false
+      direct:
+        description: 'With submit: send the reviews directly at full price (no batch, results in minutes; founder, Dec 23, 2026)'
+        type: boolean
+        default: false
+      max_usd:
+        description: 'With direct: stop sending when this many dollars of reviews are written in the run'
+        default: '60'
 permissions:
   contents: write
   pull-requests: read
@@ -77,6 +84,8 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
           GH_TOKEN: ${{ github.token }}
+          DIRECT: ${{ github.event_name == 'workflow_dispatch' && inputs.direct }}
+          MAX_USD: ${{ github.event_name == 'workflow_dispatch' && inputs.max_usd || '60' }}
           SUBMIT: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
         run: |
           git config user.name "github-actions[bot]"
@@ -93,7 +102,14 @@ jobs:
               if ! git diff --quiet origin/main...HEAD -- content studies studies.json; then
                 echo "Not submitted: this branch changes the English; it is reviewed once that edit is approved and merged."
               else
-                python3 tools/translate/review.py submit --changed-since origin/main
+                if [ "$DIRECT" = true ]; then
+                  left=$(awk -v m="$MAX_USD" -v s="${SPENT:-0}" 'BEGIN{printf "%.2f", m-s}')
+                  python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" | tee /tmp/direct.log
+                  SPENT=$(awk -v s="${SPENT:-0}" '/^DIRECT_SPEND/{s+=$2} END{printf "%.2f", s}' /tmp/direct.log)
+                  echo "Direct spend so far in this run: \$$SPENT of \$$MAX_USD"
+                else
+                  python3 tools/translate/review.py submit --changed-since origin/main
+                fi
               fi
             fi
             git add translations
