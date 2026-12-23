@@ -3147,7 +3147,7 @@ def finish_study_pages():
             doc = open(f, encoding='utf-8').read(); new = label.sub(r'\1', doc)
             # (3) The site footer as it is today, not as it was when the page was signed (site chrome, not study text).
             new = re.sub(r'<footer>.*?</footer>', lambda m: footer(), new, count=1, flags=re.S)
-            new = add_read_time(standard_version_line(new))
+            new = move_listen_up(add_read_time(standard_version_line(new)))
             if os.path.relpath(f, DIST) == os.path.join('research', s['slug'], 'index.html'):
                 lr = last_revised(sj, s.get('date'))
                 new = re.sub(r' · Last reassessed [A-Z][a-z]+ \d{1,2}, \d{4}', f' · Last revised {long_date(lr)}' if lr else '', new, count=1)
@@ -3184,6 +3184,19 @@ def read_minutes(doc):
     t = re.sub(r'<details class="toc">.*?</details>', ' ', t, flags=re.S)
     t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
     return max(1, round(len(re.findall(r"[^\W_][\w'’-]*", t)) / READ_WPM))
+
+LISTEN_BLOCK = re.compile(r'<!--tr--><details class="listen">.*?</details><!--/tr-->\n?(?:<!--tr--><p class="shared[^>]*>.*?</p><!--/tr-->\n?)?', re.S)
+
+def move_listen_up(doc):
+    """Listen player directly under the "N-minute read" line on every study page (founder, Dec 23, 2026), before the
+    standfirst and the lede. Display only: the block is already skipped by translations (<!--tr-->), so no segment changes."""
+    m = LISTEN_BLOCK.search(doc)
+    r = re.search(r'<p class="readtime[^>]*>[^<]*</p><!--/tr-keep-->', doc)
+    if not m or not r or m.start() < r.end(): return doc
+    block = m.group(0)
+    doc = doc[:m.start()] + doc[m.end():]
+    r = re.search(r'<p class="readtime[^>]*>[^<]*</p><!--/tr-keep-->', doc)
+    return doc[:r.end()] + '\n' + block.rstrip('\n') + doc[r.end():]
 
 def add_read_time(doc):
     """"N-minute read" under a study's title. Kept as it is by the translations (<!--tr-keep:inline-->), so no
