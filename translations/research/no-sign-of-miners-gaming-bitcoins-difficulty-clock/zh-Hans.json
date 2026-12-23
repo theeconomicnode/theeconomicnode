@@ -5,7 +5,7 @@
   {
    "kind": "title",
    "en": "Bitcoin&#x27;s miners could slow it down together. Did they?",
-   "tr": "比特币的矿工有能力联手放慢出块。他们这样做了吗？"
+   "tr": "如果比特币矿工联手，就可能让新区块出现得更慢。他们这样做了吗？"
   },
   {
    "kind": "description",
@@ -20,12 +20,12 @@
   {
    "kind": "text",
    "en": "Bitcoin's miners could slow it down together. Did they?",
-   "tr": "比特币的矿工有能力联手放慢出块。他们这样做了吗？"
+   "tr": "如果比特币矿工联手，就可能让新区块出现得更慢。他们这样做了吗？"
   },
   {
    "kind": "text",
    "en": "Bitcoin's rules give its miners a shared incentive. If they all slowed down just before the two-weekly adjustment, mining would get easier for every one of them. We checked the network-wide timing. On average, we found no slowdown, and no push on recorded times, big enough to matter.",
-   "tr": "比特币的规则给了矿工一个共同的动机。如果他们都在每两周一次的调整临近前放慢，每一位矿工的挖矿都会变得更容易。我们检查了全网的出块时间。平均而言，我们没有发现大到有意义的放慢，也没有发现大到有意义的对记录时间的推后。"
+   "tr": "比特币的规则给矿工提供了共同的激励。如果他们都在每两周一次的调整临近前放慢，每一位矿工的挖矿都会变得更容易。我们检查了全网的出块节奏和区块所标的时间。平均而言，我们没有发现大到有意义的放慢，也没有发现大到有意义的所标时间推后。"
   },
   {
    "kind": "text",
@@ -125,7 +125,7 @@
   {
    "kind": "text",
    "en": "Bitcoin transaction batches ran 1.4% slower than usual on the last of 14 days",
-   "tr": "比特币出新区块的速度，在 14 天中的最后一天比平常慢了 1.4%"
+   "tr": "在 14 天中的最后一天，比特币成批记录交易的节奏比平常慢了 1.4%"
   },
   {
    "kind": "text",
@@ -240,7 +240,7 @@
   {
    "kind": "text",
    "en": "Bitcoin's end-of-stretch blocks ran 32 to 131 seconds behind",
-   "tr": "比特币每两周末尾的区块，所标时间比预期晚 32 至 131 秒"
+   "tr": "比特币两周周期末尾的区块，所标时间比预期晚 32 至 131 秒"
   },
   {
    "kind": "text",
@@ -455,7 +455,7 @@
   {
    "kind": "text",
    "en": "<b>Exact times.</b> A block's time may be set up to about two hours ahead of the network's clock, and may run behind. That allowance is not a measured error, and errors at the two ends of a day need not cancel.",
-   "tr": "<b>精确的时间。</b>区块所标的时间最多可比网络时钟晚约两小时，也可能比网络时钟早。这个容许范围不是测得的误差，一天两端的误差也不一定相互抵消。"
+   "tr": "<b>精确的时间。</b>区块所标的时间可以在网络时钟所示的时刻之后，最多超前约两小时；也可能在网络时钟所示的时刻之前。这个容许范围不是测得的误差，一天两端的误差也不一定相互抵消。"
   },
   {
    "kind": "text",
@@ -495,7 +495,7 @@
   {
    "kind": "text",
    "en": "Not obviously. As an illustration, a last day 5% slower would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. That is not the size of the measured effect. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In <a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman's model</a> a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.",
-   "tr": "是否划算并不明显。作为说明：最后一天若慢 5%，在其他条件不变时，会使下一次难度降低约 0.36%，于是每单位工作在两周内会多找到一点区块。这不是实测影响的大小。关闭机器的矿工放弃了停机期间本可挖到的区块，而大部分好处归其他所有人。在 <a href=\"https://arxiv.org/abs/1902.03899\">Goren 和 Spiegelman 的模型</a>中，一个足够大的矿工仍可能单独行动而占优。本研究衡量的是平均而言发生了什么，而不是这样做是否划算。"
+   "tr": "是否划算并不明显。作为说明：最后一天若慢 5%，在其他条件不变时，会使下一次难度降低约 0.36%，因此，在接下来的两周里，投入同样多的计算工作，能挖到的区块会略多一些。这不是实测影响的大小。关闭机器的矿工放弃了停机期间本可挖到的区块，而大部分好处归其他所有人。在 <a href=\"https://arxiv.org/abs/1902.03899\">Goren 和 Spiegelman 的模型</a>中，算力足够大的矿工即使独自采取这种做法，也可能得大于失。本研究衡量的是平均而言发生了什么，而不是这样做是否划算。"
   },
   {
    "kind": "text",
@@ -505,7 +505,7 @@
   {
    "kind": "text",
    "en": "This study cannot say. <a href=\"https://bips.dev/54\">BIP 54</a> is proposed to close the time-warp attack by miners with most of the computing power, which could drive difficulty down over many periods; this study does not test that attack or whether the proposal would work. We measured the network-wide average timing across the tested periods and found no meaningful average push.",
-   "tr": "本研究无法回答。<a href=\"https://bips.dev/54\">BIP 54</a> 被提议用来堵上由掌握多数算力的矿工发动的时间扭曲攻击，这种攻击可能在许多个周期里把难度压低；本研究不检验这种攻击，也不检验这项提议是否有效。我们衡量了受检各周期的全网平均时间，没有发现区块所标时间平均偏晚到有意义的程度。"
+   "tr": "本研究无法回答。<a href=\"https://bips.dev/54\">BIP 54</a> 被提议用来堵上由掌握多数算力的矿工发动的时间扭曲攻击，这种攻击可能在许多个周期里把难度压低；本研究不检验这种攻击，也不检验这项提议是否有效。我们用受检周期的数据衡量了全网的平均出块节奏和区块所标时间的平均偏移，没有发现幅度大到足以产生实质影响的平均推后。"
   },
   {
    "kind": "text",
@@ -515,7 +515,7 @@
   {
    "kind": "text",
    "en": "The block data run through December 12, 2026, the tested half ends on November 27, 2026, and the results are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.",
-   "tr": "区块数据截至 2026 年 12 月 12 日，受检的那一半截至 2026 年 11 月 27 日，结果已固定。如果以后用更新的区块重新运行，结果会作为带日期的更新单独报告；如果结果有变，会成为新版本，本版本保留。"
+   "tr": "区块数据截至 2026 年 12 月 12 日，受检的那一半截至 2026 年 11 月 27 日，结果已固定。如果日后纳入后来产生的区块重新分析，将以注明日期的更新单独报告结果；如果结果有变化，将另发新版本，并保留本版本。"
   },
   {
    "kind": "attr",
@@ -535,7 +535,7 @@
   {
    "kind": "text",
    "en": "When blocks come slower near the end of a period for reasons miners do not control, do fees rise the way they do after other slowdowns? <span class=\"muted\">With <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>.</span>",
-   "tr": "当区块在周期末因矿工无法控制的原因而变慢时，手续费是否会像其他放慢之后那样上升？<span class=\"muted\">参见 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [比特币曾有过出块较慢的时候。那些时候手续费上涨了吗？]。</span>"
+   "tr": "如果接近周期末尾时，出块因矿工无法控制的原因而放缓，手续费会像其他出块放缓之后那样上涨吗？<span class=\"muted\">参见 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [比特币曾有过出块较慢的时候。那些时候手续费上涨了吗？]。</span>"
   },
   {
    "kind": "attr",
@@ -605,7 +605,7 @@
   {
    "kind": "text",
    "en": "Data: header time of every block 1 to 979,892 from our own node. Difficulty periods e = height ÷ 2,016, periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); periods 0 to 15 had difficulty at its floor and 486 was incomplete. Split before any look: odd periods 17 to 485 for exploration (235), even periods 16 to 484 for confirmation (235; blocks to 977,759, November 27, 2026, closed by block 977,760). Each period's measures also use the first block of the next period, which belongs to the other half, so the two halves share their boundary timestamps: no even-period result was computed before the freeze, but even-period data were not physically withheld. H1: per period, 14 windows of 144 block intervals; end excess = ln of the last window's duration minus a straight line fitted to windows 9 to 13 at window 14; placebo = the same for window 7 from windows 2 to 6; D1 = end excess − placebo. (Windows are numbered 1 to 14 here. The frozen protocol and code number them 0 to 13, so their \"window 6 from windows 1 to 5\" is this page's window 7 from windows 2 to 6, and their last window 13 is window 14. The definitions are identical.) The frozen protocol also dates <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> to 2024; the paper appeared in 2026 (<i>Quantitative Finance</i> 26(2), 213–233). That citation slip changes no test. H2: last block h of the period, retarget ratio from the consensus rule (1,209,600 s ÷ period span, clamped to ¼–4); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ ratio) ÷ 2, the forward shift of t<sub>h</sub>; D2 = S minus the same quantity (unscaled) averaged over the period's blocks 1 to h−2 (positions counted from 0 at the period's first block, so h = 2,015). S is a proxy in seconds, not a measured clock change: at a fixed ratio r, one second added to t<sub>h</sub> moves S by (1 + 1/r) ÷ 2 seconds, and r itself is computed from t<sub>h</sub>. The ratio is computed from header times and the consensus rule, not read from the difficulty targets in block headers, which we did not check; no confirmation period hit the ¼–4 clamp (one exploration period did). The code floors any non-positive window duration at one second; no window in either half needed it. Estimates are means over periods; 95% intervals by percentile bootstrap over periods (10,000 resamples, seed 19). Thresholds: H1 ln 1.05, H2 600 s. Results (confirmation): H1 D1 = 0.0155 (95% interval −0.0074 to 0.0386), 1.6% slower, ruled out; H2 D2 = 74 s (18 to 132 s), ruled out. Exploration: H1 −0.0080, H2 −48 s, both would read ruled out.",
-   "tr": "数据：我们自己节点上区块 1 至 979,892 的每个区块的区块头时间。难度周期 e = 高度 ÷ 2,016，周期 16 至 485（区块 32,256 至 979,775，2009 年 12 月 30 日至 2026 年 12 月 12 日；区块 979,776 结束最后一个周期）；周期 0 至 15 的难度处于下限，486 不完整。在查看任何数据之前划分：奇数周期 17 至 485 用于探索（235 个），偶数周期 16 至 484 用于确认（235 个；区块至 977,759，2026 年 11 月 27 日，由区块 977,760 结束）。每个周期的度量还用到下一个周期的第一个区块，它属于另一半，所以两半共享边界时间戳：冻结之前没有计算任何偶数周期的结果，但偶数周期的数据并没有被实际隔离。H1：每个周期取 14 个窗口，每个窗口 144 个区块间隔；末期超额 = 最后一个窗口用时的自然对数（ln），减去用窗口 9 至 13 拟合的直线在窗口 14 处的值；安慰剂 = 对窗口 7 做同样的计算，用窗口 2 至 6 拟合；D1 = 末期超额 − 安慰剂。（这里窗口编号为 1 至 14。冻结的方案和代码编号为 0 至 13，所以它们的“由窗口 1 至 5 得到窗口 6”就是本页的由窗口 2 至 6 得到窗口 7，它们的最后窗口 13 就是窗口 14。定义相同。）冻结的方案还把 <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> 的时间写成 2024 年；该论文发表于 2026 年（<i>Quantitative Finance</i> 26(2), 213–233）。这一引用笔误不改变任何检验。H2：周期的最后一个区块 h，由共识规则得到的重置比值（1,209,600 秒 ÷ 周期跨度，限制在 ¼–4 之间）；S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ 比值) ÷ 2，即 t<sub>h</sub> 偏晚幅度的代理量；D2 = S 减去同一量（未缩放）在该周期区块 1 至 h−2 上的平均值（位置从周期第一个区块起从 0 计数，所以 h = 2,015）。S 是以秒计的代理量，不是测得的时钟变化：在固定比值 r 下，给 t<sub>h</sub> 增加一秒会使 S 移动 (1 + 1/r) ÷ 2 秒，而 r 本身由 t<sub>h</sub> 算出。比值依据区块头时间和共识规则计算，不是读取区块头中的难度目标，后者我们没有核查；确认周期中没有一个触及 ¼–4 的限制（有一个探索周期触及）。代码把任何非正的窗口用时下限设为一秒；两半都没有窗口需要这样处理。估计值是各周期的均值；95% 区间是对周期做的百分位自助法（10,000 次重抽样，种子 19）。门槛：H1 为 ln 1.05，H2 为 600 秒。结果（确认）：H1 D1 = 0.0155（95% 区间 −0.0074 至 0.0386），慢 1.6%，已排除；H2 D2 = 74 秒（18 至 132 秒），已排除。探索：H1 −0.0080，H2 −48 秒，均会读作已排除。"
+   "tr": "数据：我们自己节点上区块 1 至 979,892 的每个区块的区块头时间。难度周期 e = 高度 ÷ 2,016，周期 16 至 485（区块 32,256 至 979,775，2009 年 12 月 30 日至 2026 年 12 月 12 日；区块 979,776 结束最后一个周期）；周期 0 至 15 的难度处于下限，486 不完整。在查看任何数据之前划分：奇数周期 17 至 485 用于探索（235 个），偶数周期 16 至 484 用于确认（235 个；区块至 977,759，2026 年 11 月 27 日，由区块 977,760 结束）。每个周期的度量还用到下一个周期的第一个区块，它属于另一半，所以两半共享边界时间戳：冻结之前没有计算任何偶数周期的结果，但偶数周期的数据并没有被实际隔离。H1：每个周期取 14 个窗口，每个窗口 144 个区块间隔；末期超额 = 最后一个窗口用时的自然对数（ln），减去用窗口 9 至 13 拟合的直线在窗口 14 处的值；安慰剂 = 对窗口 7 做同样的计算，用窗口 2 至 6 拟合；D1 = 末期超额 − 安慰剂。（这里窗口编号为 1 至 14。冻结的方案和代码编号为 0 至 13，所以它们的“由窗口 1 至 5 得到窗口 6”就是本页的由窗口 2 至 6 得到窗口 7，它们的最后窗口 13 就是窗口 14。定义相同。）冻结的方案还把 <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> 的时间写成 2024 年；该论文发表于 2026 年（<i>Quantitative Finance</i> 26(2), 213–233）。这一引用笔误不改变任何检验。H2：周期的最后一个区块 h，由共识规则得到的重置比值（1,209,600 秒 ÷ 周期跨度，限制在 ¼–4 之间）；S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ 比值) ÷ 2，即 t<sub>h</sub> 偏晚幅度的代理量；D2 = S 减去同一量（未缩放）在该周期区块 1 至 h−2 上的平均值（位置从周期第一个区块起从 0 计数，所以 h = 2,015）。S 是以秒计的代理量，不是测得的时钟变化：在固定比值 r 下，给 t<sub>h</sub> 增加一秒会使 S 移动 (1 + 1/r) ÷ 2 秒，而 r 本身由 t<sub>h</sub> 算出。比值依据区块头时间和共识规则计算，不是读取区块头中的难度目标，后者我们没有核查；确认周期中没有一个触及 ¼–4 的限制（有一个探索周期触及）。代码把任何非正的窗口用时下限设为一秒；两半都没有窗口需要这样处理。估计值是各周期的均值；95% 区间是对周期做的百分位自助法（10,000 次重抽样，种子 19）。门槛：H1 为 ln 1.05，H2 为 600 秒。结果（确认）：H1 D1 = 0.0155（95% 区间 −0.0074 至 0.0386），慢 1.6%；判定为已排除所设定的效应。H2 D2 = 74 秒（18 至 132 秒）；判定为已排除所设定的效应。探索：H1 −0.0080，H2 −48 秒；若按同一规则解读，均会判为已排除所设定的效应。"
   },
   {
    "kind": "text",
@@ -615,7 +615,7 @@
   {
    "kind": "text",
    "en": "<span class=\"label\">Research outcome</span> <b>H1 ruled out; H2 ruled out.</b> For each test the whole 95% interval lies below the smallest economically meaningful effect fixed and timestamped before the confirmation results were computed (the recorded order does not show that nobody looked at the confirmation data). The protocol reads that as evidence against the specified average effect, not merely \"no effect detected\", because each test could detect effects well below that size.",
-   "tr": "<span class=\"label\">研究结果</span> <b>H1 已排除；H2 已排除。</b>对每项检验而言，整个 95% 区间都低于在确认结果算出之前固定并加盖时间戳的最小有经济意义的影响（记录下来的先后顺序并不表明没有人看过确认数据）。方案把它解读为反对“存在所设定的平均影响”的证据，而不只是“没有检测到影响”，因为每项检验可检出的影响幅度都远小于该大小。"
+   "tr": "<span class=\"label\">研究结果</span> <b>H1 已排除；H2 已排除。</b>对每项检验而言，整个 95% 区间都低于在确认结果算出之前固定并加盖时间戳的最小有经济意义的影响（记录下来的先后顺序并不表明没有人看过确认数据）。方案把它解读为反对“存在所设定的平均影响”的证据，而不只是“没有检测到影响”，因为每项检验都有能力检出幅度远小于该大小的影响。"
   },
   {
    "kind": "text",
@@ -635,7 +635,7 @@
   {
    "kind": "text",
    "en": "<b>Detection capability</b> (a benchmark of 2.8 standard errors, an approximate benchmark for 80% power, not an exact power figure for the decision rules): the frozen protocol states 3.2% (0.032 in logs; 3.3% when converted exactly) for H1 and 78 s for H2, computed from the exploration half's spread before the freeze. The frozen analysis also reports the same figure from the confirmation half's own spread: 3.4% (0.033 in logs) and 80 s. Both pairs are well below the thresholds; the difference is the two halves' spread, not a change of method.",
-   "tr": "<b>检测能力</b>（以 2.8 个标准误为基准，这是约 80% 统计功效的近似基准，不是判定规则的精确功效数字）：冻结的方案给出 H1 为 3.2%（对数为 0.032；精确换算为 3.3%），H2 为 78 秒，依据是冻结之前探索半的离散程度算出。冻结的分析还给出依据确认半自身离散程度、按同样方法算出的检测能力：3.4%（对数为 0.033）和 80 秒。两组数字都远低于门槛；差别来自两半的离散程度，而不是方法的改变。"
+   "tr": "<b>检测能力</b>（以 2.8 个标准误为基准，这是约 80% 统计功效的近似基准，不是判定规则的精确功效数字）：冻结的方案给出 H1 为 3.2%（对数为 0.032；精确换算为 3.3%），H2 为 78 秒。这些数值是在方案冻结前根据探索半的离散程度算出的。冻结的分析还给出依据确认半自身离散程度、按同样方法算出的检测能力：3.4%（对数为 0.033）和 80 秒。两组数字都远低于门槛；差别来自两半的离散程度，而不是方法的改变。"
   },
   {
    "kind": "text",
@@ -705,7 +705,7 @@
   {
    "kind": "text",
    "en": "<b>Exact times.</b> A block's time may be set up to about two hours ahead of the network's clock, and may run behind. That allowance is not a measured error, and errors at the two ends of a day need not cancel.",
-   "tr": "<b>精确的时间。</b>区块所标的时间最多可比网络时钟晚约两小时，也可能比网络时钟早。这个容许范围不是测得的误差，一天两端的误差也不一定相互抵消。"
+   "tr": "<b>精确的时间。</b>区块所标的时间可以在网络时钟所示的时刻之后，最多超前约两小时；也可能在网络时钟所示的时刻之前。这个容许范围不是测得的误差，一天两端的误差也不一定相互抵消。"
   },
   {
    "kind": "text",
@@ -750,7 +750,7 @@
   {
    "kind": "text",
    "en": "<b>A check you can make without our files:</b> header times are public. Any block explorer shows the times of the last block of a period (height divisible by 2,016, minus one) and of its two neighbours. These give the gaps into and out of the last block, but not the whole timestamp measure: that also uses the period's first block time (for the difficulty ratio) and an average over the period's blocks 1 to 2,013 (counted from 0 at its first block), so three times cannot reproduce it. The published code does.",
-   "tr": "<b>不用我们的文件也能做的核对：</b>区块头时间是公开的。任何区块浏览器都能显示一个周期最后一个区块（区块高度等于 2,016 的某个整数倍减一）及其前后两个相邻区块的时间。由此可得进入和离开最后一个区块的间隔，但得不出完整的时间戳度量：它还用到该周期第一个区块的时间（用于难度比值）和该周期区块 1 至 2,013 的平均值（从周期第一个区块起从 0 计数），所以仅凭三个时间无法复现。已发布的代码可以。"
+   "tr": "<b>不用我们的文件也能做的核对：</b>区块头时间是公开的。任何区块浏览器都能显示一个周期最后一个区块（区块高度等于 2,016 的某个整数倍减一）及其前后两个相邻区块的时间。由此可算出最后一个区块与前、后相邻区块之间的两个时间间隔，但得不出完整的时间戳度量：计算还需要该周期第一个区块的时间（用于难度比值），以及该周期区块 1 至 2,013 各自对应的度量值的平均（从周期第一个区块起从 0 计数），所以仅凭三个时间无法复现。已发布的代码可以。"
   },
   {
    "kind": "text",
@@ -1075,7 +1075,7 @@
   {
    "kind": "text",
    "en": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> showed in a model that a large enough miner could profit from switching off for part of each period to lower the next difficulty, and argued the strategy exposes coins to attacks; they did not look at chain data. <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> modeled miners who delay starting (\"mining gaps\") and, looking at Bitcoin's block times in 2022 and 2023, found no strategic gaps; they did not test the period boundary or timestamps. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> model when fee-dependent mining gaps would appear, finding none under 2026 conditions and gaps only after several more halvings. The <a href=\"https://bips.dev/54\">Consensus Cleanup proposal (BIP 54)</a> would limit how far the first block of a period can be dated before the last block of the previous one, which is proposed to close the time-warp attack by a majority of computing power; we do not test whether it would. We tested the period boundary directly, on both levers, in the 235 even-numbered eligible periods from December 30, 2009 to November 27, 2026 (the other half was explored first), with thresholds fixed in advance. Our search was not exhaustive, so we do not claim to be first.",
-   "tr": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> 在一个模型中表明，足够大的矿工可以通过在每个周期的一部分时间关闭机器来压低下一次难度而获利，并认为这种策略会使币（比特币中单独的一份）暴露于攻击之下；他们没有查看链上数据。<a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> 为矿工延迟开始挖矿所形成的“挖矿空档”建模，并查看了 2022 年和 2023 年比特币的区块时间，没有发现策略性的空档；他们没有检验周期边界或时间戳。<a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> 对依赖手续费的挖矿空档何时会出现建模，发现在 2026 年的条件下没有空档，只有在再经历数次减半之后才会出现。<a href=\"https://bips.dev/54\">共识清理提案（BIP 54）</a>会限制一个周期的第一个区块的时间最多可以比上一个周期最后一个区块早多少，这项提案旨在防范掌握多数算力的矿工发动的时间扭曲攻击；我们不检验它能否奏效。我们直接在两个杠杆上检验了周期边界，对象是 2009 年 12 月 30 日至 2026 年 11 月 27 日的 235 个偶数编号的符合条件周期（另一半先做了探索），门槛事先固定。我们的检索并不穷尽，所以不声称是第一个。"
+   "tr": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> 在一个模型中表明，足够大的矿工可以通过在每个周期的一部分时间关闭机器来压低下一次难度而获利，并认为这种策略会使币（比特币中单独的一份）暴露于攻击之下；他们没有查看链上数据。<a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> 为矿工延迟开始挖矿所形成的“挖矿空档”建模，并查看了 2022 年和 2023 年比特币的区块时间，没有发现策略性的空档；他们没有检验周期边界或时间戳。<a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> 对依赖手续费的挖矿空档何时会出现建模，发现在 2026 年的条件下没有空档，只有在再经历数次减半之后才会出现。<a href=\"https://bips.dev/54\">共识清理提案（BIP 54）</a>若获采纳，就会限制一个周期的第一个区块的时间最多可以比上一个周期最后一个区块早多少，这项提案旨在防范掌握多数算力的矿工发动的时间扭曲攻击；我们不检验它能否奏效。我们直接检验了周期边界处的两项指标（出块是否放缓，区块所标时间是否推后），对象是 2009 年 12 月 30 日至 2026 年 11 月 27 日的 235 个偶数编号的符合条件周期（另一半先做了探索），门槛事先固定。我们的检索并不穷尽，所以不声称是第一个。"
   },
   {
    "kind": "text",
@@ -1105,7 +1105,7 @@
   {
    "kind": "text",
    "en": "The catch is who pays. A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner, including the ones who kept working. Economists call this a collective-action problem: everyone would like the shared benefit, and nobody wants to pay for it. In <a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman's model</a> a large enough miner can still come out ahead acting alone.",
-   "tr": "问题在于谁来付出代价。关闭机器的矿工，会放弃机器闲置期间本可挖到的区块。随后挖矿变容易，所有矿工都能受益，包括一直在工作的矿工。经济学家称之为集体行动问题：每个人都想要共享的好处，却没有人愿意为它付出。在 <a href=\"https://arxiv.org/abs/1902.03899\">Goren 和 Spiegelman 的模型</a>中，一个足够大的矿工仍可能单独行动而占优。"
+   "tr": "问题在于谁来付出代价。关闭机器的矿工，会放弃机器闲置期间本可挖到的区块。随后挖矿变容易，所有矿工都能受益，包括一直在工作的矿工。经济学家称之为集体行动问题：每个人都想要共享的好处，却没有人愿意为它付出。在 <a href=\"https://arxiv.org/abs/1902.03899\">Goren 和 Spiegelman 的模型</a>中，算力足够大的矿工即使独自采取这种做法，也可能得大于失。"
   },
   {
    "kind": "text",
@@ -1130,7 +1130,7 @@
   {
    "kind": "text",
    "en": "Pushed to the extreme by miners with most of the computing power, this second lever becomes the \"time-warp\" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, is proposed to close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.",
-   "tr": "被掌握多数算力的矿工推到极端，第二个杠杆就成了“时间扭曲”攻击：整个周期里把时间标得较低，只把最后一个区块的时间远远往后标，使难度一个周期接一个周期地下降。一项被提议的规则修改，<a href=\"https://bips.dev/54\">共识清理（BIP 54）</a>，该提案旨在通过不允许周期的第一个区块所标的时间比其前一个区块所标的时间早两小时以上，来堵上这种攻击。对单个区块两小时的普通推后仍然允许。本研究衡量的是网络实际表现如何。它不检验掌握多数算力者发动的时间扭曲攻击是否可能。"
+   "tr": "被掌握多数算力的矿工推到极端，第二个杠杆就成了“时间扭曲”攻击：整个周期里把时间标得较低，只把最后一个区块的时间远远往后标，使难度一个周期接一个周期地下降。一项被提议的规则修改，<a href=\"https://bips.dev/54\">共识清理（BIP 54）</a>，该提案旨在通过不允许周期的第一个区块所标的时间比其前一个区块所标的时间早两小时以上，来堵上这种攻击。如果提案获采纳，通常情况下仍可将单个区块所标的时间往后设两小时。本研究衡量的是网络实际表现如何。它不检验掌握多数算力者发动的时间扭曲攻击是否可能。"
   },
   {
    "kind": "text",
@@ -1230,7 +1230,7 @@
   {
    "kind": "text",
    "en": "<b>How to read this:</b> each dot is an average over 235 two-week periods; the line is its 95% interval, the range of values consistent with the data. The dashed line at 100% is the smallest effect we decided in advance would matter. We read a specified effect as ruled out when the whole line stays left of it. The orange rows are the test; the grey rows are the other half of the periods, which we explored first. The two tests are measured differently (the slowdown in logs, the timestamp in seconds), so compare each dot only with its own bar. The shares are not comparisons of economic impact.",
-   "tr": "<b>如何解读：</b>每个点是 235 个两周周期的平均值；线是它的 95% 区间，即与数据相符的数值范围。100% 处的虚线是我们事先决定的会有意义的最小影响。当整条线都在它左边时，我们把所设定的影响读作已排除。橙色的行是检验；灰色的行是我们先探索的另一半周期。两项检验的度量方式不同（放慢用对数，时间戳用秒），所以每个点只能与该指标各自的门槛比较。这些比例不是经济影响的比较。"
+   "tr": "<b>如何解读：</b>每个点是 235 个两周周期的平均值；线是它的 95% 区间，即与数据相符的数值范围。100% 处的虚线是我们事先决定的会有意义的最小影响。当整条线都在它左边时，我们把所设定的影响读作已排除。橙色各行显示受检的那一半周期的结果；灰色各行显示我们先探索的另一半周期的结果。两项检验的度量方式不同（放慢用对数，时间戳用秒），所以每个点只能与该指标各自的门槛比较。这些比例不是经济影响的比较。"
   },
   {
    "kind": "text",
@@ -1365,12 +1365,12 @@
   {
    "kind": "text",
    "en": "<b>No meaningful slowdown before the reset.</b> each dot is one day of the period (144 blocks, measured by recorded times): the time they took, against a straight line through all fourteen days (which allows for computing power growing during the period). Above 0 means slower than trend. A collective slowdown before the reset would tend to lift the last dot, though the line, which includes that dot, absorbs part of the lift. The last day runs into the first block of the next period. This profile is descriptive and measures something different from the test: here the last day is compared with a line through all fourteen days, which the last day itself pulls up (+1.4%); in the test it is compared with the trend of the five days before it, minus the same measure taken mid-period (+1.6%). The dashed line at 5% is the test's bar, shown only for scale, not a decision rule for this dot.",
-   "tr": "<b>重置之前没有有意义的放慢。</b>每个点是周期中的一天（144 个区块，按记录时间度量）：这些区块所用的时间，对照一条用全部十四天拟合的直线（这种拟合允许周期内算力增长反映在趋势中）。高于 0 表示比趋势慢。重置前的集体放慢往往会抬高最后一个点，不过这条包含该点的直线会吸收一部分抬升。最后一天延伸到下一个周期的第一个区块。这个走势是描述性的，度量的东西与检验不同：这里用全部十四天的数据拟合一条直线，最后一天的用时相对这条线的偏差为 +1.4%，而该天的数据本身也会拉高这条线；检验中则是把它与之前五天的趋势比较，再减去周期中段的同一度量（+1.6%）。5% 处的虚线是检验的门槛，仅用于对照尺度，不是针对这个点的判定规则。"
+   "tr": "<b>重置之前没有有意义的放慢。</b>每个点是周期中的一天（144 个区块，按记录时间度量）：这些区块所用的时间，对照一条用全部十四天拟合的直线（这种拟合允许周期内算力增长反映在趋势中）。高于 0 表示比趋势慢。重置前的集体放慢往往会抬高最后一个点，不过这条包含该点的直线会吸收一部分抬升。最后一天延伸到下一个周期的第一个区块。这个走势是描述性的，度量的东西与检验不同：这里用全部十四天的数据拟合一条直线，最后一天的用时相对这条线的偏差为 +1.4%，而该天的数据本身也会拉高这条线；检验中则是把最后一天与之前五天的趋势比较，再减去周期中段按同样方法算出的差值；这样得到的检验结果是 +1.6%。5% 处的虚线是检验的门槛，仅用于对照尺度，不是针对这个点的判定规则。"
   },
   {
    "kind": "text",
    "en": "<b>The timestamp shift by era, against the bar.</b> each column averages the timestamp shift over the periods in one era of the tested half. The dashed line is 600 seconds. Every era sits far below it. The eras are descriptive, were not tested separately, and the earlier half gave different era figures. \"Later\" is measured against nearby recorded times, not true time.",
-   "tr": "<b>各时期的时间戳偏移，对照门槛。</b>每根柱子是受检那一半中一个时期各周期时间戳偏移的平均值。虚线是 600 秒。每个时期都远低于它。这些时期是描述性的，没有单独检验，而且先探索的那一半给出的各时期数字不同。“晚”是相对于附近的记录时间来衡量的，不是相对于真实时间。"
+   "tr": "<b>各时期的时间戳偏移，对照门槛。</b>每根柱子是受检那一半中一个时期各周期时间戳偏移的平均值。虚线是 600 秒。每个时期都远低于它。各时期的平均值只用于描述，各时期未单独接受检验，而且先探索的那一半给出的各时期数字不同。“晚”是相对于附近的记录时间来衡量的，不是相对于真实时间。"
   },
   {
    "kind": "text",
@@ -1405,7 +1405,7 @@
   {
    "kind": "text",
    "en": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across the 235 tested periods, the network-wide average timing showed no economically meaningful slowdown or timestamp push. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar, and we have not identified a cause.",
-   "tr": "按比特币的难度规则，如果矿工一起放慢，每位矿工都能共同受益，而这样做的人要自己承担成本。在 235 个受检周期中，全网平均时间没有显示出有经济意义的放慢或时间戳推后。唯一可测得的影响，即最后一个时间戳晚 74 秒，约为门槛的八分之一，我们没有找出原因。"
+   "tr": "按比特币的难度规则，如果矿工一起放慢，每位矿工都能共同受益，而这样做的人要自己承担成本。在 235 个受检周期中，全网平均时间没有显示出有经济意义的放慢或时间戳推后。唯一可测得的影响，即各周期最后一个区块所标的时间平均晚 74 秒，约为门槛的八分之一，我们没有找出原因。"
   },
   {
    "kind": "text",
@@ -1415,7 +1415,7 @@
   {
    "kind": "text",
    "en": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no network-wide average slowdown or timestamp push big enough to matter. It does not say an attack on that rule is impossible. The proposed time-warp fix, <a href=\"https://bips.dev/54\">BIP 54</a>, is aimed at that, and this study does not test it.",
-   "tr": "如果你持有或使用比特币，难度重置是让区块大约每十分钟出现一个的规则之一。本研究没有发现大到有意义的全网平均放慢或时间戳推后。它并没有说针对这条规则的攻击不可能。被提议的时间扭曲修复 <a href=\"https://bips.dev/54\">BIP 54</a> 就是针对这类攻击的，本研究并未检验这项修复。"
+   "tr": "如果你持有或使用比特币，难度重置是让区块大约每十分钟出现一个的规则之一。本研究没有发现大到有意义的全网平均放慢或时间戳推后。它并没有说针对这条规则的攻击不可能。被提议的时间扭曲修复 <a href=\"https://bips.dev/54\">BIP 54</a> 针对的正是时间扭曲攻击，本研究并未检验这项修复。"
   },
   {
    "kind": "text",
