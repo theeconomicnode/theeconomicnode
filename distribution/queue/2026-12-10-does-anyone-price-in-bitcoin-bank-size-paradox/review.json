@@ -1,6 +1,6 @@
 {
  "post": "2026-12-10-does-anyone-price-in-bitcoin-bank-size-paradox",
- "post_sha256": "b3d613e08e85366c29782d3121b1a6c4b597935bcc27c3b240e5faaabf387bd7",
+ "post_sha256": "8d2bcb0fbe48624de4d5b34172655a3fb0e7692a6d1f5203b9a131c6bb0dbd7d",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-23",
@@ -8,44 +8,44 @@
  "source_sha256": "a772edb58a72e7ad76a1bc5bf36f25a9dffda2ee5f4f28a8f2d34bfadaefd36b",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0593,
+ "cost_usd": 0.0569,
  "usage": {
-  "prompt_tokens": 35180,
-  "completion_tokens": 4829,
-  "total_tokens": 40009,
+  "prompt_tokens": 35201,
+  "completion_tokens": 4346,
+  "total_tokens": 39547,
   "prompt_tokens_details": {
    "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4415,
+   "reasoning_tokens": 4006,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold the Bluesky and Nostr cards: their period figures are yearly averages, not established shares of all amounts across each period.",
+ "verdict": "The large-amount comparison is supported, with no critical findings. The card’s recent average includes a partial year.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 4,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“In 2015–19: 21.5 of every 100; In 2022–26: 6.7 of every 100” presents the figures as shares of all amounts in each period. The study reports averages of yearly shares, not pooled period shares.",
-   "fix": "Write: “On average each year, 21.5 of every 100 in 2015–19; 6.7 of every 100 in 2022–26.”"
-  },
-  {
-   "id": "F2",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“In 2025, large bitcoin amounts” leads directly with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open with “A round $50 can look awkward in bitcoin.” Cut “We can see that.” to make room."
+   "problem": "The post opens directly with “In 2025, large bitcoin amounts” rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Start with “A round $50 can look awkward in bitcoin.” Cut “We can see that.”"
+  },
+  {
+   "id": "F2",
+   "severity": "note",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "The “2022–26” yearly average includes a partial 2026.",
+   "fix": "Add “2026 is partial” to the card’s date label."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered Bluesky and Nostr cards show the stated dots, labels and source line; only their alt text was supplied."
+  "The Bluesky and Nostr card artwork was not provided, so its visible labels, dot counts and source line could not be checked against the alt text."
  ],
  "responses": {}
 }
