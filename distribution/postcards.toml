@@ -1,5 +1,6 @@
 # Cards for queued bank posts. PICTURE cards (picture, title, sub, limit, rows) draw the post's own numbers and are the
 # standard since December 23, 2026 (founder: "the graphic should be the most interesting part of the post").
+# A card shows the study's most interesting finding as a picture; plain-sentence cards are retired for new posts.
 # Plain-sentence cards for queued bank posts (tools/distribute/postcards.py; social voice rule S4, founder Dec 20, 2026).
 # The big line is the post's own claim. Figures must be on the study's published page. `name` is static/social/<name>.png.
 
@@ -35,7 +36,20 @@ sentence = "On Bitcoin, the smallest coins were about 14 times as old when spent
 id = "2026-12-10-does-anyone-price-in-bitcoin-bank-size-paradox"
 slug = "does-anyone-price-in-bitcoin"
 name = "big-amounts-round"
-sentence = "In 2025, among Bitcoin amounts over $10,000, round bitcoin figures were far more common than round dollar ones."
+picture = "dots"
+title = "Round bitcoin amounts faded"
+sub = "In an average year, of every 100 small bitcoin amounts (under $100), how many were round in bitcoin's units"
+limit = "A clue to how an amount was set. Not to who set it, or what it paid for."
+[[card.rows]]
+label = "2015–19"
+value = 21.5
+big = "21.5"
+small = "of every 100, yearly average"
+[[card.rows]]
+label = "2022–26"
+value = 6.7
+big = "6.7"
+small = "of every 100, yearly average"
 
 [[card]]
 id = "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-year-after-year"
@@ -245,7 +259,22 @@ pale = true
 id = "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-discovery"
 slug = "bitcoins-six-confirmation-bunching-shrank-to-a-seventh"
 name = "one-hour-bump-faded"
-sentence = "Coins on Bitcoin used to be spent unusually often about an hour after arriving, but that has mostly faded."
+picture = "bars"
+scale = 30
+title = "The one-hour pattern in Bitcoin's record mostly faded"
+sub = "Coins spent at about an hour old: how many extra for every 100 expected"
+limit = "Coins, not people: a few services changing how they work could do this."
+[[card.rows]]
+label = "In 2015–18"
+value = 26
+big = "about 26"
+small = "extra for every 100"
+pale = true
+[[card.rows]]
+label = "In 2022–25"
+value = 4
+big = "about 4"
+small = "extra for every 100"
 
 [[card]]
 id = "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-bigger-coins-less"
@@ -263,4 +292,19 @@ sentence = "Spending coins on Bitcoin after an hour stands out a little by one m
 id = "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-people-stopped-waiting"
 slug = "bitcoins-six-confirmation-bunching-shrank-to-a-seventh"
 name = "coins-not-people-f17"
-sentence = "Bitcoin's record shows coins, not people. It can't show that anyone stopped waiting an hour."
+picture = "bars"
+scale = 30
+title = "The one-hour pattern in Bitcoin's record mostly faded"
+sub = "Coins spent at about an hour old: how many extra for every 100 expected"
+limit = "Coins, not people: a few services changing how they work could do this."
+[[card.rows]]
+label = "In 2015–18"
+value = 26
+big = "about 26"
+small = "extra for every 100"
+pale = true
+[[card.rows]]
+label = "In 2022–25"
+value = 4
+big = "about 4"
+small = "extra for every 100"
