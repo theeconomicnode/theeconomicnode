@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-video",
+ "post_sha256": "432b363144d0ec6f70f2e02e3f6950b5b5e8a98b7bbd1f77971ff3af462f1ec3",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-23",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7dbd6bc2bfae0bd8947a2640457223e1c9441258f68f3321e891e42eaf98bb84",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.0052,
+ "usage": {
+  "prompt_tokens": 26015,
+  "completion_tokens": 7331,
+  "total_tokens": 33346,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5923,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding is supported, but the video title and title card misstate the comparison. The social versions also need the limit in their first part.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "video title and title card",
+   "problem": "“Small coins carry far more fees than value” compares the amounts of fees and value. The study compares the small coins' share of all fees with their share of all bitcoin held; it does not establish that their fees exceed their value.",
+   "fix": "Use: “On Bitcoin, small coins carried a far bigger share of fees than of bitcoin held.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky and x, part 1",
+   "problem": "The finding has no limit sentence. The study cannot say who paid the fees or who owned the small coins.",
+   "fix": "Add: “Coins are not owners, so this does not show who paid.”"
+  }
+ ],
+ "could_not_verify": [
+  "The full narration and the three charts' rendered source lines, labels and units cannot be checked from the video alt text alone."
+ ],
+ "responses": {}
+}

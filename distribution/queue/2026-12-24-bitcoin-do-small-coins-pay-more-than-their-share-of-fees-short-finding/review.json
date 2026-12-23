@@ -1,0 +1,44 @@
+{
+ "post": "2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-short-finding",
+ "post_sha256": "6050b184424c80e154d1f497dd96af967415bccddf34d36230b698fd1427d279",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-23",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7dbd6bc2bfae0bd8947a2640457223e1c9441258f68f3321e891e42eaf98bb84",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.0052,
+ "usage": {
+  "prompt_tokens": 26015,
+  "completion_tokens": 7331,
+  "total_tokens": 33346,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5923,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The description's finding is supported, but the title compares fees and value rather than their shares.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "video title",
+   "problem": "“Small coins carry far more fees than value” compares the amounts of fees and value. The study compares the small coins' share of all fees with their share of all bitcoin held; it does not establish that their fees exceed their value.",
+   "fix": "Use: “On Bitcoin, small coins carried a far bigger share of fees than of bitcoin held.”"
+  }
+ ],
+ "could_not_verify": [
+  "The Short's full spoken and on-screen text, including whether it contains a limit, cannot be checked from the alt text alone.",
+  "The rendered chart's source line, labels and units cannot be checked from the alt text alone."
+ ],
+ "responses": {}
+}
