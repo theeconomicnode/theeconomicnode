@@ -60,6 +60,7 @@ import research_index as RINDEX  # noqa: E402
 import reading_paths as RPATHS
 import explorer as EXPLORER  # noqa: E402
 import questions as QUESTIONS  # noqa: E402
+import usdates as USD  # noqa: E402
 import glossary as GLOSSARY  # noqa: E402
 import corrections_plain as CORR_PLAIN  # noqa: E402
 EPISODES = []  # filled by build()
@@ -1101,7 +1102,11 @@ def timestamps_body():
     proofs = set(os.listdir(os.path.join(LEDGER, 'proofs'))) if os.path.isdir(os.path.join(LEDGER, 'proofs')) else set()
     def proof(h):
         return f'<a href="/methods/timestamps/proofs/{h}.ots" download>proof</a>' if f'{h}.ots' in proofs else 'pending'
-    def t(v): return e(v.replace('T', ' ').rstrip('Z')) if v else '–'
+    def t(v):
+        # "Dec 9, 2026 14:27" (U.S. compact form); the CSV downloads keep the ISO time
+        if not v: return '–'
+        day, _, clock = v.rstrip('Z').partition('T')
+        return e(f'{USD.short(day) or day} {clock}'.strip())
     body = ''.join(f'<tr><td><code title="{e(r["sha256"])}" style="white-space:nowrap">{e(r["sha256"][:8])}…</code></td><td>{t(r["frozen_utc"])}</td>'
                    f'<td>{t(r["first_run_utc"])}</td><td>{e(r["bitcoin_block"]) or "–"}</td><td>{t(r["block_time_utc"])}</td>'
                    f'<td>{e(label.get(r["stamp_vs_run"], r["stamp_vs_run"]))}</td><td>{proof(r["sha256"])}</td><td>{e(r["note"])}</td></tr>' for r in rows)
@@ -1415,7 +1420,7 @@ def measure_details(m, cur):
     grow as studies learn more about it."""
     e = html.escape
     rows = [(lab, cur.get(k) or m.get(k)) for k, lab in MEASURE_FIELDS]
-    out = ''.join(f'<p class="muted"><b>{lab}:</b> {e(v)}</p>' for lab, v in rows if v)
+    out = ''.join(f'<p class="muted"><b>{lab}:</b> {e(USD.rewrite(v))}</p>' for lab, v in rows if v)
     if m.get('sensitivities'): out += '<p class="muted"><b>Known sensitivities:</b></p><ul class="muted">' + ''.join(f'<li>{e(x)}</li>' for x in m['sensitivities']) + '</ul>'
     if m.get('alternatives'): out += '<p class="muted"><b>Alternative definitions:</b></p><ul class="muted">' + ''.join(f'<li>{e(x)}</li>' for x in m['alternatives']) + '</ul>'
     intro = next((x for x in REG['studies'] if x['slug'] == m.get('introduced_by')), None)
@@ -1666,7 +1671,6 @@ def corrections_body():
                 print(f'WARNING: corrections page: {s["slug"]} changelog entry {k} has a "why" no rule in tools/corrections_plain.py recognises: {c.get("why")!r}', file=sys.stderr)
                 why = ''
             items.append(f'<li><div class="cmeta"><b>{long_date(c["date"])}</b> · <span class="ctype">{e(label)}</span>'
-                         f'{" · version " + e(str(c["version"])) if c.get("version") else ""}'
                          + (' · <b class="caff">Affects the conclusion</b>' if c.get('affects_conclusion') else
                             ('' if k == fr else ' · does not affect the conclusion')) + '</div>'
                          f'<p>{e(ptext)}'
@@ -1684,7 +1688,7 @@ def corrections_body():
     if general:
         parts.append(f'<details class="cstudy" id="other"><summary><span class="ctitle">Other corrections</span><span class="csum">{len(general)}</span></summary>'
                      '<ul class="corrections">' + ''.join(
-            f'<li><div class="cmeta"><b>{long_date(c["date"]) if c.get("date") else ""}</b> · <span class="ctype">Correction</span></div><p>{e(c["text"])}</p></li>'
+            f'<li><div class="cmeta"><b>{long_date(c["date"]) if c.get("date") else ""}</b> · <span class="ctype">Correction</span></div><p>{e(CORR_PLAIN._no_version(c["text"]))}</p></li>'
             for c in sorted(general, key=lambda c: c.get('date', ''), reverse=True)) + '</ul></details>')
     body = ('<h1>Corrections and revisions</h1>'
             f'<p class="lede">Since they first appeared, we have made {n_all} change{"" if n_all == 1 else "s"} to our published studies. '
@@ -2233,7 +2237,7 @@ def chart_pages():
         qual = sj.get('does_not_show') or ''
         version = str(sj.get('version') or st.get('version') or '')
         period = sj.get('period') or st.get('date')
-        credit = f'Source: The Economic Node, "{st["title"]}" ({period}). CC BY 4.0'
+        credit = f'Source: The Economic Node, "{st["title"]}" ({USD.rewrite(str(period))}). CC BY 4.0'
         stem = CORPUS.chart_stem(c['file'])
         csv_name = os.path.splitext(c['file'])[0] + '.csv'
         data = f'{study}outputs/{csv_name}' if os.path.isfile(os.path.join(ROOT, 'studies', st['slug'], 'outputs', csv_name)) else f'{study}materials/#data'
@@ -2253,7 +2257,7 @@ def chart_pages():
                 f'<figure class="chart-page"><a href="{img}">{chart_picture(img, alt, size, phone)}</a>'
                 + (f'<figcaption>{e(cap)}</figcaption>' if cap else '') + '</figure>'
                 + (f'<p><b>What it doesn\'t show.</b> {e(qual)}</p>' if qual else '')
-                + f'<p>From <a href="{study}">{e(st["title"])}</a>' + (f', version {e(version)}' if version else '')
+                + f'<p>From <a href="{study}">{e(st["title"])}</a>'
                 + (f'. <a href="{e(study + "#" + c["figure"])}">See this chart in the study</a>' if c.get('figure') else '') + '.</p>'
                 + (f'<p><b>In words.</b> {e(alt)}</p>' if c.get('alt') and alt.strip() != cap.strip() else '')
                 + ((f'<h2>The study behind this chart</h2>'
@@ -2382,8 +2386,8 @@ def chartbook_body(ed, eds, home):
                        + f'<figure><img src="{i["img"]}" alt="{e(i["alt"])}" loading="lazy">'
                        + (f'<figcaption>{e(i["caption"])}</figcaption>' if i['caption'] else '') + '</figure>'
                        + (f'<p><b>What it doesn\'t show.</b> {e(i["limits"])}</p>' if i['limits'] else '')
-                       + f'<p class="cb-meta muted">Published {CHARTBOOK.long_date(i["published"])} · version {e(i["version"])}'
-                       + (f' · Data: {e(i["period"])}' if i['period'] else '')
+                       + f'<p class="cb-meta muted">Published {CHARTBOOK.long_date(i["published"])}'
+                       + (f' · Data: {e(USD.rewrite(i["period"]))}' if i['period'] else '')
                        + (f' · <a href="{i["chart_page"]}">Use this chart</a>' if not i['superseded'] else '') + f'.{later}</p></article>')
         out.append('</section>')
     out.append(f'<p>Free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study.</p>')
@@ -2550,7 +2554,7 @@ def data_page():
             f'<section class="data-set" id="{slug}"><h2><a href="/research/{slug}/">{e(st["title"])}</a></h2>'
             f'<p><strong>The question.</strong> {e(sj.get("reader_question") or "")}</p>'
             + (f'<p><strong>What is measured.</strong> {e(sj["unit"])}</p>' if sj.get('unit') else '')
-            + (f'<p><strong>Period.</strong> {e(sj["period"])}</p>' if sj.get('period') else '')
+            + (f'<p><strong>Period.</strong> {e(USD.rewrite(sj["period"]))}</p>' if sj.get('period') else '')
             + f'<ul>{"".join(files)}</ul>'
             + (('<p><strong>Open questions from the study</strong>, for students to take further:</p><ul>'
                 + ''.join(f'<li>{e(q)}</li>' for q in oq) + '</ul>') if oq else '')
@@ -2682,7 +2686,7 @@ def media_kit_body():
         sc = [c for c in charts if c['study'] == url]
         out.append(f'<section class="mk-study" id="study-{e(s["slug"])}" data-ten-from="{e(s["slug"])}">'
                    f'<h3><a href="{url}">{e(s["title"])}</a></h3>'
-                   f'<p class="muted">Study, version {e(version)}, published {long_date(s["date"])}'
+                   f'<p class="muted">Study, published {long_date(s["date"])}'
                    + (f'. DOI <a href="https://doi.org/{e(sj["doi"])}">{e(sj["doi"])}</a>' if sj.get('doi') else '') + '</p>'
                    + (f'<p class="mk-key">{e(key["number"])}</p>' + (f'<p class="muted">{e(key["sentence"])}</p>' if key.get('sentence') else '')
                       if key.get('number') else '')
@@ -4290,6 +4294,37 @@ def discovery_warnings():
     return w
 
 
+# Sitewide U.S. dates and versions only on study pages (founder, Dec 23, 2026: "dates should always be U.S. format sitewide"
+# and "version numbers should only go on the study pages themselves"). Checks the built English pages that are not study
+# pages: display dates must be month first ("December 23, 2026", "Dec 23, 2026"), never day first, year first or numeric,
+# and a study version shows only on the study pages. Not checked: study pages and their signed packages (a new version fixes
+# those), translated pages (each language keeps its convention; English stays the source), machine-readable files (ISO
+# dates in data, feeds, schema.org, file names). Citation guidance keeps the version it teaches readers to cite.
+VERSION_OK = ('/licence/', '/methods/notes/how-to-cite-our-research/', '/methods/notes/embedding-our-charts/', '/media-kit/',
+              '/methods/measures/', '/glossary/')  # citation lines and registry definition versions, not study labels
+VERSION_RE = re.compile(r'\b[Vv]ersions? \d+\.\d+|\(v\d+\.\d+\)')
+
+def us_format_check():
+    from translation import LANGS as TL
+    langs = {l.replace('-', '_') for l in TL} | set(TL) | {'pt', 'zh'}
+    bad = []
+    for r, _, fs in os.walk(DIST):
+        rel = os.path.relpath(r, DIST).replace(os.sep, '/')
+        top = rel.split('/')[0]
+        if top in langs or top == 'fonts' or (top == 'research' and rel != 'research'): continue
+        if 'index.html' not in fs: continue
+        path = '/' + (rel + '/' if rel != '.' else '')
+        t = open(os.path.join(r, 'index.html'), encoding='utf-8').read()
+        t = re.sub(r'<(script|style)[^>]*>.*?</\1>', '', t, flags=re.S)
+        t = html.unescape(re.sub(r'<[^>]+>', ' ', t))
+        for kind, snip in USD.violations(t)[:3]:
+            bad.append(f'{path}: {kind} date not in U.S. form ("{snip.strip()}"): write "December 23, 2026" (tools/usdates.py rewrite())')
+        if path not in VERSION_OK:
+            m = VERSION_RE.search(t)
+            if m: bad.append(f'{path}: a version number ("{t[max(0, m.start() - 20):m.end() + 10].strip()}") outside the study pages: versions show only on study pages')
+    return bad
+
+
 def lang_check():
     """Every site page carries lang.js and the visit counter; every translated page says its own language."""
     from translation import LANGS as TL
@@ -4663,6 +4698,7 @@ def check():
     bad += conversion_check()
     bad += support_check()
     bad += lang_check()
+    bad += us_format_check()
     bad += version_date_check()
     ow = one_way_links()
     if ow: print('One-way research links (shown both ways on the pages; add a relation with a note on the other study when it helps):\n  ' + '\n  '.join(ow))

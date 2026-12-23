@@ -19,10 +19,10 @@ NOCHG = 'No number or finding changed.'
 
 HAND = {
  ('small-bitcoin-coins-are-spent-more-often', 0): (
-  'First published as version 2. An earlier first version was never published: when we rebuilt it on corrected data, '
+  'First published after a rebuild. An earlier draft was never published: when we rebuilt it on corrected data, '
   'two of its main results moved from supported to unresolved.', 'Changed two main results before first publication; see the study.'),
  ('small-bitcoin-coins-are-spent-more-often', 4): (
-  'Version 2.1. We found that our counting program never removed coins spent in 2009, so every published count of existing coins '
+  'We found that our counting program never removed coins spent in 2009, so every published count of existing coins '
   'from 2010 on included 352,633 BTC that had already been spent. We kept the original output, published a corrected set beside it, '
   'and fixed the 2026 figures and charts, which counted spending a few days past the end of the exposure data. The page now says the third '
   'test passed narrowly and would not pass under a stricter setting.',
@@ -52,7 +52,7 @@ HAND = {
   'The page address is unchanged.', 'Wording, order and chart presentation. No number, finding, period or limit changed.'),
  ('does-anyone-price-in-bitcoin', 'last'): (
   'One sentence was removed from the article: the general remark that the study "says nothing about bitcoin as an investment". The four chart titles now match the titles on the chart images. '
-  'Method detail was added on how each measure is worked out and how two pairs of figures that round alike fit together, and a citation that gave the wrong date for version 1.2 '
+  'Method detail was added on how each measure is worked out and how two pairs of figures that round alike fit together, and a citation that gave the wrong date for an earlier revision '
   '(December 10; it dates from December 16) was fixed. Finding 6 now says "the lasting dollar lead starts in 2025" in place of "dollars first lead in 2025": on all days dollars were also narrowly ahead in 2021–22.',
   'Chart titles and added method detail. No number, finding or conclusion changed.'),
  ('no-sign-of-miners-gaming-bitcoins-difficulty-clock', 'last'): (
@@ -194,5 +194,10 @@ def plain_entry(slug, k, entry):
     for pat, text, aff in RULES:
         if re.match(pat, t):
             if text == 'LAST': break
-            return (text if text is not None else t), (aff if aff is not None else entry.get('affects') or ''), True
-    return t, entry.get('affects') or '', False
+            return _no_version((text if text is not None else t)), (aff if aff is not None else entry.get('affects') or ''), True
+    return _no_version(t), entry.get('affects') or '', False
+
+
+def _no_version(text):
+    """Version numbers show only on study pages (founder, Dec 23, 2026): the register drops "Version 1.1 is kept." sentences."""
+    return re.sub(r'\s*Versions? \d+(?:\.\d+)* (?:is|are) kept\.', '', text)

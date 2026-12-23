@@ -100,7 +100,7 @@ The goal is that readers finish the study.
 - An editorial "we", never "I", never a personal name or "the founder". One byline: The Economic Node. Public copy says "a human editor approves every publication".
 - Active voice and concrete subjects: miners, blocks, wallets, fees.
 - Numbers as numerals with units, population and period: "12% of outputs, January 2020 to June 2025".
-- US spelling (behavior, organization, license) and US dates, as on the site since December 16, 2026.
+- US spelling (behavior, organization, license) and US dates, as on the site since December 16, 2026: always month name first ("December 23, 2026", or "Dec 23, 2026" in a compact list), never "23 December", "2026-12-23" or "12/23/2026" (founder, Dec 23, 2026). Version numbers belong on study pages only: in a post, card or script write "published December 23, 2026" or link the study.
 - Fair to advocates, sceptics and newcomers. We describe; we do not persuade, cheerlead or dunk. A null result can be interesting; its significance is never manufactured.
 - No process in place of the story: protocols, hashes, timestamps and review rounds belong to the methods layers and methods posts (a short outcome label is fine).
 
