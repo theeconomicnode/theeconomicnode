@@ -36,7 +36,8 @@ KINDS = {
     'study_search_title': 'the title of an article in search results',
     'study_30s': 'one bullet of the "In 30 seconds" box of an article',
     'page_lede': 'the opening paragraph of a page',
-    'answer_part': 'one paragraph of a short answer page about Bitcoin, seen on its own under its question',
+    'answer_part': 'the short card of an answer about Bitcoin, shared on its own (you see nothing else)',
+    'answer_page': 'a short answer page about Bitcoin: the question, then what the study found, what it does not establish and how to interpret it, read together',
     'glossary': 'the first line of a glossary entry (term, then plain explanation)',
     'post': 'a social media post, seen on its own in a feed',
     'card_sentence': 'the big sentence on a shareable picture',
@@ -183,10 +184,13 @@ def glossary_items(root=ROOT):   # entries without an id are keyed by their term
     return items
 
 
+sys.path.insert(0, os.path.dirname(HERE))
+from questions import INTRO as QINTRO  # noqa: E402  (the line every answer page shows under its question)
+
+
 def question_items(root=ROOT):
-    """Texts of the question and Answer pages (questions.json, tools/questions.py): each plain question, and per study the card,
-    found, not_established and interpret wording, plus the list page's opening. Read on their own, as a search result or an
-    assistant's quote would show them."""
+    """Texts of the question and Answer pages (questions.json, tools/questions.py): each plain question, per study the card (read alone) and the
+    answer page's three parts (read together), plus the list page's opening."""
     q = _json(os.path.join(root, 'questions.json'), {}) or {}
     items = []
     for slug, e in (q.get('studies') or {}).items():
@@ -196,9 +200,13 @@ def question_items(root=ROOT):
         qid = e.get('id', slug)
         _item(items, f'{qid}:ask', 'study_reader_question', e.get('ask'), finding)
         _item(items, f'{qid}:card', 'answer_part', e.get('card'), both)
-        _item(items, f'{qid}:found', 'answer_part', e.get('found'), both)
-        _item(items, f'{qid}:not_established', 'answer_part', e.get('not_established'), limit)
-        _item(items, f'{qid}:interpret', 'answer_part', e.get('interpret'), f'{finding} {limit}')
+        # founder, Dec 23, 2026 (card "Yes for answer pages"): the three parts under the question are read TOGETHER, as the page shows
+        # them; the card stays alone because it is shared alone
+        page = (f"{e.get('ask')} {QINTRO} What the study found. {e.get('found')} What it does not establish. {e.get('not_established')} "
+                f"How to interpret this finding. {e.get('interpret')}")
+        _item(items, f'{qid}:page', 'answer_page', page,
+              'The reader should be able to say what was measured, what was found, what cannot be concluded and what practical reading is justified. '
+              f'Source: {finding} {both} {limit}')
     _item(items, 'page:/questions/:lede', 'page_lede',
           "We answer only from our own published tests of Bitcoin's public record. Each answer says what the study found, what it does not establish, and how to interpret it.",
           'A page of plain questions about Bitcoin, each answered only from our own studies, with what the study found and its limits.')
