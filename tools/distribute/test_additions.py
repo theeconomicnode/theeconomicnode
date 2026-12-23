@@ -626,6 +626,18 @@ class KaggleCreateFallback(unittest.TestCase):
             datasets.upload_kaggle('/tmp/x', 'a-study', {'KAGGLE_API_TOKEN': 't', 'KAGGLE_USERNAME': 'u'}, True)
         self.assertEqual(calls, ['create', 'version'])
 
+    def test_other_errors_still_fail(self):
+        import subprocess, datasets
+        from unittest import mock
+        calls = []
+        def fake(cmd, **kw):
+            calls.append(cmd[2])
+            return subprocess.CompletedProcess(cmd, 1, '', '401 Unauthorized')
+        with mock.patch('subprocess.run', fake):
+            with self.assertRaises(subprocess.CalledProcessError):
+                datasets.upload_kaggle('/tmp/x', 'a-study', {'KAGGLE_API_TOKEN': 't', 'KAGGLE_USERNAME': 'u'}, True)
+        self.assertEqual(calls, ['create'])
+
 
 if __name__ == '__main__':
     unittest.main()
