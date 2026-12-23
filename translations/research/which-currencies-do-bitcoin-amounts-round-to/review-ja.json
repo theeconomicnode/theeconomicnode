@@ -1,193 +1,127 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "ja",
- "translation_sha256": "200055b24f0e956f59086bb36591ee7dfbedf70bb55d3fd5f3ab6f1cd24d36f1",
+ "translation_sha256": "9e3555b28a8b3d2c07892b7428be30761679a105fedc39802c4e573b2d857b36",
  "source_sha256": "06b2ce192c12418c9c92f3b5b38cd72266e107858d09d41c212abd467cf26d3b",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 73802,
- "tokens_in": 18269,
- "tokens_out": 9395,
- "cost_usd": 0.1305,
+ "bytes_sent": 69848,
+ "tokens_in": 17252,
+ "tokens_out": 7559,
+ "cost_usd": 0.1101,
  "usage": {
-  "prompt_tokens": 18269,
-  "completion_tokens": 9395,
-  "total_tokens": 27664,
+  "prompt_tokens": 17252,
+  "completion_tokens": 7559,
+  "total_tokens": 24811,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6920,
+   "reasoning_tokens": 5989,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve what was counted, how the currency comparisons were made, and what the results can say about how amounts were set. The chart alt text also needs to state the unit of the euro comparison explicitly.",
+ "verdict": "Only after the fixes below. The description needs to preserve what the pattern points to, and the chart text must not imply that the study counted only exact matches. The methods text also needs to distinguish outputs excluded from the numerator from outputs counted in the denominator.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
+   "severity": "critical",
    "segment": 2,
-   "problem": "The gloss 「公開記録の取引データ」 defines transactions as data about transactions. The description counts transactions themselves, not data items.",
-   "fix": "2020年から2026年までのビットコインのトランザクション（取引）約十億件を調べると、金額が切りのいい値に集まる傾向は主に米ドルで見られました。円、ポンド、人民元では、この傾向は検出されませんでした。"
+   "problem": "「切りのいい金額が多く現れる傾向は主に米ドルで見られました」 reports where a tendency was observed but drops the English claim that the pattern points mostly to the US dollar.",
+   "fix": "Replace 「を調べると、切りのいい金額が多く現れる傾向は主に米ドルで見られました」 with 「を調べたところ、切りのいい金額の現れ方は、主に米ドルとの関連を示唆していました」."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 106,
-   "problem": "In the linked study’s translated title, 「大きなコイン」 can suggest physically larger coins rather than coins containing more bitcoin. 「二〇一四〜二五年」 also replaces the year range that the glossary requires the translation to retain.",
-   "fix": "Replace the bracketed translation with [2014–25年、ビットコインでは金額の大きいコインのほうがよく使われましたが、近年はその差が縮まりました]."
+   "segment": 2,
+   "problem": "「トランザクション」 is unexplained in a standalone search description. A reader unfamiliar with Bitcoin may not know what the roughly one billion records count.",
+   "fix": "Replace 「ビットコインのトランザクション」 with 「ビットコインのトランザクション（送金などの記録）」."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 120,
-   "problem": "「幅の計算からは…ドル以外の通貨では…領域を除きます」 reads as excluding the dollar-round zones only when calculating widths. Outputs in those zones are also removed from the non-dollar numerator counts, but not from the denominator. In the formula, 「背景」 alone does not identify the background count.",
-   "fix": "近傍帯の期待件数 = 背景帯の件数 × 使用可能な幅の比。幅の計算では1,000 sats未満の領域を除きます。ドル以外の通貨では、切りのいいドルの金額から5%以内の出力は分子の集計から除き、その領域は幅の計算からも除きます（0.001 BTCの倍数に当たる出力も、その通貨の集計対象から除きます）。"
+   "severity": "major",
+   "segment": 106,
+   "problem": "In the bracketed title, 「二〇一四〜二五年」 makes the shortened endpoint look like year 25 rather than 2025 and changes the source's digit-form range.",
+   "fix": "Replace 「二〇一四〜二五年」 with 「2014–25年」 in the bracketed title. Leave the English link unchanged."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 145,
-   "problem": "「並べて再計算する」 does not make clear what the unperformed check was: recalculating with both band definitions and comparing the results.",
-   "fix": "両方の帯の定義で再計算して結果を比較するには、私たちのマシンに保管している出力ごとのヒストグラムが必要ですが、その再計算は行っていません。"
+   "severity": "critical",
+   "segment": 120,
+   "problem": "「その通貨の集計対象から除きます」 can be read as dropping multiples of 0.001 BTC from the entire calculation, including the denominator. The exclusion is from the non-dollar numerator pool; the denominator still counts all eligible outputs.",
+   "fix": "Replace the parenthetical with 「（0.001 BTCの倍数に当たる出力も、ドル以外の各通貨の分子の集計から除きます）」."
   },
   {
    "id": "F5",
-   "severity": "critical",
+   "severity": "major",
    "segment": 155,
-   "problem": "「10,000ドル未満の金額の1.9%から3.2%」 can be read as a percentage of the money involved. The denominator is the number of amounts under $10,000.",
-   "fix": "ドルでは、どの年も上乗せ分が大きく、10,000ドル未満の金額の総件数に対して1.9%から3.2%でした。"
+   "problem": "「通貨がドルの切りのよさを借りる」 obscures the reason for the exclusion: a pattern of round dollar amounts could otherwise be counted as a pattern in another currency.",
+   "fix": "「ほかの通貨では、まず、ドルまたはビットコインで切りのいい金額を除きました。ドルで切りのいい金額の偏りを、ほかの通貨の偏りとして数えないためです。」"
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 155,
-   "problem": "「検定したセル」 suggests formal significance testing, which the English does not claim for this comparison. 「十六個すべてと…上回った」 also makes it sound as though the euro result exceeded the exchange rates themselves rather than the estimates calculated using them.",
-   "fix": "調べた区分のうち、十六の架空の為替レートそれぞれで得た推定値と、0.1パーセントポイントの下限の両方を上回ったのは、2023年から2026年の10,000ドル未満の金額をユーロに換算した場合だけで、上回った幅もわずかでした。"
+   "severity": "critical",
+   "segment": 304,
+   "problem": "「十四の区分を解釈の対象としました」 says all fourteen cells were interpreted, not just examined. This conflicts with the stated limitation that the 2020–22 euro result was not interpreted.",
+   "fix": "「通貨・期間・金額帯の組み合わせのうち、十四の区分を調べました。」"
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 211,
-   "problem": "「検出の下限」 sounds like a measurement sensitivity limit. Here the floor is a minimum effect size used as a decision criterion.",
-   "fix": "検出なし（区間の上限は判定に用いる下限を上回る）"
+   "severity": "critical",
+   "segment": 312,
+   "problem": "「切りのいい額に当てはまった件数」 reads as a count of exact matches. The chart shows the excess count of amounts near round figures, relative to what chance would produce.",
+   "fix": "「2020年から2026年11月までの、10,000ドル未満のビットコインの金額について、年別の結果を示すグラフです。ドル換算で切りのいい額の近くに入った件数は、どの年も偶然だけで見込まれる件数を明らかに上回り、100件あたり1.9〜3.2件多くありました。ユーロ換算で同じように求めた値は100件あたり0.4件未満で、2020年から2022年のユーロの値は信頼できるほど安定していません。」"
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 229,
-   "problem": "「検出の下限」 sounds like a measurement sensitivity limit. Here the floor is a minimum effect size used as a decision criterion.",
-   "fix": "検出なし（区間の上限は判定に用いる下限を上回る）"
+   "severity": "critical",
+   "segment": 315,
+   "problem": "「切りのいい額に当てはまった件数」 reads as a count of exact matches. The chart shows the excess count of amounts near round figures, relative to what chance would produce.",
+   "fix": "「2020年から2026年11月までの、10,000ドル未満のビットコインの金額について、年別の結果を示すグラフです。ドル換算で切りのいい額の近くに入った件数は、どの年も偶然だけで見込まれる件数を明らかに上回り、100件あたり1.9〜3.2件多くありました。ユーロ換算で同じように求めた値は100件あたり0.4件未満で、2020年から2022年のユーロの値は信頼できるほど安定していません。」"
   },
   {
    "id": "F9",
    "severity": "major",
-   "segment": 265,
-   "problem": "「検出の下限」 sounds like a measurement sensitivity limit. Here the floor is a minimum effect size used as a decision criterion.",
-   "fix": "検出なし（区間の上限は判定に用いる下限を上回る）"
+   "segment": 364,
+   "problem": "「ほかの四つよりはるかに先行しています」 can suggest that the dollar was ahead in time. The heading compares the size of the measured excess across currencies.",
+   "fix": "<b>ドルの上乗せ分は、ほかの四つの通貨を大きく上回っています。</b>"
   },
   {
    "id": "F10",
-   "severity": "major",
-   "segment": 304,
-   "problem": "「シグネチャ」 can be read as a digital signature on a Bitcoin page. Here it means a round-amount pattern that meets the study’s rule.",
-   "fix": "同じ年の10,000ドル以上のユーロでは、比較用の架空の為替レートで得た値を上回りましたが、下限には届きませんでした。そのため、切りのいい金額が多く現れるパターンとは判定せず、裏づけとしても数えません。"
-  },
-  {
-   "id": "F11",
-   "severity": "major",
-   "segment": 305,
-   "problem": "「三つの検定はどちらでも合格します」 makes the tests themselves sound as though they passed a quality check. It was the results that met the tests’ criteria under both day selections.",
-   "fix": "どちらの日の選び方でも、結果は三つの検定すべてで判定基準を満たしました。"
-  },
-  {
-   "id": "F12",
-   "severity": "major",
-   "segment": 312,
-   "problem": "As standalone alt text, 「ユーロの上乗せ分は、同じ数え方で0.4件未満」 leaves readers to infer both that this means excess round euro amounts and that 0.4 is per 100 amounts, not a raw count.",
-   "fix": "ユーロで切りのいい額に当てはまった件数の上乗せ分は、100件につき0.4件未満でした。ただし、2020〜2022年のユーロの推定値は信頼できません。"
-  },
-  {
-   "id": "F13",
-   "severity": "major",
-   "segment": 315,
-   "problem": "As standalone alt text, 「ユーロの上乗せ分は、同じ数え方で0.4件未満」 leaves readers to infer both that this means excess round euro amounts and that 0.4 is per 100 amounts, not a raw count.",
-   "fix": "ユーロで切りのいい額に当てはまった件数の上乗せ分は、100件につき0.4件未満でした。ただし、2020〜2022年のユーロの推定値は信頼できません。"
-  },
-  {
-   "id": "F14",
-   "severity": "major",
-   "segment": 364,
-   "problem": "「偶然で置かれる数」 is a literal rendering that obscures the benchmark in the worked example: the number of round amounts expected by chance alone.",
-   "fix": "2.57%とは、10,000ドル未満の金額100件につき、ドルで切りのいい額に当てはまった件数が、偶然だけで見込まれる件数より約2.6件多かったという意味です。"
-  },
-  {
-   "id": "F15",
-   "severity": "major",
-   "segment": 368,
-   "problem": "「どの通貨の単位」 drops the restriction to national currencies and can include bitcoin itself.",
-   "fix": "ビットコインの公開記録を使えば、誰の身元も知らなくても、一部の金額がどの国の通貨を単位として決められた可能性があるか、その手がかりを探せます。"
-  },
-  {
-   "id": "F16",
    "severity": "critical",
-   "segment": 368,
-   "problem": "「ドルで決められていることと整合的です」 followed by 「どちらが金額を決めたのか」 can make dollar-setting sound like an established fact, with only the actor unknown. The English presents dollar-setting as an interpretation consistent with the pattern.",
-   "fix": "この傾向は、一部の金額を送り手かソフトウェアがドルを基準に決めたという見方と整合的です。仮にそうだとしても、記録だけではどちらが決めたのかは分かりません。"
-  },
-  {
-   "id": "F17",
-   "severity": "major",
-   "segment": 370,
-   "problem": "「これも検定していません」 narrows the disclosure to the absence of a formal statistical test. The English says the possible differences between wallet eras were not tested, without that qualification.",
-   "fix": "手数料の水準やトランザクションの構成も、ウォレットに関する時期の区分によって異なるかもしれませんが、この点も調べていません。"
-  },
-  {
-   "id": "F18",
-   "severity": "major",
-   "segment": 393,
-   "problem": "「日次の集計を書き出し、実行を再現することを確認した」 leaves it unclear what was verified. The English specifically says the exporter checked that the daily aggregates reproduce the run.",
-   "fix": "日次集計を書き出し、その集計から分析の実行結果を再現できることを確認したエクスポーター"
+   "segment": 364,
+   "problem": "「切りのいいドルの額に当てはまった件数」 makes the 2.57% result sound like an excess of exact matches rather than an excess of amounts within the near band.",
+   "fix": "「2.57%は、10,000ドル未満の金額100件あたり、ドル換算で切りのいい額の近くに入った件数が、偶然だけで見込まれる件数より約2.6件多かったことを意味します。」"
   }
  ],
  "could_not_verify": [
-  "Segment 120: The excerpt does not settle whether “meets it” refers specifically to the 0.1-percentage-point floor or to the full secondary decision rule.",
-  "Segment 393: “Example paths replaced” does not specify whether example paths were replaced or original paths were replaced with examples."
+  "The omitted segments prevent checking whether the required glosses are at the first use of each term on the full page.",
+  "In segment 393, “example paths replaced” does not specify whether original paths were replaced with examples or existing example paths were replaced."
  ],
- "responses": {"F2": "fixed the coin wording; the year range stays in kanji because bracket glosses may not contain digits"},
+ "responses": {},
  "scope_segments": [
   2,
-  17,
-  93,
   106,
-  112,
   120,
-  141,
   145,
-  152,
   155,
-  156,
-  186,
   211,
   229,
   265,
   304,
   305,
-  310,
   312,
   315,
   364,
   368,
   370,
-  378,
-  393,
-  415
+  393
  ]
 }
