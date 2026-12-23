@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Round amounts in about a billion Bitcoin transactions, 2020 to 2026, point mostly to the US dollar; no yen, pound or yuan pattern was detected.",
-   "tr": "2020年から2026年までの約十億件のビットコインのトランザクション（公開記録の取引データ）で、切りのいい金額が多く現れる傾向は主に米ドルで見られました。円、ポンド、人民元では検出されませんでした。"
+   "tr": "2020年から2026年までの約十億件のビットコインのトランザクションを調べると、切りのいい金額が多く現れる傾向は主に米ドルで見られました。円、ポンド、人民元では、この傾向は検出されませんでした。"
   },
   {
    "kind": "text",
@@ -530,7 +530,7 @@
   {
    "kind": "text",
    "en": "Are coins created at round dollar amounts spent sooner than coins at ragged amounts? <span class=\"muted\">With <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>.</span>",
-   "tr": "切りのいいドルの金額で作られたコイン（ビットコインの独立したひとかたまり）は、半端な金額のコインより早く使われる（動かされるという意味で、必ずしも支払いではありません）のでしょうか。<span class=\"muted\"><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [二〇一四〜二五年には、ビットコインの大きなコインのほうがよく使われましたが、近年はその差が縮まりました] と組み合わせて考える問いです。</span>"
+   "tr": "切りのいいドルの金額で作られたコイン（ビットコインの独立したひとかたまり）は、半端な金額のコインより早く使われる（動かされるという意味で、必ずしも支払いではありません）のでしょうか。<span class=\"muted\"><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [二〇一四〜二五年には、ビットコインでは金額の大きいコインのほうがよく使われましたが、近年はその差が縮まりました] と組み合わせて考える問いです。</span>"
   },
   {
    "kind": "attr",
@@ -600,7 +600,7 @@
   {
    "kind": "text",
    "en": "Data: every transaction from block 610,000 to 979,414 outside our 1-in-100 discovery sample (1,005,929,363 transactions in the range; 10,059,755 sample transactions excluded; 995,869,608 read), outputs of at least 1,000 sats that are not OP_RETURN; UTC days 2020-01-01 to 2026-11-30 (2,526 days, 83 months); the block range runs a few days past November 30, 2026, and the analysis script drops those days. Conversion at the daily USD close (<a href=\"https://bitview.space\">Bitview</a>) and <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB reference rates</a> (last rate carried over weekends and holidays). Round amounts R = 1, 2, 2.5 or 5 times a power of ten (…, 10, 20, 25, 50, 100, …); near band ±1% of R and background bands 3–5% either side, both symmetric in log terms as implemented (for example R/1.05 to R/1.03 below); expected near count = background × usable width ratio, excluding the 1,000-sat floor and, for non-dollar currencies, zones within 5% of a round dollar amount (and multiples of 0.001 BTC are removed from their pool). Excess = Σ(near − expected) / eligible outputs; numerators are binned by the round amount's dollar value and denominators by each output's own dollar value (under $3k, $3k–10k, $10k–30k, $30k+), and every currency's denominator counts all eligible outputs. Three tests set in advance, one-sided, Holm at 5%, bootstrap resampling individual calendar months with replacement (10,000 draws; p adds one to numerator and denominator): H1 dollar excess under $10k = 2.72 percentage points (95% interval 2.57 to 2.88), H2 dollar minus the signed sum of euro, yen, pound and yuan = 2.48 percentage points (95% interval 2.27 to 2.68), H3 dollar under $3k minus $30k+ = 2.77 percentage points (95% interval 2.59 to 2.94); no draw at or below zero, so each p = 1/10,001. Outcome: confirmed. Secondary, descriptive (2,000 draws each): each currency by period (2020–22, 2023–26) and size against 16 matched-rate nulls, with a 0.1 percentage-point floor; the euro under $10k in 2023–26 meets it (0.19 points, 95% interval 0.12 to 0.27); no other cell does; the euro in 2020–22 is not interpreted because the method leaves a known artefact there.",
-   "tr": "データ：私たちの100分の1の探索標本の外にある、ブロック610,000から979,414までのすべてのトランザクション（範囲内の1,005,929,363件のうち、標本の10,059,755件を除外し、995,869,608件を読み取り）。対象は、1,000 sats（satは、ビットコインの一億分の一）以上で、OP_RETURNではない出力（アウトプット）。UTCの2020-01-01から2026-11-30までの日（2,526日、83か月）。ブロックの範囲は2026年11月30日の数日先まで及びますが、分析スクリプトはそれらの日を除外します。換算には、日次のUSD終値（<a href=\"https://bitview.space\">Bitview</a>）と<a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB参照レート</a>を使いました（週末と祝日は直近のレートを引き継ぎ）。切りのいい金額R = 十のべき乗の1、2、2.5または5倍（…、10、20、25、50、100、…）。近傍帯はRの±1%、背景帯は両側の3–5%で、どちらも実装どおり対数で対称です（たとえば下側はR/1.05からR/1.03）。期待される近傍の件数 = 背景 × 使用可能な幅の比。幅の計算からは1,000 sats未満の領域を除き、ドル以外の通貨では切りのいいドルの金額から5%以内の領域を除きます（0.001 BTCの倍数も、その母集団から除きます）。超過 = Σ(近傍件数 − 期待件数) / 対象出力の件数。分子は切りのいい金額のドル換算額で、分母は各出力自身のドル換算額で区分します（3kドル未満、3k–10kドル、10k–30kドル、30kドル以上）。どの通貨の分母も、対象出力のすべてを数えます。事前に定めた三つの検定は、片側、Holm法5%、暦月を一つずつ復元抽出するブートストラップ（10,000回の抽出。p値は分子と分母に一を加えます）：H1 10kドル未満のドルの超過 = 2.72パーセントポイント（95%区間2.57〜2.88）、H2 ドルの超過から、ユーロ、円、ポンド、人民元の超過の符号付きの合計を引いたもの = 2.48パーセントポイント（95%区間2.27〜2.68）、H3 3kドル未満のドルの超過から、30kドル以上のドルの超過を引いたもの = 2.77パーセントポイント（95%区間2.59〜2.94）。ゼロ以下になった抽出はなく、どのp値も1/10,001です。結果：確認。副次的で記述的な分析（各2,000回の抽出）：各通貨を期間（2020–22、2023–26）と金額帯別に、対応レートのヌル16個と比べ、0.1パーセントポイントの下限を設けました。比較の判定条件を満たしたのは、2023–26年の10kドル未満の金額におけるユーロだけです（0.19ポイント、95%区間0.12〜0.27）。2020〜22年のユーロは、方法に既知のアーティファクトが残るため、解釈しません。"
+   "tr": "データ：私たちの100分の1の探索標本の外にある、ブロック610,000から979,414までのすべてのトランザクション（範囲内の1,005,929,363件のうち、標本の10,059,755件を除外し、995,869,608件を読み取り）。対象は、1,000 sats（satは、ビットコインの一億分の一）以上で、OP_RETURNではない出力（アウトプット）。UTCの2020-01-01から2026-11-30までの日（2,526日、83か月）。ブロックの範囲は2026年11月30日の数日先まで及びますが、分析スクリプトはそれらの日を除外します。換算には、日次のUSD終値（<a href=\"https://bitview.space\">Bitview</a>）と<a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB参照レート</a>を使いました（週末と祝日は直近のレートを引き継ぎ）。切りのいい金額R = 十のべき乗の1、2、2.5または5倍（…、10、20、25、50、100、…）。近傍帯はRの±1%、背景帯は両側の3–5%で、どちらも実装どおり対数で対称です（たとえば下側はR/1.05からR/1.03）。期待される近傍の件数 = 背景帯の件数 × 使用可能な幅の比。幅の計算では1,000 sats未満の領域を除きます。ドル以外の通貨では、切りのいいドルの金額から5%以内の出力は分子の集計から除き、その領域は幅の計算からも除きます（0.001 BTCの倍数に当たる出力も、その通貨の集計対象から除きます）。超過 = Σ(近傍件数 − 期待件数) / 対象出力の件数。分子は切りのいい金額のドル換算額で、分母は各出力自身のドル換算額で区分します（3kドル未満、3k–10kドル、10k–30kドル、30kドル以上）。どの通貨の分母も、対象出力のすべてを数えます。事前に定めた三つの検定は、片側、Holm法5%、暦月を一つずつ復元抽出するブートストラップ（10,000回の抽出。p値は分子と分母に一を加えます）：H1 10kドル未満のドルの超過 = 2.72パーセントポイント（95%区間2.57〜2.88）、H2 ドルの超過から、ユーロ、円、ポンド、人民元の超過の符号付きの合計を引いたもの = 2.48パーセントポイント（95%区間2.27〜2.68）、H3 3kドル未満のドルの超過から、30kドル以上のドルの超過を引いたもの = 2.77パーセントポイント（95%区間2.59〜2.94）。ゼロ以下になった抽出はなく、どのp値も1/10,001です。結果：確認。副次的で記述的な分析（各2,000回の抽出）：各通貨を期間（2020–22、2023–26）と金額帯別に、対応レートのヌル16個と比べ、0.1パーセントポイントの下限を設けました。比較の判定条件を満たしたのは、2023–26年の10kドル未満の金額におけるユーロだけです（0.19ポイント、95%区間0.12〜0.27）。2020〜22年のユーロは、方法に既知のアーティファクトが残るため、解釈しません。"
   },
   {
    "kind": "text",
@@ -725,7 +725,7 @@
   {
    "kind": "text",
    "en": "<b>Output:</b> an amount created by a transaction, at least 1,000 sats, not a data (OP_RETURN) output. <b>Round amount:</b> 1, 2, 2.5 or 5 times a power of ten (…, 1, 2, 2.5, 5, 10, 20, …) in a currency, at the day's close and exchange rate. <b>Bands:</b> symmetric in log terms, as the frozen code implements the protocol's \"within 1%\" and \"3–5%\": near R/1.01 to 1.01R, background R/1.05 to R/1.03 and 1.03R to 1.05R, widths measured in log units. Literal percentage bands would move the outer edges by at most a quarter of a percent of R; a side-by-side recomputation needs per-output histograms that stay on our machine and was not run. <b>Excess:</b> outputs within 1% of a round amount minus the number expected from the bands 3–5% away (scaled by the usable widths), over all eligible outputs. <b>Size bins:</b> the numerator places each round amount by its dollar value; the denominator places each output by its own dollar value (a band can straddle a bin edge, so the two are close but not identical). Every currency's denominator counts all eligible outputs, including those set aside from its numerator. <b>Clean pool:</b> for non-dollar currencies, outputs within 5% of a round dollar amount and multiples of 0.001 BTC are set aside, and the bands are masked accordingly. <b>Matched-rate nulls:</b> each currency's own daily rate times 16 constants chosen so that no round number maps near another; they move exactly like the currency but carry no round-number meaning.",
-   "tr": "<b>出力（アウトプット）：</b>トランザクションが作る金額で、1,000 sats以上、データ（OP_RETURN）出力ではないもの。<b>切りのいい金額：</b>ビットコインの金額をその日の終値と為替レートで換算した先の通貨で、十のべき乗の1、2、2.5、5倍（…、1、2、2.5、5、10、20、…）に当たる額。<b>帯：</b>凍結したコードがプロトコルの「1%以内」と「3–5%」を実装する方法に従い、対数で対称：近傍はR/1.01から1.01R、背景はR/1.05からR/1.03と1.03Rから1.05Rで、幅は対数の単位で測ります。文字どおりのパーセントの帯にすると、外側の端が動くのはRの四分の一パーセント以内です。並べて再計算するには、私たちのマシンに残している出力ごとのヒストグラムが必要で、この再計算は行っていません。<b>超過：</b>切りのいい金額の1%以内にある出力の件数から、3–5%離れた帯の件数をもとに期待される件数（使用可能な幅で調整）を引き、すべての対象出力の件数で割ったもの。<b>金額帯：</b>分子は、切りのいい金額をそのドル換算額で割り振り、分母は、各出力をそれ自身のドル換算額で割り振ります（帯が金額帯の境界をまたぐことがあるため、両者は近いものの同一ではありません）。どの通貨の分母も、その通貨の分子から除いた出力を含め、すべての対象出力を数えます。<b>クリーンな母集団：</b>ドル以外の通貨では、切りのいいドルの金額から5%以内の出力と0.001 BTCの倍数を除き、帯もそれに合わせてマスクします。<b>対応レートのヌル：</b>各通貨の日次レートに、どの切りのいい数も別の切りのいい数の近くに写らないよう選んだ16個の定数を掛けたもの。通貨とまったく同じように動きますが、切りのいい数に意味はありません。"
+   "tr": "<b>出力（アウトプット）：</b>トランザクションが作る金額で、1,000 sats以上、データ（OP_RETURN）出力ではないもの。<b>切りのいい金額：</b>ビットコインの金額をその日の終値と為替レートで換算した先の通貨で、十のべき乗の1、2、2.5、5倍（…、1、2、2.5、5、10、20、…）に当たる額。<b>帯：</b>凍結したコードがプロトコルの「1%以内」と「3–5%」を実装する方法に従い、対数で対称：近傍はR/1.01から1.01R、背景はR/1.05からR/1.03と1.03Rから1.05Rで、幅は対数の単位で測ります。文字どおりのパーセントの帯にすると、外側の端が動くのはRの四分の一パーセント以内です。両方の帯の定義で再計算して結果を比較するには、私たちのマシンに保管している出力ごとのヒストグラムが必要ですが、その再計算は行っていません。<b>超過：</b>切りのいい金額の1%以内にある出力の件数から、3–5%離れた帯の件数をもとに期待される件数（使用可能な幅で調整）を引き、すべての対象出力の件数で割ったもの。<b>金額帯：</b>分子は、切りのいい金額をそのドル換算額で割り振り、分母は、各出力をそれ自身のドル換算額で割り振ります（帯が金額帯の境界をまたぐことがあるため、両者は近いものの同一ではありません）。どの通貨の分母も、その通貨の分子から除いた出力を含め、すべての対象出力を数えます。<b>クリーンな母集団：</b>ドル以外の通貨では、切りのいいドルの金額から5%以内の出力と0.001 BTCの倍数を除き、帯もそれに合わせてマスクします。<b>対応レートのヌル：</b>各通貨の日次レートに、どの切りのいい数も別の切りのいい数の近くに写らないよう選んだ16個の定数を掛けたもの。通貨とまったく同じように動きますが、切りのいい数に意味はありません。"
   },
   {
    "kind": "text",
@@ -775,7 +775,7 @@
   {
    "kind": "text",
    "en": "<b>How we counted.</b> Every Bitcoin transaction creates one or more amounts (technically \"<dfn>outputs</dfn>\"), including any change back to the sender. We converted every amount into five currencies at that day's closing price and exchange rate. Then we asked how many landed within 1% of a round number such as 20, 50, 100 or 250. Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there. The extra is what we report. For the dollar the extra is large in every year, from 1.9% to 3.2% of amounts under $10,000. For the other currencies we first set aside amounts that are round in dollars or in bitcoin, so a currency can't borrow the dollar's roundness. We then compared each with sixteen invented exchange rates. These move exactly like the real one but put its round numbers in different places. Of the cells we tested, only the euro under $10,000 in 2023 to 2026 beats all sixteen and the 0.1-point floor, and only a little.",
-   "tr": "<b>数え方。</b>ビットコインのトランザクションは、一つ以上の金額（専門的には「<dfn>出力（アウトプット）</dfn>」）を作ります。送り手に戻るおつりも含みます。私たちは、すべての金額を、その日の終値と為替レートで五つの通貨に換算しました。そのうえで、20、50、100、250のような切りのいい数との差がその数の1%以内に収まる金額がどれだけあるかを調べました。切りのいい数から3%〜5%の少し離れたところにある金額の件数をもとに、偶然だけで先ほどの範囲に入ると見込まれる件数を求めます。上乗せ分が、私たちが報告する数値です。ドルでは、どの年も上乗せ分が大きく、10,000ドル未満の金額の1.9%から3.2%でした。ほかの通貨では、まず、ドルまたはビットコインで切りのいい金額を除き、通貨がドルの切りのよさを借りることがないようにしました。そのうえで、それぞれを十六個の架空の為替レートと比べました。これらは実際のレートとまったく同じように動きますが、切りのいい数の位置が異なります。検定したセルのうち、十六個すべてと0.1ポイントの下限を上回ったのは、2023年から2026年の10,000ドル未満のユーロだけで、しかも上回った幅はわずかです。"
+   "tr": "<b>数え方。</b>ビットコインのトランザクションは、一つ以上の金額（専門的には「<dfn>出力（アウトプット）</dfn>」）を作ります。送り手に戻るおつりも含みます。私たちは、すべての金額を、その日の終値と為替レートで五つの通貨に換算しました。そのうえで、20、50、100、250のような切りのいい数との差がその数の1%以内に収まる金額がどれだけあるかを調べました。切りのいい数から3%〜5%の少し離れたところにある金額の件数をもとに、偶然だけで先ほどの範囲に入ると見込まれる件数を求めます。上乗せ分が、私たちが報告する数値です。ドルでは、どの年も上乗せ分が大きく、10,000ドル未満の金額の総件数に対して1.9%から3.2%でした。ほかの通貨では、まず、ドルまたはビットコインで切りのいい金額を除き、通貨がドルの切りのよさを借りることがないようにしました。そのうえで、それぞれを十六個の架空の為替レートと比べました。これらは実際のレートとまったく同じように動きますが、切りのいい数の位置が異なります。調べた区分のうち、十六の架空の為替レートそれぞれで得た推定値と、0.1ポイントの下限の両方を上回ったのは、2023年から2026年の10,000ドル未満の金額をユーロに換算した場合だけで、上回った幅もわずかです。"
   },
   {
    "kind": "text",
@@ -1055,7 +1055,7 @@
   {
    "kind": "text",
    "en": "none detected (upper bound above floor)",
-   "tr": "検出なし（区間の上限が検出の下限を上回る）"
+   "tr": "検出なし（区間の上限は判定に用いる下限を上回る）"
   },
   {
    "kind": "text",
@@ -1145,7 +1145,7 @@
   {
    "kind": "text",
    "en": "none detected (upper bound above floor)",
-   "tr": "検出なし（区間の上限が検出の下限を上回る）"
+   "tr": "検出なし（区間の上限は判定に用いる下限を上回る）"
   },
   {
    "kind": "text",
@@ -1325,7 +1325,7 @@
   {
    "kind": "text",
    "en": "none detected (upper bound above floor)",
-   "tr": "検出なし（区間の上限が検出の下限を上回る）"
+   "tr": "検出なし（区間の上限は判定に用いる下限を上回る）"
   },
   {
    "kind": "text",
@@ -1520,12 +1520,12 @@
   {
    "kind": "text",
    "en": "<b>Several secondary cells:</b> fourteen currency, period and size cells were read. Beating all 16 placebos is not by itself a significance test, because the placebos are not guaranteed to behave like the real currency. The euro under $10,000 in 2023–26 meets all three parts of the rule; the euro from $10,000 up in the same years beat its placebos but missed the floor, so it is not a signature and we do not count it as support.",
-   "tr": "<b>複数の副次セル：</b>通貨・期間・金額帯の組み合わせのうち、十四の区分を解釈の対象としました。16個のプラセボすべてを上回ることは、それだけでは有意性の検定ではありません。プラセボが実在の通貨と同じように振る舞う保証はないからです。2023〜26年の10,000ドル未満のユーロは、規則の三つの部分すべてを満たします。同じ年の10,000ドル以上のユーロはプラセボを上回りましたが下限に届かなかったため、シグネチャではなく、裏づけとして数えません。"
+   "tr": "<b>複数の副次セル：</b>通貨・期間・金額帯の組み合わせのうち、十四の区分を解釈の対象としました。16個のプラセボすべてを上回ることは、それだけでは有意性の検定ではありません。プラセボが実在の通貨と同じように振る舞う保証はないからです。2023〜26年の10,000ドル未満のユーロは、規則の三つの部分すべてを満たします。同じ年の10,000ドル以上のユーロはプラセボを上回りましたが下限には届かなかったため、切りのいい金額が多く現れるパターンとは判定せず、裏づけとしても数えません。"
   },
   {
    "kind": "text",
    "en": "<b>Weekends</b> (exploratory, see the deviation above): on weekdays only (1,804 days) H1 is 2.54 points, H2 2.31 points and H3 2.58 points; on days with a newly published rate (1,772) H1 is 2.53 points. All three tests pass either way; the dollar excess is somewhat higher at weekends.",
-   "tr": "<b>週末</b>（探索的、上の逸脱を参照）：平日だけ（1,804日）では、H1は2.54ポイント、H2は2.31ポイント、H3は2.58ポイントです。新しいレートが公表された日（1,772日）では、H1は2.53ポイントです。三つの検定はどちらでも合格します。今回のデータでは、ドルの超過は平日より週末のほうがやや大きくなっていました。"
+   "tr": "<b>週末</b>（探索的、上の逸脱を参照）：平日だけ（1,804日）では、H1は2.54ポイント、H2は2.31ポイント、H3は2.58ポイントです。新しいレートが公表された日（1,772日）では、H1は2.53ポイントです。どちらの日の選び方でも、結果は三つの検定すべてで判定基準を満たします。今回のデータでは、ドルの超過は平日より週末のほうがやや大きくなっていました。"
   },
   {
    "kind": "text",
@@ -1560,7 +1560,7 @@
   {
    "kind": "attr",
    "en": "A chart of Bitcoin amounts under $10,000 by year, 2020 to November 2026. The round dollar line sits clearly above zero every year, at 1.9 to 3.2 in every 100. The round euro line stays under 0.4, and its 2020 to 2022 points are too shaky to trust.",
-   "tr": "2020年から2026年11月までの、10,000ドル未満のビットコインの金額を年別に示すグラフです。ドルで切りのいい額に当てはまった件数は、どの年も予想をはっきり上回り、100件につき1.9〜3.2件多くありました。ユーロの上乗せ分は、同じ数え方で0.4件未満で、2020〜2022年の値は信頼できません。"
+   "tr": "2020年から2026年11月までの、10,000ドル未満のビットコインの金額を年別に示すグラフです。ドルで切りのいい額に当てはまった件数は、どの年も予想をはっきり上回り、100件につき1.9〜3.2件多くありました。ユーロで切りのいい額に当てはまった件数の上乗せ分は、これと同じ単位で0.4件未満です。ただし、2020〜2022年のユーロの値は信頼できません。"
   },
   {
    "kind": "text",
@@ -1575,7 +1575,7 @@
   {
    "kind": "attr",
    "en": "A chart of Bitcoin amounts under $10,000 by year, 2020 to November 2026. The round dollar line sits clearly above zero every year, at 1.9 to 3.2 in every 100. The round euro line stays under 0.4, and its 2020 to 2022 points are too shaky to trust.",
-   "tr": "2020年から2026年11月までの、10,000ドル未満のビットコインの金額を年別に示すグラフです。ドルで切りのいい額に当てはまった件数は、どの年も予想をはっきり上回り、100件につき1.9〜3.2件多くありました。ユーロの上乗せ分は、同じ数え方で0.4件未満で、2020〜2022年の値は信頼できません。"
+   "tr": "2020年から2026年11月までの、10,000ドル未満のビットコインの金額を年別に示すグラフです。ドルで切りのいい額に当てはまった件数は、どの年も予想をはっきり上回り、100件につき1.9〜3.2件多くありました。ユーロで切りのいい額に当てはまった件数の上乗せ分は、これと同じ単位で0.4件未満です。ただし、2020〜2022年のユーロの値は信頼できません。"
   },
   {
    "kind": "text",
@@ -1820,7 +1820,7 @@
   {
    "kind": "text",
    "en": "<b>The dollar is far ahead of the other four.</b> 2.57% means that, for amounts under $10,000, about 2.6 in every 100 landed on a round dollar figure more than luck would put there. (The dollar's figure is 2.7% for 2020 to 2026 and 2.57% for these later years.) All five currencies are shown for 2023 to November 2026, the years in which each can be measured; in them the dollar's figure is about 13 times the euro's. The other currencies are measured after setting aside amounts that are round in dollars or bitcoin, which can move their figures up or down. The yuan's 0.15% is not a pattern we could pick out (3 of its 16 invented exchange rates gave as much); the euro's 0.19% is the only one that stands out against its invented exchange rates, and only a little. A value at or below zero means no extra was found. The table also gives the whole period, 2020 to 2026.",
-   "tr": "<b>ドルは、ほかの四つよりはるかに先行しています。</b>2.57%は、10,000ドル未満の金額100件あたり、切りのいいドルの額に当てはまった件数が、偶然で置かれる数より約2.6件多かったことを意味します。（ドルの数値は、2020年から2026年の全期間では2.7%、そのうち下で示す後の年では2.57%です。）五つの通貨すべてを、それぞれを測れる年である2023年から2026年11月について示しています。その期間では、ドルの数値はユーロの約13倍です。ほかの通貨は、ドルまたはビットコインで切りのいい金額を除いたうえで測っており、そのため数値は上にも下にも動き得ます。人民元の0.15%は、今回の比較ではパターンとして見分けられませんでした（16個の架空の為替レートのうち3個で、この値以上の結果が出ました）。架空の為替レートで得られた値と比べて目立ったのはユーロの0.19%だけで、その差もわずかでした。ゼロ以下の値は、上乗せが見つからなかったことを意味します。表には、2020年から2026年の全期間も載せています。"
+   "tr": "<b>ドルは、ほかの四つよりはるかに先行しています。</b>2.57%は、10,000ドル未満の金額100件あたり、切りのいいドルの額に当てはまった件数が、偶然だけで見込まれる件数より約2.6件多かったことを意味します。（ドルの数値は、2020年から2026年の全期間では2.7%、そのうち下で示す後の年では2.57%です。）五つの通貨すべてを、それぞれを測れる年である2023年から2026年11月について示しています。その期間では、ドルの数値はユーロの約13倍です。ほかの通貨は、ドルまたはビットコインで切りのいい金額を除いたうえで測っており、そのため数値は上にも下にも動き得ます。人民元の0.15%は、今回の比較ではパターンとして見分けられませんでした（16個の架空の為替レートのうち3個で、この値以上の結果が出ました）。架空の為替レートで得られた値と比べて目立ったのはユーロの0.19%だけで、その差もわずかでした。ゼロ以下の値は、上乗せが見つからなかったことを意味します。表には、2020年から2026年の全期間も載せています。"
   },
   {
    "kind": "text",
@@ -1840,7 +1840,7 @@
   {
    "kind": "text",
    "en": "Which money people count in is the unit-of-account question at the heart of monetary economics. Bitcoin's public record lets us look for clues to which national units some amounts may have been set in, without knowing anyone's identity. Bitcoin is used around the world. Yet when its amounts are round in a national currency, it is mostly the dollar, and mostly in small amounts. That fits some amounts being set in dollars, whether by the sender or by the software. The record can't tell which.",
-   "tr": "どのお金で数えるかは、貨幣経済学の中心にある計算単位の問いです。ビットコインの公開記録を使えば、誰の身元も知らなくても、一部の金額がどの通貨の単位で決められた可能性があるかを考える手がかりを探せます。ビットコインは世界中で使われています。それでも、金額が国の通貨で切りがいいとき、その大半はドルで切りがよく、金額も大半は少額です。これは、一部の金額が、送り手によってであれ、ソフトウェアによってであれ、ドルで決められていることと整合的です。記録だけでは、どちらが金額を決めたのかは分かりません。"
+   "tr": "どのお金で数えるかは、貨幣経済学の中心にある計算単位の問いです。ビットコインの公開記録を使えば、誰の身元も知らなくても、一部の金額がどの国の通貨を単位として決められた可能性があるか、その手がかりを探せます。ビットコインは世界中で使われています。それでも、金額が国の通貨で切りがいいとき、その大半はドルで切りがよく、金額も大半は少額です。この傾向は、一部の金額を送り手かソフトウェアがドルを基準に決めたという見方と整合的です。仮にそうだとしても、記録だけではどちらが決めたのかは分かりません。"
   },
   {
    "kind": "text",
@@ -1850,7 +1850,7 @@
   {
    "kind": "text",
    "en": "The dollar's lead may partly reflect software rather than people. Many wallets (apps that hold and send bitcoin) and exchanges show balances in dollars by default, and payment services convert dollar invoices into bitcoin. So a round dollar amount may reflect the tool's default currency rather than the sender's. Large services can also produce many amounts of the same kind. Change, fee deductions, batching and exchange withdrawal rules can shift which amounts appear, in directions the data don't show. We did not separate such services out. Fee levels and the mix of transactions may also differ between wallet eras; we did not test that either.",
-   "tr": "ドルの優位は、部分的には、人ではなくソフトウェアの動作を反映しているのかもしれません。多くのウォレット（ビットコインを保管して送るアプリ）や取引所は、残高を初期設定でドル表示にしており、決済サービスはドル建ての請求書をビットコインに換算します。そのため、切りのいいドルの金額は、送り手の通貨ではなく、ツールの初期設定の通貨を反映しているのかもしれません。大規模なサービスが、同じ種類の金額を大量に作り出すこともあります。おつり、手数料の差し引き、バッチ、取引所の出金ルールによって、どの金額が現れるかは変わり得ますが、どう変わるかはデータからは分かりません。私たちは、そうしたサービスを切り分けていません。手数料の水準やトランザクションの構成も、ウォレットに関する時期の区分によっても異なるかもしれませんが、これも検定していません。"
+   "tr": "ドルの優位は、部分的には、人ではなくソフトウェアの動作を反映しているのかもしれません。多くのウォレット（ビットコインを保管して送るアプリ）や取引所は、残高を初期設定でドル表示にしており、決済サービスはドル建ての請求書をビットコインに換算します。そのため、切りのいいドルの金額は、送り手の通貨ではなく、ツールの初期設定の通貨を反映しているのかもしれません。大規模なサービスが、同じ種類の金額を大量に作り出すこともあります。おつり、手数料の差し引き、バッチ、取引所の出金ルールによって、どの金額が現れるかは変わり得ますが、どう変わるかはデータからは分かりません。私たちは、そうしたサービスを切り分けていません。手数料の水準やトランザクションの構成も、ウォレットに関する時期の区分によって異なるかもしれませんが、この点も調べていません。"
   },
   {
    "kind": "text",
@@ -1965,7 +1965,7 @@
   {
    "kind": "text",
    "en": "<b>Code (MIT):</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">the frozen analysis script</a> (study006.py SHA-256 <code>2fec6e73…6aa7</code>), the rebuild script for every table and chart, and the exporter that wrote the daily aggregates and checked they reproduce the run (example paths replaced). The collector that reads the blockchain is published with our extraction code (below); its SHA-256 is in the protocol manifest.",
-   "tr": "<b>コード（MIT）：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">凍結した分析スクリプト</a>（study006.pyのSHA-256 <code>2fec6e73…6aa7</code>）、すべての表とグラフの再構築スクリプト、日次の集計を書き出し、実行を再現することを確認したエクスポーター（サンプルのパスは置き換え済み）。ブロックチェーンを読む収集ツールは、私たちの抽出コード（下）とともに公開しています。そのSHA-256はプロトコルのマニフェストにあります。"
+   "tr": "<b>コード（MIT）：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">凍結した分析スクリプト</a>（study006.pyのSHA-256 <code>2fec6e73…6aa7</code>）、すべての表とグラフの再構築スクリプト、日次集計を書き出し、その集計から分析の実行結果を再現できることを確認したエクスポーター（サンプルのパスは置き換え済み）。ブロックチェーンを読む収集ツールは、私たちの抽出コード（下）とともに公開しています。そのSHA-256はプロトコルのマニフェストにあります。"
   },
   {
    "kind": "text",
