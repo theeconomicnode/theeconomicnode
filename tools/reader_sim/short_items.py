@@ -208,7 +208,7 @@ def question_items(root=ROOT):
               'The reader should be able to say what was measured, what was found, what cannot be concluded and what practical reading is justified. '
               f'Source: {finding} {both} {limit}')
     _item(items, 'page:/questions/:lede', 'page_lede',
-          "We answer only from our own published tests of Bitcoin's public record. Each answer says what the study found, what it does not establish, and how to interpret it.",
+          "We answer only from our own published tests of the Bitcoin blockchain. Each answer says what the study found, what it does not establish, and how to interpret it.",
           'A page of plain questions about Bitcoin, each answered only from our own studies, with what the study found and its limits.')
     return items
 

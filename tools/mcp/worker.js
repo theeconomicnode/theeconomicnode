@@ -152,7 +152,7 @@ export const TOOLS = [
   {
     name: 'list_questions', title: 'List plain questions and their answers',
     description: 'Plain questions about Bitcoin\'s economy that our published studies answer, each with the answer the study gives, an evidence status '
-      + '(answered; partly, meaning a pattern was found but the main open part is not settled; null, meaning no effect big enough to matter was found; record_cannot_say, meaning the public record cannot settle it), '
+      + '(answered; partly, meaning a pattern was found but the main open part is not settled; null, meaning no effect big enough to matter was found; record_cannot_say, meaning the blockchain cannot settle it), '
       + 'what the study does not show and a link to the study. Also lists the questions we have not answered yet, when we have chosen to show them. Answers say no more than the study does.',
     inputSchema: { type: 'object', properties: {
       query: str('Optional words from the question, for example "fees" or "do people spend bitcoin".'),
