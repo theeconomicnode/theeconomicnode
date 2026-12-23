@@ -1,47 +1,38 @@
 {
  "page": "/_home/",
  "lang": "zh-Hans",
- "translation_sha256": "c2d07882418959e29f4ca40c34a4ed0c05621dbc7b4bad1feda321d0a363a54d",
+ "translation_sha256": "bca054a4cc0625ef870b83392fb784c248f3b9a34f4fb14fef12979c6502f5bf",
  "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 48658,
- "tokens_in": 11238,
- "tokens_out": 1159,
- "cost_usd": 0.0341,
+ "bytes_sent": 47961,
+ "tokens_in": 11071,
+ "tokens_out": 1065,
+ "cost_usd": 0.0328,
  "usage": {
-  "prompt_tokens": 11238,
-  "completion_tokens": 1159,
-  "total_tokens": 12397,
+  "prompt_tokens": 11071,
+  "completion_tokens": 1065,
+  "total_tokens": 12136,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 992,
+   "reasoning_tokens": 1001,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. This verdict applies only to the two segments supplied for follow-up review.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“一笔支付的手续费是多少” narrows “What does a payment cost” to a fee and implies that the network charges a fee per payment. The English asks about the cost of making a payment without implying that payments and fee-bearing transactions correspond one to one.",
-   "fix": "当比特币网络可供交易使用的空间变少时，完成一笔支付要花多少钱？"
-  }
- ],
+ "verdict": "Yes. Segment 4 is faithful enough to publish as a labelled translation. This follow-up verdict covers only the supplied segment.",
+ "findings": [],
  "could_not_verify": [],
  "responses": {},
  "scope_segments": [
-  4,
-  10
+  4
  ]
 }

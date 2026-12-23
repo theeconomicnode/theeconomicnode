@@ -1,57 +1,40 @@
 {
  "page": "/_home/",
  "lang": "hi",
- "translation_sha256": "ab87e23a6309173fd2e16f283ff4af0a7facf5451296bc2df1854fd88467f77c",
+ "translation_sha256": "9b8f93595686565aaed007b2102897fffc0adb203c1a821aa7e5c0bb225d1404",
  "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 49340,
- "tokens_in": 11151,
- "tokens_out": 2015,
- "cost_usd": 0.0425,
+ "bytes_sent": 49181,
+ "tokens_in": 11113,
+ "tokens_out": 557,
+ "cost_usd": 0.0278,
  "usage": {
-  "prompt_tokens": 11151,
-  "completion_tokens": 2015,
-  "total_tokens": 13166,
+  "prompt_tokens": 11113,
+  "completion_tokens": 557,
+  "total_tokens": 11670,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1697,
+   "reasoning_tokens": 475,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Both findings are in segment 4; segments 1 and 9 need no changes.",
- "findings": [
-  {
-   "id": "F1",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“वह जो कुछ करता है उसका बड़ा हिस्सा” is a literal calque that makes it hard to tell what is difficult to observe: activity involving money.",
-   "fix": "पैसा आम तौर पर बैंकों और केंद्रीय बैंकों के ज़रिए चलता है, और पैसे से जुड़ी बहुत-सी गतिविधियाँ देख पाना कठिन है।"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "segment": 4,
-   "problem": "“जब नियम तोड़ना फ़ायदेमंद हो” can read as a general description of when rule-breaking is advantageous. The English asks whether miners follow the rules in circumstances where they would benefit if they broke them. Make that conditional payoff explicit.",
-   "fix": "क्या माइनर, जो नेटवर्क को चलाए रखते हैं, उन हालात में भी नियम मानते हैं जिनमें अगर वे नियम तोड़ते, तो उन्हें फ़ायदा होता?"
-  }
- ],
+ "verdict": "Yes. Segment 4 is faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
+ "findings": [],
  "could_not_verify": [
-  "Whether “चेन” is explained at its first use on the page; the earlier body segments were not supplied."
+  "Whether “चेन” is glossed at its first use on the page cannot be verified from the excerpt."
  ],
  "responses": {},
  "scope_segments": [
-  1,
-  4,
-  9
+  4
  ]
 }
