@@ -959,7 +959,7 @@ def latest_publication():
                  + ''.join(f'<li><a href="{h}">{e(t)}</a> <span class="muted">{long_date(d)}</span></li>' for d, _, h, t, _ in rest)
                  + '</ul></div>')
     if QUESTIONS.live():  # one small link, only when the question pages exist (founder, December 23, 2026; reader test before launch)
-        card += '<p class="muted qlink"><a href="/questions/">Plain questions about Bitcoin\'s economy, answered from our studies</a></p>'
+        card += '<p class="muted qlink">Have a question? <a href="/questions/">See short answers from our studies</a>.</p>'
     return card
 
 def register_item(s):
