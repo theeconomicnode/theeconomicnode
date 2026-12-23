@@ -392,6 +392,8 @@ class VideoEmailCheckTests(unittest.TestCase):
         self.assertTrue(any('links the YouTube upload' in e for e in self.errors(nostr, [('v.mp4', b'0')])))
         both = ok.replace('["bluesky", "youtube"]', '["bluesky", "youtube", "nostr"]')
         self.assertEqual(self.errors(both, [('v.mp4', b'0')]), [])
+        sib = nostr.replace('title = "T"', 'title = "T"\nyoutube_from = "no-such-post"')
+        self.assertTrue(any('names no queued post' in e for e in self.errors(sib, [('v.mp4', b'0')])))
         email = ok.replace('["bluesky", "youtube"]', '["youtube", "email"]')
         self.assertTrue(any('video posts go only' in e for e in self.errors(email, [('v.mp4', b'0')])))
         noalt = ok.replace('alt = "Captioned video of two published charts with captions."', 'alt = "short"')
