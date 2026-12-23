@@ -3,7 +3,7 @@
 postcards.py: big-number cards for queued bank posts (founder, Dec 20, 2026: the reader simulation found a card with one
 big number and one plain line stopped 10 of 12 readers, a text-only post 0.6; distribution/READING-ORDER.md "Social posts").
 
-  python3 tools/distribute/postcards.py build      render every card in distribution/postcards.toml and attach it
+  python3 tools/distribute/postcards.py build [NAME ...]   render every card in distribution/postcards.toml (or only the named ones) and attach it
   python3 tools/distribute/postcards.py check      every card file exists, its numbers are on the published page
 
 Each [[card]] in distribution/postcards.toml names a queued post (id), its study (slug) and the card's sentence (the post's own
@@ -94,14 +94,15 @@ def attach(post_path, name, alt, url):
     open(post_path, 'w', encoding='utf-8').write(s)
 
 
-def build():
+def build(only=()):
     import card as C
+    cards = [c for c in load() if not only or c['id'] in only or c['name'] in only]
     errs = []
-    for c in load():
+    for c in cards:
         errs += problems(c)
     if errs:
         print('\n'.join(errs)); return 1
-    for c in load():
+    for c in cards:
         doc, size, alt = (C.picture_card if c.get('picture') else C.discovery_card if c.get('number') else C.sentence_card)(spec_of(c))
         qdir = os.path.join(ROOT, 'distribution', 'queue', c['id'])
         pub = os.path.join(ROOT, 'static', 'social')
@@ -129,4 +130,4 @@ def check():
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
-    sys.exit(build() if cmd == 'build' else check() if cmd == 'check' else print(__doc__) or 2)
+    sys.exit(build(sys.argv[2:]) if cmd == 'build' else check() if cmd == 'check' else print(__doc__) or 2)
