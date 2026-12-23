@@ -179,7 +179,7 @@ def list_body(S, root, REG):
 
 # One plain line on every answer page defining the two Bitcoin words that stopped most readers (founder, Dec 23, 2026, card "Add intro
 # line, re-read once"). The gate reads it as part of the page (tools/reader_sim/short_items.py).
-INTRO = 'Two words used below: a block is a batch of Bitcoin payments, added about every ten minutes. A coin is one piece of bitcoin waiting to be spent.'
+INTRO = 'Two words used below: a block is a batch of Bitcoin transactions, added about every ten minutes. A coin is one piece of bitcoin waiting to be spent.'
 
 
 def answer_body(S, root, REG, slug):
