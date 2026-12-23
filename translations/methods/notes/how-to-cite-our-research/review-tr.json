@@ -1,0 +1,60 @@
+{
+ "page": "/methods/notes/how-to-cite-our-research/",
+ "lang": "tr",
+ "translation_sha256": "334bd99805b1b8febb82f2b82ed4554e11112bf992237faa31cae8246b4f0a65",
+ "source_sha256": "48cb51a3ce21e7fa1b02677f09867a78d01a1cfa6dc98727424fa8c14945cb19",
+ "round": 2,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 55945,
+ "tokens_in": 13523,
+ "tokens_out": 1967,
+ "cost_usd": 0.0234,
+ "usage": {
+  "prompt_tokens": 13523,
+  "completion_tokens": 1967,
+  "total_tokens": 15490,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1384,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The search description should say that BibTeX and RIS files are provided, and the body should preserve the distinction between observed round amounts and rounding activity, and between qualifying a finding and narrowing its scope.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“hazır atıflar, BibTeX, RIS ve bulgu bağlantılarıyla” omits “files,” leaving standalone readers to guess what BibTeX and RIS refer to and what the guide provides.",
+   "fix": "Bitcoin üzerine bir çalışma hakkında mı yazıyorsunuz? Çalışmayı, verilerini veya numaralı bir bulguyu nasıl kaynak göstereceğinizi öğrenin. Rehberde hazır atıflar, BibTeX ve RIS dosyaları ile bulgulara bağlantılar yer alıyor."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "“bitcoin tutarlarının yuvarlanmasındaki düşüş” can read as a decline in the act of rounding amounts. The finding concerns how often amounts were round when expressed in bitcoin, not whether anyone rounded them.",
+   "fix": "Bu çalışmanın numaralı bulgularından biri, bitcoin cinsinden yuvarlak tutarlara daha seyrek rastlanmasıdır. Bu bulgunun <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">kendi bağlantısı</a> vardır."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“kapsamı sınırlandırıldı” and “bulgunun kapsamını sınırlandırırsa” restrict “qualified” and “qualifies” to a narrowing of scope. A later study can also qualify a finding by adding a caveat without narrowing its scope.",
+   "fix": "Use “(desteklendi, çekince eklendi, çelişen sonuç bulundu vb.)” for the status examples and “Durum ise güncel değerlendirmedir ve sonraki bir çalışma bulguyu yeniden üretirse, bulguya bir çekince getirirse veya bulguyla çelişirse değişir.” for the sentence about status changes."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Turkish study pages display the interface label “Cite this study” as written in segments 8 and 13.",
+  "The BibTeX and dataset entries, Python snippet and output referred to in segments 16, 20 and 26–27 were not supplied for comparison."
+ ],
+ "responses": {}
+}

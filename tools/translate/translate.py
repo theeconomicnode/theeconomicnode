@@ -259,15 +259,15 @@ def impact(base):
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
 
-WINDOW_DAY = 0   # Monday, New York time (datetime.weekday())
+WINDOW_DAY = None   # Dec 23, 2026: the Monday-only window (0 = Monday, New York time) was lifted by the founder; None = any day
 
 def window_open(now=None):
-    """English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
+    """Lifted Dec 23, 2026 (founder): always open while WINDOW_DAY is None. Was: English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
     of a page sends every language back to round 1; a full restart of all pages costs about $15-20). Open on Mondays,
     New York time, so the edits ride in that night's batch. Returns (open, day name)."""
     import datetime, zoneinfo
     now = now or datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
-    return now.weekday() == WINDOW_DAY, now.strftime('%A')
+    return WINDOW_DAY is None or now.weekday() == WINDOW_DAY, now.strftime('%A')
 
 def frozen_pages(lost, batches):
     """English-freeze rule (founder, Dec 19, 2026, to cut review cost). lost = [(page, [langs])] this branch takes offline;

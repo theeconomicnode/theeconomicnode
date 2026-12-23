@@ -935,11 +935,12 @@ def mirror_platforms(post):
         if not _vertical_video(post) or post.data['video'].get('mirror') is False:   # mirror = false: YouTube only
             return []
         # The Shorts (YouTube only) carry a long description: Threads takes only the captioned video, whose text fits.
-        return ['tiktok', 'instagram', 'facebook'] + (['threads'] if set(post.platforms) & set(SOCIAL) else [])
+        return ['tiktok', 'instagram'] + (['threads'] if set(post.platforms) & set(SOCIAL) else [])
     if not set(post.platforms) & set(SOCIAL):
         return []
     has_images = any(part.get('images') for part in _base_parts(post))
-    return ['threads', 'facebook'] + (['instagram'] if has_images else [])
+    # Facebook is permanently gone (founder, December 2026): it is never a target, so a sent post is not left pending for it.
+    return ['threads'] + (['instagram'] if has_images else [])
 
 
 def mirror_parts(post, platform):

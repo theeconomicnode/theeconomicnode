@@ -1,0 +1,45 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "vi",
+ "translation_sha256": "1705d22f161af8087c912f617403002850e9c92ff68d87aad96a04b25b7a9c72",
+ "source_sha256": "26018450b6ad8e2ef65b003ee2ede7c6ca3b131d560f56236f280e4c5e966ceb",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-20",
+ "brief_sha256": "f370491ed61221e9515e292b094a066bdc5e41b7a52d920c9759032e67e3a344",
+ "bytes_sent": 51712,
+ "tokens_in": 12119,
+ "tokens_out": 2029,
+ "cost_usd": 0.0223,
+ "usage": {
+  "prompt_tokens": 12119,
+  "completion_tokens": 2029,
+  "total_tokens": 14148,
+  "prompt_tokens_details": {
+   "cached_tokens": 7974,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1815,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The translation should describe the chart’s decline without implying that it measures a steadily falling count of outputs.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Các đầu ra (output) có số tiền tròn khi tính bằng bitcoin ngày càng ít đi” reads as a steadily falling count of outputs. The English says that bitcoin-round amounts declined, without specifying a raw count or saying that the decline was steady.",
+   "fix": "Biểu đồ chính của nghiên cứu cho thấy các số tiền tròn khi tính bằng bitcoin xuất hiện ít hơn"
+  }
+ ],
+ "could_not_verify": [
+  "The supplied text does not specify whether the main chart plots a count, a share, or another measure of how often bitcoin-round amounts appeared."
+ ],
+ "responses": {}
+}
