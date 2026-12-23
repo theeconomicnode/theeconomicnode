@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-yen-pound",
- "post_sha256": "3c3798dea2b912a61480987b6ad763a5415cff7c1774c45a16b1ea4036a7465b",
+ "post_sha256": "a68d04bd96ead7419bc7dfb4396fc5b818db04f071b411a8307787107280acba",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-23",
@@ -8,52 +8,44 @@
  "source_sha256": "6d2c962a08ceb0e0f2b8b92b9f089ae1cb4e100b39419f5d23dbc9b8bf4cf0ac",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.02,
+ "cost_usd": 0.0187,
  "usage": {
-  "prompt_tokens": 32603,
-  "completion_tokens": 5459,
-  "total_tokens": 38062,
+  "prompt_tokens": 32648,
+  "completion_tokens": 4696,
+  "total_tokens": 37344,
   "prompt_tokens_details": {
    "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4360,
+   "reasoning_tokens": 3724,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post text is supported, but the card overstates the scope of the currency comparison.",
+ "verdict": "The finding and its limits are supported. The card’s figures need a comparison.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“Other currencies barely do” extends the finding beyond the currencies studied.",
-   "fix": "Replace it with: “The euro, yen and pound showed little or none.”"
-  },
-  {
-   "id": "F2",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“From 2020 to 2026” opens with the finding rather than an everyday comparison or expectation and turn.",
-   "fix": "Replace part 1 with: “Bitcoin amounts can look messy but be close to a round figure in another currency. From 2020 to 2026, we found no pattern near round yen or pound figures. A small one could be missed. The record shows amounts, not how much people in Japan or Britain use bitcoin.”"
+   "problem": "The opening does not use an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “The yen and pound are among the world’s most traded currencies. But from 2020 to 2026, no pattern was detected near round yen or pound figures in Bitcoin amounts.”"
   },
   {
-   "id": "F3",
-   "severity": "note",
-   "rule": 5,
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
    "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "The card calls the figures “extra” without saying what they are compared with.",
-   "fix": "Replace “the extra ones on a round figure” with “the number near a round figure above what nearby amounts suggest.”"
+   "problem": "“the extra ones on a round figure” and “2.6 extra of every 100” do not say what the figures are compared with.",
+   "fix": "Change “the extra ones on a round figure” to “the extra ones near a round figure compared with nearby amounts.”"
   }
  ],
  "could_not_verify": [
-  "The card artwork itself was not supplied; its labels, source line and bars can only be checked through the alt text."
+  "The Bluesky and Nostr card images were not supplied, so their visible labels, source lines and layout cannot be checked against the alt text."
  ],
  "responses": {}
 }

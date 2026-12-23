@@ -1,6 +1,6 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-software-or-people",
- "post_sha256": "7507141f4077bcf55c954fe16581915ce67a5edd7f1eff5a44f1bf1a03941c51",
+ "post_sha256": "e00840c7ee1f53b205e55056a0c5f62d62a8b1039f097193ec551afa9bc7e078",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-23",
@@ -8,44 +8,36 @@
  "source_sha256": "6d2c962a08ceb0e0f2b8b92b9f089ae1cb4e100b39419f5d23dbc9b8bf4cf0ac",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.02,
+ "cost_usd": 0.0187,
  "usage": {
-  "prompt_tokens": 32603,
-  "completion_tokens": 5459,
-  "total_tokens": 38062,
+  "prompt_tokens": 32648,
+  "completion_tokens": 4696,
+  "total_tokens": 37344,
   "prompt_tokens_details": {
    "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4360,
+   "reasoning_tokens": 3724,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post text is supported, but the card overstates the scope of the currency comparison.",
+ "verdict": "The post’s finding and limit are supported. The card’s figures need a comparison.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
+   "severity": "major",
+   "rule": 8,
    "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“Other currencies barely do” extends the finding beyond the currencies studied.",
-   "fix": "Replace it with: “The euro, yen and pound showed little or none.”"
-  },
-  {
-   "id": "F2",
-   "severity": "note",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "The card calls the figures “extra” without saying what they are compared with.",
-   "fix": "Replace “the extra ones on a round figure” with “the number near a round figure above what nearby amounts suggest.”"
+   "problem": "“the extra ones on a round figure” and “2.6 extra of every 100” do not say what the figures are compared with.",
+   "fix": "Change “the extra ones on a round figure” to “the extra ones near a round figure compared with nearby amounts.”"
   }
  ],
  "could_not_verify": [
-  "The card artwork itself was not supplied; its labels, source line and bars can only be checked through the alt text."
+  "The Bluesky and Nostr card images were not supplied, so their visible labels, source lines and layout cannot be checked against the alt text."
  ],
  "responses": {}
 }
