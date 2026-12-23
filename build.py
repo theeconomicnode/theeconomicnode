@@ -18,9 +18,9 @@ REG = json.load(open(os.path.join(ROOT, 'studies.json')))
 NAV = [('Start here', '/reading-paths/', 'start'), ('Research', '/research/', 'research'), ('Methods', '/methods/', 'methods'), ('About', '/about/', 'about'),
        ('Subscribe', '/subscribe/', 'subscribe')]  # Subscribe in the header: site UI/UX audit, founder decision Dec 13, 2026. Start here replaces Contact (Contact stays in the footer and on About), as Zen Habits and Financial Samurai put a start page first.
 # Footer columns: (heading, [(label, href)]). Social accounts and the podcast are appended to Follow from site.json.
-FOOTER = [('Research', [('Research register', '/research/'), ('Charts', '/charts/'), ('Research program', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge our research', '/challenge/')]),
+FOOTER = [('Research', [('Studies', '/research/'), ('Charts', '/charts/'), ('Research program', '/releases/'), ('Data', '/data/'), ('Methods', '/methods/'), ('Challenge', '/challenge/')]),
           ('About', [('About', '/about/'), ('Independence', '/independence/'), ('Contact', '/contact/'), ('Media kit', '/media-kit/')]),
-          ('Follow', [('Subscribe', '/subscribe/'), ('RSS feed', '/feed.xml')])]
+          ('Follow', [('Subscribe', '/subscribe/'), ('RSS', '/feed.xml')])]
 # Shorter footer (founder, Dec 16, 2026): license, privacy, terms and file verification sit on the bottom legal line.
 FOOTER_LEGAL = [('License', '/licence/'), ('Privacy', '/privacy/'), ('Terms', '/terms/')]
 # Cache-busting: browsers keep /style.css for up to 10 minutes (GitHub Pages), so a new page could be shown with the
@@ -253,9 +253,9 @@ def footer():
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
                                   '<!--/en-only--><li><a href="/releases/">', 1)
         if head == 'About':
-            # Independent Research Review (founder, Dec 22, 2026): footer link only, English-only so the footers of
+            # Independent Research Review (founder, Dec 22, 2026): footer link only (renamed Work With Us Dec 23, 2026), English-only so the footers of
             # translated pages, and their reviews, stay as they are.
-            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/review/">Independent Research Review</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
+            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/review/">Work With Us</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -578,15 +578,16 @@ def support_options(h='h3'):
         out.append(f'<section class="sopt"><{h}>Bitcoin <span>— Lightning</span></{h}><p>Pay instantly using a Lightning wallet.</p>{body}</section>')
     return ''.join(out)
 
-def support_button(cls=''):
-    return f'<a class="support-btn{(" " + cls) if cls else ""}" href="/support/" data-support>Support the research</a>' if support_on() else ''
+def support_button(cls='', label='Support research'):
+    # Footer label shortened to "Support research" (founder, Dec 23, 2026); the box after a study keeps the long label.
+    return f'<a class="support-btn{(" " + cls) if cls else ""}" href="/support/" data-support>{label}</a>' if support_on() else ''
 
 def support_box():
     """End of a study's article layer, after "Get the next finding"."""
     if not support_on(): return ''
     # English-only (tools/translate MARK): translated pages keep the footer button but drop this box.
     return ('<!--en-only--><aside class="support-box" aria-label="Support the research"><p>Our research is independent and free to read. '
-            'If it is useful to you, you can help fund the next study.</p>' + support_button() + '</aside><!--/en-only-->')
+            'If it is useful to you, you can help fund the next study.</p>' + support_button(label='Support the research') + '</aside><!--/en-only-->')
 
 SUPPORT_CSS = ('.support-btn{display:inline-block;margin-top:12px;padding:7px 14px;border:1px solid var(--acc);border-radius:8px;color:var(--acc);'
                'font:500 14px/1.3 var(--sans);text-decoration:none;cursor:pointer;background:none}'
