@@ -1,177 +1,134 @@
 # Translation review: /vi/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-22; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `a4d493e4bd7d98f66eb3e04bb1d6655d730c9bc1854c95d34363cfed76b2ce87`; 53358 tokens in, 14548 out; about $0.13.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `6df6235b758dd2fd0b8ed6960d5bc3fa82141b95a3e85bd9dbf1e4c2f307d1c3`; 53720 tokens in, 15415 out; about $0.26.
 
 ## Verdict
 
-Only after the fixes below. The title and several chart texts obscure whether the study measured how often bitcoin moved or how much people spent. The technical sections also need corrections to the turnover calculation, the interpretation of the 2020–22 bounds, and the wording of several result labels and disclosures.
+Only after the fixes below. The headline can be read as saying that large coins were spent less often recently, rather than that the gap between large and small coins narrowed. Several chart texts also risk confusing bitcoin moved with purchases, coin counts, or the movement of individual coins. The methods text needs targeted fixes to preserve what was measured, what was held back, and what the tests did not establish.
 
 ## Findings
 
-- **F1** (critical, segment 1): “Coin bitcoin lớn chi nhiều hơn” makes the coins do the spending and reads as spending a larger amount, not moving more often.  
-  Proposed fix: Coin bitcoin lớn được chi tiêu (di chuyển) thường xuyên hơn, nhưng chênh lệch đã thu hẹp
-- **F2** (critical, segment 2): “Coin lớn nhanh hơn nhiều năm 2014–2025” does not say what happened more often and can be read as a claim about movement speed. The question also blurs “predict” into “cho biết.”  
-  Proposed fix: Trên Bitcoin, kích thước của một coin (một phần bitcoin riêng lẻ) có giúp dự đoán tần suất coin đó di chuyển không? Trong giai đoạn 2014–2025, các coin lớn luân chuyển thường xuyên hơn nhiều, nhưng chênh lệch đã giảm từ khoảng 54 lần xuống còn 6,5 lần trong giai đoạn 2023–25.
-- **F3** (critical, segment 4): “Được chi tiêu nhiều hơn” can mean a larger amount was spent, rather than a higher frequency. “Khoảng cách” does not identify the difference being compared.  
-  Proposed fix: Coin bitcoin lớn được chi tiêu (di chuyển) thường xuyên hơn, nhưng chênh lệch đã thu hẹp
-- **F4** (major, segment 11): In this standalone finding, “các coin lớn của Bitcoin được chi tiêu” leaves readers to decide whether “coin” means a separate piece of bitcoin or a currency, and whether “chi tiêu” means a payment.  
-  Proposed fix: <b>Gần đây chênh lệch đã thu hẹp, nhưng trong mười hai năm, các coin bitcoin lớn (những phần bitcoin riêng lẻ có kích thước lớn) được chi tiêu, tức được di chuyển, thường xuyên hơn các coin nhỏ, tính trên cùng một lượng bitcoin.</b>
-- **F5** (critical, segment 14): “Tính theo từng bitcoin” can suggest that individual bitcoins were tracked or counted one by one. The 39-fold comparison is between equal amounts of bitcoin in the two size groups.  
-  Proposed fix: <b>Các coin bitcoin lớn được chi tiêu thường xuyên hơn nhiều.</b> Một coin là một phần bitcoin riêng lẻ chưa được chi tiêu, tức chưa được di chuyển. Tính trên cùng một lượng bitcoin, các coin lớn nhất được chi tiêu với tần suất gấp 39 lần các coin nhỏ nhất.
-- **F6** (critical, segment 16): “Tính theo từng bitcoin” can make the 18 annual turns sound like observed movements of individual bitcoins rather than a rate normalized by the amount in the group.  
-  Proposed fix: Các coin bitcoin lớn hiện ít luân chuyển hơn. Tính đến đầu tháng 12 năm 2026, lượng bitcoin được chi tiêu từ nhóm này, quy đổi theo năm, bằng khoảng 18 lần lượng bitcoin có trong nhóm, tương tự những năm gần đây.
-- **F7** (critical, segment 18): “Điều đó không cho chúng ta biết gì về những người nắm giữ” reads as an absolute claim that nothing at all is learned about holders. The English previews which things the result does not tell us.  
-  Proposed fix: Phần dưới giải thích chênh lệch đã thu hẹp từ cả hai đầu như thế nào (<a href="#gap-two-ways">hai cách đo chênh lệch</a>) và những điều kết quả đó không cho biết về người nắm giữ.
-- **F8** (major, segment 22): “Người nắm giữ lớn” does not say that these holders own a large amount of bitcoin. “Không giữ nguyên” can mean merely that the pattern changes a little, rather than that it may not hold in the next period.  
-  Proposed fix: Khi thấy hoạt động của Bitcoin được mô tả theo kích thước coin, hãy nhớ hai điều. Việc các coin lớn di chuyển không đồng nghĩa với việc những người nắm giữ nhiều bitcoin đang chi tiêu. Một quy luật quan sát được trong giai đoạn này có thể không còn đúng trong giai đoạn kế tiếp. Kết quả này không cho biết bất kỳ người nắm giữ cụ thể nào đã làm gì.
-- **F9** (critical, segment 24): “Được chi tiêu nhiều hơn” leaves the chart title open to a comparison of amounts spent. The finding is about frequency.  
-  Proposed fix: Các coin bitcoin lớn được chi tiêu thường xuyên hơn các coin nhỏ, nhưng chênh lệch đã thu hẹp
-- **F10** (critical, segment 25): “Số lần các coin lớn nhất được chi tiêu thường xuyên hơn” can mean a count of occasions, not a multiplier comparing frequencies. The standalone subtitle also does not identify the coins as bitcoin.  
-  Proposed fix: Ước tính từ tám nhóm kích thước: tần suất chi tiêu của các coin bitcoin lớn nhất gấp bao nhiêu lần tần suất của các coin nhỏ nhất
-- **F11** (major, segment 26): “Chênh lệch theo đường khớp” is opaque in standalone alt text, and “các năm 2020–22 phụ thuộc” makes the years themselves, rather than the estimate for those years, depend on the method.  
-  Proposed fix: Hai cột so sánh tần suất chi tiêu của các coin bitcoin lớn nhất với các coin nhỏ nhất. Ước tính bằng đường thẳng dựa trên tám nhóm kích thước, tần suất của nhóm lớn nhất gấp khoảng 54 lần trong 2014–19 và 6,5 lần trong 2023–25. Kết quả cho 2020–22 thay đổi tùy cách đo chênh lệch.
-- **F12** (major, segment 29): “Chênh lệch theo đường khớp” is opaque in standalone alt text, and “các năm 2020–22 phụ thuộc” makes the years themselves, rather than the estimate for those years, depend on the method.  
-  Proposed fix: Hai cột so sánh tần suất chi tiêu của các coin bitcoin lớn nhất với các coin nhỏ nhất. Ước tính bằng đường thẳng dựa trên tám nhóm kích thước, tần suất của nhóm lớn nhất gấp khoảng 54 lần trong 2014–19 và 6,5 lần trong 2023–25. Kết quả cho 2020–22 thay đổi tùy cách đo chênh lệch.
-- **F13** (critical, segment 35): “Số lần thường xuyên hơn” does not clearly identify the table value as a ratio of frequencies. “Lượng có trong nhóm” does not specify that the normalization is by the amount of bitcoin.  
-  Proposed fix: Tỷ số tần suất chi tiêu giữa nhóm coin lớn nhất và nhỏ nhất, ước tính bằng đường thẳng (tính trên cùng một lượng bitcoin)
-- **F14** (critical, segment 38): “Các cỡ coin xích lại gần nhau” reads as a change in coin sizes. What converged was their spending rates.  
-  Proposed fix: Sau năm 2022, tần suất chi tiêu của các nhóm kích thước coin xích lại gần nhau, không chỉ ở nhóm lớn nhất. Khi so sánh 2014–19 với 2023–25, có thể thấy ba thay đổi.
-- **F15** (critical, segment 40): “Các coin nhỏ nhất tăng tốc” suggests that the coins moved faster, rather than that their spending rate increased. The annual unit should apply explicitly to both ends of the comparison.  
-  Proposed fix: Tần suất chi tiêu của các coin nhỏ nhất tăng từ chưa đến một lần mỗi năm lên khoảng hai lần mỗi năm.
-- **F16** (critical, segment 41): “Các coin lớn nhất cũng chậm lại” and “các coin … đi từ” obscure that 44, 74 and 17 are annual rates for the size group, not speeds or counts for individual coins.  
-  Proposed fix: Tần suất chi tiêu của nhóm coin lớn nhất cũng giảm. Với nhóm coin từ 100 bitcoin trở lên, tần suất này là 44 lần mỗi năm trong 2014–19, 74 lần mỗi năm trong 2020–22, rồi giảm xuống 17 lần mỗi năm.
-- **F17** (critical, segment 42): “Tốc độ của từng cỡ nói chung” can mean how fast individual coins travel. This sentence is specifically distinguishing aggregate rates from counts of individual-coin movements.  
-  Proposed fix: Đây là tần suất chi tiêu tính chung cho từng nhóm kích thước, không phải số lần di chuyển của một coin riêng lẻ.
-- **F18** (major, segment 45): “2026 đến ngày 8 tháng 12 là 18,0” leaves the unit implicit in standalone alt text, and “để riêng 2026 cho đến cuối công việc của mình” does not plainly disclose that it was the 2026 data that were held back.  
-  Proposed fix: Biểu đồ so sánh tần suất chi tiêu hằng năm của các coin lớn nhất trên Bitcoin (từ 100 bitcoin trở lên), tính trên cùng một lượng bitcoin. Số liệu năm 2026 đến ngày 8 tháng 12, quy đổi theo năm, là 18,0 lần, gần với 16,8 lần trong 2023–25. Chúng tôi giữ riêng dữ liệu năm 2026 cho đến giai đoạn cuối của nghiên cứu.
-- **F19** (critical, segment 47): “Tính theo cả năm” can be read as using a full year of observations. The observations stop on December 8 and are converted to an annual rate.  
-  Proposed fix: Số liệu năm 2026 đến ngày 8 tháng 12, quy đổi theo năm; chưa được xem trước khi kiểm định.
-- **F20** (major, segment 48): “2026 đến ngày 8 tháng 12 là 18,0” leaves the unit implicit in standalone alt text, and “để riêng 2026 cho đến cuối công việc của mình” does not plainly disclose that it was the 2026 data that were held back.  
-  Proposed fix: Biểu đồ so sánh tần suất chi tiêu hằng năm của các coin lớn nhất trên Bitcoin (từ 100 bitcoin trở lên), tính trên cùng một lượng bitcoin. Số liệu năm 2026 đến ngày 8 tháng 12, quy đổi theo năm, là 18,0 lần, gần với 16,8 lần trong 2023–25. Chúng tôi giữ riêng dữ liệu năm 2026 cho đến giai đoạn cuối của nghiên cứu.
-- **F21** (critical, segment 50): “Tính theo cả năm” can imply full-year observations, rather than annualization of data through December 8.  
-  Proposed fix: Số liệu năm 2026 đến ngày 8 tháng 12, quy đổi theo năm.
-- **F22** (critical, segment 51): “Tốc độ hằng năm” is not clearly a spending frequency, and “tính theo cả năm” can imply that the hollow dot includes the rest of December.  
-  Proposed fix: <b>Cách đọc:</b> điểm cuối của mỗi đường cho biết tần suất chi tiêu hằng năm của nhóm coin từ 100 BTC trở lên trong một giai đoạn. Chấm rỗng biểu thị số liệu năm 2026 đến ngày 8 tháng 12, quy đổi theo năm. Mức 18,0 lần mỗi năm gần với mức 16,8 của 2023–25 và thấp hơn nhiều so với mức 74,4 của 2020–22.
-- **F23** (major, segment 54): “Tính theo lượng nắm giữ” can suggest a denominator based on what holders own. The denominator is the amount of bitcoin in the size group.  
-  Proposed fix: Số lần mỗi năm các coin từ 100 BTC trở lên được chi tiêu, tính trên mỗi bitcoin có trong nhóm
-- **F24** (critical, segment 55): “Tính theo cả năm” can imply that the table incorporates observations for the entire year.  
-  Proposed fix: 2026 đến ngày 8 tháng 12 (quy đổi theo năm)
-- **F25** (critical, segment 67): “Ai nắm giữ một nhóm kích thước hay vì sao nó di chuyển” makes the size group itself the thing someone holds and the thing that moves. The limitation concerns ownership and movement of the coins in that group.  
-  Proposed fix: Chúng tôi không thể nói ai nắm giữ các coin trong từng nhóm kích thước hay vì sao các coin đó di chuyển, và chúng tôi không cố xác định danh tính của bất kỳ ai.
-- **F26** (critical, segment 74): “Các coin nhỏ nhất tăng tốc” can turn the research question into one about speed of movement instead of an increase in how often the coins were spent.  
-  Proposed fix: Sau năm 2022, các coin nhỏ nhất được chi tiêu thường xuyên hơn là do điều kiện về phí cho phép chúng di chuyển, hay do cách chúng được tạo ra?
-- **F27** (critical, segment 87): “Mọi bản sửa đổi sẽ được công bố” puts the revision disclosure in the future without explicitly preserving the hypothetical “Any revision would be published.”  
-  Proposed fix: Nếu có sửa đổi, chúng tôi sẽ công bố một phiên bản mới có ghi ngày và vẫn giữ lại phiên bản này.
-- **F28** (critical, segment 103): “Lượng tồn … là tổng tích lũy các đầu ra … trừ đi các đầu ra” can be read as defining stock only by counting outputs. The definition covers both the number of coins and their value in sats; the turnover formula here uses the latter.  
-  Proposed fix: Lượng tồn của mỗi nhóm, tính theo số đầu ra và theo giá trị bằng sats, là tổng cộng dồn phần được tạo ra trừ phần đã được chi tiêu kể từ khối khởi nguyên.
-- **F29** (critical, segment 103): “E mũ 7 × độ dốc” can be read as e raised to 7 and then multiplied by the slope. The whole product belongs in the exponent.  
-  Proposed fix: exp(7 × độ dốc của ln vòng quay qua b1–b8)
-- **F30** (critical, segment 103): “Phần của đà tăng 2014–19” locates the rise within 2014–19. The qualification concerns the rise from the 2014–19 level to the 2020–22 level.  
-  Proposed fix: Điều này đặt giới hạn cho mức giảm của vòng quay trong 2020–22, chứ không đặt giới hạn cho phần mức tăng so với 2014–19 do các coin đó gây ra.
-- **F31** (major, segment 105): “Đầu ra scan-2” can be mistaken for a transaction-output label. The disclosure concerns when the results from the second scan were opened.  
-  Proposed fix: P09 được đóng băng trước khi mở kết quả của lần quét thứ hai.
-- **F32** (major, segment 105): “Kiểm tra đặt trước … xác nhận trên dữ liệu để riêng” departs from the two fixed method labels used to distinguish the evidentiary status of H1 and H2 from that of H4.  
-  Proposed fix: H1 và H2 là các phép kiểm tra định trước trên dữ liệu đã khám phá, không phải xác nhận bằng dữ liệu giữ lại
-- **F33** (critical, segment 105): “Dự đoán về tờ tiền giấy … dấu ngược nhau” can mean that the test predicted something about banknotes and that the two results differed in sign from each other. Both results had signs opposite to their respective predictions for Bitcoin, which were based on banknotes.  
-  Proposed fix: P09 (dự đoán dựa trên tiền giấy không được ủng hộ; dấu của các kết quả ngược với dấu dự đoán)
-- **F34** (critical, segment 106): “Chưa giải quyết được” replaces the fixed statistical outcome label “chưa xác định” and can suggest a failed attempt to resolve the issue.  
-  Proposed fix: Cách chúng tôi dùng từ: “được ủng hộ”, “chưa xác định” và “không được ủng hộ” là các loại kết quả mà mỗi giao thức đặt ra trước lần chạy.
-- **F35** (critical, segment 107): “Mỗi giả thuyết” restricts the statement about pre-set thresholds to the nine hypotheses, leaving out the secondary check just introduced.  
-  Proposed fix: Mỗi giả thuyết và phép kiểm tra thứ cấp đều được đánh giá theo ngưỡng riêng, định trước.
-- **F36** (critical, segment 123): “54% giá trị 100+ BTC được chi tiêu” can make 100+ BTC look like the total amount spent rather than the threshold for the size group.  
-  Proposed fix: Các coin có kích thước từ 10.000 BTC trở lên khi được tạo ra chiếm 54% lượng bitcoin được chi tiêu từ nhóm coin từ 100 BTC trở lên trong 2020–22
-- **F37** (critical, segment 123): “Phần của đà tăng 2014–19” places the rise inside 2014–19. The result does not bound the coins’ contribution to the rise above the 2014–19 level.  
-  Proposed fix: (giới hạn mức giảm của vòng quay trong 2020–22, chứ không giới hạn phần mức tăng so với 2014–19 do các coin đó gây ra)
-- **F38** (critical, segment 127): “Giá đóng cửa trung bình hằng ngày của mỗi năm” can be read as an average calculated each day. The dollar equivalents use one average per year, calculated from that year’s daily closes.  
-  Proposed fix: Tính theo trung bình các mức giá đóng cửa hằng ngày trong từng năm, 1.000–10.000 sats trị giá khoảng nửa xu đến năm xu vào năm 2014 và khoảng $1 đến $10 vào năm 2025.
-- **F39** (critical, segment 129): “Tăng tỷ lệ của các coin được chi tiêu lại nhanh” can mean that the share of such coins increases. The effect is on measured turnover, and the sentence concerns coins created and spent within the same day.  
-  Proposed fix: Các coin được tạo ra và chi tiêu trong cùng một ngày làm tăng lượng bitcoin được chi tiêu nhưng không được tính vào lượng tồn cuối ngày. Điều này làm tăng vòng quay đo được đối với các coin được chi tiêu nhanh sau khi tạo.
-- **F40** (major, segment 131): The first use of “coinbase” is unglossed. A reader can mistake it for the company name and misunderstand which transactions are included.  
-  Proposed fix: từ bất kỳ giao dịch nào, kể cả giao dịch coinbase (giao dịch ghi nhận phần thưởng khối)
-- **F41** (major, segment 143): “Mỗi nhóm nắm giữ bao nhiêu bitcoin” makes the size group a holder. The calculation measures bitcoin contained in the coins in each group.  
-  Proposed fix: Do đó, bằng cách cộng lượng bitcoin trong mọi coin được tạo ra và trừ đi lượng bitcoin trong mọi coin đã được chi tiêu kể từ khối đầu tiên, chúng tôi biết có bao nhiêu bitcoin trong các coin của mỗi nhóm vào từng ngày.
-- **F42** (critical, segment 144): “Nhóm đã chi tiêu mười lần lượng bitcoin trung bình mà nó có” assigns spending to the size group. It should state a ratio between bitcoin spent from the group and bitcoin present in it.  
-  Proposed fix: Vòng quay bằng 10 nghĩa là lượng bitcoin được chi tiêu từ nhóm trong một năm bằng mười lần lượng bitcoin trung bình có trong nhóm.
-- **F43** (major, segment 171): “Các coin lớn và nhỏ nằm gần nhau hơn nhiều” leaves a standalone reader guessing whether coin sizes, positions or spending rates are closer.  
-  Proposed fix: Biểu đồ chấm so sánh số lần chi tiêu mỗi năm của tám nhóm kích thước coin bitcoin trong ba giai đoạn; trong 2023–25, tần suất chi tiêu của nhóm coin lớn và nhóm coin nhỏ gần nhau hơn nhiều.
-- **F44** (major, segment 181): “Các coin lớn và nhỏ nằm gần nhau hơn nhiều” leaves a standalone reader guessing whether coin sizes, positions or spending rates are closer.  
-  Proposed fix: Biểu đồ chấm so sánh số lần chi tiêu mỗi năm của tám nhóm kích thước coin bitcoin trong ba giai đoạn; trong 2023–25, tần suất chi tiêu của nhóm coin lớn và nhóm coin nhỏ gần nhau hơn nhiều.
-- **F45** (major, segment 202): “Giá trị nắm giữ” can suggest market value or holders’ balances. The table measures how often the amount of bitcoin in each group was turned over.  
-  Proposed fix: Số lần mỗi năm lượng bitcoin có trong các coin của từng nhóm kích thước được chi tiêu.
-- **F46** (major, segment 205): “Tỷ số khớp” does not explain the relationship between the ratio and the fitted line, and “số nhóm từ 1 đến 8” can mean the number of groups rather than their indices.  
-  Proposed fix: Thống kê được kiểm định là tỷ số giữa hai đầu của đường thẳng ước tính từ ln vòng quay của cả tám nhóm, được đánh số từ 1 đến 8.
-- **F47** (major, segment 211): “Tỷ số khớp” does not identify the table column as an estimate from a fitted line, in contrast to the direct ratio in the preceding column.  
-  Proposed fix: Tỷ số ước tính bằng đường thẳng (dựa trên cả tám nhóm; dùng để kiểm định)
-- **F48** (critical, segment 231): “Phép kiểm tra thứ cấp chưa giải quyết được” changes the named outcome “unresolved” to an undefined description of a check that could not be resolved.  
-  Proposed fix: Áp dụng quy tắc ra quyết định đã ghi: H3 không được ủng hộ; kết quả của phép kiểm tra thứ cấp là “chưa xác định”.
-- **F49** (major, segment 232): “Kiểm tra sau khi chạy các cận” attaches “các cận” to “chạy,” as though the bounds were run. The bounds were checked after the test was run.  
-  Proposed fix: <b>Kiểm tra các cận sau khi chạy phép kiểm định (rà soát bên ngoài):</b>
-- **F50** (critical, segment 235): “Chưa giải quyết được” is not the fixed outcome label “chưa xác định.”  
-  Proposed fix: <b>Phép kiểm tra thứ cấp — kết quả chưa xác định:</b>
-- **F51** (critical, segment 239): “Lượng phát hành tại khối 979.414” can mean issuance at that specific block. The check uses all bitcoin issued up to that block.  
-  Proposed fix: T0: lượng tồn dựng lại phải nằm trong khoảng 99,9% đến 100% tổng lượng bitcoin đã phát hành tính đến khối 979.414
-- **F52** (major, segment 273): “Các coin nhỏ nhất … tăng tốc” and “các coin lớn nhất … giảm” leave it unclear what changed. These are changes in annual spending rates, not in movement speed or coin size.  
-  Proposed fix: Tần suất chi tiêu của nhóm coin nhỏ nhất, từ 1.000 đến 10.000 sats, tăng từ chưa đến một lần mỗi năm lên khoảng hai lần mỗi năm. Với nhóm coin lớn nhất, từ 100 BTC trở lên, tần suất này là 44 lần mỗi năm trong 2014–19, 74 lần mỗi năm trong 2020–22, rồi giảm xuống 17 lần mỗi năm.
-- **F53** (major, segment 276): “Một input và một hoặc hai output” leaves the transaction output untranslated, even though the distinction between inputs and outputs defines this tested transaction class.  
-  Proposed fix: giao dịch gửi đơn giản có một đầu vào, tức là có một đầu vào và một hoặc hai đầu ra (output)
-- **F54** (critical, segment 289): “Độ dốc vẫn còn sau kiểm tra cấu trúc” suggests a fitted slope that persisted after the check took place. The outcome says the association between size and age at spending persists after adjustment for transaction construction.  
-  Proposed fix: Loại kết quả được cố định từ trước: <b>mối liên hệ giữa kích thước coin và tuổi khi được chi tiêu vẫn còn sau khi điều chỉnh theo cấu trúc giao dịch</b>.
-- **F55** (critical, segment 296): “Điều nó sẽ làm thay đổi” makes the effects of the proposed explanations sound like future outcomes. “Would” makes them conditional.  
-  Proposed fix: Điều gì sẽ thay đổi nếu cách giải thích này đúng?
-- **F56** (major, segment 302): “Chi tiêu của các coin lớn nhất” can make the coins the spenders rather than identifying the source of the bitcoin being moved.  
-  Proposed fix: Lượng bitcoin được chi tiêu từ các coin lớn nhất
-- **F57** (major, segment 305): “Chi tiêu của các coin nhỏ nhất” can make the coins the spenders rather than identifying the source of the bitcoin being moved.  
-  Proposed fix: Lượng bitcoin được chi tiêu từ các coin nhỏ nhất
-- **F58** (major, segment 309): “Làm dịch chuyển các khoản giữa các nhóm bitcoin cố định” can imply that a price change moves existing coins between groups. The thresholds in bitcoin stay fixed; what changes is which group a given dollar amount corresponds to.  
-  Proposed fix: Biến động giá làm thay đổi nhóm tương ứng với cùng một số tiền tính bằng đô la, dù các ngưỡng tính bằng bitcoin vẫn cố định
-- **F59** (critical, segment 316): “Nó cũng giới hạn mức độ mà đỉnh … dựa vào” says the study itself limits the coins’ contribution. The study estimates a bound on that contribution.  
-  Proposed fix: Nghiên cứu cũng đặt ra một giới hạn bằng số cho mức độ đóng góp của các coin lớn nhất vào đỉnh 2020–22.
-- **F60** (major, segment 317): “Các coin được gửi lại” can mean coins sent back to the previous sender. The cited rule concerns onward movement within about an hour, not the direction of the transfer.  
-  Proposed fix: và xếp các coin được chuyển đi tiếp trong vòng khoảng một giờ vào loại luân chuyển nội bộ.
-- **F61** (critical, segment 322): “Hầu hết các năm” can mean almost all years. The English says “most,” and the chart’s stated result is 8 of 12.  
-  Proposed fix: Các ô của nhóm coin lớn nhất (từ 100 bitcoin trở lên) có màu đậm nhất trong đa số các năm; tần suất đạt đỉnh 106,8 lần mỗi năm vào năm 2022.
-- **F62** (critical, segment 331): “Tính theo cả năm” can imply full-year data rather than an annual rate based on the partial year.  
-  Proposed fix: *Số liệu năm 2026 đến ngày 8 tháng 12, quy đổi theo năm.
-- **F63** (critical, segment 332): “Hầu hết các năm” can mean almost all years. The English says “most,” and the chart’s stated result is 8 of 12.  
-  Proposed fix: Các ô của nhóm coin lớn nhất (từ 100 bitcoin trở lên) có màu đậm nhất trong đa số các năm; tần suất đạt đỉnh 106,8 lần mỗi năm vào năm 2022.
-- **F64** (critical, segment 341): “Tính theo cả năm” can imply full-year data rather than an annual rate based on the partial year.  
-  Proposed fix: *Số liệu năm 2026 đến ngày 8 tháng 12, quy đổi theo năm.
-- **F65** (major, segment 342): “Đọc dọc theo một hàng” can send readers in the wrong direction. The comparison between sizes is horizontal; the comparison over time is vertical.  
-  Proposed fix: Đọc ngang một hàng để so sánh các kích thước trong cùng một năm; đọc từ trên xuống trong một cột để theo dõi một kích thước qua các năm.
-- **F66** (critical, segment 342): “Được tính theo cả năm” leaves the status of the 2026 row ambiguous: the rate is annualized, not measured over all of 2026.  
-  Proposed fix: Hàng 2026 dùng dữ liệu đến ngày 8 tháng 12 và biểu thị tần suất quy đổi theo năm.
-- **F67** (major, segment 354): “Giá trị nắm giữ” can suggest market value or holders’ balances rather than the amount of bitcoin present in the group.  
-  Proposed fix: Số lần mỗi năm lượng bitcoin có trong các coin của từng nhóm kích thước được chi tiêu.
-- **F68** (critical, segment 360): “Tất cả những gì các coin lớn đã chi tiêu, tính theo coin” makes the coins do the spending and can suggest that the chart shows a share of the number of coins. It shows a share of the amount of bitcoin spent.  
-  Proposed fix: Tỷ trọng lượng bitcoin từ các coin lớn nhất trong tổng lượng bitcoin được chi tiêu từ các coin lớn; số liệu về coin, không phải về con người
-- **F69** (critical, segment 361): “Các coin rất lớn tạo ra hơn một nửa tổng lượng chi tiêu” suggests the coins generated spending. The chart shows what share of the bitcoin spent from large coins came from the very largest coins.  
-  Proposed fix: Ba cột so sánh ba giai đoạn: trong 2020–22, hơn một nửa lượng bitcoin được chi tiêu từ các coin lớn đến từ các coin lớn nhất; tỷ trọng này thấp hơn nhiều trong hai giai đoạn còn lại. Số liệu phản ánh coin, không phải con người.
-- **F70** (critical, segment 366): “Các coin rất lớn tạo ra hơn một nửa tổng lượng chi tiêu” suggests the coins generated spending. The chart shows what share of the bitcoin spent from large coins came from the very largest coins.  
-  Proposed fix: Ba cột so sánh ba giai đoạn: trong 2020–22, hơn một nửa lượng bitcoin được chi tiêu từ các coin lớn đến từ các coin lớn nhất; tỷ trọng này thấp hơn nhiều trong hai giai đoạn còn lại. Số liệu phản ánh coin, không phải con người.
-- **F71** (major, segment 380): “Lượng bitcoin chúng nắm giữ” and “lượng nắm giữ của chính chúng” treat the coins themselves as holders. The exclusion applies to the bitcoin contained in those coins as well as the bitcoin spent from them.  
-  Proposed fix: Loại khỏi phép tính cả lượng bitcoin được chi tiêu từ các coin này lẫn lượng bitcoin có trong chúng. […] Khi các coin mới tạo được chi tiêu chỉ sau vài giờ, rất khó xác định lượng bitcoin có trong nhóm này dựa trên các bản ghi theo tuần và theo tháng.
-- **F72** (major, segment 404): “Chênh lệch khớp” is not a clear standalone chart label for the fitted comparison between the largest and smallest sizes.  
-  Proposed fix: Chênh lệch tần suất chi tiêu giữa các coin bitcoin lớn nhất và nhỏ nhất, ước tính bằng đường thẳng: 54, 38, rồi 6,5 lần.
-- **F73** (major, segment 405): “Các cỡ di chuyển giống nhau hơn” suggests that sizes move, or that the manner of movement is becoming similar. The lines compare spending frequencies.  
-  Proposed fix: Các đường xích lại gần nhau nghĩa là tần suất chi tiêu của các nhóm kích thước trở nên gần nhau hơn.
-- **F74** (major, segment 416): “Giá trị nắm giữ” can suggest market value or holders’ balances rather than the amount of bitcoin present in the group.  
-  Proposed fix: Số lần mỗi năm lượng bitcoin có trong các coin của từng nhóm kích thước được chi tiêu.
-- **F75** (major, segment 418): “Lượng chúng nắm giữ” makes the smallest coins holders, and “các kích thước giữa có tuổi” assigns the measured age to the sizes rather than to the coins.  
-  Proposed fix: Tần suất chi tiêu của nhóm coin nhỏ nhất tăng vì lượng bitcoin được chi tiêu từ nhóm tăng nhanh hơn lượng bitcoin có trong nhóm. Các coin cũng có tuổi cao hơn khi được chi tiêu: trong 2023–25, các coin thuộc những nhóm kích thước trung bình đã tồn tại trung bình từ 39 đến 45 ngày khi được chi tiêu, so với từ 10 đến 25 ngày trong 2014–19.
-- **F76** (major, segment 422): “Cỡ đó thay đổi nhiều” and “các cỡ nằm gần nhau” can be read as changes in coin sizes. The distances between dots represent differences in spending frequency.  
-  Proposed fix: Các chấm cách xa nhau nghĩa là tần suất chi tiêu của nhóm kích thước đó thay đổi nhiều. Mỗi bước trên thang đo là một phép nhân: 1, 3, 10, 30, 100. Trong 2023–25 (các chấm đậm), tần suất chi tiêu của các nhóm kích thước gần nhau hơn nhiều so với trước.
-- **F77** (critical, segment 423): “2026 giống 2023–25, không giống 2020–22” drops the qualification in “looks like” and may imply equivalence, which the note says was not tested. “Tính theo cả năm” also leaves the annualization unclear.  
-  Proposed fix: <b>Số liệu năm 2026 có vẻ gần với 2023–25, không gần với 2020–22.</b> […] Chấm rỗng biểu thị số liệu năm 2026 đến ngày 8 tháng 12, quy đổi theo năm. Chúng tôi chưa xem số liệu năm 2026 khi ấn định phép kiểm định.
-- **F78** (critical, segment 428): “Ngay sau khi được tạo ra” says the coins were spent immediately after creation. The English says “soon after,” without claiming immediacy.  
-  Proposed fix: Giai đoạn có tần suất chi tiêu cao nhất của nhóm coin lớn nhất bao gồm một đợt các coin rất lớn được chi tiêu không lâu sau khi được tạo ra.
-- **F79** (critical, segment 429): “Nó cũng giới hạn mức độ mà đỉnh … dựa vào” says the study itself limits the coins’ contribution, rather than estimating a bound on that contribution.  
-  Proposed fix: Nghiên cứu cũng đặt ra một giới hạn bằng số cho mức độ đóng góp của các coin lớn nhất vào đỉnh 2020–22.
-- **F80** (critical, segment 461): “Độ dốc vẫn còn sau kiểm tra cấu trúc” labels the result as a slope persisting after the check. What persists is the size–age association after adjustment for transaction construction.  
-  Proposed fix: Đã xong (ngày 12 tháng 12 năm 2026): mối liên hệ giữa kích thước coin và tuổi khi được chi tiêu vẫn còn sau khi điều chỉnh theo cấu trúc giao dịch
-- **F81** (critical, segment 471): “Chưa giải quyết được” does not preserve the fixed outcome label “chưa xác định.”  
-  Proposed fix: Đã xong (ngày 12 tháng 12 năm 2026, sau lần chạy): H3 không được ủng hộ; kết quả của phép kiểm tra thứ cấp là “chưa xác định”
+- **F1** (critical, segment 1): “Chi tiêu nhiều hơn, gần đây ít hơn” can refer to a greater amount spent or a recent fall in large-coin activity. The English compares frequencies and says the difference narrowed.  
+  Proposed fix: 2014–25: Coin chứa nhiều bitcoin được chi tiêu (di chuyển) thường xuyên hơn, nhưng gần đây chênh lệch đã thu hẹp
+- **F2** (critical, segment 2): “Được chi tiêu nhiều lần hơn” drops the strength of “far faster” and reads as a count of spending events rather than a comparison of turnover rates.  
+  Proposed fix: Trên Bitcoin, lượng bitcoin trong một coin (một phần bitcoin riêng lẻ) có giúp dự đoán tần suất coin đó di chuyển không? Trong giai đoạn 2014–2025, các coin lớn di chuyển thường xuyên hơn nhiều so với các coin nhỏ, nhưng tỷ số tần suất đã giảm từ khoảng 54 lần xuống 6,5 lần trong 2023–25.
+- **F3** (critical, segment 4): “Được chi tiêu nhiều hơn, nhưng gần đây ít hơn” leaves both the frequency comparison and the narrowing ambiguous. The heading also omits bitcoin when naming coins.  
+  Proposed fix: 2014–25: Coin chứa nhiều bitcoin được chi tiêu (di chuyển) thường xuyên hơn, nhưng gần đây chênh lệch đã thu hẹp
+- **F4** (major, segment 6): In “chưa được di chuyển, không nhất thiết để trả cho ai,” the payment qualification sits inside the explanation of “not yet moved.” It is unclear that the qualification applies to what counts as spending.  
+  Proposed fix: Một coin là một phần bitcoin riêng lẻ chưa được chi tiêu: một giao dịch tạo ra nó và một giao dịch sau đó sử dụng hết phần bitcoin đó. Ở đây, “chi tiêu” nghĩa là di chuyển bitcoin, không nhất thiết là trả cho ai.
+- **F5** (major, segment 11): On its own, “các coin lớn của Bitcoin được chi tiêu” can read as a claim about purchases involving a class of cryptocurrency. The standalone finding should make clear what coin size and spending mean.  
+  Proposed fix: <b>Gần đây, chênh lệch đã thu hẹp, nhưng xét cả mười hai năm, với cùng một lượng bitcoin, các coin chứa nhiều bitcoin được chi tiêu (tức được di chuyển) thường xuyên hơn các coin chứa ít bitcoin.</b>
+- **F6** (major, segment 24): In the standalone chart title, “được chi tiêu” can mean used for purchases, and “coin bitcoin lớn” does not make clear what is large.  
+  Proposed fix: Coin chứa nhiều bitcoin được chi tiêu (di chuyển) thường xuyên hơn, nhưng chênh lệch đã thu hẹp
+- **F7** (major, segment 25): “Tần suất chi tiêu của các coin” reads like spending performed by coins; “ước tính qua tám cỡ” does not clearly say that all eight groups inform the estimate.  
+  Proposed fix: Tần suất chi tiêu (di chuyển) của các coin bitcoin lớn nhất gấp bao nhiêu lần so với các coin nhỏ nhất, ước tính từ số liệu của cả tám nhóm
+- **F8** (major, segment 26): “Chi tiêu coin” reads like expenditure, and “đường thẳng qua tám cỡ coin” can suggest that the line passes through all eight observed values rather than being fitted to them.  
+  Proposed fix: Biểu đồ hai cột về tần suất chi tiêu (di chuyển) của coin trên Bitcoin. Từ số liệu của cả tám cỡ coin, biểu đồ ước tính tần suất của nhóm lớn nhất so với nhóm nhỏ nhất: khoảng 54 lần trong 2014–19 và 6,5 lần trong 2023–25. Kết quả cho 2020–22 phụ thuộc vào cách tính chênh lệch.
+- **F9** (major, segment 29): “Chi tiêu coin” reads like expenditure, and “đường thẳng qua tám cỡ coin” can be mistaken for a line passing through all eight observed values.  
+  Proposed fix: Biểu đồ hai cột về tần suất chi tiêu (di chuyển) của coin trên Bitcoin. Từ số liệu của cả tám cỡ coin, biểu đồ ước tính tần suất của nhóm lớn nhất so với nhóm nhỏ nhất: khoảng 54 lần trong 2014–19 và 6,5 lần trong 2023–25. Kết quả cho 2020–22 phụ thuộc vào cách tính chênh lệch.
+- **F10** (major, segment 32): “Một đường thẳng qua cả tám cỡ” can imply that the straight line passes through every observed value. These are fitted estimates, not an exact line through the observations.  
+  Proposed fix: Các tỷ số này được ước tính bằng cách khớp một đường thẳng với số liệu của cả tám cỡ coin, chứ không chỉ dựa vào hai cỡ ở hai đầu.
+- **F11** (major, segment 43): In the standalone chart title, “được chi tiêu” can be read as purchases. The comparison is about recorded coin movement.  
+  Proposed fix: Từ đầu năm 2026 đến ngày 8 tháng 12, các coin bitcoin lớn được chi tiêu (di chuyển) thường xuyên như trong những năm gần đây
+- **F12** (major, segment 57): “2026 đến ngày 8 tháng 12 phù hợp với 2023–25” leaves the reader to compare dates rather than rates, and “mô hình này đã được duy trì” can suggest an actively maintained model rather than a pattern persisting.  
+  Proposed fix: Với các coin từ 100 bitcoin trở lên, tần suất chi tiêu trong năm 2026 đến ngày 8 tháng 12 phù hợp với mức của giai đoạn 2023–25. Số liệu của một năm chưa kết thúc không đủ để cho thấy xu hướng này đã kéo dài.
+- **F13** (critical, segment 59): “Các coin cỡ trung được giữ lại” suggests a deliberate decision to keep coins. The hypothesis is about more bitcoin being present in the stock of the middle groups, not about holders choosing to save.  
+  Proposed fix: Hoặc lượng bitcoin nằm trong các coin cỡ trung chưa được di chuyển có thể đã tăng, dù tần suất chi tiêu của mọi người không thay đổi.
+- **F14** (major, segment 60): “Phân tích ... thành” obscures the breakdown, and “ai đã làm điều nào trong hai điều đó” has no clear pair of actions in Vietnamese because one component is called “lượng bitcoin có trong nhóm.”  
+  Proposed fix: Phần <a href="#alternatives">Phương pháp và kết quả đầy đủ</a> tách thay đổi của từng cỡ coin giữa 2016 và 2025 thành hai phần: thay đổi về lượng bitcoin được chi tiêu và thay đổi về lượng bitcoin có trong nhóm. Phép so sánh chỉ xét hai năm, nên không xác định được thay đổi xảy ra khi nào hay ai đã chi tiêu hoặc nắm giữ lượng bitcoin đó.
+- **F15** (critical, segment 62): “Vào một ngày trung bình” can be read as using the stock on a selected typical day rather than the daily average. “Khoảng 45 mỗi năm” also leaves the multiplier without a unit in Vietnamese.  
+  Proposed fix: Chúng tôi chia số đó cho lượng bitcoin trung bình mỗi ngày có trong các coin cỡ đó. Tính trung bình trong giai đoạn 2014 đến 2025, kết quả là khoảng 45 lần mỗi năm.
+- **F16** (major, segment 76): The heading “Coin ở đây là gì?” uses an ambiguous loanword without naming bitcoin or identifying the kind of coin.  
+  Proposed fix: Trong nghiên cứu này, một coin bitcoin là gì?
+- **F17** (major, segment 77): “Đầu ra giao dịch chưa tiêu” uses colloquial “tiêu” in the technical definition. It can make an unspent output sound like money that has not been used for purchases.  
+  Proposed fix: (Thuật ngữ kỹ thuật: “đầu ra (output) chưa được chi tiêu của một giao dịch”, tiếng Anh là “unspent transaction output”.)
+- **F18** (critical, segment 79): “Năm 2026 chưa được xem” can mean that the 2026 data still have not been examined. The English says they had not been examined at the earlier point when the choices and rules were fixed.  
+  Proposed fix: Khi đó, chúng tôi chưa xem dữ liệu năm 2026.
+- **F19** (major, segment 82): “Có không quan trọng ... không?” obscures whether the question asks if these coins mattered or if they did not.  
+  Proposed fix: Có phải các coin từ 10.000 BTC trở lên không quan trọng trong giai đoạn cao điểm 2020–22?
+- **F20** (critical, segment 83): “Loại chúng ra sẽ làm giảm” uses an unmarked future construction for a counterfactual calculation. The condition needs to be explicit.  
+  Proposed fix: Nhưng nếu loại các coin này khỏi phép tính, tần suất chi tiêu của nhóm đó sẽ giảm nhiều nhất 47%, chưa đạt ngưỡng một nửa mà chúng tôi đã đặt ra.
+- **F21** (critical, segment 103): “Cả số đầu ra lẫn giá trị bằng sats” is added inside the stock definition immediately before the value-turnover formula. That addition leaves it unclear whether the formula's denominator uses output counts or value.  
+  Proposed fix: Lượng tồn của mỗi nhóm là lượng được tạo ra cộng dồn trừ đi lượng đã được chi tiêu cộng dồn, tính từ khối khởi nguyên. Vòng quay giá trị = 365,25 × số sats được chi tiêu trong một giai đoạn ÷ tổng lượng tồn cuối ngày tính bằng sats trong giai đoạn đó.
+- **F22** (critical, segment 103): “54% lượng chi tiêu của b8” does not identify the denominator as the value in bitcoin spent from b8. It can be mistaken for a share of spending events or outputs.  
+  Proposed fix: H3 loại bỏ các coin có giá trị từ 10.000 BTC trở lên khi được tạo ra (chiếm 54% lượng bitcoin được chi tiêu từ nhóm b8 trong 2020–22, tuổi trung bình 0,7 ngày)
+- **F23** (major, segment 113): “Cho thấy cần giới hạn phạm vi của nó” narrows “qualifies” to reducing the scope. Later evidence can also qualify how a finding is stated or under what conditions it holds.  
+  Proposed fix: Trạng thái chỉ thay đổi khi bằng chứng sau này tái lập một phát hiện, cho thấy cần nêu phát hiện đó kèm điều kiện hoặc giới hạn, hoặc mâu thuẫn với phát hiện đó; báo cáo này không bao giờ được viết lại.
+- **F24** (critical, segment 124): “Theo tốc độ hằng năm” is unclear about what was annualized. The 18.0 is the turnover rate from partial-year data expressed on a yearly basis, not a full-year observation.  
+  Proposed fix: Vòng quay của nhóm 100+ BTC trong năm 2026 đến ngày 8 tháng 12, quy đổi theo năm, là 18,0, so với 74,4 (2020–22) và 16,8 (2023–25).
+- **F25** (major, segment 137): “Theo một ngăn 1.000 khối” is an opaque literal rendering of “bin.” It does not clearly indicate the precision of the creation dates used for the bounds.  
+  Proposed fix: Các cận cho các coin có giá trị từ 10.000 BTC trở lên khi được tạo ra lấy từ một lượt quét toàn chuỗi riêng (đến khối 979.718). Lượt quét này chỉ xác định coin được tạo trong khoảng 1.000 khối nào và được chi tiêu trong tháng nào.
+- **F26** (major, segment 142): The heading uses bare “coin” and says “chi tiêu của từng cỡ,” which makes the size category sound like the spender and leaves the subject implicit.  
+  Proposed fix: Cách chúng tôi đo tần suất chi tiêu (di chuyển) của các coin bitcoin theo cỡ
+- **F27** (critical, segment 145): “Tiền mặt gợi ý rằng các coin lớn sẽ là những coin ít hoạt động” reads as a future prediction. “Would be” here is an expectation conditional on the analogy with cash.  
+  Proposed fix: Phép so sánh với tiền mặt gợi ý rằng nếu Bitcoin cũng giống tiền mặt thì các coin lớn sẽ ít di chuyển hơn. Theo thước đo này, kết quả không như vậy.
+- **F28** (major, segment 169): “Mức độ thường xuyên chi tiêu giữa các coin” can read as spending between coins. The standalone chart title compares the movement rates of two size groups.  
+  Proposed fix: Đến 2023–25, chênh lệch về tần suất chi tiêu (di chuyển) giữa các nhóm coin bitcoin lớn và nhỏ đã thu hẹp
+- **F29** (major, segment 170): “Với tám nhóm coin” does not clearly say that the chart gives a separate rate for each group; it could be read as a rate pooled over eight groups.  
+  Proposed fix: Số lần bitcoin được chi tiêu (di chuyển) mỗi năm trong từng nhóm, từ nhóm coin nhỏ nhất đến nhóm lớn nhất trong tám nhóm
+- **F30** (major, segment 171): “Mỗi cỡ trong tám cỡ coin bitcoin được chi tiêu” makes the size itself the object being spent and leaves the spending sense unclear in standalone alt text.  
+  Proposed fix: Biểu đồ chấm so sánh tần suất chi tiêu (di chuyển) hằng năm của tám nhóm coin bitcoin trong ba giai đoạn. Trong 2023–25, tần suất của các nhóm coin lớn và nhỏ gần nhau hơn nhiều.
+- **F31** (major, segment 181): “Mỗi cỡ trong tám cỡ coin bitcoin được chi tiêu” makes size the object being spent rather than identifying a movement rate for each group.  
+  Proposed fix: Biểu đồ chấm so sánh tần suất chi tiêu (di chuyển) hằng năm của tám nhóm coin bitcoin trong ba giai đoạn. Trong 2023–25, tần suất của các nhóm coin lớn và nhỏ gần nhau hơn nhiều.
+- **F32** (critical, segment 202): “Số lần mỗi năm lượng bitcoin có trong các coin ... được chi tiêu” can be read as tracking how often the same bitcoin was spent. The label is a turnover rate relative to the group's stock.  
+  Proposed fix: Lượng bitcoin được chi tiêu mỗi năm từ từng nhóm coin, tính theo số lần so với lượng bitcoin có trong nhóm.
+- **F33** (critical, segment 205): “Đọc từ dưới lên trên” can mean reading from a low plotted value to a high one. The fitted ratio compares the estimated turnover of size group 8 with size group 1.  
+  Proposed fix: Thống kê dùng để kiểm định là tỷ số vòng quay ước tính của nhóm lớn nhất so với nhóm nhỏ nhất. Hai giá trị được suy ra từ đường thẳng khớp với ln vòng quay của tám nhóm, đánh số từ 1 đến 8.
+- **F34** (major, segment 212): “Khoảng này chỉ được đặt” can imply that the interval itself was fixed in advance, rather than saying which statistic has a reported interval. “Đầu ra” also obscures that the next sentence refers to the frozen test result.  
+  Proposed fix: Chỉ thống kê dùng để kiểm định mới có khoảng ước tính: tỷ số theo đường khớp lớn nhất chia cho tỷ số theo đường khớp nhỏ nhất là 8,3 (khoảng 95% từ 5,9 đến 11,3). Kết quả đã đóng băng không có khoảng ước tính cho tỷ số của riêng từng giai đoạn.
+- **F35** (critical, segment 230): “Chi tiêu của các coin ... là chính xác theo tháng” does not clearly say what is known exactly. It is the monthly amount of bitcoin spent from these coins, not their monthly stock or the timing of each spend.  
+  Proposed fix: Lượng bitcoin được chi tiêu từ các coin có giá trị từ 10.000 BTC trở lên khi được tạo ra được xác định chính xác theo tháng; lượng tồn của chúng chỉ được xác định trong phạm vi các cận.
+- **F36** (major, segment 239): “Dự đoán về tờ tiền giấy” says the prediction was about banknotes. It was a prediction about Bitcoin based on the banknote comparison.  
+  Proposed fix: Trái với dự đoán dựa trên phép so sánh với tiền giấy.
+- **F37** (major, segment 289): “Độ dốc vẫn còn sau kiểm tra cấu trúc” suggests that a fitted slope survived a generic structural check. The named result concerns the relationship between coin size and age at spending after adjustment for transaction mix.  
+  Proposed fix: Loại kết quả được xác định trước: <b>Mối liên hệ giữa cỡ coin và tuổi khi được chi tiêu vẫn còn sau khi điều chỉnh theo cơ cấu các loại giao dịch</b>.
+- **F38** (critical, segment 291): “Các coin cỡ trung được giữ lại” suggests deliberate retention. The proposed mechanism is an increase in the amount of bitcoin present in the middle groups, even if spending habits did not change.  
+  Proposed fix: Hoặc lượng bitcoin nằm trong các coin cỡ trung chưa được di chuyển có thể đã tăng, dù tần suất chi tiêu của mọi người không thay đổi.
+- **F39** (critical, segment 293): “Các cỡ trên cùng chủ yếu vì được chi tiêu ít hơn” can mean fewer spending events. The breakdown attributes most of the fall in turnover at the top to a lower amount of bitcoin spent, as distinct from a change in stock.  
+  Proposed fix: Phép phân tích này giúp làm rõ phần nào: vòng quay của các nhóm cỡ trung giảm chủ yếu vì có nhiều bitcoin hơn trong các coin thuộc các nhóm đó; ở các nhóm cỡ lớn nhất, vòng quay giảm chủ yếu vì lượng bitcoin được chi tiêu từ các nhóm đó giảm.
+- **F40** (major, segment 316): “Ước tính một giới hạn” recasts the study's result as an approximate threshold. The English says the study bounds the contribution to the 2020–22 peak level.  
+  Proposed fix: Nghiên cứu cũng xác định được giới hạn về mức đóng góp của các coin lớn nhất vào mức vòng quay cao trong giai đoạn 2020–22.
+- **F41** (major, segment 342): “Nhanh hơn gần cùng một bội số” is unclear about what the color scale multiplies. Each darker step represents roughly the same multiplicative increase in the rate.  
+  Proposed fix: Mỗi bậc màu đậm hơn tương ứng với tần suất cao hơn theo một hệ số gần như không đổi.
+- **F42** (critical, segment 354): “Số lần mỗi năm lượng bitcoin có trong các coin ... được chi tiêu” can suggest that the same coins were spent repeatedly. The label is for annual turnover relative to stock.  
+  Proposed fix: Lượng bitcoin được chi tiêu mỗi năm từ từng nhóm coin, tính theo số lần so với lượng bitcoin có trong nhóm.
+- **F43** (critical, segment 359): “Hơn một nửa lượng chi tiêu” does not identify what was halved. On a standalone chart, it can mean half the spending events or half the expenditure, rather than half the amount of bitcoin moved.  
+  Proposed fix: Trong 2020–22, hơn một nửa lượng bitcoin được chi tiêu (di chuyển) từ các coin lớn đến từ nhóm coin lớn nhất
+- **F44** (critical, segment 360): “Tính theo coin” can mean calculated by number of coins, conflicting with the bitcoin-amount share stated earlier in the same sentence. “Các coin rất lớn nhất” also obscures the numerator.  
+  Proposed fix: Tỷ trọng lượng bitcoin được chi tiêu từ nhóm coin lớn nhất trong tổng lượng bitcoin được chi tiêu từ các coin lớn. Số liệu dựa trên các coin, không phải trên người nắm giữ.
+- **F45** (critical, segment 374): “Phần chi tiêu” leaves the table's denominator ambiguous between spending-event count and amount of bitcoin spent.  
+  Proposed fix: Tỷ trọng lượng bitcoin từ các coin 10.000+ BTC trong tổng lượng bitcoin được chi tiêu từ các coin 100+ BTC
+- **F46** (major, segment 380): “Tốc độ chi tiêu” can mean how quickly a transfer happens. The bound is on annual spending frequency relative to the group's stock, not on transfer speed.  
+  Proposed fix: Khi đó, tần suất chi tiêu tính trên lượng bitcoin có trong nhóm coin từ 100 BTC trở lên trong 2020–22 giảm nhiều nhất 47%, từ 74 xuống không thấp hơn 39.
+- **F47** (critical, segment 383): “44 lần mỗi năm, rồi 17 lần” can be read as contrasting an annual rate with a total count. Both numbers are annual rates.  
+  Proposed fix: Trên Bitcoin, tần suất chi tiêu (di chuyển) của coin lớn giảm từ 44 xuống 17 lần mỗi năm
+- **F48** (critical, segment 385): “Các đường hội tụ trong 2023–25” can imply that the rates meet. The chart shows the lines drawing closer, not the disappearance of the gap.  
+  Proposed fix: Các đường xích lại gần nhau trong 2023–25.
+- **F49** (critical, segment 395): “Các đường hội tụ trong 2023–25” can imply equal rates by that period. The lines draw closer but remain apart.  
+  Proposed fix: Các đường xích lại gần nhau trong 2023–25.
+- **F50** (major, segment 405): “Mỗi bậc trên thang đo là một phép nhân” does not tell readers how to read the scale. The values increase by multiplication rather than by adding a fixed amount.  
+  Proposed fix: Các mốc trên thang đo tăng theo bội số, không tăng thêm một lượng cố định.
+- **F51** (critical, segment 416): “Số lần mỗi năm lượng bitcoin có trong các coin ... được chi tiêu” can suggest that the chart counts repeat spends of the same bitcoin. It reports turnover normalized by each group's stock.  
+  Proposed fix: Lượng bitcoin được chi tiêu mỗi năm từ từng nhóm coin, tính theo số lần so với lượng bitcoin có trong nhóm.
+- **F52** (critical, segment 420): “Chưa trở lại giai đoạn hoạt động nhiều” suggests that a return is expected later and frames the comparison as a return to a period rather than to that period's activity level.  
+  Proposed fix: Phép kiểm tra này dễ vượt qua: mức của 2023–25 vốn đã thấp hơn ngưỡng rất nhiều. Vì vậy, kết quả chỉ cho thấy tần suất tính theo năm của nhóm này không trở lại mức cao của giai đoạn 2020–22, chứ không kiểm định lại toàn bộ mối liên hệ giữa cỡ coin và vòng quay.
+- **F53** (major, segment 422): “Khoảng cách theo kích thước” and “các cỡ nằm gần nhau” can be read as differences in the sizes themselves. It is the frequency of coin movement across sizes that converged. “Mỗi bước ... là một phép nhân” also obscures how the scale is read.  
+  Proposed fix: <b>Chênh lệch về tần suất chi tiêu giữa các cỡ coin đã thu hẹp sau 2022.</b> Mỗi hàng là một cỡ coin; mỗi chấm cho thấy tần suất chi tiêu của cỡ đó trong một giai đoạn. Các chấm cách xa nhau nghĩa là tần suất của cỡ đó thay đổi nhiều. Các mốc trên thang đo tăng theo bội số: 1, 3, 10, 30, 100. Trong 2023–25 (các chấm đậm), tần suất của các cỡ coin gần nhau hơn nhiều so với trước.
+- **F54** (critical, segment 425): “Một phân tích giả định một mối quan hệ cố định sẽ gây hiểu lầm” leaves the counterfactual as an unmarked future statement rather than explicitly conditioning the warning on the assumption.  
+  Proposed fix: Nếu một phân tích giả định rằng mối liên hệ này cố định, phân tích đó sẽ gây hiểu lầm.
+- **F55** (major, segment 426): “Kích thước của nó đến từ số tiền được gửi cộng với tiền thừa” reads as an arithmetic rule that every coin contains the sent amount plus change. The study describes sent amounts and change as separate amounts that can create coins.  
+  Proposed fix: Một coin không phải là một tờ tiền: lượng bitcoin trong coin phụ thuộc vào số tiền mà giao dịch tạo ra cho phần gửi đi hoặc phần tiền thừa.
+- **F56** (major, segment 429): “Ước tính một giới hạn” changes a bound on the contribution to the observed peak level into an approximate limit.  
+  Proposed fix: Nghiên cứu cũng xác định được giới hạn về mức đóng góp của các coin lớn nhất vào mức vòng quay cao trong giai đoạn 2020–22.
+- **F57** (critical, segment 459): In “H1 và H2 không được ủng hộ, theo hướng ngược lại,” the trailing phrase does not clearly say that the observed results went against the predictions. Evidence pointing in the opposite direction is more specific than lack of support.  
+  Proposed fix: Đã xong (ngày 10 tháng 12 năm 2026): phép kiểm tra lượng tồn đạt yêu cầu; kết quả đi theo hướng ngược với dự đoán của cả H1 và H2, nên không ủng hộ giả thuyết nào trong hai giả thuyết này.
+- **F58** (major, segment 461): “Độ dốc vẫn còn sau kiểm tra cấu trúc” sounds like a result about a fitted slope. The result is that the size–age relationship persisted after standardizing the mix of transaction kinds.  
+  Proposed fix: Đã xong (ngày 12 tháng 12 năm 2026): mối liên hệ giữa cỡ coin và tuổi khi được chi tiêu vẫn còn sau khi điều chỉnh theo cơ cấu các loại giao dịch
+- **F59** (major, segment 470): “Quy tắc quyết định bằng văn bản quyết định H3” obscures the disclosure: the written decision rule governs the verdict on H3, not the original machine-readable label.  
+  Proposed fix: Kết luận đối với H3 căn cứ vào quy tắc ra quyết định đã được ghi thành văn bản.
 
 ## Could not verify
 
-- The exact Vietnamese headings and measure names on linked pages not included in the segment list.
-- From segment 232 alone, whether “outside review” credits an external reviewer or means the check was outside the scope of a review. The proposed fix leaves that parenthetical unchanged.
+- Segment 90: the linked Vietnamese page was not supplied, so I could not check whether the bracketed translation matches its published title.
+- Segment 276: the English punctuation does not make clear whether “simple one-input” is a separate category from “simple.” The protocol or category definitions would resolve this.
+- Segment 456: the supplied text does not identify what “its batch” refers to.
