@@ -1,91 +1,59 @@
 {
  "page": "/about/",
  "lang": "pt-BR",
- "translation_sha256": "a6edfda693d359435e51ea738ebd4f2b5303547ec4f70b14c4b2291f04263678",
+ "translation_sha256": "b6896c1cf42b16b040886b6332a390aa13fb9fa597653d023260487fca2111ad",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 53351,
- "tokens_in": 12110,
- "tokens_out": 3014,
- "cost_usd": 0.0544,
+ "bytes_sent": 49983,
+ "tokens_in": 11425,
+ "tokens_out": 1380,
+ "cost_usd": 0.0367,
  "usage": {
-  "prompt_tokens": 12110,
-  "completion_tokens": 3014,
-  "total_tokens": 15124,
+  "prompt_tokens": 11425,
+  "completion_tokens": 1380,
+  "total_tokens": 12805,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2358,
+   "reasoning_tokens": 1213,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to distinguish research design from general planning and clarify what the project offers and what the public record shows. The authors should also confirm the intended scope of the founder’s investment experience.",
+ "verdict": "Only after the fix below. The translation should preserve the distinction between the timing information visible in Bitcoin’s public record and when the transactions themselves took place.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 16,
-   "problem": "“Decisões sobre o planejamento dos estudos” can mean decisions about scheduling or logistics. The English specifies decisions about how the research is designed.",
-   "fix": "O Fundador e Diretor de Pesquisa responde pelo que publicamos e também toma as decisões que lhe são submetidas sobre como estruturar a pesquisa."
+   "segment": 35,
+   "problem": "“Quando ocorreram as transações” implies that the record shows when the transactions actually took place. The English says only “timing” and does not specify that the recorded timing is the time of occurrence.",
+   "fix": "Replace “e quando ocorreram as transações” with “e informações sobre os tempos registrados”."
   },
   {
-   "id": "F2",
+   "id": "F2@r2",
    "severity": "major",
    "segment": 18,
    "problem": "“Em empresas em estágio inicial dos setores de Bitcoin e de tecnologia” commits to investments in companies only. The English can also mean early investments in Bitcoin itself alongside investments in early-stage technology companies. The two readings describe different credentials.",
    "fix": "If Bitcoin itself is meant, use “e tem experiência com investimentos nas fases iniciais do Bitcoin e em empresas de tecnologia em estágio inicial.” If both refer to company sectors, retain the current wording."
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "segment": 21,
-   "problem": "“Briefings” can be read in Brazilian Portuguese as project instructions supplied to a service provider. Here the briefings are something The Economic Node provides.",
-   "fix": "informes"
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "segment": 21,
-   "problem": "“Extrações pontuais de suas medidas publicadas” obscures what an organization can request. “Medidas” can mean actions the project took, rather than metrics it published.",
-   "fix": "além de recortes pontuais das métricas que publica, para uso próprio da organização solicitante."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "segment": 31,
-   "problem": "“Não fazemos análise convencional” says the project does not perform conventional analysis. The English distinguishes what the project offers from conventional on-chain analytics without ruling out the use of conventional analysis in its research.",
-   "fix": "<b>Não somos um serviço convencional de análise de dados na cadeia do Bitcoin.</b>"
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "segment": 35,
-   "problem": "“O registro mostra [...] momentos” leaves readers guessing what those moments refer to. “Timing” refers to when the recorded activity took place.",
-   "fix": "O registro mostra moedas (porções separadas de bitcoin, de qualquer tamanho), valores, taxas e quando ocorreram as transações, mas não mostra as pessoas nem seus motivos."
   }
  ],
- "could_not_verify": [
-  "Segment 18: whether “Bitcoin” refers to a direct investment or to a sector of the companies in which the founder invested."
- ],
- "responses": {},
+ "could_not_verify": [],
+ "responses": {
+  "F2@r2": "rejected: the English is equally ambiguous (\"investor in Bitcoin and technology companies\"); the current wording keeps that scope without adding a claim",
+  "F1": "fixed: replaced with \"informações sobre os tempos registrados\""
+ },
  "scope_segments": [
   16,
-  18,
-  20,
   21,
-  30,
   31,
-  35,
-  45,
-  46
+  35
  ]
 }

@@ -1,68 +1,57 @@
 {
  "page": "/about/",
  "lang": "hi",
- "translation_sha256": "b62d77795818b15eb6dc3687ee755c56e32029fc3d322b0b3076a91d48b8ab82",
+ "translation_sha256": "f66a15beb1f9e660965fc8f3472d42a93eaf82e14b1d13eedacea7e5b8478d77",
  "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 2,
+ "round": 3,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 56907,
- "tokens_in": 12250,
- "tokens_out": 3335,
- "cost_usd": 0.0578,
+ "bytes_sent": 51438,
+ "tokens_in": 11427,
+ "tokens_out": 2128,
+ "cost_usd": 0.0441,
  "usage": {
-  "prompt_tokens": 12250,
-  "completion_tokens": 3335,
-  "total_tokens": 15585,
+  "prompt_tokens": 11427,
+  "completion_tokens": 2128,
+  "total_tokens": 13555,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2953,
+   "reasoning_tokens": 1773,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The remaining issues concern which investigations The Economic Node takes on, what counts as a bitcoin coin, and what evidence the studies use.",
+ "verdict": "Only after the fixes below. The translation should state plainly what the public record does not reveal and make clear that the broader implications come from studying Bitcoin.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 21,
-   "problem": "“ग्राहकों के अनुरोध पर की जाने वाली जाँचें” makes a customer's request sound sufficient. The English refers to investigations that an outside party formally commissions and does not specify that the commissioning parties are already customers.",
-   "fix": "दूसरों की ओर से औपचारिक रूप से सौंपी गई जाँचें"
+   "segment": 35,
+   "problem": "“लोगों या उनके कारणों की जानकारी नहीं दिखती” does not clearly convey that the record shows neither who made the transactions nor why. In particular, “उनके कारणों” leaves unclear what the reasons are for.",
+   "fix": "रिकॉर्ड में सिक्के (बिटकॉइन के अलग-अलग हिस्से, चाहे उनमें बिटकॉइन की मात्रा कितनी भी हो), राशियाँ, शुल्क और लेनदेन का समय दिखता है। लेकिन रिकॉर्ड यह नहीं दिखाता कि लेनदेन किसने किए या उन्होंने ऐसा क्यों किया।"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 35,
-   "problem": "In the gloss for “सिक्के,” “किसी भी आकार के” can suggest physical dimensions. What varies is the amount of bitcoin in each separate piece.",
-   "fix": "सिक्के (बिटकॉइन के अलग-अलग हिस्से, चाहे उनमें बिटकॉइन की मात्रा कितनी भी हो)"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
    "segment": 39,
-   "problem": "“Bitcoin के प्रमाण” can read as proof of Bitcoin itself rather than evidence drawn from Bitcoin. “व्यापक अर्थशास्त्र” also makes the broader implications sound like they concern a named branch of economics.",
-   "fix": "Bitcoin से मिले साक्ष्य क्या स्थापित करते हैं, उन साक्ष्यों से अर्थशास्त्र के लिए अधिक व्यापक स्तर पर क्या संकेत मिल सकते हैं"
+   "problem": "In “Bitcoin साधन है; इसके निहितार्थ व्यापक हो सकते हैं,” “इसके” points to Bitcoin itself. The English contrasts Bitcoin as a research instrument with the potentially broader implications of the evidence from studying it.",
+   "fix": "Bitcoin अध्ययन का साधन है; उससे मिले साक्ष्यों के निहितार्थ व्यापक हो सकते हैं।"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "Whether the coin gloss in segment 35 appears at the first use on the page; earlier segments were not supplied for this follow-up."
+ ],
  "responses": {},
  "scope_segments": [
-  2,
-  13,
-  16,
-  18,
   21,
-  24,
   35,
-  39,
-  44
+  39
  ]
 }
