@@ -379,7 +379,9 @@ def picture_card(spec):
     """A card whose main part is a picture of the post's own numbers (founder, Dec 23, 2026: "the graphic should be the
     most interesting part of the post"). 1200x675. The spec: title (the finding, plain words), sub (what is counted),
     picture "dots" (each row a block of 100 dots, `value` of them filled) or "bars" (each row a bar on one shared scale
-    of 0 to `scale`), rows [{label, value, big, small, pale}], limit (the one thing the figures cannot show), source
+    of 0 to `scale`; with `whole` true the scale is the whole, such as 100 of every 100, and a grey track shows it. Without
+    it no track is drawn, so a bar never looks like a part of something it is not: a reader took 11 of 100 on a scale of 15
+    for "nearly all"), rows [{label, value, big, small, pale}], limit (the one thing the figures cannot show), source
     (study title) and url. Every row carries its own label and its figure in words, so the picture works shared alone.
     In a simulated feed the picture was the most interesting part for 8 to 10 of 12 newcomers, against 0 to 3 for a
     plain-sentence card."""
@@ -421,10 +423,10 @@ def picture_card(spec):
             sys.exit('bars need a scale, and every value between 0 and the scale (one shared scale, starting at zero)')
         track = 480
         for r in rows:
-            bw = max(6, round(track * float(r['value']) / scale))
+            bw = max(6, round(track * float(r['value']) / scale)) if float(r['value']) > 0 else 0   # nothing found draws no bar
             pic += (f'<div style="display:flex;align-items:center;gap:24px;height:{min(140, 330 // len(rows))}px">'
                     f'<div data-fit="row label" style="flex:none;width:230px;font:600 28px/1.15 {SANS};color:{INK}">{esc(r["label"])}</div>'
-                    f'<div style="flex:none;position:relative;width:{track}px;height:64px;background:{SOFT};border-radius:4px">'
+                    f'<div style="flex:none;position:relative;width:{track}px;height:64px;background:{SOFT if spec.get("whole") else "transparent"};border-radius:4px">'
                     f'<div style="position:absolute;left:0;top:0;bottom:0;width:{bw}px;background:{pale if r.get("pale") else deep};border-radius:0 4px 4px 0"></div></div>'
                     f'<div data-fit="figure" data-min="18" style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;font:400 24px/1.15 {SANS};color:{INK2}"><span style="font-weight:700;font-size:2.3em;line-height:1;color:{INK}">{esc(r["big"])}</span><br>{esc(r["small"])}</div></div>')
     src = spec['source'] + ' · ' + spec['url'].replace('https://', '').split('/')[0]

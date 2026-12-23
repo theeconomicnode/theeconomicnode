@@ -74,7 +74,7 @@ serves only a current phone version and `--check` warns about a missing or out-o
 The founder's rule: the graphic is the most interesting part of a post. A picture card draws the post's own numbers:
 
 - `picture = "dots"`: one or two blocks of 100 dots, `value` of them filled. For "about N of every 100".
-- `picture = "bars"`: up to three bars on one shared scale from zero to `scale`. For two figures that are compared.
+- `picture = "bars"`: up to three bars on one shared scale from zero to `scale`. For two figures that are compared. Set `whole = true` (and `scale = 100`) when the figures are parts of a whole ("of every 100"): a grey track then shows the whole. Otherwise no track is drawn.
 
 Each row has `label`, `value`, `big` (the figure in words, such as "about 22") and `small` (its unit, such as "of every 100");
 `pale = true` draws the earlier or reference row lighter. The card also needs `title` (the finding), `sub` (what was counted)
