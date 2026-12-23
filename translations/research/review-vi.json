@@ -1,47 +1,47 @@
 {
  "page": "/research/",
  "lang": "vi",
- "translation_sha256": "5a60e44c1ebc5bbc75eda25abdba9a8ce5a1dca2c5a866dea8d02581b602b0db",
- "source_sha256": "b1142216a4b0772388d51c80fada430399c7b98ad8a9a564c9750a17e7f2ea70",
+ "translation_sha256": "49f8c42ba650f319f0cd2d9f359dc47310a4d305fbd76f5c3488e0cd4977d075",
+ "source_sha256": "ed80efbd8c911b0c1831979235f7fd766e6a3f0a086e43396a885e855335f4ec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-23",
+ "date": "2026-12-21",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 54844,
- "tokens_in": 12682,
- "tokens_out": 1591,
- "cost_usd": 0.0413,
+ "bytes_sent": 52801,
+ "tokens_in": 12209,
+ "tokens_out": 1947,
+ "cost_usd": 0.0219,
  "usage": {
-  "prompt_tokens": 12682,
-  "completion_tokens": 1591,
-  "total_tokens": 14273,
+  "prompt_tokens": 12209,
+  "completion_tokens": 1947,
+  "total_tokens": 14156,
   "prompt_tokens_details": {
-   "cached_tokens": 10838,
+   "cached_tokens": 10370,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1279,
+   "reasoning_tokens": 1667,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The standalone description should clearly name changes in how Bitcoin is used as a research topic, and the register introduction should retain the explicit statement that it lists results that found nothing or less than expected.",
+ "verdict": "Only after the fixes below. The standalone description should clearly say that the studies examine changes in how Bitcoin is used, and the introduction should distinguish the results listed from the studies listed.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“việc dùng Bitcoin thay đổi” reads like a statement that Bitcoin use is changing, rather than naming changes in how Bitcoin is used as a subject of the studies.",
-   "fix": "Xem các nghiên cứu thực nghiệm về Bitcoin: cấu trúc tiền tệ, hành vi kinh tế, chi phí giao dịch và những thay đổi trong cách sử dụng Bitcoin, kèm theo các phát hiện, dữ liệu và mã."
+   "problem": "In the standalone description, “việc dùng Bitcoin thay đổi” reads like a separate statement rather than the fourth research topic: changes in how Bitcoin is used.",
+   "fix": "Replace “và việc dùng Bitcoin thay đổi” with “và những thay đổi trong cách sử dụng Bitcoin”."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 4,
-   "problem": "“những nghiên cứu không tìm thấy gì, hoặc tìm thấy ít hơn chúng tôi dự kiến, cũng được liệt kê” says that the studies are listed. The English explicitly says that the results that found nothing or less than expected are listed too.",
+   "problem": "“Những nghiên cứu không tìm thấy gì” says that studies with no or weaker-than-expected findings are listed. The English says that those results themselves are listed; it does not restrict the statement to studies that found nothing overall.",
    "fix": "Các nghiên cứu mới nhất được xếp trước; những kết quả không cho thấy gì hoặc cho thấy ít hơn chúng tôi dự kiến cũng được liệt kê."
   }
  ],
