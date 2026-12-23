@@ -63,6 +63,12 @@ class Script(unittest.TestCase):
 <h2>What it means</h2><p>The meaning.</p><h2>What we can't tell</h2><p>Caveats.</p>
 <h2>Questions</h2><h3>Why?</h3><p>Because.</p></main></body></html>'''
 
+    def test_video_top_cut_accepts_the_renamed_what_this_means_section(self):
+        page = self.TOP.replace('<h2>What it means</h2>', '<h2>What this means for you</h2>')
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
+            top = N.script(self.src(root, page), 'top')
+        self.assertEqual([b['text'] for b in top[-3:-1]], ['What this means for you', 'The meaning.'])
+
     def test_video_reads_only_the_page_top_and_podcast_the_whole_article(self):
         with tempfile.TemporaryDirectory() as root, mock.patch.object(N, 'ROOT', root):
             src = self.src(root, self.TOP)
