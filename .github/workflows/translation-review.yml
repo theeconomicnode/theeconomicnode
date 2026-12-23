@@ -36,6 +36,10 @@ on:
       max_usd:
         description: 'With direct: stop sending when this many dollars of reviews are written in the run'
         default: '60'
+      extra_round:
+        description: 'With submit: allow one review beyond the round cap, only for pages whose critical findings were fixed (needs the founder OK)'
+        type: boolean
+        default: false
 permissions:
   contents: write
   pull-requests: read
@@ -86,6 +90,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DIRECT: ${{ github.event_name == 'workflow_dispatch' && inputs.direct }}
           MAX_USD: ${{ github.event_name == 'workflow_dispatch' && inputs.max_usd || '60' }}
+          EXTRA: ${{ github.event_name == 'workflow_dispatch' && inputs.extra_round && '--extra-round' || '' }}
           SUBMIT: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
         run: |
           git config user.name "github-actions[bot]"
@@ -108,7 +113,7 @@ jobs:
                   set -o pipefail
                   left=$(awk -v m="$MAX_USD" -v s="${SPENT:-0}" 'BEGIN{printf "%.2f", m-s}')
                   if awk -v l="$left" 'BEGIN{exit !(l<=0)}'; then echo "Direct budget used up; not sent."; else
-                  python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" | tee /tmp/direct.log
+                  python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" $EXTRA | tee /tmp/direct.log
                   fi
                   SPENT=$(awk -v s="${SPENT:-0}" '/^DIRECT_SPEND/{s+=$2} END{printf "%.2f", s}' /tmp/direct.log)
                   echo "Direct spend so far in this run: \$$SPENT of \$$MAX_USD"
