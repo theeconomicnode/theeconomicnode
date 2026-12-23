@@ -4207,14 +4207,14 @@ def add_language_menu():
                 # Not reviewed in this language yet: Google machine translation of the English page, marked as such
                 # (the same offer lang.js makes in the reader notice; the English page stays the official one).
                 mt = f'https://{host}.translate.goog{en_path}?_x_tr_sl=en&_x_tr_tl={v["gt"]}&_x_tr_hl={v["gt"]}'
-                links.append(f'<a class="mt" href="{mt}" lang="{h}" rel="nofollow noopener" title="Machine translation by Google, not reviewed by The Economic Node">{v["name"]}*</a>')
+                links.append(f'<a class="mt" href="{mt}" lang="{h}" rel="nofollow noopener" title="Machine translation by Google, not reviewed by The Economic Node">{v["name"]}</a>')
                 machine = True
             elif u == canon: links.append(f'<span aria-current="true" lang="{h}">{v["name"]}</span>')
             else: links.append(f'<a href="{u.replace(S["base_url"], "")}" hreflang="{h}" lang="{h}">{v["name"]}</a>')
         en = (f'<span aria-current="true" lang="en">English</span>' if en_url == canon
               else f'<a href="{en_path}" hreflang="en" lang="en">English</a>')
         links.insert(0, en)
-        note = ' <span class="flang-note">* Machine translation by Google, not reviewed by The Economic Node. The English page is the official one.</span>' if machine else ''
+        note = ''   # no footer line about machine translation (founder, Dec 23, 2026): the page's own notice is enough
         menu = f'<p class="flang" role="group" aria-label="Languages"><span>Languages:</span> {" · ".join(links)}{note}</p>'
         doc = doc.replace('<p class="flinks">', menu + '<p class="flinks">', 1)
         if '.flang{' not in doc: doc = doc.replace('</head>', f'<style>{FLANG_CSS}</style></head>', 1)
