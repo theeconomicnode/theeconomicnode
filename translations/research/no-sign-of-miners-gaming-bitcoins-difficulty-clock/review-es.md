@@ -1,48 +1,49 @@
 # Translation review: /es/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `60581c1f464463b5f1439965b09b4fac323b4e80466371e5a787bf4abdee42f5`; 22380 tokens in, 8916 out; about $0.13.
+Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `437077abb802c49afc03842478abb8b2bba8578084ac934e608500a78e996cdd`; 15689 tokens in, 7876 out; about $0.11.
 
-Segments reviewed this round: [2, 5, 8, 12, 15, 16, 17, 23, 25, 26, 27, 33, 45, 48, 49, 50, 61, 84, 99, 101, 121, 123, 127, 132, 136, 142, 147, 150, 158, 159, 160, 207, 208, 210, 212, 215, 216, 221, 226, 228, 229, 246, 267, 270, 273, 274, 281, 283, 284, 286, 319, 327, 328] (flagged last round or edited since; the others had no finding and were not changed).
+Segments reviewed this round: [2, 25, 48, 121, 136, 150, 208, 210, 215, 216, 228, 229, 273, 281, 283] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fixes below. The description drops part of a limitation, the literature summary can be read as saying there was no evidence rather than no prior test, and a chart explanation can attach percentages to the wrong quantities. Several chart labels and methods passages also need clearer wording to preserve the English meaning.
+Only after the fixes below. The description changes how the study states its uncertainty, and several passages change what a reported number measures, what was ruled out, or what the authors did not check.
 
 ## Findings
 
-- **F1** (critical, segment 2): «El reajuste de dificultad» omits «next», and «no se descartan efectos pequeños» drops isolated effects and does not explicitly say they cannot be ruled out.  
-  Proposed fix: No hay evidencia de que los mineros de Bitcoin reduzcan su ritmo de trabajo o alteren las horas registradas para facilitar el próximo reajuste de dificultad, de 2009 a 2026; no se pueden descartar efectos pequeños o aislados.
-- **F2** (major, segment 25): On its own, «lotes de transacciones de Bitcoin» can be read as transactions deliberately batched by users or services. The title refers to Bitcoin blocks and how long they took to arrive.  
-  Proposed fix: Los bloques de Bitcoin (grupos de transacciones) tardaron un 1.4 % más de lo habitual en llegar el último día del período de 14 días
-- **F3** (major, segment 48): «Cada tramo de Bitcoin» leaves a standalone reader guessing what is divided into stretches. The range also reads as if it applied to each closing block rather than to the averages shown for groups of years.  
-  Proposed fix: Las horas registradas en los bloques que cerraban los períodos de dos semanas de Bitcoin fueron, según el grupo de años, entre 32 y 131 segundos posteriores a lo esperado en promedio
-- **F4** (critical, segment 121): In «bloques hasta el 977 759, 27 de noviembre de 2026, cerrado por el bloque 977 760», the singular «cerrado» appears to refer to block 977 759. Block 977 760 closes the last even-numbered period, not the preceding block.  
-  Proposed fix: períodos pares 16 a 484 para confirmar (235; bloques hasta el 977 759, el 27 de noviembre de 2026; el bloque 977 760 cierra el último período par)
-- **F5** (major, segment 136): «El comportamiento de pools individuales se compensa» obscures what offsets what. The unresolved question is whether offsetting behavior by individual mining pools hides smaller or isolated effects.  
-  Proposed fix: sigue sin resolverse si hay comportamientos de grupos de minería individuales que se contrarrestan y ocultan efectos más pequeños o aislados.
-- **F6** (major, segment 150): «Los intervalos hacia el último bloque y desde él» does not clearly identify the two elapsed times a reader can calculate from the three timestamps.  
-  Proposed fix: Con esas horas se pueden calcular el tiempo transcurrido entre el bloque anterior y el último del período, y el transcurrido entre este último y el bloque siguiente, pero no se obtiene la medida completa del sello de tiempo:
-- **F7** (major, segment 208): «La misma era fue 0.8 %» makes the era itself the percentage rather than identifying the H1 estimate for that era. «Por mitad de exploración» also reads as a breakdown across exploration halves, not a reference to comparisons involving the one exploration half.  
-  Proposed fix: En la mitad explorada, la misma medida dio un 0.8 % para esa era. Las estimaciones de cada era por separado son ruidosas; la prueba conjunta es el resultado confirmatorio. Las comparaciones por era, las relativas a la mitad de exploración y las relativas a los últimos 12 bloques que se presentan aquí son descriptivas, no pruebas de robustez.
-- **F8** (major, segment 210): «Cambios de frontera» can mean changes to the boundary itself, and «espaciado real de los bloques en la frontera» obscures that the study is talking about elapsed time between blocks around the transition from one period to the next.  
-  Proposed fix: como lo harían los cambios de potencia de cálculo al pasar de un período a otro, las convenciones de los grupos de minería o de las plantillas de bloques sobre las horas registradas, o los errores en cualquiera de los dos sellos de tiempo vecinos. Las variaciones de los intervalos reales entre bloques al pasar de un período a otro y los cambios de potencia de cálculo que se produzcan por otros motivos también pueden alterar las medidas sin que haya ninguna acción estratégica.
-- **F9** (major, segment 215): «No probaron la frontera del período» and «probamos directamente la frontera del período, en ambas palancas» make the boundary sound like the thing being proved or tested. The contrast is between what the earlier work did not examine and the two timing measures this study tested at the transition between periods.  
-  Proposed fix: Replace «no probaron la frontera del período ni los sellos de tiempo» with «no hicieron pruebas sobre la transición entre períodos ni sobre los sellos de tiempo». Replace «Probamos directamente la frontera del período, en ambas palancas, en los 235 períodos elegibles pares» with «En la transición entre períodos, pusimos a prueba directamente tanto la desaceleración como el desplazamiento de las horas registradas en los 235 períodos pares que cumplían los criterios».
-- **F10** (critical, segment 216): «No encontramos ninguna prueba ... de una desaceleración» reads as no evidence that a slowdown occurred. The English says the authors found no prior test of it in the work they reviewed. «Efectos significativos» also risks suggesting statistical significance rather than practical relevance.  
-  Proposed fix: Entre los trabajos que revisamos, no encontramos ninguna prueba que examinara, con datos de la cadena, si los bloques llegaban más despacio o si sus horas registradas se desplazaban en los reajustes de dificultad de Bitcoin. Este estudio aporta esa prueba para los 235 períodos pares que cumplían los criterios, del 30 de diciembre de 2009 al 27 de noviembre de 2026, con umbrales fijados de antemano para los efectos más pequeños que se considerarían relevantes.
-- **F11** (major, segment 228): «El desfase posterior» can mean a shift that happened afterward, rather than recorded times that were later than expected. The title needs to make that distinction on its own.  
-  Proposed fix: La desaceleración de los bloques de Bitcoin y el desfase de sus horas registradas hacia horas más tardías quedaron muy por debajo de lo que se consideraría relevante
-- **F12** (major, segment 229): In «el umbral de relevancia de cada medida que alcanzó su resultado», the relative clause can attach to «medida», obscuring what the percentage represents. Each result is expressed as a percentage of the minimum relevant effect for its own measure.  
-  Proposed fix: Qué porcentaje del efecto mínimo relevante para su medida alcanzó cada resultado en los 235 períodos usados para la prueba
-- **F13** (critical, segment 273): «A la que el propio último día tira hacia arriba (+1.4 %)» makes 1.4% sound like the amount by which the last day raises the fitted line. It is the last day's deviation from that line. Likewise, +1.6% is the adjusted test result, not the mid-period quantity being subtracted.  
-  Proposed fix: Este perfil es descriptivo y mide algo distinto de la prueba: aquí, el último día fue un 1.4 % más lento que la tendencia de una recta ajustada con los datos de los catorce días, incluido el último, que eleva la recta. En la prueba, se compara el último día con la tendencia de los cinco días anteriores y se resta el resultado de la misma comparación hecha a mitad del período. El resultado ajustado fue +1.6 %.
-- **F14** (major, segment 281): «Un último sello de tiempo 74 segundos más tarde» can read as one late block. The 74 seconds describe the average for the final blocks of the tested periods.  
-  Proposed fix: El único efecto medible fue que la hora registrada en el último bloque de cada período era, en promedio, 74 segundos posterior a lo esperado. Ese desfase equivale a alrededor de un octavo del umbral, y no hemos identificado una causa.
-- **F15** (major, segment 283): «La corrección de time-warp ... apunta a eso» leaves the attack unnamed in plain language and can suggest that BIP 54 addresses every possible attack on the rule. The English identifies it as a proposal targeting the specific time-warp attack.  
-  Proposed fix: La propuesta <a href="https://bips.dev/54">BIP 54</a> busca impedir el ataque conocido como «time-warp», que manipula las horas registradas de los bloques. Este estudio no pone a prueba la propuesta.
-- **F19@r1** (major, segment 87): «Lo que no podemos saber» can imply that the answers are unknowable, rather than that the study cannot determine them. It also departs from the fixed wording for “we cannot tell.”  
+- **F1** (major, segment 2): In the standalone description, «muevan el reloj» can read as moving a physical clock, and «facilitar el próximo reajuste» can mean making the reset easier to carry out rather than lowering the resulting mining difficulty.  
+  Proposed fix: No hay evidencia de que, entre 2009 y 2026, los mineros de Bitcoin redujeran el ritmo de minado o cambiaran las horas registradas de los bloques para que la dificultad quedara más baja tras el siguiente reajuste
+- **F2** (critical, segment 2): «No se descartan» says that small or isolated effects are not ruled out. The English states that the evidence cannot rule them out.  
+  Proposed fix: no se pueden descartar efectos pequeños o aislados.
+- **F3** (major, segment 25): «Los bloques de Bitcoin» drops the English explanation of what the batches contain: transactions.  
+  Proposed fix: Los lotes de transacciones de Bitcoin tardaron un 1.4 % más de lo habitual en llegar el último día del período de 14 días
+- **F4** (critical, segment 48): «Según el grupo de años» and «en promedio» present the 32-to-131-second range as averages by group of years. The English does not identify the range that way.  
+  Proposed fix: Los bloques de Bitcoin que cerraban los períodos llevaban entre 32 y 131 segundos de retraso
+- **F5** (major, segment 121): «Fecha en 2024 a Kim y Seo» dates the authors rather than their paper.  
+  Proposed fix: El protocolo congelado también atribuye el año 2024 al trabajo de <a href="https://arxiv.org/abs/2606.03153">Kim y Seo</a>; el artículo apareció en 2026 (<i>Quantitative Finance</i> 26(2), 213–233).
+- **F6** (critical, segment 121): In «los objetivos de dificultad de los encabezados de los bloques, que no comprobamos», the relative clause can attach to the headers or blocks. The disclosure is that the authors did not check the difficulty targets stored in the headers.  
+  Proposed fix: La razón se calcula a partir de las horas de los encabezados y de la regla de consenso; no se obtiene de los objetivos de dificultad que figuran en los encabezados de los bloques. No comprobamos esos objetivos.
+- **F7** (critical, segment 121): «Llegó al límite de ¼–4» describes reaching an endpoint. The reported check is whether the ratio was capped by either bound.  
+  Proposed fix: No fue necesario acotar la razón al intervalo de ¼ a 4 en ningún período de confirmación; sí fue necesario en un período de exploración.
+- **F8** (critical, segment 121): «Descartada» and «ambas se leerían como descartadas» can read as rejecting H1 and H2 outright. The result rules out effects large enough to reach the stated thresholds, not effects of any size.  
+  Proposed fix: Resultados (confirmación): H1 D1 = 0.0155 (intervalo del 95 % −0.0074 a 0.0386), una desaceleración del 1.6 %; se descarta un efecto que alcance el umbral de H1. H2 D2 = 74 s (18 a 132 s); se descarta un efecto que alcance el umbral de H2. Exploración: H1 −0.0080, H2 −48 s; con esos mismos umbrales, ambos resultados recibirían la clasificación «descartado».
+- **F9** (critical, segment 208): «Equivalía a bloques un 5.1 % más lentos» attaches the 5.1% to the blocks. The number is the subgroup average for the last-day excess on the H1 measure, not a result for individual blocks.  
+  Proposed fix: En la mitad sometida a prueba, el exceso promedio de duración del último día, según la medida H1, correspondió a una desaceleración del 5.1 % (49 períodos).
+- **F10** (major, segment 208): «Las eras individuales son ruidosas» makes the eras themselves sound noisy. The warning concerns the variability of estimates for individual eras.  
+  Proposed fix: Las estimaciones por era tienen mucha variabilidad;
+- **F11** (major, segment 210): «Convenciones [...] sobre las horas registradas» narrows the possible explanations to conventions about timestamps. The English refers more broadly to timing conventions.  
+  Proposed fix: las convenciones de temporización de los pools o de las plantillas de bloques
+- **F12** (major, segment 215): «Mineros que retrasan su inicio («brechas de minería»)» does not clearly say that the miners wait before they start mining. The calque «brechas» then obscures what the later references to strategic and fee-dependent gaps mean.  
+  Proposed fix: Use «modelaron el comportamiento de mineros que esperan antes de empezar a minar («pausas de minería»)», then «no encontraron pausas estratégicas», «pausas de minería que dependen de las comisiones» and «no habría pausas con las condiciones de 2026 y solo las habría tras varios halvings más».
+- **F13** (major, segment 215): «Cerrar el ataque de time-warp por una mayoría de la potencia de cálculo» is a calque that obscures both the proposal’s aim and who would carry out the attack: actors controlling a majority of the computing power.  
+  Proposed fix: y tiene por objeto impedir que quienes controlen la mayoría de la potencia de cálculo lleven a cabo un ataque de tipo «time-warp»; no evaluamos si lo lograría.
+- **F14** (critical, segment 281): «74 segundos posterior a lo esperado» adds a comparison with an expected timestamp. The English does not identify that baseline, and the methods describe the number as a proxy, not a direct measurement against an expected clock time.  
+  Proposed fix: El único efecto medible fue un retraso de 74 segundos en el sello de tiempo del último bloque, alrededor de un octavo del umbral, y no hemos identificado una causa.
+- **F15** (major, segment 283): «Que manipula las horas registradas de los bloques» adds an explanation of the attack that is not in this segment. The English states what the proposed fix aims to prevent and that the study did not test it.  
+  Proposed fix: La corrección propuesta para el ataque «time-warp», <a href="https://bips.dev/54">BIP 54</a>, busca impedir ese ataque, y este estudio no pone a prueba la propuesta.
+- **F19@r1@r2** (major, segment 87): «Lo que no podemos saber» can imply that the answers are unknowable, rather than that the study cannot determine them. It also departs from the fixed wording for “we cannot tell.”  
   Proposed fix: Lo que no podemos determinar
 
 ## Could not verify
 
-- Segment 147: the block table was not supplied, so I could not verify whether «height» and «time» are literal column names that must remain in English or descriptions of the columns.
+- Segment 48 does not specify what the endpoints of the 32-to-131-second range represent.
+- Page-wide first-use glosses cannot be verified from the follow-up excerpts alone.
