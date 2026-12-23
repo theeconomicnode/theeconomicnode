@@ -6,6 +6,7 @@ name: "Reviewer evals: test a model swap or reviewer-prompt change"
 # brief-translation.md. With `stamp` on, the result is written into that branch's tools/review_models.json (the cheapest
 # passing model becomes the job's model), which turns its routing check green. Results and a log line go to the research
 # repo, evals/reviewers/results/. One run decides: never rerun a failed candidate unchanged.
+# Founder decision, Dec 23, 2026: run it only for a model swap or an approved rule change, never for a wording tweak (it cost $25 in December).
 on:
   workflow_dispatch:
     inputs:

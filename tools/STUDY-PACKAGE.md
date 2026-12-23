@@ -20,9 +20,11 @@ studies/<slug>/
     protocol.md            the frozen confirmation protocol
     protocol.md.ots        its OpenTimestamps proof
   reviews/
-    <reviewer>-<date>.md   each review, unedited (methods review: tools/review/brief-results.md; editorial three-reader review:
-                           tools/review/brief-editorial.md, against PLAYBOOK §7c Audience and Language Standard
-                           and distribution/VOICE.md, both sent with the draft)
+    <reviewer>-<date>.md   each review, unedited (methods review: tools/review/brief-results.md, required; send it study.json
+                           in full, with every chart's alt text and every reusable text, and the page text. The editorial
+                           three-reader review, tools/review/brief-editorial.md, is no longer a step: founder, December 23,
+                           2026, 49 runs with no critical; the newcomer comprehension gate reads clarity and the methods
+                           review reads claims. Run it only on the founder's request; reviews already on file stay)
     responses.md           our answer to every finding: fixed / rejected (reason) / limitation
   LICENSE.md               CC BY 4.0 text and charts, MIT code, CC0 data (template in LICENSING.md)
   SHA256SUMS, SHA256SUMS.sig   every file's SHA-256 and our signature of the list; written last by tools/sign.py (release check 23)
