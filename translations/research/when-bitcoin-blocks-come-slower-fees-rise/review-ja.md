@@ -1,55 +1,48 @@
 # Translation review: /ja/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `069d7d21f93d1add3e2e6faf070947d5a9607641443f62eafbf6504920198b98`; 17977 tokens in, 8309 out; about $0.12.
+Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `35849243bbe75bea970f552add1085a72d625f999dbc257e756dab6f43d4d667`; 13883 tokens in, 8044 out; about $0.11.
 
-Segments reviewed this round: [1, 2, 10, 15, 24, 49, 52, 66, 87, 91, 130, 136, 157, 197, 198, 230, 232, 235, 242, 245, 246, 248, 251, 252, 261, 263, 269, 276] (flagged last round or edited since; the others had no finding and were not changed).
+Segments reviewed this round: [1, 2, 24, 49, 52, 66, 87, 194, 198, 235, 242, 245, 246, 248, 251, 252, 261, 263, 276] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fixes below. The standalone title and description lose context supplied by the English, and several passages change what was measured, what was hypothesized, or what remained unresolved.
+Only after the fixes below. The title drops the comparison the study asks about, and the description can be read as saying that fees were highest in the cheapest space rather than that they changed the most there. The remaining fixes clarify the proposed mechanisms and what the reported estimates and chart labels refer to.
 
 ## Findings
 
-- **F1** (major, segment 1): 「ビットコインが遅れたとき」 suggests that Bitcoin was late relative to a schedule. It also drops the opening statement that Bitcoin sometimes ran slowly.  
-  Proposed fix: ビットコインの処理が遅いときがありました。そのとき、手数料は上がりましたか？
-- **F2** (major, segment 2): 「ブロック（トランザクションのまとまり）」 and 「スペース当たり」 omit Bitcoin and leave a standalone reader to infer what space the fees are measured against.  
-  Proposed fix: 2016–2024年のビットコインでは、トランザクションのまとまり（ブロック）ができるペースが遅いとき、ブロック内のスペースの単位あたりの手数料は上がり、速いときは下がりました。
-- **F3** (critical, segment 2): 「変動が最大」 can mean overall variability rather than the largest changes associated with slower and faster blocks. 「満杯ブロックや大手マイナーの関与は未確定」 changes the unresolved question from whether block fullness or big miners mattered to whether they were involved.  
-  Proposed fix: 上がり幅も下がり幅も、最も安いスペースで最大でした。ブロックの埋まり具合や、ブロックを作る大手マイナーがこの関係に影響したかどうかは、確定していません。
-- **F4** (major, segment 24): 「次のブロックに入るまで待ちます」 implies that the transactions enter the very next block. The English says they wait for it, not that it necessarily includes them.  
-  Proposed fix: トランザクションは次のブロックを待ちます。ブロックはトランザクションのまとまりです。
-- **F5** (major, segment 49): 「手数料率が最も低いトランザクション」 replaces the lowest offers with the lowest fee rates in the proposed selection mechanism. 「ブロックに入ったトランザクションの手数料率は高くなります」 can then read as an increase in individual accepted rates rather than a change in the mix of transactions that remain.  
-  Proposed fix: 一つの可能性は、スペースが足りないとき、手数料の提示が最も低いトランザクションから先にブロックに入れなくなることです。そうだとすれば、誰も提示を変えなくても、残ったトランザクション全体で見た手数料率の水準は高くなります。
-- **F6** (major, segment 52): 「ビットコインのある二週間」 can read as “two weeks in which Bitcoin exists,” rather than a two-week period of Bitcoin activity being compared with the period before it.  
-  Proposed fix: 各点は、ビットコインについて、ある二週間とその直前の二週間を比較したものです（2016–2024年）。
-- **F7** (critical, segment 66): 「前の期間からの典型的な手数料率の変化」 labels the vertical quantity as a change from the preceding period. The English labels it as the typical fee rate.  
-  Proposed fix: 各点：ある二週間とその直前の二週間との比較。縦軸：典型的な手数料率。
-- **F8** (critical, segment 87): 「通常の需給によるスペース不足」 adds an explanation for the shortage and drops the explicit condition that blocks are scarce. 「特に安い側で上昇が大きく」 also weakens “most at the cheap end” to an especially large increase.  
-  Proposed fix: 一つの解釈は、単純な供給不足です。ブロックが少ないと手数料率が上がり、最も安いところで上がり幅が最大になる、という見方です。
-- **F9** (critical, segment 198): 「条件を満たす二週間の期間を二つずつ組にしたペア」 makes eligibility a property of each individual two-week period. The English applies eligibility to the pairs.  
-  Proposed fix: この研究は、2016年から2024年までの二週間ずつの期間のペアのうち、条件を満たしたものを対象に、
-- **F10** (major, segment 235): 「手数料率が最も低いトランザクション」 substitutes fee rates for the lowest offers in the hypothetical mechanism. 「ブロックに入ったトランザクションの手数料率は高くなります」 can suggest that accepted transactions individually pay higher rates, even though the point is that the mix changes without anyone changing a bid.  
-  Proposed fix: 一つの可能性は、スペースが足りないとき、手数料の提示が最も低いトランザクションから先にブロックに入れなくなることです。そうだとすれば、誰も提示を変えなくても、残ったトランザクション全体で見た手数料率の水準は高くなります。
-- **F11** (major, segment 242): 「どの区間からも判断できません」 retains the unresolved overall question but omits the directional finding that fees did not clearly rise more. The standalone alt text also uses 「95% 区間」 without naming what that interval represents in plain terms.  
-  Proposed fix: 2016–2024年のビットコインについて、点は推定値を、幅は推定の不確かさを示しています（95% 信頼区間）。ブロック（トランザクションのまとまり）の空きが少なかったときや、少数の大手マイナーがブロックの大半を作ったときに、手数料がさらに大きく上がったとははっきり言えません。どの範囲も、この問いに決着をつけるものではありません。
-- **F12** (major, segment 245): 「大手マイニングプールへのブロック生成の集中（下限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.  
-  Proposed fix: マイナーの大規模なグループ（下限）
-- **F13** (major, segment 246): 「大手マイニングプールへのブロック生成の集中（上限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.  
-  Proposed fix: マイナーの大規模なグループ（上限）
-- **F14** (major, segment 248): 「どの区間からも判断できません」 retains the unresolved overall question but omits the directional finding that fees did not clearly rise more. The standalone alt text also uses 「95% 区間」 without naming what that interval represents in plain terms.  
-  Proposed fix: 2016–2024年のビットコインについて、点は推定値を、幅は推定の不確かさを示しています（95% 信頼区間）。ブロック（トランザクションのまとまり）の空きが少なかったときや、少数の大手マイナーがブロックの大半を作ったときに、手数料がさらに大きく上がったとははっきり言えません。どの範囲も、この問いに決着をつけるものではありません。
-- **F15** (major, segment 251): 「大手マイニングプールへのブロック生成の集中（下限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.  
-  Proposed fix: マイナーの大規模なグループ（下限）
-- **F16** (major, segment 252): 「大手マイニングプールへのブロック生成の集中（上限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.  
-  Proposed fix: マイナーの大規模なグループ（上限）
-- **F17** (major, segment 261): 「大手マイニングプールへのブロック生成の集中（下限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.  
-  Proposed fix: マイナーの大規模なグループ（下限）
-- **F18** (major, segment 263): 「大手マイニングプールへのブロック生成の集中（上限シナリオ）」 replaces a plain label for large groups of miners with an unexplained concentration measure and adds a scenario label.  
-  Proposed fix: マイナーの大規模なグループ（上限）
-- **F19** (major, segment 276): 「効果がプールの集中とともに大きくなる」 leaves unclear what is concentrated and can read as a change over time. The comparison is between higher and lower concentration of block production among mining pools.  
-  Proposed fix: マイニングプールへのブロック生成の集中度が高いほど、その効果が大きくなるかどうか
+- **F1** (major, segment 1): 「手数料は上がったのでしょうか？」 drops “when it did.” The standalone title asks whether fees rose at all, not whether they rose when Bitcoin ran slowly.  
+  Proposed fix: ビットコインの処理が遅いときがありました。そのとき、手数料は上がったのでしょうか？
+- **F2** (critical, segment 2): 「最も安いスペースで最大でした」 can say the fee rate was highest in the cheapest space; the English says the rate changed the most there. 「ブロックが遅い」 also drops the explanation that blocks are batches of transactions and does not clearly say that they arrived less often.  
+  Proposed fix: 2016–2024年のビットコインでは、ブロック（トランザクションのまとまり）ができるペースが遅くなったとき、ブロック内のスペースの単位当たりの手数料は上がり、ペースが速くなったときは下がりました。上がり下がりの幅が最も大きかったのは、最も安いスペースでした。満杯のブロックや大手マイナーがこの関係に影響したかどうかは確定していません。
+- **F3** (critical, segment 49): 「一つの可能性」 marks the explanation as hypothetical, but 「スペースが足りないとき、…先にブロックに入れなくなる」 states the exclusion as what happens under scarcity. The English says the lowest offers may be left out first.  
+  Proposed fix: 一つの可能性として、スペースが足りないときは、手数料の提示が最も低いトランザクションが先にブロックへの収録対象から外されるかもしれません。
+- **F4** (major, segment 87): 「出し惜しみ」 suggests reluctance to make space available. The English describes restricting the supply of space as a possible mechanism without attributing that attitude to miners.  
+  Proposed fix: 「スペースの出し惜しみ」は「ブロックスペースの供給を抑えること」に、「マイナーやマイニングプールがスペースを出し惜しみすることでも」は「マイナーやマイニングプールがブロックスペースの供給を抑えた場合にも」に置き換えてください。
+- **F5** (critical, segment 194): 「満杯度による傾きの差を基準の傾きに対する割合で示すと」 supplies a numerator and denominator that “fullness share” does not specify here. 「集中度による傾きの変化の割合」 likewise adds an interpretation of what the percentages measure that the English label does not state.  
+  Proposed fix: ブロックの埋まり具合に関する割合は -29% から -68%。集中度に関する結果は、下限・上限の両方を通じて +17% から +119%。
+- **F6** (major, segment 198): 「スペースを出し惜しみし得る」 gives the cited argument a connotation of reluctance or stinginess. Lehar and Parlour argue that miners can restrict the supply of space to raise fees.  
+  Proposed fix: マイナーはブロックスペースの供給を抑えることで手数料を引き上げられると論じています。
+- **F7** (critical, segment 235): 「スペースが足りないとき、…先にブロックに入れなくなる」 presents exclusion as what happens under scarcity within the proposed explanation. The English says the lowest offers may be pushed out first.  
+  Proposed fix: 一つの可能性として、スペースが足りないときは、手数料の提示が最も低いトランザクションが先にブロックへの収録対象から外されるかもしれません。
+- **F8** (major, segment 235): 「スペースを出し惜しみする市場」 adds a suggestion of reluctance. The English describes a hypothetical market in which miners restrict the supply of space, without saying why they do it.  
+  Proposed fix: マイナーがブロックスペースの供給を抑える市場でも、最も安いトランザクションが先に影響を受けることになります。
+- **F9** (major, segment 245): 「マイナーの大規模なグループ（下限）」 can be read as a lower bound on group size. The chart concerns how concentrated block production was among major miner groups under the lower-bound scenario.  
+  Proposed fix: 大手マイナーグループへのブロック生成の集中（下限の想定）
+- **F10** (major, segment 246): 「マイナーの大規模なグループ（上限）」 can be read as an upper bound on group size. The chart concerns how concentrated block production was among major miner groups under the upper-bound scenario.  
+  Proposed fix: 大手マイナーグループへのブロック生成の集中（上限の想定）
+- **F11** (major, segment 251): 「マイナーの大規模なグループ（下限）」 makes the bound sound like a bound on group size rather than on the concentration of block production.  
+  Proposed fix: 大手マイナーグループへのブロック生成の集中（下限の想定）
+- **F12** (major, segment 252): 「マイナーの大規模なグループ（上限）」 makes the bound sound like a bound on group size rather than on the concentration of block production.  
+  Proposed fix: 大手マイナーグループへのブロック生成の集中（上限の想定）
+- **F13** (major, segment 261): 「マイナーの大規模なグループ（下限）」 makes the bound sound like a bound on group size rather than on the concentration of block production.  
+  Proposed fix: 大手マイナーグループへのブロック生成の集中（下限の想定）
+- **F14** (major, segment 263): 「マイナーの大規模なグループ（上限）」 makes the bound sound like a bound on group size rather than on the concentration of block production.  
+  Proposed fix: 大手マイナーグループへのブロック生成の集中（上限の想定）
+- **F15** (major, segment 276): 「ブロックが一部空のまま」 can be read as some blocks being entirely empty. The proposed check concerns unused space within blocks while transactions are waiting.  
+  Proposed fix: 処理を待つトランザクションがあるのに、ブロック内に空きが残ったままのときに手数料が上がるかどうか（この研究では検定していません）
 
 ## Could not verify
 
-- Whether 「検証していない代替説明」 in segment 235 exactly matches the Japanese heading it refers to.
-- Whether the required glosses for coinbase and sats appear at their first occurrence on the full page.
+- Segment 66: Without the chart, “Up: the typical fee rate” does not establish whether the vertical scale shows the fee-rate level or its change from the preceding two weeks.
+- Segment 194: The supplied excerpts do not define the denominator of “fullness share” or the exact calculation behind the concentration percentages.
+- Segment 235: The Japanese methods heading corresponding to “Untested alternatives” was not supplied, so the exact cross-reference wording could not be verified.

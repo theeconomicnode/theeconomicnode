@@ -1,22 +1,20 @@
 # Translation review: /es/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `3d9a1fbbe97fb2188c2239f4a65e265d4ef81950546e0f119b94e5136344b531`; 11672 tokens in, 1851 out; about $0.04.
+Outside AI review, not peer review. Round 4 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `03bebb351196dcf5b9feead2f41f3eb11e8943aecd537c1c4684200f3ae68ec8`; 11332 tokens in, 1546 out; about $0.04.
 
-Segments reviewed this round: [2, 88, 141, 158] (flagged last round or edited since; the others had no finding and were not changed).
+Segments reviewed this round: [2, 158, 165] (flagged last round or edited since; the others had no finding and were not changed).
 
 ## Verdict
 
-Only after the fixes below. The standalone description omits the measurement unit and an unresolved question, and the methods text specifies a fee-rate exclusion where the English says only fee percentile.
+Only after the fixes below. The description does not clearly identify what was measured or what it means for blocks to come more slowly, and it omits context that the English gives readers who see the description on its own.
 
 ## Findings
 
-- **F1** (critical, segment 2): “Las comisiones de Bitcoin subieron” omits “per unit of space,” making the finding sound as though it concerns total fees. “Bloques más lentos” also drops the explanation that blocks are batches of transactions and obscures that the comparison is about time between blocks. “Sobre todo en el espacio barato” does not identify the cheapest space, as the English does.  
-  Proposed fix: De 2016 a 2024, las comisiones de Bitcoin por unidad de espacio subieron cuando transcurría más tiempo entre los lotes de transacciones (bloques) y bajaron cuando transcurría menos. Las variaciones fueron mayores en el espacio más barato.
-- **F2** (critical, segment 2): The translation omits “Whether full blocks or big miners matter was not settled,” dropping a limitation from the standalone description.  
-  Proposed fix: No quedó zanjado si los bloques llenos o los grandes mineros influyeron en esa relación.
-- **F3** (critical, segment 158): “Un percentil de la tasa de comisión” specifies that the zero-value exclusion uses a fee rate. The English says only “a zero fee percentile” and does not specify a rate.  
-  Proposed fix: Se descartan los pares en los que falta el dato del rendimiento del precio o en los que el valor de algún percentil de las comisiones es cero.
+- **F1** (critical, segment 2): «Comisión por espacio» does not specify that fees were measured per unit of space. «Bloques más lentos» and «más rápidos» can suggest that blocks were processed at different speeds, rather than that they arrived farther apart or closer together.  
+  Proposed fix: Use «comisiones por unidad de espacio» and say that fees «subieron cuando los bloques tardaban más en llegar y bajaron cuando tardaban menos».
+- **F2** (major, segment 2): The standalone description omits Bitcoin and the explanation that blocks are batches of transactions. «Más en el más barato» also leaves readers to infer that the largest fee changes were for the cheapest block space.  
+  Proposed fix: En el periodo 2016–2024, las comisiones de Bitcoin por unidad de espacio subieron cuando los lotes de transacciones (bloques) tardaban más en llegar y bajaron cuando tardaban menos. Las comisiones variaron más en el espacio de bloque más barato. No quedó zanjado si influyen los bloques llenos o los grandes mineros.
 
 ## Could not verify
 
-- Whether “fee percentile” in segment 158 is intended as shorthand for a percentile of fee rates; the supplied text does not define that variable.
+Nothing listed.
