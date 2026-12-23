@@ -14,7 +14,7 @@ def make(entries, nay=None):
     return d
 
 
-GOOD = {'a-study': {'id': 'q-a-thing', 'ask': 'Did Bitcoin do a thing?', 'status': 'answered'}}
+GOOD = {'a-study': {'id': 'q-a-thing', 'ask': 'Did Bitcoin do a thing?', 'status': 'answered', 'card': 'It did.', 'found': 'It did.', 'not_established': 'Why.', 'interpret': 'Read with care.'}}
 
 
 class T(unittest.TestCase):
@@ -38,6 +38,20 @@ class T(unittest.TestCase):
         p = Q.payload(make(GOOD, nay), S, REG)
         self.assertEqual(p['questions'][0]['shortAnswer'], 'It did.')
         self.assertEqual([n['id'] for n in p['notAnsweredYet']], ['n-y'])
+
+    def test_number_must_be_in_study(self):
+        e = {'a-study': dict(GOOD['a-study'], found='It did 7 times.')}
+        self.assertTrue(any('number 7' in x for x in Q.errors(make(e), REG)))
+        e = {'a-study': dict(GOOD['a-study'], found='It did 7 times.', number_notes={'7': 'restated'})}
+        self.assertEqual(Q.errors(make(e), REG), [])
+
+    def test_too_long_interpretation(self):
+        e = {'a-study': dict(GOOD['a-study'], interpret=' '.join(['word'] * 60))}
+        self.assertTrue(any('limit 45' in x for x in Q.errors(make(e), REG)))
+
+    def test_pages_off_by_default(self):
+        d = make(GOOD)
+        self.assertEqual(Q.pages(S, d, REG), [])
 
     def test_real_file_is_valid(self):
         reg = json.load(open(os.path.join(Q.ROOT, 'studies.json'), encoding='utf-8'))

@@ -1,5 +1,5 @@
 {
-  "_note": "Question layer data (founder agreed in principle December 23, 2026; ships as data only, no public page yet). One entry per published study: a stable question id, the plain question a reader would type, and an evidence status. The status values and wording are PROPOSED and need the founder's approval before any page shows them. The answer text itself is never written here: tools/questions.py takes it from the study's own study.json (short_answer, does_not_show), so it cannot say more than the study. Status: answered | partly | null | record_cannot_say. The 'not answered yet' list is built but stays off until an entry has public: true (a filed or in-progress study's topic is not shown before the founder says so).",
+  "_note": "Question layer data (founder agreed in principle December 23, 2026; pages built behind the pages_live flag (off); founder approved Option 1 design and the Answer label Dec 23, 2026, publication still needs the full chain). One entry per published study: a stable question id, the plain question a reader would type, and an evidence status. The status values and wording are PROPOSED and need the founder's approval before any page shows them. The answer text itself is never written here: tools/questions.py takes it from the study's own study.json (short_answer, does_not_show), so it cannot say more than the study. Status: answered | partly | null | record_cannot_say. The 'not answered yet' list is built but stays off until an entry has public: true (a filed or in-progress study's topic is not shown before the founder says so).",
   "statuses": {
     "answered": "The study's test answers the question in the period and scope it states.",
     "partly": "The study found a pattern but the question's main part (often why) is still open.",
@@ -7,21 +7,139 @@
     "record_cannot_say": "The public record shows something nearby but cannot settle the question."
   },
   "studies": {
-    "does-anyone-price-in-bitcoin": {"id": "q-priced-in-bitcoin", "ask": "Is anything priced in bitcoin, or is it all dollars?", "status": "partly"},
-    "small-bitcoin-coins-are-spent-more-often": {"id": "q-bitcoin-spent-less", "ask": "Is Bitcoin spent less than it used to be?", "status": "partly"},
-    "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed": {"id": "q-big-coins-move-faster", "ask": "Do big Bitcoin coins move faster than small ones?", "status": "answered"},
-    "when-bitcoin-blocks-come-slower-fees-rise": {"id": "q-slow-blocks-fees", "ask": "Do Bitcoin fees go up when blocks come slower?", "status": "partly"},
-    "no-sign-of-miners-gaming-bitcoins-difficulty-clock": {"id": "q-miners-difficulty-clock", "ask": "Did Bitcoin's miners slow the network to make mining easier?", "status": "null"},
-    "bitcoins-six-confirmation-bunching-shrank-to-a-seventh": {"id": "q-six-confirmations", "ask": "Do Bitcoin transactions still need six confirmations?", "status": "record_cannot_say"},
-    "which-currencies-do-bitcoin-amounts-round-to": {"id": "q-amounts-round-currency", "ask": "Which currency do Bitcoin amounts round to?", "status": "answered"},
-    "bitcoin-do-bigger-coins-more-often-show-multisig-locks": {"id": "q-multisig-by-coin-size", "ask": "Do bigger Bitcoin coins have locks with more keys?", "status": "answered"}
+    "does-anyone-price-in-bitcoin": {
+      "id": "q-priced-in-bitcoin",
+      "ask": "Is anything priced in bitcoin, or is it all dollars?",
+      "status": "partly",
+      "card": "Only a hint. In 2025, small amounts under $100 were round in dollars more often than in coarse bitcoin steps, but not more often than in fine bitcoin steps. The record cannot show what anything is priced in.",
+      "found": "Only a hint. In 2025, among small amounts (under $100) on Bitcoin's record, round dollar figures were more common than coarse round bitcoin figures, but not more common than fine ones. The two tests are built differently, so this is not a clean count.",
+      "not_established": "No result here shows that any goods or services are priced in dollars, or in bitcoin. The study cannot see shop prices, or payments made off Bitcoin's main record.",
+      "interpret": "Rounding is a clue, not proof, in either direction. In 2025 the dollar test beat the coarse bitcoin test but not the fine one, so neither shows what anything is priced in.",
+      "number_notes": {
+        "100": "the study's $100 cutoff for small amounts"
+      }
+    },
+    "small-bitcoin-coins-are-spent-more-often": {
+      "id": "q-bitcoin-spent-less",
+      "ask": "Is Bitcoin spent less than it used to be?",
+      "status": "partly",
+      "card": "Small coins were spent a little more often in 2023 to 2025 than coins of the same age were in 2013 to 2016. Overall, less bitcoin is spent today, and nobody has settled why.",
+      "found": "Small coins were spent a little more often in 2023 to 2025 than coins of the same age were in 2013 to 2016, a narrow result. Overall, less bitcoin is spent today, and we could not settle why.",
+      "not_established": "The study follows only coins that existed at the start of each three-month period. It does not show why small coins are spent more often. It is about coins, not people: a coin moved between one person's own wallets counts as spent.",
+      "interpret": "If you read that bitcoin is being spent less than ever, ask whether the coins simply got older. A coin's age is not how long anyone held it. That is part of the story, but not settled as most of it.",
+      "number_notes": {
+        "2016": "the study says 2013–16"
+      }
+    },
+    "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed": {
+      "id": "q-big-coins-move-faster",
+      "ask": "Do big Bitcoin coins move faster than small ones?",
+      "status": "answered",
+      "card": "Over twelve years, bitcoin sitting in the biggest coins (100 or more) was spent about 39 times as often as bitcoin in the smallest coins. The gap has shrunk a lot lately, though big coins still moved faster.",
+      "found": "Over twelve years, bitcoin held in coins of 100 or more bitcoin was spent about 39 times as often as bitcoin held in the smallest coins. The gap was much smaller lately, though big coins still moved faster.",
+      "not_established": "This is about coins, not people: moves between one owner's own wallets count, and the record does not show who holds what. The study does not say why the gap narrowed.",
+      "interpret": "Big coins moving is not the same as big holders spending. And a pattern from one period may not hold in the next."
+    },
+    "when-bitcoin-blocks-come-slower-fees-rise": {
+      "id": "q-slow-blocks-fees",
+      "ask": "Do Bitcoin fees go up when blocks come slower?",
+      "status": "partly",
+      "card": "From 2016 to 2024, fees were higher when Bitcoin made fewer blocks. We could not settle why.",
+      "found": "From 2016 to 2024, fees were higher when Bitcoin made fewer blocks. With 10% fewer blocks a day than before, the typical fee rate in confirmed blocks was about a third higher, and the cheapest fees rose most. These are fee rates in blocks, not what any user had to pay. We could not settle why.",
+      "not_established": "The study does not show a cause, and says nothing about what any miner intends. It cannot show that no miners held space back. Only the bitcoin price was controlled for, so demand could also explain part of the pattern.",
+      "interpret": "This is a pattern from 2016 to 2024, not a forecast of your next fee. In 2025 and 2026, with fees near their floor, the link was near zero and uncertain.",
+      "number_notes": {
+        "10": "'a tenth less often' in the study's short answer",
+        "2026": "the study says 2025–26"
+      }
+    },
+    "no-sign-of-miners-gaming-bitcoins-difficulty-clock": {
+      "id": "q-miners-difficulty-clock",
+      "ask": "Did Bitcoin's miners slow the network to make mining easier?",
+      "status": "null",
+      "card": "Bitcoin resets how hard mining is every two weeks. In 235 of those periods, we found no slowdown or late block timestamps big enough to matter, on average across the network.",
+      "found": "Bitcoin resets how hard mining is every two weeks. In 235 of these periods, we found no slowdown and no late block timestamps big enough to matter, on average across the network.",
+      "not_established": "The study cannot rule out one miner or group acting alone, or effects smaller than the size we set in advance. One stretch, 2018 to 2021, ran above the bar in one half of the data and was not tested on its own.",
+      "interpret": "This is a result about the network-wide average in the periods we tested. A group of miners could still have moved the average, but these data cannot say what any group did."
+    },
+    "bitcoins-six-confirmation-bunching-shrank-to-a-seventh": {
+      "id": "q-six-confirmations",
+      "ask": "Do Bitcoin transactions still need six confirmations?",
+      "status": "record_cannot_say",
+      "card": "The record cannot say. Coins were spent more often at about an hour old in 2015 to 2018, and that mostly faded, but the record cannot show how long anyone waited.",
+      "found": "From 2015 to 2018, coins were spent at about an hour old more often than coins a little younger or older. By 2022 to 2025 that extra had mostly gone. This counts coins, not people.",
+      "not_established": "Bitcoin's record shows when coins were spent, not what anyone decided. So it cannot show how long anyone actually waited, then or now. It does not say whether six confirmations are enough. Waiting inside exchanges and other services is invisible on the record.",
+      "interpret": "This is about reading Bitcoin's record, not about how long to wait. No rule on Bitcoin says when a payment counts as final: each service picks its own wait."
+    },
+    "which-currencies-do-bitcoin-amounts-round-to": {
+      "id": "q-amounts-round-currency",
+      "ask": "Which currency do Bitcoin amounts round to?",
+      "status": "answered",
+      "card": "Among amounts under $10,000, round dollar figures were far more common than round euro, yen, pound or yuan figures since 2020. This shows amounts, not reasons.",
+      "found": "From 2020 to November 2026, among Bitcoin amounts under $10,000, about 2.7 more in every 100 were round dollar figures, like $50, than the amounts just above and below would give. For the euro, yen, pound and yuan it was far less.",
+      "not_established": "These are amounts, not people. We cannot tell who chose them, and an app may have chosen the dollar rather than a person. The study does not say Bitcoin users are American or what anyone thinks in.",
+      "interpret": "A round dollar amount is a clue that it may have been set in dollars, by a person or by software. It counts amounts, not people, so it does not say most people use dollars.",
+      "number_notes": {
+        "10,000": "the study's under-$10,000 scope"
+      }
+    },
+    "bitcoin-do-bigger-coins-more-often-show-multisig-locks": {
+      "id": "q-multisig-by-coin-size",
+      "ask": "Do bigger Bitcoin coins have locks with more keys?",
+      "status": "partly",
+      "card": "From 2017 to 2025, mid-sized coins needed several keys to spend over four times as often as tiny coins. A newer coin type can hide such locks, so the later years are less certain.",
+      "found": "From 2017 to 2025, among coins spent on their own, mid-sized coins needed several keys to spend over four times as often as tiny coins. A newer coin type can hide such locks. In a what-if where it hid them all, the 2023 to 2025 gap would reverse as a point estimate, though not as a firm result.",
+      "not_established": "A coin's size is not anyone's wealth, and its lock is not a measure of how safe it was. Coins are not people: services and wallets could explain the pattern.",
+      "interpret": "This is a dated picture of how coins of different sizes were locked when spent, not a finding about how holders protect their coins. How often a lock shows depends on how coins are grouped: by bitcoin size or by dollar value.",
+      "number_notes": {}
+    }
   },
   "not_answered_yet": [
-    {"id": "n-cheapest-time-to-send", "ask": "When is the cheapest time to send bitcoin?", "state": "in_progress", "public": false},
-    {"id": "n-overpaying-fees", "ask": "Why do people overpay Bitcoin fees?", "state": "in_progress", "public": false},
-    {"id": "n-dormant-wallet-selling", "ask": "When an old Bitcoin wallet moves, does that mean someone is selling?", "state": "in_progress", "public": false},
-    {"id": "n-fees-pay-for-security", "ask": "Can fees pay for Bitcoin's security after the halving?", "state": "planned", "public": false},
-    {"id": "n-empty-blocks", "ask": "Why are some Bitcoin blocks empty?", "state": "planned", "public": false},
-    {"id": "n-price-or-investment", "ask": "Will the price of bitcoin go up, or is it a good investment?", "state": "out_of_scope", "public": false}
-  ]
+    {
+      "id": "n-cheapest-time-to-send",
+      "ask": "When is the cheapest time to send bitcoin?",
+      "state": "in_progress",
+      "public": true
+    },
+    {
+      "id": "n-overpaying-fees",
+      "ask": "Why do people overpay Bitcoin fees?",
+      "state": "in_progress",
+      "public": true
+    },
+    {
+      "id": "n-dormant-wallet-selling",
+      "ask": "When an old Bitcoin wallet moves, does that mean someone is selling?",
+      "state": "in_progress",
+      "public": true
+    },
+    {
+      "id": "n-fees-pay-for-security",
+      "ask": "Can fees pay for Bitcoin's security after the halving?",
+      "state": "planned",
+      "public": true
+    },
+    {
+      "id": "n-empty-blocks",
+      "ask": "Why are some Bitcoin blocks empty?",
+      "state": "planned",
+      "public": true
+    },
+    {
+      "id": "n-price-or-investment",
+      "ask": "Will the price of bitcoin go up, or is it a good investment?",
+      "state": "out_of_scope",
+      "public": true
+    }
+  ],
+  "pages_live": false,
+  "status_labels": {
+    "answered": "Answered",
+    "partly": "Partly answered",
+    "null": "Looked for it, found none",
+    "record_cannot_say": "The record cannot say",
+    "in_progress": "Test in progress",
+    "planned": "Planned",
+    "out_of_scope": "We do not study this"
+  }
 }

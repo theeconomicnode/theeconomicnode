@@ -36,6 +36,7 @@ KINDS = {
     'study_search_title': 'the title of an article in search results',
     'study_30s': 'one bullet of the "In 30 seconds" box of an article',
     'page_lede': 'the opening paragraph of a page',
+    'answer_part': 'one paragraph of a short answer page about Bitcoin, seen on its own under its question',
     'glossary': 'the first line of a glossary entry (term, then plain explanation)',
     'post': 'a social media post, seen on its own in a feed',
     'card_sentence': 'the big sentence on a shareable picture',
@@ -182,13 +183,35 @@ def glossary_items(root=ROOT):   # entries without an id are keyed by their term
     return items
 
 
+def question_items(root=ROOT):
+    """Texts of the question and Answer pages (questions.json, tools/questions.py): each plain question, and per study the card,
+    found, not_established and interpret wording, plus the list page's opening. Read on their own, as a search result or an
+    assistant's quote would show them."""
+    q = _json(os.path.join(root, 'questions.json'), {}) or {}
+    items = []
+    for slug, e in (q.get('studies') or {}).items():
+        meta = _json(os.path.join(root, 'studies', slug, 'study.json'), {}) or {}
+        finding, limit = meta.get('finding_sentence') or '', meta.get('does_not_show') or ''
+        both = clean(f"{meta.get('short_answer') or ''} {limit}")
+        qid = e.get('id', slug)
+        _item(items, f'{qid}:ask', 'study_reader_question', e.get('ask'), finding)
+        _item(items, f'{qid}:card', 'answer_part', e.get('card'), both)
+        _item(items, f'{qid}:found', 'answer_part', e.get('found'), both)
+        _item(items, f'{qid}:not_established', 'answer_part', e.get('not_established'), limit)
+        _item(items, f'{qid}:interpret', 'answer_part', e.get('interpret'), f'{finding} {limit}')
+    _item(items, 'page:/questions/:lede', 'page_lede',
+          "We answer only from our own published tests of Bitcoin's public record. Each answer says what the study found, what it does not establish, and how to interpret it.",
+          'A page of plain questions about Bitcoin, each answered only from our own studies, with what the study found and its limits.')
+    return items
+
+
 def collect(root=ROOT, dist=None, study=None, strict=False):
     """One study (a folder) or the whole site."""
     if study: return study_items(study, root)
     items = []
     for sj in sorted(glob.glob(os.path.join(root, 'studies', '*', 'study.json'))): items += study_items(os.path.dirname(sj), root)
     import generated_items
-    return _dedupe(items + page_items(root, dist) + glossary_items(root) + generated_items.collect(root, _item, strict))
+    return _dedupe(items + page_items(root, dist) + glossary_items(root) + generated_items.collect(root, _item, strict) + question_items(root))
 
 
 def packed(items, size=20, kinds=None):
