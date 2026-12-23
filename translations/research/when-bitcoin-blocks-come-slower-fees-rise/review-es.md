@@ -1,67 +1,67 @@
 # Translation review: /es/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-22; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `5eda218638feaf5ff03cf78f672d2feb27c24d6acaef2be59ff127faf3131717`; 40291 tokens in, 8714 out; about $0.08.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `0d2024015631ad8080446a81863523a68b8b9124a3269c99f7bc789847eddd6f`; 40426 tokens in, 10350 out; about $0.18.
 
 ## Verdict
 
-Only after the fixes below. The Spanish description omits the finding for faster block production, and several passages obscure what was measured, how periods were compared, or what the evidence can establish.
+Only after the fixes below. The translation needs to restore the fee unit and uncertainty in the search description, make clear that the measured slowdown was fewer blocks per day, and correct wording that changes the statistical limitations or the rules for excluding data.
 
 ## Findings
 
-- **F1** (critical, segment 2): “La comisión por espacio subió con bloques más lentos” omits the fall when blocks came faster, drops “per unit,” and removes the explanation that blocks are batches of transactions. “Más en el espacio barato” also loses the superlative: the largest changes were for the cheapest space.  
-  Proposed fix: De 2016 a 2024, las comisiones de Bitcoin por unidad de espacio subieron cuando los lotes de transacciones (bloques) llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. Los cambios fueron mayores en el espacio más barato. No se determinó si los bloques llenos o los grandes mineros influyeron en esa relación.
-- **F2** (major, segment 25): The standalone alt text uses the calques “extremo barato,” “medio” and “extremo caro” without making clear that these labels refer to levels of the fee rate.  
-  Proposed fix: Oferta de bloques de Bitcoin y tasas de comisión: gráfico de barras que muestra cuánto aumentó la tasa de comisión en periodos de dos semanas con un 10 % menos de bloques al día, de 2016 a 2024. Cada estimación lleva su intervalo del 95 %: tasas de comisión más bajas, +79 % (46 % a 104 %); nivel intermedio, la tasa típica, +36 % (21 % a 46 %); tasas más altas, +16 % (8 % a 24 %).
-- **F3** (major, segment 30): The repeated standalone alt text uses “extremo barato,” “medio” and “extremo caro” without tying those labels clearly to levels of the fee rate.  
-  Proposed fix: Oferta de bloques de Bitcoin y tasas de comisión: gráfico de barras que muestra cuánto aumentó la tasa de comisión en periodos de dos semanas con un 10 % menos de bloques al día, de 2016 a 2024. Cada estimación lleva su intervalo del 95 %: tasas de comisión más bajas, +79 % (46 % a 104 %); nivel intermedio, la tasa típica, +36 % (21 % a 46 %); tasas más altas, +16 % (8 % a 24 %).
-- **F4** (major, segment 87): “La selección de quién entra” suggests that people are selected. The proposed mechanism is selection of transactions for inclusion in blocks.  
-  Proposed fix: Las pujas, la selección de las transacciones que entran en los bloques y la retención de espacio son mecanismos posibles; no se observó ninguno.
-- **F5** (critical, segment 88): “Mayor que la mediana de los años estudiados” can refer to the median year or to a median of annual figures. The comparison is with the median share of full blocks across the periods in the study window.  
-  Proposed fix: ¿Fue el efecto más fuerte cuando los bloques estaban más llenos (es decir, cuando la proporción de bloques llenos del periodo superaba la mediana de esa proporción en los periodos estudiados)?
-- **F6** (major, segment 97): “Una comprobación planificada con 2027, que nadie ha visto” makes the unseen item the year itself, and “antes de que miremos” leaves unstated what will not be examined until the rules are fixed. The disclosure is about the 2027 data.  
-  Proposed fix: Aún no se ha realizado la comprobación prevista con los datos de 2027, que nadie ha visto; sus reglas se fijarán antes de examinar esos datos.
-- **F7** (critical, segment 112): “Las comisiones … se situaron en su mayoría en el piso” suggests that most individual fees were at the minimum. The statistic is about the middle of the fee market being at the minimum in most periods.  
-  Proposed fix: En la mayoría de los periodos, las comisiones en la parte media del mercado se situaron en el mínimo (la tasa más baja observada en los datos), donde quizá tuvieron poco margen para responder a la oferta.
-- **F8** (major, segment 130): “Excluyendo la coinbase” leaves “coinbase” unexplained at its first use; the later extraction paragraph supplies the meaning.  
-  Proposed fix: que Bitcoin Core calcula sobre el peso del bloque excluyendo la transacción coinbase (la primera transacción del bloque)
-- **F9** (major, segment 136): “Su ejecutor de un solo año” does not clearly identify the script, and “se sellarán en el tiempo” obscures the commitment to apply a timestamp before any 2027 period is examined.  
-  Proposed fix: El script de ejecución para un solo año, la muestra mínima elegible y las reglas de interpretación se registrarán en una versión, se pondrán a prueba y recibirán un sello de tiempo antes de que se examine cualquier periodo de 2027; tal como está escrito, el script congelado no puede analizar un intervalo de un solo año.
-- **F10** (major, segment 141): “Tasas de comisión confirmadas” makes it sound as though the rates themselves were confirmed. These are the rates of transactions included in blocks. Also, “algunos” can attach only to the immediately preceding protocol changes, whereas the cheap-end qualification applies to some of the alternatives across the list.  
-  Proposed fix: pueden cambiar la composición de las tasas de comisión de las transacciones incluidas en los bloques o cuánto cabe en un bloque. Algunos de estos factores pueden afectar sobre todo a las tasas más bajas.
-- **F11** (major, segment 154): “Con 2027, que nadie ha visto” makes the year itself the unseen item. The limitation concerns access to the 2027 data before the rules are fixed.  
-  Proposed fix: Aún no se ha realizado la comprobación prevista con los datos de 2027, que nadie ha visto; sus reglas se fijarán antes de examinar esos datos.
-- **F12** (major, segment 164): “Su hora” can mean only the time of day, although the extraction records the block timestamp. This is also the first use of “sats” in words, without the required gloss.  
-  Proposed fix: <b>Extracción:</b> una llamada estándar por bloque, <code>getblockstats</code>, que devuelve los percentiles de la tasa de comisión del bloque (calculados sobre el peso del bloque, sin la coinbase, en sats por byte virtual; un sat es una cienmillonésima parte de un bitcoin), su peso, su número de transacciones y su sello de tiempo.
-- **F13** (major, segment 166): “Usado solo para el control del rendimiento del precio” reads as monitoring or controlling the price return. The price return is a statistical control.  
-  Proposed fix: <b>Precio:</b> el cierre diario de BTC/USD, que se usa únicamente para calcular la variación del precio incluida como variable de control; el nombre del archivo figura en study.json (procedencia).
-- **F14** (major, segment 167): In “una fila …, que reproduce exactamente el resultado”, the relative clause can attach to “una fila.” It is the full period table, used with the published script, that reproduces the result.  
-  Proposed fix: <b>Qué se publica:</b> <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data">la tabla de periodos</a>, con una fila por cada periodo de dificultad conservado (462 filas tras las exclusiones anteriores). El script publicado reproduce exactamente el resultado congelado a partir de esa tabla.
-- **F15** (critical, segment 191): “Diferencia por ocupación de -2.82 a 0.01 (absoluta)” can be read as an interval for an absolute value, even though it has a negative endpoint. The interval is for the signed difference in slope units, not the difference expressed as a share.  
-  Proposed fix: diferencia por ocupación de -2.82 a 0.01 (en unidades de la pendiente, no como proporción)
-- **F16** (critical, segment 197): “Nuestra pendiente mediana de 2.9” makes 2.9 sound like the median of a set of slopes. It is the slope for the median fee rate.  
-  Proposed fix: La pendiente de 2.9 que estimamos para la tasa de comisión mediana es mayor que ese rango
-- **F17** (major, segment 198): “Pares de dos semanas elegibles” can be read as pairs spanning two weeks in total. Each pair consists of two periods of two weeks each.  
-  Proposed fix: en los pares elegibles de periodos de dos semanas de 2016 a 2024
-- **F18** (major, segment 221): “144 bloques … estables al día” attaches stability to the blocks rather than to the target pace, making the standalone alt text misleading.  
-  Proposed fix: Las reglas de Bitcoin tienen como objetivo un ritmo constante de 144 bloques (lotes de transacciones) al día. La línea muestra periodos de dos semanas en los que el ritmo real estuvo muy por encima o muy por debajo de ese objetivo.
-- **F19** (major, segment 223): The repeated alt text says “bloques … estables,” but it is the target rate of block production that is steady.  
-  Proposed fix: Las reglas de Bitcoin tienen como objetivo un ritmo constante de 144 bloques (lotes de transacciones) al día. La línea muestra periodos de dos semanas en los que el ritmo real estuvo muy por encima o muy por debajo de ese objetivo.
-- **F20** (major, segment 225): “Los 144 al día que fijan las reglas” presents the figure as a rate the rules set, rather than one they aim for and can miss.  
-  Proposed fix: <b>Cómo leer esto:</b> el ritmo de producción de bloques osciló por encima y por debajo del objetivo de 144 bloques al día que marcan las reglas de Bitcoin (la línea discontinua).
-- **F21** (major, segment 237): “Unos 26 pares de dos semanas” can be read as roughly 26 pairs spanning two weeks each, rather than pairs formed from two two-week periods. This is the sample-size limitation of the planned check.  
-  Proposed fix: un año solo aporta unos 26 pares de periodos de dos semanas, así que la comprobación podría no ser concluyente
-- **F22** (critical, segment 240): “No hicieron subir claramente más” can imply that fuller blocks did cause fees to rise and that only the size of the extra rise is unclear. The chart title needs to leave open whether fees rose more at all.  
-  Proposed fix: No quedó claro si las comisiones de Bitcoin subieron más cuando los bloques estaban más llenos
-- **F23** (major, segment 254): “La medida alta” and “la medida baja” can be read as the larger and smaller estimates. They refer to the two concentration scenarios, and it is their intervals—not their point estimates—that lie to the right of zero or cross it.  
-  Proposed fix: El intervalo del escenario de concentración del límite superior queda por completo a la derecha de cero (una respuesta más débil, lo contrario de lo que predice la restricción), pero el del escenario del límite inferior cruza el cero, así que esa cuestión también queda abierta.
-- **F24** (major, segment 274): “La selección de quién entra” can be read as selection of people, rather than selection of transactions for inclusion in blocks.  
-  Proposed fix: Las pujas, la selección de las transacciones que entran en los bloques y la retención de espacio son mecanismos posibles; no se observó ninguno.
-- **F25** (critical, segment 276): “Un término de oferta por año” can mean annual supply or supply divided by year. The sensitivity check added a supply-by-year interaction, as segment 193 specifies. The opening “evidencia como si” also reads as “evidence as if,” instead of identifying questions whose answers could distinguish the mechanisms.  
-  Proposed fix: Para distinguirlas, se podría examinar si las comisiones suben cuando los bloques quedan en parte vacíos pese a que hay transacciones en espera —algo que este estudio no puso a prueba— y si el efecto se intensifica al aumentar la concentración de los pools de minería. Nuestra prueba de concentración quedó sin resolver, y una comprobación adicional que añadió un término de interacción entre la oferta y el año (que no elimina los efectos del tiempo) apuntó en sentido contrario a la predicción de la hipótesis de restricción. Así que la pregunta abierta es si algún minero restringió el espacio, y por qué.
-- **F26** (major, segment 287): “Protocolo y pruebas” can send readers looking for statistical tests. In this materials link, “proofs” refers to documentary records associated with the protocol.  
-  Proposed fix: <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol">Protocolo y comprobantes</a> · <a href="/methods/timestamps/">Registro de sellos de tiempo</a>
+- **F1** (critical, segment 2): “Comisión por espacio” omits “per unit,” and “bloques lentos” drops both the explanation that blocks are batches of transactions and the fact that they arrived less often. “Sobre todo en el barato” leaves the comparison unclear. “Bloques llenos y mineros grandes: sin resolver” does not say what remained unsettled: whether either factor mattered.  
+  Proposed fix: De 2016 a 2024, las comisiones de Bitcoin por unidad de espacio subieron cuando los lotes de transacciones (bloques) llegaron con menor frecuencia y bajaron cuando llegaron con mayor frecuencia. El mayor cambio se dio en el espacio más barato. No se determinó si influían los bloques llenos o los grandes mineros.
+- **F2** (major, segment 10): In the standalone finding, “los bloques más lentos” can be read as blocks that took longer to process, rather than blocks arriving less frequently.  
+  Proposed fix: <b>De 2016 a 2024, cuando los bloques llegaron con menor frecuencia, las comisiones fueron más altas, y las comisiones más bajas fueron las que más subieron.</b>
+- **F3** (critical, segment 23): “Bitcoin fue un 10 % más lento” makes the 10% sound like a measure of general network or transaction speed. It refers to the number of blocks produced per day.  
+  Proposed fix: Cuando Bitcoin produjo un 10 % menos de bloques al día, su comisión típica fue alrededor de un 36 % más alta
+- **F4** (major, segment 25): The standalone alt text adds the study shorthand “extremo barato” and “extremo caro” even though it already identifies the groups. Also, “cada una” has no clear plural antecedent, obscuring that each of the three estimates has its own interval.  
+  Proposed fix: Oferta de bloques de Bitcoin y tasas de comisión: gráfico de barras que muestra cuánto más altas fueron las tasas de comisión en periodos de dos semanas con un 10 % menos de bloques al día, de 2016 a 2024. Cada estimación tiene su intervalo del 95 %: espacio más barato, +79 % (46 % a 104 %); tasa de comisión típica, en el centro del mercado, +36 % (21 % a 46 %); espacio más caro, +16 % (8 % a 24 %).
+- **F5** (major, segment 29): “El rango que los datos dejan abierto” can suggest an open-ended interval rather than the range of values the data leave possible.  
+  Proposed fix: Las barras parten de cero. Líneas finas: el intervalo de valores que los datos no descartan (95 %).
+- **F6** (major, segment 30): The standalone alt text adds the study shorthand “extremo barato” and “extremo caro.” Also, “cada una” does not clearly indicate that each of the three estimates has its own interval.  
+  Proposed fix: Oferta de bloques de Bitcoin y tasas de comisión: gráfico de barras que muestra cuánto más altas fueron las tasas de comisión en periodos de dos semanas con un 10 % menos de bloques al día, de 2016 a 2024. Cada estimación tiene su intervalo del 95 %: espacio más barato, +79 % (46 % a 104 %); tasa de comisión típica, en el centro del mercado, +36 % (21 % a 46 %); espacio más caro, +16 % (8 % a 24 %).
+- **F7** (major, segment 34): “El rango que queda abierto” can be read as an open-ended interval. The lines show the range of values the data leave possible.  
+  Proposed fix: Líneas finas: el intervalo de valores que los datos no descartan (95 %).
+- **F8** (major, segment 35): “Estimaciones ajustadas, tras tener en cuenta los movimientos del precio” can be read as observed figures adjusted for price. The English says the estimates come from fitting a model that accounts for price movements.  
+  Proposed fix: Las cifras son estimaciones obtenidas al ajustar un modelo que tiene en cuenta las variaciones del precio.
+- **F9** (critical, segment 38): “Los bloques llegaron un 10 % más despacio” can mean that arrivals took 10% longer. The comparison is with 10% fewer blocks per day.  
+  Proposed fix: Cuánto más alta fue la tasa de comisión cuando se produjeron un 10 % menos de bloques al día
+- **F10** (critical, segment 48): “Un 79 % más alto cuando los bloques llegaron un 10 % más despacio” does not clearly identify the fee rate as what was higher, and can make the 10% refer to longer arrival times rather than fewer blocks per day.  
+  Proposed fix: La tasa de comisión del extremo barato cambió mucho más: cuando se produjeron un 10 % menos de bloques al día, fue alrededor de un 79 % más alta, frente a un aumento de alrededor del 16 % en el extremo caro.
+- **F11** (major, segment 51): In the standalone chart title, “en que fue más lento” is unclear about what slowed. The 78-of-124 count refers to periods when Bitcoin produced fewer blocks per day.  
+  Proposed fix: La comisión típica de Bitcoin subió en 78 de los 124 periodos de dos semanas en que produjo menos bloques al día
+- **F12** (major, segment 53): “Los puntos más a la derecha son periodos más lentos” does not clearly tell a reader what moving right means. The axis compares the number of blocks per day with the previous period.  
+  Proposed fix: Cuanto más a la derecha está un punto, menor es el ritmo de producción de bloques respecto al periodo anterior.
+- **F13** (major, segment 68): “Los puntos más a la derecha son periodos más lentos” leaves the horizontal comparison unclear in standalone alt text.  
+  Proposed fix: Cuanto más a la derecha está un punto, menor es el ritmo de producción de bloques respecto al periodo anterior.
+- **F14** (major, segment 82): “Los puntos se inclinan” suggests that the markers themselves are tilted. The English describes how the points are distributed across the chart.  
+  Proposed fix: En conjunto, los puntos tienden a quedar más arriba cuanto más a la derecha están.
+- **F15** (critical, segment 88): “Mayor que la mediana de los años estudiados” can make the cutoff sound like the median calendar year. It is the median share of full blocks across the periods studied.  
+  Proposed fix: ¿Fue el efecto más fuerte cuando los bloques estaban más llenos (cuando la proporción de bloques llenos superaba la mediana de esa proporción en los periodos estudiados)?
+- **F16** (critical, segment 91): “Esto comprueba la estimación combinada” can read as saying the check verifies the estimate. The English identifies what the check evaluates, without claiming that it establishes the estimate.  
+  Proposed fix: Esto sirve para evaluar la estimación conjunta y no proporciona una estimación por año.
+- **F17** (critical, segment 136): “No una prueba concluyente garantizada” leaves it unclear whether the lack of a guarantee concerns running the test or getting a conclusive result. The qualification concerns the result.  
+  Proposed fix: La única prueba fuera de muestra es la comprobación prevista con datos de 2027, y no se garantiza que sea concluyente; un año da unos 26 pares de periodos de dos semanas, muchos menos que estos 241.
+- **F18** (major, segment 141): “Los valores predeterminados de comisión de las billeteras y su reajuste” makes “repricing” the adjustment of the default settings themselves. The English lists defaults and fee repricing as separate possible influences.  
+  Proposed fix: Las comisiones predeterminadas de las billeteras y los reajustes de las comisiones
+- **F19** (critical, segment 141): “El rendimiento del precio de bitcoin del segundo periodo no controla la demanda” can be read as a causal statement about what determines demand. The limitation is that using the price return as a statistical control does not account for the listed factors.  
+  Proposed fix: Usar como variable de control el rendimiento del precio de bitcoin del segundo periodo no equivale a tener en cuenta la demanda de transacciones, la volatilidad, los cambios de régimen, las perturbaciones de demanda compartidas ni las diferencias entre épocas.
+- **F20** (critical, segment 158): “Pares sin rendimiento del precio” can include pairs with a zero price return. The exclusion applies when the price-return datum is missing, not when its value is zero.  
+  Proposed fix: Se descartan los pares en los que falta el dato del rendimiento del precio o en los que un percentil de la tasa de comisión es igual a cero.
+- **F21** (critical, segment 165): “Pares sin rendimiento del precio” does not distinguish a missing price-return datum from a zero return.  
+  Proposed fix: Pares en los que falta el dato del rendimiento del precio o en los que un percentil de la tasa de comisión es igual a cero.
+- **F22** (major, segment 221): “Periodos reales de dos semanas en los que el ritmo estuvo muy por encima y muy por debajo” can imply both happened within each period. The line compares two-week period averages: some were well above the target and others well below.  
+  Proposed fix: Las reglas de Bitcoin tienen como objetivo un ritmo constante de 144 bloques (lotes de transacciones) al día. La línea muestra periodos observados de dos semanas con un ritmo muy por encima de ese objetivo y otros con un ritmo muy por debajo.
+- **F23** (major, segment 223): “Periodos reales de dos semanas en los que el ritmo estuvo muy por encima y muy por debajo” can make the variation sound like it occurred within each period, rather than between period averages.  
+  Proposed fix: Las reglas de Bitcoin tienen como objetivo un ritmo constante de 144 bloques (lotes de transacciones) al día. La línea muestra periodos observados de dos semanas con un ritmo muy por encima de ese objetivo y otros con un ritmo muy por debajo.
+- **F24** (critical, segment 230): “Un 10 % más despacio” can make the percentage refer to longer waits rather than fewer blocks per day. Later, “esto comprueba la estimación combinada” can read as verification of the estimate rather than a check on it.  
+  Proposed fix: Cambiar «cuando los bloques llegaron un 10 % más despacio» por «cuando se produjeron un 10 % menos de bloques al día» y «esto comprueba la estimación combinada y no es una estimación para cada año» por «esto sirve para evaluar la estimación conjunta y no proporciona una estimación por año».
+- **F25** (critical, segment 234): “Bloques que llegaron un 10 % más despacio” can make the 10% sound like a change in waiting time. It refers to a decrease in blocks per day.  
+  Proposed fix: En los periodos con un 10 % menos de bloques al día, las comisiones en el extremo barato fueron alrededor de un 79 % más altas (intervalo de 46 % a 104 %); en el centro del mercado, alrededor de un 36 % más altas; en el extremo caro, alrededor de un 16 % más altas (intervalo de 8 % a 24 %).
+- **F26** (major, segment 271): “Los puntos se inclinan” describes tilted markers rather than the trend across points. “Bloques más lentos” then leaves unclear that the comparison is about arrival frequency.  
+  Proposed fix: En conjunto, los puntos tienden a quedar más arriba cuanto más a la derecha están: cuando los bloques llegaron con menor frecuencia, las comisiones fueron más altas.
 
 ## Could not verify
 
-- In segment 186, the supplied English does not settle whether a mixed pair of concentration classifications (one opposite, one with no material interaction) qualifies as “not supported.” The full P020 protocol is needed to verify that reading.
-- The exact published titles and headings on linked pages not included in the supplied segments could not be checked against the glossary’s cross-reference rule.
+- The official titles and translated headings on linked pages not included in the supplied segments.
+- The rendered charts and the exact grouping of titles, subtitles, labels and captions in shared versus page-only views.

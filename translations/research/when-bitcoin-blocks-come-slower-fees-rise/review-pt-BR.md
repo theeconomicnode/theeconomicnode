@@ -1,91 +1,91 @@
 # Translation review: /pt/research/when-bitcoin-blocks-come-slower-fees-rise/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-22; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `8d7cd6c907ded514c7631f4cca1bc99298c9b2d826dd5d33d201b7bc40f9eced`; 40046 tokens in, 10683 out; about $0.09.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `2af2bcd7c2e9cf781935388b97bed5ac2e53456a3b4353606fdc1fc288f226ad`; 40132 tokens in, 10352 out; about $0.18.
 
 ## Verdict
 
-Only after the fixes below. The translation drops the title’s comparison, obscures what several chart numbers refer to, and misstates parts of the methods and limitations.
+Only after the fixes below. The description drops the finding for faster block production and obscures what the study could not determine. Several other passages blur what was measured, what was only hypothesized, or which scenarios the reported intervals represent.
 
 ## Findings
 
-- **F1** (major, segment 1): “As taxas subiram?” omits “when it did,” turning a question about fees during slowdowns into a question about whether fees rose at all.  
-  Proposed fix: Às vezes, o Bitcoin funcionou mais devagar. As taxas subiram nessas ocasiões?
-- **F2** (critical, segment 2): “Blocos cheios, mineradores: em aberto” drops “big” and does not say what remains unsettled. “Por espaço” omits the per-unit basis, and “blocos mais lentos” drops the explanation that blocks are batches of transactions and obscures that they arrived less often.  
-  Proposed fix: De 2016 a 2024, as taxas do Bitcoin por unidade de espaço subiram quando os lotes de transações (blocos) chegaram com menor frequência e caíram quando chegaram com maior frequência. A variação foi maior no espaço mais barato. Não ficou estabelecido se blocos cheios ou grandes mineradores influenciaram essa relação.
-- **F3** (major, segment 4): “As taxas subiram?” omits the condition “when it did.”  
-  Proposed fix: Às vezes, o Bitcoin funcionou mais devagar. As taxas subiram nessas ocasiões?
-- **F4** (major, segment 10): In the standalone finding, “blocos mais lentos andaram junto com taxas mais altas” does not make clear whether blocks arrived less often or took longer to process. It also drops the subject, Bitcoin, from the text as reused on its own.  
-  Proposed fix: <b>De 2016 a 2024, na comparação entre períodos de duas semanas, as taxas do Bitcoin foram mais altas quando os blocos chegaram com menor frequência, e as taxas mais baixas foram as que mais subiram.</b>
-- **F5** (major, segment 13): “Taxa por byte” replaces the standalone explanation “fee per unit of space” and can be read as a fee per ordinary byte rather than per unit of space in a block.  
-  Proposed fix: Menos blocos (lotes de transações) por dia significaram uma taxa mais alta por unidade de espaço no Bitcoin, de 2016 a 2024, com a maior alta para o espaço mais barato.
-- **F6** (major, segment 23): Read on its own, “o Bitcoin andou 10% mais devagar” can suggest slower transaction processing rather than 10% fewer blocks per day.  
-  Proposed fix: Com 10% menos blocos por dia, a taxa típica do Bitcoin foi cerca de 36% mais alta
-- **F7** (critical, segment 25): “Cada um com seu intervalo de 95%” reads as though each two-week period has an interval. The intervals belong to the three bar estimates.  
-  Proposed fix: Oferta de blocos do Bitcoin e taxas por byte: gráfico de barras que mostra quanto as taxas foram mais altas em períodos de duas semanas com 10% menos blocos por dia, de 2016 a 2024. Cada estimativa tem seu intervalo de 95%: na faixa mais barata, +79% (46% a 104%); no meio do mercado, onde está a taxa típica, +36% (21% a 46%); na faixa mais cara, +16% (8% a 24%).
-- **F8** (critical, segment 26): The feminine “10% mais baratas” points to the cheapest 10% of fees or transactions, not to the cheapest tenth of block space.  
-  Proposed fix: 10% do espaço do bloco com as menores taxas
-- **F9** (critical, segment 28): The feminine “10% mais caras” points to the most expensive 10% of fees or transactions, not to the most expensive tenth of block space.  
-  Proposed fix: 10% do espaço do bloco com as maiores taxas
-- **F10** (critical, segment 30): “Cada um com seu intervalo de 95%” attaches the intervals to the two-week periods rather than to the three bar estimates.  
-  Proposed fix: Oferta de blocos do Bitcoin e taxas por byte: gráfico de barras que mostra quanto as taxas foram mais altas em períodos de duas semanas com 10% menos blocos por dia, de 2016 a 2024. Cada estimativa tem seu intervalo de 95%: na faixa mais barata, +79% (46% a 104%); no meio do mercado, onde está a taxa típica, +36% (21% a 46%); na faixa mais cara, +16% (8% a 24%).
-- **F11** (critical, segment 31): “10% mais baratas” points to fees or transactions, not to the share of block space.  
-  Proposed fix: 10% do espaço do bloco com as menores taxas
-- **F12** (critical, segment 33): “10% mais caras” points to fees or transactions, not to the share of block space.  
-  Proposed fix: 10% do espaço do bloco com as maiores taxas
-- **F13** (major, segment 35): “Estimativas ajustadas” can read as estimates that were corrected afterward. “Fitted estimates” says that the figures come from a fitted model that accounts for price changes.  
-  Proposed fix: Os números são estimativas de um modelo que leva em conta as variações no preço. As linhas finas mostram o intervalo de confiança de 95%.
-- **F14** (major, segment 51): “Em que ele andou mais devagar” leaves the standalone chart title open to a reading about transaction speed instead of daily block production.  
-  Proposed fix: A taxa típica do Bitcoin subiu em 78 de 124 períodos de duas semanas com menos blocos por dia
-- **F15** (critical, segment 82): “Os pontos sobem para a direita” presents the rise as uniform. “Lean up to the right” describes the overall tendency of the point cloud.  
-  Proposed fix: Os pontos tendem a subir da esquerda para a direita.
-- **F16** (critical, segment 88): “Do que a do meio dos anos estudados” suggests a comparison with the middle year or years. The split is at the median share of full blocks across the study window.  
-  Proposed fix: O efeito foi mais forte quando os blocos estavam mais cheios (quando a proporção de blocos cheios ficou acima da mediana do período estudado)?
-- **F17** (major, segment 97): “Uma verificação planejada com 2027, que ninguém viu” makes 2027 itself the thing nobody has seen and leaves unclear what will remain unexamined until the rules are fixed.  
-  Proposed fix: A verificação planejada com dados de 2027, que ninguém viu, ainda não foi executada; as regras serão fixadas antes de examinarmos esses dados.
-- **F18** (critical, segment 112): “As taxas ... ficaram em sua maioria no piso” can mean that most individual fees were at the floor. The English describes how often the middle-of-market rate was at the floor across periods.  
-  Proposed fix: Na maioria dos períodos, as taxas no meio do mercado ficaram no piso (a menor taxa observada nos dados), onde podem ter tido pouca margem para responder à oferta.
-- **F19** (major, segment 136): “Não reservado” can mean that the test was not private or restricted. “Not held out” says that the data were not set aside from exploration.  
-  Proposed fix: <b>Não foi um teste às cegas nem usou dados reservados:</b>
-- **F20** (major, segment 139): “Transações ... que saem dos blocos confirmados” suggests transactions were removed after confirmation. The proposed mechanism is that lower-fee transactions are left out in the first place.  
-  Proposed fix: Se transações com taxas mais baixas ficarem de fora dos blocos confirmados, o p10 do bloco pode subir mesmo que ninguém altere seu lance; tanto os lances quanto a seleção são mecanismos possíveis.
-- **F21** (major, segment 141): “Padrões ... das carteiras” can mean observed wallet behavior rather than default fee settings. “Lotes de exchanges” suggests groups of exchanges rather than transactions batched by exchanges.  
-  Proposed fix: <b>Alternativas não testadas:</b> configurações padrão e reajustes de taxas das carteiras, transações em lote das corretoras e demanda por serviços, aumentos de taxa e seleção de pacotes, e mudanças de protocolo como o SegWit podem alterar a composição das taxas por byte das transações confirmadas ou o quanto cabe em um bloco; algumas dessas alternativas afetam sobretudo a ponta barata.
-- **F22** (major, segment 142): “Variantes de comprimento de bloco” can be read as variants in Bitcoin block size. Here the length is that of the time blocks used for bootstrap resampling.  
-  Proposed fix: Uma auditoria que reexecutou as 2.000 reamostragens (e as variantes do tamanho dos blocos de reamostragem e da definição de ocupação) não encontrou reamostragens indefinidas nem com deficiência de posto, de modo que a regra do protocolo de 2,5% de reamostragens indefinidas não foi acionada e nenhuma classe mudou.
-- **F23** (major, segment 145): At first use, “a cadeia” is left unexplained, so a reader unfamiliar with Bitcoin may not know what record the observation counts from.  
-  Proposed fix: uma observação conta o que aparece na cadeia do Bitcoin (a blockchain, seu registro público de transações)
-- **F24** (major, segment 154): “Uma verificação planejada com 2027, que ninguém viu” does not clearly identify the 2027 data as what nobody has seen and what will not be examined until the rules are fixed.  
-  Proposed fix: A verificação planejada com dados de 2027, que ninguém viu, ainda não foi executada; as regras serão fixadas antes de examinarmos esses dados.
-- **F25** (major, segment 164): “Em sats por byte virtual” gives no gloss for “sats” at its first use. The later definition does not help readers place the unit here.  
-  Proposed fix: (calculados sobre o peso do bloco, excluída a coinbase, em sats por byte virtual; um sat é a cem milionésima parte de um bitcoin)
-- **F26** (critical, segment 197): “Taxas por byte diárias” uses this study’s label for a measure the cited paper reports in USD per KB. “7,7% menos taxas” can also be read as fewer fees rather than lower fee levels.  
-  Proposed fix: <a href="https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/">Brown, Chiu e Koeppl (Bank of Canada, 2022)</a> estimam as taxas diárias em função do congestionamento, do preço e da adoção do SegWit de 2016 a 2021 e encontram taxas cerca de 7,7% menores para cada aumento de 1% no tamanho efetivo dos blocos; isso é uma mudança de capacidade de longo prazo, não as oscilações de curto prazo na chegada dos blocos que usamos, e a medida de taxa é diferente (USD por KB).
-- **F27** (critical, segment 198): “Pares elegíveis de duas semanas” can mean that each pair spans two weeks. The two weeks refer to each period in the pair.  
-  Proposed fix: nos pares elegíveis de períodos de duas semanas de 2016 a 2024
-- **F28** (major, segment 219): “Os blocos por dia do Bitcoin subiram e caíram” sounds as though the blocks themselves moved. The standalone chart title should name the daily count as the measure.  
-  Proposed fix: O número diário de blocos do Bitcoin subiu e caiu entre períodos de duas semanas
-- **F29** (major, segment 220): In “a cada dez minutos, em média, por dia em cada período,” the placement of “por dia” obscures what the chart counts, and “em média” turns an approximate interval into an asserted average.  
-  Proposed fix: Número de blocos por dia em cada período de duas semanas, 2016–2024. Blocos são os lotes de transações que o Bitcoin acrescenta aproximadamente a cada dez minutos.
-- **F30** (major, segment 234): “Sensibilidades” does not match the heading “Análises de sensibilidade” in segment 189, making the referenced checks harder to locate.  
-  Proposed fix: A diferença entre a ponta barata e a ponta cara se manteve em cada verificação extra listada em Análises de sensibilidade.
-- **F31** (major, segment 235): “Os padrões das carteiras” can mean behavioral patterns, not default fee settings. “O agrupamento em lotes dos serviços” sounds as if the services themselves are grouped rather than their transactions.  
-  Proposed fix: Não observamos lances, transações em espera nem atrasos, então estas são possibilidades, não achados. As configurações padrão de taxas das carteiras, as transações em lote feitas por serviços e outras alternativas (veja Alternativas não testadas nos métodos) também poderiam influir.
-- **F32** (critical, segment 237): “Cerca de 26 pares de duas semanas” can mean 26 pairs lasting two weeks each. Each member of a pair is a two-week period; that is the unit behind the sample-size limitation.  
-  Proposed fix: A primeira verificação realmente fora da amostra está planejada para 2027; ainda não foi executada, e um ano fornece apenas cerca de 26 pares de períodos de duas semanas, então a verificação pode não ser conclusiva.
-- **F33** (critical, segment 239): “A resposta foi, se tanto, mais fraca” is an unclear rendering of “if anything” and can sound like a bound on the actual response. The English is qualifying the direction suggested by the estimates, not ruling out a stronger response.  
-  Proposed fix: Nas duas medidas, as estimativas foram no sentido contrário ao previsto pela hipótese de restrição: se sugerem alguma direção, é a de uma resposta mais fraca quando a mineração era mais concentrada.
-- **F34** (major, segment 240): “Não elevaram claramente mais as taxas” leaves the scope of “claramente” hard to parse in the standalone title. The English reports a lack of clear evidence for a greater rise, not clear evidence that no greater rise occurred.  
-  Proposed fix: Não ficou claro se as taxas do Bitcoin subiram mais quando os blocos estavam mais cheios
-- **F35** (major, segment 254): “A medida alta” and “a medida baixa” can mean the numerically larger and smaller estimates. They refer to the two concentration-assignment scenarios, not to the ordering of the estimated responses.  
-  Proposed fix: O intervalo do cenário do limite superior fica todo à direita de zero (uma resposta mais fraca, o oposto do que a restrição prevê), mas o intervalo do cenário do limite inferior cruza o zero, então essa questão também continua em aberto.
-- **F36** (major, segment 269): “Um piso estava limitando” leaves out what the floor would constrain, obscuring the distinction between observing rates near the floor and showing that the floor limited their response.  
-  Proposed fix: Nenhuma das duas contagens mostra que o piso limitava a resposta das taxas. Isso não mostra que as taxas não pudessem reagir nem que o piso tenha causado a resposta quase nula.
-- **F37** (major, segment 276): “Um termo de oferta por ano” can mean a yearly supply measure. “Supply-by-year term” refers to an interaction between supply and year, as described in segment 193.  
-  Proposed fix: Nosso teste de concentração ficou em aberto, e uma verificação extra que acrescentou um termo de interação entre oferta e ano (o que não elimina os efeitos do tempo) apontou no sentido oposto ao previsto pela hipótese de restrição.
-- **F38** (critical, segment 278): “Apontou respostas” can read as saying the exploratory work produced answers. “Pointed to answers” describes tentative indications the final test did not establish.  
-  Proposed fix: Nossa exploração inicial indicava possíveis respostas sobre a ocupação dos blocos e a concentração da mineração; o teste final não estabeleceu nenhuma delas.
+- **F1** (major, segment 1): In the standalone title, “As taxas subiram então?” leaves “então” open to a sequential reading: did fees rise afterward? The English asks whether Bitcoin's own fees rose when the network ran slower.  
+  Proposed fix: Às vezes, o Bitcoin funcionou mais devagar. As taxas da rede subiram nesses momentos?
+- **F2** (critical, segment 2): “Subiu com blocos (lotes) mais lentos, mais no barato” omits the finding that fees fell when blocks came faster. It also leaves out what the blocks are batches of and makes it unclear that the largest change was for the cheapest block space.  
+  Proposed fix: De 2016 a 2024, as taxas do Bitcoin por unidade de espaço subiram quando os lotes de transações (blocos) chegaram com menos frequência e caíram quando chegaram com mais frequência. A variação foi maior no espaço mais barato.
+- **F3** (critical, segment 2): “Blocos cheios, grandes mineradores: em aberto” names two topics but omits what was not settled: whether either mattered to the fee response.  
+  Proposed fix: Não ficou estabelecido se blocos cheios ou grandes mineradores influenciaram essa resposta das taxas.
+- **F4** (major, segment 4): “As taxas subiram então?” can ask whether fees rose afterward rather than whether Bitcoin's fees rose during the slowdown.  
+  Proposed fix: Às vezes, o Bitcoin funcionou mais devagar. As taxas da rede subiram nesses momentos?
+- **F5** (major, segment 10): “Blocos mais lentos andaram junto com taxas mais altas” can be read as saying the individual blocks were slower to process. The finding is about how often blocks arrived, and “andaram junto” is an awkward calque in this standalone summary.  
+  Proposed fix: <b>De 2016 a 2024, quando os blocos do Bitcoin chegaram com menos frequência, as taxas foram mais altas, e as taxas mais baixas foram as que mais subiram.</b>
+- **F6** (critical, segment 16): “Poderiam ter retido” can mean miners had the opportunity to withhold space but did not. The English leaves open whether anyone actually did it.  
+  Proposed fix: Os mineradores, que acrescentam os blocos de transações do Bitcoin, podem ter retido espaço para elevar as taxas. Este estudo não permite dizer se algum deles fez isso.
+- **F7** (critical, segment 23): “O Bitcoin andou 10% mais devagar, com menos blocos por dia” applies 10% to a general network slowdown and mentions fewer blocks separately. The figure refers specifically to 10% fewer blocks per day.  
+  Proposed fix: Quando o Bitcoin produziu 10% menos blocos por dia, sua taxa típica foi cerca de 36% mais alta
+- **F8** (major, segment 25): The standalone alt text uses “ponta barata”, “meio” and “ponta cara” without clearly identifying them as parts of the market for space in Bitcoin blocks.  
+  Proposed fix: Oferta de blocos do Bitcoin e taxas por byte: gráfico de barras que mostra quanto a taxa por byte foi mais alta em períodos de duas semanas com 10% menos blocos por dia, de 2016 a 2024. Na faixa mais barata do espaço dos blocos, +79% (46% a 104%); no meio do mercado, onde se mede a taxa por byte típica, +36% (21% a 46%); na faixa mais cara, +16% (8% a 24%). As faixas entre parênteses são os intervalos de 95%.
+- **F9** (critical, segment 26): “10% do espaço mais barato” can mean 10% of an already cheap subset. The label identifies the cheapest 10% of all block space.  
+  Proposed fix: Os 10% mais baratos do espaço do bloco
+- **F10** (critical, segment 28): “10% do espaço mais caro” can mean 10% of an already expensive subset. The label identifies the most expensive 10% of all block space.  
+  Proposed fix: Os 10% mais caros do espaço do bloco
+- **F11** (major, segment 30): As in segment 25, “ponta barata”, “meio” and “ponta cara” do not clearly tell a standalone reader which parts of the block-space market the three bars represent.  
+  Proposed fix: Oferta de blocos do Bitcoin e taxas por byte: gráfico de barras que mostra quanto a taxa por byte foi mais alta em períodos de duas semanas com 10% menos blocos por dia, de 2016 a 2024. Na faixa mais barata do espaço dos blocos, +79% (46% a 104%); no meio do mercado, onde se mede a taxa por byte típica, +36% (21% a 46%); na faixa mais cara, +16% (8% a 24%). As faixas entre parênteses são os intervalos de 95%.
+- **F12** (critical, segment 31): “10% do espaço mais barato” attaches 10% ambiguously to the cheap subset rather than identifying the cheapest tenth of all block space.  
+  Proposed fix: Os 10% mais baratos do espaço do bloco
+- **F13** (critical, segment 33): “10% do espaço mais caro” attaches 10% ambiguously to the expensive subset rather than identifying the most expensive tenth of all block space.  
+  Proposed fix: Os 10% mais caros do espaço do bloco
+- **F14** (major, segment 87): “Seleção de quem entra” can suggest that people are selected. The mechanism under discussion is selection of transactions for inclusion in blocks.  
+  Proposed fix: Lances, seleção das transações incluídas nos blocos e retenção de espaço são mecanismos possíveis aqui; nenhum foi observado.
+- **F15** (critical, segment 88): “Uma fração maior de blocos cheios do que a mediana dos anos estudados” compares a share with what reads as the median year. The threshold is the median share of full blocks in the study window.  
+  Proposed fix: O efeito foi mais forte quando os blocos estavam mais cheios (quando a fração de blocos cheios superou a mediana dessa fração na janela estudada)?
+- **F16** (critical, segment 96): “Não podemos descartar toda outra influência sobre ambos” makes the limitation ambiguous: the study cannot rule out all other influences, not that it cannot rule out any. “Ambos” also leaves the two affected quantities unclear in Portuguese.  
+  Proposed fix: Levamos em conta as variações do preço, mas não podemos descartar todas as outras influências que possam afetar tanto o ritmo dos blocos quanto as taxas por byte.
+- **F17** (critical, segment 116): In “seu próprio script de execução e regras definidas antes”, the feminine “definidas” applies the advance-setting condition only to the rules. The disclosure also covers the test's dedicated runner, as segment 136 makes explicit.  
+  Proposed fix: Um teste com os dados dos períodos de 2027, com um script de execução próprio e regras próprias, ambos definidos antes que esses dados sejam examinados, será publicado como uma nova versão datada, e esta versão será mantida.
+- **F18** (major, segment 136): “Intervalos de barata-menos-cara” is an opaque calque that does not identify the quantities being subtracted. “As sensibilidades” likewise does not clearly name the sensitivity analyses added in the run.  
+  Proposed fix: O que houve de novo na execução foram os intervalos de bootstrap, a divisão fixa por ocupação, os intervalos para a diferença entre as inclinações nos percentis 10 e 90 e para a diferença relativa por ocupação, além das análises de sensibilidade.
+- **F19** (major, segment 136): “Seu executor de um único ano” can read as a person responsible for the test, rather than a script designed to run it on one year's data.  
+  Proposed fix: Seu script para executar o teste com dados de um único ano
+- **F20** (major, segment 141): “Taxas por byte confirmadas” makes it sound as if the rates themselves were verified. The passage concerns changes in the mix of fee rates among confirmed transactions.  
+  Proposed fix: podem alterar a composição das taxas por byte das transações confirmadas ou a quantidade de espaço disponível em um bloco
+- **F21** (critical, segment 152): “Não podemos descartar toda outra influência sobre ambos” repeats the ambiguous limitation in segment 96 and leaves unclear what the other influences could affect.  
+  Proposed fix: Levamos em conta as variações do preço, mas não podemos descartar todas as outras influências que possam afetar tanto o ritmo dos blocos quanto as taxas por byte.
+- **F22** (critical, segment 158): “Percentil de taxa igual a zero” can refer to a percentile of total fees rather than fee rates. The distinction changes which pairs are excluded.  
+  Proposed fix: Pares sem retorno do preço ou com um percentil da taxa por byte igual a zero são descartados.
+- **F23** (major, segment 164): “Em sats por byte virtual” introduces “sats” without the first-use gloss required by the glossary. The definition appears only later.  
+  Proposed fix: em sats por byte virtual; um sat é a cem milionésima parte de um bitcoin
+- **F24** (critical, segment 165): “Percentil de taxa igual a zero” again leaves open whether the zero-value exclusion applies to total fees or to fee rates.  
+  Proposed fix: pares sem retorno do preço ou com um percentil da taxa por byte igual a zero.
+- **F25** (critical, segment 197): “Estimam as taxas diárias” can mean total fees per day or a charge assessed daily. The cited study estimates daily observations of fees per unit of space, in USD per KB.  
+  Proposed fix: estimam, com dados diários, as taxas por unidade de espaço em função do congestionamento, do preço e da adoção do SegWit em 2016–2021
+- **F26** (critical, segment 197): “Nossa inclinação mediana de 2,9” reads as the median of several slopes. The statistic being compared is the magnitude of the slope estimated for the median fee rate.  
+  Proposed fix: A inclinação que estimamos para a taxa por byte mediana tem magnitude de 2,9, acima dessa faixa (seu inverso, cerca de 0,35, é um cálculo aritmético, não uma elasticidade da demanda identificada)
+- **F27** (major, segment 217): “Cada bloco comporta uma quantidade limitada” leaves the quantity unnamed. After “Para enviar bitcoin”, a reader could take it to mean a limit on the amount of bitcoin rather than on block space.  
+  Proposed fix: Cada bloco tem espaço limitado
+- **F28** (major, segment 221): “Períodos reais de duas semanas bem acima e bem abaixo disso” puts the periods themselves above and below the target. The line shows the observed block production rate in each period.  
+  Proposed fix: As regras do Bitcoin buscam um ritmo estável de 144 blocos (lotes de transações) por dia. A linha mostra que, em períodos de duas semanas, o número de blocos por dia ficou bem acima e bem abaixo dessa meta.
+- **F29** (major, segment 223): As in segment 221, “períodos reais de duas semanas bem acima e bem abaixo disso” fails to name what the line shows above and below the target: blocks per day.  
+  Proposed fix: As regras do Bitcoin buscam um ritmo estável de 144 blocos (lotes de transações) por dia. A linha mostra que, em períodos de duas semanas, o número de blocos por dia ficou bem acima e bem abaixo dessa meta.
+- **F30** (critical, segment 234): “Com blocos 10% mais lentos” attaches the percentage to the blocks themselves. The comparison is for periods with a 10% lower block arrival rate.  
+  Proposed fix: Nos períodos com 10% menos blocos por dia, as taxas na ponta barata foram cerca de 79% mais altas (faixa de 46% a 104%); no meio, cerca de 36%; na ponta cara, cerca de 16% (faixa de 8% a 24%).
+- **F31** (major, segment 235): “Podem ter aumentado seus lances” turns a general possible mechanism into a conjecture about what senders did in the periods studied. Here the English says that some senders may raise their bids to get in.  
+  Proposed fix: Outra possibilidade é que alguns remetentes aumentem seus lances para que suas transações sejam incluídas.
+- **F32** (major, segment 237): “Verificou essas regras contra a mesma história” is a calque that can suggest the rules themselves were validated. The final run applied those rules to the same historical data.  
+  Proposed fix: Na execução final, aplicamos essas regras aos mesmos dados históricos; não foi um teste independente com dados ainda não examinados.
+- **F33** (major, segment 239): “A resposta, se algo, tendeu a ser mais fraca” does not convey the hedge “if anything” naturally. The estimates point toward a weaker response if there was a difference, without establishing one.  
+  Proposed fix: Nas duas medidas, as estimativas apontaram no sentido contrário ao previsto pela hipótese de restrição: se houve diferença, foi no sentido de uma resposta mais fraca quando a mineração era mais concentrada.
+- **F34** (critical, segment 254): “Medida de concentração alta” and “medida de concentração baixa” sound like periods with high and low concentration. They are two assignment scenarios for blocks without an identified pool. What lies to the right of zero or crosses it is the interval, not the measure itself.  
+  Proposed fix: O intervalo do cenário do limite superior fica inteiramente à direita de zero (uma resposta mais fraca, o oposto do que a hipótese de restrição prevê), mas o intervalo do cenário do limite inferior cruza o zero, então essa questão também continua em aberto.
+- **F35** (major, segment 271): “Depois da execução congelada” can mean after a run that was paused or frozen, rather than after execution of the frozen protocol. The distinction matters because the counts were added afterward and were not new tests.  
+  Proposed fix: As contagens brutas foram acrescentadas depois da execução do protocolo congelado, como descrições dos dados, não como novos testes.
+- **F36** (major, segment 274): “Seleção de quem entra” again risks suggesting selection of people rather than selection of transactions for inclusion in blocks.  
+  Proposed fix: Lances, seleção das transações incluídas nos blocos e retenção de espaço são mecanismos possíveis aqui; nenhum foi observado.
+- **F37** (major, segment 276): “Evidências como se as taxas sobem” can initially be read as “as if fees rise” and obscures the two questions that could help distinguish the explanations.  
+  Proposed fix: Para distinguir essas explicações, seria útil verificar se as taxas sobem quando há transações em espera e os blocos ficam parcialmente vazios — o que este estudo não testou — e se o efeito aumenta com a concentração dos pools.
+- **F38** (major, segment 299): “Percentis de taxa” is ambiguous in the dataset inventory: readers could expect percentiles of total transaction fees rather than percentiles of the fee per unit of space.  
+  Proposed fix: percentis da taxa por byte
 
 ## Could not verify
 
-- The exact titles and headings at linked destinations not supplied in the segments, including whether the methods-note link text is a formal page title or a descriptive label.
-- How the translated chart text is placed and rendered in the published graphics, or whether any labels are clipped.
+- The rendered charts and their placement were not supplied, so label placement and legibility could not be checked.
+- The linked pages were not supplied, so their published Portuguese titles and headings could not be checked against references to them.
