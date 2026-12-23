@@ -59,6 +59,7 @@ Founder message `cmsg_011BnJ5tAnfuVfuTHmDrERt72BMFKvbyBNa3Lr1cCRqNyx` (project t
 >
 > * Methods notes and guides whose claims, findings and numbers do not change merge on their own once all required checks pass, with no preview approval. A note or guide whose claims change, a new study, and any change to a published finding or study article text still need my explicit approval on the preview.
 > * English edits to a page that has translations merge on any day, not only Mondays (from the week of December 21, 2026). Those pages' translations stay offline and show the English version until they are re-reviewed.
+> * The founder will put the Monday-only rule back after the translation backlog is caught up (to restore: set `WINDOW_DAY = 0` in `tools/translate/translate.py`, which is the one switch, and re-read the Dec 20 wording in `translations/README.md`).
 > * Translation reviews are no longer limited to one batch a day: they run whenever pages are ready, within the review spend ceiling and the three-round cap.
 
 - A study's release package merges under the founder's "approve" on its final preview (December 14, 2026, `cmsg_011BnJ5tAnfuVfuTHmDrERt7WkhjNQ6o4N77j8Bs9ywM7S`); merging it is not a separate decision.
