@@ -1,340 +1,272 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "ko",
- "translation_sha256": "2eb407179ac57f18ffb1d5b42bfa6fb70e68187a8002949907161cd3a5621449",
+ "translation_sha256": "b4b19ce269bb429ee67f561e9d324c3dd90664847bb20e8c925f1043fa32d8be",
  "source_sha256": "cc4351c39b2c922b05b7299407c702145bee98322ad37b210cad8ee477cc4991",
- "round": 1,
+ "round": 2,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 193457,
- "tokens_in": 53934,
- "tokens_out": 13437,
- "cost_usd": 0.2422,
+ "bytes_sent": 79082,
+ "tokens_in": 19879,
+ "tokens_out": 10646,
+ "cost_usd": 0.1462,
  "usage": {
-  "prompt_tokens": 53934,
-  "completion_tokens": 13437,
-  "total_tokens": 67371,
+  "prompt_tokens": 19879,
+  "completion_tokens": 10646,
+  "total_tokens": 30525,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 8326,
+   "reasoning_tokens": 6594,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The headlines need to distinguish spending frequency from the amount spent and a narrowing gap from an outright decline. Several other passages need to clarify what was measured, what the held-out data were used for, and what the study does not establish.",
+ "verdict": "Only after the fixes below. The main publication blocker is that several passages make turnover read like a count of spending events rather than the amount of bitcoin moved relative to the amount in each size band. Some passages also misstate the comparison period, the scope of a limitation, or what the analysis adjusted for.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "segment": 1,
-   "problem": "“더 지출되었지만 최근엔 덜합니다” can mean that more bitcoin was spent and that spending itself later declined. The title is about frequency and a narrowing gap between large and small coins.",
-   "fix": "2014–25년에는 큰 비트코인 코인이 작은 코인보다 더 자주 지출(이동)됐지만, 최근에는 그 격차가 줄었습니다"
+   "problem": "“더 자주 지출” reads as a count of spending events. The standalone title does not tell readers that the comparison is relative to the amount of bitcoin in each size band.",
+   "fix": "2014–25년에는 큰 비트코인 코인의 보유량 대비 지출(이동)이 작은 코인보다 많았지만, 최근에는 격차가 줄었습니다"
   },
   {
    "id": "F2",
-   "severity": "critical",
+   "severity": "major",
    "segment": 4,
-   "problem": "“더 많이 지출되었지만 … 그 정도가 줄었습니다” points to the amount spent rather than the frequency gap. The heading also omits Bitcoin, which the glossary requires in headings that say “coin.”",
-   "fix": "2014–25년에는 큰 비트코인 코인이 작은 코인보다 더 자주 지출(이동)됐지만, 최근에는 그 격차가 줄었습니다"
+   "problem": "“더 자주 지출(이동)됐지만” explains what spending means but still makes the finding sound like a comparison of event counts, not of amounts moved relative to stock.",
+   "fix": "2014–25년에는 보유량 대비 지출(이동)된 비트코인 양이 큰 비트코인 코인에서 작은 코인보다 많았지만, 최근에는 그 격차가 줄었습니다."
   },
   {
    "id": "F3",
    "severity": "critical",
-   "segment": 17,
-   "problem": "“누가 이 코인들을 가지고 있는지” asks who has the coins, which may be a custodian. The limitation here is about who owns them.",
-   "fix": "Replace “누가 이 코인들을 가지고 있는지” with “이 코인들의 소유자가 누구인지”."
+   "segment": 38,
+   "problem": "“2022년 이후” can include 2022, which “After 2022” excludes. “2014–19년과 2023–25년 사이에” also suggests changes observed in the intervening years rather than differences found by comparing the two periods. “지출 빈도” makes the rates sound like event frequencies.",
+   "fix": "2022년이 지난 뒤에는 코인 크기 구간별로 보유량 대비 지출된 비트코인 양의 차이가 줄었고, 이런 변화는 가장 큰 코인 구간에만 나타난 것이 아닙니다. 2014–19년과 2023–25년을 비교하면 세 가지 변화가 나타납니다."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 18,
-   "problem": "“양쪽 끝” does not identify the two ends of the size range, and “격차를 세는” makes the gap sound like something counted rather than calculated.",
-   "fix": "아래에서는 큰 코인 쪽과 작은 코인 쪽에서 각각 어떤 변화로 격차가 좁아졌는지(<a href=\"#gap-two-ways\">격차를 계산하는 두 가지 방법</a>), 그리고 그 변화만으로는 보유자에 관해 무엇을 알 수 없는지 살펴봅니다."
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“지출 빈도” makes the one-fifth-to-one-third comparison refer to how often spending events occurred. The comparison is between the two periods’ turnover rates for this size range.",
+   "fix": "0.01~1 비트코인 크기 구간의 회전율은 낮아졌습니다. 2023–25년에 보유량 대비 지출된 비트코인 양은 2014–19년의 오분의 일에서 삼분의 일 수준이었습니다."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 38,
-   "problem": "“맨 위에서만” can refer to the top of a chart. Here it means that convergence was not confined to the largest coins.",
-   "fix": "2022년 이후 크기별 지출 빈도가 서로 가까워졌고, 이런 변화는 가장 큰 코인 구간에만 나타난 것이 아닙니다. 2014–19년과 2023–25년을 비교하면 세 가지 변화가 나타납니다."
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“크기 구간 전체의 지출 빈도” rules out counting moves of an individual coin but still reads as a count of spending events across the band. The English distinguishes the band-level turnover rate from counts.",
+   "fix": "모든 기간에 보유량 대비 지출된 비트코인 양은 가장 큰 코인 구간에서 가장 작은 코인 구간보다 많았지만, 그 차이는 크게 달랐습니다. 이 수치는 각 크기 구간 전체의 회전율이며, 개별 코인이 몇 번 움직였는지를 센 것이 아닙니다."
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 39,
-   "problem": "“코인은 느려졌습니다” and “오분의 일에서 삼분의 일 수준으로 지출되었습니다” leave the fraction open to being read as a fraction of the amount spent. It refers to spending frequency.",
-   "fix": "0.01~1 비트코인 크기의 코인은 지출 빈도가 낮아졌습니다. 2023–25년의 지출 빈도는 2014–19년의 오분의 일에서 삼분의 일 수준이었습니다."
+   "segment": 45,
+   "problem": "“해마다 얼마나 자주 지출되었는지” can make 18.0 and 16.8 read as frequencies of spending events, even with “같은 양의 비트코인을 기준으로.” The chart compares annual amounts moved relative to stock.",
+   "fix": "가장 큰 비트코인 코인(100 비트코인 이상)에서 해마다 보유량의 몇 배에 해당하는 비트코인이 지출(이동)됐는지 보여 주는 차트입니다. 2026년 12월 8일까지의 값은 18.0으로, 2023–25년의 16.8에 가깝습니다. 2026년 데이터는 연구 작업이 끝날 때까지 따로 남겨 두었습니다."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 42,
-   "problem": "“각 크기 전체의 비율” can be read as a proportion of the coins within each group. The English distinguishes a group-level spending rate from a count of movements of individual coins.",
-   "fix": "이 수치는 크기 구간 전체의 지출 빈도이며, 개별 코인이 몇 번 움직였는지를 센 것이 아닙니다."
+   "severity": "critical",
+   "segment": 48,
+   "problem": "“해마다 얼마나 자주 지출되었는지” can make 18.0 and 16.8 read as frequencies of spending events, even with “같은 양의 비트코인을 기준으로.” The chart compares annual amounts moved relative to stock.",
+   "fix": "가장 큰 비트코인 코인(100 비트코인 이상)에서 해마다 보유량의 몇 배에 해당하는 비트코인이 지출(이동)됐는지 보여 주는 차트입니다. 2026년 12월 8일까지의 값은 18.0으로, 2023–25년의 16.8에 가깝습니다. 2026년 데이터는 연구 작업이 끝날 때까지 따로 남겨 두었습니다."
   },
   {
    "id": "F8",
-   "severity": "major",
-   "segment": 45,
-   "problem": "“2026년은 우리 작업이 끝날 때까지 따로 남겨 두었습니다” literally sets aside a year rather than its data. This obscures the held-out-data disclosure in standalone alt text.",
-   "fix": "2026년 데이터는 연구의 마지막 단계까지 따로 남겨 두었습니다."
+   "severity": "critical",
+   "segment": 59,
+   "problem": "“사람들의 지출 빈도가 전혀 달라지지 않았더라도” can refer to the group’s overall spending frequency staying unchanged. The hypothesis is that the gap could narrow without any individual changing how often they spend.",
+   "fix": "또는 개개인의 비트코인 이동 빈도에 아무 변화가 없었더라도, 보유 중인 중간 크기 코인에 더 많은 비트코인이 담기게 되었을 수도 있습니다."
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 48,
-   "problem": "“2026년은 우리 작업이 끝날 때까지 따로 남겨 두었습니다” literally sets aside a year rather than its data. This obscures the held-out-data disclosure in standalone alt text.",
-   "fix": "2026년 데이터는 연구의 마지막 단계까지 따로 남겨 두었습니다."
+   "severity": "critical",
+   "segment": 103,
+   "problem": "“누적 생성에서 지출을 뺀 값” does not identify the stock as an amount of bitcoin rather than a count of outputs, and “일말 스톡 합” obscures that the denominator sums the stock measured at the end of each day.",
+   "fix": "각 구간의 보유량은 첫 블록부터 누적한 생성 금액에서 누적 지출 금액을 뺀 값입니다. 금액 기준 회전율 = 365.25 × 한 기간에 지출된 sats ÷ 그 기간의 매일 종료 시점 보유량 합계."
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 59,
-   "problem": "“누구의 지출 빈도도 달라지지 않았는데도” can present unchanged spending habits as an observed fact. In the English, unchanged habits are part of a possible explanation, not a finding.",
-   "fix": "또는 사람들의 지출 빈도가 전혀 달라지지 않았더라도, 보유 중인 중간 크기 코인에 더 많은 비트코인이 담기게 되었을 수도 있습니다."
+   "severity": "major",
+   "segment": 103,
+   "problem": "“지폐 예측” can be read as a prediction about banknotes. The result runs opposite to the prediction derived from the comparison with banknotes.",
+   "fix": "지출 시점의 평균 나이는 96일에서 7–8일로 낮아져, 지폐의 패턴을 바탕으로 한 예측과 반대였습니다."
   },
   {
    "id": "F11",
-   "severity": "major",
-   "segment": 63,
-   "problem": "The explanatory link “why a transaction is not always a payment” remains in English, while its Korean wording sits outside the link. Korean readers do not get the same usable link text.",
-   "fix": "Replace the parenthetical link with (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">트랜잭션이 항상 지불인 것은 아닌 이유</a>)."
+   "severity": "critical",
+   "segment": 103,
+   "problem": "“코인마다 같은 비중으로 계산한” adds a weighting specification to the 0.7-day mean. Segment 123 specifies that weighting, but this English summary does not.",
+   "fix": "2020–22년 b8에서 지출된 비트코인 양의 54%, 평균 나이 0.7일"
   },
   {
    "id": "F12",
-   "severity": "critical",
-   "segment": 69,
-   "problem": "“그것을 충전하거나” suggests recharging the payments themselves. The limitation is that only transactions that provide the funds for those payments or settle them can appear in Bitcoin’s main record.",
-   "fix": "Replace “그것을 충전하거나 정산하는 트랜잭션만 나타날 수 있습니다” with “그 지불에 필요한 자금을 마련하거나 그 지불을 정산하는 트랜잭션만 기록에 나타날 수 있습니다”."
+   "severity": "major",
+   "segment": 103,
+   "problem": "“같은 날 안의 잦은 재지출” adds a frequency condition and can suggest repeatedly spending the same output. The point is that coins can be created and spent within the same day without appearing in end-of-day stock.",
+   "fix": "보유량은 매일 종료 시점의 합계이므로, 같은 날 생성되어 지출되는 코인은 회전율을 높이고 오래 움직이지 않은 코인은 회전율을 낮춥니다."
   },
   {
    "id": "F13",
-   "severity": "critical",
-   "segment": 87,
-   "problem": "“어떤 수정도 … 발행하고” does not clearly preserve the conditional “Any revision would be published.” The English sets a rule if the study is revised; it does not announce a revision.",
-   "fix": "수정이 있다면 날짜를 명시한 새 버전으로 발행하고, 이 버전은 그대로 보존합니다."
+   "severity": "major",
+   "segment": 148,
+   "problem": "“연간 가치 회전” does not clearly label an annual rate measured using bitcoin amounts, as distinct from the coin-weighted age measure that follows.",
+   "fix": "금액 기준 연간 회전율, 지출 시점의 평균 나이(일 단위, 코인마다 같은 비중으로 계산). 크기 구간별·기간별:"
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 103,
-   "problem": "“생성되고 지출된 출력의 일별 건수와 가치” can be read as counting only outputs that were both created and spent. The study tabulated creation and spending separately by day and size band.",
-   "fix": "두 번째 전체 스캔(블록 0~979,414)에서 생성된 출력과 지출된 출력의 건수와 금액을 각각 날짜별·크기 구간별로 집계했습니다(b1 1,000–9,999 sats … b8 100 BTC 이상)."
+   "severity": "major",
+   "segment": 276,
+   "problem": "“가치 가중 평균 지출 시 나이” leaves the weight and its relation to age unclear. “월 블록 부트스트랩” can also be read as resampling Bitcoin blocks rather than using months as the resampling blocks.",
+   "fix": "측정: 크기 구간별 지출 시점의 평균 나이(일). 각 코인에 담긴 비트코인 양을 가중치로 사용하고, 2014–2025년 데이터를 합쳐 구한 트랜잭션 종류 구성으로 표준화했습니다(입력이 하나인 단순 트랜잭션, 즉 입력 하나에 출력 하나 또는 둘인 것; 단순, 다중 입력, 일괄 처리, 통합, 인스크립션, 기타). R = 구간 b1(1,000–9,999 sats) ÷ 구간 b8(100 BTC 이상). 불확실성: 한 달을 하나의 블록으로 삼아 부트스트랩으로 1,000회 재표집했습니다."
   },
   {
    "id": "F15",
-   "severity": "critical",
-   "segment": 103,
-   "problem": "“모집단에서 표본을 추출한 것이 아닙니다” sounds like a statement that no sampling was done. The limitation concerns what the intervals represent: sensitivity to particular months, not population-sampling uncertainty.",
-   "fix": "이 구간은 수치가 특정 월에 얼마나 민감한지를 나타내며, 모집단에서 표본을 추출할 때 생기는 불확실성을 나타내지는 않습니다."
+   "severity": "major",
+   "segment": 289,
+   "problem": "“트랜잭션 구성 방식을 보정해도” suggests that the analysis adjusted how transactions were built. It standardized the mix of transaction kinds and checked whether the age gradient by size remained.",
+   "fix": "사전에 정한 결과 분류: <b>트랜잭션 종류 구성을 같게 맞춰도 코인 크기에 따른 지출 시점의 나이 차이가 유지됨</b>."
   },
   {
    "id": "F16",
-   "severity": "major",
-   "segment": 118,
-   "problem": "“입력이 하나인 단순 송금” can be read as a remittance or payment rather than a class defined by transaction construction.",
-   "fix": "Replace “입력이 하나인 단순 송금만 비교했을 때는” with “입력이 하나인 단순 트랜잭션만 비교했을 때는”."
+   "severity": "critical",
+   "segment": 291,
+   "problem": "“사람들의 지출 빈도가 전혀 달라지지 않았더라도” can refer to the group’s overall spending frequency staying unchanged. The hypothesis is that the gap could narrow without any individual changing how often they spend.",
+   "fix": "또는 개개인의 비트코인 이동 빈도에 아무 변화가 없었더라도, 보유 중인 중간 크기 코인에 더 많은 비트코인이 담기게 되었을 수도 있습니다."
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 123,
-   "problem": "“100+ BTC 지출 가치” does not clearly identify the denominator as all bitcoin spent from the 100+ BTC coin band. “코인 수로 가중한” also leaves unclear that each coin receives equal weight in the age average.",
-   "fix": "생성 당시 10,000 BTC 이상이었던 코인은 2020–22년에 100+ BTC 코인에서 지출된 비트코인 양의 54%를 차지했습니다(코인마다 같은 비중으로 계산한 평균 나이 0.7일)."
+   "severity": "major",
+   "segment": 293,
+   "problem": "“누가 비트코인을 지출했거나 보유했는지도” makes the limitation about identifying spenders or holders in general. “Who did either” refers to who was behind either of the two changes just described.",
+   "fix": "두 해를 비교한 것이므로 변화가 언제 일어났는지는 알 수 없으며, 어느 쪽 변화에 누가 기여했는지도 알 수 없습니다. 따라서 이 변화가 개별 보유자의 행동을 반영하는지는 아직 알 수 없습니다."
   },
   {
    "id": "F18",
    "severity": "critical",
-   "segment": 128,
-   "problem": "“그것을 충전하거나” suggests recharging the payments themselves. The limitation is that only transactions that provide the funds for those payments or settle them can appear in Bitcoin’s main record.",
-   "fix": "Replace “그것을 충전하거나 정산하는 트랜잭션만 나타날 수 있습니다” with “그 지불에 필요한 자금을 마련하거나 그 지불을 정산하는 트랜잭션만 기록에 나타날 수 있습니다”."
+   "segment": 316,
+   "problem": "“각 크기의 스톡에 비해 코인 크기별 회전을 측정” makes stock sound like a separate comparator rather than the denominator. “크기 격차” then makes the result sound like the coins’ sizes converged, rather than their turnover rates.",
+   "fix": "우리가 검토한 연구 가운데 2014년부터 2025년까지 코인 크기 구간별로 보유량 대비 지출된 비트코인 양, 즉 회전율을 측정한 연구는 찾지 못했습니다. 이 연구에서는 그 기간의 회전율을 측정했습니다. 이 측정은 2023–25년에 크기 구간별 회전율 격차가 크게 좁아졌음을 보여 줍니다."
   },
   {
    "id": "F19",
-   "severity": "critical",
-   "segment": 148,
-   "problem": "“코인 가중” does not say whether each coin counts equally or whether the mean is weighted by the bitcoin it contains. The English specifies the former.",
-   "fix": "연간 가치 회전율 및 지출 시 평균 나이(일 단위, 코인마다 같은 비중으로 계산). 크기 구간별·기간별:"
+   "severity": "major",
+   "segment": 319,
+   "problem": "“보낸 사람에게” adds an attribution to a person. The English describes a transaction that returns a large change output without identifying who receives it.",
+   "fix": "한 트랜잭션에서 큰 금액이 전송되고 큰 거스름돈이 나오거나, 한 서비스가 많은 코인을 하나로 모으면, 큰 코인이 생성되어 빠르게 지출됩니다."
   },
   {
    "id": "F20",
-   "severity": "major",
-   "segment": 276,
-   "problem": "“실행이 아직 수집 중이던” leaves it unclear what was still being collected at the time of the timestamp. This is part of the disclosure about when the check was frozen, timestamped, and first inspected.",
-   "fix": "확인 데이터를 수집하기 전에 커밋(내부 기록)으로 동결했습니다. 2026년 12월 12일, 검정 실행 과정에서 데이터 수집이 아직 진행 중이고 실행 결과를 열어 보기 전에 비트코인에 타임스탬프를 찍었습니다."
+   "severity": "critical",
+   "segment": 319,
+   "problem": "“지출되는 빈도 격차의 어떤 부분이라도 구성 방식이 원인이라는 것을” both mislabels the turnover gap as a frequency gap and makes the scope of the causal limitation hard to parse. The age check does not establish that transaction construction causes any part of the turnover gap.",
+   "fix": "다만 이 점검으로는 트랜잭션을 만드는 방식이 코인 크기별 회전율 격차에 조금이라도 영향을 주었는지 알 수 없습니다."
   },
   {
    "id": "F21",
    "severity": "major",
-   "segment": 283,
-   "problem": "“입력 하나짜리 송금” suggests an economic transfer rather than a category defined by transaction construction.",
-   "fix": "H2: 입력이 하나인 단순 트랜잭션에서 구한 R의 95% 하한 ≥ 2"
+   "segment": 322,
+   "problem": "The standalone alt text defines the color using “지출 빈도” and “더 자주 지출될수록,” which suggest event counts, but correctly describes 106.8 as an amount-to-stock ratio. These read as different measures.",
+   "fix": "비트코인 코인의 크기 구간별로 연간 지출된 비트코인 양이 보유량의 몇 배였는지를 색의 진하기로 보여 주는 표입니다. 행은 2014년부터 2025년까지 각 연도와 2026년 집계 시점까지의 수치를, 열은 코인 크기 구간을 나타냅니다. 보유량 대비 지출된 비트코인 양이 많을수록 색이 진합니다. 가장 큰 코인(100 비트코인 이상)의 칸이 대부분의 해에 가장 진했고, 2022년에 연간 지출량이 보유량의 106.8배로 정점에 이르렀습니다."
   },
   {
    "id": "F22",
    "severity": "major",
-   "segment": 289,
-   "problem": "“단순 단일 입력 송금” describes the sample in payment terms. The result is for a subset of transactions classified by their construction.",
-   "fix": "2023–2025년에 입력이 하나인 단순 트랜잭션으로 한정하면 R = 0.78입니다."
+   "segment": 332,
+   "problem": "The standalone alt text defines the color using “지출 빈도” and “더 자주 지출될수록,” which suggest event counts, but correctly describes 106.8 as an amount-to-stock ratio. These read as different measures.",
+   "fix": "비트코인 코인의 크기 구간별로 연간 지출된 비트코인 양이 보유량의 몇 배였는지를 색의 진하기로 보여 주는 표입니다. 행은 2014년부터 2025년까지 각 연도와 2026년 집계 시점까지의 수치를, 열은 코인 크기 구간을 나타냅니다. 보유량 대비 지출된 비트코인 양이 많을수록 색이 진합니다. 가장 큰 코인(100 비트코인 이상)의 칸이 대부분의 해에 가장 진했고, 2022년에 연간 지출량이 보유량의 106.8배로 정점에 이르렀습니다."
   },
   {
    "id": "F23",
    "severity": "critical",
-   "segment": 291,
-   "problem": "“누구의 지출 빈도도 달라지지 않았는데도” can present unchanged spending habits as an observed fact. In the English, unchanged habits are part of a possible explanation, not a finding.",
-   "fix": "또는 사람들의 지출 빈도가 전혀 달라지지 않았더라도, 보유 중인 중간 크기 코인에 더 많은 비트코인이 담기게 되었을 수도 있습니다."
+   "segment": 404,
+   "problem": "“지출 빈도 격차” makes 54, 38, and 6.5 sound like fitted ratios of spending-event frequencies. They are fitted ratios of turnover rates.",
+   "fix": "여덟 크기 구간의 회전율에 맞춘 추세선으로 구한 최대·최소 크기 구간의 회전율 격차: 54배, 38배, 그다음 6.5배."
   },
   {
    "id": "F24",
-   "severity": "major",
-   "segment": 293,
-   "problem": "“중간 크기가 느려진” and “가장 큰 크기는” make the sizes themselves sound as if they slowed. What slowed was turnover, and the two groups slowed for different accounting reasons.",
-   "fix": "이렇게 나누어 보면 변화의 일부를 이해할 수 있습니다. 중간 크기 구간에서는 그 구간에 담긴 비트코인 양이 늘어난 것이, 가장 큰 구간에서는 지출된 비트코인 양이 줄어든 것이 회전율 하락의 주된 요인이었습니다."
+   "severity": "critical",
+   "segment": 423,
+   "problem": "“코인이 한 해에 몇 번 지출되었는지” makes the plotted values sound like counts of repeat spending. “값을 한 해 전체로 환산한 것으로, … 보지 않았던 해입니다” also conflates the annualized value with the year whose data were held back.",
+   "fix": "각 선의 끝은 해당 기간에 100 BTC 이상 코인 구간에서 연간 지출된 비트코인 양이 보유량의 몇 배였는지를 나타냅니다. 속이 빈 점은 2026년 12월 8일까지의 회전율을 연간 기준으로 환산한 값입니다. 검정을 확정할 당시에는 2026년 데이터를 살펴보지 않았습니다. 사전에 정한 점검은 12월 8일까지의 데이터를 연간 기준으로 환산한 회전율이 2020–22년 수준의 절반 이하인지 보는 것이었습니다(그 수준의 0.24배였습니다)."
   },
   {
    "id": "F25",
-   "severity": "major",
-   "segment": 297,
-   "problem": "“단순 송금” describes an economic transfer rather than a transaction type. The row concerns the mix of transaction constructions, regardless of who receives the bitcoin.",
-   "fix": "트랜잭션 종류의 구성(일괄 전송, 통합, 단순 트랜잭션)"
+   "severity": "critical",
+   "segment": 429,
+   "problem": "“코인의 지출 빈도” suggests the study counted spending events; “크기 격차” suggests coin sizes themselves converged. The measured gap was between size bands’ amounts spent relative to stock.",
+   "fix": "<b>이 연구가 더하는 것:</b> 우리가 검토한 연구 가운데 2014년부터 2025년까지 코인 크기 구간별로 보유량 대비 지출된 비트코인 양을 측정한 연구는 찾지 못했습니다. 이 연구에서는 그 기간의 수치를 측정했습니다. 이 측정은 2023–25년에 크기 구간별 회전율 격차가 크게 좁아졌음을 보여 줍니다."
   },
   {
    "id": "F26",
    "severity": "major",
-   "segment": 302,
-   "problem": "“가장 큰 코인의 지출” leaves the coins as the apparent spenders. The affected quantity is the amount of bitcoin spent from that size group.",
-   "fix": "가장 큰 코인에서 지출되는 비트코인 양"
-  },
-  {
-   "id": "F27",
-   "severity": "major",
-   "segment": 305,
-   "problem": "“가장 작은 코인의 지출” leaves the coins as the apparent spenders. The affected quantity is the amount of bitcoin spent from that size group.",
-   "fix": "가장 작은 코인에서 지출되는 비트코인 양"
-  },
-  {
-   "id": "F28",
-   "severity": "critical",
-   "segment": 316,
-   "problem": "“정점 가운데 … 설명할 수 있는 몫” can be read as the share of the rise to the peak explained by the largest coins. The study bounds the drop in the 2020–22 turnover level when those coins are removed, not their share of the rise.",
-   "fix": "또한 초대형 코인을 제외했을 때 2020–22년의 회전율 수준이 얼마나 낮아질 수 있는지 그 상한을 제시합니다."
-  },
-  {
-   "id": "F29",
-   "severity": "major",
-   "segment": 319,
-   "problem": "“가장 단순한 송금 안에서” suggests that the 0.78 estimate is specifically for remittances. It is for the simplest transactions using one coin as input.",
-   "fix": "2023–25년에 코인 하나를 입력으로 쓰는 가장 단순한 트랜잭션만 보면, 작은 코인이 지출 시점에 더 오래된 쪽은 아니었습니다(단일 추정치, 0.78)."
-  },
-  {
-   "id": "F30",
-   "severity": "major",
-   "segment": 322,
-   "problem": "“해마다 한 줄씩 … 지금까지의 2026년 … 히트맵” does not plainly identify the subject or explain the partial-year row. The standalone description should make clear what the rows, columns, and colours represent.",
-   "fix": "비트코인 코인의 지출 빈도를 색의 진하기로 나타낸 표입니다. 행은 2014년부터 2025년까지 각 연도와 2026년 집계분을, 열은 코인 크기 구간을 나타냅니다. 같은 양의 비트코인을 기준으로 더 자주 지출될수록 색이 진합니다. 가장 큰 코인(100 비트코인 이상)의 칸이 대부분의 해에 가장 진했고, 2022년에 연간 지출량이 보유량의 106.8배로 정점에 이르렀습니다."
-  },
-  {
-   "id": "F31",
-   "severity": "major",
-   "segment": 332,
-   "problem": "“해마다 한 줄씩 … 지금까지의 2026년 … 히트맵” does not plainly identify the subject or explain the partial-year row. The standalone description should make clear what the rows, columns, and colours represent.",
-   "fix": "비트코인 코인의 지출 빈도를 색의 진하기로 나타낸 표입니다. 행은 2014년부터 2025년까지 각 연도와 2026년 집계분을, 열은 코인 크기 구간을 나타냅니다. 같은 양의 비트코인을 기준으로 더 자주 지출될수록 색이 진합니다. 가장 큰 코인(100 비트코인 이상)의 칸이 대부분의 해에 가장 진했고, 2022년에 연간 지출량이 보유량의 106.8배로 정점에 이르렀습니다."
-  },
-  {
-   "id": "F32",
-   "severity": "major",
-   "segment": 359,
-   "problem": "“지출의 절반 넘게가” is ungrammatical and leaves the standalone title open to being read as a share of spending events rather than a share of the bitcoin amount spent.",
-   "fix": "2020–22년 큰 비트코인 코인에서 지출된 비트코인 양의 절반이 넘는 몫이 초대형 코인에서 나왔습니다"
-  },
-  {
-   "id": "F33",
-   "severity": "critical",
-   "segment": 380,
-   "problem": "“그 코인들을 지출과 보유 비트코인까지 함께 빼면” does not specify that the exclusions are those coins’ own spending and the bitcoin contained in them. These are two adjustments, to the numerator and denominator respectively.",
-   "fix": "그 코인들에서 지출된 비트코인 양과 그 코인들에 담겨 있던 비트코인 양을 각각 빼면, 2020–22년 100 BTC 이상 코인의 지출률은 최대 47% 낮아져 74에서 39 아래로는 내려가지 않습니다."
-  },
-  {
-   "id": "F34",
-   "severity": "critical",
-   "segment": 383,
-   "problem": "“큰 코인은 한 해에 44번 지출되다가 17번으로 줄었습니다” can be read as a count of how often an individual coin was spent. The chart shows an annual rate relative to the total bitcoin in the group.",
-   "fix": "큰 비트코인 코인 구간의 연간 지출량은 구간 보유량의 44배에서 17배로 줄었습니다"
-  },
-  {
-   "id": "F35",
-   "severity": "major",
-   "segment": 385,
-   "problem": "“선들은 2023–25년에 모입니다” can imply the lines meet. The plotted rates move closer together; they do not become equal.",
-   "fix": "2023–25년에는 선 사이의 간격이 좁아집니다."
-  },
-  {
-   "id": "F36",
-   "severity": "major",
-   "segment": 395,
-   "problem": "“선들은 2023–25년에 모입니다” can imply the lines meet. The plotted rates move closer together; they do not become equal.",
-   "fix": "2023–25년에는 선 사이의 간격이 좁아집니다."
-  },
-  {
-   "id": "F37",
-   "severity": "major",
-   "segment": 404,
-   "problem": "“추세선 격차” reads as a gap between trend lines. This is the largest-to-smallest spending-frequency gap estimated from a line fitted across all eight sizes.",
-   "fix": "여덟 크기 구간을 바탕으로 추정한 최대·최소 크기 구간의 지출 빈도 격차: 54배, 38배, 그다음 6.5배."
-  },
-  {
-   "id": "F38",
-   "severity": "critical",
-   "segment": 423,
-   "problem": "“2023–25년과 같은지” can narrow the limitation to whether the figures were exactly equal. The study did not test whether the annual rate was statistically equivalent to the 2023–25 rate.",
-   "fix": "2023–25년의 연간 지출률과 통계적으로 동등한지, 또는 짧은 기간에 지출이 급증했는지는 검정하지 않았습니다."
-  },
-  {
-   "id": "F39",
-   "severity": "critical",
-   "segment": 425,
-   "problem": "“고정된 관계를 가정하는 분석은 오해를 낳을 것입니다” reads as a forward prediction. The English makes a hypothetical claim about what would happen if an analysis assumed a fixed relationship.",
-   "fix": "따라서 코인 크기만으로는 지불용 잔액과 저축용 잔액을 구분할 수 없으며, 그 관계가 고정되어 있다고 가정해 분석한다면 잘못된 인상을 주게 됩니다."
-  },
-  {
-   "id": "F40",
-   "severity": "critical",
-   "segment": 429,
-   "problem": "“정점 가운데 … 설명할 수 있는 몫” can be read as the share of the rise to the peak explained by the largest coins. The study bounds the drop in the 2020–22 turnover level when those coins are removed, not their share of the rise.",
-   "fix": "또한 초대형 코인을 제외했을 때 2020–22년의 회전율 수준이 얼마나 낮아질 수 있는지 그 상한을 제시합니다."
-  },
-  {
-   "id": "F41",
-   "severity": "critical",
    "segment": 449,
-   "problem": "“생성되고 지출된 코인과 sats” can suggest that the published table includes only coins that were both created and spent. It contains separate creation and spending totals, each in coin counts and sats.",
-   "fix": "Replace “생성되고 지출된 코인과 sats” with “생성분과 지출분 각각의 코인 수 및 sats 합계”."
+   "problem": "“기간별 검정 동결 출력” can be mistaken for transaction outputs in this list of blockchain data. Here “output” means the results produced by the test run.",
+   "fix": "기간별 검정의 실행 결과를 실행 당시 그대로 동결해 둔 파일"
   },
   {
-   "id": "F42",
+   "id": "F11@r1",
    "severity": "major",
-   "segment": 460,
-   "problem": "“실행이 아직 수집 중일 때 출력을 열기 전에” obscures the chronology: the timestamp was made during data collection for the run, before its results were opened.",
-   "fix": "확인 데이터를 수집하기 전에 구성 점검을 커밋(내부 기록)으로 동결함. 검정 실행 과정에서 데이터 수집이 진행 중이고 실행 결과를 열어 보기 전에 비트코인에 타임스탬프를 찍음. 한 번 실행."
-  },
-  {
-   "id": "F43",
-   "severity": "critical",
-   "segment": 468,
-   "problem": "“실행 후에 만든, 기간별 검정 매니페스트의 비트코인 타임스탬프” can attach “made after the run” to the manifest. The disclosure is that the timestamp itself was made after the run.",
-   "fix": "기간별 검정을 실행한 뒤 매니페스트에 찍은 비트코인 타임스탬프"
+   "segment": 63,
+   "problem": "The explanatory link “why a transaction is not always a payment” remains in English, while its Korean wording sits outside the link. Korean readers do not get the same usable link text.",
+   "fix": "Replace the parenthetical link with (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">트랜잭션이 항상 지불인 것은 아닌 이유</a>)."
   }
  ],
  "could_not_verify": [
-  "The official Korean title of the separate study cited in segment 90 was not provided.",
-  "The rendered charts were not provided, so the placement of their labels and notes could not be checked."
+  "With the intervening segments omitted, I could not verify page-wide first-use glosses, whether cross-referenced labels match their destination headings, or how the chart alt text appears alongside the rendered charts."
  ],
- "responses": {}
+ "responses": {
+  "F11@r1": "rejected: glossary fixes our own page names as the exact English title plus the translation in square brackets, which the segment already does"
+ },
+ "scope_segments": [
+  1,
+  4,
+  17,
+  18,
+  38,
+  39,
+  42,
+  45,
+  48,
+  59,
+  69,
+  87,
+  103,
+  118,
+  123,
+  128,
+  148,
+  276,
+  283,
+  289,
+  291,
+  293,
+  297,
+  302,
+  305,
+  316,
+  319,
+  322,
+  332,
+  359,
+  380,
+  383,
+  385,
+  395,
+  404,
+  423,
+  425,
+  429,
+  449,
+  460,
+  468
+ ]
 }
