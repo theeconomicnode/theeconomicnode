@@ -74,6 +74,9 @@ def _study_text(root, slug):
     j = _study(root, slug)
     parts = [j.get('short_answer'), j.get('does_not_show'), j.get('for_you'), j.get('finding_sentence'), j.get('title')]
     parts += j.get('limitations') or []
+    parts += [f.get('text') for f in (j.get('findings') or []) if isinstance(f, dict)]
+    parts += [c.get('caption') for c in (j.get('charts') or []) if isinstance(c, dict)]
+    parts += [c.get('alt') for c in (j.get('charts') or []) if isinstance(c, dict)]
     return ' '.join(x for x in parts if isinstance(x, str))
 
 
