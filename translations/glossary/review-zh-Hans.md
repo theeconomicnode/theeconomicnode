@@ -36,3 +36,72 @@ Only after the fixes below. The translation needs to clarify what two measuremen
 ## Could not verify
 
 - The segment pairs do not show whether the separately translated accessibility labels are inserted into the final page’s aria-label attributes.
+
+## Minimal-diff review, 2026-12-23
+
+Segments [4, 15, 21, 28, 36, 49, 55, 63, 78, 90, 96, 102, 116, 122, 130, 137, 143, 156, 168, 175, 183, 189, 197, 204, 212, 224, 231, 239, 245, 253, 259, 267, 278, 284, 290, 302, 314, 320, 328, 334, 342, 348, 354, 369, 376, 384, 391, 397] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.10.
+
+Only after the fixes below. The changed segments omit the study period from five translated titles, shift several past-tense or hypothetical claims, and obscure what some glossary measures count.
+
+- **F13** (critical, segment 21): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
+  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
+- **F14** (major, segment 28): “老币与新币” can be read as old versus newly issued bitcoin, rather than coins that have existed for longer or shorter periods.  
+  Proposed fix: 一种公平比较不同年份花费情况的方法。它让存在时间较长和较短的币各自所占的比例在不同年份保持不变，这样就不会因为存在时间较长的币增多而显得花费减少。
+- **F15** (major, segment 36): “比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.  
+  Proposed fix: [与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]
+- **F16** (critical, segment 49): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
+  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
+- **F17** (critical, segment 63): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
+  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
+- **F18** (critical, segment 90): “这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.  
+  Proposed fix: [2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]
+- **F19** (major, segment 96): “一个钱包通常由若干枚币组成” says a wallet is made up of coins. The English says a wallet usually holds several coins.  
+  Proposed fix: 一个钱包里通常有几枚这样的币。
+- **F20** (major, segment 102): “比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.  
+  Proposed fix: [与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]
+- **F21** (major, segment 122): “规模段” does not make clear that the coins are grouped by their individual amounts, and “该段持有的数量” makes the group sound like a holder rather than specifying the total number of coins in it.  
+  Proposed fix: 比较同一金额档中一年内被花费的币的枚数与该档币的总枚数。
+- **F22** (critical, segment 130): “这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.  
+  Proposed fix: [2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]
+- **F23** (critical, segment 143): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
+  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
+- **F24** (critical, segment 156): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
+  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
+- **F25** (critical, segment 168): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
+  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
+- **F26** (critical, segment 175): “之前几天” can limit the comparison to a few immediately preceding days, rather than the earlier days of the same two-week stretch.  
+  Proposed fix: 在一段为期两周的时间里，比特币最后一天的出块速度比同一时段其余日子的出块速度慢多少。
+- **F27** (critical, segment 183): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
+  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
+- **F28** (critical, segment 197): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
+  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
+- **F29** (critical, segment 212): “这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.  
+  Proposed fix: [2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]
+- **F30** (critical, segment 224): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
+  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
+- **F31** (critical, segment 231): “若干个一千 sats 整数” does not clearly state the counting rule: a coin qualifies if its amount is an integer multiple of one thousand sats.  
+  Proposed fix: 金额为一千 sats 的整数倍的币所占的比例。一个 sat 是比特币的一亿分之一。
+- **F32** (critical, segment 245): “金额为整万 10,000 sats” can be read as requiring exactly 10,000 sats. The examples show that 10,000 sats is the multiple used to classify amounts.  
+  Proposed fix: 金额为 10,000 sats 的整数倍的币所占的比例，例如金额恰好为 50,000 或 120,000 sats 的币。一个 sat 是比特币的一亿分之一。
+- **F33** (critical, segment 259): “单靠运气所能达到” implies a ceiling on what chance can produce, rather than the share expected by chance alone.  
+  Proposed fix: 美元价值接近 20 美元这类整额的币所占的比例，减去仅凭偶然因素预期会出现的比例。
+- **F34** (major, segment 284): “也就是记录在比特币网络上的一笔或两笔金额” can equate the transaction itself with the recorded amounts. “整数金额数字” also suggests statistics for all integer amounts, not round amounts.  
+  Proposed fix: 有一个或两个输出的交易，也就是在比特币网络上记录一笔或两笔金额的交易。我们关于整额的主要统计数据以这类交易为依据。
+- **F35** (critical, segment 302): “这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.  
+  Proposed fix: [2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]
+- **F36** (critical, segment 314): “可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.  
+  Proposed fix: [比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]
+- **F37** (major, segment 328): “比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.  
+  Proposed fix: [与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]
+- **F38** (major, segment 342): “比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.  
+  Proposed fix: [与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]
+- **F39** (major, segment 348): “小到不值得在意” sounds like advice to disregard the result, rather than a result label describing a magnitude too small to matter in practice.  
+  Proposed fix: 小到不具实际意义
+- **F40** (critical, segment 354): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
+  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
+- **F41** (critical, segment 369): “有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.  
+  Proposed fix: [比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]
+- **F42** (major, segment 376): “一个规模段一年内花费的比特币” makes the group sound like a spender, and “持有量” sounds like someone's holdings. The measure compares the bitcoin amount spent from an amount band with the total bitcoin amount in that same band.  
+  Proposed fix: 用某一金额档中一年内被花费的比特币数额，除以该档的比特币总量。结果为 10，表示前者是后者的十倍。
+- **F43** (critical, segment 384): “这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.  
+  Proposed fix: [2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]

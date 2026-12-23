@@ -85,6 +85,182 @@
    "segment": 202,
    "problem": "“10.000 sats” changes the separator inside protected inline code. The formula must match the English verbatim.",
    "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Her ölçüyü tam olarak nasıl saydığımız” says the measures themselves are counted, rather than explaining exactly how each measure is calculated.",
+   "fix": "Bitcoin çalışmalarımızdaki terimlerin sade açıklamaları ve her ölçütü tam olarak nasıl hesapladığımız. Her maddeye bağlantı verebilirsiniz.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Daha az harcama” can read as lower expenditure rather than less on-chain coin spending. “Payını aynı tutar” also leaves unclear that the age shares are held constant across years, not made equal to each other.",
+   "fix": "Coin'lerin harcanmasını yıllar arasında karşılaştırmanın adil bir yolu. Uzun ve kısa süredir var olan coin'lerin paylarını yıldan yıla sabit tutar; böylece eski coin'lerin sayıca fazla olması, coin'lerin daha az harcandığı izlenimini vermez.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 78,
+   "problem": "“Yoksa her şey dolar mı?” leaves the second half of the standalone title unclear: the comparison is about the currency in which prices are stated, not about dollars generally.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“Bu yıllar boyunca” omits 2014–25 from the Turkish title and depends on outside context. “Ama son dönemde daha az” can mean that spending of big coins fell, rather than that the gap between big and small coins narrowed. The standalone title also does not identify the coins as bitcoin.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 arasında büyük bitcoin coin'leri küçüklerden daha çok harcandı, ancak son dönemde aradaki fark azaldı]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 116,
+   "problem": "“Yoksa her şey dolar mı?” does not clearly carry the pricing comparison into the second half of the standalone title.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 122,
+   "problem": "“Grubun elindeki coin sayısı” makes the group sound like a holder. The denominator is the count of all coins in the same size group, not a group's holdings.",
+   "fix": "Belirli bir tutar aralığında bir yılda harcanan coin'lerin sayısı, o aralıktaki toplam coin sayısıyla karşılaştırılır.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“Bu yıllar boyunca” omits 2014–25, and “ama son dönemde daha az” can report a decline in spending instead of a narrower gap. The standalone title also does not identify the coins as bitcoin.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 arasında büyük bitcoin coin'leri küçüklerden daha çok harcandı, ancak son dönemde aradaki fark azaldı]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 189,
+   "problem": "“Son bloğundaki zaman” does not clearly distinguish the time recorded on the last block from the time the block actually arrived. The measure uses the recorded time.",
+   "fix": "İki haftalık bir dönemin son bloğunda kayıtlı zamanın, beklenenden ne kadar daha geç olduğu.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 212,
+   "problem": "“Bu yıllar boyunca” omits 2014–25, and “ama son dönemde daha az” can report a decline in spending instead of a narrower gap. The standalone title also does not identify the coins as bitcoin.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 arasında büyük bitcoin coin'leri küçüklerden daha çok harcandı, ancak son dönemde aradaki fark azaldı]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 231,
+   "problem": "“Sats cinsinden tam binlik” can be read as exactly one thousand sats. The measure counts every exact multiple of a thousand sats.",
+   "fix": "Tutarı bin sats'ın tam katı olan coin'lerin payı. Bir sat, bir bitcoin'in yüz milyonda biridir.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 239,
+   "problem": "“Yoksa her şey dolar mı?” does not clearly carry the pricing comparison into the second half of the standalone title.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 253,
+   "problem": "“Yoksa her şey dolar mı?” does not clearly carry the pricing comparison into the second half of the standalone title.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 259,
+   "problem": "“Tek başına şansın vereceğini aşan kısmı” obscures the comparison: the baseline is the share expected by chance alone, not a share that chance will produce.",
+   "fix": "Dolar değeri $20 gibi yuvarlak bir tutara yakın olan coin'lerin payının, salt rastlantıyla beklenen payı aşan kısmı.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 267,
+   "problem": "“Yoksa her şey dolar mı?” does not clearly carry the pricing comparison into the second half of the standalone title.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 278,
+   "problem": "“Yoksa her şey dolar mı?” does not clearly carry the pricing comparison into the second half of the standalone title.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 284,
+   "problem": "“İşlem; yani ... bir veya iki tutar” makes the amounts sound like a definition of the transaction rather than of its outputs. “Bunlar” then leaves unclear whether the main figures use those amounts or those transactions.",
+   "fix": "Bir veya iki çıktısı olan işlem; her çıktı Bitcoin ağında kaydedilen bir tutarı temsil eder. Yuvarlak tutarlara ilişkin başlıca sayısal sonuçlarımız bu işlemlere dayanır.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 290,
+   "problem": "“Yoksa her şey dolar mı?” does not clearly carry the pricing comparison into the second half of the standalone title.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“Bu yıllar boyunca” omits 2014–25, and “ama son dönemde daha az” can report a decline in spending instead of a narrower gap. The standalone title also does not identify the coins as bitcoin.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 arasında büyük bitcoin coin'leri küçüklerden daha çok harcandı, ancak son dönemde aradaki fark azaldı]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 348,
+   "problem": "“Karar veremedik” makes an inconclusive test sound like the authors could not make a decision. “Önemsenmeyecek” suggests a result people can disregard, rather than an effect too small to matter.",
+   "fix": "Bir test sonucu için sade etiketler: testimizi geçti, sonucu belirleyemedik ya da önem taşıyacak kadar büyük değildi.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 376,
+   "problem": "“Grubun elindeki bitcoin” and “elindekinin on katını harcadığı” make the group sound like a holder that spends bitcoin. The ratio compares the amount spent from a coin size group with the amount of bitcoin in that group.",
+   "fix": "Bir tutar grubunda bir yılda harcanan bitcoin miktarı, o gruptaki toplam bitcoin miktarına bölünür. Sonucun 10 olması, bir yılda harcanan miktarın gruptaki bitcoin miktarının on katı olduğu anlamına gelir.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 384,
+   "problem": "“Bu yıllar boyunca” omits 2014–25, and “ama son dönemde daha az” can report a decline in spending instead of a narrower gap. The standalone title also does not identify the coins as bitcoin.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 arasında büyük bitcoin coin'leri küçüklerden daha çok harcandı, ancak son dönemde aradaki fark azaldı]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 397,
+   "problem": "“Yoksa her şey dolar mı?” does not clearly carry the pricing comparison into the second half of the standalone title.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]",
+   "delta_review": "2026-12-23"
   }
  ],
  "could_not_verify": [
@@ -131,7 +307,8 @@
     369,
     397
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "018b42c411909377e34276eebd8c232056810f7ae3865a95c1492f20af710670",
@@ -145,7 +322,8 @@
     224,
     314
    ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
+   "reason": "F19 headline changed (public PR 722): six link-title segments",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "e355fdb3c226058ed2d3406c8541095ae3e1d0ebfacfa4689e6cd7530f48e7f3",
@@ -158,7 +336,8 @@
     302,
     384
    ],
-   "reason": "#9 headline link text and #6 title"
+   "reason": "#9 headline link text and #6 title",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "32d9fcc57a6ec359008a6de5e82a42fbfe5916f29351d48f23ca90f98994f2f0",
@@ -180,7 +359,8 @@
     376,
     391
    ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
+   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "53b1422bd5e59e93fa37bee52fdd042a2c18d6162bf9d10f8a54309e0255a35b",
@@ -193,7 +373,8 @@
     204,
     284
    ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
+   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "d2c838703d78e5c6b873c9b105acd0a9f68138f69ac5c9427fd154f5b7c187d1",
@@ -202,7 +383,8 @@
    "delta": [
     284
    ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
+   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "d9a27f75e7959f13209582f3264eb0a9d3ba396113e06df621e7faa506fdee2c",
@@ -215,7 +397,92 @@
     302,
     384
    ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
+   "reason": "link text of the #9 study title changed in English (PR 943)",
+   "delta_reviewed": "2026-12-23"
+  }
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-23",
+   "segments": [
+    4,
+    15,
+    21,
+    28,
+    36,
+    49,
+    55,
+    63,
+    78,
+    90,
+    96,
+    102,
+    116,
+    122,
+    130,
+    137,
+    143,
+    156,
+    168,
+    175,
+    183,
+    189,
+    197,
+    204,
+    212,
+    224,
+    231,
+    239,
+    245,
+    253,
+    259,
+    267,
+    278,
+    284,
+    290,
+    302,
+    314,
+    320,
+    328,
+    334,
+    342,
+    348,
+    354,
+    369,
+    376,
+    384,
+    391,
+    397
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14895,
+   "tokens_out": 7531,
+   "cost_usd": 0.1051,
+   "verdict": "Only after the fixes below. The Turkish versions of one linked title omit the study period and can be read as reporting a decline rather than a narrowing gap. Several glossary entries also need to distinguish what was counted, what it was compared with, and what the evidence could establish.",
+   "findings": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30"
+   ]
   }
  ]
 }

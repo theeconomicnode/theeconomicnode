@@ -183,6 +183,118 @@
    "segment": 314,
    "problem": "“Nhóm một phần mười số giao dịch có mức phí thấp nhất, ở giữa” can be read as ranking by total fees or as describing a middle tenth. The measure refers to positions in the distribution of fees per unit of block space: the lower tenth cutoff, the middle, and the upper tenth cutoff.",
    "fix": "Trong một chu kỳ hai tuần, mức phí trên mỗi đơn vị không gian khối tại một trong ba mốc của phân bố mức phí đó theo giao dịch: ngưỡng của nhóm một phần mười thấp nhất, mức ở giữa hoặc ngưỡng của nhóm một phần mười cao nhất."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Đếm từng thước đo” makes the measures themselves sound like the things being counted. The English promises to explain what is counted and how for each measure.",
+   "fix": "Giải thích bằng lời dễ hiểu các thuật ngữ trong các nghiên cứu về Bitcoin của chúng tôi và nêu chính xác chúng tôi đếm như thế nào cho từng chỉ số. Bạn có thể đặt liên kết đến bất kỳ mục nào.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Coin mới” can mean newly created coins rather than relatively young coins. “Nhiều coin cũ hơn không trông như chi tiêu ít hơn” also obscures the point: a change in the age mix can make spending appear to fall.",
+   "fix": "Một cách để so sánh mức chi tiêu giữa các năm trên cùng cơ sở. Cách này giữ nguyên tỷ trọng của coin có tuổi cao và coin có tuổi thấp, để việc số coin có tuổi cao tăng không tạo ấn tượng rằng mức chi tiêu giảm.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“Trong những năm đó” drops 2014–25 from the Vietnamese title and depends on outside context. “Gần đây ít hơn” can mean that large coins were spent less in absolute terms, rather than that their lead over small coins narrowed.",
+   "fix": "[Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 124,
+   "problem": "“Mẫu số được tính bằng cách lấy trung bình…” explicitly assigns the cross-year averaging to the denominator alone. The more natural reading of “averaged over years” is that the annual ratios are averaged. The English is ambiguous enough that the calculation should be checked before publication.",
+   "fix": "Với mỗi năm, lấy số coin được dùng hết trong năm chia cho số coin chưa được chi tiêu trung bình mỗi ngày của nhóm kích cỡ đó. Sau đó lấy trung bình các tỷ lệ hằng năm.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 128,
+   "problem": "“Đầu ra có số tiền nhỏ” describes small outputs in general. “Dust” refers to outputs with very small amounts, not ordinary small outputs as a class.",
+   "fix": "Những đợt có nhiều đầu ra với số tiền rất nhỏ (dust) và những đợt có nhiều giao dịch rác (spam) làm thay đổi chỉ số này.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.",
+   "fix": "[Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 212,
+   "problem": "“Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.",
+   "fix": "[Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 231,
+   "problem": "“Một số nguyên lần nghìn sats” does not clearly state the counting rule: the amount must be an exact multiple of one thousand sats.",
+   "fix": "Tỷ lệ coin có số tiền tính bằng sats chia hết cho một nghìn. Một sat là một phần trăm triệu của một bitcoin.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 245,
+   "problem": "“Số tiền tròn 10.000 sats” reads as exactly 10,000 sats. The examples show that the measure counts exact multiples of 10,000 sats.",
+   "fix": "Tỷ lệ coin có số tiền là bội số của 10.000 sats, chẳng hạn đúng 50.000 hoặc 120.000. Một sat là một phần trăm triệu của một bitcoin.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 259,
+   "problem": "“Vượt quá mức chỉ riêng may rủi sẽ cho” leaves the hypothetical comparison unclear. The measure is the share above what would be expected by chance alone, not the full share near a round dollar value.",
+   "fix": "Tỷ lệ coin có giá trị tính bằng đô la gần một số tròn như $20, sau khi trừ đi tỷ lệ dự kiến nếu việc gần số tròn chỉ là do ngẫu nhiên.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.",
+   "fix": "[Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 308,
+   "problem": "“Là đủ lớn” turns “would be big enough” into a flat assertion. The definition concerns a threshold selected before the test, not a judgment that an observed result was large enough.",
+   "fix": "Trước khi kiểm tra, chúng tôi xác định mức mà nếu kết quả đạt tới thì sẽ đủ lớn để đáng quan tâm.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 376,
+   "problem": "“Nó đã chi tiêu gấp mười lần lượng nó có” makes the size group sound like a spender. The example compares two quantities of bitcoin: the amount spent from that group in a year and the amount in the group.",
+   "fix": "Lấy lượng bitcoin được chi tiêu trong một năm từ một nhóm coin phân theo kích cỡ, chia cho lượng bitcoin có trong nhóm đó. Chỉ số 10 nghĩa là lượng bitcoin được chi tiêu từ nhóm trong năm gấp mười lần lượng bitcoin có trong nhóm.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 384,
+   "problem": "“Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.",
+   "fix": "[Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]",
+   "delta_review": "2026-12-23"
   }
  ],
  "could_not_verify": [
@@ -253,7 +365,8 @@
     382,
     397
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "7753b70861bf59e918b1aed4801313ff7cc9d02715cdb8bde6a9c04e55cd7b44",
@@ -267,7 +380,8 @@
     224,
     314
    ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
+   "reason": "F19 headline changed (public PR 722): six link-title segments",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "f14520cb66b2070282b6f03f4f8dee494ea0b3e906b10172f89ee3381dbca7cf",
@@ -280,7 +394,8 @@
     302,
     384
    ],
-   "reason": "#9 headline link text and #6 title"
+   "reason": "#9 headline link text and #6 title",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "9371440489b8a3f049765864a95b5888e91a48006999a52d0f3c0d36b3f62e5d",
@@ -302,7 +417,8 @@
     376,
     391
    ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
+   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "8a071b8f63bae6900e75084f2b7eb41502da606e7fd40c719b1d1546acf7ff2c",
@@ -315,7 +431,8 @@
     204,
     284
    ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
+   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "c7307916b7bae31a528b160904f0cdf330a5ddd81cf205926beaf64090a8f93e",
@@ -324,7 +441,8 @@
    "delta": [
     284
    ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
+   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "3b4f5f7d933c072e90da769338ea3400bbf8e6d231b5671c293989eb0dd67cca",
@@ -337,7 +455,92 @@
     302,
     384
    ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
+   "reason": "link text of the #9 study title changed in English (PR 943)",
+   "delta_reviewed": "2026-12-23"
+  }
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-23",
+   "segments": [
+    4,
+    15,
+    21,
+    28,
+    36,
+    49,
+    55,
+    63,
+    78,
+    86,
+    90,
+    96,
+    98,
+    100,
+    102,
+    116,
+    122,
+    124,
+    128,
+    130,
+    137,
+    143,
+    156,
+    168,
+    175,
+    183,
+    189,
+    197,
+    204,
+    212,
+    224,
+    231,
+    239,
+    245,
+    253,
+    259,
+    265,
+    267,
+    278,
+    284,
+    290,
+    302,
+    308,
+    314,
+    320,
+    328,
+    334,
+    342,
+    348,
+    354,
+    369,
+    376,
+    382,
+    384,
+    391,
+    397
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15612,
+   "tokens_out": 7397,
+   "cost_usd": 0.1052,
+   "verdict": "Only after the fixes below. The translation drops the study period and obscures the narrowing gap in a repeated title, makes a measure based on multiples of 10,000 sats sound like a count at exactly 10,000 sats, and assigns a cross-year average to the denominator alone.",
+   "findings": [
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F36"
+   ]
   }
  ]
 }

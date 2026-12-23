@@ -78,6 +78,246 @@
    "segment": 295,
    "problem": "“더 많이 움직이고” can be read as more bitcoin moving by amount rather than small coins moving more often.",
    "fix": "[금액이 작은 비트코인 코인은 더 자주 이동하고, 비트코인은 전체적으로 덜 이동한다]"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“각 측정 지표를 세는” reads as counting the indicators themselves. The English says the glossary explains how the value of each measure is obtained.",
+   "fix": "비트코인 연구에서 쓰는 용어를 쉽게 풀어 설명하고, 각 지표의 값을 어떻게 산출하는지 정확히 안내합니다. 어느 항목에든 링크를 걸 수 있습니다.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“비트코인이 느려진 적이 있습니다” describes Bitcoin slowing down, rather than periods when the network was running slowly. The title asks about fees in those slow periods, not specifically when speed fell.",
+   "fix": "[비트코인 네트워크가 느리게 작동한 때가 있었습니다. 그때 수수료가 올랐을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "“오래된 코인과 새 코인의 비율을 같게” can mean making the two groups equally large. The method instead keeps each group's share constant across years.",
+   "fix": "연도별 코인 지출을 공정하게 비교하는 방법입니다. 오래된 코인과 생성된 지 얼마 안 된 코인이 각각 차지하는 비율을 해마다 일정하게 맞춥니다. 이렇게 하면 오래된 코인이 많아졌다는 이유만으로 코인 지출이 줄어든 것처럼 보이지 않습니다.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "“더 많이 지출될까, 더 적게 지출될까?” can read as a question about future spending. The English compares current spending with past spending.",
+   "fix": "[비트코인은 예전보다 더 많이 지출되나요, 아니면 더 적게 지출되나요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“비트코인이 느려진 적이 있습니다” makes a drop in speed the condition, instead of asking about fees during slow network operation.",
+   "fix": "[비트코인 네트워크가 느리게 작동한 때가 있었습니다. 그때 수수료가 올랐을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“비트코인이 느려진 적이 있습니다” makes a drop in speed the condition, instead of asking about fees during slow network operation.",
+   "fix": "[비트코인 네트워크가 느리게 작동한 때가 있었습니다. 그때 수수료가 올랐을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“그 기간 동안” replaces the explicit 2014–25 period with an unresolved reference. The Korean title also leaves Bitcoin unnamed, and “그 정도가 줄었습니다” can suggest spending itself declined rather than the difference between larger and smaller coins narrowing.",
+   "fix": "[2014–25년에는 금액이 큰 비트코인 코인이 작은 코인보다 더 많이 지출되었지만, 최근에는 그 격차가 줄었습니다]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 96,
+   "problem": "“비트코인 한 건의 금액” can be read as the amount of one Bitcoin transaction. The entry defines one discrete amount created by a transaction, not the transaction's total.",
+   "fix": "트랜잭션이 생성하는 개별 비트코인 금액입니다.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 102,
+   "problem": "“더 많이 지출될까, 더 적게 지출될까?” can read as a forecast question instead of a comparison of current and past spending.",
+   "fix": "[비트코인은 예전보다 더 많이 지출되나요, 아니면 더 적게 지출되나요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 122,
+   "problem": "“그 구간이 가진 코인 수” casts a size band as a holder. The denominator is the number of coins that fall within the band, not coins owned by a group.",
+   "fix": "특정 금액 구간에 속한 코인 중 한 해 동안 지출된 코인 수를 그 구간에 속한 전체 코인 수와 비교한 값입니다.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“그 기간 동안” omits the 2014–25 period. The title leaves Bitcoin unnamed, and “그 정도가 줄었습니다” does not clearly say it was the gap that narrowed.",
+   "fix": "[2014–25년에는 금액이 큰 비트코인 코인이 작은 코인보다 더 많이 지출되었지만, 최근에는 그 격차가 줄었습니다]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 143,
+   "problem": "“채굴자들이 함께 속도를 늦출” leaves whose speed is affected unclear and can read as the miners slowing their own work. “It” in the English refers to Bitcoin.",
+   "fix": "[비트코인 채굴자들은 함께 비트코인 네트워크의 속도를 늦출 수 있었습니다. 실제로 그랬을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 156,
+   "problem": "“비트코인이 느려진 적이 있습니다” makes a drop in speed the condition, instead of asking about fees during slow network operation.",
+   "fix": "[비트코인 네트워크가 느리게 작동한 때가 있었습니다. 그때 수수료가 올랐을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 168,
+   "problem": "“채굴자들이 함께 속도를 늦출” can be read as the miners slowing their own work rather than slowing the Bitcoin network.",
+   "fix": "[비트코인 채굴자들은 함께 비트코인 네트워크의 속도를 늦출 수 있었습니다. 실제로 그랬을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 183,
+   "problem": "“채굴자들이 함께 속도를 늦출” can be read as the miners slowing their own work rather than slowing the Bitcoin network.",
+   "fix": "[비트코인 채굴자들은 함께 비트코인 네트워크의 속도를 늦출 수 있었습니다. 실제로 그랬을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 189,
+   "problem": "“우리가 예상한 시각” can suggest the authors made an actual forecast. “We would expect” defines the expected time used for comparison without claiming that a forecast was made.",
+   "fix": "두 주 구간의 마지막 블록에 찍힌 시각이 기준상 예상되는 시각보다 얼마나 늦었는지를 나타냅니다.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 197,
+   "problem": "“채굴자들이 함께 속도를 늦출” can be read as the miners slowing their own work rather than slowing the Bitcoin network.",
+   "fix": "[비트코인 채굴자들은 함께 비트코인 네트워크의 속도를 늦출 수 있었습니다. 실제로 그랬을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 212,
+   "problem": "“그 기간 동안” omits the 2014–25 period. The title leaves Bitcoin unnamed, and “그 정도가 줄었습니다” does not clearly say it was the gap that narrowed.",
+   "fix": "[2014–25년에는 금액이 큰 비트코인 코인이 작은 코인보다 더 많이 지출되었지만, 최근에는 그 격차가 줄었습니다]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 224,
+   "problem": "“채굴자들이 함께 속도를 늦출” can be read as the miners slowing their own work rather than slowing the Bitcoin network.",
+   "fix": "[비트코인 채굴자들은 함께 비트코인 네트워크의 속도를 늦출 수 있었습니다. 실제로 그랬을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 259,
+   "problem": "“운만으로 나올 몫을 넘는 부분” leaves it unclear what is being compared. The measure is how much the observed share of coins near a round dollar value exceeds the share expected by chance.",
+   "fix": "달러로 환산한 금액이 $20처럼 딱 떨어지는 수치에 가까운 코인의 비율이 우연만으로 예상되는 비율을 얼마나 웃도는지를 나타냅니다.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 284,
+   "problem": "In “주요 수치는 이것을 사용합니다,” “이것” can refer to the one or two recorded amounts just mentioned. The English says the main figures use transactions with one or two outputs.",
+   "fix": "딱 떨어지는 금액에 관한 주요 수치는 이런 트랜잭션을 바탕으로 산출합니다.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“그 기간 동안” omits the 2014–25 period. The title leaves Bitcoin unnamed, and “그 정도가 줄었습니다” does not clearly say it was the gap that narrowed.",
+   "fix": "[2014–25년에는 금액이 큰 비트코인 코인이 작은 코인보다 더 많이 지출되었지만, 최근에는 그 격차가 줄었습니다]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 314,
+   "problem": "“채굴자들이 함께 속도를 늦출” can be read as the miners slowing their own work rather than slowing the Bitcoin network.",
+   "fix": "[비트코인 채굴자들은 함께 비트코인 네트워크의 속도를 늦출 수 있었습니다. 실제로 그랬을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 328,
+   "problem": "“더 많이 지출될까, 더 적게 지출될까?” can read as a forecast question instead of a comparison of current and past spending.",
+   "fix": "[비트코인은 예전보다 더 많이 지출되나요, 아니면 더 적게 지출되나요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 342,
+   "problem": "“더 많이 지출될까, 더 적게 지출될까?” can read as a forecast question instead of a comparison of current and past spending.",
+   "fix": "[비트코인은 예전보다 더 많이 지출되나요, 아니면 더 적게 지출되나요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 348,
+   "problem": "“검정을 통과함” drops “our.” As a result label, it no longer explicitly limits the pass to the authors' test.",
+   "fix": "우리가 실시한 검정을 통과함",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 354,
+   "problem": "“비트코인이 느려진 적이 있습니다” makes a drop in speed the condition, instead of asking about fees during slow network operation.",
+   "fix": "[비트코인 네트워크가 느리게 작동한 때가 있었습니다. 그때 수수료가 올랐을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 369,
+   "problem": "“비트코인이 느려진 적이 있습니다” makes a drop in speed the condition, instead of asking about fees during slow network operation.",
+   "fix": "[비트코인 네트워크가 느리게 작동한 때가 있었습니다. 그때 수수료가 올랐을까요?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 376,
+   "problem": "“그 구간이 가진 비트코인” and “가진 양의 열 배를 지출했다” make a size band sound like an owner that spends bitcoin. The measure compares two amounts of bitcoin classified in the same band.",
+   "fix": "특정 금액 구간에서 한 해 동안 지출된 비트코인 양을 그 구간에 속한 전체 비트코인 양으로 나눈 값입니다. 10이면 한 해 동안 지출된 양이 그 구간에 속한 비트코인 양의 열 배라는 뜻입니다.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 384,
+   "problem": "“그 기간 동안” omits the 2014–25 period. The title leaves Bitcoin unnamed, and “그 정도가 줄었습니다” does not clearly say it was the gap that narrowed.",
+   "fix": "[2014–25년에는 금액이 큰 비트코인 코인이 작은 코인보다 더 많이 지출되었지만, 최근에는 그 격차가 줄었습니다]",
+   "delta_review": "2026-12-23"
   }
  ],
  "could_not_verify": [],
@@ -121,7 +361,8 @@
     369,
     397
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "18e6b17a35f626087655d0cb0295550b9ae378dbfe64a35c97d7b8003a6d9746",
@@ -135,7 +376,8 @@
     224,
     314
    ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
+   "reason": "F19 headline changed (public PR 722): six link-title segments",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "1520f5c91011f7b8e3d0bae3520c823393012eef690ccc322db6c75535fa90f9",
@@ -148,7 +390,8 @@
     302,
     384
    ],
-   "reason": "#9 headline link text and #6 title"
+   "reason": "#9 headline link text and #6 title",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "f5e3d24573a614db5208f8cc70ba6ff28b6fdc5c9815b829ff5038a8ebfe3706",
@@ -170,7 +413,8 @@
     376,
     391
    ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
+   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "c73144ba00c4e08706d74665805d97ec2e9ef4c9cfd5c195698dac84beec1cd2",
@@ -183,7 +427,8 @@
     204,
     284
    ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
+   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "018b2fba380b5b628d8351151da7f9a23251b2529723c28127850174d7594f21",
@@ -192,7 +437,8 @@
    "delta": [
     284
    ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
+   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "852b2327e47d271d29b7a35e8a3cc6e1e3e4b487f0d50cd4e1e72a25911f448a",
@@ -205,7 +451,100 @@
     302,
     384
    ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
+   "reason": "link text of the #9 study title changed in English (PR 943)",
+   "delta_reviewed": "2026-12-23"
+  }
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-23",
+   "segments": [
+    4,
+    15,
+    21,
+    28,
+    36,
+    49,
+    55,
+    63,
+    78,
+    90,
+    96,
+    102,
+    116,
+    122,
+    130,
+    137,
+    143,
+    156,
+    168,
+    175,
+    183,
+    189,
+    197,
+    204,
+    212,
+    224,
+    231,
+    239,
+    245,
+    253,
+    259,
+    267,
+    278,
+    284,
+    290,
+    302,
+    314,
+    320,
+    328,
+    334,
+    342,
+    348,
+    354,
+    369,
+    376,
+    384,
+    391,
+    397
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15157,
+   "tokens_out": 7355,
+   "cost_usd": 0.1039,
+   "verdict": "Only after the fixes below. The translation changes the meaning of several measures, turns a comparison with the past into a possible forecast, and omits the study period from five Korean link titles.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F36",
+    "F37"
+   ]
   }
  ]
 }

@@ -36,3 +36,76 @@ Only after the fixes below. Three formulas alter protected inline code, and the 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-23
+
+Segments [4, 15, 21, 28, 36, 49, 55, 63, 78, 90, 96, 102, 116, 122, 130, 137, 143, 156, 168, 175, 183, 189, 197, 204, 212, 224, 231, 239, 245, 253, 259, 267, 278, 284, 290, 302, 314, 320, 328, 334, 342, 348, 354, 369, 376, 384, 391, 397] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.10.
+
+Only after the fixes below. Several translated link titles change what was measured or omit the study period, and two glossary definitions do not clearly specify the required multiples of sats.
+
+- **F13** (major, segment 4): “Anda dapat menautkan entri mana pun” can mean attaching or linking an entry to something else. The English says that any individual entry can be the destination of a link.  
+  Proposed fix: Anda dapat membuat tautan langsung ke entri mana pun.
+- **F14** (major, segment 21): “Biayanya” can mean the cost of running or using Bitcoin generally, rather than its transaction fees.  
+  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
+- **F15** (major, segment 28): “Pengeluaran” suggests purchases or outlays. Here, spending means coins were moved, not necessarily paid to anyone.  
+  Proposed fix: Cara yang adil untuk membandingkan pembelanjaan koin dari tahun ke tahun. Proporsi koin yang sudah lama ada dan koin yang lebih baru dijaga tetap sama, sehingga lebih banyak koin lama tidak memberi kesan bahwa lebih sedikit koin yang dibelanjakan.
+- **F16** (critical, segment 36): “Lebih sering atau lebih jarang” narrows “more or less” to frequency. The English question does not specify frequency as the measure.  
+  Proposed fix: [Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]
+- **F17** (major, segment 49): “Biayanya” can mean general costs rather than Bitcoin transaction fees.  
+  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
+- **F18** (major, segment 63): “Biayanya” can mean general costs rather than Bitcoin transaction fees.  
+  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
+- **F19** (major, segment 78): “Dihargai dalam bitcoin” can mean valued in bitcoin, even if the price itself was set in dollars. The question is about the unit in which prices are set.  
+  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
+- **F20** (critical, segment 90): “Selama tahun-tahun itu” drops the period 2014–25 and depends on surrounding text. “Belakangan berkurang” can mean large coins were spent less often in absolute terms, rather than that the gap narrowed. “Koin besar” also fails to identify the coins as bitcoin in the translated title.  
+  Proposed fix: [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]
+- **F21** (major, segment 96): “Satu jumlah bitcoin yang dibuat” can suggest that the transaction creates new bitcoin, rather than that it creates one separate piece of bitcoin of a particular amount.  
+  Proposed fix: Satu bagian terpisah dari bitcoin, dengan jumlah tertentu, yang terbentuk dari sebuah transaksi.
+- **F22** (critical, segment 102): “Lebih sering atau lebih jarang” makes the question specifically about frequency, which the English does not do.  
+  Proposed fix: [Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]
+- **F23** (major, segment 116): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
+  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
+- **F24** (major, segment 122): “Jumlah koin yang dimiliki kelompok itu” makes the size group sound like an owner. The denominator is the number of coins in that size group.  
+  Proposed fix: Jumlah koin yang dibelanjakan dalam setahun dari satu kelompok berdasarkan ukuran, dibandingkan dengan jumlah koin dalam kelompok tersebut.
+- **F25** (critical, segment 130): “Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.  
+  Proposed fix: [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]
+- **F26** (major, segment 156): “Biayanya” can mean general costs rather than Bitcoin transaction fees.  
+  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
+- **F27** (major, segment 189): “Seberapa lebih akhir waktu pada blok terakhir” obscures what is being compared: the time recorded on the last block, not when that block was observed.  
+  Proposed fix: Seberapa jauh waktu yang tertera pada blok terakhir dalam rentang dua minggu melampaui waktu yang kami perkirakan.
+- **F28** (critical, segment 212): “Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.  
+  Proposed fix: [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]
+- **F29** (critical, segment 231): “Bilangan bulat kelipatan ribuan sats” does not clearly identify the exact increment. The test is whether the amount in each coin is a multiple of one thousand sats.  
+  Proposed fix: Proporsi koin dengan jumlah sats yang merupakan kelipatan seribu. Satu sat adalah seperseratus juta bitcoin.
+- **F30** (major, segment 239): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
+  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
+- **F31** (critical, segment 245): “Jumlah genap 10.000 sats” suggests an even amount or an amount of exactly 10,000 sats. The examples show that the rule is an exact multiple of 10,000 sats, including odd multiples.  
+  Proposed fix: Proporsi koin dengan jumlah yang merupakan kelipatan 10.000 sats, misalnya tepat 50.000 atau 120.000. Satu sat adalah seperseratus juta bitcoin.
+- **F32** (major, segment 253): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
+  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
+- **F33** (major, segment 267): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
+  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
+- **F34** (major, segment 278): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
+  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
+- **F35** (major, segment 284): “Angka jumlah bulat utama kami memakai transaksi ini” reads as if particular whole-number amounts use these transactions. The English says transactions of this kind are used to calculate the main statistics about round amounts.  
+  Proposed fix: Kami menggunakan transaksi seperti ini untuk menghitung statistik utama tentang jumlah berangka bulat.
+- **F36** (major, segment 290): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
+  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]
+- **F37** (critical, segment 302): “Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.  
+  Proposed fix: [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]
+- **F38** (critical, segment 328): “Lebih sering atau lebih jarang” makes the question specifically about frequency, which the English does not do.  
+  Proposed fix: [Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]
+- **F39** (critical, segment 342): “Lebih sering atau lebih jarang” makes the question specifically about frequency, which the English does not do.  
+  Proposed fix: [Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]
+- **F40** (critical, segment 348): “Tidak dapat dipastikan” frames the result as a lack of certainty or confirmation. “Could not tell” says the test did not let the researchers determine the answer.  
+  Proposed fix: Label sederhana untuk hasil pengujian: lolos pengujian kami, tidak dapat kami katakan berdasarkan hasil pengujian, atau terlalu kecil untuk dianggap penting.
+- **F41** (major, segment 354): “Biayanya” can mean general costs rather than Bitcoin transaction fees.  
+  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
+- **F42** (major, segment 369): “Biayanya” can mean general costs rather than Bitcoin transaction fees.  
+  Proposed fix: [Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]
+- **F43** (major, segment 376): “Bitcoin yang dimilikinya” and “kelompok itu membelanjakan” turn a group of coins classified by size into an owner and spender. The ratio compares bitcoin amounts, not the behavior of a group of people.  
+  Proposed fix: Jumlah bitcoin yang dibelanjakan dalam setahun dari koin dalam satu kelompok ukuran, dibagi dengan jumlah bitcoin yang terkandung dalam koin di kelompok itu. Angka 10 berarti jumlah bitcoin yang dibelanjakan dalam setahun adalah sepuluh kali jumlah bitcoin dalam kelompok tersebut.
+- **F44** (critical, segment 384): “Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.  
+  Proposed fix: [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]
+- **F45** (major, segment 397): “Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.  
+  Proposed fix: [Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]

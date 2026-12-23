@@ -85,6 +85,118 @@
    "segment": 335,
    "problem": "«Saldo de trabajo» can be read as a balance tied to someone's job. Here «working balance» means a balance the owner actively uses.",
    "fix": "Es rotación de monedas, no de personas. Si un mismo dueño mueve muchas veces un saldo de uso habitual, la rotación aumenta."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Contamos cada medida” sounds as though the measures themselves are counted. The English promises to explain exactly how each measure is calculated.",
+   "fix": "con una explicación de cómo calculamos exactamente cada medida",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Más monedas antiguas no parezcan menos gasto” sounds like a direct comparison between a coin count and spending. The point is that a larger share of older coins could make measured spending look lower.",
+   "fix": "Una forma de comparar en igualdad de condiciones el gasto entre años. Mantiene fijas las proporciones de monedas de bitcoin que llevan más y menos tiempo desde su creación, para que una mayor proporción de monedas antiguas no dé la impresión de que se gasta menos.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“A lo largo de esos años” drops 2014–25 and relies on surrounding text. “Monedas grandes” does not identify bitcoin, and “pero menos últimamente” can imply an absolute decline rather than a narrowing gap between larger and smaller coins.",
+   "fix": "[En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia que las de menor importe, pero la diferencia se redujo hacia el final del período]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 96,
+   "problem": "“Una cantidad única de bitcoin que crea una transacción” can be read as a unique amount that creates a transaction. The English defines one individual amount created by a transaction.",
+   "fix": "Un importe individual de bitcoin creado por una transacción. Se gasta entero, nunca en parte.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 122,
+   "problem": "“Banda de tamaño” and “cuántas contiene la banda” obscure the denominator: the number of coins in the same range of amounts, not the quantity of bitcoin in that range.",
+   "fix": "Cuántas monedas de un mismo rango de importes se gastan en un año, en comparación con cuántas monedas hay en ese rango.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“Esos años” replaces the explicit period 2014–25, “monedas grandes” omits bitcoin, and “pero menos últimamente” does not make clear that the gap narrowed.",
+   "fix": "[En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia que las de menor importe, pero la diferencia se redujo hacia el final del período]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 137,
+   "problem": "“Las horas marcadas en los bloques” can be read as times of day alone. The adjustment uses the timestamps recorded on the blocks.",
+   "fix": "según los sellos de tiempo de los bloques, es decir, las fechas y horas registradas en ellos",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 189,
+   "problem": "“La hora del último bloque” can mean when the block was actually added. This measure compares the time recorded on that block with the expected time.",
+   "fix": "Cuánto más tarde de lo que esperaríamos era la hora registrada en el último bloque de un período de dos semanas.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 212,
+   "problem": "“Esos años” replaces the explicit period 2014–25, “monedas grandes” omits bitcoin, and “pero menos últimamente” does not make clear that the gap narrowed.",
+   "fix": "[En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia que las de menor importe, pero la diferencia se redujo hacia el final del período]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 245,
+   "problem": "“Un importe redondo de 10 000 sats” suggests an amount of exactly 10 000 sats. The measure counts exact multiples of 10 000 sats, as the examples show.",
+   "fix": "La proporción de monedas cuyo importe es un múltiplo exacto de 10 000 sats, como exactamente 50 000 o 120 000. Un sat es una cienmillonésima parte de un bitcoin.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 284,
+   "problem": "“Una o dos cantidades registradas” does not clearly identify monetary amounts and breaks the glossary distinction between an amount and a count. The outputs record one or two importes.",
+   "fix": "es decir, uno o dos importes registrados en la red de Bitcoin",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“Esos años” replaces the explicit period 2014–25, “monedas grandes” omits bitcoin, and “pero menos últimamente” does not make clear that the gap narrowed.",
+   "fix": "[En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia que las de menor importe, pero la diferencia se redujo hacia el final del período]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 376,
+   "problem": "“El bitcoin gastado de una banda de tamaño” obscures which bitcoin is counted, and “gastó diez veces” makes the group sound like a spender. The ratio compares the amount spent from coins in the group with the amount those coins contain.",
+   "fix": "La cantidad de bitcoin gastada en un año a partir de las monedas de un mismo rango de importes, dividida por la cantidad de bitcoin que contienen esas monedas. Un 10 significa que se gastó diez veces la cantidad de bitcoin que contiene ese grupo de monedas.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 384,
+   "problem": "“Esos años” replaces the explicit period 2014–25, “monedas grandes” omits bitcoin, and “pero menos últimamente” does not make clear that the gap narrowed.",
+   "fix": "[En 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia que las de menor importe, pero la diferencia se redujo hacia el final del período]",
+   "delta_review": "2026-12-23"
   }
  ],
  "could_not_verify": [
@@ -131,7 +243,8 @@
     369,
     397
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "f898aa387e91f7d20efe25db2f130591db89806910d8dbacaba2ce72cd6201d9",
@@ -145,7 +258,8 @@
     224,
     314
    ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
+   "reason": "F19 headline changed (public PR 722): six link-title segments",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "fac78e57f2a3a6807f8d339bf59df1d7ef9cd6415e912488c80277883fe3cbd1",
@@ -158,7 +272,8 @@
     302,
     384
    ],
-   "reason": "#9 headline link text and #6 title"
+   "reason": "#9 headline link text and #6 title",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "9bf85a4c46d94fe1847ac7df61fd7095d83e4d89cd3dcf04aa9fc44c3ef11b4d",
@@ -180,7 +295,8 @@
     376,
     391
    ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
+   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "c972a88a56a5f8708ee2341e95db16bc2bb5b389d8778fe3392c2bee01d73df4",
@@ -193,7 +309,8 @@
     204,
     284
    ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
+   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "d689a0f89b38fe9c317e4f5a3a8d1b807f66b5e1b675e79b239a110421d8b552",
@@ -202,7 +319,8 @@
    "delta": [
     284
    ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
+   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "a884350f4e91d1481dff0c8a21d331112b8bee264c085985d2e7d2f3de355947",
@@ -215,7 +333,84 @@
     302,
     384
    ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
+   "reason": "link text of the #9 study title changed in English (PR 943)",
+   "delta_reviewed": "2026-12-23"
+  }
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-23",
+   "segments": [
+    4,
+    15,
+    21,
+    28,
+    36,
+    49,
+    55,
+    63,
+    78,
+    90,
+    96,
+    102,
+    116,
+    122,
+    130,
+    137,
+    143,
+    156,
+    168,
+    175,
+    183,
+    189,
+    197,
+    204,
+    212,
+    224,
+    231,
+    239,
+    245,
+    253,
+    259,
+    267,
+    278,
+    284,
+    290,
+    302,
+    314,
+    320,
+    328,
+    334,
+    342,
+    348,
+    354,
+    369,
+    376,
+    384,
+    391,
+    397
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14742,
+   "tokens_out": 5233,
+   "cost_usd": 0.0818,
+   "verdict": "Only after the fixes below. The Spanish versions of one repeated study title omit the study period and obscure the finding, and one glossary definition does not clearly identify which amounts count. Several other definitions need clarification to preserve what was measured.",
+   "findings": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22"
+   ]
   }
  ]
 }

@@ -113,6 +113,270 @@
    "segment": 316,
    "problem": "The construction “nilai tengah, dari blok-blok …, dari tarif biaya setiap blok” obscures what the median is taken over. The English takes one fee rate at the chosen percentile from each eligible block, then takes the median of those rates.",
    "fix": "Untuk satu periode kesulitan dan satu persentil (ke-10, ke-50, atau ke-90), kami mengambil tarif biaya pada persentil tersebut dari setiap blok dalam periode itu yang berisi setidaknya dua transaksi, lalu mengambil median dari tarif-tarif tersebut. Tarif biaya dinyatakan dalam sats per virtual byte, yaitu satuan ruang dalam blok."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Anda dapat menautkan entri mana pun” can mean attaching or linking an entry to something else. The English says that any individual entry can be the destination of a link.",
+   "fix": "Anda dapat membuat tautan langsung ke entri mana pun.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Biayanya” can mean the cost of running or using Bitcoin generally, rather than its transaction fees.",
+   "fix": "[Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Pengeluaran” suggests purchases or outlays. Here, spending means coins were moved, not necessarily paid to anyone.",
+   "fix": "Cara yang adil untuk membandingkan pembelanjaan koin dari tahun ke tahun. Proporsi koin yang sudah lama ada dan koin yang lebih baru dijaga tetap sama, sehingga lebih banyak koin lama tidak memberi kesan bahwa lebih sedikit koin yang dibelanjakan.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "“Lebih sering atau lebih jarang” narrows “more or less” to frequency. The English question does not specify frequency as the measure.",
+   "fix": "[Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Biayanya” can mean general costs rather than Bitcoin transaction fees.",
+   "fix": "[Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Biayanya” can mean general costs rather than Bitcoin transaction fees.",
+   "fix": "[Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 78,
+   "problem": "“Dihargai dalam bitcoin” can mean valued in bitcoin, even if the price itself was set in dollars. The question is about the unit in which prices are set.",
+   "fix": "[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“Selama tahun-tahun itu” drops the period 2014–25 and depends on surrounding text. “Belakangan berkurang” can mean large coins were spent less often in absolute terms, rather than that the gap narrowed. “Koin besar” also fails to identify the coins as bitcoin in the translated title.",
+   "fix": "[Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 96,
+   "problem": "“Satu jumlah bitcoin yang dibuat” can suggest that the transaction creates new bitcoin, rather than that it creates one separate piece of bitcoin of a particular amount.",
+   "fix": "Satu bagian terpisah dari bitcoin, dengan jumlah tertentu, yang terbentuk dari sebuah transaksi.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 102,
+   "problem": "“Lebih sering atau lebih jarang” makes the question specifically about frequency, which the English does not do.",
+   "fix": "[Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 116,
+   "problem": "“Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.",
+   "fix": "[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 122,
+   "problem": "“Jumlah koin yang dimiliki kelompok itu” makes the size group sound like an owner. The denominator is the number of coins in that size group.",
+   "fix": "Jumlah koin yang dibelanjakan dalam setahun dari satu kelompok berdasarkan ukuran, dibandingkan dengan jumlah koin dalam kelompok tersebut.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.",
+   "fix": "[Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 156,
+   "problem": "“Biayanya” can mean general costs rather than Bitcoin transaction fees.",
+   "fix": "[Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 189,
+   "problem": "“Seberapa lebih akhir waktu pada blok terakhir” obscures what is being compared: the time recorded on the last block, not when that block was observed.",
+   "fix": "Seberapa jauh waktu yang tertera pada blok terakhir dalam rentang dua minggu melampaui waktu yang kami perkirakan.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 212,
+   "problem": "“Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.",
+   "fix": "[Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 231,
+   "problem": "“Bilangan bulat kelipatan ribuan sats” does not clearly identify the exact increment. The test is whether the amount in each coin is a multiple of one thousand sats.",
+   "fix": "Proporsi koin dengan jumlah sats yang merupakan kelipatan seribu. Satu sat adalah seperseratus juta bitcoin.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 239,
+   "problem": "“Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.",
+   "fix": "[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 245,
+   "problem": "“Jumlah genap 10.000 sats” suggests an even amount or an amount of exactly 10,000 sats. The examples show that the rule is an exact multiple of 10,000 sats, including odd multiples.",
+   "fix": "Proporsi koin dengan jumlah yang merupakan kelipatan 10.000 sats, misalnya tepat 50.000 atau 120.000. Satu sat adalah seperseratus juta bitcoin.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 253,
+   "problem": "“Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.",
+   "fix": "[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 267,
+   "problem": "“Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.",
+   "fix": "[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 278,
+   "problem": "“Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.",
+   "fix": "[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 284,
+   "problem": "“Angka jumlah bulat utama kami memakai transaksi ini” reads as if particular whole-number amounts use these transactions. The English says transactions of this kind are used to calculate the main statistics about round amounts.",
+   "fix": "Kami menggunakan transaksi seperti ini untuk menghitung statistik utama tentang jumlah berangka bulat.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 290,
+   "problem": "“Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.",
+   "fix": "[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.",
+   "fix": "[Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 328,
+   "problem": "“Lebih sering atau lebih jarang” makes the question specifically about frequency, which the English does not do.",
+   "fix": "[Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 342,
+   "problem": "“Lebih sering atau lebih jarang” makes the question specifically about frequency, which the English does not do.",
+   "fix": "[Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 348,
+   "problem": "“Tidak dapat dipastikan” frames the result as a lack of certainty or confirmation. “Could not tell” says the test did not let the researchers determine the answer.",
+   "fix": "Label sederhana untuk hasil pengujian: lolos pengujian kami, tidak dapat kami katakan berdasarkan hasil pengujian, atau terlalu kecil untuk dianggap penting.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 354,
+   "problem": "“Biayanya” can mean general costs rather than Bitcoin transaction fees.",
+   "fix": "[Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 369,
+   "problem": "“Biayanya” can mean general costs rather than Bitcoin transaction fees.",
+   "fix": "[Bitcoin kadang berjalan lambat. Apakah biaya transaksinya naik saat itu?]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 376,
+   "problem": "“Bitcoin yang dimilikinya” and “kelompok itu membelanjakan” turn a group of coins classified by size into an owner and spender. The ratio compares bitcoin amounts, not the behavior of a group of people.",
+   "fix": "Jumlah bitcoin yang dibelanjakan dalam setahun dari koin dalam satu kelompok ukuran, dibagi dengan jumlah bitcoin yang terkandung dalam koin di kelompok itu. Angka 10 berarti jumlah bitcoin yang dibelanjakan dalam setahun adalah sepuluh kali jumlah bitcoin dalam kelompok tersebut.",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 384,
+   "problem": "“Selama tahun-tahun itu” omits 2014–25. “Belakangan berkurang” does not say that it was the gap that narrowed, and “koin besar” does not name bitcoin.",
+   "fix": "[Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan daripada koin bitcoin kecil, tetapi selisihnya belakangan menyempit]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 397,
+   "problem": "“Dihargai dalam bitcoin” blurs the distinction between valuing something in bitcoin and setting its price in bitcoin.",
+   "fix": "[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]",
+   "delta_review": "2026-12-23"
   }
  ],
  "could_not_verify": [],
@@ -161,7 +425,8 @@
     369,
     397
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "151906f34dbfa8f9c89b5fafe54dc03f380c08a0b7b25c77e4627041b89d5bb6",
@@ -175,7 +440,8 @@
     224,
     314
    ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
+   "reason": "F19 headline changed (public PR 722): six link-title segments",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "42473bbbceebf7a6a8ed03c57cdc1bdc103f9bd96b061d4ee99833ba98d09358",
@@ -188,7 +454,8 @@
     302,
     384
    ],
-   "reason": "#9 headline link text and #6 title"
+   "reason": "#9 headline link text and #6 title",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "fdccfb478e391c00eb981b7a661798484353dd4b67584b418e89f3d77bd23115",
@@ -210,7 +477,8 @@
     376,
     391
    ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
+   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "2ac94c40ebb61ef1d8dc56bdc88f49106febdc3cbbe275c54b2a7aacf1063d83",
@@ -223,7 +491,8 @@
     204,
     284
    ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
+   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "bdc50e5faa962fbf0c1b757ceb65d97aa45c410fd1df212bb3f564ac8b056731",
@@ -232,7 +501,8 @@
    "delta": [
     284
    ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
+   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "d0843145f599821d6d90407012fc18220f40f19f6b872ad37e0b6ede08513bc4",
@@ -245,7 +515,103 @@
     302,
     384
    ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
+   "reason": "link text of the #9 study title changed in English (PR 943)",
+   "delta_reviewed": "2026-12-23"
+  }
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-23",
+   "segments": [
+    4,
+    15,
+    21,
+    28,
+    36,
+    49,
+    55,
+    63,
+    78,
+    90,
+    96,
+    102,
+    116,
+    122,
+    130,
+    137,
+    143,
+    156,
+    168,
+    175,
+    183,
+    189,
+    197,
+    204,
+    212,
+    224,
+    231,
+    239,
+    245,
+    253,
+    259,
+    267,
+    278,
+    284,
+    290,
+    302,
+    314,
+    320,
+    328,
+    334,
+    342,
+    348,
+    354,
+    369,
+    376,
+    384,
+    391,
+    397
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14884,
+   "tokens_out": 7318,
+   "cost_usd": 0.1029,
+   "verdict": "Only after the fixes below. Several translated link titles change what was measured or omit the study period, and two glossary definitions do not clearly specify the required multiples of sats.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41",
+    "F42",
+    "F43",
+    "F44",
+    "F45"
+   ]
   }
  ]
 }

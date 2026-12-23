@@ -56,3 +56,38 @@ Only after the fixes below. The translation changes protected formula text and l
 ## Could not verify
 
 - The English in segments 214 and 216 does not explicitly group all four coefficients before × 10ⁿ. Confirm that the multiplier applies to all four before adopting the proposed wording in segment 214.
+
+## Minimal-diff review, 2026-12-23
+
+Segments [4, 15, 21, 28, 36, 49, 55, 63, 78, 86, 90, 96, 98, 100, 102, 116, 122, 124, 128, 130, 137, 143, 156, 168, 175, 183, 189, 197, 204, 212, 224, 231, 239, 245, 253, 259, 265, 267, 278, 284, 290, 302, 308, 314, 320, 328, 334, 342, 348, 354, 369, 376, 382, 384, 391, 397] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.11.
+
+Only after the fixes below. The translation drops the study period and obscures the narrowing gap in a repeated title, makes a measure based on multiples of 10,000 sats sound like a count at exactly 10,000 sats, and assigns a cross-year average to the denominator alone.
+
+- **F23** (major, segment 4): “Đếm từng thước đo” makes the measures themselves sound like the things being counted. The English promises to explain what is counted and how for each measure.  
+  Proposed fix: Giải thích bằng lời dễ hiểu các thuật ngữ trong các nghiên cứu về Bitcoin của chúng tôi và nêu chính xác chúng tôi đếm như thế nào cho từng chỉ số. Bạn có thể đặt liên kết đến bất kỳ mục nào.
+- **F24** (major, segment 28): “Coin mới” can mean newly created coins rather than relatively young coins. “Nhiều coin cũ hơn không trông như chi tiêu ít hơn” also obscures the point: a change in the age mix can make spending appear to fall.  
+  Proposed fix: Một cách để so sánh mức chi tiêu giữa các năm trên cùng cơ sở. Cách này giữ nguyên tỷ trọng của coin có tuổi cao và coin có tuổi thấp, để việc số coin có tuổi cao tăng không tạo ấn tượng rằng mức chi tiêu giảm.
+- **F25** (critical, segment 90): “Trong những năm đó” drops 2014–25 from the Vietnamese title and depends on outside context. “Gần đây ít hơn” can mean that large coins were spent less in absolute terms, rather than that their lead over small coins narrowed.  
+  Proposed fix: [Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]
+- **F26** (critical, segment 124): “Mẫu số được tính bằng cách lấy trung bình…” explicitly assigns the cross-year averaging to the denominator alone. The more natural reading of “averaged over years” is that the annual ratios are averaged. The English is ambiguous enough that the calculation should be checked before publication.  
+  Proposed fix: Với mỗi năm, lấy số coin được dùng hết trong năm chia cho số coin chưa được chi tiêu trung bình mỗi ngày của nhóm kích cỡ đó. Sau đó lấy trung bình các tỷ lệ hằng năm.
+- **F27** (major, segment 128): “Đầu ra có số tiền nhỏ” describes small outputs in general. “Dust” refers to outputs with very small amounts, not ordinary small outputs as a class.  
+  Proposed fix: Những đợt có nhiều đầu ra với số tiền rất nhỏ (dust) và những đợt có nhiều giao dịch rác (spam) làm thay đổi chỉ số này.
+- **F28** (critical, segment 130): “Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.  
+  Proposed fix: [Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]
+- **F29** (critical, segment 212): “Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.  
+  Proposed fix: [Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]
+- **F30** (major, segment 231): “Một số nguyên lần nghìn sats” does not clearly state the counting rule: the amount must be an exact multiple of one thousand sats.  
+  Proposed fix: Tỷ lệ coin có số tiền tính bằng sats chia hết cho một nghìn. Một sat là một phần trăm triệu của một bitcoin.
+- **F31** (critical, segment 245): “Số tiền tròn 10.000 sats” reads as exactly 10,000 sats. The examples show that the measure counts exact multiples of 10,000 sats.  
+  Proposed fix: Tỷ lệ coin có số tiền là bội số của 10.000 sats, chẳng hạn đúng 50.000 hoặc 120.000. Một sat là một phần trăm triệu của một bitcoin.
+- **F32** (major, segment 259): “Vượt quá mức chỉ riêng may rủi sẽ cho” leaves the hypothetical comparison unclear. The measure is the share above what would be expected by chance alone, not the full share near a round dollar value.  
+  Proposed fix: Tỷ lệ coin có giá trị tính bằng đô la gần một số tròn như $20, sau khi trừ đi tỷ lệ dự kiến nếu việc gần số tròn chỉ là do ngẫu nhiên.
+- **F33** (critical, segment 302): “Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.  
+  Proposed fix: [Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]
+- **F34** (critical, segment 308): “Là đủ lớn” turns “would be big enough” into a flat assertion. The definition concerns a threshold selected before the test, not a judgment that an observed result was large enough.  
+  Proposed fix: Trước khi kiểm tra, chúng tôi xác định mức mà nếu kết quả đạt tới thì sẽ đủ lớn để đáng quan tâm.
+- **F35** (major, segment 376): “Nó đã chi tiêu gấp mười lần lượng nó có” makes the size group sound like a spender. The example compares two quantities of bitcoin: the amount spent from that group in a year and the amount in the group.  
+  Proposed fix: Lấy lượng bitcoin được chi tiêu trong một năm từ một nhóm coin phân theo kích cỡ, chia cho lượng bitcoin có trong nhóm đó. Chỉ số 10 nghĩa là lượng bitcoin được chi tiêu từ nhóm trong năm gấp mười lần lượng bitcoin có trong nhóm.
+- **F36** (critical, segment 384): “Trong những năm đó” omits 2014–25 from the Vietnamese title, and “gần đây ít hơn” can be read as an absolute decline rather than a narrower gap between large and small coins.  
+  Proposed fix: [Trong giai đoạn 2014–25, coin chứa nhiều bitcoin được chi tiêu thường xuyên hơn coin chứa ít bitcoin, nhưng mức chênh lệch đã thu hẹp về cuối giai đoạn]

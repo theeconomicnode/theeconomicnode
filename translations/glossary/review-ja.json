@@ -57,6 +57,214 @@
    "segment": 156,
    "problem": "「一期間あたりの秒数で測り、…同じ値と比べます」 presents the comparison as a separate step after measurement. In the English, the comparison with other blocks is part of the measure: the value in seconds per period is the shift relative to that baseline.",
    "fix": "最後のブロックとその前後のブロックとの間隔から求めた値を、同じ期間内のほかのブロックについて同じ方法で求めた値と比較し、そのずれを一期間あたりの秒数で表します。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 28,
+   "problem": "「古いコインと新しいコインの割合を同じに保つ」 can read as making the two shares equal to each other. The comparison keeps the age mix constant across years.",
+   "fix": "年ごとの使用を公平に比べるための方法です。作られてからの期間が長いコインと短いコインの構成比を、比較する年の間で一定に保ちます。こうすると、古いコインが増えただけで使用が減ったように見えることはありません。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 36,
+   "problem": "「それとも少なくなっている」 can ask whether there is less bitcoin, rather than whether bitcoin is used less. Both alternatives in the English concern use.",
+   "fix": "[以前に比べて、ビットコインの使用は増えたのでしょうか、それとも減ったのでしょうか。]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "「この期間」 leaves 2014–25 out of the Japanese title, which also fails to identify the coins as bitcoin. 「大きなコインほど」 implies a size-by-size progression rather than a comparison of larger and smaller coins, and 「近ごろはその差が小さくなっています」 can extend the finding beyond the study period.",
+   "fix": "[2014–25年、ビットコインでは金額の大きいコインのほうがよく使われましたが、期間の終わりごろにはその差が小さくなりました]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 96,
+   "problem": "「ウォレットは、たいてい複数のコインからなります」 says a wallet is made up of coins, not that it usually holds several coins.",
+   "fix": "ウォレットには、通常、複数のコインがあります。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 102,
+   "problem": "「それとも少なくなっている」 can ask whether there is less bitcoin, rather than whether bitcoin is used less. Both alternatives in the English concern use.",
+   "fix": "[以前に比べて、ビットコインの使用は増えたのでしょうか、それとも減ったのでしょうか。]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 122,
+   "problem": "「どれだけ使われるか」 can refer to an amount of bitcoin rather than a count of coins. 「そのサイズ帯が保有する数」 also makes the size group a holder rather than a category whose coins are counted.",
+   "fix": "ある金額帯で一年間に使われたコインの数を、その金額帯に属するコインの総数と比べたものです。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "「この期間」 leaves 2014–25 out of the Japanese title, which also fails to identify the coins as bitcoin. 「大きなコインほど」 implies a size-by-size progression rather than a comparison of larger and smaller coins, and 「近ごろはその差が小さくなっています」 can extend the finding beyond the study period.",
+   "fix": "[2014–25年、ビットコインでは金額の大きいコインのほうがよく使われましたが、期間の終わりごろにはその差が小さくなりました]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 143,
+   "problem": "「マイナーが共同で速度を落とす」 leaves it unclear what they could slow down. 「実際にそうなった」 asks whether the slowdown occurred, not whether the miners jointly brought it about.",
+   "fix": "[ビットコインのマイナーは、協力すればブロックの追加ペースを落とすことが可能でした。実際にそうしたのでしょうか。]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 168,
+   "problem": "「マイナーが共同で速度を落とす」 leaves it unclear what they could slow down. 「実際にそうなった」 asks whether the slowdown occurred, not whether the miners jointly brought it about.",
+   "fix": "[ビットコインのマイナーは、協力すればブロックの追加ペースを落とすことが可能でした。実際にそうしたのでしょうか。]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 183,
+   "problem": "「マイナーが共同で速度を落とす」 leaves it unclear what they could slow down. 「実際にそうなった」 asks whether the slowdown occurred, not whether the miners jointly brought it about.",
+   "fix": "[ビットコインのマイナーは、協力すればブロックの追加ペースを落とすことが可能でした。実際にそうしたのでしょうか。]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 189,
+   "problem": "「最後のブロックの時刻」 can mean the actual time the block was added. The measure uses the time recorded on the block.",
+   "fix": "二週間の期間の最後のブロックに記録された時刻が、予想される時刻よりどれだけ遅かったかです。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 197,
+   "problem": "「マイナーが共同で速度を落とす」 leaves it unclear what they could slow down. 「実際にそうなった」 asks whether the slowdown occurred, not whether the miners jointly brought it about.",
+   "fix": "[ビットコインのマイナーは、協力すればブロックの追加ペースを落とすことが可能でした。実際にそうしたのでしょうか。]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 204,
+   "problem": "「平均して何日たっていたか」 leaves out when the count starts. The English measures the days from coin creation to use.",
+   "fix": "コインが作られてから使われるまでに、平均して何日たったかです。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 212,
+   "problem": "「この期間」 leaves 2014–25 out of the Japanese title, which also fails to identify the coins as bitcoin. 「大きなコインほど」 implies a size-by-size progression rather than a comparison of larger and smaller coins, and 「近ごろはその差が小さくなっています」 can extend the finding beyond the study period.",
+   "fix": "[2014–25年、ビットコインでは金額の大きいコインのほうがよく使われましたが、期間の終わりごろにはその差が小さくなりました]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 224,
+   "problem": "「マイナーが共同で速度を落とす」 leaves it unclear what they could slow down. 「実際にそうなった」 asks whether the slowdown occurred, not whether the miners jointly brought it about.",
+   "fix": "[ビットコインのマイナーは、協力すればブロックの追加ペースを落とすことが可能でした。実際にそうしたのでしょうか。]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 245,
+   "problem": "「10,000 sats ちょうどの区切り」 does not clearly say that 10,000 sats is the unit of which the coin amount must be an exact multiple, not the required coin amount itself.",
+   "fix": "金額が 10,000 sats の整数倍であるコインの割合です。たとえば、ちょうど 50,000 sats や 120,000 sats です。sat は、ビットコインの一億分の一です。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 259,
+   "problem": "「運だけで生じる分」 sounds like an observed portion attributed to luck. The English compares the observed share with the share that chance alone would be expected to produce.",
+   "fix": "ドル換算の金額が $20 のようなきりのよい数字に近いコインの割合が、偶然だけで見込まれる割合をどれだけ上回るかです。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "「この期間」 leaves 2014–25 out of the Japanese title, which also fails to identify the coins as bitcoin. 「大きなコインほど」 implies a size-by-size progression rather than a comparison of larger and smaller coins, and 「近ごろはその差が小さくなっています」 can extend the finding beyond the study period.",
+   "fix": "[2014–25年、ビットコインでは金額の大きいコインのほうがよく使われましたが、期間の終わりごろにはその差が小さくなりました]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 314,
+   "problem": "「マイナーが共同で速度を落とす」 leaves it unclear what they could slow down. 「実際にそうなった」 asks whether the slowdown occurred, not whether the miners jointly brought it about.",
+   "fix": "[ビットコインのマイナーは、協力すればブロックの追加ペースを落とすことが可能でした。実際にそうしたのでしょうか。]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 320,
+   "problem": "「すべてのコインを同じ一つとして数えます」 can read as counting all coins together as one. Each individual coin counts as one, regardless of its amount.",
+   "fix": "金額にかかわらず、コインは一枚ずつ数えます。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 328,
+   "problem": "「それとも少なくなっている」 can ask whether there is less bitcoin, rather than whether bitcoin is used less. Both alternatives in the English concern use.",
+   "fix": "[以前に比べて、ビットコインの使用は増えたのでしょうか、それとも減ったのでしょうか。]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 334,
+   "problem": "「大きいコインは小さいコインより重く扱われます」 suggests that larger coins are deliberately given more weight. They count for more because the measure adds up bitcoin amounts, not coins.",
+   "fix": "コインの枚数ではなくビットコインの量で集計するため、金額の大きいコインは小さいコインよりも合計に占める分が大きくなります。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 342,
+   "problem": "「それとも少なくなっている」 can ask whether there is less bitcoin, rather than whether bitcoin is used less. Both alternatives in the English concern use.",
+   "fix": "[以前に比べて、ビットコインの使用は増えたのでしょうか、それとも減ったのでしょうか。]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 348,
+   "problem": "「小さすぎて問題にならない」 says that something is too small to cause concern. The result label says it was too small to matter, without implying it would have been a problem if larger.",
+   "fix": "検定結果を平易に示すラベルです。「私たちの検定の基準を満たした」「判断できなかった」「意味があるとみなせるほど大きくなかった」のいずれかです。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 376,
+   "problem": "「サイズ帯が一年間に使った」「サイズ帯が保有する」 and 「保有量の十倍を使った」 turn a category into an actor that spends and holds bitcoin. The ratio compares amounts associated with coins in that category.",
+   "fix": "ある金額帯で一年間に使われたコインに含まれるビットコインの量を、その金額帯のコインに含まれるビットコインの量で割ったものです。10 なら、一年間に使われた量が分母の十倍だったことを意味します。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 384,
+   "problem": "「この期間」 leaves 2014–25 out of the Japanese title, which also fails to identify the coins as bitcoin. 「大きなコインほど」 implies a size-by-size progression rather than a comparison of larger and smaller coins, and 「近ごろはその差が小さくなっています」 can extend the finding beyond the study period.",
+   "fix": "[2014–25年、ビットコインでは金額の大きいコインのほうがよく使われましたが、期間の終わりごろにはその差が小さくなりました]",
+   "delta_review": "2026-12-23"
   }
  ],
  "could_not_verify": [
@@ -100,7 +308,8 @@
     369,
     397
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "670d22373c9a01dce92659680b88409419cc4737e412785f21d6345bf9eef82e",
@@ -114,7 +323,8 @@
     224,
     314
    ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
+   "reason": "F19 headline changed (public PR 722): six link-title segments",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "a5e4e2289174b5c7eb35fbda8e0e73ba44ede33c52039effb2a397e160e04e8e",
@@ -127,7 +337,8 @@
     302,
     384
    ],
-   "reason": "#9 headline link text and #6 title"
+   "reason": "#9 headline link text and #6 title",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "ed5412a7a69037a1f1e75c06b18762136c45d1899cafa7349737a5e8a11319d3",
@@ -149,7 +360,8 @@
     376,
     391
    ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
+   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "53808d2747f5c616b1a7f932cd3ac4736af856c3c9ea61ff6f92af62a13bd820",
@@ -162,7 +374,8 @@
     204,
     284
    ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
+   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "b4891b489b852dc0aa5ab29e368c3af6bd07b8f3dc382c4bd9eacd535186a041",
@@ -171,7 +384,8 @@
    "delta": [
     284
    ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
+   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "4bc70cd4c2376db9f96e60975c1b4ced31123a80ccff310dcb00950b141f7a9f",
@@ -184,7 +398,96 @@
     302,
     384
    ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
+   "reason": "link text of the #9 study title changed in English (PR 943)",
+   "delta_reviewed": "2026-12-23"
+  }
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-23",
+   "segments": [
+    4,
+    15,
+    21,
+    28,
+    36,
+    49,
+    55,
+    63,
+    78,
+    90,
+    96,
+    102,
+    116,
+    122,
+    130,
+    137,
+    143,
+    156,
+    168,
+    175,
+    183,
+    189,
+    197,
+    204,
+    212,
+    224,
+    231,
+    239,
+    245,
+    253,
+    259,
+    267,
+    278,
+    284,
+    290,
+    302,
+    314,
+    320,
+    328,
+    334,
+    342,
+    348,
+    354,
+    369,
+    376,
+    384,
+    391,
+    397
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15422,
+   "tokens_out": 7432,
+   "cost_usd": 0.1052,
+   "verdict": "Only after the fixes below. Several translated titles lose the study period or change what the question asks, and several definitions blur what was counted or what it was compared with.",
+   "findings": [
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30"
+   ]
   }
  ]
 }

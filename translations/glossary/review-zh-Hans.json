@@ -113,6 +113,254 @@
    "segment": 314,
    "problem": "“最便宜……最贵的……交易” and “支付的价格” can be read as ranking transactions by the total fee paid. The entry describes the fee rate per unit of block space.",
    "fix": "在一个为期两周的周期内，按手续费率从低到高排列交易，看处于最低十分之一、中间或最高十分之一的交易为每单位区块空间支付了多少手续费。"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.",
+   "fix": "[比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“老币与新币” can be read as old versus newly issued bitcoin, rather than coins that have existed for longer or shorter periods.",
+   "fix": "一种公平比较不同年份花费情况的方法。它让存在时间较长和较短的币各自所占的比例在不同年份保持不变，这样就不会因为存在时间较长的币增多而显得花费减少。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.",
+   "fix": "[与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "“有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.",
+   "fix": "[比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.",
+   "fix": "[比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.",
+   "fix": "[2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 96,
+   "problem": "“一个钱包通常由若干枚币组成” says a wallet is made up of coins. The English says a wallet usually holds several coins.",
+   "fix": "一个钱包里通常有几枚这样的币。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 102,
+   "problem": "“比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.",
+   "fix": "[与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 122,
+   "problem": "“规模段” does not make clear that the coins are grouped by their individual amounts, and “该段持有的数量” makes the group sound like a holder rather than specifying the total number of coins in it.",
+   "fix": "比较同一金额档中一年内被花费的币的枚数与该档币的总枚数。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.",
+   "fix": "[2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 143,
+   "problem": "“可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.",
+   "fix": "[比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 156,
+   "problem": "“有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.",
+   "fix": "[比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 168,
+   "problem": "“可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.",
+   "fix": "[比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 175,
+   "problem": "“之前几天” can limit the comparison to a few immediately preceding days, rather than the earlier days of the same two-week stretch.",
+   "fix": "在一段为期两周的时间里，比特币最后一天的出块速度比同一时段其余日子的出块速度慢多少。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 183,
+   "problem": "“可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.",
+   "fix": "[比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 197,
+   "problem": "“可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.",
+   "fix": "[比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 212,
+   "problem": "“这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.",
+   "fix": "[2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 224,
+   "problem": "“可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.",
+   "fix": "[比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 231,
+   "problem": "“若干个一千 sats 整数” does not clearly state the counting rule: a coin qualifies if its amount is an integer multiple of one thousand sats.",
+   "fix": "金额为一千 sats 的整数倍的币所占的比例。一个 sat 是比特币的一亿分之一。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 245,
+   "problem": "“金额为整万 10,000 sats” can be read as requiring exactly 10,000 sats. The examples show that 10,000 sats is the multiple used to classify amounts.",
+   "fix": "金额为 10,000 sats 的整数倍的币所占的比例，例如金额恰好为 50,000 或 120,000 sats 的币。一个 sat 是比特币的一亿分之一。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 259,
+   "problem": "“单靠运气所能达到” implies a ceiling on what chance can produce, rather than the share expected by chance alone.",
+   "fix": "美元价值接近 20 美元这类整额的币所占的比例，减去仅凭偶然因素预期会出现的比例。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 284,
+   "problem": "“也就是记录在比特币网络上的一笔或两笔金额” can equate the transaction itself with the recorded amounts. “整数金额数字” also suggests statistics for all integer amounts, not round amounts.",
+   "fix": "有一个或两个输出的交易，也就是在比特币网络上记录一笔或两笔金额的交易。我们关于整额的主要统计数据以这类交易为依据。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.",
+   "fix": "[2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 314,
+   "problem": "“可能会联手” suggests that miners might choose to act together. The English says that, by acting together, they could slow Bitcoin down; it then asks whether they did.",
+   "fix": "[比特币矿工如果联手，就有可能放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 328,
+   "problem": "“比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.",
+   "fix": "[与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 342,
+   "problem": "“比特币的花费” can mean expenses paid in bitcoin rather than bitcoin being moved on-chain. The translated title needs to make that distinction on its own.",
+   "fix": "[与过去相比，比特币被花费（即在链上转移，不一定是支付）得更多还是更少？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 348,
+   "problem": "“小到不值得在意” sounds like advice to disregard the result, rather than a result label describing a magnitude too small to matter in practice.",
+   "fix": "小到不具实际意义",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 354,
+   "problem": "“有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.",
+   "fix": "[比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 369,
+   "problem": "“有时会变慢” turns a past observation into a general tendency and suggests that Bitcoin slowed down, rather than that it sometimes ran slowly.",
+   "fix": "[比特币曾有过出块较慢的时候。那些时候，手续费上涨了吗？]",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 376,
+   "problem": "“一个规模段一年内花费的比特币” makes the group sound like a spender, and “持有量” sounds like someone's holdings. The measure compares the bitcoin amount spent from an amount band with the total bitcoin amount in that same band.",
+   "fix": "用某一金额档中一年内被花费的比特币数额，除以该档的比特币总量。结果为 10，表示前者是后者的十倍。",
+   "delta_review": "2026-12-23"
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 384,
+   "problem": "“这些年间” leaves the 2014–25 study period out of the Chinese title. “大额的币” also leaves the standalone title without an explicit reference to Bitcoin.",
+   "fix": "[2014–25 年，比特币的大额币被花费得更多，但近来与小额币的差距缩小了]",
+   "delta_review": "2026-12-23"
   }
  ],
  "could_not_verify": [
@@ -163,7 +411,8 @@
     369,
     397
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "c59f2bfab6f8791f10afea85c77a0f4653f1dcd86e8ef897de6d4658b0671de2",
@@ -177,7 +426,8 @@
     224,
     314
    ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
+   "reason": "F19 headline changed (public PR 722): six link-title segments",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "d03dfc41992e5784ba68aa6af4c106976086ebaf51eaf4be960d8bbb4c6332f6",
@@ -190,7 +440,8 @@
     302,
     384
    ],
-   "reason": "#9 headline link text and #6 title"
+   "reason": "#9 headline link text and #6 title",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "dd23201955a6b615b039440b06f97ee6726a330aebaa801e1befcdb8c362d7e2",
@@ -212,7 +463,8 @@
     376,
     391
    ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
+   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "1dd276b4e069f8ade25e187c1f17e0615e294055483fe184ee3c2d8b3b6e9869",
@@ -225,7 +477,8 @@
     204,
     284
    ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
+   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "f7f274aac35d19ad13e9bf67a047b4d8c9dbf8ca41392951ca121f4b656d9ed3",
@@ -234,7 +487,8 @@
    "delta": [
     284
    ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
+   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)",
+   "delta_reviewed": "2026-12-23"
   },
   {
    "from_translation_sha256": "36b448023ede8fe3ea5e99870724f56e02ac1f2f4673fefd5d2a8d2320f9cb98",
@@ -247,7 +501,101 @@
     302,
     384
    ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
+   "reason": "link text of the #9 study title changed in English (PR 943)",
+   "delta_reviewed": "2026-12-23"
+  }
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-23",
+   "segments": [
+    4,
+    15,
+    21,
+    28,
+    36,
+    49,
+    55,
+    63,
+    78,
+    90,
+    96,
+    102,
+    116,
+    122,
+    130,
+    137,
+    143,
+    156,
+    168,
+    175,
+    183,
+    189,
+    197,
+    204,
+    212,
+    224,
+    231,
+    239,
+    245,
+    253,
+    259,
+    267,
+    278,
+    284,
+    290,
+    302,
+    314,
+    320,
+    328,
+    334,
+    342,
+    348,
+    354,
+    369,
+    376,
+    384,
+    391,
+    397
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14870,
+   "tokens_out": 6981,
+   "cost_usd": 0.0995,
+   "verdict": "Only after the fixes below. The changed segments omit the study period from five translated titles, shift several past-tense or hypothetical claims, and obscure what some glossary measures count.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41",
+    "F42",
+    "F43"
+   ]
   }
  ]
 }
