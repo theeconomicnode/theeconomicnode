@@ -1,293 +1,257 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "ja",
- "translation_sha256": "7fafdca678326e587af22c76d2d7c0a5cc3505500d1d747f1b8985c14c97c264",
- "source_sha256": "40963ea662a76273e5e20be471a975ec58a34f05c3795ccd4a6d91a0e1f81c94",
- "round": 2,
+ "translation_sha256": "8abc7023eeb54d0459c999664b32defd3d922a9c53c02a073c2909d9fa7452d5",
+ "source_sha256": "07e69e8974e928adf999f4ef603ca460f281f5a14e68f898785b1cb0da48eebb",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 95756,
- "tokens_in": 23826,
- "tokens_out": 11392,
- "cost_usd": 0.1616,
+ "bytes_sent": 191775,
+ "tokens_in": 51304,
+ "tokens_out": 11919,
+ "cost_usd": 0.2218,
  "usage": {
-  "prompt_tokens": 23826,
-  "completion_tokens": 11392,
-  "total_tokens": 35218,
+  "prompt_tokens": 51304,
+  "completion_tokens": 11919,
+  "total_tokens": 63223,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7776,
+   "reasoning_tokens": 7621,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The reviewed segments still contain material changes to the time period, the quantities being compared, and the scope of some explanations and limitations. Several chart texts also need clearer Japanese to stand on their own.",
+ "verdict": "Only after the fixes below. The Japanese needs to preserve the distinction between how often individual coins were moved and what share of existing bitcoin was moved. It also changes a few conditions and time references, and several chart texts need clearer wording to work on their own.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "In this standalone description, 「使われました」 is not glossed, so it can be read as spending on purchases rather than recorded movement. 「同年齢」 also leaves a general reader to infer what the age of a coin means.",
-   "fix": "最近は、少額のコイン（ビットコインの一つ一つのまとまり）が、2013–16年の作られてから同じ年数がたったコインより頻繁に使われました（動かされたという意味で、必ずしも支払いではありません）。使われたビットコインの量は減りましたが、その減少をコインの年齢でどこまで説明できるかは確定していません。"
+   "problem": "「少額のコイン」「同年齢のコイン」 leave a reader seeing only the description to guess what kind of coins these are and what their age means. The description names bitcoin only when it switches to the separate quantity finding.",
+   "fix": "最近は、ビットコインの少額のコイン（一つ一つのビットコインのかたまり）が、2013–16年の、作られてから同じ期間がたったコインより頻繁に使われました（動かされたという意味で、支払いとは限りません）。一方、使われたビットコインの量は減りました。その減少をコインの年齢でどこまで説明できるかは確定していません。"
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 6,
-   "problem": "「止まってはいません」 makes a claim about the current state, whereas “did not stop” reports what happened in the period examined.",
-   "fix": "すでに存在していたビットコインが使われるペースは落ちましたが、止まりませんでした。"
+   "segment": 21,
+   "problem": "「大半を説明できるか」 suggests explaining the bulk of the slowdown. Here “most of it” concerns whether aging explains more than half, not whether it explains a large majority.",
+   "fix": "すでに存在するビットコインについては、コインが古くなったことで鈍化の一部は説明できますが、過半を説明できるかどうかは確定していません。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 14,
-   "problem": "「使われ方の減少」 reads as a decline in the ways bitcoin was used, not a decline in the spending measure. 「約半分はそうかもしれません」 then leaves unclear what the half refers to.",
-   "fix": "ビットコインが使われる割合が下がったのは、単にコインが古くなったからでしょうか。その低下の約半分は、それで説明できるのかもしれません。これは手がかりであり、証明ではありません。"
+   "segment": 23,
+   "problem": "「少額のビットコインのコイン」 awkwardly nests two nouns and obscures the subject of the standalone title: separate pieces of bitcoin, each containing a small amount.",
+   "fix": "作られてから二年たったビットコインの少額コインは、2013–16年当時より最近のほうが頻繁に使われています"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 21,
-   "problem": "「かつてなく動かなくなっている」 can suggest that bitcoin has become immobile, rather than that less of it is moving. 「話の一部」「その大部分」 also obscure that the unresolved question is whether older coins explain most of the slowdown.",
-   "fix": "ビットコインの動きがこれまでになく少ないと読んだら、コインが単に古くなっただけではないかと考えてみてください。すでに存在するビットコインについては、それで鈍化の一部を説明できますが、大半を説明できるかどうかは確定していません。保有者が何をしているかについては、何も分かりません。"
+   "segment": 25,
+   "problem": "「コイン一枚当たり年約 +0.18」 does not state in the result itself that this is an extra number of uses, rather than the total rate. The standalone alt text should identify both the unit and the comparison.",
+   "fix": "折れ線グラフ。2014年から2026年まで、コインに含まれるビットコインの量別に、コイン一枚当たりの年間使用回数が、2013–16年の同じ年齢のコインと比べて何回多かったかを示します。0.01ビットコイン未満のコインでは、2018年からこの差がゼロを上回り、2023–25年には一枚当たり年約 +0.18回でした。それより大きいコインの差は、ゼロ付近かそれ以下にとどまっています。"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 23,
-   "problem": "The standalone title 「二年たった少額のコイン」 neither identifies the coins as bitcoin nor says what the two years are measured from.",
-   "fix": "作られてから二年の少額のビットコインのコインは、2013–16年より最近のほうが頻繁に使われています"
+   "segment": 30,
+   "problem": "「コイン一枚当たり年約 +0.18」 does not state in the result itself that this is an extra number of uses, rather than the total rate.",
+   "fix": "折れ線グラフ。2014年から2026年まで、コインに含まれるビットコインの量別に、コイン一枚当たりの年間使用回数が、2013–16年の同じ年齢のコインと比べて何回多かったかを示します。0.01ビットコイン未満のコインでは、2018年からこの差がゼロを上回り、2023–25年には一枚当たり年約 +0.18回でした。それより大きいコインの差は、ゼロ付近かそれ以下にとどまっています。"
   },
   {
    "id": "F6",
    "severity": "critical",
-   "segment": 66,
-   "problem": "「毎年使われた」 reads as spending measured separately in each year. “Per year” is the unit of the rate, not a requirement that the spending be measured over whole years.",
-   "fix": "既存のコインから使われたビットコインの年当たりの量を、それらのコインに含まれていたビットコインの量で割った値。"
+   "segment": 45,
+   "problem": "「古いコインはあまり動きません」 says old coins do not move much. “Older coins move less” makes a relative comparison by age, which is the reason an older mix can slow the overall rate.",
+   "fix": "しかし、コインは以前より古くなっており、古いコインほど動く頻度は低くなります。"
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 69,
-   "problem": "In 「より速く使われているからではなく、…に由来するのかもしれません」, the rejection of faster spending can be read as categorical, with only the alternative explanation hedged. The English presents the whole contrast as a possibility.",
-   "fix": "少額のコインの結果については、同じようなコインがより早く使われるようになったのではなく、どのような少額のコインが作られているかによって同じ結果が出た、という可能性があります。"
+   "severity": "major",
+   "segment": 47,
+   "problem": "In the standalone title, 「作られたビットコイン」 suggests newly issued bitcoin, and 「使われる頻度」 can suggest a count of moves. The chart concerns the share of bitcoin moved from already-created coins, not the frequency of moves of newly issued BTC.",
+   "fix": "以前の年に作られたコインに含まれるビットコインが使われた割合は、最近では2016–17年より低くなりました"
   },
   {
    "id": "F8",
    "severity": "critical",
-   "segment": 84,
-   "problem": "「その一年の後の数か月」 can mean the months after the first year ended. The English asks about a shift within the first year.",
-   "fix": "コインが作られてからの最初の一年のうち、使われる時期は最初の数週間から、その年の後半の数か月へと移りましたか？"
+   "segment": 49,
+   "problem": "「ビットコイン100のうち」 and 「ほぼ100」「約67」 leave the unit unstated in Japanese. These figures are amounts of bitcoin, not counts of separate coins.",
+   "fix": "その時点で存在したビットコイン100 BTC当たり、一年間に使われた量は、2016–17年にはほぼ100 BTC、2023–25年には約67 BTCでした。"
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 89,
-   "problem": "「ビットコインがどれだけ速く持ち主を替えるか」 makes bitcoin the agent that replaces its owners. The definition concerns the pace at which ownership passes between people.",
-   "fix": "これは、ほかで見かける<dfn>流通速度</dfn>（ビットコインの所有が人から人へ移るペース）の数字と同じものですか？"
+   "severity": "critical",
+   "segment": 54,
+   "problem": "「ビットコイン100のうち」 and 「ほぼ100」「約67」 leave the unit unstated in Japanese. These figures are amounts of bitcoin, not counts of separate coins.",
+   "fix": "その時点で存在したビットコイン100 BTC当たり、一年間に使われた量は、2016–17年にはほぼ100 BTC、2023–25年には約67 BTCでした。"
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 101,
-   "problem": "The cited-title translation 「大きなビットコインのコインほど多く使われます」 adds a graded claim: the larger the coin, the more it is spent. The English title makes a comparison about large coins, not a claim that spending rises at every size.",
-   "fix": "[ビットコインの高額のコインはより多く使われますが、その差は縮まりました]"
+   "severity": "major",
+   "segment": 59,
+   "problem": "「古いコインだけで」 can mean that the dashed line is calculated using only the old-coin subset. The counterfactual uses all age groups, keeps each group’s spending rate at its 2013–16 level, and varies only the age mix.",
+   "fix": "灰色の破線は、各年齢のコインが2013–16年と同じ頻度で使われ、年齢構成だけが変わったとした場合の値です。この仮定では、年齢構成の変化だけで低下の約半分を説明することになりますが、その割合は五分の二からほぼすべてまでの範囲にありえます。"
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 105,
-   "problem": "The cited-title translation 「大きなビットコインのコインほど多く使われます」 again adds a graded relationship across coin sizes that the English title does not state.",
-   "fix": "[ビットコインの高額のコインはより多く使われますが、その差は縮まりました]"
+   "severity": "major",
+   "segment": 69,
+   "problem": "「トランザクションの残り」 can sound like the remainder of the transaction itself, rather than the leftover amount the wallet returns as change.",
+   "fix": "ウォレットがトランザクションに必要な金額を差し引き、残りをおつりとして戻す方法の変化は、その一例です。"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 118,
-   "problem": "「古くなっただけの予測 M」 can be read as predicting that the coins got older. M predicts spending velocity using the quarter’s age mix and unchanged reference hazards.",
-   "fix": "年齢構成だけが変わった場合の使用速度の予測値 M（当該四半期の年齢構成 × H）"
+   "segment": 74,
+   "problem": "「完全な方法」 can mean a perfect or complete method, rather than the full account of how the study was carried out.",
+   "fix": "詳しい方法は<a href=\"#how-we-measured\">方法と全結果</a>に記載しています。"
   },
   {
    "id": "F13",
-   "severity": "major",
-   "segment": 125,
-   "problem": "In the final sentence, 「前の出力」 can mean the output immediately preceding another output. The outstanding reconciliation concerns the previous outputs referenced by transaction inputs, as in the earlier sentence.",
-   "fix": "四半期の境界、入力が参照する以前の出力、スナップショット全体をノードレベルで突き合わせる作業はまだ完了していません。"
+   "severity": "critical",
+   "segment": 84,
+   "problem": "「その年の後半の数か月」 introduces a second-half cutoff and can be read as the latter half of a calendar year. “Its later months” means later months of the coin’s first year, with no cutoff specified.",
+   "fix": "コインが作られてからの最初の一年のうち、使われる時期は最初の数週間から、それより後の月へと移ったのでしょうか？"
   },
   {
    "id": "F14",
    "severity": "major",
-   "segment": 140,
-   "problem": "「ビットコインのブロックチェーンの外で支払いを行う仕組み（セカンドレイヤー）」 equates any off-chain payment mechanism with a second layer. The English identifies payments on layers built on Bitcoin, with Lightning as an example.",
-   "fix": "<b>対象外のもの。</b>1,000 sats未満のコインは対象外です。ライトニングネットワークなど、ビットコインの上に構築され、支払いをブロックチェーンの外で処理する仕組み（セカンドレイヤー）での支払いも、記録には現れません。"
+   "segment": 88,
+   "problem": "「未使用トランザクション出力」 can be parsed as an output of an unused transaction. It is the output that is unspent. This is also the first use of the glossary term for a transaction output on the page.",
+   "fix": "（技術的には、トランザクションの未使用の出力（アウトプット）です）。"
   },
   {
    "id": "F15",
-   "severity": "major",
-   "segment": 182,
-   "problem": "「その本文と出力」 uses the fixed term for transaction outputs where the English refers to the results produced by the preview run.",
-   "fix": "公開されたことはなく、プレビュー版の本文と最初の実行結果は資料に残しています。"
+   "severity": "critical",
+   "segment": 98,
+   "problem": "「今後の改訂は…公開します」 reads as an unconditional statement about future revisions. The English gives a procedure if there is a later revision; it does not say one will occur.",
+   "fix": "今後、改訂があれば、このバージョンを残したまま、日付つきの新しいバージョンとして公開します。"
   },
   {
    "id": "F16",
-   "severity": "critical",
-   "segment": 188,
-   "problem": "「最初の実行は公開したまま」 says only that a run remains public and can point to the first, unpublished proxy run. The disclosure is that the original published results are retained unchanged alongside the corrected totals.",
-   "fix": "元の実行結果は公開時のまま残し、修正後の合計をその横に公開しています。"
+   "severity": "major",
+   "segment": 101,
+   "problem": "The bracketed translation of the cited title replaces the explicit 2014–25 period with 「この期間」, which depends on the reader reading the English alongside it. It also leaves the translated title’s coins unnamed as bitcoin coins.",
+   "fix": "<b>背景を示す研究：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25年、ビットコインの大きなコインはより多く使われましたが、最近はその差が縮まりました]。"
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 239,
-   "problem": "「使われるビットコインの量の低下」 specifies a decline in raw bitcoin volume. The percentages in this chart refer to the decline in the rate of spending from existing bitcoin, not to a decline in raw volume.",
-   "fix": "コインが古くなったことで、既存のビットコインが使われる割合の低下の37%から60%を説明できるかもしれません"
+   "severity": "major",
+   "segment": 105,
+   "problem": "The bracketed translation of the cited title again uses 「この期間」 instead of naming 2014–25 and leaves the translated title’s coins unnamed as bitcoin coins.",
+   "fix": "<span class=\"muted\">関連：<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25年、ビットコインの大きなコインはより多く使われましたが、最近はその差が縮まりました]。</span>"
   },
   {
    "id": "F18",
    "severity": "major",
-   "segment": 266,
-   "problem": "The heading 「古いコイン」 does not identify the coins as bitcoin. 「高い割合で使われている」 can also be read as a larger share of the coins being spent, rather than a larger share of the bitcoin they contain.",
-   "fix": "古いコインに含まれるビットコインは、以前より高い割合で使われています"
+   "segment": 141,
+   "problem": "「ほかの実行方法と幅」 does not identify what the width refers to and can suggest that the program was run differently. The disclosure is that the alternative analysis settings and the ranges of the estimates were new to the final run.",
+   "fix": "最終実行で新たに加わったのは、別の設定での分析と、推定値の範囲です。"
   },
   {
    "id": "F19",
    "severity": "major",
-   "segment": 267,
-   "problem": "「古いコインは以前より高い割合で使われています」 can introduce a finding about the fraction of coins spent. The percentages that follow measure the share of bitcoin in those coins that was spent.",
-   "fix": "古いコインに含まれるビットコインは、以前より高い割合で使われています。"
+   "segment": 150,
+   "problem": "「各出力は…を記録しました」 makes each output the thing that recorded the data. The scan recorded those attributes for each output.",
+   "fix": "各出力について、どの1,000 ブロック幅の区間で作られたか（区間は暦上の各四半期の開始時点で正確に分割）、どれだけのビットコインを含むか、どの四半期に使われたかを記録しました。"
   },
   {
    "id": "F20",
    "severity": "major",
-   "segment": 268,
-   "problem": "In a standalone chart title, 「新しいビットコイン」 can be read as newly issued bitcoin. The comparison is with bitcoin in recently created coins, which can contain bitcoin that already existed.",
-   "fix": "何年も使われていなかったビットコインが使われた割合は以前より高くなりましたが、作られて間もないコインに含まれるビットコインほど高くはありません"
+   "segment": 156,
+   "problem": "「実行前に定めた検証」 labels the section as validation. The English refers to the statistical test under P016c, distinct from the extraction validation checks discussed just above.",
+   "fix": "実行前に定めた検定"
   },
   {
    "id": "F21",
    "severity": "critical",
-   "segment": 270,
-   "problem": "「一年に使われたビットコインの量の割合」 can mean each age group’s share of all spending. The chart instead shows how much of the bitcoin in each age group was spent in a year.",
-   "fix": "三つの期間を比べる折れ線グラフです。コインが使われずにいた期間ごとに、そのコインに含まれるビットコインのうち一年間に使われた割合を示します。目盛りは格子線を一つ上がるごとに十倍になります。四年から八年使われていなかったコインでは、その割合は2013–16年に年約2%、2022–25年に年22%でした。"
+   "segment": 192,
+   "problem": "「二つの注意点を裏付けます」 reads as substantiating the cautions rather than providing support for them. The English says “support,” not that these results establish the cautions.",
+   "fix": "彼らの結果は、このページの二つの注意点を支持するものです。"
   },
   {
    "id": "F22",
-   "severity": "critical",
-   "segment": 278,
-   "problem": "The repeated alt text 「一年に使われたビットコインの量の割合」 leaves the denominator unclear and can be read as the age group’s share of all spending.",
-   "fix": "三つの期間を比べる折れ線グラフです。コインが使われずにいた期間ごとに、そのコインに含まれるビットコインのうち一年間に使われた割合を示します。目盛りは格子線を一つ上がるごとに十倍になります。四年から八年使われていなかったコインでは、その割合は2013–16年に年約2%、2022–25年に年22%でした。"
+   "severity": "major",
+   "segment": 192,
+   "problem": "「日付の付け方」 does not identify what is being dated. The contribution concerns sensitivity to how the creation times of outputs are determined.",
+   "fix": "この研究が加えるのは、その適用、年齢のグループ分けと出力の作成時点の特定方法に対する感度、そして別に分析した出力数ベースの結果です。"
   },
   {
    "id": "F23",
    "severity": "major",
-   "segment": 286,
-   "problem": "「まれな使われ方と一般的な使われ方」 suggests rare and common ways of using bitcoin. The scale lets very low and high spending rates fit on the same chart.",
-   "fix": "目盛りは格子線を一つ上がるごとに十倍になります。これにより、使われた割合がごく低い場合も高い場合も、一つのグラフに収められます。"
+   "segment": 193,
+   "problem": "「コインが時間とともにどう古くなってきたか」 omits the scope “on Bitcoin” from the description of what Unchained studied.",
+   "fix": "<a href=\"https://www.unchained.com/blog/geology-of-lost-coins\">Unchained</a> は、ビットコイン上のコインが時間とともにどう古くなってきたかを述べました。"
   },
   {
    "id": "F24",
-   "severity": "major",
-   "segment": 299,
-   "problem": "The bold chart title repeats 「二年たった少額のコイン」 without identifying bitcoin or saying what the age is measured from.",
-   "fix": "<b>作られてから二年の少額のビットコインのコインは、2013–16年より最近のほうが頻繁に使われています。</b>"
+   "severity": "critical",
+   "segment": 196,
+   "problem": "「それとも少なくなっているか」 can refer to an amount rather than frequency, and 「コインの全体が古くなっているか」 can sound as if every coin got older. The two questions are about spending frequency at a given age and whether the stock’s age mix shifted toward older coins.",
+   "fix": "一つ目は、ある年齢のコインが使われる頻度は以前より高いのか、低いのか。二つ目は、コイン全体の年齢構成が以前より古いほうに偏ったのか、という問いです。"
   },
   {
    "id": "F25",
-   "severity": "critical",
-   "segment": 300,
-   "problem": "「古いコインだけで、低下の約半分を説明することになります」 leaves the condition implicit and can read as a conclusion about the actual cause. 「古いコインが生じさせていたはずの値」 also makes the coins themselves the cause rather than identifying the modeled change in the age mix.",
-   "fix": "各年齢での使用頻度が変わらず、年齢構成だけが変わったとすると、低下の約半分が説明されることになります（範囲は39%から96%）。オレンジの線は、実際に起きたことです。灰色の破線は一つ目の比較です。各年齢のコインが2013–16年と同じ頻度で使われていたと仮定し、年齢構成の変化だけを反映させた場合の値を示します。"
+   "severity": "major",
+   "segment": 198,
+   "problem": "The heading 「少額のコイン」 does not name bitcoin, as required by the glossary. On its own it can be read as a statement about low-denomination currency.",
+   "fix": "ビットコインの少額コインは以前より頻繁に使われています"
   },
   {
    "id": "F26",
    "severity": "critical",
-   "segment": 302,
-   "problem": "「その割合は証拠からは決まりません」 can point back to 「各年齢のコインから使われるビットコインの割合」, making the usage rate itself sound unresolved. The English says the evidence does not settle the relative contributions of the two explanations.",
-   "fix": "動くビットコインの量については、結果はコインが古くなったこととも、各年齢で使われる割合が下がったこととも整合的です。ただし、低下のどの程度をそれぞれで説明できるかは、この証拠からは確定していません。"
+   "segment": 237,
+   "problem": "「使われる量は2016–17年より約18%低く」 makes 18% a fall in the absolute amount used. The fixed-age-mix comparison is for the annual rate relative to the existing stock.",
+   "fix": "二つ目：コインの年齢構成が2013–16年のままだったとしても、既存のビットコインのうち一年間に使われる割合は大きく下がっていたのでしょうか。その場合、その割合は2016–17年より約18%低くなっていたと推定され、低下率の範囲は1%から32%です。"
   },
   {
-   "id": "F37@r1",
+   "id": "F27",
+   "severity": "critical",
+   "segment": 241,
+   "problem": "「使われるビットコインの量の低下」 makes 37%–60% a share of the fall in absolute volume. The dots show a share of the fall in the rate at which existing bitcoin was used.",
+   "fix": "これは、既存のビットコインのうち一年間に使われる割合が低下した分のうち、コインが使われないまま長くたったことで説明されうる割合です。"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 247,
+   "problem": "「使われるビットコインの量の低下」 makes 37%–60% a share of the fall in absolute volume. The dots show a share of the fall in the rate at which existing bitcoin was used.",
+   "fix": "これは、既存のビットコインのうち一年間に使われる割合が低下した分のうち、コインが使われないまま長くたったことで説明されうる割合です。"
+  },
+  {
+   "id": "F29",
    "severity": "major",
-   "segment": 198,
-   "problem": "The heading「少額のコインは以前より頻繁に使われている」does not identify the coins as pieces of bitcoin when read on its own.",
-   "fix": "ビットコインでは、少額のコインが以前より頻繁に使われています"
+   "segment": 268,
+   "problem": "「ビットコインほど高くはありません」 grammatically compares the share spent with bitcoin itself. The chart title compares the share spent in two age groups.",
+   "fix": "何年も使われていなかったビットコインが使われた割合は、以前より高くなりましたが、作られて間もないコインに含まれるビットコインが使われた割合よりは低いままです"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 299,
+   "problem": "「少額のビットコインのコイン」 obscures the subject of the repeated chart title. In the line explanation, 「それより少なかった」 also leaves it unclear whether the comparison is of frequency or amount.",
+   "fix": "<b>作られてから二年たったビットコインの少額コインは、2013–16年当時より最近のほうが頻繁に使われています。</b>各線はコインの金額帯を一つずつ表します。ゼロより上なら、その金額帯のコインは2013–16年の同じ年齢のコインより頻繁に使われ、ゼロより下なら使用頻度が低かったことを示します。"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 300,
+   "problem": "The repeated title 「作られたビットコイン」「使われる頻度」 suggests issuance and the frequency of individual moves, rather than the share of bitcoin moved from the coins in scope.",
+   "fix": "<b>以前の年に作られたコインに含まれるビットコインが使われた割合は、最近では2016–17年より低くなりました。</b>"
   }
  ],
  "could_not_verify": [
-  "In segments 118 and 201, “the larger of the other sizes” could refer to the higher residual or to the larger coin-size class. The Japanese selects the higher residual; the supplied material does not independently verify that referent.",
-  "In segment 253, “which barely differ” does not unambiguously say whether the small differences apply only to the minimum-size settings or more broadly to the runs. The Japanese selects the minimum-size settings.",
-  "The supplied segments do not include the destination headings for the quoted chart and table titles in segments 234 and 182 or the linked measure in segment 360, so exact wording at those destinations could not be checked."
+  "The official Japanese title of the linked study in segments 101 and 105 was not supplied. The fixes give a translation of the quoted English title, not a verified match to the linked page’s title.",
+  "The supplied segments do not show a heading matching the chart title quoted in segment 234, so I could not verify the exact Japanese wording of the title it points to.",
+  "The rendered charts were not supplied. I could not verify the visual placement of labels or whether the scale described in segments 270, 278, and 286 changes by a factor of ten at each gridline, as the Japanese says."
  ],
- "responses": {
-  "F37@r1": "rejected: the English heading says only 'small coins' with no 'Bitcoin', and the section right below defines coins as separate pieces of bitcoin; the 'more often' wording is already fixed elsewhere."
- },
- "scope_segments": [
-  2,
-  5,
-  6,
-  9,
-  12,
-  13,
-  14,
-  15,
-  21,
-  23,
-  24,
-  48,
-  52,
-  57,
-  64,
-  66,
-  69,
-  78,
-  79,
-  84,
-  89,
-  101,
-  105,
-  118,
-  120,
-  125,
-  126,
-  134,
-  137,
-  140,
-  141,
-  150,
-  182,
-  184,
-  188,
-  201,
-  204,
-  206,
-  213,
-  214,
-  234,
-  239,
-  241,
-  246,
-  247,
-  252,
-  253,
-  266,
-  267,
-  268,
-  270,
-  278,
-  286,
-  299,
-  300,
-  302,
-  306,
-  308,
-  310,
-  360
- ]
+ "responses": {}
 }
