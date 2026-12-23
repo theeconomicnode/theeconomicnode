@@ -1,422 +1,411 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "vi",
- "translation_sha256": "6babc5bbf4818b5f2696218414f56e3b0e92cb3cec36ebf8c42d852b4915f5ac",
- "source_sha256": "40963ea662a76273e5e20be471a975ec58a34f05c3795ccd4a6d91a0e1f81c94",
- "round": 2,
+ "translation_sha256": "4cd790b0783641153a2e52a39707bea0551c218d1b9fa9a406d76dbb76e9f175",
+ "source_sha256": "07e69e8974e928adf999f4ef603ca460f281f5a14e68f898785b1cb0da48eebb",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 88909,
- "tokens_in": 20792,
- "tokens_out": 14410,
- "cost_usd": 0.1857,
+ "bytes_sent": 196052,
+ "tokens_in": 48724,
+ "tokens_out": 12555,
+ "cost_usd": 0.223,
  "usage": {
-  "prompt_tokens": 20792,
-  "completion_tokens": 14410,
-  "total_tokens": 35202,
+  "prompt_tokens": 48724,
+  "completion_tokens": 12555,
+  "total_tokens": 61279,
   "prompt_tokens_details": {
    "cached_tokens": 10691,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7941,
+   "reasoning_tokens": 6337,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Several segments blur the distinction between how often individual coins moved and what share of the existing bitcoin moved. The standalone texts also need clearer wording for coin size and on-chain movement. The chart scale in segments 270 and 278 should be checked against the axis before publication.",
+ "verdict": "Only after the fixes below. The translation changes a bootstrap setting and risks misrepresenting what several headlines, chart labels and captions measure. The main distinctions to restore are spending frequency versus amount, a change in the mix of coin ages versus a change at each age, and coin movements versus payments or people.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 2,
-   "problem": "“Coin nhỏ” does not identify Bitcoin or explain what makes a coin small in this standalone description. “Lượng bitcoin được chi tiêu giảm” also turns a comparison with the earlier period into a statement of decline.",
-   "fix": "Gần đây, các coin chứa ít bitcoin được chi tiêu (tức được chuyển đi) thường xuyên hơn các coin cùng tuổi trong giai đoạn 2013–16. Tổng lượng bitcoin được chi tiêu lại ít hơn; chưa xác định được độ tuổi của các coin giải thích bao nhiêu phần của chênh lệch này."
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “được chi tiêu” can be read as being used to make purchases. The study counts movements, including those that are not payments.",
+   "fix": "Bitcoin được chi tiêu (tức được chuyển đi, không nhất thiết để thanh toán) nhiều hơn hay ít hơn trước đây?"
   },
   {
    "id": "F2",
-   "severity": "major",
-   "segment": 5,
-   "problem": "At the first technical use of “được chi tiêu,” the translation says it is not always a payment but does not say what it is: movement recorded on Bitcoin's public record.",
-   "fix": "Với Bitcoin, bạn có thể kiểm tra một phần nhận định ấy, vì mỗi lần một coin (một phần bitcoin riêng biệt) được chi tiêu, tức được chuyển đi, đều được ghi lại công khai, dù không phải lần nào cũng là một khoản thanh toán."
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Được chi tiêu nhiều hơn” can mean a larger amount of bitcoin, but the first comparison is about how often coins moved. “Tuổi giải thích bao nhiêu” also leaves unclear that the unresolved question is how much the older mix of coins explains the drop.",
+   "fix": "Gần đây, các coin chứa ít bitcoin được chi tiêu (tức được chuyển đi) thường xuyên hơn các coin cùng tuổi trong giai đoạn 2013–16. Tính chung, lượng bitcoin được chuyển đi ít hơn; chưa xác định được các coin lâu năm hơn giải thích bao nhiêu phần của mức giảm."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 13,
-   "problem": "“Lượng bitcoin hiện có” and especially “hiện có lúc này” can make today's supply the denominator. The comparison is with the supply in each respective period. “Chỉ” adds emphasis absent from the English.",
-   "fix": "Trong giai đoạn 2016–17, lượng bitcoin được chi tiêu trong một năm tương đương gần như toàn bộ lượng bitcoin tồn tại khi đó; gần đây, lượng được chi tiêu trong một năm tương đương khoảng hai phần ba lượng bitcoin tồn tại trong cùng thời kỳ."
+   "severity": "major",
+   "segment": 4,
+   "problem": "As a heading, “được chi tiêu” can make the question sound as though it is about purchases rather than recorded movements.",
+   "fix": "Bitcoin được chi tiêu (tức được chuyển đi, không nhất thiết để thanh toán) nhiều hơn hay ít hơn trước đây?"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 21,
-   "problem": "“Các coin … đã già đi” uses human ageing language rather than elapsed time since creation. “Một phần của câu chuyện” then leaves unclear what age explains and what remains unsettled.",
-   "fix": "Khi bạn đọc rằng bitcoin đang di chuyển ít hơn bao giờ hết, hãy hỏi liệu có phải chỉ vì các coin đã tồn tại lâu hơn hay không. Với lượng bitcoin hiện có, yếu tố này giải thích một phần mức chậm lại, nhưng chưa xác định được liệu nó có giải thích phần lớn mức chậm lại hay không. Kết quả này không cho biết từng người nắm giữ làm gì."
+   "segment": 9,
+   "problem": "“Các coin bitcoin nhỏ” leaves a standalone reader to guess whether “nhỏ” refers to a kind of coin or to the amount of bitcoin in each piece.",
+   "fix": "<b>Gần đây, các coin chứa ít bitcoin được chi tiêu (tức được chuyển đi) thường xuyên hơn các coin cùng tuổi trong giai đoạn 2013–16, dù tính chung lượng bitcoin được chi tiêu ít hơn; nguyên nhân chưa xác định.</b>"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 22,
-   "problem": "“Một phần lớn hơn tiền của bạn” does not clearly express a larger share of your money. In the parenthesis, “Nó đếm coin” leaves it unclear what does the counting.",
-   "fix": "Nếu tỷ trọng tiền của bạn nằm trong các khoản tiết kiệm lâu năm tăng lên, tiền của bạn xét chung sẽ lưu chuyển chậm hơn, ngay cả khi bạn vẫn tiêu tiền mặt trong ví y như trước. Hồ sơ công khai của Bitcoin cho biết mỗi coin được tạo ra khi nào, nên có thể kiểm tra điều này. (Phép kiểm tra đếm coin, không đếm người: khi một coin được chuyển giữa các ví của chính bạn, tuổi của coin đó được tính lại từ đầu.)"
+   "segment": 12,
+   "problem": "“Các coin bitcoin nhỏ” does not explain what makes the coins small in this reusable summary.",
+   "fix": "Gần đây, các coin chứa ít bitcoin được chi tiêu (tức được chuyển đi) thường xuyên hơn các coin cùng tuổi trong giai đoạn 2013–16, dù tính chung lượng bitcoin được chi tiêu ít hơn; nguyên nhân chưa xác định."
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 23,
-   "problem": "In this standalone title, “coin bitcoin nhỏ hai năm tuổi … được chi tiêu” leaves readers to infer both that size means the bitcoin in each coin and that spending means movement, not necessarily a purchase.",
-   "fix": "Gần đây, các coin chứa ít bitcoin được chi tiêu (chuyển đi) ở tuổi hai năm thường xuyên hơn so với giai đoạn 2013–16"
+   "segment": 14,
+   "problem": "“Các coin già đi” sounds like the coins themselves deteriorate. The question is whether spending slowed because the coins in the stock had been in existence longer.",
+   "fix": "Mức chi tiêu giảm có phải chỉ vì các coin đã tồn tại lâu hơn không? Có lẽ điều đó giải thích khoảng một nửa mức giảm. Đó là một gợi ý, không phải bằng chứng."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 25,
-   "problem": "“Nhiều hơn bao nhiêu lần” can mean how many times as often, but the chart shows an absolute difference in the number of spends per coin per year.",
-   "fix": "Biểu đồ đường từ năm 2014 đến năm 2026, cho thấy chênh lệch về số lần chi tiêu (chuyển đi) mỗi năm tính trên mỗi coin so với các coin cùng tuổi trong giai đoạn 2013–16, theo lượng bitcoin trong mỗi coin. Với các coin dưới 0,01 bitcoin, chênh lệch dương từ năm 2018 và vào khoảng +0,18 lần trên mỗi coin mỗi năm trong giai đoạn 2023–25; với các coin lớn hơn, chênh lệch vẫn quanh hoặc dưới mức không."
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Kết quả về coin nhỏ còn mỏng” is an opaque calque. The weakness concerns the evidence for the result, not the amount of data or the size of the observed difference.",
+   "fix": "Bằng chứng cho kết quả về các coin chứa ít bitcoin còn yếu: kết quả chỉ vừa đủ vượt qua phép kiểm tra mà chúng tôi dùng để loại trừ khả năng kết quả là do may rủi."
   },
   {
    "id": "F8",
    "severity": "critical",
-   "segment": 30,
-   "problem": "“Nhiều hơn bao nhiêu lần” can mean a multiple of the earlier rate rather than the absolute difference in annual spends per coin.",
-   "fix": "Biểu đồ đường từ năm 2014 đến năm 2026, cho thấy chênh lệch về số lần chi tiêu (chuyển đi) mỗi năm tính trên mỗi coin so với các coin cùng tuổi trong giai đoạn 2013–16, theo lượng bitcoin trong mỗi coin. Với các coin dưới 0,01 bitcoin, chênh lệch dương từ năm 2018 và vào khoảng +0,18 lần trên mỗi coin mỗi năm trong giai đoạn 2023–25; với các coin lớn hơn, chênh lệch vẫn quanh hoặc dưới mức không."
+   "segment": 16,
+   "problem": "“Một người chuyển coin của chính mình cũng được tính” makes the person the thing being counted. The study counts the move.",
+   "fix": "<b>Điều này không cho thấy:</b> ai đã di chuyển các coin, hay vì sao. Chi tiêu nghĩa là di chuyển, <a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">không nhất thiết là trả tiền</a>, và việc một người chuyển coin của chính mình cũng được tính."
   },
   {
    "id": "F9",
-   "severity": "major",
-   "segment": 47,
-   "problem": "“Được tạo ra từ những năm trước” can be read as creation starting in earlier years and continuing since then. “Được chi tiêu ít thường xuyên hơn” also leaves this standalone title open to a reading about purchases.",
-   "fix": "Gần đây, bitcoin được tạo ra trong các năm trước được chi tiêu (chuyển đi) với tỷ lệ thấp hơn so với giai đoạn 2016–17"
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Không cho biết từng người nắm giữ làm gì” can mean only that the study cannot report what each holder does individually. The English says it reveals nothing about what any holder does.",
+   "fix": "Kết quả này không cho biết gì về hành vi của bất kỳ người nắm giữ nào."
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 49,
-   "problem": "“100 bitcoin đã có sẵn trong từng giai đoạn” can make the total supply over each multiyear comparison period the denominator. The chart gives a one-year spending figure per 100 bitcoin in existence. “Coin già hơn” also uses human ageing language.",
-   "fix": "Biểu đồ đường từ năm 2012 đến năm 2026 cho thấy tỷ lệ bitcoin được chi tiêu giảm. Cứ mỗi 100 bitcoin đã tồn tại, gần 100 được chi tiêu (tức được chuyển đi, không nhất thiết để thanh toán) trong một năm ở giai đoạn 2016–17, và khoảng 67 ở giai đoạn 2023–25. Việc các coin đã tồn tại lâu hơn giải thích một phần mức giảm. Biểu đồ chỉ xét coin."
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Được chi tiêu … ở tuổi hai năm … so với giai đoạn” attaches the age to the act of spending and leaves the comparison group implicit in the standalone chart title.",
+   "fix": "Gần đây, các coin hai năm tuổi chứa ít bitcoin được chi tiêu (tức được chuyển đi) thường xuyên hơn so với các coin cùng tuổi trong giai đoạn 2013–16"
   },
   {
    "id": "F11",
-   "severity": "critical",
-   "segment": 54,
-   "problem": "“100 bitcoin đã có sẵn trong từng giai đoạn” can be read as the supply over the entire multiyear period, rather than the existing supply against which one year's spending is measured. “Coin già hơn” uses human ageing language.",
-   "fix": "Biểu đồ đường từ năm 2012 đến năm 2026 cho thấy tỷ lệ bitcoin được chi tiêu giảm. Cứ mỗi 100 bitcoin đã tồn tại, gần 100 được chi tiêu (tức được chuyển đi, không nhất thiết để thanh toán) trong một năm ở giai đoạn 2016–17, và khoảng 67 ở giai đoạn 2023–25. Việc các coin đã tồn tại lâu hơn giải thích một phần mức giảm. Biểu đồ chỉ xét coin."
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Mỗi đường là một kích cỡ coin” can suggest physical size or one exact denomination. The lines represent groups by how much bitcoin each coin contains. “+0,21 mỗi năm trên mỗi coin” also leaves the event being counted unstated.",
+   "fix": "<b>Cách đọc biểu đồ:</b> mỗi đường biểu thị một nhóm coin theo lượng bitcoin trong mỗi coin. Đường nằm trên mức không nghĩa là các coin trong nhóm được chi tiêu (tức được chuyển đi) thường xuyên hơn các coin cùng tuổi trong giai đoạn 2013–16. Đường của nhóm chứa ít bitcoin nằm trên mức không trong mọi năm kể từ 2018 (năm 2025, chênh lệch là +0,21 lần chi tiêu trên mỗi coin mỗi năm). Các chấm rỗng biểu thị năm 2026, với số liệu chỉ đến ngày 11 tháng 12."
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 70,
-   "problem": "“Với mức chậm lại, các coin bị mất vẫn già đi” is a calque that obscures the mechanism: the measured age of lost coins keeps increasing without anyone choosing it.",
-   "fix": "Một điểm cần xét khi giải thích mức chậm lại là tuổi của các coin bị mất vẫn tăng mà không do ai lựa chọn; một điểm khác là việc lấy giai đoạn 2013–16 làm mốc đưa thói quen của thời kỳ đó vào phép so sánh."
+   "segment": 43,
+   "problem": "“Các coin hiện có” can mean coins still in existence today. This source line refers to coins already in existence at the start of each period, and “là coin, không phải con người” leaves the object of the count unclear.",
+   "fix": "Nguồn: The Economic Node. Chỉ tính những coin đã tồn tại vào đầu mỗi kỳ; không đếm người."
   },
   {
    "id": "F13",
    "severity": "major",
-   "segment": 73,
-   "problem": "“Coin cũ” can mean used or obsolete coins, and “các coin già đi” uses human ageing language. The distinction here is between a change in frequency at a given age and the coins simply being older.",
-   "fix": "Các coin mới có xu hướng được chi tiêu nhanh; các coin đã tồn tại lâu hiếm khi được chuyển đi. […] Cách đó tách thay đổi về tần suất chi tiêu ở cùng độ tuổi khỏi việc các coin đơn thuần đã tồn tại lâu hơn."
+   "segment": 45,
+   "problem": "“Các coin hiện có” can read as coins still unspent today, even though the historical rates concern coins already in existence at the start of each measurement period. “Các coin già” is also unclear about the time being measured.",
+   "fix": "Nếu đếm từng coin, các coin đã tồn tại vào đầu mỗi kỳ được chi tiêu ít thường xuyên hơn trước: khoảng 60 lần chi tiêu mỗi năm trên mỗi 100 coin trong giai đoạn 2016–17 và khoảng 47 lần trong giai đoạn 2023–25. Thoạt nhìn, đó chỉ là mức chậm lại. Nhưng các coin trong lượng tồn cũng có độ tuổi cao hơn, và những coin đã tồn tại lâu hơn ít được chuyển đi hơn."
   },
   {
    "id": "F14",
-   "severity": "critical",
-   "segment": 85,
-   "problem": "“Một giai đoạn chưa ai quan sát được” describes a period no one has been able to observe. The qualification is that no one has yet seen the data for the proposed test. “Coin già đi” also substitutes human ageing language for the age of the coin stock.",
-   "fix": "Nếu kiểm tra bằng dữ liệu của nửa đầu năm 2027, dữ liệu mà chưa ai xem, liệu độ tuổi cao hơn của các coin có giải thích được ít nhất một nửa mức chậm lại không?"
+   "severity": "major",
+   "segment": 51,
+   "problem": "“Chỉ theo độ tuổi” can be read as a breakdown by age. The line instead estimates what would happen if only the age mix changed.",
+   "fix": "Chỉ thay đổi cơ cấu độ tuổi"
   },
   {
    "id": "F15",
    "severity": "major",
-   "segment": 94,
-   "problem": "“Tỷ lệ do coin già đi giải thích” uses human ageing language and leaves the denominator implicit; “khiến kết quả thành chưa xác định” obscures that the correction changed the outcome classification.",
-   "fix": "Việc xác định chính xác những coin nào đã tồn tại vào đầu mỗi giai đoạn làm giảm phần mức chậm lại được giải thích bởi độ tuổi cao hơn của các coin, từ khoảng ba phần tư xuống khoảng một nửa, và đưa kết quả vào loại chưa xác định."
+   "segment": 52,
+   "problem": "“Độ tuổi như giai đoạn 2013–16” does not say what is kept the same: the distribution of coins across ages, not the age of each coin.",
+   "fix": "Giữ nguyên cơ cấu độ tuổi của giai đoạn 2013–16"
   },
   {
    "id": "F16",
    "severity": "major",
-   "segment": 105,
-   "problem": "“Các coin thuộc nhóm nhỏ nhất di chuyển nhiều hơn” can mean they moved more often, erasing the question's contrast between how much the smallest groups moved and how often small coins moved relative to an age-based expectation.",
-   "fix": "Mức độ dịch chuyển tăng lên sau năm 2022 ở các nhóm coin chứa ít bitcoin nhất có phải là cùng một thay đổi với việc các coin chứa ít bitcoin được chi tiêu thường xuyên hơn mức dự kiến nếu chỉ xét độ tuổi không?"
+   "segment": 56,
+   "problem": "“Chỉ theo độ tuổi” suggests an age breakdown rather than an estimate in which only the age mix changes.",
+   "fix": "Chỉ thay đổi cơ cấu độ tuổi"
   },
   {
    "id": "F17",
-   "severity": "critical",
-   "segment": 118,
-   "problem": "Although the calculation is introduced as being by age band, “tổng giá trị của các đầu ra tồn tại vào đầu quý đó” can be read as the total across all age bands. The numerator and denominator are for the same band.",
-   "fix": "Với mỗi nhóm tuổi, vận tốc chi tiêu theo quý của lượng tồn hiện có được tính như sau: 4 × (giá trị được chi tiêu trong quý từ các đầu ra thuộc nhóm đó đã tồn tại vào đầu quý) ÷ (tổng giá trị đầu quý của chính các đầu ra thuộc nhóm đó)."
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Độ tuổi như giai đoạn 2013–16” leaves unclear that the age mix, not individual coin ages, is held fixed.",
+   "fix": "Giữ nguyên cơ cấu độ tuổi của giai đoạn 2013–16"
   },
   {
    "id": "F18",
-   "severity": "major",
-   "segment": 118,
-   "problem": "“Tỷ lệ chi tiêu theo nhóm tuổi” drops the conditional meaning of “hazards,” particularly when it later refers to the current-quarter and reference rates without the English gloss.",
-   "fix": "Ở các chỗ tương ứng, dùng “tỷ suất chi tiêu có điều kiện theo nhóm tuổi (hazard)”, “tỷ suất chi tiêu có điều kiện theo nhóm tuổi của quý này” và “tỷ suất chi tiêu có điều kiện dùng làm mốc”."
+   "severity": "critical",
+   "segment": 59,
+   "problem": "“Riêng các coin già hơn sẽ giải thích” can read as a future prediction. The estimate of half the fall is conditional on spending frequencies at each age staying at their 2013–16 levels.",
+   "fix": "Đường xám đứt nét biểu thị mức chi tiêu ước tính nếu các coin ở mỗi độ tuổi vẫn được chi tiêu thường xuyên như trong giai đoạn 2013–16. Theo giả định đó, riêng thay đổi về cơ cấu độ tuổi sẽ giải thích khoảng một nửa mức giảm, dù tỷ phần này có thể từ hai phần năm đến gần như toàn bộ."
   },
   {
    "id": "F19",
-   "severity": "critical",
-   "segment": 118,
-   "problem": "“Mọi lượng tồn đã công bố từ năm 2010” can date the publications from 2010 rather than dating the stock measurements. “Các khoản chi tiêu” can also suggest purchases rather than previously spent outputs that the loader failed to deduct.",
-   "fix": "Phiên bản 2.1: trình nạp đã đóng băng không trừ các đầu ra đã được chi tiêu trong năm 2009, nên mọi số liệu đã công bố về lượng tồn của các kỳ từ năm 2010 trở đi đều tính cả 352.633 BTC đã được chi tiêu và vượt quá lượng phát hành theo lịch."
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Riêng việc già đi” does not tell the reader what this column varies: the age mix of the stock, with spending rates by age held fixed.",
+   "fix": "Chỉ thay đổi cơ cấu độ tuổi"
   },
   {
    "id": "F20",
    "severity": "major",
-   "segment": 118,
-   "problem": "“Điểm bắt đầu của ngăn” fails to identify the creation-bin proxy as using the start of the previously defined group of blocks.",
-   "fix": "Lần chạy đầu tiên dùng phép xấp xỉ lấy thời điểm bắt đầu nhóm khối làm mốc."
+   "segment": 64,
+   "problem": "“Độ tuổi giữ cố định” implies that each coin's age is frozen. The comparison holds the mix of ages fixed.",
+   "fix": "Giữ nguyên cơ cấu độ tuổi"
   },
   {
    "id": "F21",
-   "severity": "critical",
-   "segment": 118,
-   "problem": "“Bootstrap khối-quý 95%” does not clearly identify the 95% interval or what is resampled. “Không phải lấy mẫu từ tổng thể” does not clearly state what the intervals do not measure.",
-   "fix": "Dùng “khoảng 95% theo bootstrap với mỗi khối là một quý: 0,39–0,96” và “khi bootstrap dùng các khối gồm bốn quý”. Kết câu bằng: “Các khoảng ước lượng cho thấy kết quả phụ thuộc ra sao vào những quý cụ thể được đưa vào phân tích, chứ không phản ánh biến thiên do lấy mẫu từ tổng thể.”"
+   "severity": "major",
+   "segment": 67,
+   "problem": "“Các coin hiện có” can be read as coins still in existence today, not coins already in existence at the start of each period.",
+   "fix": "Nguồn: The Economic Node. Chỉ tính những coin đã tồn tại vào đầu mỗi kỳ; không đếm người."
   },
   {
    "id": "F22",
-   "severity": "critical",
-   "segment": 120,
-   "problem": "“Vận tốc giá trị” does not identify the spending rate measured by bitcoin value, as opposed to output count. “Khoảng ước lượng từ thấp hơn hẳn đến cao hơn hẳn một nửa” also leaves it unclear that the interval is for the share of the fall explained by age.",
-   "fix": "Cả hai kết quả tính theo giá trị bitcoin đều chưa xác định (độ tuổi cao hơn của các coin giải thích khoảng một nửa mức giảm của vận tốc chi tiêu tính theo giá trị bitcoin, với khoảng ước lượng cho tỷ phần được giải thích trải từ thấp hơn nhiều đến cao hơn nhiều so với một nửa; vận tốc theo cơ cấu cố định thấp hơn khoảng 18%, với khoảng ước lượng nằm ở cả hai phía của ngưỡng 25%)."
+   "severity": "major",
+   "segment": 69,
+   "problem": "The construction “có thể xuất phát từ việc loại coin nhỏ nào … chứ không phải” is difficult to parse and can sound as if faster spending is ruled out. The English offers a competing hypothesis.",
+   "fix": "Một khả năng là kết quả về các coin chứa ít bitcoin phản ánh những loại coin đang được tạo ra, chứ không nhất thiết là các coin tương tự được chi tiêu nhanh hơn."
   },
   {
    "id": "F23",
    "severity": "major",
-   "segment": 120,
-   "problem": "“Điểm bắt đầu của ngăn” does not tell the reader what the proxy used, and “một bản ghi hiệu chỉnh trên dữ liệu đầu quý chính xác” does not clearly say that the correction used exact quarter-start data.",
-   "fix": "Một phép kiểm tra đã đóng băng (P016c), không áp dụng làm mù; lần chạy đầu tiên dùng phép xấp xỉ lấy thời điểm bắt đầu nhóm khối làm mốc và được thay thế bằng bản ghi hiệu chỉnh dùng dữ liệu chính xác về lượng tồn đầu quý. Cả hai đều được công bố."
+   "segment": 101,
+   "problem": "The bracketed translation of the cited title omits “In 2014–25,” so the translated title loses the period of the finding. “Các coin lớn” also does not identify bitcoin in the translated title.",
+   "fix": "[Trong giai đoạn 2014–25, các coin chứa nhiều bitcoin được chi tiêu nhiều hơn, nhưng gần đây mức chênh lệch đã thu hẹp]"
   },
   {
    "id": "F24",
-   "severity": "critical",
-   "segment": 120,
-   "problem": "“Các ngưỡng được đặt … so với các ngưỡng 0,5, 0,75 và +0,05” makes it sound as though the chosen thresholds were compared with a second set. These are the thresholds chosen after seeing the exploratory estimates.",
-   "fix": "Các ngưỡng tương ứng là 0,5, 0,75 và +0,05. Chúng được đặt sau khi nhóm nghiên cứu đã thấy các ước lượng từ phân tích khám phá, lần lượt khoảng 0,7, 0,85 và +0,18 (chính giao thức đã nêu điều này)."
+   "severity": "major",
+   "segment": 105,
+   "problem": "The bracketed title omits the period “In 2014–25” and leaves “các coin lớn” unidentified as bitcoin coins.",
+   "fix": "[Trong giai đoạn 2014–25, các coin chứa nhiều bitcoin được chi tiêu nhiều hơn, nhưng gần đây mức chênh lệch đã thu hẹp]"
   },
   {
    "id": "F25",
-   "severity": "major",
-   "segment": 121,
-   "problem": "“Riêng việc già đi” and “sẽ dự đoán” make the definition sound like a forecast of ageing. It describes a counterfactual calculation: apply the earlier age-specific spending rates to the later mix.",
-   "fix": "“Chỉ tính thay đổi về cơ cấu độ tuổi” là mức chi tiêu dự tính nếu áp dụng các tỷ lệ chi tiêu theo độ tuổi của giai đoạn 2013–16 cho cơ cấu độ tuổi của một giai đoạn sau; “cơ cấu cố định” là phép tính ngược lại, áp dụng các tỷ lệ của giai đoạn sau cho cơ cấu độ tuổi của giai đoạn 2013–16; “phần dư” là mức thực tế trừ đi mức dự tính khi chỉ tính thay đổi về cơ cấu độ tuổi."
+   "severity": "critical",
+   "segment": 118,
+   "problem": "“Bootstrap với mỗi khối là một quý” inserts a one-quarter block length. The English says “quarter-block bootstrap,” and segment 124 specifies that the primary rule used blocks of two quarters.",
+   "fix": "tỷ lệ H1 0,54 (khoảng ước lượng 95% từ bootstrap theo khối gồm hai quý: 0,39–0,96; ngưỡng cận dưới ≥ 0,5)"
   },
   {
    "id": "F26",
    "severity": "major",
-   "segment": 125,
-   "problem": "“Nhóm khối chứa thời điểm tạo đầu ra” makes the matching key sound like a timestamp contained in a block group. The key is the group of blocks in which the output was created.",
-   "fix": "Số dư cuối của lần quét được đối chiếu với một bản chụp trạng thái UTXO tại khối 979.718, theo nhóm khối mà đầu ra được tạo trong đó, kích thước của đầu ra và cờ coinbase (giao dịch tạo coin mới của mỗi khối)."
+   "segment": 120,
+   "problem": "“Kết quả về số đếm” does not identify what was counted, and “chênh lệch … không thể phân biệt với không” is an opaque rendering of a difference not distinguishable from zero.",
+   "fix": "<b>Kết quả không đồng nhất: kết quả tính theo số đầu ra được ủng hộ vừa đủ theo quy tắc định trước (các đầu ra dưới 0,01 BTC được chi tiêu thường xuyên hơn mức dự đoán từ tỷ lệ chi tiêu theo độ tuổi trong giai đoạn 2013–16; với các nhóm đầu ra lớn hơn, không phân biệt được chênh lệch này với mức không); cả hai kết quả tính theo giá trị bitcoin đều chưa xác định (độ tuổi cao hơn của các coin giải thích khoảng một nửa mức giảm của vận tốc chi tiêu tính theo giá trị bitcoin, với khoảng ước lượng cho tỷ phần được giải thích trải từ thấp hơn nhiều đến cao hơn nhiều so với một nửa; vận tốc theo cơ cấu cố định thấp hơn khoảng 18%, với khoảng ước lượng nằm ở cả hai phía của ngưỡng 25%).</b>"
   },
   {
    "id": "F27",
    "severity": "major",
-   "segment": 150,
-   "problem": "“Ngăn 1.000 khối nơi nó được tạo ra” makes an analytical grouping sound like a storage location. “Lượng tồn tại mỗi thời điểm” also obscures that this is the stock at each quarter opening.",
-   "fix": "<b>Cách trích xuất:</b> một lượt duyệt qua mọi giao dịch. Với mỗi đầu ra, ghi lại nhóm 1.000 khối mà đầu ra được tạo trong đó, kích thước của đầu ra và quý mà đầu ra được chi tiêu. Các nhóm khối được tách đúng tại thời điểm bắt đầu mỗi quý theo lịch. Lượng tồn đầu mỗi quý và mức chi tiêu trong quý được tính từ các bản ghi này."
+   "segment": 124,
+   "problem": "“Vòng lặp có hạt giống cố định” is a literal calque that obscures the random-number seed used in the resampling. “Khối hai quý đã đóng băng” also assigns the freeze to the blocks rather than the rule specifying their length.",
+   "fix": "Use “trong cùng vòng lặp lấy mẫu có giá trị khởi tạo cố định cho bộ sinh số ngẫu nhiên” and “với các khối hai quý theo quy tắc đã đóng băng”, respectively."
   },
   {
    "id": "F28",
-   "severity": "major",
-   "segment": 187,
-   "problem": "“Việc coin già đi trông như giải thích được nó rõ ràng hơn” uses human ageing language and obscures what the flawed run appeared to show. “Kết quả trở thành chưa xác định” should clearly identify the revised outcome class.",
-   "fix": "Điều đó khiến mức chậm lại có vẻ lớn hơn và có vẻ rõ ràng hơn rằng độ tuổi cao hơn của các coin giải thích khoảng ba phần tư mức chậm lại. Khi chúng tôi xác định chính xác những coin nào đã tồn tại vào đầu mỗi giai đoạn, tỷ phần được giải thích giảm xuống khoảng một nửa, và kết quả chuyển sang loại chưa xác định."
+   "severity": "critical",
+   "segment": 125,
+   "problem": "In “dấu thời gian trong phần đầu khối, vốn không phải lúc nào cũng tăng”, “vốn” can attach to the block headers. The validation limitation is specifically that the timestamps need not increase with block height.",
+   "fix": "Ranh giới quý được xác định từ dấu thời gian ở phần đầu các khối. Các dấu thời gian này không phải lúc nào cũng tăng theo chiều cao khối."
   },
   {
    "id": "F29",
    "severity": "critical",
-   "segment": 188,
-   "problem": "“Giá trị được chi tiêu trong một năm chuyển từ 0,99 sang 1,01” reads as an absolute value instead of a ratio to the existing stock. “Đếm lượng chi tiêu … nhưng chia cho một giai đoạn” also fails to identify the duration used in the denominator.",
-   "fix": "Sau khi loại phần đó, tỷ phần mức chậm lại được giải thích bởi độ tuổi cao hơn của các coin chuyển từ 0,539 sang 0,542, còn tỷ lệ giữa giá trị bitcoin được chi tiêu trong một năm và giá trị lượng tồn chuyển từ 0,99 lên 1,01 trong giai đoạn 2016–17 và từ 0,63 lên 0,64 trong giai đoạn 2023–25. […] Chúng tôi cũng phát hiện rằng số liệu năm 2026 đã tính lượng chi tiêu đến ngày 11 tháng 12 nhưng lại chia cho độ dài của khoảng thời gian kết thúc vào ngày 6 tháng 12; các số liệu đó được hiệu chỉnh bên dưới."
+   "segment": 133,
+   "problem": "“Ngưỡng … không đạt và cũng không bị bác bỏ” makes the decision rule sound as if it were itself tested. The lower bound does not clear the rule, but the interval does not rule out a share of at least half. “Vận tốc giá trị” also omits that this is spending velocity.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-N1\">Phát hiện 3</a> · Phân loại · <b>Chưa xác định</b></span><br>Mô hình chỉ tính thay đổi về cơ cấu độ tuổi dự đoán mức thay đổi đó giải thích 0,54 (0,39–0,96) của mức giảm vận tốc chi tiêu theo giá trị từ giai đoạn 2016–17 đến giai đoạn 2023–25. Cận dưới không đạt ngưỡng ít nhất 0,5, nhưng khoảng ước lượng cũng không loại trừ tỷ phần từ một nửa trở lên; ước lượng điểm đạt ít nhất một nửa trong 12 trên 27 phương án phân tích."
   },
   {
    "id": "F30",
    "severity": "major",
-   "segment": 194,
-   "problem": "“Bitcoin được chi tiêu ít đi” can read as less purchasing, while “các coin đã già đi” uses human ageing language. The heading contrasts less movement with coins having existed longer.",
-   "fix": "Bitcoin được chuyển đi ít hơn, hay các coin đã tồn tại lâu hơn?"
+   "segment": 134,
+   "problem": "“Vận tốc giá trị” can be read as the speed at which bitcoin's market value changes, rather than spending velocity measured by bitcoin value.",
+   "fix": "Replace “vận tốc giá trị” with “vận tốc chi tiêu theo giá trị bitcoin”."
   },
   {
    "id": "F31",
    "severity": "major",
-   "segment": 198,
-   "problem": "“Coin bitcoin có giá trị nhỏ” can refer to a low market value instead of a small amount of bitcoin per coin. “Được chi tiêu” in this heading can also be read as a purchase.",
-   "fix": "Các coin chứa ít bitcoin được chi tiêu (chuyển đi) thường xuyên hơn trước"
+   "segment": 161,
+   "problem": "“Mức giảm vận tốc giá trị … được dự đoán chỉ bởi việc già đi” does not clearly identify either the spending measure or the age-mix-only prediction defining H1.",
+   "fix": "H1: tỷ phần của mức giảm vận tốc chi tiêu theo giá trị bitcoin từ giai đoạn 2016–17 đến giai đoạn 2023–25 mà mô hình dự đoán nếu chỉ thay đổi cơ cấu độ tuổi."
   },
   {
    "id": "F32",
    "severity": "major",
-   "segment": 204,
-   "problem": "In “suốt ít nhất bốn năm nay chiếm nhiều bitcoin hơn,” “nay” can attach to the four-year span rather than to the current finding. “Chiếm nhiều bitcoin hơn” also leaves the aggregate comparison unclear.",
-   "fix": "Tổng lượng bitcoin trong các coin chưa được chi tiêu (chuyển đi) ít nhất bốn năm hiện cao hơn"
+   "segment": 164,
+   "problem": "“Vận tốc giá trị với cơ cấu cố định” does not identify spending as the measure or age as the composition held fixed.",
+   "fix": "H2: vận tốc chi tiêu theo giá trị bitcoin khi giữ nguyên cơ cấu độ tuổi, 2023–25 ÷ 2016–17."
   },
   {
    "id": "F33",
    "severity": "major",
-   "segment": 206,
-   "problem": "“Tỷ trọng toàn bộ bitcoin nằm trong các coin” does not clearly identify all bitcoin as the denominator. “Đây là coin, không phải người” does not clearly state what the chart measures.",
-   "fix": "Biểu đồ các dải xếp lớp từ năm 2012 đến năm 2026. Trong tổng lượng bitcoin, tỷ trọng nằm trong các coin chưa được chi tiêu (chuyển đi) ít nhất bốn năm tăng từ 21% năm 2016 lên 39% năm 2025. Biểu đồ xét các coin, không xét người nắm giữ."
+   "segment": 172,
+   "problem": "The table heading “Vận tốc giá trị theo cửa sổ” can be read as referring to changes in value rather than value-weighted spending.",
+   "fix": "Vận tốc chi tiêu theo giá trị bitcoin theo từng giai đoạn (xác định chính xác các đầu ra đã tồn tại vào đầu quý)"
   },
   {
    "id": "F34",
    "severity": "major",
-   "segment": 214,
-   "problem": "“Tỷ trọng toàn bộ bitcoin nằm trong các coin” does not clearly state that the denominator is all bitcoin. “Đây là coin, không phải người” has no clear referent when the alt text is read on its own.",
-   "fix": "Biểu đồ các dải xếp lớp từ năm 2012 đến năm 2026. Trong tổng lượng bitcoin, tỷ trọng nằm trong các coin chưa được chi tiêu (chuyển đi) ít nhất bốn năm tăng từ 21% năm 2016 lên 39% năm 2025. Biểu đồ xét các coin, không xét người nắm giữ."
+   "segment": 175,
+   "problem": "The column label “Riêng việc già đi” hides that the estimate varies the mix of ages, not the spending rates at those ages.",
+   "fix": "Chỉ thay đổi cơ cấu độ tuổi"
   },
   {
    "id": "F35",
-   "severity": "critical",
-   "segment": 239,
-   "problem": "“Mức giảm của lượng bitcoin được chuyển đi” makes the 37% to 60% a share of a drop in absolute bitcoin volume. The study measures a drop in the share of existing bitcoin that was spent.",
-   "fix": "Việc các coin đã tồn tại lâu hơn có thể giải thích 37% đến 60% mức giảm của tỷ lệ bitcoin được chi tiêu (chuyển đi)"
+   "severity": "major",
+   "segment": 182,
+   "problem": "“Bảng \"What survives the alternatives\"” uses an English-only label for a table on the translated page. Readers cannot reliably match it to a localized heading.",
+   "fix": "Replace the English-only table name with the exact Vietnamese heading used on the page. If the heading has not yet been localized, use “Kết quả nào còn giữ được khi đổi cách phân tích” in both places."
   },
   {
    "id": "F36",
-   "severity": "critical",
-   "segment": 240,
-   "problem": "“Mức giảm của lượng bitcoin được chuyển đi” substitutes absolute volume for the decline in the spending rate measured relative to the existing stock.",
-   "fix": "Tỷ phần mức giảm của tỷ lệ bitcoin được chi tiêu (chuyển đi) mà độ tuổi cao hơn của các coin có thể giải thích, theo 27 cách phân nhóm"
+   "severity": "major",
+   "segment": 199,
+   "problem": "“Các coin hiện có” can imply coins that survive to the present. The historical rate is based on coins already in existence at the start of each period.",
+   "fix": "Nếu đếm từng coin bất kể lượng bitcoin trong đó, các coin đã tồn tại vào đầu mỗi kỳ được chi tiêu ít thường xuyên hơn trước."
   },
   {
    "id": "F37",
-   "severity": "critical",
-   "segment": 267,
-   "problem": "“Xu hướng” suggests a trend where the English presents a descriptive pattern. “Có khoảng 2% lượng bitcoin được chi tiêu” fails to state that the denominator for both percentages is the bitcoin in the four-to-eight-year-old coins.",
-   "fix": "Một đặc điểm nữa chỉ mang tính mô tả và không thuộc các phép kiểm tra: các coin lâu năm được chi tiêu nhiều hơn trước. Với các coin từ bốn đến tám năm tuổi, khoảng 2% lượng bitcoin nằm trong nhóm coin này được chi tiêu mỗi năm trong giai đoạn 2013–16, so với khoảng 22% trong giai đoạn 2022–25 (các giai đoạn này hơi khác các giai đoạn dùng trong phép kiểm tra)."
+   "severity": "major",
+   "segment": 201,
+   "problem": "“Phần dư lớn hơn” introduces an unexplained technical label in the reader-facing comparison. “Phí có thể làm chúng rẻ hơn hoặc đắt hơn để di chuyển” can also be read as fees affecting the price of the coins, rather than the cost of moving them.",
+   "fix": "Use “nhóm coin nhỏ cao hơn +0,22 lần chi tiêu trên mỗi coin mỗi năm so với mức chênh lệch cao hơn trong hai nhóm còn lại, với khoảng ước lượng từ +0,14 đến +0,33” and “Chi phí chuyển các coin này có thể cao hơn hoặc thấp hơn vào những thời điểm khác nhau, tùy theo mức phí.”"
   },
   {
    "id": "F38",
-   "severity": "major",
-   "segment": 268,
-   "problem": "“Bitcoin mới” in this standalone title can mean newly issued bitcoin rather than bitcoin in newly created coins. The comparison is by time since coin creation.",
-   "fix": "Tỷ lệ chi tiêu (chuyển đi) của bitcoin trong các coin chưa được chuyển đi suốt nhiều năm cao hơn trước, nhưng vẫn thấp hơn tỷ lệ của bitcoin trong các coin mới"
+   "severity": "critical",
+   "segment": 204,
+   "problem": "“Tổng lượng bitcoin … hiện cao hơn” explicitly claims an increase in absolute bitcoin. The English title is ambiguous on that point, but the subtitle and alt text identify the plotted result as a larger share of existing bitcoin.",
+   "fix": "Tỷ trọng bitcoin trong các coin chưa được chi tiêu (tức chưa được chuyển đi) từ bốn năm trở lên đã tăng"
   },
   {
    "id": "F39",
    "severity": "critical",
-   "segment": 270,
-   "problem": "“Tăng gấp mười lần” says that each gridline multiplies the value by ten. The ordinary reading of “jumps by ten” is an additive step of ten, not a tenfold increase.",
-   "fix": "If the axis confirms additive spacing, replace with “trên thang đo có các đường lưới cách nhau 10 điểm phần trăm”."
+   "segment": 222,
+   "problem": "“Các lớp trên cùng, tức các coin già nhất, lớn dần” equates the layers with the coins themselves and can imply that the coins grow. The chart shows that the oldest groups account for an increasing share of bitcoin.",
+   "fix": "Tỷ trọng bitcoin ở các lớp trên cùng, tương ứng với các nhóm coin đã tồn tại lâu nhất, tăng theo thời gian."
   },
   {
    "id": "F40",
-   "severity": "critical",
-   "segment": 278,
-   "problem": "“Tăng gấp mười lần” commits to a tenfold scale, whereas “jumps by ten” ordinarily describes an additive step.",
-   "fix": "If the axis confirms additive spacing, replace with “trên thang đo có các đường lưới cách nhau 10 điểm phần trăm”."
+   "severity": "major",
+   "segment": 233,
+   "problem": "“Các coin hiện có” can make this historical chart sound as if it includes only coins still in existence today.",
+   "fix": "Nguồn: The Economic Node. Chỉ tính những coin đã tồn tại vào đầu mỗi kỳ; không đếm người."
   },
   {
    "id": "F41",
-   "severity": "major",
-   "segment": 299,
-   "problem": "The opening “coin bitcoin nhỏ hai năm tuổi … được chi tiêu” leaves both the meaning of size and the meaning of spending unclear in a reusable caption.",
-   "fix": "<b>Gần đây, các coin chứa ít bitcoin được chi tiêu (chuyển đi) ở tuổi hai năm thường xuyên hơn so với giai đoạn 2013–16.</b> Mỗi đường biểu thị một nhóm theo lượng bitcoin trong mỗi coin."
+   "severity": "critical",
+   "segment": 241,
+   "problem": "“Mức giảm của lượng bitcoin được chi tiêu” refers to a drop in absolute bitcoin spent. The plotted shares explain a drop in the spending rate relative to existing bitcoin, as specified in the chart title and subtitle.",
+   "fix": "Biểu đồ chấm, mỗi chấm ứng với một trong 27 cách phân nhóm coin theo độ tuổi. Các chấm đều nằm trong khoảng từ 37% đến 60%, cho biết cơ cấu coin lâu năm hơn có thể giải thích bao nhiêu phần của mức giảm trong tỷ lệ bitcoin được chi tiêu (tức được chuyển đi)."
   },
   {
    "id": "F42",
-   "severity": "major",
-   "segment": 300,
-   "problem": "“Điều mà các coin già hơn sẽ tạo ra” makes the coins the agents and does not identify what the dashed line estimates. “Khoảng từ 39% đến 96%” can also read as approximate endpoints rather than an estimate interval.",
-   "fix": "<b>Gần đây, bitcoin được tạo ra trong các năm trước được chi tiêu (chuyển đi) với tỷ lệ thấp hơn so với giai đoạn 2016–17.</b> Nếu tần suất chi tiêu ở mỗi độ tuổi giữ nguyên như trong giai đoạn cơ sở, riêng thay đổi về cơ cấu độ tuổi của các coin sẽ giải thích khoảng một nửa mức giảm (khoảng ước lượng từ 39% đến 96%). Đường màu cam là kết quả quan sát được. Đường xám đứt nét là phép so sánh thứ nhất: mức chi tiêu dự tính cho cơ cấu độ tuổi thực tế nếu các coin ở mỗi độ tuổi được chi tiêu với tần suất như trong giai đoạn 2013–16."
+   "severity": "critical",
+   "segment": 247,
+   "problem": "The duplicate alt text also uses “lượng bitcoin được chi tiêu” where the chart measures the decline in the rate of spending relative to existing bitcoin.",
+   "fix": "Biểu đồ chấm, mỗi chấm ứng với một trong 27 cách phân nhóm coin theo độ tuổi. Các chấm đều nằm trong khoảng từ 37% đến 60%, cho biết cơ cấu coin lâu năm hơn có thể giải thích bao nhiêu phần của mức giảm trong tỷ lệ bitcoin được chi tiêu (tức được chuyển đi)."
   },
   {
    "id": "F43",
    "severity": "major",
+   "segment": 263,
+   "problem": "“Các coin hiện có” can imply present-day survivors, not coins already in existence at the start of the measurement period.",
+   "fix": "Nguồn: The Economic Node. Chỉ tính những coin đã tồn tại vào đầu mỗi kỳ; không đếm người."
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 270,
+   "problem": "“Mỗi đường lưới tăng thêm mười đơn vị” specifies an additive scale. The chart explanation in segment 286 makes clear that the scale increases by a factor of ten at each gridline.",
+   "fix": "Replace “trên thang đo mà mỗi đường lưới tăng thêm mười đơn vị” with “trên thang đo mà giá trị tại mỗi vạch lưới cao gấp mười lần giá trị tại vạch ngay dưới”."
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 278,
+   "problem": "The duplicate alt text repeats “tăng thêm mười đơn vị,” misdescribing the tenfold scale as additive.",
+   "fix": "Replace “trên thang đo mà mỗi đường lưới tăng thêm mười đơn vị” with “trên thang đo mà giá trị tại mỗi vạch lưới cao gấp mười lần giá trị tại vạch ngay dưới”."
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 286,
+   "problem": "“Từ trái sang phải, các coin già đi” can make the horizontal axis sound as though it tracks the same coins as they age. It orders distinct age groups. “Thấp hơn … chi tiêu ít hơn” should identify the lower share of bitcoin spent.",
+   "fix": "Từ trái sang phải là các nhóm coin có độ tuổi tăng dần; đường càng thấp thì tỷ lệ bitcoin được chi tiêu trong nhóm càng thấp."
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 297,
+   "problem": "“Các coin hiện có” can make the scope sound like a sample of coins that survive to the present rather than the stock in existence at each period's start.",
+   "fix": "Nguồn: The Economic Node. Chỉ tính những coin đã tồn tại vào đầu mỗi kỳ; không đếm người."
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 299,
+   "problem": "The repeated chart title places “ở tuổi hai năm” after spending and does not identify two-year-old coins as the historical comparison group.",
+   "fix": "<b>Gần đây, các coin hai năm tuổi chứa ít bitcoin được chi tiêu (tức được chuyển đi) thường xuyên hơn so với các coin cùng tuổi trong giai đoạn 2013–16.</b>"
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 303,
+   "problem": "“Có thể xuất phát từ việc loại coin nhỏ nào … chứ không phải” makes the distinction between two hypotheses hard to follow and can be read as ruling out faster spending.",
+   "fix": "Một khả năng là kết quả về các coin chứa ít bitcoin phản ánh những loại coin đang được tạo ra (chẳng hạn do ví thay đổi cách trả tiền thừa, hoặc do có các coin mang dữ liệu), chứ không nhất thiết là các coin tương tự được chi tiêu nhanh hơn."
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
    "segment": 307,
-   "problem": "“Các coin … đã già đi” uses human ageing language. “Một người nắm giữ cụ thể nào đang làm gì” narrows the limitation to what a holder is doing now; the English rules out conclusions about any particular holder's behaviour.",
-   "fix": "Khi bạn đọc rằng bitcoin đang di chuyển ít hơn bao giờ hết, hãy tự hỏi liệu có phải chỉ vì các coin đã tồn tại lâu hơn hay không. Với lượng bitcoin hiện có, yếu tố này giải thích một phần mức chậm lại, nhưng chưa xác định được liệu nó có giải thích phần lớn mức chậm lại hay không. Kết quả này không cho biết từng người nắm giữ làm gì, cũng không đưa ra quan điểm về bitcoin như một khoản đầu tư."
+   "problem": "“Không cho biết từng người nắm giữ làm gì” can imply only a lack of individual-level detail. The disclosure is that the result says nothing about what any particular holder does.",
+   "fix": "Kết quả này không cho biết gì về hành vi của bất kỳ người nắm giữ nào, cũng không đưa ra quan điểm về bitcoin như một khoản đầu tư."
   },
   {
-   "id": "F1@r1",
+   "id": "F51",
    "severity": "major",
-   "segment": 1,
-   "problem": "Read on its own, “Bitcoin được chi tiêu” suggests purchases rather than the movements counted by the study.",
-   "fix": "Bitcoin được chi tiêu (tức được chuyển đi, không nhất thiết để thanh toán) nhiều hơn hay ít hơn trước đây?"
+   "segment": 321,
+   "problem": "“Số khối đã đọc” specifies a count. “Blocks read” does not specify a count and can label the range of blocks read.",
+   "fix": "Các khối đã đọc"
   },
   {
-   "id": "F3@r1",
-   "severity": "major",
-   "segment": 4,
-   "problem": "As a headline, “Bitcoin được chi tiêu” can be read as a question about purchases rather than recorded bitcoin movements.",
-   "fix": "Bitcoin được chi tiêu (tức được chuyển đi, không nhất thiết để thanh toán) nhiều hơn hay ít hơn trước đây?"
+   "id": "F52",
+   "severity": "critical",
+   "segment": 337,
+   "problem": "“Chỉ số dư cuối” can be parsed as a terminal-balance indicator rather than a restriction to terminal balances. This is a limitation of the validation, not a field name or an indicator.",
+   "fix": "Lần quét cohort toàn chuỗi (khối 0–979.718) được đối chiếu với ảnh chụp UTXO tại khối cuối của lần quét (chỉ đối chiếu số dư cuối kỳ; xem Giới hạn xác thực)"
   },
   {
-   "id": "F54@r1",
+   "id": "F53",
    "severity": "major",
-   "segment": 348,
-   "problem": "“Chỉ ở dạng hẹp hơn” can suggest a shorter or differently formatted version. The review verdict concerns the scope of what can be published.",
-   "fix": "Đã xong (ngày 13 tháng 12 năm 2026): “chỉ khi thu hẹp phạm vi”, 17 phát hiện trong đợt rà soát; các phản hồi đã được công bố"
+   "segment": 362,
+   "problem": "“Riêng việc già đi và cơ cấu cố định” does not state which composition changes or is held fixed. These are two distinct age-standardized measures.",
+   "fix": "<a href=\"/methods/measures/#age-standardised-velocity\">Vận tốc chi tiêu chuẩn hóa theo độ tuổi (chỉ thay đổi cơ cấu độ tuổi và giữ nguyên cơ cấu độ tuổi)</a> <span class=\"muted\">(phiên bản 1)</span>"
   }
  ],
  "could_not_verify": [
-  "Segments 270 and 278: the chart axis was not supplied, so the actual gridline spacing could not be verified. The English ordinarily reads as additive but does not explicitly say “percentage points” or “a factor of ten.”",
-  "Segment 118: the supplied material does not resolve whether “the larger of the other sizes” means the larger size group or the larger residual of the other size groups. The translation chooses the latter.",
-  "Segment 253: “which barely differ” could refer to the minimum-size thresholds themselves or to the results obtained under those thresholds. The translation chooses the latter.",
-  "Segment 187: the destination heading for “Methods and full results” was not supplied, so its exact match to “Phương pháp và kết quả đầy đủ” could not be verified."
+  "In segment 135, “at the start of their 1,000-block bin instead of exactly at quarter starts” reads as the change that moved the estimate from 0.74 to 0.54. Segments 94, 184 and 187 describe the change in the opposite order: from the bin-start proxy to exact quarter-start data. The Vietnamese follows segment 135 as written; the intended wording needs confirmation before either direction is edited.",
+  "The exact displayed Vietnamese headings for the table cited in segment 182 and the chart cited in segment 234 are not identifiable from the supplied segments. The English chart name quoted in segment 234 does not match the apparent chart title in segment 47, so the intended reference and its localized wording need checking.",
+  "The value displayed under “Blocks read” in segment 321 was not supplied, so I could not verify whether the page displays a count or a range."
  ],
- "responses": {
-  "F1@r1": "rejected: the title has a 62-character limit and cannot carry the gloss; \"spent = moved, not necessarily paid\" is explained in the first body paragraph.",
-  "F3@r1": "rejected: repeats F1; the page heading mirrors the English title and the very next paragraph glosses \"spent\" as moved, not necessarily paid.",
-  "F54@r1": "rejected: \"narrower\" is fixed as \"hẹp hơn\" in the glossary and the segment quotes the verdict wording, which must stay literal."
- },
- "scope_segments": [
-  2,
-  5,
-  9,
-  12,
-  13,
-  21,
-  22,
-  23,
-  24,
-  25,
-  30,
-  47,
-  49,
-  53,
-  54,
-  70,
-  73,
-  78,
-  83,
-  84,
-  85,
-  94,
-  98,
-  101,
-  105,
-  118,
-  120,
-  121,
-  125,
-  150,
-  187,
-  188,
-  194,
-  198,
-  204,
-  206,
-  214,
-  239,
-  240,
-  246,
-  252,
-  253,
-  266,
-  267,
-  268,
-  269,
-  270,
-  278,
-  296,
-  299,
-  300,
-  304,
-  307
- ]
+ "responses": {}
 }
