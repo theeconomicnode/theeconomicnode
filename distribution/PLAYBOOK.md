@@ -203,7 +203,7 @@ Every article follows `distribution/VOICE.md` (examples: `distribution/VOICE-EXA
 - **The opening** (one short paragraph, usually under about 90 words) makes the reader care through tension, a puzzle, the stakes, a concrete trace or a rare view, built only from facts in the study, with no motive or cause the data can't show. It leads to the question as a question or a statement. The one-sentence finding answers it straight away. A default, not a template: don't rewrite what already pulls.
 - **Headlines** say no more than the finding: no implied ability, cause or effect the study didn't establish, and the right subject (60 characters max, Bitcoin up front).
 - **The body is easy to finish:** each section leads with its main point, and results sections with their result; say why each result matters before the next; examples for abstract results; limits explained with what each means for the reader; end on a real open question where one exists.
-- **Comparisons and analogies** must be economically accurate, worded as comparisons and never presented as findings; the editorial reviewer checks each one.
+- **Comparisons and analogies** must be economically accurate, worded as comparisons and never presented as findings; the methods review and the post review check each one.
 - **Seven principles:** human interest, plain language, evidence boundary, natural voice, reader momentum, no artificial drama, never more than the evidence.
 
 ### Reading level and the three-reader target (founder decision, December 12, 2026)

@@ -147,5 +147,5 @@ The goal is that readers finish the study.
 
 - `tools/distribute/check.py` (through `postqueue.CAUTION`) warns on the mechanical patterns above; the digest uses the same rules.
 - The outside post reviewer (`tools/distribute/review_posts.py`) receives this guide with its brief. A voice problem is minor unless it is already critical or major under PLAYBOOK section 7b (for example an overclaiming verb that misstates a finding).
-- The editorial reviewer of study pages (`tools/review/brief-editorial.md`) receives it with the Audience and Language Standard, checks the copy against the underlying finding (not only whether it reads well) and flags every comparison and headline that says more than the study.
+- The outside methods review of study pages (`tools/review/brief-results.md`) checks the copy against the underlying finding (not only whether it reads well) and flags every comparison and headline that says more than the study; the separate editorial review was dropped on December 23, 2026 and the newcomer comprehension gate judges how it reads.
 - Reading level: grade 8 as a guide for pages, grade 6 for posts; release check 24b enforces plain terms in layer 1.
