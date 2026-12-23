@@ -520,13 +520,23 @@ class TestEnglishFreeze(unittest.TestCase):
         self.assertEqual(translate.frozen_pages([], {'x': [('/research/a/', 'es')]}), [])
 
 class TestEnglishWindow(unittest.TestCase):
-    """Dec 20, 2026: English edits to translated pages merge on Mondays, New York time."""
-    def test_open_only_on_monday_new_york(self):
+    """Dec 20, 2026 Monday window; lifted Dec 23, 2026 (WINDOW_DAY = None)."""
+    def test_open_any_day_since_dec_23(self):
         import datetime, zoneinfo, translate
         ny = zoneinfo.ZoneInfo('America/New_York')
         self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 21, 9, tzinfo=ny)), (True, 'Monday'))
-        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 20, 23, 30, tzinfo=ny)), (False, 'Sunday'))
-        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (False, 'Tuesday'))
+        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (True, 'Tuesday'))
+
+    def test_monday_only_when_configured(self):
+        import datetime, zoneinfo, translate
+        ny = zoneinfo.ZoneInfo('America/New_York')
+        old = translate.WINDOW_DAY
+        translate.WINDOW_DAY = 0
+        try:
+            self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (False, 'Tuesday'))
+            self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 20, 23, 30, tzinfo=ny)), (False, 'Sunday'))
+            self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 21, 9, tzinfo=ny)), (True, 'Monday'))
+        finally: translate.WINDOW_DAY = old
 
 class TestFlaggedScope(Base):
     """Dec 20, 2026: a round 2-3 review sends only the segments the last review flagged or that were edited since."""
@@ -617,7 +627,7 @@ class InterimLandingPages(unittest.TestCase):
     def test_interim_list_covers_landing_pages_with_notice_text(self):
         self.assertEqual(T.interim_langs('/_home/'), set(T.LANGS))
         self.assertEqual(set(T.INTERIM), set(T.LANGS))
-        self.assertEqual(T.interim_langs('/about/'), set())
+        self.assertEqual(T.interim_langs('/about/'), set(T.LANGS))   # '*' covers every page (founder, Dec 23)
 
     def test_stub_forwards_to_english_page(self):
         html_ = T.landing_stub('https://example.org', 'es', '/about/')
