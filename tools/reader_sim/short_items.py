@@ -36,6 +36,7 @@ KINDS = {
     'study_search_title': 'the title of an article in search results',
     'study_30s': 'one bullet of the "In 30 seconds" box of an article',
     'page_lede': 'the opening paragraph of a page',
+    'answer_ask': 'the question at the top of an answer page about Bitcoin (you see nothing else)',
     'answer_part': 'the short card of an answer about Bitcoin, shared on its own (you see nothing else)',
     'answer_page': 'a short answer page about Bitcoin: the question, then what the study found, what it does not establish and how to interpret it, read together',
     'glossary': 'the first line of a glossary entry (term, then plain explanation)',
@@ -198,7 +199,7 @@ def question_items(root=ROOT):
         finding, limit = meta.get('finding_sentence') or '', meta.get('does_not_show') or ''
         both = clean(f"{meta.get('short_answer') or ''} {limit}")
         qid = e.get('id', slug)
-        _item(items, f'{qid}:ask', 'study_reader_question', e.get('ask'), finding)
+        _item(items, f'{qid}:ask', 'answer_ask', e.get('ask'), finding)
         _item(items, f'{qid}:card', 'answer_part', e.get('card'), both)
         # founder, Dec 23, 2026 (card "Yes for answer pages"): the three parts under the question are read TOGETHER, as the page shows
         # them; the card stays alone because it is shared alone

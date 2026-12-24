@@ -15,7 +15,7 @@ JARGON = ['hour-old', 'sats', r'\bsat\b', 'difficulty reset', 'difficulty period
           'multiples? of', 'same-age', 'velocity', 'utxo', 'hazard', 'confirmations?', r'\bnull\b', 'unresolved', 'ruled out', 'interval', 'point estimates?', 'controlled for', 'network-wide', 'coarse', 'near (?:its|their) floor']
 JARGON_RE = re.compile('|'.join(JARGON), re.I)
 LIMITS = {'chart_title': 14, 'chart_subtitle': 22, 'chart_caption': 40, 'chart_alt': 55, 'chart_search_title': 14, 'study_title': 14,
-          'study_finding': 30, 'study_short_answer': 35, 'study_reader_question': 18, 'study_search_title': 14, 'study_30s': 28, 'post': 60}
+          'study_finding': 30, 'study_short_answer': 35, 'study_reader_question': 18, 'answer_ask': 18, 'study_search_title': 14, 'study_30s': 28, 'post': 60}
 FIG = re.compile(r'\d[\d,.]*\s?(?:%|x|times|sats|BTC|bitcoin)?|\$\s?\d[\d,.]*')
 
 

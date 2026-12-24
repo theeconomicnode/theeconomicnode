@@ -6,6 +6,8 @@ needs 5 of 6 simulated newcomers to say a text back correctly with no phrase the
 texts: 11 passed. Almost every failure was one of the patterns below. `tools/newcomer_precheck.py` catches most of them
 before the gate; run it on every draft.
 
+**Enforced (founder, Dec 24, 2026):** every kind of public text needs a passing record for its exact wording, and the site build fails on a new or changed text without one (`content/comprehension-grandfathered.json` lists the Dec 24 backlog; AGENTS.md "Newcomer reader check"). Write for the first read: about 6 in 10 texts written under these rules still fail it.
+
 ## The seven patterns that failed
 1. **Undefined shorthand.** "hour-old coins", "coins of each size", "difficulty reset", "six-block bunching", "multiples of
    10,000 sats", "nearby ages predict". Say the thing: "bitcoin that had sat unspent for an hour"; "when Bitcoin adjusts how hard
@@ -77,6 +79,8 @@ Why: the 41 texts of the first answer pages took three rounds because they were 
 6. **Avoid the words that stopped readers:** point estimate, controlled for, network-wide average, fee rate, held (as in "bitcoin held"), coarse and fine steps, near the floor. The pre-check flags the first, second, third, fifth and last of these.
 7. **Write the study's own short answer and "does not show" in the same pass, in one-idea sentences,** so an answer text is a cut of them and a fact review of the study covers the answer too.
 8. **Order of work:** fact review first, then 3 variants per text, then one batch read of all variants. Two fix rounds per text are allowed (founder, December 23, 2026); the three-round cap above still holds for study titles and findings.
+
+**Question-line floor (founder, December 24, 2026, card "Which F113 question line should ship", then "that standard would be fine for the future"):** the question at the top of an answer page (item kind `answer_ask`, id `<qid>:ask`) is search wording that newcomers often cannot picture ("coins", "fees"), and twelve F113 wordings all failed the strict read. A question line therefore never blocks: a read below 5 of 6 (but at least 1 of 6 saying it back) is level `floor` and flagged, provided (1) the card and the page under it have non-failing records (pass or borderline) (`comprehension_gate.status` fails the line otherwise) and (2) the fact review of the page finds no critical (a manual step; the code cannot check it). The wording still follows the most likely search wording (Dec 23 rule), stays true to the study, and never names people as payers ("pay" misled readers). Study reader questions and titles stay strict. F113's line "How much of Bitcoin's fees come from the smallest coins?" is the first at the floor (1 of 6).
 
 ## Misread triggers (from 16,380 simulated reads, December 23, 2026)
 

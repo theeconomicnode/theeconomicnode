@@ -1,0 +1,117 @@
+<!--{"title": "Standard investigation sample: bigger coins and multi-key locks", "description": "A sample Standard investigation report: a client asks how Bitcoin coins are locked by size. The evidence is our own published study of the public blockchain.", "path": "/review/sample-standard/", "nav": "about", "seo_title": "Sample Bitcoin research report | The Economic Node"}-->
+<div class="rr rr2">
+<header class="rr-head">
+<p class="rr-org">The Economic Node · Commissioned research</p>
+<p class="rr-type">Standard investigation · Sample report</p>
+<h1>Are larger Bitcoin coins more likely to use multi-key locks?</h1>
+<p class="rr-dek">A sample client report on how a coin’s size relates to the lock it shows when it is spent, and how that relationship changed over time.</p>
+<div class="rr-warn"><p><strong>What this sample demonstrates.</strong> The client and engagement are fictional. The research and findings come from our published study. No new analysis was run for this example.</p>
+<p>The blockchain records individual coins, not owners or total holdings. This report therefore measures coins when they are spent, not how people or institutions secure their holdings.</p></div>
+<p class="rr-links"><a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Read the original study</a> · <a href="/review/#sizes">View investigation sizes</a></p>
+<p class="rr-meta">Prepared by The Economic Node for an illustrative client · Report date December 24, 2026</p>
+</header>
+
+<h2 id="s-summary">1. Summary of findings</h2>
+<div class="rr-sum">
+<p><strong>1. Mid-sized coins showed multi-key locks more often.</strong> In each of the three tested periods, coins of 0.1 to 1 bitcoin showed a multi-key lock more often than coins under 0.01 bitcoin.</p>
+<p><strong>2. The difference narrowed in the latest period.</strong> The gap fell from 19.6 percentage points in 2020–22 to 10.6 points in 2023–25. Newer coin formats can hide some multi-key locks, so this is not a measured decline in their use.</p>
+<p><strong>3. The pattern depends on how coin size is measured.</strong> By size in bitcoin, the share showed no clear further rise above 1 bitcoin. By value in dollars, the share was highest in the $10,000–$100,000 group in both 2020–22 and 2023–25 (figures in section 3). The study reports both and does not choose between them.</p>
+</div>
+<div class="tblwrap"><table class="rr-t rr-key"><caption>Key comparison: share of single-coin spends showing a multi-key lock. Tiny coins are under 0.01 bitcoin; mid-sized coins are 0.1 to 1 bitcoin.</caption><tr><th scope="col">Period</th><th class="num" scope="col">Tiny coins</th><th class="num" scope="col">Mid-sized coins</th><th class="num" scope="col">Gap, in points</th></tr><tr><td class="nw">2017–19</td><td class="num">5.0%</td><td class="num">21.0%</td><td class="num">16.0</td></tr><tr><td class="nw">2020–22</td><td class="num">4.1%</td><td class="num">23.7%</td><td class="num">19.6</td></tr><tr><td class="nw">2023–25</td><td class="num">0.5%</td><td class="num">11.1%</td><td class="num">10.6</td></tr></table></div>
+<figure class="rr-fig">
+<p class="rr-figt">On Bitcoin, mid-sized coins showed a lock naming several keys more often than tiny coins, in all three periods</p>
+<p class="rr-figs">Out of every 100 coins, how many had a lock naming several keys, tiny against mid-sized</p>
+<svg class="rr-svg rr-bars" viewBox="0 0 360 262" role="img" aria-label="Bar chart of the share of Bitcoin coins spent on their own that showed a multi-key lock. Tiny coins, under 0.01 bitcoin: 5.0% in 2017 to 2019, 4.1% in 2020 to 2022, 0.5% in 2023 to 2025. Mid-sized coins, 0.1 to 1 bitcoin: 21.0%, 23.7% and 11.1%. In 2023 to 2025 a newer coin format may hide some locks." xmlns="http://www.w3.org/2000/svg">
+<rect x="36" y="4" width="11" height="11" class="b1"/><text x="52" y="14" class="th">Tiny coins (under 0.01 bitcoin)</text><rect x="36" y="22" width="11" height="11" class="b2"/><text x="52" y="32" class="th">Mid-sized coins (0.1 to 1 bitcoin)</text>
+<line x1="36" x2="352" y1="222.0" y2="222.0" class="ax"/><text x="30" y="226.0" text-anchor="end" class="tk">0%</text>
+<line x1="36" x2="352" y1="172.0" y2="172.0" class="gr"/><text x="30" y="176.0" text-anchor="end" class="tk">10%</text>
+<line x1="36" x2="352" y1="122.0" y2="122.0" class="gr"/><text x="30" y="126.0" text-anchor="end" class="tk">20%</text>
+<line x1="36" x2="352" y1="72.0" y2="72.0" class="gr"/><text x="30" y="76.0" text-anchor="end" class="tk">30%</text>
+<rect x="50" y="197.2" width="40" height="24.8" class="b1"/><text x="70" y="192.2" text-anchor="middle" class="th">5.0%</text>
+<rect x="92" y="117.1" width="40" height="104.9" class="b2"/><text x="112" y="112.1" text-anchor="middle" class="th">21.0%</text>
+<text x="91" y="239" text-anchor="middle" class="th">2017–19</text>
+<rect x="155" y="201.5" width="40" height="20.5" class="b1"/><text x="175" y="196.5" text-anchor="middle" class="th">4.1%</text>
+<rect x="197" y="103.5" width="40" height="118.5" class="b2"/><text x="217" y="98.5" text-anchor="middle" class="th">23.7%</text>
+<text x="196" y="239" text-anchor="middle" class="th">2020–22</text>
+<rect x="260" y="219.7" width="40" height="2.3" class="b1"/><text x="280" y="214.7" text-anchor="middle" class="th">0.5%</text>
+<rect x="302" y="166.4" width="40" height="55.6" class="b2"/><text x="322" y="161.4" text-anchor="middle" class="th">11.1%</text>
+<text x="301" y="239" text-anchor="middle" class="th">2023–25</text>
+<text x="352" y="254" text-anchor="end" class="tk">some locks may be hidden</text>
+</svg>
+<figcaption>Tiny Bitcoin coins rarely showed a lock naming several keys. Mid-sized coins showed one more often, from 2017 to 2025. A newer format may hide some locks in 2023–25. This counts coins, not people or wealth. Coins spent on their own, to December 17, 2025.</figcaption>
+</figure>
+
+<h2 id="s-scope">2. Question and scope</h2>
+<div class="tblwrap"><table class="rr-t rr-scope"><tr><th scope="row">Client’s question</th><td>“Are larger Bitcoin holdings secured with more complex key arrangements, and how is that changing over time?”</td></tr>
+<tr><th scope="row">Question as scoped</th><td>How did the share of single-coin spends showing a multi-key lock differ by the coin’s size, and how did it change from one period to the next?</td></tr>
+<tr><th scope="row">Evidence</th><td>The public Bitcoin blockchain, read by our own published study (December 22, 2026)</td></tr>
+<tr><th scope="row">Period</th><td>January 1, 2013 to December 17, 2025, in four periods. The tests cover the last three: 2017–19, 2020–22 and 2023–25.</td></tr>
+<tr><th scope="row">Unit of analysis</th><td>A coin spent on its own (a single-coin spend)</td></tr>
+<tr><th scope="row">Main measure</th><td>Share of those spends that showed a multi-key (multisig) lock</td></tr>
+<tr><th scope="row">Size groups</th><td>Six groups by size in bitcoin: under 0.01, 0.01 to 0.1, 0.1 to 1, 1 to 10, 10 to 100, and 100 or more</td></tr></table></div>
+<p>We read “complex key arrangements” as a lock that names several keys, and “larger holdings” as bigger coins, because the chain records coins, not holdings. We do not read “secured” as a judgement of how safe a lock is.</p>
+<p>Two tests were set before the run. The first asks whether the share rises from the smallest coins to coins of 0.1 to 1 bitcoin. The second asks whether it rises further above that size.</p>
+
+<h3 id="s-did">What we did</h3>
+<ol>
+<li><strong>Defined the tests in writing before the analysis.</strong></li>
+<li><strong>Scanned the public blockchain and classified single-coin spends</strong> by coin size, period and the lock each one showed.</li>
+<li><strong>Tested the results</strong> in each period and under other reasonable measurement choices: coin size in dollars instead of bitcoin, and a newer format (Taproot) that can hide a multi-key lock.</li>
+</ol>
+<p class="rr-note">The scan, the thresholds and the checks are in the <a href="#s-appendix">technical appendix</a>.</p>
+
+<h2 id="s-found">3. Findings</h2>
+<h3>Mid-sized coins showed higher multi-key-lock shares</h3>
+<p>In 2017–19, 21.0% of coins of 0.1 to 1 bitcoin showed a multi-key lock, against 5.0% of coins under 0.01 bitcoin. In 2020–22 the shares were 23.7% and 4.1%. In 2023–25 they were 11.1% and 0.5%. The study’s first test held in each of the three periods.</p>
+<div class="tblwrap"><table class="rr-t"><caption>Share of single-coin spends showing a multi-key lock, by coin size and period</caption><tr><th scope="col">Coin size</th><th class="num" scope="col">2017–19</th><th class="num" scope="col">2020–22</th><th class="num" scope="col">2023–25</th></tr><tr><td>Tiny (under 0.01 bitcoin)</td><td class="num">5.0%</td><td class="num">4.1%</td><td class="num">0.5%</td></tr><tr><td>Mid-sized (0.1 to 1 bitcoin)</td><td class="num">21.0%</td><td class="num">23.7%</td><td class="num">11.1%</td></tr><tr><td>Gap, in percentage points</td><td class="num">16.0</td><td class="num">19.6</td><td class="num">10.6</td></tr></table></div>
+<h3>The pattern did not continue above one bitcoin</h3>
+<p>The pattern did not continue clearly above 1 bitcoin. Coins of 1 to 10 bitcoin showed shares close to those of mid-sized coins, while larger groups generally showed lower shares. The results do not establish a consistent further increase with coin size. The group of 100 bitcoin or more has few spends, so its figures carry little weight.</p>
+<h3>The observed gap narrowed in 2023–25</h3>
+<p>The gap between mid-sized and tiny coins fell from 19.6 points in 2020–22 to 10.6 points in 2023–25, because both shares fell. Taproot, a newer coin format, can make a multi-key spend look like a one-key spend, so the 2023–25 shares are lower bounds. The narrower gap cannot be read as a measured decline in multi-key use.</p>
+<h3>Dollar-value grouping showed a related but distinct pattern</h3>
+<p>When coins are grouped by their value in dollars on the day, the share also rose with coin value. In 2020–22 and in 2023–25 it was highest in the $10,000–$100,000 group, and lower above that. The study reports both groupings and does not choose between them.</p>
+<div class="tblwrap"><table class="rr-t rr-key"><caption>Share of single-coin spends showing a multi-key lock, by the coin’s dollar value on the day</caption><tr><th scope="col">Coin value</th><th class="num" scope="col">2020–22</th><th class="num" scope="col">2023–25</th></tr><tr><td>Under $100</td><td class="num">3.8%</td><td class="num">0.3%</td></tr><tr><td>$100 to $1,000</td><td class="num">7.1%</td><td class="num">1.5%</td></tr><tr><td>$1,000 to $10,000</td><td class="num">16.7%</td><td class="num">6.1%</td></tr><tr class="main"><td>$10,000 to $100,000</td><td class="num">28.9%</td><td class="num">12.4%</td></tr><tr><td>$100,000 to $1 million</td><td class="num">15.5%</td><td class="num">8.0%</td></tr><tr><td>$1 million or more</td><td class="num">8.5%</td><td class="num">8.7%</td></tr></table></div>
+<details class="more"><summary>Technical detail: ratios, intervals and the Taproot what-if</summary>
+<p><strong>Ratios.</strong> Mid-sized coins showed a multi-key lock 4.2 times as often as tiny coins in 2017–19 (95% interval 3.4 to 5.0), 5.8 times in 2020–22 (5.2 to 6.3) and 23.7 times in 2023–25 (20.0 to 28.4). The study had set a ratio of at least 2 as the smallest that would matter. The 2023–25 ratio is large only because the tiny share fell to 0.5%. A larger ratio there does not mean a stronger pattern.</p>
+<p><strong>Gap intervals.</strong> The gap was 16.0 points in 2017–19 (95% interval 13.2 to 18.5), 19.6 in 2020–22 (18.8 to 20.6) and 10.6 in 2023–25 (9.6 to 11.5).</p>
+<p><strong>The earliest period.</strong> In 2013–16, which the study does not count in its result, the shares were 12.6% for mid-sized coins against 7.9% for tiny coins, too small a gap to meet the test.</p>
+<p><strong>Above mid-size.</strong> Coins of 1 to 10 bitcoin showed 1.06, 1.03 and 0.96 times the mid-sized share in the three periods, with upper bounds near 1.0 to 1.2. Coins of 10 to 100 bitcoin showed 0.6 to 0.8 times. Coins of 100 bitcoin or more showed 1.01, 0.30 and 0.79 times. In 2020–22 that last figure, 0.30, had an interval of 0.21 to 0.42.</p>
+<p><strong>The Taproot what-if.</strong> This scenario is an upper-bound sensitivity test, not an estimate of how many locks were hidden, and it does not establish a reversal. If every Taproot one-key spend in 2023–25 had hidden a multi-key lock, tiny coins would reach 18.4% and mid-sized coins 15.9%. That difference, −2.6 points, has an interval from −8.1 to 2.4, which includes no difference. So the 2023–25 result could reflect a measurement limit and not a real change. For 2017 to 2022 the pattern stays in place under the what-if.</p>
+</details>
+
+<h2 id="s-cannot">4. What this evidence cannot establish</h2>
+<ul>
+<li><strong>Ownership and total holdings.</strong> A coin is not a holding. One owner can hold many coins, and an exchange or wallet service can spend coins for many people.</li>
+<li><strong>Reasons for using multi-key locks.</strong> Services and wallet software could produce the pattern without anyone choosing stricter locks for bigger sums.</li>
+<li><strong>Actual security or signing arrangements.</strong> We read the lock’s written pattern when a coin is spent, not how many keys signed or how safe the lock is.</li>
+<li><strong>Coins that have never been spent.</strong> Only spent coins are counted, so the shares are not shares of all bitcoin held.</li>
+</ul>
+<p class="rr-note"><strong>Technical note.</strong> The classifier counts one-of-many patterns as multi-key and misses one kind of Taproot script. The group above 100 bitcoin has few spends, so its single figures carry little weight. The exploratory analysis used a 1-in-100 sample from each year. The confirmatory tests were then run on the remaining 99 in 100. This is a within-period sample split, not validation on a later time period (the study’s evidence class C).</p>
+
+<h2 id="s-next">5. Further research</h2>
+<p>A further investigation could examine how much of the observed size pattern is associated with exchanges and other services that hold coins for many people. That would need evidence able to separate service-controlled coins from other coins, which the blockchain alone cannot reliably give. This question was not tested in this study.</p>
+
+<section class="rr-appendix" id="s-appendix">
+<h2>Technical appendix</h2>
+<h3>How the analysis was set up</h3>
+<ul>
+<li><strong>Tests fixed before the run.</strong> The mid-sized share must be at least twice the tiny share, with intervals above no difference, and no coin size above 1 bitcoin may show a rise of 50% or more over mid-sized coins. The written protocol’s timestamp record is dated December 19, 2026, before the run. The study was published on December 22, 2026.</li>
+<li><strong>Frozen scan.</strong> Spends were counted from the public blockchain with a frozen scan, for January 1, 2013 to December 17, 2025, and grouped into six coin sizes and four periods.</li>
+<li><strong>Exploration split.</strong> A 1-in-100 sample was set aside for exploration. The tests ran once on the held-out 99 in 100, and both outcomes were reported alike.</li>
+<li><strong>Package check.</strong> The checksum list passed, 36 of 36 lines, and the results file’s SHA-256 matches the one recorded in the study’s metadata. The data hold shares and counts by coin size and period, with no transaction records.</li>
+</ul>
+<h3>Technical reproducibility</h3>
+<ul>
+<li>The study’s rebuild script turns the results file into the published tables and charts. We reran it: it wrote seven files, and all matched the published ones byte for byte. The results file’s SHA-256 starts b19a81e5.</li>
+<li>The reported results are the study’s rerun with the protocol’s own random seed. The first run used a slightly different seed, a deviation the study records. No label and no point estimate changed between the two runs.</li>
+<li>The per-day counts the scan wrote are not published, so the intervals cannot be rerun from the package alone. With the code and a full node, the whole scan can be repeated from the chain.</li>
+</ul>
+</section>
+
+<aside class="rr-about" id="s-about">
+<h2>About this sample</h2>
+<p>The numbers are those of the published study. A client report is delivered with the code, the data extracts and sources, and an optional 30-minute call, and it says where the blockchain cannot answer.</p>
+<p>Commissioned research using publicly available data, including the public blockchain, is published six months after delivery, whatever it finds, and the client is never named. If the client cites or uses the result publicly sooner, we publish it immediately.</p>
+<p>Not an audit, certification, assurance opinion or rating. Not investment, legal, accounting or security advice. <a href="/review/">See the sizes and how an engagement works</a>.</p>
+</aside>
+</div>
