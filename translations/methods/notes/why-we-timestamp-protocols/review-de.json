@@ -1,0 +1,131 @@
+{
+ "page": "/methods/notes/why-we-timestamp-protocols/",
+ "lang": "de",
+ "translation_sha256": "17cfe0e6897f956a39b3817c852f920a06c9a04d993cff9a6f3bda3c2ae534d8",
+ "source_sha256": "4743f4d7d4c65ed2483c8a24d8af3e9db1fbd72262dceece0c4c52a892c702f8",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 68786,
+ "tokens_in": 16218,
+ "tokens_out": 3988,
+ "cost_usd": 0.0723,
+ "usage": {
+  "prompt_tokens": 16218,
+  "completion_tokens": 3988,
+  "total_tokens": 20206,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2850,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The search description uses unexplained project jargon, and several passages blur when the plans were fixed, what readers can verify on the Bitcoin blockchain, or what the authors recorded about late timestamps.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description uses the unexplained term “Bestätigungslauf.” “Wo wir Mängel hatten” also makes the admission that the authors fell short sound like a vague reference to defects.",
+   "fix": "Warum wir die Tests jeder Studie schriftlich festhalten und auf der Bitcoin-Blockchain mit einem Zeitstempel versehen, bevor wir die Ergebnisse mit diesen Tests überprüfen, was der Zeitstempel beweist und wo wir unseren eigenen Anforderungen nicht gerecht geworden sind."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Vor dem Spiel” explicitly modifies only the stamping in German. The analogy requires both sealing the prediction and stamping the date before the match.",
+   "fix": "<b>Ein Beispiel:</b> Stellen Sie sich vor, noch vor dem Spiel geschieht Folgendes: Sie versiegeln Ihre Vorhersage in einem Umschlag, und jemand, den keine der beiden Seiten kontrolliert, stempelt das Datum auf den Umschlag."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Spätestens zu diesem Block” does not clearly express the time cutoff: the file already existed by the time the block was added.",
+   "fix": "kann anhand der Block-Header von Bitcoin prüfen, dass die Datei spätestens bei der Aufnahme dieses Blocks in die Bitcoin-Blockchain existierte."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Dasjenige …, das funktioniert hat” can sound as though only one protocol was successfully timestamped. The risk described here is publishing only the protocol whose tests gave the hoped-for result.",
+   "fix": "Jemand könnte mehrere Protokolle mit einem Zeitstempel versehen und nur dasjenige veröffentlichen, bei dem die Tests das erhoffte Ergebnis lieferten."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 38,
+   "problem": "In “sodass jeder sie anhand von Bitcoin überprüfen kann,” “sie” can refer to the study or to the listed deviations. This can imply that either can be verified on Bitcoin, rather than that readers can check the protocol against its timestamp proof.",
+   "fix": "<b>Jetzt zur Prüfung offen:</b> Jede veröffentlichte Studie enthält ihr Protokoll, die Nachweisdatei und eine Erklärung dazu, ob das Protokoll genau befolgt wurde. Etwaige Abweichungen sind darin aufgeführt. So kann jeder das Protokoll und den zugehörigen Nachweis anhand der Bitcoin-Blockchain überprüfen."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“how our methods work [wie unsere Methoden funktionieren]” treats ordinary descriptive link text as an English page title and leaves the German description outside the link.",
+   "fix": "Unter <a href=\"/methods/\">So funktionieren unsere Methoden</a> steht der vollständige Ablauf, den jede Studie durchläuft."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Internes Verzeichnis” suggests a directory rather than an internal record documenting when the protocol was frozen.",
+   "fix": "Ihr Protokoll wurde zehn Sekunden vor dem Lauf durch einen datierten Commit in unserer internen Dokumentation eingefroren"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Protokollverzeichnis” makes the public ledger sound like a directory of protocols, and “mit ihren tatsächlichen Daten” can be read as referring to the protocols' data rather than their actual dates. Both distinctions matter to the disclosure.",
+   "fix": "Am 13. Dezember haben wir alle von uns eingefrorenen Protokolle in unser öffentliches Hauptbuch für Protokolle aufgenommen. Zu jedem Protokoll sind dort die tatsächlichen Datumsangaben verzeichnet sowie die Angabe, ob es vor oder nach dem Lauf mit einem Zeitstempel versehen wurde. Kein Datum wurde geändert."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 45,
+   "problem": "In “dem Nachweis veröffentlicht wurde, wann dieser Plan existierte,” the final clause is separated from “Nachweis” and can be misread as referring to when the study was published. The proof concerns when the plan existed.",
+   "fix": "Bei dieser Studie veröffentlichten wir erstmals zusammen mit der Studie auch ihren Plan und den Nachweis dafür, wann der Plan bereits vorlag."
+  }
+ ],
+ "could_not_verify": [
+  "The two OpenTimestamps commands referred to in segments 26–27 were not supplied, so their code could not be compared.",
+  "The linked pages were not supplied, so the bracketed German study titles could not be checked against the headings on those pages."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; no number, limit, hedge or result claim",
+  "F2": "rejected: wording preference; no number, limit, hedge or result claim",
+  "F4": "rejected: wording preference; no number, limit, hedge or result claim",
+  "F5": "rejected: wording preference; no number, limit, hedge or result claim",
+  "F6": "rejected: wording preference; no number, limit, hedge or result claim",
+  "F7": "rejected: wording preference; no number, limit, hedge or result claim",
+  "F9": "rejected: wording preference; no number, limit, hedge or result claim"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "4f91ff2decd1089ab20447a327c19ad35e5e0176c4dbc398085db79502e845cb",
+   "date": "2026-12-23",
+   "segments": 1,
+   "delta": [
+    42
+   ],
+   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style"
+  },
+  {
+   "from_translation_sha256": "8134e9ad867cc21e6f20f4012f3d822c2550125e04d1ea288e583a47ebc3cd20",
+   "date": "2026-12-24",
+   "segments": 2,
+   "delta": [
+    19,
+    39
+   ],
+   "reason": "English edits from PR 1106"
+  }
+ ]
+}

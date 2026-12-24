@@ -1,57 +1,84 @@
 {
  "page": "/about/",
  "lang": "pt-BR",
- "translation_sha256": "5076e487c7cfb0dfa37470674e0aa147a1000c9304737262ed0e7e11089c6e97",
- "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 4,
+ "translation_sha256": "ce0b8f9652e1ef11082c2dc2d080fe20011df9f934d0c7a724304aefb3313b9e",
+ "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 48034,
- "tokens_in": 11043,
- "tokens_out": 606,
- "cost_usd": 0.0281,
+ "bytes_sent": 65686,
+ "tokens_in": 15072,
+ "tokens_out": 4305,
+ "cost_usd": 0.0732,
  "usage": {
-  "prompt_tokens": 11043,
-  "completion_tokens": 606,
-  "total_tokens": 11649,
+  "prompt_tokens": 15072,
+  "completion_tokens": 4305,
+  "total_tokens": 19377,
   "prompt_tokens_details": {
-   "cached_tokens": 10691,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 447,
+   "reasoning_tokens": 3756,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below.",
+ "verdict": "Only after the fixes below. The translation narrows the scope of the founder’s stated experience and risks misleading readers about what the public record shows, who approves publication, and which parts of the research process are already in use.",
  "findings": [
   {
    "id": "F1",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“Mais de dez anos de experiência em pesquisa na cadeia do Bitcoin” makes the entire period specifically about Bitcoin. The English gives the duration for on-chain research without naming a particular blockchain.",
+   "fix": "mais de dez anos de experiência em pesquisa na cadeia (com dados registrados em blockchain)"
+  },
+  {
+   "id": "F2",
    "severity": "major",
    "segment": 35,
-   "problem": "“Informações sobre os tempos registrados” can be read as information about measured durations. Here, “timing” means when the transactions were recorded.",
+   "problem": "“Informações sobre os tempos registrados” can be read as recorded durations. Here, “timing” refers to when the activity recorded on the ledger occurred.",
    "fix": "O registro mostra moedas (porções separadas de bitcoin, de qualquer tamanho), valores, taxas e quando as transações foram registradas, mas não mostra as pessoas nem seus motivos."
   },
   {
-   "id": "F2@r2@r3",
+   "id": "F3",
    "severity": "major",
-   "segment": 18,
-   "problem": "“Em empresas em estágio inicial dos setores de Bitcoin e de tecnologia” commits to investments in companies only. The English can also mean early investments in Bitcoin itself alongside investments in early-stage technology companies. The two readings describe different credentials.",
-   "fix": "If Bitcoin itself is meant, use “e tem experiência com investimentos nas fases iniciais do Bitcoin e em empresas de tecnologia em estágio inicial.” If both refer to company sectors, retain the current wording."
+   "segment": 43,
+   "problem": "“Aprovada por humanos” can suggest that several people approve the work. “Human-approved” does not imply multiple approvers, and the accompanying text assigns approval to one human editor.",
+   "fix": "<b>Conduzida por IA, com aprovação humana</b>"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Os planos de teste travados estão funcionando hoje” can make the plans sound blocked while also suggesting they have been shown to work. The English says the plans are locked and currently in use, not that their effectiveness has been demonstrated.",
+   "fix": "Hoje, o nó completo está em operação, as varreduras de dados são executadas e os planos de teste já fixados estão em uso."
   }
  ],
  "could_not_verify": [
-  "Whether the gloss for “moedas” appears at the term’s first use on the page."
+  "Segment 18: “an early-stage investor in Bitcoin and technology companies” can refer to early-stage companies in the Bitcoin and technology sectors, as the translation reads it, or to investing in Bitcoin itself as well as in early-stage technology companies. The supplied text does not settle which reading is intended."
  ],
  "responses": {
-  "F2@r2@r3": "rejected: the English is equally ambiguous (\"investor in Bitcoin and technology companies\"); the current wording keeps that scope without adding a claim"
+  "F1": "fixed: the duration now says on-chain research, without naming Bitcoin only.",
+  "F2": "fixed: \"e o momento em que as transações foram registradas\".",
+  "F3": "rejected: \"human-approved\" in the English does not say how many people approve; \"aprovada por humanos\" is a plural noun for the kind of approval and the page names one editor. Wording preference only.",
+  "F4": "fixed: \"estão em operação e em uso hoje\" (no claim that the plans were shown to work)."
  },
- "scope_segments": [
-  35
+ "carried_over": [
+  {
+   "from_translation_sha256": "9befc6001c120c62de3335676b48df0fc228a4819a3d0a0ac2f747e4fd0a8b7c",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    5,
+    24,
+    43
+   ],
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+  }
  ]
 }

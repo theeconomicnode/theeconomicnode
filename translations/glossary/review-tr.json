@@ -1,221 +1,395 @@
 {
  "page": "/glossary/",
  "lang": "tr",
- "translation_sha256": "2f998d8e8ed193ea5229194d5742e75f1ea979c10055249db0c5f7093390d6f4",
- "source_sha256": "5572a4a1f1ef9302346281a77f4008f3e2387865a497a7b2a500c89652fbb84b",
- "round": 3,
+ "translation_sha256": "2e16907106e6bbd6f45be8091f06653907f8daafa5981858e8031a067ce0bfdf",
+ "source_sha256": "46a529867bbbe1304e9d55375a2381ed28c9146a5783a8469638e994a7d695dd",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 84263,
- "tokens_in": 23691,
- "tokens_out": 6013,
- "cost_usd": 0.0538,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 145459,
+ "tokens_in": 39402,
+ "tokens_out": 13650,
+ "cost_usd": 0.2153,
  "usage": {
-  "prompt_tokens": 23691,
-  "completion_tokens": 6013,
-  "total_tokens": 29704,
+  "prompt_tokens": 39402,
+  "completion_tokens": 13650,
+  "total_tokens": 53052,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5025,
+   "reasoning_tokens": 7616,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The count-turnover definition describes a different calculation from the English formula, two methodological limitations are misstated, and three inline formulas need to be restored verbatim.",
+ "verdict": "Only after the fixes below. The translation needs corrections to the period and comparison in a repeated study title, the way several measures are calculated, and the distinction between hypothetical results and observed findings. The glossary also needs to explain on first use that a coin is a separate piece of bitcoin and that spending does not necessarily mean making a payment.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 18,
-   "problem": "“Geçmişin ardışık dilimleri” suggests that the sampled stretches follow one another. The English says that stretches of history are resampled; it does not require those stretches to be adjacent to one another.",
-   "fix": "Çalışmalarımızda bu, geçmiş verilerden alınan kesintisiz zaman dilimlerinin yeniden örneklenmesiyle elde edilen, verilerle tutarlı değerler aralığıdır. Gerçek değerin bu aralıkta olma olasılığının yüzde 95 olduğu anlamına gelmez."
+   "segment": 28,
+   "problem": "“Coinlerin” is the first use of “coin” without the required gloss, and “harcamayı” can be read as expenditure. “Eski ve genç coinlerin payını aynı tutar” can also suggest that the two shares are made equal to each other rather than held constant across years.",
+   "fix": "Yıllar arasında coin'lerin (bitcoin'in ayrı parçalarının) harcanmasını karşılaştırmanın adil bir yolu. Burada harcanmak, Bitcoin'in işlem kaydında taşınmak demektir; birine ödeme yapılması şart değildir. Daha eski ve daha yeni coin'lerin paylarını yıllar arasında sabit tutar. Böylece eski coin'lerin sayıca daha fazla olması, tek başına harcanma oranının daha düşük olduğu izlenimini vermez."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 50,
-   "problem": "“Öncekinin damgasından” points to the immediately preceding block. The English limitation concerns timestamps being out of block order and does not restrict the comparison to adjacent blocks.",
-   "fix": "Zaman damgalarını madenciler belirler. Blok sıralamasında daha sonra gelen bir bloğun zaman damgası, daha önce gelen bir bloğunkinden yaklaşık iki saate kadar daha erken olabilir. Bu fark iki haftaya kıyasla küçüktür. Bu ölçü blokların geliş hızını gösterir; ne kadar dolu olduklarını değil."
+   "severity": "major",
+   "segment": 40,
+   "problem": "“Bin başlangıcı vekili” reads as a reference to the number one thousand and to a proxy acting on someone's behalf. It does not identify the dating method based on the start of a block group.",
+   "fix": "Blok grubu başlangıcına dayalı yaklaşık tarihleme<a class=\"perm\" href=\"#bin-start-proxy\" aria-label=\"Link to Bin-start proxy\">#</a>"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 89,
-   "problem": "“100.000.000” and “10.000” localize separators inside protected inline code. The formula must match the English verbatim.",
-   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+   "segment": 41,
+   "problem": "“Bin başlangıcı vekili” repeats the misleading term in the accessible link label.",
+   "fix": "Bağlantı: Blok grubu başlangıcına dayalı yaklaşık tarihleme"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 101,
-   "problem": "“Sonuç yıllar üzerinden ortalaması alınır” tells readers to average the resulting ratios across years. The English formula in segment 103 instead puts the mean of the yearly daily averages in the denominator.",
-   "fix": "Her yıl için banttaki harcanmamış coinlerin günlük sayısının ortalaması alınır. Yıl başına tüketilen coin sayısı, bu yıllık ortalamaların ortalamasına bölünür."
+   "severity": "major",
+   "segment": 45,
+   "problem": "“1.000 bloklu bin dilimi” and “çeyreğin başlangıcını kapsayan bin” leave the grouping unclear: “bin” reads as a number, not as the group of blocks containing the output. “Kapsayan” also leaves unclear that the group extended to both sides of the quarter boundary.",
+   "fix": "İlk tarama &quot;her çıktının tarihi olarak, ait olduğu 1.000 blokluk grubun başlangıcını aldı (çeyrek başlangıcının hem öncesine hem sonrasına uzanan grup, çeyrek başladıktan hemen sonra oluşturulan çıktıları o çeyreğin başlangıç stokuna kattı)&quot;. Yayımlanan sürüm ise blok gruplarını her çeyreğin tam başlangıç noktasında böler."
   },
   {
    "id": "F5",
-   "severity": "major",
-   "segment": 142,
-   "problem": "“Şansa karşı bir kontrol” reads like a safeguard against chance. The English describes checking whether chance could account for the result.",
-   "fix": "“(şansa karşı bir kontrol)” yerine “(rastlantının sonucu açıklayıp açıklayamayacağını değerlendirmek için)” yazın."
+   "severity": "critical",
+   "segment": 69,
+   "problem": "“Bloklar arasındaki 2.015 aralığın … bölünmesi” can be read as dividing the time intervals themselves. The numerator is the count of gaps, 2,015.",
+   "fix": "2.016 bloktan oluşan tam bir zorluk dönemi için: bloklar arasındaki aralık sayısı olan 2.015'in, ilk ve son blokların zaman damgaları arasında geçen gün sayısına bölünmesi."
   },
   {
    "id": "F6",
-   "severity": "major",
-   "segment": 188,
-   "problem": "“1.000 sats” changes the separator inside protected inline code. The formula must match the English verbatim.",
-   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+   "severity": "critical",
+   "segment": 73,
+   "problem": "“Öncekinin damgasından” suggests a comparison only with the immediately preceding block. The limitation in English concerns timestamps being out of order relative to block order, not just adjacent blocks.",
+   "fix": "Zaman damgalarını madenciler belirler. Daha sonra eklenen bir bloğun zaman damgası, daha önce eklenen bir bloğunkinden yaklaşık iki saate kadar erken olabilir. Bu fark iki haftaya kıyasla küçüktür. Ölçü, blokların eklenme hızını gösterir; ne kadar dolu olduklarını değil."
   },
   {
    "id": "F7",
-   "severity": "major",
-   "segment": 200,
-   "problem": "In “10.000 sats altındaki coinler geçemez,” the bare “geçemez” can read as ‘cannot go above 10,000 sats.’ The English says that coins below that amount cannot qualify as round.",
-   "fix": "Tutarı 10.000 sats'ın altında olan coinler yuvarlak sayılmaz."
+   "severity": "critical",
+   "segment": 102,
+   "problem": "“Bu yıllar boyunca” omits 2014–25 from the Turkish title and depends on the English beside it. “Ama son dönemde daha az” can say that large coins were spent less in absolute terms, rather than that their higher spending rate became less pronounced.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 döneminde büyük bitcoin coin'lerinin harcanma oranı daha yüksekti, ancak son dönemde fark daraldı]"
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 202,
-   "problem": "“10.000 sats” changes the separator inside protected inline code. The formula must match the English verbatim.",
+   "segment": 108,
+   "problem": "“Cevabın daha önceki ile aynı yıla çıktığı” is unclear about whether the year was the result of the count or when the answer came out. C1 means the new count returned the same year as the earlier count.",
+   "fix": "C1, yeniden yapılan sayımın önceki sayımla aynı yılı verdiği anlamına gelir."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 110,
+   "problem": "“Sakin günlerde doğrulandığı şekliyle belirtilebilir” suggests reporting the year in the form in which it was confirmed. The quoted rule permits reporting the year with the explicit qualification that it was confirmed on calm days.",
+   "fix": "&quot;Kesişme yılı, sakin günlerde doğrulandığı belirtilerek verilebilir&quot;"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 115,
+   "problem": "“Coin (çıktı)” leaves Bitcoin unnamed in a heading containing the loanword “coin,” contrary to the glossary rule for headings.",
+   "fix": "Bitcoin coin'i (çıktı)<a class=\"perm\" href=\"#coin\" aria-label=\"Link to Coin (output)\">#</a>"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 116,
+   "problem": "“Bağlantı: Coin (çıktı)” does not identify Bitcoin or match the corrected entry heading.",
+   "fix": "Bağlantı: Bitcoin coin'i (çıktı)"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 120,
+   "problem": "“1.000 sats” is the first use of “sats,” but the unit is not explained until later. That leaves the study's exclusion threshold unclear to a new reader.",
+   "fix": "Tutarı 1.000 sats'ın altında olan coin'ler çalışmalarımızın dışında bırakılır. Bir sat, bir bitcoin'in yüz milyonda biridir."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 127,
+   "problem": "“Coin boyut sınıfı (dolar)” neither identifies Bitcoin nor clearly names what is classified: the dollar value of the coin.",
+   "fix": "Bitcoin coin'inin değer sınıfı (dolar cinsinden)<a class=\"perm\" href=\"#size-class-coin\" aria-label=\"Link to Coin size class (dollars)\">#</a>"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 128,
+   "problem": "“Coin boyut sınıfı (dolar)” repeats the unclear heading in the accessible link label.",
+   "fix": "Bağlantı: Bitcoin coin'inin değer sınıfı (dolar cinsinden)"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 134,
+   "problem": "“100.000.000” and “10.000” change the literal contents of the inline formula, which must remain as in the English.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 146,
+   "problem": "“10.000 sats ve üzerinde sayıldığında” can read as an eligibility cutoff on coin amounts rather than the rounding step. “Ana bulgunun yanında” replaces the headline with the main finding, and “Eğilim sürer” can claim the trend continued over time rather than that the finding about the trend still stands.",
+   "fix": "&quot;Doların önde olduğu sonucu, ancak bitcoin cinsinden yuvarlaklık 10.000 sats veya daha büyük adımlarla ölçüldüğünde geçerlidir; 1.000 sats adımıyla elde edilen sonuç başlığın yanında belirtilir. Eğilime ilişkin bulgu geçerliliğini korur.&quot;"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 153,
+   "problem": "“Coin sayısı bazında devir oranı” introduces “coin” in the entry heading without identifying Bitcoin.",
+   "fix": "Tutar aralığına göre bitcoin coin'i sayısı üzerinden devir oranı<a class=\"perm\" href=\"#count-turnover\" aria-label=\"Link to Count turnover by size band\">#</a>"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 154,
+   "problem": "The accessible label repeats “coin” without identifying Bitcoin and needs to match the corrected heading.",
+   "fix": "Bağlantı: Tutar aralığına göre bitcoin coin'i sayısı üzerinden devir oranı"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 156,
+   "problem": "“Grubun elindeki coin sayısı” makes a size category sound like a holder. The comparison is with the number of coins in the category.",
+   "fix": "Bir tutar grubunda bir yılda harcanan coin'lerin sayısı, o grupta bulunan coin'lerin sayısıyla karşılaştırılır."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 158,
+   "problem": "“Sonuç yıllar üzerinden ortalaması alınır” explicitly averages the resulting ratios. The formula in segment 160 shows that the denominator is the across-year mean of the yearly average daily counts of unspent outputs. “Bandın … tuttuğu” also makes the category sound like a holder.",
+   "fix": "Grupta yıl başına harcanan coin sayısı, o gruptaki harcanmamış coin'lerin günlük sayısının önce her yıl için, sonra yıllar üzerinden alınan ortalamasına bölünür."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 164,
+   "problem": "“Bu yıllar boyunca” omits 2014–25, and “son dönemde daha az” can state an absolute drop instead of a narrowing difference.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 döneminde büyük bitcoin coin'lerinin harcanma oranı daha yüksekti, ancak son dönemde fark daraldı]"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 198,
+   "problem": "“Tehlike oranı” suggests a danger measure or a ratio of hazards. Here a hazard is explicitly the spending rate for one age band; that is the quantity multiplied by the age mix in the protocol.",
+   "fix": "Protokolden: &quot;sabit dağılım F (temel dağılım × bu çeyreğin yaş grubuna özgü harcanma oranları)&quot;, &quot;gözlenen A&quot; ve &quot;yalnızca yaşlanma M (bu çeyreğin yaş dağılımı × H)&quot; ile birlikte verilir; &quot;H, temel dönemin yaş grubuna özgü harcanma oranlarını gösterir ve temel yaş dağılımı da kullanılır&quot;. Yaş grubuna özgü harcanma oranı (hazard), tek bir yaş grubundaki coin'lerin harcanma oranıdır."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 210,
+   "problem": "“Önemli olacak” turns a threshold for what would matter into a future statement. “O tarihte var olduğunu” also loses “by that date”: the timestamp establishes a latest date by which the plan existed, not the date the plan came into existence.",
+   "fix": "Testler, tanımlar ve geçme-kalma kuralları, önem taşımak için gereken en küçük etki büyüklüğüyle birlikte, doğrulama testi yürütülmeden önce sabitlenir. Mümkün olduğunda, planın en geç o tarihte mevcut olduğunu gösteren bir kanıtı da Bitcoin'in herkese açık kaydına işleriz (zaman damgası)."
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 235,
+   "problem": "“Beklediğimizden” replaces “we would expect” with an actual expectation. The comparison is with an expected benchmark, not with what the researchers in fact expected beforehand.",
+   "fix": "İki haftalık dilimin son bloğuna yazılan zamanın, bekleyeceğimiz zamandan ne kadar daha geç olduğu."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 247,
+   "problem": "“Eşleştirilmiş oranlı sıfır modeller” sounds like generic ratios are being matched. Here the matched rates are currency exchange rates.",
+   "fix": "Eşleştirilmiş kurlara dayalı sıfır modelleri (plasebo para birimleri)<a class=\"perm\" href=\"#matched-rate-nulls\" aria-label=\"Link to Matched-rate nulls (placebo currencies)\">#</a>"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 248,
+   "problem": "“Eşleştirilmiş oranlı sıfır modeller” repeats the generic-rate wording in the accessible link label.",
+   "fix": "Bağlantı: Eşleştirilmiş kurlara dayalı sıfır modelleri (plasebo para birimleri)"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 252,
+   "problem": "“16 eşleştirilmiş oranlı sıfır modeli” uses generic “oran” even though the parenthetical identifies the input as the currency's own exchange rate. The protocol wording should use the same term for these controls as the entry heading.",
+   "fix": "&quot;Eşleştirilmiş kurlara dayalı 16 sıfır modeli (para biriminin kendi kuru × hiçbir yuvarlak sayının başka bir yuvarlak sayının yakınına düşmemesi için seçilen sabitler)&quot;"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 256,
+   "problem": "The Turkish title “Bitcoin tutarları, yuvarlak dolar rakamlarıyla örtüşüyor mu?” omits the concrete example “like $50,” which remains only in the English link text.",
+   "fix": "<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [Bitcoin tutarları, 50 dolar gibi yuvarlak dolar tutarlarıyla örtüşüyor mu?]"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 270,
+   "problem": "“Bu yıllar boyunca” omits 2014–25, and “son dönemde daha az” can state an absolute drop instead of a narrowing difference.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 döneminde büyük bitcoin coin'lerinin harcanma oranı daha yüksekti, ancak son dönemde fark daraldı]"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 278,
+   "problem": "“Tüm madenciler toplanmış olarak” sounds as if the miners themselves are counted or summed. The measurements are pooled across miners.",
+   "fix": "Blokları görürüz, arkalarındaki insanları değil. Madencilik çalışmalarımız, tüm madencilerin eklediği blokları bir arada ele alarak blokların eklenme hızını ve bloklara yazılan zamanları ölçer."
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 280,
+   "problem": "“Tek tek madencileri tanımlamaz” can mean that the studies do not describe or define individual miners. The limitation is that they do not identify them.",
+   "fix": "Çalışmalarımız toplamları bildirir; tek tek madencilerin kimliğini belirlemez."
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 301,
+   "problem": "“Sats cinsinden tam binlik” can be read as exactly one thousand sats. The measure counts every exact whole-number multiple of one thousand sats.",
+   "fix": "Tutarı bin sats'ın tam katı olan coin'lerin payı. Bir sat, bir bitcoin'in yüz milyonda biridir."
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 305,
+   "problem": "“1.000 sats” changes the literal contents of the inline formula.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 319,
+   "problem": "“10.000 sats” changes the literal contents of the inline formula.",
    "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 331,
+   "problem": "“1, 2, 2,5 veya 5 × 10ⁿ dolardan” can be parsed as multiplying only 5 by the power of ten. The target set uses powers of ten with each coefficient, as is also apparent from the $20 example in segment 329.",
+   "fix": "Günün kapanış fiyatıyla hesaplanan değeri, 0,50 dolardan başlayan hedef tutarlardan birine en fazla yüzde 1 uzaklıktaysa coin yuvarlak sayılır. Hedef tutarlar, 1, 2, 2,5 ve 5 katsayılarının her birinin 10ⁿ ile çarpılmasıyla elde edilen dolar tutarlarıdır. Rastlantı payını yaklaşık olarak hesaplamak için, hedef tutarlardan yüzde 3–5 uzakta kalan coin'lerin payının yarısını çıkarırız. 0,50 doların altındaki coin'ler toplama dahildir, ancak hiçbir zaman yuvarlak sayılmaz."
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 372,
+   "problem": "“Bu yıllar boyunca” omits 2014–25, and “son dönemde daha az” can state an absolute drop instead of a narrowing difference.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 döneminde büyük bitcoin coin'lerinin harcanma oranı daha yüksekti, ancak son dönemde fark daraldı]"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 382,
+   "problem": "“Eşiği sonradan belirtir” leaves open what the threshold is stated after. The limitation is specifically that some older protocols state it after the test, rather than setting it in advance.",
+   "fix": "Eşik, neyin önemli sayıldığına ilişkin bir yargıdır. Bazı eski protokoller eşiği ancak test yapıldıktan sonra belirtir ve bunu açıkça bildirir."
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 387,
+   "problem": "“Mevcut coinler” leaves Bitcoin unnamed in the heading, and “sayıya göre” does not make clear which count the measure uses.",
+   "fix": "Mevcut bitcoin coin'lerinin harcanma oranı (adet üzerinden)<a class=\"perm\" href=\"#count-spending-rate\" aria-label=\"Link to Spending rate by count (existing coins)\">#</a>"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 388,
+   "problem": "The accessible label repeats “mevcut coinler” without identifying Bitcoin and does not specify what is counted.",
+   "fix": "Bağlantı: Mevcut bitcoin coin'lerinin harcanma oranı (adet üzerinden)"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 401,
+   "problem": "“Değere göre” can be read as dollar value, which this glossary uses in other measures. This rate is weighted by the amount of bitcoin in the existing coins. The heading also uses “coin” without naming Bitcoin.",
+   "fix": "Mevcut coin'lerin harcanma oranı (bitcoin miktarı üzerinden)<a class=\"perm\" href=\"#value-spending-rate\" aria-label=\"Link to Spending rate by value (existing coins)\">#</a>"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 402,
+   "problem": "The accessible label repeats the ambiguous “değere göre” and omits Bitcoin.",
+   "fix": "Bağlantı: Mevcut coin'lerin harcanma oranı (bitcoin miktarı üzerinden)"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 406,
+   "problem": "“Harcanacağı” makes the annualized example sound like a future outcome. The English describes what would be spent if the measured pace continued for a year.",
+   "fix": "0,4 değeri şu anlama gelir: Harcanma hızı bir yıl boyunca aynı kalsaydı, bu coin'lerdeki bitcoin miktarının yüzde 40'ı harcanırdı."
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 415,
+   "problem": "“Çözülemedi” suggests an unsuccessful attempt to solve something rather than a result left unsettled by the evidence. It also replaces the fixed label “netleşmedi.”",
+   "fix": "Desteklendi, netleşmedi ve dışlandı<a class=\"perm\" href=\"#supported-unresolved\" aria-label=\"Link to Supported, unresolved and ruled out\">#</a>"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 416,
+   "problem": "The accessible label repeats “çözülemedi” instead of the fixed result label.",
+   "fix": "Bağlantı: Desteklendi, netleşmedi ve dışlandı"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 418,
+   "problem": "“Karar veremedik” can mean that the reviewers did not reach a decision. “Could not tell” says the evidence did not allow an answer.",
+   "fix": "Bir test sonucu için sade etiketler: testimizi geçti, verilerden ne olduğunu söyleyemedik ya da önemli sayılamayacak kadar küçük kaldı."
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 420,
+   "problem": "“Çözülemedi” uses the wrong label for the class in which the data cannot settle the question.",
+   "fix": "Netleşmedi:"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 422,
+   "problem": "“Çözülemedi” repeats the wrong class label in the limitation that distinguishes unsettled evidence from no effect.",
+   "fix": "&quot;Netleşmedi&quot;, etki olmadığı anlamına gelmez. Verilerden etki hakkında bir sonuca varamadığımız anlamına gelir."
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 445,
+   "problem": "“O yüzdelik dilimdeki ücret oranı” can mean a rate drawn from inside a percentile band. The procedure takes a specific percentile value from each block and then takes the median of those values.",
+   "fix": "Bir zorluk dönemi ve seçilen yüzdelik değer (10., 50. veya 90.) için, dönemde en az iki işlem içeren her bloktaki ücret oranlarının o yüzdelik değeri alınır. Sonra bloklardan elde edilen bu değerlerin ortancası hesaplanır. Ücret oranları, blok alanının bir birimi olan sanal bayt başına sats cinsindendir."
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 458,
+   "problem": "“Grubun elindeki” and “elindekinin on katını harcadığı” turn a size category into a holder and spender. The 10 compares two amounts of bitcoin, not the activity of an entity.",
+   "fix": "Bir tutar grubundaki coin'lerden bir yılda harcanan bitcoin miktarı, o grupta bulunan bitcoin miktarına bölünür. Oranın 10 olması, yıl içinde harcanan bitcoin miktarının gruptaki bitcoin miktarının on katı olduğu anlamına gelir."
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 460,
+   "problem": "“Bandın … tuttuğu” and “bandın … harcadığı” attribute holding and spending to a size category. The numerator measures sats spent from the category; the denominator measures the average daily stock in the category.",
+   "fix": "Banttaki coin'lerden bir yılda harcanan sats miktarı, bantta bulunan günlük ortalama sats miktarına bölünür. Devir oranının 10 olması, bir yılda harcanan sats miktarının bu günlük ortalamanın on katı olduğu anlamına gelir. Bu, her coin'in on kez taşındığı anlamına gelmez."
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 466,
+   "problem": "“Bu yıllar boyunca” omits 2014–25, and “son dönemde daha az” can state an absolute drop instead of a narrowing difference.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 döneminde büyük bitcoin coin'lerinin harcanma oranı daha yüksekti, ancak son dönemde fark daraldı]"
   }
  ],
  "could_not_verify": [
-  "The rendered page was not provided, so I could not verify that the separately translated accessibility labels are applied or that the letter navigation and copy-citation controls work."
+  "The linked Turkish studies and protocols were not supplied, so exact matches to their published headings and quoted labels could not be checked. This includes “Sayfa için kural” in segment 110, “Sonuç nasıl sınıflandırılır” in segment 146, and “Methods and full results” and “Araştırma sonucu” in segment 291."
  ],
- "responses": {
-  "F1": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F2": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F3": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F4": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F5": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F6": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F7": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F8": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "95f3d599dfbcd1b859499e18f09250fc7b4f879833df1439f0f16c355301ce6a",
-   "date": "2026-12-21",
-   "segments": 24,
-   "delta": [
-    21,
-    36,
-    49,
-    63,
-    78,
-    102,
-    116,
-    143,
-    156,
-    168,
-    183,
-    197,
-    224,
-    239,
-    253,
-    267,
-    278,
-    290,
-    314,
-    328,
-    342,
-    354,
-    369,
-    397
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "018b42c411909377e34276eebd8c232056810f7ae3865a95c1492f20af710670",
-   "date": "2026-12-21",
-   "segments": 6,
-   "delta": [
-    143,
-    168,
-    183,
-    197,
-    224,
-    314
-   ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
-  },
-  {
-   "from_translation_sha256": "e355fdb3c226058ed2d3406c8541095ae3e1d0ebfacfa4689e6cd7530f48e7f3",
-   "date": "2026-12-21",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "#9 headline link text and #6 title"
-  },
-  {
-   "from_translation_sha256": "32d9fcc57a6ec359008a6de5e82a42fbfe5916f29351d48f23ca90f98994f2f0",
-   "date": "2026-12-22",
-   "segments": 14,
-   "delta": [
-    15,
-    96,
-    122,
-    137,
-    175,
-    189,
-    231,
-    245,
-    259,
-    320,
-    334,
-    348,
-    376,
-    391
-   ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
-  },
-  {
-   "from_translation_sha256": "53b1422bd5e59e93fa37bee52fdd042a2c18d6162bf9d10f8a54309e0255a35b",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    4,
-    28,
-    55,
-    204,
-    284
-   ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
-  },
-  {
-   "from_translation_sha256": "d2c838703d78e5c6b873c9b105acd0a9f68138f69ac5c9427fd154f5b7c187d1",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    284
-   ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
-  },
-  {
-   "from_translation_sha256": "d9a27f75e7959f13209582f3264eb0a9d3ba396113e06df621e7faa506fdee2c",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
-  }
- ]
+ "responses": {}
 }

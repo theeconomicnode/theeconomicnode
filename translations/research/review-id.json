@@ -1,35 +1,72 @@
 {
  "page": "/research/",
  "lang": "id",
- "translation_sha256": "8a0ee53fe47c4dd56c867f18da1ad168fd83072f37932f473da78031ea44ff33",
- "source_sha256": "ed80efbd8c911b0c1831979235f7fd766e6a3f0a086e43396a885e855335f4ec",
+ "translation_sha256": "0702d7ecfff3a4c97abcdad270b904ea77888a430efb81593b4e87085e199ad4",
+ "source_sha256": "1c4e7482411654ee617380adbf21bec2527deb9c4221255dfe9fa19cac0d5ab2",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 51467,
- "tokens_in": 12052,
- "tokens_out": 1392,
- "cost_usd": 0.019,
+ "bytes_sent": 53506,
+ "tokens_in": 12523,
+ "tokens_out": 2263,
+ "cost_usd": 0.0477,
  "usage": {
-  "prompt_tokens": 12052,
-  "completion_tokens": 1392,
-  "total_tokens": 13444,
+  "prompt_tokens": 12523,
+  "completion_tokens": 2263,
+  "total_tokens": 14786,
   "prompt_tokens_details": {
-   "cached_tokens": 10370,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1320,
+   "reasoning_tokens": 1893,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Yes. The Indonesian translation is faithful enough to publish as a labelled translation. No critical or major issues were found in the supplied segments.",
- "findings": [],
+ "verdict": "Only after the fixes below. The standalone title adds a scope restriction that is not in the English, and two passages obscure how the publication handles evidence.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Riset Bitcoin” makes the title sound like a category limited to research about Bitcoin itself. “Research” is the label for the entire section, including studies that use Bitcoin’s public record to answer questions about money.",
+   "fix": "Riset"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Apa yang tidak dapat dikatakan oleh bukti kepada kita” is a literal rendering that obscures the point of the heading: what readers cannot determine from the evidence.",
+   "fix": "<b>Apa yang tidak dapat kita ketahui dari bukti:</b> definisi, keterbatasan, dan apa yang tidak ditunjukkan oleh suatu hasil."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Diperiksa terhadap sumber publik” does not clearly convey that the content of the methods notes is checked against public sources; it can be read as saying the sources themselves are examined.",
+   "fix": "Replace “diperiksa terhadap sumber publik dan disetujui sebelum dirilis” with “isinya diperiksa dengan membandingkannya dengan sumber publik, lalu catatan tersebut disetujui sebelum dirilis”."
+  }
+ ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F2": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F3": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "4ea99098a9fb4f282cee17eddb3589d63809345bd5c60acb43f842e034ab2fb7",
+   "date": "2026-12-24",
+   "segments": 1,
+   "delta": [
+    29
+   ],
+   "reason": "English edits from PR 1106"
+  }
+ ]
 }

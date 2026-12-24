@@ -1,42 +1,58 @@
 # Translation review: /ja/reading-paths/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-21; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `759ef69cef3a6917d183b10ce11b9142f134537e356105966ce9d2eca8a0b1c0`; 17081 tokens in, 7609 out; about $0.06.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `2f7f258ccddbb6a5fcbe5fd02171d1ce69eac08b2e2c444248d8488257ef1ed4`; 17354 tokens in, 8527 out; about $0.12.
 
 ## Verdict
 
-Only after the fixes below. The Japanese leaves out part of the page’s scope and needs corrections to the basis of the coin-size comparison, the comparison of fee rates, and what the mining studies cannot rule out.
+Only after the fixes below. The Japanese drops part of the description and details from two study titles, obscures several comparisons, and changes the scope or strength of some findings and limitations.
 
 ## Findings
 
-- **F1** (major, segment 2): 「素朴な問い」 omits “about money.” The example survives, but the standalone description no longer tells readers what connects the questions on the page.  
-  Proposed fix: 初めての方へ。「ビットコインは使われる（移動する）のか、貯められるのか」といった、お金についての素朴な問いから始めましょう。私たちの研究で分かったことと、その研究では示せないことをご覧ください。
-- **F2** (major, segment 7): 「少額の利用者」 describes the users themselves as a small monetary amount. The question is about fairness to people whose use is on a small scale.  
-  Proposed fix: <a href="#fees">手数料は、利用規模の小さい人にとって公平ですか？</a>
-- **F3** (major, segment 16): 「それぞれの研究は独立しています」 can be read as a claim that the studies were conducted independently. “Each study stands on its own” says that the studies do not form a chain in which one depends on the preceding one.  
-  Proposed fix: どの研究も、それだけで完結しています。
-- **F4** (major, segment 24): 「大きなコインのほうが速く動く」 reads as a claim about size and movement speed. The accompanying finding makes clear that size is the amount in a coin and that “move faster” refers to how often coins move.  
-  Proposed fix: ［ビットコインでは、高額のコインのほうが少額のコインより頻繁に移動しますが、その差は縮まりました］
-- **F5** (critical, segment 25): 「その量に対して」 points back to the bitcoin in large coins, leaving it unclear that each group’s frequency is relative to the amount of bitcoin in that group. 「2014–19年以降」 can also be read as starting only after the period, rather than using 2014–19 as the reference period.  
-  Proposed fix: 高額・少額それぞれのコインに含まれるビットコインの総量を基準に比べると、高額のコインに含まれるビットコインのほうがはるかに頻繁に使われています。ただし、その差は2014–19年の水準から大幅に縮まりました。
-- **F6** (major, segment 29): 「同じ年齢のコイン」 uses a term normally applied to people for the time since a coin was created. The second clause’s 「使われる頻度が下がっています」 also makes it sound as though the same per-coin comparison is being made again, when the English switches to bitcoin overall.  
-  Proposed fix: ビットコインでは、少額のコインは、作られてから同じ期間が経過していた過去のコインよりも頻繁に使われています。一方、ビットコイン全体で見ると、以前ほど使われていません。この減少のうち、コインが以前より古いことだけで説明できる分がどれだけかは、確定していません。
-- **F7** (major, segment 42): 「少額の利用者」 attaches a monetary amount to the people rather than describing the scale of their use.  
-  Proposed fix: 手数料は、利用規模の小さい人にとって公平ですか？
-- **F8** (major, segment 43): 「少額の利用者」 leaves it unclear what is small. The question is whether people whose use is on a small scale bear a disproportionate share of fees.  
-  Proposed fix: 利用規模の小さい人は、手数料を不相応に多く負担することになっていないでしょうか。
-- **F9** (major, segment 45): 「手数料市場の安い側が最も大きく上昇しました」 leaves it unclear what rose. The English says that fee rates rose most at the low end of the fee market.  
-  Proposed fix: 2016年から2024年にかけて、ビットコインが一日あたりに生成するブロックの数が少なかった期間には、手数料率が高く、なかでも手数料率の低い層で上昇幅が最も大きくなりました。
-- **F10** (critical, segment 47): 「ブロックの容量を絞る」 can mean reducing the block’s capacity or changing its limit. The limitation is about miners deliberately leaving some available space unused.  
-  Proposed fix: <b>示していないこと：</b>マイナーのグループがブロックに空きを意図的に残すことは決してない、とは示せません。一つのグループがそうしていても、これらの集計値には表れないかもしれません。
-- **F11** (major, segment 54): 「ルールをごまかして」 makes the rules the object of concealment or deception. The headline asks whether anyone is using Bitcoin’s rules dishonestly to earn more.  
-  Proposed fix: ［ビットコインのルールを不正に利用して、より多く稼いでいる人はいるのでしょうか。調べました］
-- **F12** (critical, segment 57): 「事前に定めた基準を下回る影響は、除外できません」 can be read as saying that those effects cannot be excluded from the analysis. The English says the study cannot rule out that such effects occurred.  
-  Proposed fix: <b>示していないこと：</b>マイナー一人または一つのマイニングプール（複数のマイナーが共同で作業するグループ）が単独で操作した可能性や、事前に定めた基準を下回る影響があった可能性は、否定できません。
-- **F13** (critical, segment 59): 「生成が遅かったときは、手数料率が高い水準にありました」 turns the relative finding into an absolute claim that fee rates were high. The English says that they were higher when blocks came more slowly.  
-  Proposed fix: ブロックの生成ペースが遅かった時期のほうが、速かった時期より手数料率は高くなっていました。
-- **F14** (major, segment 60): 「少額の利用者」 misstates the group and repeats the misleading wording of the destination heading in segment 42.  
-  Proposed fix: <a href="#fees">手数料は、利用規模の小さい人にとって公平ですか？</a>
+- **F1** (major, segment 2): 「素朴な問い」 omits “about money.” The bitcoin example remains, but the standalone description no longer says what kind of questions the page starts with.  
+  Proposed fix: 初めての方へ。「ビットコインは使われる（支払いに限らず移動する）のか、貯められるのか」といった、お金についての素朴な問いから始め、研究で分かったことと、示せないことをご覧ください。
+- **F2** (major, segment 7): 「少額の利用者」 attaches a monetary amount to the users themselves. “Small users” refers to users operating on a small scale.  
+  Proposed fix: <a href="#fees">手数料は小口の利用者にとって公平ですか？</a>
+- **F3** (major, segment 9): 「悪用」 frames the question as one about malicious misuse. “Game the rules” asks whether miners can turn the rules to their advantage, including without breaking them.  
+  Proposed fix: <a href="#miners">マイナーはビットコインのルールを逆手に取って得をすることができるのでしょうか？</a>
+- **F4** (major, segment 16): 「それぞれの研究は独立しています」 can be read as a claim that the studies were conducted independently. Here, “stands on its own” means each study can be read without first reading the others.  
+  Proposed fix: どの研究も、ほかの研究を先に読まなくても理解できます。
+- **F5** (critical, segment 21): 「ちょうどのドル額」 does not clearly convey “whole-dollar amounts”: amounts with no cents, not merely exact or round-looking dollar amounts.  
+  Proposed fix: 2025年には、100ドル未満の少額のコインは、ドル換算でセントがつかない金額になることがよくありましたが、ビットコインで切りのよい金額になることも同じくらいよくありました。
+- **F6** (critical, segment 24): The Japanese title drops “In 2014–25,” leaves “bitcoin” out of 「大きなコイン」, and uses 「より多く使われた」, which can suggest a larger quantity rather than more frequent spending.  
+  Proposed fix: Replace only the bracketed translation with: [2014–25年、ビットコインでは少額のコインより高額のコインのほうが頻繁に使われましたが、最近はその差が縮まっています]
+- **F7** (critical, segment 25): 「同じビットコイン量であれば」 can sound as though the individual large and small coins have the same value. The comparison is between the two groups per equal total amount of bitcoin.  
+  Proposed fix: 最近は差が縮まっていますが、十二年間を通して見ると、同じ量のビットコインあたりでは、高額のコインのほうが少額のコインよりも頻繁に使われていました。
+- **F8** (critical, segment 29): 「2013〜16年の同じ年齢のコイン」 can be read as coins dating from 2013–16 rather than coins observed at the same age during that period. 「全体として使われるビットコインは減っている」 also leaves the contrast between spending frequency and the total amount spent less explicit than in English.  
+  Proposed fix: 最近の少額のコインは、作成から同じ時間が経過した2013–16年当時のコインよりも頻繁に使われていますが、使われるビットコインの量は全体では減っています。その理由は確定していません。
+- **F9** (major, segment 30): 「既存のビットコイン全体がどのくらいの頻度で使われるか」 can sound like the study counts occasions when all existing bitcoin is spent together. “Overall” describes how the frequency is measured, not what moves in a single event.  
+  Proposed fix: <b>このパスに入っている理由：</b>すでに存在するビットコインが使われる頻度を全体で調べ、コインの作成からの経過時間が長くなっただけなのかを問います。
+- **F10** (major, segment 37): The bracketed Japanese title omits “like $50.” A reader of the Japanese title alone loses the example that explains what a round dollar figure means here.  
+  Proposed fix: Replace only the bracketed translation with: [ビットコインの金額は、50ドルのような切りのよいドル額と一致するのでしょうか？]
+- **F11** (critical, segment 38): 「そのすぐ隣の金額」 does not clearly point to values just above and below the round dollar figures. 「はるかに少なくなっています」 can also imply a decline over time; the English says round figures in the other currencies were far less common than round dollar figures.  
+  Proposed fix: 2020年以降の10,000ドル未満のビットコインの金額は、ドル換算では、切りのよい金額のすぐ前後の額よりも、切りのよい金額そのものに当たることのほうが多くありました。ユーロ、円、ポンド、元で切りのよい金額に当たることは、ドルの場合よりはるかに少なく見られました。
+- **F12** (major, segment 42): 「少額の利用者」 describes the users themselves as a small amount rather than referring to small-scale users.  
+  Proposed fix: 手数料は小口の利用者にとって公平ですか？
+- **F13** (major, segment 43): 「少額の利用者」 attaches the amount to the users themselves and obscures whose fee burden is in question.  
+  Proposed fix: 小口の利用者は、手数料を不相応に多く負担することになっていないでしょうか。
+- **F14** (critical, segment 45): 「遅いときほど手数料が高く」 suggests that fees were progressively higher the slower blocks came. “Slower blocks went with higher fees” states an association without that added gradation.  
+  Proposed fix: 2016年から2024年まで、ブロックの生成が遅かったときには手数料が高く、最も低い手数料の上昇幅が最も大きくなりました。
+- **F15** (critical, segment 47): 「ブロックの容量を絞る」 suggests reducing block capacity itself. The limitation concerns miners leaving some available block space unused.  
+  Proposed fix: <b>示していないこと：</b>マイナーのグループが利用できるブロックスペースの一部を意図的に使わずに残すことは決してない、とは言えません。一つのグループがそうしていても、この集計には表れないかもしれません。
+- **F16** (major, segment 52): 「悪用」 implies malicious misuse rather than asking whether miners can turn the rules to their own advantage.  
+  Proposed fix: マイナーはビットコインのルールを逆手に取って得をすることができるのでしょうか？
+- **F17** (critical, segment 54): 「協力してブロックの生成を遅らせることができました」 can read as saying the miners succeeded in slowing block production. “Could” introduces a possibility; the next sentence asks whether it happened.  
+  Proposed fix: Replace only the bracketed translation with: [ビットコインのマイナーが協力すれば、ブロックの生成を遅らせることは可能でした。実際にそうしたのでしょうか？]
+- **F18** (major, segment 55): 「ブロック時間」 can mean either elapsed time or a block timestamp. The finding distinguishes the intervals between blocks from the times recorded on the blocks.  
+  Proposed fix: ビットコインの二週間単位の期間を235回分調べたところ、ネットワーク全体の平均では、ブロックができる間隔にも、ブロックに記録された時刻にも、意味があると言えるほど大きなパターンは見られませんでした。
+- **F19** (major, segment 56): 「ルールを操作した」 can imply that miners altered the rule itself. The study tests whether they coordinated to make the existing difficulty adjustment work to their advantage.  
+  Proposed fix: <b>このパスに入っている理由：</b>マイナーが協力して、マイニングの難しさを二週間ごとに設定し直す仕組みが自分たちに有利に働くよう仕向けたかどうかを検証しています。
+- **F20** (critical, segment 59): 「高い水準にありました」 says fee rates were at a high level. “Were higher” is a comparison with periods when blocks came faster, not a claim about an absolute level.  
+  Proposed fix: <b>このパスに入っている理由：</b>ブロックの生成ペースを利用者の側から見ています。ブロックの生成が遅かったときのほうが、手数料率は高くなっていました。
+- **F21** (major, segment 60): 「少額の利用者」 obscures the group in the linked question and should match the corrected section heading.  
+  Proposed fix: この研究の知見と限界は、<a href="#fees">手数料は小口の利用者にとって公平ですか？</a>にまとめています。
+- **F22** (major, segment 67): 「価格予測は決して行いません」 reads as a project-wide pledge never to make price predictions. The English describes what subscribers receive: an email for each new study, never a price prediction.  
+  Proposed fix: 新しい研究は毎回、メールでお届けします。一つの問い、一文の答え、一つのグラフです。購読は無料で、メールに価格予測が載ることはありません。<a href="/feed.xml">RSS</a>や<a href="/subscribe/">その他の配信先</a>でフォローすることもできます。
 
 ## Could not verify
 
-- The linked research pages were not supplied, so their canonical publication titles and any quoted section labels could not be checked against the destination pages. The English link labels supplied here were checked.
+- Whether the rendered page uses the translated strings in segments 13–15 as the button tooltips. The title attributes in the supplied markup for segment 12 remain in English.

@@ -1,55 +1,112 @@
 {
  "page": "/about/",
  "lang": "tr",
- "translation_sha256": "fa5d6ea14d4f08cd8409a370a377c07ba3e56a026dbdd57272ee64acb33ccd52",
- "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 2,
+ "translation_sha256": "17c9321eca92bd11b679b3efb7b0d5ba21a910721fd961ba9d4e44882218e8f5",
+ "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 52561,
- "tokens_in": 12144,
- "tokens_out": 2935,
- "cost_usd": 0.0536,
+ "bytes_sent": 65962,
+ "tokens_in": 15509,
+ "tokens_out": 6257,
+ "cost_usd": 0.0936,
  "usage": {
-  "prompt_tokens": 12144,
-  "completion_tokens": 2935,
-  "total_tokens": 15079,
+  "prompt_tokens": 15509,
+  "completion_tokens": 6257,
+  "total_tokens": 21766,
   "prompt_tokens_details": {
-   "cached_tokens": 10691,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2685,
+   "reasoning_tokens": 5248,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fix below. The research-register description should distinguish narrower results from inconclusive results.",
+ "verdict": "Only after the fixes below. Several passages could mislead readers about who makes research decisions, what the project does not sell, what readers can verify, and how the project reports its results.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
+   "segment": 10,
+   "problem": "“Sözümüze güvenmeyin” tells readers not to trust the project. The English asks them not to rely on its word alone.",
+   "fix": "Yalnızca sözümüze dayanmayın. Kendiniz görebileceğiniz üç şey"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Kendisine sunulan tasarım kararlarını da o verir” makes it sound as though completed decisions are presented to the director. The English says the director makes the decisions on the design questions put to them.",
+   "fix": "Yayımladıklarımızdan Kurucu ve Araştırma Direktörü sorumludur; karar vermesi için kendisine sunulan tasarım konularında da kararı o alır."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Kredi değerlendirme (underwriting)” conveys assessment alone. Credit underwriting also covers the lending decision and its terms; retaining the English word does not explain that distinction to a Turkish reader.",
+   "fix": "büyük finans kuruluşlarında satış, operasyon ve kredi tahsisi alanlarında çalışma geçmişi"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Borsa ürünleri” can be read as securities or other instruments traded on an exchange. Here “exchange products” refers to products for exchanging assets, parallel to products for custody or analytics.",
+   "fix": "The Economic Node, finans, alım satım, saklama veya veri analizi alanlarında incelediği ürünleri satmaz."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Kamusal araştırma programı” can suggest a public-sector program. Here “public” distinguishes research open to everyone from work commissioned for an individual organization.",
+   "fix": "Bunlar, bağımsız ve herkese açık araştırma programından ayrıdır."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Çalışmalarımızı nasıl kontrol edebilirsiniz” points to checking individual studies. The heading introduces ways to verify the project's claims about how it works, including how it handles corrections.",
+   "fix": "Çalışma biçimimizi nasıl doğrulayabilirsiniz?"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
    "segment": 26,
-   "problem": "“Daha dar ve sonuçsuz olarak sınıflandırılanlar” can be read as referring to results that are both narrower and inconclusive. The English lists them as separate result types.",
-   "fix": "<b>Sıfır sonuçlar (null) yayımlanır.</b> <a href=\"/research/\">Araştırma kaydı</a>, sıfır sonuçlar (null), daha dar kapsamlı sonuçlar ve “sonuçsuz” olanlar da dahil olmak üzere her sonucu listeler."
+   "problem": "“Hiçbir şey bulamayan sonuçlar” makes the results do the finding. “Sonuçsuz kalanlar” can then sound like studies that produced no result, rather than results that did not settle the research question.",
+   "fix": "<b>Aranan olgu saptanmadığında da sonuçlar yayımlanır.</b> <a href=\"/research/\">Araştırma kaydı</a>, aranan olgunun saptanmadığı, bulgunun daha dar kapsamlı olduğu ve araştırma sorusunun yanıtlanamadığı durumlar da dâhil olmak üzere her sonucu listeler."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Önce belirlenir” says the tests are chosen beforehand but does not convey that they are finalized before the run that confirms the result.",
+   "fix": "<b>Kontrol edilebilir yöntemler</b><span>Testler, sonucu doğrulayan analiz yürütülmeden önce kesinleştirilir; ardından ayrı yapay zekâ inceleme sistemleri bu testleri sorgular.</span>"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Kilitlenmiş test planları bugün çalışıyor” makes the plans sound like software executing today. The English describes their current operational status: the locked plans are in use.",
+   "fix": "Tam düğüm şu anda çalışıyor, veri taramaları yürütülüyor ve kilitlenmiş test planları kullanımda."
   }
  ],
- "could_not_verify": [
-  "Whether the explanations of “zincir” and “coin” appear at their first use on the full page, since earlier segments were not supplied."
- ],
+ "could_not_verify": [],
  "responses": {},
- "scope_segments": [
-  16,
-  18,
-  24,
-  26,
-  31,
-  35,
-  44,
-  46
+ "carried_over": [
+  {
+   "from_translation_sha256": "f3f68d91b960737fc9c9ff02baa924080392d41a728f5b5fc7bcc3b969e6608d",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    5,
+    24,
+    43
+   ],
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+  }
  ]
 }

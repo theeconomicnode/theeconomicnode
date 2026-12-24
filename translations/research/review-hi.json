@@ -1,50 +1,64 @@
 {
  "page": "/research/",
  "lang": "hi",
- "translation_sha256": "5bccc393faae29d7c82ec67e11772099a9c59c0bb01e3ddfa80c61256dd1b8f5",
- "source_sha256": "ed80efbd8c911b0c1831979235f7fd766e6a3f0a086e43396a885e855335f4ec",
+ "translation_sha256": "430eb99b04a50fdf668b3ebc1759cffcdc37e0a241f2209ec96834ae4ea099da",
+ "source_sha256": "1c4e7482411654ee617380adbf21bec2527deb9c4221255dfe9fa19cac0d5ab2",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 55640,
- "tokens_in": 12175,
- "tokens_out": 1432,
- "cost_usd": 0.0193,
+ "bytes_sent": 57669,
+ "tokens_in": 12644,
+ "tokens_out": 1371,
+ "cost_usd": 0.039,
  "usage": {
-  "prompt_tokens": 12175,
-  "completion_tokens": 1432,
-  "total_tokens": 13607,
+  "prompt_tokens": 12644,
+  "completion_tokens": 1371,
+  "total_tokens": 14015,
   "prompt_tokens_details": {
-   "cached_tokens": 10370,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1189,
+   "reasoning_tokens": 1130,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The page title adds a register label that the English does not use, and the reading instructions should make clear that no study requires reading the others.",
+ "verdict": "Only after the fixes below. The title narrows the page to studies, and the wording about corrections does not clearly identify the study page as one of the two places where dated corrections appear.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 1,
-   "problem": "The standalone title “शोध रजिस्टर” adds “रजिस्टर” and names a specific index rather than translating the general title “Research.”",
+   "problem": "“Bitcoin शोध अध्ययन” reads as “Bitcoin research studies,” narrowing the English “Research” to studies even though the index also covers guides and methods notes.",
    "fix": "शोध"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 4,
-   "problem": "“किसी को पढ़ने के लिए दूसरों की ज़रूरत नहीं है” can read as saying that readers do not need help from other people. The English says that each study can be read without reading the other studies.",
-   "fix": "किसी भी अध्ययन को पढ़ने के लिए बाकी अध्ययनों को पढ़ना ज़रूरी नहीं है।"
+   "segment": 25,
+   "problem": "“अध्ययन पर” can be read as “about the study,” obscuring the requirement that dated corrections appear on the study’s own page as well as on the corrections page.",
+   "fix": "<b>सुधार,</b> तारीख़ के साथ, अध्ययन के अपने पृष्ठ और सुधार पृष्ठ, दोनों पर।"
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F2": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README)."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "479177e33f0cc84c977293b01ea66a312efc8399c3ee5e1fa0af58295eb38810",
+   "date": "2026-12-24",
+   "segments": 1,
+   "delta": [
+    29
+   ],
+   "reason": "English edits from PR 1106"
+  }
+ ]
 }

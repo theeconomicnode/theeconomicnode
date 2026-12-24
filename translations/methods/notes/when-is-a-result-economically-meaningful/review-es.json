@@ -1,81 +1,103 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "es",
- "translation_sha256": "73c2da5619bf908ce4558b26ce72f85e06503603ff229be8ad1e253215dfbd79",
- "source_sha256": "e729fcea08e5004cbac2ec1893e4e31b22d21ea804903d92fe5e5af2fc5fc9ed",
- "round": 3,
+ "translation_sha256": "49fd25052908fa8b1b1f2de01486aa4517310c02cd78d3c87faeda103335c419",
+ "source_sha256": "51c7d3e2acdf9cbd46f000f98e3acc40919916f86d1bcbb650d95f033516c5a6",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 33940,
- "tokens_in": 8104,
- "tokens_out": 2887,
- "cost_usd": 0.0225,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65247,
+ "tokens_in": 15316,
+ "tokens_out": 5832,
+ "cost_usd": 0.089,
  "usage": {
-  "prompt_tokens": 8104,
-  "completion_tokens": 2887,
-  "total_tokens": 10991,
+  "prompt_tokens": 15316,
+  "completion_tokens": 5832,
+  "total_tokens": 21148,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2591,
+   "reasoning_tokens": 4678,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should distinguish what a test can detect from what it actually detects, and what the test measures from the result it produces.",
+ "verdict": "Only after the fixes below. The translation changes what a test can detect into what it detects, makes a twofold threshold sound as if it applies only to increases, and obscures what the study measures and what its ratios compare.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "“Lo que la prueba detecta” describes what the test actually detects. The English says “what the test can detect”: the capability specified before seeing the data.",
-   "fix": "Replace “lo que la prueba detecta” with “lo que la prueba puede detectar”."
+   "problem": "«Lo que la prueba detecta» describes what the test actually detects, not what it is capable of detecting. The English describes a capability specified before seeing the data.",
+   "fix": "Por qué no basta con que un resultado sea estadísticamente real: cómo fijamos en nuestros estudios, antes de ver los datos, el menor efecto relevante y qué puede detectar la prueba."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 14,
-   "problem": "“Cada resultado que evalúa” and “del resultado evaluado” can be read as referring to findings already obtained. Here “outcome” is the variable being tested; detection capability depends on which variable the test measures, not on the result it returns.",
-   "fix": "Use “Lo que este diseño puede revelar para cada variable de resultado que evalúa. La detección depende del diseño y de la variable evaluada, así que se declara prueba por prueba”."
-  }
- ],
- "could_not_verify": [],
- "responses": {
-  "F1": "rejected: round 3, nuance wording; 'lo que la prueba detecta' mirrors English 'what the test can detect'; the segment's own context states the pre-specified capability. Not a clear error.",
-  "F2": "rejected: round 3, nuance wording; 'resultado evaluado' follows the English 'outcome'; reading as findings already obtained is the reviewer's interpretation."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "370a67b17581b170be1ad25c0861859838771294ee5d6d7f672777cdbe18db6d",
-   "date": "2026-12-21",
-   "segments": 9,
-   "delta": [
-    5,
-    6,
-    8,
-    17,
-    26,
-    27,
-    32,
-    38,
-    39
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "segment": 5,
+   "problem": "«Antes de probar» reads as before trying something, and «para contar», immediately after a reference to millions of transactions, can suggest inclusion in a count rather than meeting the criterion for a meaningful difference.",
+   "fix": "Por eso, antes de realizar la prueba, fijamos qué tan grande debe ser una diferencia para considerarla relevante."
   },
   {
-   "from_translation_sha256": "54486b5dc8244e5361202d3d7129adc15ce542be8adb7b0ca77b4ff007d1106c",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "id": "F3",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "«Cambiar al menos al doble» implies an increase to at least twice the original gap. The English sets a twofold threshold without specifying a direction. Later, «ese casi acierto se informó como no alcanzado» obscures that what was reported as not met was the threshold.",
+   "fix": "<b>Por ejemplo:</b> un estudio fijó de antemano que la brecha debía variar por un factor de al menos dos para que el resultado se considerara relevante. La brecha varió por un factor de aproximadamente ocho, así que cumplió el criterio. En otra prueba, el umbral era una reducción de al menos 50 %, y la reducción fue, como máximo, del 47.2 %. Aunque el resultado quedó cerca, se informó que no alcanzó el umbral."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 11,
+   "problem": "At first use, «las monedas de la cadena» does not explain that the study counts separate pieces of bitcoin or identify what the chain is. In addition, «de la que se hayan extraído» can read as referring to the coins being extracted rather than to the data being drawn as a sample.",
+   "fix": "Cuando un estudio cuenta todas las monedas de bitcoin (cada una es una porción separada de bitcoin) registradas en la cadena de bloques (el registro público de transacciones de Bitcoin), no hay una población más amplia de la que procedan los datos del recuento: la diferencia entre 2015 y 2025 es, sencillamente, la diferencia."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 18,
+   "problem": "«Tamaño de las monedas y rotación» leaves «monedas» unqualified in the heading. A reader seeing it on its own can take it to refer to ordinary coins rather than pieces of bitcoin.",
+   "fix": "Un ejemplo práctico: tamaño y rotación de las monedas de bitcoin"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 19,
+   "problem": "«Se gasta el bitcoin guardado» can suggest that people saved the bitcoin and then used it to pay. The English asks how quickly the bitcoin contained in the coins moves; the first use of «se gasta» needs the glossary explanation.",
+   "fix": "examina a qué velocidad se gasta el bitcoin contenido en monedas de distintos tamaños (es decir, a qué velocidad se mueve en la cadena, sin que eso implique necesariamente un pago) y si esa velocidad cambió entre los tres periodos: 2014–19, 2020–22 y 2023–25."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "«Razones de tamaño» makes the range from about 8 to over 100 sound like a comparison of coin sizes themselves. The context is a comparison of the measured behavior across coin-size groups.",
+   "fix": "Su protocolo señala que los efectos observados durante la exploración (razones de aproximadamente 8 a más de 100 al comparar la rotación entre grupos de monedas de distinto tamaño) superan con mucho un factor de 2"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 26,
+   "problem": "«Un fallo habría sido informativo» can mean that a malfunction of the test would have been informative. The English means a failure to find support for the effect, not a failure of the test to work.",
+   "fix": "por lo que un resultado que no respaldara el efecto habría sido informativo."
   }
- ]
+ ],
+ "could_not_verify": [
+  "The supplied English links the ratios in segments 21 and 26 to turnover by coin size, but does not give the exact technical definition of the fitted measure. That would require the study or its protocol."
+ ],
+ "responses": {
+  "F1": "fixed: segment 2 now says what the test can detect",
+  "F2": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F3": "fixed: segment 6 now says a factor of at least two, and the threshold was not met",
+  "F4": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F5": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F6": "rejected: wording or glossary preference that does not touch a number, limit, hedge or result claim; one review round only",
+  "F7": "fixed: segment 26 now says the ratios compare turnover across coin-size groups",
+  "F8": "fixed: segment 26 now says a result that did not support the effect would have been informative"
+ }
 }
