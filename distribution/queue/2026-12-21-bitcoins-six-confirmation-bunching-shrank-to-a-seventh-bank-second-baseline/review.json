@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-second-baseline",
+ "post_sha256": "0515b6e71cd79a9a117b8a1519e22641d5bf61f6bd2dded2f3fe941b171aa488",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-24",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "5ad8d09b110559d76054d3b9de81caec543e5bd43fac149a9e0cd6288ab114cc",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0264,
+ "usage": {
+  "prompt_tokens": 24782,
+  "completion_tokens": 5595,
+  "total_tokens": 30377,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5054,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Warnings: name the comparison periods and revise the openings. No publication-blocking error was found.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“used to” and “has mostly gone” leave both comparison periods unnamed.",
+   "fix": "Use: “In 2015–18, more coins on Bitcoin were spent about an hour after arriving than just before or after. By 2022–25, that difference had mostly gone. How much is left is not settled.” Keep the study link."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "X, part 1",
+   "problem": "“are no longer spent much more often” presents the later finding in the present tense without naming the later comparison period.",
+   "fix": "Use: “In 2015–18, more coins on Bitcoin were spent about an hour after arriving than just before or after. By 2022–25, that difference had mostly gone. How much is left is not settled.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“More coins on Bitcoin used to” and “Two ways of measuring agree” do not open with an everyday comparison or an expectation and its turn.",
+   "fix": "Use: “Picture parcels leaving a warehouse. In 2015–18, Bitcoin coins were spent more often at about an hour old than just before or after. By 2022–25, that difference had mostly gone. How much is left is not settled.” Keep the study link on Bluesky and Nostr."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the pattern remained small in January 2027; the source's data end in November 2026."
+ ],
+ "responses": {}
+}
