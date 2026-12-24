@@ -60,3 +60,16 @@ class T(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AutoEntryTest(unittest.TestCase):
+    def test_new_study_gets_an_entry_without_questions_json(self):
+        import questions as Q
+        slug = 'bitcoin-do-small-coins-pay-more-than-their-share-of-fees'
+        e = Q.auto_entry(Q.ROOT, slug)
+        self.assertTrue(e and e['auto'] and e['ask'].endswith('?'))
+        self.assertEqual(e['status'], 'partly')
+        self.assertEqual(Q._editorial(Q.ROOT, slug, e), [])
+        reg = {'studies': [{'slug': slug, 'published': True}]}
+        self.assertIn(slug, Q.entries(Q.ROOT, reg))
+        self.assertEqual(Q.missing(Q.ROOT, reg), [])

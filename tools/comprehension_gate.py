@@ -50,6 +50,23 @@ def status(items, records):
     return missing, failed, ok
 
 
+GRANDFATHERED = os.path.join(ROOT, 'content', 'comprehension-grandfathered.json')
+
+
+def load_grandfathered(path=None):
+    """sha256 of texts that were open on Dec 24, 2026 (founder: the block applies to new or changed texts from then on, so the
+    old backlog holds nothing up; each is removed when it passes). Only a text with exactly this wording is excused."""
+    try: return set(json.load(open(path or GRANDFATHERED, encoding='utf-8')))
+    except (OSError, ValueError): return set()
+
+
+def blocking(items, records, grandfathered=None):
+    """Items that block the build: no passing record for their current wording and not in the Dec 24 backlog list."""
+    gf = load_grandfathered() if grandfathered is None else grandfathered
+    missing, failed, _ = status(items, records)
+    return [i for i in missing + failed if i['sha256'] not in gf]
+
+
 def report(items, records, limit=8):
     """-> (problems [str], n_ok). One line per kind of problem, with examples."""
     missing, failed, ok = status(items, records)

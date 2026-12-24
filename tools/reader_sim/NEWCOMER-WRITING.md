@@ -6,6 +6,8 @@ needs 5 of 6 simulated newcomers to say a text back correctly with no phrase the
 texts: 11 passed. Almost every failure was one of the patterns below. `tools/newcomer_precheck.py` catches most of them
 before the gate; run it on every draft.
 
+**Enforced (founder, Dec 24, 2026):** every kind of public text needs a passing record for its exact wording, and the site build fails on a new or changed text without one (`content/comprehension-grandfathered.json` lists the Dec 24 backlog; AGENTS.md "Newcomer reader check"). Write for the first read: about 6 in 10 texts written under these rules still fail it.
+
 ## The seven patterns that failed
 1. **Undefined shorthand.** "hour-old coins", "coins of each size", "difficulty reset", "six-block bunching", "multiples of
    10,000 sats", "nearby ages predict". Say the thing: "bitcoin that had sat unspent for an hour"; "when Bitcoin adjusts how hard
