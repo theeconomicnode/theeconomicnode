@@ -54,14 +54,15 @@ The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write man
 3. `variants.py choose variants.json <folder> --records <records>` keeps, per text, the best level, then most readers correct,
    then fewest misreads, then the shortest. It names any text whose best variant is only floor, borderline or fail: draft a
    second round for those from what the stop phrases show.
-4. Levels (`short_tabulate.level`): **pass** = 5 of 6 say it back and nobody misreads (titles, subtitles and other short titles
-   may have one misread). **floor** (posts only) = 4 of 6, no misread: it may go out, once the outside review has no criticals
-   and the founder has approved it; it is flagged in the gate output. **borderline** (captions, alts, findings and other texts
+4. **Levels** (`short_tabulate.level`): **pass** = 5 of 6 say it back and nobody misreads (titles, subtitles and other short titles
+   may have one misread). **floor** (posts) = 4 of 6, no misread: it may go out once its feed test passes and the outside review has
+   no criticals, with no approval card (founder, Dec 21, 2026, 19:45Z); it is flagged in the gate output. A question line on an
+   answer page has its own floor ("Question-line floor" below). **borderline** (captions, alts, findings and other texts
    that are not titles) = 4 of 6 or one misread: flagged, never blocks. **fail** = 3 of 6 or fewer, or a misread beyond that,
    or any title below 5 of 6: blocks. Below the floor a post's slot stays empty.
 5. Each exact text is read once. A failed variant is never re-read; write a new one.
 6. `brief_rubric.txt` is a single-rater screen to fill by hand ({ITEMS}, {OUT}); it gives only a prior and never replaces the six-reader read.
-7. A floor post is released only after its outside review has no critical and the founder has approved it (check.py reports the review; the approval is the founder's, recorded by adding the id to voice-released.txt).
+7. A floor post is released, by adding its id to voice-released.txt, only after its outside review has no critical (check.py reports the review). The founder does not approve posts one by one (Dec 21, 2026, 19:45Z); releases are reported in normal updates.
 
 ## Answer texts (founder, December 23, 2026; the question and answer pages)
 
@@ -78,7 +79,7 @@ Why: the 41 texts of the first answer pages took three rounds because they were 
 5. **Never name "the link", "the gap", "the pattern" or "this" without saying between what.**
 6. **Avoid the words that stopped readers:** point estimate, controlled for, network-wide average, fee rate, held (as in "bitcoin held"), coarse and fine steps, near the floor. The pre-check flags the first, second, third, fifth and last of these.
 7. **Write the study's own short answer and "does not show" in the same pass, in one-idea sentences,** so an answer text is a cut of them and a fact review of the study covers the answer too.
-8. **Order of work:** fact review first, then 3 variants per text, then one batch read of all variants. Two fix rounds per text are allowed (founder, December 23, 2026); the three-round cap above still holds for study titles and findings.
+8. **Order of work:** fact review first, then 3 variants per text, then one batch read of all variants. Rounds: "Round cap and simplification rule" item 1.
 
 **Question-line floor (founder, December 24, 2026, card "Which F113 question line should ship", then "that standard would be fine for the future"):** the question at the top of an answer page (item kind `answer_ask`, id `<qid>:ask`) is search wording that newcomers often cannot picture ("coins", "fees"), and twelve F113 wordings all failed the strict read. A question line therefore never blocks: a read below 5 of 6 (but at least 1 of 6 saying it back) is level `floor` and flagged, provided (1) the card and the page under it have non-failing records (pass or borderline) (`comprehension_gate.status` fails the line otherwise) and (2) the fact review of the page finds no critical (a manual step; the code cannot check it). The wording still follows the most likely search wording (Dec 23 rule), stays true to the study, and never names people as payers ("pay" misled readers). Study reader questions and titles stay strict. F113's line "How much of Bitcoin's fees come from the smallest coins?" is the first at the floor (1 of 6).
 
@@ -100,7 +101,7 @@ The reads also show three misreads no word list catches, so the writer step asks
 
 Wording work has a limit, so a sentence cannot loop for hours. It applies to every writer of reader-facing text.
 
-1. **At most 3 newcomer-read rounds per sentence** (about 6 variants a round, one batch of reads each). After round 3, use the best text that is true and has no misread, even if it is only borderline (4 of 6), and flag it; do not start a 4th round.
+1. **At most two fix rounds per text** (founder, December 23, 2026, 20:39Z; about 6 variants a round, one batch of reads each): a text that fails its first read gets up to two rewrites, each re-read. After that, use the best text that is true and has no misread, even if it is only borderline (4 of 6), and flag it. **Study titles and findings stay strict** (5 of 6 and no misread beyond the title limit) and get at most 3 read rounds.
 2. **At most 2 outside-review rounds on settled wording.** Rebuild posts once per round, only after the page wording is settled. A critical that survives round 2 goes to the founder with the two best candidates; the best text readers pass goes out meanwhile, with the remaining critical flagged.
 3. **Simplify before rewording.** Headline sentences (title, finding, discovery card, 30-second bullets) carry no year ranges and few figures; the exact figures stay in the short answer, charts and tables. Define at most one term per sentence.
 4. **A repeated stop phrase is removed**, not reworded around, when two rounds in a row show the same one.
@@ -114,5 +115,5 @@ Why: F12 used 23 texts (138 reads) in four rounds on Dec 22, with the same stop 
 Standing for every thread and writer of reader-facing text.
 
 1. **Run reads in parallel.** Start every reader batch of a job at once, one fresh session per batch (about 20 texts, 6 readers each) and one per grading batch; never run batches one after another. Writers draft all variants of all texts first, then launch every read in a single step. (Dec 23: 23 reader sessions plus 7 graders took about 5 minutes for 8 study bodies and 121 variants.)
-2. **Two fix rounds per text** (founder, December 23, 2026, 20:39Z: "allow 2 rounds always"; it was one). A text that fails gets up to two rewrites, each re-read; if it still fails, the best true wording with no misread ships as borderline and is flagged. This replaces "up to 3 rounds" in the section above for every text except study titles and findings, which stay strict (5 of 6 and no misread beyond the title limit; the 3-round cap still applies to them).
+2. **Two fix rounds per text** (founder, December 23, 2026, 20:39Z: "allow 2 rounds always"; it was one). The numbers are in "Round cap and simplification rule" item 1 above, the one place they are set.
 3. **Review when written, not at the slot.** Every new or changed public text (study text, page, note, glossary entry, email, post, video, caption, card) gets its whole chain (precheck, newcomer read, outside review, chart check) in the same job that writes it, never later when its release slot nears. A text with an open step is not released.
