@@ -1241,6 +1241,81 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
    "tr": "Usada em: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [As moedas maiores do Bitcoin têm bloqueios com mais chaves?]"
+  },
+  {
+   "kind": "text",
+   "en": "Fee share to held share, by coin size",
+   "tr": "Parcela das taxas e parcela mantida, por tamanho de moeda"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee-share-to-held-share-ratio-by-coin-size</code> · version 1, December 24, 2026 · ratio",
+   "tr": "<code>fee-share-to-held-share-ratio-by-coin-size</code> · versão 1, 24 de dezembro de 2026 · razão"
+  },
+  {
+   "kind": "text",
+   "en": "For each calendar year: the share of the year&#x27;s transaction fees assigned to coins under 0.01 bitcoin, divided by those coins&#x27; time-weighted share of all bitcoin held. Each transaction&#x27;s fee is split across the coins it spends in proportion to their value; held value is counted at the end of every block of the year and averaged over the year&#x27;s blocks.",
+   "tr": "Para cada ano-calendário: a parcela das taxas de transação do ano atribuída a moedas de menos de 0,01 bitcoin, dividida pela parcela de todo o bitcoin mantido que essas moedas detêm, ponderada pelo tempo. A taxa de cada transação é dividida entre as moedas que ela gasta, na proporção do valor delas; o valor mantido é contado no fim de cada bloco do ano e calculado como média dos blocos do ano."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> R = (fees assigned to coins under 0.01 BTC ÷ all fees) ÷ (time-weighted value held in coins under 0.01 BTC ÷ all value held)",
+   "tr": "<b>Fórmula:</b> R = (taxas atribuídas a moedas de menos de 0,01 BTC ÷ todas as taxas) ÷ (valor mantido em moedas de menos de 0,01 BTC, ponderado pelo tempo ÷ todo o valor mantido)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All fees of non-coinbase transactions in the year, and all bitcoin held in unspent coins, averaged over the year&#x27;s blocks",
+   "tr": "<b>Denominador:</b> Todas as taxas das transações do ano que não são coinbase e todo o bitcoin mantido em moedas não gastas, em média sobre os blocos do ano"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from 0 to 980,955 (December 20, 2026); table from 2015; five test years 2018, 2020, 2022, 2024 and 2025.",
+   "tr": "<b>Cobertura:</b> Todos os blocos de 0 a 980.955 (20 de dezembro de 2026); tabela a partir de 2015; cinco anos de teste: 2018, 2020, 2022, 2024 e 2025."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A coin is not an owner and a fee belongs to a transaction; the fee side counts spending while the holding side counts sitting, so the ratio is not a fee bill per person.",
+   "tr": "<b>Limitações:</b> Uma moeda não é um dono e uma taxa pertence a uma transação; o lado das taxas conta o gasto e o lado da posse conta o que fica parado, então a razão não é uma conta de taxas por pessoa."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Sensibilidades conhecidas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "equal split of each fee across inputs",
+   "tr": "divisão igual de cada taxa entre as entradas"
+  },
+  {
+   "kind": "text",
+   "en": "freshly mined coins left out of holdings",
+   "tr": "moedas recém-mineradas fora do que é mantido"
+  },
+  {
+   "kind": "text",
+   "en": "size line at 0.001 or 0.1 bitcoin",
+   "tr": "linha de tamanho em 0,001 ou 0,1 bitcoin"
+  },
+  {
+   "kind": "text",
+   "en": "year-end holdings instead of the average",
+   "tr": "posse no fim do ano em vez da média"
+  },
+  {
+   "kind": "text",
+   "en": "top 1% of fee-paying blocks dropped",
+   "tr": "1% superior dos blocos que pagam taxas descartado"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "<b>Introduzida por:</b> <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [No Bitcoin, as moedas de bitcoin pequenas carregam muito mais taxas do que valor]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "Usada em: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [No Bitcoin, as moedas de bitcoin pequenas carregam muito mais taxas do que valor]"
   }
  ]
 }
