@@ -427,7 +427,7 @@ def picture_card(spec):
         for k in ('label', 'value', 'big', 'small'):
             if r.get(k) in (None, ''):
                 sys.exit(f'each row needs {k}')
-    text = ' '.join([spec['title'], spec['sub'], spec['limit']] + [f'{r["label"]} {r["big"]} {r["small"]}' for r in rows])
+    text = ' '.join([spec['title'], spec['sub'], spec['limit'], spec.get('each') or ''] + [f'{r["label"]} {r["big"]} {r["small"]}' for r in rows])
     for pat, why in FORBIDDEN:
         if re.search(pat, text, re.I):
             sys.exit(f'picture card: {why}')
@@ -458,7 +458,7 @@ def picture_card(spec):
         if scale <= 0 or any(not 0 <= float(r['value']) <= scale for r in rows):
             sys.exit(f'{kind} need a scale, and every value between 0 and the scale (one shared scale, starting at zero)')
         track = 480
-    fig = lambda r, px, em: (f'<div data-fit="figure" data-min="18" style="white-space:nowrap;font:400 {px}px/1.15 {SANS};color:{INK2}">'
+    fig = lambda r, px, em: (f'<div data-fit="figure" data-min="18" style="align-self:stretch;min-width:0;overflow:hidden;white-space:nowrap;font:400 {px}px/1.15 {SANS};color:{INK2}">'
                              f'<span style="font-weight:700;font-size:{em}em;line-height:1;color:{INK}">{esc(r["big"])}</span><br>{esc(r["small"])}</div>')
     if kind == 'columns':     # upright bars on one zero-based scale, the figure in words over each, the label under it
         top = 190             # the tallest a column can be
@@ -468,8 +468,8 @@ def picture_card(spec):
                     + fig(r, 23, 2.1) +
                     f'<div style="flex:none;position:relative;margin-top:8px;width:150px;height:{top if spec.get("whole") else bh}px;background:{SOFT if spec.get("whole") else "transparent"};border-radius:4px 4px 0 0">'
                     f'<div style="position:absolute;left:0;right:0;bottom:0;height:{bh}px;background:{pale if r.get("pale") else deep};border-radius:4px 4px 0 0"></div></div>'
-                    f'<div style="flex:none;align-self:stretch;border-top:2px solid {INK2};padding-top:8px;height:36px;overflow:hidden">'
-                    f'<span data-fit="row label" style="font:600 27px/1.15 {SANS};color:{INK}">{esc(r["label"])}</span></div></div>')
+                    f'<div style="flex:none;align-self:stretch;border-top:2px solid {INK2};padding-top:8px">'
+                    f'<div data-fit="row label" data-min="20" style="height:32px;overflow:hidden;font:600 27px/1.15 {SANS};color:{INK}">{esc(r["label"])}</div></div></div>')
         pic = f'<div style="display:flex;height:330px">{pic}</div>'
     elif kind == 'units':     # one small square for each one counted, so 74 is 74 squares: nothing to read off a scale
         if any(float(r['value']) != int(float(r['value'])) or not 1 <= float(r['value']) <= 100 for r in rows) or not spec.get('each'):
@@ -477,7 +477,7 @@ def picture_card(spec):
         for r in rows:
             cells = ''.join(f'<rect x="{(i % 25) * 20}" y="{(i // 25) * 20}" width="16" height="16" rx="2" fill="{pale if r.get("pale") else deep}"/>' for i in range(int(float(r['value']))))
             pic += (f'<div style="display:flex;align-items:center;gap:24px;height:{290 // len(rows)}px">'
-                    f'<div data-fit="row label" style="flex:none;width:230px;font:600 28px/1.15 {SANS};color:{INK}">{esc(r["label"])}</div>'
+                    f'<div data-fit="row label" data-min="20" style="flex:none;width:230px;max-height:{290 // len(rows) - 8}px;overflow:hidden;font:600 28px/1.15 {SANS};color:{INK}">{esc(r["label"])}</div>'
                     f'<div style="flex:none;width:496px"><svg style="display:block" width="496" height="{(nlines := -(-int(float(r["value"])) // 25)) * 20 - 4}" viewBox="0 0 496 {nlines * 20 - 4}" aria-hidden="true">{cells}</svg></div>'
                     f'<div style="flex:1;min-width:0;overflow:hidden">' + fig(r, 24, 2.3) + '</div></div>')
         pic += f'<div data-fit="key" data-min="18" style="height:36px;overflow:hidden;font:400 21px/36px {SANS};color:{INK2}"><span style="display:inline-block;width:16px;height:16px;border-radius:2px;background:{deep};vertical-align:-1px;margin-right:10px"></span>{esc(spec["each"])}</div>'

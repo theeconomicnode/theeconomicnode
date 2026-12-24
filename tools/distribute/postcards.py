@@ -53,7 +53,7 @@ def problems(c):
     import bank
     E = []
     page = bank.page_text(c['slug'])
-    texts = {k: c.get(k) for k in ('number', 'sentence', 'caveat', 'title', 'sub', 'limit')}
+    texts = {k: c.get(k) for k in ('number', 'sentence', 'caveat', 'title', 'sub', 'limit', 'each')}
     for i, r in enumerate(c.get('rows') or []):
         texts[f'row {i + 1}'] = f'{r.get("label", "")} {r.get("big", "")} {r.get("small", "")}'
     for k, v in texts.items():
