@@ -1,49 +1,43 @@
 {
  "post": "2026-12-13-small-bitcoin-coins-are-spent-more-often-discovery",
- "post_sha256": "d7cbba94f1faa1463e9aac74f7e3a8e147b5c8a4829b6f07be233a7a10cf9d46",
+ "post_sha256": "bceb6aedfec67b09d6b713636a31c45fc2255608d1d07e997e628c90010a42ff",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "aa279da48928e42086355eb008a5ab005fcd80853b4585c35c74b14aea743dd6",
+ "source_sha256": "57cf970c248612397753c8a5b2617564d91951f547cf83b9e03d917d413c8a94",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0456,
+ "cost_usd": 0.0468,
  "usage": {
-  "prompt_tokens": 33401,
-  "completion_tokens": 2437,
-  "total_tokens": 35838,
+  "prompt_tokens": 33619,
+  "completion_tokens": 2634,
+  "total_tokens": 36253,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 8999,
+   "cache_write_tokens": 9478,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2102,
+   "reasoning_tokens": 2398,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and its caveat reflect the source. The opening does not use the required everyday comparison or expectation and turn.",
+ "verdict": "The finding and its limit are supported. The opening could better follow the social voice format.",
  "findings": [
   {
    "id": "F1",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post opens directly with “Small amounts of bitcoin were moved” rather than an everyday comparison or an expectation and its turn.",
-   "fix": "You may have read that bitcoin is moving less. But small coins moved a little more often in 2023–25 than small coins that had sat still just as long in 2013–16. We cannot see why: a move is not always a purchase, and sending it to yourself counts."
-  },
-  {
-   "id": "F2",
-   "severity": "note",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The statement “were moved a little more often” does not mention that the study calls the result narrowly supported and not firmly established.",
-   "fix": "No change needed: the post already gives a limit."
+   "problem": "The post opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with “Bitcoin is said to just sit there. But” before the finding, and cut “We can see that they moved.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The Bluesky and Nostr chart images were not supplied, so their source lines, labels and captions cannot be checked."
+ ],
  "responses": {}
 }

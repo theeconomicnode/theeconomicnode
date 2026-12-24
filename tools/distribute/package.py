@@ -45,6 +45,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(1, os.path.dirname(HERE))
 import postqueue as q  # noqa: E402
+import usdates  # noqa: E402
 
 SITE = q.SITE
 SITE_HOST = re.sub(r"^https?://", "", SITE).rstrip("/")
@@ -318,7 +319,7 @@ def article(st, entry, url, ed=None):
     lims = '\n'.join(f'- {x}' for x in st['limitations'])
     body = (f'**Question.** {st["question"]}\n\n**Short answer.** {st["short_answer"]}\n\n'
             f"**What it doesn't show.** {caveat(st, ed)}\n\n"
-            f'**Result.** {RESULT.get(st["finding_type"], st["finding_type"])} (version {st["version"]}, {st["date"]}).\n\n'
+            f'**Result.** {RESULT.get(st["finding_type"], st["finding_type"])} (published {usdates.long(st["date"])}).\n\n'
             f'**What we counted.** {st["unit"]}. Population: {st["population"]}. Period: {st["period"]}.\n\n'
             f'**What this evidence cannot tell us.**\n\n{lims}\n\n'
             f'The full study, with its frozen, timestamped protocol, aggregate data, code, reviews and our '

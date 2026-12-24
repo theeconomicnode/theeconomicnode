@@ -36,6 +36,8 @@ KINDS = {
     'study_search_title': 'the title of an article in search results',
     'study_30s': 'one bullet of the "In 30 seconds" box of an article',
     'page_lede': 'the opening paragraph of a page',
+    'answer_part': 'the short card of an answer about Bitcoin, shared on its own (you see nothing else)',
+    'answer_page': 'a short answer page about Bitcoin: the question, then what the study found, what it does not establish and how to interpret it, read together',
     'glossary': 'the first line of a glossary entry (term, then plain explanation)',
     'post': 'a social media post, seen on its own in a feed',
     'card_sentence': 'the big sentence on a shareable picture',
@@ -182,13 +184,42 @@ def glossary_items(root=ROOT):   # entries without an id are keyed by their term
     return items
 
 
+sys.path.insert(0, os.path.dirname(HERE))
+from questions import INTRO as QINTRO  # noqa: E402  (the line every answer page shows under its question)
+
+
+def question_items(root=ROOT):
+    """Texts of the question and Answer pages (questions.json, tools/questions.py): each plain question, per study the card (read alone) and the
+    answer page's three parts (read together), plus the list page's opening."""
+    q = _json(os.path.join(root, 'questions.json'), {}) or {}
+    items = []
+    for slug, e in (q.get('studies') or {}).items():
+        meta = _json(os.path.join(root, 'studies', slug, 'study.json'), {}) or {}
+        finding, limit = meta.get('finding_sentence') or '', meta.get('does_not_show') or ''
+        both = clean(f"{meta.get('short_answer') or ''} {limit}")
+        qid = e.get('id', slug)
+        _item(items, f'{qid}:ask', 'study_reader_question', e.get('ask'), finding)
+        _item(items, f'{qid}:card', 'answer_part', e.get('card'), both)
+        # founder, Dec 23, 2026 (card "Yes for answer pages"): the three parts under the question are read TOGETHER, as the page shows
+        # them; the card stays alone because it is shared alone
+        page = (f"{e.get('ask')} {QINTRO} What the study found. {e.get('found')} What it does not establish. {e.get('not_established')} "
+                f"How to interpret this finding. {e.get('interpret')}")
+        _item(items, f'{qid}:page', 'answer_page', page,
+              'The reader should be able to say what was measured, what was found, what cannot be concluded and what practical reading is justified. '
+              f'Source: {finding} {both} {limit}')
+    _item(items, 'page:/questions/:lede', 'page_lede',
+          "We answer only from our own published tests of the Bitcoin blockchain. Each answer says what the study found, what it does not establish, and how to interpret it.",
+          'A page of plain questions about Bitcoin, each answered only from our own studies, with what the study found and its limits.')
+    return items
+
+
 def collect(root=ROOT, dist=None, study=None, strict=False):
     """One study (a folder) or the whole site."""
     if study: return study_items(study, root)
     items = []
     for sj in sorted(glob.glob(os.path.join(root, 'studies', '*', 'study.json'))): items += study_items(os.path.dirname(sj), root)
     import generated_items
-    return _dedupe(items + page_items(root, dist) + glossary_items(root) + generated_items.collect(root, _item, strict))
+    return _dedupe(items + page_items(root, dist) + glossary_items(root) + generated_items.collect(root, _item, strict) + question_items(root))
 
 
 def packed(items, size=20, kinds=None):
@@ -199,13 +230,16 @@ def packed(items, size=20, kinds=None):
 
 def briefs(items, folder, size=20, n=6, seed=20261220, kinds=None):
     os.makedirs(folder, exist_ok=True)
-    tpl = open(os.path.join(HERE, 'brief_short.txt'), encoding='utf-8').read()
+    tpl_main = open(os.path.join(HERE, 'brief_short.txt'), encoding='utf-8').read()
+    tpl_little = open(os.path.join(HERE, 'brief_short_little.txt'), encoding='utf-8').read()
     readers = '\n'.join(personas.draw(n, seed))
     _dump(items, os.path.join(folder, 'items.json'))
     paths = []
     for b, chunk in enumerate(packed(items, size, kinds), 1):
         name = f'batch_{b:03d}'
         block = '\n\n'.join(f'Q{i}  [{KINDS.get(it["kind"], it["kind"])}]\n{it["text"]}' for i, it in enumerate(chunk, 1))
+        # answer pages are read by people who know a little Bitcoin (founder, Dec 23, 2026), everything else by total newcomers
+        tpl = tpl_little if all(it['kind'] == 'answer_page' for it in chunk) else tpl_main
         txt = tpl.replace('{READERS}', readers).replace('{NREADERS}', str(n)).replace('{ITEMS}', block) \
                  .replace('{OUT}', os.path.join(folder, f'out_{name}.json'))
         open(os.path.join(folder, name + '.txt'), 'w', encoding='utf-8').write(txt)

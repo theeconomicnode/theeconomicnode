@@ -1,67 +1,69 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "de",
- "translation_sha256": "c4e1577aad5ce1b7972d6581e6ce3cf04b47313302832135ddfc65e0de5a3e8d",
- "source_sha256": "04662b7143f76cfb8cc7298cc06ef45f63891ce78ad687c96670fc41fcb2e609",
+ "translation_sha256": "92ad2f1b7f6b5b754e562fe511a54ef2f607e358ad9d516fda5d7c4d93b915c7",
+ "source_sha256": "9578c9ee4de568df784f629349dba0fe7c3c2a4b3ef41a25bb9a2a3134976a39",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 66431,
- "tokens_in": 15538,
- "tokens_out": 3380,
- "cost_usd": 0.0649,
+ "bytes_sent": 66443,
+ "tokens_in": 15540,
+ "tokens_out": 2445,
+ "cost_usd": 0.0555,
  "usage": {
-  "prompt_tokens": 15538,
-  "completion_tokens": 3380,
-  "total_tokens": 18918,
+  "prompt_tokens": 15540,
+  "completion_tokens": 2445,
+  "total_tokens": 17985,
   "prompt_tokens_details": {
    "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2776,
+   "reasoning_tokens": 1893,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description broadens the claim about trusting the numbers, and the body needs to clarify what readers compare, whom the guide is for, and what access is needed to rerun the price-data check.",
+ "verdict": "Only after the fixes below. The translation needs to clarify what readers compare, keep the description’s claim specifically about trust in the published numbers, and distinguish how a study’s results were produced from how the study is structured.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“Glauben müssen Sie uns nichts” broadens a specific point about not having to take the published numbers on trust into a statement about everything the publisher says. The standalone description also leaves “und vergleichen” without a clear comparison target.",
-   "fix": "Sie müssen unseren Zahlen nicht einfach vertrauen: So können Sie aus den veröffentlichten Daten und dem veröffentlichten Code einer Bitcoin-Studie jede Tabelle und jede Grafik neu erstellen und mit der veröffentlichten Fassung vergleichen."
+   "problem": "“Glauben müssen Sie uns nichts” broadens the English from not having to take the numbers on trust to not having to believe anything the authors say. The standalone description also ends with “und vergleichen” without making clear what readers compare.",
+   "fix": "Sie müssen unseren Zahlen nicht einfach vertrauen: So erstellen Sie aus den veröffentlichten Daten und dem veröffentlichten Code einer Bitcoin-Studie jede Tabelle und jedes Diagramm neu und vergleichen Ihre Ergebnisse mit den veröffentlichten Fassungen."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 5,
-   "problem": "“Bauen Sie sie nach” is an unclear instruction when “sie” refers to numbers. The wording “ob Tabellen und Diagramme übereinstimmen” can then be read as asking whether the tables agree with the charts, rather than whether the rebuilt files match the published ones.",
-   "fix": "Vertrauen Sie unseren Zahlen nicht einfach: Berechnen Sie sie selbst nach. Jede Studie stellt ihre Daten und ihren Code bereit. Alle können den Code ausführen und prüfen, ob die neu erstellten Tabellen und Diagramme mit den veröffentlichten Fassungen übereinstimmen."
+   "problem": "“ob Tabellen und Diagramme übereinstimmen” can be read as checking whether the tables and charts agree with each other. The English means checking whether the regenerated tables and charts match the published ones.",
+   "fix": "Vertrauen Sie unseren Zahlen nicht einfach: Rechnen Sie sie selbst nach. Jede Studie stellt ihre Daten und ihren Code bereit. Wer den Code ausführt, kann prüfen, ob die so erzeugten Tabellen und Diagramme mit den veröffentlichten Fassungen übereinstimmen. Zum Lesen einer Studie müssen Sie das nicht tun."
   },
   {
    "id": "F3",
    "severity": "major",
    "segment": 10,
-   "problem": "“die ein paar Computerbefehle ausführen können” describes readers who are able to run commands. The English describes readers who already feel comfortable doing so.",
-   "fix": "<b>Dieser Leitfaden richtet sich an Leserinnen und Leser, die mit der Eingabe einiger Computerbefehle vertraut sind.</b>"
+   "problem": "“die ein paar Computerbefehle ausführen können” describes ability alone. The English says the guide is for readers who feel comfortable running those commands.",
+   "fix": "<b>Dieser Leitfaden richtet sich an Leserinnen und Leser, die sich zutrauen, ein paar Computerbefehle auszuführen.</b>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 27,
-   "problem": "“jeder, der diese Reihe besitzt” can imply that readers must own the price series or have a copy of it. The English requires access to the series, not ownership.",
-   "fix": "sodass alle, die Zugriff auf diese Reihe haben, die Prüfung erneut ausführen können."
+   "segment": 10,
+   "problem": "“wie eine Studie aufgebaut wurde” suggests the study’s structure or design. In context, “how a study was built” refers to how its published results were produced.",
+   "fix": "Sie müssen nichts ausführen, um nachzuvollziehen, wie die Ergebnisse einer Studie erzeugt wurden:"
   }
  ],
  "could_not_verify": [
-  "The official titles and approved German title translations of the linked AI and timestamping notes are not included, so their bracketed titles could not be checked against those pages.",
-  "The script and sample output introduced in segments 20 and 21 are not included in the supplied segments."
+  "Whether the bracketed German titles match the titles used on the linked pages; those pages were not supplied."
  ],
- "responses": {}
+ "responses": {
+  "F3": "rejected: audience wording; no number, limit, hedge or result claim",
+  "F4": "rejected: wording preference; no number, limit, hedge or result claim"
+ }
 }

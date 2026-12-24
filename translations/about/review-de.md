@@ -1,23 +1,28 @@
 # Translation review: /de/about/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `824a638f31e2dcca7b773b0b54c173e078341d66affc7f173d139f4a18f002fb`; 11532 tokens in, 2525 out; about $0.05.
-
-Segments reviewed this round: [16, 18, 19, 24, 44, 47] (flagged last round or edited since; the others had no finding and were not changed).
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `7c55d2f20fb30160f645a69358fcee8d7562d84c0ecaad14646e0f85bd46fad4`; 15188 tokens in, 5033 out; about $0.08.
 
 ## Verdict
 
-Only after the fixes below. The disclosure in segment 19 narrows the type of investment the founder reports, and segments 24 and 44 do not clearly identify the confirming run as the point before which the protocol or tests were fixed.
+Only after the fixes below. The translation needs to distinguish AI reviewers from human reviewers, preserve the scope of the financial disclosures and commitments, and make clear that test plans are fixed in advance rather than made inaccessible.
 
 ## Findings
 
-- **F1** (major, segment 19): «ist außerdem an Unternehmen mit Bitcoin-Bezug beteiligt» suggests an ownership stake. «Holds investments in» discloses current investments without specifying that they are equity holdings.  
-  Proposed fix: Der Gründer hält Bitcoin; außerdem ist ein Teil seines Vermögens in Unternehmen mit Bitcoin-Bezug angelegt.
-- **F2** (critical, segment 24): «bevor die Tests zur Überprüfung der Ergebnisse durchgeführt werden» can mean that the protocol was fixed before checks of results already obtained. The English sets the cutoff at the study’s confirming run itself and compares the timestamp with that same run, not with subsequent checks.  
-  Proposed fix: <b>Tests vor der Durchführung festgelegt.</b> Das Protokoll jeder Studie wird vor dem Bestätigungslauf festgelegt und mit der Studie veröffentlicht. Wenn das Protokoll zusätzlich auf der Bitcoin-Blockchain mit einem Zeitstempel versehen wurde, zeigt der Nachweis, wann das geschah; die <a href="/methods/timestamps/">Zeitstempel-Übersicht</a> führt alle Protokolle auf, die wir eingefroren haben, und gibt an, ob der jeweilige Zeitstempel vor oder nach dem Bestätigungslauf gesetzt wurde. <a href="/methods/">Unsere Methoden</a> erklären, wie sich ein solcher Zeitstempel überprüfen lässt.
-- **F3** (critical, segment 44): «bevor sie zur Überprüfung der Ergebnisse durchgeführt werden» reduces the confirming run to a check of results. This obscures the timing claim: the tests were fixed before the run intended to confirm the findings.  
-  Proposed fix: <b>Überprüfbare Methoden</b><span>Die Tests werden vor dem Durchlauf zur Bestätigung der Ergebnisse festgelegt und anschließend von separaten KI-Systemen kritisch hinterfragt.</span>
+- **F1** (major, segment 13): “Was die Prüfer kritisiert haben” reads as criticism by human examiners. The reviewers referred to here are the independent AI systems described in segment 8.  
+  Proposed fix: <a href="/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews">Was die prüfenden KI-Systeme kritisiert haben</a>, im Wortlaut, mit unseren Antworten.
+- **F2** (major, segment 19): “Ist … an Unternehmen mit Bitcoin-Bezug beteiligt” implies ownership stakes. The English discloses investments without specifying that they are equity holdings.  
+  Proposed fix: Der Gründer hält neben Bitcoin auch Kapitalanlagen in Unternehmen mit Bitcoin-Bezug.
+- **F3** (major, segment 20): “Börsenhandel” narrows “exchange” to trading on an exchange. The English commitment is not limited to exchange-traded products or services.  
+  Proposed fix: The Economic Node verkauft keines der von ihm untersuchten Produkte aus den Bereichen Finanzen, Handel und Umtausch, Verwahrung oder Analyse.
+- **F4** (major, segment 24): “Gesperrt” and “gesperrten Plan” can suggest that access to the plan was blocked. Here “locked” means that the plan was fixed before the run that confirms the result.  
+  Proposed fix: <b>Tests vor der Durchführung festgelegt.</b> Der Testplan jeder Studie wird schriftlich dokumentiert und verbindlich festgelegt, bevor der Testdurchlauf beginnt, der das Ergebnis bestätigt. Anschließend wird der Plan mit der Studie veröffentlicht. Wenn wir zusätzlich einen datierten Nachweis des Plans im öffentlichen Hauptbuch von Bitcoin hinterlegen (einen Zeitstempel), zeigt der Nachweis, wann das geschehen ist. Die <a href="/methods/timestamps/">Zeitstempel-Übersicht</a> führt jeden von uns verbindlich festgelegten Plan auf und gibt an, ob sein Zeitstempel vor oder nach dem Testdurchlauf gesetzt wurde. <a href="/methods/">Unsere Methoden</a> erklären, wie sich ein solcher Zeitstempel überprüfen lässt.
+- **F5** (major, segment 26): “Ergebnisse … die nichts ergeben haben” suggests that the analysis failed to produce a result. The English says that results were obtained and published even when the studies found nothing.  
+  Proposed fix: <b>Ergebnisse ohne Befund werden veröffentlicht.</b> Das <a href="/research/">Forschungsregister</a> listet jedes Ergebnis auf, auch Ergebnisse ohne Befund, Ergebnisse mit einem engeren Befund und nicht eindeutige Ergebnisse.
+- **F6** (critical, segment 39): “Was sich anhand der Bitcoin-Belege nachweisen lässt” describes what can be demonstrated. “What the Bitcoin evidence establishes” refers to what the evidence actually establishes, in contrast to what it might merely suggest.  
+  Proposed fix: Bitcoin ist das Instrument; die Implikationen können weiter reichen. Jede Studie hält drei Dinge auseinander: was aufgrund der Belege zu Bitcoin feststeht, was diese Belege für die Wirtschaftswissenschaften im weiteren Sinne nahelegen könnten und welche Aussagen erst mit Belegen aus anderen Geldsystemen möglich wären.
+- **F7** (major, segment 47): “Gesperrte Testpläne sind bereits in Betrieb” can suggest that the plans are inaccessible and treats them as machinery. The English says that plans fixed in advance are now in use, alongside the operating node and scans.  
+  Proposed fix: Der Full Node und die Datenscans laufen derzeit, und die verbindlich festgelegten Testpläne sind im Einsatz.
 
 ## Could not verify
 
-- Segment 18: «an early-stage investor in Bitcoin and technology companies» can refer to investments in Bitcoin companies and technology companies, or to investments in Bitcoin itself and in technology companies. The German selects the first reading.
-- Segment 24: «verify one» does not specify whether «one» refers to a timestamp or to a timestamped protocol. The German selects the timestamp.
+- Segment 18: “an early-stage investor in Bitcoin and technology companies” can refer to early investments in Bitcoin itself and in technology companies, or to early-stage investments in Bitcoin companies and technology companies. “Bitcoin- und Technologieunternehmen” commits to the second reading; the supplied text does not settle which was intended.

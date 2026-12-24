@@ -61,6 +61,37 @@ The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write man
 6. `brief_rubric.txt` is a single-rater screen to fill by hand ({ITEMS}, {OUT}); it gives only a prior and never replaces the six-reader read.
 7. A floor post is released only after its outside review has no critical and the founder has approved it (check.py reports the review; the approval is the founder's, recorded by adding the id to voice-released.txt).
 
+## Answer texts (founder, December 23, 2026; the question and answer pages)
+
+**How they are read (founder, December 23, 2026, card "Yes for answer pages"):** the card is read on its own, because it is shared on its own. "What the study found", "What it does not establish" and "How to interpret this finding" are read TOGETHER with the question, as one answer page (item kind `answer_page`, one read per page), because that is how a reader sees them. A word defined in one part counts as defined for the others on that page, but each part must still be true on its own. All four follow these rules. **Audience rule (founder, December 23, 2026, 22:09Z):** the target reader of an answer page is someone who knows a little about Bitcoin (has held some, knows roughly what a wallet, fee, block, coin and confirmation are), not a total newcomer. The page gate reads with that profile (`brief_short_little.txt`, used automatically for kind `answer_page`). The one-line intro stays. The card shared on its own, study titles and findings keep the total-newcomer bar.
+
+**Governing rule (founder, December 23, 2026):** reader comprehension is assessed on the complete answer page in its published reading order, as four points: what was measured, what was found, what cannot be concluded, and what practical reading is justified. A reader need not understand every technical term. Individual sections are not required to pass comprehension independently. But every section must stay factually accurate, properly qualified and not misleading when read alone: no section may rely on another to correct a factual error or a materially misleading implication, and "What it does not establish" may never rescue a finding that misleads. So two checks stay separate: the page-level read (the gate) and a section-by-section fact review (unsupported claims, missing qualifications, unclear figures or units, wrong cause implied, dependence on another section). The evidence standard is not relaxed. The outside review and the founder's final look still happen before the flag is turned on.
+
+Why: the 41 texts of the first answer pages took three rounds because they were shortened study sentences, not written for a reader who sees one sentence alone. Most failing reads got the claim right and stopped on a word they had not met ("block", "held", "an hour old") or on a sentence that carried the finding, its years and a limit at once.
+
+1. **One idea per sentence, 25 words at most** (`newcomer_precheck.py`, kinds `answer_part` and `answer_page`). Split a long sentence in two instead of adding a clause.
+2. **At most two figures or year ranges in a text.** The study page keeps the rest.
+3. **The card holds the result plus at most one limit.** Every other limit goes to "What it does not establish". A what-if or a method detail belongs only on the study page.
+4. **Define a Bitcoin word where it first appears in that text, with the glosses that passed:** block = a batch of payments; coin = one piece of bitcoin waiting to be spent; several keys = a shared lock; "an hour after it arrived", not "an hour old". Reuse the same gloss word for word.
+5. **Never name "the link", "the gap", "the pattern" or "this" without saying between what.**
+6. **Avoid the words that stopped readers:** point estimate, controlled for, network-wide average, fee rate, held (as in "bitcoin held"), coarse and fine steps, near the floor. The pre-check flags the first, second, third, fifth and last of these.
+7. **Write the study's own short answer and "does not show" in the same pass, in one-idea sentences,** so an answer text is a cut of them and a fact review of the study covers the answer too.
+8. **Order of work:** fact review first, then 3 variants per text, then one batch read of all variants. Two fix rounds per text are allowed (founder, December 23, 2026); the three-round cap above still holds for study titles and findings.
+
+## Misread triggers (from 16,380 simulated reads, December 23, 2026)
+
+Why: a text can be understood by most readers and still be misread by some. `ledger/READER-READS.jsonl.gz` (research repo) holds 16,380 reads, 2,967 flagged `would_misread` (18% on average). The patterns below are the ones whose texts were misread far more often than that. They are checked before any reader sees a draft (`newcomer_precheck.py` misread triggers; the writer step is `WRITER-PROMPT-ANSWER.md`). People-word and "held back" ideas that seemed likely were measured too and are NOT rules: texts that name holders misread 2%, texts with "hide / held back / pushed" 11%.
+
+| Trigger in the text | Misread rate | Do this instead |
+|---|---|---|
+| "big", "giant" or "largest" coins | 36% (n=1,092) | "coins of 100 bitcoin or more", and "coins, not people" in the same text |
+| verbs of choice or behaviour: favored, preferred, liked, busiest, acted, traded, waited, decided | 27% (n=576) | say what was counted: "appeared more often", "were spent more often" |
+| "payments in dollars" | 35% (n=168) | "amounts that were round dollar figures (like $20)" |
+| a percent or "about N more" with no base | 38% (n=144) | "N more in every 100 <what was counted>" |
+| turnover, multiple, ratio | 35% (n=216) | "was spent N times as often" |
+
+The reads also show three misreads no word list catches, so the writer step asks for them by name: a coin-level fact heard as a fact about people ("coins were spent after an hour" heard as "people waited an hour"), a measure heard as safety or intent (a lock with several keys heard as "more secure"), and a hint heard as a result.
+
 ## Round cap and simplification rule (founder approved Dec 22, 2026)
 
 Wording work has a limit, so a sentence cannot loop for hours. It applies to every writer of reader-facing text.
@@ -73,3 +104,11 @@ Wording work has a limit, so a sentence cannot loop for hours. It applies to eve
 6. Budget: about 40 texts read per study for page wording; ask before going past it.
 
 Why: F12 used 23 texts (138 reads) in four rounds on Dec 22, with the same stop phrases ("miners", "5.3 times", year ranges, "bitcoin moving") coming back each round. The table is in project files research/study-F12/F12-page-wording-attempts-2026-12-22.md.
+
+## Three speed rules (founder, December 23, 2026)
+
+Standing for every thread and writer of reader-facing text.
+
+1. **Run reads in parallel.** Start every reader batch of a job at once, one fresh session per batch (about 20 texts, 6 readers each) and one per grading batch; never run batches one after another. Writers draft all variants of all texts first, then launch every read in a single step. (Dec 23: 23 reader sessions plus 7 graders took about 5 minutes for 8 study bodies and 121 variants.)
+2. **Two fix rounds per text** (founder, December 23, 2026, 20:39Z: "allow 2 rounds always"; it was one). A text that fails gets up to two rewrites, each re-read; if it still fails, the best true wording with no misread ships as borderline and is flagged. This replaces "up to 3 rounds" in the section above for every text except study titles and findings, which stay strict (5 of 6 and no misread beyond the title limit; the 3-round cap still applies to them).
+3. **Review when written, not at the slot.** Every new or changed public text (study text, page, note, glossary entry, email, post, video, caption, card) gets its whole chain (precheck, newcomer read, outside review, chart check) in the same job that writes it, never later when its release slot nears. A text with an open step is not released.

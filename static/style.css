@@ -471,3 +471,15 @@ ul.rr-record{padding-left:34px}.rr-record h3{font:600 14px var(--sans);color:var
 .rr-t:has(tr.main) tr:not(.main) td{color:var(--ink2)}
 @media print{.rr-warn,.rr-t tr.main td{background:#fff!important}.rr-warn{border:1px solid #000;border-left-width:4px}.rr-appendix{break-before:page}}
 .rv .card.std{border:2px solid var(--acc);padding:20px 20px}
+
+/* question list and answer pages (tools/questions.py) */
+.qa .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:10px 0 24px}
+.qa .qcard{display:flex;flex-direction:column;gap:6px}.qa .qcard h3{margin:0;font-size:var(--t-h3);line-height:1.3}.qa .qcard h3 a{color:var(--ink);text-decoration:none}
+.qa .qcard .go{margin-top:auto;padding-top:4px}
+.qa .qst{align-self:flex-start;display:inline-block;font:600 var(--t-label)/1 var(--sans);padding:4px 9px;border-radius:99px;border:1px solid var(--line);color:var(--ink2)}
+.qa .qst-answered,.qa .qst-null{color:light-dark(#1f6f4a,#7fd1a6);border-color:currentColor}
+.qa .qst-partly,.qa .qst-record-cannot-say{color:light-dark(#8a5a00,#e5b95c);border-color:currentColor}
+.qa .qnay{list-style:none;padding:0;margin:8px 0 0}.qa .qnay li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.qa .qans h2{font-family:var(--sans);font-size:var(--t-label);letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);margin:26px 0 4px}
+.qa .qans h1{margin:10px 0 6px}.qa .qsrc{font-size:var(--t-small);color:var(--ink3)}
+@media (max-width:600px){.qa .qnay li{flex-direction:column;align-items:flex-start;gap:6px}}

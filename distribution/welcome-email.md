@@ -8,7 +8,7 @@ Here is one of our Monday emails, in short:
 
 {{SAMPLE}}
 
-That is the shape of it. One short email on Mondays, only when there is a new study. If we correct a study, we'll tell you. We won't send daily news or price predictions.
+That is the shape of it. One short email on Mondays, only when there is a new study. Every correction is listed on the site. We won't send daily news or price predictions.
 
 **New to our research? Start with a question.**
 

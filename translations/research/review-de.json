@@ -1,57 +1,68 @@
 {
  "page": "/research/",
  "lang": "de",
- "translation_sha256": "bc1d64fbfed467e49dbe08fee7c7e71d94215c218f044b0ededa840cf13104fc",
- "source_sha256": "ed80efbd8c911b0c1831979235f7fd766e6a3f0a086e43396a885e855335f4ec",
+ "translation_sha256": "ae743ac9467385cd095825214646eee10038ce49836c28ebb15338ffe66bf865",
+ "source_sha256": "1c4e7482411654ee617380adbf21bec2527deb9c4221255dfe9fa19cac0d5ab2",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 51805,
- "tokens_in": 12048,
- "tokens_out": 2344,
- "cost_usd": 0.0238,
+ "bytes_sent": 53848,
+ "tokens_in": 12522,
+ "tokens_out": 2573,
+ "cost_usd": 0.0508,
  "usage": {
-  "prompt_tokens": 12048,
-  "completion_tokens": 2344,
-  "total_tokens": 14392,
+  "prompt_tokens": 12522,
+  "completion_tokens": 2573,
+  "total_tokens": 15095,
   "prompt_tokens_details": {
-   "cached_tokens": 10370,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1976,
+   "reasoning_tokens": 2131,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation changes which results the register says it lists, adds an unsupported detail about when data were held out, and overstates what the documentation establishes about protocol timing.",
+ "verdict": "Only after the fixes below. The translation shifts what the register says it lists, adds an unsupported detail about held-out data, and overstates what the documentation establishes about when the protocol was fixed.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 4,
-   "problem": "“Studien, die nichts oder weniger als erwartet gefunden haben” applies the qualification to whole studies. The English says that individual results that found nothing or less than expected are listed too, regardless of what else their studies found.",
-   "fix": "Die neuesten Studien stehen zuerst, und wir führen auch Ergebnisse auf, bei denen wir nichts oder weniger als erwartet festgestellt haben."
+   "problem": "“Studien, die nichts oder weniger als erwartet gefunden haben” applies the condition to whole studies. The English says that individual results that found nothing or less than expected are listed too.",
+   "fix": "Die neuesten Studien stehen zuerst. Wenn wir nichts oder weniger als erwartet gefunden haben, führen wir auch diese Ergebnisse auf."
   },
   {
    "id": "F2",
    "severity": "major",
    "segment": 19,
-   "problem": "“bei der früheren Untersuchung zurückgehalten” says the data were held back during a particular earlier investigation. The English says only that the data were held out.",
+   "problem": "“bei der früheren Untersuchung zurückgehalten” implies a specific earlier investigation in which the data were withheld. The English does not specify when or in which investigation the data were set aside.",
    "fix": "<b>Die Frage und eine kurze Antwort,</b> mit dem Ergebnistyp, der angibt, ob der Test bereits untersuchte oder zurückgehaltene Daten verwendete."
   },
   {
    "id": "F3",
    "severity": "critical",
    "segment": 21,
-   "problem": "“mit dem Nachweis, wann sie festgelegt wurden” presents the timing as established. The English says the study provides evidence of when the rules and tests were fixed, which may be only an internal record.",
-   "fix": "mit Belegen dafür, wann sie festgelegt wurden"
+   "problem": "“mit dem Nachweis, wann sie festgelegt wurden” presents the date as established, even when the only evidence is the authors’ internal record. The English says what evidence is available, not that it proves the date.",
+   "fix": "<b>Die Methode und ihr eingefrorenes Protokoll.</b> Die Tests und die Regeln dafür, wann ein Test als bestanden oder nicht bestanden gilt, dazu ein Beleg dafür, wann sie festgelegt wurden: falls vorhanden, ein vor der Durchführung der Analyse erstellter Bitcoin-Zeitstempel, andernfalls unsere interne Aufzeichnung. Die Studie gibt an, welcher Beleg vorliegt."
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {},
+ "carried_over": [
+  {
+   "from_translation_sha256": "fd3e4723271ffda6ee98c85470784a1a9b2993e5bcc061c41199f7da49749c39",
+   "date": "2026-12-24",
+   "segments": 1,
+   "delta": [
+    29
+   ],
+   "reason": "English edits from PR 1106"
+  }
+ ]
 }

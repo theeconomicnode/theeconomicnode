@@ -1,190 +1,472 @@
 {
  "page": "/glossary/",
  "lang": "ja",
- "translation_sha256": "7bf88b5b02c6f917c966896f440a8dc0cc0647a414b13c7e3afb76550f3fa035",
- "source_sha256": "5572a4a1f1ef9302346281a77f4008f3e2387865a497a7b2a500c89652fbb84b",
- "round": 3,
+ "translation_sha256": "6b053b470a755947d5396fc20cc43804ece9fa1ee0344de0585389ddb3c6a26b",
+ "source_sha256": "46a529867bbbe1304e9d55375a2381ed28c9146a5783a8469638e994a7d695dd",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 87549,
- "tokens_in": 24352,
- "tokens_out": 6463,
- "cost_usd": 0.0567,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 151273,
+ "tokens_in": 40388,
+ "tokens_out": 13266,
+ "cost_usd": 0.2134,
  "usage": {
-  "prompt_tokens": 24352,
-  "completion_tokens": 6463,
-  "total_tokens": 30815,
+  "prompt_tokens": 40388,
+  "completion_tokens": 13266,
+  "total_tokens": 53654,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5751,
+   "reasoning_tokens": 6392,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should retain the promise of exact counting rules, and the entries should make clear what changes class, what is measured per year, and how the timestamp shift is calculated relative to other blocks.",
+ "verdict": "Only after the fixes below. The Japanese drops scope from several cited titles and can mislead readers about what is counted, what a threshold means, or what the evidence rules out.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "「数え方」 omits “exactly.” The English promises the precise counting rules, not just a general description of how the measures are counted.",
-   "fix": "当サイトのビットコインの指標と主要な用語の意味を平易な言葉で説明し、何をどのように数えるかを正確に示します。各項目の限界と引用方法も示します。"
+   "problem": "「数え方」 drops the promise to explain exactly how each measure is counted.",
+   "fix": "当サイトのビットコインの指標と主要な用語の意味を平易な言葉で説明し、各指標を具体的にどう数えるか、その限界、各項目の引用方法を示します。"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 91,
-   "problem": "「値動きの大きい日」 interprets the ambiguous “busy day” specifically as a day with large price movements. 「区分が入れ替わる」 can also suggest that the classes swap, rather than that a coin moves into a different class.",
-   "fix": "日々の終値を使うため、市場が活発な日には、境界に近いコインが別の区分に移ることがあります。"
+   "segment": 28,
+   "problem": "「古いコインと新しいコインの割合を同じに保つ」 can mean making the two shares equal to each other, rather than keeping the age mix constant across years. The first prose use also lacks the required glosses for 「コイン」 and 「使用」.",
+   "fix": "ビットコインの個々のまとまりを「コイン」と呼びます。「使用」とは記録上でコインが移動したことで、誰かへの支払いとは限りません。この方法では、年ごとにコインの年齢構成を同じにそろえて、使用率を公平に比べます。こうすると、古いコインが増えただけで使用が減ったように見えることはありません。"
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 101,
-   "problem": "「一年間に使い切られたコインの数」 can be read as the count for one particular year rather than the count per year. The sentence also makes it hard to see that the two stages of averaging apply to the daily stock in the denominator.",
-   "fix": "分母は、そのサイズ帯にある未使用コインの日ごとの個数を年ごとに平均し、その年平均を対象期間の全年度でさらに平均した値です。一年あたりに使い切られたコインの数を、この値で割ります。"
+   "segment": 30,
+   "problem": "「加齢のみ」 sounds like individual coins ageing, rather than a calculation that changes only the shares of coins in the age bands. The same label appears in segment 198.",
+   "fix": "「年齢構成の変化のみ」は、各年齢帯の使用率が 2013–16 年の水準のままで、年齢構成だけが変わったとすれば見られるはずの使用です。"
   },
   {
    "id": "F4",
    "severity": "major",
+   "segment": 43,
+   "problem": "「コインの時期を割り当てる」 does not tell the reader what event is being dated: the creation of a coin.",
+   "fix": "コインが作られた時点を簡便に見積もる方法です。当サイトのコイン使用に関する研究で最初に使い、その後、別の方法に置き換えました。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "「その直後」 can refer to the bin rather than the quarter boundary, changing which outputs were put into the starting stock. This is also the first occurrence of 「出力」 and lacks the required 「アウトプット」 gloss.",
+   "fix": "最初のスキャンでは、「すべての出力（アウトプット）が、それぞれの 1,000 ブロック区間（ビン）の先頭で作られたとみなしました（四半期の境目をまたぐビンでは、四半期が始まった直後に作られた出力も、その四半期の期首残高に含めました）」。公表した版では、四半期の境目をまたぐビンは、その境目ちょうどで分割しています。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 100,
+   "problem": "「ビットコインの大部分」 omits “its” and can be read as most bitcoin overall. The comparison concerns only the bitcoin in that coin.",
+   "fix": "おつりがあると、そのコインに含まれていたビットコインの大部分が同じ持ち主のもとに残る場合でも、そのコインは使用済みとして数えられます。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 102,
+   "problem": "The Japanese title replaces “In 2014–25” with 「この期間」, leaving the dates only in the English. 「大きなコインほど多く」 also implies a graded size relationship rather than the stated comparison between larger and smaller coins.",
+   "fix": "[2014–25 年には、金額の大きいビットコインのコインは少額のコインよりも高い割合で使われましたが、最近はその差が縮まりました]"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 105,
+   "problem": "「平穏日」 looks like a separate technical category rather than the 「穏やかな日」 defined in segment 79.",
+   "fix": "区分 C1（穏やかな日でのチェック）"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 106,
+   "problem": "The link label uses 「平穏日」 instead of the defined term 「穏やかな日」.",
+   "fix": "区分 C1（穏やかな日でのチェック）へのリンク"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 108,
+   "problem": "「答えがそれまでと同じ年になった」 can sound as though the answer came out in the same calendar year. C1 means the two counts identified the same year.",
+   "fix": "C1 は、数え直して得られた年が、前の集計で得られた年と同じだったことを意味します。"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 110,
+   "problem": "「平穏日に、それ以降のすべての年が『ドルが上回る』になる」 obscures that the data are restricted to calm days and that the dollar leads in every year from the identified year onward. 「平穏日」 also breaks the link to the glossary definition.",
+   "fix": "プロトコルの修正の「ページのルール」では、「C1: Y_calm は Y_frozen に等しい」とは、「逆転の年は、穏やかな日を使った集計で確認されたものとして述べてよい」という意味です。Y_frozen は、凍結したプロトコルに従った検定が示す逆転の年です。Y_calm は、穏やかな日だけで集計したとき、その年以降は毎年「ドルが上回る」となる最初の年です。ほかの区分は、C2（穏やかな日だけで見ると逆転が早い）、C3（穏やかな日だけで見ると逆転が遅いか、逆転がない）、C4（特定できない）です。"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 115,
+   "problem": "「コイン：出力（アウトプット）」 does not name Bitcoin, as required for a heading containing 「コイン」. It can read as a definition of coins in general.",
+   "fix": "ビットコインのコイン（出力）"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 116,
+   "problem": "「コイン：出力（アウトプット）へのリンク」 does not identify Bitcoin and should name the same entry as the corrected heading.",
+   "fix": "ビットコインのコイン（出力）へのリンク"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 118,
+   "problem": "「ウォレットは、たいてい複数のコインからなります」 says a wallet is made up of coins. The English says a wallet usually holds several coins.",
+   "fix": "通常、一つのウォレットには複数のコインが入っています。"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 120,
+   "problem": "「1,000 sats 未満」 uses an unexplained unit in a study exclusion rule. This is the first use of sats on the page.",
+   "fix": "当サイトの研究では、1,000 sats 未満のコインは除いています。sat はビットコインの単位で、ビットコインの一億分の一です。"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 127,
+   "problem": "「コインのサイズ区分（ドル）」 does not identify Bitcoin and can suggest physical size before the reader reaches the definition.",
+   "fix": "ビットコインのコインの金額区分（ドル換算）"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 128,
+   "problem": "「コインのサイズ区分（ドル）へのリンク」 retains the ambiguity of the heading and does not identify Bitcoin.",
+   "fix": "ビットコインのコインの金額区分（ドル換算）へのリンク"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 136,
+   "problem": "「値動きの大きい日」 narrows “a busy day” to a day with large price swings. The English does not make large swings a condition.",
+   "fix": "日々の終値を使うため、市場の動きが活発な日には、境界に近いコインが別の区分に入ることがあります。"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 146,
+   "problem": "「10,000 sats 以上で数えた」 can be read as an amount cutoff rather than the increment used to test roundness. 「見出しの結果の隣」 adds “result” to “headline,” and 「傾向は変わりません」 says the trend is unchanged rather than that it still holds.",
+   "fix": "「ビットコインでのきりのよさを判定する刻み幅が 10,000 sats 以上の場合に限り、ドルの優位が成り立ちます。1,000 sats 刻みでの結果は見出しのそばに示します。傾向についての結論は維持されます。」"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 148,
+   "problem": "「ページはこの区分を……として読みます」 makes the page do the reading and obscures how the study presents the result. This sentence needs to state the distinction between a check on explored data and held-out confirmation directly.",
+   "fix": "その研究ではデータをすでに探索していたため、研究ページでは、この区分を、まだ使っていないデータを取っておいて行う確認ではなく、事前に定めたチェック（すでに探索したデータに対する）として扱います。"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
    "segment": 156,
-   "problem": "「一期間あたりの秒数で測り、…同じ値と比べます」 presents the comparison as a separate step after measurement. In the English, the comparison with other blocks is part of the measure: the value in seconds per period is the shift relative to that baseline.",
-   "fix": "最後のブロックとその前後のブロックとの間隔から求めた値を、同じ期間内のほかのブロックについて同じ方法で求めた値と比較し、そのずれを一期間あたりの秒数で表します。"
+   "problem": "「どれだけ使われるか」 leaves open whether the numerator is the number of coins or the amount of bitcoin. 「サイズ帯が保有する」 also treats the size category as a holder.",
+   "fix": "あるサイズ帯で一年間に使われたコインの個数を、そのサイズ帯にあるコインの個数と比べたものです。"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 158,
+   "problem": "「そのサイズ帯が毎日保有した」 presents a size category as a holder. The denominator is based on the daily count of unspent coins in the band, not holdings attributed to an owner.",
+   "fix": "一年あたりに使い切られたコインの個数を、同じサイズ帯の未使用コインの日ごとの個数について、年ごとに平均してから各年の平均をさらに平均した値で割ります。"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 164,
+   "problem": "「この期間」 drops 2014–25 from the Japanese title, and 「大きなコインほど多く」 adds a graded size relationship.",
+   "fix": "[2014–25 年には、金額の大きいビットコインのコインは少額のコインよりも高い割合で使われましたが、最近はその差が縮まりました]"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 177,
+   "problem": "「あり得ました」 describes a possible event rather than what the miners could do together. 「実際にそうなった」 asks whether it happened, not whether the miners did it.",
+   "fix": "[ビットコインのマイナーが協力すれば、ブロックの追加を遅らせることは可能でした。実際にそうしたのでしょうか。]"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 186,
+   "problem": "「手数料は率として測ります」 does not name the fixed measure 「手数料率」, and 「ブロック領域」 can sound like a region of a block rather than the space a transaction takes up.",
+   "fix": "手数料は手数料率で測ります。手数料率は、トランザクションが占めるブロックスペース一単位あたりに支払われた sats の額（仮想バイトあたりの sats）です。"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 188,
+   "problem": "「いくらまで支払うつもりだったか」 refers to intended payment, not how much the sender would have been willing to pay. This changes the stated limitation.",
+   "fix": "送り手がいくらまでなら支払ってもよいと考えていたかは、記録からは分かりません。"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 193,
+   "problem": "「使用の速さ」 suggests how quickly use occurs or completes. The measure is how often bitcoin was used with the age mix fixed.",
+   "fix": "コインの年齢構成を固定したビットコインの使用率"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 194,
+   "problem": "「使用の速さへのリンク」 repeats the speed-versus-rate ambiguity in the heading.",
+   "fix": "コインの年齢構成を固定したビットコインの使用率へのリンク"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 198,
+   "problem": "「加齢のみ M」 suggests individual ageing rather than a change in the mix of age bands, while 「実際 A」 does not identify A as the observed measure.",
+   "fix": "プロトコルでは、「構成固定 F（基準期間の年齢構成 × 当該四半期のハザード）」を、「実測値 A」および「年齢構成の変化のみ M（当該四半期の年齢構成 × H）」と並べています。ここで用いるのは「基準期間のハザード H と基準期間の年齢構成」です。ハザードとは、一つの年齢帯の使用率です。"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 208,
+   "problem": "「結果を左右する検定」 suggests that the test influences the result. “The test that counts” is the test whose result is used.",
+   "fix": "研究の結果として採用する検定を実行する前に、書き留めて固定しておく検定の計画です。"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 214,
+   "problem": "「実際にそうなった」 asks whether the slowdown happened rather than whether the miners acted together to slow Bitcoin down.",
+   "fix": "[ビットコインのマイナーが協力すれば、ブロックの追加を遅らせることは可能でした。実際にそうしたのでしょうか。]"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 229,
+   "problem": "「実際にそうなった」 drops the miners as the agents of the possible slowdown.",
+   "fix": "[ビットコインのマイナーが協力すれば、ブロックの追加を遅らせることは可能でした。実際にそうしたのでしょうか。]"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 235,
+   "problem": "「最後のブロックの時刻」 can mean when the block actually arrived. The measure uses the time written in the block, which the glossary distinguishes from actual time.",
+   "fix": "二週間の区切りの最後のブロックに記録された時刻が、予想される時刻よりどれだけ遅かったかを示します。"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 243,
+   "problem": "「実際にそうなった」 asks about an event instead of the miners' joint action.",
+   "fix": "[ビットコインのマイナーが協力すれば、ブロックの追加を遅らせることは可能でした。実際にそうしたのでしょうか。]"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 247,
+   "problem": "「一致率」 normally means a rate of agreement. The rate being matched here is the currency's exchange rate.",
+   "fix": "為替レートに連動する対照（プラシーボ通貨）"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 248,
+   "problem": "「一致率ヌル」 names the wrong kind of rate in the link label.",
+   "fix": "為替レートに連動する対照（プラシーボ通貨）へのリンク"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 252,
+   "problem": "「その通貨自身の率」 does not identify the exchange rate, and 「きりのよい数が互いに近くに対応しない」 obscures the rule used to choose the constants: a mapped round number must not land near another round number.",
+   "fix": "プロトコルでは、「その通貨の為替レートに連動する 16 個の対照（その通貨自体の為替レート × 固定定数。きりのよい数を換算した値が、別のきりのよい数に近づかないように定数を選ぶ）」としています。実際の通貨でのきりのよい金額の超過分を、その通貨に対応する 16 個の対照それぞれで求めた同じ指標と比べます。"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 256,
+   "problem": "The Japanese title drops the concrete example “like $50”; the English link text is the only place it remains.",
+   "fix": "[ビットコインの金額は、50 ドルのようなきりのよいドル建ての金額に合うのでしょうか。]"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 259,
+   "problem": "「使用時の平均年齢」 can be read as the average age of the users. The measure is elapsed time since the coins were created.",
+   "fix": "ビットコインのコインが使われるまでの平均日数"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 260,
+   "problem": "「使用時の平均年齢へのリンク」 carries the same ambiguity about whose age is being measured.",
+   "fix": "ビットコインのコインが使われるまでの平均日数へのリンク"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 262,
+   "problem": "「何日たっていたか」 leaves the starting point unstated. The English measures how many days the coins had existed.",
+   "fix": "コインが作られてから使われるまでに、平均して何日たったかを示します。"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 270,
+   "problem": "「この期間」 drops 2014–25 from the Japanese title, and 「大きなコインほど多く」 adds a graded size relationship.",
+   "fix": "[2014–25 年には、金額の大きいビットコインのコインは少額のコインよりも高い割合で使われましたが、最近はその差が縮まりました]"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 282,
+   "problem": "「実際にそうなった」 asks whether a slowdown happened, not whether the miners caused it together.",
+   "fix": "[ビットコインのマイナーが協力すれば、ブロックの追加を遅らせることは可能でした。実際にそうしたのでしょうか。]"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 291,
+   "problem": "「H1 は除外、H2 も除外」 can mean the hypotheses were left out of the analysis rather than ruled out by its result.",
+   "fix": "「H1 を排除、H2 を排除」"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 315,
+   "problem": "「10,000 sats ちょうどの区切り」 can be read as exactly 10,000 sats rather than an exact multiple of 10,000 sats.",
+   "fix": "金額が 10,000 sats の整数倍になっているコインの割合です。たとえば、ちょうど 50,000 sats や 120,000 sats です。sat は、ビットコインの一億分の一です。"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 331,
+   "problem": "「偶然分の代わりとして差し引きます」 does not clearly say that the subtracted share estimates the share due to chance.",
+   "fix": "基準額から 3–5% 離れた範囲にあるコインの割合の半分を、偶然に該当する割合の目安として差し引きます。"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 354,
+   "problem": "「金額が一つまたは二つのトランザクション」 can be parsed as one or two transactions. There is one transaction, containing one or two outputs.",
+   "fix": "出力が一つか二つあるトランザクションです。つまり、一つのトランザクションについて、ビットコインのネットワークに一つか二つの金額が記録されます。きりのよい金額に関する主な数値は、こうしたトランザクションを使って算出しています。"
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 372,
+   "problem": "「この期間」 drops 2014–25 from the Japanese title, and 「大きなコインほど多く」 adds a graded size relationship.",
+   "fix": "[2014–25 年には、金額の大きいビットコインのコインは少額のコインよりも高い割合で使われましたが、最近はその差が縮まりました]"
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 384,
+   "problem": "「実際にそうなった」 asks about the slowdown rather than the miners' joint action.",
+   "fix": "[ビットコインのマイナーが協力すれば、ブロックの追加を遅らせることは可能でした。実際にそうしたのでしょうか。]"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 387,
+   "problem": "「個数ベースの使用率（既存のコイン）」 leaves a heading containing 「コイン」 without the required Bitcoin reference.",
+   "fix": "既存のビットコインのコインの使用率（個数ベース）"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 388,
+   "problem": "The link label 「個数ベースの使用率（既存のコイン）へのリンク」 does not identify Bitcoin and should match the corrected heading.",
+   "fix": "既存のビットコインのコインの使用率（個数ベース）へのリンク"
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 390,
+   "problem": "「すべてのコインを同じ一つとして数えます」 can mean that all coins together count as one. Each coin counts once, with equal weight.",
+   "fix": "金額の大小にかかわらず、各コインを一枚として数えます。"
+  },
+  {
+   "id": "F53",
+   "severity": "major",
+   "segment": 401,
+   "problem": "「価値ベース」 can suggest market value converted to money. This rate weights coins by their amounts of bitcoin, and the heading omits Bitcoin despite using 「コイン」.",
+   "fix": "既存のビットコインのコインの使用率（ビットコイン量ベース）"
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 402,
+   "problem": "「価値ベースの使用率（既存のコイン）へのリンク」 does not distinguish the amount of bitcoin from market value.",
+   "fix": "既存のビットコインのコインの使用率（ビットコイン量ベース）へのリンク"
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 404,
+   "problem": "「大きいコインは小さいコインより重く扱われます」 sounds like physical size or weight rather than a higher statistical weight because the coin contains more bitcoin.",
+   "fix": "ビットコインの量が多いコインほど、この計算での重みが大きくなります。"
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 418,
+   "problem": "「小さすぎて問題にならない」 suggests that an effect is harmless or unproblematic. The label means the measured effect is below the threshold for what the study considers important.",
+   "fix": "検定結果を表す平易なラベルです。私たちの検定の基準を満たした、判断できなかった、または重要とみなすには小さすぎた、のいずれかです。"
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 433,
+   "problem": "「時間をかけた移行、ショック、層、体制」 makes the listed phenomena sound as though they are slow or take time. “Over time” gives the research area's scope; it does not say shocks take time.",
+   "fix": "貨幣の進化：「時の経過に沿って見る移行、ショック、層、体制。」"
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 443,
+   "problem": "「最も安い十分の一」 and 「最も高い十分の一」 can be read as groups ranked by total fee. 「領域に対して支払った料率」 does not clearly say the comparison is the fee per unit of block space.",
+   "fix": "二週間について、ブロックスペース一単位あたりの支払額が安い側の十分の一、真ん中、高い側の十分の一にあたるトランザクションの手数料率です。"
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 445,
+   "problem": "「ブロック領域」 can suggest a particular region of a block. The virtual byte is a unit of 「ブロックスペース」, the capacity a transaction uses.",
+   "fix": "手数料率は、ブロックスペースの単位である仮想バイトあたりの sats で表します。"
+  },
+  {
+   "id": "F60",
+   "severity": "major",
+   "segment": 458,
+   "problem": "「サイズ帯が……使った」 and 「サイズ帯が保有する」 turn a category of coins into an actor that spends and holds bitcoin.",
+   "fix": "あるサイズ帯のコインから一年間に使われたビットコインの量を、そのサイズ帯に含まれるビットコインの量で割ったものです。値が 10 なら、そのサイズ帯に含まれる量の十倍にあたるビットコインが使われたことを意味します。"
+  },
+  {
+   "id": "F61",
+   "severity": "major",
+   "segment": 460,
+   "problem": "「サイズ帯が毎日平均して保有した」 and 「サイズ帯が平均保有額の十倍を使った」 describe a size band as a holder and spender. The denominator is the average daily stock of bitcoin in the band.",
+   "fix": "そのサイズ帯のコインから一年間に使われた sats の量を、そのサイズ帯の日ごとの残高の平均（sats）で割ります。回転率が 10 なら、平均残高の十倍にあたる量が使われたことを意味します。各コインが十回動いたという意味ではありません。"
+  },
+  {
+   "id": "F62",
+   "severity": "critical",
+   "segment": 466,
+   "problem": "「この期間」 drops 2014–25 from the Japanese title, and 「大きなコインほど多く」 adds a graded size relationship.",
+   "fix": "[2014–25 年には、金額の大きいビットコインのコインは少額のコインよりも高い割合で使われましたが、最近はその差が縮まりました]"
   }
  ],
  "could_not_verify": [
-  "Whether the separately supplied Japanese accessibility labels are applied on the rendered page.",
-  "The contents of the linked studies and measures registry were not supplied."
+  "The linked Japanese study pages, methods pages, and protocols were not supplied, so I could not verify that their published Japanese titles, headings, and result labels match the wording quoted on this glossary page, including 「方法と全結果」 and the outcome examples in segment 291."
  ],
- "responses": {
-  "F1": "rejected: round 3 final; wording is a faithful rendering of the English",
-  "F2": "rejected: round 3 final; wording is a faithful rendering of the English",
-  "F3": "rejected: round 3 final; wording is a faithful rendering of the English",
-  "F4": "rejected: round 3 final; wording is a faithful rendering of the English"
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "7554ae6d2958719b709a680c8a0f2dd76940883710f1cdd24e2538c57d0fe961",
-   "date": "2026-12-21",
-   "segments": 24,
-   "delta": [
-    21,
-    36,
-    49,
-    63,
-    78,
-    102,
-    116,
-    143,
-    156,
-    168,
-    183,
-    197,
-    224,
-    239,
-    253,
-    267,
-    278,
-    290,
-    314,
-    328,
-    342,
-    354,
-    369,
-    397
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "670d22373c9a01dce92659680b88409419cc4737e412785f21d6345bf9eef82e",
-   "date": "2026-12-21",
-   "segments": 6,
-   "delta": [
-    143,
-    168,
-    183,
-    197,
-    224,
-    314
-   ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
-  },
-  {
-   "from_translation_sha256": "a5e4e2289174b5c7eb35fbda8e0e73ba44ede33c52039effb2a397e160e04e8e",
-   "date": "2026-12-21",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "#9 headline link text and #6 title"
-  },
-  {
-   "from_translation_sha256": "ed5412a7a69037a1f1e75c06b18762136c45d1899cafa7349737a5e8a11319d3",
-   "date": "2026-12-22",
-   "segments": 14,
-   "delta": [
-    15,
-    96,
-    122,
-    137,
-    175,
-    189,
-    231,
-    245,
-    259,
-    320,
-    334,
-    348,
-    376,
-    391
-   ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
-  },
-  {
-   "from_translation_sha256": "53808d2747f5c616b1a7f932cd3ac4736af856c3c9ea61ff6f92af62a13bd820",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    4,
-    28,
-    55,
-    204,
-    284
-   ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
-  },
-  {
-   "from_translation_sha256": "b4891b489b852dc0aa5ab29e368c3af6bd07b8f3dc382c4bd9eacd535186a041",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    284
-   ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
-  },
-  {
-   "from_translation_sha256": "4bc70cd4c2376db9f96e60975c1b4ced31123a80ccff310dcb00950b141f7a9f",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "link text of the #9 study title changed in English (PR 943)"
-  }
- ]
+ "responses": {}
 }

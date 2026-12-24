@@ -1,52 +1,55 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "pt-BR",
- "translation_sha256": "7e83277c6217137d17068786c2c1105f5f8353dd1dce649b852d79009b7c31f5",
- "source_sha256": "04662b7143f76cfb8cc7298cc06ef45f63891ce78ad687c96670fc41fcb2e609",
+ "translation_sha256": "e14e79a6b2271a256fae85dd7c65051fa56e4dab440a25b761cf58f91faf8dce",
+ "source_sha256": "9578c9ee4de568df784f629349dba0fe7c3c2a4b3ef41a25bb9a2a3134976a39",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 65665,
- "tokens_in": 15363,
- "tokens_out": 2478,
- "cost_usd": 0.0555,
+ "bytes_sent": 65685,
+ "tokens_in": 15365,
+ "tokens_out": 2751,
+ "cost_usd": 0.0582,
  "usage": {
-  "prompt_tokens": 15363,
-  "completion_tokens": 2478,
-  "total_tokens": 17841,
+  "prompt_tokens": 15365,
+  "completion_tokens": 2751,
+  "total_tokens": 18116,
   "prompt_tokens_details": {
    "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2159,
+   "reasoning_tokens": 2396,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to make clear that the script rebuilds all twelve files across tables and charts, and that the fingerprint in the data-verification step is the fingerprint of the data.",
+ "verdict": "Only after the fixes below. The translation needs to make clear that twelve is the combined total of tables and charts and that the link about talking to an AI points to instructions.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 6,
-   "problem": "“Refaz as doze” points back to the feminine noun “tabelas” and can be read as saying the script rebuilds twelve tables, rather than all twelve files across tables and charts.",
-   "fix": "um script curto baixa os dados, o código e os doze arquivos que publicamos (tabelas e gráficos). Em seguida, recria todos esses arquivos no seu computador e diz se as suas cópias são idênticas às nossas."
+   "problem": "“As doze tabelas e gráficos” can be read as twelve tables plus an unspecified number of charts, and “refaz as doze” points back to the tables alone. The English counts twelve files in total and says all twelve are rebuilt.",
+   "fix": "Um script curto baixa os dados e o código do estudo, além dos doze arquivos de tabelas e gráficos que publicamos. Em seguida, refaz todos os doze arquivos no seu computador e diz se as suas cópias são idênticas às nossas."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 14,
-   "problem": "In “A impressão digital deles”, “deles” can refer to “os testes” rather than “os dados”. The English says the study records the fingerprint of the data.",
-   "fix": "A impressão digital dos dados está registrada no estudo."
+   "segment": 10,
+   "problem": "“Veja conversar com uma IA sobre um estudo” reads as an invitation to watch someone talk to an AI, rather than a reference to instructions the reader can follow.",
+   "fix": "(veja <a href=\"/methods/notes/asking-an-ai-about-a-study/\">como conversar com uma IA sobre um estudo</a>)"
   }
  ],
  "could_not_verify": [
-  "Whether the bracketed Portuguese titles match the titles used on the linked pages; those pages were not supplied."
+  "The official titles of the linked methods notes in segments 10 and 26 were not supplied separately, so the link wording could not be checked against those titles."
  ],
- "responses": {}
+ "responses": {
+  "F1": "fixed: \"refaz todos os doze arquivos\" (the count of twelve files).",
+  "F2": "rejected: first-use gloss or wording preference; it changes no number, limit, hedge or result claim, and the one-round rule (founder, Dec 23, 2026) leaves such findings declined."
+ }
 }
