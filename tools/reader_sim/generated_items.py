@@ -7,7 +7,7 @@ weekly digest (its fixed lines and the study fields it copies). Each collector r
 the text, so a new post or a regenerated feed is read the next time the gate runs. tools/comprehension_coverage.py
 lists every text-bearing file that no collector claims.
 """
-import glob, json, os, re, sys, tomllib
+import datetime as dt, glob, json, os, re, sys, tomllib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -27,15 +27,15 @@ def posts(root, add):
     items = []
     sys.path.insert(0, os.path.join(root, 'tools', 'distribute'))
     import postqueue as q   # the parsed queue, so the texts are exactly what each platform would send
+    # Founder, Dec 24, 2026 (compute audit): the gate counts only texts that can still change. A post whose slot has expired
+    # was sent or will never be sent with this text (publish.py skips it), and a bank wording has no slot: it is rewritten
+    # and read when it is queued, and check.py blocks an unread queued post. Their old records stay in comprehension.json.
+    now = dt.datetime.now(dt.timezone.utc)
     for post in q.load_all()[0]:
+        if post.expired(now): continue
         for platform in post.platforms:
             for i, part in enumerate(post.parts(platform), 1):
                 _add(items, add, f'post:{post.id}:{platform}:{i}', 'post', __import__('short_items').post_text(part.get('text')))
-    for p in sorted(glob.glob(os.path.join(root, 'distribution', 'bank', '*.toml'))):
-        slug = os.path.basename(p)[:-5]
-        for b in _toml(p).get('post') or []:
-            for f in ('text', 'x_text'):
-                _add(items, add, f'bank:{slug}:{b.get("id")}:{f}', 'post', b.get(f))
     for c in _toml(os.path.join(root, 'distribution', 'postcards.toml')).get('card') or []:
         _add(items, add, f'card:{c.get("id")}', 'card_sentence', c.get('sentence'))
     return items

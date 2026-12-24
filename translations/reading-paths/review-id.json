@@ -1,0 +1,136 @@
+{
+ "page": "/reading-paths/",
+ "lang": "id",
+ "translation_sha256": "c783540e75bc6530180d5d6df7f3e133b347947648dde4e267a0491095d7fd76",
+ "source_sha256": "4f025b55e4efb0a5e47c0d72a8edf8a1dd80c4e7785ba8f990b1df22fe12f2ba",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67646,
+ "tokens_in": 16527,
+ "tokens_out": 5764,
+ "cost_usd": 0.0907,
+ "usage": {
+  "prompt_tokens": 16527,
+  "completion_tokens": 5764,
+  "total_tokens": 22291,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4375,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Indonesian version omits part of the page description, drops the years from a study title, and in several places changes or obscures what the studies measure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The description drops “plain” and “see what our studies found.” The ending “dan apa yang tidak dapat ditunjukkan studi” gives readers the limitations but omits the invitation to see the findings.",
+   "fix": "Baru di sini? Mulailah dengan pertanyaan sederhana tentang uang, misalnya apakah bitcoin dibelanjakan (dipindahkan) atau disimpan, lalu lihat apa yang ditemukan studi kami dan apa yang tidak dapat ditunjukkannya."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Jumlah yang tercatat di jaringan Bitcoin” broadens “bitcoin amounts” to any quantities recorded on the network. The question is about the currency in which amounts of bitcoin were set.",
+   "fix": "<a href=\"#dollars\">Dalam mata uang apa jumlah bitcoin ditetapkan?</a>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Koin kecil (di bawah $100) sering berjumlah dolar bulat” does not clearly identify the coins as pieces of bitcoin or make clear that $100 is a cutoff on each coin’s value. It can also sound as though the coins themselves were denominated in dollars.",
+   "fix": "Pada 2025, koin bitcoin kecil (bernilai kurang dari $100) sering bernilai tepat sejumlah dolar tanpa sen, tetapi jumlahnya sama seringnya bulat jika dinyatakan dalam bitcoin."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The translated title replaces “In 2014–25” with “Dalam dua belas tahun,” preserving a duration but losing the actual study years. “Koin besar” also fails to identify bitcoin in the standalone translated title.",
+   "fix": "[Pada 2014–25, koin bitcoin berukuran besar lebih sering dibelanjakan, tetapi selisihnya mengecil belakangan ini]"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "“Lebih sering atau lebih jarang” asks about frequency. “Is bitcoin spent more or less” refers to how much bitcoin is spent overall, which the study distinguishes from how often small coins are spent.",
+   "fix": "[Apakah sekarang lebih banyak atau lebih sedikit bitcoin yang dibelanjakan dibandingkan dulu?]"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 32,
+   "problem": "The heading substitutes “jumlah yang tercatat di jaringan Bitcoin” for “bitcoin amounts,” making it unclear that the question concerns amounts of bitcoin rather than any quantities recorded on the network.",
+   "fix": "Dalam mata uang apa jumlah bitcoin ditetapkan?"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Di bawah $10.000, jumlah bitcoin sejak 2020 lebih sering jatuh pada” leaves it unclear what the cutoff applies to and can sound like a fall in value. The result compares individual bitcoin amounts valued under $10,000 with round and nearby non-round dollar figures.",
+   "fix": "Sejak 2020, jumlah bitcoin yang masing-masing bernilai kurang dari $10.000 lebih sering setara dengan angka bulat dalam dolar daripada dengan angka dolar di sekitarnya; angka bulat dalam euro, yen, pound, dan yuan jauh lebih jarang ditemukan."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“Blok yang lebih lambat” can be read as individual blocks taking longer to process. The measured comparison was between longer intervals between blocks and higher fees.",
+   "fix": "Dari 2016 hingga 2024, biaya transaksi Bitcoin lebih tinggi ketika jeda antarblok lebih panjang, dan kenaikan terbesar terjadi pada biaya terendah."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Menahan ruang blok” can suggest reserving space rather than withholding it from use. The limitation is that the combined figures might miss a single group deliberately making less block space available.",
+   "fix": "<b>Yang tidak ditunjukkannya:</b> Studi ini tidak dapat menunjukkan bahwa kelompok penambang tidak pernah sengaja membatasi ruang blok yang tersedia; jika satu kelompok melakukannya, hal itu mungkin tidak terlihat dalam angka gabungan ini."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 48,
+   "problem": "“Lebih sering atau lebih jarang” again changes the title’s comparison from the amount of bitcoin spent to the frequency of spending.",
+   "fix": "[Apakah sekarang lebih banyak atau lebih sedikit bitcoin yang dibelanjakan dibandingkan dulu?]"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "“Setiap koin yang dibelanjakan dikenai biaya” says that each coin incurs a fee. The English attaches the fee to each spend, not to each of the coins involved.",
+   "fix": "Setiap kali bitcoin dibelanjakan, ada biaya transaksi, tetapi studi ini tidak mengukur biaya."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Waktu blok” is vague enough to mean the times written on the blocks, obscuring the distinction between when blocks arrived and the times recorded on them.",
+   "fix": "Dalam 235 periode dua minggu Bitcoin, rata-rata di seluruh jaringan tidak menunjukkan pola yang cukup besar untuk dianggap bermakna, baik pada waktu kedatangan blok maupun pada waktu yang tercatat pada blok."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Indonesian tooltip text in segments 13–15 is applied to the rendered buttons; the HTML in segment 12 retains the English title attributes.",
+  "Whether the bracketed Indonesian study titles match the titles on the linked Indonesian pages, which were not supplied."
+ ],
+ "responses": {},
+ "carried_over": [
+  {
+   "from_translation_sha256": "7a400f21cb20143da78ff7a93f1025ce2dd7cebe7a8813df44eab1d6d4c43ba2",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  }
+ ]
+}

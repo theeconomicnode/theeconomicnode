@@ -1,168 +1,521 @@
 {
  "page": "/glossary/",
  "lang": "hi",
- "translation_sha256": "44fbf4aa844212e07fdffdf1437b0e7594e19f0805cfc7ad834ffe9a8510fa5b",
- "source_sha256": "566fe88d38a2d74f28b86cfa1e51c6ba67373d60b79bfa64c5cc38ec0e4f088c",
- "round": 3,
+ "translation_sha256": "88782200406fe8727589b7b8a60e3cb6fe8a559e152de1bf61f6952ca2e71b3a",
+ "source_sha256": "46a529867bbbe1304e9d55375a2381ed28c9146a5783a8469638e994a7d695dd",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 105408,
- "tokens_in": 23762,
- "tokens_out": 5706,
- "cost_usd": 0.0523,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 177670,
+ "tokens_in": 39325,
+ "tokens_out": 14189,
+ "cost_usd": 0.2205,
  "usage": {
-  "prompt_tokens": 23762,
-  "completion_tokens": 5706,
-  "total_tokens": 29468,
+  "prompt_tokens": 39325,
+  "completion_tokens": 14189,
+  "total_tokens": 53514,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5161,
+   "reasoning_tokens": 6606,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The Hindi needs to make clear what is resampled, what is divided by elapsed days, and which unit measures block space.",
+ "verdict": "Only after the fixes below. The Hindi translation changes some measurement definitions and limitations, and several translated study titles lose the period, the comparison, or the example that makes the English clear on its own.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 18,
-   "problem": "“ऐतिहासिक डेटा के लगातार खंडों से दोबारा नमूने लेकर” says that samples are drawn from the stretches of historical data. The English says that the stretches themselves are resampled.",
-   "fix": "हमारे अध्ययनों में यह उन मानों का दायरा है जो डेटा से मेल खाते हैं। यह दायरा ऐतिहासिक डेटा के लगातार खंडों को दोबारा नमूने के तौर पर चुनकर बनाया जाता है। इसका मतलब यह नहीं है कि वास्तविक मान के इस दायरे में होने की संभावना 95% है।"
+   "severity": "major",
+   "segment": 2,
+   "problem": "“हम उन्हें ठीक कैसे गिनते हैं” appears to say that the project counts both the measures and the key words. The English describes how the measures are calculated.",
+   "fix": "सरल भाषा में जानें कि बिटकॉइन से जुड़े हमारे मापों और मुख्य शब्दों का क्या अर्थ है, हम हर माप ठीक किस तरह निकालते हैं, उनकी सीमाएँ क्या हैं और हर प्रविष्टि का हवाला कैसे दें।"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "segment": 46,
-   "problem": "“ब्लॉकों के बीच के 2,015 अंतर … दिनों से भाग दिए गए” reads as though the individual gaps are divided by elapsed days. The numerator is the number of gaps, 2,015, not their durations.",
-   "fix": "2,016 ब्लॉक वाली पूरी कठिनाई अवधि के लिए, ब्लॉकों के बीच के अंतरालों की संख्या (2,015) को पहले और आख़िरी ब्लॉक के टाइमस्टैम्प के बीच बीते दिनों की संख्या से भाग देते हैं।"
+   "severity": "major",
+   "segment": 4,
+   "problem": "“हर माप को ठीक कैसे गिनते हैं” reads as counting the measures themselves rather than explaining how each measure is calculated.",
+   "fix": "यहाँ हमारे बिटकॉइन अध्ययनों में इस्तेमाल हुए शब्दों के सरल अर्थ और हर माप को निकालने का सटीक तरीका दिया गया है। आप किसी भी प्रविष्टि का लिंक दे सकते हैं।"
   },
   {
    "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“उसी जगह नहीं बदले जाते” sounds like a rule about where text can be edited. The rule is that existing versions are not overwritten.",
+   "fix": "किसी माप के मौजूदा संस्करण का पाठ कभी नहीं बदला जाता। परिभाषा बदलने पर हमारे <a href=\"/methods/measures/\">मापों के रजिस्टर</a> में नया संस्करण उसकी तारीख़ के साथ दर्ज होता है।"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“विषय के अनुसार छाँटें” can mean sorting the entries by topic. This control filters which entries are shown.",
+   "fix": "विषय के अनुसार प्रविष्टियाँ फ़िल्टर करें"
+  },
+  {
+   "id": "F5",
    "severity": "critical",
-   "segment": 316,
-   "problem": "In “शुल्क दरें sats प्रति वर्चुअल बाइट में हैं, जो ब्लॉक जगह की एक इकाई है,” the relative clause can attach to the entire fee-rate unit. A virtual byte measures block space; sats per virtual byte measures the fee rate.",
-   "fix": "शुल्क दरें sats प्रति वर्चुअल बाइट में मापी जाती हैं। वर्चुअल बाइट ब्लॉक में जगह मापने की एक इकाई है।"
+   "segment": 28,
+   "problem": "“पुराने और नए सिक्कों का हिस्सा समान रखता है” can mean making the two shares equal rather than keeping each share fixed across years. “ज़्यादा पुराने सिक्के” can mean older coins rather than a larger number of old coins. This is also the first prose use of “सिक्के” and “खर्च,” with neither term glossed; readers may mistake the measure for purchases.",
+   "fix": "अलग-अलग सालों में बिटकॉइन के सिक्कों के खर्च होने की तुलना का एक निष्पक्ष तरीका। हर सिक्का बिटकॉइन का एक अलग टुकड़ा है। यहाँ खर्च होने का मतलब है चेन (बिटकॉइन के सार्वजनिक लेनदेन रिकॉर्ड) पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो। तुलना में पुराने और नए सिक्कों के अनुपात हर साल एक जैसे रखे जाते हैं, ताकि पुराने सिक्कों की संख्या ज़्यादा होने से ऐसा न लगे कि कम सिक्के खर्च हुए।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“कॉइन” violates the fixed term “सिक्का” and makes it look as if “कॉइन” and “सिक्का” are different units. The same prose-level substitution is needed in segments 96, 100, 120, 122, 130, 136, 158, 162, 264, 303, 307, 317, 321, 331, 335, 366, 368, 392, 396, 406, 410, 460, 464, 475 and 477, except where a fuller replacement is supplied below.",
+   "fix": "Use “सिक्का,” “सिक्के” or “सिक्कों,” as the grammar requires, in the listed passages. Here, write “हम सिक्कों को उनकी उम्र के अनुसार वर्गों में बाँटते हैं और 2013–16 को आधार मानते हैं।”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 40,
+   "problem": "“बिन-आरंभ अनुमान” sounds like an estimate of when a bin begins. The bin's known start is instead used as a substitute for the coin's date.",
+   "fix": "तारीख़ के लिए ब्लॉक-समूह की शुरुआत का इस्तेमाल<a class=\"perm\" href=\"#bin-start-proxy\" aria-label=\"Link to Bin-start proxy\">#</a>"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“बिन-आरंभ अनुमान” gives the wrong object of the estimate in the link label as well.",
+   "fix": "‘तारीख़ के लिए ब्लॉक-समूह की शुरुआत का इस्तेमाल’ का लिंक"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“फिर बदल दिया” can mean the study modified the shortcut. The English says it replaced it.",
+   "fix": "सिक्कों की तारीख़ तय करने का एक छोटा तरीका, जिसे हमारे खर्च होने की दर वाले अध्ययन में पहले इस्तेमाल किया गया और बाद में उसकी जगह दूसरा तरीका अपनाया गया।"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“आरंभिक भंडार में चले गए” reads as if the outputs moved into the stock. The first scan incorrectly counted outputs created after the quarter started as part of its starting stock.",
+   "fix": "पहली जाँच में &quot;हर आउटपुट की तारीख़ उसके 1,000 ब्लॉक वाले समूह की शुरुआत मानी गई (जिस समूह में तिमाही की शुरुआत से पहले और बाद के ब्लॉक थे, उसमें शुरुआत के ठीक बाद बने आउटपुट भी उस तिमाही के आरंभिक भंडार में गिने गए)&quot;। इसके बजाय, प्रकाशित संस्करण हर समूह को तिमाही की शुरुआत की ठीक उसी सीमा पर बाँटता है।"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 84,
+   "problem": "“दैनिक उच्च” and “दैनिक निम्न” do not clearly identify prices, and “(Kraken XBTUSD)” is placed after the logarithm rather than attached to the price series it identifies.",
+   "fix": "UTC के हिसाब से ऐसा दिन जब Kraken के XBTUSD की उस दिन की सबसे ऊँची कीमत को सबसे नीची कीमत से भाग देने पर मिले अनुपात का प्राकृतिक लघुगणक 0.03 या उससे कम हो, यानी कीमत लगभग 3% या उससे कम बदली हो।"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 90,
+   "problem": "“क्या कुछ bitcoin में आँका जाता है” asks whether anything is valued or appraised in bitcoin, not whether prices are set in bitcoin.",
+   "fix": "Keep the link unchanged and use [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 93,
+   "problem": "“बाकी राशि” can mean an amount still owed. The term here names the change returned to the sender, for which the glossary fixes “चेंज.”",
+   "fix": "चेंज<a class=\"perm\" href=\"#change\" aria-label=\"Link to Change\">#</a>"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 94,
+   "problem": "“बाकी राशि” gives the link the same ambiguous label rather than the name of the change entry.",
+   "fix": "चेंज का लिंक"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 98,
+   "problem": "“बाकी राशि” obscures that the record does not identify which output is change, and that the study counts the change output just like other outputs.",
+   "fix": "बिटकॉइन के रिकॉर्ड में यह दर्ज नहीं होता कि कौन-सा आउटपुट चेंज है, इसलिए हम चेंज को किसी भी दूसरे आउटपुट की तरह गिनते हैं।"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 100,
+   "problem": "“बाकी राशि के कारण कॉइन खर्च हुआ” makes the limitation sound like spending an outstanding balance rather than treating a coin as spent even when its bitcoin comes back as change.",
+   "fix": "चेंज लौटने पर भी सिक्का खर्च हुआ गिना जाता है, भले ही उसमें मौजूद अधिकांश बिटकॉइन उसी मालिक के पास रहे।"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 102,
+   "problem": "The bracketed title replaces “In 2014–25” with “उन सालों में,” which has no referent on its own. “पर हाल में कम” reads as an absolute drop in spending rather than a smaller difference between large and small coins.",
+   "fix": "Keep the link unchanged and use [2014–25 में बिटकॉइन के बड़े सिक्के छोटे सिक्कों से ज़्यादा खर्च हुए, लेकिन हाल में यह अंतर घटा] in segments 102, 164, 270, 372 and 466."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 108,
+   "problem": "“जवाब उसी साल आया” says when the answer arrived, rather than saying that the count identified the same year as before.",
+   "fix": "हमारे पहले अध्ययन का एक लेबल। हमने गिनती दोबारा की, इस बार सिर्फ़ उन दिनों के आँकड़ों से जब बिटकॉइन की कीमत में बहुत कम बदलाव हुआ था। C1 का मतलब है कि नई गिनती में भी वही साल निकला जो पहले निकला था।"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 112,
+   "problem": "“bitcoin में आँका जाता है” substitutes valuation for pricing in the cited study title.",
+   "fix": "Keep the link unchanged and use [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 115,
+   "problem": "“कॉइन (आउटपुट)” uses the prohibited variant at the very entry that defines the unit, and the heading does not identify it as a piece of bitcoin.",
+   "fix": "बिटकॉइन का सिक्का (आउटपुट)<a class=\"perm\" href=\"#coin\" aria-label=\"Link to Coin (output)\">#</a>"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 116,
+   "problem": "“कॉइन (आउटपुट)” repeats the wrong entry name in the accessible link label.",
+   "fix": "‘बिटकॉइन का सिक्का (आउटपुट)’ का लिंक"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 118,
+   "problem": "“एक अकेली मात्रा” is unclear about what makes a coin a separate unit, and “यह पूरी खर्च होती है” makes the amount rather than the coin the thing used up.",
+   "fix": "बिटकॉइन की एक अलग राशि, जो किसी लेनदेन से बनती है। ऐसा सिक्का पूरा खर्च होता है; उसका कोई हिस्सा अलग से खर्च नहीं होता। एक वॉलेट में आम तौर पर कई सिक्के होते हैं।"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 120,
+   "problem": "The operational definition switches to “कॉइन” even when it explicitly names the team's convention, calls change “बाकी राशि,” and gives the first threshold in “sats” without explaining the unit.",
+   "fix": "तकनीकी तौर पर यह किसी लेनदेन का ऐसा आउटपुट है जो अभी खर्च नहीं हुआ है। जब कोई लेनदेन किसी सिक्के को पूरा इस्तेमाल कर लेता है, तो वह सिक्का खर्च हुआ गिना जाता है। यह तब भी लागू होता है जब बिटकॉइन भेजने वाले के अपने वॉलेट में जाए या चेंज के रूप में लौट आए। लेनदेन से बनी चीज़ों को गिनते समय हम &quot;आउटपुट&quot; कहते हैं; किसी एक आउटपुट को खर्च होने तक देखते समय हम उसे &quot;सिक्का&quot; कहते हैं। जिन सिक्कों की राशि 1,000 sats से कम है, उन्हें हम अपने अध्ययनों में शामिल नहीं करते। एक sat एक बिटकॉइन का सौ मिलियनवाँ हिस्सा है।"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 127,
+   "problem": "“कॉइन आकार वर्ग (डॉलर)” uses the wrong name for the unit and does not clearly distinguish dollar value from a coin's physical size.",
+   "fix": "डॉलर मूल्य के आधार पर बिटकॉइन के सिक्कों के आकार-वर्ग<a class=\"perm\" href=\"#size-class-coin\" aria-label=\"Link to Coin size class (dollars)\">#</a>"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 128,
+   "problem": "“कॉइन आकार वर्ग” repeats the opaque entry name in the link label.",
+   "fix": "‘डॉलर मूल्य के आधार पर बिटकॉइन के सिक्कों के आकार-वर्ग’ का लिंक"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 130,
+   "problem": "“कोई एक कॉइन डॉलर में छोटा, मध्यम या बड़ा है” is an assertion rather than an explanation of what is classified and on what basis.",
+   "fix": "यह वर्ग बताता है कि डॉलर में मूल्य के आधार पर बिटकॉइन का कोई एक सिक्का छोटा, मध्यम या बड़ा है।"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 138,
+   "problem": "“bitcoin में आँका जाता है” substitutes valuation for pricing in the cited study title.",
+   "fix": "Keep the link unchanged and use [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 146,
+   "problem": "“bitcoin की गोलाई” suggests roundness as a shape rather than the step used to count round amounts. “मुख्य निष्कर्ष के बगल में” also changes the specified placement of the 1,000-sat result: the English says it appears beside the headline.",
+   "fix": "Replace the final quotation with &quot;डॉलर की बढ़त तभी बनी रहती है जब बिटकॉइन में गोल राशियाँ गिनने के लिए 10,000 sats या उससे बड़ी इकाई ली जाए; 1,000-sat वाला नतीजा शीर्षक के साथ दिया जाता है। रुझान कायम रहता है।&quot;"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 148,
+   "problem": "“डेटा पहले ही खोजा जा चुका था” says the data had already been found, not that it had already been examined. Prior examination is the limitation that distinguishes this check from held-out confirmation.",
+   "fix": "उस अध्ययन में उसी डेटा की पहले ही पड़ताल की जा चुकी थी। इसलिए अध्ययन का पृष्ठ इस श्रेणी को पहले से खोजे गए डेटा पर पूर्व-निर्धारित जाँच का नतीजा मानता है, अलग रखे गए डेटा से पुष्टि नहीं।"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 150,
+   "problem": "“bitcoin में आँका जाता है” substitutes valuation for pricing in the cited study title.",
+   "fix": "Keep the link unchanged and use [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 153,
+   "problem": "“कॉइन-संख्या” uses the wrong term for the unit and leaves the heading without the required reference to bitcoin.",
+   "fix": "आकार-वर्ग के अनुसार बिटकॉइन के सिक्कों का टर्नओवर (गिनती के आधार पर)<a class=\"perm\" href=\"#count-turnover\" aria-label=\"Link to Count turnover by size band\">#</a>"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 154,
+   "problem": "“कॉइन-संख्या” repeats the wrong unit in the link label.",
+   "fix": "‘आकार-वर्ग के अनुसार बिटकॉइन के सिक्कों का टर्नओवर (गिनती के आधार पर)’ का लिंक"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 158,
+   "problem": "“प्रति वर्ष खर्च हुए कॉइन को” does not say that the numerator is a count. “वर्ग द्वारा हर दिन रखे गए” also makes a size category sound like a holder, rather than describing the unspent coins in that category.",
+   "fix": "प्रति वर्ष खर्च हुए सिक्कों की संख्या को उस वर्ग में रोज़ मौजूद, खर्च न हुए सिक्कों की औसत संख्या से भाग देते हैं। भाजक के लिए पहले हर साल का दैनिक औसत लेते हैं, फिर उन सालाना औसतों का औसत लेते हैं।"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 200,
+   "problem": "“एक अगर-ऐसा-होता वाली गणना” is a literal construction that obscures the distinction between a hypothetical calculation and a measurement of behavior.",
+   "fix": "यह आधार अवधि के सापेक्ष एक काल्पनिक स्थिति की गणना है, व्यवहार का माप नहीं।"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 208,
+   "problem": "“लिखकर बंद कर दी जाती है” can mean the plan is closed or discontinued, and “निर्णायक परीक्षण” suggests a test that necessarily settles the question. The English says the plan is locked before the run that will count.",
+   "fix": "परीक्षण की वह योजना जो उस परीक्षण को चलाने से पहले लिखकर तय कर दी जाती है जिस पर नतीजा आधारित होगा। उसके बाद योजना में बदलाव नहीं किया जाता।"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 210,
+   "problem": "“जो मायने रखेगा” turns a hypothetical threshold specified before the run into a statement about what will matter.",
+   "fix": "पुष्टि के लिए परीक्षण चलाने से पहले परीक्षण, परिभाषाएँ और पास या फ़ेल होने के नियम तय कर दिए जाते हैं। साथ ही यह भी तय किया जाता है कि किसी प्रभाव को मायने रखने लायक मानने के लिए वह कम से कम कितना बड़ा हो।"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 227,
+   "problem": "“रद्द कर देंगे” is a future statement. The English describes what would happen in a hypothetical case, not what will happen.",
+   "fix": "यह माप पूरे नेटवर्क का है। अगर अलग-अलग माइनर ऐसे काम करते जिनके असर विपरीत होते, तो उनके असर एक-दूसरे को काट देते।"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 235,
+   "problem": "“आख़िरी ब्लॉक का समय” can mean when the block actually arrived. The comparison is with the time written on the block.",
+   "fix": "दो सप्ताह की अवधि के आख़िरी ब्लॉक में दर्ज समय अपेक्षित समय से कितना बाद का था।"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 247,
+   "problem": "“मिलान-दर शून्य” reads as a zero rate or zero result. The ‘nulls’ here are comparison currencies constructed from the real currency's rate.",
+   "fix": "मुद्रा की विनिमय दर पर आधारित तुलना-मानक (काल्पनिक मुद्राएँ)<a class=\"perm\" href=\"#matched-rate-nulls\" aria-label=\"Link to Matched-rate nulls (placebo currencies)\">#</a>"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 248,
+   "problem": "“मिलान-दर शून्य” repeats the misleading zero label in the link text.",
+   "fix": "‘मुद्रा की विनिमय दर पर आधारित तुलना-मानक (काल्पनिक मुद्राएँ)’ का लिंक"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 252,
+   "problem": "“16 शून्यों” misidentifies the 16 comparison series as zeros. “कोई गोल संख्या किसी दूसरी के पास न पड़े” also leaves out that this constraint applies to the values after multiplication.",
+   "fix": "प्रोटोकॉल से: &quot;उस मुद्रा की दर पर आधारित 16 तुलना-मानक (मुद्रा की अपनी विनिमय दर × ऐसे तय स्थिरांक जिन्हें इस तरह चुना गया कि गुणा करने पर कोई गोल संख्या किसी दूसरी गोल संख्या के करीब न पहुँचे)&quot;। किसी मुद्रा में गोल राशियों की अधिकता की तुलना उसके 16 तुलना-मानकों में से हर एक पर निकाले गए उसी माप से की जाती है।"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 254,
+   "problem": "“सार्थकता परीक्षण” can be read as a test of whether the finding matters. The limitation specifically concerns a test of statistical significance.",
+   "fix": "सभी 16 काल्पनिक मुद्राओं से आगे रहना अपने आप में सांख्यिकीय सार्थकता की जाँच नहीं है, क्योंकि इस बात की गारंटी नहीं है कि ये काल्पनिक मुद्राएँ असली मुद्रा की तरह व्यवहार करेंगी।"
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 256,
+   "problem": "The bracketed title drops “like $50,” the example that tells a reader what a round dollar figure means. The number survives only in the English link text.",
+   "fix": "Keep the link unchanged and use [क्या बिटकॉइन की राशियाँ $50 जैसी गोल डॉलर राशियों से मेल खाती हैं?]"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 278,
+   "problem": "“सभी माइनरों को जोड़कर” reads as counting or summing the miners themselves. The study pools block observations across miners.",
+   "fix": "हम ब्लॉक देखते हैं, उनके पीछे के लोग नहीं। माइनिंग पर हमारे अध्ययन सभी माइनरों के ब्लॉकों को साथ लेकर उनकी रफ़्तार और उनमें दर्ज समय को मापते हैं।"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 289,
+   "problem": "“रन से पहले बंद की गई योजना” can mean a plan that was terminated before the run, rather than one fixed in advance.",
+   "fix": "किसी अध्ययन के नतीजे का लेबल, जो परीक्षण चलाने से पहले तय कर दी गई योजना से लिया जाता है।"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 295,
+   "problem": "“bitcoin में आँका जाता है” substitutes valuation for pricing in the cited study title.",
+   "fix": "Keep the link unchanged and use [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F47",
+   "severity": "critical",
+   "segment": 301,
+   "problem": "“हज़ार sats की पूर्ण संख्या” does not clearly state the rule: the coin's amount must be an exact multiple of a thousand sats.",
+   "fix": "सिक्कों का वह अनुपात जिनकी राशि एक हज़ार sats का ठीक-ठीक गुणज है। एक sat एक बिटकॉइन का सौ मिलियनवाँ हिस्सा है।"
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 309,
+   "problem": "“bitcoin में आँका जाता है” substitutes valuation for pricing in the cited study title.",
+   "fix": "Keep the link unchanged and use [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F49",
+   "severity": "critical",
+   "segment": 315,
+   "problem": "“10,000 sats की गोल राशि” does not define which amounts qualify. The rule is exact multiples of 10,000 sats.",
+   "fix": "सिक्कों का वह अनुपात जिनकी राशि 10,000 sats का ठीक-ठीक गुणज है, जैसे ठीक 50,000 या 120,000 sats। एक sat एक बिटकॉइन का सौ मिलियनवाँ हिस्सा है।"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 323,
+   "problem": "“bitcoin में आँका जाता है” substitutes valuation for pricing in the cited study title.",
+   "fix": "Keep the link unchanged and use [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 329,
+   "problem": "“उससे अधिक जितना अकेला संयोग देता” can read as a finding that the share exceeds chance, rather than defining a measure obtained by subtracting the share expected by chance.",
+   "fix": "उन सिक्कों का अनुपात जिनका डॉलर मूल्य $20 जैसी किसी गोल राशि के करीब है, उसमें से केवल संयोग से अपेक्षित अनुपात घटाने के बाद।"
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 337,
+   "problem": "“bitcoin में आँका जाता है” substitutes valuation for pricing in the cited study title.",
+   "fix": "Keep the link unchanged and use [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 378,
+   "problem": "“परवाह करने लायक होगा” uses the future for ‘would be big enough to care about.’ The sentence defines a threshold for a hypothetical result, not a future result.",
+   "fix": "परीक्षण से पहले हम तय करते हैं कि नतीजा कितना बड़ा होता, तो उसे मायने रखने लायक मानते।"
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 387,
+   "problem": "“मौजूदा कॉइन” uses the wrong term and does not name bitcoin in a heading that names coins.",
+   "fix": "गिनती के आधार पर खर्च होने की दर (बिटकॉइन के मौजूदा सिक्के)<a class=\"perm\" href=\"#count-spending-rate\" aria-label=\"Link to Spending rate by count (existing coins)\">#</a>"
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 388,
+   "problem": "“मौजूदा कॉइन” repeats the wrong unit name in the link label.",
+   "fix": "‘गिनती के आधार पर खर्च होने की दर (बिटकॉइन के मौजूदा सिक्के)’ का लिंक"
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 392,
+   "problem": "“4 × (तिमाही के दौरान खर्च हुए कॉइन …)” gives the coins themselves as the numerator, without clearly specifying a count of coins from the starting group.",
+   "fix": "हर तीन महीने की तिमाही के लिए: 4 × (तिमाही की शुरुआत में मौजूद सिक्कों में से उसी तिमाही में खर्च हुए सिक्कों की संख्या) ÷ (तिमाही की शुरुआत में मौजूद सिक्कों की संख्या)।"
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 401,
+   "problem": "“मूल्य के अनुसार” can suggest weighting by dollar value, and “मौजूदा कॉइन” does not identify the fixed coin unit. The measure weights by the amount of bitcoin in each starting coin.",
+   "fix": "बिटकॉइन की मात्रा के आधार पर खर्च होने की दर (बिटकॉइन के मौजूदा सिक्के)<a class=\"perm\" href=\"#value-spending-rate\" aria-label=\"Link to Spending rate by value (existing coins)\">#</a>"
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 402,
+   "problem": "The link label repeats “मूल्य” and “कॉइन,” leaving the basis of the measure unclear.",
+   "fix": "‘बिटकॉइन की मात्रा के आधार पर खर्च होने की दर (बिटकॉइन के मौजूदा सिक्के)’ का लिंक"
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 404,
+   "problem": "“बड़े सिक्कों का वज़न … ज़्यादा होता है” reads as physical weight. The English describes how the calculation weights individual coins.",
+   "fix": "मौजूदा बिटकॉइन की कुल मात्रा में से एक साल में कितना हिस्सा खर्च होता है। इस गणना में बड़े सिक्के को छोटे सिक्के से ज़्यादा भार दिया जाता है।"
+  },
+  {
+   "id": "F60",
+   "severity": "critical",
+   "segment": 406,
+   "problem": "“40% … खर्च होगा” uses a future for the hypothetical annualized reading of 0.4. The condition is present, but the result must also read as a calculation, not a forecast.",
+   "fix": "0.4 का मतलब है कि अगर यही दर पूरे साल बनी रहती, तो उन सिक्कों में मौजूद बिटकॉइन का 40% एक साल में खर्च होता।"
+  },
+  {
+   "id": "F61",
+   "severity": "major",
+   "segment": 415,
+   "problem": "“अनिर्णीत” introduces a different label from the glossary's fixed “तय नहीं” for ‘unresolved.’ The same label must identify this outcome in the heading, link and definitions.",
+   "fix": "समर्थित, तय नहीं और खारिज<a class=\"perm\" href=\"#supported-unresolved\" aria-label=\"Link to Supported, unresolved and ruled out\">#</a>"
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 416,
+   "problem": "“अनिर्णीत” repeats the wrong result label in the link text.",
+   "fix": "‘समर्थित, तय नहीं और खारिज’ का लिंक"
+  },
+  {
+   "id": "F63",
+   "severity": "major",
+   "segment": 420,
+   "problem": "“अनिर्णीत” does not identify the result category by its fixed name.",
+   "fix": "तय नहीं: दायरा बहुत चौड़ा था या सीमा के दोनों ओर फैला था, इसलिए डेटा से नतीजा तय नहीं हो सका।"
+  },
+  {
+   "id": "F64",
+   "severity": "major",
+   "segment": 422,
+   "problem": "“अनिर्णीत” makes this limitation refer to a label other than the fixed result label used in the corrected heading.",
+   "fix": "‘तय नहीं’ का मतलब यह नहीं है कि कोई प्रभाव नहीं था। इसका मतलब है कि हम नहीं कह सके।"
+  },
+  {
+   "id": "F65",
+   "severity": "major",
+   "segment": 431,
+   "problem": "“जिनमें हम हर अध्ययन को बाँटते हैं” can mean that each study is split among five areas. Each study is assigned to one area.",
+   "fix": "पाँच शोध-क्षेत्रों में से एक। हम हर अध्ययन को इनमें से किसी एक क्षेत्र में रखते हैं।"
+  },
+  {
+   "id": "F66",
+   "severity": "major",
+   "segment": 433,
+   "problem": "“व्यवस्था में बनी … समझौते” suggests agreements made within the system. ‘Trade-offs’ are constraints that require giving up one benefit to gain another.",
+   "fix": "आर्थिक बाधाएँ: &quot;व्यवस्था की बनावट में ही मौजूद लागतें, सीमाएँ और वे स्थितियाँ जिनमें एक लाभ पाने के लिए दूसरा छोड़ना पड़ता है।&quot;"
+  },
+  {
+   "id": "F67",
+   "severity": "critical",
+   "segment": 445,
+   "problem": "“मध्य मान” can be read as the midpoint rather than the middle observation after ordering the block rates. In “sats प्रति वर्चुअल बाइट में हैं, जो ब्लॉक जगह की एक इकाई है,” the relative clause can attach to the whole fee-rate unit; it is the virtual byte that measures block space.",
+   "fix": "किसी कठिनाई अवधि और चुने हुए पर्सेंटाइल (10वाँ, 50वाँ या 90वाँ) के लिए, पहले अवधि के हर ऐसे ब्लॉक की उस पर्सेंटाइल पर शुल्क दर निकालते हैं जिसमें कम से कम दो लेनदेन हैं। फिर इन दरों को क्रम में रखकर बीच का मान लेते हैं। शुल्क दर प्रति वर्चुअल बाइट चुकाए गए sats में व्यक्त होती है। वर्चुअल बाइट ब्लॉक में जगह की एक इकाई है।"
+  },
+  {
+   "id": "F68",
+   "severity": "major",
+   "segment": 458,
+   "problem": "“उसने अपने पास मौजूद से दस गुना खर्च किया” reads like the size group is an owner that spent bitcoin. The measure compares bitcoin spent from a category with bitcoin in that category.",
+   "fix": "एक साल में किसी आकार-वर्ग से खर्च हुई बिटकॉइन की मात्रा को उस वर्ग में मौजूद बिटकॉइन की मात्रा से भाग देते हैं। 10 का मतलब है कि उस वर्ग में मौजूद मात्रा से दस गुना बिटकॉइन खर्च हुआ।"
+  },
+  {
+   "id": "F69",
+   "severity": "major",
+   "segment": 460,
+   "problem": "“वर्ग ने अपनी औसत होल्डिंग का दस गुना खर्च किया” again turns a size category into a holder that spends. “हर कॉइन दस बार हिला” does not clearly describe on-chain movement.",
+   "fix": "एक साल में उस वर्ग से खर्च हुए sats की संख्या को उस वर्ग में रोज़ मौजूद sats की औसत संख्या से भाग देते हैं। 10 का टर्नओवर बताता है कि उस वर्ग में रोज़ मौजूद औसत मात्रा से दस गुना बिटकॉइन खर्च हुआ। इसका मतलब यह नहीं है कि हर सिक्का दस बार आगे भेजा गया।"
   }
  ],
  "could_not_verify": [
-  "Whether the Hindi accessibility labels provided as separate attribute segments are applied on the rendered page."
+  "The Hindi study pages and underlying protocols were not supplied. I could not verify that the cross-reference to “Methods and full results” in segment 291, or the quoted protocol headings and outcome labels, match the wording that appears at their destinations."
  ],
- "responses": {
-  "F1": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F2": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F3": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "93177ee86d44466487b6a7f3e508a537d5390dcc1c21c59fe4459bb3d86b9811",
-   "date": "2026-12-21",
-   "segments": 24,
-   "delta": [
-    21,
-    36,
-    49,
-    63,
-    78,
-    102,
-    116,
-    143,
-    156,
-    168,
-    183,
-    197,
-    224,
-    239,
-    253,
-    267,
-    278,
-    290,
-    314,
-    328,
-    342,
-    354,
-    369,
-    397
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "d61040ac136c142e1988cf767aa8d8dddee72702fb8e0d439d86544cfebbdb29",
-   "date": "2026-12-21",
-   "segments": 6,
-   "delta": [
-    143,
-    168,
-    183,
-    197,
-    224,
-    314
-   ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
-  },
-  {
-   "from_translation_sha256": "a1ed7d9068004c0bf28acc982b8c61db13f734f1c4e9213ce9a38eb777d80527",
-   "date": "2026-12-21",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "#9 headline link text and #6 title"
-  },
-  {
-   "from_translation_sha256": "f50ecd810146f012978f8a23a589468fabc210f5df16b8d6e35deb2c2d337098",
-   "date": "2026-12-22",
-   "segments": 14,
-   "delta": [
-    15,
-    96,
-    122,
-    137,
-    175,
-    189,
-    231,
-    245,
-    259,
-    320,
-    334,
-    348,
-    376,
-    391
-   ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
-  },
-  {
-   "from_translation_sha256": "2f798ba57d689e8991686d4499b14613817631aee9a24c7f8f7947719dfc7a03",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    4,
-    28,
-    55,
-    204,
-    284
-   ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
-  },
-  {
-   "from_translation_sha256": "04a7e739f35d193fbdcd56138401a132cb6a7d43689690cfc8500f217a5926ba",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    284
-   ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
-  }
- ]
+ "responses": {}
 }

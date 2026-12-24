@@ -1,0 +1,55 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "vi",
+ "translation_sha256": "9b64c7f8a6a973389cb11e214d0d560aebaaf4db18413f8545abab2d3758b0cb",
+ "source_sha256": "9060da1204c27ac2dfeb76b4a1e7d715679b16d3cf9e9be62bdc177780e84438",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65066,
+ "tokens_in": 15387,
+ "tokens_out": 1662,
+ "cost_usd": 0.0474,
+ "usage": {
+  "prompt_tokens": 15387,
+  "completion_tokens": 1662,
+  "total_tokens": 17049,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1343,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation misstates the print-size comparison and makes the chart’s finding more specific than the supplied English supports.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Chữ thường của phần nội dung” can mean lowercase letters. The English compares the size of the three credit lines with the usual type size of body text.",
+   "fix": "khi hình được in với chiều rộng sáu inch, cỡ chữ của ba dòng ghi nguồn này gần bằng cỡ chữ thông thường của phần nội dung."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Các đầu ra (output) có số tiền tròn khi tính bằng bitcoin ngày càng ít đi” says that the number of qualifying outputs fell. The English says “bitcoin-round amounts falling” without specifying whether the chart measures a count, a share, or another statistic.",
+   "fix": "Biểu đồ chính của nghiên cứu cho thấy xu hướng giảm đối với các số tiền tròn khi tính bằng bitcoin"
+  }
+ ],
+ "could_not_verify": [
+  "The exact measure plotted in segment 35 and whether the quoted caveat matches the wording in the published Vietnamese study.",
+  "Whether the interface labels match the live controls on the Vietnamese study pages."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied."
+ }
+}

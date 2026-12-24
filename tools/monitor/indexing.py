@@ -89,7 +89,11 @@ def check_study(s, today, get=fetch):
         oa_ok = True
         w = json.loads(body)
         if norm(s['title']) not in norm(w.get('display_name')):
-            P.append(f'OpenAlex: {doi} has title "{w.get("display_name")}", not "{s["title"]}"')
+            # OpenAlex folds every version of a Zenodo record into one work under the concept DOI and keeps the title
+            # of the first version it saw ("... (v1.1)"); a retitle never reaches it and we cannot edit it. A note,
+            # not a problem: DataCite and Zenodo (checked below) are what we control.
+            N.append(f'OpenAlex: {doi} shows the earlier title "{w.get("display_name")}", not "{s["title"]}" '
+                     '(OpenAlex keeps the first version\'s title; not ours to edit)')
     else:
         N.append(f'OpenAlex: HTTP {st} for {doi}; not checked this week')
     st, _ = get(f'https://api.semanticscholar.org/graph/v1/paper/DOI:{doi}?fields=title')

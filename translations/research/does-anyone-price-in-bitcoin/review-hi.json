@@ -1,0 +1,510 @@
+{
+ "page": "/research/does-anyone-price-in-bitcoin/",
+ "lang": "hi",
+ "translation_sha256": "f082edc60dfb68e7de7cafde2f9e68e1d0e797230305ac6429cb521b38974020",
+ "source_sha256": "37015b831c7c7a797779548a2ec8e5bceb42e1df41d0075772aeb48e364f2c1a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 255140,
+ "tokens_in": 51081,
+ "tokens_out": 15917,
+ "cost_usd": 0.2613,
+ "usage": {
+  "prompt_tokens": 51081,
+  "completion_tokens": 15917,
+  "total_tokens": 66998,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6310,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Several reader-facing passages turn a comparison of shares into a comparison of how round individual amounts were, or turn an exact-multiple test into an upper limit. The translation also needs to preserve the distinction between an inconclusive comparison and equal shares, and between an arithmetic contribution and a causal explanation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“क्या कुछ भी बिटकॉइन में तय होता है” omits prices. On its own, the title asks whether anything at all is decided or set in bitcoin.",
+   "fix": "क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “वे भविष्यवाणियाँ … फ़्रीज़ की गई थीं” can sound like a reference to price forecasts. The English refers to predictions for the study’s test, fixed before the data was opened.",
+   "fix": "क्या छोटी बिटकॉइन राशियाँ अब डॉलर में गोल संख्या बनती हैं या बिटकॉइन में? डेटा खोलने से पहले तय किया गया था कि परीक्षण में किन नतीजों की उम्मीद है। 2010 से अब तक के हर ब्लॉक के डेटा पर इन अपेक्षाओं को परखा गया।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“कुछ भी बिटकॉइन में तय होता है” omits what is being set: prices.",
+   "fix": "क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "In the standalone finding, “छोटे सिक्कों” can mean ordinary small-denomination coins, and “पूरे डॉलर में” can mean entirely in dollars rather than a whole number of dollars. The first-use gloss comes only in segment 11.",
+   "fix": "<b>2025 में छोटे बिटकॉइन सिक्कों (बिटकॉइन के अलग-अलग हिस्से, जिनका मूल्य $100 से कम था) की राशियाँ अक्सर पूरे डॉलर की थीं, यानी सेंट का अंश नहीं था। उतनी ही बार वे बिटकॉइन में भी गोल थीं।</b>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“मोटे बिटकॉइन क़दमों से आगे” and “बारीक बिटकॉइन क़दम भी उतने ही अच्छे” do not tell a standalone reader that two different bitcoin units were used to count exact multiples and that the comparison is about frequency.",
+   "fix": "2025 में छोटे बिटकॉइन सिक्कों ($100 से कम; सिक्का यानी बिटकॉइन का एक अलग हिस्सा) की राशियाँ अक्सर डॉलर में गोल थीं। वे बिटकॉइन की बड़ी इकाई के ठीक गुणज होने की तुलना में अधिक बार डॉलर में गोल थीं, लेकिन छोटी बिटकॉइन इकाई के ठीक गुणज उतनी ही बार मिले।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“पिछले वर्ष के छोटे सिक्कों” can mean coins created last year, and “मोटे बिटकॉइन क़दम” does not make the basis of the frequency comparison clear on its own.",
+   "fix": "पिछले वर्ष छोटे बिटकॉइन सिक्कों में डॉलर में गोल राशियाँ, बिटकॉइन की बड़ी इकाई के ठीक गुणजों की तुलना में, लगभग दोगुनी बार मिलीं। बिटकॉइन की छोटी इकाई के ठीक गुणज डॉलर में गोल राशियों से कम बार नहीं मिले।"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“एक डॉलर के मूल्य तक गोल किया गया बिटकॉइन” implies amounts were rounded up to a dollar value. The 5.6% refers to small amounts already equal to exact multiples of a bitcoin unit worth one dollar.",
+   "fix": "2025 में डॉलर में गोल राशियों का हिस्सा, दस डॉलर के बराबर की बिटकॉइन इकाई के ठीक गुणजों के हिस्से से अधिक था। एक डॉलर के बराबर की बिटकॉइन इकाई के ठीक गुणज छोटी राशियों के 5.6% थे; डॉलर में गोल राशियों का हिस्सा इससे अधिक नहीं था।"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“डॉलर मूल्य … अधिक बार साफ़-सुथरे थे” compared with “मोटे … क़दम” obscures that the study compares frequencies under three definitions, not degrees of neatness.",
+   "fix": "बड़े बिटकॉइन सिक्कों में नतीजा उलटा था। 2025 में छोटे बिटकॉइन सिक्कों ($100 से कम) की राशियाँ, बिटकॉइन की बड़ी इकाई के ठीक गुणज होने की तुलना में, अधिक बार डॉलर में गोल थीं। छोटी बिटकॉइन इकाई से तुलना करने पर डॉलर की यह बढ़त नहीं थी।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“मोटे बिटकॉइन क़दमों” and “बारीक बिटकॉइन क़दम उनके बराबर रहे” leave a standalone reader to guess what was counted and what was equal.",
+   "fix": "एक संकेत, प्रमाण नहीं। 2025 में छोटे बिटकॉइन सिक्कों ($100 से कम) की राशियाँ, बिटकॉइन की बड़ी इकाई के ठीक गुणज होने की तुलना में, अधिक बार डॉलर में गोल थीं। छोटी बिटकॉइन इकाई के ठीक गुणज उतनी ही बार मिले जितनी बार राशियाँ डॉलर में गोल मिलीं।"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“एक-डॉलर क़दमों पर” can refer to steps in dollars, when the qualification is about a bitcoin unit worth one dollar. “वॉलेट का डिफ़ॉल्ट” also fails to say what the default represents in the list of possible sources of the amount.",
+   "fix": "Use “वॉलेट में पहले से तय राशि” for “वॉलेट का डिफ़ॉल्ट”. Replace the comparison after the colon with “एक डॉलर के बराबर की बिटकॉइन इकाई के ठीक गुणज अब भी डॉलर में गोल राशियों से अधिक हैं।”"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“बिटकॉइन में गोल राशियाँ 21.5% से गिरकर” makes the amounts themselves the thing that fell. The chart title compares their share among all small amounts.",
+   "fix": "छोटी राशियों में बिटकॉइन में गोल राशियों का हिस्सा 21.5% से घटकर 6.7% रह गया"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“बारीक बिटकॉइन क़दमों पर बैठने वाले छोटे सिक्के” is an opaque calque. The subtitle needs to say that it plots the share of small bitcoin coins whose amounts are exact multiples of a smaller bitcoin unit.",
+   "fix": "छोटे बिटकॉइन सिक्कों की राशियों में छोटी बिटकॉइन इकाई के ठीक गुणजों का सालाना हिस्सा, साथ में शुरुआती और हाल के वर्षों के औसत"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“0.00001 बिटकॉइन तक” and “0.0001 बिटकॉइन तक” read as upper limits, not exact multiples. “वह” also leaves the reader to guess which series crosses the 0.0001 line.",
+   "fix": "रेखा चार्ट, लघुगणकीय पैमाना। 0.00001 बिटकॉइन के ठीक गुणज वाली राशियों का हिस्सा 2014 में 37% से घटकर 2026 में 2.5% रह गया। इसी अवधि में 0.0001 बिटकॉइन के ठीक गुणज वाली राशियों का हिस्सा 31% से घटकर 0.9% रह गया। डॉलर में गोल राशियों का हिस्सा 1.7% और 5.1% के बीच रहा, बिना किसी स्पष्ट रुझान के। डॉलर वाली रेखा 2021–22 में 0.0001 वाली रेखा से आगे निकली, 2023–24 में पीछे रही और 2025 व 2026 में फिर आगे रही।"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“लगभग $10 … और लगभग $1 … तक गोल बिटकॉइन राशियाँ” makes the dollar values sound like caps on the amounts. They describe the sizes of the bitcoin units used. “बिंदीदार” also points to a dotted rather than a dashed line.",
+   "fix": "<b>इसे कैसे पढ़ें:</b> दोनों नारंगी रेखाएँ अपनी शुरुआत से बहुत नीचे समाप्त होती हैं। अखंड रेखा लगभग $10 के मूल्य वाली बिटकॉइन इकाई के ठीक गुणज दिखाती है और टूटी हुई रेखा लगभग $1 के मूल्य वाली इकाई के ठीक गुणज। 2025 में डॉलर में गोल राशियों की नीली रेखा (3.9%) अखंड नारंगी रेखा (2.0%) से ऊपर और टूटी हुई नारंगी रेखा (5.6%) से नीचे थी। 21.5% और 6.7% टूटी हुई रेखा के सालाना हिस्सों के औसत हैं। 2026 के आँकड़े पूरे साल के नहीं हैं।"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 30,
+   "problem": "“उस क़दम का लगभग तीन-चौथाई डॉलर के कारण है” sounds like a causal explanation. The English attributes about three-quarters of the change in the gap arithmetically to the increase in the dollar share; it does not explain why that share rose.",
+   "fix": "एक और अप्रत्याशित बात: लंबे समय में दोनों हिस्सों का अंतर मुख्यतः इसलिए बदला कि बिटकॉइन में गोल राशियों का हिस्सा घटा। 2015–19 और 2022–26 के सालाना हिस्सों के औसत की तुलना में, बड़ी बिटकॉइन इकाई वाले परीक्षण का हिस्सा लगभग 13 प्रतिशत अंक घटा, जबकि डॉलर वाला हिस्सा 1 प्रतिशत अंक से भी कम बढ़ा। 2024 से 2025 के आख़िरी बदलाव में दोनों हिस्से बदले: डॉलर वाला हिस्सा 2.3 प्रतिशत अंक बढ़ा और बिटकॉइन वाला 0.7 प्रतिशत अंक घटा। इस तरह, अंतर में उस बदलाव का लगभग तीन-चौथाई डॉलर वाले हिस्से की बढ़त थी। ये आँकड़े बदलाव बताते हैं, यह नहीं कि दोनों में से कोई हिस्सा क्यों बदला।"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“दस-डॉलर वाले बिटकॉइन क़दम” does not tell a standalone reader that ten dollars is the value of the bitcoin unit whose multiples are counted.",
+   "fix": "बड़ी राशियों में 10.9% दस डॉलर के बराबर की बिटकॉइन इकाई के ठीक गुणज थीं, जबकि 0.4% डॉलर में गोल थीं"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“एक-डॉलर क़दमों पर 12.2%” can attach the 12.2% to the dollar measure. It refers to large amounts that are exact multiples of the bitcoin unit worth one dollar.",
+   "fix": "2025 में राशि के आकार के अनुसार डॉलर या बिटकॉइन में गोल राशियों का हिस्सा। बड़ी राशियों में 12.2% एक डॉलर के बराबर की बिटकॉइन इकाई के ठीक गुणज थीं।"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“0.0001 बिटकॉइन तक गोल” again changes an exact-multiple rule to an apparent upper limit. “अपने क़दम से छोटी राशि” also makes it sound as though the amount has a step of its own.",
+   "fix": "<b>इसे कैसे पढ़ें:</b> हर राशि-वर्ग में नीली पट्टी (डॉलर में गोल) की तुलना नारंगी पट्टियों से करें (गहरी नारंगी: 0.0001 बिटकॉइन के ठीक गुणज, जिसकी इकाई का मूल्य लगभग $10 है; हल्की नारंगी: 0.00001 बिटकॉइन के ठीक गुणज)। डॉलर सिर्फ़ $100 से कम की राशियों में और सिर्फ़ गहरी नारंगी पट्टी के मुक़ाबले आगे हैं। इस पैटर्न का कुछ हिस्सा बिटकॉइन परीक्षण से आ सकता है: परीक्षण में इस्तेमाल की गई इकाई से छोटी राशि उसका गुणज नहीं हो सकती, और परीक्षण हर आकार की राशि के लिए समान रूप से कड़ा नहीं है।"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“बिटकॉइन दिन के भीतर हिलता है” can refer to bitcoin moving rather than its price fluctuating. “दिन का अंतर लगभग 3% से कम” does not identify what the cutoff measures.",
+   "fix": "Use “जब बिटकॉइन की कीमत एक ही दिन में ऊपर-नीचे होती है, तो $50 की राशि गिनती से छूट सकती है। हमने तुलना उन दिनों पर दोहराई जब कीमत कम बदली।” Replace the cutoff with “पहले से तय सीमा (दिन की सबसे ऊँची और सबसे नीची कीमत का अंतर लगभग 3% से कम)”."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“उसी मुद्रा में गोल होती हैं” states a rule, whereas “tend to be” states a tendency. “$50 के 1% के भीतर की राशि” can also be read as an amount within 1% of the sum itself rather than an amount whose dollar value is within 1% either side of $50.",
+   "fix": "किसी मुद्रा में तय की गई राशियाँ अक्सर उसी मुद्रा में गोल होती हैं। यह अध्ययन इसी संकेत को देखता है। $50 का उदाहरण लें। उस दिन की समापन कीमत पर जिस राशि का डॉलर मूल्य $50 से अधिकतम 1% ऊपर या नीचे हो, उसे डॉलर में गोल गिना जाता है।"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“एक गोल $50 … वॉलेट … हो सकता है, $50 की कीमत नहीं” identifies the amount with a wallet and can read as ruling out a price altogether. The English offers alternative origins for a recorded amount.",
+   "fix": "<b>बिटकॉइन ख़रीदना या कीमत चुकाना?</b> दर्ज $50 की गोल राशि किसी के $50 का बिटकॉइन ख़रीदने से, या ऐसे वॉलेट से आ सकती है जिसमें राशि डॉलर में दर्ज की जाती है। ज़रूरी नहीं कि वह $50 की कीमत हो।"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 53,
+   "problem": "“0.0001 बिटकॉइन तक गोल” suggests an upper limit. “छोटे सरल आउटपुट” also attaches simplicity to the outputs rather than to the transactions that created them.",
+   "fix": "अकेले इस माप से यह नहीं बताया जा सकता। 2025 में सरल लेनदेनों के छोटे आउटपुट में से 2.0% की राशियाँ 0.0001 बिटकॉइन के ठीक गुणज थीं, जबकि 3.9% डॉलर में गोल थीं। 0.00001 बिटकॉइन के गुणजों को भी गिनने पर बिटकॉइन में गोल राशियों का हिस्सा 5.6% था, जो 2015–19 के लगभग 21% के सालाना औसत से कम था। गोलाई दिखाती है कि राशियाँ कैसे लिखी गईं, न कि लोगों का इरादा क्या था या किसी चीज़ की कीमत किस इकाई में तय है।"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 55,
+   "problem": "“उसमें से वह संख्या घटाने के बाद” grammatically refers to subtracting a count from an individual output. The chance correction is applied to the aggregate count, and the reported share does not identify individual dollar-round outputs.",
+   "fix": "उस दिन की समापन कीमत पर उन आउटपुट को गिना जाता है जिनका डॉलर मूल्य किसी गोल डॉलर राशि (1, 2, 2.5 या 5 × 10ⁿ डॉलर) से अधिकतम 1% ऊपर या नीचे हो। इस गिनती में से वहाँ संयोग से अपेक्षित आउटपुट की संख्या घटाई जाती है। बताया गया हिस्सा आसपास की मूल्य-सीमाओं पर आधारित अनुमान है, डॉलर में गोल के रूप में पहचानी गई अलग-अलग राशियों की गिनती नहीं।"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 59,
+   "problem": "“राशियाँ और तारीख़ें गिनते हैं” can mean counting distinct amounts and dates. The disclosure is about aggregating eligible outputs using amounts and dates, not identifying senders.",
+   "fix": "नहीं। हम पात्र आउटपुट की गिनती उनकी राशियों और तारीख़ों के आधार पर करते हैं और केवल कुल आँकड़े प्रकाशित करते हैं। किसी एड्रेस, व्यक्ति या कंपनी की पहचान नहीं की जाती।"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“बड़े सरल आउटपुट” makes the outputs themselves sound simple; the population is large outputs from simple transactions. “प्रमाण नहीं मानते” can also read as denying proof while leaving open an evidentiary claim that the English explicitly disclaims.",
+   "fix": "Use “सरल लेनदेनों के बड़े आउटपुट में से लगभग 11%” at the start and “इसलिए हम इसे इस बात का साक्ष्य नहीं मानते कि कीमतें डॉलर या बिटकॉइन में तय की जाती हैं।” at the end."
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“कोई भी बदलाव … प्रकाशित होगा” turns the conditional treatment of a possible revision into a future statement, immediately after the answer says the published figures will not change.",
+   "fix": "अगर कोई बदलाव किया जाता, तो उसे तारीख़ के साथ एक नए संस्करण में प्रकाशित किया जाता और मूल संस्करण भी सुरक्षित रखा जाता।"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 66,
+   "problem": "The bracketed Hindi title omits “like $50?”, the example that makes “गोल डॉलर आँकड़ों” intelligible. The English link text should remain exactly as it is.",
+   "fix": "<b>इस अध्ययन को आगे बढ़ाने वाला शोध:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [क्या बिटकॉइन की राशियाँ $50 जैसी गोल डॉलर राशियों से मेल खाती हैं?]।"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 79,
+   "problem": "“1,000 sats” and “कॉइनबेस आउटपुट” introduce unglossed terms in the supplied order. A reader needs to know what the minimum measures and which outputs are excluded. There is no coinbase gloss elsewhere in the supplied page.",
+   "fix": "0 से 979,414 तक हर ब्लॉक का उपयोग करके हम 1,000 sats या उससे अधिक के आउटपुट को डॉलर में गोल या बिटकॉइन में गोल के रूप में वर्गीकृत करते हैं। एक sat बिटकॉइन का सौ मिलियनवाँ हिस्सा है। हम केवल उन दिनों के आउटपुट लेते हैं जिनकी कीमत उपलब्ध है, और OP_RETURN आउटपुट तथा कॉइनबेस आउटपुट (ब्लॉक का खनन पुरस्कार देने वाले विशेष लेनदेन के आउटपुट) शामिल नहीं करते।"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 82,
+   "problem": "“किसी गोल डॉलर आँकड़े के पास के आउटपुट, घटाकर वह हिस्सा” subtracts a share from outputs rather than one share from another. “Territory” also fails to identify the label actually shown as “क्षेत्र” in segment 84.",
+   "fix": "Use “ ‘डॉलर में गोल’ हमेशा शुद्ध हिस्सा है: किसी गोल डॉलर राशि के पास आने वाले आउटपुट का हिस्सा, उसमें से संयोग से वहाँ अपेक्षित हिस्सा घटाने के बाद।” Replace the final sentence with “ ‘क्षेत्र’ शोध विषयों का हमारा अपना वर्गीकरण है।”"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 83,
+   "problem": "“कोई नमूना अंतराल नहीं है” can mean that there is no interval between samples. The limitation concerns sampling uncertainty in the reported yearly shares and which comparison carries statistical intervals.",
+   "fix": "वार्षिक हिस्से सभी पात्र आउटपुट की गिनती पर आधारित हैं, इसलिए उनके साथ नमूनाकरण की अनिश्चितता दर्शाने वाले अंतराल नहीं दिए गए हैं। ऐसे अंतराल केवल शांत दिनों वाली तुलना में हैं।"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 87,
+   "problem": "“एक कैलेंडर विंडो, पहचाना गया स्पैम नहीं” can read as saying the window contained no identified spam. The limitation is that the exclusion was made by date, not by identifying spam outputs.",
+   "fix": "Replace the parenthesis after “जुलाई–सितंबर 2015” with “(यह अवधि तारीख़ों के आधार पर हटाई गई थी, स्पैम आउटपुट की पहचान करके नहीं)”."
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“2023–24 बराबर रहे” says the shares were equal. The study defines “tied” as inconclusive under the bootstrap rule, not equal shares.",
+   "fix": "शांत दिनों पर सरल लेनदेनों में डॉलर 2020–22 में भी आगे थे, लेकिन 2023–24 में यह तय नहीं हुआ कि कौन आगे था।"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 96,
+   "problem": "“पहचाना गया स्पैम नहीं” can be read as ruling out identified spam within those months. The finding concerns dropping a date window without identifying individual spam outputs.",
+   "fix": "जुलाई–सितंबर 2015 की पूरी अवधि हटाने पर भी गिरावट बनी रहती है। यह अवधि तारीख़ों के आधार पर हटाई गई थी, स्पैम आउटपुट की पहचान करके नहीं। तुलना 2016 से शुरू करने पर भी गिरावट बनी रहती है।"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 98,
+   "problem": "“सभी दिनों और शांत दिनों दोनों में” can mean a lead on every individual day. “फ़ैसला करना कठिन था” also weakens “too close to call” to merely difficult.",
+   "fix": "देखे गए वर्षों में लगातार बनी डॉलर की बढ़त 2025 से शुरू हुई, चाहे सभी दिनों को मिलाकर देखें या केवल शांत दिनों को (हमारे कोड में लागू तारीख़-निर्धारण नियम के अनुसार)। शांत दिनों पर डॉलर 2020–22 में भी आगे थे, लेकिन 2023–24 में अंतर इतना कम था कि तय नहीं किया जा सका कि कौन आगे था।"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 100,
+   "problem": "“एक-डॉलर क़दमों पर” can be read as the dollar measure, whereas the result changes when the bitcoin unit changes. “प्रमाण नहीं” can also be read as merely “not proof,” rather than the stronger limitation that this is not evidence of the claimed behavior.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-I1\">निष्कर्ष 8</a> · व्याख्या · <b>समर्थित</b></span><br>2025 में छोटे ऑन-चेन आउटपुट दस डॉलर के बराबर की बिटकॉइन इकाई के ठीक गुणज होने की तुलना में अधिक बार डॉलर में गोल थे। एक डॉलर के बराबर की बिटकॉइन इकाई लेने पर बिटकॉइन वाला हिस्सा आगे था। यह इस बात का साक्ष्य नहीं है कि राशियाँ डॉलर में चुनी गईं या कीमतें डॉलर में तय की गईं।"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "“यह कीमत तय होने का प्रमाण नहीं है” can mean only that the pattern does not prove pricing. The English says it is not evidence of pricing. The outcome label “अनसुलझा” should also use the fixed Hindi label for “unresolved”.",
+   "fix": "Replace “<b>अनसुलझा</b>” with “<b>तय नहीं</b>” and the final clause with “और यह पैटर्न इस बात का साक्ष्य नहीं है कि कीमतें किस इकाई में तय की जाती हैं।”"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 106,
+   "problem": "“कोई प्रमाण नहीं” can be read as no proof despite some evidence. “संयोग का सुधार” also makes chance itself sound like the thing being corrected.",
+   "fix": "हमारे पास इस बारे में कोई साक्ष्य नहीं है कि संयोग से अपेक्षित हिस्सा घटाने पर यह असर संतुलित होता है या नहीं।"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 108,
+   "problem": "“2022 के स्तर से ऊपर के सभी आउटपुट” can mean outputs above a value threshold. The assumption concerns the excess number of small outputs above the 2022 count.",
+   "fix": "अगर मान लें कि छोटे आउटपुट की गिनती में 2022 के स्तर से ऊपर जितनी बढ़ोतरी हुई, उसमें कोई आउटपुट बिटकॉइन में गोल नहीं था, तब भी गिरावट बनी रहती है: 2015–19 में 21.5% बनाम 2022–26 में 8.7%।"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 120,
+   "problem": "“$0.50 से” is left dangling, so it is unclear whether $0.50 is the minimum round-dollar target or an exclusion from the denominator. The definition distinguishes these.",
+   "fix": "किसी गोल डॉलर राशि (1, 2, 2.5 या 5 × 10ⁿ डॉलर) के ±1% के भीतर (लॉग पैमाने पर सममित)। इनमें सबसे छोटी लक्ष्य राशि $0.50 है।"
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 137,
+   "problem": "“1,000-sat राशियों” can mean amounts equal to exactly 1,000 sats rather than its exact multiples. The “0.03 अंक” is a difference between percentage shares.",
+   "fix": "पर इससे 2026 में 1,000 sats के ठीक गुणज वाली राशियों के हिस्से की डॉलर में गोल राशियों के हिस्से पर बढ़त घटकर 0.03 प्रतिशत अंक रह जाती है। हम इतने छोटे अंतर को व्यावहारिक रूप से सार्थक नहीं मानते।"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 145,
+   "problem": "“निकट घटा पृष्ठभूमि का आधा” is an unclear subtraction instruction. A reader could subtract the near-band share, reversing the adjustment that produces the reported figure.",
+   "fix": "(गोल डॉलर राशि के निकट वाले बैंड का हिस्सा, उसमें से संयोग वाले बैंडों के हिस्से का आधा घटाने के बाद)"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 174,
+   "problem": "“और 2016 से, कायम रहता है” can mean that the finding has held continuously since 2016, not that the comparison was recalculated starting in 2016. “पहचाना गया स्पैम नहीं” obscures the date-based nature of the other exclusion.",
+   "fix": "जुलाई–सितंबर 2015 की पूरी अवधि हटाने पर भी T5 का नतीजा कायम रहता है (यह अवधि तारीख़ों के आधार पर हटाई गई थी, स्पैम आउटपुट की पहचान करके नहीं)। तुलना 2016 से शुरू करने पर भी नतीजा कायम रहता है।"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 182,
+   "problem": "“मोटी … गणनाएँ” reads as rough calculations. “Coarse” identifies the larger bitcoin interval, not a lower standard of precision.",
+   "fix": "इस पृष्ठ पर बड़े बिटकॉइन अंतराल से जुड़ी अतिरिक्त गणनाएँ और बाकी जोड़ी गई गणनाएँ वर्णनात्मक या अन्वेषणात्मक हैं। वे परिणाम-वर्ग तय नहीं करतीं।"
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 188,
+   "problem": "“कितनों के डॉलर मूल्य … अधिक साफ़-सुथरे थे” asks how many individual values looked neater in dollars. The chart plots the difference between two shares, expressed per 100 small coins.",
+   "fix": "हर साल, हर 100 छोटे बिटकॉइन सिक्कों पर डॉलर में गोल राशियों की संख्या और बिटकॉइन की बड़ी इकाई के ठीक गुणजों की संख्या में कितना अंतर था"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 191,
+   "problem": "“1,000 sats पर … सभी दिनों में बिटकॉइन आगे था” can mean an amount of exactly 1,000 sats or a lead every day. The finding is about multiples of 1,000 sats with all days pooled. The referenced chart title must match the corrected title.",
+   "fix": "Use “1,000 sats के गुणज गिनने पर, 2025 के सभी दिनों को मिलाकर बिटकॉइन आगे था (यह तुलना केवल शांत दिनों पर नहीं परखी गई)।” For the final reference, use “2018 से पहले बिटकॉइन की बढ़त कहीं अधिक थी। लेख में ‘छोटी राशियों में बिटकॉइन में गोल राशियों का हिस्सा 21.5% से घटकर 6.7% रह गया’ चार्ट देखें।”"
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 195,
+   "problem": "“छोटे सरल-आउटपुट” attaches the classification to outputs instead of transactions. “अकेले दिनों का पुनर्नमूना” can mean resampling only isolated days; the method resamples individual days. The last two sentences leave it unclear that 0.8–1.25 is a range for the ratio of two shares, not for years.",
+   "fix": "Use “सरल लेनदेनों के छोटे आउटपुट की तुलना”; “बूटस्ट्रैप में दिन एक-एक करके दोबारा नमूने में लिए जाते हैं”; and “अंतिम स्तंभ शांत दिनों के बिटकॉइन हिस्से और सभी दिनों के बिटकॉइन हिस्से का अनुपात दिखाता है। अगर एक-तिहाई से अधिक वर्षों में यह अनुपात 0.8–1.25 की सीमा से बाहर होता, तो संशोधन का संरचना-संकेत सक्रिय होता। किसी भी वर्ष में यह अनुपात सीमा से बाहर नहीं था।”"
+  },
+  {
+   "id": "F47",
+   "severity": "critical",
+   "segment": 243,
+   "problem": "“बराबर रहे दो वर्ष” claims equality for 2023–24 rather than an inconclusive result. “सभी दिनों में बिटकॉइन” can also be read as every individual day rather than all days pooled.",
+   "fix": "सभी दिनों को मिलाकर की गई तुलना से दो अंतर सामने आते हैं। 2020 में केवल शांत दिनों को देखने पर डॉलर आगे थे, जबकि सभी दिनों को मिलाने पर बिटकॉइन आगे था। और 2023–24, जिनमें यह तय नहीं हो सका कि कौन आगे था, वही वर्ष हैं जिनके आँकड़ों के प्रभावित होने का हमें संदेह है।"
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 244,
+   "problem": "“तालिका में ‘बराबर’” refers to a label the Hindi table does not use. Its label is “बढ़त तय नहीं”; the distinction matters because the paragraph explicitly says the shares are not necessarily equal.",
+   "fix": "तालिका में “बढ़त तय नहीं” का अर्थ है कि बूटस्ट्रैप नियम के तहत निष्कर्ष अनिर्णायक है, न कि दोनों हिस्से बराबर हैं।"
+  },
+  {
+   "id": "F49",
+   "severity": "critical",
+   "segment": 257,
+   "problem": "“छोटे सरल आउटपुट” attaches simplicity to the output rather than its transaction. “उससे ऊपर के हर आउटपुट” can then be read as an output whose amount exceeds a threshold, rather than the excess count above the cap.",
+   "fix": "2022–26 में सरल लेनदेनों के छोटे आउटपुट की गिनती 2022 के स्तर तक सीमित की गई है (सालाना 60.0 मिलियन, जिसे 2026 के 343 दिनों के लिए उसी अनुपात में घटाया गया है)। इस सीमा से जितने आउटपुट अधिक थे, उन सभी को बिटकॉइन में गोल नहीं माना गया। इससे हाल के वर्षों में हिस्से निकालने के लिए इस्तेमाल की गई कुल गिनती घटती है, इसलिए उन वर्षों के हिस्से बढ़ते हैं।"
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 271,
+   "problem": "“प्रमाण सुझाते हैं” introduces a word that can mean proof where the English says evidence. “राशियों की संख्या” also presents the net dollar estimate as a count of identified amounts.",
+   "fix": "उपलब्ध साक्ष्य संकेत देते हैं कि छोटे ऑन-चेन आउटपुट में बिटकॉइन में गोल राशियाँ दुर्लभ हो गई हैं। डॉलर में गोल राशियों का अनुमानित हिस्सा अब बिटकॉइन में गोल राशियों के मुख्य माप से मिले हिस्से से अधिक है।"
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 273,
+   "problem": "“डॉलर की पहचान” says the study detects the currency itself. This mechanism concerns failing to detect round-dollar amounts when they are valued at the daily close.",
+   "fix": "<b>डॉलर में गोल राशियों की पहचान।</b>"
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 275,
+   "problem": "“दो जाँचें इन्हें अलग कर सकती हैं” states a possibility, weaker than the English conditional that these two checks would distinguish the mechanisms if carried out.",
+   "fix": "अगर दोनों जाँचें की जातीं, तो इन दोनों असर को अलग-अलग पहचाना जाता।"
+  },
+  {
+   "id": "F53",
+   "severity": "major",
+   "segment": 277,
+   "problem": "“छोटी राशियाँ शांत दिनों पर 5.5% डॉलर में गोल थीं” puts the percentage next to “डॉलर” without clearly saying it is the share of small amounts.",
+   "fix": "शांत दिनों में 5.5% छोटी राशियाँ डॉलर में गोल थीं, जबकि सबसे अस्थिर दिनों में 1.2%"
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 278,
+   "problem": "“उस दिन कीमत कितनी हिली” can be read as the net price change over the day. The chart groups days by their high–low price range.",
+   "fix": "2025 में $100 से कम की गोल राशियों का हिस्सा, दिन की सबसे ऊँची और सबसे नीची बिटकॉइन कीमत के बीच के अंतर के अनुसार"
+  },
+  {
+   "id": "F55",
+   "severity": "critical",
+   "segment": 281,
+   "problem": "“0.0001 बिटकॉइन तक 1.9%” labels an upper limit instead of exact multiples of 0.0001 bitcoin.",
+   "fix": "<i style=\"width:19.2%;background:var(--btc)\"></i><span>0.0001 बिटकॉइन के ठीक गुणज: 1.9%</span>"
+  },
+  {
+   "id": "F56",
+   "severity": "critical",
+   "segment": 284,
+   "problem": "“0.0001 बिटकॉइन तक 2.1%” labels an upper limit instead of exact multiples of 0.0001 bitcoin.",
+   "fix": "<i style=\"width:21.5%;background:var(--btc)\"></i><span>0.0001 बिटकॉइन के ठीक गुणज: 2.1%</span>"
+  },
+  {
+   "id": "F57",
+   "severity": "critical",
+   "segment": 287,
+   "problem": "“0.0001 बिटकॉइन तक 2.1%” labels an upper limit instead of exact multiples of 0.0001 bitcoin.",
+   "fix": "<i style=\"width:21.8%;background:var(--btc)\"></i><span>0.0001 बिटकॉइन के ठीक गुणज: 2.1%</span>"
+  },
+  {
+   "id": "F58",
+   "severity": "critical",
+   "segment": 290,
+   "problem": "“0.0001 बिटकॉइन तक 2.8%” labels an upper limit instead of exact multiples of 0.0001 bitcoin.",
+   "fix": "<i style=\"width:28.6%;background:var(--btc)\"></i><span>0.0001 बिटकॉइन के ठीक गुणज: 2.8%</span>"
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 296,
+   "problem": "“बिटकॉइन में गोल राशियाँ 21.5% से गिरकर” again makes the amounts, rather than their share among small amounts, the thing that fell.",
+   "fix": "<b>छोटी राशियों में बिटकॉइन में गोल राशियों का हिस्सा 21.5% से घटकर 6.7% रह गया</b>"
+  },
+  {
+   "id": "F60",
+   "severity": "major",
+   "segment": 297,
+   "problem": "In “छोटे सिक्के, जो Bitcoin में लिखे जाते हैं,” the relative clause most readily modifies the coins. It is the data, such as images, that are written into Bitcoin.",
+   "fix": "<dfn>इंस्क्रिप्शन</dfn> आउटपुट (बिटकॉइन के छोटे सिक्के जिनके साथ चित्रों जैसा डेटा Bitcoin के रिकॉर्ड में दर्ज होता है)"
+  },
+  {
+   "id": "F61",
+   "severity": "major",
+   "segment": 298,
+   "problem": "“दस-डॉलर वाले बिटकॉइन क़दम” is opaque in the repeated chart title and can be mistaken for a dollar-based test.",
+   "fix": "<b>बड़ी राशियों में 10.9% दस डॉलर के बराबर की बिटकॉइन इकाई के ठीक गुणज थीं, जबकि 0.4% डॉलर में गोल थीं</b>"
+  },
+  {
+   "id": "F62",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“इस बात से मेल खाता है कि राशियाँ उसी मुद्रा में चुनी गईं” can presuppose that people did choose amounts in that currency. The English says the observation is consistent with that possibility. “प्रमाण चाहिए” can also raise the requirement from evidence to proof.",
+   "fix": "Use “यह इस संभावना के अनुरूप है कि राशियाँ उसी मुद्रा में चुनी गई हों, लेकिन इसे सिद्ध नहीं करता।” End with “यह दिखाने के लिए चेन के बाहर के साक्ष्य चाहिए, जैसे दुकानदारों की मूल्य-सूचियाँ और वॉलेट में पहले से तय राशियाँ।”"
+  },
+  {
+   "id": "F63",
+   "severity": "major",
+   "segment": 303,
+   "problem": "“राशियों के घटने से बना गणित” can suggest that the values of the amounts shrank. The claimed arithmetic contribution comes from the falling share of bitcoin-round amounts.",
+   "fix": "एक और अप्रत्याशित बात: लंबे समय में दोनों हिस्सों के अंतर में आया अधिकतर बदलाव इस वजह से था कि बिटकॉइन में गोल राशियों का हिस्सा घटा। 2015–19 और 2022–26 के सालाना हिस्सों के औसत की तुलना में, 10,000-sat वाला हिस्सा लगभग 13 प्रतिशत अंक घटा, जबकि डॉलर वाला हिस्सा 1 प्रतिशत अंक से भी कम बढ़ा। 2024 से 2025 के आख़िरी बदलाव में दोनों हिस्से बदले: डॉलर वाला हिस्सा 2.3 प्रतिशत अंक बढ़ा और बिटकॉइन वाला 0.7 प्रतिशत अंक घटा। इन दोनों तुलनाओं से यह पता नहीं चलता कि कोई हिस्सा क्यों बदला।"
+  },
+  {
+   "id": "F64",
+   "severity": "critical",
+   "segment": 305,
+   "problem": "“छोटी ऑन-चेन राशियाँ … दस वर्षों में कम हुई हैं” can mean that the amounts got smaller or that their absolute count fell. The finding is that bitcoin rounding became less frequent by both measures.",
+   "fix": "अध्ययन के दोनों मापों के अनुसार, दस वर्षों में छोटी ऑन-चेन राशियों में बिटकॉइन में गोल राशियों का हिस्सा घटा है।"
+  },
+  {
+   "id": "F65",
+   "severity": "major",
+   "segment": 332,
+   "problem": "“आउटपुट की राशि के अनुसार गिनतियाँ” can imply that the published table breaks counts down by exact amounts. The daily table groups them by size class.",
+   "fix": "(दिन, लेनदेन की बनावट और आउटपुट के राशि-वर्ग के अनुसार गिनतियाँ, 2010-08-16 से 2026-12-09)"
+  },
+  {
+   "id": "F66",
+   "severity": "critical",
+   "segment": 336,
+   "problem": "“Bitcoin पर प्रमाणित किए गए” can imply that Bitcoin certified the protocol and amendment themselves. The attestation records the existence of the documents before the tests, not the validity of their contents.",
+   "fix": "परीक्षण चलने से एक दिन पहले Bitcoin पर दोनों दस्तावेज़ों के अस्तित्व का टाइमस्टैम्प दर्ज किया गया था (ब्लॉक 979,441 और 979,463)।"
+  },
+  {
+   "id": "F67",
+   "severity": "major",
+   "segment": 347,
+   "problem": "“दोनों रन की अलग से दोबारा चलाई” is malformed and obscures what was re-executed. The item records a separate rerun of both runs with pinned inputs, by TEN’s own agents.",
+   "fix": "हमारे अपने AI एजेंटों ने तय संस्करण वाले कोड और डेटा से दोनों रन अलग से दोबारा चलाए (यह स्वतंत्र जाँच नहीं थी)"
+  }
+ ],
+ "could_not_verify": [
+  "The rendered page and chart artwork were not supplied, so I could not check whether the Hindi series labels match the actual line and bar styles, or confirm first-use placement if the rendered reading order differs from the supplied order.",
+  "The linked Hindi pages were not supplied, so I could not check exact title and heading matches outside this page.",
+  "The English says “all shapes” in segment 260 but specifies “all shapes except consolidations” for the related pooled comparison in segments 244 and 259. I could not verify which population segment 260 means, so I did not propose changing its scope in Hindi.",
+  "The English chart title in segment 277 says “calm days,” while the chart labels and surrounding explanation tie 5.5% to the calmest group, under 2%; elsewhere “calm days” denotes an approximately 3% cutoff. The proposed fix preserves the title’s wording rather than silently choosing a cutoff for it."
+ ],
+ "responses": {}
+}

@@ -102,7 +102,9 @@ SIGNOFF = (f'The Economic Node: {PROMISE[:1].lower() + PROMISE[1:]} Independent 
 PLATFORMS = ('bluesky', 'mastodon', 'nostr', 'x', 'youtube', 'email')
 KINDS = ('test', 'study', 'note', 'statistics', 'correction', 'announcement', 'video')
 MAX_VIDEO_BYTES = 95_000_000      # Bluesky accepts 100 MB; keep a margin
-VIDEO_PLATFORMS = ('bluesky', 'x', 'youtube')   # where [video] is sent; email and Nostr never carry it
+VIDEO_PLATFORMS = ('bluesky', 'x', 'youtube', 'nostr')   # where a [video] post goes; email never carries it
+# Nostr has no upload of its own, so its note carries the text and a link to the YouTube upload (founder, Dec 22, 2026:
+# video versions go to Nostr, X and Bluesky too). The publisher sends the Nostr note only once YouTube has the video.
 MAX_IMAGE_BYTES = 950_000          # Bluesky's documented limit is 1,000,000 bytes; keep a margin
 MAX_IMAGES = 4
 ANNOUNCEMENT_RULE_FROM = dt.datetime(2026, 12, 11, tzinfo=dt.timezone.utc)   # earlier announcements were already sent
@@ -483,7 +485,7 @@ def check_post(post, published=None):
     return E, W
 
 
-VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic', 'mirror'}
+VIDEO_KEYS = {'file', 'title', 'alt', 'release', 'sha256', 'synthetic', 'mirror', 'youtube_from'}
 
 
 def release_asset(release, name):
@@ -511,6 +513,12 @@ def check_video(post, vid):
     bad = [p for p in post.platforms or [] if p not in VIDEO_PLATFORMS]
     if bad:
         E.append(f'video posts go only to {", ".join(VIDEO_PLATFORMS)}, not {", ".join(bad)}')
+    # youtube_from: the id of the post that uploads the same video to YouTube, when this post carries only its social copy
+    yf = vid.get('youtube_from')
+    if yf is not None and not os.path.isfile(os.path.join(QUEUE, str(yf), 'post.toml')):
+        E.append(f'video.youtube_from names no queued post: {yf}')
+    if 'nostr' in (post.platforms or []) and 'youtube' not in post.platforms and not yf:
+        E.append('a video post on nostr links the YouTube upload: add "youtube" to platforms, set video.youtube_from, or remove "nostr"')
     f = vid.get('file', '')
     if vid.get('release'):
         # A long narrated video (tools/media/make_media.py) lives in a GitHub release, not in the queue; publish.py fetches
@@ -927,11 +935,12 @@ def mirror_platforms(post):
         if not _vertical_video(post) or post.data['video'].get('mirror') is False:   # mirror = false: YouTube only
             return []
         # The Shorts (YouTube only) carry a long description: Threads takes only the captioned video, whose text fits.
-        return ['tiktok', 'instagram', 'facebook'] + (['threads'] if set(post.platforms) & set(SOCIAL) else [])
+        return ['tiktok', 'instagram'] + (['threads'] if set(post.platforms) & set(SOCIAL) else [])
     if not set(post.platforms) & set(SOCIAL):
         return []
     has_images = any(part.get('images') for part in _base_parts(post))
-    return ['threads', 'facebook'] + (['instagram'] if has_images else [])
+    # Facebook is permanently gone (founder, December 2026): it is never a target, so a sent post is not left pending for it.
+    return ['threads'] + (['instagram'] if has_images else [])
 
 
 def mirror_parts(post, platform):

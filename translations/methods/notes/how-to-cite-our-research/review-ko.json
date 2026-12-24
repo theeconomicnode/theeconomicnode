@@ -1,0 +1,102 @@
+{
+ "page": "/methods/notes/how-to-cite-our-research/",
+ "lang": "ko",
+ "translation_sha256": "9cf86e7c074c5323f45090cd91cc9ecfc60a599815699716f58a148f694d1d0b",
+ "source_sha256": "fe503d6cc38d1402d943109197a75058a4f557b068a25a34774d406de81d16b4",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 70305,
+ "tokens_in": 16813,
+ "tokens_out": 5436,
+ "cost_usd": 0.088,
+ "usage": {
+  "prompt_tokens": 16813,
+  "completion_tokens": 5436,
+  "total_tokens": 22249,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4259,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title should distinguish quoting from citing, the example findings should preserve exactly what was measured, and the ready-to-copy citation should retain the publication’s English title.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“우리 연구를 어떻게 인용하나요?” collapses two actions—quoting a study’s wording and citing the study as a source—into the single term “인용.”",
+   "fix": "우리 연구 중 한 편의 문구를 그대로 옮기거나 그 연구를 출처로 밝히려면 어떻게 해야 합니까?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "The heading “우리 연구를 어떻게 인용하나요?” does not distinguish direct quotation from citing the study as a source.",
+   "fix": "우리 연구 중 한 편의 문구를 그대로 옮기거나 그 연구를 출처로 밝히려면 어떻게 해야 합니까?"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“같은 단서까지 그대로입니다” can read as “even the same clues are intact.” The English says that readers can find the same qualifications that govern how the results should be read.",
+   "fix": "연구 전체와 그 데이터, 번호가 붙은 각 발견에 인용 표기가 제공되므로, 독자는 여러분이 읽은 것과 같은 버전과 수치, 그리고 결과에 붙은 제한 사항을 확인할 수 있습니다."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“같은 곳에서 <b>RIS</b> 파일을 내려받으세요” omits “instead.” The RIS download replaces the copy-and-paste procedure for users of the named tools; it is not an extra step.",
+   "fix": "Zotero, Mendeley, EndNote를 쓰시나요? 그렇다면 인용 표기를 복사하는 대신 같은 곳에서 <b>RIS</b> 파일을 내려받으세요."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“비트코인 단위 반올림의 감소” reads as a decline in the act of rounding amounts. The finding concerns how often the recorded amounts were already round in bitcoin units, not whether anyone rounded them.",
+   "fix": "그 연구에서 비트코인 단위로 표시했을 때 금액이 딱 떨어지는 경우가 줄었다는 점은 번호가 붙은 발견 중 하나이며, <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F2\">이 발견으로 바로 연결되는 링크</a>가 있습니다."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“데이터 다운로드” can mean the act of downloading or a download link. Here the English lists what is archived: the downloadable data itself.",
+   "fix": "“데이터 다운로드”를 “다운로드용 데이터”로 바꿉니다."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“10,000 sats 단위보다 … 1,000 sats 단위보다” leaves the comparison implicit and does not gloss “sats” at first use. Readers need to know that the study compares how often output amounts are round in dollars with how often they are exact multiples of each stated sat amount.",
+   "fix": "<b>단서를 빼먹기.</b> 이 연구에서 소액 출력의 금액은 10,000 sats의 배수인 경우보다 달러로 표시했을 때 딱 떨어지는 경우가 더 많았습니다. 다만 1,000 sats의 배수인 경우와 비교하면 달러로 표시했을 때 딱 떨어지는 경우가 더 많지는 않았습니다. sat 하나는 비트코인의 일억분의 일입니다. 앞부분만 인용하면 결과의 일부가 뒤집힙니다."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“우리 연구를 어떻게 인용하나요?” replaces the publication’s exact English title in a ready-to-copy citation. The glossary requires the English title followed by the Korean translation in square brackets.",
+   "fix": "The Economic Node (2026). How do you quote or cite one of our studies? [우리 연구 중 한 편의 문구를 그대로 옮기거나 그 연구를 출처로 밝히려면 어떻게 해야 합니까?]. 안내서. https://theeconomicnode.com/methods/notes/how-to-cite-our-research/"
+  }
+ ],
+ "could_not_verify": [
+  "The exact heading displayed for “Cite this study” on the Korean study page is not supplied, so the references in segments 5, 10, and 15 could not be checked against it.",
+  "The BibTeX and dataset entries, Python example, and sample output introduced in segments 18, 22, and 28–29 are not included in the supplied material."
+ ],
+ "responses": {
+  "F1": "rejected: 인용 covers both quoting and citing in Korean and the English title uses 'cite'; wording preference",
+  "F2": "rejected: same as F1, heading wording preference",
+  "F3": "rejected: the sentence keeps the English meaning (same version, same numbers, same qualifications); no number, limit or claim strength changes",
+  "F4": "rejected: the English does not say 'instead'; adding it would add words the English lacks",
+  "F6": "rejected: 데이터 다운로드 is the label of the download link on the site and matches the English item; wording preference",
+  "F8": "rejected: the citation keeps the exact English title with the Korean in brackets as the glossary requires; the Korean wording is a preference"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "page": "/about/",
+ "lang": "vi",
+ "translation_sha256": "8ce984fe15dd74db968066453b25f3ca1147c3f4583dd23a5fea3d48ec6446ec",
+ "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 68726,
+ "tokens_in": 15659,
+ "tokens_out": 5773,
+ "cost_usd": 0.089,
+ "usage": {
+  "prompt_tokens": 15659,
+  "completion_tokens": 5773,
+  "total_tokens": 21432,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5295,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Vietnamese needs to clarify what the one-minute heading promises, which products The Economic Node does not sell, and what the methods page explains how to verify.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "In “Ai đứng sau dự án này, trong một phút,” the time phrase can be read as saying someone is behind the project for one minute. The English promises a one-minute overview.",
+   "fix": "Một phút tìm hiểu ai đứng sau dự án này"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 20,
+   "problem": "In “không bán các sản phẩm tài chính, trao đổi tài sản, lưu ký hay phân tích,” the last three items can read as separate activities the project does not perform. The English lists four categories of products it investigates but does not sell.",
+   "fix": "The Economic Node không bán các sản phẩm mình nghiên cứu thuộc những nhóm sau: sản phẩm tài chính, sản phẩm phục vụ việc trao đổi tài sản, sản phẩm lưu ký và sản phẩm phân tích."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Cách thực hiện việc xác minh này” says how to perform an unspecified verification. The English says the methods page explains how to verify an individual timestamp.",
+   "fix": "<a href=\"/methods/\">Phần phương pháp của chúng tôi</a> giải thích cách xác minh một dấu thời gian như vậy."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 18: “an early-stage investor in Bitcoin and technology companies” can mean an investor in bitcoin itself and in technology companies, or an investor in Bitcoin companies and technology companies. The Vietnamese chooses the second reading; the English does not unambiguously establish which is intended."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F3": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ff5205f23210cbeda828332dfa56ab17419089dde5d4a098183a7276024f1aaf",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    5,
+    24,
+    43
+   ],
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+  }
+ ]
+}

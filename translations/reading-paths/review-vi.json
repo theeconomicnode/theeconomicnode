@@ -1,0 +1,177 @@
+{
+ "page": "/reading-paths/",
+ "lang": "vi",
+ "translation_sha256": "e427101f0c45bba064b1ca42edbfd5f343b71c080e82447b425cb12b1b6e9ad2",
+ "source_sha256": "4f025b55e4efb0a5e47c0d72a8edf8a1dd80c4e7785ba8f990b1df22fe12f2ba",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 70260,
+ "tokens_in": 16938,
+ "tokens_out": 7041,
+ "cost_usd": 0.1043,
+ "usage": {
+  "prompt_tokens": 16938,
+  "completion_tokens": 7041,
+  "total_tokens": 23979,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4805,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Vietnamese description weakens a limitation, a study summary loses an equality comparison, and two translated study titles omit details that remain visible only in English. Several other passages need clarification to preserve what the studies measured or could not rule out.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Không cho thấy gì” says what the studies do not show, rather than what they cannot show. The description also drops “plain” from “a plain question,” and “Mới đến?” reads like a question about physical arrival.",
+   "fix": "Bạn mới ghé trang này? Hãy bắt đầu bằng một câu hỏi đơn giản về tiền, chẳng hạn bitcoin được chi tiêu (tức là được chuyển đi, không nhất thiết để trả cho ai) hay được để dành, rồi xem các nghiên cứu của chúng tôi đã phát hiện được gì và không thể cho thấy điều gì."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Các số tiền ghi trên mạng Bitcoin” adds a restriction to amounts recorded on the network and does not explicitly identify the amounts as amounts of bitcoin. The question is about the currency used as the basis for setting those amounts, not about how the network records them.",
+   "fix": "<a href=\"#dollars\">Đồng tiền nào được dùng làm chuẩn để ấn định các số tiền bằng bitcoin?</a>"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Cũng thường” says that both patterns were common but drops the finding that they were equally frequent. “Số đô la tròn” can also mean round figures such as 50 dollars, whereas “whole-dollar amounts” means any integer number of dollars.",
+   "fix": "Năm 2025, các coin nhỏ (trị giá dưới 100 đô la) thường có giá trị bằng một số nguyên đô la; tần suất có giá trị tròn khi tính bằng bitcoin cũng cao ngang vậy."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The bracketed Vietnamese title omits the 2014–25 period and uses “Coin lớn” without identifying bitcoin. “Được chi tiêu nhiều hơn” can also be read as a greater amount spent rather than a higher frequency, which segment 25 identifies as the finding.",
+   "fix": "Replace the bracketed text with: [Trong giai đoạn 2014–25, các coin bitcoin lớn được chi tiêu thường xuyên hơn các coin nhỏ, nhưng chênh lệch gần đây đã thu hẹp]"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Nguyên nhân chưa ngã ngũ” sounds as though a dispute over the cause has yet to be resolved. The English says the reason remains undetermined; the glossary wording is “chưa xác định.”",
+   "fix": "Replace “nguyên nhân chưa ngã ngũ” with “nguyên nhân vẫn chưa xác định được”."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 30,
+   "problem": "In “mức độ thường xuyên bitcoin hiện có được chi tiêu nói chung,” “có được chi tiêu” can be read as whether bitcoin can be spent, and “nói chung” does not clearly indicate that the frequency is calculated across existing bitcoin as a whole.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu xem xét tần suất chi tiêu tính chung cho lượng bitcoin đã có và đặt câu hỏi liệu có phải đơn giản là các coin đã có tuổi cao hơn hay không."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 32,
+   "problem": "As in segment 10, “các số tiền ghi trên mạng Bitcoin” adds a recording condition and obscures that the question concerns the currency used to set amounts of bitcoin. The heading should match the navigation link.",
+   "fix": "Đồng tiền nào được dùng làm chuẩn để ấn định các số tiền bằng bitcoin?"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "The bracketed Vietnamese title drops the example “like $50.” The example remains in the English link text but is missing from the translation that explains what a round dollar figure means.",
+   "fix": "Replace the bracketed text with: [Khi quy đổi sang đô la, các số tiền bằng bitcoin có khớp với những mức tròn như 50 đô la không?]"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Rơi vào mốc đô la tròn nhiều hơn so với các số tiền lân cận” does not clearly compare how often the two groups of amounts occur. It can be read as comparing the sizes of the amounts instead.",
+   "fix": "Từ năm 2020, trong số các số tiền bằng bitcoin trị giá dưới 10.000 đô la, những số tiền có giá trị đúng bằng một mốc đô la tròn xuất hiện thường xuyên hơn những số tiền có giá trị gần mốc đó; các mốc tròn tính theo euro, yên, bảng Anh và nhân dân tệ ít gặp hơn nhiều."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“Các khối chậm hơn” can refer to individual blocks being slow to process. The finding concerns blocks arriving less frequently, as the next segment makes clear.",
+   "fix": "Từ năm 2016 đến 2024, các khối xuất hiện thưa hơn đi kèm với mức phí cao hơn; các mức phí thấp nhất tăng nhiều nhất."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Nhóm giao dịch rẻ nhất” can be read as transactions involving the smallest amounts rather than transactions that cost the least in fees.",
+   "fix": "Replace “và tăng nhiều nhất ở nhóm giao dịch rẻ nhất” with “và tăng nhiều nhất ở nhóm giao dịch có phí thấp nhất”."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Giữ lại chỗ trong khối” can mean reserving block space for later use. The limitation concerns miners deliberately leaving some space unused and that behavior potentially not appearing in the aggregate figures.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu không thể cho thấy rằng các nhóm thợ đào không bao giờ cố ý để trống một phần chỗ trong khối; nếu một nhóm làm vậy, việc đó có thể không thể hiện trong các số liệu tổng hợp này."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Mỗi lần chi tiêu một coin đều phát sinh phí” can imply a separate fee for each coin moved. The English attaches the fee to each spend, not to each individual coin.",
+   "fix": "Replace “Mỗi lần chi tiêu một coin đều phát sinh phí” with “Mỗi lần chi tiêu đều có phí”."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 53,
+   "problem": "“Đòi hỏi … phải tuân thủ chúng” turns “ask … to behave” into a strict compliance requirement. The English describes the behavior the rules rely on without saying that the rules compel it.",
+   "fix": "Các quy tắc của Bitcoin trông cậy vào việc những thợ đào ẩn danh đang cạnh tranh với nhau sẽ hành xử đúng mực. Khi lách quy tắc đem lại lợi ích, liệu thợ đào có làm vậy không?"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Thời gian khối” does not identify the actual intervals between blocks and can be mistaken for the recorded times on blocks. The English distinguishes the two measurements.",
+   "fix": "Trong 235 chu kỳ hai tuần của Bitcoin, số liệu trung bình trên toàn mạng không cho thấy kiểu biến động nào đủ lớn để đáng kể, dù xét khoảng thời gian giữa các khối hay thời điểm được ghi trên từng khối."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“Bẻ cong quy tắc” can suggest changing the rule itself. The study tests whether miners coordinated to bend the existing rule, not whether they rewrote it.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra xem các thợ đào có phối hợp để lách quy tắc điều chỉnh lại độ khó khai thác mỗi hai tuần hay không."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Một nhóm thợ đào hành động đơn lẻ” can be read as miners within the group acting individually. The limitation is that the study cannot rule out one group acting independently of other miners, even if its own members coordinate.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Nghiên cứu không thể loại trừ khả năng một thợ đào hoặc một nhóm thợ đào hành động mà không phối hợp với các thợ đào khác, cũng không thể loại trừ những tác động nhỏ hơn ngưỡng mà chúng tôi đã định trước là đáng kể."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 67,
+   "problem": "“Một câu trả lời” preserves the number of answers but omits that the answer is one sentence long.",
+   "fix": "Replace “một câu trả lời” with “một câu trả lời gói gọn trong một câu”."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Vietnamese attribute translations in segments 13–15 are inserted into the rendered tooltips; the HTML supplied in segment 12 retains the English title attributes."
+ ],
+ "responses": {},
+ "carried_over": [
+  {
+   "from_translation_sha256": "0635a8e09fd603431809a2c314cb422509b1344c687355025c1583f4ef3b272c",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  }
+ ]
+}

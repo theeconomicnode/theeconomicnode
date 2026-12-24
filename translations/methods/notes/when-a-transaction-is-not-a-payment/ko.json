@@ -9,8 +9,8 @@
   },
   {
    "kind": "description",
-   "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "온체인 출력이 지불이 아닌 이유: 잔돈, 일괄 처리, 통합, 자기 이체가 비트코인 지표를 어떻게 왜곡하는지, 우리 연구는 이를 어떻게 다루는지."
+   "en": "Why amounts on Bitcoin&#x27;s public record are not payments: one transaction can pay many people, send money back to its sender, or just move your own coins.",
+   "tr": "비트코인의 공개 기록에 나오는 금액이 지불이 아닌 이유: 하나의 트랜잭션이 여러 사람에게 지불할 수도, 보낸 사람에게 돈을 되돌려 보낼 수도, 자신의 코인을 옮기기만 할 수도 있습니다."
   },
   {
    "kind": "text",
@@ -44,8 +44,8 @@
   },
   {
    "kind": "text",
-   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
-   "tr": "비트코인 체인은 지불이 아니라 트랜잭션과 출력을 기록합니다. 한 번의 지불이 두 개의 출력을 만들 수 있고, 하나의 트랜잭션이 백 명에게 지불할 수 있으며, 아무에게도 지불하지 않는 트랜잭션도 많습니다. 온체인 데이터로 만든 모든 지표는 이 간극을 물려받습니다. 그래서 다른 이들이 \"지불\"이나 \"사람\"이라고 말할 수도 있는 곳에서 우리 연구는 \"출력\"과 \"트랜잭션\"이라고 말합니다. 이 노트는 우리 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있을까요, 아니면 모두 달러일까요?]의 공개 데이터를 사용해 그 이유를 설명합니다."
+   "en": "Bitcoin's record lists transactions and the separate amounts they create, which we call outputs or coins. It does not list payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from this record inherits the gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
+   "tr": "비트코인의 기록에는 트랜잭션과, 그 트랜잭션이 만드는 별개의 금액이 나옵니다. 우리는 이를 출력 또는 코인이라고 부릅니다. 기록에는 지불이 나오지 않습니다. 한 번의 지불이 두 개의 출력을 만들 수 있고, 하나의 트랜잭션이 백 명에게 지불할 수 있으며, 아무에게도 지불하지 않는 트랜잭션도 많습니다. 이 기록으로 만든 모든 지표는 이 간극을 물려받습니다. 그래서 다른 이들이 \"지불\"이나 \"사람\"이라고 말할 수도 있는 곳에서 우리 연구는 \"출력\"과 \"트랜잭션\"이라고 말합니다. 이 노트는 우리 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있을까요, 아니면 모두 달러일까요?]의 공개 데이터를 사용해 그 이유를 설명합니다."
   },
   {
    "kind": "text",
@@ -155,7 +155,7 @@
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "우리는 지표에 이런 추측을 사용하지 않습니다. 이유는 두 가지입니다. 첫째, 그것들은 추측일 뿐입니다. 요즘 지갑은 이런 경험칙을 무력화하려 하며, 지갑 소프트웨어가 바뀌면서 경험칙의 오류율도 시간에 따라 변하므로, 그 자체로 하나의 추세를 끌어들이게 됩니다. 둘째, 그중 일부는 답을 전제합니다. 금액이 비트코인 기준으로 딱 떨어지는지 달러 기준으로 딱 떨어지는지를 묻는 연구는 금액이 얼마나 딱 떨어지는지로 지불을 고르는 규칙을 쓸 수 없습니다. 그 규칙이 결과를 정해 버리기 때문입니다. 그래서 그 연구은 잔돈을 포함한 모든 출력을 세고, 잔돈이 달러 기준으로 딱 떨어지는 출력의 비중이나 비트코인 기준으로 딱 떨어지는 출력의 비중 어느 쪽이든 움직일 수 있으며 데이터만으로는 잔돈에 해당하는 출력을 따로 구분할 수 없다고 분명히 밝힙니다."
+   "tr": "우리는 지표에 이런 추측을 사용하지 않습니다. 이유는 두 가지입니다. 첫째, 그것들은 추측입니다. 요즘 지갑은 이런 경험칙을 무력화하려 하며, 지갑 소프트웨어가 바뀌면서 경험칙의 오류율도 시간에 따라 변하므로, 그것들을 쓰면 지표에 그 자체의 추세가 생길 것입니다. 둘째, 그중 일부는 답을 전제합니다. 금액이 비트코인 기준으로 딱 떨어지는지 달러 기준으로 딱 떨어지는지를 묻는 연구는 금액이 얼마나 딱 떨어지는지로 지불을 고르는 규칙을 쓸 수 없습니다. 그 규칙이 결과를 정해 버릴 것입니다. 그래서 그 연구는 잔돈을 포함한 모든 출력을 세고, 잔돈이 달러 기준으로 딱 떨어지는 출력의 비중이나 비트코인 기준으로 딱 떨어지는 출력의 비중 어느 쪽이든 움직일 수 있으며 데이터만으로는 잔돈에 해당하는 출력을 따로 구분할 수 없다고 분명히 밝힙니다."
   },
   {
    "kind": "text",
@@ -215,7 +215,7 @@
   {
    "kind": "text",
    "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> Its numbers are the ones used in the table on this page, and it counts amounts, not payments.",
-   "tr": "<b>다음에 읽을 글:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있을까요, 아니면 모두 달러일까요?] 이 연구의 숫자가 이 페이지의 표에 쓰였으며, 이 연구는 지불이 아니라 금액을 셉니다."
+   "tr": "<b>다음에 읽을 글:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있을까요, 아니면 모두 달러일까요?] 이 연구의 숫자가 이 페이지의 표에 쓰였으며, 이 연구는 지불 건수가 아니라 기록에 나타난 개별 금액의 개수를 셉니다."
   },
   {
    "kind": "text",

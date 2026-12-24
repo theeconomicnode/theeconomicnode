@@ -1,0 +1,1851 @@
+{
+ "lang": "es",
+ "source": "/research/small-bitcoin-coins-are-spent-more-often/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Is bitcoin spent more or less than it used to be?",
+   "tr": "¿Se gasta el bitcoin más o menos que antes?"
+  },
+  {
+   "kind": "description",
+   "en": "Lately, small coins were spent more than equally old coins were in 2013–16. Less bitcoin was spent; how much age explains is not settled.",
+   "tr": "Últimamente, las monedas pequeñas se gastaron (se movieron) más a menudo que las de igual edad en 2013–16. Menos bitcoin gastado; el papel de la edad, abierto."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 2.4 · Published December 13, 2026</span>",
+   "tr": "<span class=\"badge b-study\">Estudio</span> <span class=\"muted\">Versión 2.4 · Publicado el 13 de diciembre de 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Is bitcoin spent more or less than it used to be?",
+   "tr": "¿Se gasta el bitcoin más o menos que antes?"
+  },
+  {
+   "kind": "text",
+   "en": "You have probably seen the claim in some form: nobody spends bitcoin any more, it just sits there. With Bitcoin you can check part of it, because every spend of a coin is on a public record, though a spend is not always a payment.",
+   "tr": "Probablemente haya visto la afirmación de alguna forma: nadie gasta ya bitcoin, simplemente se queda quieto. Con Bitcoin se puede comprobar una parte, porque cada vez que se gasta una moneda (una pieza separada de bitcoin) queda constancia en un registro público, aunque gastar una moneda es moverla, no siempre hacer un pago."
+  },
+  {
+   "kind": "text",
+   "en": "So we looked. Spending from the bitcoin that already existed did slow, but it did not stop. And small coins were spent more often.",
+   "tr": "Así que lo miramos. El gasto del bitcoin que ya existía sí se desaceleró, pero no se detuvo. Y las monedas pequeñas se gastaron más a menudo."
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "Resumen"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "El hallazgo en una frase"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lately, small Bitcoin coins are spent more often than coins of the same age were in 2013–16, even though less bitcoin is spent overall; the reason is unsettled.</b>",
+   "tr": "<b>Últimamente, las monedas pequeñas de bitcoin se gastan más a menudo que las monedas de la misma edad en 2013–16, aunque en total se gasta menos bitcoin; el motivo no está zanjado.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "Hallazgos clave"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "En 30 segundos"
+  },
+  {
+   "kind": "text",
+   "en": "Lately, small Bitcoin coins are spent more than coins of the same age were in 2013–16, though less bitcoin is spent overall; the reason is unsettled.",
+   "tr": "Últimamente, las monedas pequeñas de bitcoin se gastan más a menudo que las monedas de la misma edad en 2013–16, aunque en total se gasta menos bitcoin; el motivo no está zanjado."
+  },
+  {
+   "kind": "text",
+   "en": "Spending in a year used to match nearly all the bitcoin there was (2016–17); lately it matches about two thirds of it.",
+   "tr": "El gasto de un año equivalía a casi todo el bitcoin que había (2016–17); últimamente equivale a cerca de dos tercios."
+  },
+  {
+   "kind": "text",
+   "en": "Is the drop in spending just coins getting older? Perhaps about half of it. That is a hint, not proof.",
+   "tr": "¿La caída del gasto se debe simplemente a que las monedas tienen más edad? Quizá eso explique cerca de la mitad de la caída. Eso es una pista, no una prueba."
+  },
+  {
+   "kind": "text",
+   "en": "The small-coin result is thin: it only just cleared our check for ruling out luck.",
+   "tr": "El resultado de las monedas pequeñas tiene un respaldo débil: apenas superó nuestra comprobación para descartar el azar."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it doesn't show:</b> who moved the coins, or why. Spent means moved, <a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">not necessarily paid</a>, and a person moving their own coins counts too.",
+   "tr": "<b>Lo que no muestra:</b> quién movió las monedas, ni por qué. Que una moneda se gaste significa que se movió, <a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">no necesariamente que se usó para pagar</a>. También cuenta el movimiento cuando alguien mueve sus propias monedas."
+  },
+  {
+   "kind": "text",
+   "en": "Below: how both can be true, and what else could explain the small-coin result.",
+   "tr": "Más abajo: cómo pueden ser ciertas ambas cosas y qué más podría explicar el resultado de las monedas pequeñas."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "Capas de este estudio"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>Este estudio tiene tres partes:</span><a href=\"#article\">1 · El artículo</a><a href=\"#evidence\">2 · Métodos y resultados completos</a><a href=\"#materials\">3 · Materiales de investigación, código y datos</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "Qué significa esto para usted"
+  },
+  {
+   "kind": "text",
+   "en": "When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any holder does.",
+   "tr": "Cuando lea que el bitcoin se mueve menos que nunca, pregúntese si las monedas simplemente envejecieron. Para el bitcoin que ya existe, eso es parte de la historia, pero no está zanjado que sea la mayor parte. No dice nada sobre lo que haga ningún tenedor."
+  },
+  {
+   "kind": "text",
+   "en": "Think of your own money. The cash in your wallet moves all the time. Savings you have not touched in years do not. If more of your money became old savings, it would slow down as a whole, even if you spent your wallet cash exactly as before. Bitcoin's public record shows when every coin was created, so this can be checked. (It counts coins, not people: a coin moved between your own wallets starts again at age zero.)",
+   "tr": "Piense en su propio dinero. El efectivo de su billetera se mueve todo el tiempo. Los ahorros que no ha tocado en años, no. Si una parte mayor de su dinero pasara a ser ahorros viejos, el conjunto se movería más despacio, aunque usted gastara el efectivo de su billetera exactamente igual que antes. El registro público de Bitcoin muestra cuándo se creó cada moneda, así que esto se puede comprobar. (Cuenta monedas, no personas: una moneda movida entre sus propias billeteras vuelve a empezar con edad cero.)"
+  },
+  {
+   "kind": "text",
+   "en": "Two-year-old small coins are spent more now than in 2013–16",
+   "tr": "Las monedas pequeñas de bitcoin con dos años de edad se gastan ahora más a menudo que en 2013–16"
+  },
+  {
+   "kind": "text",
+   "en": "By coin size, how much more often coins are spent than back in 2013–16",
+   "tr": "Cuánto más a menudo se gastan las monedas de bitcoin que en 2013–16, según el tamaño de cada moneda"
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, 2014 to 2026, of how many more times a year each coin was spent than coins of the same age in 2013–16, by coin size. Coins under 0.01 bitcoin are above zero from 2018, at about +0.18 a year per coin in 2023–25; larger coins stay near or below zero.",
+   "tr": "Gráfico de líneas de 2014 a 2026, por tamaño de las monedas de bitcoin. Muestra la diferencia en el número de veces al año que se gastó (se movió) cada moneda, en comparación con las de la misma edad en 2013–16. Desde 2018, las monedas de menos de 0.01 bitcoin se movieron más a menudo que las de referencia, con una diferencia de alrededor de +0.18 veces al año por moneda en 2023–25. Las monedas más grandes se mantuvieron cerca de la frecuencia de referencia o por debajo."
+  },
+  {
+   "kind": "text",
+   "en": "Under 0.01 BTC",
+   "tr": "Menos de 0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–1 BTC",
+   "tr": "0.01–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1 BTC or more",
+   "tr": "1 BTC o más"
+  },
+  {
+   "kind": "text",
+   "en": "Above zero: coins of that size and age spent more often than in 2013–16. Hollow: 2026.",
+   "tr": "Por encima de cero: monedas de ese tamaño y edad gastadas más a menudo que en 2013–16. Marcadores sin relleno: 2026."
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, 2014 to 2026, of how many more times a year each coin was spent than coins of the same age in 2013–16, by coin size. Coins under 0.01 bitcoin are above zero from 2018, at about +0.18 a year per coin in 2023–25; larger coins stay near or below zero.",
+   "tr": "Gráfico de líneas de 2014 a 2026, por tamaño de las monedas de bitcoin. Muestra la diferencia en el número de veces al año que se gastó (se movió) cada moneda, en comparación con las de la misma edad en 2013–16. Desde 2018, las monedas de menos de 0.01 bitcoin se movieron más a menudo que las de referencia, con una diferencia de alrededor de +0.18 veces al año por moneda en 2023–25. Las monedas más grandes se mantuvieron cerca de la frecuencia de referencia o por debajo."
+  },
+  {
+   "kind": "text",
+   "en": "Under 0.01 BTC",
+   "tr": "Menos de 0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–1 BTC",
+   "tr": "0.01–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1 BTC or more",
+   "tr": "1 BTC o más"
+  },
+  {
+   "kind": "text",
+   "en": "Above zero: spent more often than in 2013–16.",
+   "tr": "Por encima de cero: gastadas más a menudo que en 2013–16."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each line is one coin size. Above zero, coins of that size were spent more often than coins of the same age in 2013–16. The small-coin line is above zero in every year from 2018 on (+0.21 a year per coin in 2025). Hollow dots: 2026 to December 11, a partial year.",
+   "tr": "<b>Cómo leerlo:</b> cada línea es un tamaño de moneda. Por encima de cero, las monedas de ese tamaño se gastaron más a menudo que las monedas de la misma edad en 2013–16. La línea de las monedas pequeñas está por encima de cero todos los años desde 2018 (+0.21 al año por moneda en 2025). Puntos huecos: 2026 hasta el 11 de diciembre, un año parcial."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar las cifras"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "Año"
+  },
+  {
+   "kind": "text",
+   "en": "Under 0.01 BTC",
+   "tr": "Menos de 0.01 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–1 BTC",
+   "tr": "0.01–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1 BTC or more",
+   "tr": "1 BTC o más"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to December 11)",
+   "tr": "2026 (hasta el 11 de diciembre)"
+  },
+  {
+   "kind": "text",
+   "en": "Spends per coin each year, actual minus what coins of the same age did in 2013–16.",
+   "tr": "Número anual de veces que se gastó cada moneda: tasa observada menos la tasa de las monedas de la misma edad en 2013–16."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Existing coins only; coins, not people.",
+   "tr": "Fuente: The Economic Node. Solo monedas existentes; monedas, no personas."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "Lo sorprendente"
+  },
+  {
+   "kind": "text",
+   "en": "Counted coin by coin, existing coins were spent less often than they used to be: about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25. That sounds like a plain slowdown. But the coins also got older, and older coins move less.",
+   "tr": "Contadas moneda por moneda, las monedas existentes se gastaron con menos frecuencia que antes: por cada 100 monedas, el recuento anual de veces que se gastó una moneda fue de unas 60 en 2016–17 y de unas 47 en 2023–25. Eso suena a una simple desaceleración. Pero las monedas también tenían más edad, y las de mayor edad se mueven menos."
+  },
+  {
+   "kind": "text",
+   "en": "Coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025. Yet against coins of the same age in 2013–16, small coins were spent more often in 2023–25, not less.",
+   "tr": "Las monedas de cuatro o más años contenían cerca del 21 % del bitcoin de las monedas existentes en 2016 y el 39 % en 2025. Aun así, frente a las monedas de la misma edad en 2013–16, las monedas pequeñas se gastaron más a menudo en 2023–25, no menos."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin made in earlier years was spent less often lately than in 2016–17",
+   "tr": "El bitcoin creado en años anteriores se gastó con menos frecuencia últimamente que en 2016–17"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin spent in a year for every bitcoin that already existed, 2012–26, with two comparisons.",
+   "tr": "Bitcoin gastado en un año por cada bitcoin que ya existía, 2012–26, con dos comparaciones."
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, 2012 to 2026, falling. Out of every 100 bitcoin in existence, nearly 100 were spent in a year in 2016–17, and about 67 in 2023–25. Older coins explain part. Coins only.",
+   "tr": "Gráfico de líneas, de 2012 a 2026, descendente. De cada 100 bitcoin existentes, casi 100 se gastaron en un año en 2016–17, y cerca de 67 en 2023–25. Las monedas más viejas explican una parte. Solo monedas."
+  },
+  {
+   "kind": "text",
+   "en": "Actual",
+   "tr": "Real"
+  },
+  {
+   "kind": "text",
+   "en": "Ages only",
+   "tr": "Solo las edades"
+  },
+  {
+   "kind": "text",
+   "en": "Ages as in 2013–16",
+   "tr": "Edades como en 2013–16"
+  },
+  {
+   "kind": "text",
+   "en": "Hollow dots: 2026 to December 11, a part year. Shaded: the years the test compared.",
+   "tr": "Puntos huecos: 2026 hasta el 11 de diciembre, un año parcial. Sombreado: los años que comparó la prueba."
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, 2012 to 2026, falling. Out of every 100 bitcoin in existence, nearly 100 were spent in a year in 2016–17, and about 67 in 2023–25. Older coins explain part. Coins only.",
+   "tr": "Gráfico de líneas, de 2012 a 2026, descendente. De cada 100 bitcoin existentes, casi 100 se gastaron en un año en 2016–17, y cerca de 67 en 2023–25. Las monedas más viejas explican una parte. Solo monedas."
+  },
+  {
+   "kind": "text",
+   "en": "Actual",
+   "tr": "Real"
+  },
+  {
+   "kind": "text",
+   "en": "Ages only",
+   "tr": "Solo las edades"
+  },
+  {
+   "kind": "text",
+   "en": "Ages as in 2013–16",
+   "tr": "Edades como en 2013–16"
+  },
+  {
+   "kind": "text",
+   "en": "Hollow: 2026, a part year. Shaded: years compared.",
+   "tr": "Marcadores huecos: 2026, un año parcial. Sombreado: años comparados."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> the orange line is what happened. The dashed grey line is what older coins alone would have produced, if coins of each age had been spent as often as in 2013–16. Older coins alone would explain about half of the fall, though it could be anywhere from two fifths to nearly all. The pale grey line is a second comparison, explained in \"Methods and full results\".",
+   "tr": "<b>Cómo leerlo:</b> la línea naranja es lo que ocurrió. La línea gris discontinua es lo que habrían producido solo las monedas más viejas, si las monedas de cada edad se hubieran gastado tan a menudo como en 2013–16. Solo las monedas más viejas explicarían cerca de la mitad de la caída, aunque podría ir desde dos quintos hasta casi toda. La línea gris pálida es una segunda comparación, explicada en «Métodos y resultados completos»."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar las cifras"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "Año"
+  },
+  {
+   "kind": "text",
+   "en": "Actual",
+   "tr": "Real"
+  },
+  {
+   "kind": "text",
+   "en": "Aging alone",
+   "tr": "Solo envejecimiento"
+  },
+  {
+   "kind": "text",
+   "en": "Ages held fixed",
+   "tr": "Edades fijas"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to December 11)",
+   "tr": "2026 (hasta el 11 de diciembre)"
+  },
+  {
+   "kind": "text",
+   "en": "Value spent per year from existing coins, divided by their value.",
+   "tr": "Valor gastado al año de las monedas existentes, dividido entre su valor."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Existing coins only; coins, not people.",
+   "tr": "Fuente: The Economic Node. Solo monedas existentes; monedas, no personas."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "El contraargumento más sólido"
+  },
+  {
+   "kind": "text",
+   "en": "Other things could produce the same results. The small-coin result could come from what kinds of small coins are being created, rather than from coins like them being spent faster. Changes in how wallets return the remainder of a transaction (called change) are one example. Coins that carry data are another.",
+   "tr": "Otras cosas podrían producir los mismos resultados. El resultado de las monedas pequeñas podría deberse a qué tipos de monedas pequeñas se están creando, en vez de a que monedas como esas se gasten más rápido. Un ejemplo son las variaciones en cómo las billeteras devuelven el resto de una transacción (el llamado cambio, o vuelto). Otro son las monedas que llevan datos."
+  },
+  {
+   "kind": "text",
+   "en": "For the slowdown, lost coins grow older without anyone choosing it, and comparing with 2013–16 builds in the habits of that period. Telling these apart would take a look at which kinds of transactions spend small coins, and a later period not used here. So the open question is who moved the coins, and why.",
+   "tr": "Para la desaceleración, la edad de las monedas perdidas aumenta sin que nadie lo elija, y comparar con 2013–16 incorpora los hábitos de ese periodo. Distinguir entre estas explicaciones exigiría mirar qué tipos de transacciones gastan monedas pequeñas, y un periodo posterior que aquí no se usa. Así que la pregunta abierta es quién movió las monedas y por qué."
+  },
+  {
+   "kind": "text",
+   "en": "How we measured, in short",
+   "tr": "Cómo lo medimos, en breve"
+  },
+  {
+   "kind": "text",
+   "en": "Take every <a href=\"/glossary/#coin\">coin</a> that exists at the start of a three-month period, and count how many are spent in those three months. We do the same by amount of bitcoin. We cover every coin of 0.00001 bitcoin or more since Bitcoin began.",
+   "tr": "Tome cada <a href=\"/glossary/#coin\">moneda</a> que existe al inicio de un periodo de tres meses y cuente cuántas se gastan en esos tres meses. Hacemos el mismo cálculo en términos de la cantidad de bitcoin, en lugar del número de monedas. Cubrimos cada moneda de 0.00001 bitcoin o más desde que empezó Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "New coins tend to be spent quickly; old coins rarely move. So we compare coins of the same age across the years: coins two to four years old in 2023–25 against coins that old in 2013–16. That keeps a change in how often coins are spent apart from coins simply getting older.",
+   "tr": "Las monedas nuevas tienden a gastarse rápido; las viejas rara vez se mueven. Por eso comparamos monedas de la misma edad a lo largo de los años: las monedas de dos a cuatro años de edad en 2023–25 frente a las monedas de esa edad en 2013–16. Así se mantiene aparte un cambio en la frecuencia con que se gastan las monedas del hecho de que las monedas simplemente envejezcan."
+  },
+  {
+   "kind": "text",
+   "en": "The full method is in <a href=\"#how-we-measured\">Methods and full results</a>.",
+   "tr": "El método completo está en <a href=\"#how-we-measured\">Métodos y resultados completos</a>."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "Lo que no podemos determinar"
+  },
+  {
+   "kind": "text",
+   "en": "Three limits matter most:",
+   "tr": "Tres límites importan más:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coins, not people.</b> Moving coins is not the same as paying someone. Moves between one owner's own wallets, change and the gathering of coins together all count.",
+   "tr": "<b>Monedas, no personas.</b> Mover monedas no es lo mismo que pagar a alguien. Cuentan los movimientos entre billeteras de un mismo dueño, el cambio (vuelto) y la consolidación de monedas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A coin's age is not a holding period.</b> A coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held.",
+   "tr": "<b>La edad de una moneda no es un periodo de tenencia.</b> Una moneda movida entre billeteras de un mismo dueño vuelve a empezar con edad cero, y la cadena (el registro público de Bitcoin) no muestra cuánto tiempo conservó alguien su bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A narrow pass, and not a blind test.</b> The small-coin result passed the test we set, but narrowly, and it is not firmly established. We chose the bar after seeing rough estimates, so this was not a blind prediction.",
+   "tr": "<b>La prueba se superó por poco, y no fue a ciegas.</b> El resultado de las monedas pequeñas superó la prueba que fijamos, pero por poco, y no está firmemente establecido. Elegimos el umbral después de ver estimaciones aproximadas, así que no fue una predicción a ciegas."
+  },
+  {
+   "kind": "text",
+   "en": "The full list of limits is in <a href=\"#limits\">Methods and full results</a>.",
+   "tr": "La lista completa de límites está en <a href=\"#limits\">Métodos y resultados completos</a>."
+  },
+  {
+   "kind": "text",
+   "en": "What comes next",
+   "tr": "Qué viene después"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>Próximas preguntas</b> (alimentan nuestra lista de estudios futuros):"
+  },
+  {
+   "kind": "text",
+   "en": "What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?",
+   "tr": "¿Qué tipos de transacciones gastan monedas pequeñas más a menudo que antes? ¿Cambian las condiciones de las comisiones cuando se mueven esas monedas?"
+  },
+  {
+   "kind": "text",
+   "en": "Did spending shift within a coin&#x27;s first year, from its first weeks to its later months?",
+   "tr": "¿Se desplazó el gasto dentro del primer año de una moneda, de sus primeras semanas a sus meses posteriores?"
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the first half of 2027, which nobody has seen yet, do older coins explain at least half of the slowdown?",
+   "tr": "Si se hace la prueba con los datos del primer semestre de 2027, que nadie ha visto todavía, ¿explican las monedas de mayor edad al menos la mitad de la desaceleración?"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "Preguntas"
+  },
+  {
+   "kind": "text",
+   "en": "What is a coin here?",
+   "tr": "¿Qué es aquí una moneda?"
+  },
+  {
+   "kind": "text",
+   "en": "A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one (technically, an unspent transaction output). A wallet balance is usually several coins. A coin can be spent only once, so \"spent more often\" means that more of the coins of that size and age were spent in a year.",
+   "tr": "Una pieza separada de bitcoin: un importe creado por una transacción y consumido entero por otra posterior (técnicamente, una salida de transacción no gastada). El saldo de una billetera suele estar formado por varias monedas. Una moneda solo puede gastarse una vez, así que «se gastan más a menudo» significa que se gastó en un año una parte mayor de las monedas de ese tamaño y edad."
+  },
+  {
+   "kind": "text",
+   "en": "Is this the same as the <dfn>velocity</dfn> figures (how fast bitcoin changes hands) I see elsewhere?",
+   "tr": "¿Es lo mismo que las cifras de <dfn>velocidad</dfn> (la rapidez con que el bitcoin cambia de manos) que veo en otros sitios?"
+  },
+  {
+   "kind": "text",
+   "en": "No. The <a href=\"https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/\">CryptoSlate</a> figure divides all bitcoin moved by all bitcoin in existence. Ours follows only the coins that exist at the start of each three-month period and leaves out coins created during it.",
+   "tr": "No. La cifra de <a href=\"https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/\">CryptoSlate</a> divide todo el bitcoin movido entre todo el bitcoin existente. La nuestra sigue solo las monedas que existen al inicio de cada periodo de tres meses y deja fuera las monedas creadas durante él."
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean people aren't holding bitcoin longer?",
+   "tr": "¿Significa esto que la gente no conserva su bitcoin más tiempo?"
+  },
+  {
+   "kind": "text",
+   "en": "It doesn't say anything about people. For the coins that already exist, it could not settle how much of the slowdown comes from older coins and how much from coins of each age being spent less.",
+   "tr": "No dice nada sobre las personas. Para las monedas que ya existen, no pudo determinar cuánto de la desaceleración se debe al envejecimiento de las monedas y cuánto a que las monedas de cada edad se gastan menos."
+  },
+  {
+   "kind": "text",
+   "en": "Why did the result change before publication?",
+   "tr": "¿Por qué cambió el resultado antes de la publicación?"
+  },
+  {
+   "kind": "text",
+   "en": "The first run placed coins' creation only to within about a week. That let some coins created just after a three-month period began count as if they existed at its start. Counting exactly which coins existed at each start lowered the share explained by older coins from about three quarters to about half and made it unresolved. Both runs are published.",
+   "tr": "La primera ejecución situaba la creación de las monedas solo con un margen de alrededor de una semana, lo que hizo que algunas monedas creadas justo después del inicio de un periodo de tres meses contaran como si existieran al comienzo. Contar exactamente qué monedas existían en cada inicio bajó la proporción explicada por la mayor edad de las monedas de unas tres cuartas partes a aproximadamente la mitad y dejó el resultado sin resolver. Ambas ejecuciones están publicadas."
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify anyone?",
+   "tr": "¿Identifican a alguien?"
+  },
+  {
+   "kind": "text",
+   "en": "No. We publish only totals for each three-month period, coin age group and size group. No address, transaction or holder is identified.",
+   "tr": "No. Publicamos solo totales por cada periodo de tres meses, grupo de edad y grupo de tamaño de las monedas. No se identifica ninguna dirección, transacción ni tenedor."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "¿Cambiarán estas cifras?"
+  },
+  {
+   "kind": "text",
+   "en": "The tests, the bars they had to clear and the periods compared were fixed before the first run and have not changed. How coins were dated and when the run happened did differ from the plan, and the correction record says how. Any later revision would be published as a new, dated version, with this one kept.",
+   "tr": "Las pruebas, los umbrales que debían superar y los periodos comparados se fijaron antes de la primera ejecución y no han cambiado. La forma de fechar las monedas y el momento de la ejecución sí difirieron del plan, y el registro de correcciones explica cómo. Cualquier revisión posterior se publicaría como una versión nueva y fechada, y esta se conservaría."
+  },
+  {
+   "kind": "attr",
+   "en": "Related research",
+   "tr": "Investigación relacionada"
+  },
+  {
+   "kind": "text",
+   "en": "Related research",
+   "tr": "Investigación relacionada"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Provides context:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>. That study measures how much each coin size moves; this study separates the age of the existing coins from spending at each age, and finds small coins spent more often at the same age.",
+   "tr": "<b>Aporta contexto:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Las monedas grandes de bitcoin se gastaron más, pero últimamente la diferencia se redujo]. Ese estudio mide cuánto se mueven las monedas de cada tamaño; este estudio separa la edad de las monedas existentes del gasto a cada edad, y encuentra que las monedas pequeñas se gastaron más a menudo a la misma edad."
+  },
+  {
+   "kind": "attr",
+   "en": "Possible connections",
+   "tr": "Posibles conexiones"
+  },
+  {
+   "kind": "text",
+   "en": "Possible connections (untested)",
+   "tr": "Posibles conexiones (aún no se han puesto a prueba)"
+  },
+  {
+   "kind": "text",
+   "en": "Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.",
+   "tr": "Vínculos entre este resultado y nuestros estudios anteriores que ningún estudio ha puesto a prueba todavía. Cada uno es una pregunta, no un hallazgo; alimentan nuestra lista de futuros estudios."
+  },
+  {
+   "kind": "text",
+   "en": "Is the rise in how much the smallest coin sizes move after 2022 the same change as small coins being spent more often than their age predicts? <span class=\"muted\">With <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>.</span>",
+   "tr": "¿Son el mismo cambio el mayor movimiento de las monedas de los tamaños más pequeños después de 2022 y el hecho de que las monedas pequeñas se gasten más a menudo de lo que predice su edad? <span class=\"muted\">Con <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Las monedas grandes de bitcoin se gastaron más, pero últimamente la diferencia se redujo].</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "Adónde ir ahora"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "Adónde ir ahora"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>Explora la investigación.</b> <a href=\"/research/\">Consulta otros estudios y hallazgos en el registro de investigaciones.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "Recibe el próximo hallazgo"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "Recibe el próximo hallazgo"
+  },
+  {
+   "kind": "text",
+   "en": "Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. Or follow by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "Cada estudio nuevo por correo electrónico: una pregunta, una respuesta de una frase y un gráfico. Gratis, y nunca una predicción de precios. O siga por <a href=\"/feed.xml\">RSS</a> y <a href=\"/subscribe/\">nuestros otros canales</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/small-bitcoin-coins-are-spent-more-often/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">Correo electrónico</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/small-bitcoin-coins-are-spent-more-often/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Suscribirse</button>"
+  },
+  {
+   "kind": "text",
+   "en": "We email once on Monday, and only in weeks when a new study is out. It is short. Unsubscribe in one click. We never sell addresses.",
+   "tr": "Un correo los lunes, solo en las semanas en que sale un estudio nuevo. Es breve. Cancele la suscripción con un clic. Nunca vendemos direcciones."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the test set before the run, the correction, every specification, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">Métodos y resultados completos</span><span class=\"ld\">El resultado de la investigación, las definiciones, la prueba fijada antes de la ejecución, la corrección, cada especificación y lo que comprobamos. Para especialistas; el artículo de arriba se sostiene por sí solo.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "Métodos y resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "Métodos y resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "Resumen técnico <span>métodos y resultados principales</span>"
+  },
+  {
+   "kind": "text",
+   "en": "From a full-chain cohort scan (blocks 0 to 979,718) with every 1,000-block creation bin split at each calendar-quarter start (so that outputs created after a quarter start are left out of its starting stock; what this was checked against, and what was not, is under \"Validation limits\"), quarterly spending velocity of the existing stock is computed by age band: 4 × value spent during the quarter from outputs existing at its start ÷ that value. Spending from outputs created after the quarter start is outside the measure. With base-period (2013–16) hazards H and age mix, each quarter's velocity A is compared with an ageing-only prediction M (this quarter's age mix × H) and a fixed-mix velocity F (base mix × this quarter's hazards); R = A − M is a residual relative to the reference hazards, not a measure of behavior (reference-based direct standardization, after <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa</a>). Version 2.1: the frozen loader never deducted spends made in 2009, so every published stock from 2010 includes 352,633 BTC already spent and exceeds scheduled issuance; a loader-corrected companion deducting them gives H1 0.542 (0.389–0.955), H2 0.815 (0.673–0.986), H3(a) +0.128 (0.052–0.213), no verdict changed; the frozen output is kept as published. Protocol P016c (frozen December 12, 2026) compared 2016–17 with 2023–25 for outputs of 1,000 sats or more. Its first run used the bin-start proxy; an outside review (finding 11) showed the proxy put post-quarter-start outputs into the starting stock, and the exact files replaced it. The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. Corrected: H1 share 0.54 (95% quarter-block bootstrap 0.39–0.96; bar lower bound ≥ 0.5), unresolved, ≥ 0.5 in 12/27 specifications (v1: 0.74, 0.63–0.88, supported). H2: F late ÷ early 0.82 (0.68–0.99; bar 0.75), unresolved (v1 0.85, supported); against 2020–22 0.97. H3: count residual 2023–25 +0.13 (+0.05 to +0.21); outputs under 0.01 BTC +0.18, gap to the larger of the other sizes +0.22 (+0.14 to +0.33), supported (both conditions pass), narrowly: condition (a)'s lower bound clears 0.05 by 0.002 and falls to 0.042 (unresolved) with four-quarter bootstrap blocks. Intervals describe dependence on particular quarters, not population sampling.",
+   "tr": "A partir de un análisis de cohortes de toda la cadena (bloques 0 a 979 718) con cada intervalo de creación de 1000 bloques dividido en cada inicio de trimestre natural (de modo que las salidas creadas después del inicio de un trimestre quedan fuera de su stock inicial; con qué se contrastó esto, y con qué no, figura en «Límites de la validación»), se calcula por banda de edad la velocidad anualizada de gasto del stock existente, calculada para cada trimestre: 4 × valor gastado durante el trimestre a partir de las salidas que existían al inicio del trimestre ÷ valor total de esas salidas al inicio del trimestre. El gasto de salidas creadas después del inicio del trimestre queda fuera de la medida. Con las tasas de riesgo H y la mezcla de edades del periodo de base (2013–16), la velocidad A de cada trimestre se compara con una predicción de solo envejecimiento M (mezcla de edades de este trimestre × H) y una velocidad de mezcla fija F (mezcla de base × tasas de riesgo de este trimestre); R = A − M es un residuo respecto a las tasas de riesgo de referencia, no una medida de comportamiento (estandarización directa basada en una referencia, según <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa</a>). Versión 2.1: el cargador congelado nunca restó lo gastado en 2009, así que cada cifra publicada del stock correspondiente a 2010 o a un periodo posterior incluye 352 633 BTC ya gastados y supera la emisión programada; un complemento con el cargador corregido que los resta da H1 0.542 (0.389–0.955), H2 0.815 (0.673–0.986), H3(a) +0.128 (0.052–0.213), sin que cambie ningún veredicto; el resultado congelado se conserva tal como se publicó. El protocolo P016c (congelado el 12 de diciembre de 2026) comparó 2016–17 con 2023–25 para salidas de 1000 sats o más (un sat es la cienmillonésima parte de un bitcoin). Su primera ejecución usó la aproximación por inicio de intervalo; una revisión externa (hallazgo 11) mostró que la aproximación metía en el stock inicial salidas posteriores al inicio del trimestre, y los archivos exactos la sustituyeron. El mismo código congelado se volvió a ejecutar sobre los datos corregidos de inicio de trimestre. Fue una corrección de los datos de entrada, no un cambio del protocolo, las hipótesis, los umbrales ni los periodos de prueba. Corregido: proporción H1 0.54 (intervalo del 95 % por bootstrap con bloques de un trimestre: 0.39–0.96; umbral: límite inferior ≥ 0.5), sin resolver, ≥ 0.5 en 12/27 especificaciones (v1: 0.74, 0.63–0.88, respaldada). H2: F tardío ÷ temprano 0.82 (0.68–0.99; umbral 0.75), sin resolver (v1 0.85, respaldada); frente a 2020–22, 0.97. H3: residuo de la velocidad calculada por recuento de salidas 2023–25 +0.13 (+0.05 a +0.21); salidas de menos de 0.01 BTC +0.18, diferencia respecto al mayor de los otros tamaños +0.22 (+0.14 a +0.33), respaldada (se cumplen ambas condiciones), por poco: el límite inferior de la condición (a) supera 0.05 por 0.002 y baja a 0.042 (sin resolver) con bloques de bootstrap de cuatro trimestres. Los intervalos describen la dependencia de trimestres concretos, no un muestreo de población."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "Qué significa el resultado de la investigación"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Mixed: the count result is narrowly supported under the pre-specified rule (outputs under 0.01 BTC are spent more often than 2013–16 rates by age predict; larger outputs were not distinguishable from zero); both value results are unresolved (aging accounts for about half of the fall in value velocity, with an interval from well below to well above half; fixed-mix velocity about 18% lower, interval spanning the 25% threshold).</b> One frozen test (P016c), not blind; its first run on a bin-start proxy is superseded by a correction record on exact quarter-start data, both published. Class: pre-specified check on previously explored data, not a held-out confirmation. The thresholds were set after exploratory estimates of about 0.7, 0.85 and +0.18 had been seen (the protocol's own disclosure), against bars of 0.5, 0.75 and +0.05. So H3 passing shows the estimate stayed above a bar chosen with those estimates in view; the bar was not independent of them. The protocol was frozen by a commit in our internal record before the run; its Bitcoin timestamp was made on December 13, 2026, after the run.",
+   "tr": "<span class=\"label\">Resultado de la investigación</span> <b>Mixto: el resultado del recuento está respaldado por poco bajo la regla preespecificada (las salidas de menos de 0.01 BTC se gastan más a menudo de lo que predicen las tasas de 2013–16 por edad; para las salidas más grandes, la diferencia respecto de esa predicción no se distinguió de cero); ambos resultados en valor están sin resolver (el envejecimiento explica alrededor de la mitad de la caída de la velocidad en valor, con un intervalo de bastante menos a bastante más de la mitad; la velocidad con mezcla fija es alrededor de un 18 % menor, con un intervalo que abarca el umbral del 25 %).</b> Una prueba congelada (P016c), no ciega; su primera ejecución, que usó el inicio de cada intervalo como aproximación, queda reemplazada por un registro de corrección con datos exactos del inicio de trimestre, ambos publicados. Clase: comprobación preespecificada sobre datos ya explorados, no una confirmación con datos reservados. Los umbrales de 0.5, 0.75 y +0.05 se fijaron después de haber visto estimaciones exploratorias de alrededor de 0.7, 0.85 y +0.18 (como declara el propio protocolo). Por eso, que H3 haya superado la prueba muestra que la estimación se mantuvo por encima de un umbral elegido con esas estimaciones a la vista; el umbral no era independiente de ellas. El protocolo se congeló mediante un commit en nuestro registro interno antes de la ejecución; su sello de tiempo de Bitcoin se hizo el 13 de diciembre de 2026, después de la ejecución."
+  },
+  {
+   "kind": "text",
+   "en": "Our words: \"supported\", \"unresolved\" and \"not supported\" are the outcome classes the protocol set before the run. A \"bar\" is the value an estimate's interval had to clear. \"Aging alone\" is what the 2013–16 spending rates by age would predict for a later mix of ages; \"fixed mix\" is the reverse, later rates at the 2013–16 mix of ages; the \"residual\" is actual minus aging alone. \"Territory\" is our own grouping of research areas.",
+   "tr": "Nuestras palabras: «respaldada», «sin resolver» y «no respaldada» son las clases de resultado que el protocolo fijó antes de la ejecución. Un «umbral» es el valor que debía superar el intervalo de una estimación. «Solo envejecimiento» es lo que predecirían las tasas de gasto de 2013–16 por edad para una mezcla de edades posterior; «mezcla fija» es lo contrario: tasas posteriores con la mezcla de edades de 2013–16; el «residuo» es la tasa observada menos la tasa que predice el envejecimiento por sí solo. «Territorio» es nuestra propia agrupación de áreas de investigación."
+  },
+  {
+   "kind": "text",
+   "en": "Multiple tests: one protocol with three hypotheses (the third has two conditions). Each was judged against its own bar. No correction for multiple tests was made, and each interval is a 95% interval on its own. The 27 specifications are point estimates, not 27 tests.",
+   "tr": "Pruebas múltiples: un protocolo con tres hipótesis (la tercera tiene dos condiciones). Cada una se juzgó frente a su propio umbral. No se hizo ninguna corrección por pruebas múltiples, y cada intervalo es un intervalo del 95 % por sí solo. Las 27 especificaciones son estimaciones puntuales, no 27 pruebas."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Monetary structure · Study · Every output of 1,000 sats or more, blocks 0 to 979,718 (December 11, 2026); quarterly 2012–2026; test windows 2013–16 (base), 2016–17, 2023–25 · Data from our own full node",
+   "tr": "Territorio: Estructura monetaria · Estudio · Todas las salidas de 1000 sats o más, bloques 0 a 979 718 (11 de diciembre de 2026); trimestral 2012–2026; periodos de prueba 2013–16 (base), 2016–17, 2023–25 · Datos de nuestro propio nodo completo"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read the intervals:</b> circular moving-block bootstrap of quarters (blocks of 2), 2,000 resamples, percentile intervals. The primary code also draws the 2020–22 window inside the same seeded loop (outside review finding 3); a check drawing only the three specified windows changed the v1 intervals by less than 0.01. The early window yields only four two-quarter blocks per draw, and the base and early windows share 2016. These intervals show dependence on particular quarters; the data are every output. H3 depends on the block length: condition (a)'s lower bound is 0.063 with one-quarter blocks, 0.052 with the frozen two-quarter blocks and 0.042 with four-quarter blocks, which would read unresolved; condition (b)'s lower bound stays between 0.135 and 0.140. The frozen rule (two-quarter blocks) governs the verdict, so H3 is supported, narrowly; it is not robust to this choice. It also moves with the random draws: a second implementation of the frozen rule, using different random draws, put condition (a)'s lower bound between about 0.045 and 0.052.",
+   "tr": "<b>Cómo leer los intervalos:</b> bootstrap circular de bloques móviles de trimestres (bloques de 2), 2000 remuestreos, intervalos de percentiles. El código principal también extrae muestras del periodo 2020–22 dentro del mismo bucle con semilla (hallazgo 3 de la revisión externa); una comprobación que solo extrajo muestras de los tres periodos especificados cambió los intervalos de v1 en menos de 0.01. El periodo temprano da solo cuatro bloques de dos trimestres por extracción, y los periodos de base y temprano comparten 2016. Estos intervalos muestran la dependencia de trimestres concretos; los datos son todas las salidas. H3 depende de la longitud del bloque: el límite inferior de la condición (a) es 0.063 con bloques de un trimestre, 0.052 con los bloques congelados de dos trimestres y 0.042 con bloques de cuatro trimestres, lo que se leería como sin resolver; el límite inferior de la condición (b) se mantiene entre 0.135 y 0.140. La regla congelada (bloques de dos trimestres) rige el veredicto, así que H3 está respaldada, por poco; no es robusta frente a esta elección. También varía con los sorteos aleatorios: una segunda implementación de la regla congelada, con otros sorteos aleatorios, situó el límite inferior de la condición (a) entre aproximadamente 0.045 y 0.052."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Validation limits:</b> the scan's terminal balances were compared with a UTXO snapshot at block 979,718, by creation bin, size and coinbase flag. That comparison cannot test which quarter an output was assigned to, skips blank snapshot cells (about 3.6 million BTC of the scan total is not compared), and 2,776 keys differ (the scan's <code>validation_ok</code> field counts differences; it is not a pass). Quarter boundaries were found from block header times, which are not always in height order, and missing previous outputs are skipped rather than counted. The stock totals were not checked against issuance at each quarter start; that check, made after publication, found the 2009 loader error. A node-level reconciliation of quarter boundaries, previous outputs and the full snapshot is still outstanding; if it changes anything material, a new version follows.",
+   "tr": "<b>Límites de la validación:</b> los saldos finales del análisis se compararon con una instantánea del conjunto UTXO en el bloque 979 718, por intervalo de creación, tamaño y un indicador de si la salida procedía de una transacción coinbase (la transacción que recoge la recompensa del bloque). Esa comparación no puede comprobar a qué trimestre se asignó una salida, omite las celdas vacías de la instantánea (unos 3.6 millones de BTC del total del análisis no se comparan), y difieren 2776 claves (el campo <code>validation_ok</code> del análisis cuenta diferencias; no es un aprobado). Los límites de los trimestres se determinaron a partir de los sellos de tiempo de las cabeceras de bloque, sellos que no siempre siguen el orden de altura de los bloques, y las salidas previas que faltan se omiten en lugar de contarse. Los totales del stock no se contrastaron con la emisión en cada inicio de trimestre; esa comprobación, hecha después de la publicación, reveló que el cargador no había restado lo gastado en 2009. Sigue pendiente una conciliación a nivel de nodo de los límites de los trimestres, las salidas previas y la instantánea completa; si cambia algo importante, habrá una nueva versión."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not blind:</b> the primary yearly series had been tabulated while exploring, and the thresholds were set after that. The alternative specifications and the intervals were new to the run, not new historical data. 2026 is descriptive.",
+   "tr": "<b>No a ciegas:</b> la serie anual principal se había tabulado durante la exploración, y los umbrales se fijaron después. Las especificaciones alternativas y los intervalos eran nuevos en la ejecución, no datos históricos nuevos. 2026 es descriptivo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Grid:</b> the minimum size barely matters, so the 27 specifications are effectively nine; they are point estimates, not interval tests, and not independent replications.",
+   "tr": "<b>Rejilla:</b> el tamaño mínimo apenas importa, así que las 27 especificaciones son en la práctica nueve; son estimaciones puntuales, no pruebas con intervalos, ni replicaciones independientes."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Output movement, not economic transfers;</b> UTXO age, not holding time; existing stock only.",
+   "tr": "<b>Movimiento de salidas, no transferencias económicas;</b> edad de los UTXO, no tiempo de tenencia; solo el stock existente."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "Hallazgos y su estado"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "Cada conclusión principal tiene un identificador permanente, para poder citarla y seguirla. El tipo indica qué clase de afirmación es: una observación cuenta lo que muestra la cadena, una clasificación agrupa los resultados en categorías según reglas fijadas de antemano, una inferencia va más allá de los recuentos mediante una comprobación estadística, y una interpretación propone una lectura del patrón. El estado solo cambia cuando evidencia posterior replica, matiza o contradice un hallazgo; este informe nunca se reescribe."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>In 2023–25, outputs under 0.01 BTC were spent +0.18 times a year more often than outputs of the same ages were in 2013–16 (+0.10 to +0.28); the gap to the larger of the two other size classes was +0.22 (+0.14 to +0.33).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">Hallazgo 1</a> · Observación · <b>Respaldado</b></span><br>En 2023–25, las salidas de menos de 0.01 BTC se gastaron +0.18 veces al año más a menudo que las salidas de las mismas edades en 2013–16 (+0.10 a +0.28); la diferencia respecto al mayor de los residuos de las otras dos clases de tamaño fue +0.22 (+0.14 a +0.33)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>Value-weighted spending velocity of the existing stock averaged about 0.99 a year in 2016–17 and 0.63 in 2023–25; outputs four or more years old held 21% of its value in 2016 and 39% in 2025.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">Hallazgo 2</a> · Observación · <b>Respaldado</b></span><br>La velocidad de gasto ponderada por valor del stock existente promedió alrededor de 0.99 al año en 2016–17 y 0.63 en 2023–25; las salidas de cuatro o más años tenían el 21 % del valor de ese stock en 2016 y el 39 % en 2025."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 3</a> · Classification · <b>Unresolved</b></span><br>Aging alone predicts 0.54 (0.39–0.96) of the 2016–17 to 2023–25 fall in value velocity; the bar (lower bound at least 0.5) is not met and not contradicted; at or above half in 12 of 27 specifications.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">Hallazgo 3</a> · Clasificación · <b>Sin resolver</b></span><br>El envejecimiento por sí solo predice 0.54 (0.39–0.96) de la caída de la velocidad en valor de 2016–17 a 2023–25; el umbral (límite inferior de al menos 0.5) ni se cumple ni se contradice; la mitad o más en 12 de 27 especificaciones."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N2\">Finding 4</a> · Classification · <b>Unresolved</b></span><br>At the 2013–16 age mix, value velocity in 2023–25 is 0.82 (0.68–0.99) of its 2016–17 level; neither &quot;no material fall&quot; (at least 0.75) nor &quot;material fall&quot; is established.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N2\">Hallazgo 4</a> · Clasificación · <b>Sin resolver</b></span><br>Con la mezcla de edades de 2013–16, la velocidad en valor de 2023–25 es 0.82 (0.68–0.99) de su nivel de 2016–17; no se ha establecido ni la ausencia de una caída relevante (al menos 0.75) ni la existencia de una caída relevante."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">Finding 5</a> · Interpretation · <b>Supported</b></span><br>Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts moved the aging share from 0.74 (supported) to 0.54 (unresolved): the economic reading of the value result depends on this measurement choice.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">Hallazgo 5</a> · Interpretación · <b>Respaldado</b></span><br>Fechar las salidas al inicio de su intervalo de 1000 bloques, en lugar de exactamente en los inicios de trimestre, hizo pasar la proporción atribuible al envejecimiento de 0.74 (respaldada) a 0.54 (sin resolver): la lectura económica del resultado en valor depende de esta decisión de medición."
+  },
+  {
+   "kind": "text",
+   "en": "What the blockchain can't tell us",
+   "tr": "Lo que la cadena de bloques no puede decirnos"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coins, not people.</b> It covers coins that already exist, not all bitcoin movement. Moving coins is not the same as paying someone: moves between one owner's own wallets, change and the gathering of coins together all count. Work that traces coins to exchanges suggests most movement on the chain is of this kind: <a href=\"https://www.nber.org/papers/w29396\">Makarov and Schoar</a> (2021) estimated that about 90% of Bitcoin's on-chain volume is not tied to economically meaningful transactions.",
+   "tr": "<b>Monedas, no personas.</b> Abarca las monedas que ya existen, no todo el movimiento de bitcoin. Mover monedas no es lo mismo que pagar a alguien: cuentan los movimientos entre billeteras de un mismo dueño, las salidas de cambio de las transacciones y la consolidación de monedas. La investigación que rastrea las monedas hasta las plataformas de compraventa de criptomonedas sugiere que la mayor parte del movimiento en la cadena es de este tipo: <a href=\"https://www.nber.org/papers/w29396\">Makarov y Schoar</a> (2021) estimaron que alrededor del 90 % del volumen de Bitcoin registrado en la cadena no está ligado a transacciones con relevancia económica."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A coin's age is not a holding period.</b> A coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held.",
+   "tr": "<b>La edad de una moneda no es un periodo de tenencia.</b> Una moneda movida entre billeteras de un mismo dueño vuelve a empezar con edad cero, y la cadena no muestra cuánto tiempo tuvo alguien bitcoin en su poder."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lost coins.</b> Lost coins stay in the count and look like very old coins that are never spent; we cannot pick them out.",
+   "tr": "<b>Monedas perdidas.</b> Las monedas perdidas siguen en el recuento y parecen monedas muy viejas que nunca se gastan; no podemos identificarlas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out.</b> Coins under 1,000 sats are left out, and payments on second layers such as the Lightning Network do not appear.",
+   "tr": "<b>Lo que queda fuera.</b> Las monedas de menos de 1000 sats quedan fuera, y los pagos en segundas capas como la Lightning Network (una red de pagos que funciona fuera de la cadena) no aparecen."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not a blind test.</b> We had looked at the main yearly figures while exploring, before we set the tests. What was new in the final run were the other ways of running it and the ranges. Figures for 2026 run to December 11 and describe a partial year.",
+   "tr": "<b>No es una prueba a ciegas.</b> Habíamos visto las principales cifras anuales mientras explorábamos, antes de fijar las pruebas. Lo nuevo en la ejecución final fueron las demás formas de ejecutarla y los intervalos. Las cifras de 2026 llegan hasta el 11 de diciembre y describen un año parcial."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions and rules",
+   "tr": "Definiciones y reglas"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Output (\"coin\"):</b> a transaction output of 1,000 sats or more, from its creation to the transaction that spends it.",
+   "tr": "<b>Salida («moneda»):</b> una salida de transacción de 1000 sats o más, desde su creación hasta la transacción que la gasta."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Age:</b> measured at each quarter start from the start of the output's creation sub-bin (a 1,000-block bin, split at quarter starts), in years of 365.25 days.",
+   "tr": "<b>Edad:</b> medida en cada inicio de trimestre desde el inicio del subintervalo de creación de la salida (un intervalo de 1000 bloques, dividido en los inicios de trimestre), en años de 365.25 días."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reference parameters:</b> base hazards and mix pool stock and spends across the base quarters. A band holding under 0.5% of base stock borrows the next younger band's hazard (8+ years in the primary base). A band with no stock in a quarter gets a zero hazard in that quarter.",
+   "tr": "<b>Parámetros de referencia:</b> las tasas de riesgo y la mezcla de base agregan el stock y lo gastado en los trimestres de base. Una banda con menos del 0.5 % del stock de base toma la tasa de riesgo de la banda inmediatamente más joven; en la base principal, esto se aplica a la banda de 8+ años. Una banda sin stock en un trimestre recibe una tasa de riesgo cero en ese trimestre."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Last quarter:</b> the frozen test scales it by the time of the last 1,000-block bin (December 6, 2026), although its spends run to December 11; the charts and the 2026 row above use December 11 (version 2.1). 2026 is descriptive.",
+   "tr": "<b>Último trimestre:</b> la prueba congelada anualiza su tasa tomando como fin del periodo de exposición la fecha del último intervalo de 1000 bloques (6 de diciembre de 2026), aunque cuenta lo gastado hasta el 11 de diciembre; los gráficos y la fila de 2026 de arriba usan el 11 de diciembre (versión 2.1). 2026 es descriptivo."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Size classes (H3):</b> under 0.01 BTC; 0.01 to under 1 BTC; 1 BTC or more, by the output's own value.",
+   "tr": "<b>Clases de tamaño (H3):</b> menos de 0.01 BTC; de 0.01 a menos de 1 BTC; 1 BTC o más, según el valor de la propia salida."
+  },
+  {
+   "kind": "text",
+   "en": "Data source and extraction",
+   "tr": "Fuente de los datos y extracción"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), every block from 0 to 979,718 (December 11, 2026). No price or other outside data enter the study.",
+   "tr": "<b>Fuente:</b> la cadena de bloques pública de Bitcoin, leída desde un nodo completo con Bitcoin Core (versión 31.1), todos los bloques del 0 al 979 718 (11 de diciembre de 2026). En el estudio no entran precios ni otros datos externos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Extraction:</b> one pass over every transaction. Each output is recorded by the 1,000-block bin it was created in, split exactly at each calendar-quarter start, by its size and by the quarter it was spent in. The stock at each quarter start and the spending during the quarter follow from those records.",
+   "tr": "<b>Extracción:</b> una pasada por todas las transacciones. Cada salida se registra por el intervalo de 1000 bloques en que se creó, dividido exactamente en cada inicio de trimestre natural, por su tamaño y por el trimestre en que se gastó. El stock al inicio de cada trimestre y el gasto durante el trimestre se derivan de esos registros."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out:</b> outputs under 1,000 sats (included in a sensitivity check), and spending from outputs created after the quarter start, which is outside the measure by design.",
+   "tr": "<b>Lo que queda fuera:</b> las salidas de menos de 1000 sats (incluidas en una comprobación de sensibilidad) y el gasto de salidas creadas después del inicio del trimestre, que queda fuera de la medida por diseño."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is published:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">quarter-level totals by age class and size group</a>, which reproduce every result exactly with the published script; the loader-corrected companion; and the first run's totals and output.",
+   "tr": "<b>Lo que se publica:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">totales por trimestre según clase de edad y grupo de tamaño</a>, que reproducen exactamente todos los resultados con el script publicado; el complemento con el cargador corregido; y los totales y el resultado de la primera ejecución."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The scan script</b> is published unchanged (<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#extraction\">cohort_scan_q.py</a>, with <a href=\"/research/extraction/\">how to run it</a>; its SHA-256 is in study.json).",
+   "tr": "<b>El script de análisis</b> se publica sin cambios (<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#extraction\">cohort_scan_q.py</a>, con <a href=\"/research/extraction/\">cómo ejecutarlo</a>; su SHA-256 figura en study.json)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is not published:</b> the bin-level tables (some cells describe a single output) and the validation files. So the test can be rebuilt from the package, and the extraction can be rerun on a full node, but the bin-level tables it wrote are not in the package.",
+   "tr": "<b>Lo que no se publica:</b> las tablas por intervalo (algunas celdas describen una sola salida) y los archivos de validación. Así, la prueba puede reconstruirse a partir del paquete y la extracción puede volver a ejecutarse en un nodo completo, pero las tablas por intervalo que esta generó no están en el paquete."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known gaps in the extraction</b> are listed under \"Validation limits\" above; the node-level reconciliation is still outstanding.",
+   "tr": "<b>Las lagunas conocidas de la extracción</b> figuran en «Límites de la validación», más arriba; la conciliación a nivel de nodo sigue pendiente."
+  },
+  {
+   "kind": "text",
+   "en": "The test, fixed before it was run",
+   "tr": "La prueba, fijada antes de ejecutarla"
+  },
+  {
+   "kind": "text",
+   "en": "In the research files this is protocol P016c.",
+   "tr": "En los archivos de investigación esto es el protocolo P016c."
+  },
+  {
+   "kind": "text",
+   "en": "Hypothesis (fixed before the run)",
+   "tr": "Hipótesis (fijada antes de la ejecución)"
+  },
+  {
+   "kind": "text",
+   "en": "Exact quarter starts (this version)",
+   "tr": "Inicios exactos de trimestre (esta versión)"
+  },
+  {
+   "kind": "text",
+   "en": "First run (bin-start proxy)",
+   "tr": "Primera ejecución (aproximación por inicio de intervalo)"
+  },
+  {
+   "kind": "text",
+   "en": "H1: share of the 2016–17 → 2023–25 fall in value velocity predicted by aging alone. Supported if lower 95% bound ≥ 0.5; not supported if upper bound &lt; 0.5; otherwise unresolved. Robust if point ≥ 0.5 in at least 18 of 27 specifications",
+   "tr": "H1: proporción de la caída de la velocidad en valor de 2016–17 → 2023–25 que predice solo el envejecimiento. Respaldada si el límite inferior del intervalo del 95 % es ≥ 0.5; no respaldada si el límite superior es &lt; 0.5; en otro caso, sin resolver. Robusta si la estimación puntual es ≥ 0.5 en al menos 18 de 27 especificaciones"
+  },
+  {
+   "kind": "text",
+   "en": "0.54 (0.39–0.96); 12/27; <b>unresolved</b>, not robust",
+   "tr": "0.54 (0.39–0.96); 12/27; <b>sin resolver</b>, no robusta"
+  },
+  {
+   "kind": "text",
+   "en": "0.74 (0.63–0.88); 24/27; supported",
+   "tr": "0.74 (0.63–0.88); 24/27; respaldada"
+  },
+  {
+   "kind": "text",
+   "en": "H2: fixed-mix value velocity, 2023–25 ÷ 2016–17. \"No material fall\" if lower bound ≥ 0.75; \"material fall\" if upper bound &lt; 0.75; otherwise unresolved",
+   "tr": "H2: velocidad en valor con mezcla fija, 2023–25 ÷ 2016–17. «Ninguna caída relevante» si el límite inferior es ≥ 0.75; «caída relevante» si el límite superior es &lt; 0.75; en otro caso, sin resolver"
+  },
+  {
+   "kind": "text",
+   "en": "0.82 (0.68–0.99); 27/27 (points only); <b>unresolved</b>",
+   "tr": "0.82 (0.68–0.99); 27/27 (solo estimaciones puntuales); <b>sin resolver</b>"
+  },
+  {
+   "kind": "text",
+   "en": "0.85 (0.79–0.92); supported",
+   "tr": "0.85 (0.79–0.92); respaldada"
+  },
+  {
+   "kind": "text",
+   "en": "H3: (a) count residual 2023–25 ≥ 0.05; (b) residual of outputs &lt; 0.01 BTC exceeds the larger of the 0.01–1 BTC and 1+ BTC residuals by ≥ 0.05. Supported if both lower bounds ≥ 0.05; not supported if either upper bound &lt; 0.05; otherwise unresolved",
+   "tr": "H3: (a) residuo de la velocidad calculada por recuento de salidas 2023–25 ≥ 0.05; (b) el residuo de las salidas &lt; 0.01 BTC supera al mayor de los residuos de 0.01–1 BTC y 1+ BTC en ≥ 0.05. Respaldada si ambos límites inferiores son ≥ 0.05; no respaldada si alguno de los límites superiores es &lt; 0.05; en otro caso, sin resolver"
+  },
+  {
+   "kind": "text",
+   "en": "(a) +0.13 (+0.05 to +0.21) pass; (b) +0.22 (+0.14 to +0.33) pass; <b>supported</b>",
+   "tr": "(a) +0.13 (+0.05 a +0.21) se cumple; (b) +0.22 (+0.14 a +0.33) se cumple; <b>respaldada</b>"
+  },
+  {
+   "kind": "text",
+   "en": "(a) +0.14; (b) +0.29; supported",
+   "tr": "(a) +0.14; (b) +0.29; respaldada"
+  },
+  {
+   "kind": "text",
+   "en": "For a quarter, with age bands a, stock s<sub>a</sub> at the quarter start, its share w<sub>a</sub> of all stock, and the annualised spending rate h<sub>a</sub> = 4 × spent<sub>a</sub> ÷ s<sub>a</sub>:",
+   "tr": "Para un trimestre, con bandas de edad a, stock s<sub>a</sub> al inicio del trimestre, su proporción w<sub>a</sub> de todo el stock y la tasa de gasto anualizada h<sub>a</sub> = 4 × gastado<sub>a</sub> ÷ s<sub>a</sub>:"
+  },
+  {
+   "kind": "text",
+   "en": "Window figures are averages over quarters: 16 quarters in the base period 2013–16, 8 in 2016–17 and 12 in 2023–25. The data are every output of 1,000 sats or more, not a sample; the intervals come from resampling those quarters in blocks of two (2,000 resamples) and say how much a figure depends on particular quarters. With only 8 quarters in the early window, each resample of it draws four blocks.",
+   "tr": "Las cifras por periodo son promedios de trimestres: 16 trimestres en el periodo base 2013–16, 8 en 2016–17 y 12 en 2023–25. Los datos son todas las salidas de 1000 sats o más, no una muestra; los intervalos provienen de remuestrear esos trimestres en bloques de dos (2000 remuestreos) e indican cuánto depende una cifra de trimestres concretos. Con solo 8 trimestres en el periodo inicial, cada remuestreo de este extrae cuatro bloques."
+  },
+  {
+   "kind": "text",
+   "en": "Value velocity by window (exact quarter starts)",
+   "tr": "Velocidad en valor por periodo (inicios exactos de trimestre)"
+  },
+  {
+   "kind": "text",
+   "en": "Window",
+   "tr": "Periodo"
+  },
+  {
+   "kind": "text",
+   "en": "Actual",
+   "tr": "Real"
+  },
+  {
+   "kind": "text",
+   "en": "Aging alone",
+   "tr": "Solo envejecimiento"
+  },
+  {
+   "kind": "text",
+   "en": "Fixed 2013–16 age mix",
+   "tr": "Mezcla de edades fija de 2013–16"
+  },
+  {
+   "kind": "text",
+   "en": "Residual",
+   "tr": "Residuo"
+  },
+  {
+   "kind": "text",
+   "en": "2020–22 (reported)",
+   "tr": "2020–22 (informado)"
+  },
+  {
+   "kind": "text",
+   "en": "2026 to December 11 (descriptive)",
+   "tr": "2026 hasta el 11 de diciembre (descriptivo)"
+  },
+  {
+   "kind": "text",
+   "en": "The 2026 row is corrected in version 2.1: the last quarter's spends run to block 979,718 (December 11), and its exposure now ends at December 11, 01:44 UTC, the time of the latest earlier block we could verify; block 979,718 came later that day, so the last quarter's rate may be up to about 1% too high. The frozen output, which ended exposure on December 6, gave 0.66, 0.63, 0.92 and +0.04; the test windows end in 2025 and are not affected. Window figures are averages of annualised quarterly rates, not one stock followed through a year. Under the first run's proxy the same windows read 1.85 and 1.06: the proxy roughly doubled the level by counting fast-cycling outputs created just after each quarter start.",
+   "tr": "La fila de 2026 se corrigió en la versión 2.1: el gasto del último trimestre llega hasta el bloque 979 718 (11 de diciembre), y su exposición termina ahora el 11 de diciembre a las 01:44 UTC, la hora del último bloque anterior que pudimos verificar; el bloque 979 718 llegó más tarde ese día, así que la tasa del último trimestre puede ser hasta alrededor de un 1 % demasiado alta. El resultado congelado, que terminaba la exposición el 6 de diciembre, daba 0.66, 0.63, 0.92 y +0.04; los periodos de prueba terminan en 2025 y no se ven afectados. Las cifras por periodo son promedios de tasas trimestrales anualizadas, no un mismo stock seguido durante un año. Con la aproximación de la primera ejecución, los mismos periodos daban 1.85 y 1.06: la aproximación aproximadamente duplicaba el nivel al contar salidas creadas justo después de cada inicio de trimestre y gastadas poco después de su creación."
+  },
+  {
+   "kind": "text",
+   "en": "Correction history",
+   "tr": "Historial de correcciones"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Versions:</b> this page is version 2.4: version 2, built on the exact quarter-start data, with the corrections listed below (2.1), the literature added in 2.2 and the \"What survives the alternatives\" table added in 2.3. Version 1 was the preview built on the first run (bin-start proxy); it was never published, and its text and output are kept in the materials. The protocol, P016c, is one version, frozen on December 12, 2026, and unchanged: the correction changed the data, not the test.",
+   "tr": "<b>Versiones:</b> esta página es la versión 2.4: la versión 2, construida con los datos exactos de inicio de trimestre, con las correcciones que se indican abajo (2.1), la literatura añadida en 2.2 y la tabla «Qué sobrevive a las alternativas» añadida en 2.3. La versión 1 fue la vista previa construida con la primera ejecución (aproximación por inicio de intervalo); nunca se publicó, y su texto y resultado se conservan en los materiales. El protocolo, P016c, es una sola versión, congelado el 12 de diciembre de 2026 y sin cambios: la corrección cambió los datos, no la prueba."
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026: P016c frozen and run once on the bin-start proxy: H1, H2, H3 supported. Output kept unchanged (materials, data/v1-proxy).",
+   "tr": "12 de diciembre de 2026: P016c congelado y ejecutado una vez con la aproximación por inicio de intervalo: H1, H2 y H3 respaldadas. Resultado conservado sin cambios (materiales, data/v1-proxy)."
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026: outside review study-16-v1-r1 (17 findings; finding 11: quarter-start membership). A pre-check dropping the straddling bin moved H1 to 0.52. We chose an exact rescan; every bin was split at each quarter start (validation identical to the original scan). The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. Result: H1 and H2 unresolved, H3 supported. A labeled variant also deducting 2009 spends changed nothing material (H1 0.54, H2 0.81).",
+   "tr": "13 de diciembre de 2026: revisión externa study-16-v1-r1 (17 hallazgos; hallazgo 11: qué salidas se incluyeron en el stock al inicio del trimestre). Una comprobación previa que eliminaba el intervalo que cruza el límite llevó H1 a 0.52. Elegimos un nuevo análisis exacto; cada intervalo se dividió en cada inicio de trimestre (validación idéntica a la del análisis original). El mismo código congelado se volvió a ejecutar sobre los datos corregidos de inicio de trimestre. Fue una corrección de los datos de entrada, no un cambio del protocolo, las hipótesis, los umbrales ni los periodos de prueba. Resultado: H1 y H2 sin resolver, H3 respaldada. Una variante etiquetada que además descontaba lo gastado en 2009 no cambió nada importante (H1 0.54, H2 0.81)."
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026, version 2.1: an outside AI methods review and a separate red-team check of the corrected data, scan code and rerun both found that the frozen loader never deducted spends made in 2009, so every published stock from 2010 includes 352,633 BTC (2,887 outputs) already spent and exceeds scheduled issuance. The frozen output is kept unchanged; a loader-corrected companion (data and output) is published beside it: H1 0.542, H2 0.815, H3(a) +0.128 (lower bound 0.0522), no verdict changed. The reviews also showed that H3 passes narrowly and depends on the bootstrap block length, that the snapshot check does not establish quarter membership, and that the last quarter's exposure ended three days before its spends. All are disclosed above; the 2026 descriptive figures and charts now end on December 11. Protocol, hypotheses, thresholds and test windows unchanged.",
+   "tr": "13 de diciembre de 2026, versión 2.1: una revisión externa por IA de los métodos y una comprobación aparte de equipo rojo de los datos corregidos, el código del análisis y la nueva ejecución encontraron ambas que el cargador congelado nunca restó lo gastado en 2009, así que cada stock publicado desde 2010 incluye 352 633 BTC (2887 salidas) ya gastados y supera la emisión programada. El resultado congelado se conserva sin cambios; a su lado se publica un complemento con el cargador corregido (datos y resultado): H1 0.542, H2 0.815, H3(a) +0.128 (límite inferior 0.0522), sin que cambie ningún veredicto. Las revisiones también mostraron que H3 supera la prueba por poco y depende de la longitud de los bloques del bootstrap, que la comprobación con la instantánea no establece la pertenencia a cada trimestre y que el periodo de exposición del último trimestre terminaba tres días antes de la fecha hasta la que se contó lo gastado. Todo ello se declara arriba; las cifras descriptivas y los gráficos de 2026 terminan ahora el 11 de diciembre. Protocolo, hipótesis, umbrales y periodos de prueba sin cambios."
+  },
+  {
+   "kind": "text",
+   "en": "Why the numbers changed before publication",
+   "tr": "Por qué cambiaron las cifras antes de la publicación"
+  },
+  {
+   "kind": "text",
+   "en": "Our first run placed each coin's creation only roughly, to within about a week. Some coins created just after a three-month period began were counted as if they already existed at its start, along with their quick spending. That made the slowdown look bigger and more clearly due to older coins: about three quarters. When we counted exactly which coins existed at the start of each period, the share fell to about half, and the result became unresolved. The small-coin finding held. The test itself and the code that runs it did not change; only the input data did. We publish both runs; the details are in \"Methods and full results\" below. How carefully coins are counted changed the economic reading, which is why we report it here rather than in a footnote.",
+   "tr": "Nuestra primera ejecución situaba la creación de cada moneda solo de forma aproximada, con un margen de alrededor de una semana. Algunas monedas creadas justo después del inicio de un periodo de tres meses se contaron como si ya existieran al comienzo, y también se contó su gasto rápido. Eso hacía que la desaceleración pareciera mayor y más claramente atribuible a la mayor edad de las monedas: unas tres cuartas partes. Cuando contamos exactamente qué monedas existían al inicio de cada periodo, la proporción bajó a aproximadamente la mitad y el resultado quedó sin resolver. El hallazgo de las monedas pequeñas se mantuvo. La prueba en sí y el código que la ejecuta no cambiaron; solo cambiaron los datos de entrada. Publicamos ambas ejecuciones; los detalles están en «Métodos y resultados completos», más abajo. El cuidado con que se cuentan las monedas cambió la lectura económica, y por eso lo contamos aquí y no en una nota al pie."
+  },
+  {
+   "kind": "text",
+   "en": "After publication, two checks of the corrected data found a second error. Coins already spent in 2009 had never been taken out of the starting totals. So every total from 2010 on included 352,633 bitcoin that had already been spent, which put those totals above the bitcoin issued by then. Taking them out moves the share explained by older coins from 0.539 to 0.542, and the value spent in a year moves from 0.99 to 1.01 in 2016–17 and from 0.63 to 0.64 in 2023–25. No verdict changes. The original run stays as published, and the corrected totals are published beside it. We also found that the figures for 2026 had counted spending to December 11 but divided it by a period ending December 6; they are corrected below.",
+   "tr": "Después de la publicación, dos comprobaciones de los datos corregidos hallaron un segundo error. Las monedas ya gastadas en 2009 nunca se habían quitado de los totales iniciales. Así, cada total desde 2010 incluía 352 633 bitcoin que ya se habían gastado, lo que situaba esos totales por encima del bitcoin emitido hasta entonces. Al quitarlos, la proporción explicada por las monedas más viejas pasa de 0.539 a 0.542, y el valor gastado en un año pasa de 0.99 a 1.01 en 2016–17 y de 0.63 a 0.64 en 2023–25. Ningún veredicto cambia. La ejecución original se mantiene tal como se publicó, y los totales corregidos se publican junto a ella. También hallamos que las cifras de 2026 habían contado el gasto hasta el 11 de diciembre pero lo habían dividido por un periodo que terminaba el 6 de diciembre; se corrigen más abajo."
+  },
+  {
+   "kind": "text",
+   "en": "Sensitivity: 27 specifications",
+   "tr": "Sensibilidad: 27 especificaciones"
+  },
+  {
+   "kind": "text",
+   "en": "Age bands {first quarter separate (primary: under 3 months, 3–12 months, 1–2, 2–4, 4–8, 8+ years); alternative (under 6 months, 6–12 months, 1–3, 3–5, 5–8, 8+ years); one under-one-year band (under 1, 1–2, 2–4, 4–8, 8+ years)} × minimum size {1,000 sats; 10,000 sats; all outputs} × base period {2013–16; 2012–15; 2014–17}. H1 share: 53%–60%, 47%–51%, 37%–43%. H2 ratio: 0.81–0.82, 0.78–0.79, 0.76–0.77. With 2015–17 as the early window, the H1 share is 72%: the early window also matters.",
+   "tr": "Bandas de edad {primer trimestre aparte (principal: menos de 3 meses, 3–12 meses, 1–2, 2–4, 4–8, 8+ años); alternativa (menos de 6 meses, 6–12 meses, 1–3, 3–5, 5–8, 8+ años); una banda de menos de un año (menos de 1, 1–2, 2–4, 4–8, 8+ años)} × tamaño mínimo {1000 sats; 10 000 sats; todas las salidas} × periodo de base {2013–16; 2012–15; 2014–17}. Proporción H1: 53 %–60 %, 47 %–51 %, 37 %–43 %. Cociente H2: 0.81–0.82, 0.78–0.79, 0.76–0.77. Con 2015–17 como periodo temprano, la proporción H1 es del 72 %: el periodo temprano también importa."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "Qué aporta a trabajos anteriores"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/\">Glassnode's 2024 analysis</a> estimated how the chance of a coin being spent falls with its age. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8989952/\">Liu, Zhang and Zhao (2022)</a> built cohort tables of Bitcoin outputs and a velocity definition, and <a href=\"https://www.unchained.com/blog/geology-of-lost-coins\">Unchained's \"geology\" of coin ages</a> tracked the stock's aging. <a href=\"https://arxiv.org/abs/2607.03124\">Open Bitcoin Metrics</a> publishes spent value by age band. <b>Economics of on-chain activity.</b> <a href=\"https://www.nber.org/papers/w29396\">Makarov and Schoar</a> (2021) linked Bitcoin's chain to exchanges and other intermediaries: about 90% of on-chain volume is not tied to economically meaningful transactions, about 75% of the real volume is linked to exchanges or similar intermediaries, and at the end of 2020 intermediaries held about 5.5 million BTC against about 8.5 million held by individuals. They did not decompose velocity by coin age. Their results support two cautions on this page: spending velocity is coin movement, not economic transfer, and coin age is not how long anyone held bitcoin, since much of the stock sits with intermediaries whose internal moves reset or preserve age for reasons unrelated to saving. Among the work we read, none applies reference-based age standardization to the long-run fall in velocity of eligible quarter-start outputs; the method is <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa's (1955)</a>. What this study adds is that application, its sensitivity to age grouping and dating, and the separate count result.",
+   "tr": "<a href=\"https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/\">El análisis de Glassnode de 2024</a> estimó cómo baja con la edad la probabilidad de que una moneda se gaste. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8989952/\">Liu, Zhang y Zhao (2022)</a> construyeron tablas de cohortes de salidas de Bitcoin y una definición de velocidad, y <a href=\"https://www.unchained.com/blog/geology-of-lost-coins\">el trabajo de Unchained sobre la «geología» de las edades de las monedas</a> siguió el envejecimiento del stock. <a href=\"https://arxiv.org/abs/2607.03124\">Open Bitcoin Metrics</a> publica el valor gastado por banda de edad. <b>Economía de la actividad en la cadena.</b> <a href=\"https://www.nber.org/papers/w29396\">Makarov y Schoar</a> (2021) vincularon la cadena de Bitcoin con plataformas de compraventa de criptomonedas y otros intermediarios: alrededor del 90 % del volumen registrado en la cadena no está ligado a transacciones con relevancia económica, alrededor del 75 % del volumen real está vinculado a estas plataformas o a intermediarios similares, y a finales de 2020 los intermediarios tenían unos 5.5 millones de BTC frente a unos 8.5 millones en manos de particulares. No descompusieron la velocidad por edad de las monedas. Sus resultados respaldan dos advertencias de esta página: la velocidad de gasto es movimiento de monedas, no transferencia económica, y la edad de una moneda no es el tiempo que alguien conservó bitcoin, ya que gran parte del stock está en manos de intermediarios cuyos movimientos internos reinician o conservan la edad por razones que no tienen que ver con el ahorro. Entre los trabajos que leímos, ninguno aplica la estandarización por edad basada en una referencia a la caída a largo plazo de la velocidad de gasto de las salidas que cumplían los criterios del estudio y ya existían al inicio de cada trimestre; el método es el de <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa (1955)</a>. Lo que aporta este estudio es esa aplicación, su sensibilidad a la agrupación por edad y al fechado, y el resultado separado sobre la frecuencia de gasto calculada por recuento de monedas."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/\">Glassnode</a> measured how the chance of a coin being spent falls as it gets older. <a href=\"https://www.unchained.com/blog/geology-of-lost-coins\">Unchained</a> described how coins on Bitcoin have aged over time. This study compares coins of the same age across Bitcoin's history. It finds that how much of the slowdown comes from older coins cannot yet be pinned down (about half, with a wide range). It shows that small coins are spent more often than coins of the same age used to be. It also documents how much counting coins exactly changes the answer.",
+   "tr": "<a href=\"https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/\">Glassnode</a> midió cómo disminuye la probabilidad de que una moneda se gaste a medida que envejece. <a href=\"https://www.unchained.com/blog/geology-of-lost-coins\">Unchained</a> describió cómo han envejecido las monedas de Bitcoin con el tiempo. Este estudio compara monedas de la misma edad a lo largo de la historia de Bitcoin. Encuentra que cuánto de la desaceleración procede de monedas más viejas todavía no puede precisarse (alrededor de la mitad, con un rango amplio). Muestra que las monedas pequeñas se gastan más a menudo de lo que se gastaban las monedas de la misma edad. También documenta cuánto cambia la respuesta el contar las monedas con exactitud."
+  },
+  {
+   "kind": "text",
+   "en": "Less spending, or older coins?",
+   "tr": "¿Menos gasto de bitcoin, o monedas de bitcoin más viejas?"
+  },
+  {
+   "kind": "text",
+   "en": "You may have read that bitcoin is changing hands less and less. <a href=\"https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/\">CryptoSlate's 2024 report</a>, for example, said bitcoin's \"velocity\", a measure of how often money moves, had hit a 12-year low. It read that as people holding on to their bitcoin. That is not the measure we test here. It divides all bitcoin moved in a year by all bitcoin in existence, and this study does not check that figure. We ask a narrower question about the bitcoin that already exists.",
+   "tr": "Quizá haya leído que el bitcoin cambia de manos cada vez menos. <a href=\"https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/\">El informe de CryptoSlate de 2024</a>, por ejemplo, decía que la «velocidad» del bitcoin, una medida de la frecuencia con que se mueve el dinero, había tocado su mínimo en 12 años, y lo interpretaba como que la gente conserva su bitcoin. Esa no es la medida que ponemos a prueba aquí: divide todo el bitcoin movido en un año entre todo el bitcoin existente, y este estudio no comprueba esa cifra. Nos hacemos una pregunta más acotada sobre el bitcoin que ya existe."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin is not held as one balance but as separate pieces, which we call <b>coins</b>. Each coin is created by one transaction and used up whole by a later one. (Technically, a coin is an \"unspent transaction output\".) New coins tend to be spent quickly; old coins rarely move. So when less bitcoin moves, it helps to keep two questions apart. First: are coins of a given age spent more or less often than before? Second: has the stock of coins got older? Older coins are spent less, so the second can slow things down even if the answer to the first is &quot;no change&quot;. To tell the two apart, we compare coins of the same age across the years, using a standard method from population statistics, which separates a change in the mix of a group from a change in how its members behave (<a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa, 1955</a>).",
+   "tr": "El bitcoin no se guarda como un único saldo, sino como piezas separadas, que llamamos <b>monedas</b>. Cada moneda la crea una transacción y la consume entera una posterior. (Técnicamente, una moneda es una «salida de transacción no gastada».) Las monedas nuevas tienden a gastarse rápido; las viejas rara vez se mueven. Por eso, cuando se mueve menos bitcoin, conviene mantener separadas dos preguntas. Primera: ¿se gastan las monedas de una edad dada más o menos a menudo que antes? Segunda: ¿ha envejecido el stock de monedas? Las monedas más viejas se gastan menos, así que la segunda puede frenar el movimiento aunque la respuesta a la primera sea «sin cambios». Para distinguirlas, comparamos monedas de la misma edad a lo largo de los años, con un método estándar de la estadística de poblaciones que separa un cambio en la composición de un grupo de un cambio en cómo se comportan sus miembros (<a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa, 1955</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "What we measure is simple: <b>how often existing coins are spent</b>. At the start of each three-month period (each quarter), we take every coin that exists. We then count how much of its bitcoin is spent during those three months, and turn that into a yearly rate. For example, if bitcoin worth a tenth of those coins is spent during the quarter, the yearly rate is 0.4. At that pace, bitcoin worth 40% of them would be spent in a year. The rate counts how much bitcoin is spent; each coin is still spent only once. We cover every coin of 1,000 sats or more (a sat is a hundred-millionth of a bitcoin) since Bitcoin began. Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement. Moves between one owner's own wallets count as spending.",
+   "tr": "Lo que medimos es sencillo: <b>con qué frecuencia se gastan las monedas existentes</b>. Al comienzo de cada periodo de tres meses (cada trimestre), tomamos todas las monedas que existen, contamos cuánto de su bitcoin se gasta durante esos tres meses y lo convertimos en una tasa anual. Por ejemplo, si durante el trimestre se gasta una décima parte del bitcoin que contienen esas monedas, la tasa anual es 0.4. A ese ritmo, en un año se gastaría el 40 % del bitcoin que contienen esas monedas. La tasa mide la cantidad de bitcoin gastada; aun así, cada moneda se gasta una sola vez. Cubrimos todas las monedas de 1000 sats o más (un sat es la cienmillonésima parte de un bitcoin) desde el inicio de Bitcoin. Las monedas creadas durante el trimestre quedan fuera, así que esto trata del bitcoin que ya estaba ahí, no de todo el movimiento de bitcoin. Los movimientos entre billeteras de un mismo dueño cuentan como gasto."
+  },
+  {
+   "kind": "text",
+   "en": "Small coins are spent more often than before",
+   "tr": "Las monedas pequeñas de bitcoin se gastan más a menudo que antes"
+  },
+  {
+   "kind": "text",
+   "en": "Counting coins one by one, whatever their size, existing coins are spent less often than they used to be. There were about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25 (count rates 0.60 and 0.47, the averages of the yearly \"count_all\" series in outputs/yearly.csv). But that is partly because coins got older. Compared with coins of the same age in 2013–16, small coins are now spent more often, not less.",
+   "tr": "Contando las monedas una por una, sea cual sea su tamaño, las monedas existentes se gastan con menos frecuencia que antes. Por cada 100 monedas, el recuento anual de veces que se gastó una moneda fue de unas 60 en 2016–17 y de unas 47 en 2023–25 (tasas de recuento 0.60 y 0.47, promedios de la serie anual «count_all» de outputs/yearly.csv). Pero eso se debe en parte a que las monedas tenían más edad. En comparación con las monedas de la misma edad en 2013–16, las monedas pequeñas ahora se gastan más a menudo, no menos."
+  },
+  {
+   "kind": "text",
+   "en": "In 2023–25, coins under 0.01 BTC were spent more often than coins of the same age were in 2013–16. That is about one extra spend a year for every five or six coins (+0.18 a year per coin, with a range of +0.10 to +0.28; the estimate changes depending on which quarters are included in the comparison). Coins of 0.01 to under 1 BTC (-0.04, range -0.13 to +0.04) and coins of 1 BTC or more (-0.07, range -0.16 to +0.03) show no change we can tell apart from zero.",
+   "tr": "En 2023–25, las monedas de menos de 0.01 BTC se gastaron más a menudo que las monedas de la misma edad en 2013–16: aproximadamente un gasto adicional al año por cada cinco o seis monedas (+0.18 al año por moneda, con un rango de +0.10 a +0.28; la estimación cambia según qué trimestres se incluyan en la comparación). Las monedas de 0.01 a menos de 1 BTC (-0.04, rango de -0.13 a +0.04) y las de 1 BTC o más (-0.07, intervalo de -0.16 a +0.03) no muestran un cambio que podamos distinguir de cero."
+  },
+  {
+   "kind": "text",
+   "en": "The difference between small coins and the other sizes passed the bar we set before the final run (small coins +0.22 a year ahead of the larger of the other two, range +0.14 to +0.33). We chose that bar after we had seen rough estimates, so this was not a blind prediction. The test also required coins of all sizes together, counted one by one, to be spent at least 0.05 a year more often than their ages alone would predict. That condition passed only just: the low end of its range was 0.052. Had we worked out the range from runs of four quarters instead of two, the low end would have been 0.042, and the result would have been unsettled. A second run with different random draws put that low end between about 0.045 and 0.052. So the small-coin result passed the test we set, but narrowly, and it is not firmly established. This shows that small coins behave differently. It does not show why. Wallets might be gathering small coins together more often. Fees might make them cheaper or dearer to move at different times. Or different kinds of small coins might be created now. These data cannot tell these apart.",
+   "tr": "La diferencia entre las monedas pequeñas y los demás tamaños superó el umbral que fijamos antes de la ejecución final (el residuo de las monedas pequeñas superó en +0.22 al año al mayor de los residuos de las otras dos clases de tamaño, con un rango de +0.14 a +0.33). Elegimos ese umbral después de haber visto estimaciones aproximadas, así que no fue una predicción a ciegas. La prueba también exigía que las monedas de todos los tamaños juntas, contadas una a una, se gastaran al menos 0.05 veces al año más a menudo de lo que predecirían solo sus edades. Esa condición se cumplió solo por poco: el extremo inferior de su rango fue 0.052. Si hubiéramos calculado el intervalo con bloques de cuatro trimestres en lugar de dos, el extremo inferior habría sido 0.042 y el resultado habría quedado sin resolver. Una segunda ejecución con otros sorteos aleatorios situó ese extremo inferior entre aproximadamente 0.045 y 0.052. Así que el resultado de las monedas pequeñas superó la prueba que fijamos, pero por poco, y no está firmemente establecido. Esto muestra que las monedas pequeñas se comportan de forma distinta. No muestra por qué. Puede que las billeteras estén agrupando monedas pequeñas más a menudo, que las comisiones las hagan más baratas o más caras de mover en distintos momentos, o que hoy se creen otros tipos de monedas pequeñas. Estos datos no permiten distinguir entre esas explicaciones."
+  },
+  {
+   "kind": "text",
+   "en": "Less bitcoin moves, and the coins got older",
+   "tr": "Se mueve menos bitcoin, y las monedas envejecieron"
+  },
+  {
+   "kind": "text",
+   "en": "Measured by amount of bitcoin, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together in 2016–17 (0.99 times). In 2023–25 it was about two thirds (0.63 times). Over the same years the coins got older: coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025.",
+   "tr": "Medido por cantidad de bitcoin, el bitcoin gastado cada año de las monedas que ya existían equivalía aproximadamente al valor de todas esas monedas juntas en 2016–17 (0.99 veces). En 2023–25 fue de unos dos tercios (0.63 veces). En esos mismos años las monedas envejecieron: las monedas de cuatro o más años tenían en torno al 21 % del bitcoin de las monedas existentes en 2016 y el 39 % en 2025."
+  },
+  {
+   "kind": "text",
+   "en": "Coins unspent for four years or more now hold more bitcoin",
+   "tr": "Las monedas sin gastar durante cuatro años o más contienen ahora más bitcoin"
+  },
+  {
+   "kind": "text",
+   "en": "Share of existing bitcoin, grouped by how long each coin had not been spent, 2012 to 2026.",
+   "tr": "Proporción del bitcoin existente, agrupada según cuánto tiempo llevaba cada moneda sin gastarse, de 2012 a 2026."
+  },
+  {
+   "kind": "attr",
+   "en": "Chart of layered bands, 2012 to 2026. The share of all bitcoin in coins not spent for four years or more rose from 21% in 2016 to 39% in 2025. These are coins, not people.",
+   "tr": "Gráfico de bandas apiladas, de 2012 a 2026. La proporción de todo el bitcoin en monedas sin gastar durante cuatro años o más subió del 21 % en 2016 al 39 % en 2025. Son monedas, no personas."
+  },
+  {
+   "kind": "text",
+   "en": "8+ years 25%",
+   "tr": "8+ años 25 %"
+  },
+  {
+   "kind": "text",
+   "en": "4–8 years 14%",
+   "tr": "4–8 años 14 %"
+  },
+  {
+   "kind": "text",
+   "en": "2–4 years 11%",
+   "tr": "2–4 años 11 %"
+  },
+  {
+   "kind": "text",
+   "en": "1–2 years 12%",
+   "tr": "1–2 años 12 %"
+  },
+  {
+   "kind": "text",
+   "en": "3–12 months 23%",
+   "tr": "3–12 meses 23 %"
+  },
+  {
+   "kind": "text",
+   "en": "under 3 months 15%",
+   "tr": "menos de 3 meses 15 %"
+  },
+  {
+   "kind": "text",
+   "en": "Coins 4+ years old: 21% of value in 2016, 39% in 2025. Labels: 2026.",
+   "tr": "Monedas de 4+ años: 21 % del valor en 2016, 39 % en 2025. Etiquetas: 2026."
+  },
+  {
+   "kind": "attr",
+   "en": "Chart of layered bands, 2012 to 2026. The share of all bitcoin in coins not spent for four years or more rose from 21% in 2016 to 39% in 2025. These are coins, not people.",
+   "tr": "Gráfico de bandas apiladas, de 2012 a 2026. La proporción de todo el bitcoin en monedas sin gastar durante cuatro años o más subió del 21 % en 2016 al 39 % en 2025. Son monedas, no personas."
+  },
+  {
+   "kind": "text",
+   "en": "8+y 25%",
+   "tr": "8+ a 25 %"
+  },
+  {
+   "kind": "text",
+   "en": "4–8y 14%",
+   "tr": "4–8 a 14 %"
+  },
+  {
+   "kind": "text",
+   "en": "2–4y 11%",
+   "tr": "2–4 a 11 %"
+  },
+  {
+   "kind": "text",
+   "en": "1–2y 12%",
+   "tr": "1–2 a 12 %"
+  },
+  {
+   "kind": "text",
+   "en": "3–12m 23%",
+   "tr": "3–12 m 23 %"
+  },
+  {
+   "kind": "text",
+   "en": "under 3m 15%",
+   "tr": "menos de 3 m 15 %"
+  },
+  {
+   "kind": "text",
+   "en": "4+ years old: 21% (2016), 39% (2025).",
+   "tr": "4+ años: 21 % (2016), 39 % (2025)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each layer is one age group, from coins under three months old at the bottom to coins eight or more years old at the top. The top layers, the oldest coins, grow over time. 2026 is to December 11, a partial year.",
+   "tr": "<b>Cómo leerlo:</b> cada capa es un grupo de edad, desde las monedas de menos de tres meses abajo hasta las monedas de ocho o más años arriba. Las capas superiores, las de las monedas más viejas, crecen con el tiempo. 2026 llega hasta el 11 de diciembre, un año parcial."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar las cifras"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "Año"
+  },
+  {
+   "kind": "text",
+   "en": "under 3 months",
+   "tr": "menos de 3 meses"
+  },
+  {
+   "kind": "text",
+   "en": "3–12 months",
+   "tr": "3–12 meses"
+  },
+  {
+   "kind": "text",
+   "en": "1–2 years",
+   "tr": "1–2 años"
+  },
+  {
+   "kind": "text",
+   "en": "2–4 years",
+   "tr": "2–4 años"
+  },
+  {
+   "kind": "text",
+   "en": "4–8 years",
+   "tr": "4–8 años"
+  },
+  {
+   "kind": "text",
+   "en": "8+ years",
+   "tr": "8+ años"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to December 11)",
+   "tr": "2026 (hasta el 11 de diciembre)"
+  },
+  {
+   "kind": "text",
+   "en": "Share of the value of existing bitcoin held in coins of each age.",
+   "tr": "Proporción del valor del bitcoin existente que está en monedas de cada edad."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Existing coins only; coins, not people.",
+   "tr": "Fuente: The Economic Node. Solo monedas existentes; monedas, no personas."
+  },
+  {
+   "kind": "text",
+   "en": "To see how much of this is just older coins, we made two comparisons. <b>First, aging alone</b> (the second question, about older coins): suppose coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed. Then the yearly rate would have fallen from 0.79 to 0.60, about 54% of the fall that actually happened. <b>Second, the same ages</b> (the first question, about coins of a given age): suppose the mix of coin ages had stayed as it was in 2013–16, and only how often coins of each age were spent had changed. That shows whether coins of the same age are spent less than before. The chart \"Older coins explain part of the slowdown\", in the article, shows both.",
+   "tr": "Para ver cuánto se debe solo a monedas más viejas, hicimos dos comparaciones. <b>Primera, el envejecimiento por sí solo</b> (la segunda pregunta, sobre las monedas más viejas): supongamos que las monedas de cada edad hubieran seguido gastándose exactamente tan a menudo como en 2013–16 y que solo hubieran cambiado sus edades. Entonces la tasa anual habría caído de 0.79 a 0.60, alrededor del 54 % de la caída que realmente ocurrió. <b>Segunda, las mismas edades</b> (la primera pregunta, sobre las monedas de una edad dada): supongamos que la mezcla de edades de las monedas se hubiera mantenido como en 2013–16 y que solo hubiera cambiado con qué frecuencia se gastan las monedas de cada edad. Eso muestra si las monedas de la misma edad se gastan menos que antes. El gráfico «Las monedas más viejas explican parte de la desaceleración», en el artículo, muestra ambas."
+  },
+  {
+   "kind": "text",
+   "en": "How much is just older coins? Not settled",
+   "tr": "¿Cuánto de la caída del gasto de bitcoin se debe solo a que las monedas tienen más edad? No está zanjado"
+  },
+  {
+   "kind": "text",
+   "en": "We set two tests before running them. First: do older coins explain at least half of the slowdown? Our best estimate is 54%, just over half. But the estimate changes depending on which quarters are included in the comparison: it could be anywhere from 39% to 96%. That range reaches well below half, so the answer is <b>unresolved</b>. It also depends on how coins are grouped by age: it came out at half or more in 12 of 27 ways of running the test.",
+   "tr": "Fijamos dos pruebas antes de ejecutarlas. Primera: ¿explican las monedas más viejas al menos la mitad de la desaceleración? Nuestra mejor estimación es el 54 %, apenas más de la mitad. Pero la estimación cambia según qué trimestres se incluyan en la comparación: podría estar en cualquier punto entre el 39 % y el 96 %. Ese rango llega muy por debajo de la mitad, así que la respuesta queda <b>sin resolver</b>. También depende de cómo se agrupen las monedas por edad: salió la mitad o más en 12 de 27 formas de ejecutar la prueba."
+  },
+  {
+   "kind": "text",
+   "en": "Second: if the mix of coin ages had stayed as it was in 2013–16, would spending still have fallen a lot? It would have been about 18% lower than in 2016–17, with a range from 1% to 32% lower. Before the final run, but after seeing rough estimates, we had decided that a fall of 25% or more would matter. The range runs from more than that to almost nothing, so this too is <b>unresolved</b>.",
+   "tr": "Segunda: si la mezcla de edades de las monedas se hubiera mantenido como en 2013–16, ¿habría caído mucho el gasto de todos modos? Habría sido alrededor de un 18 % menor que en 2016–17, con un rango de entre un 1 % y un 32 % menor. Antes de la ejecución final, pero después de ver estimaciones aproximadas, habíamos decidido que una caída del 25 % o más sería relevante. El rango va desde más que eso hasta casi nada, así que esto también queda <b>sin resolver</b>."
+  },
+  {
+   "kind": "text",
+   "en": "The results are consistent with both explanations: the coins have got older, and coins of the same age are being spent less often. But the evidence does not tell us how much each explains.",
+   "tr": "Los resultados son compatibles con ambas explicaciones: las monedas han envejecido, y las monedas de la misma edad se gastan con menos frecuencia. Pero la evidencia no nos dice cuánto explica cada una."
+  },
+  {
+   "kind": "text",
+   "en": "Coins getting older may explain 37% to 60% of falling spending",
+   "tr": "La mayor edad de las monedas de bitcoin puede explicar del 37 % al 60 % de la caída del gasto"
+  },
+  {
+   "kind": "text",
+   "en": "Share of the fall that coin ageing could explain, in 27 groupings",
+   "tr": "Proporción de la caída del gasto de bitcoin que podría explicar la mayor edad de las monedas, en 27 agrupaciones"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot chart with one dot for each of 27 ways of sorting coins by age. Every dot lands between 37% and 60%, the share of the fall in bitcoin spent that coins sitting longer could explain.",
+   "tr": "Gráfico de puntos con un punto por cada una de las 27 formas de clasificar las monedas por edad. Todos los puntos quedan entre el 37 % y el 60 %, la proporción de la caída del bitcoin gastado que podría explicar que las monedas permanezcan más tiempo sin moverse."
+  },
+  {
+   "kind": "text",
+   "en": "half",
+   "tr": "mitad"
+  },
+  {
+   "kind": "text",
+   "en": "First 3 months separate",
+   "tr": "Primeros 3 meses aparte"
+  },
+  {
+   "kind": "text",
+   "en": "First 6 months separate",
+   "tr": "Primeros 6 meses aparte"
+  },
+  {
+   "kind": "text",
+   "en": "Under 1 year combined",
+   "tr": "Menos de 1 año juntas"
+  },
+  {
+   "kind": "text",
+   "en": "Dots: three starting periods. Shaded: 95% interval, main grouping.",
+   "tr": "Puntos: tres periodos iniciales de la comparación. Sombreado: intervalo del 95 %, agrupación principal."
+  },
+  {
+   "kind": "attr",
+   "en": "Dot chart with one dot for each of 27 ways of sorting coins by age. Every dot lands between 37% and 60%, the share of the fall in bitcoin spent that coins sitting longer could explain.",
+   "tr": "Gráfico de puntos con un punto por cada una de las 27 formas de clasificar las monedas por edad. Todos los puntos quedan entre el 37 % y el 60 %, la proporción de la caída del bitcoin gastado que podría explicar que las monedas permanezcan más tiempo sin moverse."
+  },
+  {
+   "kind": "text",
+   "en": "half",
+   "tr": "mitad"
+  },
+  {
+   "kind": "text",
+   "en": "First 3 months separate",
+   "tr": "Primeros 3 meses aparte"
+  },
+  {
+   "kind": "text",
+   "en": "First 6 months separate",
+   "tr": "Primeros 6 meses aparte"
+  },
+  {
+   "kind": "text",
+   "en": "Under 1 year combined",
+   "tr": "Menos de 1 año juntas"
+  },
+  {
+   "kind": "text",
+   "en": "Dots: three starting periods. Shaded: 95% interval, main grouping.",
+   "tr": "Puntos: tres periodos iniciales de la comparación. Sombreado: intervalo del 95 %, agrupación principal."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each row is one way of grouping coins by age; each dot is one run (three different starting periods and three minimum coin sizes, which barely differ). The shaded band is the range for our main way of grouping coins by age, depending on which quarters are included in the comparison. The dashed line is the bar we set before the final run, after seeing rough estimates: half.",
+   "tr": "<b>Cómo leerlo:</b> cada fila es una forma de agrupar las monedas por edad; cada punto es una ejecución (tres periodos iniciales distintos y tres tamaños mínimos de moneda, que apenas difieren). La banda sombreada es el rango para nuestra forma principal de agrupar las monedas por edad, según qué trimestres se incluyan en la comparación. La línea discontinua es el umbral que fijamos antes de la ejecución final, después de ver estimaciones aproximadas: la mitad."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar las cifras"
+  },
+  {
+   "kind": "text",
+   "en": "How coins are grouped by age",
+   "tr": "Cómo se agrupan las monedas por edad"
+  },
+  {
+   "kind": "text",
+   "en": "Lowest share explained by aging alone",
+   "tr": "Menor proporción explicada solo por el envejecimiento"
+  },
+  {
+   "kind": "text",
+   "en": "Highest",
+   "tr": "Mayor"
+  },
+  {
+   "kind": "text",
+   "en": "Variants run",
+   "tr": "Variantes ejecutadas"
+  },
+  {
+   "kind": "text",
+   "en": "First 3 months separate",
+   "tr": "Primeros 3 meses aparte"
+  },
+  {
+   "kind": "text",
+   "en": "First 6 months separate",
+   "tr": "Primeros 6 meses aparte"
+  },
+  {
+   "kind": "text",
+   "en": "Under 1 year combined",
+   "tr": "Menos de 1 año combinado"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval for the main definition: 39% to 96%.",
+   "tr": "Intervalo del 95 % para la definición principal: del 39 % al 96 %."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Existing coins only; coins, not people.",
+   "tr": "Fuente: The Economic Node. Solo monedas existentes; monedas, no personas."
+  },
+  {
+   "kind": "text",
+   "en": "Grouping matters most for young coins. With coins under three months old as their own group, older coins explain 53% to 60% of the slowdown. With the first six months together, it is 47% to 51%. With all coins under a year together, it is 37% to 43%.",
+   "tr": "La agrupación pesa sobre todo en las monedas jóvenes. Con las monedas de menos de tres meses como grupo propio, el envejecimiento de las monedas explica entre el 53 % y el 60 % de la desaceleración; con los seis primeros meses juntos, entre el 47 % y el 51 %; con todas las monedas de menos de un año juntas, entre el 37 % y el 43 %."
+  },
+  {
+   "kind": "text",
+   "en": "These ranges are not the same as the uncertainty of the main estimate. They show how the estimate moves when the test is set up differently. The uncertainty of the main estimate (54%) comes from which quarters are included in the comparison, and it is much wider: 39% to 96%.",
+   "tr": "Estos intervalos no son lo mismo que la incertidumbre de la estimación principal. Muestran cómo se mueve la estimación cuando la prueba se plantea de otra forma. La incertidumbre de la estimación principal (54 %) depende de qué trimestres se incluyan en la comparación, y es mucho mayor: del 39 % al 96 %."
+  },
+  {
+   "kind": "text",
+   "en": "Old coins are spent more than they were",
+   "tr": "Las monedas de bitcoin viejas se gastan más que antes"
+  },
+  {
+   "kind": "text",
+   "en": "One more pattern, which is a description and not part of the tests: older coins are spent more than they used to be. Coins four to eight years old had about 2% of their bitcoin spent per year over 2013–16 and about 22% over 2022–25 (these periods differ slightly from the ones tested).",
+   "tr": "Un patrón más, que es una descripción y no forma parte de las pruebas: las monedas viejas se gastan más que antes. Del bitcoin contenido en monedas de cuatro a ocho años se gastó en torno al 2 % al año en 2013–16 y en torno al 22 % al año en 2022–25 (estos periodos difieren ligeramente de los que se pusieron a prueba)."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin unspent for years is spent more than before, but less than new bitcoin",
+   "tr": "El bitcoin sin gastar durante años se gasta más que antes, pero menos que el bitcoin nuevo"
+  },
+  {
+   "kind": "text",
+   "en": "Share of bitcoin spent in a year, for coins that had waited four to eight years",
+   "tr": "Proporción gastada en un año del bitcoin contenido en monedas que llevaban de cuatro a ocho años sin gastarse"
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, three periods, of the share of value spent in a year, by how long coins had gone unspent, on a scale that jumps by ten at each gridline. Coins unspent for four to eight years: about 2% a year in 2013–16 and 22% in 2022–25.",
+   "tr": "Gráfico de líneas, de tres periodos, de la proporción del valor gastada en un año, según cuánto tiempo llevaban las monedas sin gastarse, en una escala en la que el valor se multiplica por diez de una línea de la cuadrícula a la siguiente. Monedas sin gastar durante cuatro a ocho años: alrededor del 2 % al año en 2013–16 y el 22 % en 2022–25."
+  },
+  {
+   "kind": "text",
+   "en": "under 3 months",
+   "tr": "menos de 3 meses"
+  },
+  {
+   "kind": "text",
+   "en": "3–12 months",
+   "tr": "3–12 meses"
+  },
+  {
+   "kind": "text",
+   "en": "1–2 years",
+   "tr": "1–2 años"
+  },
+  {
+   "kind": "text",
+   "en": "2–4 years",
+   "tr": "2–4 años"
+  },
+  {
+   "kind": "text",
+   "en": "4–8 years",
+   "tr": "4–8 años"
+  },
+  {
+   "kind": "text",
+   "en": "8+ years",
+   "tr": "8+ años"
+  },
+  {
+   "kind": "text",
+   "en": "Coins 4–8 years old: 2% of their value spent a year in 2013–16, 22% in 2022–25.",
+   "tr": "Monedas de 4–8 años: 2 % de su valor gastado al año en 2013–16, 22 % en 2022–25."
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, three periods, of the share of value spent in a year, by how long coins had gone unspent, on a scale that jumps by ten at each gridline. Coins unspent for four to eight years: about 2% a year in 2013–16 and 22% in 2022–25.",
+   "tr": "Gráfico de líneas, de tres periodos, de la proporción del valor gastada en un año, según cuánto tiempo llevaban las monedas sin gastarse, en una escala en la que el valor se multiplica por diez de una línea de la cuadrícula a la siguiente. Monedas sin gastar durante cuatro a ocho años: alrededor del 2 % al año en 2013–16 y el 22 % en 2022–25."
+  },
+  {
+   "kind": "text",
+   "en": "under 3m",
+   "tr": "menos de 3 m"
+  },
+  {
+   "kind": "text",
+   "en": "3–12m",
+   "tr": "3–12 m"
+  },
+  {
+   "kind": "text",
+   "en": "1–2y",
+   "tr": "1–2 a"
+  },
+  {
+   "kind": "text",
+   "en": "2–4y",
+   "tr": "2–4 a"
+  },
+  {
+   "kind": "text",
+   "en": "4–8y",
+   "tr": "4–8 a"
+  },
+  {
+   "kind": "text",
+   "en": "8+y",
+   "tr": "8+ a"
+  },
+  {
+   "kind": "text",
+   "en": "4–8 years old: 2% a year (2013–16), 22% (2022–25).",
+   "tr": "4–8 años: 2 % al año (2013–16), 22 % (2022–25)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each line is one period; the strongest orange is the latest. Left to right, coins get older; lower means spent less. The scale jumps by ten at each gridline so that rare and common spending fit on one chart. In 2013–16 almost no coin was yet eight years old. A description only; not part of the tests.",
+   "tr": "<b>Cómo leerlo:</b> cada línea es un periodo; el naranja más intenso es el más reciente. De izquierda a derecha, las monedas son más viejas; cuanto más abajo, menor es la tasa de gasto. De una línea de la cuadrícula a la siguiente, el valor se multiplica por diez, de modo que en un mismo gráfico se vean tasas de gasto muy bajas y tasas más altas. En 2013–16 casi ninguna moneda tenía aún ocho años. Solo una descripción; no forma parte de las pruebas."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar las cifras"
+  },
+  {
+   "kind": "text",
+   "en": "Age of the coin",
+   "tr": "Edad de la moneda"
+  },
+  {
+   "kind": "text",
+   "en": "under 3 months",
+   "tr": "menos de 3 meses"
+  },
+  {
+   "kind": "text",
+   "en": "3–12 months",
+   "tr": "3–12 meses"
+  },
+  {
+   "kind": "text",
+   "en": "1–2 years",
+   "tr": "1–2 años"
+  },
+  {
+   "kind": "text",
+   "en": "2–4 years",
+   "tr": "2–4 años"
+  },
+  {
+   "kind": "text",
+   "en": "4–8 years",
+   "tr": "4–8 años"
+  },
+  {
+   "kind": "text",
+   "en": "8+ years",
+   "tr": "8+ años"
+  },
+  {
+   "kind": "text",
+   "en": "none yet",
+   "tr": "aún ninguna"
+  },
+  {
+   "kind": "text",
+   "en": "Value spent per year, divided by the value held, for coins of each age.",
+   "tr": "Valor gastado al año, como proporción del valor de las monedas de cada edad."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Existing coins only; coins, not people.",
+   "tr": "Fuente: The Economic Node. Solo monedas existentes; monedas, no personas."
+  },
+  {
+   "kind": "text",
+   "en": "Chart notes in full",
+   "tr": "Notas completas de los gráficos"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two-year-old small coins are spent more now than in 2013–16.</b> each line is one coin size. Above zero, coins of that size were spent more often than coins of the same age in 2013–16; below zero, less often. The small-coin line is not above zero in every year (2017 is slightly below). It is below zero in 2014, 2015 and 2017, and above zero in every year from 2018 on (+0.21 in 2025). Hollow dots: 2026 to December 11, a partial year.",
+   "tr": "<b>Las monedas pequeñas de bitcoin con dos años de edad se gastan ahora más a menudo que en 2013–16.</b> Cada línea es un tamaño de moneda. Por encima de cero, las monedas de ese tamaño se gastaron más a menudo que las monedas de la misma edad en 2013–16; por debajo de cero, menos a menudo. La línea de las monedas pequeñas no está por encima de cero todos los años (2017 está ligeramente por debajo). Está por debajo de cero en 2014, 2015 y 2017, y por encima de cero todos los años desde 2018 (+0.21 en 2025). Puntos huecos: 2026 hasta el 11 de diciembre, un año parcial."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bitcoin made in earlier years was spent less often lately than in 2016–17.</b> Older coins alone would explain about half of the fall (range 39% to 96%). The orange line is what happened. The dashed grey line is the first comparison, aging alone: what older coins would have produced if coins of each age had been spent as often as in 2013–16. The pale grey line is the second comparison, the same ages: the 2013–16 mix of coin ages kept, with spending at each age allowed to change. Shaded: the two periods we compared. Hollow dots: 2026 to December 11, a partial year.",
+   "tr": "<b>El bitcoin creado en años anteriores se gastó con menos frecuencia últimamente que en 2016–17.</b> Solo las monedas más viejas explicarían cerca de la mitad de la caída (rango del 39 % al 96 %). La línea naranja es lo que ocurrió. La línea gris discontinua es la primera comparación, solo el envejecimiento: lo que habrían producido las monedas más viejas si las monedas de cada edad se hubieran gastado tan a menudo como en 2013–16. La línea gris pálida es la segunda comparación, con las mismas edades: se conserva la mezcla de edades de las monedas de 2013–16, dejando que el gasto a cada edad cambie. Sombreado: los dos periodos que comparamos. Puntos huecos: 2026 hasta el 11 de diciembre, un año parcial."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument, in full",
+   "tr": "El contraargumento más sólido, en detalle"
+  },
+  {
+   "kind": "text",
+   "en": "The plain reading is that small coins are spent more often than coins of the same age used to be. For the amount of bitcoin moving, the results are consistent with both older coins and less spending at each age, in proportions the evidence does not settle.",
+   "tr": "La lectura directa es que las monedas pequeñas se gastan más a menudo de lo que se gastaban antes las monedas de la misma edad. En cuanto a la cantidad de bitcoin que se mueve, los resultados son compatibles tanto con el envejecimiento de las monedas como con un menor gasto a cada edad, en proporciones que la evidencia no resuelve."
+  },
+  {
+   "kind": "text",
+   "en": "But other things could produce the same results. The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster. For the slowdown, lost coins grow older without anyone choosing it. A large custodian moving its own coins makes old coins look young. And comparing with 2013–16 builds in the habits of that period.",
+   "tr": "Pero otras cosas podrían producir los mismos resultados. El resultado de las monedas pequeñas podría deberse a qué tipos de monedas pequeñas se están creando (por ejemplo, variaciones en cómo las billeteras devuelven el cambio (vuelto), o monedas que llevan datos) en vez de a que monedas como esas se gasten más rápido. En cuanto a la desaceleración, la edad de las monedas perdidas aumenta sin que nadie lo decida. Un gran custodio que mueve sus propias monedas hace que monedas viejas parezcan jóvenes. Y comparar con 2013–16 incorpora los hábitos de ese periodo."
+  },
+  {
+   "kind": "text",
+   "en": "Telling these apart would take a look at which kinds of transactions spend small coins and at fee conditions, and a later period that was not used here. So the open question is who moved the coins, and why.",
+   "tr": "Distinguirlas exigiría observar qué tipos de transacciones gastan monedas pequeñas y las condiciones de las comisiones, además de un periodo posterior que no se haya usado aquí. Por eso la pregunta abierta es quién movió las monedas y por qué."
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "Qué significa"
+  },
+  {
+   "kind": "text",
+   "en": "When less bitcoin moves, it is often read as people saving or holding more. For the coins that already exist, part of the slowdown is simply what happens when coins get older. How large that part is could not be settled: about half, with wide uncertainty. Any claim about holding habits from how often bitcoin moves needs to account for older coins first. And for one part of the system the pattern went the other way. Small coins are spent more often than coins of the same age used to be, though moving a coin need not mean paying anyone.",
+   "tr": "Cuando se mueve menos bitcoin, a menudo se interpreta como que la gente ahorra o conserva más. Para las monedas que ya existen, parte de la desaceleración es simplemente lo que ocurre cuando las monedas envejecen, pero no se pudo determinar cuán grande es esa parte: aproximadamente la mitad, con una incertidumbre amplia. Cualquier afirmación sobre hábitos de conservación basada en la frecuencia con que se mueve el bitcoin debe tener en cuenta primero el envejecimiento de las monedas. Y en una parte del sistema el patrón fue en sentido contrario: las monedas pequeñas se gastan más a menudo de lo que se gastaban antes las monedas de la misma edad, aunque mover una moneda no significa necesariamente pagar a nadie."
+  },
+  {
+   "kind": "text",
+   "en": "When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any particular holder does, and it isn't a view on bitcoin as an investment.",
+   "tr": "Cuando lea que el bitcoin se mueve menos que nunca, pregúntese si las monedas simplemente envejecieron. Para el bitcoin que ya existe, eso es parte de la historia, pero no está zanjado que sea la mayor parte. No dice nada de lo que hace ningún tenedor en particular, y no es una opinión sobre el bitcoin como inversión."
+  },
+  {
+   "kind": "text",
+   "en": "The wider point, for any money, is to be careful about what a slowdown in its movement means. Here, part of the slowdown in spending from existing coins comes simply from the coins getting older. How large that part is isn't settled. Bitcoin's ledger records when every coin was created, which lets us ask separately whether coins of a given age are spent less often and whether the coins got older. Ordinary money keeps no such record. A coin being spent is not always money changing hands: moves between one owner's own wallets count too.",
+   "tr": "La idea más general, para cualquier dinero, es tener cuidado con lo que significa una desaceleración de su movimiento. Aquí, parte de la desaceleración del gasto de las monedas existentes se debe simplemente a que las monedas envejecen. Cuán grande es esa parte no está establecido. El registro contable de Bitcoin recoge cuándo se creó cada moneda, lo que nos permite preguntar por separado si las monedas de una edad dada se gastan menos a menudo y si las monedas envejecieron. El dinero ordinario no lleva un registro así. Que se gaste una moneda no siempre significa que el dinero cambie de manos: los movimientos entre las propias billeteras de un mismo dueño también cuentan."
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding",
+   "tr": "Qué cambió en nuestra comprensión"
+  },
+  {
+   "kind": "text",
+   "en": "We started by asking whether bitcoin moving less shows holders sitting on their coins. A first run said the slowdown was mostly older coins; counting exactly which coins existed at each start reduced that to an unresolved half. The small-coin result held through the correction.",
+   "tr": "Empezamos preguntándonos si el hecho de que se mueva menos bitcoin indica que los tenedores mantienen sus monedas sin moverlas. Una primera ejecución decía que la desaceleración se debía sobre todo al envejecimiento de las monedas; contar exactamente qué monedas existían en cada inicio lo redujo a cerca de la mitad, y el resultado quedó sin resolver. El resultado de las monedas pequeñas se mantuvo tras la corrección."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, the frozen protocol, the correction record and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">Materiales de investigación, código y datos</span><span class=\"ld\">Los datos, el código, el protocolo congelado, el registro de la corrección y cada revisión con nuestras respuestas, y cómo citar este estudio.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "Materiales de investigación, código y datos"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "Materiales de investigación, código y datos"
+  },
+  {
+   "kind": "text",
+   "en": "Check this claim",
+   "tr": "Compruebe esta afirmación"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the plan",
+   "tr": "Sello de tiempo del protocolo en Bitcoin"
+  },
+  {
+   "kind": "text",
+   "en": "Plan frozen (our own record)",
+   "tr": "Protocolo congelado (nuestro propio registro)"
+  },
+  {
+   "kind": "text",
+   "en": "Plan fingerprint (SHA-256)",
+   "tr": "Huella del protocolo (SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The plan, in full",
+   "tr": "El protocolo completo"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#protocol\">Protocol and proofs</a> · <a href=\"/methods/timestamps/\">Timestamp record</a>",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#protocol\">Protocolo y comprobantes</a> · <a href=\"/methods/timestamps/\">Registro de sellos de tiempo</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data read from the blockchain on",
+   "tr": "Datos leídos de la cadena de bloques el"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks read",
+   "tr": "Bloques leídos"
+  },
+  {
+   "kind": "text",
+   "en": "Data fingerprint (SHA-256)",
+   "tr": "Huella de los datos (SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The data and code",
+   "tr": "Los datos y el código"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">Data files</a> · <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#code\">Code</a>",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">Archivos de datos</a> · <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#code\">Código</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "Versión"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Publicado"
+  },
+  {
+   "kind": "text",
+   "en": "Last revised",
+   "tr": "Última revisión"
+  },
+  {
+   "kind": "text",
+   "en": "Changes since publication",
+   "tr": "Cambios desde la publicación"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"#revisions\">What changed</a>",
+   "tr": "<a href=\"#revisions\">Qué cambió</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data and code",
+   "tr": "Datos y código"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">quarter-level totals by age class and size group</a> (from the exact quarter-start scan; they reproduce every result exactly; the bin-level tables are not published because some cells describe a single output), the corrected output, a loader-corrected companion (spends made in 2009 deducted; version 2.1) with its output, the first run's totals and output kept unchanged, and the yearly series behind every chart.",
+   "tr": "<b>Datos (CC0):</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">totales por trimestre según clase de edad y grupo de tamaño</a> (del análisis con los intervalos de creación divididos exactamente en cada inicio de trimestre; reproducen exactamente todos los resultados; las tablas por intervalo no se publican porque algunas celdas describen una sola salida), el resultado corregido, un complemento con el cargador corregido (lo gastado en 2009 restado; versión 2.1) con su resultado, los totales y el resultado de la primera ejecución conservados sin cambios, y las series anuales detrás de cada gráfico."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#code\">the frozen test script, the loader for the published totals, the chart script and a rebuild script</a> that reruns the test and checks it reproduces the published output.",
+   "tr": "<b>Código (MIT):</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#code\">el script congelado de la prueba, el cargador de los totales publicados, el script de los gráficos y un script de reconstrucción</a> que vuelve a ejecutar la prueba y comprueba que reproduce el resultado publicado."
+  },
+  {
+   "kind": "text",
+   "en": "<b>To rerun it:</b> download the study's files, then <code>python3 code/rebuild.py out</code> (Python 3, standard library only). It runs the frozen test on the published totals, on the loader-corrected companion and on the first run's data, and checks each against its published output.",
+   "tr": "<b>Para volver a ejecutarlo:</b> descargue los archivos del estudio y luego <code>python3 code/rebuild.py out</code> (Python 3, solo biblioteca estándar). Ejecuta la prueba congelada sobre los totales publicados, sobre el complemento con el cargador corregido y sobre los datos de la primera ejecución, y comprueba cada resultado contra su resultado publicado."
+  },
+  {
+   "kind": "text",
+   "en": "What was set in advance",
+   "tr": "Lo que se fijó de antemano"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> P016c with its manifest in <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#protocol\">the protocol folder</a>. It was frozen by a commit in our internal record before the run; outsiders cannot check that date. Its Bitcoin timestamp was made on December 13, 2026, after the run, so the timestamp does not prove the order. The bars were set after exploratory estimates had been seen.",
+   "tr": "<b>Protocolo:</b> P016c con su manifiesto en <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#protocol\">la carpeta del protocolo</a>. Se congeló mediante un commit en nuestro registro interno antes de la ejecución; terceros no pueden comprobar esa fecha. Su sello de tiempo de Bitcoin se hizo el 13 de diciembre de 2026, después de la ejecución, así que el sello de tiempo no demuestra el orden. Los umbrales se fijaron después de haber visto estimaciones exploratorias."
+  },
+  {
+   "kind": "text",
+   "en": "How this was checked",
+   "tr": "Cómo se comprobó"
+  },
+  {
+   "kind": "text",
+   "en": "Full-chain cohort scan (blocks 0–979,718) checked against a UTXO snapshot at its last block (terminal balances only; see Validation limits)",
+   "tr": "Análisis de cohortes de toda la cadena (bloques 0–979 718) contrastado con una instantánea del conjunto UTXO en su último bloque (solo saldos finales; véase Límites de la validación)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "Hecho (12 de diciembre de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (1% sample, then the full chain; count against value; retention)",
+   "tr": "Exploración (muestra del 1 %, luego la cadena completa; recuento frente a valor; retención)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11–12, 2026)",
+   "tr": "Hecho (11–12 de diciembre de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Prior research checks: stage A at opening, stage B on the result, final contribution check",
+   "tr": "Revisiones de la literatura previa: fase A al abrir, fase B sobre el resultado, comprobación final de la contribución"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "Hecho (12 de diciembre de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol approved with two clarifications, frozen by commit before running (internal record; outsiders cannot check its date); run once on the bin-start proxy, output kept unchanged",
+   "tr": "Protocolo aprobado con dos aclaraciones, congelado mediante commit antes de ejecutarlo (registro interno; terceros no pueden comprobar su fecha); ejecutado una vez con la aproximación por inicio de intervalo, resultado conservado sin cambios"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026): H1, H2, H3 supported",
+   "tr": "Hecho (12 de diciembre de 2026): H1, H2 y H3 respaldadas"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the protocol's manifest, made after the run",
+   "tr": "Sello de tiempo de Bitcoin del manifiesto del protocolo, hecho después de la ejecución"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "Hecho (13 de diciembre de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review of this study, round 1 (AI review, not peer review)",
+   "tr": "Revisión externa por IA de este estudio, ronda 1 (revisión por IA, no revisión por pares)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): \"only in narrower form\", 17 findings; responses published",
+   "tr": "Hecho (13 de diciembre de 2026): «solo en una forma más acotada», 17 hallazgos; respuestas publicadas"
+  },
+  {
+   "kind": "text",
+   "en": "Exact quarter-start rescan; the same frozen code rerun on the corrected data (a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows)",
+   "tr": "Nuevo análisis con los intervalos de creación divididos exactamente en cada inicio de trimestre; el mismo código congelado se volvió a ejecutar sobre los datos corregidos (una corrección de los datos de entrada, no un cambio del protocolo, las hipótesis, los umbrales ni los periodos de prueba)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): H1, H2 unresolved; H3 supported",
+   "tr": "Hecho (13 de diciembre de 2026): H1 y H2 sin resolver; H3 respaldada"
+  },
+  {
+   "kind": "text",
+   "en": "Methods review of version 2's corrected data, scan code and rerun: an outside AI review (OpenAI) and a separate red-team check (a Claude agent not involved in the study)",
+   "tr": "Revisión de métodos de los datos corregidos, el código del análisis y la nueva ejecución de la versión 2: una revisión externa por IA (OpenAI) y una comprobación aparte de equipo rojo (un agente de Claude que no participó en el estudio)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): both found the 2009 loader error; 9 and 6 findings; responses published; corrected in version 2.1",
+   "tr": "Hecho (13 de diciembre de 2026): ambas detectaron que el cargador no había restado el bitcoin de las salidas gastadas en 2009; 9 y 6 hallazgos; respuestas publicadas; corregido en la versión 2.1"
+  },
+  {
+   "kind": "text",
+   "en": "Node-level reconciliation: quarter boundaries, previous outputs, full snapshot",
+   "tr": "Conciliación a nivel de nodo: límites de los trimestres, salidas previas, instantánea completa"
+  },
+  {
+   "kind": "text",
+   "en": "Not done. If it changes anything material, a new version follows",
+   "tr": "No hecho. Si cambia algo importante, habrá una nueva versión"
+  },
+  {
+   "kind": "text",
+   "en": "Editor's approval to publish",
+   "tr": "Aprobación del editor para publicar"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "Hecho (13 de diciembre de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>Revisiones:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#reviews\">cada revisión, sin editar, con nuestras respuestas</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "Medidas utilizadas"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "Definiciones compartidas, listadas junto con cada estudio que las usa en nuestra <a href=\"/methods/measures/\">página de medidas</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#value-velocity-existing-stock\">Value spending velocity of the existing stock</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#value-velocity-existing-stock\">Velocidad de gasto en valor del stock existente</a> <span class=\"muted\">(versión 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#count-velocity-existing-stock\">Count spending velocity of the existing stock</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#count-velocity-existing-stock\">Velocidad de gasto del stock existente calculada por recuento de salidas</a> <span class=\"muted\">(versión 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#age-standardised-velocity\">Age-standardized spending velocity (aging-only and fixed-mix)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#age-standardised-velocity\">Velocidad de gasto estandarizada por edad (solo envejecimiento y mezcla fija)</a> <span class=\"muted\">(versión 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "Copias independientes"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "Al publicarse, la página, sus datos y su código se guardan en archivos públicos independientes, para que sigan disponibles aunque este sitio deje de estarlo."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/\">Esta página, en Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.4.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.4.zip\">La descarga de datos, en Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">El repositorio de código y datos, en Software Heritage</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "Registro de revisiones"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "Cada cambio en este estudio después de su publicación, con el motivo y si afecta a la conclusión. Todas las correcciones de nuestra investigación figuran en la <a href=\"/corrections/\">página de correcciones</a>."
+  }
+ ]
+}

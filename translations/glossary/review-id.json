@@ -1,238 +1,627 @@
 {
  "page": "/glossary/",
  "lang": "id",
- "translation_sha256": "d0843145f599821d6d90407012fc18220f40f19f6b872ad37e0b6ede08513bc4",
- "source_sha256": "566fe88d38a2d74f28b86cfa1e51c6ba67373d60b79bfa64c5cc38ec0e4f088c",
- "round": 3,
+ "translation_sha256": "a43dd83e0d6ee74c9046cc577efa5ec80756218dce9fb6236ed7bc1489777d1a",
+ "source_sha256": "46a529867bbbe1304e9d55375a2381ed28c9146a5783a8469638e994a7d695dd",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-18",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 83591,
- "tokens_in": 23133,
- "tokens_out": 5833,
- "cost_usd": 0.0523,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 144117,
+ "tokens_in": 38490,
+ "tokens_out": 13311,
+ "cost_usd": 0.2101,
  "usage": {
-  "prompt_tokens": 23133,
-  "completion_tokens": 5833,
-  "total_tokens": 28966,
+  "prompt_tokens": 38490,
+  "completion_tokens": 13311,
+  "total_tokens": 51801,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4490,
+   "reasoning_tokens": 5254,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Three formulas alter protected inline code, and the wording of several definitions blurs the distinction between an effect being ruled out, a result being unresolved, and an effect being absent.",
+ "verdict": "Only after the fixes below. The translation changes several measurement definitions and result labels, obscures the distinction between recorded coin movements and economic expenditure, and drops the study period from five translated citations.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 89,
-   "problem": "The inline formula changes `100,000,000` and both instances of `10,000` to period-grouped forms. Indonesian number formatting applies to prose, not to the protected formula containing the conversion factor and class boundaries.",
-   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description uses the unexplained term “metrik” for the English “measures,” and “rincian cara” does not convey that the page gives the exact counting rules.",
+   "fix": "Penjelasan sederhana tentang ukuran dan istilah penting yang kami gunakan dalam studi Bitcoin, cara persis kami menghitung setiap ukuran, keterbatasannya, dan cara mengutip setiap entri."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 186,
-   "problem": "“Koin yang jumlahnya dibagi 1.000 sats tidak menyisakan sisa” can be read as saying that dividing a coin's amount by 1,000 sats always leaves no remainder. The English selects only coins for which the division leaves no remainder.",
-   "fix": "Koin yang jumlahnya habis dibagi 1.000 sats."
+   "segment": 8,
+   "problem": "“Pengeluaran” suggests expenditure rather than the recorded movement of bitcoin, which may not involve a payment.",
+   "fix": "Replace “Pengeluaran” with “Pembelanjaan bitcoin” inside the existing button."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 188,
-   "problem": "The protected inline formula changes the divisor from `1,000 sats` to `1.000 sats`, which can be read as one sat in the formula's original notation.",
-   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Laju pengeluaran terstandar usia” reads as an expenditure rate and does not make clear what is standardized.",
+   "fix": "Laju pembelanjaan bitcoin dengan komposisi usia tetap<a class=\"perm\" href=\"#age-standardized-spending-rate\" aria-label=\"Link to Age-standardized spending rate\">#</a>"
   },
   {
    "id": "F4",
    "severity": "major",
-   "segment": 200,
-   "problem": "“Koin yang jumlahnya dibagi 10.000 sats tidak menyisakan sisa” can be read as saying that division by 10,000 sats always leaves no remainder, rather than selecting only coins whose amounts are exactly divisible by 10,000 sats.",
-   "fix": "Koin yang jumlahnya habis dibagi 10.000 sats. Koin di bawah 10.000 sats tidak bisa lolos."
+   "segment": 26,
+   "problem": "“Laju pengeluaran terstandar usia” repeats the misleading expenditure label in the accessible link text.",
+   "fix": "Tautan ke laju pembelanjaan bitcoin dengan komposisi usia tetap"
   },
   {
    "id": "F5",
-   "severity": "critical",
-   "segment": 202,
-   "problem": "The protected inline formula changes the divisor from `10,000 sats` to `10.000 sats`, which can be read as ten sats in the formula's original notation.",
-   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Pengeluaran” classifies this measure as expenditure rather than coin movement.",
+   "fix": "Pembelanjaan bitcoin · Registri <a href=\"/methods/measures/#age-standardised-velocity\">versi 1</a>, 13 Desember 2026"
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 263,
-   "problem": "“Mengesampingkan kemungkinan adanya” can imply ruling out the existence of an effect altogether. The English defines what is ruled out by reference to the minimum effect size, not to whether any effect exists.",
-   "fix": "Dituliskan dalam protokol yang dibekukan sebelum pengujian konfirmasi dijalankan. Suatu hasil &quot;mengesampingkan&quot; suatu efek jika seluruh intervalnya tetap di bawah ambang tersebut."
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Pengeluaran” suggests purchases or expenses, and the first use of “koin” does not explain that it is one separate piece of bitcoin, not a whole bitcoin or a currency.",
+   "fix": "Cara yang adil untuk membandingkan pembelanjaan bitcoin antartahun. Di sini, dibelanjakan berarti dipindahkan, tidak harus untuk pembayaran. Proporsi koin lama dan baru—masing-masing koin adalah satu bagian bitcoin yang terpisah—dijaga tetap sama. Dengan begitu, bertambahnya jumlah koin lama tidak memberi kesan bahwa laju pembelanjaan menurun."
   },
   {
    "id": "F7",
-   "severity": "critical",
-   "segment": 298,
-   "problem": "“Dapat dikesampingkan” means “can be ruled out.” The English label “ruled out” names a result already reached, not a possibility.",
-   "fix": "Didukung, belum dapat ditentukan, dan dikesampingkan<a class=\"perm\" href=\"#supported-unresolved\" aria-label=\"Link to Supported, unresolved and ruled out\">#</a>"
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Pita usia” and “Hanya-penuaan” obscure the calculation: it changes the proportions of coins in age groups, not the rate for each group, and does not measure coins physically aging.",
+   "fix": "Kami mengelompokkan koin menurut usia dan memakai 2013–16 sebagai periode acuan. Dalam perhitungan «hanya komposisi usia yang berubah», kami menghitung pembelanjaan yang akan terlihat jika laju tiap kelompok tetap pada tingkat 2013–16 sementara komposisi usia berubah. Dalam perhitungan «komposisi tetap», kami memakai laju aktual tiap kelompok dengan komposisi usia 2013–16. Sisanya adalah residu."
   },
   {
    "id": "F8",
    "severity": "major",
-   "segment": 299,
-   "problem": "The standalone link label repeats “dapat dikesampingkan,” referring to a possible exclusion rather than the actual result category.",
-   "fix": "Tautan ke Didukung, belum dapat ditentukan, dan dikesampingkan"
+   "segment": 34,
+   "problem": "“Pita usia” obscures a methodological limitation: the result depends on how coins were grouped by age.",
+   "fix": "Hasil bergantung pada periode acuan dan cara koin dikelompokkan menurut usia. Residu bukan ukuran langsung perilaku."
   },
   {
    "id": "F9",
-   "severity": "critical",
-   "segment": 303,
-   "problem": "“Dapat dikesampingkan” makes the outcome sound merely possible even when the entire interval meets the stated rule. “Ruled out” is the outcome assigned in that case.",
-   "fix": "Dikesampingkan: seluruh rentang tetap di bawah efek terkecil yang berarti."
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Lebih sering atau lebih jarang” limits the cited question to frequency, whereas “more or less” leaves room for measures by count and by value.",
+   "fix": "Use the bracketed title “[Apakah tingkat pembelanjaan bitcoin lebih tinggi atau lebih rendah daripada dulu?]” after the unchanged link."
   },
   {
    "id": "F10",
-   "severity": "critical",
-   "segment": 305,
-   "problem": "“Kami tidak dapat memastikannya” can mean that the authors reached a tentative determination but could not be certain. “We could not tell” says they could not determine the answer.",
-   "fix": "Belum dapat ditentukan tidak sama dengan tidak ada efek. Artinya, kami tidak dapat menentukannya dari data yang ada."
+   "severity": "major",
+   "segment": 40,
+   "problem": "“Proksi awal bin” leaves “bin” unexplained and does not tell a reader that the start of a block group is being used to approximate a creation time.",
+   "fix": "Perkiraan waktu pembuatan dari awal kelompok blok<a class=\"perm\" href=\"#bin-start-proxy\" aria-label=\"Link to Bin-start proxy\">#</a>"
   },
   {
    "id": "F11",
    "severity": "major",
-   "segment": 314,
-   "problem": "“Apa yang dibayar” asks what was paid, rather than what rate was paid for block space. It can be read as asking about the form or total amount of the payment.",
-   "fix": "Tarif yang dibayar untuk ruang dalam blok oleh sepersepuluh transaksi termurah, transaksi di posisi tengah, atau sepersepuluh transaksi termahal, selama periode dua minggu."
+   "segment": 41,
+   "problem": "The accessible label repeats the unexplained “Proksi awal bin.”",
+   "fix": "Tautan ke perkiraan waktu pembuatan dari awal kelompok blok"
   },
   {
    "id": "F12",
    "severity": "major",
-   "segment": 316,
-   "problem": "The construction “nilai tengah, dari blok-blok …, dari tarif biaya setiap blok” obscures what the median is taken over. The English takes one fee rate at the chosen percentile from each eligible block, then takes the median of those rates.",
-   "fix": "Untuk satu periode kesulitan dan satu persentil (ke-10, ke-50, atau ke-90), kami mengambil tarif biaya pada persentil tersebut dari setiap blok dalam periode itu yang berisi setidaknya dua transaksi, lalu mengambil median dari tarif-tarif tersebut. Tarif biaya dinyatakan dalam sats per virtual byte, yaitu satuan ruang dalam blok."
+   "segment": 43,
+   "problem": "“Menentukan usia koin” describes calculating ages, whereas “dating coins” here means assigning their creation times. “Studi pengeluaran” also suggests a study of expenses.",
+   "fix": "Cara singkat untuk memperkirakan waktu pembuatan koin yang mula-mula kami gunakan dalam studi pembelanjaan bitcoin, lalu kami ganti."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“Memberi tanggal setiap output pada awal bin ... miliknya” can be read as saying when the dating operation happened rather than which time was assigned to each output. The untranslated “bin” further obscures the rule.",
+   "fix": "Pemindaian pertama &quot;menggunakan waktu awal kelompok 1.000 blok yang memuat setiap output sebagai waktu pembuatan output itu (kelompok yang mencakup blok sebelum dan sesudah awal kuartal memasukkan output yang dibuat tepat setelah awal kuartal ke dalam stok awal kuartal tersebut)&quot;. Versi yang diterbitkan justru membagi setiap kelompok blok tepat pada awal setiap kuartal."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Lebih sering atau lebih jarang” narrows the cited question to frequency.",
+   "fix": "Use “[Apakah tingkat pembelanjaan bitcoin lebih tinggi atau lebih rendah daripada dulu?]” after the unchanged link."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 90,
+   "problem": "“Dihargai dalam bitcoin” can mean valued in bitcoin rather than having a price set in bitcoin. The distinction matters to the study question.",
+   "fix": "Use “[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]” after the unchanged link."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 102,
+   "problem": "“Selama tahun-tahun itu” removes 2014–25 from the Indonesian title and depends on the English text for its reference. “Belakangan berkurang” can describe an absolute decline rather than a narrowing gap. “Koin besar” also omits bitcoin from the translated title.",
+   "fix": "Use “[Pada 2014–25, koin bitcoin berukuran besar lebih sering dibelanjakan, tetapi selisihnya belakangan mengecil]” after the unchanged link."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 108,
+   "problem": "“Jawabannya jatuh pada tahun yang sama” can sound as though the answer was obtained in the same calendar year, rather than that the recount returned the same year as its result.",
+   "fix": "Replace the last sentence with “C1 berarti penghitungan ulang menghasilkan tahun yang sama dengan penghitungan sebelumnya.”"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 110,
+   "problem": "“Dikonfirmasi pada hari tenang” can describe when confirmation took place instead of which days supplied the data. “Tahun pertama yang setiap tahun sesudahnya” also obscures the condition on later years.",
+   "fix": "Replace the quoted consequence with &quot;Tahun persilangan boleh disebutkan sebagai tahun yang terkonfirmasi berdasarkan data hari tenang&quot;. Render the Y_calm definition as “Y_calm adalah tahun pertama yang menjadi titik awal perbandingan ini: pada setiap tahun sesudahnya, hasilnya &quot;dolar unggul&quot; jika hanya hari tenang yang dihitung.”"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 112,
+   "problem": "“Dihargai dalam bitcoin” blurs valuation and setting a price in bitcoin.",
+   "fix": "Use “[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]” after the unchanged link."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 115,
+   "problem": "“Koin (output)” leaves the heading open to an ordinary currency reading and omits the glossary-required subject, bitcoin.",
+   "fix": "Koin bitcoin (output)<a class=\"perm\" href=\"#coin\" aria-label=\"Link to Coin (output)\">#</a>"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 116,
+   "problem": "The accessible label “Koin (output)” likewise fails to identify the heading as being about bitcoin coins.",
+   "fix": "Tautan ke Koin bitcoin (output)"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 118,
+   "problem": "“Satu jumlah bitcoin yang dibuat” can suggest that a transaction creates new bitcoin. The definition is about creating a discrete coin with an amount, not issuing currency.",
+   "fix": "Replace the first sentence with “Satu bagian bitcoin yang terpisah, yang terbentuk sebagai output sebuah transaksi.”"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 120,
+   "problem": "The exclusion threshold uses “1.000 sats” at the page’s first use of “sats” without saying what the unit is.",
+   "fix": "Koin berukuran kurang dari 1.000 sats (satu sat adalah seperseratus juta dari satu bitcoin) tidak diikutkan dalam studi kami."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 124,
+   "problem": "“Lebih sering atau lebih jarang” narrows the cited question to frequency.",
+   "fix": "Use “[Apakah tingkat pembelanjaan bitcoin lebih tinggi atau lebih rendah daripada dulu?]” after the unchanged link."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 127,
+   "problem": "“Kelas ukuran koin (dolar)” omits bitcoin and can be read as classifying ordinary coins in dollars.",
+   "fix": "Kelas ukuran koin bitcoin (dalam dolar)<a class=\"perm\" href=\"#size-class-coin\" aria-label=\"Link to Coin size class (dollars)\">#</a>"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 128,
+   "problem": "The accessible label “Kelas ukuran koin (dolar)” has the same missing subject as the heading.",
+   "fix": "Tautan ke kelas ukuran koin bitcoin (dalam dolar)"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 134,
+   "problem": "“100.000.000” and “10.000” alter literals inside inline code. Localized thousands separators must not change the source formula or its thresholds.",
+   "fix": "<code class=\"f\">value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000</code>"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 138,
+   "problem": "“Dihargai dalam bitcoin” blurs valuation and setting a price in bitcoin.",
+   "fix": "Use “[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]” after the unchanged link."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 146,
+   "problem": "“Di samping hasil utama” changes the protocol’s reporting requirement: the 1,000-sat result is to be stated next to the headline, not simply next to the main result.",
+   "fix": "Replace “hasil pada 1.000 sats dinyatakan di samping hasil utama” with “hasil untuk 1.000 sats dicantumkan di samping judul utama”."
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 150,
+   "problem": "“Dihargai dalam bitcoin” blurs valuation and setting a price in bitcoin.",
+   "fix": "Use “[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]” after the unchanged link."
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 153,
+   "problem": "“Pita ukuran” is a literal rendering that obscures the grouping by coin size. The heading also does not identify the coins as bitcoin.",
+   "fix": "Perputaran berdasarkan jumlah koin bitcoin per kelompok ukuran<a class=\"perm\" href=\"#count-turnover\" aria-label=\"Link to Count turnover by size band\">#</a>"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 154,
+   "problem": "The accessible label repeats “pita ukuran” and omits bitcoin.",
+   "fix": "Tautan ke perputaran berdasarkan jumlah koin bitcoin per kelompok ukuran"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 155,
+   "problem": "“Pengeluaran” suggests expenditure, but this measure counts coins, regardless of their value or whether they moved as payment.",
+   "fix": "Pembelanjaan bitcoin · Registri <a href=\"/methods/measures/#count-turnover-by-band\">versi 1</a>, 11 Desember 2026"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 156,
+   "problem": "“Jumlah koin yang dimiliki kelompok itu” makes a statistical group sound like an owner. The denominator is the count of coins in the group.",
+   "fix": "Jumlah koin dari satu kelompok ukuran yang dibelanjakan dalam setahun, dibandingkan dengan jumlah koin dalam kelompok itu."
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 158,
+   "problem": "“Dimiliki pita itu” obscures that the denominator is a daily count of unspent coins within a size group, not holdings owned by a group.",
+   "fix": "Jumlah koin yang dibelanjakan per tahun dibagi dengan rata-rata jumlah harian koin yang belum dibelanjakan dalam kelompok ukuran itu. Rata-rata harian setiap tahun kemudian dirata-ratakan untuk seluruh tahun."
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 164,
+   "problem": "“Selama tahun-tahun itu” drops 2014–25 from the translated title, and “belakangan berkurang” can misstate the narrowing gap as an absolute fall.",
+   "fix": "Use “[Pada 2014–25, koin bitcoin berukuran besar lebih sering dibelanjakan, tetapi selisihnya belakangan mengecil]” after the unchanged link."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 193,
+   "problem": "“Kecepatan perputaran bauran tetap” can read as the speed at which the mix itself circulates. The measure is the circulation rate calculated with the age mix held fixed.",
+   "fix": "Laju perputaran bitcoin dengan komposisi usia tetap<a class=\"perm\" href=\"#fixed-mix-velocity\" aria-label=\"Link to Fixed-mix velocity\">#</a>"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 194,
+   "problem": "The accessible label repeats the misleading attachment in “kecepatan perputaran bauran tetap.”",
+   "fix": "Tautan ke laju perputaran bitcoin dengan komposisi usia tetap"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 198,
+   "problem": "“Fixed-mix,” “bauran dasar,” and “hanya-penuaan” obscure the connection to the fixed-composition and changing-composition calculations defined earlier. “Hanya-penuaan” in particular suggests aging rather than a change in age-group proportions.",
+   "fix": "Dari protokol: &quot;komposisi tetap F (komposisi usia periode acuan × hazard kuartal ini)&quot;, di samping &quot;aktual A&quot; dan &quot;hanya komposisi usia yang berubah M (komposisi usia kuartal ini × H)&quot;, dengan &quot;hazard periode acuan H dan komposisi usia periode acuan&quot;. Hazard adalah laju pembelanjaan untuk satu kelompok usia."
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 202,
+   "problem": "“Lebih sering atau lebih jarang” narrows the cited question to frequency.",
+   "fix": "Use “[Apakah tingkat pembelanjaan bitcoin lebih tinggi atau lebih rendah daripada dulu?]” after the unchanged link."
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 247,
+   "problem": "“Nol dengan laju yang dicocokkan” suggests numerical zeros with a matched speed. The label refers to comparison currencies with the same exchange-rate movements as the real currency.",
+   "fix": "Pembanding dengan pola kurs yang sama (mata uang plasebo)<a class=\"perm\" href=\"#matched-rate-nulls\" aria-label=\"Link to Matched-rate nulls (placebo currencies)\">#</a>"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 248,
+   "problem": "The accessible label repeats the misleading literal wording “Nol dengan laju yang dicocokkan.”",
+   "fix": "Tautan ke Pembanding dengan pola kurs yang sama (mata uang plasebo)"
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 252,
+   "problem": "“16 nol” makes 16 refer to zeros rather than 16 comparison currencies, and “laju mata uang” does not identify what is multiplied by the constants: the currency’s exchange rate.",
+   "fix": "Dari protokol: &quot;16 pembanding dengan pola kurs yang sama (kurs mata uang itu sendiri × konstanta tetap yang dipilih agar tidak ada angka bulat yang, setelah dikonversi, berada dekat angka bulat lain)&quot;. Kelebihan jumlah bulat pada suatu mata uang dibandingkan dengan ukuran yang sama untuk masing-masing dari 16 mata uang pembandingnya."
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 261,
+   "problem": "“Pengeluaran” misclassifies the age-at-spending measure as a measure of expenses.",
+   "fix": "Pembelanjaan bitcoin · Registri <a href=\"/methods/measures/#age-at-spending\">versi 1</a>, 11 Desember 2026"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 270,
+   "problem": "“Selama tahun-tahun itu” drops 2014–25 from the translated title, and “belakangan berkurang” can misstate the narrowing gap as an absolute fall.",
+   "fix": "Use “[Pada 2014–25, koin bitcoin berukuran besar lebih sering dibelanjakan, tetapi selisihnya belakangan mengecil]” after the unchanged link."
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 278,
+   "problem": "“Dijumlahkan dari semua penambang” can be read as adding miners’ timestamps together. The source describes measuring block pace and timestamps across all miners, not summing clock readings.",
+   "fix": "Kami melihat blok, bukan orang di baliknya. Studi penambangan kami mengukur laju blok dan waktu yang tercatat pada blok dengan menggunakan data dari semua penambang secara gabungan."
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 295,
+   "problem": "“Dihargai dalam bitcoin” blurs valuation and setting a price in bitcoin.",
+   "fix": "Use “[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]” after the unchanged link."
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 301,
+   "problem": "“Kelipatan ribuan sats” leaves the step vague. The measure counts exact multiples of one thousand sats.",
+   "fix": "Proporsi koin yang jumlahnya merupakan kelipatan tepat seribu sats. Satu sat adalah seperseratus juta bitcoin."
+  },
+  {
+   "id": "F49",
+   "severity": "critical",
+   "segment": 305,
+   "problem": "“1.000 sats” modifies the inline-code literal for the modulo divisor.",
+   "fix": "<code class=\"f\">count(amount mod 1,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F50",
+   "severity": "major",
+   "segment": 309,
+   "problem": "“Dihargai dalam bitcoin” blurs valuation and setting a price in bitcoin.",
+   "fix": "Use “[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]” after the unchanged link."
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 315,
+   "problem": "“Jumlah genap 10.000 sats” can mean an even number or exactly 10,000 sats. The criterion is an exact multiple of 10,000 sats.",
+   "fix": "Proporsi koin yang jumlahnya merupakan kelipatan tepat 10.000 sats, misalnya tepat 50.000 atau 120.000 sats. Satu sat adalah seperseratus juta bitcoin."
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 319,
+   "problem": "“10.000 sats” modifies the inline-code literal for the modulo divisor.",
+   "fix": "<code class=\"f\">count(amount mod 10,000 sats = 0) ÷ counted outputs</code>"
+  },
+  {
+   "id": "F53",
+   "severity": "major",
+   "segment": 323,
+   "problem": "“Dihargai dalam bitcoin” blurs valuation and setting a price in bitcoin.",
+   "fix": "Use “[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]” after the unchanged link."
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 337,
+   "problem": "“Dihargai dalam bitcoin” blurs valuation and setting a price in bitcoin.",
+   "fix": "Use “[Apakah ada harga yang ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]” after the unchanged link."
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 354,
+   "problem": "“Angka jumlah bulat utama kami” can sound as though the study’s reported figures are themselves round. The figures measure round amounts using this class of transaction.",
+   "fix": "Replace the last sentence with “Angka utama kami tentang jumlah bulat dihitung menggunakan transaksi jenis ini.”"
+  },
+  {
+   "id": "F56",
+   "severity": "major",
+   "segment": 363,
+   "problem": "“Pita ukuran” is an opaque calque. The entry names a group of coins with similar sizes, not a strip or measurement instrument.",
+   "fix": "Kelompok ukuran koin bitcoin<a class=\"perm\" href=\"#size-band\" aria-label=\"Link to Size band\">#</a>"
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 364,
+   "problem": "The accessible label repeats the opaque term “Pita ukuran.”",
+   "fix": "Tautan ke Kelompok ukuran koin bitcoin"
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 365,
+   "problem": "“Pengeluaran” mislabels the category as expenses.",
+   "fix": "Pembelanjaan bitcoin · Didefinisikan dalam teks studi"
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 368,
+   "problem": "“Termasuk dalam satu pita” and “berpindah pita” obscure the rule that each qualifying coin is assigned to one size group when created and never reclassified.",
+   "fix": "Setiap koin berukuran 1.000 sats atau lebih masuk ke satu kelompok berdasarkan ukurannya saat dibuat. Koin itu tidak pernah berpindah kelompok."
+  },
+  {
+   "id": "F60",
+   "severity": "major",
+   "segment": 370,
+   "problem": "“Pita ditetapkan dalam sats” obscures what stays fixed as the dollar price changes: the size-group boundaries.",
+   "fix": "Batas tiap kelompok ukuran ditetapkan dalam sats, sehingga nilai batas itu dalam dolar berubah mengikuti harga bitcoin."
+  },
+  {
+   "id": "F61",
+   "severity": "critical",
+   "segment": 372,
+   "problem": "“Selama tahun-tahun itu” drops 2014–25 from the translated title, and “belakangan berkurang” can misstate the narrowing gap as an absolute fall.",
+   "fix": "Use “[Pada 2014–25, koin bitcoin berukuran besar lebih sering dibelanjakan, tetapi selisihnya belakangan mengecil]” after the unchanged link."
+  },
+  {
+   "id": "F62",
+   "severity": "critical",
+   "segment": 380,
+   "problem": "“Mengesampingkan kemungkinan adanya suatu efek” can be read as ruling out the existence of any effect. The criterion rules out an effect of a size that would matter, not all smaller effects.",
+   "fix": "Dituliskan dalam protokol yang dibekukan sebelum pengujian konfirmasi dijalankan. Suatu hasil &quot;mengesampingkan&quot; efek yang mencapai ambang itu jika seluruh intervalnya berada di bawah ambang tersebut."
+  },
+  {
+   "id": "F63",
+   "severity": "major",
+   "segment": 387,
+   "problem": "“Laju pengeluaran” suggests money spent on expenses, whereas the numerator is a count of coins moved. The heading also uses “koin” without identifying bitcoin.",
+   "fix": "Laju pembelanjaan berdasarkan jumlah koin bitcoin (koin yang sudah ada)<a class=\"perm\" href=\"#count-spending-rate\" aria-label=\"Link to Spending rate by count (existing coins)\">#</a>"
+  },
+  {
+   "id": "F64",
+   "severity": "major",
+   "segment": 388,
+   "problem": "“Laju pengeluaran” carries the same expenditure reading in the accessible label.",
+   "fix": "Tautan ke laju pembelanjaan berdasarkan jumlah koin bitcoin (koin yang sudah ada)"
+  },
+  {
+   "id": "F65",
+   "severity": "major",
+   "segment": 389,
+   "problem": "“Pengeluaran” mislabels the category as expenses.",
+   "fix": "Pembelanjaan bitcoin · Registri <a href=\"/methods/measures/#count-velocity-existing-stock\">versi 1</a>, 13 Desember 2026"
+  },
+  {
+   "id": "F66",
+   "severity": "major",
+   "segment": 398,
+   "problem": "“Lebih banyak atau lebih sedikit dibelanjakan” can be read specifically as an amount of bitcoin and does not match the other Indonesian rendering of the same cited title. The English question does not choose between count and value.",
+   "fix": "Use “[Apakah tingkat pembelanjaan bitcoin lebih tinggi atau lebih rendah daripada dulu?]” after the unchanged link."
+  },
+  {
+   "id": "F67",
+   "severity": "major",
+   "segment": 401,
+   "problem": "“Laju pengeluaran menurut nilai” suggests expenditure. The value is the bitcoin amount carried by the coins, and the heading must identify the coins as bitcoin.",
+   "fix": "Laju pembelanjaan berdasarkan nilai koin bitcoin (koin yang sudah ada)<a class=\"perm\" href=\"#value-spending-rate\" aria-label=\"Link to Spending rate by value (existing coins)\">#</a>"
+  },
+  {
+   "id": "F68",
+   "severity": "major",
+   "segment": 402,
+   "problem": "The accessible label likewise presents the measure as “pengeluaran” rather than the rate of coin movement by value.",
+   "fix": "Tautan ke laju pembelanjaan berdasarkan nilai koin bitcoin (koin yang sudah ada)"
+  },
+  {
+   "id": "F69",
+   "severity": "major",
+   "segment": 403,
+   "problem": "“Pengeluaran” mislabels the category as expenses.",
+   "fix": "Pembelanjaan bitcoin · Registri <a href=\"/methods/measures/#value-velocity-existing-stock\">versi 1</a>, 13 Desember 2026"
+  },
+  {
+   "id": "F70",
+   "severity": "critical",
+   "segment": 406,
+   "problem": "“Akan dibelanjakan selama setahun pada laju tersebut” reads as a forward projection unless the condition is explicit. The 40% is an annualized interpretation if the quarter’s pace were sustained.",
+   "fix": "Replace the last sentence with “Nilai 0,4 berarti 40% dari jumlah bitcoin dalam koin-koin itu akan dibelanjakan dalam setahun jika lajunya tetap sama.”"
+  },
+  {
+   "id": "F71",
+   "severity": "major",
+   "segment": 412,
+   "problem": "“Lebih banyak atau lebih sedikit dibelanjakan” can be read specifically as an amount of bitcoin, whereas the cited question covers measures by count as well as by value.",
+   "fix": "Use “[Apakah tingkat pembelanjaan bitcoin lebih tinggi atau lebih rendah daripada dulu?]” after the unchanged link."
+  },
+  {
+   "id": "F72",
+   "severity": "critical",
+   "segment": 415,
+   "problem": "“Dapat dikesampingkan” changes an outcome that was ruled out to one that could be ruled out. “Belum dapat ditentukan” also departs from the fixed result label for “unresolved.”",
+   "fix": "Didukung, belum terjawab, dan dikesampingkan<a class=\"perm\" href=\"#supported-unresolved\" aria-label=\"Link to Supported, unresolved and ruled out\">#</a>"
+  },
+  {
+   "id": "F73",
+   "severity": "critical",
+   "segment": 416,
+   "problem": "The accessible label repeats the change from “ruled out” to “dapat dikesampingkan,” a possibility rather than a test outcome.",
+   "fix": "Tautan ke Didukung, belum terjawab, dan dikesampingkan"
+  },
+  {
+   "id": "F74",
+   "severity": "critical",
+   "segment": 420,
+   "problem": "“Dapat dikesampingkan” weakens the outcome label. “Belum dapat ditentukan” does not match the fixed label “belum terjawab.”",
+   "fix": "Didukung: hasil memenuhi aturan yang kami tuliskan sebelum pengujian. Belum terjawab: rentangnya terlalu lebar atau melintasi ambang, sehingga data tidak dapat menjawab pertanyaannya. Dikesampingkan: seluruh rentang berada di bawah efek terkecil yang berarti."
+  },
+  {
+   "id": "F75",
+   "severity": "major",
+   "segment": 422,
+   "problem": "“Tidak dapat memastikannya” can imply that the data points to an answer that cannot be confirmed. “We could not tell” leaves the question open, and the result label should match the heading.",
+   "fix": "Belum terjawab tidak sama dengan tidak ada efek. Artinya, dari data yang ada, tidak dapat kami katakan apakah efeknya mencapai ambang yang berarti."
+  },
+  {
+   "id": "F76",
+   "severity": "major",
+   "segment": 433,
+   "problem": "“Pertukaran” means exchanges, whereas “trade-offs” means accepting a disadvantage in return for an advantage. These are constraints, not transactions.",
+   "fix": "Replace “Biaya, batas, dan pertukaran yang melekat pada sistem” with “Biaya, batas, dan kompromi yang melekat pada sistem”."
+  },
+  {
+   "id": "F77",
+   "severity": "major",
+   "segment": 445,
+   "problem": "The repeated “dari” in “nilai tengah, dari blok-blok ... dari tarif biaya setiap blok” obscures that the percentile is calculated within each eligible block and then the median is taken across those block-level values.",
+   "fix": "Untuk satu periode kesulitan dan satu persentil (ke-10, ke-50, atau ke-90), kami mengambil tarif biaya pada persentil itu di setiap blok yang memuat setidaknya dua transaksi, lalu mengambil nilai tengah dari semua nilai tersebut. Tarif biaya dinyatakan dalam sats per virtual byte, satuan ruang blok."
+  },
+  {
+   "id": "F78",
+   "severity": "major",
+   "segment": 455,
+   "problem": "“Pita ukuran” obscures that the turnover is measured separately for groups of bitcoin coins of similar size.",
+   "fix": "Perputaran berdasarkan nilai per kelompok ukuran koin bitcoin<a class=\"perm\" href=\"#value-turnover\" aria-label=\"Link to Value turnover by size band\">#</a>"
+  },
+  {
+   "id": "F79",
+   "severity": "major",
+   "segment": 456,
+   "problem": "The accessible label repeats “pita ukuran” rather than identifying the coin-size groups.",
+   "fix": "Tautan ke perputaran berdasarkan nilai per kelompok ukuran koin bitcoin"
+  },
+  {
+   "id": "F80",
+   "severity": "major",
+   "segment": 457,
+   "problem": "“Pengeluaran” mislabels the category as expenses.",
+   "fix": "Pembelanjaan bitcoin · Registri <a href=\"/methods/measures/#value-turnover-by-band\">versi 1</a>, 11 Desember 2026"
+  },
+  {
+   "id": "F81",
+   "severity": "major",
+   "segment": 458,
+   "problem": "“Kelompok itu membelanjakan ... dari yang dimilikinya” presents a statistical group as an owner making expenditures. This is a ratio of bitcoin amounts, not a measure of an actor’s spending.",
+   "fix": "Jumlah bitcoin dalam koin yang dibelanjakan dari satu kelompok ukuran selama setahun, dibagi dengan jumlah bitcoin dalam koin di kelompok itu. Angka 10 berarti jumlah bitcoin yang dibelanjakan dalam setahun adalah sepuluh kali jumlah bitcoin yang menjadi pembaginya."
+  },
+  {
+   "id": "F82",
+   "severity": "major",
+   "segment": 460,
+   "problem": "“Pita itu membelanjakan ... rata-rata kepemilikannya” again turns a size group into an owner. The comparison is between sats moved and the average daily amount in the group.",
+   "fix": "Jumlah sats dalam koin yang dibelanjakan dari kelompok ukuran itu selama setahun, dibagi dengan rata-rata jumlah sats yang tercakup dalam kelompok itu setiap hari. Perputaran sebesar 10 berarti jumlah sats yang dibelanjakan adalah sepuluh kali rata-rata jumlah sats harian tersebut. Ini tidak berarti setiap koin berpindah sepuluh kali."
+  },
+  {
+   "id": "F83",
+   "severity": "critical",
+   "segment": 466,
+   "problem": "“Selama tahun-tahun itu” drops 2014–25 from the translated title, and “belakangan berkurang” can misstate the narrowing gap as an absolute fall.",
+   "fix": "Use “[Pada 2014–25, koin bitcoin berukuran besar lebih sering dibelanjakan, tetapi selisihnya belakangan mengecil]” after the unchanged link."
+  },
+  {
+   "id": "F84",
+   "severity": "major",
+   "segment": 477,
+   "problem": "“Dimiliki dompet” makes the wallet an owner. The limitation concerns whether coins are associated with the same wallet or owned by the same person.",
+   "fix": "Tidak dapat kami katakan koin mana yang terkait dengan dompet yang sama atau dimiliki orang yang sama. Karena itu, perpindahan antardompet milik orang yang sama tampak seperti transaksi lain."
   }
  ],
- "could_not_verify": [],
- "responses": {
-  "F1": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F2": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F3": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F4": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F5": "rejected: round 3, no text edits. the mechanical number check requires the language's number style inside inline formulas (English-notation digits fail the check), and the site-wide convention localizes them; the surrounding prose makes clear it is a modulus/threshold.",
-  "F6": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F7": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F8": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F9": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F10": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F11": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is.",
-  "F12": "rejected: round 3, no text edits. nuance wording; the translation follows the glossary and the English register, and the reviewer cannot see earlier rounds. Not a clear factual or number error, so left as is."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "41732972d1629e83dfbc85f24a47572148aeed712a40a52a23903cab07727ebd",
-   "date": "2026-12-21",
-   "segments": 24,
-   "delta": [
-    21,
-    36,
-    49,
-    63,
-    78,
-    102,
-    116,
-    143,
-    156,
-    168,
-    183,
-    197,
-    224,
-    239,
-    253,
-    267,
-    278,
-    290,
-    314,
-    328,
-    342,
-    354,
-    369,
-    397
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "151906f34dbfa8f9c89b5fafe54dc03f380c08a0b7b25c77e4627041b89d5bb6",
-   "date": "2026-12-21",
-   "segments": 6,
-   "delta": [
-    143,
-    168,
-    183,
-    197,
-    224,
-    314
-   ],
-   "reason": "F19 headline changed (public PR 722): six link-title segments"
-  },
-  {
-   "from_translation_sha256": "42473bbbceebf7a6a8ed03c57cdc1bdc103f9bd96b061d4ee99833ba98d09358",
-   "date": "2026-12-21",
-   "segments": 5,
-   "delta": [
-    90,
-    130,
-    212,
-    302,
-    384
-   ],
-   "reason": "#9 headline link text and #6 title"
-  },
-  {
-   "from_translation_sha256": "fdccfb478e391c00eb981b7a661798484353dd4b67584b418e89f3d77bd23115",
-   "date": "2026-12-22",
-   "segments": 14,
-   "delta": [
-    15,
-    96,
-    122,
-    137,
-    175,
-    189,
-    231,
-    245,
-    259,
-    320,
-    334,
-    348,
-    376,
-    391
-   ],
-   "reason": "Plain wording of 14 entries reworded (newcomer gate, 6 readers each)"
-  },
-  {
-   "from_translation_sha256": "2ac94c40ebb61ef1d8dc56bdc88f49106febdc3cbbe275c54b2a7aacf1063d83",
-   "date": "2026-12-22",
-   "segments": 5,
-   "delta": [
-    4,
-    28,
-    55,
-    204,
-    284
-   ],
-   "reason": "Four more entries and the page lede reworded (newcomer gate round 2)"
-  },
-  {
-   "from_translation_sha256": "bdc50e5faa962fbf0c1b757ceb65d97aa45c410fd1df212bb3f564ac8b056731",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    284
-   ],
-   "reason": "simple-transaction entry: 'amounts sent' replaced by 'amounts recorded on Bitcoin's network' (evidence-words fix, PR 912)"
-  }
- ]
+ "could_not_verify": [
+  "The exact published Indonesian titles of the linked studies and wording of quoted headings or protocol labels, including “Metode dan hasil lengkap”; the destination pages and protocols were not supplied.",
+  "Whether the deployed page uses the separately translated accessibility labels and whether its jump-to-letter index is rebuilt for the Indonesian headings."
+ ],
+ "responses": {}
 }

@@ -9,8 +9,8 @@
   },
   {
    "kind": "description",
-   "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "Vì sao đầu ra on-chain không phải thanh toán: tiền thừa, gộp lô, hợp nhất, tự chuyển; chúng làm lệch thước đo Bitcoin ra sao và các nghiên cứu xử lý thế nào."
+   "en": "Why amounts on Bitcoin&#x27;s public record are not payments: one transaction can pay many people, send money back to its sender, or just move your own coins.",
+   "tr": "Vì sao khoản tiền trên sổ ghi Bitcoin không phải thanh toán: một giao dịch có thể trả nhiều người, gửi tiền về người gửi hoặc chỉ chuyển coin của chính mình."
   },
   {
    "kind": "text",
@@ -44,8 +44,8 @@
   },
   {
    "kind": "text",
-   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
-   "tr": "Chuỗi Bitcoin (chain, tức chuỗi khối) ghi lại giao dịch và đầu ra, không ghi thanh toán. Một khoản thanh toán có thể tạo ra hai đầu ra, một giao dịch có thể trả cho một trăm người, và nhiều giao dịch không trả cho ai cả. Mọi thước đo xây từ dữ liệu trên chuỗi đều thừa hưởng khoảng cách này, nên các nghiên cứu của chúng tôi nói \"đầu ra\" và \"giao dịch\" ở chỗ người khác có thể nói \"thanh toán\" hay \"người\". Ghi chú này giải thích vì sao, dựa trên dữ liệu đã công bố của nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Có thứ gì được định giá bằng bitcoin không, hay tất cả đều bằng đô la?]."
+   "en": "Bitcoin's record lists transactions and the separate amounts they create, which we call outputs or coins. It does not list payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from this record inherits the gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
+   "tr": "Sổ ghi của Bitcoin liệt kê các giao dịch và những khoản riêng lẻ mà chúng tạo ra, mà chúng tôi gọi là đầu ra (output) hay coin. Nó không liệt kê thanh toán. Một khoản thanh toán có thể tạo ra hai đầu ra, một giao dịch có thể trả cho một trăm người, và nhiều giao dịch không trả cho ai cả. Mọi thước đo xây từ sổ ghi này đều thừa hưởng khoảng cách đó, nên các nghiên cứu của chúng tôi nói \"đầu ra\" và \"giao dịch\" ở chỗ người khác có thể nói \"thanh toán\" hay \"người\". Ghi chú này giải thích vì sao, dựa trên dữ liệu đã công bố của nghiên cứu <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Có thứ gì được định giá bằng bitcoin không, hay tất cả đều bằng đô la?]."
   },
   {
    "kind": "text",
@@ -95,7 +95,7 @@
   {
    "kind": "text",
    "en": "The mix of these patterns is not constant. The round-amounts study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "Cơ cấu của các dạng này không cố định. Bảng theo ngày của nghiên cứu về số tiền tròn phân loại mọi đầu ra đủ điều kiện (từ 1.000 sats trở lên, không phải đầu ra chỉ mang dữ liệu, không nằm trong giao dịch coinbase (giao dịch đầu tiên của mỗi khối, trả phần thưởng cho thợ đào)) theo hình dạng giao dịch của nó: <b>đơn giản</b> (một hoặc hai đầu ra, không phải hợp nhất), <b>lô</b> (từ mười đầu ra trở lên), <b>hợp nhất</b> (một đầu ra từ ba đầu vào trở lên) và <b>khác</b>. Cộng bảng đã công bố đó theo năm:"
+   "tr": "Cơ cấu của các dạng này không cố định. Bảng theo ngày của nghiên cứu về số tiền tròn phân loại mọi đầu ra đủ điều kiện (từ 1.000 sats trở lên, không thuộc loại đầu ra mang dữ liệu, không nằm trong giao dịch coinbase (giao dịch đầu tiên của mỗi khối, trả phần thưởng cho thợ đào)) theo hình dạng giao dịch của nó: <b>đơn giản</b> (một hoặc hai đầu ra, không phải hợp nhất), <b>lô</b> (từ mười đầu ra trở lên), <b>hợp nhất</b> (một đầu ra từ ba đầu vào trở lên) và <b>khác</b>. Cộng bảng đã công bố đó theo năm:"
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "The share of outputs in batch-shaped transactions rose from 16% in 2013 to 42% in 2021, then fell to 30% in 2025. Any measure averaged over all outputs mixes these groups, so it can change because the mix changed, even if nothing changed inside any group. A rise in \"round-dollar outputs\" could mean more people choosing dollar amounts, or simply more batched withdrawals of dollar amounts.",
-   "tr": "Tỷ trọng đầu ra nằm trong các giao dịch có dạng lô tăng từ 16% năm 2013 lên 42% năm 2021, rồi giảm xuống 30% năm 2025. Bất kỳ thước đo nào lấy trung bình trên mọi đầu ra đều trộn các nhóm này, nên nó có thể thay đổi vì cơ cấu thay đổi, dù bên trong từng nhóm không có gì thay đổi. Việc \"đầu ra có số tiền tròn đô la\" tăng lên có thể có nghĩa là nhiều người chọn số tiền theo đô la hơn, hoặc đơn giản là có thêm các khoản rút tiền với số tiền tính bằng đô la được gộp vào giao dịch theo lô."
+   "tr": "Tỷ trọng đầu ra nằm trong các giao dịch có dạng lô tăng từ 16% năm 2013 lên 42% năm 2021, rồi giảm xuống 30% năm 2025. Bất kỳ thước đo nào lấy trung bình trên mọi đầu ra đều trộn các nhóm này, nên nó có thể thay đổi vì cơ cấu thay đổi, ngay cả khi bên trong từng nhóm không có gì thay đổi. Việc \"đầu ra có số tiền tròn đô la\" tăng lên có thể có nghĩa là nhiều người chọn số tiền theo đô la hơn, hoặc đơn giản là có thêm các khoản rút tiền với số tiền tính bằng đô la được gộp vào giao dịch theo lô."
   },
   {
    "kind": "text",
@@ -155,7 +155,7 @@
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "Chúng tôi không dùng những phỏng đoán như vậy trong các thước đo của mình, vì hai lý do. Thứ nhất, đó chỉ là phỏng đoán: các ví hiện đại cố làm chúng thất bại, và tỷ lệ sai của chúng thay đổi theo thời gian khi phần mềm ví thay đổi, điều này sẽ tự tạo ra một xu hướng riêng. Thứ hai, một số quy tắc đã ngầm cho trước đáp án. Một nghiên cứu hỏi liệu số tiền tròn theo bitcoin hay theo đô la thì không thể dùng quy tắc chọn khoản thanh toán dựa trên độ tròn của nó; chính quy tắc sẽ quyết định kết quả. Vì vậy nghiên cứu đếm mọi đầu ra, kể cả tiền thừa, và nói rõ rằng tiền thừa có thể làm lệch tỷ trọng theo đô la hoặc tỷ trọng theo bitcoin, và dữ liệu không thể tách riêng tiền thừa."
+   "tr": "Chúng tôi không dùng những phỏng đoán như vậy trong các thước đo của mình, vì hai lý do. Thứ nhất, đó chỉ là phỏng đoán: các ví hiện đại cố làm chúng thất bại, và tỷ lệ sai của chúng thay đổi theo thời gian khi phần mềm ví thay đổi, điều này, nếu dùng các quy tắc đó, sẽ tự tạo ra một xu hướng riêng. Thứ hai, một số quy tắc đã ngầm cho trước đáp án. Một nghiên cứu hỏi liệu số tiền tròn theo bitcoin hay theo đô la thì không thể dùng quy tắc chọn khoản thanh toán dựa trên độ tròn của nó; nếu dùng quy tắc đó, chính quy tắc sẽ quyết định kết quả. Vì vậy nghiên cứu đếm mọi đầu ra, kể cả tiền thừa, và nói rõ rằng tiền thừa có thể làm lệch tỷ trọng theo đô la hoặc tỷ trọng theo bitcoin, và dữ liệu không thể tách riêng tiền thừa."
   },
   {
    "kind": "text",
@@ -215,7 +215,7 @@
   {
    "kind": "text",
    "en": "<b>Read this next:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> Its numbers are the ones used in the table on this page, and it counts amounts, not payments.",
-   "tr": "<b>Đọc tiếp:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Có thứ gì được định giá bằng bitcoin không, hay tất cả đều bằng đô la?] Các con số của nghiên cứu này là những con số dùng trong bảng ở trang này, và nghiên cứu đếm số tiền, không đếm thanh toán."
+   "tr": "<b>Đọc tiếp:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Có thứ gì được định giá bằng bitcoin không, hay tất cả đều bằng đô la?] Các con số của nghiên cứu này là những con số dùng trong bảng ở trang này, và nghiên cứu đếm các số tiền riêng lẻ, không đếm thanh toán."
   },
   {
    "kind": "text",

@@ -1,0 +1,585 @@
+{
+ "page": "/research/does-anyone-price-in-bitcoin/",
+ "lang": "tr",
+ "translation_sha256": "3c5c86b941565cb6f3fe18e665082c229ca3ce3f3c01e8534b378a8c185b00fb",
+ "source_sha256": "37015b831c7c7a797779548a2ec8e5bceb42e1df41d0075772aeb48e364f2c1a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 188508,
+ "tokens_in": 50754,
+ "tokens_out": 17915,
+ "cost_usd": 0.2807,
+ "usage": {
+  "prompt_tokens": 50754,
+  "completion_tokens": 17915,
+  "total_tokens": 68669,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6372,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes the strength of the headline finding, sometimes makes the bitcoin measure sound like conversion to a target amount, and reverses or obscures several limitations. Some chart text also needs to state more clearly what was counted and compared.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Hepsi dolar mı?” can ask whether everything is itself dollars rather than whether everything is priced in dollars.",
+   "fix": "Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Hepsi dolar mı?” does not clearly carry over the pricing comparison in the headline.",
+   "fix": "Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“İnsanların saydığı bir birim” makes the unit itself what people count. The English asks how people come to count in that unit.",
+   "fix": "Yuvarlak tutarlar, ekonominin eski bir sorusuna dair bir ipucudur, kanıt değil: Yeni bir para, insanların hesaplarını yaptığı birim hâline nasıl gelir?"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Çoğunlukla” means most of the time, stronger than “often.” “Coin'ler” also lacks the required first-use explanation; as a standalone finding it does not clearly name what is counted.",
+   "fix": "<b>2025'te küçük coin'lerin (değeri 100 $'ın altında olan ayrı bitcoin parçalarının) tutarları sıklıkla tam dolar cinsindendi, ancak bitcoin cinsinden de aynı sıklıkta yuvarlaktı.</b>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Düzgün dolar tutarları” can mean correct or orderly amounts, and “kaba/ince bitcoin adımları” does not tell a standalone reader which amounts qualified. “İyi sonuç verdi” also makes the comparison sound like test performance rather than frequency.",
+   "fix": "2025'te 100 $'ın altındaki bitcoin parçalarının (coin'lerin) dolar karşılıkları sıklıkla yuvarlaktı. Küçük tutarlar, bitcoin cinsinden daha büyük bir adımın tam katı olmaktansa dolar cinsinden daha sık yuvarlaktı; daha küçük bitcoin adımının tam katı olanlar ise dolar cinsinden yuvarlak olanlar kadar sık görüldü."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Düzgün bir dolar değeri” and “bir bitcoin adımı ... görüldü” obscure what was observed: amounts with round dollar values or amounts that were exact multiples of a bitcoin step, not steps appearing in the data.",
+   "fix": "Geçen yıl küçük bitcoin parçaları (coin'ler) arasında, dolar cinsinden yuvarlak tutarlar, bitcoin cinsinden daha büyük adımın tam katı olan tutarların yaklaşık iki katı sıklıkta görüldü. Daha küçük bitcoin adımının tam katı olan tutarlar ise dolar cinsinden yuvarlak olanların gerisinde kalmadı."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Bir dolar değerine yuvarlanan bitcoin” implies that bitcoin was rounded to a value of one dollar. The 5.6% is the share of small recorded amounts that met the finer bitcoin test; the test did not change their values.",
+   "fix": "2025'te dolar cinsinden yuvarlak olanların payı, yaklaşık on dolar değerindeki bitcoin adımının tam katı olanların payını geçti. Küçük tutarların %5,6'sı yaklaşık bir dolar değerindeki bitcoin adımının tam katıydı; dolar cinsinden yuvarlak olanların payı bu oranı aşmadı."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“İnce adımlardan değil” can mean that the fine-step amounts were absent, rather than that dollar-round amounts did not outnumber them. “Düzgün dolar değerleri” also obscures the rounding criterion.",
+   "fix": "Büyük bitcoin parçalarında (coin'lerde) durum tersiydi. 2025'te değeri 100 $'ın altında olan küçük coin'lerde, dolar cinsinden yuvarlak tutarlar daha büyük bitcoin adımının tam katı olanlardan daha sık görüldü, ancak daha küçük bitcoin adımının tam katı olanlardan daha sık görülmedi."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Onlarla başa baş gitti” leaves it unclear which group the fine-step amounts matched. The English means they matched the frequency of tidy dollar values.",
+   "fix": "Bir ipucu, kanıt değil. 2025'te değeri 100 $'ın altında olan küçük bitcoin parçalarında (coin'lerde), dolar cinsinden yuvarlak tutarlar daha büyük bitcoin adımının tam katı olanlardan daha sık görüldü. Daha küçük bitcoin adımının tam katı olan tutarlar ise dolar cinsinden yuvarlak olanlar kadar sık görüldü."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“İnsanların saydığı birim” means the thing people count, not the unit they count in.",
+   "fix": "Bitcoin'e dışarıdan bakıldığında soru, yeni bir paranın insanların hesaplarını yaptığı birim hâline nasıl geldiğidir."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Bu, hiçbir dükkânın istediği bedel değildir” reads as ruling out a match with any shop price. The English limits what the measurement tells us; it does not rule out a price as the source of an amount.",
+   "fix": "Bu ölçüm, herhangi bir dükkânın ne kadar ücret istediğini göstermez."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Yuvarlak bitcoin tutarları ... geriledi” can read as a drop in amounts themselves. The standalone title needs to make clear that the share of small amounts round in bitcoin fell.",
+   "fix": "Küçük tutarlar içinde bitcoin cinsinden yuvarlak olanların payı %21,5'ten %6,7'ye düştü"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Küçük coin'lerin ince bitcoin adımlarına uyan yıllık payı” puts the match on the annual share and leaves the chart criterion opaque.",
+   "fix": "Bitcoin cinsinden daha küçük adımın tam katı olan küçük bitcoin parçalarının (coin'lerin) yıllık payı ve bu payın ilk ve son yıllardaki ortalamaları"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“0,00001 bitcoin'e yuvarlak olanlar” and “0,0001 bitcoin'e yuvarlak olanlar” can be read as amounts rounded to those two values. The lines are shares of exact multiples.",
+   "fix": "Çizgi grafik, logaritmik ölçek. 0,00001 bitcoin'in tam katı olan tutarların payı 2014'te %37'den 2026'da %2,5'e düştü. 0,0001 bitcoin'in tam katı olan tutarların payı %31'den %0,9'a düştü. Dolar cinsinden yuvarlak tutarların payı belirgin bir eğilim göstermeden %1,7 ile %5,1 arasında kaldı. Dolar payı 2021–22'de 0,0001 bitcoin çizgisini geçti, 2023–24'te geride kaldı, 2025 ve 2026'da yeniden öne geçti."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“Yaklaşık 10 $'a yuvarlak” and “yaklaşık 1 $'a yuvarlak” make those dollar values sound like rounding targets, not the approximate values of the bitcoin steps.",
+   "fix": "<b>Nasıl okunur:</b> Turuncu çizgiler, yaklaşık 10 $ (kesintisiz çizgi) ve yaklaşık 1 $ (kesikli çizgi) değerindeki bitcoin adımlarının tam katı olan tutarların payını gösterir. Her iki çizgi de başladığı düzeyin çok altında biter. 2025'te dolar cinsinden yuvarlak tutarları gösteren mavi çizgi (%3,9), kesintisiz turuncu çizginin (%2,0) üstünde, kesikli çizginin (%5,6) altındadır. %21,5 ve %6,7, kesikli çizgideki yıllık payların ortalamalarıdır. 2026 verileri yılın tamamını kapsamaz."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 30,
+   "problem": "“Dolar 2,3 puan arttı, bitcoin 0,7 düştü” can be read as currency or price movements. All changes here are in shares, measured in percentage points, including “1'den az.”",
+   "fix": "2015–19 ile 2022–26 arasında (yıllık payların ortalamaları), daha büyük bitcoin adımına göre ölçülen pay yaklaşık 13 yüzde puan düşerken dolar cinsinden yuvarlak tutarların payı 1 yüzde puandan az arttı. Son değişimde, 2024'ten 2025'e, iki pay da değişti: dolar payı 2,3 yüzde puan arttı, bitcoin payı 0,7 yüzde puan düştü. Dolayısıyla farktaki bu son değişimin yaklaşık dörtte üçü dolar payındaki artıştan geldi."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“On dolarlık bitcoin adımlarında ... yuvarlaktı” leaves a standalone reader unsure whether the amounts were rounded in dollars. The 10.9% met an exact-multiple test in bitcoin.",
+   "fix": "Büyük tutarların %10,9'u yaklaşık on dolar değerindeki bitcoin adımının tam katıydı; %0,4'ü dolar cinsinden yuvarlaktı"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Bir dolarlık adımlar %12,2” attaches the percentage to the steps instead of the share of large amounts that meet the finer bitcoin criterion.",
+   "fix": "2025'te tutar büyüklüğüne göre dolar veya bitcoin cinsinden yuvarlak olanların payı; büyük tutarların %12,2'si yaklaşık bir dolar değerindeki bitcoin adımının tam katıydı"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“0,0001 bitcoin'e yuvarlak” does not clearly say that the amounts are multiples. “Düz turuncu” is also unclear for a bar compared with a lighter bar.",
+   "fix": "<b>Nasıl okunur:</b> Her büyüklük grubunda mavi çubuğu (dolar cinsinden yuvarlak tutarlar), turuncu çubuklarla karşılaştırın: koyu çubuk 0,0001 bitcoin'in (yaklaşık 10 $), açık çubuk ise 0,00001 bitcoin'in tam katı olanları gösterir. Dolar payı yalnızca 100 $'ın altındaki tutarlarda ve yalnızca koyu turuncu çubuğun önündedir. Örüntünün bir kısmı bitcoin testinden kaynaklanabilir: adım büyüklüğünün altındaki bir tutar testi geçemez ve test her tutar büyüklüğünde aynı derecede katı değildir."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“50 $'ın %1'i içinde” can mean inside a fraction of $50 rather than within 1% above or below $50. “On kat daha ince” also leaves the numerical relationship between the bitcoin steps unclear.",
+   "fix": "O günün kapanış fiyatına göre 50 $'dan en fazla %1 sapan bir tutar dolar cinsinden yuvarlak sayılır. […] Adım büyüklüğü bunun onda biri olan daha hassas ölçütün sonucunu da veriyoruz."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Bu veri onu ayıramaz” does not clearly identify what the data cannot separate. The limitation is that change cannot be distinguished from other outputs.",
+   "fix": "Bu veriler, para üstü çıktılarını diğer çıktılardan ayırmaya elvermez."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Zincir üstü bitcoin yuvarlamasını azaltırdı” can sound like a reduction in active rounding, not in the measured prevalence of round amounts. It also departs from the fixed term “zincir üzerinde.”",
+   "fix": "Hesaplarını küçük bitcoin birimleriyle yapan kişiler, ücretler yükseldikçe küçük ödemelerini bu kanallara taşımış olabilir; böyle bir kayma, zincir üzerinde bitcoin cinsinden yuvarlak tutarların payını düşürürdü."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“50 $ ... bitcoin alan biri ya da ... bir cüzdan olabilir” makes the amount itself a person or wallet. These are possible sources of the recorded amount, not things the amount is.",
+   "fix": "<b>Bitcoin satın almak mı, bir bedel ödemek mi?</b> Yuvarlak bir 50 $ tutarı, 50 $'lık bir fiyatı değil, birinin 50 $'lık bitcoin alımını ya da tutarın dolar cinsinden girildiği bir cüzdanı yansıtıyor olabilir."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 53,
+   "problem": "“Küçük basit çıktılar” attaches the structural class to the outputs rather than to the transactions. “0,0001 bitcoin'e yuvarlaktı” can mean rounded to a single value, not a multiple.",
+   "fix": "2025'te basit işlemlerdeki küçük çıktıların %2,0'ı 0,0001 bitcoin'in tam katıydı; dolar cinsinden yuvarlak olanların payı %3,9'du. 0,00001 bitcoin'in tam katları da sayıldığında pay %5,6'ya ulaşıyor; 2015–19'da yıllık payların ortalaması yaklaşık %21'di."
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 55,
+   "problem": "“Bir dolar rakamının ... %1'i içinde” does not clearly describe a band on either side of the target. “1, 2, 2,5 veya 5 × 10ⁿ” can also be read as multiplying only the last value, unlike the definition elsewhere on the page.",
+   "fix": "O günün kapanış fiyatına göre (1, 2, 2,5 veya 5) × 10ⁿ dolar biçimindeki yuvarlak bir tutardan en fazla %1 sapan çıktılar, dolar cinsinden yuvarlak tutarların hesabına girer; sırf rastlantıyla bu aralığa düşmesi beklenen çıktı sayısı toplamdan çıkarılır."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Ana sonucun ... kullanacağını” makes this a statement about what the result uses rather than a pre-specified decision about which comparison the headline would feature.",
+   "fix": "Başlığa esas alınan karşılaştırmada 0,0001 bitcoin'in tam katlarının kullanılacağını ve daha küçük 0,00001 bitcoin adımının sonucunun da bunun yanında verileceğini önceden belirledik."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“Büyük basit çıktılar” assigns the structural class to outputs rather than transactions. “Izgarasının altına” does not clearly identify the minimum step, and “kanıtı olarak okumuyoruz” can be read as rejecting only proof, whereas the authors do not interpret the observation as evidence of pricing in either unit.",
+   "fix": "Basit işlemlerdeki büyük çıktıların yaklaşık %11'i 0,0001 bitcoin'in tam katıdır; dolar cinsinden yuvarlak olanların payı %0,4'tür. Örneğin 0,25 ve 1,5 bitcoin, 0,0001 bitcoin'in tam katıdır. Bu çıktıların çoğu iki ölçüte de uymaz: büyük çıktıların en fazla yaklaşık %16'sı yuvarlak bir dolar tutarına yakındır ya da 0,00001 bitcoin'in tam katıdır (herhangi bir düzeltme yapılmadan önceki ham sayımlar). Küçük çıktıların tutarı 0,0001 bitcoin'in altında kalabilir; büyük çıktılarda bu olmaz. Zincir, tasarrufları ödemelerden veya hesaplar arası aktarımlardan ayıramaz. Bu nedenle bu sonucu, iki para biriminden herhangi biriyle fiyatlandırmaya işaret eden bir bulgu olarak yorumlamıyoruz."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“Herhangi bir değişiklik ... yayımlanır” gives the publication policy as a bare statement and drops the explicit hypothetical force of “would.”",
+   "fix": "Bir değişiklik olursa, özgün sürüm korunur ve değişiklik tarihli yeni bir sürüm olarak yayımlanır."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 66,
+   "problem": "The required Turkish title in brackets drops “like $50,” even though the example remains in the English link text.",
+   "fix": "[Bitcoin tutarları 50 $ gibi yuvarlak dolar tutarlarıyla örtüşüyor mu?]"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 79,
+   "problem": "“Açılmadan önce donduruldu, bu tahminlere zaman damgası vuruldu” explicitly dates the freeze but leaves the timestamp's timing unclear. “Düşük kalıyor” also describes a low level rather than saying the decline persists under the checks. At first use, “sats” and “coinbase” are unexplained.",
+   "fix": "Use “en az 1.000 sats tutarındaki çıktıları (bir sat, bir bitcoin'in yüz milyonda biridir; OP_RETURN çıktıları ve blok ödülünün kaydedildiği coinbase işlemlerinin çıktıları hariç; yalnızca fiyat verisi bulunan günler)” for the eligibility clause. For the timing use “İkinci taramanın sonuçları açılmadan önce tahminler donduruldu ve tahminlere zaman damgası vuruldu; ardından tahminler tek bir çalıştırmada sınandı.” In the sensitivity sentence replace “düşük kalıyor” with “düşüş yine görülüyor.”"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 82,
+   "problem": "“Yuvarlak bir dolar rakamına yakın çıktılar eksi ... pay” subtracts a share from outputs. The definition subtracts one share from another.",
+   "fix": "“Dolar cinsinden yuvarlak” her zaman net payı ifade eder: yuvarlak bir dolar tutarına yakın çıktıların payından, rastlantıyla o aralığa düşmesi beklenen çıktıların payı çıkarılır."
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 83,
+   "problem": "“Örnekleme aralığı” can mean the interval at which observations are sampled, not a statistical uncertainty interval from sampling.",
+   "fix": "Yıllık paylar, ölçütleri karşılayan tüm çıktıların sayımına dayanır; bu nedenle bunlar için örneklemeden kaynaklanan bir belirsizlik aralığı yoktur. Yalnızca sakin gün karşılaştırması için belirsizlik aralıkları verilir."
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 86,
+   "problem": "“Önemli olacak en küçük etki” turns “would matter” into a future claim rather than a threshold for practical importance.",
+   "fix": "<b>Etki büyüklükleri:</b> Bu protokol 11 Aralık 2026'dan önce donduruldu; bu nedenle bir etkinin önemli sayılması için gereken en küçük büyüklüğü ya da testin saptayabileceği en küçük etkiyi belirtmez."
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 87,
+   "problem": "“Bir takvim penceresi, belirlenmiş spam değil” does not clearly preserve the limitation that the exclusion was by date, not by identifying individual spam outputs.",
+   "fix": "1.000 sats ölçütündeki pay 2015–19'dan 2022–26'ya düştü. Bu düşüş, Temmuz–Eylül 2015 bütünüyle çıkarıldığında (spam çıktıları tek tek belirlenmedi) ve karşılaştırma 2016'da başlatıldığında da görüldü."
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“Birleştirmeler dışındaki tüm biçimler için” can imply a separate result for every shape, rather than one pooled result. “Başa baş” can imply equal shares, whereas this result means the test could not determine which led.",
+   "fix": "Hem birincil grupta (basit işlemler) hem de birleştirmeler dışındaki işlem biçimleri birlikte alındığında öne geçiş yılı aynıydı: 2025. Sakin günlerde basit işlemlerde dolar 2020–22'de de öndeydi; 2023–24'te hangi tarafın önde olduğu belirlenemedi."
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 95,
+   "problem": "“Küçük basit çıktılar” makes “simple” a feature of the output, not the transaction that created it.",
+   "fix": "Use “basit işlemlerdeki küçük çıktılar” in place of “küçük basit çıktılar.”"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 96,
+   "problem": "“Bir takvim penceresi, belirlenmiş spam değil” leaves the reader guessing whether individual spam outputs were identified and removed.",
+   "fix": "Düşüş, Temmuz–Eylül 2015 dönemi bütünüyle dışarıda bırakıldığında (spam çıktıları tek tek belirlenmedi) ve karşılaştırma 2016'da başlatıldığında da görülüyor."
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 98,
+   "problem": "“Tüm günlerde de sakin günlerde de” can be read as a result for each day. The finding compares yearly results for two sets of days, and the lead lasts only through the observed period.",
+   "fix": "Gözlenen dönemin sonuna kadar süren dolar üstünlüğü, hem tüm günler birlikte alındığında hem de yalnızca sakin günler alındığında 2025'te başladı (uyguladığımız tarihleme kuralına göre)."
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 100,
+   "problem": "“On dolarlık bitcoin adımları” can be read as a dollar-based test rather than a bitcoin step worth about ten dollars. “Kanıtı değildir” can be read as merely saying the result does not prove the claims, rather than saying it is not evidence for them.",
+   "fix": "2025'te zincir üzerindeki küçük çıktılar, yaklaşık on dolar değerindeki bitcoin adımının tam katı olmaktansa dolar cinsinden daha sık yuvarlaktı. Yaklaşık bir dolar değerindeki bitcoin adımında ise bitcoin öndeydi. Bu sonuç, tutarların dolar cinsinden seçildiğine veya fiyatların dolar cinsinden belirlendiğine işaret eden bir bulgu değildir."
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 101,
+   "problem": "“Çözülmedi” departs from the fixed result label, “başkaları arasında” can refer to other people rather than other possible sources, and “fiyatlamanın kanıtı değildir” reads as a denial of proof rather than of evidentiary relevance.",
+   "fix": "<span class=\"fmeta\"><a href=\"#finding-I3\">Bulgu 9</a> · Yorum · <b>Netleşmedi</b></span><br>Büyük çıktıların bitcoin cinsinden yuvarlak olmasının olası kaynakları arasında saklama hizmetleri, borsalar ve hazinelerle ilgili aktarımlar bulunur. Bu çalışmada bunların hiçbiri tespit edilmedi; gözlenen yuvarlaklık fiyatlandırmaya işaret eden bir bulgu değildir."
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 103,
+   "problem": "“Her iki payı da değiştirebilir” suggests the effect is on both shares together. “Either share” says either one may be affected, and “Bu veri onu ayıramaz” leaves the identification limit unclear.",
+   "fix": "Para üstü çıktıları bitcoin ölçütüne uyabilir, yuvarlak bir dolar tutarına yakın olabilir ya da rastlantısal payı hesaplamak için kullanılan banda düşebilir. Bu nedenle para üstü, paylardan herhangi birini değiştirebilir. Bu veriler para üstü çıktılarını diğer çıktılardan ayırmaya elvermez."
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 104,
+   "problem": "“Zincir üstü bitcoin yuvarlamasını azaltırdı” obscures that the hypothesized effect is on the measured share, not on a rounding operation. “Zincir üstü” also replaces the fixed scope term.",
+   "fix": "Hesaplarını sats cinsinden yapan kişiler, ücretler yükseldikçe küçük ödemelerini bu kanallara taşımış olabilir. Böyle bir kayma, zincir üzerinde bitcoin cinsinden yuvarlak tutarların payını düşürürdü. Bu bir hipotezdir, bulgu değil. İncelenenler yalnızca <i>zincir üzerindeki</i> küçük çıktılardır."
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 127,
+   "problem": "“Her bitcoin biriminin kaç tam katı olduğu” refers to the size of a multiple, not the number of outputs that are exact multiples. “Şans bantlarına yakın” incorrectly counts outputs near those bands rather than in them.",
+   "fix": "<b>Veri çıkarma:</b> Her işlem bir kez taranır. Ölçütleri karşılayan her çıktı günün kapanış fiyatıyla değerlenir. Gün, işlem biçimi ve büyüklük sınıfına göre şu sayılar kaydedilir: toplam çıktı sayısı, her bir bitcoin adımının tam katı olan çıktı sayısı ve yuvarlak bir dolar tutarına yakın ya da rastlantı bantlarının içinde olan çıktıların sayısı."
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 128,
+   "problem": "“Günlük ABD doları kapanışı” sounds like the closing price of the US dollar itself. The price input is bitcoin's daily closing price in US dollars.",
+   "fix": "<b>Fiyatlar:</b> <a href=\"https://bitview.space\">Bitview</a>'in ABD doları cinsinden günlük bitcoin kapanış fiyatı; 16 Ağustos 2010'dan itibaren her UTC günü için bir fiyat."
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 131,
+   "problem": "“Yeniden lisanslamak bize ait olmayan” is unclear about the disclosure that the project has no right to relicense the price files.",
+   "fix": "<b>Yayımlanmayanlar:</b> Yeniden lisanslama hakkımızın bulunmadığı iki fiyat dosyası; <a href=\"/research/does-anyone-price-in-bitcoin/materials/#data\">veri notları</a> bu dosyaların nasıl yeniden oluşturulacağını anlatır."
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 134,
+   "problem": "“Yuvarlak bir rakamın %1'i içinde” does not specify deviation on either side of the target and can be read as a fraction of the target value.",
+   "fix": "Dolar testi görelidir: tutar, yuvarlak bir dolar rakamından en fazla %1 sapabilir; hedef alınan en küçük yuvarlak tutar için alt sınır 0,50 $'dır."
+  },
+  {
+   "id": "F47",
+   "severity": "critical",
+   "segment": 137,
+   "problem": "“1.000 sats tutarları” can mean outputs worth exactly 1,000 sats, rather than multiples of 1,000 sats. “Olduğundan” in the final comparison can also be read causally rather than as comparing alternative adjustments.",
+   "fix": "Protokolün sats için eşit olasılık varsayımına dayanan düzeltmesi (10.000 sats düzeyinde %0,01, 1.000 sats düzeyinde %0,1 çıkarılır) hiçbir sonucu tersine çevirmez. Ancak 2026'da 1.000 sats'ın tam katı olan tutarların payı ile dolar cinsinden yuvarlak tutarların payı arasındaki farkı 0,03 yüzde puana indirir; bu farkı pratik açıdan anlamlı saymıyoruz. Rastlantı payını yalnızca dolar ölçütünden çıkarmak, iki ölçütün de ham bırakıldığı veya ikisinin de düzeltildiği duruma göre doların önde olduğunu göstermeyi zorlaştırır."
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 143,
+   "problem": "“1,933 kat geniştir” can be read as an increase in width of 1.933 times, rather than as a total width that is 1.933 times the near-band width.",
+   "fix": "Logaritmik ölçekte rastlantı bantlarının genişliği, yakın bandın genişliğinin tam 2 katı değil, 1,933 katıdır."
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 144,
+   "problem": "“Yalnızca dolara karşı bitcoin için” can sound as if the results apply to bitcoin alone. The limitation is to eligible outputs and to one comparison, dollars versus bitcoin.",
+   "fix": "Sonuçlar yalnızca ölçütleri karşılayan zincir üzerindeki çıktılar ve dolar ile bitcoin arasındaki karşılaştırma için geçerlidir."
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 145,
+   "problem": "“Yuvarlak bir dolar rakamının ±%1'i içindeki pay” does not clearly make the percentage a deviation from the target. “Yakın eksi arka planın yarısı” also does not explicitly identify the quantities being subtracted as shares.",
+   "fix": "<b>Ham dolar payları.</b> Basit işlemlerdeki küçük çıktılar için, yuvarlak bir dolar tutarından en fazla %1 sapanların payı, bu tutardan %3–5 uzaktaki rastlantı bantlarına düşenlerin payı ve bu sayfada kullanılan net pay (yakın banttaki pay eksi rastlantı bantlarındaki payın yarısı)."
+  },
+  {
+   "id": "F51",
+   "severity": "major",
+   "segment": 168,
+   "problem": "“Toplu biçimli ve basit işlemlerin karşılaştırması” names transactions as what is compared, whereas the comparison is between small outputs grouped by transaction shape.",
+   "fix": "Toplu ve basit işlemlerdeki küçük çıktıların karşılaştırması (sonuç bildirilir; geçti/kaldı değerlendirmesi yapılmaz)"
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 174,
+   "problem": "“2016'dan itibaren de geçerliliğini korur” can describe a result holding from 2016 onward, rather than a check that moves the comparison's starting date. The parenthesis also does not clearly distinguish date filtering from identifying spam.",
+   "fix": "T5, Temmuz–Eylül 2015 dönemi bütünüyle çıkarıldığında (spam çıktıları tek tek belirlenmedi) ve karşılaştırma 2016'da başlatıldığında da geçerliliğini korur."
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 183,
+   "problem": "“Yaklaşık %3 içindeki günler” does not say what is within the cutoff. The threshold applies to the day's price range, not to a fraction of days.",
+   "fix": "%5,5, gün içi fiyat aralığı %2'nin altında olan günlere (%5,470); %4,965 ise gün içi fiyat aralığı, değişiklikte belirlenen yaklaşık %3'lük eşik içinde kalan günlere aittir."
+  },
+  {
+   "id": "F54",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“Cüzdanın fiyatı” can be read as what the wallet costs, not the price used by the wallet. “100 $ sınırını aşan” also limits a possible explanation to upward crossings, whereas the English includes crossings in either direction.",
+   "fix": "Use “cüzdanın esas aldığı fiyat ile işlemin bloğa alınması arasındaki gecikme ve fiyat değiştikçe 100 $ sınırının bir tarafından diğerine geçen çıktılar.”"
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 188,
+   "problem": "“Düzgün dolar değerine sahip” and “kaba bitcoin adımına sahip” obscure what the chart compares. A recorded amount can be a multiple of a step; it does not have a step.",
+   "fix": "Yıllara göre, her 100 küçük bitcoin parçası (coin) içinde dolar cinsinden yuvarlak olanların sayısı ile yaklaşık on dolar değerindeki bitcoin adımının tam katı olanların sayısı arasındaki fark"
+  },
+  {
+   "id": "F56",
+   "severity": "critical",
+   "segment": 191,
+   "problem": "“Net dolar cinsinden yuvarlak payı” obscures the quantity being subtracted from. “2025'te tüm günlerde öndeydi” can turn a result for all days pooled into a claim about every day. The quoted chart title must also match the corrected title.",
+   "fix": "<b>Nasıl okunur:</b> Her çubuk, dolar cinsinden yuvarlak tutarların net payından 10.000 sats'ın tam katı olan tutarların payı çıkarılarak bulunur. Bu, paylar arasındaki farktır; dolar cinsinden yuvarlak tutarların sayısı değildir. Sağda dolar, solda bitcoin öndedir. Her yılın ikinci çubuğu yalnızca sakin günlere aittir. Sakin günlerde dolar 2020–22'de öndeydi; 2023–24'te fark, hangisinin önde olduğunu söylemek için fazla küçüktü. Bu nedenle tarihleme kuralımız, gözlenen yıllar içinde üstünlüğün başlangıcını 2025 olarak belirler. 2025'te tüm günler birlikte alındığında 1.000 sats düzeyinde bitcoin öndeydi; bu düzey sakin günlerde sınanmadı. 2018'den önce bitcoin çok daha büyük farkla öndeydi: makaledeki “Küçük tutarlar içinde bitcoin cinsinden yuvarlak olanların payı %21,5'ten %6,7'ye düştü” grafiğine bakın."
+  },
+  {
+   "id": "F57",
+   "severity": "critical",
+   "segment": 243,
+   "problem": "“İki fark öne çıkıyor” omits that the comparison is with all days pooled. “Başa baş” does not match the table's inconclusive label, and “çarpıtma” can imply deliberate manipulation rather than suspected measurement distortion.",
+   "fix": "Tüm günlerin birlikte alındığı sonuçlarla karşılaştırıldığında iki fark öne çıkıyor. Sakin günlerde 2020'de dolar öndeydi; tüm günler birlikte alındığında ise bitcoin öndeydi. Sakin günlerde üstünlüğün belirlenemediği iki yıl, 2023–24, sonucun bozulmuş olabileceğinden şüphelendiğimiz yıllardır."
+  },
+  {
+   "id": "F58",
+   "severity": "critical",
+   "segment": 244,
+   "problem": "“Sonraki her yılda ilk olarak 2025'te öne geçer” obscures the rule: 2025 is the first year of a lead that persists in subsequent observed years. The sentence defining “başa baş” also uses a different label from the actual table.",
+   "fix": "Birleştirmeler dışındaki tüm işlem biçimleri birlikte alındığında, sonraki gözlenen yıllarda da süren dolar üstünlüğü hem tüm günler birlikte alındığında (%3,66'ya karşı %2,34) hem de yalnızca sakin günler alındığında (%4,74'e karşı %2,30) 2025'te başladı. Örneklem bileşimine ilişkin uyarı tetiklenmedi. […] Tablodaki “üstünlük belirlenemedi” ifadesi, bootstrap kuralına göre sonucun kesin olmadığı anlamına gelir; payların eşit olduğu anlamına gelmez."
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 265,
+   "problem": "“Tutarı belirli bir dolar miktarı olarak girilerek” adds a specific entry action. The English says the withdrawal may be for a set dollar sum, not that the researchers know how it was entered.",
+   "fix": "Bu, sayfanın daha önce belirttiği bir sınırlılığı destekler: Bir çıktı ödeme değildir ve dolar cinsinden yuvarlak küçük bir tutar, bir fiyat yerine, bir borsadan sabit bir dolar tutarı karşılığında yapılan bitcoin çekimini yansıtıyor olabilir."
+  },
+  {
+   "id": "F60",
+   "severity": "critical",
+   "segment": 266,
+   "problem": "“Tüm günlerde ve sakin günlerde” can suggest a lead on individual days. “BitMEX'in bitcoin tarafından zaten gördüğü” also makes it unclear that BitMEX had observed the decline using the bitcoin-side measure.",
+   "fix": "Basit işlemlerdeki küçük çıktılarda, dolar cinsinden yuvarlak tutarların net payı 2025'te ve 2026'nın incelenen bölümünde, hem tüm günler birlikte alındığında hem de yalnızca sakin günler alındığında, 10.000 sats'ın tam katı olanların payını aşıyor. Tüm günler birlikte alındığında ise 1.000 sats'ın tam katı olanların payını aşmıyor; sakin gün kontrolünde yalnızca 10.000 sats adımı sınandı. Farkın uzun vadeli değişiminin büyük kısmı, bitcoin cinsinden yuvarlak tutarların payının azalmasından geliyor. <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> bu azalmayı bitcoin ölçümü üzerinden daha önce gözlemlemişti."
+  },
+  {
+   "id": "F61",
+   "severity": "critical",
+   "segment": 269,
+   "problem": "“Bir ya da iki tutar ödeyenler” implies payments. The sample is defined by amounts created by transactions, not by payments to anyone. “1.000 sats'a ... yuvarlak” also risks implying rounding to a single value.",
+   "fix": "<b>Bitcoin cinsinden yuvarlak tutarların payı düştü:</b> Bitcoin ağında kaydedilen küçük tutarlar içinde 1.000 sats'ın tam katı olanların payı (bir sat, bir bitcoin'in yüz milyonda biridir) 2015–19'da ortalama %21,5, 2022–26'da %6,7 idi. 2022–26'da dolar cinsinden yuvarlak tutarların yıllık payı %1,7 ile %5,1 arasında seyretti ve ortalamada 2015–19'dakinden biraz yüksekti. Burada küçük tutarlar, bir ya da iki çıktı oluşturan basit işlemlerdeki 100 $'ın altındaki tutarlardır. Düşüş, önceden belirlenmiş iki kontrolde ve sonradan eklenen bir kontrolde de görülüyor (tablo: <a href=\"#decline-checks\">Yöntemler ve tüm sonuçlar</a>)."
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 281,
+   "problem": "“0,0001 bitcoin'e %1,9” leaves the series label incomplete and can be read as conversion to one value rather than a share of exact multiples.",
+   "fix": "<i style=\"width:19.2%;background:var(--btc)\"></i><span>0,0001 bitcoin'in tam katı: %1,9</span>"
+  },
+  {
+   "id": "F63",
+   "severity": "major",
+   "segment": 284,
+   "problem": "“0,0001 bitcoin'e %2,1” does not say which amounts the percentage represents.",
+   "fix": "<i style=\"width:21.5%;background:var(--btc)\"></i><span>0,0001 bitcoin'in tam katı: %2,1</span>"
+  },
+  {
+   "id": "F64",
+   "severity": "major",
+   "segment": 287,
+   "problem": "“0,0001 bitcoin'e %2,1” omits the criterion that the amounts are multiples of the stated bitcoin step.",
+   "fix": "<i style=\"width:21.8%;background:var(--btc)\"></i><span>0,0001 bitcoin'in tam katı: %2,1</span>"
+  },
+  {
+   "id": "F65",
+   "severity": "major",
+   "segment": 290,
+   "problem": "“0,0001 bitcoin'e %2,8” leaves the reader to infer the bitcoin series' counting criterion.",
+   "fix": "<i style=\"width:28.6%;background:var(--btc)\"></i><span>0,0001 bitcoin'in tam katı: %2,8</span>"
+  },
+  {
+   "id": "F66",
+   "severity": "major",
+   "segment": 291,
+   "problem": "“Şans çıkarılmış” does not identify the chance-based subtraction, and “dolar tutarlarının gözden kaçması” can suggest that all dollar amounts are missed, rather than specifically amounts round in dollars.",
+   "fix": "Mavi çubuklar dolar cinsinden yuvarlak olanların net payını (rastlantıyla bu ölçüte uyması beklenen pay çıkarıldıktan sonra), turuncu çubuklar 10.000 sats'ın tam katı olanların payını gösterir. Fiyat daha çok hareket ettikçe mavi çubuklar küçülür. Bu, fiyat dalgalandığında dolar cinsinden yuvarlak tutarların bir bölümünün gözden kaçmasıyla uyumludur."
+  },
+  {
+   "id": "F67",
+   "severity": "major",
+   "segment": 296,
+   "problem": "“Yuvarlak bitcoin tutarları ... geriledi” obscures that the result is a fall in a share, not in the amounts themselves. This repeated title needs to match the chart title.",
+   "fix": "<b>Küçük tutarlar içinde bitcoin cinsinden yuvarlak olanların payı %21,5'ten %6,7'ye düştü</b>"
+  },
+  {
+   "id": "F68",
+   "severity": "critical",
+   "segment": 297,
+   "problem": "“Yuvarlak bir dolar rakamının %1'i içinde” does not clearly describe the band around the target. “Bitcoin'e yazılmış ... küçük coin'ler” makes it sound as if the coins, rather than the data they carry, were inscribed.",
+   "fix": "Mavi çizgi, o günün fiyatıyla yuvarlak bir dolar tutarından en fazla %1 sapan çıktıların sayısına dayanır; bu sayıdan, rastlantıyla bu aralığa düşmesi beklenen çıktılar çıkarılır. 2023'te bitcoin tarafı <dfn>inscription</dfn> çıktılarından (Bitcoin'e yazılan resim gibi verileri taşıyan küçük coin'lerden) etkilenmiş olabilir; bu veriler bu hipotezi sınamaya elvermez."
+  },
+  {
+   "id": "F69",
+   "severity": "major",
+   "segment": 298,
+   "problem": "“On dolarlık bitcoin adımlarında ... yuvarlaktı” obscures that 10.9% were exact multiples of a step measured in bitcoin. This repeated title should match the corrected chart title.",
+   "fix": "<b>Büyük tutarların %10,9'u yaklaşık on dolar değerindeki bitcoin adımının tam katıydı; %0,4'ü dolar cinsinden yuvarlaktı</b>"
+  },
+  {
+   "id": "F70",
+   "severity": "major",
+   "segment": 299,
+   "problem": "“10.000 sats'a yuvarlak” can be read as rounded to one value rather than being a multiple. The linked heading “İki ölçü karşılaştırılabilir mi?” also differs from the destination heading in segment 132.",
+   "fix": "Koyu turuncu çubuk 10.000 sats'ın tam katı olanları gösterir; daha açık turuncu çubuk 1.000 sats'ın tam katı olanları da kapsar. […] (bkz. <a href=\"#comparability\">İki ölçüt karşılaştırılabilir mi?</a>)."
+  },
+  {
+   "id": "F71",
+   "severity": "major",
+   "segment": 301,
+   "problem": "“İçinde biriktirdiği, sonra harcadığı ... fiyatlama yaptığı” does not clearly preserve saving, spending and pricing in the same monetary unit. In particular, the last clause does not say that prices are expressed in it.",
+   "fix": "Use “paranın aşamalar hâlinde olgunlaştığını savunur: insanlar önce o para cinsinden birikim yapar, sonra o parayla harcama yapar ve ancak en son fiyatları o para cinsinden belirler.”"
+  },
+  {
+   "id": "F72",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“Kanıt gerektirir” turns the hypothetical “would need evidence” into an unqualified statement. The preceding compatibility statement should also use the fixed hedge “ile uyumlu.”",
+   "fix": "Bu, tutarların o para biriminde seçilmiş olmasıyla uyumludur, ancak bunu kanıtlamaz. <b>Buradaki hiçbir sonuç, mal ya da hizmetlerin dolar ya da bitcoin cinsinden fiyatlandığını göstermez.</b> Bunu göstermek için satıcıların fiyat listeleri veya cüzdanların varsayılan ayarları gibi zincir dışı kanıtlara ihtiyaç olurdu."
+  },
+  {
+   "id": "F73",
+   "severity": "critical",
+   "segment": 303,
+   "problem": "“Dolar 2,3 puan arttı, bitcoin 0,7 düştü” can be read as changes in the currencies' prices. These figures and the “1'den az” comparison all refer to changes in measured shares, in percentage points.",
+   "fix": "2015–19 ile 2022–26 arasında (yıllık payların ortalamaları), 10.000 sats'ın tam katı olanların payı yaklaşık 13 yüzde puan düştü; dolar cinsinden yuvarlak olanların payı ise 1 yüzde puandan az arttı. 2024'ten 2025'e son değişimde iki pay da değişti: dolar payı 2,3 yüzde puan arttı, bitcoin payı 0,7 yüzde puan düştü."
+  },
+  {
+   "id": "F74",
+   "severity": "critical",
+   "segment": 304,
+   "problem": "“İnsanların bitcoin cinsinden saymadığını da dışlayamaz” reverses the negation: the English cannot rule out that people do count in bitcoin. “Bu, hiçbir dükkânın istediği bedel değildir” also rules out price matches rather than limiting what can be observed.",
+   "fix": "Yuvarlaklık, insanların hesaplarını bitcoin cinsinden yapıyor olabileceğini de dışlamaz: 1.000 sats'lık daha küçük adım kullanıldığında bitcoin cinsinden yuvarlak tutarlar hâlâ dolar cinsinden yuvarlak tutarlardan daha fazladır. […] Gösterebileceğimiz şey, tutarların zincir üzerinde nasıl kaydedildiğidir; dükkânların ne kadar ücret istediği değil."
+  },
+  {
+   "id": "F75",
+   "severity": "major",
+   "segment": 305,
+   "problem": "“İnsanların saydığı birim” describes the unit as what people count, rather than the unit in which they count.",
+   "fix": "Bitcoin'e dışarıdan bakıldığında soru, yeni bir paranın insanların hesaplarını yaptığı birim hâline nasıl geldiğidir."
+  },
+  {
+   "id": "F76",
+   "severity": "critical",
+   "segment": 308,
+   "problem": "“Dışlamaya ... dayanır” can say the finding depends on the exclusions, rather than surviving them. “Ne kadarının ... geldiği açıktır” reverses “is open”: it says the contribution of the measure is clear.",
+   "fix": "Temmuz–Eylül 2015 dönemi dışarıda bırakıldığında veya karşılaştırma 2016'da başlatıldığında da düşüş görülüyor. Büyük çıktılar dolar cinsinden olduğundan çok daha sık bitcoin cinsinden yuvarlaktır; ancak bu farkın ne kadarının ölçütün kendisinden kaynaklandığı henüz belli değildir."
+  },
+  {
+   "id": "F77",
+   "severity": "critical",
+   "segment": 332,
+   "problem": "“Günlük USD kapanışı” can identify the USD itself as the asset being priced. It is the bitcoin closing price stated in USD.",
+   "fix": "İki fiyat serisini yeniden lisanslama hakkımız yoktur: <a href=\"https://bitview.space\">Bitview</a>'in ABD doları cinsinden günlük bitcoin kapanış fiyatı ve <a href=\"https://support.kraken.com/gb/articles/360047543791-downloadable-historical-market-data-time-and-sales-\">Kraken</a>'in herkese açık XBT/USD işlem geçmişinden alınan günlük en yüksek ve en düşük fiyatlar."
+  },
+  {
+   "id": "F78",
+   "severity": "critical",
+   "segment": 333,
+   "problem": "“Protokol değişikliğinde belirtilen bir kontrole” adds that the check as implemented was specified in the written amendment. The page expressly discloses that the implemented calm-day check differs from the written amendment.",
+   "fix": "Bu sayfadaki her sayı, dondurulmuş bir teste, değişiklik kapsamındaki bir kontrole ya da keşif amaçlı olduğu açıkça belirtilen bir hesaplamaya dayanır."
+  }
+ ],
+ "could_not_verify": [
+  "Chart layout, any labels not included in the supplied segments, and which charts are marked as page-only were not provided.",
+  "Exact Turkish heading matches on linked pages outside the supplied page could not be checked."
+ ],
+ "responses": {}
+}

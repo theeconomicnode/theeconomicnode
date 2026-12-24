@@ -1,10 +1,12 @@
 name: Translation review
 # Outside AI review of every translation (tools/translate), through OpenAI's Batch API at half price.
-# Founder rule, Dec 12, 2026 (cost): translations are reviewed only once the English page has his final approval, and
-# reviews are SENT ONCE A DAY, never per edit or per push. Review quality is unchanged (same model, effort, brief,
-# at most 3 rounds per translation of one English version).
+# Founder rule, Dec 12, 2026 (cost): translations are reviewed only once the English page has his final approval, never per
+# edit or per push. Once-a-day batching was back on Dec 23, 2026 (founder, 14:06Z, after the backlog was cleared): the nightly
+# half-price batch below is the default way reviews go out. A manual dispatch (submit, or submit plus direct) stays available
+# for an urgent page. Review quality is unchanged (same model, effort, brief,
+# one round per translation of one English version since Dec 23, 2026).
 # - On a pull request: free checks only (tool tests and the mechanical check). Nothing is sent to OpenAI.
-# - Nightly at 04:00 UTC (11 PM New York; founder, Dec 12): anything approved or fixed that day goes in that night's batch. For each open claude/translations-* pull request
+# - Default at 04:00 UTC (11 PM New York; founder, Dec 12; restored as the default Dec 23, 2026): anything approved or fixed and not yet submitted goes in that night's batch at half price. A manual dispatch with submit (batch) or submit plus direct (full price, results in minutes) is for an urgent page only. For each open claude/translations-* pull request
 #   whose branch does not change the English (approved English is what is on main), submit one batch of the
 #   translations that pull request changes and that have no review of their current text. A branch that edits English
 #   waits until that edit is approved and merged. The batch id is committed as translations/_batch.json.
@@ -26,7 +28,18 @@ on:
   workflow_dispatch:
     inputs:
       submit:
-        description: 'Also submit new review batches now (normally once a day)'
+        description: 'Also submit new review batches now (urgent pages only; the 04:00 UTC nightly run is the default)'
+        type: boolean
+        default: false
+      direct:
+        description: 'With submit: send the reviews directly at full price (no batch, results in minutes; for urgent pages only, founder Dec 23, 2026)'
+        type: boolean
+        default: false
+      max_usd:
+        description: 'With direct: stop sending when this many dollars of reviews are written in the run'
+        default: '60'
+      extra_round:
+        description: 'With submit: allow one review beyond the round cap, only for pages whose critical findings were fixed (needs the founder OK)'
         type: boolean
         default: false
 permissions:
@@ -62,7 +75,7 @@ jobs:
           python3 tools/translate/translate.py freeze --base "origin/${{ github.base_ref }}" --repo "${{ github.repository }}" \
             --branch "${{ github.head_ref }}" $([ "$OVERRIDE" = true ] && echo --override)
       - name: Note
-        run: echo "No OpenAI review is sent from pull request runs. Approved translations are submitted once a night (04:00 UTC, 11 PM New York) and collected hourly."
+        run: echo "No OpenAI review is sent from pull request runs. Approved translations are submitted by the 04:00 UTC (11 PM New York) nightly run (urgent pages by a manual dispatch with submit), and collected hourly."
   batch:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -77,6 +90,9 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
           GH_TOKEN: ${{ github.token }}
+          DIRECT: ${{ github.event_name == 'workflow_dispatch' && inputs.direct }}
+          MAX_USD: ${{ github.event_name == 'workflow_dispatch' && inputs.max_usd || '60' }}
+          EXTRA: ${{ github.event_name == 'workflow_dispatch' && inputs.extra_round && '--extra-round' || '' }}
           SUBMIT: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
         run: |
           git config user.name "github-actions[bot]"
@@ -84,7 +100,9 @@ jobs:
           echo "Submit new batches in this run: $SUBMIT"
           for br in $(gh api "repos/${{ github.repository }}/pulls?state=open&per_page=100" \
                       --jq '.[] | select(.head.repo.full_name == "${{ github.repository }}") | .head.ref'); do
-            git fetch -q origin "$br" && git checkout -q -B "$br" FETCH_HEAD
+            git fetch -q origin "$br" && git checkout -q -f -B "$br" FETCH_HEAD
+            # always run the review tools from main, not from the branch (an old branch lacks fixes and the direct mode); worktree only, never committed
+            git restore --source=origin/main --worktree -- tools build.py
             case "$br" in claude/translations-*) tr=1 ;; *) tr=0 ;; esac
             if [ ! -f translations/_batch.json ] && { [ "$tr" = 0 ] || [ "$SUBMIT" != true ]; }; then continue; fi
             echo "::group::$br"
@@ -93,10 +111,20 @@ jobs:
               if ! git diff --quiet origin/main...HEAD -- content studies studies.json; then
                 echo "Not submitted: this branch changes the English; it is reviewed once that edit is approved and merged."
               else
-                python3 tools/translate/review.py submit --changed-since origin/main
+                if [ "$DIRECT" = true ]; then
+                  set -o pipefail
+                  left=$(awk -v m="$MAX_USD" -v s="${SPENT:-0}" 'BEGIN{printf "%.2f", m-s}')
+                  if awk -v l="$left" 'BEGIN{exit !(l<=0)}'; then echo "Direct budget used up; not sent."; else
+                  python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" $EXTRA | tee /tmp/direct.log
+                  fi
+                  SPENT=$(awk -v s="${SPENT:-0}" '/^DIRECT_SPEND/{s+=$2} END{printf "%.2f", s}' /tmp/direct.log)
+                  echo "Direct spend so far in this run: \$$SPENT of \$$MAX_USD"
+                else
+                  python3 tools/translate/review.py submit --changed-since origin/main
+                fi
               fi
             fi
             git add translations
-            if ! git diff --cached --quiet; then git commit -q -m "Translation review: results collected or batch submitted" && git push -q origin "$br"; fi
+            if ! git diff --cached --quiet; then git commit -q -m "Translation review: results collected or batch submitted" && { for t in 1 2 3 4 5; do git push -q origin "$br" && break; echo "push failed (try $t), retrying"; sleep $((t * 30)); done; }; fi
             echo "::endgroup::"
           done

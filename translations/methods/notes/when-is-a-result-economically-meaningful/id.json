@@ -30,7 +30,7 @@
   {
    "kind": "text",
    "en": "<b>For example:</b> one study decided in advance that a gap had to change at least twofold to count. The measured change was about eightfold, so it counted. In another test the bar was a cut of at least 50%, and the result was at most 47.2%. That near miss was reported as not met.",
-   "tr": "<b>Contoh:</b> satu studi menetapkan sebelumnya bahwa sebuah kesenjangan harus berubah setidaknya dua kali lipat agar dianggap berarti. Perubahan yang terukur sekitar delapan kali lipat, sehingga dianggap berarti. Pada uji lain, ambangnya adalah pemangkasan setidaknya 50%, dan hasilnya paling banyak 47,2%. Selisih tipis itu dilaporkan sebagai tidak terpenuhi."
+   "tr": "<b>Contoh:</b> satu studi menetapkan sebelumnya bahwa sebuah kesenjangan harus menjadi setidaknya dua kali sebesar semula atau paling banyak separuhnya agar dianggap berarti. Faktor perubahan yang terukur sekitar delapan, sehingga hasilnya dianggap berarti. Pada uji lain, ambangnya adalah pemangkasan setidaknya 50%, dan hasilnya paling banyak 47,2%. Karena hasilnya sedikit di bawah ambang, studi itu melaporkan bahwa ambang tidak terpenuhi."
   },
   {
    "kind": "attr",
@@ -44,8 +44,8 @@
   },
   {
    "kind": "text",
-   "en": "With hundreds of millions of transactions, almost any difference between two groups is \"statistically significant\". That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our protocols now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
-   "tr": "Dengan ratusan juta transaksi, hampir setiap perbedaan antara dua kelompok menjadi \"signifikan secara statistik\". Itu hanya berarti data sulit diselaraskan dengan anggapan bahwa tidak ada perbedaan sama sekali. Itu tidak menunjukkan apakah perbedaan tersebut cukup besar untuk mengubah cara orang semestinya memahami Bitcoin. Karena itu, sebelum uji dijalankan, setiap protokol kami kini menetapkan dua angka lagi: efek terkecil yang akan berarti, dan efek terkecil yang dapat dideteksi uji."
+   "en": "With hundreds of millions of transactions, almost any difference between two groups passes the usual test for a real difference. That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our written test plans now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
+   "tr": "Dengan ratusan juta transaksi, hampir setiap perbedaan antara dua kelompok lolos uji yang lazim untuk perbedaan nyata. Itu menunjukkan bahwa data sulit diselaraskan dengan anggapan bahwa tidak ada perbedaan sama sekali. Itu tidak menunjukkan apakah perbedaan tersebut cukup besar untuk mengubah cara orang semestinya memahami Bitcoin. Karena itu, sebelum uji dijalankan, setiap rencana pengujian tertulis kami kini menetapkan dua angka lagi: efek terkecil yang cukup besar untuk dianggap berarti, dan efek terkecil yang dapat dideteksi uji."
   },
   {
    "kind": "text",
@@ -69,8 +69,8 @@
   },
   {
    "kind": "text",
-   "en": "Since December 11, 2026, every frozen protocol states, before the confirming data is examined:",
-   "tr": "Sejak 11 Desember 2026, setiap protokol yang dibekukan menyatakan, sebelum data konfirmasi diperiksa:"
+   "en": "Since December 11, 2026, every written test plan (our \"frozen protocol\") states, before the confirming data is examined:",
+   "tr": "Sejak 11 Desember 2026, setiap rencana pengujian tertulis (yang kami sebut \"protokol yang dibekukan\") menyatakan, sebelum data konfirmasi diperiksa:"
   },
   {
    "kind": "text",
@@ -120,7 +120,7 @@
   {
    "kind": "text",
    "en": "The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".",
-   "tr": "Angka kedua melindungi dari kesalahan yang berbeda: menyatakan sesuatu tidak ada karena ujinya terlalu lemah untuk melihatnya. Aturan kami: jika uji tidak dapat mendeteksi efek yang akan berarti, hasil nihil (null) dilaporkan sebagai \"tidak dapat ditentukan\", tidak pernah sebagai \"tidak ada efek\"."
+   "tr": "Angka kedua melindungi dari kesalahan yang berbeda: menyatakan sesuatu tidak ada karena ujinya terlalu lemah untuk melihatnya. Aturan kami: jika uji tidak dapat mendeteksi efek yang cukup besar untuk dianggap berarti, hasil nihil (null) dilaporkan sebagai \"tidak dapat ditentukan\", tidak pernah sebagai \"tidak ada efek\"."
   },
   {
    "kind": "text",
@@ -130,12 +130,12 @@
   {
    "kind": "text",
    "en": "<b>Population counts.</b> The coin-size study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
-   "tr": "<b>Hitungan populasi.</b> Studi ukuran koin menghitung setiap koin. Interval-nya berasal dari pengambilan sampel ulang bulan-bulan, dan menggambarkan seberapa besar sebuah angka bergantung pada bulan tertentu, bukan ketidakpastian akibat pengambilan sampel. Protokolnya mencatat bahwa efek yang terlihat dalam eksplorasi (rasio ukuran sekitar 8 hingga lebih dari 100) jauh melampaui faktor 2, sehingga seandainya uji itu gagal, hasilnya akan informatif."
+   "tr": "<b>Hitungan populasi.</b> Studi ukuran koin menghitung setiap koin. Interval-nya berasal dari pengambilan sampel ulang bulan-bulan, dan menggambarkan seberapa besar sebuah angka bergantung pada bulan tertentu, bukan ketidakpastian akibat pengambilan sampel. Protokolnya mencatat bahwa efek yang terlihat dalam eksplorasi (rasio laju perputaran antarkelompok ukuran koin sekitar 8 hingga lebih dari 100) jauh melampaui faktor 2, sehingga jika uji itu tidak menemukan efek yang mencapai ambang, hasil tersebut tetap akan memberi informasi."
   },
   {
    "kind": "text",
    "en": "<b>Bounds.</b> Some quantities are known only within limits. In the same study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
-   "tr": "<b>Batas.</b> Beberapa besaran hanya diketahui dalam batas tertentu. Dalam studi yang sama, persediaan koin terbesar dibatasi, tidak persis, sehingga ujinya diputuskan oleh batas-batas itu, dan \"belum terjawab oleh batas\" dituliskan dalam protokol sebagai hasil yang mungkin sejak awal. Hasil yang jatuh di antara batas dilaporkan sebagai belum terjawab, tidak dipaksa menjadi putusan."
+   "tr": "<b>Batas.</b> Beberapa besaran hanya diketahui dalam batas tertentu. Dalam studi yang sama, besarnya persediaan koin terbesar hanya diketahui dalam batas tertentu, bukan secara pasti, sehingga ujinya diputuskan oleh batas-batas itu, dan \"belum terjawab oleh batas\" dituliskan dalam protokol sebagai hasil yang mungkin sejak awal. Hasil yang jatuh di antara batas dilaporkan sebagai belum terjawab, tidak dipaksa menjadi putusan."
   },
   {
    "kind": "text",

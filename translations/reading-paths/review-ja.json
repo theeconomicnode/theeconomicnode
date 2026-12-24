@@ -1,0 +1,205 @@
+{
+ "page": "/reading-paths/",
+ "lang": "ja",
+ "translation_sha256": "cc8662c2245e0ac16db28c9fe5ef402a808448df52801f956e9eafd3407a088e",
+ "source_sha256": "4f025b55e4efb0a5e47c0d72a8edf8a1dd80c4e7785ba8f990b1df22fe12f2ba",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 70478,
+ "tokens_in": 17354,
+ "tokens_out": 8527,
+ "cost_usd": 0.12,
+ "usage": {
+  "prompt_tokens": 17354,
+  "completion_tokens": 8527,
+  "total_tokens": 25881,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5747,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Japanese drops part of the description and details from two study titles, obscures several comparisons, and changes the scope or strength of some findings and limitations.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「素朴な問い」 omits “about money.” The bitcoin example remains, but the standalone description no longer says what kind of questions the page starts with.",
+   "fix": "初めての方へ。「ビットコインは使われる（支払いに限らず移動する）のか、貯められるのか」といった、お金についての素朴な問いから始め、研究で分かったことと、示せないことをご覧ください。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 7,
+   "problem": "「少額の利用者」 attaches a monetary amount to the users themselves. “Small users” refers to users operating on a small scale.",
+   "fix": "<a href=\"#fees\">手数料は小口の利用者にとって公平ですか？</a>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "「悪用」 frames the question as one about malicious misuse. “Game the rules” asks whether miners can turn the rules to their advantage, including without breaking them.",
+   "fix": "<a href=\"#miners\">マイナーはビットコインのルールを逆手に取って得をすることができるのでしょうか？</a>"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 16,
+   "problem": "「それぞれの研究は独立しています」 can be read as a claim that the studies were conducted independently. Here, “stands on its own” means each study can be read without first reading the others.",
+   "fix": "どの研究も、ほかの研究を先に読まなくても理解できます。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "「ちょうどのドル額」 does not clearly convey “whole-dollar amounts”: amounts with no cents, not merely exact or round-looking dollar amounts.",
+   "fix": "2025年には、100ドル未満の少額のコインは、ドル換算でセントがつかない金額になることがよくありましたが、ビットコインで切りのよい金額になることも同じくらいよくありました。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The Japanese title drops “In 2014–25,” leaves “bitcoin” out of 「大きなコイン」, and uses 「より多く使われた」, which can suggest a larger quantity rather than more frequent spending.",
+   "fix": "Replace only the bracketed translation with: [2014–25年、ビットコインでは少額のコインより高額のコインのほうが頻繁に使われましたが、最近はその差が縮まっています]"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "「同じビットコイン量であれば」 can sound as though the individual large and small coins have the same value. The comparison is between the two groups per equal total amount of bitcoin.",
+   "fix": "最近は差が縮まっていますが、十二年間を通して見ると、同じ量のビットコインあたりでは、高額のコインのほうが少額のコインよりも頻繁に使われていました。"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "「2013〜16年の同じ年齢のコイン」 can be read as coins dating from 2013–16 rather than coins observed at the same age during that period. 「全体として使われるビットコインは減っている」 also leaves the contrast between spending frequency and the total amount spent less explicit than in English.",
+   "fix": "最近の少額のコインは、作成から同じ時間が経過した2013–16年当時のコインよりも頻繁に使われていますが、使われるビットコインの量は全体では減っています。その理由は確定していません。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 30,
+   "problem": "「既存のビットコイン全体がどのくらいの頻度で使われるか」 can sound like the study counts occasions when all existing bitcoin is spent together. “Overall” describes how the frequency is measured, not what moves in a single event.",
+   "fix": "<b>このパスに入っている理由：</b>すでに存在するビットコインが使われる頻度を全体で調べ、コインの作成からの経過時間が長くなっただけなのかを問います。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 37,
+   "problem": "The bracketed Japanese title omits “like $50.” A reader of the Japanese title alone loses the example that explains what a round dollar figure means here.",
+   "fix": "Replace only the bracketed translation with: [ビットコインの金額は、50ドルのような切りのよいドル額と一致するのでしょうか？]"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "「そのすぐ隣の金額」 does not clearly point to values just above and below the round dollar figures. 「はるかに少なくなっています」 can also imply a decline over time; the English says round figures in the other currencies were far less common than round dollar figures.",
+   "fix": "2020年以降の10,000ドル未満のビットコインの金額は、ドル換算では、切りのよい金額のすぐ前後の額よりも、切りのよい金額そのものに当たることのほうが多くありました。ユーロ、円、ポンド、元で切りのよい金額に当たることは、ドルの場合よりはるかに少なく見られました。"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 42,
+   "problem": "「少額の利用者」 describes the users themselves as a small amount rather than referring to small-scale users.",
+   "fix": "手数料は小口の利用者にとって公平ですか？"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 43,
+   "problem": "「少額の利用者」 attaches the amount to the users themselves and obscures whose fee burden is in question.",
+   "fix": "小口の利用者は、手数料を不相応に多く負担することになっていないでしょうか。"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "「遅いときほど手数料が高く」 suggests that fees were progressively higher the slower blocks came. “Slower blocks went with higher fees” states an association without that added gradation.",
+   "fix": "2016年から2024年まで、ブロックの生成が遅かったときには手数料が高く、最も低い手数料の上昇幅が最も大きくなりました。"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 47,
+   "problem": "「ブロックの容量を絞る」 suggests reducing block capacity itself. The limitation concerns miners leaving some available block space unused.",
+   "fix": "<b>示していないこと：</b>マイナーのグループが利用できるブロックスペースの一部を意図的に使わずに残すことは決してない、とは言えません。一つのグループがそうしていても、この集計には表れないかもしれません。"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 52,
+   "problem": "「悪用」 implies malicious misuse rather than asking whether miners can turn the rules to their own advantage.",
+   "fix": "マイナーはビットコインのルールを逆手に取って得をすることができるのでしょうか？"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 54,
+   "problem": "「協力してブロックの生成を遅らせることができました」 can read as saying the miners succeeded in slowing block production. “Could” introduces a possibility; the next sentence asks whether it happened.",
+   "fix": "Replace only the bracketed translation with: [ビットコインのマイナーが協力すれば、ブロックの生成を遅らせることは可能でした。実際にそうしたのでしょうか？]"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 55,
+   "problem": "「ブロック時間」 can mean either elapsed time or a block timestamp. The finding distinguishes the intervals between blocks from the times recorded on the blocks.",
+   "fix": "ビットコインの二週間単位の期間を235回分調べたところ、ネットワーク全体の平均では、ブロックができる間隔にも、ブロックに記録された時刻にも、意味があると言えるほど大きなパターンは見られませんでした。"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 56,
+   "problem": "「ルールを操作した」 can imply that miners altered the rule itself. The study tests whether they coordinated to make the existing difficulty adjustment work to their advantage.",
+   "fix": "<b>このパスに入っている理由：</b>マイナーが協力して、マイニングの難しさを二週間ごとに設定し直す仕組みが自分たちに有利に働くよう仕向けたかどうかを検証しています。"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "「高い水準にありました」 says fee rates were at a high level. “Were higher” is a comparison with periods when blocks came faster, not a claim about an absolute level.",
+   "fix": "<b>このパスに入っている理由：</b>ブロックの生成ペースを利用者の側から見ています。ブロックの生成が遅かったときのほうが、手数料率は高くなっていました。"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 60,
+   "problem": "「少額の利用者」 obscures the group in the linked question and should match the corrected section heading.",
+   "fix": "この研究の知見と限界は、<a href=\"#fees\">手数料は小口の利用者にとって公平ですか？</a>にまとめています。"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 67,
+   "problem": "「価格予測は決して行いません」 reads as a project-wide pledge never to make price predictions. The English describes what subscribers receive: an email for each new study, never a price prediction.",
+   "fix": "新しい研究は毎回、メールでお届けします。一つの問い、一文の答え、一つのグラフです。購読は無料で、メールに価格予測が載ることはありません。<a href=\"/feed.xml\">RSS</a>や<a href=\"/subscribe/\">その他の配信先</a>でフォローすることもできます。"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the rendered page uses the translated strings in segments 13–15 as the button tooltips. The title attributes in the supplied markup for segment 12 remain in English."
+ ],
+ "responses": {},
+ "carried_over": [
+  {
+   "from_translation_sha256": "2f7f258ccddbb6a5fcbe5fd02171d1ce69eac08b2e2c444248d8488257ef1ed4",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  }
+ ]
+}

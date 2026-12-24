@@ -17,7 +17,7 @@ class ReturnEmailTest(unittest.TestCase):
         self.assertNotIn('hit reply', mirror)
         _, body = d.compose([ITEM], TODAY, next_q='Do big amounts move more than small ones?', email=True)
         self.assertIn('**Coming up:** Do big amounts move more than small ones?', body)
-        self.assertIn('A person reads every reply', body)
+        self.assertIn('a person reads each reply', body)
         self.assertTrue(body.split(d.FOOTER_START)[0].rstrip().endswith('The editor, The Economic Node\n\n---'))
         self.assertEqual(d.plain_errors(d.reader_text(body)), [])
 

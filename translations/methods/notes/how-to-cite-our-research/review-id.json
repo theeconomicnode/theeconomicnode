@@ -1,0 +1,103 @@
+{
+ "page": "/methods/notes/how-to-cite-our-research/",
+ "lang": "id",
+ "translation_sha256": "32b33eb7834dedbaf438e6624a449d9b7f0af23fb1bd8e32665503446e069ff2",
+ "source_sha256": "fe503d6cc38d1402d943109197a75058a4f557b068a25a34774d406de81d16b4",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 68935,
+ "tokens_in": 16514,
+ "tokens_out": 4910,
+ "cost_usd": 0.0821,
+ "usage": {
+  "prompt_tokens": 16514,
+  "completion_tokens": 4910,
+  "total_tokens": 21424,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3979,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Indonesian title collapses the distinction between quoting a study and citing it, the description obscures that this is a citation guide, and the licence line does not clearly state that the note’s code is licensed under MIT.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Mengutip” is used for both “quote” and “cite,” so the standalone title does not say that the guide covers both quoting a study and providing a reference to it.",
+   "fix": "Bagaimana cara mengutip langsung salah satu studi kami atau mencantumkan rujukannya?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Cara mengutipnya, datanya, atau satu temuan bernomor” can be read as instructions for reproducing words or figures. The English offers instructions for citing each of those sources.",
+   "fix": "Menulis tentang studi Bitcoin? Berikut cara mencantumkan rujukan ke studi tersebut, datanya, atau salah satu temuan bernomornya, dengan sitasi siap pakai, berkas BibTeX dan RIS, serta tautan ke temuan."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Mengutip” collapses “quote or cite” into one action, leaving the heading without an explicit reference to citing the study.",
+   "fix": "Bagaimana cara mengutip langsung salah satu studi kami atau mencantumkan rujukannya?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Catatan batasan yang sama” suggests separate limitation notes. “The same qualifications” also covers wording that limits the scope or certainty of the claims themselves.",
+   "fix": "versi yang sama, angka yang sama, serta keterangan yang sama tentang cakupan dan tingkat kepastian klaimnya"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Bekerja dengan angka-angkanya sendiri” can sound like working with one’s own figures. The instruction applies when the reader works directly with the figures from the cited dataset.",
+   "fix": "Gunakan entri ini saat Anda menggunakan langsung angka dari dataset tersebut, misalnya untuk membuat grafik baru, melakukan regresi, atau membandingkannya dengan sumber lain."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“10.000 sat” introduces the unit without the required first-use gloss, leaving a general reader without the meaning of the unit in either comparison.",
+   "fix": "After the sentence comparing the two multiples, insert: “Satu sat adalah seperseratus juta dari satu bitcoin.”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 51,
+   "problem": "“Kode dalam catatan MIT” can be read as “code in the MIT note,” rather than as a statement that the code in this note is licensed under MIT.",
+   "fix": "Teks berlisensi <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan ini berlisensi MIT. <a href=\"/licence/\">Rincian</a>"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 55,
+   "problem": "The bracketed Indonesian title uses only “mengutip,” omitting the distinction between quoting and citing that the English title makes.",
+   "fix": "[Bagaimana cara mengutip langsung salah satu studi kami atau mencantumkan rujukannya?]"
+  }
+ ],
+ "could_not_verify": [
+  "The official Indonesian title of the linked study and the exact wording of its citation-section heading were not supplied.",
+  "The BibTeX, dataset citation, and Python examples introduced in segments 18, 22, and 28–29 were not included, so their preservation could not be checked."
+ ],
+ "responses": {
+  "F1": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F2": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F3": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F5": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F6": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected",
+  "F7": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F8": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)"
+ }
+}

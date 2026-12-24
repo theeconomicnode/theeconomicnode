@@ -1,81 +1,117 @@
-<!--{"title": "Standard review sample: slower blocks and fees", "description": "A sample Standard review, written on our own published study of whether fees rise when blocks come slower.", "path": "/review/sample-standard/", "nav": "about", "seo_title": "Sample Standard Bitcoin claim review | The Economic Node"}-->
-<p class="lede">This is a Standard-review sample for the Independent Research Review. It reviews one of our own published studies, so it is not a client review. <a href="/review/">See the sizes and how a review works</a>.</p>
-<h1>“From 2016 to 2024, when Bitcoin’s blocks came slower, fee rates went up.”</h1>
-<p>Prepared by The Economic Node. A client review is delivered with the reproduction code, the data extracts and sources, and a 30-minute call. Advisory only: not an audit, a certification, an assurance, a rating, or investment, legal, accounting or security advice.</p>
-<div><p><strong>Read this first: timing of the protocol.</strong> The protocol was frozen by an internal commit about a minute before the run. Its Bitcoin timestamp was submitted after the run, so the timestamp does not show that the protocol existed before the result. The study had also explored the same data before the run, so this is not a blind test.</p></div>
-<div><h2>1. Summary</h2>
-<div>
-<div><p>Does the evidence support the claim?</p><p><strong>Supported</strong></p><p>From 2016 to 2024, in two-week stretches where blocks came slower than in the stretch before, the fee per unit of space was higher, most for the cheapest space. This is a pattern, not a cause. 2025 and 2026 are reported separately and are not evidence either way: the typical-fee response there was near zero and uncertain.</p></div>
-<div><p>Could we rebuild the number?</p><p><strong>Reproduced exactly</strong></p><p>Rerunning the frozen code on the published period table gave the published results file byte for byte. The rebuild from the chain itself was not done here.</p></div>
+<!--{"title": "Standard investigation sample: bigger coins and multi-key locks", "description": "A sample Standard investigation report: a client asks how Bitcoin coins are locked by size. The evidence is our own published study of the public blockchain.", "path": "/review/sample-standard/", "nav": "about", "seo_title": "Sample Bitcoin research report | The Economic Node"}-->
+<div class="rr rr2">
+<header class="rr-head">
+<p class="rr-org">The Economic Node · Commissioned research</p>
+<p class="rr-type">Standard investigation · Sample report</p>
+<h1>Are larger Bitcoin coins more likely to use multi-key locks?</h1>
+<p class="rr-dek">A sample client report on how a coin’s size relates to the lock it shows when it is spent, and how that relationship changed over time.</p>
+<div class="rr-warn"><p><strong>What this sample demonstrates.</strong> The client and engagement are fictional. The research and findings come from our published study. No new analysis was run for this example.</p>
+<p>The blockchain records individual coins, not owners or total holdings. This report therefore measures coins when they are spent, not how people or institutions secure their holdings.</p></div>
+<p class="rr-links"><a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Read the original study</a> · <a href="/review/#sizes">View investigation sizes</a></p>
+<p class="rr-meta">Prepared by The Economic Node for an illustrative client · Report date December 24, 2026</p>
+</header>
+
+<h2 id="s-summary">1. Summary of findings</h2>
+<div class="rr-sum">
+<p><strong>1. Mid-sized coins showed multi-key locks more often.</strong> In each of the three tested periods, coins of 0.1 to 1 bitcoin showed a multi-key lock more often than coins under 0.01 bitcoin.</p>
+<p><strong>2. The difference narrowed in the latest period.</strong> The gap fell from 19.6 percentage points in 2020–22 to 10.6 points in 2023–25. Newer coin formats can hide some multi-key locks, so this is not a measured decline in their use.</p>
+<p><strong>3. The pattern depends on how coin size is measured.</strong> By size in bitcoin, the share showed no clear further rise above 1 bitcoin. By value in dollars, the share was highest in the $10,000–$100,000 group in both 2020–22 and 2023–25 (figures in section 3). The study reports both and does not choose between them.</p>
 </div>
-<p>In short: the claim says that fees rise when blocks come less often. The incentive to look is plain, because the size of each block is capped by rule, so fewer blocks a day means less room a day. In the 241 pairs of consecutive two-week stretches from 2016 to 2024, a 10% fall in blocks per day went with a typical (median) fee rate about 36% higher, a fitted estimate that allows for the move in the bitcoin price, with an interval from 21% to 46%. The cheapest tenth of space moved most, about 79% higher, and the dearest tenth least, about 16% higher. The study could not settle why, and two further questions it asked, whether fuller blocks or more concentrated mining made the response stronger, stayed unresolved.</p>
+<div class="tblwrap"><table class="rr-t rr-key"><caption>Key comparison: share of single-coin spends showing a multi-key lock. Tiny coins are under 0.01 bitcoin; mid-sized coins are 0.1 to 1 bitcoin.</caption><tr><th scope="col">Period</th><th class="num" scope="col">Tiny coins</th><th class="num" scope="col">Mid-sized coins</th><th class="num" scope="col">Gap, in points</th></tr><tr><td class="nw">2017–19</td><td class="num">5.0%</td><td class="num">21.0%</td><td class="num">16.0</td></tr><tr><td class="nw">2020–22</td><td class="num">4.1%</td><td class="num">23.7%</td><td class="num">19.6</td></tr><tr><td class="nw">2023–25</td><td class="num">0.5%</td><td class="num">11.1%</td><td class="num">10.6</td></tr></table></div>
+<figure class="rr-fig">
+<p class="rr-figt">On Bitcoin, mid-sized coins showed a lock naming several keys more often than tiny coins, in all three periods</p>
+<p class="rr-figs">Out of every 100 coins, how many had a lock naming several keys, tiny against mid-sized</p>
+<svg class="rr-svg rr-bars" viewBox="0 0 360 262" role="img" aria-label="Bar chart of the share of Bitcoin coins spent on their own that showed a multi-key lock. Tiny coins, under 0.01 bitcoin: 5.0% in 2017 to 2019, 4.1% in 2020 to 2022, 0.5% in 2023 to 2025. Mid-sized coins, 0.1 to 1 bitcoin: 21.0%, 23.7% and 11.1%. In 2023 to 2025 a newer coin format may hide some locks." xmlns="http://www.w3.org/2000/svg">
+<rect x="36" y="4" width="11" height="11" class="b1"/><text x="52" y="14" class="th">Tiny coins (under 0.01 bitcoin)</text><rect x="36" y="22" width="11" height="11" class="b2"/><text x="52" y="32" class="th">Mid-sized coins (0.1 to 1 bitcoin)</text>
+<line x1="36" x2="352" y1="222.0" y2="222.0" class="ax"/><text x="30" y="226.0" text-anchor="end" class="tk">0%</text>
+<line x1="36" x2="352" y1="172.0" y2="172.0" class="gr"/><text x="30" y="176.0" text-anchor="end" class="tk">10%</text>
+<line x1="36" x2="352" y1="122.0" y2="122.0" class="gr"/><text x="30" y="126.0" text-anchor="end" class="tk">20%</text>
+<line x1="36" x2="352" y1="72.0" y2="72.0" class="gr"/><text x="30" y="76.0" text-anchor="end" class="tk">30%</text>
+<rect x="50" y="197.2" width="40" height="24.8" class="b1"/><text x="70" y="192.2" text-anchor="middle" class="th">5.0%</text>
+<rect x="92" y="117.1" width="40" height="104.9" class="b2"/><text x="112" y="112.1" text-anchor="middle" class="th">21.0%</text>
+<text x="91" y="239" text-anchor="middle" class="th">2017–19</text>
+<rect x="155" y="201.5" width="40" height="20.5" class="b1"/><text x="175" y="196.5" text-anchor="middle" class="th">4.1%</text>
+<rect x="197" y="103.5" width="40" height="118.5" class="b2"/><text x="217" y="98.5" text-anchor="middle" class="th">23.7%</text>
+<text x="196" y="239" text-anchor="middle" class="th">2020–22</text>
+<rect x="260" y="219.7" width="40" height="2.3" class="b1"/><text x="280" y="214.7" text-anchor="middle" class="th">0.5%</text>
+<rect x="302" y="166.4" width="40" height="55.6" class="b2"/><text x="322" y="161.4" text-anchor="middle" class="th">11.1%</text>
+<text x="301" y="239" text-anchor="middle" class="th">2023–25</text>
+<text x="352" y="254" text-anchor="end" class="tk">some locks may be hidden</text>
+</svg>
+<figcaption>Tiny Bitcoin coins rarely showed a lock naming several keys. Mid-sized coins showed one more often, from 2017 to 2025. A newer format may hide some locks in 2023–25. This counts coins, not people or wealth. Coins spent on their own, to December 17, 2025.</figcaption>
+</figure>
 
-<h2>2. The claim and the agreed scope</h2>
-<ul>
-<li><strong>Claim.</strong> From 2016 to 2024, when Bitcoin made blocks less often, the fee rate paid for room in them went up. We read it as a statement about a pattern in the record, not about a cause.</li>
-<li><strong>Question.</strong> Between consecutive two-week difficulty periods, how does the change in the fee rate (at the 10th, 50th and 90th percentile of each block’s room) relate to the change in blocks per day, allowing for the bitcoin price return?</li>
-<li><strong>Source.</strong> Our own published study, published December 15, 2026 (version 1.1), with its frozen protocol, code and data. In a client review this is the document or statement you ask us to check.</li>
-<li><strong>Period.</strong> 2016 to 2024, 241 pairs of consecutive periods. The 26 pairs of 2025 and 2026 are reported on their own and are outside the main test.</li>
-<li><strong>Metric.</strong> Blocks per day, and the median over a period’s blocks of each block’s 10th, 50th and 90th percentile fee rate, in sats per virtual byte. Changes are measured in logs from one period to the next.</li>
-</ul>
+<h2 id="s-scope">2. Question and scope</h2>
+<div class="tblwrap"><table class="rr-t rr-scope"><tr><th scope="row">Client’s question</th><td>“Are larger Bitcoin holdings secured with more complex key arrangements, and how is that changing over time?”</td></tr>
+<tr><th scope="row">Question as scoped</th><td>How did the share of single-coin spends showing a multi-key lock differ by the coin’s size, and how did it change from one period to the next?</td></tr>
+<tr><th scope="row">Evidence</th><td>The public Bitcoin blockchain, read by our own published study (December 22, 2026)</td></tr>
+<tr><th scope="row">Period</th><td>January 1, 2013 to December 17, 2025, in four periods. The tests cover the last three: 2017–19, 2020–22 and 2023–25.</td></tr>
+<tr><th scope="row">Unit of analysis</th><td>A coin spent on its own (a single-coin spend)</td></tr>
+<tr><th scope="row">Main measure</th><td>Share of those spends that showed a multi-key (multisig) lock</td></tr>
+<tr><th scope="row">Size groups</th><td>Six groups by size in bitcoin: under 0.01, 0.01 to 0.1, 0.1 to 1, 1 to 10, 10 to 100, and 100 or more</td></tr></table></div>
+<p>We read “complex key arrangements” as a lock that names several keys, and “larger holdings” as bigger coins, because the chain records coins, not holdings. We do not read “secured” as a judgement of how safe a lock is.</p>
+<p>Two tests were set before the run. The first asks whether the share rises from the smallest coins to coins of 0.1 to 1 bitcoin. The second asks whether it rises further above that size.</p>
 
-<h2>3. What we did</h2>
-<p>The Quick-check sample reads the published result and reruns the package. A Standard review goes further, in the steps below.</p>
+<h3 id="s-did">What we did</h3>
 <ol>
-<li><strong>Read the frozen protocol</strong>, which fixed the definitions, the model, the intervals and the smallest effect that would matter before the single run on December 13, 2026. The freeze manifest lists the hashes of the protocol file and the test script; the protocol file’s hash matches the manifest in the source pack. We did not have the test script in the pack to check its hash.</li>
-<li><strong>Checked the data package.</strong> The period table has 462 rows, one per retained difficulty period (periods 24 to 485 of the 486 complete periods; the first 24 were dropped by the study’s exclusion rules), and its SHA-256 matches the one recorded in the study’s metadata.</li>
-<li><strong>Reran the frozen code</strong> on the period table and compared the output with the published results file.</li>
-<li><strong>Matched the claim’s words to the study’s definitions</strong>, term by term (section 4).</li>
-<li><strong>Collected the sensitivity checks the study already reports</strong> and set them beside the main result (section 4). We ran no new analyses.</li>
-<li><strong>Checked the wording</strong> of the published conclusion against the numbers.</li>
+<li><strong>Defined the tests in writing before the analysis.</strong></li>
+<li><strong>Scanned the public blockchain and classified single-coin spends</strong> by coin size, period and the lock each one showed.</li>
+<li><strong>Tested the results</strong> in each period and under other reasonable measurement choices: coin size in dollars instead of bitcoin, and a newer format (Taproot) that can hide a multi-key lock.</li>
 </ol>
+<p class="rr-note">The scan, the thresholds and the checks are in the <a href="#s-appendix">technical appendix</a>.</p>
 
-<h2>4. What we found</h2>
-<p><strong>Slower blocks went with higher fee rates.</strong> The slope of the median fee rate on the change in blocks per day was −2.89, with a 95% interval from −3.62 to −1.82. The study had set −0.5 as the smallest slope that would matter, and the whole interval lies far below it. In plain terms, with 10% fewer blocks a day, the typical fee rate was about 36% higher.</p>
-<p><strong>The cheap end moved most.</strong> The slope at the 10th percentile was −5.53 (−6.76 to −3.60) and at the 90th −1.44 (−2.02 to −0.72). The gap between them was −4.10 (−5.11 to −2.53), and the study’s rule, fixed in advance, called it supported.</p>
-<p><strong>How the claim’s words match the study’s definitions.</strong></p>
-<div><table><tr><th>In the claim</th><th>In the study</th><th>Match</th></tr>
-<tr><td>“Blocks come slower”</td><td>Blocks per day in a 2,016-block period: 2,015 intervals divided by the days between the first and last block’s timestamp. Compared with the period before.</td><td>Yes. Timestamps are set by miners and can be out of order by about two hours, small against two weeks.</td></tr>
-<tr><td>“Fees”</td><td>Fee rate per unit of space: median over a period’s blocks of each block’s 10th, 50th and 90th percentile, in sats per virtual byte. Blocks with fewer than two transactions are left out.</td><td>Partly. It is a price per unit of room, not the total a sender paid, and not a pool of all transactions.</td></tr>
-<tr><td>“Go up”</td><td>A higher fee rate in the later period of a pair, from a fitted line that allows for the price return.</td><td>Yes, as an association. The study says it does not show a cause.</td></tr>
-<tr><td>“Bitcoin”</td><td>Every complete difficulty period from block 1 to 979,892 (486 periods, 462 retained after the exclusion rules), read from our own full node. Test window 2016 to 2024.</td><td>Yes for 2016 to 2024. 2025 and 2026 are reported separately and are not evidence either way; see below.</td></tr>
-<tr><td>How much</td><td>With 10% fewer blocks a day, about 36% higher (21% to 46%) at the median.</td><td>The claim gives no size, so the size comes from the study.</td></tr></table></div>
-<p><strong>Sensitivity checks the study already reports.</strong> We did not rerun these with new choices. They are the study’s own published figures, set beside the main result.</p>
-<div><table><tr><th>Check</th><th>Median slope (95% interval)</th><th>Cheap minus dear</th><th>Decisions</th></tr>
-<tr><td>Main result (blocks of 8 pairs)</td><td>−2.89 (−3.62 to −1.82)</td><td>−4.10 (−5.11 to −2.53)</td><td>Supported</td></tr>
-<tr><td>Bootstrap blocks of 4 pairs</td><td>−3.59 to −2.04</td><td>−5.06 to −2.81</td><td>Unchanged</td></tr>
-<tr><td>Bootstrap blocks of 16 pairs</td><td>−3.77 to −1.65</td><td>−5.22 to −2.31</td><td>Unchanged</td></tr>
-<tr><td>Normal intervals (HC1)</td><td>−3.56 to −2.22</td><td>Not reported</td><td>Not applicable</td></tr>
-<tr><td>Drop each year 2016 to 2024 in turn</td><td>−2.41 to −3.11 (point estimates)</td><td>−3.55 to −4.41</td><td>Direction unchanged</td></tr></table>
-<p>Every interval for the median slope stays below the −0.5 bar. The year-by-year line is a range of point estimates, not intervals.</p></div>
-<p><strong>The 2025 to 2026 years are not evidence either way.</strong> In the 26 pairs of those years the slopes were −0.85 at the cheap end, +0.00 at the median and −1.11 at the dear end, each uncertain. The study explains that fees sat near the floor, the lowest rate seen, where they may have had little room to respond, and it does not count these years as evidence either way. A reader who takes the claim to hold in every year should read this as a limit.</p>
-<p><strong>The two extra questions.</strong> The study asked whether the response was stronger when blocks were fuller, which would fit ordinary competition, and when a few large pools found most blocks, which would fit capacity restriction. Fullness came out −49% (−144% to +14%), unresolved, and the sign reverses under a second definition of a full block (+31%), so the direction is not a finding. Concentration was unresolved overall: the lower-bound scenario gave +44% (−13% to +148%) and the upper-bound scenario +28% (+12% to +199%). Only the upper-bound scenario came out opposite to the restriction prediction; the lower-bound result is simply unresolved. With the adjustment for the rise of concentration over time, both intervals lie above zero. None of this changes the main result, and none of it is part of the claim.</p>
+<h2 id="s-found">3. Findings</h2>
+<h3>Mid-sized coins showed higher multi-key-lock shares</h3>
+<p>In 2017–19, 21.0% of coins of 0.1 to 1 bitcoin showed a multi-key lock, against 5.0% of coins under 0.01 bitcoin. In 2020–22 the shares were 23.7% and 4.1%. In 2023–25 they were 11.1% and 0.5%. The study’s first test held in each of the three periods.</p>
+<div class="tblwrap"><table class="rr-t"><caption>Share of single-coin spends showing a multi-key lock, by coin size and period</caption><tr><th scope="col">Coin size</th><th class="num" scope="col">2017–19</th><th class="num" scope="col">2020–22</th><th class="num" scope="col">2023–25</th></tr><tr><td>Tiny (under 0.01 bitcoin)</td><td class="num">5.0%</td><td class="num">4.1%</td><td class="num">0.5%</td></tr><tr><td>Mid-sized (0.1 to 1 bitcoin)</td><td class="num">21.0%</td><td class="num">23.7%</td><td class="num">11.1%</td></tr><tr><td>Gap, in percentage points</td><td class="num">16.0</td><td class="num">19.6</td><td class="num">10.6</td></tr></table></div>
+<h3>The pattern did not continue above one bitcoin</h3>
+<p>The pattern did not continue clearly above 1 bitcoin. Coins of 1 to 10 bitcoin showed shares close to those of mid-sized coins, while larger groups generally showed lower shares. The results do not establish a consistent further increase with coin size. The group of 100 bitcoin or more has few spends, so its figures carry little weight.</p>
+<h3>The observed gap narrowed in 2023–25</h3>
+<p>The gap between mid-sized and tiny coins fell from 19.6 points in 2020–22 to 10.6 points in 2023–25, because both shares fell. Taproot, a newer coin format, can make a multi-key spend look like a one-key spend, so the 2023–25 shares are lower bounds. The narrower gap cannot be read as a measured decline in multi-key use.</p>
+<h3>Dollar-value grouping showed a related but distinct pattern</h3>
+<p>When coins are grouped by their value in dollars on the day, the share also rose with coin value. In 2020–22 and in 2023–25 it was highest in the $10,000–$100,000 group, and lower above that. The study reports both groupings and does not choose between them.</p>
+<div class="tblwrap"><table class="rr-t rr-key"><caption>Share of single-coin spends showing a multi-key lock, by the coin’s dollar value on the day</caption><tr><th scope="col">Coin value</th><th class="num" scope="col">2020–22</th><th class="num" scope="col">2023–25</th></tr><tr><td>Under $100</td><td class="num">3.8%</td><td class="num">0.3%</td></tr><tr><td>$100 to $1,000</td><td class="num">7.1%</td><td class="num">1.5%</td></tr><tr><td>$1,000 to $10,000</td><td class="num">16.7%</td><td class="num">6.1%</td></tr><tr class="main"><td>$10,000 to $100,000</td><td class="num">28.9%</td><td class="num">12.4%</td></tr><tr><td>$100,000 to $1 million</td><td class="num">15.5%</td><td class="num">8.0%</td></tr><tr><td>$1 million or more</td><td class="num">8.5%</td><td class="num">8.7%</td></tr></table></div>
+<details class="more"><summary>Technical detail: ratios, intervals and the Taproot what-if</summary>
+<p><strong>Ratios.</strong> Mid-sized coins showed a multi-key lock 4.2 times as often as tiny coins in 2017–19 (95% interval 3.4 to 5.0), 5.8 times in 2020–22 (5.2 to 6.3) and 23.7 times in 2023–25 (20.0 to 28.4). The study had set a ratio of at least 2 as the smallest that would matter. The 2023–25 ratio is large only because the tiny share fell to 0.5%. A larger ratio there does not mean a stronger pattern.</p>
+<p><strong>Gap intervals.</strong> The gap was 16.0 points in 2017–19 (95% interval 13.2 to 18.5), 19.6 in 2020–22 (18.8 to 20.6) and 10.6 in 2023–25 (9.6 to 11.5).</p>
+<p><strong>The earliest period.</strong> In 2013–16, which the study does not count in its result, the shares were 12.6% for mid-sized coins against 7.9% for tiny coins, too small a gap to meet the test.</p>
+<p><strong>Above mid-size.</strong> Coins of 1 to 10 bitcoin showed 1.06, 1.03 and 0.96 times the mid-sized share in the three periods, with upper bounds near 1.0 to 1.2. Coins of 10 to 100 bitcoin showed 0.6 to 0.8 times. Coins of 100 bitcoin or more showed 1.01, 0.30 and 0.79 times. In 2020–22 that last figure, 0.30, had an interval of 0.21 to 0.42.</p>
+<p><strong>The Taproot what-if.</strong> This scenario is an upper-bound sensitivity test, not an estimate of how many locks were hidden, and it does not establish a reversal. If every Taproot one-key spend in 2023–25 had hidden a multi-key lock, tiny coins would reach 18.4% and mid-sized coins 15.9%. That difference, −2.6 points, has an interval from −8.1 to 2.4, which includes no difference. So the 2023–25 result could reflect a measurement limit and not a real change. For 2017 to 2022 the pattern stays in place under the what-if.</p>
+</details>
 
-<h2>5. Reproduction note</h2>
+<h2 id="s-cannot">4. What this evidence cannot establish</h2>
 <ul>
-<li>Command, run from the study folder: <span>python3 -I code/rebuild.py &lt;output folder&gt;</span>. It runs the frozen script <span>study020.py</span> on <span>data/periods020.csv</span> and checks the output against <span>data/results020.json</span>.</li>
-<li>The script reported that the results file “matches the published output”. The rerun log in the source pack also records a direct comparison of the frozen run’s output with the published file: both are 8,015 bytes and the SHA-256 is the same. The decisions were H1 supported, H1b supported, H2 unresolved, H3 unresolved.</li>
-<li>The script’s own check allows a tiny rounding tolerance (1e-9); the direct comparison did not need it.</li>
-<li>We reran the published package, not an independent rebuild from the chain. The per-block file the period table is built from is not published, because it carries the pool labels written in each block, and no per-block rebuild was done in this review. In a client review we rebuild the number from public data where it exists and fits the size agreed, and the code and data extracts are delivered with the report. The study also offers a check without its files: a period’s blocks per day is 2,015 divided by the days between its first and last block’s timestamp, which any block explorer shows. We did not do that check here.</li>
+<li><strong>Ownership and total holdings.</strong> A coin is not a holding. One owner can hold many coins, and an exchange or wallet service can spend coins for many people.</li>
+<li><strong>Reasons for using multi-key locks.</strong> Services and wallet software could produce the pattern without anyone choosing stricter locks for bigger sums.</li>
+<li><strong>Actual security or signing arrangements.</strong> We read the lock’s written pattern when a coin is spent, not how many keys signed or how safe the lock is.</li>
+<li><strong>Coins that have never been spent.</strong> Only spent coins are counted, so the shares are not shares of all bitcoin held.</li>
 </ul>
+<p class="rr-note"><strong>Technical note.</strong> The classifier counts one-of-many patterns as multi-key and misses one kind of Taproot script. The group above 100 bitcoin has few spends, so its single figures carry little weight. The exploratory analysis used a 1-in-100 sample from each year. The confirmatory tests were then run on the remaining 99 in 100. This is a within-period sample split, not validation on a later time period (the study’s evidence class C).</p>
 
-<h2>6. What this evidence cannot tell</h2>
+<h2 id="s-next">5. Further research</h2>
+<p>A further investigation could examine how much of the observed size pattern is associated with exchanges and other services that hold coins for many people. That would need evidence able to separate service-controlled coins from other coins, which the blockchain alone cannot reliably give. This question was not tested in this study.</p>
+
+<section class="rr-appendix" id="s-appendix">
+<h2>Technical appendix</h2>
+<h3>How the analysis was set up</h3>
 <ul>
-<li>Why. Miners or pools holding back room could also raise fees and hit the cheapest space first. One group doing so might not show up in these totals, and the study cannot say whether any did.</li>
-<li>Cause. Block supply is set by mining, which also responds to the bitcoin price. The price return is controlled, but demand shocks, wallet fee defaults, batching by services, fee bumping and protocol changes such as SegWit are not.</li>
-<li>The total any sender paid. The fee rate here is a price per unit of space, read inside each block.</li>
-<li>Your next fee. The pattern is from the past, and it is not a forecast.</li>
-<li>Whether it holds out of sample. The point estimates had been seen in exploration on the same blocks before the test was frozen, and the size bars were also set after exploration. The only out-of-sample check is a planned test on 2027, which has not been run.</li>
-<li>Timing of the freeze. The protocol was frozen by an internal commit about a minute before the run. Its Bitcoin timestamp was submitted after the run, so it does not show the protocol existed before the result.</li>
+<li><strong>Tests fixed before the run.</strong> The mid-sized share must be at least twice the tiny share, with intervals above no difference, and no coin size above 1 bitcoin may show a rise of 50% or more over mid-sized coins. The written protocol’s timestamp record is dated December 19, 2026, before the run. The study was published on December 22, 2026.</li>
+<li><strong>Frozen scan.</strong> Spends were counted from the public blockchain with a frozen scan, for January 1, 2013 to December 17, 2025, and grouped into six coin sizes and four periods.</li>
+<li><strong>Exploration split.</strong> A 1-in-100 sample was set aside for exploration. The tests ran once on the held-out 99 in 100, and both outcomes were reported alike.</li>
+<li><strong>Package check.</strong> The checksum list passed, 36 of 36 lines, and the results file’s SHA-256 matches the one recorded in the study’s metadata. The data hold shares and counts by coin size and period, with no transaction records.</li>
 </ul>
-
-<h2>7. What would test it further</h2>
-<p>The planned test on the periods of 2027, with its own rules fixed before those periods are seen, would be the first check outside the explored years. About 26 pairs is far fewer than 241, so only the main relationship is likely to be decidable. To tell ordinary scarcity from held-back room, a test would also need a measure of how much room went unused while fees sat above the floor, set in advance. This review did not run it.</p>
-
-<h2>8. Limits of this review</h2>
+<h3>Technical reproducibility</h3>
 <ul>
-<li>It checks the published package and the study’s own reported checks. It does not run new analyses, and it did not rebuild the per-block data from the chain.</li>
-<li>It judges the claim as scoped in section 2, 2016 to 2024. It does not extend it to other years, other markets or the long run.</li>
-<li>No adjustment was made for looking at many hypotheses together; each was judged on its own 95% interval.</li>
-<li>It is an assessment of the evidence. It is not an audit, a certification, a rating or investment advice.</li>
+<li>The study’s rebuild script turns the results file into the published tables and charts. We reran it: it wrote seven files, and all matched the published ones byte for byte. The results file’s SHA-256 starts b19a81e5.</li>
+<li>The reported results are the study’s rerun with the protocol’s own random seed. The first run used a slightly different seed, a deviation the study records. No label and no point estimate changed between the two runs.</li>
+<li>The per-day counts the scan wrote are not published, so the intervals cannot be rerun from the package alone. With the code and a full node, the whole scan can be repeated from the chain.</li>
 </ul>
+</section>
+
+<aside class="rr-about" id="s-about">
+<h2>About this sample</h2>
+<p>The numbers are those of the published study. A client report is delivered with the code, the data extracts and sources, and an optional 30-minute call, and it says where the blockchain cannot answer.</p>
+<p>Commissioned research using publicly available data, including the public blockchain, is published six months after delivery, whatever it finds, and the client is never named. If the client cites or uses the result publicly sooner, we publish it immediately.</p>
+<p>Not an audit, certification, assurance opinion or rating. Not investment, legal, accounting or security advice. <a href="/review/">See the sizes and how an engagement works</a>.</p>
+</aside>
+</div>

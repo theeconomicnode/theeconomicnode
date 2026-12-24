@@ -202,6 +202,18 @@ SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/gloss
               '/contact/', '/privacy/', '/terms/', '/licence/', '/media-kit/', '/support/', '/podcast/', '/ai/', '/verify/',
               '/research/open-questions/', '/research/extraction/')
 
+def _question_pages():
+    """/questions/ and one answer page per entry of questions.json (founder, Dec 23, 2026: every new page goes into the
+    translation queue). The pages exist in dist only once the question layer is live (questions.json pages_live, or the
+    TEN_QUESTIONS_PREVIEW preview), so while it is off source_doc finds no English page and `todo` skips them."""
+    try:
+        with open(os.path.join(ROOT, 'questions.json'), encoding='utf-8') as f: data = json.load(f)
+    except (OSError, ValueError): return ()
+    ids = sorted(e['id'] for e in data.get('studies', {}).values() if e.get('id'))
+    return ('/questions/',) + tuple('/questions/' + (i[2:] if i.startswith('q-') else i) + '/' for i in ids)
+
+SITE_PAGES = SITE_PAGES + _question_pages()
+
 def strip_keep(doc):
     """The page with every kept block replaced by an empty numbered slot (a block element, so it never joins a segment)."""
     n = iter(range(10 ** 6))
@@ -773,7 +785,7 @@ def hreflang_block(base, en_path, langs):
     links.append(f'<link rel="alternate" hreflang="x-default" href="{base}{en_path}">')
     return '<!--tr-->' + ''.join(links) + '<!--/tr-->\n'
 
-def assemble(doc, path, lang, trs, segs, base, langs):
+def assemble(doc, path, lang, trs, segs, base, langs, interim=False):
     """The translated page: the English page with every segment replaced, then marked as a translation."""
     L = LANGS[lang]; doc = MARK.sub('', doc)
     en_path = '/' if path == HOME else path   # a landing page stands in for the English homepage
@@ -805,8 +817,9 @@ def assemble(doc, path, lang, trs, segs, base, langs):
     doc = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2), doc, count=1)
     doc = _ld(doc, en_url, url, L['html_lang'], title, desc)
     doc = doc.replace('</head>', hreflang_block(base, en_path, langs) + '</head>', 1)
-    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{L["label"]}'
-             + (f' <a href="{path}" hreflang="en" lang="en">{L["read_en"]}</a>.' if path != HOME else '') + '</p></aside><!--/tr-->\n')
+    label = (f'<!--tr--><aside class="tr-label" lang="{L["html_lang"]}" aria-label="{L["name"]}"><p>{INTERIM[lang] if interim else L["label"]}'
+             + (f' <a href="{en_path}" hreflang="en" lang="en">{L["read_en"]}</a>.' if path != HOME or interim else '') + '</p></aside><!--/tr-->\n')
+    if interim: label = '<!--interim-->' + label
     m = re.search(r'</h1>\n?', doc)
     return doc[:m.end()] + label + doc[m.end():] if m else doc.replace('<main id="main">', '<main id="main">\n' + label, 1)
 
@@ -821,6 +834,44 @@ def mark_english(doc, path, base, langs):
 def dist_file(dist, path):
     return os.path.join(dist, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(dist, path.strip('/'))
 
+INTERIM = {   # plain notice shown on an interim page, in the reader's language (founder exception Dec 23, 2026; reworded the same day for the one-round rule: the page was reviewed once, the English page is the official version)
+    'es': 'Traducción automática, revisada una vez por una IA. La página en inglés se escribió primero y es la versión oficial.',
+    'pt-BR': 'Tradução automática, revisada uma vez por uma IA. A página em inglês foi escrita primeiro e é a versão oficial.',
+    'zh-Hans': '机器翻译，由AI审校一次。英文页面是原文，也是官方版本。',
+    'ja': '機械翻訳で、AIが一度確認しました。英語のページが原文であり、公式版です。',
+    'ko': '기계 번역이며 AI가 한 번 검토했습니다. 영어 페이지가 원문이자 공식 버전입니다.',
+    'tr': 'Makine çevirisi, bir yapay zekâ tarafından bir kez gözden geçirildi. İngilizce sayfa önce yazıldı ve resmî sürümdür.',
+    'vi': 'Bản dịch máy, được một AI rà soát một lần. Trang tiếng Anh được viết trước và là bản chính thức.',
+    'hi': 'मशीन अनुवाद, जिसे एक AI ने एक बार जाँचा है। अंग्रेज़ी पेज पहले लिखा गया था और वही आधिकारिक संस्करण है।',
+    'id': 'Terjemahan mesin, ditinjau satu kali oleh AI. Halaman bahasa Inggris ditulis lebih dulu dan menjadi versi resmi.',
+    'de': 'Maschinelle Übersetzung, einmal von einer KI geprüft. Die englische Seite wurde zuerst geschrieben und ist die maßgebliche Fassung.',
+}
+
+def interim_langs(path):
+    """Languages whose page may be published before its review passes: translations/interim.json (founder exception,
+    Dec 23, 2026, landing pages only). Such a page must pass every mechanical check; once its review passes it is an
+    ordinary page. Its label says it is machine-translated and in review."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'translations', 'interim.json')
+    pages = (load(f) or {}).get('pages') or {}
+    return set(pages.get(path, [])) | set(pages.get('*', []))   # '*' = every page (founder, Dec 23, 2026: all pages live in their language)
+
+def ever_live():
+    """(lang, English path) of every translated page that has been live: translations/ever-live.json. Add a page here when it
+    first goes live; a translation file deleted later must not turn its old URL into a 404."""
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'translations', 'ever-live.json')
+    data = load(f) or {}
+    return [(l, p) for p, ls in data.items() for l in ls if l in LANGS]
+
+def landing_stub(base, lang, en_path='/'):
+    """Placeholder for a translated page that is not live (dropped for review, or not translated yet): forwards to its English
+    page (the homepage for a landing page). noindex, not in the sitemap. Any translated URL that was ever live must resolve."""
+    L = LANGS[lang]; home = base + en_path
+    return ('<!DOCTYPE html>\n<!--landing-stub-->\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>The Economic Node</title>\n'
+            f'<meta name="robots" content="noindex,follow">\n<meta http-equiv="refresh" content="0; url={home}">\n<link rel="canonical" href="{home}">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n</head>\n<body>\n'
+            f'<p><a href="{home}">The Economic Node: independent research into Bitcoin as an economic system.</a></p>\n'
+            f'<p lang="{L["html_lang"]}">{L["name"]}: <a href="{home}">theeconomicnode.com</a></p>\n</body>\n</html>\n')
+
 def build_translations(dist, base, log=print):
     """Called by build.py after the English pages are written. Publishes every translation whose state is 'ready':
     studies and methods notes first, then the site pages (whose lists show the translations now live), then each
@@ -833,10 +884,13 @@ def build_translations(dist, base, log=print):
         if not os.path.isfile(f):
             log(f'Translation skipped: {path} is not a published English page'); continue
         full = open(f, encoding='utf-8').read(); doc = strip_keep(full)
-        ready = []
+        ready, interim = [], []
         for lang in LANGS:
             st, details = status(path, doc, lang)
             if st == 'ready': ready.append(lang)
+            elif st in ('unreviewed', 'blocked') and lang in interim_langs(path):   # interim: mechanical checks pass, review pending or findings open
+                ready.append(lang); interim.append(lang)
+                log(f'Translation published as INTERIM (machine-translated, review pending): {tr_path(path, lang)}')
             elif st != 'missing': log(f'Translation not published: {tr_path(path, lang)} is {st}' + (f' ({len(details)} issues; run tools/translate/translate.py check)' if details else ''))
         if not ready: continue
         segs = extract(doc)
@@ -844,18 +898,23 @@ def build_translations(dist, base, log=print):
             trs, _ = match(segs, load(tfile(path, lang)))
             out = dist_file(dist, tr_path(path, lang))
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            open(out, 'w', encoding='utf-8').write(fill_keep(assemble(doc, path, lang, trs, segs, base, ready), full, lang, live[lang]))
+            page = fill_keep(assemble(doc, path, lang, trs, segs, base, [l for l in ready if l not in interim], lang in interim), full, lang, live[lang])
+            if 'id="cite"' not in page: page = page.replace('href="#cite"', f'href="{path}#cite" hreflang="en"')   # the Use-this-study bar is English-only: its Cite link goes to the English page
+            open(out, 'w', encoding='utf-8').write(page)
             written[lang].append(out)
             urls[base + tr_path(path, lang)] = (load(rfile(path, lang)) or {}).get('date')
             head = {s['kind']: tr for s, tr in zip(segs, trs) if s['kind'] in ('title', 'description')}
             live[lang][path] = (head.get('title', path), head.get('description', ''))
-        open(f, 'w', encoding='utf-8').write(mark_english(full, path, base, ready))
+        open(f, 'w', encoding='utf-8').write(mark_english(full, path, base, [l for l in ready if l not in interim]))
     doc = home_doc(dist)
-    ready = []
+    ready, interim = [], []
     if doc is not None:
         for lang in LANGS:
             st, details = status(HOME, doc, lang)
             if st == 'ready' and live[lang]: ready.append(lang)
+            elif st in ('unreviewed', 'blocked') and lang in interim_langs(HOME) and live[lang]:   # blocked = a review came back with findings still open
+                ready.append(lang); interim.append(lang)
+                log(f'Landing page published as INTERIM (machine-translated, review pending): {tr_path(HOME, lang)}')
             elif st == 'ready': log(f'Landing page not published: {tr_path(HOME, lang)} has no live translated page yet')
             elif st != 'missing': log(f'Landing page not published: {tr_path(HOME, lang)} is {st}' + (f' ({len(details)} issues; run tools/translate/translate.py check)' if details else ''))
         segs = extract(doc)
@@ -863,13 +922,23 @@ def build_translations(dist, base, log=print):
             trs, _ = match(segs, load(tfile(HOME, lang)))
             out = dist_file(dist, tr_path(HOME, lang))
             os.makedirs(os.path.dirname(out), exist_ok=True)
-            open(out, 'w', encoding='utf-8').write(fill_home(assemble(doc, HOME, lang, trs, segs, base, ready), lang, live[lang]))
+            open(out, 'w', encoding='utf-8').write(fill_home(assemble(doc, HOME, lang, trs, segs, base, [l for l in ready if l not in interim], lang in interim), lang, live[lang]))
             written[lang].append(out)
             urls[base + tr_path(HOME, lang)] = max((urls.get(base + tr_path(p, lang)) or '' for p in live[lang]), default='') or None
-        if ready:
+        if [l for l in ready if l not in interim]:
             f = os.path.join(dist, 'index.html')
             english = open(f, encoding='utf-8').read()   # read before opening for writing, which empties the file
-            open(f, 'w', encoding='utf-8').write(mark_english(english, '/', base, ready))
+            open(f, 'w', encoding='utf-8').write(mark_english(english, '/', base, [l for l in ready if l not in interim]))
+    # every translated URL that exists or ever was live must resolve: one that is not published (not reviewed, or its
+    # review went stale after an English edit) forwards to the English page instead of returning a 404
+    ever = {(l, p) for l, p in ever_live()} | {(l, p) for p in pages_with_translations() for l in LANGS if os.path.exists(tfile(p, l))}
+    for lang, path in sorted(ever):
+        out = dist_file(dist, tr_path(path, lang))
+        en_path = '/' if path == HOME else path
+        if os.path.exists(out) or not os.path.isfile(dist_file(dist, en_path)): continue
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, 'w', encoding='utf-8').write(landing_stub(base, lang, en_path))
+        log(f'Forwarding to English: {tr_path(path, lang)} is not live in its language')
     for lang in LANGS:
         targets = set(live[lang]) | ({'/'} if lang in ready else set())
         for out in written[lang]:

@@ -1,0 +1,1321 @@
+{
+ "lang": "zh-Hans",
+ "source": "/methods/measures/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Measures",
+   "tr": "研究所用指标：名称与定义"
+  },
+  {
+   "kind": "description",
+   "en": "The measures our Bitcoin studies use, with stable names, versioned definitions and the studies that use each one.",
+   "tr": "我们的比特币研究所用的指标，附固定名称、带版本的定义，以及使用每项指标的研究。"
+  },
+  {
+   "kind": "text",
+   "en": "Measures",
+   "tr": "指标"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. For the same words in plain language, use the <a href=\"/glossary/\">glossary</a>.",
+   "tr": "<b>简而言之：</b>本页给出我们的研究所统计的每一项内容的精确技术定义，供想要核对或复用某个数字的人使用。同样的词语的通俗说明，请见<a href=\"/glossary/\">术语表</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "Here is every measure our studies use, with its name and definition. Old definitions stay listed when new ones replace them.",
+   "tr": "这里列出我们的研究使用的每项指标及其名称和定义。旧的定义被新的取代后，仍保留在列表中。"
+  },
+  {
+   "kind": "text",
+   "en": "Plain-language versions, with how to cite each one: <a href=\"/glossary/\">Glossary</a>.",
+   "tr": "通俗版本，以及每一项如何引用：<a href=\"/glossary/\">术语表</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "Round in dollars, net of chance",
+   "tr": "美元整额，扣除偶然因素"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-usd-net</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-usd-net</code> · 第 1 版，2026 年 12 月 10 日 · 计入的输出的百分比"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day&#x27;s closing price, from $0.50, minus half the share in the bands 3–5% away (which are about twice as wide). A net estimate of amounts written in round dollars beyond chance, not a count of identified outputs. Outputs under $0.50 are never tagged but stay in the denominator.",
+   "tr": "计入的输出中，金额在当日收盘价下落在 1、2、2.5 或 5 × 10ⁿ 美元（从 0.50 美元起）的 ±1%（对数对称）以内的占比，减去落在相距 3–5% 的区间内的占比的一半（这些区间的宽度约为前者的两倍）。这是对偶然之外写成美元整额的金额的净估计，不是对已识别输出的计数。低于 0.50 美元的输出从不被标记，但仍留在分母中。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> near(±1%) − 0.5 × band(3–5% away), each as a share of counted outputs, over the round points 1, 2, 2.5, 5 × 10ⁿ dollars from $0.50",
+   "tr": "<b>公式：</b>近区间(±1%) − 0.5 × 背景区间(相距 3–5%)，各自为计入的输出的占比，对象为 0.50 美元起的整额点 1、2、2.5、5 × 10ⁿ 美元"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group (outputs under $0.50 included, never tagged)",
+   "tr": "<b>分母：</b>该组中所有计入的输出（包括低于 0.50 美元、从不被标记的输出）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days August 16, 2010 to December 9, 2026) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>覆盖范围：</b>从创世区块到 979,414 的每个区块（UTC 日期 2010年8月16日 至 2026年12月9日），且当日有收盘价；金额为 1,000 sats（一个 sat 是一个比特币的一亿分之一）或以上、不是 OP_RETURN、不是 coinbase 输出（由区块中发放区块补贴和手续费的那笔交易生成的输出）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A net estimate, not a count of identified outputs; daily closing prices miss some round amounts on volatile days; outputs, not payments (change included).",
+   "tr": "<b>局限：</b>这是净估计，不是对已识别输出的计数；按日收盘价计算会漏掉波动大的日子里的一些整额金额；统计的是输出，不是支付（包括找零）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>已知敏感性：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Calm days only (calm-day) keep the 2025 crossover with sats rounding.",
+   "tr": "只看平静日（calm-day），2025 年与 sats 整额的交叉依然成立。"
+  },
+  {
+   "kind": "text",
+   "en": "Window and background band widths were fixed before the run; other widths are untested.",
+   "tr": "窗口和背景区间的宽度在运行之前就已确定；其他宽度未经检验。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Mask-aware version with an expected-near baseline per round point (used for currencies near round ratios to the dollar in the currency-rounding study).",
+   "tr": "对每个整额点设预期近区间基线的屏蔽版本（在货币整额研究中用于接近美元整数比值的货币）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "用于：<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin (10,000 sats)",
+   "tr": "比特币整额（10,000 sats）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-sats-10k</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-sats-10k</code> · 第 1 版，2026 年 12 月 10 日 · 计入的输出的百分比"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs whose amount is an exact multiple of 10,000 sats. Outputs below 10,000 sats cannot pass.",
+   "tr": "计入的输出中，金额恰为 10,000 sats 的整数倍的占比。低于 10,000 sats 的输出不可能符合。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(amount mod 10,000 sats = 0) ÷ counted outputs",
+   "tr": "<b>公式：</b>count(金额 mod 10,000 sats = 0) ÷ 计入的输出"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group",
+   "tr": "<b>分母：</b>该组中所有计入的输出"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days August 16, 2010 to December 9, 2026) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>覆盖范围：</b>从创世区块到 979,414 的每个区块（UTC 日期 2010年8月16日 至 2026年12月9日），且当日有收盘价；金额为 1,000 sats 或以上、不是 OP_RETURN、不是 coinbase 的输出。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A fixed sat step: it grows stricter for small outputs as the price rises; outputs below 10,000 sats cannot pass.",
+   "tr": "<b>局限：</b>固定的 sat 步长：随着价格上升，对小额输出越来越严格；低于 10,000 sats 的输出不可能符合。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>已知敏感性：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "The 1,000-sat version (round-sats-1k) reverses the 2025 comparison with dollars for small outputs.",
+   "tr": "1,000 sat 版本（round-sats-1k）使小额输出在 2025 年与美元的比较结果反转。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-sats-1k",
+   "tr": "round-sats-1k"
+  },
+  {
+   "kind": "text",
+   "en": "A step that scales with the amount (open question scaling-rounding-test).",
+   "tr": "随金额缩放的步长（待解问题 scaling-rounding-test）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "用于：<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］"
+  },
+  {
+   "kind": "text",
+   "en": "Round in bitcoin (1,000 sats)",
+   "tr": "比特币整额（1,000 sats）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-sats-1k</code> · version 1, December 10, 2026 · percent of counted outputs",
+   "tr": "<code>round-sats-1k</code> · 第 1 版，2026 年 12 月 10 日 · 计入的输出的百分比"
+  },
+  {
+   "kind": "text",
+   "en": "Share of counted outputs whose amount is an exact multiple of 1,000 sats.",
+   "tr": "计入的输出中，金额恰为 1,000 sats 的整数倍的占比。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(amount mod 1,000 sats = 0) ÷ counted outputs",
+   "tr": "<b>公式：</b>count(金额 mod 1,000 sats = 0) ÷ 计入的输出"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All counted outputs in the group",
+   "tr": "<b>分母：</b>该组中所有计入的输出"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days August 16, 2010 to December 9, 2026) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>覆盖范围：</b>从创世区块到 979,414 的每个区块（UTC 日期 2010年8月16日 至 2026年12月9日），且当日有收盘价；金额为 1,000 sats 或以上、不是 OP_RETURN、不是 coinbase 的输出。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Includes amounts that are round only by chance more often than the 10,000-sat test; no chance correction.",
+   "tr": "<b>局限：</b>比 10,000 sats 检验更常纳入仅出于偶然而成为整额的金额；没有偶然因素校正。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-sats-10k",
+   "tr": "round-sats-10k"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "用于：<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］"
+  },
+  {
+   "kind": "text",
+   "en": "Size class of an output (dollars)",
+   "tr": "输出的规模档（美元）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size-class-output-usd</code> · version 1, December 10, 2026 · class",
+   "tr": "<code>size-class-output-usd</code> · 第 1 版，2026 年 12 月 10 日 · 档"
+  },
+  {
+   "kind": "text",
+   "en": "A single output&#x27;s dollar value at the day&#x27;s closing price: small under $100, mid $100 to $10,000, large over $10,000.",
+   "tr": "单个输出按当日收盘价计算的美元价值：小额为低于 100 美元，中等为 100 至 10,000 美元，大额为高于 10,000 美元。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> value_sats × close_usd ÷ 100,000,000, classed &lt;100, 100–10,000, &gt;10,000",
+   "tr": "<b>公式：</b>value_sats × close_usd ÷ 100,000,000，分档 &lt;100、100–10,000、&gt;10,000"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from the genesis block to 979,414 (UTC days August 16, 2010 to December 9, 2026) with a daily closing price; outputs of 1,000 sats or more, not OP_RETURN, not coinbase.",
+   "tr": "<b>覆盖范围：</b>从创世区块到 979,414 的每个区块（UTC 日期 2010年8月16日 至 2026年12月9日），且当日有收盘价；金额为 1,000 sats 或以上、不是 OP_RETURN、不是 coinbase 的输出。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Uses the daily close, so classes near a boundary shift with intraday moves.",
+   "tr": "<b>局限：</b>使用日收盘价，所以接近档界的输出会随日内波动而换档。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-transaction-usd (whole transactions)",
+   "tr": "size-class-transaction-usd（整笔交易）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］"
+  },
+  {
+   "kind": "text",
+   "en": "Same dollar bands as size-class-transaction-usd, applied to single outputs rather than whole transactions.",
+   "tr": "与 size-class-transaction-usd 相同的美元档，但用于单个输出，而不是整笔交易。"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "用于：<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］"
+  },
+  {
+   "kind": "text",
+   "en": "Size class of a transaction (dollars)",
+   "tr": "交易的规模档（美元）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size-class-transaction-usd</code> · version 1, December 10, 2026 · class",
+   "tr": "<code>size-class-transaction-usd</code> · 第 1 版，2026 年 12 月 10 日 · 档"
+  },
+  {
+   "kind": "text",
+   "en": "A transaction&#x27;s recorded value (the sum of its outputs of 1,000 sats or more, excluding OP_RETURN, change included) at the day&#x27;s closing price, truncated to whole dollars: small under $100, mid $100 to under $10,000, large $10,000 or more.",
+   "tr": "交易的记录价值（其金额为 1,000 sats 或以上的输出之和，不含 OP_RETURN，包括找零）按当日收盘价计算，并截去小数，只取整数美元：小额为低于 100 美元，中等为 100 美元至低于 10,000 美元，大额为 10,000 美元或以上。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> floor(sum of eligible output values in sats × close_usd ÷ 100,000,000), classed &lt;100, 100–10,000, ≥10,000",
+   "tr": "<b>公式：</b>floor(符合条件的输出金额（以 sats 计）之和 × close_usd ÷ 100,000,000)，分档 &lt;100、100–10,000、≥10,000"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>覆盖范围：</b>到 979,414 的每个区块；年度结果为 2012 至 2025 年；至少有一个输出为 1,000 sats 或以上（不含 OP_RETURN）的非 coinbase 交易，且所在 UTC 日期有收盘价。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Change is included, so a payment and its change count together; a batch is classed by its total; values truncated to whole dollars.",
+   "tr": "<b>局限：</b>包括找零，所以一笔支付与它的找零合并计算；一笔批量交易按其总额分档；金额截去小数，只取整数美元。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-output-usd (single outputs)",
+   "tr": "size-class-output-usd（单个输出）"
+  },
+  {
+   "kind": "text",
+   "en": "Same dollar bands as size-class-output-usd, applied to whole transactions rather than single outputs.",
+   "tr": "与 size-class-output-usd 相同的美元档，但用于整笔交易，而不是单个输出。"
+  },
+  {
+   "kind": "text",
+   "en": "Calm day",
+   "tr": "平静日"
+  },
+  {
+   "kind": "text",
+   "en": "<code>calm-day</code> · version 1, December 10, 2026 · day classification",
+   "tr": "<code>calm-day</code> · 第 1 版，2026 年 12 月 10 日 · 日期分类"
+  },
+  {
+   "kind": "text",
+   "en": "A UTC day on which the natural log of the Kraken XBTUSD daily high over the daily low is 0.03 or less, so the price moved about 3% or less during the day.",
+   "tr": "某个 UTC 日期，其 Kraken XBTUSD 日最高价与日最低价之比的自然对数为 0.03 或更小，即当天价格的波动约为 3% 或更小。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ln(high ÷ low) ≤ 0.03 on the Kraken XBTUSD daily bar",
+   "tr": "<b>公式：</b>在 Kraken XBTUSD 日线上 ln(high ÷ low) ≤ 0.03"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> UTC days with a Kraken XBTUSD daily bar (from 2013-09); earlier days are not classified.",
+   "tr": "<b>覆盖范围：</b>有 Kraken XBTUSD 日线的 UTC 日期（自 2013-09 起）；更早的日期不分类。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> One exchange&#x27;s range; a calm day can still have a large move outside its trading.",
+   "tr": "<b>局限：</b>只是一家交易所的价格区间；平静日在其交易之外仍可能有大幅波动。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "用于：<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］"
+  },
+  {
+   "kind": "text",
+   "en": "Fee burden (fee rate)",
+   "tr": "手续费负担（手续费费率）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee-burden</code> · version 1, December 10, 2026 · percent of recorded value",
+   "tr": "<code>fee-burden</code> · 第 1 版，2026 年 12 月 10 日 · 记录价值的百分比"
+  },
+  {
+   "kind": "text",
+   "en": "Total fees divided by total recorded value, per size class and year (value-weighted), for non-coinbase transactions with at least one output of 1,000 sats or more on days with a closing price.",
+   "tr": "总手续费除以总记录价值，按规模档和年份计算（按价值加权），对象为至少有一个输出为 1,000 sats 或以上、且所在日期有收盘价的非 coinbase 交易。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> Σ fees ÷ Σ recorded value, per size class and year",
+   "tr": "<b>公式：</b>Σ 手续费 ÷ Σ 记录价值，按规模档和年份"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Total recorded value of eligible transactions in the class (change included)",
+   "tr": "<b>分母：</b>该档中符合条件的交易的总记录价值（包括找零）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>覆盖范围：</b>到 979,414 的每个区块；年度结果为 2012 至 2025 年；至少有一个输出为 1,000 sats 或以上（不含 OP_RETURN）的非 coinbase 交易，且所在 UTC 日期有收盘价。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Value-weighted, so large transactions in a class dominate it; change raises recorded value; truncation to whole dollars raises the rate slightly.",
+   "tr": "<b>局限：</b>按价值加权，所以一档中的大额交易占主导；找零会抬高记录价值；金额截去小数、只取整数美元会使费率略微上升。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>已知敏感性：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Share-of-transactions version (high-fee-share) tells the same ordering.",
+   "tr": "按交易占比计算的版本（high-fee-share）给出相同的排序。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Median fee as a share of value per transaction (not computed).",
+   "tr": "每笔交易的手续费占价值之比的中位数（未计算）。"
+  },
+  {
+   "kind": "text",
+   "en": "High-fee share (fee of 1% or more)",
+   "tr": "高手续费占比（手续费达 1% 或以上）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>high-fee-share</code> · version 1, December 10, 2026 · percent of transactions",
+   "tr": "<code>high-fee-share</code> · 第 1 版，2026 年 12 月 10 日 · 交易的百分比"
+  },
+  {
+   "kind": "text",
+   "en": "Share of transactions whose fee is at least 1% of their recorded value, computed in sats; exactly 1% counts.",
+   "tr": "手续费至少占其记录价值 1% 的交易的占比，以 sats 计算；恰为 1% 也计入。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> count(fee ≥ 0.01 × value, in sats) ÷ eligible transactions",
+   "tr": "<b>公式：</b>count(手续费 ≥ 0.01 × 价值，以 sats 计) ÷ 符合条件的交易"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Eligible transactions in the class",
+   "tr": "<b>分母：</b>该档中符合条件的交易"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block to 979,414; annual results 2012 to 2025; non-coinbase transactions with at least one output of 1,000 sats or more (OP_RETURN excluded), on UTC days with a closing price.",
+   "tr": "<b>覆盖范围：</b>到 979,414 的每个区块；年度结果为 2012 至 2025 年；至少有一个输出为 1,000 sats 或以上（不含 OP_RETURN）的非 coinbase 交易，且所在 UTC 日期有收盘价。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A threshold measure: says nothing about how far above 1% the fee is.",
+   "tr": "<b>局限：</b>这是阈值指标：无法说明手续费比 1% 高出多少。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "fee-burden (value-weighted rate)",
+   "tr": "fee-burden（按价值加权的费率）"
+  },
+  {
+   "kind": "text",
+   "en": "Value spending velocity of the existing stock",
+   "tr": "存量的价值花费速度"
+  },
+  {
+   "kind": "text",
+   "en": "<code>value-velocity-existing-stock</code> · version 1, December 13, 2026 · times per year",
+   "tr": "<code>value-velocity-existing-stock</code> · 第 1 版，2026 年 12 月 13 日 · 每年次数"
+  },
+  {
+   "kind": "text",
+   "en": "For each calendar quarter, 4 × (sats spent during the quarter from outputs that existed at its start) ÷ (sats in those outputs); outputs of 1,000 sats or more; a window figure is the mean of its quarters.",
+   "tr": "对每个日历季度：4 × （该季度内从季初已存在的输出中花费的 sats）÷ （这些输出中的 sats）；统计金额为 1,000 sats 或以上的输出；某个时间窗口的数字是其各季度的平均值。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 4 × Σ sats spent in Q from the Q-start stock ÷ Σ sats in the Q-start stock",
+   "tr": "<b>公式：</b>4 × Σ 当季从季初存量中花费的 sats ÷ Σ 季初存量中的 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Sats in unspent outputs at the quarter start",
+   "tr": "<b>分母：</b>季初未花费输出中的 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every output of 1,000 sats or more from block 0 to 979,718, quarters 2012 to 2026, creation bins split at quarter starts.",
+   "tr": "<b>覆盖范围：</b>从区块 0 到 979,718 的每个 1,000 sats 或以上的输出，2012 至 2026 年的各季度，创建区间在季初处划分。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Leaves out everything created and spent within a quarter; includes own-wallet moves, change and consolidation; outputs, not people.",
+   "tr": "<b>局限：</b>不含在同一季度内创建又花费的部分；包括自己钱包之间的转移、找零和合并；统计的是输出，不是人。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>已知敏感性：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts roughly doubles the level (version 1 of the study that introduced this measure).",
+   "tr": "把输出的创建时间定在其 1,000 个区块区间的起点，而不是恰好定在季初，会使水平大约翻一倍（提出这项指标的研究的第 1 版）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "count-velocity-existing-stock",
+   "tr": "count-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［与过去相比，比特币被花费（也就是被转移）得更多了，还是更少了？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "用于：<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［与过去相比，比特币被花费（也就是被转移）得更多了，还是更少了？］"
+  },
+  {
+   "kind": "text",
+   "en": "Count spending velocity of the existing stock",
+   "tr": "存量的数量花费速度"
+  },
+  {
+   "kind": "text",
+   "en": "<code>count-velocity-existing-stock</code> · version 1, December 13, 2026 · times per year per output",
+   "tr": "<code>count-velocity-existing-stock</code> · 第 1 版，2026 年 12 月 13 日 · 每个输出每年次数"
+  },
+  {
+   "kind": "text",
+   "en": "As value spending velocity of the existing stock, with numbers of outputs instead of sats: 4 × (outputs spent during the quarter from the quarter-start stock) ÷ (number of outputs in that stock).",
+   "tr": "与存量的价值花费速度相同，但用输出的数量代替 sats：4 × （该季度内从季初存量中花费的输出数）÷ （该存量中的输出数量）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 4 × outputs spent in Q from the Q-start stock ÷ outputs in the Q-start stock",
+   "tr": "<b>公式：</b>4 × 当季从季初存量中花费的输出数 ÷ 季初存量中的输出数"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Number of unspent outputs at the quarter start",
+   "tr": "<b>分母：</b>季初未花费输出的数量"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-velocity-existing-stock.",
+   "tr": "<b>覆盖范围：</b>同 value-velocity-existing-stock。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Each output counts once whatever its value; an output can be spent only once, so this is a rate per starting output, not repeated spends.",
+   "tr": "<b>局限：</b>每个输出无论价值多少都只计一次；一个输出只能被花费一次，所以这是按期初每个输出计算的速率，不是重复花费。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-velocity-existing-stock",
+   "tr": "value-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［与过去相比，比特币被花费（也就是被转移）得更多了，还是更少了？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "用于：<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［与过去相比，比特币被花费（也就是被转移）得更多了，还是更少了？］"
+  },
+  {
+   "kind": "text",
+   "en": "Age-standardized spending velocity (aging-only and fixed-mix)",
+   "tr": "按币龄标准化的花费速度（只含币龄变化和固定构成）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age-standardised-velocity</code> · version 1, December 13, 2026 · times per year",
+   "tr": "<code>age-standardised-velocity</code> · 第 1 版，2026 年 12 月 13 日 · 每年次数"
+  },
+  {
+   "kind": "text",
+   "en": "With base-period (2013–16) hazards H_b and age mix MIX_b by age band b, for each quarter: actual A = Σ mix_b h_b; ageing-only M = Σ mix_b H_b; fixed-mix F = Σ MIX_b h_b; residual R = A − M. Base parameters pool base-quarter stock and spends; a band under 0.5% of base stock borrows the next younger band&#x27;s hazard.",
+   "tr": "取基期（2013–16 年）按币龄段 b 划分的风险率 H_b 和币龄构成 MIX_b，对每个季度：实际值 A = Σ mix_b h_b；只含币龄变化的 M = Σ mix_b H_b；固定构成的 F = Σ MIX_b h_b；残差 R = A − M。基期参数合并基期各季度的存量和花费；存量占基期存量不到 0.5% 的币龄段，采用相邻更年轻币龄段的风险率。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> A = Σ mix_b h_b; M = Σ mix_b H_b; F = Σ MIX_b h_b; R = A − M",
+   "tr": "<b>公式：</b>A = Σ mix_b h_b；M = Σ mix_b H_b；F = Σ MIX_b h_b；R = A − M"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Stock in each age band at the quarter start (value or count)",
+   "tr": "<b>分母：</b>季初各币龄段的存量（价值或数量）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-velocity-existing-stock; age bands under 3 months, 3–12 months, 1–2, 2–4, 4–8, 8+ years (primary).",
+   "tr": "<b>覆盖范围：</b>同 value-velocity-existing-stock；币龄段为不满 3 个月、3–12 个月、1–2 年、2–4 年、4–8 年、8 年以上（主要划分）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Reference-based standardization, not an exact two-term decomposition; results depend on the base period and the age grouping; residuals are not measures of behavior.",
+   "tr": "<b>局限：</b>这是以基准为参照的标准化，不是精确的两项分解；结果取决于基期和币龄的分组方式；残差不是行为的度量。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>已知敏感性：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Age grouping changes the aging share of the 2016–17 to 2023–25 value fall from 53–60% to 37–43%.",
+   "tr": "币龄分组的不同，使币龄变化在 2016–17 年到 2023–25 年价值下降中所占的份额从 53–60% 变为 37–43%。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-velocity-existing-stock",
+   "tr": "value-velocity-existing-stock"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［与过去相比，比特币被花费（也就是被转移）得更多了，还是更少了？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "用于：<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>［与过去相比，比特币被花费（也就是被转移）得更多了，还是更少了？］"
+  },
+  {
+   "kind": "text",
+   "en": "Value turnover by output size band",
+   "tr": "按输出规模档划分的价值周转"
+  },
+  {
+   "kind": "text",
+   "en": "<code>value-turnover-by-band</code> · version 1, December 11, 2026 · times per year",
+   "tr": "<code>value-turnover-by-band</code> · 第 1 版，2026 年 12 月 11 日 · 每年次数"
+  },
+  {
+   "kind": "text",
+   "en": "For an output size band in sats, the sats spent from the band over a period divided by the number of years, over the mean of the band&#x27;s yearly average daily stock in sats (stock = cumulative sats created minus spent in the band, rebuilt from the first block).",
+   "tr": "对以 sats 划分的某个输出规模档：一段时期内从该档花费的 sats 除以年数，再除以该档各年日均存量（以 sats 计）的平均值（存量 = 该档累计创建的 sats 减去已花费的 sats，从第一个区块起重建）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> (Σ sats spent from band over the period ÷ years) ÷ mean of yearly average daily stock in sats",
+   "tr": "<b>公式：</b>（该时期内从该档花费的 Σ sats ÷ 年数）÷ 各年日均存量的平均值（以 sats 计）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean yearly average daily stock of the band, in sats",
+   "tr": "<b>分母：</b>该档各年日均存量的平均值，以 sats 计"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every output of 1,000 sats or more from block 0 to 979,414; flows 2014 to 2025; stock rebuilt from genesis.",
+   "tr": "<b>覆盖范围：</b>从区块 0 到 979,414 的每个 1,000 sats 或以上的输出；流量为 2014 至 2025 年；存量从创世区块重建。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Turnover of outputs, not of people; one operator moving a working balance many times raises a band&#x27;s turnover; bands are fixed in sats, so their dollar value drifts with the price.",
+   "tr": "<b>局限：</b>是输出的周转，不是人的周转；一个运营者把一笔工作余额多次移动，会抬高该档的周转；各档以 sats 固定，所以其美元价值随价格漂移。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>已知敏感性：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover (count-turnover-by-band) gives the same ordering of bands.",
+   "tr": "按数量计的周转（count-turnover-by-band）给出相同的档位排序。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "count-turnover-by-band",
+   "tr": "count-turnover-by-band"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［比特币大额币被花费（即移动）得更频繁，但近来差距缩小了］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "用于：<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［比特币大额币被花费（即移动）得更频繁，但近来差距缩小了］"
+  },
+  {
+   "kind": "text",
+   "en": "Count turnover by output size band",
+   "tr": "按输出规模档划分的数量周转"
+  },
+  {
+   "kind": "text",
+   "en": "<code>count-turnover-by-band</code> · version 1, December 11, 2026 · times per year",
+   "tr": "<code>count-turnover-by-band</code> · 第 1 版，2026 年 12 月 11 日 · 每年次数"
+  },
+  {
+   "kind": "text",
+   "en": "As value turnover by output size band, with numbers of outputs instead of sats: outputs used up per year over the mean of the band&#x27;s yearly average daily number of unspent outputs.",
+   "tr": "与按输出规模档划分的价值周转相同，但用输出的数量代替 sats：每年被用掉的输出数，除以该档各年日均未花费输出数量的平均值。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> (outputs used up per year) ÷ mean yearly average daily number of unspent outputs in the band",
+   "tr": "<b>公式：</b>（每年被用掉的输出数）÷ 该档各年日均未花费输出数量的平均值"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Mean yearly average daily number of unspent outputs in the band",
+   "tr": "<b>分母：</b>该档各年日均未花费输出数量的平均值"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-turnover-by-band.",
+   "tr": "<b>覆盖范围：</b>同 value-turnover-by-band。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Each output counts once whatever its value; dust and spam waves move it.",
+   "tr": "<b>局限：</b>每个输出无论价值多少都只计一次；灰尘输出和垃圾输出的浪潮会使它变动。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "value-turnover-by-band",
+   "tr": "value-turnover-by-band"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［比特币大额币被花费（即移动）得更频繁，但近来差距缩小了］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "用于：<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［比特币大额币被花费（即移动）得更频繁，但近来差距缩小了］"
+  },
+  {
+   "kind": "text",
+   "en": "Mean age at spending",
+   "tr": "花费时的平均币龄"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age-at-spending</code> · version 1, December 11, 2026 · days",
+   "tr": "<code>age-at-spending</code> · 第 1 版，2026 年 12 月 11 日 · 天"
+  },
+  {
+   "kind": "text",
+   "en": "For outputs used up in a period, the mean of (spending block height minus creating block height), each output weighted equally, divided by 144 blocks per day.",
+   "tr": "对一段时期内被用掉的输出：（花费时的区块高度减去创建时的区块高度）的平均值，每个输出权重相同，再除以每天 144 个区块。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> mean(spending height − creating height) ÷ 144",
+   "tr": "<b>公式：</b>mean(花费时高度 − 创建时高度) ÷ 144"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Outputs used up in the period (equal weights)",
+   "tr": "<b>分母：</b>该时期内被用掉的输出（权重相同）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As value-turnover-by-band.",
+   "tr": "<b>覆盖范围：</b>同 value-turnover-by-band。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A mean only (the scan keeps a daily sum per band, no distribution); 144 blocks a day is an approximation.",
+   "tr": "<b>局限：</b>只是平均值（扫描只保留每档的每日总和，没有分布）；每天 144 个区块只是近似值。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Median age at spending (needs a per-output scan, not computed).",
+   "tr": "花费时币龄的中位数（需要逐个输出的扫描，未计算）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［比特币大额币被花费（即移动）得更频繁，但近来差距缩小了］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "用于：<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>［比特币大额币被花费（即移动）得更频繁，但近来差距缩小了］"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks per day in a difficulty period",
+   "tr": "难度周期内每天的区块数"
+  },
+  {
+   "kind": "text",
+   "en": "<code>blocks-per-day-period</code> · version 1, December 13, 2026 · blocks per day",
+   "tr": "<code>blocks-per-day-period</code> · 第 1 版，2026 年 12 月 13 日 · 每天区块数"
+  },
+  {
+   "kind": "text",
+   "en": "For a complete 2,016-block difficulty period: 2,015 block intervals divided by the span in days from the first to the last block&#x27;s timestamp.",
+   "tr": "对一个完整的 2,016 个区块的难度周期：2,015 个区块间隔，除以第一个区块到最后一个区块的时间戳之间相隔的天数。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> 2015 / ((t_last − t_first) / 86400)",
+   "tr": "<b>公式：</b>2015 / ((t_last − t_first) / 86400)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> One complete difficulty period (2,016 blocks)",
+   "tr": "<b>分母：</b>一个完整的难度周期（2,016 个区块）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every complete difficulty period from block 1; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped.",
+   "tr": "<b>覆盖范围：</b>从区块 1 起的每个完整难度周期；时间跨度不为正数的周期，或有至少两笔交易的区块少于 100 个的周期，会被剔除。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Block timestamps are set by miners and can be out of order by up to about two hours; small against a two-week span. Measures the pace of blocks, not capacity actually used.",
+   "tr": "<b>局限：</b>区块时间戳由矿工设定，顺序可能错乱至多约两小时；相对于两周的跨度来说很小。度量的是区块的节奏，不是实际用掉的容量。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>［比特币有时生成交易批次（区块）的速度较慢。那时手续费上涨了吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "用于：<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>［比特币有时生成交易批次（区块）的速度较慢。那时手续费上涨了吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Period fee-rate percentile (median over blocks)",
+   "tr": "周期手续费费率百分位（区块的中位数）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period-fee-rate-percentile</code> · version 1, December 13, 2026 · sats per virtual byte",
+   "tr": "<code>period-fee-rate-percentile</code> · 第 1 版，2026 年 12 月 13 日 · 每虚拟字节的 sats"
+  },
+  {
+   "kind": "text",
+   "en": "For a difficulty period and percentile q in {10, 50, 90}: the median, over the period&#x27;s blocks with at least two transactions, of each block&#x27;s q-th percentile fee rate over all its transactions (getblockstats).",
+   "tr": "对一个难度周期和百分位 q（取 10、50、90）：在该周期内至少有两笔交易的区块中，取每个区块全部交易的第 q 百分位手续费费率（getblockstats），再求这些值的中位数。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> median_blocks( feerate_percentile_q(block) )",
+   "tr": "<b>公式：</b>median_blocks( feerate_percentile_q(block) )"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Blocks in the period with at least two transactions",
+   "tr": "<b>分母：</b>该周期内至少有两笔交易的区块"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every complete difficulty period from block 1 to 979,892.",
+   "tr": "<b>覆盖范围：</b>从区块 1 到 979,892 的每个完整难度周期。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
+   "tr": "<b>局限：</b>是每个区块内每单位区块空间所出的手续费费率，不是任何用户实际付出的总额；百分位按交易计算，不按大小加权。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>［比特币有时生成交易批次（区块）的速度较慢。那时手续费上涨了吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "用于：<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>［比特币有时生成交易批次（区块）的速度较慢。那时手续费上涨了吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Last-day slowdown before a difficulty reset",
+   "tr": "难度重置前最后一天的放缓"
+  },
+  {
+   "kind": "text",
+   "en": "<code>difficulty-reset-last-day-excess</code> · version 1, December 17, 2026 · log ratio (per period)",
+   "tr": "<code>difficulty-reset-last-day-excess</code> · 第 1 版，2026 年 12 月 17 日 · 对数比（每个周期）"
+  },
+  {
+   "kind": "text",
+   "en": "For one difficulty period: ln of the time its last 144 block intervals took, minus a straight line through the five previous one-day windows (in logs) evaluated at the last window; minus the same quantity for window 7 from windows 2 to 6 (placebo).",
+   "tr": "对一个难度周期：其最后 144 个区块间隔所用时间的自然对数，减去穿过前面五个一天窗口（取对数）的一条直线在最后一个窗口处的取值；再减去用窗口 2 至 6 对窗口 7 算出的同一数量（安慰剂）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]",
+   "tr": "<b>公式：</b>ln T14 − line(ln T9..T13)(14) − [ln T7 − line(ln T2..T6)(7)]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "tr": "<b>覆盖范围：</b>难度周期 16 至 485（区块 32,256 至 979,776；2009 年 12 月 30 日至 2026 年 12 月 12 日）；偶数周期用于确认，奇数周期用于探索。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Computing power inferred from random block times; network-wide, so offsetting behaviour by different miners is invisible.",
+   "tr": "<b>局限：</b>算力是从随机的出块时间推断出来的；是全网层面的，所以不同矿工相互抵消的行为看不到。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>［如果比特币矿工联手，就可能让新区块出现得更慢。他们这样做了吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "用于：<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>［如果比特币矿工联手，就可能让新区块出现得更慢。他们这样做了吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Forward shift of the last timestamp before a difficulty reset",
+   "tr": "难度重置前最后一个时间戳的前移"
+  },
+  {
+   "kind": "text",
+   "en": "<code>difficulty-reset-timestamp-shift</code> · version 1, December 17, 2026 · seconds (per period)",
+   "tr": "<code>difficulty-reset-timestamp-shift</code> · 第 1 版，2026 年 12 月 17 日 · 秒（每个周期）"
+  },
+  {
+   "kind": "text",
+   "en": "For one difficulty period with last block h: ((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2, r the retarget ratio from the consensus rule; minus the same unscaled quantity averaged over the period&#x27;s other blocks.",
+   "tr": "对最后一个区块为 h 的一个难度周期：((t_h − t_{h−1}) − (t_{h+1} − t_h) ÷ r) ÷ 2，其中 r 为共识规则给出的调整比；再减去在该周期其他区块上取平均的同一个未缩放的量。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2",
+   "tr": "<b>公式：</b>S − mean_j ((t_j − t_{j−1}) − (t_{j+1} − t_j)) ÷ 2"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "tr": "<b>覆盖范围：</b>难度周期 16 至 485（区块 32,256 至 979,776；2009 年 12 月 30 日至 2026 年 12 月 12 日）；偶数周期用于确认，奇数周期用于探索。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Header timestamps can differ from true time by up to about two hours; network-wide average.",
+   "tr": "<b>局限：</b>区块头的时间戳与真实时间可能相差至多约两小时；是全网平均值。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>［如果比特币矿工联手，就可能让新区块出现得更慢。他们这样做了吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "用于：<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>［如果比特币矿工联手，就可能让新区块出现得更慢。他们这样做了吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Six-confirmation bunching (W)",
+   "tr": "六次确认处的扎堆（W）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>six-confirmation-bunching</code> · version 1, December 29, 2026 · percentage points",
+   "tr": "<code>six-confirmation-bunching</code> · 第 1 版，2026 年 12 月 29 日 · 百分点"
+  },
+  {
+   "kind": "text",
+   "en": "For each year (or month): the excess of coin spends at ages six and seven blocks over the counts the neighbouring ages five and eight predict, E67 = (n6 + n7) / (e6 + e7) - 1 with e6 = n5^(2/3) n8^(1/3) and e7 = n5^(1/3) n8^(2/3), minus the mean of the same single-age excess at placebo ages 4, 9, 10 and 11 (W), in percentage points.",
+   "tr": "对每一年（或每个月）：币龄为六和七个区块的币的花费数，比相邻币龄五和八所预测的数量多出的部分，E67 = (n6 + n7) / (e6 + e7) - 1，其中 e6 = n5^(2/3) n8^(1/3)，e7 = n5^(1/3) n8^(2/3)；再减去在安慰剂币龄 4、9、10 和 11 处同样的单一币龄多出部分的平均值（W），以百分点计。这里的“币”指一份单独的比特币。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]",
+   "tr": "<b>公式：</b>W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Counts the neighbouring ages predict (geometric interpolation between ages 5 and 8)",
+   "tr": "<b>分母：</b>相邻币龄所预测的数量（在币龄 5 和 8 之间做几何插值）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Monthly and yearly, January 2015 to November 2026, every spend of an earlier output outside the 1-in-100 discovery sample, ages 0 to 24 blocks.",
+   "tr": "<b>覆盖范围：</b>按月和按年，2015 年 1 月至 2026 年 11 月，每一笔对更早输出的花费，不在 1/100 探索样本之内，币龄为 0 至 24 个区块。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Spends, not decisions; depends on the baseline (a second baseline sits 3 to 4 points lower in 2022-25); one large automated spender can create bunching; coin value is not payment value.",
+   "tr": "<b>局限：</b>统计的是花费，不是决定；取决于基线（第二条基线在 2022–25 年低 3 到 4 个百分点）；一个大型自动化花费方就可能造成扎堆；币的价值不等于支付的价值。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>［一小时之后，比特币被花费的频率比平时更高吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
+   "tr": "用于：<a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>［一小时之后，比特币被花费的频率比平时更高吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Round in a currency, net of chance (mask-aware)",
+   "tr": "某种货币的整额，扣除偶然因素（带屏蔽）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-currency-net-masked</code> · version 1, December 19, 2026 · percentage points of eligible outputs",
+   "tr": "<code>round-currency-net-masked</code> · 第 1 版，2026 年 12 月 19 日 · 符合条件的输出的百分点"
+  },
+  {
+   "kind": "text",
+   "en": "For a currency and size bins, the sum over UTC days and round amounts (1, 2, 2.5 or 5 × 10ⁿ units at the day&#x27;s closing bitcoin price and ECB reference rate) of outputs within ±1% (log-symmetric) of the round amount minus the expected count (outputs in the bands 3–5% either side times the ratio of usable near to background widths), divided by all eligible outputs (at least 1,000 sats, not OP_RETURN) in the same bins. For currencies other than the US dollar, outputs within 5% of a round dollar amount and multiples of 0.001 BTC are set aside first and the bands masked to match.",
+   "tr": "对一种货币和各规模档：对 UTC 日期和整额（按当日比特币收盘价和欧洲央行参考汇率换算的 1、2、2.5 或 5 × 10ⁿ 个货币单位）求和，取落在整额 ±1%（对数对称）以内的输出数，减去预期数量（两侧各 3–5% 区间内的输出数，乘以可用近区间宽度与背景区间宽度之比），再除以同一档内所有符合条件的输出（至少 1,000 sats，不是 OP_RETURN）。对美元以外的货币，先把与某个美元整额相差 5% 以内的输出和 0.001 BTC 的整数倍排除在外，并相应屏蔽区间。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> Σ_days,round points (near(±1%) − background(3–5% either side) × usable near ÷ background width) ÷ eligible outputs",
+   "tr": "<b>公式：</b>Σ_天数,整额点 (近区间(±1%) − 背景区间(两侧各 3–5%) × 可用近区间 ÷ 背景宽度) ÷ 符合条件的输出"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All eligible outputs (1,000 sats or more, not OP_RETURN) in the size bin",
+   "tr": "<b>分母：</b>该规模档内所有符合条件的输出（1,000 sats 或以上，不是 OP_RETURN）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Blocks 610,000 to 979,414 (January 1, 2020 to November 30, 2026), outside the 1-in-100 discovery sample; days with a closing price and an ECB reference rate.",
+   "tr": "<b>覆盖范围：</b>区块 610,000 至 979,414（2020年1月1日 至 2026年11月30日），不在 1/100 探索样本之内；有收盘价和欧洲央行参考汇率的日期。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Outputs, not payments; a net excess over chance, not a count; dollar-lookalike masking removes part of each currency&#x27;s window, which the expected count corrects for.",
+   "tr": "<b>局限：</b>是输出，不是支付；是对偶然之外多出部分的净估计，不是计数；对类似美元的整额做屏蔽，会去掉每种货币窗口的一部分，预期数量对此做了校正。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>已知敏感性：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Weekdays only and published-rate days only leave the dollar results unchanged.",
+   "tr": "只看工作日，以及只看有公布汇率的日子，美元的结果都不变。"
+  },
+  {
+   "kind": "text",
+   "en": "Unmasked estimators inflate currencies near round ratios to the dollar (euro, Swiss franc, pound).",
+   "tr": "不做屏蔽的估计方法会高估接近美元整数比值的货币（欧元、瑞士法郎、英镑）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "round-usd-net (dollars only, unmasked; Is anything priced in bitcoin, or is it all dollars?)",
+   "tr": "round-usd-net（只含美元，不屏蔽；Is anything priced in bitcoin, or is it all dollars?［有任何东西是用比特币定价的吗，还是所有东西都用美元定价？］）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>［比特币金额换算成美元后，是否与整数美元数额相符？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "用于：<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>［比特币金额换算成美元后，是否与整数美元数额相符？］"
+  },
+  {
+   "kind": "text",
+   "en": "Size bin of a round amount (dollars)",
+   "tr": "整额的规模档（美元）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>round-amount-size-bin-usd</code> · version 1, December 19, 2026 · bin",
+   "tr": "<code>round-amount-size-bin-usd</code> · 第 1 版，2026 年 12 月 19 日 · 档"
+  },
+  {
+   "kind": "text",
+   "en": "The dollar value of the round amount at the day&#x27;s close: under $3,000; $3,000 to $10,000; $10,000 to $30,000; $30,000 or more. Denominators use the same bins applied to each output&#x27;s own dollar value.",
+   "tr": "整额按当日收盘价计算的美元价值：低于 3,000 美元；3,000 至 10,000 美元；10,000 至 30,000 美元；30,000 美元或以上。分母使用同样的分档，按每个输出自身的美元价值划分。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars",
+   "tr": "<b>公式：</b>整额 × close_usd，分档 &lt;3,000；3,000–10,000；10,000–30,000；≥30,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> As round-currency-net-masked.",
+   "tr": "<b>覆盖范围：</b>同 round-currency-net-masked。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Numerators use the round amount&#x27;s dollar value, denominators each output&#x27;s own; the two differ by up to 1%.",
+   "tr": "<b>局限：</b>分子使用整额的美元价值，分母使用每个输出自身的美元价值；两者相差至多 1%。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Alternative definitions:</b>",
+   "tr": "<b>其他定义：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "size-class-output-usd",
+   "tr": "size-class-output-usd"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>［比特币金额换算成美元后，是否与整数美元数额相符？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>",
+   "tr": "用于：<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a>［比特币金额换算成美元后，是否与整数美元数额相符？］"
+  },
+  {
+   "kind": "text",
+   "en": "Revealed multisig share by coin size",
+   "tr": "按币的规模划分的显示多重签名的占比"
+  },
+  {
+   "kind": "text",
+   "en": "<code>revealed-multisig-share-by-coin-size</code> · version 1, December 29, 2026 · share of spends",
+   "tr": "<code>revealed-multisig-share-by-coin-size</code> · 第 1 版，2026 年 12 月 29 日 · 花费的占比"
+  },
+  {
+   "kind": "text",
+   "en": "For each period and coin-size band: the share of inputs of single-input (one-coin) transactions whose revealed spending script is classified as multisig (2-of-2, 2-of-3 or other m-of-n patterns) by the frozen spend classifier. Bands by the input&#x27;s value in bitcoin: under 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+. Count-weighted.",
+   "tr": "对每个时期和币的规模档：单输入（只有一枚币）交易的输入中，其已揭示的花费脚本被冻结的花费分类器归为多重签名（2-of-2、2-of-3 或其他 m-of-n 模式）的占比。按该输入的比特币价值分档：低于 0.01、0.01–0.1、0.1–1、1–10、10–100、100 以上。按数量加权。这里的“币”指一份单独的比特币。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(b, era) = #single-input spends in band b revealing multisig / #single-input spends in band b",
+   "tr": "<b>公式：</b>占比(b, 时代) = 在档 b 中显示多重签名的单输入花费数 ÷ 档 b 中的单输入花费数"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> Single-input spends (inputs of one-coin transactions) in that coin-size band and period",
+   "tr": "<b>分母：</b>该币的规模档和时期内的单输入花费（单枚币交易的输入）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Spends from January 1, 2013 to December 17, 2025, about 99 in 100 transactions (those outside the 1-in-100 discovery sample); four periods.",
+   "tr": "<b>覆盖范围：</b>2013年1月1日 至 2025年12月17日 的花费，约占每 100 笔交易中的 99 笔（即不在 1/100 探索样本之内的交易）；四个时期。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Reads the written lock pattern, not how many keys signed; Taproot can hide multisig spends (most in 2023–25); a coin is not a holding and only spent coins are seen.",
+   "tr": "<b>局限：</b>读取的是写明的锁定模式，不是有几把密钥签了名；Taproot 可能隐藏多重签名花费（2023–25 年最多）；一枚币不等于一笔持有，而且只能看到已被花费的币。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>已知敏感性：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "2-of-2 not counted",
+   "tr": "未计入 2-of-2"
+  },
+  {
+   "kind": "text",
+   "en": "value-weighted",
+   "tr": "按价值加权"
+  },
+  {
+   "kind": "text",
+   "en": "Taproot ceiling",
+   "tr": "Taproot 上限"
+  },
+  {
+   "kind": "text",
+   "en": "dollar bands",
+   "tr": "美元档"
+  },
+  {
+   "kind": "text",
+   "en": "spends of several coins",
+   "tr": "多枚币的花费"
+  },
+  {
+   "kind": "text",
+   "en": "P2WSH only",
+   "tr": "只含 P2WSH"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>［比特币的大额币，其锁定脚本涉及的密钥更多吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "用于：<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>［比特币的大额币，其锁定脚本涉及的密钥更多吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Fee share to held share, by coin size",
+   "tr": "手续费占比与持有占比之比，按币的大小分组"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee-share-to-held-share-ratio-by-coin-size</code> · version 1, December 24, 2026 · ratio",
+   "tr": "<code>fee-share-to-held-share-ratio-by-coin-size</code> · 第 1 版，2026 年 12 月 24 日 · 比值"
+  },
+  {
+   "kind": "text",
+   "en": "For each calendar year: the share of the year&#x27;s transaction fees assigned to coins under 0.01 bitcoin, divided by those coins&#x27; time-weighted share of all bitcoin held. Each transaction&#x27;s fee is split across the coins it spends in proportion to their value; held value is counted at the end of every block of the year and averaged over the year&#x27;s blocks.",
+   "tr": "对每个日历年：该年交易手续费中分配给 0.01 枚比特币以下的币的占比，除以这些币在全部持有的比特币中按时间加权的占比。每笔交易的手续费按所花各币的价值比例分摊；持有价值在该年每个区块结束时统计，并按该年的区块取平均。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> R = (fees assigned to coins under 0.01 BTC ÷ all fees) ÷ (time-weighted value held in coins under 0.01 BTC ÷ all value held)",
+   "tr": "<b>公式：</b>R = （分配给 0.01 BTC 以下的币的手续费 ÷ 全部手续费）÷（0.01 BTC 以下的币按时间加权的持有价值 ÷ 全部持有价值）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All fees of non-coinbase transactions in the year, and all bitcoin held in unspent coins, averaged over the year&#x27;s blocks",
+   "tr": "<b>分母：</b>该年所有非 coinbase 交易的手续费，以及未花费的币中全部持有的比特币，按该年的区块取平均"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from 0 to 980,955 (December 20, 2026); table from 2015; five test years 2018, 2020, 2022, 2024 and 2025.",
+   "tr": "<b>覆盖范围：</b>从 0 到 980,955 的每个区块（2026 年 12 月 20 日）；表格从 2015 年起；五个测试年份：2018、2020、2022、2024 和 2025。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A coin is not an owner and a fee belongs to a transaction; the fee side counts spending while the holding side counts sitting, so the ratio is not a fee bill per person.",
+   "tr": "<b>局限：</b>币不等于所有者，手续费属于交易；手续费一侧统计的是花费，持有一侧统计的是闲置，所以这个比值并不是每个人的手续费账单。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>已知敏感性：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "equal split of each fee across inputs",
+   "tr": "每笔手续费在各输入之间平均分摊"
+  },
+  {
+   "kind": "text",
+   "en": "freshly mined coins left out of holdings",
+   "tr": "刚挖出的币不计入持有量"
+  },
+  {
+   "kind": "text",
+   "en": "size line at 0.001 or 0.1 bitcoin",
+   "tr": "大小分界线设在 0.001 或 0.1 比特币"
+  },
+  {
+   "kind": "text",
+   "en": "year-end holdings instead of the average",
+   "tr": "用年末持有量代替平均值"
+  },
+  {
+   "kind": "text",
+   "en": "top 1% of fee-paying blocks dropped",
+   "tr": "剔除手续费最高的 1% 的区块"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "<b>提出于：</b><a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>［在比特币上，小额币承担的手续费远多于其价值］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "用于：<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>［在比特币上，小额币承担的手续费远多于其价值］"
+  }
+ ]
+}
