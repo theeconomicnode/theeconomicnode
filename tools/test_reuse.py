@@ -74,6 +74,24 @@ class ReuseTests(unittest.TestCase):
             self.assertIn('read_parquet', ex['duckdb_sql']); self.assertIn('read.csv', ex['r'])
             self.assertIn('## Examples', open(os.path.join(out, 'README.md')).read())
 
+    def test_note_lines_above_the_header_are_skipped(self):
+        with tempfile.TemporaryDirectory() as root:
+            reg = study(root)
+            d = os.path.join(root, 'studies/s/data')
+            open(os.path.join(d, 'a_notes.csv'), 'w').write('# count-columns: n\nyear,band,n\n2009,<1,\n2010,1-2,7\n')
+            out = os.path.join(root, 'o'); os.makedirs(out)
+            parquet, ex = reuse.data_package(root, SITE, reg['studies'][0], json.load(open(os.path.join(root, 'studies/s/study.json'))),
+                                             'data/s/v1', out, ['a_notes.csv', 't.csv'], 'cite me')
+            pkg = json.load(open(os.path.join(out, 'datapackage.json')))
+            self.assertEqual([x['name'] for x in pkg['resources'][0]['schema']['fields']], ['year', 'band', 'n'])
+            self.assertEqual(reuse.csv_rows(os.path.join(d, 'a_notes.csv'))[0], ['year', 'band', 'n'])
+            self.assertIn('/t.csv', ex['python']); self.assertNotIn('a_notes', ex['python'])   # examples use a file with no notes
+            try:
+                import pyarrow.parquet as pq
+            except ImportError:
+                return
+            self.assertEqual(pq.read_table(os.path.join(out, 'a_notes.parquet')).column_names, ['year', 'band', 'n'])
+
     def test_charts_index(self):
         with tempfile.TemporaryDirectory() as root:
             reg = study(root)

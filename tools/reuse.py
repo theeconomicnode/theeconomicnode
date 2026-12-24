@@ -138,6 +138,25 @@ def examples(base_rel_url, stems):
     }
 
 
+def comment_lines(src_csv):
+    """How many lines at the top of a CSV start with '#': notes a data file may carry above its header row (its data
+    README says so). Every reader here skips them, so the header is the first line that is not a note."""
+    n = 0
+    with open(src_csv, encoding='utf-8') as fh:
+        for line in fh:
+            if not line.startswith('#'):
+                break
+            n += 1
+    return n
+
+
+def csv_rows(src_csv):
+    """Rows of a CSV, header first, without the '#' note lines above the header."""
+    with open(src_csv, newline='', encoding='utf-8') as fh:
+        rows = list(csv.reader(fh))
+    return rows[comment_lines(src_csv):]
+
+
 def write_parquet(src_csv, out_path, fields):
     """CSV to Parquet with the package's types. Returns False when pyarrow is not installed."""
     try:
@@ -145,7 +164,8 @@ def write_parquet(src_csv, out_path, fields):
     except ImportError:
         return False
     types = {'integer': pa.int64(), 'number': pa.float64(), 'string': pa.string(), 'date': pa.date32()}
-    t = pc.read_csv(src_csv, convert_options=pc.ConvertOptions(column_types={f['name']: types[f['type']] for f in fields}))
+    t = pc.read_csv(src_csv, read_options=pc.ReadOptions(skip_rows=comment_lines(src_csv)),
+                    convert_options=pc.ConvertOptions(column_types={f['name']: types[f['type']] for f in fields}))
     pq.write_table(t, out_path, compression='zstd')
     return True
 
@@ -159,8 +179,7 @@ def data_package(root, site, entry, sj, rel, out, files, citation):
     resources, parquet, words = [], {}, []
     for f in files:
         src = os.path.join(root, 'studies', entry['slug'], 'data', f)
-        with open(src, newline='', encoding='utf-8') as fh:
-            rows = list(csv.reader(fh))
+        rows = csv_rows(src)
         cols = rows[0] if rows else []
         sample = rows[1:5001]
         meanings = column_meanings(readme, f, cols)
@@ -187,7 +206,8 @@ def data_package(root, site, entry, sj, rel, out, files, citation):
         pkg['id'] = f'https://doi.org/{sj["doi"]}'
     json.dump({k: v for k, v in pkg.items() if v not in (None, '', [], {})}, open(os.path.join(out, 'datapackage.json'), 'w', encoding='utf-8'),
               indent=2, ensure_ascii=False)
-    ex = examples(f'{b}/{rel}', [os.path.splitext(f)[0] for f in files])
+    plain = [f for f in files if not comment_lines(os.path.join(root, 'studies', entry['slug'], 'data', f))] or files
+    ex = examples(f'{b}/{rel}', [os.path.splitext(f)[0] for f in plain])   # the copy-paste examples use a file with no note lines
     doc = [f'# Data for "{entry["title"]}"', '', f'Version {pkg["version"]}, CC0 1.0. The study, with its methods and every limitation: {url}', '',
            f'Coverage: ' + '; '.join(f'{k}: {v}' for k, v in pkg.get('x-coverage', {}).items()) + '.', '', f'Update policy: {UPDATE_POLICY}', '',
            f'Cite: {citation}', '', 'Machine-readable description (Frictionless Data): datapackage.json in this folder.', ''] + \

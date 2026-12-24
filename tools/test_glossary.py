@@ -66,4 +66,5 @@ class AutoGlossaryTest(unittest.TestCase):
         finally:
             G.load = orig
         self.assertTrue(shown['six-confirmation-bunching'].get('auto'))
-        self.assertEqual(G.missing(G.ROOT, reg), [])
+        # a measure with no hand-written entry never holds a release: each one is shown automatically (founder, Dec 24, 2026)
+        self.assertTrue(all(shown[m].get('auto') for m in G.missing(G.ROOT, reg)))

@@ -177,8 +177,8 @@ def data_api(root, site, reg, dist):
         for f in files:
             src = os.path.join(root, 'studies', s['slug'], 'data', f)
             shutil.copy(src, os.path.join(out, f))
-            with open(src, newline='', encoding='utf-8') as fh:
-                rows = list(csv.reader(fh))
+            import reuse  # csv_rows: the rows without '#' note lines above the header
+            rows = reuse.csv_rows(src)
             stem = os.path.splitext(f)[0]
             json.dump({'columns': rows[0] if rows else [], 'rows': rows[1:]}, open(os.path.join(out, stem + '.json'), 'w', encoding='utf-8'),
                       ensure_ascii=False, separators=(',', ':'))
