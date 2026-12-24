@@ -1841,6 +1841,12 @@ def where_next(paths, slug):
         st, path = other
         lis.insert(1, f'<!--en-only--><li><b>Another study on this question.</b> <a href="/research/{st["slug"]}/">{html.escape(st["title"])}</a> '
                       f'<span class="muted">(reading path: <a href="/reading-paths/#{html.escape(path["id"])}">{html.escape(path["question"])}</a>)</span></li><!--/en-only-->')
+    ans = QUESTIONS.entries(ROOT, REG).get(slug) if QUESTIONS.live() else None
+    if ans and f'/questions/{QUESTIONS.slug_of(ans["id"])}/' in have:
+        # Each study links to its own answer page, so answer pages are reached from the study and not only from the
+        # question list (December 24, 2026: every answer page had one inbound link). One link per study, the question
+        # in its approved wording, English-only like the line above.
+        lis.insert(1, f'<!--en-only--><li><b>The short answer.</b> <a href="/questions/{html.escape(QUESTIONS.slug_of(ans["id"]))}/">{html.escape(ans["ask"])}</a></li><!--/en-only-->')
     return f'<nav class="where-next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{"".join(lis)}</ul></nav>'
 
 def path_neighbour(slug):
@@ -2803,7 +2809,7 @@ def study_head(entry, sj, files, head_doc=''):
     dataset['includedInDataCatalog'] = {'@type': 'DataCatalog', 'name': f'{S["name"]} research catalog', 'url': f'{b}/research/'}
     art = {'@type': 'ScholarlyArticle', '@id': url + '#article', 'headline': sj['title'][:110], 'name': sj['title'], 'url': url,
            'abstract': reused_abstract(sj), 'description': reused_abstract(sj), 'datePublished': sj['date'],
-           'dateModified': sj.get('updated', sj['date']), 'version': str(sj.get('version', '')), 'genre': kind,
+           'dateModified': sj.get('updated') or last_revised(sj, sj['date']) or sj['date'], 'version': str(sj.get('version', '')), 'genre': kind,
            'about': entry.get('territory', ''), 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'license': LICENCE_URL,
            'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
            # The study's own big-number card (1200x675, also its og:image), so Google's article image matches the share image.
@@ -4056,7 +4062,9 @@ def build():
     # lastmod only where the date is known (a note's or study's own date), never the build date: search engines
     # ignore lastmod once it proves unreliable.
     urls = {S['base_url'] + m['path']: m.get('updated') or m.get('date') for m, _ in pages if not m.get('noindex')}
-    urls.update({f'{S["base_url"]}/research/{s["slug"]}/': s.get('date') for s in REG['studies'] if s.get('published')})
+    # A study's lastmod is its latest dated revision in the changelog (the record the revision log shows), else its date.
+    urls.update({f'{S["base_url"]}/research/{s["slug"]}/': last_revised(study_json(s['slug']), s.get('date')) or s.get('date')
+                 for s in REG['studies'] if s.get('published')})
     urls.update(translated)
     # Chart pages list their image too (Google image sitemap extension), so the charts are found by image search.
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
