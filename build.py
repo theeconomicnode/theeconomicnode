@@ -4705,6 +4705,11 @@ def check():
         cg_problems, cg_ok = comprehension_gate.report(cg_items, comprehension_gate.load_records())
         for w in cg_problems: print('WARNING: newcomer comprehension: ' + w)
         print(f'Newcomer comprehension: {cg_ok} of {len(cg_items)} short texts have a passing reading')
+        # Founder, Dec 24, 2026: new or changed public texts must have a passing reader check; the Dec 24 backlog is listed in content/comprehension-grandfathered.json.
+        for i in comprehension_gate.blocking(cg_items, comprehension_gate.load_records())[:20]:
+            msg = f'{i["id"]}: new or changed text with no passing newcomer reading (tools/comprehension_gate.py; reader_sim/NEWCOMER-WRITING.md)'
+            if os.environ.get('TEN_STRICT_COMPREHENSION') != '0': bad.append(msg)
+            else: print('WARNING: ' + msg)
     except Exception as e:   # noqa: BLE001 a collection fault must not stop unrelated commits; the gate itself (--all) is strict
         print(f'WARNING: newcomer comprehension could not be collected ({type(e).__name__}: {e})')
     for pth in comprehension_coverage.uncovered(ROOT):   # a public text source no collector reads cannot ship unread
