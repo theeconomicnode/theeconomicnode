@@ -630,15 +630,19 @@ def link_errors(page):
     return errs[:5]
 
 def question_entry_warnings(meta):
-    """Question layer (/questions/): a published study needs its own entry in questions.json or it never appears there.
-    build.py only prints a notice for a missing one, so this check is the reminder. WARN: the entry's public wording
-    still needs the full text chain (fact review, reader gate), so it is not made a hard stop."""
-    qf = os.path.join(ROOT, 'questions.json')
-    if not os.path.isfile(qf): return []
+    """Question layer (/questions/): every published study gets its question page by itself. tools/questions.py makes an entry
+    from study.json (reader_question, short_answer, finding_sentence, does_not_show, for_you) unless questions.json has a
+    hand-written one. WARN only if that automatic entry cannot be made, or when it is the cautious default status."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import questions as Q
     slug = meta.get('slug')
-    if slug in (json.load(open(qf, encoding='utf-8')).get('studies') or {}): return []
-    return [f'no entry for {slug} in questions.json, so it will not appear on /questions/ or in the MCP list_questions tool: add id, ask, status, card, found, '
-            'not_established, interpret (AGENTS.md, question layer data) and run them through the text chain in the release pull request']
+    if slug in (Q.load(ROOT).get('studies') or {}): return []
+    e = Q.auto_entry(ROOT, slug)
+    if not e:
+        return ['no question page: the automatic entry needs study.json reader_question (a plain question naming Bitcoin, ending with ?), short_answer, finding_sentence, '
+                'does_not_show and for_you; fix those fields (or add a hand-written entry to questions.json)']
+    return [f'automatic question page /questions/{Q.slug_of(e["id"])}/ with status "{e["status"]}"' + ('' if meta.get('question_status') else
+            ' (the cautious default; set study.json "question_status" to answered, partly, null or record_cannot_say if the study supports another)')]
 
 
 def connection_errors(meta, reg=None):
@@ -1139,7 +1143,7 @@ def main(d):
     out('FAIL' if re_ else 'PASS', 'related research' + (': ' + '; '.join(re_[:6]) if re_ else
         f': themes stated, {len(meta.get("related") or [])} typed relation(s)' + (' (none genuinely relate)' if meta.get('related') == [] else '')))
     qe = question_entry_warnings(meta)
-    out('WARN' if qe else 'PASS', 'question page' + (': ' + qe[0] if qe else ': questions.json has this study\'s question and answer entry'))
+    out('WARN' if qe and qe[0].startswith('no question page') else 'PASS', 'question page' + (': ' + qe[0] if qe else ': hand-written entry in questions.json'))
     xe = explorer_theme_errors(meta)
     out('FAIL' if xe else 'PASS', 'explorer theme' + (': ' + '; '.join(xe) if xe else f': {json.load(open(os.path.join(ROOT, "explorer-themes.json")))["studies"][meta["slug"]]}'))
     ce = connection_errors(meta)
