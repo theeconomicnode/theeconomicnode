@@ -1,55 +1,47 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-bank-halvings-no-steps",
- "post_sha256": "312e91b8d0ce99e1364e1506a4f04407d42a84027bed8b3e2d5faea58ccc2228",
+ "post_sha256": "ddade5d85480f8ca016263aff46bb2d04069f80ed91a60617fa3470c1eb541b3",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-22",
+ "date": "2026-12-24",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d5d5c6ab0293698e9b2631aca0fa466bf2c653d70496df6a3137176c7257ec32",
+ "source_sha256": "e03b5c8e9cf8cec98ac55634e1424db6602ace2b10f43de159b16b287cbd0d41",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0524,
+ "cost_usd": 0.0185,
  "usage": {
-  "prompt_tokens": 23255,
-  "completion_tokens": 5820,
-  "total_tokens": 29075,
+  "prompt_tokens": 23833,
+  "completion_tokens": 2642,
+  "total_tokens": 26475,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 8999,
+   "cache_write_tokens": 9396,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5321,
+   "reasoning_tokens": 2307,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold publication. The post implies causation, obscures what rose after each cut, and uses terms a newcomer is not expected to know.",
+ "verdict": "The X version needs a correction before publication: it describes a rise during each half-year that the study did not establish.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Did each Bitcoin halving push ... up in a step? Not consistently” implies that a halving caused at least one rise. The study says the comparison cannot establish a cause.",
-   "fix": "Replace the text with: “Bitcoin cuts new bitcoin for miners, who record transactions. Bitcoin moving for each bitcoin they earned rose after the 2016, 2020 and 2024 cuts, unusually so only in 2020. This cannot show why.”"
+   "rule": 1,
+   "where": "X, part 1",
+   "problem": "“Bitcoin moved per bitcoin of their pay rose in each half-year after” suggests the figure rose during each subsequent half-year. The study compared the half-year before each cut with the half-year after it.",
+   "fix": "Replace with: “The bitcoin moving per bitcoin paid to miners was higher in the half-year after each cut than in the half-year before.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
+   "severity": "minor",
+   "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Not consistently” can read as saying the figure did not rise after every cut. It rose after all three; only the 2020 rise was unusually large.",
-   "fix": "Use the rewrite above, which distinguishes a rise from an unusually large rise."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin halving” is unexplained, and “moved value per bitcoin of miner pay up in a step” relies on study language a newcomer cannot readily interpret.",
-   "fix": "Use the rewrite above, which explains the cut and miners and states the comparison in plain words."
+   "problem": "The openings ask a research question or state a fact, rather than opening with an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “You might expect more bitcoin to move per bitcoin paid to miners after their new bitcoin is halved.”"
   }
  ],
  "could_not_verify": [],

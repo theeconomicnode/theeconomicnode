@@ -1,14 +1,12 @@
 # Outside review of 2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-bank-halvings-no-steps
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.05.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-24, about $0.02.
 
-Hold publication. The post implies causation, obscures what rose after each cut, and uses terms a newcomer is not expected to know.
+The X version needs a correction before publication: it describes a rise during each half-year that the study did not establish.
 
 ## Findings
 
-- **F1** (critical, rule 3, Bluesky, Nostr and X, part 1): “Did each Bitcoin halving push ... up in a step? Not consistently” implies that a halving caused at least one rise. The study says the comparison cannot establish a cause.  
-  Fix: Replace the text with: “Bitcoin cuts new bitcoin for miners, who record transactions. Bitcoin moving for each bitcoin they earned rose after the 2016, 2020 and 2024 cuts, unusually so only in 2020. This cannot show why.”
-- **F2** (critical, rule 2, Bluesky, Nostr and X, part 1): “Not consistently” can read as saying the figure did not rise after every cut. It rose after all three; only the 2020 rise was unusually large.  
-  Fix: Use the rewrite above, which distinguishes a rise from an unusually large rise.
-- **F3** (critical, rule 8, Bluesky, Nostr and X, part 1): “Bitcoin halving” is unexplained, and “moved value per bitcoin of miner pay up in a step” relies on study language a newcomer cannot readily interpret.  
-  Fix: Use the rewrite above, which explains the cut and miners and states the comparison in plain words.
+- **F1** (critical, rule 1, X, part 1): “Bitcoin moved per bitcoin of their pay rose in each half-year after” suggests the figure rose during each subsequent half-year. The study compared the half-year before each cut with the half-year after it.  
+  Fix: Replace with: “The bitcoin moving per bitcoin paid to miners was higher in the half-year after each cut than in the half-year before.”
+- **F2** (minor, rule 0, Bluesky, Nostr and X, part 1): The openings ask a research question or state a fact, rather than opening with an everyday comparison or an expectation and its turn.  
+  Fix: Open with: “You might expect more bitcoin to move per bitcoin paid to miners after their new bitcoin is halved.”
