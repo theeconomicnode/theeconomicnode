@@ -1,0 +1,143 @@
+{
+ "page": "/methods/notes/how-to-use-our-data/",
+ "lang": "tr",
+ "translation_sha256": "0b6d8d54554b23d86fb00b757c762dc322cb3496ac48919a7929959388fca496",
+ "source_sha256": "d4f546babfac159f2573b6903ad96f6b2677bb20fdfa32379952a0045a17be56",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67750,
+ "tokens_in": 16631,
+ "tokens_out": 5918,
+ "cost_usd": 0.0924,
+ "usage": {
+  "prompt_tokens": 16631,
+  "completion_tokens": 5918,
+  "total_tokens": 22549,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4161,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Turkish preserves the reported figures and their statistical qualifications, but it needs to clarify the spreadsheet instructions, restore the scope of the description, define the units at first use, and correct several references before publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Bir bulguyu” drops “published.” The standalone description should say that readers can reproduce a finding the study has already published.",
+   "fix": "Bir Bitcoin çalışmasına temel oluşturan sayıları kendiniz inceleyin: çalışmanın verilerini indirin, yayımlanmış bir bulguyu birkaç satırda yeniden oluşturun ve kendi sorularınızı araştırın."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Üç sütunu toplayın” can mean adding the columns together rather than totaling each one separately, as segment 12 specifies.",
+   "fix": "Bir hesap tablosunda 2025 yılına ait küçük tutar satırlarını seçin, üç sütunun her biri için ayrı bir toplam hesaplayın ve kısa bir hesapla çalışmanın bildirdiği %3,9 sonucuna ulaşın."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Yoksa her şey dolar mı?” does not clearly carry over the question about the currency in which prices are quoted.",
+   "fix": "Replace the bracketed title after the link with “[Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Kendi sorunuzu denemek” does not clearly mean investigating a question of your own. “Nasıl daha ileri götürüleceğini” also leaves it unclear whether readers are extending the published finding or doing further work with the data.",
+   "fix": "Bir çalışmanın dayandığı sayıları kendiniz incelemek veya kendi sorunuzu araştırmak mı istiyorsunuz? … Bu not, verileri nasıl yükleyebileceğinizi, yayımlanmış bir bulguyu birkaç satırda nasıl yeniden oluşturabileceğinizi ve aynı verilerle başka soruları nasıl inceleyebileceğinizi örnek üzerinden gösterir."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 9,
+   "problem": "In the bracketed study title, “yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.",
+   "fix": "Replace the bracketed title after the link with “[Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]”."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Coin'ler” is undefined at first use. A reader could take the denominator to be whole bitcoins rather than a count of separate pieces of bitcoin.",
+   "fix": "%3,9 bulmanız gerekir. Burada coin, herhangi bir büyüklükteki ayrı bir bitcoin parçası demektir. Bu oran, söz konusu coin'ler arasında dolar cinsinden yuvarlak tutarlı olanların rastlantı etkisine göre düzeltilmiş payıdır. Çalışmada verilen oran da budur."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 16,
+   "problem": "In the bracketed study title, “yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.",
+   "fix": "Replace the bracketed title after the link with “[Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]”."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Sats” first appears in the counting rules without a definition. Readers unfamiliar with Bitcoin cannot tell what unit the multiples refer to.",
+   "fix": "Before the sentence beginning “10.000 sats'ın katı”, insert: “Bir sat, bir bitcoin'in yüz milyonda biridir.”"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“Toplu işlemler” can mean multiple transactions processed together. The English refers to individual transactions classified by their batched shape.",
+   "fix": "Toplu ödeme biçimindeki işlemlerin nasıl farklılaştığını görmek için <code>shape</code> değerini <code>batch</code> yapın (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [bir işlem ödeme olmadığında] bunun neden önemli olduğunu açıklar)."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Lightning (zincir dışı ödeme ağı)” explains one unfamiliar term with another. At this first use, the gloss should make clear which record the payments are absent from.",
+   "fix": "Lightning (ödemeleri Bitcoin blokzincirine tek tek kaydetmeden çalışan ödeme ağı)"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“What it doesn't show” leaves Turkish readers looking for an English heading to find the limitations in the translated study.",
+   "fix": "Replace “What it doesn't show” with the exact heading used for that section in the Turkish study. Keep the statement that every limitation applies to anything built from the data."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“Oluşturduklarınıza atıf yapma” can be read as a command not to cite your own work. The section is about citing the source data in work built from it.",
+   "fix": "Verilerden ürettiklerinizde veri kümesine atıf"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Ayrı bir veri kümesi girdisi” can be read as a data input or record rather than a separate citation entry for the dataset.",
+   "fix": "Her çalışma sayfasındaki atıf dosyalarında veri kümesi için ayrı bir atıf kaydı bulunur."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Bu sayfadaki her örnekte kullanılan veri dosyası budur” points to the linked study as if it were the data file. The English says the file belongs to that study. The bracketed title also obscures the question about dollar-denominated prices.",
+   "fix": "<b>Sırada bunu okuyun:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?] Bu sayfadaki her örnekte bu çalışmanın veri dosyası kullanılmıştır."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 62,
+   "problem": "The recommended citation replaces the original publication title with its Turkish translation. The citation must retain the English title and give the Turkish title in brackets.",
+   "fix": "The Economic Node (2026). Can you download the numbers behind a study? [Bir çalışmanın arkasındaki sayıları indirebilir misiniz?]. Rehber. https://theeconomicnode.com/methods/notes/how-to-use-our-data/"
+  }
+ ],
+ "could_not_verify": [
+  "The exact Turkish heading corresponding to “What it doesn't show” in segment 44, and the published Turkish titles of the linked pages, were not supplied."
+ ],
+ "responses": {}
+}

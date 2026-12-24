@@ -1,0 +1,1666 @@
+{
+ "lang": "pt-BR",
+ "source": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Bitcoin sometimes ran slow. Did its fees go up when it did?",
+   "tr": "O Bitcoin às vezes andou lento. As taxas subiram nessas horas?"
+  },
+  {
+   "kind": "description",
+   "en": "In 2016–2024, Bitcoin fees per unit of space rose when transaction batches (blocks) came more slowly and fell when they came faster, most for the cheapest space. Whether full blocks or big miners matter was not settled.",
+   "tr": "2016–2024: taxa do Bitcoin por espaço subiu com blocos (lotes) mais lentos, caiu com rápidos, mais no barato. Blocos cheios, grandes mineradores: em aberto."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 15, 2026</span>",
+   "tr": "<span class=\"badge b-study\">Estudo</span> <span class=\"muted\">Versão 1.1 · Publicado em 15 de dezembro de 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin sometimes ran slow. Did its fees go up when it did?",
+   "tr": "Às vezes, o Bitcoin funcionou mais devagar. As taxas da rede subiram nesses momentos?"
+  },
+  {
+   "kind": "text",
+   "en": "Think of a ferry that aims for a set number of sailings a day but does not always manage it. Fewer sailings mean fewer seats a day. Bitcoin has something like that ferry: room in its blocks, bought with a fee.",
+   "tr": "Pense em uma balsa que pretende fazer um número fixo de travessias por dia, mas nem sempre consegue. Menos travessias significam menos lugares por dia. O Bitcoin tem algo parecido com essa balsa: o espaço em seus blocos, comprado com uma taxa."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin handles transactions in batches, called blocks. Each block has a size limit. Bitcoin aims for 144 blocks a day, about one every ten minutes, but it does not always manage it. In some two-week periods it makes more, in others fewer. Fewer blocks mean less room arrives each day.",
+   "tr": "O Bitcoin processa transações em lotes, chamados blocos. Cada bloco tem um limite de tamanho. O Bitcoin mira 144 blocos por dia, cerca de um a cada dez minutos, mas nem sempre consegue. Em alguns períodos de duas semanas faz mais, em outros menos. Menos blocos significam que chega menos espaço a cada dia."
+  },
+  {
+   "kind": "text",
+   "en": "So we asked a simple thing. When blocks came slower, what happened to the going rate for getting in?",
+   "tr": "Então fizemos uma pergunta simples. Quando os blocos vieram mais devagar, o que aconteceu com o preço corrente para entrar?"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "Resumo"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "O achado em uma frase"
+  },
+  {
+   "kind": "text",
+   "en": "<b>From 2016 to 2024, slower blocks went with higher fees, and the lowest fees rose the most.</b>",
+   "tr": "<b>De 2016 a 2024, quando os blocos do Bitcoin chegaram com menos frequência, as taxas foram mais altas, e as taxas mais baixas foram as que mais subiram.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "Principais achados"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "Em 30 segundos"
+  },
+  {
+   "kind": "text",
+   "en": "Fewer blocks (batches of transactions) a day meant a higher fee per unit of space in Bitcoin, 2016 to 2024, with the biggest rise for the cheapest space.",
+   "tr": "Menos blocos (lotes de transações) por dia significaram uma taxa por unidade de espaço mais alta no Bitcoin, de 2016 a 2024, com a maior alta para o espaço mais barato."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Cheap fees rose most:</b> about 79% higher for a block's cheapest tenth of room, 16% for the dearest. Even each <a href=\"#evidence\">range's</a> low end is above zero.",
+   "tr": "<b>As taxas baixas subiram mais:</b> cerca de 79% a mais para a décima parte mais barata do espaço de um bloco, 16% para a mais cara. Até o limite inferior de cada <a href=\"#evidence\">faixa</a> fica acima de zero."
+  },
+  {
+   "kind": "text",
+   "en": "Did fees rise more when blocks (batches of transactions) were fuller? Or when a few big miners made most of them? We could not tell.",
+   "tr": "As taxas subiram mais quando os blocos (lotes de transações) estavam mais cheios? Ou quando poucos grandes mineradores produziam a maior parte deles? Não sabemos dizer."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it doesn't show:</b> why. Miners, who add Bitcoin's blocks of transactions, might have held back space to push fees up. This study cannot tell if any did.",
+   "tr": "<b>O que não mostra:</b> o porquê. Os mineradores, que acrescentam os blocos de transações do Bitcoin, podem ter retido espaço para elevar as taxas. Este estudo não permite dizer se algum o fez."
+  },
+  {
+   "kind": "text",
+   "en": "Below: why the cheap end may have moved most, and what the data cannot tell.",
+   "tr": "A seguir: por que a ponta barata pode ter se movido mais e o que os dados não permitem saber."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "Camadas deste estudo"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>Este estudo tem três partes:</span><a href=\"#article\">1 · O artigo</a><a href=\"#evidence\">2 · Métodos e resultados completos</a><a href=\"#materials\">3 · Materiais de pesquisa, código e dados</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "O que isso significa para você"
+  },
+  {
+   "kind": "text",
+   "en": "If you have ever wondered why a Bitcoin fee moves, this is a pattern from the past, not a full answer. In the years we studied, 2016 to 2024, fee rates rose in periods when blocks came slower than in the period before, and the cheap end moved most. That is a pattern, not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends.",
+   "tr": "Se você já se perguntou por que uma taxa do Bitcoin varia, este é um padrão do passado, não uma resposta completa. Nos anos que estudamos, de 2016 a 2024, as taxas por byte subiram nos períodos em que os blocos vieram mais devagar do que no período anterior, e a ponta barata foi a que mais se moveu. Isso é um padrão, não uma previsão da sua próxima taxa. Não mostra uma causa e não diz nada sobre a intenção de qualquer minerador."
+  },
+  {
+   "kind": "text",
+   "en": "It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Bitcoin offers one way to look. Each <a href=\"/glossary/#block\">block</a> is capped in size, so fewer blocks a day means less room a day. This shows one market over one period, not a rule for other markets and not how room changes in the long run.",
+   "tr": "Também toca numa pergunta antiga: quando algo escasso fica mais escasso, quanto sobe o seu preço? O Bitcoin oferece uma forma de olhar para isso. Cada <a href=\"/glossary/#block\">bloco</a> tem tamanho limitado, então menos blocos por dia significam menos espaço por dia. Isto mostra um mercado em um período, não uma regra para outros mercados e não como o espaço muda no longo prazo."
+  },
+  {
+   "kind": "text",
+   "en": "When Bitcoin ran 10% slower, its typical fee was about 36% higher",
+   "tr": "Quando o Bitcoin produziu 10% menos blocos por dia, sua taxa típica foi cerca de 36% mais alta"
+  },
+  {
+   "kind": "text",
+   "en": "Transactions wait for the next block, a batch of transactions. When blocks came slower, the usual fee was higher.",
+   "tr": "As transações esperam pelo próximo bloco, um lote de transações. Quando os blocos vieram mais devagar, a taxa usual foi mais alta."
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%).",
+   "tr": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de barras que mostra quanto a taxa por byte foi mais alta em períodos de duas semanas com 10% menos blocos por dia, de 2016 a 2024. Na faixa mais barata do espaço dos blocos, +79% (46% a 104%); no meio, para a taxa por byte típica, +36% (21% a 46%); na faixa mais cara, +16% (8% a 24%). As faixas entre parênteses são os intervalos de 95%."
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest 10%",
+   "tr": "10% com as menores taxas por byte"
+  },
+  {
+   "kind": "text",
+   "en": "Middle: the typical fee",
+   "tr": "Meio: a taxa típica"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest 10%",
+   "tr": "10% com as maiores taxas por byte"
+  },
+  {
+   "kind": "text",
+   "en": "Bars start at zero. Thin lines: the range the data leave open (95%).",
+   "tr": "As barras começam em zero. Linhas finas: a faixa que os dados deixam em aberto (95%)."
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%).",
+   "tr": "Oferta de blocos do Bitcoin e taxas por byte: gráfico de barras que mostra quanto a taxa por byte foi mais alta em períodos de duas semanas com 10% menos blocos por dia, de 2016 a 2024. Na faixa mais barata do espaço dos blocos, +79% (46% a 104%); no meio, para a taxa por byte típica, +36% (21% a 46%); na faixa mais cara, +16% (8% a 24%). As faixas entre parênteses são os intervalos de 95%."
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest 10%",
+   "tr": "10% com as menores taxas por byte"
+  },
+  {
+   "kind": "text",
+   "en": "Middle: the typical fee",
+   "tr": "Meio: a taxa típica"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest 10%",
+   "tr": "10% com as maiores taxas por byte"
+  },
+  {
+   "kind": "text",
+   "en": "Thin lines: the range left open (95%).",
+   "tr": "Linhas finas: a faixa deixada em aberto (95%)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> in two-week periods with 10% fewer blocks a day than the period before, the typical fee rate was about 36% higher. At the cheap end it was about 79% higher, at the dear end about 16%. The figures are fitted estimates, after allowing for price moves. The thin lines show the range we are 95% sure of.",
+   "tr": "<b>Como ler:</b> em períodos de duas semanas com 10% menos blocos por dia do que no período anterior, a taxa por byte típica foi cerca de 36% mais alta. Na ponta barata foi cerca de 79% mais alta, na ponta cara cerca de 16%. Os números são estimativas de um modelo ajustado, que leva em conta os movimentos do preço. As linhas finas mostram a faixa de que temos 95% de confiança."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar os números"
+  },
+  {
+   "kind": "text",
+   "en": "Part of the fee market",
+   "tr": "Parte do mercado de taxas"
+  },
+  {
+   "kind": "text",
+   "en": "How much higher the fee rate was when blocks came 10% slower",
+   "tr": "Quanto mais alta foi a taxa por byte quando os blocos vieram 10% mais devagar"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "Intervalo de 95%"
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest tenth",
+   "tr": "Décima parte mais barata"
+  },
+  {
+   "kind": "text",
+   "en": "+46% to +104%",
+   "tr": "+46% a +104%"
+  },
+  {
+   "kind": "text",
+   "en": "Middle (median)",
+   "tr": "Meio (mediana)"
+  },
+  {
+   "kind": "text",
+   "en": "+21% to +46%",
+   "tr": "+21% a +46%"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest tenth",
+   "tr": "Décima parte mais cara"
+  },
+  {
+   "kind": "text",
+   "en": "+8% to +24%",
+   "tr": "+8% a +24%"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "Fonte: The Economic Node, estatísticas por bloco do nosso próprio nó completo; períodos de dificuldade 2016–2024 (só pares elegíveis). Blocos e taxas por byte, não pessoas."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "A parte surpreendente"
+  },
+  {
+   "kind": "text",
+   "en": "The fee market is not one price. Some transactions offer little per unit of room; others offer a lot. The cheap end moved far more: about 79% higher when blocks came 10% slower, against about 16% at the dear end. By the cheap end we mean the fee rate marking the cheapest tenth of a block's room (a cutoff, not an average), taken as the typical value across blocks.",
+   "tr": "O mercado de taxas não é um preço só. Algumas transações oferecem pouco por unidade de espaço; outras oferecem muito. A ponta barata se moveu bem mais: cerca de 79% a mais quando os blocos vieram 10% mais devagar, contra cerca de 16% na ponta cara. Por ponta barata entendemos a taxa por byte que marca a décima parte mais barata do espaço de um bloco (um ponto de corte, não uma média), tomada como o valor típico entre os blocos."
+  },
+  {
+   "kind": "text",
+   "en": "Why would that be? One possibility: when room is short, the lowest offers may be the first left out, which lifts the fee rate of those that remain even if nobody changes a bid. Another: some senders may have raised their offers. We did not test either.",
+   "tr": "Por que seria assim? Uma possibilidade: quando o espaço é curto, as ofertas mais baixas podem ser as primeiras a ficar de fora, o que eleva a taxa por byte das que permanecem, mesmo que ninguém mude seu lance. Outra: alguns remetentes podem ter aumentado suas ofertas. Não testamos nenhuma das duas."
+  },
+  {
+   "kind": "text",
+   "en": "Careful, though. This pattern does not tell us whether ordinary competition or something else is at work. Miners holding back room could also hit the cheap end first.",
+   "tr": "Mas cuidado. Esse padrão não nos diz se o que está em ação é a concorrência comum ou outra coisa. Mineradores que retivessem espaço também poderiam atingir primeiro a ponta barata."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's typical fee rose in 78 of 124 two-week periods when it ran slower",
+   "tr": "A taxa típica do Bitcoin subiu em 78 de 124 períodos de duas semanas com menos blocos por dia"
+  },
+  {
+   "kind": "text",
+   "en": "Each dot compares two weeks of Bitcoin with the two weeks before, 2016–2024",
+   "tr": "Cada ponto compara duas semanas do Bitcoin com as duas semanas anteriores, 2016–2024"
+  },
+  {
+   "kind": "attr",
+   "en": "Of 124 two-week periods when Bitcoin made fewer blocks (batches of transactions) a day, 78 saw the typical fee per unit of space rise. Dots farther right are slower periods.",
+   "tr": "Dos 124 períodos de duas semanas em que o Bitcoin fez menos blocos (lotes de transações) por dia, em 78 a taxa típica por unidade de espaço subiu. Pontos mais à direita são períodos mais lentos."
+  },
+  {
+   "kind": "text",
+   "en": "20% fewer",
+   "tr": "20% menos"
+  },
+  {
+   "kind": "text",
+   "en": "10% fewer",
+   "tr": "10% menos"
+  },
+  {
+   "kind": "text",
+   "en": "same",
+   "tr": "igual"
+  },
+  {
+   "kind": "text",
+   "en": "20% more",
+   "tr": "20% mais"
+  },
+  {
+   "kind": "text",
+   "en": "a quarter",
+   "tr": "um quarto"
+  },
+  {
+   "kind": "text",
+   "en": "half",
+   "tr": "metade"
+  },
+  {
+   "kind": "text",
+   "en": "no change",
+   "tr": "sem mudança"
+  },
+  {
+   "kind": "text",
+   "en": "double",
+   "tr": "o dobro"
+  },
+  {
+   "kind": "text",
+   "en": "four times",
+   "tr": "quatro vezes"
+  },
+  {
+   "kind": "text",
+   "en": "Fee per unit of space higher ↑",
+   "tr": "Taxa por unidade de espaço mais alta ↑"
+  },
+  {
+   "kind": "text",
+   "en": "← More blocks a day (faster)",
+   "tr": "← Mais blocos por dia (mais rápido)"
+  },
+  {
+   "kind": "text",
+   "en": "Fewer blocks a day (slower) →",
+   "tr": "Menos blocos por dia (mais devagar) →"
+  },
+  {
+   "kind": "text",
+   "en": "Each dot: one two-week period against the one before. Up: the typical fee rate.",
+   "tr": "Cada ponto: um período de duas semanas contra o anterior. Para cima: a taxa por byte típica."
+  },
+  {
+   "kind": "text",
+   "en": "Orange line: the average pattern. 3 pairs beyond the edges are drawn at the edge.",
+   "tr": "Linha laranja: o padrão médio. 3 pares além das bordas estão desenhados na borda."
+  },
+  {
+   "kind": "attr",
+   "en": "Of 124 two-week periods when Bitcoin made fewer blocks (batches of transactions) a day, 78 saw the typical fee per unit of space rise. Dots farther right are slower periods.",
+   "tr": "Dos 124 períodos de duas semanas em que o Bitcoin fez menos blocos (lotes de transações) por dia, em 78 a taxa típica por unidade de espaço subiu. Pontos mais à direita são períodos mais lentos."
+  },
+  {
+   "kind": "text",
+   "en": "20% fewer",
+   "tr": "20% menos"
+  },
+  {
+   "kind": "text",
+   "en": "same",
+   "tr": "igual"
+  },
+  {
+   "kind": "text",
+   "en": "20% more",
+   "tr": "20% mais"
+  },
+  {
+   "kind": "text",
+   "en": "a quarter",
+   "tr": "um quarto"
+  },
+  {
+   "kind": "text",
+   "en": "half",
+   "tr": "metade"
+  },
+  {
+   "kind": "text",
+   "en": "no change",
+   "tr": "sem mudança"
+  },
+  {
+   "kind": "text",
+   "en": "double",
+   "tr": "o dobro"
+  },
+  {
+   "kind": "text",
+   "en": "four times",
+   "tr": "quatro vezes"
+  },
+  {
+   "kind": "text",
+   "en": "Fee per unit of space higher ↑",
+   "tr": "Taxa por unidade de espaço mais alta ↑"
+  },
+  {
+   "kind": "text",
+   "en": "← More blocks",
+   "tr": "← Mais blocos"
+  },
+  {
+   "kind": "text",
+   "en": "Fewer blocks a day →",
+   "tr": "Menos blocos por dia →"
+  },
+  {
+   "kind": "text",
+   "en": "Each dot: one period against the one before.",
+   "tr": "Cada ponto: um período contra o anterior."
+  },
+  {
+   "kind": "text",
+   "en": "Orange line: the average pattern. 3 pairs drawn at the edge.",
+   "tr": "Linha laranja: o padrão médio. 3 pares desenhados na borda."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> farther right means blocks came slower (fewer a day) than in the period before. The dots lean up to the right. Counting dots alone, without allowing for price moves, the typical fee rate rose in 78 of the 124 pairs where blocks came slower (fell in 34, unchanged in 12) and fell in 65 of the 117 where they came faster (rose in 35, unchanged in 17). Each dot compares one two-week period with the one before. The orange line is a separate estimate, after allowing for price moves: about 36% higher with 10% fewer blocks a day. These counts describe the data; they are not a separate test.",
+   "tr": "<b>Como ler:</b> mais à direita significa que os blocos vieram mais devagar (menos por dia) do que no período anterior. Os pontos tendem a subir para a direita. Contando só os pontos, sem levar em conta os movimentos do preço, a taxa por byte típica subiu em 78 dos 124 pares em que os blocos vieram mais devagar (caiu em 34, ficou igual em 12) e caiu em 65 dos 117 em que vieram mais rápido (subiu em 35, ficou igual em 17). Cada ponto compara um período de duas semanas com o anterior. A linha laranja é uma estimativa à parte, levando em conta os movimentos do preço: cerca de 36% a mais com 10% menos blocos por dia. Essas contagens descrevem os dados; não são um teste separado."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar os números"
+  },
+  {
+   "kind": "text",
+   "en": "The chart has 241 points. They are in the file <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv\">pairs.csv</a>: for each pair of periods, the change in blocks per day and in the fee rate at the cheapest tenth, the median and the dearest tenth, in logs.",
+   "tr": "O gráfico tem 241 pontos. Estão no arquivo <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv\">pairs.csv</a>: para cada par de períodos, a variação dos blocos por dia e da taxa por byte na décima parte mais barata, na mediana e na décima parte mais cara, em logaritmos."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "Fonte: The Economic Node, estatísticas por bloco do nosso próprio nó completo; períodos de dificuldade 2016–2024 (só pares elegíveis). Blocos e taxas por byte, não pessoas."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "O contra-argumento mais forte"
+  },
+  {
+   "kind": "text",
+   "en": "One reading is ordinary scarcity: when blocks are scarce, fee rates rise, most at the cheap end. Bidding, selection of who gets in and holding back of space are all possible mechanisms here; none is observed. But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.",
+   "tr": "Uma leitura é a escassez comum: quando os blocos são escassos, as taxas por byte sobem, mais na ponta barata. Lances, seleção das transações incluídas nos blocos e retenção de espaço são todos mecanismos possíveis aqui; nenhum foi observado. Mas outras coisas poderiam produzir os mesmos resultados. Mineradores ou pools que retivessem espaço também poderiam elevar as taxas e atingir primeiro as transações mais baratas. Algo que mova a mineração e a demanda ao mesmo tempo, como uma explosão de atividade durante uma oscilação de preço, também poderia ligar as duas."
+  },
+  {
+   "kind": "text",
+   "en": "To tell ordinary scarcity from held-back space, we tested two predictions. Was the effect stronger when blocks were fuller (a larger share of full blocks than the middle of the years studied)? Was it stronger when a few large mining pools found most of the blocks? The data did not settle either. So the open question is whether any miner restricted space, and why.",
+   "tr": "Para distinguir a escassez comum do espaço retido, testamos duas previsões. O efeito foi mais forte quando os blocos estavam mais cheios (quando a fração de blocos cheios superou a mediana dessa fração nos anos estudados)? Foi mais forte quando poucos grandes pools de mineração encontraram a maior parte dos blocos? Os dados não resolveram nenhuma das duas. Assim, a questão em aberto é se algum minerador restringiu espaço, e por quê."
+  },
+  {
+   "kind": "text",
+   "en": "How we measured, in short",
+   "tr": "Como medimos, em resumo"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin aims for 144 blocks a day and adjusts how hard a block is to find about every two weeks to keep to that pace. Between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower.",
+   "tr": "O Bitcoin mira 144 blocos por dia e ajusta o quão difícil é encontrar um bloco a cada duas semanas, mais ou menos, para manter esse ritmo. Entre os ajustes, o ritmo real varia: quando entra mais poder computacional, os blocos vêm mais rápido; quando mineradores desligam seus equipamentos, vêm mais devagar."
+  },
+  {
+   "kind": "text",
+   "en": "Take two two-week periods in a row. If the second had fewer blocks a day than the first, was its typical fee rate higher? We asked that for 241 such pairs from 2016 to 2024. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact. Dropping each year from 2016 to 2024 in turn still left fee rates higher when blocks came slower; this checks the combined estimate and is not an estimate for each year.",
+   "tr": "Tome dois períodos seguidos de duas semanas. Se o segundo teve menos blocos por dia do que o primeiro, sua taxa por byte típica foi mais alta? Perguntamos isso para 241 pares assim, de 2016 a 2024. Levamos em conta os movimentos do preço do bitcoin, que afetam tanto a mineração quanto a demanda por transacionar. Retirar cada ano de 2016 a 2024, um de cada vez, ainda deixou as taxas por byte mais altas quando os blocos vieram mais devagar; isso verifica a estimativa combinada e não é uma estimativa para cada ano."
+  },
+  {
+   "kind": "text",
+   "en": "The full method, the extra checks, and why 2025 and 2026 are reported separately are in <a href=\"#how-we-measured\">Methods and full results</a>.",
+   "tr": "O método completo, as verificações extras e o motivo de 2025 e 2026 serem relatados à parte estão em <a href=\"#how-we-measured\">Métodos e resultados completos</a>."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "O que não conseguimos saber"
+  },
+  {
+   "kind": "text",
+   "en": "Three limits matter most:",
+   "tr": "Três limites importam mais:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">why a transaction is not a payment</a>).",
+   "tr": "<b>Taxas por byte, não pessoas.</b> Uma taxa por byte é o que uma transação ofereceu por unidade de espaço, medida dentro de cada bloco, e não o que uma pessoa pagou no total nem por quê (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">por que uma transação não é um pagamento</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.",
+   "tr": "<b>Outras influências.</b> O ritmo dos blocos é definido pela mineração, que também responde ao preço do bitcoin. Levamos em conta as variações do preço, mas não podemos descartar todas as outras influências que possam afetar tanto o ritmo dos blocos quanto as taxas por byte."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not a blind test.</b> We explored these same years before setting the final test, so it is not an independent check on new data. A planned check on 2027, which nobody has seen, has not been run; its rules will be fixed before we look.",
+   "tr": "<b>Não é um teste às cegas.</b> Exploramos esses mesmos anos antes de definir o teste final, então ele não é uma verificação independente com dados novos. Uma verificação planejada com os dados de 2027, que ninguém viu, ainda não foi feita; suas regras serão fixadas antes de olharmos para eles."
+  },
+  {
+   "kind": "text",
+   "en": "The full list of limits is in <a href=\"#limits\">Methods and full results</a>.",
+   "tr": "A lista completa de limites está em <a href=\"#limits\">Métodos e resultados completos</a>."
+  },
+  {
+   "kind": "text",
+   "en": "What comes next",
+   "tr": "O que vem a seguir"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>Próximas perguntas</b> (elas alimentam nossa lista de estudos futuros):"
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?",
+   "tr": "Ao testar essa relação com dados dos períodos de 2027, que ninguém viu ainda, as taxas ainda sobem quando os blocos chegam mais devagar?"
+  },
+  {
+   "kind": "text",
+   "en": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
+   "tr": "Quando as taxas ficam no piso (a menor taxa vista), quanto espaço de bloco fica sem uso, e o que oferecem as transações acima dele?"
+  },
+  {
+   "kind": "text",
+   "en": "Do fees rise while blocks are left partly empty, once the passage of time is allowed for?",
+   "tr": "As taxas sobem enquanto blocos ficam parcialmente vazios, depois de levar em conta a passagem do tempo?"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "Perguntas"
+  },
+  {
+   "kind": "text",
+   "en": "What is a fee rate?",
+   "tr": "O que é uma taxa por byte?"
+  },
+  {
+   "kind": "text",
+   "en": "The fee a transaction offers for each unit of room it takes in a block. A larger transaction pays more in total at the same fee rate. We measure it inside each block, over all transactions.",
+   "tr": "A taxa que uma transação oferece por cada unidade de espaço que ocupa em um bloco. Uma transação maior paga mais no total com a mesma taxa por byte. Medimos dentro de cada bloco, sobre todas as transações."
+  },
+  {
+   "kind": "text",
+   "en": "Why does the pace of blocks change at all?",
+   "tr": "Por que o ritmo dos blocos muda?"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks are found by chance, at a pace set by how much computing power is mining. Difficulty adjusts every 2,016 blocks to bring the pace back towards 144 a day, but in between, miners joining or leaving speed it up or slow it down.",
+   "tr": "Os blocos são encontrados por acaso, num ritmo definido por quanto poder computacional está minerando. A dificuldade se ajusta a cada 2.016 blocos para aproximar novamente o ritmo da meta de 144 blocos por dia, mas, entre os ajustes, a entrada ou a saída de mineradores acelera ou desacelera esse ritmo."
+  },
+  {
+   "kind": "text",
+   "en": "Does this show that miners hold back space?",
+   "tr": "Isto mostra que os mineradores retêm espaço?"
+  },
+  {
+   "kind": "text",
+   "en": "No. It also does not show that they don't. Our test of the prediction that restriction would make fees more sensitive when mining is concentrated was unresolved, and nothing here measures anyone's intentions.",
+   "tr": "Não. Também não mostra que não retêm. Nosso teste da previsão de que a restrição deixaria as taxas mais sensíveis quando a mineração está concentrada ficou em aberto, e nada aqui mede as intenções de ninguém."
+  },
+  {
+   "kind": "text",
+   "en": "Why leave out 2025 and 2026?",
+   "tr": "Por que deixar 2025 e 2026 de fora?"
+  },
+  {
+   "kind": "text",
+   "en": "Fees in the middle of the market mostly sat at the floor (the lowest rate seen in the data), where they may have had little room to respond to supply. We show those years separately and do not count them as evidence either way.",
+   "tr": "Na maioria dos períodos, as taxas no meio do mercado ficaram no piso (a menor taxa vista nos dados), onde podem ter tido pouco espaço para responder à oferta. Mostramos esses anos separadamente e não os contamos como evidência a favor nem contra."
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify anyone?",
+   "tr": "Vocês identificam alguém?"
+  },
+  {
+   "kind": "text",
+   "en": "No. We publish summaries for each two-week period. No address, transaction or person is identified, and we do not name mining pools.",
+   "tr": "Não. Publicamos resumos de cada período de duas semanas. Nenhum endereço, transação ou pessoa é identificado, e não citamos nomes de pools de mineração."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "Esses números vão mudar?"
+  },
+  {
+   "kind": "text",
+   "en": "The test was fixed shortly before it was run, after we had already explored the same years, and it will not be changed. So it was a check set in advance, not a blind test. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.",
+   "tr": "O teste foi fixado pouco antes de ser executado, depois de já termos explorado os mesmos anos, e não será alterado. Portanto, foi uma verificação definida de antemão, não um teste cego. Um teste com os períodos de 2027, com um script de execução próprio e regras próprias, ambos definidos antes de esses períodos serem vistos, será publicado como uma nova versão datada, mantendo esta."
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "Para onde ir agora"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "Para onde ir agora"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>Explore a pesquisa.</b> <a href=\"/research/\">Veja outros estudos e achados no registro de pesquisas.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "Receba o próximo achado"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "Receba o próximo achado"
+  },
+  {
+   "kind": "text",
+   "en": "Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. Or follow by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "Cada novo estudo por e-mail: uma pergunta, uma resposta em uma frase e um gráfico. Grátis, e nunca uma previsão de preço. Ou acompanhe por <a href=\"/feed.xml\">RSS</a> e <a href=\"/subscribe/\">nossos outros canais</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">Endereço de e-mail</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Inscrever-se</button>"
+  },
+  {
+   "kind": "text",
+   "en": "We email once on Monday, and only in weeks when a new study is out. It is short. Unsubscribe in one click. We never sell addresses.",
+   "tr": "Enviamos um e-mail uma vez por semana, às segundas-feiras, e só nas semanas em que sai um estudo novo. É curto. Cancele a inscrição com um clique. Nunca vendemos endereços."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the test set before the run, every sensitivity, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">Métodos e resultados completos</span><span class=\"ld\">O resultado da pesquisa, as definições, o teste fixado antes da execução, cada análise de sensibilidade e o que verificamos. Para especialistas; o artigo acima se sustenta sozinho.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "Métodos e resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "Métodos e resultados completos"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "Resumo técnico <span>métodos e principais resultados</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The finding, stated exactly:</b> from 2016 to 2024, when Bitcoin made 10% fewer blocks a day, the typical (median) fee rate was about 36% higher (95% interval 21% to 46%), about 79% higher at the cheapest tenth (46% to 104%) and about 16% higher at the dearest tenth (8% to 24%), allowing for moves in the bitcoin price.",
+   "tr": "<b>O achado, dito com exatidão:</b> de 2016 a 2024, quando o Bitcoin fez 10% menos blocos por dia, a taxa por byte típica (mediana) ficou cerca de 36% mais alta (intervalo de 95%: 21% a 46%), cerca de 79% mais alta na décima parte mais barata (46% a 104%) e cerca de 16% mais alta na décima parte mais cara (8% a 24%), levando em conta os movimentos do preço do bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "From per-block statistics for every block to height 979,892 (getblockstats fee-rate percentiles, which Bitcoin Core takes over block weight with the coinbase excluded; block weight; coinbase tag), we build complete 2,016-block difficulty periods: supply = 2,015 intervals ÷ timestamp span in days (blocks per day); fee rate q = median over the period's blocks of the block's q-th percentile fee rate (q = 10, 50, 90). For consecutive periods, Δlog fee<sub>q</sub> = a + b·Δlog(blocks/day) + c·(log BTC price return) by OLS, 2016–2024 (241 pairs). Protocol P020, a same-history analysis frozen after three exploration sessions on the same data, sets four hypotheses with decision rules; intervals are circular moving-block bootstrap (blocks of 8 pairs, 2,000 resamples, percentile). Results: H1 median slope -2.89 (95% -3.62 to -1.82; bar upper bound &lt; −0.5): <b>supported</b>. H1b p10 − p90 slope -4.10 (-5.11 to -2.53): <b>supported</b>. H2 fullness difference as a share of |slope| -49% (-144% to +14%): <b>unresolved</b>. H3 concentration interaction over the HHI interquartile range, share of |slope|: lower bound +44% (-13% to +148%), unresolved; upper bound +28% (+12% to +199%), opposite direction; overall <b>unresolved</b>. 2025–26 (fee floor, descriptive, 26 pairs): median slope +0.00.",
+   "tr": "A partir de estatísticas por bloco de cada bloco até a altura 979.892 (percentis da taxa por byte do getblockstats, que o Bitcoin Core calcula sobre o peso do bloco excluindo a coinbase (a primeira transação de cada bloco); peso do bloco; tag da coinbase), construímos períodos de dificuldade completos de 2.016 blocos: oferta = 2.015 intervalos ÷ tempo total decorrido no período, em dias, segundo os carimbos de tempo dos blocos (blocos por dia); taxa por byte q = mediana, entre os blocos do período, do percentil q da taxa por byte de cada bloco (q = 10, 50, 90). Para períodos consecutivos, Δlog taxa por byte<sub>q</sub> = a + b·Δlog(blocos/dia) + c·(retorno logarítmico do preço do BTC) por MQO, 2016–2024 (241 pares). O protocolo P020, uma análise dos mesmos dados históricos que foi congelada após três sessões de exploração desses dados, define quatro hipóteses com regras de decisão; os intervalos são bootstrap circular por blocos móveis (blocos de 8 pares, 2.000 reamostragens, percentil). Resultados: H1 inclinação da mediana -2,89 (95%: de -3,62 a -1,82; limiar: limite superior &lt; −0,5): <b>sustentada</b>. H1b inclinação p10 − p90 -4,10 (de -5,11 a -2,53): <b>sustentada</b>. H2 diferença por ocupação como fração de |inclinação| -49% (de -144% a +14%): <b>em aberto</b>. H3 interação da concentração ao longo do intervalo interquartil do HHI, fração de |inclinação|: limite inferior +44% (de -13% a +148%), em aberto; limite superior +28% (de +12% a +199%), direção oposta; no conjunto, <b>em aberto</b>. 2025–26 (piso de taxas, descritivo, 26 pares): inclinação da mediana +0,00."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "O que significa o resultado da pesquisa"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Mixed: the relationship between block supply and fee rates is supported, as is the finding that the response is stronger at the cheap end of the fee market. Whether block fullness or mining-pool concentration changes that response remains unresolved.</b> One frozen same-history analysis (P020), not blind and not held-out confirmation: every block had been examined in exploration. Under the reading rule fixed in advance (H3 unresolved: narrow to the relationship and fullness; H2 and H1b qualify it), the fullness sentence is dropped because H2 is not supported, and the conclusion is the relationship, qualified by the supported, pre-specified cheap-end result (H1b). Fullness is not reported as a finding.",
+   "tr": "<span class=\"label\">Resultado da pesquisa</span> <b>Misto: a relação entre a oferta de blocos e as taxas por byte é sustentada, assim como o achado de que a resposta é mais forte na ponta barata do mercado de taxas. Se a ocupação dos blocos ou a concentração dos pools de mineração mudam essa resposta continua em aberto.</b> Uma única análise congelada (P020), feita com os mesmos dados históricos já explorados, não às cegas e não uma confirmação com dados reservados: todos os blocos tinham sido examinados na exploração. Pela regra de leitura fixada de antemão (H3 em aberto: restringir à relação e à ocupação; H2 e H1b a qualificam), a frase sobre ocupação é retirada porque H2 não é sustentada, e a conclusão é a relação, qualificada pelo resultado pré-especificado e sustentado da ponta barata (H1b). A ocupação não é relatada como achado."
+  },
+  {
+   "kind": "text",
+   "en": "Our words: \"supported\", \"unresolved\" and \"not supported\" are the outcome classes the protocol set before the run. A \"bar\" is the size an effect had to reach to count. \"Same-history\" means the test ran on years we had already explored. \"Territory\" is our own grouping of research areas.",
+   "tr": "Nossas palavras: \"sustentada\", \"em aberto\" e \"não sustentada\" são as classes de resultado que o protocolo definiu antes da execução. Um \"limiar\" é o tamanho que um efeito precisava atingir para contar. \"Mesmos dados históricos\" significa que o teste foi feito em anos que já tínhamos explorado. \"Território\" é o nosso próprio agrupamento de áreas de pesquisa."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Fee market · Study · Every complete difficulty period, blocks to 979,892 (December 2026); test window 2016–2024; 2025–26 descriptive · Data from our own full node",
+   "tr": "Território: mercado de taxas · Estudo · Todos os períodos de dificuldade completos, blocos até 979.892 (dezembro de 2026); janela de teste 2016–2024; 2025–26 descritivo · Dados do nosso próprio nó completo"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Order of the freeze, the run and the timestamp:</b> on December 13, 2026 the protocol was frozen by an internal commit (our own record), then run once about a minute later. Its Bitcoin timestamp was submitted about three and a half hours <b>after the run</b>. The timestamp therefore does not prove the protocol existed before the result; the commit is our own record. The exact times and the commit are in <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">the protocol folder</a> and in study.json.",
+   "tr": "<b>Ordem do congelamento, da execução e do carimbo de tempo:</b> em 13 de dezembro de 2026 o protocolo foi congelado por um commit interno (nosso próprio registro) e executado uma vez, cerca de um minuto depois. Seu carimbo de tempo do Bitcoin foi enviado cerca de três horas e meia <b>depois da execução</b>. Portanto, o carimbo de tempo não prova que o protocolo existia antes do resultado; o commit é o nosso próprio registro. Os horários exatos e o commit estão na <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">pasta do protocolo</a> e no study.json."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not blind, not held out:</b> the point estimates of H1, H1b, the fullness split and both concentration interactions had been seen in exploration session 3 on the same blocks. New in the run were the bootstrap intervals, the fixed fullness split, the cheap-minus-dear and relative-fullness intervals, and the sensitivities. These are pre-specified checks on explored data, not held-out confirmation. The only out-of-sample test is the planned 2027 check, a planned check and not a guaranteed conclusive test; one year gives about 26 pairs, far fewer than these 241. Its single-year runner, minimum eligible sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined; the frozen script cannot run a one-year window as written.",
+   "tr": "<b>Não foi um teste às cegas nem usou dados reservados:</b> as estimativas pontuais de H1, H1b, da divisão por ocupação e das duas interações de concentração já tinham sido vistas na sessão de exploração 3, nos mesmos blocos. Novos na execução foram os intervalos de bootstrap, a divisão fixa por ocupação, os intervalos para a diferença entre as pontas barata e cara e para a diferença relativa por ocupação, além das análises de sensibilidade. São verificações pré-especificadas em dados já explorados, não confirmação com dados reservados à parte. O único teste fora da amostra é a verificação planejada de 2027, uma verificação planejada, sem garantia de que seja conclusiva; um ano dá cerca de 26 pares, bem menos do que estes 241. Seu script para executar o teste com dados de um único ano, a amostra mínima elegível e as regras de leitura serão versionados, testados e carimbados no tempo antes de qualquer período de 2027 ser examinado; o script congelado não consegue executar uma janela de um ano como está escrito."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bars set after exploration:</b> the materiality bars (−0.5 for H1; 25% of the slope for H2 and H3) were set after sessions 1–3 had been seen. They follow from what would change the economic reading, but they were not set blind.",
+   "tr": "<b>Limiares definidos após a exploração:</b> os limiares de materialidade (−0,5 para H1; 25% da inclinação para H2 e H3) foram definidos depois de examinados os resultados das sessões de exploração 1–3. Eles decorrem do que mudaria a leitura econômica, mas não foram definidos às cegas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>No multiplicity adjustment:</b> each hypothesis is judged on its own 95% interval; the intervals are not a simultaneous 95% guarantee across all findings together.",
+   "tr": "<b>Sem ajuste para multiplicidade:</b> cada hipótese é julgada pelo seu próprio intervalo de 95%; os intervalos não são uma garantia simultânea de 95% para todos os achados juntos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What the cheap-end contrast means:</b> H1b tests only p10 against p90 (any p10 versus median ordering is a comparison of point estimates). It compares p10 with p90 on the same log scale and pairs, so the proportional slopes are comparable; a larger percentage at a lower base need not be a larger change in sat/vB or in total fees. Lower-fee transactions dropping out of confirmed blocks can raise the block's p10 even if nobody changes a bid, so bidding and selection are both possible mechanisms.",
+   "tr": "<b>O que significa o contraste da ponta barata:</b> H1b testa só p10 contra p90 (qualquer ordenação de p10 contra a mediana é uma comparação de estimativas pontuais). Compara p10 com p90 na mesma escala logarítmica e nos mesmos pares, então as inclinações proporcionais são comparáveis; um percentual maior sobre uma base menor não precisa ser uma mudança maior em sat/vB nem nas taxas totais. Transações de taxa mais baixa que ficam de fora dos blocos confirmados podem elevar o p10 do bloco mesmo que ninguém mude um lance, então lances e seleção são ambos mecanismos possíveis."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Scales of H2 and H3:</b> H2 and H3 are shares of the median slope. The two H3 figures use different HHI interquartile ranges and model-specific slopes, so they do not measure the same increase in concentration and are not the two ends of one effect. H2's rule is one-sided (material strengthening when fuller).",
+   "tr": "<b>Escalas de H2 e H3:</b> H2 e H3 são frações da inclinação da mediana. Os dois números de H3 usam intervalos interquartis do HHI diferentes e inclinações próprias de cada modelo, então não medem o mesmo aumento de concentração e não são as duas pontas de um mesmo efeito. A regra de H2 é unilateral (reforço material quando há mais ocupação)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Untested alternatives:</b> wallet fee defaults and repricing, exchange batching and service demand, fee-bumping and package selection, and protocol changes such as SegWit can change the mix of confirmed fee rates or how much a block holds, some of them mostly at the cheap end. Fullness itself tracks demand. The second period's bitcoin price return does not control for transaction demand, volatility or regime changes, shared demand shocks or differences between eras. None of these is tested here.",
+   "tr": "<b>Alternativas não testadas:</b> configurações padrão e reajustes de taxa das carteiras, pagamentos em lote pelas exchanges (vários pagamentos numa só transação) e demanda por serviços, aumento da taxa associada a uma transação já enviada e seleção de pacotes, e mudanças de protocolo como o SegWit podem alterar a composição das taxas por byte das transações confirmadas ou quanto cabe em um bloco. Para algumas dessas alternativas, o efeito pode ocorrer sobretudo na ponta barata. A própria ocupação acompanha a demanda. O retorno do preço do bitcoin no segundo período não controla a demanda por transações, a volatilidade ou mudanças de regime, choques de demanda compartilhados ou diferenças entre eras. Nenhuma dessas alternativas é testada aqui."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read the intervals:</b> a 95% interval here does not mean a 95% chance that the true value lies inside it. The intervals show how much the estimates depend on particular stretches of history (blocks of about 16 weeks); every eligible period is included, so they are not population sampling intervals. Resampling also does not correct for choosing the model and thresholds after exploring the same history. An audit replaying the 2,000 resamples (and the block-length and fullness variants) found no undefined or rank-deficient draws, so the protocol's 2.5% undefined-draw rule was not triggered and no class changes.",
+   "tr": "<b>Como ler os intervalos:</b> um intervalo de 95% aqui não significa 95% de chance de o valor verdadeiro estar dentro dele. Os intervalos mostram o quanto as estimativas dependem de trechos específicos da história (blocos de cerca de 16 semanas); todos os períodos elegíveis estão incluídos, então não são intervalos de amostragem de uma população. A reamostragem também não corrige o fato de o modelo e os limiares terem sido escolhidos depois de explorar a mesma história. Uma auditoria que reexecutou as 2.000 reamostragens (e as variantes do tamanho dos blocos de reamostragem e da definição de ocupação) não encontrou sorteios indefinidos nem de posto deficiente, de modo que a regra do protocolo de 2,5% de sorteios indefinidos não foi acionada e nenhuma classe muda."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fullness, exploratory direction only:</b> the point estimates (fuller -3.39, slacker -1.98) lean the way ordinary competition predicts, as they did in exploration, but H2 is unresolved and the 3,990,000-WU definition reverses the sign (+31%, -16% to +114%). This direction is not a finding.",
+   "tr": "<b>Ocupação, só direção exploratória:</b> as estimativas pontuais (mais cheios -3,39, menos cheios -1,98) pendem para o lado que a concorrência comum prevê, como na exploração, mas H2 está em aberto e a definição de 3.990.000 WU inverte o sinal (+31%, de -16% a +114%). Essa direção não é um achado."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "Achados e seu status"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "Cada conclusão principal tem um identificador permanente, para que possa ser citada e acompanhada. O tipo diz que tipo de afirmação ela é: uma observação conta o que a cadeia do Bitcoin (seu registro público de transações) mostra, uma classificação separa os resultados em categorias segundo regras fixadas de antemão, uma inferência vai além dos dados contados por meio de uma verificação estatística, e uma interpretação propõe uma leitura do padrão. O status só muda quando evidências posteriores reproduzem um achado, introduzem ressalvas a ele ou o contradizem; este relatório nunca é reescrito."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>In 2016–2024, the median block fee rate moved -2.89 log points per log point of blocks per day between consecutive difficulty periods (-3.62 to -1.82), controlling for the price return.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">Achado 1</a> · Observação · <b>Sustentado</b></span><br>Em 2016–2024, a taxa por byte mediana dos blocos variou -2,89 pontos logarítmicos por ponto logarítmico de blocos por dia entre períodos de dificuldade consecutivos (de -3,62 a -1,82), controlando pelo retorno do preço."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>The response was stronger at the 10th percentile (-5.53) than at the 90th (-1.44); difference -4.10 (-5.11 to -2.53).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">Achado 2</a> · Observação · <b>Sustentado</b></span><br>A resposta foi mais forte no percentil 10 (-5,53) do que no 90 (-1,44); diferença -4,10 (de -5,11 a -2,53)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 3</a> · Classification · <b>Unresolved</b></span><br>Fuller minus slacker periods&#x27; slope as a share of the median slope: -49% (-144% to +14%).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">Achado 3</a> · Classificação · <b>Em aberto</b></span><br>Inclinação dos períodos mais cheios menos a dos menos cheios, como fração da inclinação da mediana: -49% (de -144% a +14%)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N2\">Finding 4</a> · Classification · <b>Unresolved</b></span><br>Change in slope over the concentration interquartile range, share of slope: lower bound +44% (-13% to +148%), upper bound +28% (+12% to +199%, opposite to the restriction prediction); overall unresolved under the rule fixed in advance.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N2\">Achado 4</a> · Classificação · <b>Em aberto</b></span><br>Mudança na inclinação ao longo do intervalo interquartil da concentração, como fração da inclinação: limite inferior +44% (de -13% a +148%), limite superior +28% (de +12% a +199%, oposto à previsão de restrição); no conjunto, em aberto pela regra fixada de antemão."
+  },
+  {
+   "kind": "text",
+   "en": "All four limits",
+   "tr": "Todos os quatro limites"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">why a transaction is not a payment</a>).",
+   "tr": "<b>Taxas por byte, não pessoas.</b> Uma taxa por byte é o que uma transação ofereceu por unidade de espaço, medida dentro de cada bloco, e não o que uma pessoa pagou no total nem por quê (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">por que uma transação não é um pagamento</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.",
+   "tr": "<b>Outras influências.</b> O ritmo dos blocos é definido pela mineração, que também responde ao preço do bitcoin. Levamos em conta as variações do preço, mas não podemos descartar todas as outras influências que possam afetar tanto o ritmo dos blocos quanto as taxas por byte."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Which pool found a block.</b> That comes from labels that pools write themselves, and some blocks carry none. We counted untagged blocks two ways, as separate miners or as one; these are assignment scenarios, not true bounds.",
+   "tr": "<b>Qual pool encontrou um bloco.</b> Isso vem de rótulos que os próprios pools escrevem, e alguns blocos não trazem nenhum. Contamos os blocos sem rótulo de duas formas, como mineradores separados ou como um só; são cenários de atribuição, não limites verdadeiros."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not a blind test.</b> We explored these same years before setting the final test, so it is not an independent check on new data. A planned check on 2027, which nobody has seen, has not been run; its rules will be fixed before we look.",
+   "tr": "<b>Não é um teste às cegas.</b> Exploramos esses mesmos anos antes de definir o teste final, então ele não é uma verificação independente com dados novos. Uma verificação planejada com os dados de 2027, que ninguém viu, ainda não foi feita; suas regras serão fixadas antes de olharmos para eles."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions and rules",
+   "tr": "Definições e regras"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Period:</b> a complete difficulty period of 2,016 blocks; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped. Block timestamps are set by miners and can be out of order by up to about two hours, small against a two-week span.",
+   "tr": "<b>Período:</b> um período de dificuldade completo de 2.016 blocos; são descartados os períodos com duração não positiva ou com menos de 100 blocos com pelo menos duas transações. Os carimbos de tempo dos blocos são definidos pelos mineradores e podem estar fora de ordem em até cerca de duas horas, pouco diante de uma duração de duas semanas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fee rate:</b> getblockstats fee-rate percentiles (Bitcoin Core: fee rate at the 10th, 50th and 90th percentile of the block's weight, coinbase excluded, sat/vB); blocks with fewer than two transactions are dropped; the period value is the median over its blocks. It is not a percentile of all transactions pooled across the period, and not what any user paid. The estimates are regression results (statistical estimates), not counts.",
+   "tr": "<b>Taxa por byte:</b> percentis da taxa por byte do getblockstats (Bitcoin Core: taxa por byte nos percentis 10, 50 e 90 do peso do bloco, excluída a coinbase, sat/vB); blocos com menos de duas transações são descartados; o valor do período é a mediana sobre os seus blocos. Não é um percentil de todas as transações reunidas ao longo do período, nem o que algum usuário pagou. As estimativas são resultados de regressão (estimativas estatísticas), não contagens."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Pair:</b> consecutive periods; the pair's year is that of the second period's first block. Pairs with a missing price return or a zero fee percentile are dropped. The price return and covariates are those of the second period; a period exactly at the median full-block share goes to the slacker group.",
+   "tr": "<b>Par:</b> períodos consecutivos; o ano do par é o do primeiro bloco do segundo período. Pares com retorno de preço ausente ou com um percentil da taxa por byte igual a zero são descartados. O retorno de preço e as covariáveis são os do segundo período; um período exatamente na mediana da fração de blocos cheios vai para o grupo dos menos cheios."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Full-block share:</b> share of a period's blocks with weight ≥ 3,998,000 WU; the fuller/slacker split is fixed at the window median (0.095).",
+   "tr": "<b>Fração de blocos cheios:</b> fração dos blocos de um período com peso ≥ 3.998.000 WU; a divisão entre mais cheios e menos cheios é fixada na mediana da janela (0,095)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Concentration:</b> Herfindahl index over the period's blocks by mapped pool, from self-written coinbase tags matched to a pool list committed before any fee result. Lower bound: each untagged or unmatched block a separate miner; upper bound: all of them one separate miner. These are conditional assignment scenarios, not bounds on true concentration: assigning untagged blocks to the largest known pool would give a higher figure, and neither handles mislabelled tags or pools under common control. Pool names are not published.",
+   "tr": "<b>Concentração:</b> índice de Herfindahl sobre os blocos do período por pool atribuído, a partir de tags da coinbase escritas pelos próprios pools e cruzadas com uma lista de pools registrada em um commit antes de qualquer resultado sobre taxas. Limite inferior: cada bloco sem tag ou sem correspondência é atribuído a um minerador distinto; limite superior: todos esses blocos são atribuídos a um único minerador à parte. São cenários de atribuição condicionais, não limites da concentração verdadeira: atribuir os blocos sem tag ao maior pool conhecido daria um número mais alto, e nenhum dos dois trata tags erradas nem pools sob controle comum. Os nomes dos pools não são publicados."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Excluded from interpretation:</b> used block weight per day as a supply measure (driven by demand, so uninformative), recorded in exploration.",
+   "tr": "<b>Excluído da interpretação:</b> o peso efetivamente ocupado nos blocos por dia como medida de oferta (por depender da demanda, não é informativo), registrado na exploração."
+  },
+  {
+   "kind": "text",
+   "en": "Data source and extraction",
+   "tr": "Fonte dos dados e extração"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), every block from 1 to 979,892 (December 2026). Nothing here depends on a data vendor for chain data.",
+   "tr": "<b>Fonte:</b> a blockchain pública do Bitcoin, lida de um nó completo que executa o Bitcoin Core (versão 31.1), todos os blocos de 1 a 979.892 (dezembro de 2026). Nada aqui depende de um fornecedor de dados para os dados da cadeia."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Extraction:</b> one standard call per block, <code>getblockstats</code>, which returns the block's fee-rate percentiles (taken over block weight, coinbase excluded, in sats per virtual byte), its weight, its transaction count and its time. The mining-pool label comes from the text a pool writes into the block's first (coinbase) transaction, read separately from this call. The rebuild runs from the period table, not from per-block data; extraction and period building are separate steps. The collection code was frozen before the test.",
+   "tr": "<b>Extração:</b> uma chamada padrão por bloco, <code>getblockstats</code>, que devolve os percentis da taxa por byte do bloco (ponderados pelo peso das transações do bloco, excluída a coinbase, em sats por byte virtual; um sat é um cem milionésimo de um bitcoin), seu peso, seu número de transações e a data e a hora do bloco. O rótulo do pool de mineração vem do texto que o pool escreve na primeira transação do bloco (a coinbase), lido separadamente dessa chamada. A reconstrução parte da tabela de períodos, não dos dados por bloco; a extração e a construção dos períodos são etapas separadas. O código de coleta foi congelado antes do teste."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out:</b> blocks with fewer than two transactions (no fee market to measure); periods with a non-positive time span or fewer than 100 usable blocks; pairs with a missing price return or a zero fee percentile.",
+   "tr": "<b>O que fica de fora:</b> blocos com menos de duas transações (não há mercado de taxas a medir); períodos com duração não positiva ou com menos de 100 blocos utilizáveis; pares com retorno de preço ausente ou com um percentil da taxa por byte igual a zero."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Price:</b> the daily BTC/USD close, used only for the price-return control; the file is named in study.json (provenance).",
+   "tr": "<b>Preço:</b> o fechamento diário de BTC/USD, usado só para o controle do retorno do preço; o arquivo é nomeado em study.json (proveniência)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is published:</b> one row per retained difficulty period (462 rows, after the exclusions above; <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">the period table</a>), which reproduces the frozen output exactly with the published script.",
+   "tr": "<b>O que é publicado:</b> uma linha por período de dificuldade retido (462 linhas, depois das exclusões acima; <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">a tabela de períodos</a>), que reproduz exatamente o resultado congelado com o script publicado."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is not published, and why:</b> the per-block file, because it carries the pool labels and we do not publish pool names. Anyone with a full node can rebuild it: the call above on each block gives the same fields.",
+   "tr": "<b>O que não é publicado, e por quê:</b> o arquivo por bloco, porque contém os rótulos dos pools e não publicamos nomes de pools. Qualquer pessoa com um nó completo pode reconstruí-lo: a chamada acima, feita em cada bloco, dá os mesmos campos."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A check you can make without our files:</b> a period's blocks per day is 2,015 divided by the days between the timestamps of its first and last block, which any block explorer shows.",
+   "tr": "<b>Uma verificação que você pode fazer sem os nossos arquivos:</b> os blocos por dia de um período são 2.015 divididos pelos dias entre os carimbos de tempo do primeiro e do último bloco, que qualquer explorador de blocos mostra."
+  },
+  {
+   "kind": "text",
+   "en": "The test, fixed before it was run",
+   "tr": "O teste, fixado antes de ser executado"
+  },
+  {
+   "kind": "text",
+   "en": "In the research files this is protocol P020. It was fixed after three exploration sessions on the same blocks and shortly before its single run, so it is a pre-specified check on explored data, not a blind test.",
+   "tr": "Nos arquivos da pesquisa, este é o protocolo P020. Foi fixado após três sessões de exploração nos mesmos blocos e pouco antes de sua única execução; por isso é uma verificação pré-especificada em dados já explorados, não um teste cego."
+  },
+  {
+   "kind": "text",
+   "en": "The measure, for each fee-rate percentile q (10th, 50th, 90th), over the 241 pairs of consecutive periods in 2016–2024:",
+   "tr": "A medida, para cada percentil q da taxa por byte (10º, 50º, 90º), sobre os 241 pares de períodos consecutivos de 2016–2024:"
+  },
+  {
+   "kind": "text",
+   "en": "b is the slope reported below, estimated by ordinary least squares. Every row of this table uses all 241 pairs. Intervals are 95% circular moving-block bootstrap intervals (blocks of 8 pairs, 2,000 resamples, percentile).",
+   "tr": "b é a inclinação informada abaixo, estimada por mínimos quadrados ordinários. Todas as linhas desta tabela usam os 241 pares. Os intervalos são intervalos de 95% por bootstrap circular de blocos móveis (blocos de 8 pares, 2.000 reamostragens, percentil)."
+  },
+  {
+   "kind": "text",
+   "en": "Hypothesis and rule (fixed in advance)",
+   "tr": "Hipótese e regra (fixadas de antemão)"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate (95% interval)",
+   "tr": "Estimativa (intervalo de 95%)"
+  },
+  {
+   "kind": "text",
+   "en": "Decision",
+   "tr": "Decisão"
+  },
+  {
+   "kind": "text",
+   "en": "H1: median fee-rate slope on Δlog blocks/day. Supported if upper bound &lt; −0.5; not supported if lower bound &gt; −0.5",
+   "tr": "H1: inclinação da taxa por byte mediana sobre Δlog blocos/dia. Sustentada se o limite superior &lt; −0,5; não sustentada se o limite inferior &gt; −0,5"
+  },
+  {
+   "kind": "text",
+   "en": "-2.89 (-3.62 to -1.82)",
+   "tr": "-2,89 (de -3,62 a -1,82)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>supported</b>",
+   "tr": "<b>sustentada</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H1b: slope at p10 minus slope at p90. Supported if upper bound &lt; 0; contradicted if lower bound &gt; 0",
+   "tr": "H1b: inclinação no p10 menos inclinação no p90. Sustentada se o limite superior &lt; 0; contrariada se o limite inferior &gt; 0"
+  },
+  {
+   "kind": "text",
+   "en": "-4.10 (-5.11 to -2.53); p10 -5.53 (-6.76 to -3.60), p90 -1.44 (-2.02 to -0.72)",
+   "tr": "-4,10 (de -5,11 a -2,53); p10 -5,53 (de -6,76 a -3,60), p90 -1,44 (de -2,02 a -0,72)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>supported</b>",
+   "tr": "<b>sustentada</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H2: slope(fuller) − slope(slacker) as a share of |median slope|, split at the window median full-block share (≥ 3,998,000 WU). Supported if upper bound ≤ −25%; other classes in the protocol",
+   "tr": "H2: inclinação(mais cheios) − inclinação(menos cheios) como fração de |inclinação da mediana|. Os períodos são separados pela mediana, na janela de teste, da fração de blocos cheios (blocos com peso ≥ 3.998.000 WU). Sustentada se o limite superior ≤ −25%; outras classes no protocolo"
+  },
+  {
+   "kind": "text",
+   "en": "-49% (-144% to +14%)",
+   "tr": "-49% (de -144% a +14%)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>unresolved</b>",
+   "tr": "<b>em aberto</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H3: change in slope over the HHI interquartile range, share of |slope|, each concentration bound (negative = the restriction prediction). Five mutually exclusive classes per bound; overall \"consistent\" only if both are material restriction direction, \"not supported\" only if both are opposite or no material interaction; otherwise unresolved",
+   "tr": "H3: mudança na inclinação ao longo do intervalo interquartil do HHI, fração de |inclinação|, para cada limite de concentração (negativo = a previsão de restrição). Cinco classes mutuamente exclusivas por limite; no conjunto, \"compatível\" só se os dois limites indicarem um efeito de magnitude relevante na direção prevista pela hipótese de restrição, \"não sustentada\" só se os dois limites forem classificados como de direção oposta ou sem interação material; caso contrário, em aberto"
+  },
+  {
+   "kind": "text",
+   "en": "Lower bound +44% (-13% to +148%): unresolved. Upper bound +28% (+12% to +199%): opposite direction",
+   "tr": "Limite inferior +44% (de -13% a +148%): em aberto. Limite superior +28% (de +12% a +199%): direção oposta"
+  },
+  {
+   "kind": "text",
+   "en": "<b>unresolved</b>",
+   "tr": "<b>em aberto</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Sensitivities (reported; never used to change a class)",
+   "tr": "Análises de sensibilidade (relatadas; nunca usadas para mudar uma classe)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bootstrap block length 4 and 16 pairs:</b> every decision unchanged.",
+   "tr": "<b>Bootstrap com blocos de 4 e de 16 pares:</b> todas as decisões inalteradas."
+  },
+  {
+   "kind": "text",
+   "en": "<b>HC1 normal intervals:</b> median slope -3.56 to -2.22; fullness difference -2.82 to 0.01 (absolute); concentration -6% to +93% (lower bound), +9% to +47% (upper bound); the concentration ranges treat the slope denominator as fixed.",
+   "tr": "<b>Intervalos normais HC1:</b> inclinação da mediana de -3,56 a -2,22; diferença por ocupação de -2,82 a 0,01 (em termos absolutos, não como fração); concentração de -6% a +93% (limite inferior), de +9% a +47% (limite superior); as faixas de concentração são calculadas mantendo fixa a inclinação usada como denominador."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fullness at 3,990,000 WU:</b> +31% (-16% to +114%), class \"no material difference\". The sign reverses against the primary definition; this does not show that there is no difference.",
+   "tr": "<b>Ocupação com limiar de 3.990.000 WU para definir um bloco cheio:</b> +31% (de -16% a +114%), classe \"sem diferença material\". O sinal se inverte em relação à definição principal; isso não mostra que não haja diferença."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Era-adjusted concentration</b> (adds supply × centered year, because concentration rises over time): lower bound +102% (+16% to +293%), upper bound +31% (+8% to +198%). Both intervals lie above zero, the direction opposite to the restriction prediction; as a sensitivity this does not change the frozen class.",
+   "tr": "<b>Concentração ajustada pela época</b> (acrescenta oferta × ano centrado, porque a concentração sobe com o tempo): limite inferior +102% (de +16% a +293%), limite superior +31% (de +8% a +198%). Os dois intervalos ficam acima de zero, a direção oposta à da previsão de restrição; como análise de sensibilidade, isso não muda a classe congelada."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Drop one year at a time (2016–2024):</b> median slope -2.41 to -3.11; cheap minus dear -3.55 to -4.41; fullness share -29% to -68%; concentration (both bounds) +17% to +119%.",
+   "tr": "<b>Retirando um ano de cada vez (2016–2024):</b> inclinação da mediana de -2,41 a -3,11; diferença entre as pontas barata e cara de -3,55 a -4,41; diferença por ocupação, como fração, de -29% a -68%; concentração (ambos os limites) de +17% a +119%."
+  },
+  {
+   "kind": "text",
+   "en": "<b>2025–26 (fee floor, descriptive):</b> 26 pairs; slopes p10 -0.85, median +0.00, p90 -1.11 (HC1 SE 1.09, 0.54, 0.64). Interaction estimates are uninformative here (concentration barely varies).",
+   "tr": "<b>2025–26 (piso de taxas, descritivo):</b> 26 pares; inclinações p10 -0,85, mediana +0,00, p90 -1,11 (EP HC1 1,09; 0,54; 0,64). As estimativas de interação não são informativas aqui (a concentração quase não varia)."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "O que acrescenta a trabalhos anteriores"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin (2018)</a> used the block-rate drops of August and November 2017 as natural experiments and put Bitcoin's transaction demand elasticity at about 0.4–0.7, from two short episodes; read the other way round, that is a fee response of about 1.4–2.5% per 1% change in capacity. Our median slope of 2.9 is larger than that range (its reciprocal, about 0.35, is arithmetic, not an identified demand elasticity), but the designs differ: ours covers the eligible pairs of periods across nine years rather than two episodes, and measures the cheap and dear ends separately. <a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu and Koeppl (Bank of Canada, 2022)</a> estimate daily fee rates against congestion, price and SegWit adoption for 2016–2021 and find about 7.7% lower fees per 1% more effective block size; that is a long-run shift in capacity, not the short swings in block arrival we use, and a different fee measure (USD per KB). <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> show blocks left partly empty while transactions wait, priority violations, and fee spreads and \"excess fees\" that rise with pool concentration, and model miners delaying low-fee transactions; they do not estimate how fees respond to block supply. We test one prediction of their mechanism, that the supply–fee response strengthens with concentration, and that test was unresolved. This is not a first estimate of the supply–fee relationship.",
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin (2018)</a> usou as quedas do ritmo de blocos de agosto e novembro de 2017 como experimentos naturais e estimou a elasticidade da demanda por transações do Bitcoin em cerca de 0,4–0,7, a partir de dois episódios curtos; lido ao contrário, isso é uma resposta da taxa de cerca de 1,4–2,5% para cada 1% de mudança na capacidade. Nossa inclinação mediana é de 2,9, acima dessa faixa (seu inverso, cerca de 0,35, é aritmética, não uma elasticidade da demanda identificada), mas os desenhos diferem: o nosso cobre os pares elegíveis de períodos ao longo de nove anos, e não dois episódios, e mede separadamente as pontas barata e cara. <a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu e Koeppl (Bank of Canada, 2022)</a> estimam as taxas por unidade de espaço, medidas diariamente, em função do congestionamento, do preço e da adoção do SegWit em 2016–2021 e encontram taxas cerca de 7,7% menores para cada 1% a mais de tamanho efetivo de bloco; isso é uma mudança de capacidade de longo prazo, não as oscilações curtas na chegada de blocos que usamos, e uma medida de taxa diferente (USD por KB). <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar e Parlour</a> mostram blocos deixados parcialmente vazios enquanto transações esperam, violações de prioridade e diferenciais de taxa e \"taxas em excesso\" que crescem com a concentração dos pools, e modelam mineradores que atrasam transações de taxa baixa; eles não estimam como as taxas respondem à oferta de blocos. Testamos uma previsão do mecanismo deles, a de que a resposta da taxa à oferta se fortalece com a concentração, e esse teste ficou em aberto. Esta não é a primeira estimativa da relação entre a oferta de blocos e as taxas."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over the eligible two-week pairs from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin (2018)</a> usou lentidões na produção de blocos para estimar como a demanda por espaço de bloco responde ao preço, a partir de dois episódios de 2017. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar e Parlour</a> argumentam que os mineradores podem reter espaço para elevar as taxas. Este estudo mede a relação entre oferta e taxa nos pares elegíveis de períodos de duas semanas de 2016 a 2024, em três pontos do mercado de taxas, e testa uma previsão operacional da restrição de capacidade, uma resposta mais forte quando a concentração dos pools é maior, sob dois cenários de atribuição, o que deixou essa questão em aberto."
+  },
+  {
+   "kind": "text",
+   "en": "The three slopes, and how they become the article's percentages",
+   "tr": "As três inclinações e como elas viram as porcentagens do artigo"
+  },
+  {
+   "kind": "text",
+   "en": "Fee rate",
+   "tr": "Taxa por byte"
+  },
+  {
+   "kind": "text",
+   "en": "Slope b",
+   "tr": "Inclinação b"
+  },
+  {
+   "kind": "text",
+   "en": "Standard error (HC1)",
+   "tr": "Erro-padrão (HC1)"
+  },
+  {
+   "kind": "text",
+   "en": "95% bootstrap interval",
+   "tr": "Intervalo bootstrap de 95%"
+  },
+  {
+   "kind": "text",
+   "en": "Pairs",
+   "tr": "Pares"
+  },
+  {
+   "kind": "text",
+   "en": "Fee rate with 10% fewer blocks a day",
+   "tr": "Taxa por byte com 10% menos blocos por dia"
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest tenth (10th percentile)",
+   "tr": "Décima parte mais barata (percentil 10)"
+  },
+  {
+   "kind": "text",
+   "en": "-6.76 to -3.60",
+   "tr": "-6,76 a -3,60"
+  },
+  {
+   "kind": "text",
+   "en": "+79% (+46% to +104%)",
+   "tr": "+79% (+46% a +104%)"
+  },
+  {
+   "kind": "text",
+   "en": "Middle (median)",
+   "tr": "Meio (mediana)"
+  },
+  {
+   "kind": "text",
+   "en": "-3.62 to -1.82",
+   "tr": "-3,62 a -1,82"
+  },
+  {
+   "kind": "text",
+   "en": "+36% (+21% to +46%)",
+   "tr": "+36% (+21% a +46%)"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest tenth (90th percentile)",
+   "tr": "Décima parte mais cara (percentil 90)"
+  },
+  {
+   "kind": "text",
+   "en": "-2.02 to -0.72",
+   "tr": "-2,02 a -0,72"
+  },
+  {
+   "kind": "text",
+   "en": "+16% (+8% to +24%)",
+   "tr": "+16% (+8% a +24%)"
+  },
+  {
+   "kind": "text",
+   "en": "The last column turns a slope into the article's wording: with 10% fewer blocks a day, the fee rate changes by 100 × (0.9<sup>b</sup> − 1) percent. From the frozen output (results020.json). The coefficient on the price return and the fit of each regression are not part of the frozen output; the published period table and script reproduce them.",
+   "tr": "A última coluna transforma uma inclinação na formulação do artigo: com 10% menos blocos por dia, a taxa por byte muda em 100 × (0,9<sup>b</sup> − 1) por cento. Do resultado congelado (results020.json). O coeficiente do retorno do preço e o ajuste de cada regressão não fazem parte do resultado congelado; a tabela de períodos e o script publicados os reproduzem."
+  },
+  {
+   "kind": "text",
+   "en": "A market where supply changes: how we measured",
+   "tr": "Um mercado em que a oferta muda: como medimos"
+  },
+  {
+   "kind": "text",
+   "en": "To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the <b>fee rate</b> (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.",
+   "tr": "Para enviar bitcoin, você faz um lance por espaço num bloco. Cada bloco tem espaço limitado, e os mineradores pegam principalmente as transações que pagam a maior taxa pelo espaço que ocupam, a <b>taxa por byte</b> (medida em sats por unidade de espaço de bloco; um sat é um cem milionésimo de um bitcoin). Assim, a taxa por byte é um preço, definido por quantas pessoas querem que suas transações sejam incluídas nos próximos blocos e por quanto espaço esses blocos oferecem."
+  },
+  {
+   "kind": "text",
+   "en": "The space on offer changes in a way few markets allow us to see. Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it. They let us ask a simple economic question: when the supply of block space falls, do prices rise, and by how much?",
+   "tr": "O espaço oferecido muda de um jeito que poucos mercados nos deixam ver. O Bitcoin mira um bloco a cada dez minutos, 144 por dia, e ajusta a dificuldade de encontrar um bloco a cada 2.016 blocos (cerca de duas semanas) para manter esse ritmo. Mas, entre ajustes, o ritmo real varia: quando entra mais poder computacional, os blocos vêm mais rápido; quando mineradores desligam seus equipamentos, vêm mais devagar. Essas mudanças no poder de mineração geram uma variação útil na oferta de espaço de bloco, embora não haja garantia de que sejam independentes de tudo o que afeta a demanda por ele. Elas nos permitem fazer uma pergunta econômica simples: quando a oferta de espaço de bloco cai, os preços sobem, e quanto?"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's blocks per day rose and fell between two-week periods",
+   "tr": "O número de blocos por dia do Bitcoin subiu e caiu entre períodos de duas semanas"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks, the batches of transactions Bitcoin adds about every ten minutes, per day in each two-week period, 2016–2024",
+   "tr": "Número de blocos por dia em cada período de duas semanas, 2016–2024. Blocos são os lotes de transações que o Bitcoin acrescenta mais ou menos a cada dez minutos"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin&#x27;s rules aim for a steady 144 blocks (batches of transactions) a day. The line shows real two-week periods running well above and well below that.",
+   "tr": "As regras do Bitcoin buscam um ritmo estável de 144 blocos (lotes de transações) por dia. A linha mostra que, em períodos de duas semanas, o número de blocos por dia ficou bem acima e bem abaixo dessa meta."
+  },
+  {
+   "kind": "text",
+   "en": "Dashed line: the 144 blocks a day the rules aim for.",
+   "tr": "Linha tracejada: os 144 blocos por dia que as regras miram."
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin&#x27;s rules aim for a steady 144 blocks (batches of transactions) a day. The line shows real two-week periods running well above and well below that.",
+   "tr": "As regras do Bitcoin buscam um ritmo estável de 144 blocos (lotes de transações) por dia. A linha mostra que, em períodos de duas semanas, o número de blocos por dia ficou bem acima e bem abaixo dessa meta."
+  },
+  {
+   "kind": "text",
+   "en": "Dashed line: the 144 blocks a day the rules aim for.",
+   "tr": "Linha tracejada: os 144 blocos por dia que as regras miram."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> the pace of blocks wandered above and below the 144 a day the rules aim for (the dashed line). Each point on the line is one two-week period's average rate (placed by the year that period started), not a limit on any single day. Above the dashed line, blocks came faster than intended; below it, slower.",
+   "tr": "<b>Como ler:</b> o ritmo dos blocos oscilou acima e abaixo dos 144 por dia que as regras buscam (a linha tracejada). Cada ponto da linha é a taxa média de um período de duas semanas (posicionada pelo ano em que o período começou), não um limite para um único dia. Acima da linha tracejada, os blocos vieram mais rápido do que o pretendido; abaixo dela, mais devagar."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar os números"
+  },
+  {
+   "kind": "text",
+   "en": "The chart has 241 points, one for each two-week period that began in 2016 to 2024. Each of them is also the later period of one of the 241 pairs; the earlier period of the first pair (from 2015) is not drawn. They are in the file <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/series.json\">series.json</a>, under \"periods\": the year and blocks per day of each period.",
+   "tr": "O gráfico tem 241 pontos, um para cada período de duas semanas iniciado de 2016 a 2024. Cada um deles também é o período posterior de um dos 241 pares; o período anterior do primeiro par (de 2015) não está desenhado. Eles estão no arquivo <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/series.json\">series.json</a>, em \"periods\": o ano e os blocos por dia de cada período."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "Fonte: The Economic Node, estatísticas por bloco do nosso próprio nó completo; períodos de dificuldade 2016–2024 (só pares elegíveis). Blocos e taxas por byte, não pessoas."
+  },
+  {
+   "kind": "text",
+   "en": "We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024, and asked how the typical fee rate changed when the pace of blocks changed. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact.",
+   "tr": "Comparamos cada período de duas semanas com o anterior, 241 pares de 2016 a 2024, e perguntamos como a taxa por byte típica mudou quando o ritmo dos blocos mudou. Levamos em conta os movimentos do preço do bitcoin, que afetam tanto a mineração quanto a demanda por transações."
+  },
+  {
+   "kind": "text",
+   "en": "The answer is clear. From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping each year from 2016 to 2024 in turn still left fee rates higher when blocks came slower; this checks the combined estimate and is not an estimate for each year.",
+   "tr": "A resposta é clara. De 2016 a 2024, quando os blocos vieram 10% mais devagar, a taxa por byte típica (mediana) foi cerca de 36% mais alta, com uma faixa de 21% a 46%. Quando vieram mais rápido, as taxas tenderam a cair. A faixa descreve o quanto a estimativa depende de trechos específicos da história. Retirar cada ano de 2016 a 2024, um de cada vez, ainda deixou as taxas por byte mais altas quando os blocos vieram mais devagar; isso verifica a estimativa combinada e não é uma estimativa para cada ano."
+  },
+  {
+   "kind": "text",
+   "en": "A rise of about a third in the fee rate with a tenth fewer blocks a day is large. Over these years, fee rates were much higher in periods when blocks came slower; this is an association, not proof that slower blocks caused it.",
+   "tr": "Uma alta de cerca de um terço na taxa por byte com um décimo a menos de blocos por dia é grande. Ao longo desses anos, as taxas por byte foram bem mais altas nos períodos em que os blocos vieram mais devagar; isto é uma associação, não prova de que blocos mais lentos a causaram."
+  },
+  {
+   "kind": "text",
+   "en": "The cheapest transactions moved most",
+   "tr": "As taxas por byte das transações mais baratas foram as que mais variaram"
+  },
+  {
+   "kind": "text",
+   "en": "The fee market is not one price. Some transactions offer little per unit of space; others offer a lot. We measured the response at three points: the cheap end (the fee rate marking the cheapest tenth of each block's space, a cutoff rather than an average), the middle, and the dear end (the fee rate for the dearest tenth).",
+   "tr": "O mercado de taxas não é um preço só. Algumas transações oferecem pouco por unidade de espaço; outras oferecem muito. Medimos a resposta em três pontos: a ponta barata (a taxa por byte que marca a décima parte mais barata do espaço de cada bloco, um ponto de corte e não uma média), o meio e a ponta cara (a taxa por byte da décima parte mais cara)."
+  },
+  {
+   "kind": "text",
+   "en": "The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in each extra check listed under Sensitivities.",
+   "tr": "A ponta barata se moveu bem mais. Nos períodos com 10% menos blocos por dia, as taxas na ponta barata foram cerca de 79% mais altas (faixa de 46% a 104%); no meio, cerca de 36%; na ponta cara, cerca de 16% (faixa de 8% a 24%). A diferença entre a ponta barata e a ponta cara se manteve em cada verificação extra listada em Análises de sensibilidade."
+  },
+  {
+   "kind": "text",
+   "en": "Why would that be? One possibility: when space is short, the transactions that offer least may be the first pushed out, which lifts the fee rate of those that remain even if nobody changes a bid. Another: some senders may bid up to get in. We did not observe bids, waiting transactions or delays, so these are possibilities, not findings, and wallet defaults, service batching and other alternatives (see Untested alternatives in the methods) could also matter. This pattern does not tell us whether ordinary competition or something else is at work: a market in which miners hold back space would also hit the cheapest transactions first. We come back to that below.",
+   "tr": "Por que seria assim? Uma possibilidade: quando o espaço é curto, as transações que oferecem menos podem ser as primeiras a ficar de fora, o que eleva a taxa por byte das que entram no bloco, mesmo que ninguém mude seu lance. Outra: alguns remetentes podem aumentar seus lances para que suas transações sejam incluídas. Não observamos lances, transações em espera nem atrasos, então estas são possibilidades, não achados, e as configurações padrão de taxas das carteiras, os pagamentos em lote feitos por serviços (vários pagamentos numa só transação) e outras alternativas (veja Alternativas não testadas nos métodos) também poderiam contar. Este padrão não nos diz se o que está em ação é a concorrência comum ou outra coisa: um mercado em que mineradores retivessem espaço também atingiria primeiro as transações mais baratas. Voltamos a isso adiante."
+  },
+  {
+   "kind": "text",
+   "en": "Two questions the data did not settle",
+   "tr": "Duas perguntas que os dados não resolveram"
+  },
+  {
+   "kind": "text",
+   "en": "Ordinary competition and deliberate restriction of space by miners can produce the same broad pattern. To tell them apart, we tested two predictions. We had already explored these same years before setting the final test rules. The final run checked those rules against the same history; it was not an independent test on unseen data. The first genuinely out-of-sample check is planned for 2027; it has not been run, and one year gives only about 26 two-week pairs, so it may not be conclusive.",
+   "tr": "A concorrência comum e a restrição deliberada de espaço por mineradores podem produzir o mesmo padrão geral. Para distingui-las, testamos duas previsões. Já tínhamos explorado esses mesmos anos antes de definir as regras do teste final. Na execução final, aplicamos essas regras aos mesmos dados históricos; não foi um teste independente com dados não vistos. A primeira verificação realmente fora da amostra está planejada para 2027; ela não foi feita, e um ano dá só cerca de 26 pares de períodos de duas semanas, então pode não ser conclusiva."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Do full blocks make the effect stronger?</b> If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a \"full\" block reverses its direction, so we do not report a direction here: <b>not established</b>.",
+   "tr": "<b>Blocos cheios tornam o efeito mais forte?</b> Se as taxas sobem simplesmente porque o espaço fica curto, o efeito deveria ser mais forte quando os blocos já estão cheios. Os dados não estabeleceram isso. A estimativa é incerta demais para descartar que não haja diferença nenhuma, e uma definição um pouco diferente de bloco \"cheio\" inverte a sua direção, então não relatamos uma direção aqui: <b>não estabelecido</b>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration changed over the years along with much else, so its part cannot be separated from the rest. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.",
+   "tr": "<b>O efeito é mais forte quando poucos pools encontram a maior parte dos blocos?</b> Se mineradores retivessem espaço para elevar as taxas, isso seria mais fácil quando poucos grandes pools de mineração encontram a maior parte dos blocos, então o efeito deveria ser mais forte quando a mineração é mais concentrada. Medimos a concentração de duas maneiras, porque alguns blocos não dizem qual pool os encontrou: uma vez contando cada bloco sem rótulo como um minerador distinto, e outra contando todos como um só. Nas duas, as estimativas foram no sentido contrário ao da previsão de restrição: se houve diferença, foi no sentido de uma resposta mais fraca quando a mineração era mais concentrada. Mas, na primeira medida, a faixa é larga o bastante para incluir uma resposta mais forte, e a concentração mudou ao longo dos anos junto com muito mais coisas, então sua parte não pode ser separada do resto. A resposta geral, pela regra que definimos antes de executar o teste, é <b>em aberto</b>."
+  },
+  {
+   "kind": "text",
+   "en": "Fuller Bitcoin blocks did not clearly raise fees more",
+   "tr": "Não ficou claro se blocos mais cheios do Bitcoin elevaram mais as taxas"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks are Bitcoin's batches of transactions. Fuller ones did not clearly mean higher fees.",
+   "tr": "Blocos são os lotes de transações do Bitcoin. Os mais cheios não significaram claramente taxas mais altas."
+  },
+  {
+   "kind": "attr",
+   "en": "Dots with ranges we are 95% sure of, 2016–2024: fees did not clearly rise more when blocks (batches of transactions) were fuller or a few big miners made most, so no range settles it.",
+   "tr": "Cada ponto tem seu intervalo de 95%, 2016–2024: as taxas não subiram claramente mais quando os blocos (lotes de transações) estavam mais cheios ou quando poucos grandes mineradores produziam a maior parte, então nenhum intervalo resolve a questão."
+  },
+  {
+   "kind": "text",
+   "en": "too small to matter (±25%)",
+   "tr": "pequeno demais para importar (±25%)"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "Blocos mais cheios"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (lower bound)",
+   "tr": "Grandes grupos de mineradores (limite inferior)"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (upper bound)",
+   "tr": "Grandes grupos de mineradores (limite superior)"
+  },
+  {
+   "kind": "text",
+   "en": "Left of zero: a stronger fee response. Right: a weaker one.",
+   "tr": "À esquerda do zero: uma resposta das taxas mais forte. À direita: mais fraca."
+  },
+  {
+   "kind": "attr",
+   "en": "Dots with ranges we are 95% sure of, 2016–2024: fees did not clearly rise more when blocks (batches of transactions) were fuller or a few big miners made most, so no range settles it.",
+   "tr": "Cada ponto tem seu intervalo de 95%, 2016–2024: as taxas não subiram claramente mais quando os blocos (lotes de transações) estavam mais cheios ou quando poucos grandes mineradores produziam a maior parte, então nenhum intervalo resolve a questão."
+  },
+  {
+   "kind": "text",
+   "en": "too small to matter (±25%)",
+   "tr": "pequeno demais para importar (±25%)"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "Blocos mais cheios"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (lower bound)",
+   "tr": "Grandes grupos de mineradores (limite inferior)"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (upper bound)",
+   "tr": "Grandes grupos de mineradores (limite superior)"
+  },
+  {
+   "kind": "text",
+   "en": "Left of zero: a stronger fee response. Right: a weaker one.",
+   "tr": "À esquerda do zero: uma resposta das taxas mais forte. À direita: mais fraca."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is how much the usual fee response changes, with its range. Left of zero means a stronger response, right of zero a weaker one. The shaded zone, from −25% to +25%, is the size we judged too small to matter. For fullness, the range crosses zero, so it is open. For concentration, our rule needed both measures to agree, and the effect to be large enough and in the predicted direction: the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.",
+   "tr": "<b>Como ler:</b> cada ponto é o quanto muda a resposta usual da taxa, com sua faixa. À esquerda de zero significa uma resposta mais forte, à direita de zero uma mais fraca. A zona sombreada, de −25% a +25%, é o tamanho que consideramos pequeno demais para importar. Para a ocupação, a faixa cruza o zero, então a questão está em aberto. Para a concentração, nossa regra exigia que as duas medidas concordassem, e que o efeito fosse grande o bastante e na direção prevista: a faixa do cenário do limite superior fica toda à direita de zero (uma resposta mais fraca, o oposto do que a restrição prevê), mas a faixa do cenário do limite inferior cruza o zero, então essa questão também continua em aberto."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Mostrar os números"
+  },
+  {
+   "kind": "text",
+   "en": "Question",
+   "tr": "Pergunta"
+  },
+  {
+   "kind": "text",
+   "en": "Change in the fee response, as a share of the usual response",
+   "tr": "Mudança na resposta das taxas, como fração da resposta habitual"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "Intervalo de 95%"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "Blocos mais cheios"
+  },
+  {
+   "kind": "text",
+   "en": "−144% to +14%",
+   "tr": "−144% a +14%"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (lower bound)",
+   "tr": "Grandes grupos de mineradores (limite inferior)"
+  },
+  {
+   "kind": "text",
+   "en": "−13% to +148%",
+   "tr": "−13% a +148%"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (upper bound)",
+   "tr": "Grandes grupos de mineradores (limite superior)"
+  },
+  {
+   "kind": "text",
+   "en": "+12% to +199%",
+   "tr": "+12% a +199%"
+  },
+  {
+   "kind": "text",
+   "en": "Below zero: a stronger fee response. Above zero: a weaker one.",
+   "tr": "Abaixo de zero: uma resposta das taxas mais forte. Acima de zero: mais fraca."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "Fonte: The Economic Node, estatísticas por bloco do nosso próprio nó completo; períodos de dificuldade 2016–2024 (só pares elegíveis). Blocos e taxas por byte, não pessoas."
+  },
+  {
+   "kind": "text",
+   "en": "None of this tells us what any miner intended. It cannot show that pools never hold back space, and a single pool doing so would not necessarily show up in these totals.",
+   "tr": "Nada disso nos diz o que algum minerador pretendia. Esses dados não podem mostrar que os pools nunca retêm espaço, e, se um único pool retivesse espaço, isso não ficaria necessariamente visível nesses totais."
+  },
+  {
+   "kind": "text",
+   "en": "After 2024: a fee floor",
+   "tr": "Depois de 2024: um piso de taxas"
+  },
+  {
+   "kind": "text",
+   "en": "In 2025 and 2026, the typical fee rate was at the lowest rate in the data (1 sat per unit of space) in 35 of 50 periods. With fees close to that floor, the typical fee showed a near-zero, uncertain response to the pace of blocks (26 pairs of periods; about 0% per 1% change, roughly −1 to +1), and 24 of the 26 pairs are from 2025. Neither count shows that a floor was binding. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.",
+   "tr": "Em 2025 e 2026, a taxa por byte típica ficou na menor taxa dos dados (1 sat por unidade de espaço) em 35 de 50 períodos. Com as taxas perto desse piso, a taxa típica mostrou uma resposta quase nula e incerta ao ritmo dos blocos (26 pares de períodos; cerca de 0% para cada 1% de mudança, de aproximadamente −1 a +1), e 24 dos 26 pares são de 2025. Nenhuma das contagens mostra que o piso limitava a resposta das taxas. Isso não mostra que as taxas não poderiam responder, nem que o piso causou o resultado plano. Relatamos esses anos como uma descrição à parte e não os contamos como evidência a favor nem contra."
+  },
+  {
+   "kind": "text",
+   "en": "Chart notes in full",
+   "tr": "Notas dos gráficos, na íntegra"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Slower blocks, higher fees.</b> each dot is one pair of consecutive periods. Left to right, blocks came slower (fewer a day) than in the period before; up, the median fee rate rose. Dots lean from bottom left to top right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price. The raw counts were added after the frozen run as descriptions, not new tests.",
+   "tr": "<b>Blocos mais lentos, taxas mais altas.</b> Cada ponto é um par de períodos consecutivos. Da esquerda para a direita, os blocos vieram mais devagar (menos por dia) do que no período anterior; para cima, a taxa por byte mediana subiu. Os pontos tendem a se distribuir da parte inferior esquerda para a parte superior direita: blocos mais lentos acompanharam taxas mais altas. A linha é a relação ajustada, levando em conta o preço do bitcoin. As contagens brutas foram acrescentadas depois da execução do protocolo congelado, como descrições, não como novos testes."
+  },
+  {
+   "kind": "text",
+   "en": "What it means, in full",
+   "tr": "O que significa, na íntegra"
+  },
+  {
+   "kind": "text",
+   "en": "Over these years, a modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. That fits block space being scarce, but the study shows an association, not a cause or a measured price response. For anyone thinking about Bitcoin's capacity, it describes how the rate of blocks and fee rates moved together; it does not measure room actually used or offered. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.",
+   "tr": "Ao longo desses anos, uma desaceleração modesta dos blocos acompanhou uma grande alta das taxas por byte, e o maior aumento percentual ocorreu na ponta barata do mercado. Isso é compatível com o espaço de bloco ser escasso, mas o estudo mostra uma associação, não uma causa nem uma resposta de preço medida. Para quem pensa na capacidade do Bitcoin, descreve como o ritmo dos blocos e as taxas por byte se moveram juntos; não mede o espaço realmente usado ou oferecido. O que a evidência não mostra é o porquê: a concorrência comum é compatível com o padrão geral, mas nossos testes não conseguiram separá-la da restrição deliberada."
+  },
+  {
+   "kind": "text",
+   "en": "One reading is ordinary scarcity: when blocks are scarce, fee rates rise, most at the cheap end. Bidding, selection of who gets in and holding back of space are all possible mechanisms here; none is observed.",
+   "tr": "Uma leitura é a escassez comum: quando os blocos são escassos, as taxas por byte sobem, mais na ponta barata. Lances, seleção das transações incluídas nos blocos e retenção de espaço são todos mecanismos possíveis aqui; nenhum foi observado."
+  },
+  {
+   "kind": "text",
+   "en": "But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.",
+   "tr": "Mas outras coisas poderiam produzir os mesmos resultados. Mineradores ou pools que retivessem espaço também poderiam elevar as taxas e atingir primeiro as transações mais baratas. Algo que movesse a mineração e a demanda ao mesmo tempo, como uma explosão de atividade durante uma oscilação de preço, também poderia ligar as duas."
+  },
+  {
+   "kind": "text",
+   "en": "Telling these apart could draw on evidence such as whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved, and an extra check that added a supply-by-year term (which does not remove time effects) pointed the other way from restriction. So the open question is whether any miner restricted space, and why.",
+   "tr": "Distinguir essas leituras poderia se apoiar, por exemplo, em evidências de que as taxas sobem ou não quando há transações em espera e os blocos ficam parcialmente vazios (o que este estudo não testou), e de que o efeito aumenta ou não com a concentração dos pools. O resultado do nosso teste de concentração ficou em aberto, e uma verificação extra que acrescentou um termo de interação entre oferta e ano (que não remove efeitos do tempo) apontou no sentido oposto ao da restrição. Assim, a questão em aberto é se algum minerador restringiu espaço, e por quê."
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding",
+   "tr": "O que mudou em nosso entendimento"
+  },
+  {
+   "kind": "text",
+   "en": "We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship kept its direction when each year was left out in turn. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.",
+   "tr": "Nos propusemos a medir como as taxas por byte respondem a mudanças na oferta de blocos, usando a variação natural na produção de blocos entre os ajustes de dificuldade. A relação manteve sua direção quando cada ano foi deixado de fora, um de cada vez. Nossa exploração inicial indicava possíveis respostas sobre a ocupação e sobre a concentração; o teste final não estabeleceu nenhuma das duas."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, the frozen protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">Materiais de pesquisa, código e dados</span><span class=\"ld\">Os dados, o código, o protocolo congelado e cada revisão com as nossas respostas, e como citar este estudo.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "Materiais de pesquisa, código e dados"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "Materiais de pesquisa, código e dados"
+  },
+  {
+   "kind": "text",
+   "en": "Check this claim",
+   "tr": "Verifique esta afirmação"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the plan",
+   "tr": "Carimbo de tempo do Bitcoin do plano"
+  },
+  {
+   "kind": "text",
+   "en": "Plan frozen (our own record)",
+   "tr": "Plano congelado (nosso próprio registro)"
+  },
+  {
+   "kind": "text",
+   "en": "Plan fingerprint (SHA-256)",
+   "tr": "Impressão digital do plano (SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The plan, in full",
+   "tr": "O plano, na íntegra"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">Protocol and proofs</a> · <a href=\"/methods/timestamps/\">Timestamp record</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">Protocolo e provas</a> · <a href=\"/methods/timestamps/\">Registro de carimbos de tempo</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data read from the blockchain on",
+   "tr": "Dados lidos da blockchain em"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks read",
+   "tr": "Blocos lidos"
+  },
+  {
+   "kind": "text",
+   "en": "Data fingerprint (SHA-256)",
+   "tr": "Impressão digital dos dados (SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The data and code",
+   "tr": "Os dados e o código"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">Data files</a> · <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">Code</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">Arquivos de dados</a> · <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">Código</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "Versão"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Publicado"
+  },
+  {
+   "kind": "text",
+   "en": "Last revised",
+   "tr": "Última revisão"
+  },
+  {
+   "kind": "text",
+   "en": "Changes since publication",
+   "tr": "Alterações desde a publicação"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"#revisions\">What changed</a>",
+   "tr": "<a href=\"#revisions\">O que mudou</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data and code",
+   "tr": "Dados e código"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">the period table</a> (one row per difficulty period: blocks per day, full-block shares, both concentration bounds, price return, fee percentiles), the frozen output and the series behind every chart.",
+   "tr": "<b>Dados (CC0):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">a tabela de períodos</a> (uma linha por período de dificuldade: blocos por dia, frações de blocos cheios, os dois limites de concentração, retorno do preço, percentis da taxa por byte), o resultado congelado e as séries por trás de cada gráfico."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">the frozen test script, the chart script and a rebuild script</a> that reruns the test from the period table and checks it reproduces the published output.",
+   "tr": "<b>Código (MIT):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">o script de teste congelado, o script dos gráficos e um script de reconstrução</a> que reexecuta o teste a partir da tabela de períodos e confere se ele reproduz o resultado publicado."
+  },
+  {
+   "kind": "text",
+   "en": "<b>To rerun it:</b> download the study's files, then <code>python3 code/rebuild.py out</code> (Python 3 with numpy; <code>code/requirements.txt</code>). It runs the frozen script on the period table and compares the result with the published output.",
+   "tr": "<b>Para reexecutar:</b> baixe os arquivos do estudo e depois rode <code>python3 code/rebuild.py out</code> (Python 3 com numpy; <code>code/requirements.txt</code>). Ele executa o script congelado sobre a tabela de períodos e compara o resultado com o resultado publicado."
+  },
+  {
+   "kind": "text",
+   "en": "What was set in advance",
+   "tr": "O que foi definido de antemão"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> P020 with its manifest and Bitcoin timestamp in <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">the protocol folder</a>. It was frozen by an internal commit before its single run; the Bitcoin timestamp was made after the run, so the timestamp does not prove the order.",
+   "tr": "<b>Protocolo:</b> P020, com seu manifesto e seu carimbo de tempo do Bitcoin na <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">pasta do protocolo</a>. Foi congelado por um commit interno antes de sua única execução; o carimbo de tempo do Bitcoin foi feito depois da execução, então o carimbo não prova a ordem."
+  },
+  {
+   "kind": "text",
+   "en": "How this was checked",
+   "tr": "Como isto foi verificado"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration, three sessions (supply shocks; controls and units; fullness and concentration)",
+   "tr": "Exploração, três sessões (choques de oferta; controles e unidades; ocupação e concentração)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12–13, 2026)",
+   "tr": "Feito (12–13 de dezembro de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Prior research checks: stage A at opening, stage B on capacity restriction before the freeze",
+   "tr": "Verificações de trabalhos anteriores: etapa A na abertura, etapa B sobre restrição de capacidade antes do congelamento"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "Concluído (12 de dezembro de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Per-block statistics collected by frozen collection code (every block to 979,892)",
+   "tr": "Estatísticas por bloco coletadas por código de coleta congelado (todos os blocos até 979.892)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "Concluído (13 de dezembro de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol P020 set with four amendments, frozen by internal commit, then run once",
+   "tr": "Protocolo P020 definido com quatro emendas, congelado por commit interno e depois executado uma vez"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): H1, H1b supported; H2, H3 unresolved",
+   "tr": "Feito (13 de dezembro de 2026): H1, H1b sustentadas; H2, H3 em aberto"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the P020 manifest, submitted after the run",
+   "tr": "Carimbo de tempo do Bitcoin do manifesto do P020, enviado depois da execução"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "Concluído (13 de dezembro de 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild of the test from the published period table",
+   "tr": "Reconstrução do teste a partir da tabela de períodos publicada"
+  },
+  {
+   "kind": "text",
+   "en": "Done: reproduces the frozen output exactly",
+   "tr": "Feito: reproduz exatamente o resultado congelado"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, methods and editorial (AI review, not peer review)",
+   "tr": "Revisão externa por IA, de métodos e editorial (revisão por IA, não revisão por pares)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): round 1, with our responses",
+   "tr": "Feito (13 de dezembro de 2026): rodada 1, com as nossas respostas"
+  },
+  {
+   "kind": "text",
+   "en": "Editor's approval to publish",
+   "tr": "Aprovação do editor para publicar"
+  },
+  {
+   "kind": "text",
+   "en": "Done",
+   "tr": "Concluído"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>Revisões:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews\">todas as revisões, sem edição, com as nossas respostas</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "Medidas usadas"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "Definições compartilhadas, listadas na nossa <a href=\"/methods/measures/\">página de medidas</a> junto com todos os estudos que as usam."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#blocks-per-day-period\">Blocks per day in a difficulty period</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#blocks-per-day-period\">Blocos por dia num período de dificuldade</a> <span class=\"muted\">(versão 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#period-fee-rate-percentile\">Period fee-rate percentile (median over blocks)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#period-fee-rate-percentile\">Percentil da taxa por byte do período (mediana sobre os blocos)</a> <span class=\"muted\">(versão 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "Cópias independentes"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "Na publicação, a página, seus dados e seu código são salvos em arquivos públicos independentes, para que continuem disponíveis mesmo que este site não esteja."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/\">Esta página, no Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/when-bitcoin-blocks-come-slower-fees-rise/v1/when-bitcoin-blocks-come-slower-fees-rise-v1.1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/when-bitcoin-blocks-come-slower-fees-rise/v1/when-bitcoin-blocks-come-slower-fees-rise-v1.1.zip\">O download dos dados, no Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">O repositório de código e dados, no Software Heritage</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "Registro de revisões"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "Toda mudança neste estudo após a publicação, com o motivo e se ela afeta a conclusão. Todas as correções da nossa pesquisa estão na <a href=\"/corrections/\">página de correções</a>."
+  }
+ ]
+}

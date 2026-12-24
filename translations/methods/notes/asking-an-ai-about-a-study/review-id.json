@@ -1,0 +1,77 @@
+{
+ "page": "/methods/notes/asking-an-ai-about-a-study/",
+ "lang": "id",
+ "translation_sha256": "c1aaabcdd7eb570c82ace360162c3a142cd66e39d4af852b8d3247cdc756b116",
+ "source_sha256": "283f28b3680380b058685b54325a5e9d8e7af14e05611a1bc7e73650c08c22c3",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 70126,
+ "tokens_in": 16840,
+ "tokens_out": 4023,
+ "cost_usd": 0.0739,
+ "usage": {
+  "prompt_tokens": 16840,
+  "completion_tokens": 4023,
+  "total_tokens": 20863,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3359,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Two example questions turn hypothetical conditions into future statements, one prompt weakens the instruction to disclose when the study does not answer a question, and two passages risk misleading readers about local assistants or the subject of a linked study.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“Apa yang akan mengubah kesimpulan?” reads as asking what will change the conclusion. The English asks under what hypothetical conditions the conclusion would change.",
+   "fix": "“Dalam kondisi apa kesimpulannya akan berubah?”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“Alat gratis, yang banyak di antaranya tidak dapat menjelajahi web” makes the browsing limitation read as a property of the free tools rather than of the assistants the reader might use.",
+   "fix": "Cara ini dapat digunakan dengan semua asisten, termasuk model dengan bobot yang tersedia untuk umum dan dijalankan di komputer sendiri dengan alat gratis. Banyak asisten semacam ini tidak dapat membuka halaman web:"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“Jika studi tidak menyebutkannya” can tell the assistant to speak up only if the study does not mention the topic. The instruction also applies when the study discusses the topic but does not answer the question.",
+   "fix": "“Jawab hanya berdasarkan berkas ini; kutip ID temuan; beri tahu saya jika studi ini tidak menjawab pertanyaan saya.”"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“Data apa yang akan menjawabnya” reads as a future statement. The English asks what data would answer a question the study leaves open if those data were available.",
+   "fix": "“Pertanyaan apa yang belum terjawab oleh studi ini, dan data apa yang, jika tersedia, akan menjawabnya?”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Studi tentang jumlah bitcoin yang bulat” suggests that the linked study is specifically about amounts that are round when expressed in bitcoin. The English link label refers to the rounding study without limiting it to that denomination.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">Temuan 1 dari studi tentang pola angka bulat pada jumlah yang tercatat di Bitcoin</a>"
+  }
+ ],
+ "could_not_verify": [
+  "The example answer introduced in segment 51 is not included, so its translation and the references to its first and second sentences in segment 52 could not be checked.",
+  "The live Indonesian study pages were not supplied, so the quoted button labels could not be checked against the labels readers actually see."
+ ],
+ "responses": {
+  "F2": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F5": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)"
+ }
+}

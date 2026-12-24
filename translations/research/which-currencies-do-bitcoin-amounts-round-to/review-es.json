@@ -1,0 +1,82 @@
+{
+ "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
+ "lang": "es",
+ "translation_sha256": "405af15ce49aeb93186313c06eb66d9ac5ed6bd88f88800a1d8f4d3134288004",
+ "source_sha256": "06b2ce192c12418c9c92f3b5b38cd72266e107858d09d41c212abd467cf26d3b",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 55683,
+ "tokens_in": 13137,
+ "tokens_out": 3231,
+ "cost_usd": 0.0586,
+ "usage": {
+  "prompt_tokens": 13137,
+  "completion_tokens": 3231,
+  "total_tokens": 16368,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2501,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "La traducción puede publicarse como tal solo después de aplicar las correcciones siguientes. La descripción pierde un matiz de aproximación, el título del estudio enlazado omite el periodo y dos referencias del método pueden prestarse a confusión.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "«Dólares redondos, como 50» atribuye la redondez a la moneda en vez de al importe y deja la cifra del ejemplo sin unidad explícita en un título que se reutiliza por separado.",
+   "fix": "¿Coinciden los importes de Bitcoin con cifras redondas en dólares, como 50 dólares?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Mil millones de transacciones» omite «about» y presenta como exacto un recuento aproximado.",
+   "fix": "Importes redondos en alrededor de mil millones de transacciones de Bitcoin entre 2020 y 2026 apuntan sobre todo al dólar de EE. UU.; no se detectó ningún patrón en yenes, libras ni yuanes."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 106,
+   "problem": "«En el periodo que cubre ese estudio» sustituye el intervalo explícito «In 2014–25» por una referencia que obliga al lector a consultar el enlace para conocer las fechas.",
+   "fix": "[En el periodo 2014–25, las monedas de bitcoin de mayor importe se gastaron con más frecuencia, pero la diferencia fue menor en los últimos años]"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 155,
+   "problem": "En «muestran cuántos pondría allí solo el azar», «allí» puede entenderse como la franja del 3 % al 5 %. El «there» del inglés también admite esa lectura, pero el segmento 79 aclara que se usa esa franja para estimar cuántos importes quedarían cerca de la cifra redonda por azar.",
+   "fix": "Los importes que quedaban un poco más lejos, del 3 % al 5 % de la cifra redonda, muestran cuántos quedarían a no más del 1 % de esa cifra por puro azar."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 155,
+   "problem": "En «colocan sus números redondos en lugares distintos», «sus» puede referirse a los tipos inventados. En inglés, «its» se refiere a la divisa cuyo tipo real se toma como referencia: lo que cambia es qué importes de Bitcoin se convierten en cifras redondas en esa divisa.",
+   "fix": "Estos tipos varían exactamente igual que el tipo real, pero hacen que otros importes de Bitcoin se conviertan en cifras redondas en esa divisa."
+  }
+ ],
+ "could_not_verify": [
+  "Con estos extractos no se puede verificar si las glosas de primera aparición figuran donde corresponde en la página completa ni si la traducción entre corchetes coincide con el título publicado de la página enlazada."
+ ],
+ "responses": {},
+ "scope_segments": [
+  1,
+  2,
+  79,
+  106,
+  145,
+  155,
+  300
+ ]
+}

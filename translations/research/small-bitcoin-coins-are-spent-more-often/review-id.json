@@ -1,0 +1,668 @@
+{
+ "page": "/research/small-bitcoin-coins-are-spent-more-often/",
+ "lang": "id",
+ "translation_sha256": "b704ae7d624ff6ccb7a17f0b72c37baa4c13c31aee4e6f24a68aab95187acf5e",
+ "source_sha256": "3b7dea90d8f3262c28e6789a3f22c646ca0e1bd8ef87658e8f2dd1c7e8f7bbfd",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 172616,
+ "tokens_in": 45710,
+ "tokens_out": 15261,
+ "cost_usd": 0.244,
+ "usage": {
+  "prompt_tokens": 45710,
+  "completion_tokens": 15261,
+  "total_tokens": 60971,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5960,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Indonesian translation is not ready to publish as a labelled translation: several passages confuse how often coins move with how much bitcoin moves, and others change a statistical comparison, a conditional result, or a disclosed limitation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 1,
+   "problem": "“Kini lebih sering atau jarang” narrows the question to frequency and does not explicitly compare the present with the past. The title also leaves “dibelanjakan” open to the everyday reading of paying for something.",
+   "fix": "Apakah kini lebih banyak atau lebih sedikit bitcoin yang dibelanjakan (dipindahkan) dibandingkan dulu?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Bitcoin yang dibelanjakan menurun” does not clearly say that a smaller amount of bitcoin moved. “Peran usia belum jelas” also loses the specific uncertainty: how much of the decline age explains, not whether age plays a role.",
+   "fix": "Belakangan, koin bitcoin bernilai kecil lebih sering dibelanjakan daripada koin seusia pada 2013–16. Jumlah bitcoin yang dibelanjakan lebih kecil; belum jelas seberapa besar penurunan itu dapat dijelaskan oleh usia koin."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“Kini lebih sering atau jarang” makes the question specifically about frequency and leaves out the explicit comparison with how much used to be spent.",
+   "fix": "Apakah kini lebih banyak atau lebih sedikit bitcoin yang dibelanjakan (dipindahkan) dibandingkan dulu?"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Baru saja lolos” means it passed recently, not that it barely passed. The margin is the reason the result is described as thin.",
+   "fix": "Bukti untuk hasil pada koin kecil ini terbatas: hasilnya hanya lolos tipis dari pemeriksaan yang kami gunakan untuk mengesampingkan faktor kebetulan."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Seseorang yang memindahkan koinnya sendiri juga dihitung” says a person is counted. The study counts the movement, including movement between someone's own wallets.",
+   "fix": "Replace “dan seseorang yang memindahkan koinnya sendiri juga dihitung” with “dan perpindahan koin oleh pemiliknya sendiri juga dihitung”."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Koin kecil” in the standalone chart title does not identify bitcoin and can be read as referring to small-denomination currency in general.",
+   "fix": "Koin bitcoin bernilai kecil yang berusia dua tahun kini lebih sering dibelanjakan daripada pada 2013–16"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Seberapa lebih sering ... dibandingkan 2013–16” is an unclear calque, and the standalone subtitle does not say what kind of coins it describes.",
+   "fix": "Seberapa besar selisih frekuensi pembelanjaan koin bitcoin dibandingkan dengan 2013–16, menurut ukuran koin"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“Berapa kali lebih banyak” can be read as a multiplier. The chart reports an additive difference in the number of times spent per coin per year.",
+   "fix": "Grafik garis untuk 2014 sampai 2026 yang menunjukkan selisih jumlah perpindahan per koin bitcoin per tahun dibandingkan dengan koin seusia pada 2013–16, menurut ukuran koin. Koin di bawah 0,01 bitcoin berada di atas nol sejak 2018, dengan selisih sekitar +0,18 kali per koin per tahun pada 2023–25; koin yang lebih besar tetap mendekati atau berada di bawah nol."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Kosong: 2026” can indicate missing data rather than a hollow marker representing 2026.",
+   "fix": "Penanda tanpa isian: 2026."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 30,
+   "problem": "“Berapa kali lebih banyak” can be read as a multiplier rather than an additive difference in the number of times spent per coin per year.",
+   "fix": "Grafik garis untuk 2014 sampai 2026 yang menunjukkan selisih jumlah perpindahan per koin bitcoin per tahun dibandingkan dengan koin seusia pada 2013–16, menurut ukuran koin. Koin di bawah 0,01 bitcoin berada di atas nol sejak 2018, dengan selisih sekitar +0,18 kali per koin per tahun pada 2023–25; koin yang lebih besar tetap mendekati atau berada di bawah nol."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Selisih antara yang sebenarnya dan yang dilakukan koin” does not identify the two rates or make the direction of subtraction explicit. Coins are not actors performing the comparison activity.",
+   "fix": "Jumlah perpindahan per koin per tahun: angka aktual dikurangi angka untuk koin seusia pada 2013–16."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 58,
+   "problem": "“Kosong: 2026” can imply that 2026 has no data instead of identifying the marker used for a partial year.",
+   "fix": "Penanda tanpa isian: 2026, tahun yang belum penuh. Area berarsir: tahun-tahun yang dibandingkan."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "“Koin yang lebih tua saja akan menjelaskan” reads as a future explanation rather than a result conditional on keeping spending rates by age at their 2013–16 levels. The following range also lacks an explicit subject.",
+   "fix": "Jika koin pada tiap usia dibelanjakan sesering pada 2013–16, perubahan komposisi usia saja diperkirakan menjelaskan sekitar separuh penurunan, dengan kemungkinan antara dua perlima dan hampir seluruh penurunan."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Hanya usia” names a variable but omits the change in the age mix that this comparison isolates.",
+   "fix": "Perubahan komposisi usia saja"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“Membawa serta kebiasaan masa itu” does not make clear that the choice of comparison period incorporates that period's habits into the comparison.",
+   "fix": "Perbandingan dengan 2013–16 menjadikan kebiasaan pada masa itu bagian dari tolok ukur."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 78,
+   "problem": "“Rantai” is the first use of the shortened term, but the text has not identified it as the blockchain. An ordinary reader has no clear referent for what does not show the holding period.",
+   "fix": "Replace “dan rantai tidak menunjukkan” with “dan rantai blok (blockchain) Bitcoin tidak menunjukkan”."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 83,
+   "problem": "“Apakah kondisi biaya mengubah kapan koin itu bergerak?” asks whether fees cause the timing of movement to change. The English asks whether fee conditions change when the coins move.",
+   "fix": "Dalam jenis transaksi apa koin kecil lebih sering dibelanjakan daripada sebelumnya, dan apakah kondisi biaya berubah saat koin itu dipindahkan?"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 88,
+   "problem": "“Transaksi berikutnya” can mean the immediately next transaction. “A later one” means whichever subsequent transaction consumes that output, not necessarily the next one.",
+   "fix": "Replace “dihabiskan utuh oleh transaksi berikutnya” with “dipakai seluruhnya oleh transaksi lain yang terjadi kemudian”."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 89,
+   "problem": "“Bitcoin berpindah tangan” uses a person-to-person expression with bitcoin as the subject. In this question it describes the outside definition, not the study's measurement of coin movement.",
+   "fix": "Apakah ini sama dengan angka <dfn>velositas</dfn> (seberapa cepat orang saling memindahtangankan bitcoin) yang saya lihat di tempat lain?"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 91,
+   "problem": "“Tidak lagi” adds “no longer,” implying that people had previously been holding bitcoin longer. The English does not make that claim.",
+   "fix": "Apakah ini berarti orang tidak memegang bitcoin lebih lama?"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 92,
+   "problem": "“Koin pada setiap usia yang dibelanjakan lebih jarang” makes the second component a frequency claim. Here the unresolved breakdown is of the slowdown measured by amount of bitcoin.",
+   "fix": "Untuk koin yang sudah ada, hasil ini belum dapat menentukan seberapa besar perlambatan berasal dari bertambahnya usia koin dan seberapa besar berasal dari berkurangnya jumlah bitcoin yang dibelanjakan dari koin pada tiap usia."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 98,
+   "problem": "“Revisi berikutnya akan diterbitkan” presupposes a next revision. The English gives a publication policy if a later revision occurs.",
+   "fix": "Jika ada revisi lagi, revisi itu akan diterbitkan sebagai versi baru bertanggal, dan versi ini tetap disimpan."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 101,
+   "problem": "The bracketed translation of the cited title omits “In 2014–25” and turns the title's broader “were spent more” into a frequency claim. The untranslated link text does not supply the missing meaning for Indonesian readers.",
+   "fix": "[Pada 2014–25, tingkat pembelanjaan koin bitcoin besar lebih tinggi, tetapi belakangan selisihnya mengecil]"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Seberapa banyak setiap ukuran koin bergerak” says that each size itself moves. The other study measures the movement of coins in each size group.",
+   "fix": "Studi itu mengukur tingkat pergerakan koin pada setiap kelompok ukuran"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 104,
+   "problem": "“Studi-studi kami sebelumnya yang belum diuji” can attach the limitation to the earlier studies themselves. What no study has tested is the proposed links.",
+   "fix": "Belum ada studi yang menguji kemungkinan keterkaitan antara hasil ini dan studi-studi kami sebelumnya. Setiap keterkaitan itu diajukan sebagai pertanyaan, bukan temuan, dan masuk dalam daftar studi mendatang kami."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 105,
+   "problem": "“Naiknya seberapa banyak ukuran koin terkecil bergerak” is hard to parse and makes the size category, rather than the coins in it, the thing that moves. The bracketed title also omits 2014–25 and narrows “spent more” to frequency.",
+   "fix": "Apakah peningkatan pergerakan pada kelompok koin berukuran paling kecil setelah 2022 mencerminkan perubahan yang sama dengan lebih seringnya koin kecil dibelanjakan daripada yang diperkirakan berdasarkan usianya? <span class=\"muted\">Bersama studi <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Pada 2014–25, tingkat pembelanjaan koin bitcoin besar lebih tinggi, tetapi belakangan selisihnya mengecil].</span>"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 118,
+   "problem": "“÷ nilai itu” most readily points back to the value spent, which is the numerator. The denominator is the total value of the outputs present at the start of the quarter.",
+   "fix": "4 × nilai yang dibelanjakan selama kuartal dari output yang sudah ada pada awal kuartal ÷ nilai total output yang sudah ada pada awal kuartal."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 118,
+   "problem": "In “memuat 352.633 BTC yang sudah dibelanjakan dan melebihi penerbitan terjadwal,” the second verb can attach to 352.633 BTC. It is each published stock total that exceeds scheduled issuance, not the amount erroneously included.",
+   "fix": "sehingga setiap total persediaan yang diterbitkan sejak 2010 masih mencakup 352.633 BTC yang sudah dibelanjakan dan, akibatnya, total tersebut melebihi jumlah bitcoin yang semestinya telah diterbitkan menurut jadwal"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 118,
+   "problem": "“Pendamping yang dikoreksi loader” makes the loader the agent of correction. The companion calculation uses a correction to the loader.",
+   "fix": "versi pendamping dengan koreksi pada loader, yang mengurangkan nilai yang telah dibelanjakan pada 2009, menghasilkan"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 118,
+   "problem": "“1.000 sats” is the first use of the unit, with no gloss. The definition much later on the page does not help a reader place this threshold here.",
+   "fix": "untuk output sebesar 1.000 sats atau lebih (satu sat adalah seperseratus juta dari satu bitcoin)"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 118,
+   "problem": "“Berkas yang persis” does not explain what is exact about the files that replaced the approximation: they record which outputs were present at each quarter start.",
+   "fix": "dan proksi itu digantikan dengan berkas data yang mencatat secara tepat output mana yang sudah ada pada awal setiap kuartal."
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 118,
+   "problem": "“Selisih dengan yang lebih besar dari dua ukuran lainnya” can mean the gap to the physically larger class. The comparator is the greater residual of the other two size classes.",
+   "fix": "output di bawah 0,01 BTC +0,18, dengan selisih +0,22 (+0,14 sampai +0,33) terhadap residu tertinggi di antara dua kelas ukuran lainnya"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 120,
+   "problem": "“Output yang lebih besar tidak dapat dibedakan dari nol” appears to compare the outputs themselves with zero. It is the spending result for the larger-output groups that is not distinguishable from zero.",
+   "fix": "hasil untuk kelompok output yang lebih besar tidak dapat dibedakan dari nol"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 120,
+   "problem": "“Penuaan usia” and “kecepatan nilai” obscure which measured result is unresolved: the contribution of the changing coin-age mix to the decline in value-based spending velocity.",
+   "fix": "kedua hasil berbasis nilai belum terjawab (perubahan komposisi usia koin menjelaskan sekitar separuh penurunan kecepatan pembelanjaan berdasarkan nilai, dengan interval yang membentang dari jauh di bawah hingga jauh di atas separuh; dengan komposisi usia tetap, kecepatannya sekitar 18% lebih rendah, dengan interval yang melintasi ambang 25%)"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 120,
+   "problem": "“H3 lolos hanya menunjukkan” adds an exclusive “only” to what passing shows. The English states what passing shows and then gives the separate limitation that the threshold was not independent.",
+   "fix": "Jadi, lolosnya H3 menunjukkan bahwa perkiraan tersebut tetap di atas ambang yang dipilih setelah perkiraan eksplorasi itu diketahui; ambang tersebut tidak independen dari perkiraan itu."
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 121,
+   "problem": "“Selisih antara yang sebenarnya dan hanya usia” does not specify the sign of the residual. The English defines it as actual minus the prediction from aging alone.",
+   "fix": "“Residu” adalah angka aktual dikurangi angka yang diprediksi dari perubahan komposisi usia saja."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 125,
+   "problem": "“Penanda coinbase” is the first use of “coinbase” without a gloss, leaving one of the validation grouping criteria unexplained.",
+   "fix": "penanda coinbase (penanda apakah output berasal dari transaksi yang membayarkan imbalan blok)"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 125,
+   "problem": "“2.776 kunci berbeda” can mean there are 2.776 distinct keys rather than that the two sources disagree for 2.776 keys.",
+   "fix": "dan hasil kedua sumber tidak cocok pada 2.776 kunci (kolom <code>validation_ok</code> pada pemindaian menghitung perbedaan; itu bukan tanda lolos)"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 125,
+   "problem": "“Kesalahan loader 2009” can read as an error in a loader from 2009. The error was the failure to deduct spends made in 2009.",
+   "fix": "pemeriksaan itu, yang dilakukan setelah penerbitan, menemukan bahwa loader tidak mengurangkan nilai yang telah dibelanjakan pada 2009"
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 127,
+   "problem": "“Sebenarnya hanya sembilan” says there are actually only nine specifications. There are 27, effectively equivalent to nine because varying the minimum size barely changes the results.",
+   "fix": "Ukuran minimum nyaris tidak berpengaruh, sehingga secara praktis ke-27 spesifikasi itu setara dengan sembilan; semuanya merupakan perkiraan titik, bukan uji interval atau replikasi independen."
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 130,
+   "problem": "“Memberi catatan” means adding a comment, not qualifying the finding itself. The sentence gives the conditions under which a finding's status can change.",
+   "fix": "Statusnya hanya berubah jika bukti yang muncul kemudian mereplikasi temuan, memperjelas batas berlakunya, atau membantahnya; laporan ini tidak pernah ditulis ulang."
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 131,
+   "problem": "“Yang lebih besar dari dua kelas ukuran lainnya” suggests the physically larger class. The +0.22 gap is measured against the higher result of the two other classes.",
+   "fix": "selisih terhadap hasil tertinggi di antara dua kelas ukuran lainnya adalah +0,22 (+0,14 sampai +0,33)."
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 135,
+   "problem": "“Menentukan tanggal output pada awal bin ... bukan tepat pada awal kuartal, menggeser porsi usia dari 0,74 ... menjadi 0,54” reads as though adopting the proxy lowered the estimate. The correction history establishes the reverse: replacing the proxy lowered the estimated share of the decline explained by aging. “Porsi usia” also leaves the denominator unidentified.",
+   "fix": "Ketika proksi tanggal awal bin 1.000 blok diganti dengan penentuan yang tepat atas output yang sudah ada pada awal kuartal, porsi penurunan yang dijelaskan oleh perubahan komposisi usia turun dari 0,74 (didukung) menjadi 0,54 (belum terjawab): penafsiran ekonomi atas hasil berbasis nilai bergantung pada pilihan pengukuran ini."
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 137,
+   "problem": "“Menunjukkan bahwa” strengthens “suggests” to “shows,” overstating the evidence that most on-chain movement is of this kind.",
+   "fix": "Penelitian yang menelusuri koin hingga ke bursa memberi indikasi bahwa sebagian besar pergerakan di rantai termasuk jenis ini:"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 145,
+   "problem": "“Hazard dasar dan komposisi menggabungkan persediaan dan pembelanjaan” obscures how the reference parameters are calculated. The parenthetical after “pita yang lebih muda berikutnya” also makes 8+ years sound like the donor band, although it is the oldest band in the primary grouping.",
+   "fix": "<b>Parameter acuan:</b> hazard dan komposisi usia periode dasar dihitung dengan menggabungkan data persediaan dan pembelanjaan dari semua kuartal dalam periode dasar. Kelompok usia yang memuat kurang dari 0,5% persediaan periode dasar menggunakan hazard dari kelompok usia yang tepat di bawahnya. Dalam pengelompokan utama, kelompok yang menggunakan hazard dari kelompok lain itu adalah kelompok 8+ tahun. Jika suatu kelompok usia tidak memiliki persediaan pada suatu kuartal, hazard-nya pada kuartal itu adalah nol."
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 150,
+   "problem": "In “Setiap output dicatat menurut bin ... dipecah,” the object being split is unclear. The bins are split at quarter boundaries; individual outputs are not split.",
+   "fix": "Setiap output dicatat menurut bin 1.000 blok tempat output itu dibuat, ukurannya, dan kuartal ketika output itu dibelanjakan. Bin tersebut dipecah tepat pada setiap awal kuartal kalender."
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 151,
+   "problem": "“Memang berada di luar ukuran ini” does not explicitly retain “by design,” the fact that spending from later-created outputs is deliberately excluded by the definition of the measure.",
+   "fix": "dan pembelanjaan dari output yang dibuat setelah awal kuartal, yang sengaja tidak dicakup dalam ukuran ini."
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 152,
+   "problem": "“Pendamping yang dikoreksi loader” reverses what was corrected. The companion incorporates a correction to the loader.",
+   "fix": "versi pendamping dengan koreksi pada loader"
+  },
+  {
+   "id": "F49",
+   "severity": "critical",
+   "segment": 161,
+   "problem": "“Titiknya” does not identify the statistic used for the robustness criterion: the point estimate, not an interval bound.",
+   "fix": "Kokoh jika perkiraan titiknya ≥ 0,5 pada sedikitnya 18 dari 27 spesifikasi"
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 165,
+   "problem": "“Hanya titik” does not say that 27/27 refers only to point estimates, not to interval results.",
+   "fix": "0,82 (0,68–0,99); 27/27 (hanya berdasarkan perkiraan titik); <b>belum terjawab</b>"
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 170,
+   "problem": "“Laju pembelanjaan tahunan” does not distinguish an annualised quarterly rate from a rate measured over a full year, and “dibelanjakan” alone is a verb rather than the quantity in the numerator.",
+   "fix": "dan laju pembelanjaan yang disetahunkan h<sub>a</sub> = 4 × jumlah yang dibelanjakan<sub>a</sub> ÷ s<sub>a</sub>:"
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 175,
+   "problem": "“Hanya usia” does not identify the changing age mix and can be confused with the age-fixed comparison next to it.",
+   "fix": "Perubahan komposisi usia saja"
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 180,
+   "problem": "“Laju kuartalan yang dihitung setahun” can mean quarterly rates calculated over a full year. The figures are averages of rates calculated for each quarter and then annualised.",
+   "fix": "Angka untuk tiap periode adalah rata-rata laju kuartalan yang disetahunkan, bukan hasil mengikuti satu persediaan selama setahun."
+  },
+  {
+   "id": "F54",
+   "severity": "major",
+   "segment": 184,
+   "problem": "“Keanggotaan awal kuartal” leaves it unclear what is assigned to what. The review point concerns which outputs belong in the starting stock.",
+   "fix": "tinjauan eksternal study-16-v1-r1 (17 temuan; temuan 11: penentuan output yang sudah ada pada awal kuartal)"
+  },
+  {
+   "id": "F55",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“Tinjauan metode AI eksternal” can be read as a review of external AI methods, rather than an outside AI review of the study's methods. This changes who conducted the review.",
+   "fix": "tinjauan AI eksternal atas metode studi dan pemeriksaan terpisah oleh tim merah (red team), yang sama-sama menelaah data yang dikoreksi, kode pemindaian, dan hasil uji ulang"
+  },
+  {
+   "id": "F56",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“Memuat 352.633 BTC (2.887 output) yang sudah dibelanjakan dan melebihi penerbitan terjadwal” makes it possible to read the erroneously included amount as exceeding issuance. It is the published stock total that exceeds issuance.",
+   "fix": "sehingga setiap total persediaan yang diterbitkan sejak 2010 masih mencakup 352.633 BTC (2.887 output) yang sudah dibelanjakan dan, akibatnya, total tersebut melebihi jumlah bitcoin yang semestinya telah diterbitkan menurut jadwal."
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Pendamping yang dikoreksi loader” makes the loader the agent of correction. The published companion incorporates a correction to the loader.",
+   "fix": "versi pendamping dengan koreksi pada loader (data dan keluaran) diterbitkan bersamanya"
+  },
+  {
+   "id": "F58",
+   "severity": "critical",
+   "segment": 185,
+   "problem": "“Paparan kuartal terakhir berakhir tiga hari sebelum pembelanjaannya” says the exposure ended before spending took place. The three-day discrepancy is between the end of the exposure period and the cutoff for counted spends.",
+   "fix": "dan bahwa periode yang dipakai untuk menghitung laju kuartal terakhir berakhir tiga hari sebelum batas akhir pencatatan pembelanjaannya."
+  },
+  {
+   "id": "F59",
+   "severity": "critical",
+   "segment": 188,
+   "problem": "After a figure explicitly measured in bitcoin, “nilai yang dibelanjakan dalam setahun bergeser dari 0,99 ke 1,01” can be read as another absolute amount. These figures are rates relative to the value of the existing stock.",
+   "fix": "dan rasio nilai yang dibelanjakan dalam setahun terhadap total nilai koin yang sudah ada berubah dari 0,99 menjadi 1,01 pada 2016–17 dan dari 0,63 menjadi 0,64 pada 2023–25."
+  },
+  {
+   "id": "F60",
+   "severity": "critical",
+   "segment": 192,
+   "problem": "“Sebagian besar persediaan” means most of the stock. “Much of the stock” says a substantial portion, without claiming a majority.",
+   "fix": "karena sebagian besar translates too strongly here; use “karena bagian yang cukup besar dari persediaan berada pada perantara”."
+  },
+  {
+   "id": "F61",
+   "severity": "major",
+   "segment": 192,
+   "problem": "“Output awal-kuartal” can mean outputs created at quarter start; the study covers eligible outputs already present then. “Penanggalan usia” also obscures that the sensitivity is to how the outputs are dated.",
+   "fix": "Replace “kecepatan output awal-kuartal yang memenuhi syarat” with “kecepatan pembelanjaan output yang memenuhi syarat dan sudah ada pada awal kuartal”, and “pengelompokan dan penanggalan usia” with “pengelompokan menurut usia dan penentuan tanggal pembuatan output”."
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 195,
+   "problem": "“Bitcoin makin jarang berpindah tangan” uses a person-to-person expression with bitcoin as the subject. “Laporan itu membacanya sebagai orang yang menahan bitcoin mereka” also makes it unclear that continued holding is the report's interpretation, not something measured here.",
+   "fix": "Replace the opening sentence with “Anda mungkin pernah membaca bahwa orang makin jarang memindahtangankan bitcoin.” Replace “Laporan itu membacanya sebagai orang yang menahan bitcoin mereka” with “Laporan itu menafsirkan angka tersebut sebagai tanda bahwa orang tetap memegang bitcoin mereka”."
+  },
+  {
+   "id": "F63",
+   "severity": "major",
+   "segment": 196,
+   "problem": "“Transaksi berikutnya” can imply the immediately next transaction. “Pertanyaan kedua bisa memperlambat keadaan” then makes the question itself the cause of the slowdown, instead of the changing age mix it asks about.",
+   "fix": "Replace “dihabiskan utuh oleh transaksi berikutnya” with “dipakai seluruhnya oleh transaksi lain yang terjadi kemudian”. Replace “sehingga pertanyaan kedua bisa memperlambat keadaan” with “sehingga bertambahnya usia koin secara keseluruhan bisa memperlambat pergerakan bitcoin”."
+  },
+  {
+   "id": "F64",
+   "severity": "major",
+   "segment": 198,
+   "problem": "The heading “Koin kecil” does not identify bitcoin. Read on its own, it can be taken as a finding about small-denomination currency generally.",
+   "fix": "Koin bitcoin bernilai kecil lebih sering dibelanjakan daripada dulu"
+  },
+  {
+   "id": "F65",
+   "severity": "critical",
+   "segment": 201,
+   "problem": "“Di depan yang lebih besar dari dua ukuran lainnya” points readers to the larger coin size. The comparator is whichever of the other two size groups had the higher result.",
+   "fix": "(hasil koin kecil lebih tinggi +0,22 per tahun daripada hasil tertinggi di antara dua kelompok ukuran lainnya, dengan rentang +0,14 sampai +0,33)"
+  },
+  {
+   "id": "F66",
+   "severity": "critical",
+   "segment": 201,
+   "problem": "In the four-quarter counterfactual, “hasilnya belum jelas” presents the unresolved result without marking it as the outcome under that alternative. The English keeps both the bound and the verdict conditional.",
+   "fix": "Jika rentangnya dihitung dari blok empat kuartal, bukan dua, batas bawahnya akan menjadi 0,042 dan hasilnya akan tergolong belum terjawab."
+  },
+  {
+   "id": "F67",
+   "severity": "major",
+   "segment": 201,
+   "problem": "“Koin kecil berperilaku berbeda” gives the coins behaviour. The observation is about their pattern of movement, not the behaviour or motives of anyone moving them.",
+   "fix": "Ini menunjukkan bahwa pola perpindahan koin kecil berbeda. Ini tidak menunjukkan penyebabnya."
+  },
+  {
+   "id": "F68",
+   "severity": "critical",
+   "segment": 234,
+   "problem": "“Apakah koin seusia dibelanjakan lebih jarang” makes the second counterfactual a frequency measure. In this comparison the age mix is fixed to see whether the amount of bitcoin spent relative to the stock fell.",
+   "fix": "Perbandingan itu menunjukkan apakah, pada komposisi usia yang sama, jumlah bitcoin yang dibelanjakan relatif terhadap persediaannya lebih kecil daripada sebelumnya."
+  },
+  {
+   "id": "F69",
+   "severity": "major",
+   "segment": 239,
+   "problem": "The standalone chart title “Bertambahnya usia koin ... penurunan pembelanjaan” does not identify bitcoin or tell the reader what declined.",
+   "fix": "Bertambahnya usia koin bitcoin bisa menjelaskan 37% sampai 60% penurunan jumlah bitcoin yang dibelanjakan"
+  },
+  {
+   "id": "F70",
+   "severity": "major",
+   "segment": 240,
+   "problem": "“Porsi penurunan ... usia koin” leaves the standalone subtitle without a named subject or a clear quantity that declined.",
+   "fix": "Porsi penurunan jumlah bitcoin yang dibelanjakan yang bisa dijelaskan oleh bertambahnya usia koin, dalam 27 pengelompokan"
+  },
+  {
+   "id": "F71",
+   "severity": "major",
+   "segment": 253,
+   "problem": "“Tiga ukuran koin minimum, yang nyaris tidak berbeda” says the three minimum size thresholds are almost identical. What barely differs is the result when the minimum threshold is varied.",
+   "fix": "setiap titik mewakili satu putaran (dengan tiga pilihan periode awal dan tiga pilihan ukuran minimum koin; variasi ukuran minimum hampir tidak mengubah hasil)"
+  },
+  {
+   "id": "F72",
+   "severity": "major",
+   "segment": 256,
+   "problem": "“Dijelaskan oleh usia saja” omits the aging of the stock and can be read as the effect of the age of an individual coin.",
+   "fix": "Porsi terendah yang dijelaskan oleh perubahan komposisi usia saja"
+  },
+  {
+   "id": "F73",
+   "severity": "critical",
+   "segment": 266,
+   "problem": "“Koin lama dibelanjakan lebih sering” states a frequency result and does not name bitcoin in the heading. The following evidence is about the share of bitcoin in older coins spent per year.",
+   "fix": "Porsi bitcoin yang dibelanjakan dari koin berusia lebih tua lebih besar daripada dulu"
+  },
+  {
+   "id": "F74",
+   "severity": "critical",
+   "segment": 267,
+   "problem": "“Koin yang lebih tua dibelanjakan lebih sering” claims greater frequency. The 2% and 22% figures measure how much of the bitcoin in those coins was spent per year, not how frequently individual coins were spent.",
+   "fix": "Ada satu pola deskriptif lain yang bukan bagian dari uji: porsi bitcoin yang dibelanjakan dari koin berusia lebih tua lebih besar daripada dulu. Dari koin berusia empat sampai delapan tahun, sekitar 2% bitcoinnya dibelanjakan per tahun selama 2013–16 dan sekitar 22% selama 2022–25 (periode ini sedikit berbeda dari periode yang diuji)."
+  },
+  {
+   "id": "F75",
+   "severity": "critical",
+   "segment": 268,
+   "problem": "“Lebih sering ... lebih jarang” makes the two comparisons about frequency. The chart compares the annual share of bitcoin value spent for each age group.",
+   "fix": "Porsi yang dibelanjakan dari bitcoin yang tidak berpindah selama bertahun-tahun lebih besar daripada dulu, tetapi masih lebih kecil daripada porsi bitcoin baru yang dibelanjakan"
+  },
+  {
+   "id": "F76",
+   "severity": "major",
+   "segment": 269,
+   "problem": "“Koin yang sudah menunggu” makes the coins agents that waited. The time variable is how long they had gone unspent.",
+   "fix": "Porsi bitcoin yang dibelanjakan dalam setahun dari koin yang sebelumnya tidak dibelanjakan selama empat sampai delapan tahun"
+  },
+  {
+   "id": "F77",
+   "severity": "critical",
+   "segment": 286,
+   "problem": "“Makin rendah berarti makin jarang dibelanjakan” tells readers that the vertical position measures frequency. It measures the share of bitcoin value spent per year.",
+   "fix": "Dari kiri ke kanan, usia koin makin tinggi; makin rendah posisi garis, makin kecil porsi bitcoin yang dibelanjakan dalam setahun."
+  },
+  {
+   "id": "F78",
+   "severity": "major",
+   "segment": 299,
+   "problem": "The repeated chart title “Koin kecil berusia dua tahun ...” again fails to identify bitcoin.",
+   "fix": "<b>Koin bitcoin bernilai kecil yang berusia dua tahun kini lebih sering dibelanjakan daripada pada 2013–16.</b>"
+  },
+  {
+   "id": "F79",
+   "severity": "critical",
+   "segment": 300,
+   "problem": "“Koin yang lebih tua saja akan menjelaskan” presents the estimate as a future explanation before giving the condition separately. The approximate half is a model result under unchanged spending rates by age.",
+   "fix": "Jika koin pada tiap usia dibelanjakan sesering pada 2013–16, perubahan komposisi usia saja diperkirakan menjelaskan sekitar separuh penurunan (rentang 39% sampai 96%)."
+  },
+  {
+   "id": "F80",
+   "severity": "critical",
+   "segment": 302,
+   "problem": "“Pembelanjaan yang lebih jarang pada setiap usia” changes the second explanation from less bitcoin spent at each age to a lower frequency. The sentence explicitly concerns the amount of bitcoin moving.",
+   "fix": "Untuk jumlah bitcoin yang bergerak, hasilnya sejalan dengan dua penjelasan: koin bertambah tua dan jumlah bitcoin yang dibelanjakan dari koin pada tiap usia berkurang. Bukti yang ada belum dapat menentukan besarnya kontribusi masing-masing."
+  },
+  {
+   "id": "F81",
+   "severity": "critical",
+   "segment": 310,
+   "problem": "“Menurunkannya menjadi separuh yang belum terjawab” attaches the unresolved verdict to “half” and does not clearly distinguish the revised estimate from the classification.",
+   "fix": "Putaran pertama menunjukkan bahwa sebagian besar perlambatan berasal dari bertambahnya usia koin. Setelah dihitung secara tepat koin mana yang sudah ada pada setiap awal periode, perkiraan porsi tersebut turun menjadi sekitar separuh dan hasilnya tergolong belum terjawab."
+  },
+  {
+   "id": "F82",
+   "severity": "major",
+   "segment": 331,
+   "problem": "“Pendamping yang dikoreksi loader” suggests the loader corrected the companion, rather than the companion incorporating the loader correction.",
+   "fix": "versi pendamping dengan koreksi pada loader (nilai yang dibelanjakan pada 2009 dikurangkan; versi 2.1) beserta keluarannya"
+  },
+  {
+   "id": "F83",
+   "severity": "major",
+   "segment": 333,
+   "problem": "“Pada pendamping yang dikoreksi loader” misidentifies what was corrected and leaves it unclear that the script runs on the companion's data.",
+   "fix": "pada data versi pendamping dengan koreksi pada loader"
+  },
+  {
+   "id": "F84",
+   "severity": "critical",
+   "segment": 335,
+   "problem": "“Tidak menunjukkan urutannya” means the timestamp does not show the order at all. The English makes the narrower evidentiary claim that it does not prove the order.",
+   "fix": "sehingga cap waktu itu tidak membuktikan urutan tersebut."
+  },
+  {
+   "id": "F85",
+   "severity": "major",
+   "segment": 352,
+   "problem": "“Kesalahan loader 2009” can be read as an error in a loader from 2009. The defect was that spending in 2009 was not deducted.",
+   "fix": "keduanya menemukan bahwa loader tidak mengurangkan nilai yang dibelanjakan pada 2009"
+  },
+  {
+   "id": "F86",
+   "severity": "critical",
+   "segment": 354,
+   "problem": "“Belum selesai” can imply that the reconciliation has started. “Jika ada hal material yang berubah” also loses the specific trigger for a new version: a material change resulting from that reconciliation.",
+   "fix": "Belum dilakukan. Jika rekonsiliasi itu menghasilkan perubahan yang substantif, versi baru akan diterbitkan."
+  },
+  {
+   "id": "F87",
+   "severity": "major",
+   "segment": 360,
+   "problem": "“Kecepatan pembelanjaan nilai” reads like the speed of spending value, rather than a spending measure calculated by value and distinguished from the count measure.",
+   "fix": "<a href=\"/methods/measures/#value-velocity-existing-stock\">Kecepatan pembelanjaan persediaan yang sudah ada berdasarkan nilai</a> <span class=\"muted\">(versi 1)</span>"
+  },
+  {
+   "id": "F88",
+   "severity": "major",
+   "segment": 361,
+   "problem": "“Kecepatan pembelanjaan hitungan” does not tell readers what is counted or distinguish this measure clearly from the value-based one.",
+   "fix": "<a href=\"/methods/measures/#count-velocity-existing-stock\">Kecepatan pembelanjaan persediaan yang sudah ada berdasarkan jumlah koin</a> <span class=\"muted\">(versi 1)</span>"
+  }
+ ],
+ "could_not_verify": [
+  "The rendered axes are not supplied. In segments 270, 278, and 286, the English “jumps by ten” is ambiguous between an additive increment and a tenfold step. The Indonesian “melompat sepuluh” does not resolve this; the rendered scale or chart data are needed before choosing the wording.",
+  "The exact Indonesian headings referenced in segments 182 and 234 could not be checked. The heading for “What survives the alternatives” is not included, and the quoted chart title “Older coins explain part of the slowdown” does not match a supplied English title verbatim.",
+  "The official Indonesian title of the related study cited in segments 101 and 105 is not supplied. The proposed bracketed wording restores the meaning of the English title; it could not be checked against the target page's published title."
+ ],
+ "responses": {},
+ "carried_over": [
+  {
+   "from_translation_sha256": "fe57d2326e7dd45921a00017f96cc6b426c4804bdb204ad03ccbcbbe07e22ea0",
+   "date": "2026-12-23",
+   "segments": 2,
+   "delta": [
+    124,
+    201
+   ],
+   "reason": "Added a sentence: the H3 bound also moves with the random draws"
+  }
+ ]
+}

@@ -1,12 +1,12 @@
 # Outside review of 2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.04.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-24, about $0.03.
 
-The research summary preserves the finding and its main limits. The video alt text should describe the chart, and the description repeats a caveat.
+The description’s finding and caveat match the study. The title needs context, and the opening does not use the requested comparison or expectation.
 
 ## Findings
 
-- **F1** (major, rule 5, YouTube video alt text): The alt text mentions “the study's key chart” but does not say what the chart shows or give its period.  
-  Fix: Add: “Bar chart by year, 2015 to 2025: how much more often coins on Bitcoin were spent at about an hour old than nearby ages predict.”
-- **F2** (minor, rule 0, YouTube part 1): “Bitcoin's record cannot show whether anyone did: it shows coins, not people” repeats the following limit paragraph.  
-  Fix: Change the sentence to: “No rule of Bitcoin ever required it.”
+- **F1** (major, rule 8, YouTube video title): “After an hour” does not say what starts the hour, so the question does not fully stand alone.  
+  Fix: Were Bitcoin coins spent more often about an hour after arriving than just before or after?
+- **F2** (minor, rule 0, YouTube part 1): “From 2015 to 2018” opens directly with the finding rather than an everyday comparison or an expectation and its turn.  
+  Fix: Add before the finding: “Picture parcels leaving a warehouse. For years, more leave three days after they arrive than after two days or four.”

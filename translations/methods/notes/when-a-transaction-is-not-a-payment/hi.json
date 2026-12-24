@@ -9,8 +9,8 @@
   },
   {
    "kind": "description",
-   "en": "Why on-chain outputs are not payments: change, batching, consolidation and self-transfers, how they distort Bitcoin measures, and how our studies handle them.",
-   "tr": "ऑन-चेन आउटपुट भुगतान क्यों नहीं हैं: चेंज, बैचिंग, समेकन और स्व-हस्तांतरण, ये Bitcoin के मापों को कैसे बिगाड़ते हैं, और हमारे अध्ययन इन्हें कैसे संभालते हैं।"
+   "en": "Why amounts on Bitcoin&#x27;s public record are not payments: one transaction can pay many people, send money back to its sender, or just move your own coins.",
+   "tr": "Bitcoin के रिकॉर्ड की राशियाँ भुगतान क्यों नहीं हैं: एक लेनदेन कई लोगों को भुगतान कर सकता है, भेजने वाले को ही लौटा सकता है, या बस आपके ही सिक्के हिला सकता है।"
   },
   {
    "kind": "text",
@@ -44,8 +44,8 @@
   },
   {
    "kind": "text",
-   "en": "The Bitcoin chain records transactions and outputs, not payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from on-chain data inherits this gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
-   "tr": "Bitcoin चेन लेनदेन और आउटपुट दर्ज करती है, भुगतान नहीं। एक भुगतान दो आउटपुट बना सकता है, एक लेनदेन सौ लोगों को भुगतान कर सकता है, और कई लेनदेन किसी को भी भुगतान नहीं करते। ऑन-चेन डेटा से बना हर माप में यह अंतर बना रहता है, इसलिए जहाँ दूसरे \"भुगतान\" या \"लोग\" कह सकते हैं, वहाँ हमारे अध्ययन \"आउटपुट\" और \"लेनदेन\" कहते हैं। यह नोट हमारे अध्ययन <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ bitcoin में आँका जाता है, या सब कुछ डॉलर में?] के प्रकाशित डेटा का उपयोग करके बताता है कि ऐसा क्यों है।"
+   "en": "Bitcoin's record lists transactions and the separate amounts they create, which we call outputs or coins. It does not list payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from this record inherits the gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
+   "tr": "Bitcoin का रिकॉर्ड लेनदेन और उनसे बनने वाली अलग-अलग राशियाँ सूचीबद्ध करता है, जिन्हें हम आउटपुट या सिक्के (बिटकॉइन के अलग-अलग हिस्से) कहते हैं। वह भुगतान सूचीबद्ध नहीं करता। एक भुगतान दो आउटपुट बना सकता है, एक लेनदेन सौ लोगों को भुगतान कर सकता है, और कई लेनदेन किसी को भी भुगतान नहीं करते। इस रिकॉर्ड से बना हर माप यह अंतर साथ लेकर चलता है, इसलिए हमारे अध्ययन \"आउटपुट\" और \"लेनदेन\" कहते हैं, वहाँ जहाँ दूसरे \"भुगतान\" या \"लोग\" कह सकते हैं। यह नोट हमारे अध्ययन <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या कुछ bitcoin में आँका जाता है, या सब कुछ डॉलर में?] के प्रकाशित डेटा के सहारे बताता है कि ऐसा क्यों है।"
   },
   {
    "kind": "text",
@@ -65,7 +65,7 @@
   {
    "kind": "text",
    "en": "<b>Change.</b> Inputs are spent whole. To pay 30,000 sats from a 100,000-sat coin, a wallet creates two outputs: 30,000 to the recipient and the remainder, minus the fee, back to itself. One payment may be intended, but the chain records two outputs and cannot identify which, if either, represents a payment.",
-   "tr": "<b>चेंज।</b> इनपुट पूरे खर्च होते हैं। 100,000 sats के एक सिक्के से 30,000 sats चुकाने के लिए वॉलेट दो आउटपुट बनाता है: 30,000 पाने वाले के लिए और शेष राशि, शुल्क घटाकर, वापस खुद के लिए। हो सकता है एक ही भुगतान का इरादा हो, पर चेन दो आउटपुट दर्ज करती है और यह नहीं बता सकती कि उनमें से कौन सा, यदि कोई है, भुगतान को दर्शाता है।"
+   "tr": "<b>चेंज।</b> इनपुट पूरे खर्च होते हैं। 100,000 sats के एक सिक्के से 30,000 sats चुकाने के लिए वॉलेट दो आउटपुट बनाता है: 30,000 पाने वाले के लिए और शेष राशि, शुल्क घटाकर, वापस खुद के लिए। हो सकता है एक ही भुगतान का इरादा हो, पर चेन दो आउटपुट दर्ज करती है और यह नहीं बता सकती कि उनमें से कोई आउटपुट भुगतान को दर्शाता भी है या नहीं, और अगर हाँ, तो कौन सा।"
   },
   {
    "kind": "text",
@@ -155,12 +155,12 @@
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "हम अपने मापों में ऐसे अनुमानों का उपयोग नहीं करते, इसके दो कारण हैं। पहला, ये अनुमान ही हैं: आधुनिक वॉलेट इन्हें नाकाम करने के उपाय करते हैं, और वॉलेट सॉफ़्टवेयर बदलने के साथ इनकी त्रुटि दरें समय के साथ बदलती हैं, जो अपने आप में एक रुझान जोड़ देगा। दूसरा, कुछ नियम उत्तर को पहले से मान लेते हैं। जो अध्ययन यह पूछता है कि राशियाँ बिटकॉइन में राउंड फ़िगर में हैं या डॉलर में, वह ऐसा नियम नहीं अपना सकता जो भुगतान की पहचान इस आधार पर करे कि राशि राउंड फ़िगर में है या नहीं; नियम ही नतीजा तय कर देता। इसलिए अध्ययन चेंज समेत हर आउटपुट गिनता है, और साफ़ कहता है कि चेंज डॉलर में राउंड फ़िगर वाली राशि के आउटपुट के हिस्से को या बिटकॉइन में राउंड फ़िगर वाली राशि के आउटपुट के हिस्से को बदल सकता है, और डेटा से चेंज को अलग नहीं किया जा सकता।"
+   "tr": "हम अपने मापों में ऐसे अनुमानों का उपयोग नहीं करते, इसके दो कारण हैं। पहला, ये अनुमान ही हैं: आधुनिक वॉलेट इन्हें नाकाम करने के उपाय करते हैं, और वॉलेट सॉफ़्टवेयर बदलने के साथ इनकी त्रुटि दरें समय के साथ बदलती हैं, जो अपने आप में एक रुझान जोड़ देता। दूसरा, कुछ नियम उत्तर को पहले से मान लेते हैं। जो अध्ययन यह पूछता है कि राशियाँ बिटकॉइन में राउंड फ़िगर में हैं या डॉलर में, वह ऐसा नियम नहीं अपना सकता जो भुगतान की पहचान इस आधार पर करे कि राशि राउंड फ़िगर में है या नहीं; नियम ही नतीजा तय कर देता। इसलिए अध्ययन चेंज समेत हर आउटपुट गिनता है, और साफ़ कहता है कि चेंज डॉलर में राउंड फ़िगर वाली राशि के आउटपुट के हिस्से को या बिटकॉइन में राउंड फ़िगर वाली राशि के आउटपुट के हिस्से को बदल सकता है, और डेटा से चेंज को अलग नहीं किया जा सकता।"
   },
   {
    "kind": "text",
    "en": "This choice costs precision. A measured share describes outputs, a mix of payments, change and transfers, not the amounts people meant to pay. In return, the measure is the same in 2013 and in 2025, and nobody's assumptions are hidden inside it.",
-   "tr": "इस चुनाव की कीमत सटीकता है। एक मापा गया हिस्सा आउटपुट का वर्णन करता है, जो भुगतान, चेंज और हस्तांतरण का मिश्रण है, न कि उन राशियों का जो लोग चुकाना चाहते थे। बदले में 2013 और 2025 दोनों के लिए माप की परिभाषा एक ही है, और उसके भीतर किसी की धारणाएँ छिपी नहीं होतीं।"
+   "tr": "इस चुनाव से माप की सटीकता घटती है। एक मापा गया हिस्सा आउटपुट का वर्णन करता है, जो भुगतान, चेंज और हस्तांतरण का मिश्रण है, न कि उन राशियों का जो लोग चुकाना चाहते थे। बदले में 2013 और 2025 दोनों के लिए माप की परिभाषा एक ही है, और उसके भीतर किसी की धारणाएँ छिपी नहीं होतीं।"
   },
   {
    "kind": "text",
@@ -170,7 +170,7 @@
   {
    "kind": "text",
    "en": "We write <b>outputs</b> and <b>transactions</b>, never \"payments\" or \"people\", unless the evidence goes further than the chain does.",
-   "tr": "हम <b>आउटपुट</b> और <b>लेनदेन</b> लिखते हैं, कभी \"भुगतान\" या \"लोग\" नहीं, जब तक कि प्रमाण उससे आगे न जाए जितना चेन दिखाती है।"
+   "tr": "हम <b>आउटपुट</b> और <b>लेनदेन</b> लिखते हैं, कभी \"भुगतान\" या \"लोग\" नहीं, जब तक कि साक्ष्य उससे आगे न जाए जितना चेन दिखाती है।"
   },
   {
    "kind": "text",

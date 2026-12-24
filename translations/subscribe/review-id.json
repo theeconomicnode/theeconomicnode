@@ -1,0 +1,63 @@
+{
+ "page": "/subscribe/",
+ "lang": "id",
+ "translation_sha256": "fbf7ecd73cee59ab1648f5bf76607633b84ffcebb300c197cbbe36957976081e",
+ "source_sha256": "fa2996b2d2552f33866f3cf713bce6f358250d4a00a4cdf29878178a39daeb9e",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51871,
+ "tokens_in": 12274,
+ "tokens_out": 1477,
+ "cost_usd": 0.0393,
+ "usage": {
+  "prompt_tokens": 12274,
+  "completion_tokens": 1477,
+  "total_tokens": 13751,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1225,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to make clear that each study passes its own checks before publication and that the feed link should be added to a feed-reading app.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "In “Kami menerbitkan sebuah studi setelah lolos pemeriksaannya,” the omitted subject of “lolos” can be read as “kami.” The English makes clear that the study itself must pass its checks before publication.",
+   "fix": "Setelah sebuah studi lolos pemeriksaan, kami menerbitkannya."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Pembaca feed mana pun” can refer to a person who reads feeds rather than the software into which the link should be added.",
+   "fix": "Tambahkan <a href=\"/feed.xml\">theeconomicnode.com/feed.xml</a> ke aplikasi pembaca feed apa pun."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {},
+ "carried_over": [
+  {
+   "from_translation_sha256": "208d37eba87c7d9ffb7ef2268b8451d3ace27657b3bce4e366cedb34689ba5d8",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    2,
+    4,
+    17
+   ],
+   "reason": "English edits from PR 1106"
+  }
+ ]
+}

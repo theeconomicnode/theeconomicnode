@@ -1,0 +1,1666 @@
+{
+ "lang": "zh-Hans",
+ "source": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Bitcoin sometimes ran slow. Did its fees go up when it did?",
+   "tr": "比特币有时生成交易批次（区块）的速度较慢。那时手续费上涨了吗？"
+  },
+  {
+   "kind": "description",
+   "en": "In 2016–2024, Bitcoin fees per unit of space rose when transaction batches (blocks) came more slowly and fell when they came faster, most for the cheapest space. Whether full blocks or big miners matter was not settled.",
+   "tr": "2016–2024 年，当交易批次（区块）来得更慢时，比特币每单位空间的手续费上升，来得更快时下降，其中最便宜的空间，单位手续费变化最大。区块满载或大型矿工是否会影响上述关系，还没有确定。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 15, 2026</span>",
+   "tr": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">版本 1.1 · 发布于 2026年12月15日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin sometimes ran slow. Did its fees go up when it did?",
+   "tr": "比特币有时生成交易批次（区块）的速度较慢。那时手续费上涨了吗？"
+  },
+  {
+   "kind": "text",
+   "en": "Think of a ferry that aims for a set number of sailings a day but does not always manage it. Fewer sailings mean fewer seats a day. Bitcoin has something like that ferry: room in its blocks, bought with a fee.",
+   "tr": "想象一艘渡轮，它的目标是每天开出固定的班次，却并不总能做到。班次少了，每天的座位就少了。比特币也有类似的“渡轮”：区块里的空间，要用手续费来买。"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin handles transactions in batches, called blocks. Each block has a size limit. Bitcoin aims for 144 blocks a day, about one every ten minutes, but it does not always manage it. In some two-week periods it makes more, in others fewer. Fewer blocks mean less room arrives each day.",
+   "tr": "比特币把交易分成一批一批来处理，每一批叫作区块。每个区块有大小上限。比特币的目标是每天 144 个区块，约每十分钟一个，但并不总能做到。有些两周里出块更多，有些则更少。区块越少，每天新增的空间就越少。"
+  },
+  {
+   "kind": "text",
+   "en": "So we asked a simple thing. When blocks came slower, what happened to the going rate for getting in?",
+   "tr": "所以我们提出了一个简单的问题：区块生成得更慢时，让一笔交易进入区块的通行价格（也就是每单位空间的手续费）发生了什么变化？"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "摘要"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "一句话概括发现"
+  },
+  {
+   "kind": "text",
+   "en": "<b>From 2016 to 2024, slower blocks went with higher fees, and the lowest fees rose the most.</b>",
+   "tr": "<b>2016 至 2024 年，比特币每天生成的区块较少时，每单位区块空间的手续费较高，其中最低一档涨得最多。</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "主要发现"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30 秒读懂"
+  },
+  {
+   "kind": "text",
+   "en": "Fewer blocks (batches of transactions) a day meant a higher fee per unit of space in Bitcoin, 2016 to 2024, with the biggest rise for the cheapest space.",
+   "tr": "2016 至 2024 年，比特币每天的区块（交易批次）较少时，每单位空间的手续费较高，其中最便宜的空间，单位手续费涨幅最大。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Cheap fees rose most:</b> about 79% higher for a block's cheapest tenth of room, 16% for the dearest. Even each <a href=\"#evidence\">range's</a> low end is above zero.",
+   "tr": "<b>便宜的一端涨得最多：</b>区块中最便宜的十分之一空间，单位手续费高出约 79%；最贵的十分之一，则高出 16%。就连每个<a href=\"#evidence\">区间</a>的低端也在零以上。"
+  },
+  {
+   "kind": "text",
+   "en": "Did fees rise more when blocks (batches of transactions) were fuller? Or when a few big miners made most of them? We could not tell.",
+   "tr": "区块（交易批次）更满时，手续费涨得更多吗？或者在少数大矿工产出大部分区块时？我们无法确定。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it doesn't show:</b> why. Miners, who add Bitcoin's blocks of transactions, might have held back space to push fees up. This study cannot tell if any did.",
+   "tr": "<b>它没有说明的：</b>原因。矿工负责为比特币添加交易区块，他们可能为了推高手续费，有意少提供了一部分区块空间。本研究无法确定是否有矿工这样做。"
+  },
+  {
+   "kind": "text",
+   "en": "Below: why the cheap end may have moved most, and what the data cannot tell.",
+   "tr": "下文说明：为什么便宜的一端可能变化最大，以及数据无法说明什么。"
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "本研究的层次"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>本研究分为三个部分：</span><a href=\"#article\">1 · 文章</a><a href=\"#evidence\">2 · 方法与完整结果</a><a href=\"#materials\">3 · 研究材料、代码和数据</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "这对你意味着什么"
+  },
+  {
+   "kind": "text",
+   "en": "If you have ever wondered why a Bitcoin fee moves, this is a pattern from the past, not a full answer. In the years we studied, 2016 to 2024, fee rates rose in periods when blocks came slower than in the period before, and the cheap end moved most. That is a pattern, not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends.",
+   "tr": "如果你曾好奇比特币的手续费为什么会变动，这是一种来自过去的模式，而不是完整的答案。在我们研究的 2016 至 2024 年里，区块比前一个周期来得更慢的时期，手续费费率上升了，其中便宜的一端变化最大。这是一种模式，不是对你下一笔手续费的预测。它不能说明因果，也无法说明任何矿工的意图。"
+  },
+  {
+   "kind": "text",
+   "en": "It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Bitcoin offers one way to look. Each <a href=\"/glossary/#block\">block</a> is capped in size, so fewer blocks a day means less room a day. This shows one market over one period, not a rule for other markets and not how room changes in the long run.",
+   "tr": "它也与一个老问题有关：当稀缺的东西变得更稀缺，价格会高出多少？比特币提供了一个观察的角度。每个<a href=\"/glossary/#block\">区块</a>的大小有上限，所以每天的区块更少，每天的空间就更少。这里看到的是一个市场在一段时期内的情况，不是适用于其他市场的规律，也不能说明空间在长期内如何变化。"
+  },
+  {
+   "kind": "text",
+   "en": "When Bitcoin ran 10% slower, its typical fee was about 36% higher",
+   "tr": "比特币每天的区块少 10% 时，每单位区块空间的典型手续费高出约 36%"
+  },
+  {
+   "kind": "text",
+   "en": "Transactions wait for the next block, a batch of transactions. When blocks came slower, the usual fee was higher.",
+   "tr": "交易要等待下一个区块，也就是下一批交易。区块生成得较慢时，每单位区块空间的典型手续费较高。"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%).",
+   "tr": "比特币区块供给与手续费费率：条形图，显示 2016 至 2024 年，在比特币日均区块数少 10% 的两周周期里，每单位区块空间的手续费高出多少。各档均附 95% 区间：低费率档 +79%（46% 至 104%），中间档即典型费率 +36%（21% 至 46%），高费率档 +16%（8% 至 24%）。"
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest 10%",
+   "tr": "最便宜的 10%"
+  },
+  {
+   "kind": "text",
+   "en": "Middle: the typical fee",
+   "tr": "中间：典型手续费"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest 10%",
+   "tr": "最贵的 10%"
+  },
+  {
+   "kind": "text",
+   "en": "Bars start at zero. Thin lines: the range the data leave open (95%).",
+   "tr": "条形从零开始。细线：数据仍容许的估计范围（95% 区间）。"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%).",
+   "tr": "比特币区块供给与手续费费率：条形图，显示 2016 至 2024 年，在比特币日均区块数少 10% 的两周周期里，每单位区块空间的手续费高出多少。各档均附 95% 区间：低费率档 +79%（46% 至 104%），中间档即典型费率 +36%（21% 至 46%），高费率档 +16%（8% 至 24%）。"
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest 10%",
+   "tr": "最便宜的 10%"
+  },
+  {
+   "kind": "text",
+   "en": "Middle: the typical fee",
+   "tr": "中间：典型手续费"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest 10%",
+   "tr": "最贵的 10%"
+  },
+  {
+   "kind": "text",
+   "en": "Thin lines: the range left open (95%).",
+   "tr": "细线：数据仍容许的范围（95% 区间）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> in two-week periods with 10% fewer blocks a day than the period before, the typical fee rate was about 36% higher. At the cheap end it was about 79% higher, at the dear end about 16%. The figures are fitted estimates, after allowing for price moves. The thin lines show the range we are 95% sure of.",
+   "tr": "<b>如何阅读：</b>在每天区块数比前一个周期少 10% 的两周周期里，典型手续费费率约高 36%。在便宜的一端约高 79%，在昂贵的一端约高 16%。这些数字是拟合出的估计值，已考虑价格变动。细线表示我们有 95% 把握的范围。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "Part of the fee market",
+   "tr": "手续费市场的哪一部分"
+  },
+  {
+   "kind": "text",
+   "en": "How much higher the fee rate was when blocks came 10% slower",
+   "tr": "每日区块数少 10% 时，手续费费率高出多少"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "95% 区间"
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest tenth",
+   "tr": "最便宜的十分之一"
+  },
+  {
+   "kind": "text",
+   "en": "+46% to +104%",
+   "tr": "+46% 至 +104%"
+  },
+  {
+   "kind": "text",
+   "en": "Middle (median)",
+   "tr": "中间（中位数）"
+  },
+  {
+   "kind": "text",
+   "en": "+21% to +46%",
+   "tr": "+21% 至 +46%"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest tenth",
+   "tr": "最贵的十分之一"
+  },
+  {
+   "kind": "text",
+   "en": "+8% to +24%",
+   "tr": "+8% 至 +24%"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "来源：The Economic Node，来自我们自己全节点的逐区块统计；2016–2024 年的难度周期（仅限符合条件的周期对）。统计的是区块和手续费费率，而不是人。"
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "令人意外之处"
+  },
+  {
+   "kind": "text",
+   "en": "The fee market is not one price. Some transactions offer little per unit of room; others offer a lot. The cheap end moved far more: about 79% higher when blocks came 10% slower, against about 16% at the dear end. By the cheap end we mean the fee rate marking the cheapest tenth of a block's room (a cutoff, not an average), taken as the typical value across blocks.",
+   "tr": "手续费市场不是单一价格。有些交易对每单位空间只出很低的价格，有些则出得很高。便宜的一端变化大得多：每日区块数少 10% 时，便宜一端的手续费费率约高 79%，而昂贵的一端约为 16%。这里的便宜一端，指的是标出区块最便宜的十分之一空间的手续费费率（一个分界线，不是平均值），再取这些分界线在各区块之间的典型值。"
+  },
+  {
+   "kind": "text",
+   "en": "Why would that be? One possibility: when room is short, the lowest offers may be the first left out, which lifts the fee rate of those that remain even if nobody changes a bid. Another: some senders may have raised their offers. We did not test either.",
+   "tr": "为什么会这样？一种可能：空间紧张时，出价最低的交易可能最先被挤出去，即使没有人改变出价，留下来的交易的手续费费率也会因此抬高。另一种可能：有些发送者可能提高了出价。这两种我们都没有检验。"
+  },
+  {
+   "kind": "text",
+   "en": "Careful, though. This pattern does not tell us whether ordinary competition or something else is at work. Miners holding back room could also hit the cheap end first.",
+   "tr": "不过要注意：这一模式并不能告诉我们起作用的是普通竞争还是别的因素。如果矿工有意少提供一部分区块空间，也可能先影响费率最低的交易。"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's typical fee rose in 78 of 124 two-week periods when it ran slower",
+   "tr": "在比特币日均区块数比上一周期少的 124 个两周周期中，有 78 个周期的每单位区块空间典型手续费上升"
+  },
+  {
+   "kind": "text",
+   "en": "Each dot compares two weeks of Bitcoin with the two weeks before, 2016–2024",
+   "tr": "2016–2024 年，每个点比较比特币某个两周周期与紧邻的前一个两周周期的每日区块数和手续费费率"
+  },
+  {
+   "kind": "attr",
+   "en": "Of 124 two-week periods when Bitcoin made fewer blocks (batches of transactions) a day, 78 saw the typical fee per unit of space rise. Dots farther right are slower periods.",
+   "tr": "在比特币每天区块（交易批次）更少的 124 个两周周期中，有 78 个周期的每单位空间典型手续费上升。点越靠右，表示该周期相对于前一周期的区块生成速度越慢。"
+  },
+  {
+   "kind": "text",
+   "en": "20% fewer",
+   "tr": "少 20%"
+  },
+  {
+   "kind": "text",
+   "en": "10% fewer",
+   "tr": "少 10%"
+  },
+  {
+   "kind": "text",
+   "en": "same",
+   "tr": "不变"
+  },
+  {
+   "kind": "text",
+   "en": "20% more",
+   "tr": "多 20%"
+  },
+  {
+   "kind": "text",
+   "en": "a quarter",
+   "tr": "四分之一"
+  },
+  {
+   "kind": "text",
+   "en": "half",
+   "tr": "一半"
+  },
+  {
+   "kind": "text",
+   "en": "no change",
+   "tr": "不变"
+  },
+  {
+   "kind": "text",
+   "en": "double",
+   "tr": "翻倍"
+  },
+  {
+   "kind": "text",
+   "en": "four times",
+   "tr": "四倍"
+  },
+  {
+   "kind": "text",
+   "en": "Fee per unit of space higher ↑",
+   "tr": "每单位空间的手续费更高 ↑"
+  },
+  {
+   "kind": "text",
+   "en": "← More blocks a day (faster)",
+   "tr": "← 每日区块更多（更快）"
+  },
+  {
+   "kind": "text",
+   "en": "Fewer blocks a day (slower) →",
+   "tr": "每日区块更少（更慢）→"
+  },
+  {
+   "kind": "text",
+   "en": "Each dot: one two-week period against the one before. Up: the typical fee rate.",
+   "tr": "每个点：一个两周周期与前一个周期相比。纵向：典型手续费费率。"
+  },
+  {
+   "kind": "text",
+   "en": "Orange line: the average pattern. 3 pairs beyond the edges are drawn at the edge.",
+   "tr": "橙线：平均模式。有 3 个周期对的点超出绘图范围，画在图的边缘上。"
+  },
+  {
+   "kind": "attr",
+   "en": "Of 124 two-week periods when Bitcoin made fewer blocks (batches of transactions) a day, 78 saw the typical fee per unit of space rise. Dots farther right are slower periods.",
+   "tr": "在比特币每天区块（交易批次）更少的 124 个两周周期中，有 78 个周期的每单位空间典型手续费上升。点越靠右，表示该周期相对于前一周期的区块生成速度越慢。"
+  },
+  {
+   "kind": "text",
+   "en": "20% fewer",
+   "tr": "少 20%"
+  },
+  {
+   "kind": "text",
+   "en": "same",
+   "tr": "不变"
+  },
+  {
+   "kind": "text",
+   "en": "20% more",
+   "tr": "多 20%"
+  },
+  {
+   "kind": "text",
+   "en": "a quarter",
+   "tr": "四分之一"
+  },
+  {
+   "kind": "text",
+   "en": "half",
+   "tr": "一半"
+  },
+  {
+   "kind": "text",
+   "en": "no change",
+   "tr": "不变"
+  },
+  {
+   "kind": "text",
+   "en": "double",
+   "tr": "翻倍"
+  },
+  {
+   "kind": "text",
+   "en": "four times",
+   "tr": "四倍"
+  },
+  {
+   "kind": "text",
+   "en": "Fee per unit of space higher ↑",
+   "tr": "每单位空间的手续费更高 ↑"
+  },
+  {
+   "kind": "text",
+   "en": "← More blocks",
+   "tr": "← 区块更多"
+  },
+  {
+   "kind": "text",
+   "en": "Fewer blocks a day →",
+   "tr": "每日区块更少 →"
+  },
+  {
+   "kind": "text",
+   "en": "Each dot: one period against the one before.",
+   "tr": "每个点：一个周期与前一个周期相比。"
+  },
+  {
+   "kind": "text",
+   "en": "Orange line: the average pattern. 3 pairs drawn at the edge.",
+   "tr": "橙线：平均模式。3 个周期对的点画在边缘。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> farther right means blocks came slower (fewer a day) than in the period before. The dots lean up to the right. Counting dots alone, without allowing for price moves, the typical fee rate rose in 78 of the 124 pairs where blocks came slower (fell in 34, unchanged in 12) and fell in 65 of the 117 where they came faster (rose in 35, unchanged in 17). Each dot compares one two-week period with the one before. The orange line is a separate estimate, after allowing for price moves: about 36% higher with 10% fewer blocks a day. These counts describe the data; they are not a separate test.",
+   "tr": "<b>如何阅读：</b>越靠右，表示区块比前一个周期来得更慢（每天更少）。这些点向右上方倾斜。只数点、不考虑价格变动时，在区块更慢的 124 个周期对中，典型手续费费率在 78 个里上升（34 个下降，12 个不变）；在区块更快的 117 个周期对中，在 65 个里下降（35 个上升，17 个不变）。每个点把一个两周周期与前一个周期相比。橙线是另一项估计，已考虑价格变动：每天区块少 10%，约高 36%。这些计数描述的是数据，不是单独的检验。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "The chart has 241 points. They are in the file <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv\">pairs.csv</a>: for each pair of periods, the change in blocks per day and in the fee rate at the cheapest tenth, the median and the dearest tenth, in logs.",
+   "tr": "图中有 241 个点。它们在文件 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv\">pairs.csv</a> 中：每对周期的每日区块数变化，以及最便宜十分之一处、中位数和最贵十分之一处手续费费率的变化，均以对数计。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "来源：The Economic Node，来自我们自己全节点的逐区块统计；2016–2024 年的难度周期（仅限符合条件的周期对）。统计的是区块和手续费费率，而不是人。"
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "最有力的反方论点"
+  },
+  {
+   "kind": "text",
+   "en": "One reading is ordinary scarcity: when blocks are scarce, fee rates rise, most at the cheap end. Bidding, selection of who gets in and holding back of space are all possible mechanisms here; none is observed. But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.",
+   "tr": "一种解读是普通的稀缺性：区块稀缺时，手续费费率上升，手续费费率较低的一端上升最多。在这里，出价、筛选纳入区块的交易，以及有意少提供一部分区块空间，都是可能的机制；本研究没有观测到其中任何一种机制。但其他因素也可能产生同样的结果。矿工或矿池有意少提供一部分区块空间，同样可能抬高手续费，并首先影响费率最低的交易。某种同时影响挖矿和需求的因素，例如价格波动期间的活动骤增，也可能把两者联系起来。"
+  },
+  {
+   "kind": "text",
+   "en": "To tell ordinary scarcity from held-back space, we tested two predictions. Was the effect stronger when blocks were fuller (a larger share of full blocks than the middle of the years studied)? Was it stronger when a few large mining pools found most of the blocks? The data did not settle either. So the open question is whether any miner restricted space, and why.",
+   "tr": "为了区分普通稀缺与矿工有意限制区块空间，我们检验了两项预测。区块更满时（该周期满载区块的占比高于所研究各周期占比的中位数），效应是否更强？少数大型矿池找到大部分区块时，效应是否更强？数据对这两点都没有得出确定的结果。所以悬而未决的问题是：是否有矿工限制了空间，以及为什么。"
+  },
+  {
+   "kind": "text",
+   "en": "How we measured, in short",
+   "tr": "我们如何测量（简述）"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin aims for 144 blocks a day and adjusts how hard a block is to find about every two weeks to keep to that pace. Between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower.",
+   "tr": "比特币的目标是每天 144 个区块，并每隔约两周调整一次找到区块的难度，以保持这一节奏。两次调整之间，实际节奏会漂移：有更多算力加入时，区块来得更快；矿工关机时，区块来得更慢。"
+  },
+  {
+   "kind": "text",
+   "en": "Take two two-week periods in a row. If the second had fewer blocks a day than the first, was its typical fee rate higher? We asked that for 241 such pairs from 2016 to 2024. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact. Dropping each year from 2016 to 2024 in turn still left fee rates higher when blocks came slower; this checks the combined estimate and is not an estimate for each year.",
+   "tr": "取连续的两个两周周期。如果第二个周期每天的区块比第一个少，它的典型手续费费率是否更高？我们对 2016 至 2024 年的 241 个这样的周期对提出了这个问题。我们考虑了比特币价格的变动，因为价格同时影响挖矿和交易需求。在 2016 至 2024 年中，每次只去掉一年并重新估计，区块更慢时手续费费率仍然更高；这检验的是合并后的估计，不是对每一年的估计。"
+  },
+  {
+   "kind": "text",
+   "en": "The full method, the extra checks, and why 2025 and 2026 are reported separately are in <a href=\"#how-we-measured\">Methods and full results</a>.",
+   "tr": "完整的方法、额外的检验，以及为什么 2025 和 2026 年单独报告，见<a href=\"#how-we-measured\">方法与完整结果</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "我们无法判断的事情"
+  },
+  {
+   "kind": "text",
+   "en": "Three limits matter most:",
+   "tr": "最要紧的三点局限："
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">why a transaction is not a payment</a>).",
+   "tr": "<b>衡量的是手续费费率，不是个人的支付情况。</b>手续费费率是一笔交易为占用的每单位空间所出的价格，在每个区块内部测得，不是任何人支付的总额，也不是支付的原因（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">为什么不能把交易等同于支付</a>）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.",
+   "tr": "<b>其他影响因素。</b>区块节奏由挖矿决定，而挖矿也会对比特币价格作出反应。我们考虑了价格变动，但无法排除同时影响两者的所有其他因素。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not a blind test.</b> We explored these same years before setting the final test, so it is not an independent check on new data. A planned check on 2027, which nobody has seen, has not been run; its rules will be fixed before we look.",
+   "tr": "<b>不是盲测。</b>在确定最终检验之前，我们已经探索过这些年份，所以它不是对新数据的独立检验。计划用 2027 年的数据做的检验还没有运行，这些数据尚无人看过；规则会在我们查看数据之前确定。"
+  },
+  {
+   "kind": "text",
+   "en": "The full list of limits is in <a href=\"#limits\">Methods and full results</a>.",
+   "tr": "完整的局限清单见<a href=\"#limits\">方法与完整结果</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "What comes next",
+   "tr": "接下来做什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>下一步的问题</b>（这些问题将纳入我们未来研究的清单）："
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?",
+   "tr": "用尚无人看过的 2027 年各周期的数据来检验，区块变慢时手续费是否仍然上涨？"
+  },
+  {
+   "kind": "text",
+   "en": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
+   "tr": "手续费处于下限（所见的最低费率）时，有多少区块空间没有被使用，出价高于下限的交易报出的费率是多少？"
+  },
+  {
+   "kind": "text",
+   "en": "Do fees rise while blocks are left partly empty, once the passage of time is allowed for?",
+   "tr": "考虑时间推移之后，在区块部分空置时手续费是否上涨？"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "问答"
+  },
+  {
+   "kind": "text",
+   "en": "What is a fee rate?",
+   "tr": "什么是手续费费率？"
+  },
+  {
+   "kind": "text",
+   "en": "The fee a transaction offers for each unit of room it takes in a block. A larger transaction pays more in total at the same fee rate. We measure it inside each block, over all transactions.",
+   "tr": "一笔交易为在区块中占用的每单位空间所出的手续费。在手续费费率相同时，占用区块空间更多的交易，总共支付得更多。我们在每个区块内部、对所有交易测量它。"
+  },
+  {
+   "kind": "text",
+   "en": "Why does the pace of blocks change at all?",
+   "tr": "区块节奏为什么会变化？"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks are found by chance, at a pace set by how much computing power is mining. Difficulty adjusts every 2,016 blocks to bring the pace back towards 144 a day, but in between, miners joining or leaving speed it up or slow it down.",
+   "tr": "区块是随机找到的，节奏取决于参与挖矿的算力有多少。难度每 2,016 个区块调整一次，把节奏拉回每天 144 个附近，但在两次调整之间，矿工的加入或离开会让节奏加快或放慢。"
+  },
+  {
+   "kind": "text",
+   "en": "Does this show that miners hold back space?",
+   "tr": "这是否表明矿工有意不提供部分区块空间？"
+  },
+  {
+   "kind": "text",
+   "en": "No. It also does not show that they don't. Our test of the prediction that restriction would make fees more sensitive when mining is concentrated was unresolved, and nothing here measures anyone's intentions.",
+   "tr": "不。它也不表明他们没有这样做。我们检验了这样一项预测：如果矿工限制区块空间供给，那么在挖矿更集中的情况下，手续费对供给变化的反应会更强。这项检验未得出定论，本研究也没有衡量任何人的意图。"
+  },
+  {
+   "kind": "text",
+   "en": "Why leave out 2025 and 2026?",
+   "tr": "为什么不计入 2025 年和 2026 年？"
+  },
+  {
+   "kind": "text",
+   "en": "Fees in the middle of the market mostly sat at the floor (the lowest rate seen in the data), where they may have had little room to respond to supply. We show those years separately and do not count them as evidence either way.",
+   "tr": "手续费市场中段的手续费大多处在下限（数据中所见的最低费率），在那里它们对供给的反应余地可能很小。我们单独展示这些年份，不把它们算作任何一方的证据。"
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify anyone?",
+   "tr": "你们会识别任何人吗？"
+  },
+  {
+   "kind": "text",
+   "en": "No. We publish summaries for each two-week period. No address, transaction or person is identified, and we do not name mining pools.",
+   "tr": "不会。我们发布的是每个两周周期的汇总。没有任何地址、交易或个人被识别，我们也不公布矿池名称。"
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "这些数字会变吗？"
+  },
+  {
+   "kind": "text",
+   "en": "The test was fixed shortly before it was run, after we had already explored the same years, and it will not be changed. So it was a check set in advance, not a blind test. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.",
+   "tr": "我们先探索了同样这些年份，随后在运行前不久确定了该检验，这项检验不会再改动。所以它是预先设定检验（对已探索过的数据），而不是盲测。对 2027 年各周期的检验，将使用单独的运行脚本，脚本和规则都在看到这些周期之前设定，并作为新的带日期版本发布，本版本予以保留。"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "接下来读什么"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "接下来读什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>浏览研究。</b><a href=\"/research/\">在研究登记册中浏览其他研究和发现。</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "获取下一项发现"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "获取下一项发现"
+  },
+  {
+   "kind": "text",
+   "en": "Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. Or follow by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "每项新研究都会通过电子邮件发给你：一个问题、一句话的回答和一张图表。免费，也绝不预测价格。你也可以通过 <a href=\"/feed.xml\">RSS</a> 和<a href=\"/subscribe/\">我们的其他渠道</a>关注。"
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">电子邮件地址</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">订阅</button>"
+  },
+  {
+   "kind": "text",
+   "en": "We email once on Monday, and only in weeks when a new study is out. It is short. Unsubscribe in one click. We never sell addresses.",
+   "tr": "我们只在有新研究发布的那一周的周一发送一封邮件。邮件很短。一键即可退订。我们绝不出售邮箱地址。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the test set before the run, every sensitivity, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">方法与完整结果</span><span class=\"ld\">研究结果、定义、运行前设定的检验、每项敏感性分析，以及我们核查过的内容。供专业读者参考；不读这部分也能独立理解上面的文章。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "方法与完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "方法与完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "技术摘要 <span>方法与主要结果</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The finding, stated exactly:</b> from 2016 to 2024, when Bitcoin made 10% fewer blocks a day, the typical (median) fee rate was about 36% higher (95% interval 21% to 46%), about 79% higher at the cheapest tenth (46% to 104%) and about 16% higher at the dearest tenth (8% to 24%), allowing for moves in the bitcoin price.",
+   "tr": "<b>发现的准确表述：</b>2016 至 2024 年，比特币每日区块数少 10% 时，典型（中位数）手续费费率约高 36%（95% 区间 21% 至 46%），最便宜十分之一处约高 79%（46% 至 104%），最贵十分之一处约高 16%（8% 至 24%），均已考虑比特币价格的变动。"
+  },
+  {
+   "kind": "text",
+   "en": "From per-block statistics for every block to height 979,892 (getblockstats fee-rate percentiles, which Bitcoin Core takes over block weight with the coinbase excluded; block weight; coinbase tag), we build complete 2,016-block difficulty periods: supply = 2,015 intervals ÷ timestamp span in days (blocks per day); fee rate q = median over the period's blocks of the block's q-th percentile fee rate (q = 10, 50, 90). For consecutive periods, Δlog fee<sub>q</sub> = a + b·Δlog(blocks/day) + c·(log BTC price return) by OLS, 2016–2024 (241 pairs). Protocol P020, a same-history analysis frozen after three exploration sessions on the same data, sets four hypotheses with decision rules; intervals are circular moving-block bootstrap (blocks of 8 pairs, 2,000 resamples, percentile). Results: H1 median slope -2.89 (95% -3.62 to -1.82; bar upper bound &lt; −0.5): <b>supported</b>. H1b p10 − p90 slope -4.10 (-5.11 to -2.53): <b>supported</b>. H2 fullness difference as a share of |slope| -49% (-144% to +14%): <b>unresolved</b>. H3 concentration interaction over the HHI interquartile range, share of |slope|: lower bound +44% (-13% to +148%), unresolved; upper bound +28% (+12% to +199%), opposite direction; overall <b>unresolved</b>. 2025–26 (fee floor, descriptive, 26 pairs): median slope +0.00.",
+   "tr": "基于截至高度 979,892 的每个区块的逐区块统计（getblockstats 手续费费率百分位数，由 Bitcoin Core 在每个区块内按各笔交易所占权重计算、不含（coinbase，即区块中矿工领取区块奖励的第一笔交易）；区块权重；coinbase 标签），我们构建完整的 2,016 个区块的难度周期：供给 = 2,015 个间隔 ÷ 以天计的时间戳跨度（每日区块数）；手续费费率 q = 周期内各区块第 q 百分位手续费费率的中位数（q = 10, 50, 90）。对相邻周期，用 OLS 估计 Δlog 手续费费率<sub>q</sub> = a + b·Δlog(区块数/天) + c·(BTC 价格对数收益)，2016–2024 年（241 对）。P020 方案设定了四个假设及其判定规则；该方案在对同一批数据进行三轮探索后冻结，正式分析仍使用这批历史数据；区间为循环移动块 bootstrap（每块 8 对，重抽样 2,000 次，百分位法）。结果：H1 中位手续费费率的回归斜率 -2.89（95%：-3.62 至 -1.82；门槛：上界 &lt; −0.5）：<b>得到支持</b>。H1b p10 − p90 斜率 -4.10（-5.11 至 -2.53）：<b>得到支持</b>。H2 较满周期组的斜率减去较空周期组的斜率，所得差值占 |中位手续费费率的回归斜率| 的比例 -49%（-144% 至 +14%）：<b>无定论</b>。H3 HHI 上升一个四分位距时斜率的变化，占 |斜率| 的比例：集中度下界情景 +44%（-13% 至 +148%），无定论；集中度上界情景 +28%（+12% 至 +199%），方向相反；总体<b>无定论</b>。2025–26 年（手续费下限，描述性，26 对）：中位手续费费率的回归斜率 +0.00。"
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "研究结果的含义"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Mixed: the relationship between block supply and fee rates is supported, as is the finding that the response is stronger at the cheap end of the fee market. Whether block fullness or mining-pool concentration changes that response remains unresolved.</b> One frozen same-history analysis (P020), not blind and not held-out confirmation: every block had been examined in exploration. Under the reading rule fixed in advance (H3 unresolved: narrow to the relationship and fullness; H2 and H1b qualify it), the fullness sentence is dropped because H2 is not supported, and the conclusion is the relationship, qualified by the supported, pre-specified cheap-end result (H1b). Fullness is not reported as a finding.",
+   "tr": "<span class=\"label\">研究结果</span> <b>混合：区块供给与手续费费率之间的关系得到支持，反应在手续费市场便宜一端更强这一发现也得到支持。区块的满载程度或矿池集中度是否改变这一反应，尚未弄清。</b>这是一项按冻结方案 P020 对同一批历史数据进行的分析，既不是盲测，也不是使用留出数据的确认：所有区块都已在探索阶段检查过。根据事先固定的解读规则（H3 无定论：收窄到关系和满载程度；H2 和 H1b 对其加以限定），由于 H2 未得到支持，关于满载的句子被删除，结论是这一关系，并由得到支持的、预先设定的便宜一端结果（H1b）加以限定。满载不作为发现报告。"
+  },
+  {
+   "kind": "text",
+   "en": "Our words: \"supported\", \"unresolved\" and \"not supported\" are the outcome classes the protocol set before the run. A \"bar\" is the size an effect had to reach to count. \"Same-history\" means the test ran on years we had already explored. \"Territory\" is our own grouping of research areas.",
+   "tr": "我们的用词：“得到支持”“无定论”和“不支持”是方案在运行前设定的结果类别。“门槛”是一项效应要被视为有实质意义所必须达到的大小。“同一历史”指检验用的是我们已经探索过的年份。“领域”是我们自己对研究方向的分组。"
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Fee market · Study · Every complete difficulty period, blocks to 979,892 (December 2026); test window 2016–2024; 2025–26 descriptive · Data from our own full node",
+   "tr": "领域：手续费市场 · 研究 · 纳入截至区块高度 979,892（2026年12月）的所有完整难度周期；检验窗口 2016–2024 年；2025–26 年为描述性 · 数据来自我们自己的全节点"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Order of the freeze, the run and the timestamp:</b> on December 13, 2026 the protocol was frozen by an internal commit (our own record), then run once about a minute later. Its Bitcoin timestamp was submitted about three and a half hours <b>after the run</b>. The timestamp therefore does not prove the protocol existed before the result; the commit is our own record. The exact times and the commit are in <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">the protocol folder</a> and in study.json.",
+   "tr": "<b>冻结、运行与时间戳的先后顺序：</b>2026 年 12 月 13 日，方案由一次内部提交（我们自己的记录）冻结，约一分钟后运行了一次。它的比特币时间戳在<b>运行之后</b>约三个半小时才提交。因此，时间戳并不能证明方案先于结果存在；该提交是我们自己的记录。确切时间和提交见<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">方案文件夹</a>和 study.json。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not blind, not held out:</b> the point estimates of H1, H1b, the fullness split and both concentration interactions had been seen in exploration session 3 on the same blocks. New in the run were the bootstrap intervals, the fixed fullness split, the cheap-minus-dear and relative-fullness intervals, and the sensitivities. These are pre-specified checks on explored data, not held-out confirmation. The only out-of-sample test is the planned 2027 check, a planned check and not a guaranteed conclusive test; one year gives about 26 pairs, far fewer than these 241. Its single-year runner, minimum eligible sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined; the frozen script cannot run a one-year window as written.",
+   "tr": "<b>不是盲测，也不是留出数据的确认：</b>H1、H1b、满载分组和两个集中度交互项的点估计，已在探索会话 3 中于同一批区块上看到过。这次运行中新增的是 bootstrap 区间、固定的满载划分、低费率端减去高费率端所得差值的区间、满载分组斜率相对差异的区间，以及敏感性分析。这些是预先设定检验（对已探索过的数据），不是使用留出数据的确认。唯一的样本外检验是计划中的 2027 年检验，它是一项计划中的检验，不能保证得出决定性的检验结果；一年约有 26 个周期对，远少于这里的 241 个。它的单年运行脚本、最低合格样本量和解读规则，将在查看任何 2027 年周期的数据之前完成版本化、测试并加盖时间戳；冻结的脚本按现状无法运行单年窗口。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bars set after exploration:</b> the materiality bars (−0.5 for H1; 25% of the slope for H2 and H3) were set after sessions 1–3 had been seen. They follow from what would change the economic reading, but they were not set blind.",
+   "tr": "<b>门槛在探索之后设定：</b>实质性门槛（H1 为 −0.5；H2 和 H3 为斜率的 25%）是在看过第 1–3 次会话之后设定的。这些门槛依据的是多大的效应才会改变经济解读，但设定时已经看过前三轮探索的结果。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>No multiplicity adjustment:</b> each hypothesis is judged on its own 95% interval; the intervals are not a simultaneous 95% guarantee across all findings together.",
+   "tr": "<b>未做多重比较调整：</b>每个假设按其自身的 95% 区间判断；这些区间并不是对所有发现同时成立的 95% 保证。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What the cheap-end contrast means:</b> H1b tests only p10 against p90 (any p10 versus median ordering is a comparison of point estimates). It compares p10 with p90 on the same log scale and pairs, so the proportional slopes are comparable; a larger percentage at a lower base need not be a larger change in sat/vB or in total fees. Lower-fee transactions dropping out of confirmed blocks can raise the block's p10 even if nobody changes a bid, so bidding and selection are both possible mechanisms.",
+   "tr": "<b>便宜一端的对比意味着什么：</b>H1b 只检验 p10 与 p90（任何 p10 与中位数的排序都只是点估计的比较）。它在同一个对数尺度和同样的周期对上比较 p10 与 p90，所以按比例的斜率是可比的；较低基数上更大的百分比，不一定意味着 sat/vB 或总手续费上更大的变化。手续费较低的交易如果没能进入已确认的区块，即使没有人改变出价，也可能抬高该区块的 p10，所以出价和筛选都是可能的机制。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Scales of H2 and H3:</b> H2 and H3 are shares of the median slope. The two H3 figures use different HHI interquartile ranges and model-specific slopes, so they do not measure the same increase in concentration and are not the two ends of one effect. H2's rule is one-sided (material strengthening when fuller).",
+   "tr": "<b>H2 和 H3 的尺度：</b>H2 和 H3 均以相对于中位手续费费率回归斜率的比例表示。两个 H3 数字使用不同的 HHI 四分位距和各自模型的斜率，因此衡量的不是同一幅度的集中度上升，也不是同一效应的两端。H2 的规则是单侧的（更满时实质性增强）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Untested alternatives:</b> wallet fee defaults and repricing, exchange batching and service demand, fee-bumping and package selection, and protocol changes such as SegWit can change the mix of confirmed fee rates or how much a block holds, some of them mostly at the cheap end. Fullness itself tracks demand. The second period's bitcoin price return does not control for transaction demand, volatility or regime changes, shared demand shocks or differences between eras. None of these is tested here.",
+   "tr": "<b>未检验的其他解释：</b>钱包的默认手续费与重新定价、交易所把多笔转账合并到一笔交易的批量处理与服务需求、上调已发出交易的手续费与交易包选择，以及 SegWit 等协议变更，都可能改变已确认交易的手续费费率分布或一个区块容纳的量，其中一些主要影响手续费费率较低的一端。满载程度本身就跟随需求。第二个周期的比特币价格收益率，并不能控制交易需求、市场波动性或市场状态的变化、共同的需求冲击，或不同时代之间的差异。这些在这里都没有检验。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read the intervals:</b> a 95% interval here does not mean a 95% chance that the true value lies inside it. The intervals show how much the estimates depend on particular stretches of history (blocks of about 16 weeks); every eligible period is included, so they are not population sampling intervals. Resampling also does not correct for choosing the model and thresholds after exploring the same history. An audit replaying the 2,000 resamples (and the block-length and fullness variants) found no undefined or rank-deficient draws, so the protocol's 2.5% undefined-draw rule was not triggered and no class changes.",
+   "tr": "<b>如何理解这些区间：</b>这里的 95% 区间并不表示真实值落在其中的概率为 95%。这些区间显示估计在多大程度上取决于历史上的特定区段（约 16 周的数据块）；每个符合条件的周期都已纳入，因此它们不是总体抽样区间。重抽样也无法纠正在探索同一段历史之后才选定模型和门槛这一点。一次审计重放了 2,000 次重抽样（以及块长度和满载程度的变体），没有发现未定义或秩亏的抽样，因此方案中 2.5% 未定义抽样的规则没有被触发，没有类别发生变化。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fullness, exploratory direction only:</b> the point estimates (fuller -3.39, slacker -1.98) lean the way ordinary competition predicts, as they did in exploration, but H2 is unresolved and the 3,990,000-WU definition reverses the sign (+31%, -16% to +114%). This direction is not a finding.",
+   "tr": "<b>满载，仅为探索性方向：</b>点估计（更满 -3.39，更空 -1.98）偏向普通竞争所预测的方向，与探索时一样，但 H2 无定论，而 3,990,000 WU 的定义会使符号反转（+31%，-16% 至 +114%）。这一方向不是发现。"
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "发现及其状态"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "每项主要结论都有一个永久编号，便于引用和追踪。类型说明它属于哪种论断：观察统计比特币链上显示的情况（“链”指公开记录比特币交易的区块链），分类按事先确定的规则对结果归类，推断借助统计检验得出超出直接计数所能说明范围的结论，解读则说明这一模式意味着什么。只有当后来的证据重现、限定或反驳某项发现时，状态才会改变；本报告永不改写。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>In 2016–2024, the median block fee rate moved -2.89 log points per log point of blocks per day between consecutive difficulty periods (-3.62 to -1.82), controlling for the price return.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">发现 1</a> · 观察 · <b>得到支持</b></span><br>2016–2024 年，在相邻难度周期之间，每日区块数每增加一个对数点，区块手续费费率中位数的估计变化为 -2.89 个对数点（-3.62 至 -1.82），已控制价格收益率。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>The response was stronger at the 10th percentile (-5.53) than at the 90th (-1.44); difference -4.10 (-5.11 to -2.53).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">发现 2</a> · 观察 · <b>得到支持</b></span><br>第 10 百分位的反应（-5.53）强于第 90 百分位（-1.44）；差值 -4.10（-5.11 至 -2.53）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 3</a> · Classification · <b>Unresolved</b></span><br>Fuller minus slacker periods&#x27; slope as a share of the median slope: -49% (-144% to +14%).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">发现 3</a> · 分类 · <b>无定论</b></span><br>较满周期组的斜率减去较空周期组的斜率，所得差值占中位手续费费率回归斜率的比例：-49%（-144% 至 +14%）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N2\">Finding 4</a> · Classification · <b>Unresolved</b></span><br>Change in slope over the concentration interquartile range, share of slope: lower bound +44% (-13% to +148%), upper bound +28% (+12% to +199%, opposite to the restriction prediction); overall unresolved under the rule fixed in advance.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N2\">发现 4</a> · 分类 · <b>无定论</b></span><br>集中度上升一个四分位距时，斜率的变化占相应回归斜率的比例：集中度下界情景 +44%（-13% 至 +148%），集中度上界情景 +28%（+12% 至 +199%，与限制预测相反）；按事先确定的规则，总体无定论。"
+  },
+  {
+   "kind": "text",
+   "en": "All four limits",
+   "tr": "全部四项局限"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">why a transaction is not a payment</a>).",
+   "tr": "<b>衡量的是手续费费率，不是个人的支付情况。</b>手续费费率是一笔交易为占用的每单位空间所出的价格，在每个区块内部测得，不是任何人支付的总额，也不是支付的原因（<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">为什么不能把交易等同于支付</a>）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.",
+   "tr": "<b>其他影响因素。</b>区块节奏由挖矿决定，而挖矿也会对比特币价格作出反应。我们考虑了价格变动，但无法排除同时影响两者的所有其他因素。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Which pool found a block.</b> That comes from labels that pools write themselves, and some blocks carry none. We counted untagged blocks two ways, as separate miners or as one; these are assignment scenarios, not true bounds.",
+   "tr": "<b>哪个矿池找到了区块。</b>这来自矿池自己写入的标签，有些区块没有标签。我们用两种方式计算无标签区块：算作各自独立的矿工，或算作同一个矿工；这些是归属情景，不是真实的界限。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not a blind test.</b> We explored these same years before setting the final test, so it is not an independent check on new data. A planned check on 2027, which nobody has seen, has not been run; its rules will be fixed before we look.",
+   "tr": "<b>不是盲测。</b>在确定最终检验之前，我们已经探索过这些年份，所以它不是对新数据的独立检验。计划用 2027 年的数据做的检验还没有运行，这些数据尚无人看过；规则会在我们查看数据之前确定。"
+  },
+  {
+   "kind": "text",
+   "en": "Definitions and rules",
+   "tr": "定义与规则"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Period:</b> a complete difficulty period of 2,016 blocks; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped. Block timestamps are set by miners and can be out of order by up to about two hours, small against a two-week span.",
+   "tr": "<b>周期：</b>一个由 2,016 个区块组成的完整难度周期；时间跨度非正、或包含至少两笔交易的区块少于 100 个的周期被剔除。区块时间戳由矿工设定，按区块顺序排列时，时间戳可能倒退最多约两小时，相对于两周的跨度很小。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fee rate:</b> getblockstats fee-rate percentiles (Bitcoin Core: fee rate at the 10th, 50th and 90th percentile of the block's weight, coinbase excluded, sat/vB); blocks with fewer than two transactions are dropped; the period value is the median over its blocks. It is not a percentile of all transactions pooled across the period, and not what any user paid. The estimates are regression results (statistical estimates), not counts.",
+   "tr": "<b>手续费费率：</b>使用 getblockstats 的手续费费率百分位数（Bitcoin Core 在每个区块内按权重计算第 10、50 和 90 百分位的手续费费率，排除 coinbase，单位为 sat/vB）。少于两笔交易的区块被剔除；对每个百分位，取周期内各区块相应费率的中位数。它不是把整个周期的所有交易汇总后的百分位数，也不是任何用户支付的金额。估计值是回归结果（统计估计），不是计数。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Pair:</b> consecutive periods; the pair's year is that of the second period's first block. Pairs with a missing price return or a zero fee percentile are dropped. The price return and covariates are those of the second period; a period exactly at the median full-block share goes to the slacker group.",
+   "tr": "<b>周期对：</b>相邻的两个周期；周期对的年份为第二个周期第一个区块的年份。缺少价格收益率或某个手续费费率百分位数为零的周期对被剔除。价格收益率和协变量均取第二个周期的值；恰好位于满载区块占比中位数的周期归入更空的一组。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Full-block share:</b> share of a period's blocks with weight ≥ 3,998,000 WU; the fuller/slacker split is fixed at the window median (0.095).",
+   "tr": "<b>满载区块占比：</b>一个周期中权重 ≥ 3,998,000 WU 的区块所占比例；更满/更空的划分固定为检验窗口内各周期满载区块占比的中位数（0.095）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Concentration:</b> Herfindahl index over the period's blocks by mapped pool, from self-written coinbase tags matched to a pool list committed before any fee result. Lower bound: each untagged or unmatched block a separate miner; upper bound: all of them one separate miner. These are conditional assignment scenarios, not bounds on true concentration: assigning untagged blocks to the largest known pool would give a higher figure, and neither handles mislabelled tags or pools under common control. Pool names are not published.",
+   "tr": "<b>集中度：</b>按映射到的矿池计算周期内区块的赫芬达尔指数，依据矿池自己写入的 coinbase 标签，与一份矿池列表匹配；该列表在得出任何手续费结果之前就已通过一次提交记录下来。下界：每个无标签或未匹配的区块算作一个单独的矿工；上界：它们全部算作一个单独的矿工。这些是有条件的归属情景，而不是真实集中度的边界：把无标签区块归给已知最大的矿池会得到更高的数字，而且两者都无法处理标签错误或同一控制下的多个矿池。矿池名称不公布。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Excluded from interpretation:</b> used block weight per day as a supply measure (driven by demand, so uninformative), recorded in exploration.",
+   "tr": "<b>不纳入解读：</b>以每日已用区块权重作为供给衡量（由需求驱动，因此没有信息量），已在探索中记录。"
+  },
+  {
+   "kind": "text",
+   "en": "Data source and extraction",
+   "tr": "数据来源与提取"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), every block from 1 to 979,892 (December 2026). Nothing here depends on a data vendor for chain data.",
+   "tr": "<b>来源：</b>比特币的公开区块链，由运行 Bitcoin Core（版本 31.1）的全节点读取，从区块 1 到区块 979,892 的每个区块（2026 年 12 月）。区块链数据不依赖任何数据供应商。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Extraction:</b> one standard call per block, <code>getblockstats</code>, which returns the block's fee-rate percentiles (taken over block weight, coinbase excluded, in sats per virtual byte), its weight, its transaction count and its time. The mining-pool label comes from the text a pool writes into the block's first (coinbase) transaction, read separately from this call. The rebuild runs from the period table, not from per-block data; extraction and period building are separate steps. The collection code was frozen before the test.",
+   "tr": "<b>提取：</b>每个区块一次标准调用，<code>getblockstats</code>，它返回该区块的手续费费率百分位数（按区块内各笔交易的权重计算，不计区块的第一笔交易（coinbase 交易），以每虚拟字节多少 sats 计，一个 sat 是一个比特币的一亿分之一）、区块权重、交易数和时间。矿池标签来自矿池写入区块第一笔（coinbase）交易的文字，与这次调用分开读取。重建从周期表运行，而不是从逐区块数据运行；提取和周期构建是分开的步骤。采集代码在检验之前已冻结。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out:</b> blocks with fewer than two transactions (no fee market to measure); periods with a non-positive time span or fewer than 100 usable blocks; pairs with a missing price return or a zero fee percentile.",
+   "tr": "<b>剔除的内容：</b>交易少于两笔的区块（没有可测量的手续费市场）；时间跨度非正或可用区块少于 100 个的周期；价格收益率缺失或手续费费率百分位数为零的周期对。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Price:</b> the daily BTC/USD close, used only for the price-return control; the file is named in study.json (provenance).",
+   "tr": "<b>价格：</b>每日 BTC/USD 收盘价，只用于价格收益率控制；文件名见 study.json（来源）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is published:</b> one row per retained difficulty period (462 rows, after the exclusions above; <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">the period table</a>), which reproduces the frozen output exactly with the published script.",
+   "tr": "<b>发布的内容：</b>每个保留的难度周期一行（在上述剔除之后共 462 行；<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">周期表</a>），用已发布的脚本可以精确重现冻结的输出。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is not published, and why:</b> the per-block file, because it carries the pool labels and we do not publish pool names. Anyone with a full node can rebuild it: the call above on each block gives the same fields.",
+   "tr": "<b>未发布的内容及原因：</b>逐区块文件，因为它带有矿池标签，而我们不公布矿池名称。任何拥有全节点的人都可以重建它：对每个区块执行上述调用，得到的字段相同。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>A check you can make without our files:</b> a period's blocks per day is 2,015 divided by the days between the timestamps of its first and last block, which any block explorer shows.",
+   "tr": "<b>无需我们的文件即可做的核对：</b>一个周期的每日区块数，等于 2,015 除以其第一个和最后一个区块时间戳之间的天数，任何区块浏览器都能显示。"
+  },
+  {
+   "kind": "text",
+   "en": "The test, fixed before it was run",
+   "tr": "运行之前就已固定的检验"
+  },
+  {
+   "kind": "text",
+   "en": "In the research files this is protocol P020. It was fixed after three exploration sessions on the same blocks and shortly before its single run, so it is a pre-specified check on explored data, not a blind test.",
+   "tr": "在研究文件中，这是方案 P020。它是在对同一批区块做过三轮探索之后、单次运行不久之前固定的，所以它是预先设定检验（对已探索过的数据），而不是盲测。"
+  },
+  {
+   "kind": "text",
+   "en": "The measure, for each fee-rate percentile q (10th, 50th, 90th), over the 241 pairs of consecutive periods in 2016–2024:",
+   "tr": "度量：对每个手续费费率百分位 q（第 10、50、90 百分位），在 2016–2024 年的 241 对相邻周期上："
+  },
+  {
+   "kind": "text",
+   "en": "b is the slope reported below, estimated by ordinary least squares. Every row of this table uses all 241 pairs. Intervals are 95% circular moving-block bootstrap intervals (blocks of 8 pairs, 2,000 resamples, percentile).",
+   "tr": "b 是下面报告的斜率，用普通最小二乘法估计。此表每一行都使用全部 241 对。区间为 95% 循环移动块 bootstrap 区间（每块 8 对，重抽样 2,000 次，百分位法）。"
+  },
+  {
+   "kind": "text",
+   "en": "Hypothesis and rule (fixed in advance)",
+   "tr": "假设与规则（事先固定）"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate (95% interval)",
+   "tr": "估计（95% 区间）"
+  },
+  {
+   "kind": "text",
+   "en": "Decision",
+   "tr": "判定"
+  },
+  {
+   "kind": "text",
+   "en": "H1: median fee-rate slope on Δlog blocks/day. Supported if upper bound &lt; −0.5; not supported if lower bound &gt; −0.5",
+   "tr": "H1：中位数手续费费率对 Δlog 区块数/天的斜率。上界 &lt; −0.5 则得到支持；下界 &gt; −0.5 则不支持"
+  },
+  {
+   "kind": "text",
+   "en": "-2.89 (-3.62 to -1.82)",
+   "tr": "-2.89（-3.62 至 -1.82）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>supported</b>",
+   "tr": "<b>得到支持</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H1b: slope at p10 minus slope at p90. Supported if upper bound &lt; 0; contradicted if lower bound &gt; 0",
+   "tr": "H1b：p10 斜率减 p90 斜率。上界 &lt; 0 则得到支持；下界 &gt; 0 则判为“结果与假设相矛盾”"
+  },
+  {
+   "kind": "text",
+   "en": "-4.10 (-5.11 to -2.53); p10 -5.53 (-6.76 to -3.60), p90 -1.44 (-2.02 to -0.72)",
+   "tr": "-4.10（-5.11 至 -2.53）；p10 -5.53（-6.76 至 -3.60），p90 -1.44（-2.02 至 -0.72）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>supported</b>",
+   "tr": "<b>得到支持</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H2: slope(fuller) − slope(slacker) as a share of |median slope|, split at the window median full-block share (≥ 3,998,000 WU). Supported if upper bound ≤ −25%; other classes in the protocol",
+   "tr": "H2：用较满周期组的斜率减去较空周期组的斜率，所得差值占 |中位手续费费率的回归斜率| 的比例。以检验窗口内满载区块占比的中位数划分两组；权重 ≥ 3,998,000 WU 的区块计为满载。上界 ≤ −25% 则得到支持；其他类别见方案"
+  },
+  {
+   "kind": "text",
+   "en": "-49% (-144% to +14%)",
+   "tr": "-49%（-144% 至 +14%）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>unresolved</b>",
+   "tr": "<b>无定论</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H3: change in slope over the HHI interquartile range, share of |slope|, each concentration bound (negative = the restriction prediction). Five mutually exclusive classes per bound; overall \"consistent\" only if both are material restriction direction, \"not supported\" only if both are opposite or no material interaction; otherwise unresolved",
+   "tr": "H3：斜率在 HHI 四分位距上的变化，占 |斜率| 的比例，分别针对每个集中度边界（负值 = 限制预测）。每个边界分五个互斥类别；只有两个边界的效应都达到实质性门槛、且方向都符合限制预测时，总体才为“一致”；只有两个边界均被判定为“方向相反”或“无实质性交互”时才为“不支持”；否则为“无定论”"
+  },
+  {
+   "kind": "text",
+   "en": "Lower bound +44% (-13% to +148%): unresolved. Upper bound +28% (+12% to +199%): opposite direction",
+   "tr": "集中度下界情景：+44%（-13% 至 +148%），无定论。集中度上界情景：+28%（+12% 至 +199%），方向相反"
+  },
+  {
+   "kind": "text",
+   "en": "<b>unresolved</b>",
+   "tr": "<b>无定论</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Sensitivities (reported; never used to change a class)",
+   "tr": "敏感性分析（予以报告；从不用于改变类别）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bootstrap block length 4 and 16 pairs:</b> every decision unchanged.",
+   "tr": "<b>bootstrap 块长度为 4 对和 16 对：</b>所有判定不变。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>HC1 normal intervals:</b> median slope -3.56 to -2.22; fullness difference -2.82 to 0.01 (absolute); concentration -6% to +93% (lower bound), +9% to +47% (upper bound); the concentration ranges treat the slope denominator as fixed.",
+   "tr": "<b>HC1 正态区间：</b>中位手续费费率的回归斜率 -3.56 至 -2.22；满载分组的斜率差为 -2.82 至 0.01（以斜率原单位表示，未换算为比例）；集中度交互项在下界情景下为 -6% 至 +93%，在上界情景下为 +9% 至 +47%；集中度区间的计算将分母中的斜率视为固定。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fullness at 3,990,000 WU:</b> +31% (-16% to +114%), class \"no material difference\". The sign reverses against the primary definition; this does not show that there is no difference.",
+   "tr": "<b>以 3,990,000 WU 定义满载：</b>+31%（-16% 至 +114%），类别为“无实质性差异”。与主要定义相比符号反转；这并不表明没有差异。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Era-adjusted concentration</b> (adds supply × centered year, because concentration rises over time): lower bound +102% (+16% to +293%), upper bound +31% (+8% to +198%). Both intervals lie above zero, the direction opposite to the restriction prediction; as a sensitivity this does not change the frozen class.",
+   "tr": "<b>按时期调整的集中度</b>（加入供给 × 中心化年份，因为集中度随时间上升）：集中度下界情景为 +102%（+16% 至 +293%），集中度上界情景为 +31%（+8% 至 +198%）。两个区间都在零以上，方向与限制预测相反；作为敏感性分析，这不改变冻结的类别。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Drop one year at a time (2016–2024):</b> median slope -2.41 to -3.11; cheap minus dear -3.55 to -4.41; fullness share -29% to -68%; concentration (both bounds) +17% to +119%.",
+   "tr": "<b>每次去掉一年（2016–2024 年）：</b>中位手续费费率的回归斜率 -2.41 至 -3.11；低费率端与高费率端的斜率之差为 -3.55 至 -4.41；满载分组的斜率差占 |斜率| 的比例为 -29% 至 -68%；集中度交互效应所占的比例（两种归属情景）为 +17% 至 +119%。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>2025–26 (fee floor, descriptive):</b> 26 pairs; slopes p10 -0.85, median +0.00, p90 -1.11 (HC1 SE 1.09, 0.54, 0.64). Interaction estimates are uninformative here (concentration barely varies).",
+   "tr": "<b>2025–26 年（手续费下限，描述性）：</b>26 对；斜率 p10 -0.85，中位数 +0.00，p90 -1.11（HC1 标准误 1.09、0.54、0.64）。交互项估计在这里没有信息量（集中度几乎不变）。"
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "对已有研究的补充"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin (2018)</a> used the block-rate drops of August and November 2017 as natural experiments and put Bitcoin's transaction demand elasticity at about 0.4–0.7, from two short episodes; read the other way round, that is a fee response of about 1.4–2.5% per 1% change in capacity. Our median slope of 2.9 is larger than that range (its reciprocal, about 0.35, is arithmetic, not an identified demand elasticity), but the designs differ: ours covers the eligible pairs of periods across nine years rather than two episodes, and measures the cheap and dear ends separately. <a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu and Koeppl (Bank of Canada, 2022)</a> estimate daily fee rates against congestion, price and SegWit adoption for 2016–2021 and find about 7.7% lower fees per 1% more effective block size; that is a long-run shift in capacity, not the short swings in block arrival we use, and a different fee measure (USD per KB). <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> show blocks left partly empty while transactions wait, priority violations, and fee spreads and \"excess fees\" that rise with pool concentration, and model miners delaying low-fee transactions; they do not estimate how fees respond to block supply. We test one prediction of their mechanism, that the supply–fee response strengthens with concentration, and that test was unresolved. This is not a first estimate of the supply–fee relationship.",
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin（2018）</a>把 2017 年八月和 11 月的区块生成速度的下降当作自然实验，根据两次短暂的事件，估计比特币交易需求弹性约为 0.4–0.7；反过来读，这相当于容量每变化 1%，手续费反应约为 1.4–2.5%。我们对手续费费率中位数得出的斜率为 2.9，高于这一范围（其倒数约为 0.35，这只是算术结果，并不是识别出的需求弹性），但设计不同：我们涵盖九年间所有符合条件的周期对，而不是两次事件，并且分别测量手续费费率分布的低端和高端。<a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown、Chiu 和 Koeppl（加拿大银行，2022）</a>针对 2016–2021 年估计了每日手续费费率与拥堵、价格和 SegWit 采用之间的关系，发现有效区块大小每增加 1%，手续费约低 7.7%；那是容量的长期变化，不是我们使用的区块到达的短期波动，所用的手续费衡量方式也不同（每 KB 的美元）。<a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar 和 Parlour</a>展示了区块在交易等待时仍部分空置、未按优先顺序纳入交易的情况，以及随矿池集中度上升的手续费价差和“超额手续费”，并建立了矿工延迟低手续费交易的模型；他们没有估计手续费如何随区块供给而变化。我们检验了他们所述机制的一项预测，即手续费对区块供给变化的反应会随集中度增强，这项检验未能得出定论。这并不是对供给与手续费关系的首次估计。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over the eligible two-week pairs from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin（2018）</a>利用区块生产的放缓，根据 2017 年的两次事件，估计区块空间的需求如何随价格变化。<a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar 和 Parlour</a>认为，矿工可以有意少提供一部分区块空间，以抬高手续费。本研究在 2016 至 2024 年符合条件的两周周期对上，在手续费市场的三个位置测量供给与手续费的关系，并在两种归属情景下检验容量限制的一项可操作的预测，即矿池集中度越高，反应越强；这项检验未能确定该预测是否成立。"
+  },
+  {
+   "kind": "text",
+   "en": "The three slopes, and how they become the article's percentages",
+   "tr": "三个斜率，以及它们如何变成文章中的百分比"
+  },
+  {
+   "kind": "text",
+   "en": "Fee rate",
+   "tr": "手续费费率"
+  },
+  {
+   "kind": "text",
+   "en": "Slope b",
+   "tr": "斜率 b"
+  },
+  {
+   "kind": "text",
+   "en": "Standard error (HC1)",
+   "tr": "标准误（HC1）"
+  },
+  {
+   "kind": "text",
+   "en": "95% bootstrap interval",
+   "tr": "95% bootstrap 区间"
+  },
+  {
+   "kind": "text",
+   "en": "Pairs",
+   "tr": "周期对"
+  },
+  {
+   "kind": "text",
+   "en": "Fee rate with 10% fewer blocks a day",
+   "tr": "每日区块数少 10% 时的手续费费率"
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest tenth (10th percentile)",
+   "tr": "最便宜的十分之一（第 10 百分位）"
+  },
+  {
+   "kind": "text",
+   "en": "-6.76 to -3.60",
+   "tr": "-6.76 至 -3.60"
+  },
+  {
+   "kind": "text",
+   "en": "+79% (+46% to +104%)",
+   "tr": "+79%（+46% 至 +104%）"
+  },
+  {
+   "kind": "text",
+   "en": "Middle (median)",
+   "tr": "中间（中位数）"
+  },
+  {
+   "kind": "text",
+   "en": "-3.62 to -1.82",
+   "tr": "-3.62 至 -1.82"
+  },
+  {
+   "kind": "text",
+   "en": "+36% (+21% to +46%)",
+   "tr": "+36%（+21% 至 +46%）"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest tenth (90th percentile)",
+   "tr": "最贵的十分之一（第 90 百分位）"
+  },
+  {
+   "kind": "text",
+   "en": "-2.02 to -0.72",
+   "tr": "-2.02 至 -0.72"
+  },
+  {
+   "kind": "text",
+   "en": "+16% (+8% to +24%)",
+   "tr": "+16%（+8% 至 +24%）"
+  },
+  {
+   "kind": "text",
+   "en": "The last column turns a slope into the article's wording: with 10% fewer blocks a day, the fee rate changes by 100 × (0.9<sup>b</sup> − 1) percent. From the frozen output (results020.json). The coefficient on the price return and the fit of each regression are not part of the frozen output; the published period table and script reproduce them.",
+   "tr": "最后一列把斜率转换成文章中的说法：每日区块数少 10% 时，手续费费率变化的百分比为 100 × (0.9<sup>b</sup> − 1)。来自冻结的输出（results020.json）。价格收益率的系数和每个回归的拟合优度不属于冻结输出的一部分；已发布的周期表和脚本可以重现它们。"
+  },
+  {
+   "kind": "text",
+   "en": "A market where supply changes: how we measured",
+   "tr": "供给会变化的市场：我们如何测量"
+  },
+  {
+   "kind": "text",
+   "en": "To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the <b>fee rate</b> (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.",
+   "tr": "要发送比特币，你需要为区块中的空间出价。每个区块容量有限，矿工通常优先选取每单位区块空间支付手续费最高的交易。每单位区块空间的手续费就是<b>手续费费率</b>（以每单位区块空间的 sats 计；一个 sat 是一个比特币的一亿分之一）。因此，手续费费率是一种价格，由有多少人想让自己的交易进入接下来的区块、这些区块能提供多少空间共同决定。"
+  },
+  {
+   "kind": "text",
+   "en": "The space on offer changes in a way few markets allow us to see. Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it. They let us ask a simple economic question: when the supply of block space falls, do prices rise, and by how much?",
+   "tr": "可供使用的空间以一种很少有市场能让我们看到的方式变化。比特币的目标是每十分钟一个区块、每天 144 个，并且每 2,016 个区块（约两周）调整一次出块难度，以保持这一节奏。但在两次调整之间，实际节奏会漂移：有更多算力加入时，区块来得更快；矿工关机时，区块来得更慢。挖矿算力的这些变化为区块空间的供给提供了有用的变化来源，尽管不能保证它们独立于影响区块空间需求的所有因素。它们让我们可以提出一个简单的经济问题：当区块空间的供给下降时，价格会上涨吗？涨多少？"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's blocks per day rose and fell between two-week periods",
+   "tr": "比特币的日均区块数从一个两周周期到下一个有升有降"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks, the batches of transactions Bitcoin adds about every ten minutes, per day in each two-week period, 2016–2024",
+   "tr": "2016–2024 年，比特币在每个两周周期内平均每天生成的区块数。区块是成批记录的交易，比特币大约每十分钟生成一个。"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin&#x27;s rules aim for a steady 144 blocks (batches of transactions) a day. The line shows real two-week periods running well above and well below that.",
+   "tr": "比特币的规则以每天稳定的 144 个区块（交易批次）为目标。折线显示，一些两周周期的日均区块数远高于这一目标，另一些则远低于这一目标。"
+  },
+  {
+   "kind": "text",
+   "en": "Dashed line: the 144 blocks a day the rules aim for.",
+   "tr": "虚线：比特币规则所设的目标，即每天 144 个区块。"
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin&#x27;s rules aim for a steady 144 blocks (batches of transactions) a day. The line shows real two-week periods running well above and well below that.",
+   "tr": "比特币的规则以每天稳定的 144 个区块（交易批次）为目标。折线显示，一些两周周期的日均区块数远高于这一目标，另一些则远低于这一目标。"
+  },
+  {
+   "kind": "text",
+   "en": "Dashed line: the 144 blocks a day the rules aim for.",
+   "tr": "虚线：比特币规则所设的目标，即每天 144 个区块。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> the pace of blocks wandered above and below the 144 a day the rules aim for (the dashed line). Each point on the line is one two-week period's average rate (placed by the year that period started), not a limit on any single day. Above the dashed line, blocks came faster than intended; below it, slower.",
+   "tr": "<b>如何阅读：</b>区块的节奏在规则所设的每天 144 个（虚线）上下波动。折线上的每个点是一个两周周期的平均速率（按该周期开始的年份放置），不是对任何单独一天的限制。虚线以上，区块比预期来得更快；虚线以下，则更慢。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "The chart has 241 points, one for each two-week period that began in 2016 to 2024. Each of them is also the later period of one of the 241 pairs; the earlier period of the first pair (from 2015) is not drawn. They are in the file <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/series.json\">series.json</a>, under \"periods\": the year and blocks per day of each period.",
+   "tr": "图中有 241 个点，每个对应一个始于 2016 至 2024 年的两周周期。每个点同时也是 241 个周期对之一中的后一个周期；第一个周期对中的前一个周期（来自 2015 年）没有画出。它们在文件 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/series.json\">series.json</a> 的“periods”下：每个周期的年份和每天的区块数。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "来源：The Economic Node，来自我们自己全节点的逐区块统计；2016–2024 年的难度周期（仅限符合条件的周期对）。统计的是区块和手续费费率，而不是人。"
+  },
+  {
+   "kind": "text",
+   "en": "We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024, and asked how the typical fee rate changed when the pace of blocks changed. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact.",
+   "tr": "我们把每个两周周期与前一个周期比较，2016 年至 2024 年共 241 对，考察区块节奏变化时典型手续费费率如何变化。我们考虑了比特币价格的变动，因为价格同时影响挖矿和交易需求。"
+  },
+  {
+   "kind": "text",
+   "en": "The answer is clear. From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping each year from 2016 to 2024 in turn still left fee rates higher when blocks came slower; this checks the combined estimate and is not an estimate for each year.",
+   "tr": "答案是明确的。2016 至 2024 年，每日区块数少 10% 时，典型（中位数）手续费费率约高 36%，范围为 21% 至 46%。区块更快时，手续费倾向于下降。这个范围说明估计在多大程度上取决于历史上的特定区段。在 2016 至 2024 年中，每次只去掉一年并重新估计，区块更慢时手续费费率仍然更高；这检验的是合并后的估计，不是对每一年的估计。"
+  },
+  {
+   "kind": "text",
+   "en": "A rise of about a third in the fee rate with a tenth fewer blocks a day is large. Over these years, fee rates were much higher in periods when blocks came slower; this is an association, not proof that slower blocks caused it.",
+   "tr": "每天区块少一成时，伴随的是手续费费率约三分之一的涨幅，这一幅度很大。在这些年里，区块来得更慢的周期，手续费费率高出许多；这是一种关联，不能证明区块变慢导致了这一点。"
+  },
+  {
+   "kind": "text",
+   "en": "The cheapest transactions moved most",
+   "tr": "低费率端的交易费率变化最大"
+  },
+  {
+   "kind": "text",
+   "en": "The fee market is not one price. Some transactions offer little per unit of space; others offer a lot. We measured the response at three points: the cheap end (the fee rate marking the cheapest tenth of each block's space, a cutoff rather than an average), the middle, and the dear end (the fee rate for the dearest tenth).",
+   "tr": "手续费市场不是单一价格。有些交易对每单位空间只出很低的价格，有些则出得很高。我们在三个位置测量了反应：便宜的一端（标出每个区块最便宜的十分之一空间的手续费费率，是分界线而不是平均值）、中间，以及昂贵的一端（最贵的十分之一的手续费费率）。"
+  },
+  {
+   "kind": "text",
+   "en": "The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in each extra check listed under Sensitivities.",
+   "tr": "便宜的一端变化大得多。每日区块数少 10% 时，便宜一端的手续费约高 79%（范围 46% 至 104%）；中间约高 36%；昂贵一端约高 16%（范围 8% 至 24%）。便宜一端与昂贵一端之间的差距，在“敏感性分析”所列的每项额外检验中都依然存在。"
+  },
+  {
+   "kind": "text",
+   "en": "Why would that be? One possibility: when space is short, the transactions that offer least may be the first pushed out, which lifts the fee rate of those that remain even if nobody changes a bid. Another: some senders may bid up to get in. We did not observe bids, waiting transactions or delays, so these are possibilities, not findings, and wallet defaults, service batching and other alternatives (see Untested alternatives in the methods) could also matter. This pattern does not tell us whether ordinary competition or something else is at work: a market in which miners hold back space would also hit the cheapest transactions first. We come back to that below.",
+   "tr": "为什么会这样？一种可能：空间紧张时，出价最低的交易可能最先被挤出去，即使没有人改变出价，留下来的交易整体上的手续费费率也会更高。另一种可能：有些发送者可能提高了出价以便入选。本研究没有观测到出价、等待中的交易或延迟，所以这些只是可能的解释，不是研究发现，钱包的默认设置、服务商把多笔转账合并到一笔交易和其他解释（见方法中的“未检验的其他解释”）也可能起作用。这一模式并不能告诉我们起作用的是普通竞争还是别的因素：如果矿工有意少提供一部分区块空间，费率最低的交易同样会最先受到影响。我们在下文再回到这一点。"
+  },
+  {
+   "kind": "text",
+   "en": "Two questions the data did not settle",
+   "tr": "数据未能给出定论的两个问题"
+  },
+  {
+   "kind": "text",
+   "en": "Ordinary competition and deliberate restriction of space by miners can produce the same broad pattern. To tell them apart, we tested two predictions. We had already explored these same years before setting the final test rules. The final run checked those rules against the same history; it was not an independent test on unseen data. The first genuinely out-of-sample check is planned for 2027; it has not been run, and one year gives only about 26 two-week pairs, so it may not be conclusive.",
+   "tr": "普通竞争与矿工有意限制空间，可以产生同样的大致模式。为了区分它们，我们检验了两项预测。在确定最终检验规则之前，我们已经探索过这些年份。最终运行是用同一段历史来检验这些规则；它不是对未见数据的独立检验。首次真正的样本外检验计划使用 2027 年的数据；该检验尚未运行，而且一年只有约 26 个两周周期对，因此未必能得出定论。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Do full blocks make the effect stronger?</b> If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a \"full\" block reverses its direction, so we do not report a direction here: <b>not established</b>.",
+   "tr": "<b>区块满载会让效应更强吗？</b>如果手续费上涨只是因为空间不足，那么区块已经满载时效应应该更强。数据未能确立这一点。估计的不确定性太大，无法排除完全没有差异，而对“满载”区块稍作不同的定义就会使方向反转，因此我们在这里不报告方向：<b>未能确立</b>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration changed over the years along with much else, so its part cannot be separated from the rest. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.",
+   "tr": "<b>少数矿池找到大部分区块时，效应会更强吗？</b>如果矿工有意少提供一部分区块空间以抬高手续费，那么在少数几个大型矿池找到大部分区块时会更容易，因此挖矿越集中，效应应当越强。我们用两种方式衡量集中度，因为有些区块并没有说明是哪个矿池找到的：一种是把每个无标签区块算作一个单独的矿工，另一种是把它们全部算作一个。两种衡量方式得到的估计方向，都与矿工限制区块空间这一假设所预测的方向相反：从估计值看，挖矿较集中时，反应反而偏弱。但按第一种衡量，区间宽到足以包含更强的反应；而且集中度在这些年里与许多其他因素一同变化，所以它的作用无法与其余因素分开。按我们在运行检验之前设定的规则，总体结果是<b>无定论</b>。"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller Bitcoin blocks did not clearly raise fees more",
+   "tr": "尚不能确定比特币区块更满时手续费是否涨得更多"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks are Bitcoin's batches of transactions. Fuller ones did not clearly mean higher fees.",
+   "tr": "区块是比特币成批记录的交易。数据没有清楚表明区块更满时手续费更高。"
+  },
+  {
+   "kind": "attr",
+   "en": "Dots with ranges we are 95% sure of, 2016–2024: fees did not clearly rise more when blocks (batches of transactions) were fuller or a few big miners made most, so no range settles it.",
+   "tr": "2016–2024 年的图中，点表示估计值，线段表示我们有 95% 把握的范围。不论比特币区块（每个区块是一批交易）更满，还是少数大型矿工生成大部分区块，手续费都没有明显涨得更多，所以没有哪条线段所示的范围足以确定这一点。"
+  },
+  {
+   "kind": "text",
+   "en": "too small to matter (±25%)",
+   "tr": "小到无关紧要（±25%）"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "更满的区块"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (lower bound)",
+   "tr": "大型矿工群体（按集中度下界估算）"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (upper bound)",
+   "tr": "大型矿工群体（按集中度上界估算）"
+  },
+  {
+   "kind": "text",
+   "en": "Left of zero: a stronger fee response. Right: a weaker one.",
+   "tr": "零的左侧：手续费反应更强。右侧：更弱。"
+  },
+  {
+   "kind": "attr",
+   "en": "Dots with ranges we are 95% sure of, 2016–2024: fees did not clearly rise more when blocks (batches of transactions) were fuller or a few big miners made most, so no range settles it.",
+   "tr": "2016–2024 年的图中，点表示估计值，线段表示我们有 95% 把握的范围。不论比特币区块（每个区块是一批交易）更满，还是少数大型矿工生成大部分区块，手续费都没有明显涨得更多，所以没有哪条线段所示的范围足以确定这一点。"
+  },
+  {
+   "kind": "text",
+   "en": "too small to matter (±25%)",
+   "tr": "小到无关紧要（±25%）"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "更满的区块"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (lower bound)",
+   "tr": "大型矿工群体（按集中度下界估算）"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (upper bound)",
+   "tr": "大型矿工群体（按集中度上界估算）"
+  },
+  {
+   "kind": "text",
+   "en": "Left of zero: a stronger fee response. Right: a weaker one.",
+   "tr": "零的左侧：手续费反应更强。右侧：更弱。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is how much the usual fee response changes, with its range. Left of zero means a stronger response, right of zero a weaker one. The shaded zone, from −25% to +25%, is the size we judged too small to matter. For fullness, the range crosses zero, so it is open. For concentration, our rule needed both measures to agree, and the effect to be large enough and in the predicted direction: the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.",
+   "tr": "<b>如何阅读：</b>每个点表示通常的手续费反应变化了多少，并附其范围。零的左侧表示反应更强，右侧表示更弱。−25% 到 +25% 的阴影区，是我们认为小到无关紧要的大小。对满载程度而言，范围跨过零，所以问题仍然悬而未决。对集中度而言，我们的规则要求两种情景一致，且效应足够大、方向符合预测：上界情景的区间完全落在零的右侧（反应更弱，与限制所预测的相反），但下界情景的区间跨过零，所以这个问题同样悬而未决。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "Question",
+   "tr": "问题"
+  },
+  {
+   "kind": "text",
+   "en": "Change in the fee response, as a share of the usual response",
+   "tr": "手续费反应的变化，以通常反应的比例表示"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "95% 区间"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "区块更满"
+  },
+  {
+   "kind": "text",
+   "en": "−144% to +14%",
+   "tr": "−144% 至 +14%"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (lower bound)",
+   "tr": "大型矿工群体（按集中度下界估算）"
+  },
+  {
+   "kind": "text",
+   "en": "−13% to +148%",
+   "tr": "−13% 至 +148%"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (upper bound)",
+   "tr": "大型矿工群体（按集中度上界估算）"
+  },
+  {
+   "kind": "text",
+   "en": "+12% to +199%",
+   "tr": "+12% 至 +199%"
+  },
+  {
+   "kind": "text",
+   "en": "Below zero: a stronger fee response. Above zero: a weaker one.",
+   "tr": "零以下：手续费反应更强。零以上：更弱。"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "来源：The Economic Node，来自我们自己全节点的逐区块统计；2016–2024 年的难度周期（仅限符合条件的周期对）。统计的是区块和手续费费率，而不是人。"
+  },
+  {
+   "kind": "text",
+   "en": "None of this tells us what any miner intended. It cannot show that pools never hold back space, and a single pool doing so would not necessarily show up in these totals.",
+   "tr": "这些都不能告诉我们任何矿工的意图。这些结果无法表明矿池从不有意少提供一部分区块空间；即使有一家矿池这样做，也未必会在这些汇总数据中显现。"
+  },
+  {
+   "kind": "text",
+   "en": "After 2024: a fee floor",
+   "tr": "2024 年之后：手续费下限"
+  },
+  {
+   "kind": "text",
+   "en": "In 2025 and 2026, the typical fee rate was at the lowest rate in the data (1 sat per unit of space) in 35 of 50 periods. With fees close to that floor, the typical fee showed a near-zero, uncertain response to the pace of blocks (26 pairs of periods; about 0% per 1% change, roughly −1 to +1), and 24 of the 26 pairs are from 2025. Neither count shows that a floor was binding. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.",
+   "tr": "在 2025 和 2026 年，50 个周期中有 35 个周期的典型手续费费率处于数据中的最低费率（每单位空间 1 sat）。手续费接近这一下限时，典型手续费对区块节奏的反应接近零且不确定（26 个周期对；日均区块数每变动 1%，典型手续费费率约变动 0%，估计的费率变动范围约为 −1% 至 +1%），而且这 26 个周期对中有 24 个来自 2025 年。这两个计数都不能表明下限起了约束作用。也不能表明手续费无法作出反应，或是下限造成了持平的结果。我们把这些年份作为单独的描述报告，不把它们算作任何一方的证据。"
+  },
+  {
+   "kind": "text",
+   "en": "Chart notes in full",
+   "tr": "图表说明（完整版）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Slower blocks, higher fees.</b> each dot is one pair of consecutive periods. Left to right, blocks came slower (fewer a day) than in the period before; up, the median fee rate rose. Dots lean from bottom left to top right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price. The raw counts were added after the frozen run as descriptions, not new tests.",
+   "tr": "<b>区块生成较慢时，手续费较高。</b>每个点是一对连续的周期。越靠右，表示区块相对前一个周期来得越慢（每天越少）；越靠上，表示手续费费率中位数上升得越多。这些点从左下向右上倾斜：区块生成较慢时，手续费也较高。线是考虑比特币价格之后拟合出的关系。原始计数是在按冻结方案运行检验之后补充的，仅用于描述数据，不是新的检验。"
+  },
+  {
+   "kind": "text",
+   "en": "What it means, in full",
+   "tr": "这意味着什么（完整版）"
+  },
+  {
+   "kind": "text",
+   "en": "Over these years, a modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. That fits block space being scarce, but the study shows an association, not a cause or a measured price response. For anyone thinking about Bitcoin's capacity, it describes how the rate of blocks and fee rates moved together; it does not measure room actually used or offered. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.",
+   "tr": "在这些年里，区块略微变慢，对应着手续费费率的大幅上升，而百分比上升最大的是市场的便宜一端。这与区块空间稀缺相符，但本研究显示的是关联，不是因果，也不是测得的价格反应。对于思考比特币容量的人，它描述了区块节奏与手续费费率如何一起变动；它并不衡量实际使用或提供的空间。证据没有说明的是原因：普通竞争与整体模式相符，但我们的检验无法把它与有意的限制区分开。"
+  },
+  {
+   "kind": "text",
+   "en": "One reading is ordinary scarcity: when blocks are scarce, fee rates rise, most at the cheap end. Bidding, selection of who gets in and holding back of space are all possible mechanisms here; none is observed.",
+   "tr": "一种解读是普通的稀缺性：区块稀缺时，手续费费率上升，手续费费率较低的一端上升最多。在这里，出价、筛选纳入区块的交易，以及有意少提供一部分区块空间，都是可能的机制；本研究没有观测到其中任何一种机制。"
+  },
+  {
+   "kind": "text",
+   "en": "But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.",
+   "tr": "但其他因素也可能产生同样的结果。矿工或矿池有意少提供一部分区块空间，同样可能抬高手续费，并首先影响费率最低的交易。某种同时影响挖矿和交易需求的因素，例如价格波动期间的活动骤增，也可能把两者联系起来。"
+  },
+  {
+   "kind": "text",
+   "en": "Telling these apart could draw on evidence such as whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved, and an extra check that added a supply-by-year term (which does not remove time effects) pointed the other way from restriction. So the open question is whether any miner restricted space, and why.",
+   "tr": "要把它们区分开，可以借助这样的证据：区块部分空置、交易在等待时，手续费是否上升（本研究没有检验这一点），以及效应是否随矿池集中度增强。我们对集中度的检验未能得出定论，而另一项加入了“供给 × 年份”项的额外检查（它并不能消除时间效应）指向了与限制相反的方向。所以悬而未决的问题是：是否有矿工限制了空间，以及为什么。"
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding",
+   "tr": "我们的认识有何改变"
+  },
+  {
+   "kind": "text",
+   "en": "We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship kept its direction when each year was left out in turn. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.",
+   "tr": "我们着手测量手续费费率如何随区块供给的变化而变化，利用的是难度调整之间区块生产的自然变化。每次只去掉一年并重新估计，这一关系的方向都保持不变。我们早期的探索曾指向关于满载程度和集中度的答案；最终检验对这两个问题都没有确立答案。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, the frozen protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">研究材料、代码和数据</span><span class=\"ld\">数据、代码、冻结的方案、每一次审查及我们的回应，以及如何引用本研究。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "研究材料、代码和数据"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "研究材料、代码和数据"
+  },
+  {
+   "kind": "text",
+   "en": "Check this claim",
+   "tr": "核查这一结论"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the plan",
+   "tr": "方案在比特币上的时间戳"
+  },
+  {
+   "kind": "text",
+   "en": "Plan frozen (our own record)",
+   "tr": "方案冻结时间（我们自己的记录）"
+  },
+  {
+   "kind": "text",
+   "en": "Plan fingerprint (SHA-256)",
+   "tr": "方案指纹（SHA-256）"
+  },
+  {
+   "kind": "text",
+   "en": "The plan, in full",
+   "tr": "完整方案"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">Protocol and proofs</a> · <a href=\"/methods/timestamps/\">Timestamp record</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">方案与证明</a> · <a href=\"/methods/timestamps/\">时间戳记录</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data read from the blockchain on",
+   "tr": "数据读取自区块链的日期"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks read",
+   "tr": "读取的区块"
+  },
+  {
+   "kind": "text",
+   "en": "Data fingerprint (SHA-256)",
+   "tr": "数据指纹（SHA-256）"
+  },
+  {
+   "kind": "text",
+   "en": "The data and code",
+   "tr": "数据与代码"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">Data files</a> · <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">Code</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">数据文件</a> · <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">代码</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "版本"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "发布日期"
+  },
+  {
+   "kind": "text",
+   "en": "Last revised",
+   "tr": "最近修订"
+  },
+  {
+   "kind": "text",
+   "en": "Changes since publication",
+   "tr": "发布后的更改"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"#revisions\">What changed</a>",
+   "tr": "<a href=\"#revisions\">改动了什么</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data and code",
+   "tr": "数据和代码"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">the period table</a> (one row per difficulty period: blocks per day, full-block shares, both concentration bounds, price return, fee percentiles), the frozen output and the series behind every chart.",
+   "tr": "<b>数据（CC0）：</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">周期表</a>（每个难度周期一行：每日区块数、满载区块占比、两种归属情景下的集中度、价格收益率、手续费费率百分位数）、冻结的输出，以及每张图表背后的序列。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">the frozen test script, the chart script and a rebuild script</a> that reruns the test from the period table and checks it reproduces the published output.",
+   "tr": "<b>代码（MIT）：</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">冻结的检验脚本、图表脚本和重建脚本</a>；重建脚本根据周期表重跑检验，并核对能否复现已发布的输出。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>To rerun it:</b> download the study's files, then <code>python3 code/rebuild.py out</code> (Python 3 with numpy; <code>code/requirements.txt</code>). It runs the frozen script on the period table and compares the result with the published output.",
+   "tr": "<b>重新运行：</b>下载本研究的文件，然后运行 <code>python3 code/rebuild.py out</code>（需要带 numpy 的 Python 3；<code>code/requirements.txt</code>）。它在周期表上运行冻结的脚本，并把结果与已发布的输出进行比较。"
+  },
+  {
+   "kind": "text",
+   "en": "What was set in advance",
+   "tr": "事先设定了什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> P020 with its manifest and Bitcoin timestamp in <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">the protocol folder</a>. It was frozen by an internal commit before its single run; the Bitcoin timestamp was made after the run, so the timestamp does not prove the order.",
+   "tr": "<b>方案：</b>P020，其清单和比特币时间戳在<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">方案文件夹</a>中。它在唯一一次运行之前由一次内部提交冻结；比特币时间戳是在运行之后做的，所以时间戳并不能证明先后顺序。"
+  },
+  {
+   "kind": "text",
+   "en": "How this was checked",
+   "tr": "这是如何核查的"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration, three sessions (supply shocks; controls and units; fullness and concentration)",
+   "tr": "探索，三次会话（供给冲击；控制变量和单位；满载与集中度）"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12–13, 2026)",
+   "tr": "已完成（2026年12月12–13日）"
+  },
+  {
+   "kind": "text",
+   "en": "Prior research checks: stage A at opening, stage B on capacity restriction before the freeze",
+   "tr": "查阅既有研究：研究启动时进行阶段 A；方案冻结前进行阶段 B，查阅有关容量限制的研究"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "已完成（2026年12月12日）"
+  },
+  {
+   "kind": "text",
+   "en": "Per-block statistics collected by frozen collection code (every block to 979,892)",
+   "tr": "由冻结的采集代码收集逐区块统计（涵盖截至区块高度 979,892 的每个区块）"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "已完成（2026年12月13日）"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol P020 set with four amendments, frozen by internal commit, then run once",
+   "tr": "方案 P020 设定时含四项修订，由内部提交冻结，然后运行一次"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): H1, H1b supported; H2, H3 unresolved",
+   "tr": "已完成（2026年12月13日）：H1、H1b 得到支持；H2、H3 无定论"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the P020 manifest, submitted after the run",
+   "tr": "P020 清单的比特币时间戳，在运行之后提交"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "已完成（2026年12月13日）"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild of the test from the published period table",
+   "tr": "根据已发布的周期表重建检验"
+  },
+  {
+   "kind": "text",
+   "en": "Done: reproduces the frozen output exactly",
+   "tr": "完成：完全重现冻结的输出"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, methods and editorial (AI review, not peer review)",
+   "tr": "外部 AI 审查，方法与编辑方面（AI 审查，不是同行评审）"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): round 1, with our responses",
+   "tr": "完成（2026年12月13日）：第 1 轮，附我们的回应"
+  },
+  {
+   "kind": "text",
+   "en": "Editor's approval to publish",
+   "tr": "编辑批准发布"
+  },
+  {
+   "kind": "text",
+   "en": "Done",
+   "tr": "已完成"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>审查：</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews\">每一次审查，均未经编辑，并附我们的回应</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "使用的指标"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "共享定义，在我们的<a href=\"/methods/measures/\">指标页面</a>上与使用它们的每项研究一同列出。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#blocks-per-day-period\">Blocks per day in a difficulty period</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#blocks-per-day-period\">难度周期内的每日区块数</a> <span class=\"muted\">(第 1 版)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#period-fee-rate-percentile\">Period fee-rate percentile (median over blocks)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#period-fee-rate-percentile\">周期手续费费率百分位数（取各区块同一百分位所对应手续费费率的中位数）</a> <span class=\"muted\">(第 1 版)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "独立副本"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "发布时，页面、数据和代码会保存到独立的公共存档中，即使本站不可用，它们也仍可获取。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/\">本页，存于 Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/when-bitcoin-blocks-come-slower-fees-rise/v1/when-bitcoin-blocks-come-slower-fees-rise-v1.1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/when-bitcoin-blocks-come-slower-fees-rise/v1/when-bitcoin-blocks-come-slower-fees-rise-v1.1.zip\">数据下载包，存于 Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">代码和数据仓库，存于 Software Heritage</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "修订记录"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "本研究发布后的每一处改动，附原因及是否影响结论。我们所有研究的更正都列在<a href=\"/corrections/\">更正页面</a>上。"
+  }
+ ]
+}

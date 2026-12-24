@@ -1,0 +1,1666 @@
+{
+ "lang": "vi",
+ "source": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Bitcoin sometimes ran slow. Did its fees go up when it did?",
+   "tr": "Bitcoin đôi khi chạy chậm. Phí có tăng lên khi đó không?"
+  },
+  {
+   "kind": "description",
+   "en": "In 2016–2024, Bitcoin fees per unit of space rose when transaction batches (blocks) came more slowly and fell when they came faster, most for the cheapest space. Whether full blocks or big miners matter was not settled.",
+   "tr": "2016–2024: phí Bitcoin theo dung lượng tăng khi các lô giao dịch (khối) ra chậm hơn, giảm khi nhanh hơn, nhất ở phần rẻ nhất. Khối đầy, thợ đào: chưa rõ"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 15, 2026</span>",
+   "tr": "<span class=\"badge b-study\">Nghiên cứu</span> <span class=\"muted\">Phiên bản 1.1 · Xuất bản ngày 15 tháng 12 năm 2026</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin sometimes ran slow. Did its fees go up when it did?",
+   "tr": "Bitcoin đôi khi chạy chậm. Phí có tăng lên khi đó không?"
+  },
+  {
+   "kind": "text",
+   "en": "Think of a ferry that aims for a set number of sailings a day but does not always manage it. Fewer sailings mean fewer seats a day. Bitcoin has something like that ferry: room in its blocks, bought with a fee.",
+   "tr": "Hãy hình dung một chiếc phà đặt mục tiêu chạy một số chuyến cố định mỗi ngày nhưng không phải lúc nào cũng làm được. Ít chuyến hơn nghĩa là mỗi ngày có ít chỗ ngồi hơn. Bitcoin có điều gì đó giống chiếc phà ấy: chỗ trong các khối của nó, mua bằng một khoản phí."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin handles transactions in batches, called blocks. Each block has a size limit. Bitcoin aims for 144 blocks a day, about one every ten minutes, but it does not always manage it. In some two-week periods it makes more, in others fewer. Fewer blocks mean less room arrives each day.",
+   "tr": "Bitcoin xử lý giao dịch theo từng lô, gọi là khối. Mỗi khối có giới hạn kích thước. Bitcoin đặt mục tiêu 144 khối mỗi ngày, khoảng một khối sau mỗi mười phút, nhưng không phải lúc nào cũng đạt được. Trong một số giai đoạn hai tuần, Bitcoin tạo ra nhiều khối hơn; trong những giai đoạn khác, ít hơn. Ít khối hơn nghĩa là mỗi ngày có ít chỗ mới cho giao dịch hơn."
+  },
+  {
+   "kind": "text",
+   "en": "So we asked a simple thing. When blocks came slower, what happened to the going rate for getting in?",
+   "tr": "Vì vậy chúng tôi hỏi một điều đơn giản. Khi các khối đến chậm hơn, mức giá hiện hành để được vào khối đã thay đổi ra sao?"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "Tóm tắt"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "Phát hiện trong một câu"
+  },
+  {
+   "kind": "text",
+   "en": "<b>From 2016 to 2024, slower blocks went with higher fees, and the lowest fees rose the most.</b>",
+   "tr": "<b>Từ năm 2016 đến năm 2024, việc Bitcoin tạo khối chậm hơn đi kèm với mức phí cao hơn, và các mức phí thấp nhất tăng nhiều nhất.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "Phát hiện chính"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "Tóm tắt trong 30 giây"
+  },
+  {
+   "kind": "text",
+   "en": "Fewer blocks (batches of transactions) a day meant a higher fee per unit of space in Bitcoin, 2016 to 2024, with the biggest rise for the cheapest space.",
+   "tr": "Từ 2016 đến 2024, ít khối (lô giao dịch) hơn mỗi ngày đi cùng với phí trên mỗi đơn vị không gian cao hơn trong Bitcoin, với mức tăng lớn nhất ở phần không gian rẻ nhất."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Cheap fees rose most:</b> about 79% higher for a block's cheapest tenth of room, 16% for the dearest. Even each <a href=\"#evidence\">range's</a> low end is above zero.",
+   "tr": "<b>Các mức phí thấp nhất tăng nhiều nhất:</b> cao hơn khoảng 79% ở một phần mười dung lượng có mức phí thấp nhất trong khối, so với 16% ở một phần mười dung lượng có mức phí cao nhất. Ngay cả cận dưới của mỗi <a href=\"#evidence\">khoảng ước lượng</a> cũng lớn hơn không."
+  },
+  {
+   "kind": "text",
+   "en": "Did fees rise more when blocks (batches of transactions) were fuller? Or when a few big miners made most of them? We could not tell.",
+   "tr": "Phí có tăng nhiều hơn khi các khối (lô giao dịch) đầy hơn không? Hay khi một vài thợ đào lớn tạo ra phần lớn số khối? Chúng tôi không thể nói."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it doesn't show:</b> why. Miners, who add Bitcoin's blocks of transactions, might have held back space to push fees up. This study cannot tell if any did.",
+   "tr": "<b>Điều nghiên cứu không cho thấy:</b> vì sao. Thợ đào, những người thêm các khối giao dịch của Bitcoin, có thể đã giữ lại chỗ để đẩy phí lên. Nghiên cứu này không thể cho biết có ai đã làm vậy hay không."
+  },
+  {
+   "kind": "text",
+   "en": "Below: why the cheap end may have moved most, and what the data cannot tell.",
+   "tr": "Bên dưới: vì sao phí ở phần rẻ nhất có thể đã thay đổi nhiều nhất, và những gì dữ liệu không thể cho biết."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "Các tầng của nghiên cứu này"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>Nghiên cứu này gồm ba phần:</span><a href=\"#article\">1 · Bài viết</a><a href=\"#evidence\">2 · Phương pháp và kết quả đầy đủ</a><a href=\"#materials\">3 · Tài liệu nghiên cứu, mã và dữ liệu</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "Điều này có ý nghĩa gì với bạn"
+  },
+  {
+   "kind": "text",
+   "en": "If you have ever wondered why a Bitcoin fee moves, this is a pattern from the past, not a full answer. In the years we studied, 2016 to 2024, fee rates rose in periods when blocks came slower than in the period before, and the cheap end moved most. That is a pattern, not a forecast of your next fee. It does not show a cause, and it says nothing about what any miner intends.",
+   "tr": "Nếu bạn từng thắc mắc vì sao phí Bitcoin thay đổi, đây là một mối liên hệ quan sát được trong quá khứ, không phải một câu trả lời đầy đủ. Trong những năm chúng tôi nghiên cứu, 2016 đến 2024, tỷ lệ phí tăng ở những giai đoạn mà các khối đến chậm hơn so với giai đoạn liền trước, và tỷ lệ phí ở phần rẻ nhất thay đổi nhiều nhất. Đó là một mối liên hệ quan sát được, không phải dự báo về mức phí tiếp theo của bạn. Nó không cho thấy nguyên nhân, và không nói gì về ý định của bất kỳ thợ đào nào."
+  },
+  {
+   "kind": "text",
+   "en": "It also bears on an old question: when something scarce gets scarcer, how much higher is its price? Bitcoin offers one way to look. Each <a href=\"/glossary/#block\">block</a> is capped in size, so fewer blocks a day means less room a day. This shows one market over one period, not a rule for other markets and not how room changes in the long run.",
+   "tr": "Nó cũng liên quan đến một câu hỏi cũ: khi một thứ khan hiếm trở nên khan hiếm hơn, giá của nó cao hơn bao nhiêu? Bitcoin cho một cách để quan sát. Mỗi <a href=\"/glossary/#block\">khối</a> có kích thước tối đa, nên ít khối hơn mỗi ngày nghĩa là mỗi ngày có ít chỗ hơn. Điều này cho thấy một thị trường trong một giai đoạn, không phải một quy luật cho các thị trường khác, và không cho biết chỗ thay đổi ra sao về lâu dài."
+  },
+  {
+   "kind": "text",
+   "en": "When Bitcoin ran 10% slower, its typical fee was about 36% higher",
+   "tr": "Khi số khối Bitcoin tạo ra mỗi ngày giảm 10%, mức phí điển hình cao hơn khoảng 36%"
+  },
+  {
+   "kind": "text",
+   "en": "Transactions wait for the next block, a batch of transactions. When blocks came slower, the usual fee was higher.",
+   "tr": "Giao dịch chờ khối kế tiếp, tức một lô giao dịch. Khi các khối đến chậm hơn, mức phí thường gặp cao hơn."
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%).",
+   "tr": "Số khối Bitcoin và phí trên mỗi đơn vị dung lượng khối: biểu đồ cột cho thấy mức phí này cao hơn bao nhiêu trong các giai đoạn hai tuần mà số khối mỗi ngày giảm 10% so với giai đoạn liền trước, từ năm 2016 đến năm 2024. Mỗi cột có một khoảng ước lượng 95%: phần có phí thấp nhất +79% (46% đến 104%), mức phí điển hình ở giữa +36% (21% đến 46%), phần có phí cao nhất +16% (8% đến 24%)."
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest 10%",
+   "tr": "10% chỗ rẻ nhất"
+  },
+  {
+   "kind": "text",
+   "en": "Middle: the typical fee",
+   "tr": "Giữa: mức phí điển hình"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest 10%",
+   "tr": "10% chỗ đắt nhất"
+  },
+  {
+   "kind": "text",
+   "en": "Bars start at zero. Thin lines: the range the data leave open (95%).",
+   "tr": "Các cột bắt đầu từ số không. Đường mảnh: khoảng mà dữ liệu để ngỏ (95%)."
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin block supply and fee rates: bar chart of how much higher the fee rate was in two-week periods with 10% fewer blocks a day, 2016 to 2024, each with its 95% interval: cheap end +79% (46% to 104%), middle, the typical fee rate, +36% (21% to 46%), dear end +16% (8% to 24%).",
+   "tr": "Số khối Bitcoin và phí trên mỗi đơn vị dung lượng khối: biểu đồ cột cho thấy mức phí này cao hơn bao nhiêu trong các giai đoạn hai tuần mà số khối mỗi ngày giảm 10% so với giai đoạn liền trước, từ năm 2016 đến năm 2024. Mỗi cột có một khoảng ước lượng 95%: phần có phí thấp nhất +79% (46% đến 104%), mức phí điển hình ở giữa +36% (21% đến 46%), phần có phí cao nhất +16% (8% đến 24%)."
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest 10%",
+   "tr": "10% chỗ rẻ nhất"
+  },
+  {
+   "kind": "text",
+   "en": "Middle: the typical fee",
+   "tr": "Giữa: mức phí điển hình"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest 10%",
+   "tr": "10% chỗ đắt nhất"
+  },
+  {
+   "kind": "text",
+   "en": "Thin lines: the range left open (95%).",
+   "tr": "Đường mảnh: khoảng để ngỏ (95%)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> in two-week periods with 10% fewer blocks a day than the period before, the typical fee rate was about 36% higher. At the cheap end it was about 79% higher, at the dear end about 16%. The figures are fitted estimates, after allowing for price moves. The thin lines show the range we are 95% sure of.",
+   "tr": "<b>Cách đọc:</b> trong các giai đoạn hai tuần mà số khối mỗi ngày giảm 10% so với giai đoạn liền trước, tỷ lệ phí điển hình cao hơn khoảng 36%. Ở phần dung lượng có phí thấp nhất, mức phí trên mỗi đơn vị dung lượng cao hơn khoảng 79%; ở phần có phí cao nhất, mức phí này cao hơn khoảng 16%. Các con số là ước lượng từ mô hình thống kê, sau khi tính đến biến động giá. Các đường mảnh biểu thị khoảng ước lượng ở mức 95%."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Hiện các con số"
+  },
+  {
+   "kind": "text",
+   "en": "Part of the fee market",
+   "tr": "Phần của thị trường phí"
+  },
+  {
+   "kind": "text",
+   "en": "How much higher the fee rate was when blocks came 10% slower",
+   "tr": "Tỷ lệ phí cao hơn bao nhiêu khi các khối đến chậm hơn 10%"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "Khoảng ước lượng 95%"
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest tenth",
+   "tr": "Một phần mười dung lượng khối có tỷ lệ phí thấp nhất"
+  },
+  {
+   "kind": "text",
+   "en": "+46% to +104%",
+   "tr": "+46% đến +104%"
+  },
+  {
+   "kind": "text",
+   "en": "Middle (median)",
+   "tr": "Giữa (trung vị)"
+  },
+  {
+   "kind": "text",
+   "en": "+21% to +46%",
+   "tr": "+21% đến +46%"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest tenth",
+   "tr": "Một phần mười dung lượng khối có tỷ lệ phí cao nhất"
+  },
+  {
+   "kind": "text",
+   "en": "+8% to +24%",
+   "tr": "+8% đến +24%"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "Nguồn: The Economic Node, thống kê theo từng khối từ nút đầy đủ (full node) của chính chúng tôi; các chu kỳ độ khó 2016–2024 (chỉ các cặp đủ điều kiện). Là các khối và tỷ lệ phí, không phải con người."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "Phần đáng ngạc nhiên"
+  },
+  {
+   "kind": "text",
+   "en": "The fee market is not one price. Some transactions offer little per unit of room; others offer a lot. The cheap end moved far more: about 79% higher when blocks came 10% slower, against about 16% at the dear end. By the cheap end we mean the fee rate marking the cheapest tenth of a block's room (a cutoff, not an average), taken as the typical value across blocks.",
+   "tr": "Thị trường phí không phải một mức giá duy nhất. Một số giao dịch đưa ra mức phí thấp trên mỗi đơn vị chỗ; số khác đưa ra mức phí cao. Tỷ lệ phí ở phần rẻ nhất tăng nhiều hơn hẳn: cao hơn khoảng 79% khi các khối đến chậm hơn 10%, so với khoảng 16% ở phần đắt nhất. Ở đây, chúng tôi lấy ngưỡng phí phân cách một phần mười dung lượng có phí thấp nhất của mỗi khối với phần còn lại, rồi lấy giá trị điển hình của ngưỡng đó qua các khối. Đây là một ngưỡng, không phải mức phí trung bình."
+  },
+  {
+   "kind": "text",
+   "en": "Why would that be? One possibility: when room is short, the lowest offers may be the first left out, which lifts the fee rate of those that remain even if nobody changes a bid. Another: some senders may have raised their offers. We did not test either.",
+   "tr": "Vì sao lại như vậy? Một khả năng: khi chỗ khan hiếm, những mức giá đưa ra thấp nhất có thể bị loại ra trước, làm tăng tỷ lệ phí của những giao dịch còn lại ngay cả khi không ai thay đổi mức giá đưa ra. Một khả năng khác: một số người gửi có thể đã nâng mức giá đưa ra. Chúng tôi không kiểm tra khả năng nào."
+  },
+  {
+   "kind": "text",
+   "en": "Careful, though. This pattern does not tell us whether ordinary competition or something else is at work. Miners holding back room could also hit the cheap end first.",
+   "tr": "Tuy nhiên, cần thận trọng. Xu hướng này không cho ta biết đó là cạnh tranh thông thường hay một điều gì khác. Việc thợ đào giữ lại chỗ cũng có thể tác động trước tiên đến phần rẻ nhất."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's typical fee rose in 78 of 124 two-week periods when it ran slower",
+   "tr": "Mức phí điển hình của Bitcoin tăng trong 78 trên 124 giai đoạn hai tuần có ít khối mỗi ngày hơn giai đoạn liền trước"
+  },
+  {
+   "kind": "text",
+   "en": "Each dot compares two weeks of Bitcoin with the two weeks before, 2016–2024",
+   "tr": "Mỗi chấm so sánh số khối Bitcoin mỗi ngày và mức phí điển hình giữa một giai đoạn hai tuần và hai tuần liền trước, 2016–2024"
+  },
+  {
+   "kind": "attr",
+   "en": "Of 124 two-week periods when Bitcoin made fewer blocks (batches of transactions) a day, 78 saw the typical fee per unit of space rise. Dots farther right are slower periods.",
+   "tr": "Trong 124 giai đoạn hai tuần mà Bitcoin tạo ra ít khối (lô giao dịch) hơn mỗi ngày, có 78 giai đoạn mà phí điển hình trên mỗi đơn vị không gian tăng. Chấm càng xa về bên phải thì số khối Bitcoin mỗi ngày càng giảm so với giai đoạn liền trước."
+  },
+  {
+   "kind": "text",
+   "en": "20% fewer",
+   "tr": "giảm 20%"
+  },
+  {
+   "kind": "text",
+   "en": "10% fewer",
+   "tr": "giảm 10%"
+  },
+  {
+   "kind": "text",
+   "en": "same",
+   "tr": "không đổi"
+  },
+  {
+   "kind": "text",
+   "en": "20% more",
+   "tr": "tăng 20%"
+  },
+  {
+   "kind": "text",
+   "en": "a quarter",
+   "tr": "một phần tư"
+  },
+  {
+   "kind": "text",
+   "en": "half",
+   "tr": "một nửa"
+  },
+  {
+   "kind": "text",
+   "en": "no change",
+   "tr": "không đổi"
+  },
+  {
+   "kind": "text",
+   "en": "double",
+   "tr": "gấp đôi"
+  },
+  {
+   "kind": "text",
+   "en": "four times",
+   "tr": "gấp bốn"
+  },
+  {
+   "kind": "text",
+   "en": "Fee per unit of space higher ↑",
+   "tr": "Phí trên mỗi đơn vị không gian cao hơn ↑"
+  },
+  {
+   "kind": "text",
+   "en": "← More blocks a day (faster)",
+   "tr": "← Nhiều khối hơn mỗi ngày (nhanh hơn)"
+  },
+  {
+   "kind": "text",
+   "en": "Fewer blocks a day (slower) →",
+   "tr": "Ít khối hơn mỗi ngày (chậm hơn) →"
+  },
+  {
+   "kind": "text",
+   "en": "Each dot: one two-week period against the one before. Up: the typical fee rate.",
+   "tr": "Mỗi chấm: một giai đoạn hai tuần so với giai đoạn liền trước. Hướng lên: tỷ lệ phí điển hình."
+  },
+  {
+   "kind": "text",
+   "en": "Orange line: the average pattern. 3 pairs beyond the edges are drawn at the edge.",
+   "tr": "Đường màu cam: xu hướng trung bình. 3 cặp nằm ngoài phạm vi hiển thị được vẽ ở mép biểu đồ."
+  },
+  {
+   "kind": "attr",
+   "en": "Of 124 two-week periods when Bitcoin made fewer blocks (batches of transactions) a day, 78 saw the typical fee per unit of space rise. Dots farther right are slower periods.",
+   "tr": "Trong 124 giai đoạn hai tuần mà Bitcoin tạo ra ít khối (lô giao dịch) hơn mỗi ngày, có 78 giai đoạn mà phí điển hình trên mỗi đơn vị không gian tăng. Chấm càng xa về bên phải thì số khối Bitcoin mỗi ngày càng giảm so với giai đoạn liền trước."
+  },
+  {
+   "kind": "text",
+   "en": "20% fewer",
+   "tr": "giảm 20%"
+  },
+  {
+   "kind": "text",
+   "en": "same",
+   "tr": "không đổi"
+  },
+  {
+   "kind": "text",
+   "en": "20% more",
+   "tr": "tăng 20%"
+  },
+  {
+   "kind": "text",
+   "en": "a quarter",
+   "tr": "một phần tư"
+  },
+  {
+   "kind": "text",
+   "en": "half",
+   "tr": "một nửa"
+  },
+  {
+   "kind": "text",
+   "en": "no change",
+   "tr": "không đổi"
+  },
+  {
+   "kind": "text",
+   "en": "double",
+   "tr": "gấp đôi"
+  },
+  {
+   "kind": "text",
+   "en": "four times",
+   "tr": "gấp bốn"
+  },
+  {
+   "kind": "text",
+   "en": "Fee per unit of space higher ↑",
+   "tr": "Phí trên mỗi đơn vị không gian cao hơn ↑"
+  },
+  {
+   "kind": "text",
+   "en": "← More blocks",
+   "tr": "← Nhiều khối hơn"
+  },
+  {
+   "kind": "text",
+   "en": "Fewer blocks a day →",
+   "tr": "Ít khối hơn mỗi ngày →"
+  },
+  {
+   "kind": "text",
+   "en": "Each dot: one period against the one before.",
+   "tr": "Mỗi chấm: một giai đoạn so với giai đoạn liền trước."
+  },
+  {
+   "kind": "text",
+   "en": "Orange line: the average pattern. 3 pairs drawn at the edge.",
+   "tr": "Đường màu cam: xu hướng trung bình. 3 cặp được vẽ ở mép biểu đồ."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> farther right means blocks came slower (fewer a day) than in the period before. The dots lean up to the right. Counting dots alone, without allowing for price moves, the typical fee rate rose in 78 of the 124 pairs where blocks came slower (fell in 34, unchanged in 12) and fell in 65 of the 117 where they came faster (rose in 35, unchanged in 17). Each dot compares one two-week period with the one before. The orange line is a separate estimate, after allowing for price moves: about 36% higher with 10% fewer blocks a day. These counts describe the data; they are not a separate test.",
+   "tr": "<b>Cách đọc:</b> càng xa về bên phải nghĩa là các khối đến càng chậm (ít hơn mỗi ngày) so với giai đoạn liền trước. Nhìn chung, các chấm có xu hướng cao dần về phía bên phải. Chỉ đếm các chấm, không tính đến biến động giá, tỷ lệ phí điển hình tăng trong 78 trên 124 cặp mà các khối đến chậm hơn (giảm ở 34, không đổi ở 12) và giảm trong 65 trên 117 cặp mà chúng đến nhanh hơn (tăng ở 35, không đổi ở 17). Mỗi chấm so sánh một giai đoạn hai tuần với giai đoạn liền trước. Đường màu cam là một ước lượng riêng, sau khi tính đến biến động giá: cao hơn khoảng 36% khi số khối mỗi ngày giảm 10%. Các số đếm này mô tả dữ liệu; chúng không phải một phép kiểm định riêng."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Hiện các con số"
+  },
+  {
+   "kind": "text",
+   "en": "The chart has 241 points. They are in the file <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv\">pairs.csv</a>: for each pair of periods, the change in blocks per day and in the fee rate at the cheapest tenth, the median and the dearest tenth, in logs.",
+   "tr": "Biểu đồ có 241 điểm. Chúng nằm trong tệp <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/pairs.csv\">pairs.csv</a>: với mỗi cặp giai đoạn, thay đổi của số khối mỗi ngày và của tỷ lệ phí ở một phần mười rẻ nhất, ở trung vị và ở một phần mười đắt nhất, tính theo log."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "Nguồn: The Economic Node, thống kê theo từng khối từ nút đầy đủ (full node) của chính chúng tôi; các chu kỳ độ khó 2016–2024 (chỉ các cặp đủ điều kiện). Là các khối và tỷ lệ phí, không phải con người."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "Phản biện mạnh nhất"
+  },
+  {
+   "kind": "text",
+   "en": "One reading is ordinary scarcity: when blocks are scarce, fee rates rise, most at the cheap end. Bidding, selection of who gets in and holding back of space are all possible mechanisms here; none is observed. But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.",
+   "tr": "Một cách đọc là sự khan hiếm thông thường: khi các khối khan hiếm, tỷ lệ phí tăng, nhiều nhất ở đầu rẻ. Việc đặt giá, việc chọn giao dịch nào được vào khối và việc giữ lại chỗ đều là những cơ chế có thể xảy ra ở đây; không cơ chế nào được quan sát thấy. Nhưng những yếu tố khác cũng có thể tạo ra cùng kết quả. Việc thợ đào hoặc nhóm khai thác (pool) hạn chế dung lượng dành cho giao dịch cũng có thể làm phí tăng và ảnh hưởng trước tiên đến các giao dịch có mức phí thấp nhất. Một yếu tố làm hoạt động khai thác và nhu cầu cùng biến động, chẳng hạn một đợt hoạt động tăng vọt khi giá biến động, cũng có thể tạo ra mối liên hệ giữa nhịp tạo khối và mức phí."
+  },
+  {
+   "kind": "text",
+   "en": "To tell ordinary scarcity from held-back space, we tested two predictions. Was the effect stronger when blocks were fuller (a larger share of full blocks than the middle of the years studied)? Was it stronger when a few large mining pools found most of the blocks? The data did not settle either. So the open question is whether any miner restricted space, and why.",
+   "tr": "Để phân biệt sự khan hiếm thông thường với việc giữ lại chỗ, chúng tôi đã kiểm định hai dự đoán. Tác động có mạnh hơn khi các khối đầy hơn không (tỷ lệ khối đầy cao hơn mức giữa, tức trung vị, của tỷ lệ này trong các năm nghiên cứu)? Tác động có mạnh hơn khi một vài pool khai thác lớn tìm ra phần lớn các khối không? Dữ liệu chưa cho phép trả lời dứt khoát câu hỏi nào trong hai câu hỏi này. Vì vậy câu hỏi còn bỏ ngỏ là liệu có thợ đào nào đã hạn chế chỗ hay không, và vì sao."
+  },
+  {
+   "kind": "text",
+   "en": "How we measured, in short",
+   "tr": "Cách chúng tôi đo, tóm tắt"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin aims for 144 blocks a day and adjusts how hard a block is to find about every two weeks to keep to that pace. Between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower.",
+   "tr": "Bitcoin đặt mục tiêu 144 khối mỗi ngày và điều chỉnh độ khó của việc tìm một khối khoảng hai tuần một lần để giữ nhịp đó. Giữa các lần điều chỉnh, nhịp thực tế lệch đi: khi có thêm sức mạnh tính toán tham gia, các khối đến nhanh hơn; khi thợ đào tắt máy, các khối đến chậm hơn."
+  },
+  {
+   "kind": "text",
+   "en": "Take two two-week periods in a row. If the second had fewer blocks a day than the first, was its typical fee rate higher? We asked that for 241 such pairs from 2016 to 2024. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact. Dropping each year from 2016 to 2024 in turn still left fee rates higher when blocks came slower; this checks the combined estimate and is not an estimate for each year.",
+   "tr": "Hãy lấy hai giai đoạn hai tuần liên tiếp. Nếu giai đoạn sau có ít khối mỗi ngày hơn giai đoạn trước, tỷ lệ phí điển hình của nó có cao hơn không? Chúng tôi đặt câu hỏi đó cho 241 cặp như vậy từ 2016 đến 2024. Chúng tôi đã tính đến biến động của giá bitcoin, vốn ảnh hưởng đến cả khai thác lẫn nhu cầu giao dịch. Bỏ lần lượt từng năm từ 2016 đến 2024 vẫn cho thấy tỷ lệ phí cao hơn khi các khối đến chậm hơn; đây là kiểm tra ước lượng gộp, không phải ước lượng cho từng năm."
+  },
+  {
+   "kind": "text",
+   "en": "The full method, the extra checks, and why 2025 and 2026 are reported separately are in <a href=\"#how-we-measured\">Methods and full results</a>.",
+   "tr": "Phương pháp đầy đủ, các kiểm tra bổ sung, và lý do 2025 và 2026 được báo cáo riêng nằm trong <a href=\"#how-we-measured\">Phương pháp và kết quả đầy đủ</a>."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "Điều chúng tôi không thể nói"
+  },
+  {
+   "kind": "text",
+   "en": "Three limits matter most:",
+   "tr": "Ba giới hạn quan trọng nhất:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">why a transaction is not a payment</a>).",
+   "tr": "<b>Tỷ lệ phí, không phải người.</b> Tỷ lệ phí là mức mà một giao dịch đưa ra trên mỗi đơn vị không gian, đo bên trong từng khối, không phải tổng số tiền mà bất kỳ ai đã trả hay lý do của họ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">vì sao một giao dịch không phải là một khoản thanh toán</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.",
+   "tr": "<b>Các ảnh hưởng khác.</b> Nhịp của các khối do hoạt động khai thác quyết định, và khai thác cũng phản ứng với giá bitcoin. Chúng tôi đã tính đến biến động giá, nhưng không thể loại trừ mọi ảnh hưởng khác lên cả hai."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not a blind test.</b> We explored these same years before setting the final test, so it is not an independent check on new data. A planned check on 2027, which nobody has seen, has not been run; its rules will be fixed before we look.",
+   "tr": "<b>Không phải phép kiểm định mù.</b> Chúng tôi đã khám phá chính những năm này trước khi đặt phép kiểm định cuối cùng, nên đây không phải một kiểm tra độc lập trên dữ liệu mới. Một kiểm tra đã lên kế hoạch trên 2027, năm mà chưa ai thấy dữ liệu, chưa được chạy; các quy tắc của nó sẽ được cố định trước khi chúng tôi xem."
+  },
+  {
+   "kind": "text",
+   "en": "The full list of limits is in <a href=\"#limits\">Methods and full results</a>.",
+   "tr": "Danh sách đầy đủ các giới hạn nằm trong <a href=\"#limits\">Phương pháp và kết quả đầy đủ</a>."
+  },
+  {
+   "kind": "text",
+   "en": "What comes next",
+   "tr": "Tiếp theo là gì"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>Các câu hỏi tiếp theo</b> (những câu hỏi này đưa vào danh sách các nghiên cứu tương lai của chúng tôi):"
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?",
+   "tr": "Khi kiểm định bằng dữ liệu chưa ai xem từ các chu kỳ của năm 2027, liệu phí có còn tăng khi các khối được tạo chậm hơn không?"
+  },
+  {
+   "kind": "text",
+   "en": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
+   "tr": "Khi phí nằm ở mức sàn (tỷ lệ thấp nhất từng thấy), có bao nhiêu không gian khối không được dùng, và các giao dịch ở trên mức sàn đưa ra bao nhiêu?"
+  },
+  {
+   "kind": "text",
+   "en": "Do fees rise while blocks are left partly empty, once the passage of time is allowed for?",
+   "tr": "Phí có tăng trong khi các khối bị để trống một phần không, sau khi tính đến yếu tố thời gian?"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "Câu hỏi"
+  },
+  {
+   "kind": "text",
+   "en": "What is a fee rate?",
+   "tr": "Tỷ lệ phí là gì?"
+  },
+  {
+   "kind": "text",
+   "en": "The fee a transaction offers for each unit of room it takes in a block. A larger transaction pays more in total at the same fee rate. We measure it inside each block, over all transactions.",
+   "tr": "Mức phí mà một giao dịch đưa ra cho mỗi đơn vị chỗ nó chiếm trong một khối. Một giao dịch lớn hơn trả tổng cộng nhiều hơn ở cùng một tỷ lệ phí. Chúng tôi đo nó bên trong từng khối, trên tất cả các giao dịch."
+  },
+  {
+   "kind": "text",
+   "en": "Why does the pace of blocks change at all?",
+   "tr": "Vì sao nhịp của các khối lại thay đổi?"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks are found by chance, at a pace set by how much computing power is mining. Difficulty adjusts every 2,016 blocks to bring the pace back towards 144 a day, but in between, miners joining or leaving speed it up or slow it down.",
+   "tr": "Các khối được tìm ra một cách ngẫu nhiên, với nhịp do lượng sức mạnh tính toán đang khai thác quyết định. Độ khó được điều chỉnh sau mỗi 2.016 khối để đưa nhịp trở lại gần 144 khối mỗi ngày, nhưng ở giữa, thợ đào tham gia hoặc rời đi sẽ làm nhịp nhanh lên hoặc chậm lại."
+  },
+  {
+   "kind": "text",
+   "en": "Does this show that miners hold back space?",
+   "tr": "Điều này có cho thấy thợ đào giữ lại không gian không?"
+  },
+  {
+   "kind": "text",
+   "en": "No. It also does not show that they don't. Our test of the prediction that restriction would make fees more sensitive when mining is concentrated was unresolved, and nothing here measures anyone's intentions.",
+   "tr": "Không. Nó cũng không cho thấy là họ không làm vậy. Chúng tôi đã kiểm định dự đoán sau: nếu thợ đào hạn chế chỗ, phí sẽ nhạy hơn khi khai thác tập trung. Kết quả kiểm định đó chưa xác định, và không có gì ở đây đo ý định của bất kỳ ai."
+  },
+  {
+   "kind": "text",
+   "en": "Why leave out 2025 and 2026?",
+   "tr": "Vì sao loại 2025 và 2026?"
+  },
+  {
+   "kind": "text",
+   "en": "Fees in the middle of the market mostly sat at the floor (the lowest rate seen in the data), where they may have had little room to respond to supply. We show those years separately and do not count them as evidence either way.",
+   "tr": "Mức phí ở giữa thị trường phần lớn nằm ở mức sàn (mức phí trên mỗi đơn vị dung lượng thấp nhất quan sát được trong dữ liệu). Ở mức đó, phí có thể chỉ còn ít dư địa để thay đổi theo nguồn cung. Chúng tôi trình bày riêng những năm đó và không tính chúng là bằng chứng theo hướng nào."
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify anyone?",
+   "tr": "Các bạn có xác định danh tính ai không?"
+  },
+  {
+   "kind": "text",
+   "en": "No. We publish summaries for each two-week period. No address, transaction or person is identified, and we do not name mining pools.",
+   "tr": "Không. Chúng tôi công bố các tóm tắt cho từng giai đoạn hai tuần. Không có địa chỉ, giao dịch hay con người nào được xác định, và chúng tôi không nêu tên các pool khai thác."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "Những con số này có thay đổi không?"
+  },
+  {
+   "kind": "text",
+   "en": "The test was fixed shortly before it was run, after we had already explored the same years, and it will not be changed. So it was a check set in advance, not a blind test. A test on 2027's periods, with its own runner and rules set before those periods are seen, will be published as a new, dated version, with this one kept.",
+   "tr": "Phép kiểm định được ấn định không lâu trước khi chạy, sau khi chúng tôi đã thăm dò dữ liệu của chính các năm đó, và sẽ không thay đổi. Vì vậy, đây là một kiểm tra định trước, không phải một phép kiểm định mù. Phép kiểm định trên dữ liệu các chu kỳ năm 2027 sẽ có tập lệnh riêng và các quy tắc được ấn định trước khi xem dữ liệu của các chu kỳ đó. Phép kiểm định này sẽ được công bố trong một phiên bản mới có ghi ngày, còn phiên bản hiện tại vẫn được giữ lại."
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "Đi tiếp đến đâu"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "Đi tiếp đến đâu"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>Khám phá nghiên cứu.</b> <a href=\"/research/\">Xem các nghiên cứu và phát hiện khác trong sổ đăng ký nghiên cứu.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "Nhận phát hiện tiếp theo"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "Nhận phát hiện tiếp theo"
+  },
+  {
+   "kind": "text",
+   "en": "Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. Or follow by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "Mỗi nghiên cứu mới qua email: một câu hỏi, một câu trả lời một câu và một biểu đồ. Miễn phí, và không bao giờ là dự đoán giá. Hoặc theo dõi qua <a href=\"/feed.xml\">RSS</a> và <a href=\"/subscribe/\">các kênh khác của chúng tôi</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">Địa chỉ email</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Đăng ký</button>"
+  },
+  {
+   "kind": "text",
+   "en": "We email once on Monday, and only in weeks when a new study is out. It is short. Unsubscribe in one click. We never sell addresses.",
+   "tr": "Chúng tôi gửi email một lần vào thứ Hai, và chỉ trong những tuần có nghiên cứu mới. Email ngắn gọn. Bạn có thể hủy đăng ký chỉ bằng một lần nhấp. Chúng tôi không bao giờ bán địa chỉ email."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the test set before the run, every sensitivity, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">Phương pháp và kết quả đầy đủ</span><span class=\"ld\">Kết quả nghiên cứu, các định nghĩa, phép kiểm định được đặt ra trước khi chạy, mọi phân tích độ nhạy, và những gì chúng tôi đã kiểm tra. Dành cho chuyên gia; có thể đọc bài viết ở trên mà không cần đọc phần này.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "Phương pháp và kết quả đầy đủ"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "Phương pháp và kết quả đầy đủ"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "Tóm tắt kỹ thuật <span>phương pháp và các kết quả chính</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The finding, stated exactly:</b> from 2016 to 2024, when Bitcoin made 10% fewer blocks a day, the typical (median) fee rate was about 36% higher (95% interval 21% to 46%), about 79% higher at the cheapest tenth (46% to 104%) and about 16% higher at the dearest tenth (8% to 24%), allowing for moves in the bitcoin price.",
+   "tr": "<b>Phát hiện, nêu chính xác:</b> từ 2016 đến 2024, khi số khối Bitcoin tạo ra mỗi ngày giảm 10%, tỷ lệ phí điển hình (trung vị) cao hơn khoảng 36% (khoảng ước lượng 95%: từ 21% đến 46%), cao hơn khoảng 79% ở một phần mười rẻ nhất (46% đến 104%) và cao hơn khoảng 16% ở một phần mười đắt nhất (8% đến 24%), sau khi đã tính đến biến động của giá bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "From per-block statistics for every block to height 979,892 (getblockstats fee-rate percentiles, which Bitcoin Core takes over block weight with the coinbase excluded; block weight; coinbase tag), we build complete 2,016-block difficulty periods: supply = 2,015 intervals ÷ timestamp span in days (blocks per day); fee rate q = median over the period's blocks of the block's q-th percentile fee rate (q = 10, 50, 90). For consecutive periods, Δlog fee<sub>q</sub> = a + b·Δlog(blocks/day) + c·(log BTC price return) by OLS, 2016–2024 (241 pairs). Protocol P020, a same-history analysis frozen after three exploration sessions on the same data, sets four hypotheses with decision rules; intervals are circular moving-block bootstrap (blocks of 8 pairs, 2,000 resamples, percentile). Results: H1 median slope -2.89 (95% -3.62 to -1.82; bar upper bound &lt; −0.5): <b>supported</b>. H1b p10 − p90 slope -4.10 (-5.11 to -2.53): <b>supported</b>. H2 fullness difference as a share of |slope| -49% (-144% to +14%): <b>unresolved</b>. H3 concentration interaction over the HHI interquartile range, share of |slope|: lower bound +44% (-13% to +148%), unresolved; upper bound +28% (+12% to +199%), opposite direction; overall <b>unresolved</b>. 2025–26 (fee floor, descriptive, 26 pairs): median slope +0.00.",
+   "tr": "Từ thống kê theo từng khối cho mọi khối đến chiều cao 979.892 (các phân vị tỷ lệ phí của getblockstats, do Bitcoin Core tính theo trọng lượng khối với coinbase (giao dịch đầu tiên của khối) bị loại trừ; trọng lượng khối; thẻ coinbase), chúng tôi dựng các chu kỳ độ khó đầy đủ gồm 2.016 khối: nguồn cung = 2.015 khoảng giữa các khối liên tiếp ÷ thời gian từ dấu thời gian của khối đầu đến dấu thời gian của khối cuối, tính bằng ngày (khối mỗi ngày); tỷ lệ phí q = trung vị trên các khối của chu kỳ của phân vị thứ q về tỷ lệ phí của khối (q = 10, 50, 90). Với các chu kỳ liên tiếp, Δlog phí<sub>q</sub> = a + b·Δlog(khối/ngày) + c·(lợi suất log của giá BTC) bằng OLS, 2016–2024 (241 cặp). Giao thức P020, một phân tích trên cùng lịch sử được đóng băng sau ba phiên khám phá trên cùng dữ liệu, đặt ra bốn giả thuyết với các quy tắc quyết định; các khoảng là bootstrap khối trượt vòng (khối gồm 8 cặp, 2.000 lần lấy mẫu lại, phân vị). Kết quả: H1 độ dốc ứng với tỷ lệ phí trung vị -2,89 (95% -3,62 đến -1,82; ngưỡng quyết định: cận trên &lt; −0,5): <b>được ủng hộ</b>. H1b độ dốc p10 − p90 -4,10 (-5,11 đến -2,53): <b>được ủng hộ</b>. H2 chênh lệch theo mức đầy, tính theo tỷ lệ của |độ dốc| -49% (-144% đến +14%): <b>chưa xác định</b>. H3 tương tác của độ tập trung (thay đổi của độ dốc khi HHI tăng một khoảng tứ phân vị), tỷ lệ của |độ dốc|: theo kịch bản cận dưới +44% (-13% đến +148%), chưa xác định; theo kịch bản cận trên +28% (+12% đến +199%), ngược chiều; chung cuộc <b>chưa xác định</b>. 2025–26 (mức sàn phí, mô tả, 26 cặp): độ dốc ứng với tỷ lệ phí trung vị +0,00."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "Kết quả nghiên cứu có nghĩa gì"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Mixed: the relationship between block supply and fee rates is supported, as is the finding that the response is stronger at the cheap end of the fee market. Whether block fullness or mining-pool concentration changes that response remains unresolved.</b> One frozen same-history analysis (P020), not blind and not held-out confirmation: every block had been examined in exploration. Under the reading rule fixed in advance (H3 unresolved: narrow to the relationship and fullness; H2 and H1b qualify it), the fullness sentence is dropped because H2 is not supported, and the conclusion is the relationship, qualified by the supported, pre-specified cheap-end result (H1b). Fullness is not reported as a finding.",
+   "tr": "<span class=\"label\">Kết quả nghiên cứu</span> <b>Kết quả hỗn hợp: mối quan hệ giữa nguồn cung khối và tỷ lệ phí được ủng hộ, cũng như phát hiện rằng phản ứng mạnh hơn ở phân khúc phí thấp của thị trường phí. Việc mức đầy của khối hay mức độ tập trung hoạt động khai thác vào một số ít pool có làm thay đổi phản ứng đó hay không vẫn chưa xác định.</b> Đây là một phân tích (P020) đã được đóng băng và sử dụng lại dữ liệu lịch sử đã khảo sát; đây không phải phép kiểm định mù hay xác nhận bằng dữ liệu giữ lại, vì mọi khối đều đã được xem xét ở giai đoạn thăm dò. Theo quy tắc đọc kết quả đặt ra từ trước (nếu H3 có kết quả chưa xác định thì thu hẹp kết luận về mối quan hệ và mức đầy; kết quả H2 và H1b xác định cách giới hạn hoặc bổ sung kết luận), câu nói về mức đầy bị bỏ vì H2 không được ủng hộ, và kết luận nêu mối quan hệ, bổ sung kết quả đã định trước và được ủng hộ rằng phản ứng mạnh hơn ở phân khúc phí thấp (H1b). Mức đầy không được báo cáo như một phát hiện."
+  },
+  {
+   "kind": "text",
+   "en": "Our words: \"supported\", \"unresolved\" and \"not supported\" are the outcome classes the protocol set before the run. A \"bar\" is the size an effect had to reach to count. \"Same-history\" means the test ran on years we had already explored. \"Territory\" is our own grouping of research areas.",
+   "tr": "Từ ngữ của chúng tôi: \"được ủng hộ\", \"chưa xác định\" và \"không được ủng hộ\" là các lớp kết quả mà giao thức đã đặt ra trước khi chạy. Một \"ngưỡng\" là mức mà một tác động phải đạt để được tính. \"Cùng lịch sử\" nghĩa là phép kiểm định chạy trên những năm chúng tôi đã khám phá. \"Phạm vi\" là cách nhóm các lĩnh vực nghiên cứu của riêng chúng tôi."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Fee market · Study · Every complete difficulty period, blocks to 979,892 (December 2026); test window 2016–2024; 2025–26 descriptive · Data from our own full node",
+   "tr": "Phạm vi: Thị trường phí · Nghiên cứu · Mọi chu kỳ độ khó đầy đủ, các khối đến chiều cao 979.892 (tháng 12 năm 2026); cửa sổ kiểm định 2016–2024; 2025–26 chỉ mô tả · Dữ liệu từ nút đầy đủ (full node) của chính chúng tôi"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Order of the freeze, the run and the timestamp:</b> on December 13, 2026 the protocol was frozen by an internal commit (our own record), then run once about a minute later. Its Bitcoin timestamp was submitted about three and a half hours <b>after the run</b>. The timestamp therefore does not prove the protocol existed before the result; the commit is our own record. The exact times and the commit are in <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">the protocol folder</a> and in study.json.",
+   "tr": "<b>Thứ tự của việc đóng băng, lần chạy và dấu thời gian:</b> vào ngày 13 tháng 12 năm 2026, giao thức được đóng băng bằng một commit nội bộ (hồ sơ của chính chúng tôi), rồi được chạy một lần khoảng một phút sau đó. Dấu thời gian Bitcoin của nó được gửi khoảng ba tiếng rưỡi <b>sau lần chạy</b>. Vì vậy dấu thời gian không chứng minh giao thức đã tồn tại trước kết quả; commit là hồ sơ của chính chúng tôi. Thời điểm chính xác và commit nằm trong <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">thư mục giao thức</a> và trong study.json."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not blind, not held out:</b> the point estimates of H1, H1b, the fullness split and both concentration interactions had been seen in exploration session 3 on the same blocks. New in the run were the bootstrap intervals, the fixed fullness split, the cheap-minus-dear and relative-fullness intervals, and the sensitivities. These are pre-specified checks on explored data, not held-out confirmation. The only out-of-sample test is the planned 2027 check, a planned check and not a guaranteed conclusive test; one year gives about 26 pairs, far fewer than these 241. Its single-year runner, minimum eligible sample and reading rules will be versioned, tested and timestamped before any 2027 period is examined; the frozen script cannot run a one-year window as written.",
+   "tr": "<b>Không kiểm định mù, không có dữ liệu giữ lại:</b> các ước lượng điểm của H1, H1b, cách chia theo mức đầy và cả hai tương tác với độ tập trung đã được thấy trong phiên khám phá 3 trên cùng các khối. Phần mới trong lần chạy là các khoảng bootstrap, cách chia mức đầy đã cố định, các khoảng của chênh lệch giữa đầu rẻ và đầu đắt và của mức đầy tương đối, cùng các phân tích độ nhạy. Đây là các kiểm tra định trước trên dữ liệu đã khám phá, không phải xác nhận bằng dữ liệu giữ lại. Phép kiểm định ngoài mẫu duy nhất là kiểm tra đã lên kế hoạch cho 2027, một kiểm tra theo kế hoạch chứ không phải một phép kiểm định được bảo đảm là có tính kết luận; một năm cho khoảng 26 cặp, ít hơn nhiều so với 241 cặp này. Tập lệnh kiểm định dành cho dữ liệu của một năm, cỡ mẫu tối thiểu đủ điều kiện và các quy tắc đọc kết quả của nó sẽ được đánh phiên bản, kiểm thử và đóng dấu thời gian trước khi xem bất kỳ chu kỳ nào của 2027; ở dạng hiện tại, tập lệnh đã đóng băng không thể chạy kiểm định trên dữ liệu của một năm."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bars set after exploration:</b> the materiality bars (−0.5 for H1; 25% of the slope for H2 and H3) were set after sessions 1–3 had been seen. They follow from what would change the economic reading, but they were not set blind.",
+   "tr": "<b>Các ngưỡng đặt sau khi khám phá:</b> các ngưỡng xác định mức tác động đủ lớn về mặt kinh tế (−0,5 cho H1; 25% của độ dốc cho H2 và H3) được đặt sau khi đã xem các phiên 1–3. Các ngưỡng này dựa trên mức tác động mà nếu đạt tới thì cách diễn giải về mặt kinh tế sẽ thay đổi, nhưng chúng không được đặt ra trong điều kiện mù."
+  },
+  {
+   "kind": "text",
+   "en": "<b>No multiplicity adjustment:</b> each hypothesis is judged on its own 95% interval; the intervals are not a simultaneous 95% guarantee across all findings together.",
+   "tr": "<b>Không điều chỉnh cho đa kiểm định:</b> mỗi giả thuyết được đánh giá bằng khoảng 95% riêng của nó; các khoảng này không phải bảo đảm 95% đồng thời cho tất cả các phát hiện cùng lúc."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What the cheap-end contrast means:</b> H1b tests only p10 against p90 (any p10 versus median ordering is a comparison of point estimates). It compares p10 with p90 on the same log scale and pairs, so the proportional slopes are comparable; a larger percentage at a lower base need not be a larger change in sat/vB or in total fees. Lower-fee transactions dropping out of confirmed blocks can raise the block's p10 even if nobody changes a bid, so bidding and selection are both possible mechanisms.",
+   "tr": "<b>Ý nghĩa của đối chiếu ở đầu rẻ:</b> H1b chỉ kiểm định chênh lệch giữa p10 và p90 (mọi so sánh xem phản ứng ở p10 hay ở trung vị lớn hơn đều chỉ dựa trên các ước lượng điểm). Nó so sánh p10 với p90 trên cùng thang log và cùng các cặp, nên các độ dốc theo tỷ lệ có thể so sánh được; một tỷ lệ phần trăm lớn hơn trên một nền thấp hơn không nhất thiết là một thay đổi lớn hơn tính bằng sat/vB hoặc tính theo tổng phí. Việc các giao dịch có phí thấp hơn không được đưa vào các khối đã xác nhận có thể làm p10 của khối tăng ngay cả khi không ai thay đổi mức giá đưa ra, nên việc đặt giá và việc chọn lọc đều là những cơ chế có thể xảy ra."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Scales of H2 and H3:</b> H2 and H3 are shares of the median slope. The two H3 figures use different HHI interquartile ranges and model-specific slopes, so they do not measure the same increase in concentration and are not the two ends of one effect. H2's rule is one-sided (material strengthening when fuller).",
+   "tr": "<b>Thang đo của H2 và H3:</b> H2 và H3 được biểu thị theo tỷ lệ so với độ dốc ứng với tỷ lệ phí trung vị. Hai con số H3 dùng các khoảng tứ phân vị HHI khác nhau và các độ dốc đặc thù theo mô hình, nên chúng không đo cùng một mức tăng độ tập trung và không phải hai đầu của một tác động. Quy tắc của H2 là một phía (chỉ xét liệu phản ứng của phí có mạnh lên đủ mức để có ý nghĩa về mặt kinh tế khi khối đầy hơn)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Untested alternatives:</b> wallet fee defaults and repricing, exchange batching and service demand, fee-bumping and package selection, and protocol changes such as SegWit can change the mix of confirmed fee rates or how much a block holds, some of them mostly at the cheap end. Fullness itself tracks demand. The second period's bitcoin price return does not control for transaction demand, volatility or regime changes, shared demand shocks or differences between eras. None of these is tested here.",
+   "tr": "<b>Các giải thích thay thế chưa được kiểm tra:</b> Mức phí mặc định của ví và việc điều chỉnh mức phí, việc các sàn giao dịch gộp nhiều giao dịch vào một lô và nhu cầu sử dụng dịch vụ, việc tăng phí và chọn gói giao dịch, cũng như các thay đổi giao thức như SegWit, đều có thể làm thay đổi cơ cấu mức phí của các giao dịch được xác nhận hoặc lượng dữ liệu giao dịch có thể đưa vào một khối. Một số yếu tố trong đó có thể tác động chủ yếu ở phân khúc phí thấp. Bản thân mức đầy phản ánh nhu cầu. Lợi suất giá bitcoin của giai đoạn thứ hai không kiểm soát được nhu cầu giao dịch, độ biến động hay thay đổi chế độ, các cú sốc nhu cầu chung hoặc khác biệt giữa các thời kỳ. Không điều nào trong số này được kiểm tra ở đây."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read the intervals:</b> a 95% interval here does not mean a 95% chance that the true value lies inside it. The intervals show how much the estimates depend on particular stretches of history (blocks of about 16 weeks); every eligible period is included, so they are not population sampling intervals. Resampling also does not correct for choosing the model and thresholds after exploring the same history. An audit replaying the 2,000 resamples (and the block-length and fullness variants) found no undefined or rank-deficient draws, so the protocol's 2.5% undefined-draw rule was not triggered and no class changes.",
+   "tr": "<b>Cách đọc các khoảng:</b> khoảng 95% ở đây không có nghĩa là xác suất 95% giá trị thật nằm bên trong nó. Các khoảng cho thấy các ước lượng phụ thuộc bao nhiêu vào những đoạn lịch sử cụ thể (các khối bootstrap dài khoảng 16 tuần); mọi giai đoạn đủ điều kiện đều được đưa vào, nên đây không phải khoảng ước lượng theo lấy mẫu từ một tổng thể. Việc lấy mẫu lại cũng không hiệu chỉnh cho việc chọn mô hình và các ngưỡng sau khi đã khám phá cùng một lịch sử. Một cuộc kiểm toán chạy lại 2.000 lần lấy mẫu lại (cùng các biến thể về độ dài khối và mức đầy) không thấy lần rút mẫu nào không xác định hoặc thiếu hạng. Vì vậy, quy tắc của giao thức về tỷ lệ 2,5% lượt lấy mẫu lại cho kết quả không xác định không được kích hoạt, và không kết quả nào phải đổi phân loại."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fullness, exploratory direction only:</b> the point estimates (fuller -3.39, slacker -1.98) lean the way ordinary competition predicts, as they did in exploration, but H2 is unresolved and the 3,990,000-WU definition reverses the sign (+31%, -16% to +114%). This direction is not a finding.",
+   "tr": "<b>Mức đầy: chiều chỉ mang tính khám phá:</b> các ước lượng điểm (nhóm chu kỳ đầy hơn -3,39; nhóm chu kỳ ít đầy hơn -1,98) nghiêng về phía mà cạnh tranh thông thường dự đoán, như trong phần khám phá, nhưng kết quả của H2 vẫn chưa xác định và khi dùng ngưỡng 3.990.000 WU để xác định khối đầy thì dấu bị đảo (+31%, -16% đến +114%). Chiều này không phải một phát hiện."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "Các phát hiện và trạng thái của chúng"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "Mỗi kết luận chính có một mã định danh cố định, để có thể trích dẫn và theo dõi. Loại cho biết đó là kiểu nhận định nào: quan sát đếm những gì chuỗi khối của Bitcoin cho thấy, phân loại sắp xếp kết quả theo các quy tắc đặt từ trước, suy luận vươn ra ngoài dữ liệu đã đếm bằng một phép kiểm tra thống kê, và diễn giải đọc ý nghĩa của mẫu hình quan sát được. Trạng thái chỉ thay đổi khi bằng chứng về sau tái lập được phát hiện, cho thấy cần giới hạn hoặc bổ sung điều kiện cho phát hiện, hoặc mâu thuẫn với phát hiện; báo cáo này không bao giờ bị viết lại."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>In 2016–2024, the median block fee rate moved -2.89 log points per log point of blocks per day between consecutive difficulty periods (-3.62 to -1.82), controlling for the price return.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">Phát hiện 1</a> · Quan sát · <b>Được ủng hộ</b></span><br>Trong giai đoạn 2016–2024, khi so sánh các chu kỳ độ khó liên tiếp và kiểm soát lợi suất giá, mức phí trung vị trên mỗi đơn vị dung lượng, tính theo khối, thay đổi -2,89 điểm log ứng với mỗi điểm log thay đổi của số khối mỗi ngày (-3,62 đến -1,82)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>The response was stronger at the 10th percentile (-5.53) than at the 90th (-1.44); difference -4.10 (-5.11 to -2.53).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">Phát hiện 2</a> · Quan sát · <b>Được ủng hộ</b></span><br>Phản ứng mạnh hơn ở phân vị thứ 10 (-5,53) so với phân vị thứ 90 (-1,44); chênh lệch -4,10 (-5,11 đến -2,53)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 3</a> · Classification · <b>Unresolved</b></span><br>Fuller minus slacker periods&#x27; slope as a share of the median slope: -49% (-144% to +14%).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">Phát hiện 3</a> · Phân loại · <b>Chưa xác định</b></span><br>Độ dốc của các chu kỳ đầy hơn trừ độ dốc của các chu kỳ ít đầy hơn, tính theo tỷ lệ so với độ dốc ứng với tỷ lệ phí trung vị: -49% (-144% đến +14%)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N2\">Finding 4</a> · Classification · <b>Unresolved</b></span><br>Change in slope over the concentration interquartile range, share of slope: lower bound +44% (-13% to +148%), upper bound +28% (+12% to +199%, opposite to the restriction prediction); overall unresolved under the rule fixed in advance.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N2\">Phát hiện 4</a> · Phân loại · <b>Chưa xác định</b></span><br>Thay đổi độ dốc trên khoảng tứ phân vị của độ tập trung, tính theo tỷ lệ so với độ dốc: theo kịch bản cận dưới +44% (-13% đến +148%), theo kịch bản cận trên +28% (+12% đến +199%, ngược với dự đoán về hạn chế); nhìn chung chưa xác định theo quy tắc đã định trước."
+  },
+  {
+   "kind": "text",
+   "en": "All four limits",
+   "tr": "Cả bốn giới hạn"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fee rates, not people.</b> A fee rate is what a transaction offered per unit of space, measured inside each block, not what any person paid in total or why (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">why a transaction is not a payment</a>).",
+   "tr": "<b>Tỷ lệ phí, không phải người.</b> Tỷ lệ phí là mức mà một giao dịch đưa ra trên mỗi đơn vị không gian, đo bên trong từng khối, không phải tổng số tiền mà bất kỳ ai đã trả hay lý do của họ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">vì sao một giao dịch không phải là một khoản thanh toán</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Other influences.</b> The pace of blocks is set by mining, which also responds to the bitcoin price. We allowed for price moves, but we cannot rule out every other influence on both.",
+   "tr": "<b>Các ảnh hưởng khác.</b> Nhịp của các khối do hoạt động khai thác quyết định, và khai thác cũng phản ứng với giá bitcoin. Chúng tôi đã tính đến biến động giá, nhưng không thể loại trừ mọi ảnh hưởng khác lên cả hai."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Which pool found a block.</b> That comes from labels that pools write themselves, and some blocks carry none. We counted untagged blocks two ways, as separate miners or as one; these are assignment scenarios, not true bounds.",
+   "tr": "<b>Pool nào đã tìm ra một khối.</b> Thông tin này đến từ các nhãn mà pool tự viết, và một số khối không mang nhãn nào. Chúng tôi gán các khối không có nhãn theo hai cách: coi mỗi khối là do một thợ đào khác nhau tìm ra, hoặc coi tất cả các khối đó là do cùng một thợ đào tìm ra. Đây là các kịch bản gán khối, không phải các cận của độ tập trung thực tế."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not a blind test.</b> We explored these same years before setting the final test, so it is not an independent check on new data. A planned check on 2027, which nobody has seen, has not been run; its rules will be fixed before we look.",
+   "tr": "<b>Không phải phép kiểm định mù.</b> Chúng tôi đã khám phá chính những năm này trước khi đặt phép kiểm định cuối cùng, nên đây không phải một kiểm tra độc lập trên dữ liệu mới. Một kiểm tra đã lên kế hoạch trên 2027, năm mà chưa ai thấy dữ liệu, chưa được chạy; các quy tắc của nó sẽ được cố định trước khi chúng tôi xem."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions and rules",
+   "tr": "Định nghĩa và quy tắc"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Period:</b> a complete difficulty period of 2,016 blocks; periods with a non-positive time span or fewer than 100 blocks with at least two transactions are dropped. Block timestamps are set by miners and can be out of order by up to about two hours, small against a two-week span.",
+   "tr": "<b>Chu kỳ:</b> một chu kỳ độ khó đầy đủ gồm 2.016 khối; loại các chu kỳ có khoảng thời gian không dương hoặc không có đủ 100 khối đạt điều kiện, tức là mỗi khối có ít nhất hai giao dịch. Dấu thời gian của khối do thợ đào đặt và có thể lệch thứ tự tới khoảng hai giờ, nhỏ so với khoảng hai tuần."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fee rate:</b> getblockstats fee-rate percentiles (Bitcoin Core: fee rate at the 10th, 50th and 90th percentile of the block's weight, coinbase excluded, sat/vB); blocks with fewer than two transactions are dropped; the period value is the median over its blocks. It is not a percentile of all transactions pooled across the period, and not what any user paid. The estimates are regression results (statistical estimates), not counts.",
+   "tr": "<b>Tỷ lệ phí:</b> các phân vị tỷ lệ phí của getblockstats (Bitcoin Core: tỷ lệ phí tại phân vị thứ 10, 50 và 90 của trọng lượng khối, loại trừ coinbase, sat/vB); các khối có ít hơn hai giao dịch bị loại; giá trị của chu kỳ là trung vị trên các khối của nó. Đó không phải phân vị của mọi giao dịch gộp chung trong chu kỳ, và không phải số tiền bất kỳ người dùng nào đã trả. Các ước lượng là kết quả hồi quy (ước lượng thống kê), không phải số đếm."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Pair:</b> consecutive periods; the pair's year is that of the second period's first block. Pairs with a missing price return or a zero fee percentile are dropped. The price return and covariates are those of the second period; a period exactly at the median full-block share goes to the slacker group.",
+   "tr": "<b>Cặp:</b> các chu kỳ liên tiếp; năm của cặp là năm của khối đầu tiên của chu kỳ thứ hai. Các cặp thiếu lợi suất giá hoặc có phân vị tỷ lệ phí bằng không bị loại. Lợi suất giá và các hiệp biến là của chu kỳ thứ hai; một chu kỳ có tỷ lệ khối đầy đúng bằng trung vị được xếp vào nhóm ít đầy hơn."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Full-block share:</b> share of a period's blocks with weight ≥ 3,998,000 WU; the fuller/slacker split is fixed at the window median (0.095).",
+   "tr": "<b>Tỷ lệ khối đầy:</b> tỷ lệ các khối của một chu kỳ có trọng lượng ≥ 3.998.000 WU; ngưỡng chia các chu kỳ thành hai nhóm đầy hơn và ít đầy hơn được cố định tại trung vị của tỷ lệ khối đầy trong toàn bộ khoảng thời gian phân tích (0,095)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Concentration:</b> Herfindahl index over the period's blocks by mapped pool, from self-written coinbase tags matched to a pool list committed before any fee result. Lower bound: each untagged or unmatched block a separate miner; upper bound: all of them one separate miner. These are conditional assignment scenarios, not bounds on true concentration: assigning untagged blocks to the largest known pool would give a higher figure, and neither handles mislabelled tags or pools under common control. Pool names are not published.",
+   "tr": "<b>Độ tập trung:</b> chỉ số Herfindahl trên các khối của chu kỳ theo pool đã ánh xạ, từ các thẻ coinbase do chính pool tự viết, khớp với một danh sách pool được commit trước mọi kết quả về phí. Cận dưới: coi mỗi khối không có thẻ hoặc có thẻ không khớp với danh sách là do một thợ đào khác nhau tìm ra. Cận trên: coi tất cả các khối đó là do cùng một thợ đào riêng biệt tìm ra. Đây là các kịch bản gán có điều kiện, không phải các cận của độ tập trung thực: gán các khối không có thẻ cho pool lớn nhất đã biết sẽ cho con số cao hơn, và không cách nào xử lý được các thẻ bị gắn nhầm hay các pool dưới cùng một quyền kiểm soát. Tên pool không được công bố."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Excluded from interpretation:</b> used block weight per day as a supply measure (driven by demand, so uninformative), recorded in exploration.",
+   "tr": "<b>Loại khỏi phần diễn giải:</b> thước đo nguồn cung dựa trên trọng lượng khối thực tế được dùng mỗi ngày (do nhu cầu chi phối nên không cho biết gì về nguồn cung), được ghi lại trong phần khám phá."
+  },
+  {
+   "kind": "text",
+   "en": "Data source and extraction",
+   "tr": "Nguồn dữ liệu và việc trích xuất"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), every block from 1 to 979,892 (December 2026). Nothing here depends on a data vendor for chain data.",
+   "tr": "<b>Nguồn:</b> chuỗi khối (blockchain) công khai của Bitcoin, đọc từ một nút đầy đủ chạy Bitcoin Core (phiên bản 31.1), mọi khối từ 1 đến 979.892 (tháng 12 năm 2026). Không có gì ở đây phụ thuộc vào một nhà cung cấp dữ liệu cho dữ liệu chuỗi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Extraction:</b> one standard call per block, <code>getblockstats</code>, which returns the block's fee-rate percentiles (taken over block weight, coinbase excluded, in sats per virtual byte), its weight, its transaction count and its time. The mining-pool label comes from the text a pool writes into the block's first (coinbase) transaction, read separately from this call. The rebuild runs from the period table, not from per-block data; extraction and period building are separate steps. The collection code was frozen before the test.",
+   "tr": "<b>Trích xuất:</b> một lệnh gọi chuẩn cho mỗi khối, <code>getblockstats</code>, trả về các phân vị tỷ lệ phí của khối (tính theo trọng lượng khối, loại trừ coinbase, tính bằng sats trên mỗi byte ảo; một sat bằng một phần trăm triệu của một bitcoin), trọng lượng, số giao dịch và thời gian của khối. Nhãn pool khai thác lấy từ đoạn văn bản mà pool ghi vào giao dịch đầu tiên của khối (giao dịch coinbase), được đọc riêng khỏi lệnh gọi này. Việc dựng lại chạy từ bảng chu kỳ, không phải từ dữ liệu theo từng khối; trích xuất và dựng chu kỳ là hai bước riêng. Mã thu thập đã được đóng băng trước phép kiểm định."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out:</b> blocks with fewer than two transactions (no fee market to measure); periods with a non-positive time span or fewer than 100 usable blocks; pairs with a missing price return or a zero fee percentile.",
+   "tr": "<b>Những gì bị loại:</b> các khối có ít hơn hai giao dịch (không có thị trường phí để đo); các chu kỳ có khoảng thời gian không dương hoặc có ít hơn 100 khối dùng được; các cặp thiếu lợi suất giá hoặc có phân vị tỷ lệ phí bằng không."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Price:</b> the daily BTC/USD close, used only for the price-return control; the file is named in study.json (provenance).",
+   "tr": "<b>Giá:</b> giá đóng cửa BTC/USD hằng ngày, chỉ dùng cho biến kiểm soát lợi suất giá; tệp được nêu tên trong study.json (nguồn gốc)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is published:</b> one row per retained difficulty period (462 rows, after the exclusions above; <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">the period table</a>), which reproduces the frozen output exactly with the published script.",
+   "tr": "<b>Những gì được công bố:</b> một hàng cho mỗi chu kỳ độ khó được giữ lại (462 hàng, sau các loại trừ nêu trên; <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">bảng chu kỳ</a>), tái tạo chính xác kết quả đã đóng băng bằng tập lệnh đã công bố."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is not published, and why:</b> the per-block file, because it carries the pool labels and we do not publish pool names. Anyone with a full node can rebuild it: the call above on each block gives the same fields.",
+   "tr": "<b>Những gì không được công bố, và vì sao:</b> tệp theo từng khối, vì nó chứa nhãn pool và chúng tôi không công bố tên pool. Bất kỳ ai có một nút đầy đủ đều có thể dựng lại: lệnh gọi trên đây cho từng khối cho ra cùng các trường."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A check you can make without our files:</b> a period's blocks per day is 2,015 divided by the days between the timestamps of its first and last block, which any block explorer shows.",
+   "tr": "<b>Một cách kiểm tra bạn có thể làm mà không cần tệp của chúng tôi:</b> số khối mỗi ngày của một chu kỳ bằng 2.015 chia cho số ngày giữa dấu thời gian của khối đầu và khối cuối, mà bất kỳ trình khám phá khối nào cũng hiển thị."
+  },
+  {
+   "kind": "text",
+   "en": "The test, fixed before it was run",
+   "tr": "Phép kiểm định, được cố định trước khi chạy"
+  },
+  {
+   "kind": "text",
+   "en": "In the research files this is protocol P020. It was fixed after three exploration sessions on the same blocks and shortly before its single run, so it is a pre-specified check on explored data, not a blind test.",
+   "tr": "Trong các tệp nghiên cứu, đây là giao thức P020. Nó được cố định sau ba phiên khám phá trên cùng các khối và ngay trước lần chạy duy nhất của nó, nên đây là một kiểm tra định trước trên dữ liệu đã khám phá, không phải một phép kiểm định mù."
+  },
+  {
+   "kind": "text",
+   "en": "The measure, for each fee-rate percentile q (10th, 50th, 90th), over the 241 pairs of consecutive periods in 2016–2024:",
+   "tr": "Phép đo, với mỗi phân vị tỷ lệ phí q (thứ 10, 50, 90), trên 241 cặp chu kỳ liên tiếp trong 2016–2024:"
+  },
+  {
+   "kind": "text",
+   "en": "b is the slope reported below, estimated by ordinary least squares. Every row of this table uses all 241 pairs. Intervals are 95% circular moving-block bootstrap intervals (blocks of 8 pairs, 2,000 resamples, percentile).",
+   "tr": "b là độ dốc được báo cáo bên dưới, ước lượng bằng bình phương tối thiểu thông thường. Mọi hàng của bảng này dùng cả 241 cặp. Các khoảng là khoảng bootstrap khối trượt vòng 95% (khối gồm 8 cặp, 2.000 lần lấy mẫu lại, phân vị)."
+  },
+  {
+   "kind": "text",
+   "en": "Hypothesis and rule (fixed in advance)",
+   "tr": "Giả thuyết và quy tắc (cố định từ trước)"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate (95% interval)",
+   "tr": "Ước lượng (kèm khoảng ước lượng 95%)"
+  },
+  {
+   "kind": "text",
+   "en": "Decision",
+   "tr": "Quyết định"
+  },
+  {
+   "kind": "text",
+   "en": "H1: median fee-rate slope on Δlog blocks/day. Supported if upper bound &lt; −0.5; not supported if lower bound &gt; −0.5",
+   "tr": "H1: độ dốc tỷ lệ phí trung vị theo Δlog khối/ngày. Được ủng hộ nếu cận trên &lt; −0,5; không được ủng hộ nếu cận dưới &gt; −0,5"
+  },
+  {
+   "kind": "text",
+   "en": "-2.89 (-3.62 to -1.82)",
+   "tr": "-2,89 (-3,62 đến -1,82)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>supported</b>",
+   "tr": "<b>được ủng hộ</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H1b: slope at p10 minus slope at p90. Supported if upper bound &lt; 0; contradicted if lower bound &gt; 0",
+   "tr": "H1b: độ dốc tại p10 trừ độ dốc tại p90. Được ủng hộ nếu cận trên &lt; 0; bị mâu thuẫn nếu cận dưới &gt; 0"
+  },
+  {
+   "kind": "text",
+   "en": "-4.10 (-5.11 to -2.53); p10 -5.53 (-6.76 to -3.60), p90 -1.44 (-2.02 to -0.72)",
+   "tr": "-4,10 (-5,11 đến -2,53); p10 -5,53 (-6,76 đến -3,60), p90 -1,44 (-2,02 đến -0,72)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>supported</b>",
+   "tr": "<b>được ủng hộ</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H2: slope(fuller) − slope(slacker) as a share of |median slope|, split at the window median full-block share (≥ 3,998,000 WU). Supported if upper bound ≤ −25%; other classes in the protocol",
+   "tr": "H2: độ dốc(nhóm đầy hơn) − độ dốc(nhóm ít đầy hơn) tính theo tỷ lệ của |độ dốc ứng với tỷ lệ phí trung vị|; chia nhóm tại trung vị của tỷ lệ khối đầy trong cửa sổ kiểm định (một khối được tính là đầy nếu trọng lượng ≥ 3.998.000 WU). Được ủng hộ nếu cận trên ≤ −25%; các lớp khác trong giao thức"
+  },
+  {
+   "kind": "text",
+   "en": "-49% (-144% to +14%)",
+   "tr": "-49% (-144% đến +14%)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>unresolved</b>",
+   "tr": "<b>chưa xác định</b>"
+  },
+  {
+   "kind": "text",
+   "en": "H3: change in slope over the HHI interquartile range, share of |slope|, each concentration bound (negative = the restriction prediction). Five mutually exclusive classes per bound; overall \"consistent\" only if both are material restriction direction, \"not supported\" only if both are opposite or no material interaction; otherwise unresolved",
+   "tr": "H3: thay đổi của độ dốc khi HHI tăng một khoảng tứ phân vị, tỷ lệ của |độ dốc|, với từng kịch bản cận của độ tập trung (âm = cùng chiều với dự đoán của giả thuyết hạn chế). Năm lớp loại trừ lẫn nhau cho mỗi kịch bản; chung cuộc là \"phù hợp với\" dự đoán về việc hạn chế chỉ khi cả hai kịch bản đều được xếp vào loại có tương tác đủ lớn về mặt kinh tế và theo chiều hạn chế, \"không được ủng hộ\" chỉ khi cả hai đều thuộc diện ngược chiều hoặc không có tương tác đủ lớn về mặt kinh tế; ngoài ra là chưa xác định"
+  },
+  {
+   "kind": "text",
+   "en": "Lower bound +44% (-13% to +148%): unresolved. Upper bound +28% (+12% to +199%): opposite direction",
+   "tr": "Kịch bản cận dưới: +44% (-13% đến +148%), chưa xác định. Kịch bản cận trên: +28% (+12% đến +199%), ngược chiều"
+  },
+  {
+   "kind": "text",
+   "en": "<b>unresolved</b>",
+   "tr": "<b>chưa xác định</b>"
+  },
+  {
+   "kind": "text",
+   "en": "Sensitivities (reported; never used to change a class)",
+   "tr": "Các phân tích độ nhạy (được báo cáo; không bao giờ dùng để đổi một lớp)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bootstrap block length 4 and 16 pairs:</b> every decision unchanged.",
+   "tr": "<b>Độ dài khối bootstrap 4 và 16 cặp:</b> mọi quyết định không đổi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>HC1 normal intervals:</b> median slope -3.56 to -2.22; fullness difference -2.82 to 0.01 (absolute); concentration -6% to +93% (lower bound), +9% to +47% (upper bound); the concentration ranges treat the slope denominator as fixed.",
+   "tr": "<b>Khoảng ước lượng theo xấp xỉ chuẩn với sai số chuẩn HC1:</b> độ dốc ứng với tỷ lệ phí trung vị -3,56 đến -2,22; chênh lệch theo mức đầy -2,82 đến 0,01 (tính trực tiếp theo đơn vị độ dốc, không quy thành tỷ lệ); tương tác với độ tập trung -6% đến +93% theo kịch bản cận dưới, +9% đến +47% theo kịch bản cận trên; các khoảng ước lượng cho tương tác với độ tập trung được tính với độ dốc ở mẫu số được giữ cố định."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Fullness at 3,990,000 WU:</b> +31% (-16% to +114%), class \"no material difference\". The sign reverses against the primary definition; this does not show that there is no difference.",
+   "tr": "<b>Mức đầy tại 3.990.000 WU:</b> +31% (-16% đến +114%), lớp \"không có khác biệt đủ lớn để có ý nghĩa về mặt kinh tế\". Dấu đảo ngược so với định nghĩa chính; điều này không cho thấy là không có khác biệt."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Era-adjusted concentration</b> (adds supply × centered year, because concentration rises over time): lower bound +102% (+16% to +293%), upper bound +31% (+8% to +198%). Both intervals lie above zero, the direction opposite to the restriction prediction; as a sensitivity this does not change the frozen class.",
+   "tr": "<b>Độ tập trung đã điều chỉnh theo thời kỳ</b> (thêm tương tác nguồn cung × năm đã được định tâm, vì độ tập trung tăng theo thời gian): theo kịch bản cận dưới, +102% (+16% đến +293%); theo kịch bản cận trên, +31% (+8% đến +198%). Cả hai khoảng đều nằm trên số không, chiều ngược với dự đoán về việc hạn chế; với tư cách là phân tích độ nhạy, điều này không làm đổi lớp đã đóng băng."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Drop one year at a time (2016–2024):</b> median slope -2.41 to -3.11; cheap minus dear -3.55 to -4.41; fullness share -29% to -68%; concentration (both bounds) +17% to +119%.",
+   "tr": "<b>Bỏ từng năm một (2016–2024):</b> độ dốc ứng với tỷ lệ phí trung vị -2,41 đến -3,11; độ dốc ở phân khúc phí thấp trừ độ dốc ở phân khúc phí cao -3,55 đến -4,41; chênh lệch độ dốc giữa hai nhóm mức đầy, tính theo tỷ lệ so với |độ dốc ứng với tỷ lệ phí trung vị|, -29% đến -68%; tương tác với độ tập trung (xét cả hai kịch bản cận) +17% đến +119%."
+  },
+  {
+   "kind": "text",
+   "en": "<b>2025–26 (fee floor, descriptive):</b> 26 pairs; slopes p10 -0.85, median +0.00, p90 -1.11 (HC1 SE 1.09, 0.54, 0.64). Interaction estimates are uninformative here (concentration barely varies).",
+   "tr": "<b>2025–26 (mức sàn phí, mô tả):</b> 26 cặp; độ dốc p10 -0,85, trung vị +0,00, p90 -1,11 (SE HC1 1,09, 0,54, 0,64). Các ước lượng tương tác ở đây không cung cấp thông tin hữu ích (độ tập trung gần như không đổi)."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "Nghiên cứu này bổ sung gì cho các công trình trước"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin (2018)</a> used the block-rate drops of August and November 2017 as natural experiments and put Bitcoin's transaction demand elasticity at about 0.4–0.7, from two short episodes; read the other way round, that is a fee response of about 1.4–2.5% per 1% change in capacity. Our median slope of 2.9 is larger than that range (its reciprocal, about 0.35, is arithmetic, not an identified demand elasticity), but the designs differ: ours covers the eligible pairs of periods across nine years rather than two episodes, and measures the cheap and dear ends separately. <a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu and Koeppl (Bank of Canada, 2022)</a> estimate daily fee rates against congestion, price and SegWit adoption for 2016–2021 and find about 7.7% lower fees per 1% more effective block size; that is a long-run shift in capacity, not the short swings in block arrival we use, and a different fee measure (USD per KB). <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> show blocks left partly empty while transactions wait, priority violations, and fee spreads and \"excess fees\" that rise with pool concentration, and model miners delaying low-fee transactions; they do not estimate how fees respond to block supply. We test one prediction of their mechanism, that the supply–fee response strengthens with concentration, and that test was unresolved. This is not a first estimate of the supply–fee relationship.",
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Buterin (2018)</a> đã dùng các đợt giảm tốc độ tạo khối vào tháng Tám và tháng 11 năm 2017 như những thí nghiệm tự nhiên và ước tính độ co giãn nhu cầu giao dịch của Bitcoin vào khoảng 0,4–0,7, từ hai giai đoạn ngắn; đọc theo chiều ngược lại, đó là phản ứng của phí khoảng 1,4–2,5% cho mỗi 1% thay đổi năng lực. Độ dốc 2,9 ứng với tỷ lệ phí trung vị trong nghiên cứu của chúng tôi lớn hơn khoảng đó (nghịch đảo của nó, khoảng 0,35, chỉ là kết quả của phép tính số học, không phải độ co giãn của cầu được nhận dạng từ thiết kế nghiên cứu), nhưng thiết kế khác nhau: thiết kế của chúng tôi bao quát các cặp chu kỳ đủ điều kiện trong chín năm thay vì hai giai đoạn, và đo riêng đầu rẻ và đầu đắt. <a href=\"https://www.bankofcanada.ca/2022/01/staff-working-paper-2022-2/\">Brown, Chiu và Koeppl (Bank of Canada, 2022)</a> ước tính tỷ lệ phí hằng ngày theo mức tắc nghẽn, giá và mức áp dụng SegWit cho 2016–2021 và thấy phí thấp hơn khoảng 7,7% cho mỗi 1% kích thước khối hiệu dụng tăng thêm; đó là một dịch chuyển dài hạn về năng lực, không phải các dao động ngắn của nhịp đến của khối mà chúng tôi dùng, và là một thước đo phí khác (USD trên mỗi KB). <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar và Parlour</a> cho thấy các khối bị để trống một phần trong khi giao dịch phải chờ, các trường hợp vi phạm ưu tiên, và các chênh lệch phí và “phí vượt mức” tăng theo mức tập trung của pool, và lập mô hình việc thợ đào trì hoãn các giao dịch phí thấp; họ không ước tính phí phản ứng thế nào với nguồn cung khối. Chúng tôi kiểm định một dự đoán của cơ chế đó, rằng phản ứng của phí với nguồn cung mạnh lên khi hoạt động khai thác tập trung hơn vào một số nhóm khai thác, nhưng phép kiểm định đó chưa cho kết quả dứt khoát. Đây không phải là ước lượng đầu tiên về mối quan hệ giữa nguồn cung và phí."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin (2018)</a> used slowdowns in block production to estimate how demand for block space responds to price, from two episodes in 2017. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar and Parlour</a> argue that miners can hold back space to raise fees. This study measures the supply–fee relationship over the eligible two-week pairs from 2016 to 2024, at three points of the fee market, and tests one operational prediction of capacity restriction, a stronger response when pool concentration is higher, under two assignment scenarios, which left that question unresolved.",
+   "tr": "<a href=\"https://ethresear.ch/t/estimating-cryptocurrency-transaction-demand-elasticity-from-natural-experiments/2330\">Vitalik Buterin (2018)</a> đã dùng các đợt chậm lại trong việc tạo khối để ước tính nhu cầu về không gian khối phản ứng thế nào với giá, từ hai giai đoạn trong 2017. <a href=\"https://bpb-us-e2.wpmucdn.com/sites.utdallas.edu/dist/8/1090/files/2025/08/Market-Power-and-the-Bitcoin-Protocol.pdf\">Lehar và Parlour</a> lập luận rằng thợ đào có thể giữ lại không gian để nâng phí. Nghiên cứu này đo mối quan hệ giữa nguồn cung và phí trên các cặp giai đoạn hai tuần đủ điều kiện từ 2016 đến 2024, tại ba điểm của thị trường phí, và kiểm định một dự đoán có thể kiểm định của giả thuyết hạn chế dung lượng khối: mức phí phản ứng mạnh hơn khi việc tạo khối tập trung hơn vào một số nhóm khai thác, theo hai kịch bản gán khối, nhưng phép kiểm định chưa giải đáp được câu hỏi đó."
+  },
+  {
+   "kind": "text",
+   "en": "The three slopes, and how they become the article's percentages",
+   "tr": "Ba độ dốc, và cách chúng trở thành các tỷ lệ phần trăm trong bài"
+  },
+  {
+   "kind": "text",
+   "en": "Fee rate",
+   "tr": "Tỷ lệ phí"
+  },
+  {
+   "kind": "text",
+   "en": "Slope b",
+   "tr": "Độ dốc b"
+  },
+  {
+   "kind": "text",
+   "en": "Standard error (HC1)",
+   "tr": "Sai số chuẩn (HC1)"
+  },
+  {
+   "kind": "text",
+   "en": "95% bootstrap interval",
+   "tr": "Khoảng bootstrap 95%"
+  },
+  {
+   "kind": "text",
+   "en": "Pairs",
+   "tr": "Số cặp"
+  },
+  {
+   "kind": "text",
+   "en": "Fee rate with 10% fewer blocks a day",
+   "tr": "Tỷ lệ phí khi số khối mỗi ngày giảm 10%"
+  },
+  {
+   "kind": "text",
+   "en": "Cheapest tenth (10th percentile)",
+   "tr": "Một phần mười rẻ nhất (phân vị thứ 10)"
+  },
+  {
+   "kind": "text",
+   "en": "-6.76 to -3.60",
+   "tr": "-6,76 đến -3,60"
+  },
+  {
+   "kind": "text",
+   "en": "+79% (+46% to +104%)",
+   "tr": "+79% (+46% đến +104%)"
+  },
+  {
+   "kind": "text",
+   "en": "Middle (median)",
+   "tr": "Giữa (trung vị)"
+  },
+  {
+   "kind": "text",
+   "en": "-3.62 to -1.82",
+   "tr": "-3,62 đến -1,82"
+  },
+  {
+   "kind": "text",
+   "en": "+36% (+21% to +46%)",
+   "tr": "+36% (+21% đến +46%)"
+  },
+  {
+   "kind": "text",
+   "en": "Dearest tenth (90th percentile)",
+   "tr": "Một phần mười đắt nhất (phân vị thứ 90)"
+  },
+  {
+   "kind": "text",
+   "en": "-2.02 to -0.72",
+   "tr": "-2,02 đến -0,72"
+  },
+  {
+   "kind": "text",
+   "en": "+16% (+8% to +24%)",
+   "tr": "+16% (+8% đến +24%)"
+  },
+  {
+   "kind": "text",
+   "en": "The last column turns a slope into the article's wording: with 10% fewer blocks a day, the fee rate changes by 100 × (0.9<sup>b</sup> − 1) percent. From the frozen output (results020.json). The coefficient on the price return and the fit of each regression are not part of the frozen output; the published period table and script reproduce them.",
+   "tr": "Cột cuối chuyển một độ dốc thành cách diễn đạt trong bài: khi số khối mỗi ngày giảm 10%, tỷ lệ phí thay đổi 100 × (0,9<sup>b</sup> − 1) phần trăm. Lấy từ kết quả đầu ra đã đóng băng (results020.json). Hệ số của lợi suất giá và mức khớp của từng hồi quy không thuộc kết quả đầu ra đã đóng băng; bảng chu kỳ và tập lệnh đã công bố tái tạo chúng."
+  },
+  {
+   "kind": "text",
+   "en": "A market where supply changes: how we measured",
+   "tr": "Một thị trường nơi nguồn cung thay đổi: cách chúng tôi đo"
+  },
+  {
+   "kind": "text",
+   "en": "To send bitcoin, you bid for space in a block. Each block holds a limited amount, and miners mostly take the transactions that pay the highest fee for the space they use, the <b>fee rate</b> (measured in sats per unit of block space; a sat is a hundred-millionth of a bitcoin). So the fee rate is a price, set by how many people want to get into the next blocks and how much space those blocks offer.",
+   "tr": "Để gửi bitcoin, bạn đề nghị một mức phí để giao dịch của mình có chỗ trong khối. Dung lượng của mỗi khối có giới hạn, và thợ đào chủ yếu lấy những giao dịch trả mức phí cao nhất trên mỗi đơn vị không gian mà chúng dùng, tức là <b>tỷ lệ phí</b> (đo bằng sats trên mỗi đơn vị không gian khối; một sat bằng một phần trăm triệu của một bitcoin). Vì vậy tỷ lệ phí là một mức giá, do số người muốn đưa giao dịch của mình vào các khối tiếp theo và dung lượng các khối đó cung cấp quyết định."
+  },
+  {
+   "kind": "text",
+   "en": "The space on offer changes in a way few markets allow us to see. Bitcoin aims for one block every ten minutes, 144 a day, and adjusts the difficulty of finding a block every 2,016 blocks (about two weeks) to keep to that pace. But between adjustments the real pace drifts: when more computing power joins, blocks come faster; when miners switch off, they come slower. These changes in mining power give useful variation in the supply of block space, although they are not guaranteed to be independent of everything that affects demand for it. They let us ask a simple economic question: when the supply of block space falls, do prices rise, and by how much?",
+   "tr": "Lượng không gian được cung cấp thay đổi theo cách mà ít thị trường nào cho phép ta quan sát. Bitcoin đặt mục tiêu một khối mỗi mười phút, tức 144 khối một ngày, và điều chỉnh độ khó của việc tìm khối sau mỗi 2.016 khối (khoảng hai tuần) để giữ nhịp đó. Nhưng giữa các lần điều chỉnh, nhịp thực tế lệch đi: khi có thêm sức mạnh tính toán tham gia, các khối đến nhanh hơn; khi thợ đào tắt máy, các khối đến chậm hơn. Những thay đổi về sức mạnh khai thác này tạo ra biến thiên hữu ích trong nguồn cung không gian khối, dù không có gì bảo đảm chúng độc lập với mọi yếu tố ảnh hưởng đến nhu cầu về không gian đó. Chúng cho phép ta đặt một câu hỏi kinh tế đơn giản: khi nguồn cung không gian khối giảm, giá có tăng không, và tăng bao nhiêu?"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's blocks per day rose and fell between two-week periods",
+   "tr": "Số khối mỗi ngày của Bitcoin tăng và giảm giữa các giai đoạn hai tuần"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks, the batches of transactions Bitcoin adds about every ten minutes, per day in each two-week period, 2016–2024",
+   "tr": "Số khối Bitcoin trung bình mỗi ngày trong từng giai đoạn hai tuần, 2016–2024. Mỗi khối là một lô giao dịch; Bitcoin thêm một khối khoảng mười phút một lần."
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin&#x27;s rules aim for a steady 144 blocks (batches of transactions) a day. The line shows real two-week periods running well above and well below that.",
+   "tr": "Các quy tắc của Bitcoin nhắm đến mức đều đặn 144 khối (lô giao dịch) mỗi ngày. Đường kẻ cho thấy số khối mỗi ngày trong các giai đoạn hai tuần thực tế có lúc cao hơn hẳn, có lúc thấp hơn hẳn mức đó."
+  },
+  {
+   "kind": "text",
+   "en": "Dashed line: the 144 blocks a day the rules aim for.",
+   "tr": "Đường đứt nét: 144 khối mỗi ngày mà các quy tắc nhắm tới."
+  },
+  {
+   "kind": "attr",
+   "en": "Bitcoin&#x27;s rules aim for a steady 144 blocks (batches of transactions) a day. The line shows real two-week periods running well above and well below that.",
+   "tr": "Các quy tắc của Bitcoin nhắm đến mức đều đặn 144 khối (lô giao dịch) mỗi ngày. Đường kẻ cho thấy số khối mỗi ngày trong các giai đoạn hai tuần thực tế có lúc cao hơn hẳn, có lúc thấp hơn hẳn mức đó."
+  },
+  {
+   "kind": "text",
+   "en": "Dashed line: the 144 blocks a day the rules aim for.",
+   "tr": "Đường đứt nét: 144 khối mỗi ngày mà các quy tắc nhắm tới."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> the pace of blocks wandered above and below the 144 a day the rules aim for (the dashed line). Each point on the line is one two-week period's average rate (placed by the year that period started), not a limit on any single day. Above the dashed line, blocks came faster than intended; below it, slower.",
+   "tr": "<b>Cách đọc:</b> nhịp của các khối dao động lên xuống quanh mức 144 khối mỗi ngày mà các quy tắc nhắm đến (đường nét đứt). Mỗi điểm trên đường là tốc độ trung bình của một giai đoạn hai tuần (đặt theo năm mà giai đoạn đó bắt đầu), không phải giới hạn cho bất kỳ ngày riêng lẻ nào. Phía trên đường nét đứt, các khối đến nhanh hơn dự định; phía dưới, chậm hơn."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Hiện các con số"
+  },
+  {
+   "kind": "text",
+   "en": "The chart has 241 points, one for each two-week period that began in 2016 to 2024. Each of them is also the later period of one of the 241 pairs; the earlier period of the first pair (from 2015) is not drawn. They are in the file <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/series.json\">series.json</a>, under \"periods\": the year and blocks per day of each period.",
+   "tr": "Biểu đồ có 241 điểm, mỗi điểm cho một giai đoạn hai tuần bắt đầu trong 2016 đến 2024. Mỗi giai đoạn đó cũng là giai đoạn sau của một trong 241 cặp; giai đoạn trước của cặp đầu tiên (từ 2015) không được vẽ. Chúng nằm trong tệp <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/outputs/series.json\">series.json</a>, dưới mục \"periods\": năm và số khối mỗi ngày của từng giai đoạn."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "Nguồn: The Economic Node, thống kê theo từng khối từ nút đầy đủ (full node) của chính chúng tôi; các chu kỳ độ khó 2016–2024 (chỉ các cặp đủ điều kiện). Là các khối và tỷ lệ phí, không phải con người."
+  },
+  {
+   "kind": "text",
+   "en": "We compared each two-week period with the one before it, 241 such pairs from 2016 to 2024, and asked how the typical fee rate changed when the pace of blocks changed. We allowed for moves in the bitcoin price, which affect both mining and the demand to transact.",
+   "tr": "Chúng tôi so sánh từng chu kỳ hai tuần với chu kỳ liền trước, tức 241 cặp như vậy từ 2016 đến 2024, và xem tỷ lệ phí điển hình thay đổi thế nào khi nhịp của các khối thay đổi. Chúng tôi đã tính đến biến động của giá bitcoin, vốn ảnh hưởng đến cả việc khai thác lẫn nhu cầu giao dịch."
+  },
+  {
+   "kind": "text",
+   "en": "The answer is clear. From 2016 to 2024, when blocks came 10% slower, the typical (median) fee rate was about 36% higher, with a range of 21% to 46%. When they came faster, fees tended to fall. The range describes how much the estimate depends on particular stretches of history. Dropping each year from 2016 to 2024 in turn still left fee rates higher when blocks came slower; this checks the combined estimate and is not an estimate for each year.",
+   "tr": "Câu trả lời rõ ràng. Từ 2016 đến 2024, khi các khối đến chậm hơn 10%, tỷ lệ phí điển hình (trung vị) cao hơn khoảng 36%, với khoảng từ 21% đến 46%. Khi chúng đến nhanh hơn, phí có xu hướng giảm. Khoảng này cho biết ước lượng phụ thuộc bao nhiêu vào những đoạn lịch sử cụ thể. Bỏ lần lượt từng năm từ 2016 đến 2024 vẫn cho thấy tỷ lệ phí cao hơn khi các khối đến chậm hơn; đây là kiểm tra ước lượng gộp, không phải ước lượng cho từng năm."
+  },
+  {
+   "kind": "text",
+   "en": "A rise of about a third in the fee rate with a tenth fewer blocks a day is large. Over these years, fee rates were much higher in periods when blocks came slower; this is an association, not proof that slower blocks caused it.",
+   "tr": "Tỷ lệ phí tăng khoảng một phần ba khi số khối mỗi ngày giảm một phần mười là mức lớn. Trong những năm này, tỷ lệ phí cao hơn nhiều ở các giai đoạn mà các khối đến chậm hơn; đây là một mối liên hệ, không chứng minh rằng việc các khối được tạo chậm hơn đã làm mức phí tăng."
+  },
+  {
+   "kind": "text",
+   "en": "The cheapest transactions moved most",
+   "tr": "Tỷ lệ phí thay đổi nhiều nhất ở nhóm giao dịch rẻ nhất"
+  },
+  {
+   "kind": "text",
+   "en": "The fee market is not one price. Some transactions offer little per unit of space; others offer a lot. We measured the response at three points: the cheap end (the fee rate marking the cheapest tenth of each block's space, a cutoff rather than an average), the middle, and the dear end (the fee rate for the dearest tenth).",
+   "tr": "Thị trường phí không phải một mức giá duy nhất. Một số giao dịch đưa ra mức phí thấp trên mỗi đơn vị không gian; số khác đưa ra mức phí cao. Chúng tôi đo phản ứng tại ba điểm: ngưỡng phí phân cách một phần mười dung lượng có phí thấp nhất của mỗi khối với phần còn lại (một ngưỡng, không phải mức trung bình), mức phí ở giữa và ngưỡng phí tương ứng với một phần mười dung lượng có phí cao nhất."
+  },
+  {
+   "kind": "text",
+   "en": "The cheap end moved far more. For blocks coming 10% slower, fees at the cheap end were about 79% higher (range 46% to 104%); in the middle about 36%; at the dear end about 16% (range 8% to 24%). The gap between the cheap and the dear end held in each extra check listed under Sensitivities.",
+   "tr": "Tỷ lệ phí ở phần rẻ nhất tăng nhiều hơn hẳn. Với các khối đến chậm hơn 10%, phí ở đầu rẻ cao hơn khoảng 79% (khoảng từ 46% đến 104%); ở giữa khoảng 36%; ở đầu đắt khoảng 16% (khoảng từ 8% đến 24%). Chênh lệch giữa đầu rẻ và đầu đắt vẫn xuất hiện trong từng kiểm tra bổ sung được liệt kê ở mục Các phân tích độ nhạy."
+  },
+  {
+   "kind": "text",
+   "en": "Why would that be? One possibility: when space is short, the transactions that offer least may be the first pushed out, which lifts the fee rate of those that remain even if nobody changes a bid. Another: some senders may bid up to get in. We did not observe bids, waiting transactions or delays, so these are possibilities, not findings, and wallet defaults, service batching and other alternatives (see Untested alternatives in the methods) could also matter. This pattern does not tell us whether ordinary competition or something else is at work: a market in which miners hold back space would also hit the cheapest transactions first. We come back to that below.",
+   "tr": "Vì sao lại như vậy? Một khả năng: khi không gian khan hiếm, những giao dịch đưa ra ít nhất có thể bị đẩy ra trước, làm tăng tỷ lệ phí của những giao dịch còn lại ngay cả khi không ai thay đổi mức giá đưa ra. Một khả năng khác: một số người gửi có thể đề nghị mức phí cao hơn để giao dịch của họ được đưa vào khối. Chúng tôi không quan sát các mức phí được đề nghị, các giao dịch đang chờ hay thời gian chờ, nên đây là những khả năng, không phải phát hiện; mức phí mặc định của ví, việc dịch vụ gộp lô và các giải thích thay thế khác (xem Các giải thích thay thế chưa được kiểm tra trong phần phương pháp) cũng có thể có ảnh hưởng. Xu hướng này không cho ta biết đó là cạnh tranh thông thường hay một điều gì khác: một thị trường trong đó thợ đào giữ lại không gian cũng sẽ đánh vào các giao dịch rẻ nhất trước. Chúng tôi quay lại điều này ở bên dưới."
+  },
+  {
+   "kind": "text",
+   "en": "Two questions the data did not settle",
+   "tr": "Hai câu hỏi mà dữ liệu không giải quyết được"
+  },
+  {
+   "kind": "text",
+   "en": "Ordinary competition and deliberate restriction of space by miners can produce the same broad pattern. To tell them apart, we tested two predictions. We had already explored these same years before setting the final test rules. The final run checked those rules against the same history; it was not an independent test on unseen data. The first genuinely out-of-sample check is planned for 2027; it has not been run, and one year gives only about 26 two-week pairs, so it may not be conclusive.",
+   "tr": "Cạnh tranh thông thường và việc thợ đào chủ ý hạn chế không gian có thể tạo ra cùng một xu hướng chung. Để phân biệt chúng, chúng tôi đã kiểm định hai dự đoán. Chúng tôi đã khám phá chính những năm này trước khi đặt các quy tắc kiểm định cuối cùng. Lần chạy cuối cùng kiểm tra các quy tắc đó trên cùng lịch sử; đó không phải một phép kiểm định độc lập trên dữ liệu chưa thấy. Kiểm tra ngoài mẫu thực sự đầu tiên được lên kế hoạch cho 2027; nó chưa được chạy, và một năm chỉ cho khoảng 26 cặp giai đoạn hai tuần, nên có thể chưa mang tính kết luận."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Do full blocks make the effect stronger?</b> If fees rise simply because space runs short, the effect should be stronger when blocks are already full. The data did not establish this. The estimate is too uncertain to rule out no difference at all, and a slightly different definition of a \"full\" block reverses its direction, so we do not report a direction here: <b>not established</b>.",
+   "tr": "<b>Các khối đầy có làm tác động mạnh hơn không?</b> Nếu phí tăng chỉ vì không gian khan hiếm, thì ta kỳ vọng tác động mạnh hơn khi các khối vốn đã đầy. Dữ liệu không xác lập được điều này. Ước lượng quá bất định để loại trừ khả năng hoàn toàn không có khác biệt, và một định nghĩa hơi khác về khối \"đầy\" làm đảo ngược chiều của nó, nên chúng tôi không nêu chiều ở đây: <b>chưa được xác lập</b>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Is the effect stronger when a few pools find most blocks?</b> If miners held back space to raise fees, that would be easier when a few large mining pools find most of the blocks, so the effect should be stronger when mining is more concentrated. We measured concentration two ways, because some blocks do not say which pool found them: once counting each unlabelled block as a separate miner, and once counting them all as one. In both, the estimates went the other way from the restriction prediction: the response was, if anything, weaker when mining was more concentrated. But on the first measure the range is wide enough to include a stronger response, and concentration changed over the years along with much else, so its part cannot be separated from the rest. The overall answer, under the rule we set before running the test, is <b>unresolved</b>.",
+   "tr": "<b>Tác động có mạnh hơn khi một vài pool tìm ra phần lớn các khối không?</b> Nếu thợ đào giữ lại không gian để nâng phí, việc đó sẽ dễ hơn khi một vài pool khai thác lớn tìm ra phần lớn các khối, nên ta kỳ vọng tác động mạnh hơn khi khai thác tập trung hơn. Chúng tôi đo độ tập trung theo hai cách, vì một số khối không cho biết pool nào đã tìm ra chúng: một lần tính mỗi khối không có nhãn là một thợ đào riêng, và một lần tính tất cả chúng là một thợ đào duy nhất. Ở cả hai cách, các ước lượng đi ngược hướng với dự đoán về việc hạn chế: nếu có khác biệt, các ước lượng nghiêng về phía phản ứng yếu hơn khi khai thác tập trung hơn. Nhưng với cách đo thứ nhất, khoảng đủ rộng để bao gồm một phản ứng mạnh hơn, và độ tập trung thay đổi qua các năm cùng với nhiều thứ khác, nên phần đóng góp của nó không thể tách khỏi phần còn lại. Câu trả lời chung, theo quy tắc chúng tôi đặt ra trước khi chạy phép kiểm định, là <b>chưa xác định</b>."
+  },
+  {
+   "kind": "text",
+   "en": "Fuller Bitcoin blocks did not clearly raise fees more",
+   "tr": "Chưa rõ các khối Bitcoin đầy hơn có làm phí tăng nhiều hơn hay không"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks are Bitcoin's batches of transactions. Fuller ones did not clearly mean higher fees.",
+   "tr": "Khối là các lô giao dịch của Bitcoin. Chưa rõ các khối đầy hơn có đi cùng với phí cao hơn hay không."
+  },
+  {
+   "kind": "attr",
+   "en": "Dots with ranges we are 95% sure of, 2016–2024: fees did not clearly rise more when blocks (batches of transactions) were fuller or a few big miners made most, so no range settles it.",
+   "tr": "Các chấm biểu thị ước lượng, kèm khoảng ước lượng 95%, cho giai đoạn 2016–2024. Không thấy phí Bitcoin tăng nhiều hơn một cách rõ ràng khi các khối (lô giao dịch) đầy hơn hoặc khi một vài thợ đào lớn tạo ra phần lớn số khối. Không khoảng nào cho phép kết luận dứt khoát về điều này."
+  },
+  {
+   "kind": "text",
+   "en": "too small to matter (±25%)",
+   "tr": "quá nhỏ để có ý nghĩa về mặt kinh tế (±25%)"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "Khối đầy hơn"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (lower bound)",
+   "tr": "Nhóm thợ đào lớn (cận dưới)"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (upper bound)",
+   "tr": "Nhóm thợ đào lớn (cận trên)"
+  },
+  {
+   "kind": "text",
+   "en": "Left of zero: a stronger fee response. Right: a weaker one.",
+   "tr": "Bên trái số không: phản ứng của phí mạnh hơn. Bên phải: yếu hơn."
+  },
+  {
+   "kind": "attr",
+   "en": "Dots with ranges we are 95% sure of, 2016–2024: fees did not clearly rise more when blocks (batches of transactions) were fuller or a few big miners made most, so no range settles it.",
+   "tr": "Các chấm biểu thị ước lượng, kèm khoảng ước lượng 95%, cho giai đoạn 2016–2024. Không thấy phí Bitcoin tăng nhiều hơn một cách rõ ràng khi các khối (lô giao dịch) đầy hơn hoặc khi một vài thợ đào lớn tạo ra phần lớn số khối. Không khoảng nào cho phép kết luận dứt khoát về điều này."
+  },
+  {
+   "kind": "text",
+   "en": "too small to matter (±25%)",
+   "tr": "quá nhỏ để có ý nghĩa về mặt kinh tế (±25%)"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "Khối đầy hơn"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (lower bound)",
+   "tr": "Nhóm thợ đào lớn (cận dưới)"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (upper bound)",
+   "tr": "Nhóm thợ đào lớn (cận trên)"
+  },
+  {
+   "kind": "text",
+   "en": "Left of zero: a stronger fee response. Right: a weaker one.",
+   "tr": "Bên trái số không: phản ứng của phí mạnh hơn. Bên phải: yếu hơn."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is how much the usual fee response changes, with its range. Left of zero means a stronger response, right of zero a weaker one. The shaded zone, from −25% to +25%, is the size we judged too small to matter. For fullness, the range crosses zero, so it is open. For concentration, our rule needed both measures to agree, and the effect to be large enough and in the predicted direction: the high measure lies wholly to the right of zero (a weaker response, the opposite of what restriction predicts), but the low measure crosses zero, so that question stays open too.",
+   "tr": "<b>Cách đọc:</b> mỗi chấm cho biết phản ứng thông thường của phí thay đổi bao nhiêu, kèm khoảng của nó. Bên trái số không là phản ứng mạnh hơn, bên phải là yếu hơn. Vùng tô bóng, từ −25% đến +25%, là mức mà chúng tôi cho là quá nhỏ để có ý nghĩa. Với mức đầy, khoảng cắt qua số không, nên câu hỏi vẫn bỏ ngỏ. Với độ tập trung, quy tắc của chúng tôi cần cả hai cách đo cho kết quả phù hợp với nhau, và tác động phải đủ lớn và theo chiều đã dự đoán: khoảng của kịch bản cận trên nằm trọn bên phải số không (phản ứng yếu hơn, ngược với điều dự đoán về việc hạn chế), nhưng khoảng của kịch bản cận dưới cắt qua số không, nên câu hỏi đó cũng vẫn bỏ ngỏ."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "Hiện các con số"
+  },
+  {
+   "kind": "text",
+   "en": "Question",
+   "tr": "Câu hỏi"
+  },
+  {
+   "kind": "text",
+   "en": "Change in the fee response, as a share of the usual response",
+   "tr": "Thay đổi của phản ứng của phí, tính theo tỷ lệ so với phản ứng thông thường"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "Khoảng ước lượng 95%"
+  },
+  {
+   "kind": "text",
+   "en": "Fuller blocks",
+   "tr": "Khối đầy hơn"
+  },
+  {
+   "kind": "text",
+   "en": "−144% to +14%",
+   "tr": "−144% đến +14%"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (lower bound)",
+   "tr": "Nhóm thợ đào lớn (cận dưới)"
+  },
+  {
+   "kind": "text",
+   "en": "−13% to +148%",
+   "tr": "−13% đến +148%"
+  },
+  {
+   "kind": "text",
+   "en": "Big miner groups (upper bound)",
+   "tr": "Nhóm thợ đào lớn (cận trên)"
+  },
+  {
+   "kind": "text",
+   "en": "+12% to +199%",
+   "tr": "+12% đến +199%"
+  },
+  {
+   "kind": "text",
+   "en": "Below zero: a stronger fee response. Above zero: a weaker one.",
+   "tr": "Dưới số không: phản ứng của phí mạnh hơn. Trên số không: yếu hơn."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node, per-block statistics from our own full node; difficulty periods 2016–2024 (eligible pairs only). Blocks and fee rates, not people.",
+   "tr": "Nguồn: The Economic Node, thống kê theo từng khối từ nút đầy đủ (full node) của chính chúng tôi; các chu kỳ độ khó 2016–2024 (chỉ các cặp đủ điều kiện). Là các khối và tỷ lệ phí, không phải con người."
+  },
+  {
+   "kind": "text",
+   "en": "None of this tells us what any miner intended. It cannot show that pools never hold back space, and a single pool doing so would not necessarily show up in these totals.",
+   "tr": "Không điều nào ở trên cho biết bất kỳ thợ đào nào có ý định gì. Nghiên cứu này không thể cho thấy rằng các pool không bao giờ giữ lại không gian; nếu chỉ một pool làm vậy, điều đó cũng không nhất thiết hiện ra trong các tổng số này."
+  },
+  {
+   "kind": "text",
+   "en": "After 2024: a fee floor",
+   "tr": "Sau 2024: một mức sàn phí"
+  },
+  {
+   "kind": "text",
+   "en": "In 2025 and 2026, the typical fee rate was at the lowest rate in the data (1 sat per unit of space) in 35 of 50 periods. With fees close to that floor, the typical fee showed a near-zero, uncertain response to the pace of blocks (26 pairs of periods; about 0% per 1% change, roughly −1 to +1), and 24 of the 26 pairs are from 2025. Neither count shows that a floor was binding. It does not show that fees could not respond, or that the floor caused the flat result. We report these years as a separate description and do not count them as evidence either way.",
+   "tr": "Trong 2025 và 2026, tỷ lệ phí điển hình nằm ở mức thấp nhất trong dữ liệu (1 sat trên mỗi đơn vị không gian) trong 35 trên 50 giai đoạn. Khi phí ở gần mức sàn đó, phí điển hình cho thấy phản ứng gần bằng không và không chắc chắn với nhịp của các khối (26 cặp giai đoạn; khoảng 0% cho mỗi 1% thay đổi, xấp xỉ từ −1 đến +1), và 24 trong 26 cặp thuộc 2025. Cả hai số đếm đều không cho thấy mức sàn đã có tác dụng ràng buộc. Những quan sát này không cho thấy phí không thể phản ứng, cũng không cho thấy mức sàn là nguyên nhân khiến phản ứng ước tính gần bằng không. Chúng tôi báo cáo những năm này như một mô tả riêng và không tính chúng là bằng chứng theo hướng nào."
+  },
+  {
+   "kind": "text",
+   "en": "Chart notes in full",
+   "tr": "Ghi chú biểu đồ đầy đủ"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Slower blocks, higher fees.</b> each dot is one pair of consecutive periods. Left to right, blocks came slower (fewer a day) than in the period before; up, the median fee rate rose. Dots lean from bottom left to top right: slower blocks went with higher fees. The line is the fitted relationship after allowing for the bitcoin price. The raw counts were added after the frozen run as descriptions, not new tests.",
+   "tr": "<b>Khối chậm hơn, phí cao hơn.</b> mỗi chấm là một cặp giai đoạn liên tiếp. Từ trái sang phải, các khối đến chậm hơn (ít hơn mỗi ngày) so với giai đoạn liền trước; đi lên là tỷ lệ phí trung vị tăng. Nhìn chung, các chấm có xu hướng cao dần từ trái sang phải: nhịp tạo khối chậm hơn đi kèm với mức phí cao hơn. Đường kẻ biểu thị mối liên hệ ước lượng từ mô hình sau khi tính đến giá bitcoin. Các số đếm thô được thêm sau lần chạy đã đóng băng, như các mô tả, không phải các phép kiểm định mới."
+  },
+  {
+   "kind": "text",
+   "en": "What it means, in full",
+   "tr": "Ý nghĩa của nó, đầy đủ"
+  },
+  {
+   "kind": "text",
+   "en": "Over these years, a modest slowdown in blocks went with a large rise in fee rates, and the largest percentage rise was at the cheap end of the market. That fits block space being scarce, but the study shows an association, not a cause or a measured price response. For anyone thinking about Bitcoin's capacity, it describes how the rate of blocks and fee rates moved together; it does not measure room actually used or offered. What the evidence does not show is why: ordinary competition fits the broad pattern, but our tests could not separate it from deliberate restriction.",
+   "tr": "Trong những năm này, một sự chậm lại vừa phải của các khối đi cùng với mức tăng lớn của tỷ lệ phí, và mức tăng phần trăm lớn nhất nằm ở đầu rẻ của thị trường. Điều đó phù hợp với tình trạng khan hiếm dung lượng khối, nhưng nghiên cứu cho thấy một mối liên hệ, chứ không chỉ ra nguyên nhân hay đưa ra số đo về phản ứng của giá. Với bất kỳ ai đang nghĩ về năng lực của Bitcoin, nó mô tả cách nhịp của các khối và tỷ lệ phí cùng biến động; nó không đo không gian thực sự được dùng hay được cung cấp. Điều bằng chứng không cho thấy là vì sao: cạnh tranh thông thường phù hợp với xu hướng chung, nhưng các phép kiểm định của chúng tôi không thể tách nó khỏi việc hạn chế có chủ ý."
+  },
+  {
+   "kind": "text",
+   "en": "One reading is ordinary scarcity: when blocks are scarce, fee rates rise, most at the cheap end. Bidding, selection of who gets in and holding back of space are all possible mechanisms here; none is observed.",
+   "tr": "Một cách đọc là sự khan hiếm thông thường: khi các khối khan hiếm, tỷ lệ phí tăng, nhiều nhất ở đầu rẻ. Việc đặt giá, việc chọn giao dịch nào được vào khối và việc giữ lại chỗ đều là những cơ chế có thể xảy ra ở đây; không cơ chế nào được quan sát thấy."
+  },
+  {
+   "kind": "text",
+   "en": "But other things could produce the same results. Miners or pools holding back space could also raise fees and hit the cheapest transactions first. Something that moves mining and demand together, such as a burst of activity during a price swing, could also link the two.",
+   "tr": "Nhưng những yếu tố khác cũng có thể tạo ra cùng kết quả. Thợ đào hoặc pool giữ lại không gian cũng có thể làm phí tăng và đánh vào các giao dịch rẻ nhất trước. Một yếu tố làm hoạt động khai thác và nhu cầu cùng biến động, chẳng hạn một đợt hoạt động tăng vọt khi giá biến động, cũng có thể tạo ra mối liên hệ giữa nhịp tạo khối và mức phí."
+  },
+  {
+   "kind": "text",
+   "en": "Telling these apart could draw on evidence such as whether fees rise while blocks are left partly empty with transactions waiting, which this study did not test, and whether the effect grows with pool concentration. Our test of concentration was unresolved, and an extra check that added a supply-by-year term (which does not remove time effects) pointed the other way from restriction. So the open question is whether any miner restricted space, and why.",
+   "tr": "Việc phân biệt những khả năng này có thể dựa vào các bằng chứng như liệu phí có tăng trong khi các khối bị để trống một phần và giao dịch phải chờ hay không, điều mà nghiên cứu này không kiểm định, và liệu tác động có mạnh hơn khi việc tạo khối tập trung hơn vào một số nhóm khai thác hay không. Phép kiểm định của chúng tôi về độ tập trung chưa cho kết quả dứt khoát, và một kiểm tra bổ sung có thêm số hạng tương tác giữa nguồn cung và năm (không loại bỏ được các tác động theo thời gian) cho dấu hiệu theo chiều ngược với dự đoán về việc hạn chế dung lượng khối. Vì vậy câu hỏi còn bỏ ngỏ là liệu có thợ đào nào đã hạn chế không gian hay không, và vì sao."
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding",
+   "tr": "Điều gì đã thay đổi trong hiểu biết của chúng tôi"
+  },
+  {
+   "kind": "text",
+   "en": "We set out to measure how fee rates respond to changes in block supply, using the natural variation in block production between difficulty adjustments. The relationship kept its direction when each year was left out in turn. Our early exploration pointed to answers on fullness and on concentration; the final test did not establish either.",
+   "tr": "Chúng tôi đặt mục tiêu đo cách tỷ lệ phí phản ứng với những thay đổi của nguồn cung khối, dùng biến thiên tự nhiên trong việc tạo khối giữa các lần điều chỉnh độ khó. Mối quan hệ giữ nguyên chiều khi lần lượt bỏ từng năm. Phần khám phá ban đầu của chúng tôi gợi ý các câu trả lời về mức đầy và về độ tập trung; phép kiểm định cuối cùng không xác lập được điều nào."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, the frozen protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">Tài liệu nghiên cứu, mã và dữ liệu</span><span class=\"ld\">Dữ liệu, mã, giao thức đã đóng băng và mọi bản rà soát kèm phản hồi của chúng tôi, cùng cách trích dẫn nghiên cứu này.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "Tài liệu nghiên cứu, mã và dữ liệu"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "Tài liệu nghiên cứu, mã và dữ liệu"
+  },
+  {
+   "kind": "text",
+   "en": "Check this claim",
+   "tr": "Kiểm tra nhận định này"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the plan",
+   "tr": "Dấu thời gian Bitcoin của kế hoạch"
+  },
+  {
+   "kind": "text",
+   "en": "Plan frozen (our own record)",
+   "tr": "Kế hoạch được đóng băng (hồ sơ của chính chúng tôi)"
+  },
+  {
+   "kind": "text",
+   "en": "Plan fingerprint (SHA-256)",
+   "tr": "Dấu vân tay của kế hoạch (SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The plan, in full",
+   "tr": "Toàn bộ kế hoạch"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">Protocol and proofs</a> · <a href=\"/methods/timestamps/\">Timestamp record</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">Giao thức và bằng chứng</a> · <a href=\"/methods/timestamps/\">Hồ sơ dấu thời gian</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data read from the blockchain on",
+   "tr": "Dữ liệu được đọc từ chuỗi khối (blockchain) vào"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks read",
+   "tr": "Các khối đã đọc"
+  },
+  {
+   "kind": "text",
+   "en": "Data fingerprint (SHA-256)",
+   "tr": "Dấu vân tay của dữ liệu (SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The data and code",
+   "tr": "Dữ liệu và mã"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">Data files</a> · <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">Code</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">Tệp dữ liệu</a> · <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">Mã</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "Phiên bản"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "Đã xuất bản"
+  },
+  {
+   "kind": "text",
+   "en": "Last revised",
+   "tr": "Sửa đổi lần cuối"
+  },
+  {
+   "kind": "text",
+   "en": "Changes since publication",
+   "tr": "Các thay đổi kể từ khi xuất bản"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"#revisions\">What changed</a>",
+   "tr": "<a href=\"#revisions\">Những gì đã thay đổi</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data and code",
+   "tr": "Dữ liệu và mã"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">the period table</a> (one row per difficulty period: blocks per day, full-block shares, both concentration bounds, price return, fee percentiles), the frozen output and the series behind every chart.",
+   "tr": "<b>Dữ liệu (CC0):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#data\">bảng chu kỳ</a> (mỗi chu kỳ độ khó một hàng: số khối mỗi ngày, tỷ lệ khối đầy, cả hai cận độ tập trung, lợi suất giá, các phân vị tỷ lệ phí), kết quả đầu ra đã đóng băng và chuỗi số liệu đằng sau mọi biểu đồ."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">the frozen test script, the chart script and a rebuild script</a> that reruns the test from the period table and checks it reproduces the published output.",
+   "tr": "<b>Mã (MIT):</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#code\">tập lệnh kiểm định đã đóng băng, tập lệnh vẽ biểu đồ và một tập lệnh dựng lại</a>. Tập lệnh dựng lại chạy lại phép kiểm định từ bảng chu kỳ và kiểm tra rằng nó tái tạo đúng kết quả đã công bố."
+  },
+  {
+   "kind": "text",
+   "en": "<b>To rerun it:</b> download the study's files, then <code>python3 code/rebuild.py out</code> (Python 3 with numpy; <code>code/requirements.txt</code>). It runs the frozen script on the period table and compares the result with the published output.",
+   "tr": "<b>Để chạy lại:</b> tải các tệp của nghiên cứu, rồi chạy <code>python3 code/rebuild.py out</code> (Python 3 với numpy; <code>code/requirements.txt</code>). Lệnh này chạy tập lệnh đã đóng băng trên bảng chu kỳ và so sánh kết quả với kết quả đầu ra đã công bố."
+  },
+  {
+   "kind": "text",
+   "en": "What was set in advance",
+   "tr": "Những gì được đặt ra từ trước"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> P020 with its manifest and Bitcoin timestamp in <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">the protocol folder</a>. It was frozen by an internal commit before its single run; the Bitcoin timestamp was made after the run, so the timestamp does not prove the order.",
+   "tr": "<b>Giao thức:</b> P020 cùng bản kê khai và dấu thời gian Bitcoin của nó trong <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#protocol\">thư mục giao thức</a>. Nó được đóng băng bằng một commit nội bộ trước lần chạy duy nhất; dấu thời gian Bitcoin được tạo sau lần chạy, nên dấu thời gian không chứng minh thứ tự."
+  },
+  {
+   "kind": "text",
+   "en": "How this was checked",
+   "tr": "Cách nghiên cứu này được kiểm tra"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration, three sessions (supply shocks; controls and units; fullness and concentration)",
+   "tr": "Khám phá, ba phiên (cú sốc nguồn cung; biến kiểm soát và đơn vị; mức đầy và độ tập trung)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12–13, 2026)",
+   "tr": "Đã xong (12–13 tháng 12 năm 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Prior research checks: stage A at opening, stage B on capacity restriction before the freeze",
+   "tr": "Đối chiếu với các nghiên cứu trước đây: giai đoạn A khi mở đầu, giai đoạn B về việc hạn chế không gian khối trước khi đóng băng"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "Đã xong (12 tháng 12 năm 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Per-block statistics collected by frozen collection code (every block to 979,892)",
+   "tr": "Thống kê theo từng khối được thu thập bằng mã thu thập đã đóng băng (mọi khối đến chiều cao khối 979.892)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "Đã xong (13 tháng 12 năm 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol P020 set with four amendments, frozen by internal commit, then run once",
+   "tr": "Giao thức P020 được đặt ra với bốn lần sửa đổi, đóng băng bằng commit nội bộ, rồi chạy một lần"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): H1, H1b supported; H2, H3 unresolved",
+   "tr": "Đã xong (13 tháng 12 năm 2026): H1, H1b được ủng hộ; kết quả của H2 và H3 chưa xác định"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the P020 manifest, submitted after the run",
+   "tr": "Dấu thời gian Bitcoin của bản kê khai P020, được gửi sau lần chạy"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "Đã xong (13 tháng 12 năm 2026)"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild of the test from the published period table",
+   "tr": "Dựng lại phép kiểm định từ bảng chu kỳ đã công bố"
+  },
+  {
+   "kind": "text",
+   "en": "Done: reproduces the frozen output exactly",
+   "tr": "Đã xong: tái tạo chính xác kết quả đầu ra đã đóng băng"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, methods and editorial (AI review, not peer review)",
+   "tr": "Rà soát AI bên ngoài, về phương pháp và biên tập (rà soát AI, không phải bình duyệt)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): round 1, with our responses",
+   "tr": "Đã xong (13 tháng 12 năm 2026): vòng 1, kèm phản hồi của chúng tôi"
+  },
+  {
+   "kind": "text",
+   "en": "Editor's approval to publish",
+   "tr": "Biên tập viên phê duyệt xuất bản"
+  },
+  {
+   "kind": "text",
+   "en": "Done",
+   "tr": "Đã xong"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>Các bản rà soát:</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/materials/#reviews\">mọi bản rà soát, không chỉnh sửa, kèm phản hồi của chúng tôi</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "Các thước đo được dùng"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "Các định nghĩa dùng chung, được liệt kê cùng mọi nghiên cứu sử dụng chúng trên <a href=\"/methods/measures/\">trang thước đo</a> của chúng tôi."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#blocks-per-day-period\">Blocks per day in a difficulty period</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#blocks-per-day-period\">Số khối mỗi ngày trong một chu kỳ độ khó</a> <span class=\"muted\">(phiên bản 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#period-fee-rate-percentile\">Period fee-rate percentile (median over blocks)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#period-fee-rate-percentile\">Phân vị tỷ lệ phí của chu kỳ (trung vị trên các khối)</a> <span class=\"muted\">(phiên bản 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "Các bản sao độc lập"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "Khi xuất bản, trang này, dữ liệu và mã của nó được lưu vào các kho lưu trữ công cộng độc lập, để vẫn có thể truy cập ngay cả khi không còn truy cập được trang web này."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/when-bitcoin-blocks-come-slower-fees-rise/\">Trang này, trên Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/when-bitcoin-blocks-come-slower-fees-rise/v1/when-bitcoin-blocks-come-slower-fees-rise-v1.1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/when-bitcoin-blocks-come-slower-fees-rise/v1/when-bitcoin-blocks-come-slower-fees-rise-v1.1.zip\">Bản tải dữ liệu, trên Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">Kho mã và dữ liệu, trên Software Heritage</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "Nhật ký sửa đổi"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "Mọi thay đổi đối với nghiên cứu này sau khi xuất bản, kèm lý do và việc có ảnh hưởng đến kết luận hay không. Mọi đính chính trong các nghiên cứu của chúng tôi được liệt kê trên <a href=\"/corrections/\">trang đính chính</a>."
+  }
+ ]
+}

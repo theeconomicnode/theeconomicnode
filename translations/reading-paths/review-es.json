@@ -1,0 +1,165 @@
+{
+ "page": "/reading-paths/",
+ "lang": "es",
+ "translation_sha256": "108fc1bef7031ec4d0131c45d3be7c7166e74c3386d9ac5f1028badf7be4cbe3",
+ "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67393,
+ "tokens_in": 16426,
+ "tokens_out": 8133,
+ "cost_usd": 0.1142,
+ "usage": {
+  "prompt_tokens": 16426,
+  "completion_tokens": 8133,
+  "total_tokens": 24559,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6086,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation weakens a disclosure about what the studies cannot show, changes a comparison of frequencies into a comparison of how round the amounts were, and drops the period and blurs the comparison in a cited study title.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Qué no muestran» says what the studies do not show, not what they cannot show. That weakens the limitation in the standalone description.",
+   "fix": "¿Primera vez aquí? Empiece por una pregunta sencilla sobre dinero, como «¿Se gasta o se ahorra el bitcoin?», y vea qué hallaron nuestros estudios y qué no pueden mostrar."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 7,
+   "problem": "«Usuarios pequeños» does not clearly convey that «small» describes the scale at which people use Bitcoin.",
+   "fix": "<a href=\"#fees\">¿Son justas las comisiones para quienes usan Bitcoin a pequeña escala?</a>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 19,
+   "problem": "«Se mueven» correctly describes the observation, but the page does not connect it to the technical meaning of «se gastan» before the study summaries use that term. Readers can mistake recorded movements for payments.",
+   "fix": "After «Eso da indicios, no la respuesta completa.», add: «En estos estudios, decir que una moneda se gastó significa que se movió en la cadena de bloques, no necesariamente que se usó para pagar»."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "«Eran igual de redondas en bitcoin» compares how round the amounts were. The English compares how often the amounts were round in bitcoin with how often they were whole-dollar amounts.",
+   "fix": "En 2025, las monedas pequeñas de bitcoin (de menos de $100) equivalían con frecuencia a un número entero de dólares, pero sus importes eran redondos en bitcoin con la misma frecuencia."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "«Las monedas grandes se gastaron más, pero menos en los últimos tiempos» omits 2014–25 and can read as saying that spending itself declined, rather than that the difference between large and small bitcoin coins narrowed.",
+   "fix": "Replace the bracketed translation with «[En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia que las pequeñas, pero la diferencia se ha reducido últimamente]»."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "«Durante doce años» can imply that the difference persisted throughout all twelve years. «Over twelve years» reports a comparison across the period as a whole.",
+   "fix": "Últimamente la diferencia se ha reducido, pero, al considerar los doce años en conjunto y comparar cantidades iguales de bitcoin, las monedas grandes se gastaron con más frecuencia que las pequeñas."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 30,
+   "problem": "«Si las monedas simplemente tienen más antigüedad» leaves the comparison open: readers may take it to mean older than other coins. «Got older» asks whether the coins became older over time.",
+   "fix": "Examina con qué frecuencia se gasta el bitcoin existente en su conjunto y se pregunta si, sencillamente, las monedas tienen más antigüedad que antes."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 37,
+   "problem": "In «como los de cincuenta dólares», «los» cannot refer back to «cifras» and can instead point to the bitcoin amounts. The example is a round dollar figure, and its digits should be retained in the translated title.",
+   "fix": "Replace the bracketed translation with «[¿Coinciden los importes de bitcoin con cifras redondas en dólares, como $50?]»."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 38,
+   "problem": "«Caen en cifras redondas en dólares más que en los importes vecinos» is a calque that obscures the frequency comparison and leaves unclear whether the nearby amounts are also measured in dollars.",
+   "fix": "Desde 2020, los importes de bitcoin equivalentes a menos de $10 000 han coincidido más a menudo con cifras redondas en dólares que con cifras cercanas a ellas en esa misma moneda; las coincidencias con cifras redondas en euros, yenes, libras y yuanes son mucho menos frecuentes."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 42,
+   "problem": "«Usuarios pequeños» does not clearly convey that the question is about how fair fees are to people who use Bitcoin on a small scale.",
+   "fix": "¿Son justas las comisiones para quienes usan Bitcoin a pequeña escala?"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 43,
+   "problem": "«Los usuarios pequeños» leaves unclear what is small. The question concerns the scale of their Bitcoin use, not a personal characteristic.",
+   "fix": "¿Quienes usan Bitcoin a pequeña escala acaban pagando más de lo que les corresponde?"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 46,
+   "problem": "«Sobre todo» emphasizes the cheapest transactions but does not explicitly preserve the ranking in «most of all»: their fee rates rose the most.",
+   "fix": "<b>Por qué está en esta ruta:</b> Muestra que las tasas de comisión subieron cuando los bloques llegaron más despacio de lo habitual y que el mayor aumento se dio en las transacciones más baratas."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 47,
+   "problem": "«Retengan espacio» can suggest that miners reserve block space for themselves. The limitation concerns whether groups of miners deliberately make less block space available.",
+   "fix": "<b>Lo que no muestra:</b> No permite afirmar que los grupos de mineros nunca limiten deliberadamente el espacio disponible en los bloques; si un grupo lo hiciera, podría no reflejarse en estos totales."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 49,
+   "problem": "«En cada gasto» can read as «for each expenditure» or purchase. Here the fee is associated with spending a coin in the technical sense, whether or not a payment took place.",
+   "fix": "<b>Por qué está en esta ruta:</b> Muestra con qué frecuencia se gastan las monedas pequeñas de bitcoin. Cada vez que se gasta una moneda se paga una comisión, pero este estudio no mide las comisiones."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 53,
+   "problem": "«Premian torcerlas» and «las tuercen» are literal calques that can suggest altering the rules themselves, rather than taking advantage of how the rules work without honoring their purpose.",
+   "fix": "Las reglas de Bitcoin les piden a los mineros, que son anónimos y compiten entre sí, que se atengan a ellas. Cuando esas mismas reglas premian a quien se aprovecha de ellas sin respetar su propósito, ¿lo hacen los mineros?"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 55,
+   "problem": "«Las horas escritas en los bloques» can be read as clock times alone. The second measurement concerns the full times recorded on the blocks, distinct from the intervals between blocks.",
+   "fix": "En 235 períodos de dos semanas de Bitcoin, el promedio de toda la red no mostró ningún patrón lo bastante marcado como para ser relevante, ni en los tiempos entre bloques ni en las fechas y horas registradas en los bloques."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 56,
+   "problem": "«Manipular la regla» can mean modifying the reset rule itself. The study tests whether miners acted together to take advantage of the existing rule.",
+   "fix": "<b>Por qué está en esta ruta:</b> Evalúa si los mineros actuaron en conjunto para aprovecharse de la regla que reajusta cada dos semanas la dificultad de minar."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 60,
+   "problem": "The repeated heading «usuarios pequeños» has the same ambiguity as the linked heading in segment 42. The cross-reference should use the same corrected wording.",
+   "fix": "Su hallazgo y sus límites se resumen en <a href=\"#fees\">¿Son justas las comisiones para quienes usan Bitcoin a pequeña escala?</a>."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the separately translated attributes in segments 13–15 replace the English tooltips shown in segment 12 on the rendered page.",
+  "Whether the cited study titles and the repeated section label «Lo que no muestra» exactly match the titles and headings on the destination pages, which were not supplied."
+ ],
+ "responses": {}
+}

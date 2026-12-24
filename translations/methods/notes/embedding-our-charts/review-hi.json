@@ -1,0 +1,132 @@
+{
+ "page": "/methods/notes/embedding-our-charts/",
+ "lang": "hi",
+ "translation_sha256": "52d345d776b70101c7192a93bc83100bcb09b2e0028eff24fe078269baa37b38",
+ "source_sha256": "9060da1204c27ac2dfeb76b4a1e7d715679b16d3cf9e9be62bdc177780e84438",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 71964,
+ "tokens_in": 15456,
+ "tokens_out": 4242,
+ "cost_usd": 0.0733,
+ "usage": {
+  "prompt_tokens": 15456,
+  "completion_tokens": 4242,
+  "total_tokens": 19698,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3173,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi drops an approximation, shifts what the chart is said to show, and makes several reuse instructions less clear than the English.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“वेबसाइट या स्लाइड में इस्तेमाल हो सकते हैं?” drops “your website” and reads more like a question about technical compatibility than about whether readers may reuse the charts.",
+   "fix": "क्या आप हमारे चार्ट अपनी वेबसाइट पर या स्लाइड में इस्तेमाल कर सकते हैं?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“वेबसाइट या स्लाइड में इस्तेमाल हो सकते हैं?” repeats the title’s shift from the reader’s permission to reuse the charts to the charts’ technical usability.",
+   "fix": "क्या आप हमारे चार्ट अपनी वेबसाइट पर या स्लाइड में इस्तेमाल कर सकते हैं?"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“क्या कुछ bitcoin में आँका जाता है” asks whether something is assessed or valued in bitcoin, not whether its price is set in bitcoin.",
+   "fix": "Replace the bracketed title translation with [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Markdown ब्लॉक छापती है” can be read as sending the block to a printer. The script returns the Markdown as text output.",
+   "fix": "Python की केवल मानक लाइब्रेरी इस्तेमाल करने वाली यह छोटी स्क्रिप्ट <code>charts.json</code> के हर चार्ट के लिए तैयार Markdown ब्लॉक आउटपुट में देती है:"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“वे सामान्य मुख्य पाठ के आकार की होती हैं” drops “about” and states the size comparison as exact.",
+   "fix": "तस्वीर को छह इंच चौड़ा छापने पर, उन पंक्तियों के अक्षर लगभग उसी आकार के होते हैं जैसे सामान्य मुख्य पाठ के अक्षर।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“जैसी आपने पोस्ट करते समय थी” is grammatically broken and obscures the condition: the image must stay exactly as it was when the reader posted it.",
+   "fix": "संस्करण उसके फ़ाइल नाम में है और कार्ड कभी नहीं बदलता, इसलिए यह उन जगहों के लिए ठीक है जहाँ छवि को ठीक वैसा ही बनाए रखना हो जैसा उसका रूप पोस्ट किए जाने के समय था।"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“जिन आउटपुट की राशि … गोल संख्या होती है, उनमें गिरावट आई है” makes the qualifying outputs themselves the subject of the decline and can be read as a drop in their count. The English names bitcoin-round amounts but does not specify a count or share in this sentence.",
+   "fix": "अध्ययन का मुख्य चार्ट उन राशियों में गिरावट दिखाता है जो बिटकॉइन में व्यक्त करने पर गोल संख्याएँ होती हैं"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“अध्ययन का श्रेय दें” can mean giving credit for the study. The instruction is to credit the study itself as the source of the data.",
+   "fix": "अध्ययन को डेटा का स्रोत बताकर श्रेय दें"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“क्या कुछ bitcoin में आँका जाता है” repeats the shift from setting prices to assessing value.",
+   "fix": "Replace the bracketed title translation with [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 53,
+   "problem": "The bracketed citation title repeats the shift away from whether readers may reuse the charts and needs to match the corrected page title.",
+   "fix": "Replace only the bracketed Hindi title with [क्या आप हमारे चार्ट अपनी वेबसाइट पर या स्लाइड में इस्तेमाल कर सकते हैं?]"
+  }
+ ],
+ "could_not_verify": [
+  "The exact measure behind “bitcoin-round amounts falling” in segment 35: the supplied text does not identify whether the chart plots a count, a share, or another measure.",
+  "Whether the Hindi caveat quoted in segment 35 matches the wording on the linked study’s Hindi page, which was not supplied."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F2": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F3": "rejected: the bracketed Hindi title is the same translation as the study's own published Hindi title, which is kept identical across pages; changing it here would make the pages disagree.",
+  "F4": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F6": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F8": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F9": "rejected: the bracketed Hindi title is the same translation as the study's own published Hindi title, which is kept identical across pages; changing it here would make the pages disagree.",
+  "F10": "rejected: the bracketed Hindi title is the same translation as the study's own published Hindi title, which is kept identical across pages; changing it here would make the pages disagree.",
+  "F5": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "2f6085407b06983d5a60c43aebfc8e27051b317a5397e02c5c4ef3dfe359ad5f",
+   "date": "2026-12-23",
+   "segments": 2,
+   "delta": [
+    29,
+    35
+   ],
+   "reason": "round-1 fixes: hedges, evidence wording, number references"
+  }
+ ]
+}

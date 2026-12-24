@@ -1,0 +1,81 @@
+{
+ "page": "/methods/notes/asking-an-ai-about-a-study/",
+ "lang": "pt-BR",
+ "translation_sha256": "a6f101c80f3b20a5d3599e1be566f881ed25c1320a55da4a03a6e71f356b9079",
+ "source_sha256": "283f28b3680380b058685b54325a5e9d8e7af14e05611a1bc7e73650c08c22c3",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 69954,
+ "tokens_in": 16649,
+ "tokens_out": 3893,
+ "cost_usd": 0.0722,
+ "usage": {
+  "prompt_tokens": 16649,
+  "completion_tokens": 3893,
+  "total_tokens": 20542,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3170,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation weakens a limitation about what a study can tell readers and makes several instructions and evidence labels less clear than the English.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 6,
+   "problem": "\"Um breve resumo\" presents the assistant’s briefing as merely a summary of the study. It is the reference document that also sets rules for the assistant, as the rest of the guide explains.",
+   "fix": "O assistente responde com base em um breve documento de referência que publicamos com cada estudo, para que a resposta se mantenha próxima do que o estudo encontrou."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "\"O que ele não nos diz\" means what the study does not say, which could be a matter of omission. The English asks what the study cannot tell us, a limit on what the evidence supports.",
+   "fix": "o que o estudo não pode nos dizer"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 27,
+   "problem": "In the example evidence label, \"apoiado\" on its own can read as an endorsement rather than as support from the evidence.",
+   "fix": "<b>Cada achado com seu rótulo,</b> por exemplo \"Achado 1 [confirmatório; observação; com respaldo nas evidências; com seu teste]\", e um link para ele na página."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 29,
+   "problem": "\"Testado contra uma previsão e regras de decisão especificadas\" obscures the role of the prediction and rules as the basis for the test. It also leaves room to read \"especificadas\" as applying only to the rules, although the timing applies to both.",
+   "fix": "<b>Confirmatório</b> significa testado com base em uma previsão e em regras de decisão, ambas especificadas antes da execução do teste de confirmação."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 49,
+   "problem": "\"Siga o número até a página\" does not clearly tell readers to use the cited number to locate the corresponding finding on the study page. It can suggest that the number in the assistant’s answer is itself a clickable link.",
+   "fix": "<b>Cada achado citado pelo seu número.</b> Use o número para localizar o achado na página do estudo (por exemplo, <a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">Achado 1 do estudo sobre arredondamento em bitcoin</a>) e compare a redação."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Portuguese glosses for the interface labels match the labels shown on the live site.",
+  "In segment 31, whether \"many of which\" refers to the models or the tools. The Portuguese takes it to refer to the models.",
+  "The example answer introduced in segment 51 is not included, so the references to its first and second sentences in segment 52 could not be checked against it."
+ ],
+ "responses": {
+  "F1": "rejected: first-use gloss or wording preference; it changes no number, limit, hedge or result claim, and the one-round rule (founder, Dec 23, 2026) leaves such findings declined.",
+  "F2": "fixed: \"o que ele não pode nos dizer\" (a limit on what the evidence supports).",
+  "F3": "fixed: the result label is now \"sustentado\", as on the study pages.",
+  "F4": "rejected: first-use gloss or wording preference; it changes no number, limit, hedge or result claim, and the one-round rule (founder, Dec 23, 2026) leaves such findings declined.",
+  "F5": "rejected: first-use gloss or wording preference; it changes no number, limit, hedge or result claim, and the one-round rule (founder, Dec 23, 2026) leaves such findings declined."
+ }
+}

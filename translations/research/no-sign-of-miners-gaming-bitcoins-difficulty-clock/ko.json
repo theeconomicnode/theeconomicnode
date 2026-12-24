@@ -1,0 +1,1716 @@
+{
+ "lang": "ko",
+ "source": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Bitcoin&#x27;s miners could slow it down together. Did they?",
+   "tr": "비트코인 채굴자들은 함께 블록 속도를 늦출 수 있었습니다. 그랬을까요?"
+  },
+  {
+   "kind": "description",
+   "en": "No evidence that Bitcoin miners slow down or move the clock to ease the next difficulty reset, 2009 to 2026; small or isolated effects can't be ruled out.",
+   "tr": "2009~2026년, 비트코인 채굴자들이 다음 조정 때 난이도를 낮추려고 블록 생성을 늦추거나 블록 시각을 바꿨다는 증거는 없습니다. 작거나 일부에 국한된 효과는 배제할 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 17, 2026</span>",
+   "tr": "<span class=\"badge b-study\">연구</span> <span class=\"muted\">버전 1.1 · 발행: 2026년 12월 17일</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's miners could slow it down together. Did they?",
+   "tr": "비트코인 채굴자들은 함께 블록이 나오는 속도를 늦출 수 있었습니다. 실제로 그랬을까요?"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's rules give its miners a shared incentive. If they all slowed down just before the two-weekly adjustment, mining would get easier for every one of them. We checked the network-wide timing. On average, we found no slowdown, and no push on recorded times, big enough to matter.",
+   "tr": "비트코인의 규칙은 채굴자들에게 공통의 유인을 줍니다. 두 주마다 하는 조정 직전에 모두가 속도를 늦춘다면, 채굴자 모두에게 채굴이 더 쉬워질 것입니다. 우리는 네트워크 전체에서 블록이 나오는 간격과 블록에 적힌 시각을 확인했습니다. 네트워크 전체에서 평균적으로 의미 있는 수준의 블록 생성 둔화나 블록에 적힌 시각이 늦은 쪽으로 치우치는 현상은 발견하지 못했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin adds a new <a href=\"/glossary/#block\">block</a>, a batch of transactions, about every ten minutes. About every two weeks, it adjusts how hard mining (the competition to add blocks and earn rewards) is, based on how long the last two weeks took. We call this the reset.",
+   "tr": "비트코인은 약 십 분마다 새 <a href=\"/glossary/#block\">블록</a>, 곧 트랜잭션 묶음을 추가합니다. 약 두 주마다, 직전 두 주 동안 블록이 나오는 데 걸린 시간에 따라 채굴(블록을 추가하고 보상을 받기 위한 경쟁)의 난이도를 조정합니다. 이를 ‘조정’이라고 부르겠습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Miners could stretch that time by switching machines off, or by writing a later time into the last block.",
+   "tr": "채굴자는 기계를 꺼서, 또는 마지막 블록에 더 늦은 시각을 적어 넣어서 그 시간을 늘릴 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The catch: a <a href=\"/glossary/#miner\">miner</a> that switches off gives up its own chances at a reward, while every other miner shares the gain.",
+   "tr": "문제는 이렇습니다. 기계를 끄는 <a href=\"/glossary/#miner\">채굴자</a>는 자신이 보상을 받을 기회를 스스로 포기하는 반면, 이득은 다른 모든 채굴자가 나눠 갖습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's public record lets us check. We tested 235 two-week periods, every other one from December 2009 to late November 2026, for any sign in the network-wide timing that miners, taken together, slowed down anyway.",
+   "tr": "비트코인의 공개 기록으로 이를 확인할 수 있습니다. 우리는 2009년 12월부터 2026년 11월 하순까지 두 주 기간 235개(한 기간씩 건너뛰어 고른 것)를 검정하여, 채굴자들이 전체적으로 그래도 속도를 늦췄다는 흔적이 네트워크 전체의 블록 생성 간격에 있는지 살폈습니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "요약"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "한 문장으로 본 발견"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In 235 of Bitcoin's two-week periods, the network-wide average showed no pattern in block times, or in the times written on blocks, big enough to matter.</b>",
+   "tr": "<b>비트코인의 두 주 기간 235개에서, 네트워크 전체 평균은 블록이 나오는 간격이나 블록에 적힌 시각에서 의미가 있을 만큼 큰 패턴을 보이지 않았습니다.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "주요 발견"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30초 요약"
+  },
+  {
+   "kind": "text",
+   "en": "Only 1.6% slower, on average, on the last day of each two weeks, compared with the middle days. That is not enough to matter; we had set 5%.",
+   "tr": "각 두 주 기간의 마지막 날에는 중간 날들보다 블록이 평균 1.6% 느리게 나왔을 뿐입니다. 의미가 있다고 보기에는 부족합니다. 우리가 미리 정한 기준은 5%였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "How late were the times written on blocks? On average, each two weeks' last block was dated 74 seconds late, while we had said 600 seconds would matter.",
+   "tr": "블록에 적힌 시각은 얼마나 늦었을까요? 평균적으로 각 두 주 기간의 마지막 블록에 적힌 시각은 74초 늦었고, 우리가 미리 정한 기준은 600초였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "One group of years looked slower on the last day: 5.1% in the half we tested, 0.8% in the other half. We did not test that group alone.",
+   "tr": "몇 해를 묶은 한 구간에서는 각 두 주 기간의 마지막 날에 블록이 더 느리게 나온 것으로 보였습니다. 검정한 절반에서는 5.1%, 다른 절반에서는 0.8%였습니다. 우리는 이 구간만 따로 검정하지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it doesn't show:</b> what any one miner or group did.",
+   "tr": "<b>보여 주지 못하는 것:</b> 개별 채굴자나 채굴자 집단이 한 일."
+  },
+  {
+   "kind": "text",
+   "en": "Below: why so small a trace is a surprise, and what an average can hide.",
+   "tr": "아래에서는 이렇게 작은 흔적이 왜 뜻밖인지, 그리고 평균이 무엇을 가릴 수 있는지를 다룹니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "이 연구의 층위"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>이 연구는 세 부분으로 되어 있습니다.</span><a href=\"#article\">1 · 본문</a><a href=\"#evidence\">2 · 방법과 전체 결과</a><a href=\"#materials\">3 · 연구 자료, 코드, 데이터</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "독자에게 의미하는 바"
+  },
+  {
+   "kind": "text",
+   "en": "If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. Across the network, on average, we found no slowdown or timestamp push big enough to matter. A group of miners could still have moved the average, but these data cannot say what any group did. Nor does this say an attack on the rule is impossible. A proposed rule change, <a href=\"https://bips.dev/54\">BIP 54</a>, aims to close one, where miners with most of the computing power misdate blocks. This study does not test that attack, or whether the change would work.",
+   "tr": "비트코인을 보유하거나 사용한다면, 두 주마다의 조정은 블록이 약 십 분마다 나오게 하는 규칙 가운데 하나입니다. 네트워크 전체로 보면 평균적으로, 의미 있는 수준의 블록 생성 둔화나 블록에 적힌 시각이 늦은 쪽으로 치우치는 현상은 발견하지 못했습니다. 일부 채굴자 집단이 평균을 움직였을 수는 있으나, 이 데이터로는 어떤 집단이 무엇을 했는지 말할 수 없습니다. 이 규칙에 대한 공격이 불가능하다는 뜻도 아닙니다. 제안된 규칙 변경인 <a href=\"https://bips.dev/54\">BIP 54</a>는 그런 공격 가운데 하나, 곧 연산 능력의 대부분을 가진 채굴자들이 블록의 시각을 잘못 적는 공격을 막는 것을 목표로 합니다. 이 연구는 그 공격도, 그 변경이 효과가 있을지도 검정하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The question is older than Bitcoin. In a shared flat, everyone's bill falls if all turn the heating down, but each person is warmer leaving theirs on. Economists call it a collective-action problem. The comparison is loose: a miner who holds back gives up a reward now for a gain that comes later and is shared. In the periods we tested, the network-wide average showed no sign big enough to matter. This is one case, not evidence about other markets.",
+   "tr": "이 물음은 비트코인보다 오래되었습니다. 함께 쓰는 집에서 모두가 난방을 줄이면 모두의 요금이 내려가지만, 각자는 자기 난방을 켜 두는 쪽이 더 따뜻합니다. 경제학자들은 이를 집단행동 문제라고 부릅니다. 이 비유가 정확히 들어맞는 것은 아닙니다. 채굴을 줄이는 쪽은 당장의 보상을 포기하지만, 그에 따른 이득은 나중에 생기고 모두에게 돌아갑니다. 우리가 검정한 기간들에서 네트워크 전체 평균에는 의미가 있을 만큼 큰 흔적이 없었습니다. 이것은 하나의 사례이며, 다른 시장에 대한 증거가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin transaction batches ran 1.4% slower than usual on the last of 14 days",
+   "tr": "비트코인에서 트랜잭션 묶음은 14일 중 마지막 날에 평소보다 1.4% 느리게 나왔습니다"
+  },
+  {
+   "kind": "text",
+   "en": "Were new blocks slower late in the two weeks? Average of 235 stretches, day by day",
+   "tr": "비트코인 블록은 두 주 후반에 더 느리게 나왔을까요? 두 주 기간 235개에서 같은 순번의 날끼리 평균한 값"
+  },
+  {
+   "kind": "attr",
+   "en": "Blocks (Bitcoin&#x27;s batches of payments) slowed a little at the end of each two-week period: on average, day 14 ran 1.4% slower than usual, the slowest of the 14 days. The dashed line only gives a sense of size.",
+   "tr": "블록(비트코인의 지불 묶음)은 각 두 주 기간의 끝에서 조금 느려졌습니다. 평균적으로 14일째는 평소보다 1.4% 느렸고, 14일 중 가장 느렸습니다. 파선은 크기를 가늠하게 해 줄 뿐입니다."
+  },
+  {
+   "kind": "text",
+   "en": "5% = a slowdown that would matter",
+   "tr": "5% = 의미가 있을 둔화"
+  },
+  {
+   "kind": "text",
+   "en": "Day 1",
+   "tr": "1일"
+  },
+  {
+   "kind": "text",
+   "en": "Day 7",
+   "tr": "7일"
+  },
+  {
+   "kind": "text",
+   "en": "Day 14",
+   "tr": "14일"
+  },
+  {
+   "kind": "text",
+   "en": "last day +1.4%",
+   "tr": "마지막 날 +1.4%"
+  },
+  {
+   "kind": "attr",
+   "en": "Blocks (Bitcoin&#x27;s batches of payments) slowed a little at the end of each two-week period: on average, day 14 ran 1.4% slower than usual, the slowest of the 14 days. The dashed line only gives a sense of size.",
+   "tr": "블록(비트코인의 지불 묶음)은 각 두 주 기간의 끝에서 조금 느려졌습니다. 평균적으로 14일째는 평소보다 1.4% 느렸고, 14일 중 가장 느렸습니다. 파선은 크기를 가늠하게 해 줄 뿐입니다."
+  },
+  {
+   "kind": "text",
+   "en": "5% = a slowdown that would matter",
+   "tr": "5% = 의미가 있을 둔화"
+  },
+  {
+   "kind": "text",
+   "en": "Day 1",
+   "tr": "1일"
+  },
+  {
+   "kind": "text",
+   "en": "Day 7",
+   "tr": "7일"
+  },
+  {
+   "kind": "text",
+   "en": "Day 14",
+   "tr": "14일"
+  },
+  {
+   "kind": "text",
+   "en": "last day +1.4%",
+   "tr": "마지막 날 +1.4%"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> look at the last dot, the day before the reset. It sits at +1.4% against a straight line through all fourteen days. A late slowdown would tend to lift that dot, though the line absorbs some of the lift. The dashed 5% line is for scale. The test itself, measured differently, gives 1.6%.",
+   "tr": "<b>읽는 법:</b> 마지막 점, 곧 조정 전날을 보십시오. 열네 날 전체를 지나는 직선과 비교해 +1.4%에 있습니다. 막바지 둔화가 있었다면 이 점이 올라가는 경향이 있겠지만, 직선이 그 상승의 일부를 흡수합니다. 파선 5%는 규모를 보기 위한 것입니다. 검정 자체는 측정 방식이 달라 1.6%가 나옵니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Day of period",
+   "tr": "기간 중 일차"
+  },
+  {
+   "kind": "text",
+   "en": "Against trend",
+   "tr": "추세 대비"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "출처: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part: the last day was not unusual",
+   "tr": "뜻밖의 점: 마지막 날은 특이하지 않았습니다"
+  },
+  {
+   "kind": "text",
+   "en": "The incentive is shared and comes back every two weeks. Yet across the 470 eligible periods since December 2009, the last day before the reset stayed close to its trend in both halves of the data. After subtracting the same comparison from mid-period, it was −0.8% in one half and +1.6% in the other, both within 2%.",
+   "tr": "채굴자들은 같은 유인을 마주하며, 그 유인은 두 주마다 되풀이됩니다. 그런데도 2009년 12월 이후 분석 요건을 충족한 470개 기간을 두 절반으로 나누어 보면, 양쪽 모두에서 조정 전 마지막 날에 블록이 나오는 데 걸린 시간은 추세에서 크게 벗어나지 않았습니다. 마지막 날의 추세 대비 편차에서 기간 중간에 같은 방식으로 구한 편차를 뺀 뒤에는 한쪽 절반에서 −0.8%, 다른 쪽에서 +1.6%였고, 둘 다 2% 이내였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. A slowdown before the reset would tend to lift the last day, though the straight line absorbs part of any such rise. The last day does not stand out.",
+   "tr": "하루 단위로 보면 두 주의 윤곽은 평평에 가깝습니다. 모든 날이 그 기간 추세의 약 1.5% 이내에 있습니다. 조정 전 둔화가 있었다면 마지막 날이 올라가는 경향이 있겠지만, 직선이 그런 상승의 일부를 흡수합니다. 마지막 날은 눈에 띄지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The clock test found one small thing. On average, a period's last block was dated 74 seconds later than expected, about an eighth of the 600 seconds that would matter. We read it as a small side observation, not as evidence of coordinated manipulation.",
+   "tr": "시계 검정에서는 작은 것이 하나 발견되었습니다. 평균적으로 한 기간의 마지막 블록에 적힌 시각은 예상보다 74초 늦었고, 이는 의미가 있을 600초의 약 팔분의 일입니다. 우리는 이를 공조한 조작의 증거가 아니라 작은 부수적 관찰로 읽습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's end-of-stretch blocks ran 32 to 131 seconds behind",
+   "tr": "비트코인의 두 주 기간 마지막 블록에 적힌 시각은 연도 구간별 평균으로 예상보다 32~131초 늦었습니다"
+  },
+  {
+   "kind": "text",
+   "en": "The block that closes each two weeks, average seconds late, years grouped",
+   "tr": "각 두 주 기간의 마지막 블록에 적힌 시각이 평균 몇 초 더 늦었는지, 연도 묶음별"
+  },
+  {
+   "kind": "attr",
+   "en": "Bar chart. The block that closes each two weeks was dated late by an average of 35 seconds up to 2012, 73 in 2013 to 2017, 32 in 2018 to 2021 and 131 in 2022 to 2026. A dashed line at 600 seconds shows what would matter. Every bar is far under it.",
+   "tr": "막대 차트입니다. 각 두 주 기간의 마지막 블록에 적힌 시각은 평균적으로 2012년까지 35초, 2013~2017년 73초, 2018~2021년 32초, 2022~2026년 131초 늦었습니다. 600초의 파선은 의미가 있을 크기를 보여 줍니다. 모든 막대가 그보다 훨씬 아래에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "600 seconds = a shift that would matter",
+   "tr": "600초 = 의미가 있을 이동"
+  },
+  {
+   "kind": "text",
+   "en": "35 s",
+   "tr": "35초"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "2012년까지"
+  },
+  {
+   "kind": "text",
+   "en": "48 periods",
+   "tr": "48개 기간"
+  },
+  {
+   "kind": "text",
+   "en": "73 s",
+   "tr": "73초"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69개 기간"
+  },
+  {
+   "kind": "text",
+   "en": "32 s",
+   "tr": "32초"
+  },
+  {
+   "kind": "text",
+   "en": "49 periods",
+   "tr": "49개 기간"
+  },
+  {
+   "kind": "text",
+   "en": "131 s",
+   "tr": "131초"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69개 기간"
+  },
+  {
+   "kind": "attr",
+   "en": "Bar chart. The block that closes each two weeks was dated late by an average of 35 seconds up to 2012, 73 in 2013 to 2017, 32 in 2018 to 2021 and 131 in 2022 to 2026. A dashed line at 600 seconds shows what would matter. Every bar is far under it.",
+   "tr": "막대 차트입니다. 각 두 주 기간의 마지막 블록에 적힌 시각은 평균적으로 2012년까지 35초, 2013~2017년 73초, 2018~2021년 32초, 2022~2026년 131초 늦었습니다. 600초의 파선은 의미가 있을 크기를 보여 줍니다. 모든 막대가 그보다 훨씬 아래에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "600 seconds = a shift that would matter",
+   "tr": "600초 = 의미가 있을 이동"
+  },
+  {
+   "kind": "text",
+   "en": "35 s",
+   "tr": "35초"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "2012년까지"
+  },
+  {
+   "kind": "text",
+   "en": "48 periods",
+   "tr": "48개 기간"
+  },
+  {
+   "kind": "text",
+   "en": "73 s",
+   "tr": "73초"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69개 기간"
+  },
+  {
+   "kind": "text",
+   "en": "32 s",
+   "tr": "32초"
+  },
+  {
+   "kind": "text",
+   "en": "49 periods",
+   "tr": "49개 기간"
+  },
+  {
+   "kind": "text",
+   "en": "131 s",
+   "tr": "131초"
+  },
+  {
+   "kind": "text",
+   "en": "69 periods",
+   "tr": "69개 기간"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> every column sits far below the dashed 600-second line, the size we set in advance. Each column averages one stretch of years in the tested half; it was not tested alone, and the other half gave different figures (−12 seconds for 2022–26). \"Later than expected\" is measured against nearby recorded times, not true time.",
+   "tr": "<b>읽는 법:</b> 모든 막대는 우리가 미리 정한 기준인 600초를 표시한 파선보다 훨씬 아래에 있습니다. 각 막대는 검정한 절반에서 한 연도 구간에 속하는 기간들의 평균입니다. 연도 구간별로 따로 검정하지 않았으며, 나머지 절반에서는 다른 수치가 나왔습니다(2022~26년은 −12초). ‘예상보다 늦다’는 것은 주변 블록에 적힌 시각과 비교한 것이며, 실제 시각과 비교한 것이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Era",
+   "tr": "시대"
+  },
+  {
+   "kind": "text",
+   "en": "Tested periods",
+   "tr": "검정한 기간"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp shift, tested half (s)",
+   "tr": "타임스탬프 이동, 검정한 절반(초)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration half (s; 48, 68, 50 and 69 periods)",
+   "tr": "탐색 절반(초, 48·68·50·69개 기간)"
+  },
+  {
+   "kind": "text",
+   "en": "To 2012",
+   "tr": "2012년까지"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "출처: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "가장 강력한 반론"
+  },
+  {
+   "kind": "text",
+   "en": "An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few groups of miners pushed recorded times while most did not. Either way, the network-wide figures would stay small. So \"no sign on average\" is not the same as \"nobody did it\", and a group could move the average in ways these data cannot trace.",
+   "tr": "평균은 많은 것을 가릴 수 있습니다. 일부 채굴자는 속도를 늦췄는데, 다른 채굴자는 곧 채굴이 쉬워질 것을 보고 속도를 높였다고 해 봅시다. 또는 몇몇 채굴자 집단은 기록 시각을 뒤로 밀었지만 대부분은 그러지 않았다고 해 봅시다. 어느 쪽이든 네트워크 전체 수치는 작게 남을 것입니다. 그러므로 ‘평균적으로 흔적이 없다’는 말은 ‘아무도 하지 않았다’는 말과 같지 않으며, 한 집단이 이 데이터로는 추적할 수 없는 방식으로 평균을 움직였을 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The small timestamp shift need not be anyone changing a clock, either. Mining software or pool conventions at the end of a period could produce it. That leaves the open question: who might act when the average hides it?",
+   "tr": "작은 타임스탬프 이동이 반드시 누군가 시계를 바꾼 결과일 필요도 없습니다. 기간 끝의 채굴 소프트웨어나 풀의 관행이 이를 만들어 낼 수 있습니다. 그러면 열린 질문이 남습니다. 평균에 가려 드러나지 않는 그런 행동을 누가 할 가능성이 있을까요?"
+  },
+  {
+   "kind": "text",
+   "en": "How we measured, in short",
+   "tr": "측정 방법 요약"
+  },
+  {
+   "kind": "text",
+   "en": "Take one two-week period of 2,016 blocks. A \"day\" here is 144 blocks, about a day, measured by the times written in the blocks, not by the calendar. For the slowdown test, we timed the last day's 144 blocks and compared that with the pace of the five days before it. Then we subtracted the same comparison from the middle of the period, where no reset is near (<a href=\"/glossary/#last-day-slowdown\">definition</a>).",
+   "tr": "2,016개 블록으로 된 두 주 기간 하나를 봅시다. 여기서 ‘하루’는 144개 블록으로, 달력이 아니라 블록에 적힌 시각으로 잰 약 하루입니다. 둔화 검정에서는 마지막 날의 블록 144개에 걸린 시간을 재어, 그 앞 닷새의 속도와 비교했습니다. 그런 다음 마지막 날에 대해 구한 비교값에서, 조정이 가깝지 않은 기간 중간에 같은 방식으로 구한 비교값을 뺐습니다(<a href=\"/glossary/#last-day-slowdown\">정의</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "For the clock test, we compared the gap into the last block with the gap out of it. A time written too late makes the first gap longer and the second shorter (<a href=\"/glossary/#timestamp-shift\">definition</a>). This compares gaps in recorded times; it does not read when a block actually arrived or how far a clock was moved. We explored 235 of the 470 eligible periods first. Then we fixed the rules and the <a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">smallest effects that would matter</a>, and ran each test once on the other 235.",
+   "tr": "시계 검정에서는 직전 블록과 마지막 블록 사이의 간격(들어오는 간격)을 마지막 블록과 다음 블록 사이의 간격(나가는 간격)과 비교했습니다. 마지막 블록에 적힌 시각이 지나치게 늦으면 앞의 간격은 길어지고 뒤의 간격은 짧아집니다(<a href=\"/glossary/#timestamp-shift\">정의</a>). 이것은 기록된 시각의 간격을 비교하는 것이며, 블록이 실제로 도착한 때나 시계가 얼마나 옮겨졌는지를 읽는 것은 아닙니다. 먼저 대상 기간 470개 가운데 235개를 탐색했습니다. 그런 다음 규칙과 <a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">의미가 있을 가장 작은 효과</a>를 정하고, 나머지 235개에서 각 검정을 한 번씩만 실행했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The full method, and a chart that sets both results against those smallest effects, are in <a href=\"#how-we-measured\">Methods and full results</a>.",
+   "tr": "전체 방법과, 두 결과를 그 가장 작은 효과와 나란히 놓은 차트는 <a href=\"#how-we-measured\">방법과 전체 결과</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "우리가 알 수 없는 것"
+  },
+  {
+   "kind": "text",
+   "en": "Three limits matter most:",
+   "tr": "가장 중요한 한계는 세 가지입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What one miner or group did.</b> We see the network as a whole. A group can affect the average, but these data cannot identify what it contributed.",
+   "tr": "<b>한 채굴자나 집단이 한 일.</b> 우리는 네트워크 전체를 봅니다. 한 집단이 평균에 영향을 줄 수는 있지만, 이 데이터로는 그 집단이 평균에 어떤 영향을 미쳤는지 따로 알아낼 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Small or isolated effects.</b> The test cannot rule out isolated manipulation by one miner or group, or effects below the 5% and the 600 seconds we set in advance.",
+   "tr": "<b>작거나 개별 사례에 국한된 효과.</b> 이 검정으로는 한 채굴자나 집단이 개별 사례에서 조작했을 가능성이나, 블록 생성 둔화 또는 기록 시각의 지연이 각각 미리 정한 기준인 5% 또는 600초보다 작았을 가능성을 배제할 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact times.</b> A block's time may be set up to about two hours ahead of the network's clock, and may run behind. That allowance is not a measured error, and errors at the two ends of a day need not cancel.",
+   "tr": "<b>정확한 시각.</b> 블록 시각은 네트워크 시계가 가리키는 시각보다 미래 쪽으로 최대 약 두 시간까지 설정할 수 있으며, 네트워크 시각보다 이르게 기록될 수도 있습니다. 이 허용 폭은 측정된 오차가 아니며, 하루의 시작과 끝에서 생기는 오차가 반드시 서로 상쇄되는 것은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "The full list of limits is in <a href=\"#limits\">Methods and full results</a>.",
+   "tr": "전체 한계 목록은 <a href=\"#limits\">방법과 전체 결과</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What comes next",
+   "tr": "다음 단계"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed <a href=\"/research/\">our list of future studies</a>):",
+   "tr": "<b>다음 질문</b>(이는 <a href=\"/research/\">향후 연구 목록</a>에 반영됩니다):"
+  },
+  {
+   "kind": "text",
+   "en": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
+   "tr": "개별 채굴 풀은 두 주마다의 조정 즈음에, 네트워크 전체 평균이 가리는 방식으로 블록 생성 시점이나 타임스탬프에 적는 시각을 다르게 정하는가?"
+  },
+  {
+   "kind": "text",
+   "en": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "tr": "기간의 마지막 타임스탬프에 적힌 시각이 조금 더 늦은 것은 무엇 때문인가: 채굴 소프트웨어, 풀의 시계, 혹은 다른 무엇인가?"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "질문"
+  },
+  {
+   "kind": "text",
+   "en": "Would slowing down actually pay?",
+   "tr": "속도를 늦추면 실제로 이득이 될까요?"
+  },
+  {
+   "kind": "text",
+   "en": "Not obviously. As an illustration, a last day 5% slower would, all else equal, lower the next difficulty by about 0.36%, so each unit of work finds slightly more blocks for two weeks. That is not the size of the measured effect. Miners who switch off give up their own blocks while they are off, and most of the gain goes to everyone else. In <a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman's model</a> a large enough miner can still come out ahead acting alone. This study measured what happened on average, not whether it would pay.",
+   "tr": "분명하지 않습니다. 예를 들어, 마지막 날 블록이 5% 더 느리게 나온다고 가정하면, 다른 조건이 같을 때 다음 난이도는 약 0.36% 낮아질 것입니다. 그러면 두 주 동안 같은 연산량으로 블록을 조금 더 많이 찾을 수 있을 것입니다. 이것은 측정된 효과의 크기가 아닙니다. 채굴을 중단한 채굴자는 중단한 동안 자신이 찾을 수 있었던 블록을 포기하는 셈이고, 이득 대부분은 다른 모두에게 돌아갑니다. <a href=\"https://arxiv.org/abs/1902.03899\">Goren과 Spiegelman의 모델</a>에서는 충분히 큰 채굴자가 혼자 행동해도 이득을 볼 수 있습니다. 이 연구는 평균적으로 무슨 일이 있었는지를 측정했으며, 그것이 이득이 되는지는 측정하지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean the time-warp fix isn't needed?",
+   "tr": "이는 타임워프 수정안이 필요 없다는 뜻입니까?"
+  },
+  {
+   "kind": "text",
+   "en": "This study cannot say. <a href=\"https://bips.dev/54\">BIP 54</a> is proposed to close the time-warp attack by miners with most of the computing power, which could drive difficulty down over many periods; this study does not test that attack or whether the proposal would work. We measured the network-wide average timing across the tested periods and found no meaningful average push.",
+   "tr": "이 연구로는 말할 수 없습니다. <a href=\"https://bips.dev/54\">BIP 54</a>는 연산 능력의 대부분을 가진 채굴자들의 타임워프 공격, 곧 여러 기간에 걸쳐 난이도를 끌어내릴 수 있는 공격을 막기 위해 제안되었습니다. 이 연구는 그 공격도, 그 제안이 효과가 있을지도 검정하지 않습니다. 우리는 검정한 기간에 걸쳐 블록 생성 간격과 기록 시각을 바탕으로 네트워크 전체의 평균적인 시간 양상을 측정했고, 기록 시각이 늦은 쪽으로 의미 있을 만큼 치우치는 현상은 발견하지 못했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "이 수치는 앞으로 바뀔까요?"
+  },
+  {
+   "kind": "text",
+   "en": "The block data run through December 12, 2026, the tested half ends on November 27, 2026, and the results are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.",
+   "tr": "블록 데이터는 2026년 12월 12일까지이고, 검정한 절반은 2026년 11월 27일에 끝나며, 결과는 고정되어 있습니다. 나중에 더 새로운 블록으로 다시 실행하면 날짜가 적힌 업데이트로 따로 보고하며, 결과가 달라지면 이 버전을 그대로 둔 채 새 버전으로 냅니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Possible connections",
+   "tr": "가능한 연결"
+  },
+  {
+   "kind": "text",
+   "en": "Possible connections (untested)",
+   "tr": "가능한 연결(미검정)"
+  },
+  {
+   "kind": "text",
+   "en": "Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.",
+   "tr": "이 결과와 우리의 이전 연구들 사이의 연결로, 아직 어떤 연구도 검정하지 않은 것입니다. 각각은 발견이 아니라 질문이며, 향후 연구 목록에 반영됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "When blocks come slower near the end of a period for reasons miners do not control, do fees rise the way they do after other slowdowns? <span class=\"muted\">With <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>.</span>",
+   "tr": "블록이 채굴자가 통제하지 못하는 이유로 기간 끝 무렵에 더 느리게 나올 때, 다른 둔화 뒤에서처럼 수수료가 오를까요? <span class=\"muted\"><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did? [비트코인이 가끔 느려졌습니다. 그럴 때 수수료는 올랐을까요?]</a>와 이어집니다.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "다음으로 볼 곳"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "다음으로 볼 곳"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>연구를 둘러보세요.</b> <a href=\"/research/\">연구 등록부에서 다른 연구와 발견을 살펴보세요.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "다음 발견 받아보기"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "다음 발견 받아보기"
+  },
+  {
+   "kind": "text",
+   "en": "Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. Or follow by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "새 연구가 나올 때마다 이메일로: 질문 하나, 한 문장의 답, 차트 하나. 무료이며, 가격 예측은 하지 않습니다. 또는 <a href=\"/feed.xml\">RSS</a>와 <a href=\"/subscribe/\">다른 채널</a>로 받아보세요."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">이메일 주소</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">구독</button>"
+  },
+  {
+   "kind": "text",
+   "en": "We email once on Monday, and only in weeks when a new study is out. It is short. Unsubscribe in one click. We never sell addresses.",
+   "tr": "월요일에 이메일을 한 통 보내며, 새 연구가 나오는 주에만 보냅니다. 내용은 짧습니다. 한 번의 클릭으로 구독을 해지할 수 있습니다. 주소를 판매하는 일은 절대 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the two tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">방법과 전체 결과</span><span class=\"ld\">연구 결과, 정의, 미리 정한 두 가지 검정, 전체 결과, 그리고 우리가 확인한 것. 전문가를 위한 내용이며, 위의 본문만으로도 이해할 수 있습니다.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "방법과 전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "방법과 전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "In plain words: for each two-week period we measured how slow the last day was and how much later the last block was dated, and compared each with the smallest size that would matter. Both fell well short. The details, then the full results, follow.",
+   "tr": "쉽게 말해, 각 두 주 기간마다 마지막 날이 얼마나 느렸는지와 마지막 블록의 시각이 얼마나 늦게 적혔는지를 재고, 각각을 의미가 있을 가장 작은 크기와 비교했습니다. 둘 다 크게 못 미쳤습니다. 이어서 세부 내용과 전체 결과가 나옵니다."
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary",
+   "tr": "기술 요약"
+  },
+  {
+   "kind": "text",
+   "en": "Data: header time of every block 1 to 979,892 from our own node. Difficulty periods e = height ÷ 2,016, periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); periods 0 to 15 had difficulty at its floor and 486 was incomplete. Split before any look: odd periods 17 to 485 for exploration (235), even periods 16 to 484 for confirmation (235; blocks to 977,759, November 27, 2026, closed by block 977,760). Each period's measures also use the first block of the next period, which belongs to the other half, so the two halves share their boundary timestamps: no even-period result was computed before the freeze, but even-period data were not physically withheld. H1: per period, 14 windows of 144 block intervals; end excess = ln of the last window's duration minus a straight line fitted to windows 9 to 13 at window 14; placebo = the same for window 7 from windows 2 to 6; D1 = end excess − placebo. (Windows are numbered 1 to 14 here. The frozen protocol and code number them 0 to 13, so their \"window 6 from windows 1 to 5\" is this page's window 7 from windows 2 to 6, and their last window 13 is window 14. The definitions are identical.) The frozen protocol also dates <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> to 2024; the paper appeared in 2026 (<i>Quantitative Finance</i> 26(2), 213–233). That citation slip changes no test. H2: last block h of the period, retarget ratio from the consensus rule (1,209,600 s ÷ period span, clamped to ¼–4); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ ratio) ÷ 2, the forward shift of t<sub>h</sub>; D2 = S minus the same quantity (unscaled) averaged over the period's blocks 1 to h−2 (positions counted from 0 at the period's first block, so h = 2,015). S is a proxy in seconds, not a measured clock change: at a fixed ratio r, one second added to t<sub>h</sub> moves S by (1 + 1/r) ÷ 2 seconds, and r itself is computed from t<sub>h</sub>. The ratio is computed from header times and the consensus rule, not read from the difficulty targets in block headers, which we did not check; no confirmation period hit the ¼–4 clamp (one exploration period did). The code floors any non-positive window duration at one second; no window in either half needed it. Estimates are means over periods; 95% intervals by percentile bootstrap over periods (10,000 resamples, seed 19). Thresholds: H1 ln 1.05, H2 600 s. Results (confirmation): H1 D1 = 0.0155 (95% interval −0.0074 to 0.0386), 1.6% slower, ruled out; H2 D2 = 74 s (18 to 132 s), ruled out. Exploration: H1 −0.0080, H2 −48 s, both would read ruled out.",
+   "tr": "데이터: 우리 노드에서 가져온 블록 1~979,892 전체의 헤더 시각. 난이도 기간 e = 높이 ÷ 2,016, 기간 16~485(블록 32,256~979,775, 2009년 12월 30일~2026년 12월 12일, 블록 979,776이 마지막 기간을 마감함). 기간 0~15는 난이도가 최저값이었고 486은 완결되지 않았습니다. 어떤 데이터도 보기 전에 나눔: 홀수 기간 17~485는 탐색(235개), 짝수 기간 16~484는 확인(235개, 블록 977,759까지, 2026년 11월 27일, 블록 977,760이 마감). 각 기간의 측정값은 다음 기간의 첫 블록도 쓰는데, 이 블록은 다른 절반에 속하므로 두 절반은 경계 타임스탬프를 공유합니다. 동결 전에 계산된 짝수 기간 결과는 없었지만, 짝수 기간 데이터 자체를 물리적으로 따로 떼어 두지는 않았습니다. H1: 기간마다 블록 간격 144개짜리 창 14개. 끝 초과분 = 마지막 창 소요 시간의 ln에서, 창 9~13에 맞춘 직선의 창 14 위치 값을 뺀 것. 플라시보 = 창 2~6에 맞춘 직선으로 창 7에 대해 같은 계산. D1 = 끝 초과분 − 플라시보. (여기서 창은 1~14로 번호를 붙입니다. 동결된 프로토콜과 코드는 0~13으로 붙이므로, 그쪽의 “창 1~5로 본 창 6”은 이 페이지의 창 2~6으로 본 창 7이고, 그쪽의 마지막 창 13은 창 14입니다. 정의는 동일합니다.) 동결된 프로토콜은 <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a>의 연도도 2024년으로 적었으나, 이 논문은 2026년에 나왔습니다(<i>Quantitative Finance</i> 26(2), 213–233). 이 인용 착오는 어떤 검정도 바꾸지 않습니다. H2: 기간의 마지막 블록 h, 합의 규칙에 따른 재조정 비율(1,209,600초 ÷ 기간 길이, ¼~4로 제한); S = ((t<sub>h</sub> − t<sub>h−1</sub>) − (t<sub>h+1</sub> − t<sub>h</sub>) ÷ 비율) ÷ 2, 곧 t<sub>h</sub>의 앞쪽(늦은 쪽) 이동; D2 = S에서, 기간의 블록 1~h−2에 걸쳐 평균한 같은 양(비율 보정 없음)을 뺀 것(위치는 기간 첫 블록을 0으로 세므로 h = 2,015). S는 초 단위의 대용 값이며 측정된 시계 변화가 아닙니다. 비율 r이 고정일 때 t<sub>h</sub>에 한 초를 더하면 S는 (1 + 1/r) ÷ 2초 움직이고, r 자체도 t<sub>h</sub>로 계산됩니다. 비율은 헤더 시각과 합의 규칙으로 계산한 것이며, 블록 헤더의 난이도 목표값에서 읽은 것이 아닙니다(그것은 확인하지 않았습니다). 확인 기간 중 ¼~4 제한에 걸린 것은 없었습니다(탐색 기간 하나는 걸렸음). 코드는 양수가 아닌 창 소요 시간을 한 초로 올리지만, 어느 절반에서도 그런 창은 없었습니다. 추정치는 기간별 측정값의 평균이며, 95% 구간은 기간을 단위로 재표집하는 백분위 부트스트랩으로 구했습니다(재표집 10,000회, 시드 19). 기준: H1 ln 1.05, H2 600초. 결과(확인): H1 D1 = 0.0155(95% 구간 −0.0074~0.0386), 1.6% 느림, 배제됨; H2 D2 = 74초(18~132초), 배제됨. 탐색: H1 −0.0080, H2 −48초, 판정 규칙을 적용한다면 둘 다 ‘배제됨’에 해당합니다."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "연구 결과가 의미하는 바"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>H1 ruled out; H2 ruled out.</b> For each test the whole 95% interval lies below the smallest economically meaningful effect fixed and timestamped before the confirmation results were computed (the recorded order does not show that nobody looked at the confirmation data). The protocol reads that as evidence against the specified average effect, not merely \"no effect detected\", because each test could detect effects well below that size.",
+   "tr": "<span class=\"label\">연구 결과</span> <b>H1 배제됨, H2 배제됨.</b> 두 검정 모두 95% 구간 전체가, 확인 결과를 계산하기 전에 정해 타임스탬프를 찍어 둔 경제적으로 의미 있는 가장 작은 효과보다 아래에 있습니다(기록된 순서는 아무도 확인 데이터를 보지 않았다는 것을 보여 주지 않습니다). 프로토콜은 이를 단지 “효과가 감지되지 않았다”가 아니라 명시한 평균 효과에 반하는 증거로 읽는데, 각 검정이 그 크기보다 훨씬 작은 효과도 감지할 수 있었기 때문입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Our words: \"supported\", \"ruled out\" and \"inconclusive\" are the outcome classes the protocol set before the run. \"Ruled out\" means the whole 95% interval lies below the bar, not that the effect is zero. A \"bar\" (threshold) is the smallest effect we fixed in advance as economically meaningful. The \"halves\" are the odd periods (explored) and the even periods (tested). \"Territory\" is our own grouping of research areas.",
+   "tr": "우리가 쓰는 말: “지지됨”, “배제됨”, “결론 불가”는 실행 전에 프로토콜이 정해 둔 결과 분류입니다. “배제됨”은 95% 구간 전체가 기준보다 아래에 있다는 뜻이지, 효과가 영이라는 뜻이 아닙니다. “기준”(문턱값)은 경제적으로 의미가 있다고 미리 정한 가장 작은 효과입니다. “절반”은 홀수 기간(탐색)과 짝수 기간(검정)입니다. “영역”은 우리가 연구 분야를 나눈 방식입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Emergence and coordination · Study · Difficulty periods 16 to 485 (December 30, 2009 to December 12, 2026) · Confirmation half: even periods",
+   "tr": "영역: 창발과 공조 · 연구 · 난이도 기간 16~485(2009년 12월 30일~2026년 12월 12일) · 확인 절반: 짝수 기간"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rules:</b> supported if the estimate is at least the threshold and the lower 95% bound above 0; ruled out if the upper bound is below the threshold; inconclusive otherwise.",
+   "tr": "<b>규칙:</b> 추정치가 기준 이상이고 95% 하한이 0보다 크면 지지됨, 상한이 기준보다 작으면 배제됨, 그 밖에는 결론 불가."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Detection capability</b> (a benchmark of 2.8 standard errors, an approximate benchmark for 80% power, not an exact power figure for the decision rules): the frozen protocol states 3.2% (0.032 in logs; 3.3% when converted exactly) for H1 and 78 s for H2, computed from the exploration half's spread before the freeze. The frozen analysis also reports the same figure from the confirmation half's own spread: 3.4% (0.033 in logs) and 80 s. Both pairs are well below the thresholds; the difference is the two halves' spread, not a change of method.",
+   "tr": "<b>감지 능력</b>(표준오차 2.8배의 기준값으로, 검정력 80%에 대한 근사 기준이며 판정 규칙의 정확한 검정력 수치가 아님): 동결된 프로토콜은 동결 전에 탐색 절반의 산포으로 계산한 값으로 H1 3.2%(로그로 0.032, 정확히 환산하면 3.3%), H2 78초를 명시합니다. 동결된 분석은 확인에 사용한 절반 자체의 산포를 바탕으로 같은 방식으로 계산한 기준값도 보고합니다. H1은 3.4%(로그 척도에서 0.033), H2는 80초입니다. 두 쌍의 수치는 모두 사전에 정한 각 검정의 판정 기준보다 훨씬 작으며, 차이는 두 절반의 산포에서 나오는 것이지 방법이 바뀐 것이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two tests,</b> decided separately; no correction for multiple tests was declared or applied.",
+   "tr": "<b>두 가지 검정</b>은 따로 판정했으며, 다중 검정에 대한 보정은 선언하지도 적용하지도 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Inference:</b> the bootstrap resamples periods as independent units; serial dependence between periods is not modeled, and how far it affects how often the intervals cover the true value is unknown. Both verdicts depend on this assumption.",
+   "tr": "<b>추론:</b> 부트스트랩은 기간을 서로 독립인 단위로 재표본합니다. 기간 사이의 계열 의존성은 모형화하지 않았고, 그것이 구간이 참값을 덮는 빈도에 얼마나 영향을 주는지는 알 수 없습니다. 두 판정 모두 이 가정에 달려 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Units:</b> H1 is a log ratio (the page converts it to percent time: the upper bound 0.0386 is 3.94%); H2 is in seconds. The threshold chart shows each as a share of its own bar (H1 in logs), so equal shares do not mean equal economic effects.",
+   "tr": "<b>단위:</b> H1은 비율의 로그값입니다(페이지는 이를 소요 시간의 백분율 차이로 환산하며, 상한 0.0386은 3.94%입니다). H2는 초입니다. 기준 차트는 각각을 자기 기준에 대한 비율로 보여 주므로(H1은 로그), 비율이 같다고 해서 경제적 효과가 같다는 뜻은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "발견과 그 상태"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "각 주요 결론에는 영구 식별자가 있어 인용하고 추적할 수 있습니다. 유형은 주장의 종류를 나타냅니다. 관찰은 체인(블록이 차례로 연결된 비트코인의 공개 기록)에 나타난 것을 세고, 분류는 미리 정한 규칙으로 결과를 나누며, 추론은 통계적 점검으로 직접 센 데이터의 범위를 넘어 결론에 이르고, 해석은 그 패턴이 무엇을 뜻하는지 읽습니다. 상태는 나중의 증거가 발견을 재현하거나, 한정하거나, 반박할 때만 바뀌며, 이 보고서는 다시 쓰지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>Last-day excess minus placebo 0.0155 (1.56% slower; 95% interval -0.0074 to 0.0386) over 235 even periods; upper bound below ln 1.05.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">발견 1</a> · 관찰 · <b>지지됨</b></span><br>마지막 날 초과분에서 플라시보를 뺀 값 0.0155(1.56% 느림, 95% 구간 -0.0074~0.0386), 짝수 기간 235개 기준. 상한은 ln 1.05보다 작습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>Last-timestamp shift 73.7 s (95% interval 18.3 to 131.9); upper bound below 600 s; lower bound above 0.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">발견 2</a> · 관찰 · <b>지지됨</b></span><br>마지막 타임스탬프 이동 73.7초(95% 구간 18.3~131.9). 상한은 600초보다 작고 하한은 0보다 큽니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 3</a> · Classification · <b>Supported</b></span><br>Research outcome: H1 ruled out; H2 ruled out (evidence against the specified economically meaningful average effects).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">발견 3</a> · 분류 · <b>지지됨</b></span><br>연구 결과: H1 배제됨, H2 배제됨(명시한 경제적으로 의미 있는 평균 효과에 반하는 증거)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">Finding 4</a> · Interpretation · <b>Unresolved</b></span><br>The two network-wide average timing measures showed no economically meaningful slowdown or timestamp push in the tested half; whether offsetting behavior by individual pools hides smaller or isolated effects is unresolved.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">발견 4</a> · 해석 · <b>미해결</b></span><br>검정한 절반에서 네트워크 전체의 평균을 나타내는 두 시간 지표에서는 경제적으로 의미 있는 블록 생성 둔화나 기록 시각이 늦은 쪽으로 치우치는 현상이 나타나지 않았습니다. 개별 풀의 행동이 서로 상쇄되어 더 작거나 개별 사례에 국한된 효과가 가려졌는지는 미해결입니다."
+  },
+  {
+   "kind": "text",
+   "en": "All the limits",
+   "tr": "모든 한계"
+  },
+  {
+   "kind": "text",
+   "en": "It cannot rule out isolated manipulation by one miner or pool, or effects below the bars we set in advance.",
+   "tr": "어느 한 채굴자나 채굴 풀이 일부 사례에서 조작했을 가능성이나, 효과가 우리가 미리 정한 기준보다 작았을 가능성은 배제할 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What one miner or pool did.</b> We see the network as a whole. A pool can affect the average, but these data cannot identify what it contributed.",
+   "tr": "<b>한 채굴자나 풀이 한 일.</b> 우리는 네트워크 전체를 봅니다. 풀은 평균에 영향을 줄 수 있지만, 이 데이터로는 해당 풀이 평균에 어떤 영향을 미쳤는지 따로 알아낼 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact computing power.</b> Blocks arrive at random, so we infer computing power from block times rather than observe it. Price crashes, outages and seasonal shutdowns add noise to every day of a period, the last included.",
+   "tr": "<b>정확한 연산 능력.</b> 블록은 무작위로 도착하므로, 연산 능력은 직접 관찰하는 것이 아니라 블록이 나오는 간격을 바탕으로 추정합니다. 가격 폭락, 장애, 계절적 가동 중단은 마지막 날을 포함해 기간의 모든 날에 잡음을 더합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exact times.</b> A block's time may be set up to about two hours ahead of the network's clock, and may run behind. That allowance is not a measured error, and errors at the two ends of a day need not cancel.",
+   "tr": "<b>정확한 시각.</b> 블록 시각은 네트워크 시계가 가리키는 시각보다 미래 쪽으로 최대 약 두 시간까지 설정할 수 있으며, 네트워크 시각보다 이르게 기록될 수도 있습니다. 이 허용 폭은 측정된 오차가 아니며, 하루의 시작과 끝에서 생기는 오차가 반드시 서로 상쇄되는 것은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Linked periods.</b> The ranges treat each period as independent. If neighboring periods move together, the intervals could be too narrow; how much is unknown, and both verdicts depend on that assumption.",
+   "tr": "<b>연결된 기간.</b> 구간은 각 기간을 독립으로 취급합니다. 이웃한 기간의 값이 함께 움직인다면 구간이 지나치게 좁을 수 있습니다. 적정한 폭보다 얼마나 좁을 수 있는지는 알 수 없으며, 두 판정 모두 기간이 서로 독립이라는 가정에 달려 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "정의"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Difficulty period:</b> 2,016 consecutive blocks starting at a height divisible by 2,016; difficulty is reset at the first block of the next period from the time between the period's first and last block. <b>Window:</b> 144 consecutive block intervals by header time (not observed arrival time), about one day; window 14 ends at the first block of the next period, so it includes the gap into the first block mined at the new difficulty. <b>End excess:</b> how much longer (in logs) the last window took than the trend of the five windows before it. <b>Placebo:</b> the same measure in the middle of the period, where no reset is near. <b>Timestamp shift:</b> half the difference between the gap into the last block and the gap out of it (the gap out scaled to the old difficulty), so that a timestamp written later than the true time raises it.",
+   "tr": "<b>난이도 기간:</b> 2,016로 나누어떨어지는 높이에서 시작하는 연속 2,016개 블록. 난이도는 다음 기간의 첫 블록에서, 현재 기간의 첫 블록과 마지막 블록 사이에 걸린 시간을 바탕으로 재설정됩니다. <b>창:</b> 헤더 시각(관측된 도착 시각이 아님)으로 본 연속된 블록 간 간격 144개, 약 하루. 창 14는 다음 기간의 첫 블록에서 끝나므로, 새 난이도로 채굴된 첫 블록까지의 간격을 포함합니다. <b>끝 초과분:</b> 마지막 창이 그 앞 다섯 개 창의 추세보다 (로그로) 얼마나 더 오래 걸렸는지. <b>플라시보:</b> 조정이 가깝지 않은 기간 중반에서 잰 같은 측정값. <b>타임스탬프 이동:</b> 직전 블록에서 마지막 블록까지의 간격과 마지막 블록에서 다음 블록까지의 간격(뒤쪽 간격은 이전 난이도에 맞춰 조정)의 차이의 절반으로, 실제 시각보다 늦게 적힌 타임스탬프가 이 값을 올립니다."
+  },
+  {
+   "kind": "text",
+   "en": "Data source and extraction",
+   "tr": "데이터 출처와 추출"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Source:</b> Bitcoin's public blockchain, read from a full node: the height and header time of every block from 1 to 979,892 (December 2026). Nothing else is used: no prices, no transactions, no pool labels.",
+   "tr": "<b>출처:</b> 비트코인의 공개 블록체인을 풀 노드에서 읽었습니다. 블록 1부터 979,892까지(2026년 12월) 모든 블록의 높이와 헤더 시각입니다. 그 밖의 데이터는 쓰지 않았습니다. 가격, 트랜잭션, 채굴 풀 식별 정보는 분석에 넣지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Extraction:</b> the block table was collected for <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">our study of fees and block supply</a>, before this question was filed. The analysis reads two of its columns, height and time.",
+   "tr": "<b>추출:</b> 블록 표는 이 질문을 등록하기 전에 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">수수료와 블록 공급에 관한 우리 연구</a>를 위해 수집했습니다. 분석은 그 가운데 height(블록 높이)와 time(헤더 시각) 두 열만 읽습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out:</b> periods 0 to 15, when difficulty sat at its floor, and period 486, which was incomplete.",
+   "tr": "<b>제외한 것:</b> 난이도가 최저값이던 기간 0~15, 그리고 완결되지 않은 기간 486."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is published:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">the block table</a> (height and time), the run output with every period's values, and the exploration output. Running the frozen script on the published table reproduces both halves byte for byte.",
+   "tr": "<b>공개한 것:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">블록 표</a>(높이와 시각), 모든 기간의 값이 담긴 실행 출력, 그리고 탐색 출력. 동결된 스크립트를 공개한 표에서 실행하면 두 절반 모두 바이트 단위로 똑같이 재현됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A check you can make without our files:</b> header times are public. Any block explorer shows the times of the last block of a period (height divisible by 2,016, minus one) and of its two neighbours. These give the gaps into and out of the last block, but not the whole timestamp measure: that also uses the period's first block time (for the difficulty ratio) and an average over the period's blocks 1 to 2,013 (counted from 0 at its first block), so three times cannot reproduce it. The published code does.",
+   "tr": "<b>우리 파일 없이 할 수 있는 확인:</b> 헤더 시각은 공개되어 있습니다. 블록 탐색기에서 기간의 마지막 블록(높이가 2,016의 배수보다 하나 작은 블록)과 그 양옆 블록의 시각을 볼 수 있습니다. 이것으로 마지막 블록으로 들어오고 나가는 간격은 알 수 있지만 타임스탬프 측정값 전체는 알 수 없습니다. 측정값에는 기간의 첫 블록 시각(난이도 비율용)과 기간의 블록 1~2,013에 대한 평균(첫 블록을 0으로 셈)도 쓰이므로, 시각 세 개로는 재현할 수 없습니다. 공개한 코드는 재현합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not checked:</b> the difficulty change used in the timestamp measure is computed from the consensus rule and header times; it was not compared with the difficulty targets written in block headers.",
+   "tr": "<b>확인하지 않은 것:</b> 타임스탬프 측정에 쓴 난이도 변화는 합의 규칙과 헤더 시각으로 계산한 것이며, 블록 헤더에 적힌 난이도 목표값과 비교하지는 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What we tested, before looking",
+   "tr": "확인 데이터를 보기 전에 정한 검정"
+  },
+  {
+   "kind": "text",
+   "en": "The question was filed on December 14, 2026. In order:",
+   "tr": "이 질문은 2026년 12월 14일에 등록되었습니다. 순서대로 보면 다음과 같습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 14, 2026:</b> the periods were split into odd (exploration) and even (confirmation) halves in a dated file, before any analysis.",
+   "tr": "<b>2026년 12월 14일:</b> 어떤 분석보다 먼저, 날짜가 적힌 파일에서 기간을 홀수(탐색)와 짝수(확인) 절반으로 나누었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Minutes later:</b> exploration on the odd half only, with the draft analysis script (reported below).",
+   "tr": "<b>몇 분 뒤:</b> 홀수 절반에서만, 초안 분석 스크립트로 탐색을 했습니다(아래에 보고)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>After the exploration:</b> the protocol, the analysis script and its tests were approved and frozen, in a manifest that also lists the block table and the split file. The split, the exploration and the freeze all happened within about a quarter of an hour.",
+   "tr": "<b>탐색 뒤:</b> 프로토콜, 분석 스크립트와 그 테스트를 승인하고 동결했습니다. 블록 표와 분할 파일도 함께 적은 매니페스트에 담았습니다. 분할, 탐색, 동결은 모두 약 십오 분 안에 이루어졌습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A minute after the freeze:</b> the manifest's timestamp was submitted. It was attested in Bitcoin block 980,194 about 35 minutes later.",
+   "tr": "<b>동결 일 분 뒤:</b> 매니페스트의 타임스탬프를 제출했습니다. 약 35분 뒤 비트코인 블록 980,194를 통해 그 타임스탬프가 확인되었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>December 15, 2026, a little over two hours after the attestation:</b> first run attempt on the even half, through a gate that checks the attestation first; it stopped when opening the output file (missing output folder), after the analysis had run in memory.",
+   "tr": "<b>2026년 12월 15일, 타임스탬프가 확인되고 두 시간 남짓 뒤:</b> 짝수 절반에 대한 첫 실행 시도. 타임스탬프가 확인되었는지 먼저 검증하는 관문을 거쳤으며, 출력 파일을 여는 데서(출력 폴더 없음) 멈췄습니다. 분석은 이미 메모리에서 실행된 뒤였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Ten seconds later:</b> identical second attempt; the results were written and read. This is the only recorded confirmation output.",
+   "tr": "<b>열 초 뒤:</b> 똑같은 두 번째 시도. 결과가 기록되었고 읽었습니다. 이것이 기록된 유일한 확인 출력입니다."
+  },
+  {
+   "kind": "text",
+   "en": "The order of these steps is recorded; it does not show that nobody looked at the confirmation data. The exact times of the freeze, the timestamp and the run are in <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">the protocol folder</a> and in study.json.",
+   "tr": "이 단계들의 순서는 기록되어 있지만, 아무도 확인 데이터를 보지 않았다는 것을 보여 주지는 않습니다. 동결, 타임스탬프, 실행의 정확한 시각은 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">프로토콜 폴더</a>와 study.json에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Full results",
+   "tr": "전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "For each difficulty period, with 14 windows of 144 block intervals (about a day each):",
+   "tr": "각 난이도 기간마다, 블록 간격 144개짜리 창 14개(각 약 하루)로:"
+  },
+  {
+   "kind": "text",
+   "en": "t<sub>h</sub> is the header time of the period's last block and \"ratio\" the difficulty change that follows. Each estimate is the mean over periods. Every row of this table rests on 235 periods (even or odd); intervals are 95% percentile bootstrap intervals over periods (10,000 resamples).",
+   "tr": "t<sub>h</sub>는 기간 마지막 블록의 헤더 시각이고 “비율”은 그 뒤에 이어지는 난이도 변화입니다. 각 추정치는 기간에 대한 평균입니다. 이 표의 모든 행은 235개 기간(짝수 또는 홀수)에 근거하며, 구간은 기간에 대한 95% 백분위 부트스트랩 구간입니다(재표본 10,000회)."
+  },
+  {
+   "kind": "text",
+   "en": "Test (set in advance)",
+   "tr": "검정(미리 정함)"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "절반"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate",
+   "tr": "추정치"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "95% 구간"
+  },
+  {
+   "kind": "text",
+   "en": "Threshold",
+   "tr": "기준"
+  },
+  {
+   "kind": "text",
+   "en": "Detectable size (2.8 standard errors, an approximate 80% power benchmark)",
+   "tr": "감지 가능한 크기(표준오차 2.8배, 검정력 80%의 근사 기준)"
+  },
+  {
+   "kind": "text",
+   "en": "Result",
+   "tr": "결과"
+  },
+  {
+   "kind": "text",
+   "en": "H1 last-day excess minus placebo (log)",
+   "tr": "H1 마지막 날 초과분 − 플라시보(로그)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation (even)",
+   "tr": "확인(짝수)"
+  },
+  {
+   "kind": "text",
+   "en": "−0.0074 to 0.0386",
+   "tr": "−0.0074~0.0386"
+  },
+  {
+   "kind": "text",
+   "en": "ln 1.05 = 0.0488",
+   "tr": "ln 1.05 = 0.0488"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out",
+   "tr": "배제됨"
+  },
+  {
+   "kind": "text",
+   "en": "H2 last-timestamp shift (s)",
+   "tr": "H2 마지막 타임스탬프 이동량(초)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation (even)",
+   "tr": "확인(짝수)"
+  },
+  {
+   "kind": "text",
+   "en": "18.3 to 131.9",
+   "tr": "18.3~131.9"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out",
+   "tr": "배제됨"
+  },
+  {
+   "kind": "text",
+   "en": "H1",
+   "tr": "H1"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (odd)",
+   "tr": "탐색(홀수)"
+  },
+  {
+   "kind": "text",
+   "en": "−0.0305 to 0.0147",
+   "tr": "−0.0305~0.0147"
+  },
+  {
+   "kind": "text",
+   "en": "ln 1.05 = 0.0488",
+   "tr": "ln 1.05 = 0.0488"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out (not a test)",
+   "tr": "배제됨(검정 아님)"
+  },
+  {
+   "kind": "text",
+   "en": "H2",
+   "tr": "H2"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (odd)",
+   "tr": "탐색(홀수)"
+  },
+  {
+   "kind": "text",
+   "en": "−103.3 to 5.3",
+   "tr": "−103.3~5.3"
+  },
+  {
+   "kind": "text",
+   "en": "ruled out (not a test)",
+   "tr": "배제됨(검정 아님)"
+  },
+  {
+   "kind": "text",
+   "en": "By era (descriptive)",
+   "tr": "시대별(서술적)"
+  },
+  {
+   "kind": "text",
+   "en": "Era",
+   "tr": "시대"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "절반"
+  },
+  {
+   "kind": "text",
+   "en": "Periods",
+   "tr": "기간"
+  },
+  {
+   "kind": "text",
+   "en": "Last day vs trend (H1 mean)",
+   "tr": "추세 대비 마지막 날(H1 평균)"
+  },
+  {
+   "kind": "text",
+   "en": "Timestamp shift (H2 mean, s)",
+   "tr": "타임스탬프 이동(H2 평균, 초)"
+  },
+  {
+   "kind": "text",
+   "en": "Last 12 blocks",
+   "tr": "마지막 12개 블록"
+  },
+  {
+   "kind": "text",
+   "en": "Before 2013 (CPU/GPU)",
+   "tr": "2013년 이전(CPU/GPU)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "확인"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "확인"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "확인"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "확인"
+  },
+  {
+   "kind": "text",
+   "en": "Before 2013 (CPU/GPU)",
+   "tr": "2013년 이전(CPU/GPU)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "탐색"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "탐색"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "탐색"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "탐색"
+  },
+  {
+   "kind": "text",
+   "en": "What we checked after the run",
+   "tr": "실행 뒤에 확인한 것"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration against confirmation:</b> both halves read \"ruled out\" on both tests; the exploration half is not a second test. H1 moved from −0.8% to 1.6%; H2 from −48 s to 74 s. The H2 interval excludes zero in the confirmation half but not in the exploration half; excluding zero was not a separate frozen decision, so we report it as a small, sub-threshold shift that the exploration half did not show, not as an established change in clocks or a known cause.",
+   "tr": "<b>탐색과 확인 비교:</b> 두 절반 모두 두 검정에서 “배제됨”으로 읽힙니다. 탐색 절반은 두 번째 검정이 아닙니다. H1은 −0.8%에서 1.6%로, H2는 −48초에서 74초로 움직였습니다. H2 구간은 확인 절반에서는 영을 제외하지만 탐색 절반에서는 그렇지 않습니다. 구간이 영을 제외하는지는 동결된 프로토콜에서 별도의 판정 기준으로 정하지 않았으므로, 탐색 절반에서는 나타나지 않은 작고 기준에 못 미치는 이동으로 보고합니다. 시계가 실제로 바뀌었다거나 원인이 밝혀졌다는 뜻은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>One era above 5% on the H1 measure:</b> in 2018 to 2021 (blocks 500,000 to 699,999; eras are height ranges at 225,000, 500,000 and 700,000) the average last-day excess in the tested half was 5.1% slower (49 periods). This is a descriptive subgroup average, with no interval and no test, not a confirmatory result: the protocol tests only the pooled estimate. In the explored half the same era was 0.8%. Single eras are noisy; the pooled test is the confirmatory result, and the era, exploration-half and last-12-block comparisons here are descriptive, not robustness tests.",
+   "tr": "<b>H1 측정에서 5%를 넘은 시대 하나:</b> 2018~2021년(블록 500,000~699,999. 연도 구간은 블록 높이 225,000, 500,000, 700,000을 경계로 나눈 범위입니다)중 검정한 절반에 속하는 49개 기간에서 H1 지표는 평균 5.1%의 둔화를 나타냈습니다. 이 지표는 마지막 날의 추세 대비 소요 시간 편차에서 기간 중간에 같은 방식으로 구한 편차를 뺀 값입니다. 이것은 구간도 검정도 없는 서술적 하위 집단 평균이며 확인 결과가 아닙니다. 프로토콜은 검정용 절반의 기간을 한데 모아 구한 추정치만 검정합니다. 탐색한 절반에서 같은 시대는 0.8%였습니다. 개별 시대는 잡음이 큽니다. 확인 결과는 기간을 한데 모은 검정의 결과이며, 여기의 시대, 탐색 절반, 마지막 12개 블록 비교는 서술적이고 강건성 검정이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Last two hours:</b> comparing the last 12 blocks of a period with the rest of the last day, minus the same comparison mid-period, gave −0.6% (bootstrap interval −5.7% to +4.8%). It is a descriptive contrast, not a raw speed difference. Like the last window, this includes the gap into the next period's first block.",
+   "tr": "<b>마지막 두 시간:</b> 기간의 마지막 12개 블록을 마지막 날의 나머지와 비교하고 기간 중간의 같은 비교를 뺀 값은 −0.6%였습니다(부트스트랩 구간 −5.7%~+4.8%). 이것은 서술적 대비이며 순수한 속도 차이가 아닙니다. 마지막 창처럼, 여기에도 다음 기간의 첫 블록으로 이어지는 간격이 들어 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What else moves H2:</b> a longer gap into the last block or a shorter gap out of it raises the measure without any clock change, as would boundary changes in computing power, pool or template timing conventions, or errors in either neighboring timestamp. Boundary changes in actual block spacing and unrelated shifts in computing power can also move the measures without any strategic action.",
+   "tr": "<b>H2를 움직이는 다른 요인:</b> 마지막 블록으로 들어오는 간격이 길어지거나 나가는 간격이 짧아지면 시계의 변화 없이도 측정값이 올라가며, 경계에서의 연산 능력 변화, 풀이나 템플릿의 시각 관행, 양옆 블록의 타임스탬프 중 어느 한쪽에 생긴 오류도 마찬가지입니다. 기간 경계에서 실제 블록 간격이 달라지거나 별개의 이유로 연산 능력이 변해도, 전략적 행동 없이 측정값이 달라질 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Direction of the shift</b> (added descriptive count, not a test or a count of manipulations): D2 was positive in 129 of 235 periods and negative in the rest.",
+   "tr": "<b>이동의 방향</b>(추가한 서술적 집계이며 검정이나 조작 횟수가 아님): D2는 235개 기간 중 129개에서 양수였고 나머지에서 음수였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Execution:</b> the first run attempt (December 15, 2026, a little over two hours after the attestation) stopped when it tried to open the output file because the output folder did not exist; the script had already run its analysis in memory but printed and saved nothing. The identical second attempt, with the same frozen code, data and command, started ten seconds later and wrote the results. So there were two identical runs and one recorded output. Both attempts are in the run log. The code is deterministic: rerunning it on the published block table reproduces the output exactly.",
+   "tr": "<b>실행:</b> 첫 실행 시도(2026년 12월 15일, 타임스탬프가 확인되고 두 시간 남짓 뒤)는 출력 폴더가 없어서 출력 파일을 열려다 멈췄습니다. 스크립트는 이미 메모리에서 분석을 마쳤지만 아무것도 출력하거나 저장하지 않았습니다. 같은 동결 코드, 데이터, 명령을 쓴 똑같은 두 번째 시도는 열 초 뒤에 시작되어 결과를 기록했습니다. 그래서 똑같은 실행이 두 번 있었고 기록된 출력은 하나입니다. 두 시도 모두 실행 로그에 있습니다. 코드는 같은 입력에 항상 같은 출력을 내므로, 공개한 블록 표로 다시 실행하면 출력이 정확히 재현됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Published block table:</b> the frozen analysis read a wider block table from <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">our block-supply study</a>; we publish its height and time columns, which are all the analysis reads, and rerunning on them gives identical results for both halves.",
+   "tr": "<b>공개한 블록 표:</b> 동결된 분석은 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did? [비트코인이 가끔 느려졌습니다. 그때 수수료는 올랐을까요?]</a>에서 더 넓은 블록 표를 읽었습니다. 분석이 읽는 전부인 height(블록 높이)와 time(헤더 시각) 열을 공개하며, 이 열만으로 다시 실행해도 각 절반의 결과가 원래 분석 결과와 정확히 일치합니다."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "이 연구가 기존 연구에 더하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a> showed in a model that a large enough miner could profit from switching off for part of each period to lower the next difficulty, and argued the strategy exposes coins to attacks; they did not look at chain data. <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a> modeled miners who delay starting (\"mining gaps\") and, looking at Bitcoin's block times in 2022 and 2023, found no strategic gaps; they did not test the period boundary or timestamps. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a> model when fee-dependent mining gaps would appear, finding none under 2026 conditions and gaps only after several more halvings. The <a href=\"https://bips.dev/54\">Consensus Cleanup proposal (BIP 54)</a> would limit how far the first block of a period can be dated before the last block of the previous one, which is proposed to close the time-warp attack by a majority of computing power; we do not test whether it would. We tested the period boundary directly, on both levers, in the 235 even-numbered eligible periods from December 30, 2009 to November 27, 2026 (the other half was explored first), with thresholds fixed in advance. Our search was not exhaustive, so we do not claim to be first.",
+   "tr": "<a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman</a>은 모델에서, 충분히 큰 채굴자가 각 기간의 일부 시간 동안 채굴을 중단해 다음 난이도를 낮추면 이득을 볼 수 있다고 보였고, 그 전략이 코인(비트코인의 개별 조각)을 공격에 노출한다고 주장했습니다. 체인 데이터는 보지 않았습니다. <a href=\"https://arxiv.org/abs/2606.03153\">Kim and Seo</a>는 채굴자가 채굴 시작을 미루면서 생기는 공백(“mining gaps”)을 모형화했고, 2022년과 2023년 비트코인 블록이 나온 간격을 살펴보고 전략적 공백을 찾지 못했습니다. 기간 경계나 타임스탬프는 검정하지 않았습니다. <a href=\"https://arxiv.org/abs/2610.22451\">Kılıç and Akar</a>는 수수료에 의존하는 채굴 공백이 언제 나타날지를 모형화했습니다. 모형에서는 2026년 조건에서 채굴 공백이 나타나지 않았고, 반감기가 여러 차례 더 지난 조건에서만 나타났습니다. <a href=\"https://bips.dev/54\">Consensus Cleanup 제안(BIP 54)</a>이 채택된다면, 기간의 첫 블록이 직전 기간의 마지막 블록보다 얼마나 이른 시각으로 적힐 수 있는지가 제한되며, 이는 연산 능력 과반수의 타임워프 공격을 막기 위해 제안된 것입니다. 우리는 그것이 효과가 있을지는 검정하지 않습니다. 우리는 두 가지 수단에 대해 모두 기간 경계를 직접 검정했으며, 2009년 12월 30일부터 2026년 11월 27일까지 대상 기간 가운데 짝수 번호 235개를 대상으로 했습니다(나머지 절반은 먼저 탐색). 기준은 미리 정했습니다. 관련 연구를 빠짐없이 검토한 것은 아니므로, 이 연구가 최초라고 주장하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we reviewed, we found no test of slowing or timestamp pushing at Bitcoin's difficulty resets on chain data; this study adds one for the 235 even-numbered eligible periods, December 30, 2009 to November 27, 2026, with the smallest meaningful effects fixed in advance.",
+   "tr": "검토한 연구 가운데, 체인 데이터로 비트코인의 난이도 조정 때 속도를 늦추거나 타임스탬프를 미루는 것을 검정한 사례는 찾지 못했습니다. 이 연구는 2009년 12월 30일부터 2026년 11월 27일까지 짝수 번호 대상 기간 235개에 대해, 의미 있는 가장 작은 효과를 미리 정해 두고 그런 검정 하나를 더합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why miners might be tempted",
+   "tr": "채굴자가 유혹을 느낄 수 있는 이유"
+  },
+  {
+   "kind": "text",
+   "en": "Mining is a race. Miners run computers that compete to add the next block to Bitcoin's chain, and the winner collects that block's reward. Many miners work together in mining pools, which share the work and the rewards.",
+   "tr": "채굴은 경주입니다. 채굴자는 컴퓨터를 돌려 비트코인 체인에 다음 블록을 추가하기 위해 경쟁하고, 이긴 쪽이 그 블록의 보상을 받습니다. 많은 채굴자가 채굴 풀에서 함께 일하며, 풀은 작업과 보상을 나눕니다."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin wants a block about every ten minutes, however much computing power joins. So every 2,016 blocks, roughly every two weeks, it checks how long those blocks took and resets how hard the work is. If they took less than two weeks, the work gets harder. If they took more, it gets easier. This rule, the <dfn>difficulty clock</dfn>, reads the times miners write into their own blocks, not the time the network actually saw them arrive.",
+   "tr": "비트코인은 연산 능력이 얼마나 들어오든 약 십 분마다 블록 하나가 나오기를 원합니다. 그래서 2,016개 블록마다, 즉 대략 두 주마다 그 블록들을 생성하는 데 걸린 시간을 확인하고 채굴 난이도를 조정합니다. 두 주보다 짧게 걸렸다면 작업은 더 어려워집니다. 더 길게 걸렸다면 더 쉬워집니다. 이 규칙인 <dfn>난이도 시계</dfn>는 채굴자가 자기 블록에 적어 넣는 시각을 읽을 뿐, 네트워크가 블록이 도착하는 것을 실제로 본 시각을 읽지는 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "That creates an incentive. Suppose miners switched some machines off near the end of a period. The period would run long, and for the next two weeks each unit of work would find slightly more blocks.",
+   "tr": "여기서 유인이 생깁니다. 채굴자들이 기간 끝 무렵에 기계 일부를 껐다고 해 봅시다. 그 기간은 길어지고, 이어지는 두 주 동안 연산 작업 한 단위는 블록을 조금 더 많이 찾을 것입니다."
+  },
+  {
+   "kind": "text",
+   "en": "The catch is who pays. A miner that switches off gives up its own blocks while its machines sit idle. The easier mining that follows goes to every miner, including the ones who kept working. Economists call this a collective-action problem: everyone would like the shared benefit, and nobody wants to pay for it. In <a href=\"https://arxiv.org/abs/1902.03899\">Goren and Spiegelman's model</a> a large enough miner can still come out ahead acting alone.",
+   "tr": "문제는 누가 비용을 치르느냐입니다. 기계가 놀고 있는 동안 기계를 끈 채굴자는 자기 블록을 포기합니다. 뒤따르는 더 쉬운 채굴은 계속 일한 채굴자를 포함해 모든 채굴자에게 돌아갑니다. 경제학자들은 이를 집단행동 문제라고 부릅니다. 모두가 함께 나누는 이득을 원하지만 아무도 그 비용을 치르려 하지 않습니다. <a href=\"https://arxiv.org/abs/1902.03899\">Goren과 Spiegelman의 모델</a>에서는 충분히 큰 채굴자가 혼자 행동해도 이득을 볼 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The same puzzle shows up wherever competitors could all gain by holding back together, but each one pays to hold back alone. Bitcoin's miners are competing businesses, nothing in the system organizes them, and every block and its recorded time is public. That makes it an unusually clear place to look. Do they coordinate anyway?",
+   "tr": "경쟁자들이 함께 자제하면 모두가 이득을 볼 수 있지만 각자 혼자 자제하면 비용을 치르게 되는 곳이라면, 어디서나 같은 수수께끼가 나타납니다. 비트코인의 채굴자들은 서로 경쟁하는 사업자이고, 시스템 안에는 이들을 조직하는 것이 없으며, 모든 블록과 그 기록된 시각은 공개되어 있습니다. 그래서 이곳은 채굴자들이 공조하는지 살펴보기에 유난히 분명한 자리입니다. 그래도 이들은 협조하고 있을까요?"
+  },
+  {
+   "kind": "text",
+   "en": "Two ways to lean on the clock",
+   "tr": "시계에 영향을 주는 두 가지 방법"
+  },
+  {
+   "kind": "text",
+   "en": "Miners have two levers. The first is the one above: slow down before the reset. If many miners eased off, the last day of a period would take longer than the days before it.",
+   "tr": "채굴자가 블록이 나오는 간격이나 블록에 적히는 시각에 영향을 줄 수 있는 방법은 두 가지입니다. 첫째는 앞에서 설명한 대로, 조정 전에 채굴 속도를 늦추는 것입니다. 많은 채굴자가 채굴을 줄인다면, 기간의 마지막 날에 블록이 나오는 데 그 앞의 날들보다 더 오래 걸릴 것입니다."
+  },
+  {
+   "kind": "text",
+   "en": "The second is cheaper. The reset reads the last block's time, and Bitcoin's rules let a miner date a block up to two hours ahead of the network's clock. Dating the period's last block ahead makes the period look longer without switching anything off.",
+   "tr": "둘째는 비용이 더 적게 듭니다. 조정은 마지막 블록의 시각을 읽고, 비트코인의 규칙은 채굴자가 블록의 시각을 네트워크 시계보다 최대 두 시간 늦게 적는 것을 허용합니다. 기간의 마지막 블록의 시각을 더 늦게 적으면, 아무것도 끄지 않고도 그 기간이 더 길어 보입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Pushed to the extreme by miners with most of the computing power, this second lever becomes the \"time-warp\" attack: keep the dates low through a period, date only its last block far ahead, and drive the difficulty down period after period. A proposed rule change, the <a href=\"https://bips.dev/54\">Consensus Cleanup (BIP 54)</a>, is proposed to close that attack by not letting a period's first block be dated more than two hours before the block before it. An ordinary two-hour push of one block would still be allowed. This study measures how the network has actually behaved. It does not test whether a time-warp attack by a majority of computing power is possible.",
+   "tr": "연산 능력의 대부분을 가진 채굴자들이 이를 극단까지 밀어붙이면, 이 두 번째 지렛대는 “타임워프” 공격이 됩니다. 기간 내내 시각을 낮게 유지하고 마지막 블록만 훨씬 늦은 시각으로 적어, 기간을 거듭할수록 난이도를 끌어내리는 것입니다. 제안된 규칙 변경인 <a href=\"https://bips.dev/54\">Consensus Cleanup(BIP 54)</a>은 기간의 첫 블록 시각이 그 직전 블록보다 두 시간 넘게 이르게 적히지 못하게 하여 그 공격을 막으려는 제안입니다. 다만 일반적인 경우에 블록 하나의 기록 시각을 두 시간 늦추는 것은 여전히 허용됩니다. 이 연구는 네트워크가 실제로 어떻게 움직였는지를 측정합니다. 연산 능력 과반수의 타임워프 공격이 가능한지는 검정하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Before looking at the test data, we set a bar for each lever: the smallest effect that would matter. For slowing down, a last day 5% slower than trend, which, as an illustration, would lower the next difficulty by about 0.36% if the whole last day were 5% slower (5% of one day out of fourteen). That illustration is not the size of the measured, adjusted effect. For the clock, a timestamp pushed 600 seconds forward on average, the normal time between two blocks. Then we ran each test once.",
+   "tr": "검정 데이터를 보기 전에, 지렛대마다 기준을 정했습니다. 의미가 있을 가장 작은 효과입니다. 둔화에는 추세보다 5% 느린 마지막 날을 정했는데, 예시로, 마지막 날 전체가 5% 느리다면(열네 날 중 하루의 5%) 다음 난이도가 약 0.36% 낮아질 것입니다. 이 예시는 측정된, 보정된 효과의 크기가 아닙니다. 시계에는 타임스탬프가 평균 600초, 곧 블록 두 개 사이의 보통 시간만큼 뒤로 밀리는 것을 정했습니다. 그런 다음 각 검정을 한 번씩만 실행했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's slowdown and recorded-time delay each fell well short of mattering",
+   "tr": "비트코인에서 블록이 더 느리게 나온 정도와 블록에 적힌 시각이 더 늦은 정도는 각각 의미가 있을 수준에 크게 못 미쳤습니다"
+  },
+  {
+   "kind": "text",
+   "en": "Percent of the size that would matter that each result reached, in 235 tested periods",
+   "tr": "각 결과가 의미가 있을 크기의 몇 퍼센트에 이르렀는지, 검정한 235개 기간"
+  },
+  {
+   "kind": "attr",
+   "en": "Each bar is a share of its own finish line, a dashed line at 100% that we set in advance as mattering. Slower blocks reached 32%. Late times on blocks reached 12%. The units differ, so compare neither.",
+   "tr": "각 막대는 자기 기준선에 대한 비율이며, 우리가 미리 의미가 있다고 정한 100%의 파선이 기준선입니다. 마지막 날의 블록 생성 둔화는 그 지표의 기준선 대비 32%에 이르렀습니다. 마지막 블록에 적힌 시각이 더 늦은 정도는 그 지표의 기준선 대비 12%에 이르렀습니다. 단위가 다르므로 서로 비교하지 마십시오."
+  },
+  {
+   "kind": "text",
+   "en": "100% = an effect that would matter",
+   "tr": "100% = 의미가 있을 효과"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Blocks slower on the last day (main test):</tspan> +1.6% (−0.7% to +3.9%)",
+   "tr": "<tspan font-weight=\"650\">마지막 날 블록이 더 느림(주 검정):</tspan> +1.6% (−0.7%~+3.9%)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last block dated later (main test):</tspan> +74 s (+18 to +132 s)",
+   "tr": "<tspan font-weight=\"650\">마지막 블록의 시각이 더 늦음(주 검정):</tspan> +74초 (+18~+132초)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Blocks slower on the last day (other half of data):</tspan> −0.8% (−3.0% to +1.5%)",
+   "tr": "<tspan font-weight=\"650\">마지막 날 블록이 더 느림(데이터의 다른 절반):</tspan> −0.8% (−3.0%~+1.5%)"
+  },
+  {
+   "kind": "text",
+   "en": "<tspan font-weight=\"650\">Last block dated later (other half of data):</tspan> −48 s (−103 to +5 s)",
+   "tr": "<tspan font-weight=\"650\">마지막 블록의 시각이 더 늦음(데이터의 다른 절반):</tspan> −48초 (−103~+5초)"
+  },
+  {
+   "kind": "attr",
+   "en": "Each bar is a share of its own finish line, a dashed line at 100% that we set in advance as mattering. Slower blocks reached 32%. Late times on blocks reached 12%. The units differ, so compare neither.",
+   "tr": "각 막대는 자기 기준선에 대한 비율이며, 우리가 미리 의미가 있다고 정한 100%의 파선이 기준선입니다. 마지막 날의 블록 생성 둔화는 그 지표의 기준선 대비 32%에 이르렀습니다. 마지막 블록에 적힌 시각이 더 늦은 정도는 그 지표의 기준선 대비 12%에 이르렀습니다. 단위가 다르므로 서로 비교하지 마십시오."
+  },
+  {
+   "kind": "text",
+   "en": "100% = an effect that would matter",
+   "tr": "100% = 의미가 있을 효과"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks slower on the last day",
+   "tr": "마지막 날 블록이 더 느림"
+  },
+  {
+   "kind": "text",
+   "en": "main test: +1.6% (−0.7% to +3.9%)",
+   "tr": "주 검정: +1.6% (−0.7%~+3.9%)"
+  },
+  {
+   "kind": "text",
+   "en": "Last block dated later",
+   "tr": "마지막 블록의 시각이 더 늦음"
+  },
+  {
+   "kind": "text",
+   "en": "main test: +74 s (+18 to +132 s)",
+   "tr": "주 검정: +74초 (+18~+132초)"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks slower on the last day",
+   "tr": "마지막 날 블록이 더 느림"
+  },
+  {
+   "kind": "text",
+   "en": "other half of data: −0.8% (−3.0% to +1.5%)",
+   "tr": "데이터의 다른 절반: −0.8% (−3.0%~+1.5%)"
+  },
+  {
+   "kind": "text",
+   "en": "Last block dated later",
+   "tr": "마지막 블록의 시각이 더 늦음"
+  },
+  {
+   "kind": "text",
+   "en": "other half of data: −48 s (−103 to +5 s)",
+   "tr": "데이터의 다른 절반: −48초 (−103~+5초)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is an average over 235 two-week periods; the line is its 95% interval, the range of values consistent with the data. The dashed line at 100% is the smallest effect we decided in advance would matter. We read a specified effect as ruled out when the whole line stays left of it. The orange rows are the test; the grey rows are the other half of the periods, which we explored first. The two tests are measured differently (the slowdown in logs, the timestamp in seconds), so compare each dot only with its own bar. The shares are not comparisons of economic impact.",
+   "tr": "<b>읽는 법:</b> 각 점은 두 주 기간 235개에 대한 평균이고, 선은 그 95% 구간, 곧 데이터와 부합하는 값의 범위입니다. 파선 100%는 의미가 있을 것으로 미리 정한 가장 작은 효과입니다. 선 전체가 그 왼쪽에 있으면 명시한 효과는 배제된 것으로 읽습니다. 주황색 행은 검정이고, 회색 행은 먼저 탐색한 다른 절반의 기간입니다. 두 검정은 측정 방식이 다르므로(둔화는 로그, 타임스탬프는 초) 각 점은 자기 기준과만 비교하십시오. 이 비율은 경제적 영향의 비교가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Test",
+   "tr": "검정"
+  },
+  {
+   "kind": "text",
+   "en": "Half",
+   "tr": "절반"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate",
+   "tr": "추정치"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "95% 구간"
+  },
+  {
+   "kind": "text",
+   "en": "Share of the smallest meaningful effect",
+   "tr": "의미가 있는 가장 작은 효과 대비 비율"
+  },
+  {
+   "kind": "text",
+   "en": "Slower last day",
+   "tr": "마지막 날 둔화"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "확인"
+  },
+  {
+   "kind": "text",
+   "en": "−0.7% to +3.9%",
+   "tr": "−0.7%~+3.9%"
+  },
+  {
+   "kind": "text",
+   "en": "Last timestamp pushed (seconds)",
+   "tr": "마지막 타임스탬프 이동량(초)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation",
+   "tr": "확인"
+  },
+  {
+   "kind": "text",
+   "en": "+18 to +132",
+   "tr": "+18~+132"
+  },
+  {
+   "kind": "text",
+   "en": "Slower last day",
+   "tr": "마지막 날 둔화"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "탐색"
+  },
+  {
+   "kind": "text",
+   "en": "−3.0% to +1.5%",
+   "tr": "−3.0%~+1.5%"
+  },
+  {
+   "kind": "text",
+   "en": "Last timestamp pushed (seconds)",
+   "tr": "마지막 타임스탬프 이동량(초)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration",
+   "tr": "탐색"
+  },
+  {
+   "kind": "text",
+   "en": "−103 to +5",
+   "tr": "−103~+5"
+  },
+  {
+   "kind": "text",
+   "en": "Source: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>.",
+   "tr": "출처: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">The Economic Node</a>."
+  },
+  {
+   "kind": "text",
+   "en": "No meaningful slowdown before the reset",
+   "tr": "조정 전에 의미 있는 둔화는 없었습니다"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks did not slow down before resets by anything close to the bar. On the last day of a period, blocks came on average 1.6% slower than the trend of the days before it, after subtracting the same measure taken in the middle of the period (95% bootstrap interval −0.7% to +3.9%). The whole interval stays below the 5% that would matter. In the half we explored first, the same adjusted figure was −0.8%.",
+   "tr": "블록은 조정 전에 기준에 근접할 만큼 느려지지 않았습니다. 기간의 마지막 날 블록은 그 앞 날들의 추세와 비교해 평균 1.6% 느리게 나왔으며, 이는 그 비교값에서 기간 중간에 같은 방식으로 구한 값을 뺀 결과입니다(95% 부트스트랩 구간 −0.7%~+3.9%). 구간 전체가 의미가 있을 5% 아래에 있습니다. 먼저 탐색한 절반에서는 같은 보정값이 −0.8%였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Seen day by day, the two-week profile is nearly flat: every day sits within about 1.5% of the period's trend. A slowdown before the reset would tend to lift the last day, though the straight line includes that day and absorbs part of an end-only rise, and a rise spread over earlier days could be absorbed by the trend. The last day stays within the same narrow band as the rest.",
+   "tr": "하루 단위로 보면 두 주의 윤곽은 평평에 가깝습니다. 모든 날이 그 기간 추세의 약 1.5% 이내에 있습니다. 조정 전 둔화가 있었다면 마지막 날이 올라가는 경향이 있겠지만, 직선은 그 날을 포함하므로 끝에만 생긴 상승의 일부를 흡수하고, 앞선 날들에 퍼진 상승은 추세에 흡수될 수 있습니다. 마지막 날은 나머지 날들과 같은 좁은 범위에 머뭅니다."
+  },
+  {
+   "kind": "text",
+   "en": "A small push in the clock",
+   "tr": "기록 시각이 조금 늦어짐"
+  },
+  {
+   "kind": "text",
+   "en": "The clock test did find something, just not much. On average the period's last block was dated 74 seconds later than expected (95% bootstrap interval 18 to 132 seconds, under the frozen rules). The interval excludes zero, but excluding zero was not a separate frozen decision, and the exploration half did not show the same pattern (−48 seconds, interval including zero). We have not identified a cause. Blocks normally come 600 seconds apart, and 74 seconds is only about an eighth (12.3%) of the 600 seconds we had set in advance as the smallest shift that would matter. It is a small side observation, not evidence of coordinated manipulation.",
+   "tr": "시계 검정은 무언가를 발견했지만 크지는 않았습니다. 평균적으로 기간의 마지막 블록에 적힌 시각은 예상보다 74초 늦었습니다(동결된 규칙에 따른 95% 부트스트랩 구간 18~132초). 구간은 영을 제외하지만, 영을 제외하는지는 동결된 프로토콜에서 별도의 판정 기준으로 정하지 않았고, 탐색 절반에서는 같은 패턴이 나타나지 않았습니다(−48초, 구간이 영을 포함). 우리는 원인을 찾지 못했습니다. 블록은 보통 600초 간격으로 나오며, 74초는 우리가 의미가 있을 가장 작은 이동으로 미리 정한 600초의 약 팔분의 일(12.3%)에 불과합니다. 이것은 작은 부수적 관찰이며 공조한 조작의 증거가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "By era, the shift averaged 35 seconds before 2013, 73 in 2013 to 2017, 32 in 2018 to 2021 and about 131 in 2022 to 2026. These figures describe the data but were not tested, and the eras only roughly match those years. In the half we explored first, the 2022 to 2026 figure was −12 seconds. So they do not show a recent change.",
+   "tr": "시대별로 이동은 2013년 이전에 평균 35초, 2013~2017년에 73초, 2018~2021년에 32초, 2022~2026년에 약 131초였습니다. 이 수치는 데이터를 서술하지만 검정하지 않았고, 시대는 그 연도와 대략만 맞습니다. 먼저 탐색한 절반에서 2022~2026년 수치는 −12초였습니다. 따라서 최근의 변화를 보여 주는 것이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Chart notes in full",
+   "tr": "차트 주석 전문"
+  },
+  {
+   "kind": "text",
+   "en": "<b>No meaningful slowdown before the reset.</b> each dot is one day of the period (144 blocks, measured by recorded times): the time they took, against a straight line through all fourteen days (which allows for computing power growing during the period). Above 0 means slower than trend. A collective slowdown before the reset would tend to lift the last dot, though the line, which includes that dot, absorbs part of the lift. The last day runs into the first block of the next period. This profile is descriptive and measures something different from the test: here the last day is compared with a line through all fourteen days, which the last day itself pulls up (+1.4%); in the test it is compared with the trend of the five days before it, minus the same measure taken mid-period (+1.6%). The dashed line at 5% is the test's bar, shown only for scale, not a decision rule for this dot.",
+   "tr": "<b>조정 전에 의미 있는 둔화는 없었습니다.</b> 각 점은 기간의 하루(블록 144개, 기록 시각으로 잰 것)입니다. 그 하루가 걸린 시간을, 열나흘 전체에 맞춘 직선 추세(기간 중 연산 능력이 늘어나는 것을 반영할 수 있음)와 비교합니다. 0보다 위는 추세보다 느리다는 뜻입니다. 조정 전의 공동 둔화가 있었다면 마지막 점이 올라가는 경향이 있겠지만, 그 점을 포함하는 직선이 상승의 일부를 흡수합니다. 마지막 날의 소요 시간은 다음 기간의 첫 블록까지 잽니다. 이 윤곽은 서술적이며 검정과는 다른 것을 잽니다. 여기서는 마지막 날을 열나흘 전체의 값에 맞춘 직선 추세와 비교하는데, 그 직선은 마지막 날 자체가 끌어올리며, 그 직선과 비교한 마지막 날의 값은 +1.4%입니다. 검정에서는 그 앞 닷새의 추세와 비교한 값에서 기간 중간의 같은 측정값을 뺍니다(+1.6%). 5%의 파선은 검정의 기준이며 규모를 보기 위한 것일 뿐, 이 점에 대한 판정 규칙이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The timestamp shift by era, against the bar.</b> each column averages the timestamp shift over the periods in one era of the tested half. The dashed line is 600 seconds. Every era sits far below it. The eras are descriptive, were not tested separately, and the earlier half gave different era figures. \"Later\" is measured against nearby recorded times, not true time.",
+   "tr": "<b>연도 구간별 비트코인 블록 기록 시각의 차이와 기준.</b> 각 막대는 검정한 절반에서 한 연도 구간에 속한 기간들의 블록 기록 시각 차이를 평균한 것입니다. 파선은 600초입니다. 모든 연도 구간의 평균이 이 기준보다 훨씬 아래에 있습니다. 연도 구간별 수치는 자료를 요약한 것으로, 각 구간을 따로 검정하지 않았습니다. 먼저 탐색한 절반에서는 연도 구간별 수치가 다르게 나왔습니다. ‘더 늦음’은 주변 블록에 적힌 시각과 비교한 것이며 실제 시각과 비교한 것이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument, in full",
+   "tr": "가장 강력한 반론, 전문"
+  },
+  {
+   "kind": "text",
+   "en": "An average can hide a lot. Suppose some miners slowed down while others, seeing easier mining ahead, sped up. Or suppose a few pools pushed timestamps while most did not. Either way, the network-wide figures would stay small. So \"no sign on average\" is not the same as \"nobody did it\".",
+   "tr": "평균은 많은 것을 가릴 수 있습니다. 일부 채굴자는 속도를 늦추고, 다른 채굴자는 곧 채굴이 쉬워질 것으로 보고 속도를 높였다고 해 봅시다. 또는 몇몇 풀만 타임스탬프에 더 늦은 시각을 적고 대부분은 그러지 않았다고 해 봅시다. 어느 쪽이든 네트워크 전체의 수치는 작게 남을 것입니다. 따라서 \"평균적으로 흔적이 없다\"는 것은 \"아무도 하지 않았다\"와 같지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The small timestamp shift need not be anyone changing a clock, either. A longer gap into the last block, or a shorter gap out of it, raises the measure, and mining software or pool conventions at the boundary could produce either.",
+   "tr": "작은 타임스탬프 이동이 반드시 누군가 시계를 바꾼 결과일 필요도 없습니다. 직전 블록에서 마지막 블록까지의 간격이 더 길거나 마지막 블록에서 다음 블록까지의 간격이 더 짧아도 이 측정값은 올라가며, 경계에서의 채굴 소프트웨어나 풀의 관행이 둘 중 어느 쪽이든 만들어 낼 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "A collective-action problem is one possible reason a larger effect might be absent. It is not a measured motive, and this study does not show why the effect is small.",
+   "tr": "더 큰 효과가 나타나지 않았다면, 집단행동 문제가 그 이유 중 하나일 수 있습니다. 측정된 동기가 아니며, 이 연구는 효과가 왜 작은지를 보여 주지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What would tell these apart: pool-by-pool block counts and timestamps around each reset, compared with block arrival times recorded independently by other nodes. That could find behavior the average hides, though not prove intent.",
+   "tr": "이를 가려낼 수 있는 것은 각 조정 전후의 풀별 블록 수와 타임스탬프를, 다른 노드들이 독립적으로 기록한 블록 도착 시각과 비교하는 것입니다. 그러면 평균이 가리는 행동을 찾을 수는 있지만, 의도를 증명할 수는 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What it means, in full",
+   "tr": "의미하는 바, 전문"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's difficulty rule offers every miner a shared reward for slowing down together, at a private cost to whoever does it. Across the 235 tested periods, the network-wide average timing showed no economically meaningful slowdown or timestamp push. The one measurable effect, a 74-second later last timestamp, is about an eighth of the bar, and we have not identified a cause.",
+   "tr": "비트코인의 난이도 규칙에 따르면, 채굴자들이 함께 속도를 늦추면 그 이득은 모든 채굴자에게 돌아가지만, 비용은 실제로 속도를 늦춘 채굴자만 부담합니다. 검정한 235개 기간의 네트워크 전체 평균에서는 경제적으로 의미 있는 블록 생성 둔화나 블록에 적힌 시각이 늦은 쪽으로 치우치는 현상이 나타나지 않았습니다. 측정 가능한 효과는 하나였습니다. 각 기간의 마지막 블록에 적힌 시각이 평균적으로 예상보다 74초 늦었다는 점으로, 기준의 약 팔분의 일에 해당합니다. 그 원인은 파악하지 못했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The results are evidence against the specified average effects in the tested half. They do not show whether miners acted together, intended anything or changed any clock, and they do not rule out isolated manipulation, or effects below the bars we set in advance.",
+   "tr": "이 결과는 검정한 절반에서 명시한 평균 효과에 반하는 증거입니다. 채굴자들이 함께 행동했는지, 무언가를 의도했는지, 어떤 시계를 바꿨는지는 보여 주지 않으며, 일부에 그친 조작이나 우리가 미리 정한 기준보다 작은 효과를 배제하지도 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "If you hold or use bitcoin, the difficulty reset is one of the rules that keeps blocks coming about every ten minutes. This study found no network-wide average slowdown or timestamp push big enough to matter. It does not say an attack on that rule is impossible. The proposed time-warp fix, <a href=\"https://bips.dev/54\">BIP 54</a>, is aimed at that, and this study does not test it.",
+   "tr": "비트코인을 보유하거나 사용한다면, 난이도 조정은 블록이 약 십 분마다 나오게 하는 규칙 가운데 하나입니다. 이 연구는 네트워크 전체 평균에서 의미가 있을 만큼 큰 블록 생성 둔화나 기록 시각이 늦은 쪽으로 치우치는 현상을 발견하지 못했습니다. 그 규칙에 대한 공격이 불가능하다는 뜻은 아닙니다. 타임워프 공격을 막기 위해 제안된 규칙 변경안이 <a href=\"https://bips.dev/54\">BIP 54</a>이며, 이 연구는 그 변경안을 검정하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The question behind this is much older than Bitcoin: when a group would gain if all its members held back, but each member gains more by not holding back, do they hold back anyway? In the periods we tested, the network-wide average timing showed no slowdown or push big enough to matter. This study looked only at figures for the whole network, not at single miners or groups of miners, so it cannot say whether anyone held back or why. This is one case, not evidence about other markets.",
+   "tr": "이 물음은 비트코인보다 훨씬 오래되었습니다. 구성원 모두가 자제하면 집단 전체로는 이득이지만 각 구성원은 자제하지 않는 편이 더 이득이라면, 그래도 자제할까요? 우리가 검정한 기간에 네트워크 전체의 평균을 보면, 의미 있는 수준의 블록 생성 둔화나 블록에 적힌 시각이 늦은 쪽으로 치우치는 현상은 나타나지 않았습니다. 이 연구는 네트워크 전체의 수치만 보았고 개별 채굴자나 채굴자 집단은 보지 않았으므로, 누군가 자제했는지, 왜 그랬는지는 말할 수 없습니다. 이것은 하나의 사례이며 다른 시장에 대한 증거가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Where this came from",
+   "tr": "이 연구가 나온 곳"
+  },
+  {
+   "kind": "text",
+   "en": "This study reuses the record of every block's time that we collected for <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">our study of how fees respond when blocks come slower than usual</a>. There the timing was the cause. Here the question was whether miners shape the timing themselves. On average across the network, we found no slowdown or push big enough to matter.",
+   "tr": "이 연구는 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did? [비트코인이 가끔 느려졌습니다. 그때 수수료는 올랐을까요?]</a>를 위해 모은 모든 블록의 시각 기록을 다시 사용합니다. 거기서는 블록이 나오는 간격이 원인이었습니다. 여기서는 채굴자들 스스로 블록이 나오는 간격이나 블록에 적히는 시각에 영향을 미쳤는지가 물음이었습니다. 네트워크 전체에서 평균적으로 의미 있는 수준의 블록 생성 둔화나 블록에 적힌 시각이 늦은 쪽으로 치우치는 현상은 발견하지 못했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "That leaves the more interesting question: who might act when the average hides it?",
+   "tr": "그러면 더 흥미로운 질문이 남습니다. 평균에 가려 드러나지 않는 그런 행동을 누가 할 가능성이 있을까요?"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">연구 자료, 코드, 데이터</span><span class=\"ld\">실행 출력, 코드, 타임스탬프를 찍은 프로토콜, 모든 검토와 그에 대한 우리의 응답, 그리고 이 연구의 인용 방법.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "연구 자료, 코드, 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "연구 자료, 코드, 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "Check this claim",
+   "tr": "이 주장 확인하기"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the plan",
+   "tr": "프로토콜의 비트코인 타임스탬프"
+  },
+  {
+   "kind": "text",
+   "en": "Plan fingerprint (SHA-256)",
+   "tr": "프로토콜 지문(SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The plan, in full",
+   "tr": "프로토콜 전문"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">Protocol and proofs</a> · <a href=\"/methods/timestamps/\">Timestamp record</a>",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">프로토콜과 증명</a> · <a href=\"/methods/timestamps/\">타임스탬프 기록</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data read from the blockchain on",
+   "tr": "블록체인에서 데이터를 읽은 날짜"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks read",
+   "tr": "읽은 블록"
+  },
+  {
+   "kind": "text",
+   "en": "The data and code",
+   "tr": "데이터와 코드"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">Data files</a> · <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">Code</a>",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">데이터 파일</a> · <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">코드</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "버전"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "발행일"
+  },
+  {
+   "kind": "text",
+   "en": "Last revised",
+   "tr": "최근 수정"
+  },
+  {
+   "kind": "text",
+   "en": "Changes since publication",
+   "tr": "발행 이후 변경 사항"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"#revisions\">What changed</a>",
+   "tr": "<a href=\"#revisions\">무엇이 바뀌었나</a>"
+  },
+  {
+   "kind": "text",
+   "en": "In plain words: this part holds the block times we used, the code that reruns every number, what we fixed before the test, and the reviews. Anyone can check the results from it.",
+   "tr": "쉽게 말해, 이 부분에는 우리가 쓴 블록 시각, 모든 수치를 다시 계산해 재현하는 코드, 검정 전에 고정한 것, 검토가 들어 있습니다. 누구든 이것으로 결과를 확인할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Data and code",
+   "tr": "데이터와 코드"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">the files</a>: the block table (height and header time of every block, public chain data), the confirmation run output (resultsf19.json) exactly as the frozen analysis wrote it, with every period's values, and the exploration output (exploration-odd.json).",
+   "tr": "<b>데이터(CC0):</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#data\">파일</a>: 블록 표(모든 블록의 높이와 헤더 시각, 공개 체인 데이터), 동결된 분석이 기록한 그대로의 확인 실행 출력(resultsf19.json, 모든 기간의 값 포함), 탐색 출력(exploration-odd.json)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> the frozen analysis script <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">studyf19.py</a> (SHA-256 <code>5b80d023…32ad5</code>, standard library only) and the rebuild script for every table and chart.",
+   "tr": "<b>코드(MIT):</b> 동결된 분석 스크립트 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#code\">studyf19.py</a>(SHA-256 <code>5b80d023…32ad5</code>, 표준 라이브러리만 사용)와 모든 표와 차트의 재생성 스크립트."
+  },
+  {
+   "kind": "text",
+   "en": "<b>To rerun it:</b> download the study's files, then <code>python3 -I code/studyf19.py --blocks data/blocks-f19.csv.gz --half even --out resultsf19.json</code> for the test itself (<code>--half odd</code> for the exploration figures) and <code>python3 -I code/rebuild.py out</code> for the tables and charts. Python 3, standard library only.",
+   "tr": "<b>다시 실행하려면:</b> 연구 파일을 내려받은 뒤, 검정 자체에는 <code>python3 -I code/studyf19.py --blocks data/blocks-f19.csv.gz --half even --out resultsf19.json</code>(탐색 수치에는 <code>--half odd</code>)을, 표와 차트에는 <code>python3 -I code/rebuild.py out</code>을 실행하십시오. Python 3, 표준 라이브러리만 사용합니다."
+  },
+  {
+   "kind": "text",
+   "en": "What was set in advance",
+   "tr": "미리 정한 것"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a> (SHA-256 <code>6e1fee56…1956</code>), frozen in the manifest <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a> (SHA-256 <code>4826cc57…d59d</code>) with its <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps proof</a>, the synthetic tests and the split file. The proof is attested in Bitcoin block 980,194, before the confirmation half was run.",
+   "tr": "<b>프로토콜:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">PF19</a>(SHA-256 <code>6e1fee56…1956</code>)는 매니페스트 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">MANIFEST-2026-12-14-pf19.txt</a>(SHA-256 <code>4826cc57…d59d</code>)에 동결되었습니다. 동결 기록에는 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#protocol\">OpenTimestamps 증명</a>이 함께 제시되며, 합성 테스트와 분할 파일도 이 동결에 포함되었습니다. 이 증명은 확인에 사용한 절반의 데이터를 분석하기 전에 비트코인 블록 980,194에서 인증되었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "How this was checked",
+   "tr": "검증 방법"
+  },
+  {
+   "kind": "text",
+   "en": "Halves split before any look (odd periods explore, even periods confirm)",
+   "tr": "데이터를 보기 전에 절반으로 나눔(홀수 기간은 탐색, 짝수 기간은 확인)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "완료(2026년 12월 14일)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration on the odd half",
+   "tr": "홀수 절반에서 탐색"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "완료(2026년 12월 14일)"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol, analysis script and tests frozen in a manifest timestamped on Bitcoin before the confirmation run",
+   "tr": "확인 실행 전에 비트코인에 타임스탬프를 찍은 매니페스트에 동결한 프로토콜, 분석 스크립트, 테스트"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026; attested in block 980,194)",
+   "tr": "완료(2026년 12월 14일, 블록 980,194에서 인증됨)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation run on the even half, with the frozen code unchanged (two identical attempts, one recorded output)",
+   "tr": "동결된 코드를 바꾸지 않고 짝수 절반에서 확인 실행(똑같은 두 번 시도, 기록된 출력 하나)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): H1 ruled out, H2 ruled out",
+   "tr": "완료(2026년 12월 15일): H1 배제됨, H2 배제됨"
+  },
+  {
+   "kind": "text",
+   "en": "Rerun of the analysis from the published block table",
+   "tr": "공개한 블록 표로 분석을 다시 실행"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): exact, both halves",
+   "tr": "완료(2026년 12월 15일): 두 절반 모두 정확히 일치"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild of every table and chart from the published run output",
+   "tr": "공개한 실행 출력으로 모든 표와 차트를 다시 생성"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): exact, from the run output",
+   "tr": "완료(2026년 12월 15일): 실행 출력을 바탕으로 정확히 재현"
+  },
+  {
+   "kind": "text",
+   "en": "Prior work read and compared",
+   "tr": "선행 연구를 읽고 비교"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026)",
+   "tr": "완료(2026년 12월 15일)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, methods and editorial (AI review, not peer review)",
+   "tr": "외부 AI 검토, 방법과 편집(AI 검토이며 동료 심사가 아님)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026): methods and editorial, with our responses",
+   "tr": "완료(2026년 12월 15일): 방법과 편집, 우리의 응답 포함"
+  },
+  {
+   "kind": "text",
+   "en": "Editor's approval to publish",
+   "tr": "게시를 위한 편집자 승인"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 15, 2026)",
+   "tr": "완료(2026년 12월 15일)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>검토:</b> <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/materials/#reviews\">모든 검토를 편집 없이, 우리의 응답과 함께</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "사용한 측정 지표"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "공유하는 정의로, 이를 사용하는 모든 연구와 함께 우리의 <a href=\"/methods/measures/\">측정 페이지</a>에 나열되어 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">Last-day slowdown before a difficulty reset</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#difficulty-reset-last-day-excess\">난이도 조정 전 마지막 날의 둔화</a> <span class=\"muted\">(버전 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">Forward shift of the last timestamp before a difficulty reset</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#difficulty-reset-timestamp-shift\">난이도 조정 전 마지막 타임스탬프의 지연(더 늦은 쪽으로의 이동)</a> <span class=\"muted\">(버전 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "독립된 사본"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "발행 시점에 페이지, 데이터, 코드를 독립된 공개 아카이브에 저장하므로, 이 사이트가 사라져도 계속 이용할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">이 페이지, 인터넷 아카이브에서</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.1.zip\">데이터 다운로드, 인터넷 아카이브에서</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">코드와 데이터 저장소, Software Heritage에서</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "수정 기록"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "발행 후 이 연구에 가해진 모든 변경과 그 이유, 결론에 영향이 있는지 여부. 우리 연구 전체의 모든 정정은 <a href=\"/corrections/\">정정 페이지</a>에 나열되어 있습니다."
+  }
+ ]
+}

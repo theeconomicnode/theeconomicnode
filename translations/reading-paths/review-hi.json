@@ -1,0 +1,165 @@
+{
+ "page": "/reading-paths/",
+ "lang": "hi",
+ "translation_sha256": "0444b5492bbc9fcbe6344e156670b46b0f48887713a3e59bf7764bd06ee7ad24",
+ "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 77134,
+ "tokens_in": 16798,
+ "tokens_out": 7058,
+ "cost_usd": 0.1042,
+ "usage": {
+  "prompt_tokens": 16798,
+  "completion_tokens": 7058,
+  "total_tokens": 23856,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4779,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi translation drops the study period from one translated title, omits the specific example from another, and changes the start of a reported period. Several passages also need to distinguish recorded coin movements from payments and dollar equivalents from prices set in dollars.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description uses “बिटकॉइन खर्च होता है” without the required first-use gloss. A reader can understand “खर्च” as payment for a purchase rather than movement recorded on the chain.",
+   "fix": "नए हैं? पैसे से जुड़े किसी सीधे सवाल से शुरू करें—जैसे, क्या बिटकॉइन खर्च होता है या बचाकर रखा जाता है? यहाँ ‘खर्च’ का मतलब है चेन (बिटकॉइन के सार्वजनिक लेनदेन रिकॉर्ड) पर आगे भेजा जाना, ज़रूरी नहीं कि किसी को भुगतान किया गया हो। देखें कि हमारे अध्ययनों में क्या पता चला और वे क्या नहीं दिखा सकते।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“खर्च किया जाता है” is the first visible use in the page body. Without the gloss, readers who do not see the search description can mistake the study’s measure for purchases.",
+   "fix": "<a href=\"#spent\">क्या बिटकॉइन खर्च किया जाता है या बचाकर रखा जाता है?</a> (‘खर्च’ यानी चेन (बिटकॉइन के सार्वजनिक लेनदेन रिकॉर्ड) पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हुआ हो।)"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“हर अध्ययन अपने आप में पूरा है” says each study is complete, rather than saying that it can be read and understood independently of the suggested sequence.",
+   "fix": "हर अध्ययन को अलग से पढ़ा और समझा जा सकता है।"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“क्या कुछ bitcoin में आँका जाता है” asks whether something is valued or assessed in bitcoin. The title asks whether prices are set in bitcoin.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“राशियाँ अक्सर पूरे डॉलर में थीं” can read as a finding that the amounts were denominated in dollars. The finding is about how often their dollar equivalents were whole-dollar figures, compared with how often the amounts were round in bitcoin.",
+   "fix": "2025 में, 100 डॉलर से कम मूल्य वाले बिटकॉइन सिक्कों का डॉलर में समतुल्य मूल्य अक्सर पूरे डॉलर की राशि था, बिना किसी सेंट के। उतनी ही बार उनकी बिटकॉइन राशि भी गोल संख्या थी।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“राशियाँ किस रूप में दर्ज हैं” can suggest that the study sees whether the ledger records amounts in dollars or bitcoin. The comparison concerns which unit gives a round figure when the amounts are expressed in it.",
+   "fix": "<b>यह इस रास्ते में क्यों है:</b> यह देखता है कि राशियाँ डॉलर में व्यक्त करने पर गोल संख्याएँ बनती हैं या बिटकॉइन में व्यक्त करने पर।"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The Hindi title omits “2014–25” and does not identify the coins as bitcoin. “पर हाल में कम” can also mean that spending of large coins fell in absolute terms, rather than that the gap between large and small coins narrowed.",
+   "fix": "[2014–25 में बिटकॉइन के बड़े सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए, लेकिन हाल में यह अंतर घटा है]"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "The dangling “बिटकॉइन की बराबर मात्रा के लिए” does not clearly say that the comparison is made for equal total amounts of bitcoin. It can read as though the individual large and small coins were the same size.",
+   "fix": "हाल में यह अंतर घटा है, लेकिन बारह वर्षों की अवधि में, बिटकॉइन की बराबर कुल मात्रा की तुलना करने पर, बड़े सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“सिर्फ़ उन सिक्कों को देखता है” does not clearly convey that the study tracks those coins through each three-month period, rather than just looking at which coins exist at the start.",
+   "fix": "<b>यह क्या नहीं दिखाता:</b> अध्ययन हर तीन महीने की अवधि में सिर्फ़ उन सिक्कों पर नज़र रखता है जो उस अवधि की शुरुआत में मौजूद थे। उस दौरान बने सिक्कों को शामिल नहीं किया जाता।"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“क्या कुछ bitcoin में आँका जाता है” asks about valuation rather than the currency in which prices are set.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "The Hindi title replaces the specific example “$50” with the generic “डॉलर की गोल राशि”. The example remains in the English citation but is missing from the Hindi title.",
+   "fix": "[क्या बिटकॉइन की राशियाँ डॉलर में $50 जैसी गोल राशियों के बराबर होती हैं?]"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 38,
+   "problem": "“2020 के बाद” excludes 2020, whereas “since 2020” includes it. “अपने आसपास की राशियों” also fails to identify the comparison as amounts immediately beside the round dollar figures.",
+   "fix": "2020 से, 10,000 डॉलर से कम मूल्य वाली बिटकॉइन राशियाँ डॉलर की गोल राशियों से ज़्यादा बार मेल खाती रही हैं, उनकी तुलना में जो उन गोल राशियों के ठीक पास हैं। यूरो, येन, पाउंड और युआन में गोल राशियों से मेल कहीं कम आम था।"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“धीमे ब्लॉकों” makes the blocks themselves sound slow. The measured comparison is between fees when blocks took longer to arrive and fees when they arrived sooner.",
+   "fix": "2016 से 2024 तक, जब ब्लॉक आने में ज़्यादा समय लगा, तब शुल्क ज़्यादा थे। सबसे कम शुल्कों में सबसे ज़्यादा बढ़ोतरी दिखी।"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“हर खर्च पर शुल्क देना पड़ता है” reads as a statement about ordinary expenditure. “Each spend” here refers to a coin being spent on-chain, whether or not it is a payment.",
+   "fix": "<b>यह इस रास्ते में क्यों है:</b> यह दिखाता है कि छोटे सिक्के कितनी बार खर्च होते हैं। हर बार सिक्का खर्च होने पर शुल्क लगता है, लेकिन यह अध्ययन शुल्क नहीं मापता।"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 53,
+   "problem": "“नियमों को मोड़ना” is a literal rendering that can suggest changing the rules. “इनाम देते हों” can also suggest a formal reward, rather than that miners stand to benefit from bending the rules.",
+   "fix": "बिटकॉइन के नियम एक-दूसरे से होड़ करने वाले माइनरों से नियमों के मुताबिक काम करने की अपेक्षा करते हैं, भले ही उनकी पहचान मालूम न हो। जब नियमों की भावना के ख़िलाफ़ जाकर फ़ायदा उठाया जा सकता हो, तो क्या माइनर ऐसा करते हैं?"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“ब्लॉक समय” does not clearly distinguish when blocks arrived from the times written on the blocks. These are two separate measurements in the finding.",
+   "fix": "बिटकॉइन की 235 दो-सप्ताह की अवधियों में, पूरे नेटवर्क के औसत में मायने रखने लायक बड़ा कोई पैटर्न नहीं दिखा—न ब्लॉक आने के समय में, न उन पर दर्ज समय में।"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“उस नियम को मोड़ा” can be read as changing the rule itself. The test asks whether miners worked together to take advantage of how the existing reset rule operates.",
+   "fix": "<b>यह इस रास्ते में क्यों है:</b> यह जाँचता है कि क्या माइनरों ने मिलकर उस नियम का अनुचित फ़ायदा उठाया जो हर दो सप्ताह में माइनिंग की कठिनाई नए सिरे से तय करता है।"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“अकेले काम करने” can mean ordinary solo mining rather than acting independently to bend the rule. “‘मायने रखने’ के आकार” also obscures that the limit is a pre-set threshold for the magnitude of the effect.",
+   "fix": "<b>यह क्या नहीं दिखाता:</b> इससे यह संभावना खारिज नहीं होती कि किसी एक माइनर या माइनरों के किसी एक समूह ने दूसरों से तालमेल किए बिना ऐसा किया हो, या कि असर उस सीमा से कम रहा हो जिसे हमने पहले से मायने रखने वाला माना था।"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the linked study titles match the exact current titles on their destination pages, or whether any quoted section labels match the headings on those pages.",
+  "Whether the separately supplied Hindi tooltip strings in segments 13–15 replace the English title attributes in segment 12 on the rendered page."
+ ],
+ "responses": {}
+}

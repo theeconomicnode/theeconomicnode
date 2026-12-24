@@ -6,6 +6,7 @@
 python3 tools/cards/card.py site static/og/default.png          # site preview card, 1200x630
 python3 tools/cards/card.py chart SPEC.json OUT.png             # chart card, 1200x675, plus OUT.alt.txt
 python3 tools/cards/card.py discovery SPEC.json OUT.png         # big-number card: {number, sentence, caveat, title, version, url}
+python3 tools/cards/card.py picture SPEC.json OUT.png           # picture card: the post's own numbers as dots or bars
 ```
 
 ## Site preview card
@@ -67,3 +68,16 @@ python3 build.py && node tools/cards/phone_charts.mjs [slug ...]
 Run it when a study publishes or one of its charts changes (it needs Node and Playwright, as `tools/monitor/live_ux.mjs`
 does). `cards/phone/sources.json` records what each picture was drawn from (the chart's outputs file and its CSV); `build.py`
 serves only a current phone version and `--check` warns about a missing or out-of-date one.
+
+## Picture cards (the standard for post graphics since December 23, 2026)
+
+The founder's rule: the graphic is the most interesting part of a post. It shows the study's most interesting finding as a picture, never a conclusion or a caveat in big type, and it need not repeat the post's own sentence: the post text carries the finding and its qualifications (founder, December 23, 2026). A picture card draws the post's own numbers:
+
+- `picture = "dots"`: one or two blocks of 100 dots, `value` of them filled. For "about N of every 100". With `total` (2 to 16) each row is one line of that many dots, for counts such as "8 of 12 years".
+- `picture = "bars"`: up to three bars on one shared scale from zero to `scale`. For two figures that are compared. Set `whole = true` (and `scale = 100`) when the figures are parts of a whole ("of every 100"): a grey track then shows the whole. Otherwise no track is drawn.
+
+Each row has `label`, `value`, `big` (the figure in words, such as "about 22") and `small` (its unit, such as "of every 100");
+`pale = true` draws the earlier or reference row lighter. The card also needs `title` (the finding), `sub` (what was counted)
+and `limit` (the one thing the figures cannot show). Post cards are listed in `distribution/postcards.toml` and built with
+`python3 tools/distribute/postcards.py build NAME`. Test a new card in the simulated feed before it replaces a card: a
+picture that readers do not understand is worse than a plain sentence.

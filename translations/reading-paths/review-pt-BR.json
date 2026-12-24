@@ -1,0 +1,129 @@
+{
+ "page": "/reading-paths/",
+ "lang": "pt-BR",
+ "translation_sha256": "426228772ecd8a000d8ebb4cd05185a16122381790381e575d5dbb7fe2493471",
+ "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67351,
+ "tokens_in": 16400,
+ "tokens_out": 5474,
+ "cost_usd": 0.0875,
+ "usage": {
+  "prompt_tokens": 16400,
+  "completion_tokens": 5474,
+  "total_tokens": 21874,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4039,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Portuguese changes the comparison in the 2025 finding, drops the study period from a translated title, and obscures several distinctions about what the studies measured.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, «gasto» can be read as spending on purchases because the explanation appears only in the page body. «Os estudos» also drops the source's identification of the studies as ours.",
+   "fix": "Primeira vez por aqui? Comece por uma pergunta simples sobre dinheiro, como «O bitcoin é gasto ou guardado?» («gasto» quer dizer movimentado na rede, não necessariamente pago a alguém), e veja o que nossos estudos encontraram e o que não podem mostrar."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "«Manipular as regras» can mean tampering with the rules themselves. The question is whether miners can take advantage of the rules as they exist.",
+   "fix": "<a href=\"#miners\">Os mineradores podem se aproveitar das regras do Bitcoin?</a>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 10,
+   "problem": "«Divisa» can imply a foreign currency, and «valores registrados na rede do Bitcoin» shifts the question from the currency used to set bitcoin amounts to how values are recorded on the network.",
+   "fix": "<a href=\"#dollars\">Em que moeda são definidos os valores em bitcoin?</a>"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "«Valores redondos em dólares inteiros» conflates whole-dollar values with round dollar figures. «Eram igualmente redondas em bitcoin» compares how round the amounts were, not how often they were round.",
+   "fix": "Em 2025, as moedas pequenas (abaixo de US$ 100) muitas vezes tinham valores em dólares inteiros, sem centavos, mas era igualmente frequente que tivessem valores redondos em bitcoin."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The bracketed Portuguese title omits «2014–25» and leaves out bitcoin, so «moedas grandes» does not name the subject on its own. «Mas menos nos últimos tempos» can also suggest an absolute decline in spending rather than a narrowing of the difference.",
+   "fix": "[Em 2014–25, as moedas grandes de bitcoin foram gastas com mais frequência, mas a diferença diminuiu nos últimos tempos]"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 32,
+   "problem": "«Divisa» can imply a foreign currency, and «valores registrados na rede do Bitcoin» shifts the question from the currency used to set bitcoin amounts to how values are recorded on the network.",
+   "fix": "Em que moeda são definidos os valores em bitcoin?"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 37,
+   "problem": "«Cinquenta dólares» preserves the value but removes the displayed example of a round figure from the Portuguese title. Keep the figure in digits.",
+   "fix": "[Os valores em bitcoin coincidem com números redondos em dólares, como US$ 50?]"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 46,
+   "problem": "«Taxas por unidade de tamanho» leaves the denominator unspecified instead of using the fixed term for fee rates, «taxas por byte».",
+   "fix": "<b>Por que está neste roteiro:</b> Mostra que as taxas por byte subiram quando os blocos vinham mais devagar do que o normal, e que o aumento foi maior nas transações mais baratas."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 47,
+   "problem": "«Um grupo que o fizesse poderia não aparecer nesses totais» can be read as a limitation on identifying the group. The limitation is that the totals might not reveal that a single group withheld block space.",
+   "fix": "<b>O que não mostra:</b> O estudo não permite concluir que grupos de mineradores nunca deixem espaço nos blocos sem uso de propósito; se um único grupo fizesse isso, o efeito poderia não aparecer nesses totais."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 52,
+   "problem": "«Manipular as regras» can mean tampering with the rules themselves. The question is whether miners can take advantage of the rules as they exist.",
+   "fix": "Os mineradores podem se aproveitar das regras do Bitcoin?"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 55,
+   "problem": "«Tempos de bloco» does not tell a general reader that the first measure is the interval between blocks, distinct from the times written on the blocks. The placement of «grande o bastante» also makes it harder to see that the relevance threshold applies to both measures.",
+   "fix": "Em 235 períodos de duas semanas do Bitcoin, a média da rede como um todo não mostrou nenhum padrão grande o bastante para ser relevante, nem nos intervalos entre blocos nem nos horários registrados nos blocos."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 56,
+   "problem": "«Distorcer a regra» suggests changing the rule itself. The study tests whether miners worked together to influence the result of the adjustment under that rule.",
+   "fix": "<b>Por que está neste roteiro:</b> Testa se os mineradores agiram em conjunto para manipular o resultado do reajuste de dificuldade da mineração que ocorre a cada duas semanas."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 59,
+   "problem": "«Taxas por unidade de tamanho» leaves the denominator unspecified instead of using the fixed term for fee rates, «taxas por byte».",
+   "fix": "<b>Por que está neste roteiro:</b> Examina o ritmo de chegada dos blocos do ponto de vista do usuário: as taxas por byte foram mais altas quando os blocos chegavam mais devagar."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the label «O que não mostra» matches the corresponding section headings on the linked Portuguese study pages, which were not supplied."
+ ],
+ "responses": {}
+}
