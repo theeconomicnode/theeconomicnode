@@ -1241,6 +1241,81 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
    "tr": "使用している研究：<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>［ビットコインの大きなコインには、より多くの鍵が必要なロックがかかっているのでしょうか］"
+  },
+  {
+   "kind": "text",
+   "en": "Fee share to held share, by coin size",
+   "tr": "手数料の割合と保有の割合の比、コインのサイズ別"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee-share-to-held-share-ratio-by-coin-size</code> · version 1, December 24, 2026 · ratio",
+   "tr": "<code>fee-share-to-held-share-ratio-by-coin-size</code> · バージョン1、2026年12月24日 · 比"
+  },
+  {
+   "kind": "text",
+   "en": "For each calendar year: the share of the year&#x27;s transaction fees assigned to coins under 0.01 bitcoin, divided by those coins&#x27; time-weighted share of all bitcoin held. Each transaction&#x27;s fee is split across the coins it spends in proportion to their value; held value is counted at the end of every block of the year and averaged over the year&#x27;s blocks.",
+   "tr": "各暦年について：その年の取引手数料のうち0.01ビットコイン未満のコインに割り当てられた割合を、それらのコインが保有されている全ビットコインに占める時間加重の割合で割ったもの。各取引の手数料は、使われたコインに価値の比率で配分します。保有価値は年内の各ブロックの終わりに数え、その年のブロックで平均します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> R = (fees assigned to coins under 0.01 BTC ÷ all fees) ÷ (time-weighted value held in coins under 0.01 BTC ÷ all value held)",
+   "tr": "<b>計算式：</b>R = (0.01 BTC未満のコインに割り当てられた手数料 ÷ 全手数料) ÷ (0.01 BTC未満のコインの時間加重の保有価値 ÷ 保有価値全体)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All fees of non-coinbase transactions in the year, and all bitcoin held in unspent coins, averaged over the year&#x27;s blocks",
+   "tr": "<b>分母：</b>その年のコインベースでない取引の全手数料と、未使用のコインで保有されている全ビットコイン（その年のブロックで平均）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Every block from 0 to 980,955 (December 20, 2026); table from 2015; five test years 2018, 2020, 2022, 2024 and 2025.",
+   "tr": "<b>対象範囲：</b>0から980,955までのすべてのブロック（2026年12月20日）。表は2015年から。テスト年は2018年、2020年、2022年、2024年、2025年の五年です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> A coin is not an owner and a fee belongs to a transaction; the fee side counts spending while the holding side counts sitting, so the ratio is not a fee bill per person.",
+   "tr": "<b>限界：</b>コインは所有者ではなく、手数料は取引に属します。手数料の側は使われた分を数え、保有の側は動かずにあるものを数えるので、この比は一人あたりの手数料の請求額ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "equal split of each fee across inputs",
+   "tr": "各手数料を入力に均等に配分"
+  },
+  {
+   "kind": "text",
+   "en": "freshly mined coins left out of holdings",
+   "tr": "採掘されたばかりのコインを保有から除外"
+  },
+  {
+   "kind": "text",
+   "en": "size line at 0.001 or 0.1 bitcoin",
+   "tr": "サイズの境界線を0.001または0.1ビットコインにする"
+  },
+  {
+   "kind": "text",
+   "en": "year-end holdings instead of the average",
+   "tr": "平均ではなく年末時点の保有を使う"
+  },
+  {
+   "kind": "text",
+   "en": "top 1% of fee-paying blocks dropped",
+   "tr": "手数料を払ったブロックの上位1%を除外"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>［ビットコインでは、少額のコインが価値よりはるかに多くの手数料を負担している］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "使用している研究：<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>［ビットコインでは、少額のコインが価値よりはるかに多くの手数料を負担している］"
   }
  ]
 }
