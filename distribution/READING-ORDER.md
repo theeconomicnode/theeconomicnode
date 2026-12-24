@@ -84,6 +84,7 @@ The title rules above apply to note titles too. Technical words further down a n
 - The title states what the chart shows as a full plain sentence. Charts whose title did that were restated correctly by 11 or 12 of 12 readers; charts titled with a measure name ("Extra spends per coin", "timestamp shift") by 7.
 - The first sentence of the note is the reading ("of every 100 amounts, about 2.6 more than luck would give…"). Anything else in the note is for the few who go on.
 - No unit, code or statistical label on the chart itself: "sats", "beyond chance", "held out", "annualised", "tenth", "Fixed age mix" and "reset" were the labels readers stopped at. Use the words from the article, or say it in the title.
+- Vary the chart form from chart to chart and study to study, as long as each stays clear (founder, December 24, 2026): `tools/STUDY-PACKAGE.md` "Vary the chart form" for pages, `tools/cards/README.md` "Layouts" for post graphics.
 - Every chart has its numbers in a "Show the numbers" table. How the chart was made belongs in "Methods and full results".
 
 A second test showed ten charts as shared pictures with no article around them, as a reader meets them in a feed, the chart gallery or a link preview (twelve readers each, published version against a redrawn one). It adds (`tools/STUDY-PACKAGE.md`, "Chart rules from the reader tests", has the full rules and the checks):
