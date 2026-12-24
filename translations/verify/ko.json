@@ -1,0 +1,96 @@
+{
+ "lang": "ko",
+ "source": "/verify/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check a file came from us",
+   "tr": "파일이 우리에게서 나왔는지 확인하기"
+  },
+  {
+   "kind": "description",
+   "en": "How to verify that a study&#x27;s data, code or protocol file really came from The Economic Node and has not been changed, using our public signing key.",
+   "tr": "공개 서명 키로, 연구의 데이터, 코드, 프로토콜 파일이 정말 The Economic Node에서 나왔고 바뀌지 않았는지 확인하는 방법입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Check a file came from us",
+   "tr": "파일이 우리에게서 나왔는지 확인하기"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's data, code and plan are signed by us. You can check a copy you found anywhere against our signature to see if it was changed.",
+   "tr": "모든 연구의 데이터, 코드, 계획은 우리가 서명합니다. 어디서 찾은 사본이든 우리 서명과 대조해 바뀌었는지 확인할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>In short:</b> this page shows how to prove that a file is ours and has not been changed. It takes a few typed computer commands, and most readers will never need it. If you only want to know whether we fix mistakes, see the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "<b>요약:</b> 이 페이지는 파일이 우리 것이고 바뀌지 않았음을 증명하는 방법을 보여 줍니다. 컴퓨터 명령을 몇 줄 입력해야 하며, 대부분의 독자는 필요하지 않습니다. 우리가 실수를 고치는지만 알고 싶으시면 <a href=\"/corrections/\">정정 페이지</a>를 보십시오."
+  },
+  {
+   "kind": "text",
+   "en": "How it works",
+   "tr": "작동 방식"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's research materials include <code>SHA256SUMS</code>, a list of every file with its SHA-256 fingerprint, and <code>SHA256SUMS.sig</code>, our signature of that list. A file whose fingerprint is on a list that verifies came from us unchanged. The signature covers the files, not the web page around them.",
+   "tr": "각 연구의 연구 자료에는 모든 파일과 그 SHA-256 지문을 나열한 <code>SHA256SUMS</code>와, 그 목록에 대한 우리의 서명인 <code>SHA256SUMS.sig</code>가 들어 있습니다. 검증되는 목록에 지문이 있는 파일은 바뀌지 않은 채 우리에게서 나온 것입니다. 서명은 파일을 대상으로 하며, 파일을 둘러싼 웹 페이지는 대상이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Our public key",
+   "tr": "우리의 공개 키"
+  },
+  {
+   "kind": "text",
+   "en": "Download <a href=\"/allowed_signers\" download>allowed_signers</a> (the key in the form the check below reads) or the bare key, <a href=\"/signing-key.pub\" download>signing-key.pub</a>. Its fingerprint is:",
+   "tr": "<a href=\"/allowed_signers\" download>allowed_signers</a>(아래 확인이 읽는 형식의 키) 또는 키만 담은 <a href=\"/signing-key.pub\" download>signing-key.pub</a>를 내려받으십시오. 지문은 다음과 같습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code>",
+   "tr": "<code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Older copies and the key change",
+   "tr": "이전 사본과 키 교체"
+  },
+  {
+   "kind": "text",
+   "en": "We replaced our signing key on December 19, 2026, as a precaution after a security review, and signed every study again with the new one. No file was found changed. A copy signed before that date, such as one archived on Zenodo, checks against the previous key: use <a href=\"/retired_signers\" download>retired_signers</a> in place of <code>allowed_signers</code> in the command below. The previous key's fingerprint was <code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code>.",
+   "tr": "우리는 보안 검토 후 예방 차원에서 2026년 12월 19일에 서명 키를 교체했고 모든 연구에 새 키로 다시 서명했습니다. 바뀐 파일은 발견되지 않았습니다. Zenodo에 보관된 사본처럼 그 날짜 전에 서명된 사본은 이전 키로 확인됩니다. 아래 명령에서 <code>allowed_signers</code> 대신 <a href=\"/retired_signers\" download>retired_signers</a>를 쓰십시오. 이전 키의 지문은 <code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code>였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Check a study",
+   "tr": "연구 확인하기"
+  },
+  {
+   "kind": "text",
+   "en": "You need only the <code>ssh-keygen</code> that comes with macOS, Linux and Windows 10 or later. From a study's research materials page, download <code>SHA256SUMS</code>, <code>SHA256SUMS.sig</code> and the files you want to check into one folder with <code>allowed_signers</code>, then run:",
+   "tr": "macOS, Linux, Windows 10 이상에 들어 있는 <code>ssh-keygen</code>만 있으면 됩니다. 연구의 연구 자료 페이지에서 <code>SHA256SUMS</code>, <code>SHA256SUMS.sig</code>, 확인하려는 파일을 <code>allowed_signers</code>와 같은 폴더에 내려받은 뒤 다음을 실행하십시오."
+  },
+  {
+   "kind": "text",
+   "en": "It should say <code>Good \"file\" signature for theeconomicnode.com</code>. Then compare each file with the list:",
+   "tr": "<code>Good \"file\" signature for theeconomicnode.com</code>라고 나와야 합니다. 그다음 각 파일을 목록과 비교하십시오."
+  },
+  {
+   "kind": "text",
+   "en": "On macOS use <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>; on Windows, <code>certutil -hashfile &lt;file&gt; SHA256</code> prints a file's fingerprint to compare with its line in the list. Every file you downloaded should show <code>OK</code>.",
+   "tr": "macOS에서는 <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>를 쓰고, Windows에서는 <code>certutil -hashfile &lt;file&gt; SHA256</code>이 파일의 지문을 출력하므로 목록의 해당 줄과 비교하십시오. 내려받은 모든 파일에 <code>OK</code>가 나와야 합니다."
+  },
+  {
+   "kind": "text",
+   "en": "If a check fails",
+   "tr": "확인이 실패하면"
+  },
+  {
+   "kind": "text",
+   "en": "Don't rely on the file. Download it again from the study's materials page on this site, and if it still fails, please <a href=\"/contact/\">tell us</a>. If we ever replace this key, we will announce it here and on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "그 파일을 믿지 마십시오. 이 사이트의 연구 자료 페이지에서 다시 내려받고, 그래도 실패하면 <a href=\"/contact/\">알려 주십시오</a>. 이 키를 바꾸게 되면 여기와 <a href=\"/corrections/\">정정 페이지</a>에 알리겠습니다."
+  }
+ ]
+}
