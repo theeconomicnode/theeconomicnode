@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="On a typical day in 2024–25, about 200 bitcoin moved on Bitcoin for each bitcoin paid to miners, up from about 38 in 2013–16. Not a steady climb.">
+<title>Has the bitcoin moved outgrown its record-keepers' pay?</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main">
+<p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · December 28, 2026</span></p>
+<h1>Has the bitcoin moved outgrown its record-keepers' pay?</h1>
+<p class="lede">Bitcoin's record-keeping is paid for in bitcoin. The pay goes to miners, who add each new batch of transactions to Bitcoin's public record. They receive newly created bitcoin, plus the fees they claim for recording transactions.</p>
+<p>Roughly every four years, a scheduled cut halves the new bitcoin. The fees are not cut.</p>
+<p>The record is public. So anyone can set two daily totals side by side: the bitcoin that transactions moved, and the bitcoin miners were paid.</p>
+<p>So we looked. Did the bitcoin moving fall behind what miners were paid, keep pace with it, or pull ahead?</p>
+<p>It pulled well ahead. But not in a steady climb.</p>
+
+<div id="article">
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>More bitcoin now moves for each bitcoin paid to miners, who add transactions to the record: about 5 times as much as early on.</b></p>
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>The bitcoin moving pulled well ahead of miners' pay.</b> That can happen because more bitcoin moves, because miners are paid less, or both. Picture one bitcoin paid to miners. On a typical day in 2013–16, about 38 bitcoin were recorded as moving for each one. In 2024–25, about 200.</li>
+<li><b>It was not a steady climb.</b> The highest period was 2020–24, at about 363. Leaving out transactions of 10,000 bitcoin or more brings it to about 120.</li>
+<li>Miners' new bitcoin is halved about every four years. <b>After all three cuts, bitcoin moved per bitcoin of pay rose, but only the 2020 rise was unusually large.</b></li>
+<li><b>What it doesn't show:</b> who moved any bitcoin, or why. A figure 5.3 times as high does not mean 5.3 times the economic activity, and it doesn't measure how hard Bitcoin is to attack.</li>
+</ul>
+<p>Below: why the 2020–24 high is less solid than it looks.</p>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study of Bitcoin's moved value and miners' pay has three parts:</span> <a href="#article">1 · The article</a> <a href="#evidence">2 · Methods and full results</a> <a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>What this means for you</h2>
+<p>If you hold or use bitcoin, here is one dated fact about the network you rely on. It describes the past; it does not forecast fees or what miners will be paid. On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to miners. In 2013–16 it was about 38.</p>
+<p>You may have heard that the new bitcoin paid to miners keeps being cut. That is half of a comparison. Bitcoin's schedule for issuing new bitcoin shows how the new-bitcoin part of miners' pay shrank, but not how that pay compared with the bitcoin moving. Measured directly, the bitcoin moving pulled well ahead of that pay, through more moving, less pay, or both.</p>
+<p>Think of a delivery company. You could compare its wage bill with the value of the parcels it carries. It says nothing about whether the company is safe. A few very valuable parcels can swing that comparison. And on Bitcoin, a parcel may only have moved between one owner's own wallets.</p>
+
+<figure class="fig" id="chart-periods">
+<p class="ctitle">For each bitcoin paid to miners, about 200 bitcoin moved in 2024–25, up from 38</p>
+<p class="csub">Bitcoin recorded as moving on a typical day for each bitcoin paid to miners, in four periods, 2013 to December 17, 2025</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 286" width="600" height="286" role="img">
+<line x1="44" x2="588" y1="250.0" y2="250.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="38" y="254.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
+<line x1="44" x2="588" y1="195.0" y2="195.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="199.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">100</text>
+<line x1="44" x2="588" y1="140.0" y2="140.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="144.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">200</text>
+<line x1="44" x2="588" y1="85.0" y2="85.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="89.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">300</text>
+<line x1="44" x2="588" y1="30.0" y2="30.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="34.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">400</text>
+<text x="44" y="16" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Bitcoin moved for each bitcoin paid to miners, typical day</text>
+<path d="M78.0,250.0 V233.2 Q78.0,229.2 82.0,229.2 H142.0 Q146.0,229.2 146.0,233.2 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="112.0" y="223.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">38</text>
+<text x="112.0" y="268.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2013–16</text>
+<path d="M214.0,250.0 V213.7 Q214.0,209.7 218.0,209.7 H278.0 Q282.0,209.7 282.0,213.7 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.6"/>
+<text x="248.0" y="203.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">73</text>
+<text x="248.0" y="268.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2016–20</text>
+<path d="M350.0,250.0 V54.5 Q350.0,50.5 354.0,50.5 H414.0 Q418.0,50.5 418.0,54.5 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.8"/>
+<text x="384.0" y="44.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">363</text>
+<text x="384.0" y="268.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2020–24</text>
+<path d="M486.0,250.0 V143.8 Q486.0,139.8 490.0,139.8 H550.0 Q554.0,139.8 554.0,143.8 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="520.0" y="133.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">200</text>
+<text x="520.0" y="268.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2024–25</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 327" width="420" height="327" role="img">
+<line x1="50" x2="407" y1="286.0" y2="286.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="44" y="290.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0</text>
+<line x1="50" x2="407" y1="223.0" y2="223.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="227.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100</text>
+<line x1="50" x2="407" y1="160.0" y2="160.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="164.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">200</text>
+<line x1="50" x2="407" y1="97.0" y2="97.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="101.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">300</text>
+<line x1="50" x2="407" y1="34.0" y2="34.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="38.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">400</text>
+<text x="50" y="18" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Bitcoin moved for each bitcoin paid to miners, typical day</text>
+<path d="M72.3,286.0 V266.2 Q72.3,262.2 76.3,262.2 H112.9 Q116.9,262.2 116.9,266.2 V286.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="94.6" y="256.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">38</text>
+<text x="94.6" y="306.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2013–16</text>
+<path d="M161.6,286.0 V243.8 Q161.6,239.8 165.6,239.8 H202.2 Q206.2,239.8 206.2,243.8 V286.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.6"/>
+<text x="183.9" y="233.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">73</text>
+<text x="183.9" y="306.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016–20</text>
+<path d="M250.8,286.0 V61.5 Q250.8,57.5 254.8,57.5 H291.4 Q295.4,57.5 295.4,61.5 V286.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.8"/>
+<text x="273.1" y="51.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">363</text>
+<text x="273.1" y="306.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2020–24</text>
+<path d="M340.1,286.0 V163.8 Q340.1,159.8 344.1,159.8 H380.7 Q384.7,159.8 384.7,163.8 V286.0 Z" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="362.4" y="153.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">200</text>
+<text x="362.4" y="306.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024–25</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to Bitcoin's miners, up from 38 in 2013–16. Each bar is one period. The tallest is 2020–24, at about 363.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Period</th><th>Bitcoin moved for each bitcoin paid to miners, typical day</th></tr></thead><tbody><tr><td>2013–16</td><td>38</td></tr><tr><td>2016–20</td><td>73</td></tr><tr><td>2020–24</td><td>363</td></tr><tr><td>2024–25</td><td>200</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/outputs/eras.csv">The Economic Node, table of the four periods</a>. This counts bitcoin in transactions, not people or purchases.</p>
+</figure>
+
+<h2>The surprising part: the highest period is not the latest</h2>
+<p>The number rose from the half-year before each cut to the half-year after. But only the rise after 2020's was unusually large next to 110 other dates. A comparison like this can show that a change was unusually large; it cannot show what caused it.</p>
+<p>You might also expect the latest period to be the highest. It is not. The 2020–24 period stands well above 2024–25, and that depends on very large transactions.</p>
+<p>We left out transactions that moved 10,000 bitcoin or more. Then 2020–24 falls from about 363 to about 120. The 2024–25 figure barely changes, and the four periods rise in order. Leaving them out is a check, not a correction. These transactions are on the record and count in the main result. "Very large" is a size class, not a judgement about what the transactions were for.</p>
+<p>A second check points the same way. Take what miners were paid for about an hour of new blocks (a block is one batch of transactions). Transactions that moved more than that were fewer than 2 in every 1,000 of those counted. Yet in 2020–24 they carried 92% of the value recorded as moving. In 2013–16 it was 44%. In 2024–25 it was 80%. This bar falls when miners' pay falls, so a transaction of the same size can clear it in a later period. This shows where the recorded value sits. It does not show that these were large payments.</p>
+
+<figure class="fig" id="chart-eras">
+<p class="ctitle">Take away the biggest transfers and 2020–24 is no longer on top</p>
+<p class="csub">Bitcoin recorded as moving on a typical day for each bitcoin paid to miners, in four periods, 2013 to December 17, 2025</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 286" width="600" height="286" role="img">
+<line x1="44" x2="588" y1="250.0" y2="250.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="38" y="254.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
+<line x1="44" x2="588" y1="195.0" y2="195.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="199.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">100</text>
+<line x1="44" x2="588" y1="140.0" y2="140.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="144.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">200</text>
+<line x1="44" x2="588" y1="85.0" y2="85.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="89.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">300</text>
+<line x1="44" x2="588" y1="30.0" y2="30.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="38" y="34.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">400</text>
+<rect x="44" y="5" width="12" height="12" rx="2" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="61" y="16" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">All transactions</text>
+<rect x="184" y="5" width="12" height="12" rx="2" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="201" y="16" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">Leaving out transactions of 10,000+ bitcoin</text>
+<path d="M66.5,250.0 V233.2 Q66.5,229.2 70.5,229.2 H106.0 Q110.0,229.2 110.0,233.2 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="88.2" y="223.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">38</text>
+<path d="M114.0,250.0 V233.6 Q114.0,229.6 118.0,229.6 H153.5 Q157.5,229.6 157.5,233.6 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="135.8" y="223.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">37</text>
+<text x="112.0" y="268.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2013–16</text>
+<path d="M202.5,250.0 V213.7 Q202.5,209.7 206.5,209.7 H242.0 Q246.0,209.7 246.0,213.7 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="224.2" y="203.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">73</text>
+<path d="M250.0,250.0 V214.7 Q250.0,210.7 254.0,210.7 H289.5 Q293.5,210.7 293.5,214.7 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="271.8" y="204.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">71</text>
+<text x="248.0" y="268.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2016–20</text>
+<path d="M338.5,250.0 V54.5 Q338.5,50.5 342.5,50.5 H378.0 Q382.0,50.5 382.0,54.5 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="360.2" y="44.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">363</text>
+<path d="M386.0,250.0 V187.9 Q386.0,183.9 390.0,183.9 H425.5 Q429.5,183.9 429.5,187.9 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="407.8" y="177.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">120</text>
+<text x="384.0" y="268.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2020–24</text>
+<path d="M474.5,250.0 V143.8 Q474.5,139.8 478.5,139.8 H514.0 Q518.0,139.8 518.0,143.8 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="496.2" y="133.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">200</text>
+<path d="M522.0,250.0 V145.0 Q522.0,141.0 526.0,141.0 H561.5 Q565.5,141.0 565.5,145.0 V250.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="543.8" y="135.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">198</text>
+<text x="520.0" y="268.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">2024–25</text>
+</svg>
+<svg class="narrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 347" width="420" height="347" role="img">
+<line x1="50" x2="407" y1="306.0" y2="306.0" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+<text x="44" y="310.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">0</text>
+<line x1="50" x2="407" y1="243.0" y2="243.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="247.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">100</text>
+<line x1="50" x2="407" y1="180.0" y2="180.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="184.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">200</text>
+<line x1="50" x2="407" y1="117.0" y2="117.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="121.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">300</text>
+<line x1="50" x2="407" y1="54.0" y2="54.0" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<text x="44" y="58.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">400</text>
+<rect x="50" y="6" width="13" height="13" rx="2" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="69" y="18" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">All transactions</text>
+<rect x="50" y="26" width="13" height="13" rx="2" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="69" y="38" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Leaving out transactions of 10,000+ bitcoin</text>
+<path d="M64.1,306.0 V286.2 Q64.1,282.2 68.1,282.2 H88.6 Q92.6,282.2 92.6,286.2 V306.0 Z" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="78.3" y="276.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">38</text>
+<path d="M96.6,306.0 V286.7 Q96.6,282.7 100.6,282.7 H121.2 Q125.2,282.7 125.2,286.7 V306.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="110.9" y="276.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">37</text>
+<text x="94.6" y="326.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2013–16</text>
+<path d="M153.3,306.0 V263.8 Q153.3,259.8 157.3,259.8 H177.9 Q181.9,259.8 181.9,263.8 V306.0 Z" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="167.6" y="253.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">73</text>
+<path d="M185.9,306.0 V265.0 Q185.9,261.0 189.9,261.0 H210.4 Q214.4,261.0 214.4,265.0 V306.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="200.2" y="255.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">71</text>
+<text x="183.9" y="326.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2016–20</text>
+<path d="M242.6,306.0 V81.5 Q242.6,77.5 246.6,77.5 H267.1 Q271.1,77.5 271.1,81.5 V306.0 Z" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="256.8" y="71.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">363</text>
+<path d="M275.1,306.0 V234.3 Q275.1,230.3 279.1,230.3 H299.7 Q303.7,230.3 303.7,234.3 V306.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="289.4" y="224.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">120</text>
+<text x="273.1" y="326.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2020–24</text>
+<path d="M331.8,306.0 V183.8 Q331.8,179.8 335.8,179.8 H356.4 Q360.4,179.8 360.4,183.8 V306.0 Z" fill="var(--btc, #c2571a)" fill-opacity="1"/>
+<text x="346.1" y="173.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">200</text>
+<path d="M364.4,306.0 V185.1 Q364.4,181.1 368.4,181.1 H388.9 Q392.9,181.1 392.9,185.1 V306.0 Z" fill="var(--btc, #c2571a)" fill-opacity="0.4"/>
+<text x="378.7" y="175.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="600" fill="currentColor">198</text>
+<text x="362.4" y="326.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">2024–25</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> each pair of bars is one period. The dark bar counts all transactions. The pale bar leaves out those that moved 10,000 bitcoin or more. Only 2020–24 changes much, from about 363 to about 120.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Period</th><th>Bitcoin moved per bitcoin paid to miners, typical day</th><th>Leaving out transactions of 10,000+ bitcoin</th></tr></thead><tbody><tr><td>2013–16</td><td>38</td><td>37</td></tr><tr><td>2016–20</td><td>73</td><td>71</td></tr><tr><td>2020–24</td><td>363</td><td>120</td></tr><tr><td>2024–25</td><td>200</td><td>198</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/outputs/eras.csv">The Economic Node, table of the four periods</a>. This counts bitcoin in transactions, not people or purchases.</p>
+</figure>
+
+
+
+<h2>The strongest counterargument</h2>
+<p>The bitcoin recorded as moving may say little about buying and selling. Bitcoin can move without changing owners: an exchange shifting its own funds between its wallets is recorded the same way as any other transaction. And the record does not say who received what.</p>
+<p>The number also has two sides. It rises when more bitcoin moves, and it rises when miners are paid less. In bitcoin, the new part of miners' pay fell from 25 to 3.125 per block over the three cuts. In dollars, at each day's price, both sides rose between 2013 and 2025 (<a href="#five-times">figures by year</a>), but those figures don't split the rise into parts.</p>
+<p>So the open question is how much of the rise comes from more bitcoin moving, and how much from changes in miners' pay. The other ways of counting we tried are in <a href="#what-survives">Methods and full results</a>.</p>
+
+<h2>How we measured, in short</h2>
+<p>Take a Bitcoin transaction with two amounts, one large and one small. Part of a transaction often goes back to the sender as change, which is often, but not always, the largest amount. So we set the largest aside and count the rest. A transaction with one amount counts in full. Zero amounts, data-only entries and miners' own pay are left out first.</p>
+<p>Adding up a day's transactions gives the bitcoin recorded as moving. We divide it by what miners were paid that day. We did this for every day from 2013 to December 17, 2025, in four periods. Each period runs from one scheduled cut to the next, except that the first starts on January 1, 2013 and the last is unfinished. The typical day is the middle one when a period's days are ranked, or the average of the middle two.</p>
+<p>The full method is in <a href="#how-we-measured">Methods and full results</a>.</p>
+
+<h2>What we can't tell</h2>
+<p>Three limits matter most:</p>
+<ul>
+<li><b>Who moved any bitcoin, or why.</b> The value recorded as moving can include an owner moving funds between their own wallets. So it is not a measure of payments.</li>
+<li><b>Whether Bitcoin became safer or less safe.</b> Miners' pay is not the cost of an attack, and value recorded as moving is not the value at risk.</li>
+<li><b>Whether it holds on years nobody had seen.</b> While exploring, we looked at a 1-in-100 sample of transactions from every year. In the final run, the rest gave almost the same period figures. But it is a check on the same history, not a test on new years.</li>
+</ul>
+<p>The full list of limits is in <a href="#limits">Methods and full results</a>.</p>
+
+<h2>What comes next</h2>
+<p>A separate check on the four weeks after the test was fixed will be reported on its own, whatever it shows.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>How much of the rise in bitcoin moved per bitcoin of miner pay comes from more bitcoin moving, and how much from lower pay? Within the bitcoin moving, is it more transactions, larger ones, or the same bitcoin moving more often?</li><li>As the new bitcoin paid to miners shrinks, will fees grow enough to keep miners' pay in step with the value that moves?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Does a higher ratio of moved value to miners' pay mean Bitcoin is less safe than it used to be?</h3><p>The study can't tell either way. It compares the value recorded as moving with what miners are paid. How much an attack would cost, and what an attacker could gain, are different questions it doesn't measure.</p></div>
+<div class="qa"><h3>Why was the typical day's ratio lower in 2024–25 than in 2020–24?</h3><p>The study can't say why. The 2020–24 high rested on very large transactions. Leaving out transactions that moved 10,000 bitcoin or more, the four periods rise in order and 2024–25 is the highest.</p></div>
+<div class="qa"><h3>Will this study's numbers change?</h3><p>The archived results, to December 17, 2025, stay as published. A rerun with newer blocks, or the forward check on the four weeks after the test was fixed, would be reported separately as a dated update, with this version kept.</p></div>
+</div>
+
+<!-- where-next -->
+
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h2 class="vh">Methods and full results</h2>
+<h3 id="technical-summary">Technical summary</h3>
+<p>Data: every non-coinbase transaction in blocks of UTC days 2013-01-01 to 2025-12-17, read by a frozen full-chain scan from our own node, as daily totals. Moved value per transaction (definition B): outputs with a positive value that are not data outputs, minus the largest when two or more remain. Daily reward: the sum of the coinbase outputs of the day's blocks (subsidy plus fees claimed). Daily ratio R = moved value ÷ reward. H1: the median R in each era between halvings (E1 2013-01-01 to 2016-07-08, E2 to 2020-05-10, E3 to 2024-04-19, E4 2024-04-20 to 2025-12-17) was 38, 73, 363 and 200; E4/E1 = 5.31 (95% moving-block bootstrap interval 4.27 to 6.77; the smallest meaningful change, set in advance, was a doubling); the order across eras fails at E3 to E4 (3.2% of draws put E4 above E3). Leaving out transactions of 10,000 BTC or more, E3 falls to 120, below E4 (198). H2: change in the log of median R over 180 days before and after the 2016, 2020 and 2024 halvings against 110 placebo dates; only 2020 is above the placebo 90th percentile. H3 (descriptive): transactions whose moved value exceeds six times that day's average reward per block carry 44% (E1), 45% (E2), 92% (E3) and 80% (E4) of moved value. The held-out 99 in 100 transactions reproduce every era median within 0.3% (sampling validation, evidence class C); a forward check on 28 days after the freeze (H4: median R of at least 100) is reported separately.</p>
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Widened, not in steady steps.</b> E4/E1 = 5.31 (95% interval 4.27 to 6.77): size (≥ 2) and uncertainty (interval above 1) pass; order fails at E3 → E4 (only 3.2% of resamples put E4 above E3). E4/E2 = 2.73 (2.48 to 3.11).</p>
+<p><b>Evidence class C.</b> Every era, including the last 12 months, was seen at 1-in-100 in yearly totals and daily figures during exploration; the held-out transactions were never read. For this aggregate time-series claim the held-out run is sampling validation, not confirmation. Only the forward check (H4, the 28 post-freeze days, prediction: median daily ratio at least 100) tests persistence; it is reported separately and never changes H1.</p>
+<p><b>Three judgements, kept apart.</b> <i>Statistical:</i> the E4/E1 interval is far from 1. <i>Economic size:</i> the widening is 5.3 times against a pre-stated doubling, the smallest change set in advance as meaningful. <i>Contribution:</i> see "What this adds to earlier work".</p>
+<h3>Definitions and full results</h3>
+<p>Moved value per transaction (definition B), as implemented in the frozen code: take the outputs with a positive value that are not data (OP_RETURN) outputs; if two or more remain, subtract the largest; if one remains, count it in full; coinbase transactions excluded. <a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/materials/#protocol">The protocol's wording</a>, "spendable outputs", would also count zero-value outputs, so a transaction with one positive and one zero-value output counts in full here but would count zero under that wording. We measured the difference afterwards on the 1-in-100 discovery sample, 2013 to December 17, 2025, without touching the frozen run: fewer than 10 sampled transactions count differently, all in 2013; 2013–16's sampled moved value changes by 2 parts in 100 million; 3 of its 1,285 days change, the largest by 0.002%; no day in the other three eras changes. In the sample checked, the difference is negligible; the full-data run was not repeated with zero-value outputs kept (disclosed). Daily reward: the sum of all coinbase output values of the day's blocks, which is the subsidy plus fees actually claimed. Validation check 2 compared every block with its subsidy plus fees (inputs minus outputs): no block claimed more; across the whole scan from 2010, 1,123 blocks claimed less (28.96 BTC in total, mostly before 2013), and from 2013 on, 241 blocks (18.87 BTC); unclaimed amounts are not counted as reward. The validation also found every day's block and transaction counts complete. Ratio R(d) = moved value / reward, by UTC day. Eras: E1 2013-01-01 to 2016-07-08; E2 2016-07-09 to 2020-05-10; E3 2020-05-11 to 2024-04-19; E4 2024-04-20 to 2025-12-17 (the halving day starts the new era). Uncertainty: moving-block bootstrap of days (28-day overlapping blocks within each era, 2,000 draws, seed 20261218), ratios computed within each draw. The 95% interval is the 2.5th to 97.5th percentile of the ratio computed in each draw (percentile bootstrap). Share of draws in which each era was above the one before: E1 to E2 100%, E2 to E3 100%, E3 to E4 3.2%. Every calendar day had a value, so no days were joined across gaps. One branch of the frozen classification code is broader than the protocol's wording; it was not reached and did not affect the class. This interval describes variation under the specified block-resampling procedure. It does not account for every possible limitation in how moved value or miner reward represents the underlying economic concepts. Definition B is a change heuristic: the largest output is not always change, change is not always the largest output, and transaction structure changes over time; definitions A and C below show how much the level depends on it. Data: every transaction (the 1-in-100 discovery sample and the other 99 in 100, each counted once); the held-out 99 in 100 alone, scaled by 100/99, as sampling validation. The scan ran from 2010 because the same scan served another analysis; only 2013 to December 17, 2025 enters these tests. The held-out comparison (the 99 in 100 transactions never read during exploration, scaled by 100/99) covers all four eras, including 2024–25: its era medians are within 0.3% of the full-data figures, and E4's is 200.0 against 200.3 (−0.14%). A separate validation check, that the discovery sample holds 0.95% to 1.05% of each year's transactions, was coded for the full years 2010 to 2024 only; 2025 (351 days) fell outside it, and its share, computed afterwards, was 0.9989%, inside the band. So the held-out comparison covers 2025, while the sample-share check does not, as coded.</p>
+<div class="tbl"><table><thead><tr><th>Era</th><th>Dates (UTC)</th><th>Days</th><th>Median R, all transactions</th><th>Held-out ×100/99</th></tr></thead><tbody><tr><td>E1</td><td>2013-01-01 to 2016-07-08</td><td>1,285</td><td>37.7</td><td>37.8</td></tr><tr><td>E2</td><td>2016-07-09 to 2020-05-10</td><td>1,402</td><td>73.3</td><td>73.4</td></tr><tr><td>E3</td><td>2020-05-11 to 2024-04-19</td><td>1,440</td><td>362.7</td><td>363.7</td></tr><tr><td>E4</td><td>2024-04-20 to 2025-12-17</td><td>607</td><td>200.3</td><td>200.0</td></tr></tbody></table></div>
+<p><b>H2 (secondary pattern, never causal):</b> change in the log of median R, comparing the 180 days after each halving (the halving day counted as the first day after) with the 180 days before it, against 110 placebo dates (every 30th day from 2013-07-01 to 2025-06-20 at least 180 days from every halving) (90th percentile +0.37): 2016 +0.30 (82nd percentile), 2020 +1.43 (100th percentile, above the largest placebo change, +0.68), 2024 +0.36 (89th percentile). Only 2020 is above the 90th percentile: no consistent step.</p>
+<p><b>H3 (descriptive):</b> share of moved value (and of transactions) in transactions whose moved value exceeds T_k = k × that day's average claimed reward per block. The transaction share is of transactions with at least one counted output. Shares are by era only: the protocol also asked for yearly shares, which the frozen code did not produce (disclosed, not rerun). Because T_k moves with miners' pay, a fall in pay lowers the bar.</p>
+<div class="tbl"><table><thead><tr><th>Era</th><th>Value above T_6</th><th>Transactions above T_6</th><th>Value above T_144</th><th>Transactions above T_144</th></tr></thead><tbody><tr><td>E1</td><td>44%</td><td>0.19%</td><td>6%</td><td>0.0011%</td></tr><tr><td>E2</td><td>45%</td><td>0.09%</td><td>10%</td><td>0.0010%</td></tr><tr><td>E3</td><td>92%</td><td>0.14%</td><td>82%</td><td>0.0113%</td></tr><tr><td>E4</td><td>80%</td><td>0.13%</td><td>34%</td><td>0.0058%</td></tr></tbody></table></div>
+<p><b>Sensitivity analyses (decide nothing; nothing is removed as invalid):</b> all outputs (definition A), simple shapes only (C), means instead of medians, and leaving out transactions of 10,000+ BTC. Only the last changes the order (E3 below E4).</p>
+<div class="tbl"><table><thead><tr><th>Era</th><th>All transactions (B)</th><th>All outputs (A)</th><th>Simple shapes (C)</th><th>Without 10,000+ BTC</th><th>Means</th></tr></thead><tbody><tr><td>E1</td><td>37.7</td><td>265.6</td><td>21.0</td><td>37.0</td><td>43.8</td></tr><tr><td>E2</td><td>73.3</td><td>727.8</td><td>42.9</td><td>71.4</td><td>77.1</td></tr><tr><td>E3</td><td>362.7</td><td>1643.5</td><td>317.1</td><td>120.2</td><td>546.0</td></tr><tr><td>E4</td><td>200.3</td><td>1485.5</td><td>140.7</td><td>198.2</td><td>216.1</td></tr></tbody></table></div>
+<p><b>Dollar levels (secondary, external price):</b> median daily moved value and median daily miner reward per year in US dollars, each at the day's close (<a href="https://bitview.space">Bitview</a>); 2025: $9.7 billion and $47 million. These are two separate medians, not a ratio; the dollar ratio on any day equals the bitcoin ratio, and a ratio of medians is not the median ratio. An exploration figure for 2025 ($6.2 billion, in our unpublished exploration records) came from the 1-in-100 sample scaled up by 100; here the scaled sample's typical day ran lower than the full chain's, a difference that a few very large transactions dominating daily totals could explain; it was not analyzed separately. The full-chain figure replaces it; the run reproduced the exploration's daily sample values exactly on all 5,457 days compared (validation check 5). Days without a <a href="https://bitview.space">Bitview</a> price are left out of the dollar medians.</p>
+
+<h3>What was fixed before the run</h3>
+<ul>
+<li><b>December 17 to 18, 2026:</b> exploration on the 1-in-100 discovery sample, including the recent years (disclosed above).</li>
+<li><b>December 18, 2026, 23:04 UTC:</b> protocol frozen; timestamped on Bitcoin on December 19, 2026, 00:01 UTC, block 980,726 (<a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/materials/#protocol">protocol and manifest</a>).</li>
+<li><b>December 19, 2026:</b> short validation run passed; the frozen analysis ran once through the run gate at 10:08 UTC.</li>
+</ul>
+<h3 id="how-we-measured">What we counted</h3>
+<p class="muted">From here to "Where this came from": the article's fuller text, as it stood before it was shortened, word for word apart from corrections after outside review.</p>
+<p>Each Bitcoin transaction records one or more separate amounts, called <dfn>outputs</dfn>. Bitcoin can move without changing owners: an exchange shifting its own funds between its wallets is recorded the same way as any other transaction. Part of a transaction often goes back to the sender as <dfn>change</dfn>, like change from a banknote, and that change is often, but not always, the largest output. So our rule is: first we drop outputs of zero value and data-only outputs, and leave out the transactions that pay miners; then, when a transaction has two or more outputs left, we set its largest one aside and count the rest; when it has only one, we count it in full. The record does not say who received what, so this is a consistent counting rule, not a way to tell payments from change. Adding up every transaction gives the bitcoin recorded as moving that day.</p>
+<p>The other side is what miners were paid that day: new bitcoin plus the fees they claimed, as recorded in each block. We divide the first total by the second for every day from 2013 to December 17, 2025, and group the days into four periods, each running from one halving to the next, except that the first starts on January 1, 2013 and the last ends on December 17, 2025. For each period we take the typical day: the median daily ratio, the middle one when its days are ranked from the lowest ratio to the highest (with an even number of days, the average of the two middle ones).</p>
+
+<p>That gives two questions to answer. How did the typical day differ between periods? And did the ratio jump unusually around each halving?</p>
+<h3 id="opening-in-full">The opening and summary, in full</h3>
+<p>Bitcoin's public record showed about 38 bitcoin moving for each bitcoin paid to miners on a typical day in 2013–16, and about 200 in 2024–25.</p>
+<p>Bitcoin's public record lets anyone compare two things, day by day: the bitcoin that transactions moved, and the bitcoin paid to <dfn>miners</dfn>, who add each new batch of transactions (a <dfn>block</dfn>) to that record. Miners are paid in newly created bitcoin plus the fees they claim for recording transactions. Roughly every four years a scheduled cut, the <dfn>halving</dfn>, halves the new-bitcoin part of that pay; fees are not cut. So did the value moving on Bitcoin fall behind what miners are paid, keep pace with it, or pull ahead?</p>
+<p><b>On a typical day, bitcoin recorded as moving per bitcoin paid to miners was 5.3 times as high in 2024–25 as in 2013–16; of four periods, 2020–24 was highest.</b></p>
+<ul>
+<li><b>5.3 times as high:</b> on a typical day in 2013–16, about 38 bitcoin were recorded as moving for each bitcoin paid to miners; in 2024–25 (to December 17, 2025), about 200.</li>
+<li><b>A ratio, not a measure of activity or safety:</b> it rises if more bitcoin moves, if miners are paid less, or both. A figure 5.3 times as high does not mean 5.3 times the economic activity, and it doesn't measure how hard Bitcoin is to attack.</li>
+<li><b>Not a steady climb:</b> of the four periods between halvings, 2020–24 was highest, at about 363. Leaving out transactions of 10,000 bitcoin or more brings it to about 120, below 2024–25's 198.</li>
+<li><b>Halvings:</b> of the halvings in 2016, 2020 and 2024, only 2020's was followed by a change larger than around any of 110 other dates compared (the largest of those was +0.68 in log terms, against +1.43).</li>
+</ul>
+<h3 id="five-times">About five times as high, and highest in 2020–24</h3>
+<p>On a typical day in 2013–16, about 38 bitcoin were recorded as moving for each bitcoin miners were paid. In 2016–20 it was about 73, in 2020–24 about 363, and in 2024–25 (to December 17, 2025) about 200. So the 2024–25 typical day was 5.3 times as high as the 2013–16 one, well above the doubling we had set in advance as the smallest change that would matter. Our 95% uncertainty range puts the comparison between 4.3 and 6.8 times. It reflects variation between days, not every limitation of the measure, such as how well the counting rule captures the value it stands for.</p>
+<p>In dollars, both sides rose. At each day's price, miners were paid about $0.5 million on a typical day in 2013 and about $47 million in 2025 (through December 17), while the value recorded as moving on a typical day went from about $11 million to about $9.7 billion (prices from <a href="https://bitview.space">Bitview</a>). These are separate medians over the days with a price in each year, not yearly totals, so the two need not describe the same day: they don't split the ratio into parts, and they don't isolate the effect of price changes. In bitcoin, the new-coin part of miners' pay fell from 25 to 3.125 per block over the three halvings.</p>
+<details class="tbl-d"><summary>Show the numbers by year</summary><div class="tbl"><table><thead><tr><th>Year</th><th>Miners' pay, typical day</th><th>Value moved, typical day</th></tr></thead><tbody><tr><td>2013</td><td>$0.5 million</td><td>$11 million</td></tr><tr><td>2014</td><td>$2.1 million</td><td>$51 million</td></tr><tr><td>2015</td><td>$0.9 million</td><td>$55 million</td></tr><tr><td>2016</td><td>$1.5 million</td><td>$107 million</td></tr><tr><td>2017</td><td>$5.8 million</td><td>$561 million</td></tr><tr><td>2018</td><td>$13.5 million</td><td>$735 million</td></tr><tr><td>2019</td><td>$14.6 million</td><td>$791 million</td></tr><tr><td>2020</td><td>$12.6 million</td><td>$1.9 billion</td></tr><tr><td>2021</td><td>$46.1 million</td><td>$36.2 billion</td></tr><tr><td>2022</td><td>$22.4 million</td><td>$8.8 billion</td></tr><tr><td>2023</td><td>$26.4 million</td><td>$2.7 billion</td></tr><tr><td>2024</td><td>$35.9 million</td><td>$6.2 billion</td></tr><tr><td>2025 (through December 17)</td><td>$46.9 million</td><td>$9.7 billion</td></tr></tbody></table></div></details>
+<h3 id="large-transactions">A peak resting on very large transactions</h3>
+<p>The 2020–24 period stands well above 2024–25, and that depends on very large transactions. When we leave out transactions that moved 10,000 bitcoin or more, 2020–24 falls from about 363 to 120, while 2024–25 barely changes (200 to 198), and the four periods then rise in order. Leaving them out is a check on how concentrated the value is, not a correction: these transactions are recorded on the chain and count in the main result. "Very large" is a size class, not a judgement about what the transactions were for.</p>
+<p>A second size cut-off moves with miners' pay. It is the pay for six blocks, roughly an hour of new blocks, using that day's average pay per block. Transactions whose moved value was above it were fewer than 2 in every 1,000 transactions with any counted output. Yet they carried 92% of the value recorded as moving in 2020–24 and 80% in 2024–25, against 44% in 2013–16. Because this cut-off falls when miners' pay falls, a transaction of the same size can clear it in a later period, so the shares do not compare a fixed size class. This shows where the recorded value sits. It does not show that these were large payments, or that the same coins moved again and again.</p>
+<h3 id="halvings">No regular jumps at halvings</h3>
+<p>Around the three halvings studied, only 2020 was followed by an unusually large change: the change in the typical day's ratio from the half-year before to the half-year after was larger than around any of 110 other dates we compared. The changes around the 2016 and 2024 halvings were within the range seen around those other dates. So the typical day's ratio was higher in the half-year after each halving than in the half-year before, but an unusually large rise followed only one of the three. A comparison like this can show that a change was unusually large; it cannot show what caused it.</p>
+<h3 id="chart-notes">Chart notes in full</h3>
+<p>The chart of the four periods with and without transactions of 10,000 bitcoin or more was first titled "Bitcoin moved per bitcoin paid to miners, typical day in each period", with the line "Periods between halvings (the scheduled cuts to new bitcoin), 2013 to December 17, 2025; 2024–25 is 5.3 times 2013–16". Its note read: Bitcoin recorded as moving on a typical day for each bitcoin paid to miners that day, in each period between halvings, 2013 to December 17, 2025. Full-colour bars count all transactions; faded bars leave out transactions that moved 10,000 bitcoin or more.</p>
+<h3 id="interpretation">What it means</h3>
+<p>The schedule for issuing new bitcoin tells you how the new-coin part of miners' pay shrank. It does not tell you how miners' pay and the value moving on Bitcoin changed relative to each other. Measured directly, the value moving pulled well ahead: on a typical day, about 200 bitcoin moved for each bitcoin paid to miners in 2024–25, against about 38 in 2013–16, with the highest point in between.</p>
+<p>That matters for a long-running argument. Economists have argued that a network like Bitcoin must pay its miners in proportion to the value it protects (<a href="https://www.nber.org/papers/w24717">Budish, 2018</a>). This series is context for that argument, not a test of it: miners' pay is not the cost of an attack, and value recorded as moving is not the value at risk. So it cannot say whether Bitcoin became safer or less safe.</p>
+<p>If you hold or use bitcoin, here is one dated fact: on a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to miners, about five times the 2013–16 figure. It describes the past; it does not forecast fees or what miners will be paid.</p>
+<h3 id="how-sure">How sure are we?</h3>
+<p>We fixed the test, and the size of change that would matter, before the final run. That run counted every transaction from 2013 to December 17, 2025, read from our own copy of Bitcoin's record.</p>
+<p>One limit matters. While exploring, we looked at a 1-in-100 sample of transactions from every one of these years, including the most recent. In the final run, the 99 in 100 transactions we had not looked at gave period figures within 0.3% of the count of all transactions, but it is a check on the same history, not a test on years nobody had seen. A separate check on the four weeks after the test was fixed will be reported on its own, whatever it shows.</p>
+<h3 id="limits">What we can't tell: every limit</h3>
+<p>We can't say who moved any bitcoin, or why. The value recorded as moving can include moves between wallets controlled by the same owner, such as an exchange moving its own funds, so it is not a measure of payments. We also did not look at how soon coins move again once they are recorded; <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/">our study of how many blocks pass before newly recorded coins move again</a> looks at that separately.</p>
+<ul class="notes">
+<li>Moved value is a counting rule (the largest part of each transaction is set aside as change), not spending or economic value.</li>
+<li>Miner reward is not the cost of an attack, and moved value is not the value at risk: no security verdict.</li>
+<li>The 2020–24 peak rests on transactions of 10,000 bitcoin or more; without them the order across periods changes.</li>
+<li>We looked at a 1-in-100 sample of every year before the final run, so the final run checks that sample at full size; it is not a test on data we had never seen.</li>
+<li>The test of the 2020 change found an unusual jump, not a cause.</li>
+<li>Parts of transactions that carry no bitcoin are left out (our plan set in advance would have kept them); on the 1-in-100 sample the difference is negligible; we did not repeat the full run.</li>
+<li>We did not produce a yearly breakdown of shares, only one for each period between halvings.</li>
+</ul>
+<h3 id="where-from">Where this came from</h3>
+<p>This study asked whether what Bitcoin pays its miners kept pace with the value recorded as moving across it. Its open questions are about what widened the gap and whether fees can keep miners' pay in step.</p>
+<h3>What this adds to earlier work</h3>
+<p><a href="https://www.nber.org/papers/w24717">Budish (2018)</a> and <a href="https://conference.nber.org/conf_papers/f204074/f204074.pdf">Budish (2025)</a> set out why a network like Bitcoin must pay its miners in proportion to the value it secures; they work through examples rather than tracking the two sides over time. <a href="https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/">The Cambridge Centre for Alternative Finance (2026)</a> tracks miner revenue against Bitcoin's market value from 2015, finds that ratio stepped down with each halving era, and estimates the cost of a majority attack on one date. <a href="https://medium.com/@nic__carter/its-the-settlement-assurances-stupid-5dcd1c3f4e41">Carter (2019)</a> proposed weighing each transfer against the miner pay that accrues while it waits, with snapshots, and <a href="https://www.lynalden.com/bitcoin-security-modeling/">Alden (2021)</a> set one year's miner revenue against the value settled on the chain in 2020. In the work we read, we found no daily series of miner pay against value moved on the chain with change set aside. This study adds one, 2013 to 2025, from our own node, with a test across halving eras fixed in advance and a check without the largest transfers. It measures value moved, not value at risk or market value, so it sits beside the market-value series rather than replacing it. Our search was not exhaustive, so we do not claim to be first.</p>
+</section>
+</details>
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3 id="data-and-code">Data and code</h3>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/data/results_f12.json">results_f12.json</a> exactly as the frozen analysis wrote it, the <a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/data/RUN.json">run record</a> and the <a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/data/validation.json">validation output</a>.</li>
+<li><b>Code (MIT):</b> two kinds. <a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/materials/#code">The frozen scan and analysis code</a> produced the results, byte for byte as fingerprinted in the <a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/materials/#protocol">timestamped manifest</a>. <a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/code/rebuild.py">The rebuild script</a> only redraws every table and chart from the results file.</li>
+<li><b>Reviews:</b> <a href="/research/has-bitcoins-moved-value-outpaced-what-its-miners-earn/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+<!-- how-to-cite -->
+<h3 id="how-checked">How this was checked</h3>
+<table><tbody>
+<tr><td>Exploration on the 1-in-100 discovery sample</td><td>Done (December 17 to 18, 2026)</td></tr>
+<tr><td>Protocol frozen in a manifest timestamped on Bitcoin</td><td>Done (frozen December 18, 2026; timestamped December 19, 2026, 00:01 UTC)</td></tr>
+<tr><td>Run, once, through the run gate</td><td>Done (December 19, 2026): widened, not in steady steps</td></tr>
+<tr><td>Forward check on 28 post-freeze days (H4)</td><td>Due after January 15, 2027 (reported separately)</td></tr>
+<tr><td>Rebuild of every table and chart from the run output</td><td>Done (December 19, 2026): from the run outputs</td></tr>
+<tr><td>Prior work read and compared</td><td>Done after the run (December 19, 2026)</td></tr>
+<tr><td>Outside AI review, methods and editorial</td><td>Done. Methods review (December 19, 2026): 12 findings, all answered with disclosures or wording changes, no numbers changed. Editorial review (December 20, 2026): 13 findings, all applied. Both reviews, unedited, with our responses, are in the materials below.</td></tr>
+</tbody></table>
+</section>
+</details>
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>

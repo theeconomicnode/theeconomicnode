@@ -1,0 +1,438 @@
+{
+ "id": "F12",
+ "slug": "has-bitcoins-moved-value-outpaced-what-its-miners-earn",
+ "kind": "study",
+ "title": "Has the bitcoin moved outgrown its record-keepers' pay?",
+ "version": "1.0",
+ "date": "2026-12-28",
+ "reader_question": "Has the amount of bitcoin moving kept up with what miners are paid, or pulled ahead?",
+ "question": "From 2013 to December 17, 2025, how did the typical daily ratio of value moved on Bitcoin (change set aside) to the reward paid to miners differ across the four periods between halvings, did it step up at each halving, and how concentrated was the moved value?",
+ "short_answer": "On a typical day in 2024–25, about 200 bitcoin were recorded as moving on Bitcoin for each bitcoin paid to miners, 5.3 times the 2013–16 level of about 38. The rise was not steady: 2020–24 was higher still, about 363, and that high rested on transactions of 10,000 bitcoin or more. The figure compares two recorded totals: it is not a measure of economic activity or of how hard Bitcoin is to attack.",
+ "finding_sentence": "More bitcoin now moves for each bitcoin paid to miners, who add transactions to the record: about 5 times as much as early on.",
+ "does_not_show": "A figure 5.3 times as high does not mean 5.3 times the economic activity, and it doesn't measure how hard Bitcoin is to attack.",
+ "why_it_matters": "Bitcoin's schedule for issuing new bitcoin shows how the new-bitcoin part of miners' pay shrank, but not how that pay compared with the bitcoin moving.",
+ "for_you": "If you hold or use bitcoin, here is one dated fact about the network you rely on. It describes the past; it does not forecast fees or what miners will be paid. On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to miners. In 2013–16 it was about 38.",
+ "discovery": {
+  "number": "Moved vs paid: about 5×",
+  "sentence": "More bitcoin now moves for each bitcoin paid to miners, who add transactions to the record: about 5 times as much as early on."
+ },
+ "quote_line": {
+  "finding": "On a typical day in 2024–25, about 200 bitcoin were recorded as moving on Bitcoin for each bitcoin paid to miners, 5.3 times the 2013–16 figure of about 38; 2020–24 was higher still.",
+  "limit": "A figure 5.3 times as high does not mean 5.3 times the economic activity, and it doesn't measure how hard Bitcoin is to attack."
+ },
+ "at_a_glance": {
+  "question": "From 2013 to December 17, 2025, how did the typical daily ratio of value moved on Bitcoin (change set aside) to the reward paid to miners differ across the four periods between halvings, and did it step up at each halving?",
+  "data": "Every non-coinbase transaction (moved value) and every coinbase transaction (miner reward) in blocks 214,563 to 928,332, UTC days 2013-01-01 to 2025-12-17, read by a full-chain scan from a full node",
+  "sample": "Every UTC day in four eras between halvings: 1,285, 1,402, 1,440 and 607 days",
+  "measure": "R(d) = moved value ÷ miner reward, by UTC day; moved value per transaction = outputs with a positive value that are not data outputs, minus the largest when two or more remain; each era's figure is the median of R(d)",
+  "result": "Median R in 2024–25 ÷ median R in 2013–16 = 5.31 (95% moving-block bootstrap interval 4.27 to 6.77); era medians 38, 73, 363 and 200",
+  "set_in_advance": "The tests, the eras and a doubling as the smallest meaningful change were frozen on December 18, 2026 (23:04 UTC) and timestamped on Bitcoin on December 19, 2026 (00:01 UTC), before the single run on December 19, 2026; every era had been seen in a 1-in-100 sample during exploration, so the run is sampling validation (evidence class C)",
+  "verdicts": [
+   "Size, 2024–25 at least twice 2013–16: pass (5.31)",
+   "Uncertainty, interval above 1: pass",
+   "Order across the four eras: fails at 2020–24 to 2024–25 (3.2% of resamples put 2024–25 above 2020–24)",
+   "Step at halvings: only 2020 is above the 90th percentile of 110 placebo dates",
+   "Outcome: widened, not in steady steps"
+  ],
+  "main_threat": "Moved value is a counting rule (largest output set aside as change), not payments or economic value; the 2020–24 peak rests on transactions of 10,000 BTC or more (about 120 without them, below 2024–25)"
+ },
+ "surprise": {
+  "text": "The 2020–24 period stands well above 2024–25, and that depends on very large transactions.",
+  "chart": "periods.svg"
+ },
+ "counterargument": "Bitcoin can move without changing owners: an exchange shifting its own funds between its wallets is recorded the same way as any other transaction.",
+ "finding_type": "confirmed-narrower",
+ "outcome": "Widened, not in steady steps",
+ "unit": "UTC days (median by era between halvings)",
+ "population": "Every non-coinbase transaction (moved value) and every coinbase transaction (miner reward), 2013-01-01 to 2025-12-17",
+ "period": "2013-01-01 to 2025-12-17",
+ "claim_type": "descriptive",
+ "territory": "Economic constraints",
+ "provenance": {
+  "block_range": [
+   214563,
+   928332
+  ],
+  "block_range_note": "first block of 2013-01-01 and last block of 2025-12-17 by block timestamp (UTC)",
+  "scan_code_sha256": "5d010d50f36ba1c1672c3b76aafe7fc21f3e0c5f963042b759db63edf65a034a",
+  "test_code_sha256": "c6e63158aaab185acb1c0c6824ebc3701a91161349ede59007db4702adf25a80",
+  "results_sha256": "7550b19e65306285e05423e6c8272a8702270ddd335a7daa4360edd28572901d",
+  "run_utc": "2026-12-19T10:08Z"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "691c46a1399a050f4e407f81f779ddb7a1cf4656caa52f6473cfa7ccb135e46e",
+  "manifest": "protocol/MANIFEST-PF12.txt",
+  "manifest_sha256": "8e26535dd1de8d127fda8731d4b718fa47606321300b7cd6434e23af13e6681a",
+  "attested_block": 980726,
+  "timestamped_utc": "2026-12-19T00:01Z"
+ },
+ "freshness_pending": {
+  "reason": "The protocol fixed the period at 2013-01-01 to 2025-12-17 before the run; newer days are reserved for the forward check (H4, 28 days after the December 18, 2026 freeze, reported separately after January 15, 2027).",
+  "needs": "The H4 forward check and any later dated rerun, published as separate updates."
+ },
+ "limitations": [
+  "Moved value is a counting rule (the largest part of each transaction is set aside as change), not spending or economic value.",
+  "Miner reward is not the cost of an attack, and moved value is not the value at risk: no security verdict.",
+  "The 2020–24 peak rests on transactions of 10,000 bitcoin or more; without them the order across periods changes.",
+  "We looked at a 1-in-100 sample of every year before the final run, so the final run checks that sample at full size; it is not a test on data we had never seen.",
+  "The test of the 2020 change found an unusual jump, not a cause.",
+  "Parts of transactions that carry no bitcoin are left out (our plan set in advance would have kept them); on the 1-in-100 sample the difference is negligible; we did not repeat the full run.",
+  "We did not produce a yearly breakdown of shares, only one for each period between halvings."
+ ],
+ "references": [
+  {
+   "citation": "Budish (2018), The Economic Limits of Bitcoin and the Blockchain, NBER Working Paper 24717",
+   "url": "https://www.nber.org/papers/w24717"
+  },
+  {
+   "citation": "Budish (2025), Trust at Scale: The Economic Limits of Cryptocurrencies and Blockchains, Quarterly Journal of Economics 140(1)",
+   "url": "https://conference.nber.org/conf_papers/f204074/f204074.pdf"
+  },
+  {
+   "citation": "Cambridge Centre for Alternative Finance (2026), Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades",
+   "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/"
+  },
+  {
+   "citation": "Carter (2019), It's the settlement assurances, stupid",
+   "url": "https://medium.com/@nic__carter/its-the-settlement-assurances-stupid-5dcd1c3f4e41"
+  },
+  {
+   "citation": "Alden (2021), Bitcoin: Fee-Based Security Modeling",
+   "url": "https://www.lynalden.com/bitcoin-security-modeling/"
+  }
+ ],
+ "keywords": [
+  "miner reward",
+  "security budget",
+  "halving",
+  "value moved",
+  "transaction fees"
+ ],
+ "charts": [
+  {
+   "file": "periods.svg",
+   "figure": "chart-periods",
+   "caption": "On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to Bitcoin's miners, up from 38 in 2013–16.",
+   "alt": "Four periods from 2013 to December 17, 2025, showing how much bitcoin moved on a typical day for every 1 bitcoin miners earned. About 38 moved in 2013–16, about 73 in 2016–20, about 363 in 2020–24, the highest, and about 200 in 2024–25."
+  },
+  {
+   "file": "eras.svg",
+   "figure": "chart-eras",
+   "caption": "Leaving out Bitcoin transactions that moved 10,000 bitcoin or more, the 2020–24 figure falls from about 363 to about 120 bitcoin moved for each bitcoin paid to miners; the other three periods barely change.",
+   "alt": "How much bitcoin moved on a typical day for every 1 bitcoin miners earned, in four periods from 2013 to December 17, 2025. With all transactions, 2020–24 is highest at about 363. Without huge ones of 10,000 bitcoin or more, it falls to about 120, below 2024–25 at about 198. The other periods barely change.",
+   "page_only": true
+  }
+ ],
+ "key_chart": {
+  "file": "periods.svg",
+  "figure": "chart-periods",
+  "caption": "On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to Bitcoin's miners, up from 38 in 2013–16.",
+  "alt": "Four periods from 2013 to December 17, 2025, showing how much bitcoin moved on a typical day for every 1 bitcoin miners earned. About 38 moved in 2013–16, about 73 in 2016–20, about 363 in 2020–24, the highest, and about 200 in 2024–25."
+ },
+ "measures": [
+  "moved-value-per-miner-reward"
+ ],
+ "open_questions": [
+  {
+   "id": "moved-value-ratio-sources",
+   "text": "How much of the rise in bitcoin moved per bitcoin of miner pay comes from more bitcoin moving, and how much from lower pay? Within the bitcoin moving, is it more transactions, larger ones, or the same bitcoin moving more often?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "The ratio rose 5.3-fold; the study does not separate its sources."
+   }
+  },
+  {
+   "id": "fees-keep-pace",
+   "text": "As the new bitcoin paid to miners shrinks, will fees grow enough to keep miners' pay in step with the value that moves?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "The study measures the past ratio, not the fee path ahead."
+   }
+  }
+ ],
+ "what_it_adds": "In the work we read, we found no daily series of miner pay against value moved on the chain with change set aside.",
+ "changelog": [
+  {
+   "date": "2026-12-28",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-19",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-methods-openai-2026-12-19.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-20",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-editorial-openai-2026-12-20.md"
+  },
+  {
+   "reviewer": "independent fact check of the page wording (Claude Opus)",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-22",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/fact-check-page-wording-2026-12-22.md"
+  }
+ ],
+ "prior_work": [
+  {
+   "citation": "Budish (2018), The Economic Limits of Bitcoin and the Blockchain, NBER Working Paper 24717",
+   "status": "read",
+   "how": "full text, read December 17 and 19, 2026",
+   "url": "https://www.nber.org/papers/w24717",
+   "relation": "method",
+   "data": "worked examples",
+   "period": "none (theory)",
+   "finding": "Security spending must scale with the value an attack could gain; flow cost of honest mining against attack value.",
+   "comparison": "Defines the comparison; we measure two observed flows over time, which does not test the argument."
+  },
+  {
+   "citation": "Budish (2025), Trust at Scale: The Economic Limits of Cryptocurrencies and Blockchains, Quarterly Journal of Economics 140(1)",
+   "status": "read",
+   "how": "full text (NBER conference version), read December 17 and 19, 2026",
+   "url": "https://conference.nber.org/conf_papers/f204074/f204074.pdf",
+   "relation": "context",
+   "data": "worked examples",
+   "period": "none (theory)",
+   "finding": "Same equations: security cost against value secured; no series.",
+   "comparison": "Context."
+  },
+  {
+   "citation": "Cambridge Centre for Alternative Finance (2026), Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades",
+   "status": "read",
+   "how": "full text, read December 17 and 19, 2026",
+   "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/",
+   "relation": "context",
+   "data": "miner revenue, market capitalisation, attack-cost model",
+   "period": "2015 to 2026",
+   "finding": "Miner revenue against market value stepped down with each halving era; majority-attack cost estimated on one date.",
+   "comparison": "Nearest series, against market value rather than value moved on the chain; ours sits beside it."
+  },
+  {
+   "citation": "Carter (2019), It's the settlement assurances, stupid",
+   "status": "read",
+   "how": "full text, read December 19, 2026",
+   "url": "https://medium.com/@nic__carter/its-the-settlement-assurances-stupid-5dcd1c3f4e41",
+   "relation": "context",
+   "data": "snapshots of miner revenue",
+   "period": "2019",
+   "finding": "Proposed weighing each transfer against the miner pay that accrues while it waits.",
+   "comparison": "Snapshots; we give a daily series with change set aside."
+  },
+  {
+   "citation": "Alden (2021), Bitcoin: Fee-Based Security Modeling",
+   "status": "read",
+   "how": "full text, read December 19, 2026",
+   "url": "https://www.lynalden.com/bitcoin-security-modeling/",
+   "relation": "agrees",
+   "data": "annual miner revenue and settled value",
+   "period": "2020",
+   "finding": "Set one year's miner revenue against the value settled on the chain.",
+   "comparison": "Agrees in direction; one year, no change adjustment."
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-19",
+  "where": [
+   "prior research check when the study opened (December 18, 2026)",
+   "stage B reading before the freeze (December 17 to 18, 2026)",
+   "final comparison after the run (December 19, 2026)"
+  ],
+  "terms": [
+   "bitcoin security budget miner revenue transaction value",
+   "bitcoin miner revenue relative to value settled",
+   "halving security spending ratio"
+  ],
+  "not_included": [
+   {
+    "citation": "Auer (2019), BIS Working Paper 765",
+    "reason": "full text could not be obtained from this session"
+   },
+   {
+    "citation": "Coin Metrics (2024), Breaking BFT",
+    "reason": "cited via the Cambridge report, not read"
+   }
+  ]
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "All outputs counted (definition A)",
+   "result": "holds",
+   "note": "Level higher; E4 above E1 by a wide margin."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Simple transaction shapes only (definition C)",
+   "result": "holds",
+   "note": "E4 well above E1."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Means instead of medians",
+   "result": "holds",
+   "note": "E4 above E1."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Held-out 99 in 100 transactions only (scaled by 100/99)",
+   "result": "holds",
+   "note": "Every era median within 0.3% of the full figure; E4 −0.14%."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Zero-value outputs kept (protocol wording), measured on the 1-in-100 sample",
+   "result": "holds",
+   "note": "E1 moved value changes by 2 parts in 100 million; no other era changes."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Leaving out transactions of 10,000 BTC or more",
+   "result": "fails",
+   "note": "E3 falls to about 120, below E4 (198): the peak depends on those transactions."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Definitions A and C, means",
+   "result": "holds",
+   "note": "E3 stays above E4."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Other window lengths around halvings",
+   "result": "not tested",
+   "note": "180 days fixed in the protocol."
+  },
+  {
+   "finding": "F4",
+   "alternative": "Cut-off of 144 blocks' reward (about a day) instead of six",
+   "result": "weakens",
+   "note": "Shares 6% (2013–16), 10% (2016–20), 82% (2020–24), 34% (2024–25): the 2020–24 concentration holds; 2024–25 is lower at this cut-off."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The typical-day ratio of moved value to miner reward was 5.31 times as high in 2024–25 as in 2013–16 (95% interval 4.27 to 6.77).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF12 H1 size and uncertainty"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "contradicted",
+   "text": "The ratio did not rise in order across the four periods: 2020–24 (about 363) was above 2024–25 (about 200).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF12 H1 order"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "qualified",
+   "text": "No consistent step at halvings: only the 2020 halving was followed by a change above the 90th percentile of 110 placebo dates.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF12 H2"
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "Transactions whose moved value exceeded six blocks' average reward, under 2 in 1,000 transactions with a counted output, carried 92% of moved value in 2020–24 and 80% in 2024–25, against 44% in 2013–16.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "PF12 H3 (descriptive)"
+   }
+  }
+ ],
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "security budget",
+   "block subsidy and fees"
+  ],
+  "measurement": [
+   "moved value per miner reward",
+   "concentration of moved value"
+  ]
+ },
+ "related": [],
+ "connections": [],
+ "depends_on": [],
+ "mentions": [
+  {
+   "name": "Budish (2018)",
+   "text": [
+    "Budish (2018)",
+    "Budish, 2018"
+   ],
+   "url": "https://www.nber.org/papers/w24717"
+  },
+  {
+   "name": "Budish (2025)",
+   "text": [
+    "Budish (2025)"
+   ],
+   "url": "https://conference.nber.org/conf_papers/f204074/f204074.pdf"
+  },
+  {
+   "name": "Cambridge Centre for Alternative Finance (2026)",
+   "text": [
+    "The Cambridge Centre for Alternative Finance (2026)"
+   ],
+   "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/"
+  },
+  {
+   "name": "Carter (2019)",
+   "text": [
+    "Carter (2019)"
+   ],
+   "url": "https://medium.com/@nic__carter/its-the-settlement-assurances-stupid-5dcd1c3f4e41"
+  },
+  {
+   "name": "Alden (2021)",
+   "text": [
+    "Alden (2021)"
+   ],
+   "url": "https://www.lynalden.com/bitcoin-security-modeling/"
+  },
+  {
+   "name": "Bitview",
+   "text": [
+    "Bitview"
+   ],
+   "url": "https://bitview.space"
+  },
+  {
+   "name": "Six-confirmation study",
+   "text": [
+    "our study of how many blocks pass before newly recorded coins move again"
+   ],
+   "url": "/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/"
+  }
+ ],
+ "search_title": "How much bitcoin moves for each bitcoin miners are paid?",
+ "search_description": "On a typical day in 2024–25, about 200 bitcoin moved on Bitcoin for each bitcoin paid to miners, up from about 38 in 2013–16. Not a steady climb."
+}
