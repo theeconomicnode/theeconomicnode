@@ -510,6 +510,33 @@
     "P2WSH only"
    ],
    "alternatives": []
+  },
+  {
+   "id": "fee-share-to-held-share-ratio-by-coin-size",
+   "name": "Fee share to held share, by coin size",
+   "unit": "ratio",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-24",
+     "definition": "For each calendar year: the share of the year's transaction fees assigned to coins under 0.01 bitcoin, divided by those coins' time-weighted share of all bitcoin held. Each transaction's fee is split across the coins it spends in proportion to their value; held value is counted at the end of every block of the year and averaged over the year's blocks.",
+     "sha256": "50c88c17814a23da5fbb1ffdc5c7a4b543feef9d17318560543e6f21b7734a41",
+     "formula": "R = (fees assigned to coins under 0.01 BTC ÷ all fees) ÷ (time-weighted value held in coins under 0.01 BTC ÷ all value held)",
+     "denominator": "All fees of non-coinbase transactions in the year, and all bitcoin held in unspent coins, averaged over the year's blocks",
+     "spec_sha256": "3e18c311cc745b42378b5e3d00ad8d99d46adb06f50efd9516ea23df1ff7f837"
+    }
+   ],
+   "introduced_by": "bitcoin-do-small-coins-pay-more-than-their-share-of-fees",
+   "coverage": "Every block from 0 to 980,955 (December 20, 2026); table from 2015; five test years 2018, 2020, 2022, 2024 and 2025.",
+   "limitations": "A coin is not an owner and a fee belongs to a transaction; the fee side counts spending while the holding side counts sitting, so the ratio is not a fee bill per person.",
+   "sensitivities": [
+    "equal split of each fee across inputs",
+    "freshly mined coins left out of holdings",
+    "size line at 0.001 or 0.1 bitcoin",
+    "year-end holdings instead of the average",
+    "top 1% of fee-paying blocks dropped"
+   ],
+   "alternatives": []
   }
  ]
 }
