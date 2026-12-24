@@ -5,6 +5,13 @@ big number and one plain line stopped 10 of 12 readers, a text-only post 0.6; di
 
   python3 tools/distribute/postcards.py build [NAME ...]   render every card in distribution/postcards.toml (or only the named ones) and attach it
   python3 tools/distribute/postcards.py check      every card file exists, its numbers are on the published page
+  python3 tools/distribute/postcards.py layout NAME   which picture layouts fit this card's finding, the one to use first
+
+Vary the layout (founder, December 24, 2026: "continue varying chart design as long as it's still clear"; three cards in a row
+were the same two bars). card.py LAYOUTS is the pool of approved layouts; `fits` says which of them can draw a card's
+finding, and a new card takes one that neither of the two carded posts before it (by send time) nor its study's last card
+used, when one fits. check warns on a repeat, and fails for posts due from January 4, 2027 (the cards queued and reviewed
+before the rule are left as they are).
 
 Each [[card]] in distribution/postcards.toml names a queued post (id), its study (slug) and the card's sentence (the post's own
 claim: a plain-sentence card, social voice rule S4); with a `number` and `caveat` it is the older big-number discovery card.
@@ -15,7 +22,7 @@ Bluesky, Nostr and X upload) and to static/social/<name>.png (the public address
 that Instagram and Threads fetch; the site build copies static/), and sets the post's image to it. Figures on a card must be on
 the study's published page (the same rule as bank cards). The founder approves every card in the post pull request.
 """
-import os, re, sys, tomllib
+import datetime as dt, os, re, sys, tomllib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -35,7 +42,7 @@ def spec_of(c):
     import json
     st = json.load(open(os.path.join(sd, 'study.json'), encoding='utf-8'))
     if c.get('picture'):   # a picture card: the post's own numbers as dots or bars (card.py picture_card)
-        return {k: c.get(k) for k in ('title', 'sub', 'picture', 'scale', 'whole', 'total', 'rows', 'limit')} | {
+        return {k: c.get(k) for k in ('title', 'sub', 'picture', 'scale', 'whole', 'total', 'each', 'rows', 'limit')} | {
             'source': c.get('source') or st.get('title') or c['slug'], 'url': f'{SITE}/research/{c["slug"]}/'}
     return {'number': c.get('number'), 'sentence': c['sentence'], 'caveat': c.get('caveat'),
             'title': c.get('title') or st.get('title') or c['slug'], 'version': st.get('version'),
@@ -46,7 +53,7 @@ def problems(c):
     import bank
     E = []
     page = bank.page_text(c['slug'])
-    texts = {k: c.get(k) for k in ('number', 'sentence', 'caveat', 'title', 'sub', 'limit')}
+    texts = {k: c.get(k) for k in ('number', 'sentence', 'caveat', 'title', 'sub', 'limit', 'each')}
     for i, r in enumerate(c.get('rows') or []):
         texts[f'row {i + 1}'] = f'{r.get("label", "")} {r.get("big", "")} {r.get("small", "")}'
     for k, v in texts.items():
@@ -74,6 +81,65 @@ def mismatches(c):
     miss = [n for n in (x.rstrip('.,') for x in fig.findall(big)) if n not in said]
     return [f'{c["id"]}: the card\'s big line has {", ".join(miss)}, which the post\'s first part does not say; a card repeats '
             'the post\'s own claim (PLAYBOOK 7f rule 7)'] if miss else []
+
+
+VARIETY_FROM = '2027-01-04'   # posts due from this day (UTC) fail on a repeated layout; earlier ones only warn
+
+
+def layout_of(c):
+    return c.get('picture') or ('number' if c.get('number') else 'sentence')
+
+
+def fits(c):
+    """The approved layouts (card.py LAYOUTS) that can draw this card's finding, by its shape. A count out of a whole
+    (`whole`, `total`, or already dots) is "parts": dots when it is out of 100 or a small total, or bars or columns with
+    the whole as the scale. Anything else is two to four things, or one thing in two periods, on one scale: bars,
+    columns, or units when every figure is a whole count up to 100."""
+    import card as C
+    rows = c.get('rows') or []
+    vals = [float(r.get('value', 0)) for r in rows]
+    if c.get('total'):
+        opts = ['dots']
+    elif c.get('whole') or c.get('picture') == 'dots':
+        opts = (['dots'] if float(c.get('scale') or 100) == 100 else []) + ['bars', 'columns']
+    else:
+        opts = ['bars', 'columns'] + (['units'] if vals and all(v == int(v) and 1 <= v <= 100 for v in vals) else [])
+    return [k for k in opts if C.LAYOUTS[k]['rows'][0] <= len(rows) <= C.LAYOUTS[k]['rows'][1]]
+
+
+def _due(c):
+    for base in ('queue', 'held'):
+        p = os.path.join(ROOT, 'distribution', base, c['id'], 'post.toml')
+        if os.path.isfile(p):
+            return str(tomllib.load(open(p, 'rb')).get('scheduled') or '')
+    return ''
+
+
+def pick(c, cards=None):
+    """(layouts to choose from, best first; the layouts of the two carded posts sent just before this one; the layout of
+    this study's card before it). Best = fits the finding and was used by none of those; if every fitting layout was,
+    then any but the one straight before."""
+    cards = load() if cards is None else cards
+    when = _due(c)
+    before = sorted(((_due(o), o) for o in cards if o is not c and _due(o) and (not when or _due(o) < when)), key=lambda t: t[0])
+    last2 = [layout_of(o) for _, o in before[-2:]]
+    same = [layout_of(o) for _, o in before if o['slug'] == c['slug']][-1:]
+    opts = fits(c)
+    best = [k for k in opts if k not in last2 + same] or [k for k in opts if k not in last2] or [k for k in opts if k not in last2[-1:]] or opts
+    return best, last2, same
+
+
+def variety(c, cards=None):
+    """('FAIL' or 'warn', message) when a picture card repeats a layout it had no need to repeat; else None."""
+    if not c.get('picture') or _due(c)[:10] < dt.date.today().isoformat():   # nothing already posted is rebuilt
+        return None
+    best, last2, same = pick(c, cards)
+    if c['picture'] in best:
+        return None
+    level = 'FAIL' if _due(c)[:10] >= VARIETY_FROM else 'warn'
+    recent = 'the two cards before it: ' + (', '.join(last2) or 'none') + ("; this study's last card: " + same[0] if same else '')
+    return level, (f'{c["id"]}: picture "{c["picture"]}" repeats a recent layout ({recent}). Use {" or ".join(best)}: vary the '
+                   'layout while it stays clear (founder, December 24, 2026; postcards.py layout NAME)')
 
 
 def attach(post_path, name, alt, url):
@@ -121,13 +187,30 @@ def check():
         for f in (os.path.join(ROOT, 'static', 'social', c['name'] + '.png'),):
             if not os.path.isfile(f):
                 errs.append(f'{c["id"]}: {os.path.relpath(f, ROOT)} is missing; run postcards.py build')
-    for c in load():
+    cards = load()
+    for c in cards:
         for w in mismatches(c):
             print('warn  ' + w)
+        v = variety(c, cards)
+        if v and v[0] == 'FAIL':
+            errs.append(v[1])
+        elif v:
+            print('warn  ' + v[1])
     print('\n'.join(errs) or f'{len(load())} card(s) ok')
     return 1 if errs else 0
 
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
+    if cmd == 'layout' and len(sys.argv) == 3:
+        c = next((c for c in load() if sys.argv[2] in (c['name'], c['id'])), None)
+        if not c:
+            sys.exit(f'no card named {sys.argv[2]} in distribution/postcards.toml')
+        best, last2, same = pick(c)
+        print('fits: ' + ', '.join(fits(c)))
+        print('the two cards before it: ' + (', '.join(last2) or 'none'))
+        if same:
+            print("this study's last card: " + same[0])
+        print('use: ' + (best[0] if best else "no approved layout fits; use the study's shared chart"))
+        sys.exit(0)
     sys.exit(build(sys.argv[2:]) if cmd == 'build' else check() if cmd == 'check' else print(__doc__) or 2)
