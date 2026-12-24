@@ -46,9 +46,8 @@ HAND = {
   'A statement about the order in which one test was run was also corrected. The article was rewritten in shorter sentences, and chart titles, colors and notes were revised.',
   'Wording, charts and added method detail. No number, finding or conclusion changed.'),
  ('bitcoins-six-confirmation-bunching-shrank-to-a-seventh', 1): (
-  'Headline changed from "Bitcoin\'s extra spending at six blocks shrank to a seventh" to "Do Bitcoin transactions still need 6 confirmations?". '
-  'The one-sentence finding now gives the numbers: on Bitcoin in 2015–18, about 26 more hour-old coins were spent per 100 expected; by 2022–25, about 4, '
-  'or close to none on a second way of working it out. The article was rewritten in shorter sentences and a new order, and a new main chart shows the yearly values as plain bars. '
+  'Headline changed from "On Bitcoin, coins an hour old were spent unusually often, then far less so" to "After an hour, was bitcoin spent more often than usual?". '
+  'The one-sentence finding was reworded in plainer terms. The article was rewritten in shorter sentences and a new order, and a new main chart shows the yearly values as plain bars. '
   'The page address is unchanged.', 'Wording, order and chart presentation. No number, finding, period or limit changed.'),
  ('does-anyone-price-in-bitcoin', 'last'): (
   'One sentence was removed from the article: the general remark that the study "says nothing about bitcoin as an investment". The four chart titles now match the titles on the chart images. '

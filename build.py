@@ -391,7 +391,7 @@ def trust_summary():
     if any(r['held_out'] is None for r in t): b = ''
     elif not h: b = ', and so far every study has tested its rules on data we had already explored'
     else: b = f', and {_n(len(h))} of our {_n(n)} studies tested {"its" if len(h) == 1 else "their"} rules on held-out data'
-    return a + b + ' (<a href="/about/#check">the record for each study</a>).'
+    return a + b + ' (<a href="/methods/timestamps/">the dated record</a>).'
 
 def not_yet_in_place():
     """About, "Where things stand": what is not yet in place, derived from the records where it can be (timestamps,
@@ -748,7 +748,7 @@ def podcast_links():
 def podcast_follow():
     if not EPISODES: return ''
     items = ''.join(f'<li><a href="{html.escape(u)}">{t}</a></li>' for t, u in podcast_links())
-    return ('<h2>As a podcast</h2><p>Each publication, read aloud by an AI-generated voice from its published text. '
+    return ('<h2>As a podcast</h2><p>Each study, read aloud by an AI-generated voice from its published text. '
             f'<a href="/podcast/">About the podcast</a>.</p><ul>{items}</ul>')
 
 def podcast_body():
@@ -763,7 +763,7 @@ def podcast_body():
                     f'<audio controls preload="none" src="{e(url)}"><a href="{e(url)}">Download the audio (MP3)</a></audio>'
                     f'<small><a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="{e(url)}">MP3</a></small></li>')
     return ('<h1>Podcast</h1>\n<p class="lede">Our published research, read aloud. Each episode is the full text of one '
-            'study or methods note.</p>\n'
+            'study.</p>\n'
             '<aside class="kind-note" aria-label="About the voice"><p><b>Read by an AI-generated voice.</b> The narrator is '
             '<a href="https://huggingface.co/gradium/phonon-31m-en">Phonon</a>, an open-source text-to-speech model, not a person. '
             'Apart from a fixed opening and closing that say so, every word is the published text, which a human editor approved; '
@@ -1113,8 +1113,8 @@ def timestamps_body():
     rules = readme[readme.find('## Rules'):] if '## Rules' in readme else ''
     return ('<p class="kicker"><a href="/methods/">Methods</a></p><h1>Protocol timestamp record</h1>'
             '<p><b>In short:</b> before we run a test we write the plan down. A timestamp on Bitcoin proves the plan existed by a certain date. When that date is before the test ran, the plan cannot have been written after seeing the results. '
-            'It does not prove the plan was a good one or that the result is true. This table shows, for every plan, whether its timestamp came before or after the test ran, including the cases where it came after.</p>'
-            '<p class="lede">Each test plan we locked in, with three dates: when we locked it, when its first run started, and the date Bitcoin\'s record proves it existed. No date has been changed to look earlier.</p>'
+            'It does not prove the plan was a good one or that the result is true. This table shows, for each plan listed, whether its timestamp came before or after the test ran, including the cases where it came after.</p>'
+            '<p class="lede">The test plans behind our published studies, and the earlier plans we locked in. Each has three dates: when we locked it, when its first run started, and the date Bitcoin\'s record proves it existed. No date has been changed to look earlier.</p>'
             f'<p>{len(rows)} freezes. {e(tally[0].upper() + tally[1:]) if tally else ""}.</p>'
             '<div class="tblwrap" tabindex="0"><table><thead><tr><th>SHA-256</th><th>Frozen (internal, UTC)</th><th>First run (UTC)</th>'
             '<th>Bitcoin block</th><th>Block time (UTC)</th><th>Bitcoin timestamp</th><th>Proof</th><th>Note</th></tr></thead>'
@@ -1378,7 +1378,7 @@ def measures_body():
     out = ['<h1>Measures</h1><p><b>In short:</b> this page holds the exact, technical definition of each thing our studies count, for people who want to check or reuse a number. '
            'For the same words in plain language, use the <a href="/glossary/">glossary</a>.</p>'
            '<p class="lede">Here is every measure our studies use, with its name and definition. Old definitions stay listed when new ones replace them.</p>'
-           '<p>Plain-language versions, with how to cite each one: <a href="/glossary/">TEN operational definitions</a>.</p>']
+           '<p>Plain-language versions, with how to cite each one: <a href="/glossary/">Glossary</a>.</p>']
     for m in MEASURES['measures']:
         users = measure_users(m['id'])
         vers = m['versions']; cur = vers[-1]
@@ -1667,8 +1667,7 @@ def corrections_body():
                 print(f'WARNING: corrections page: {s["slug"]} changelog entry {k} has a "why" no rule in tools/corrections_plain.py recognises: {c.get("why")!r}', file=sys.stderr)
                 why = ''
             items.append(f'<li><div class="cmeta"><b>{long_date(c["date"])}</b> · <span class="ctype">{e(label)}</span>'
-                         + (' · <b class="caff">Affects the conclusion</b>' if c.get('affects_conclusion') else
-                            ('' if k == fr else ' · does not affect the conclusion')) + '</div>'
+                         + ('' if k == fr else ' · <b class="caff">Affects the conclusion</b>' if c.get('affects_conclusion') else ' · does not affect the conclusion') + '</div>'
                          f'<p>{e(ptext)}'
                          + (f' {e(paff)}' if paff and k != fr else '') + '</p>'
                          + (f'<p class="muted">Why: {e(why)}</p>' if why else '') + '</li>')
@@ -2098,7 +2097,7 @@ def register_body():
     else:
         out.append('<p>No corrections to published findings yet. Every revision, with its reason, including changes made before a study was '
                    'first published, is on the <a href="/corrections/">corrections page</a>.</p>')
-    out.append('<p>Research questions under investigation are not listed until their study is published. Our public protocol ledger lists the fingerprint of every protocol we have frozen, with its real dates and whether its Bitcoin timestamp came before or after the run.</p>')
+    out.append('<p>Questions under investigation are listed by question and stage on the <a href="/releases/">research program</a> page. No result appears until a study is published. Our public protocol ledger lists the fingerprint of each published study\'s protocol, with its real dates and whether its Bitcoin timestamp came before or after the run.</p>')
     return '\n'.join(out)
 
 MEDIA_KIT_CSS = ('<style>.mk-study{margin:0 0 30px;padding:0 0 22px;border-bottom:1px solid var(--line)}.mk-study h3{margin:0 0 6px}'
@@ -2362,7 +2361,7 @@ def chartbook_body(ed, eds, home):
            f'<p class="cb-stamp"><b>{e(ed["label"])} edition.</b> Issued {CHARTBOOK.long_date(ed["issued"])}; covers studies published '
            f'through {CHARTBOOK.long_date(ed["cutoff"])}. The December edition grows as each new study publishes; from January, each month\'s edition is issued on the 1st of the next month.</p>',
            '<p>Each chart is shown as its study published it, in the version current on that day: charts here never update '
-           'themselves with newer data. Under each one: when its study was published, the version, and the period its data covers.</p>',
+           'themselves with newer data. Under each one: when its study was published and the period its data covers.</p>',
            f'<p><!-- chartbook-pdf:{ed["id"]} --> '
            + ('<a href="/charts/#chartbook">Latest edition and earlier ones</a> · ' if ed is not eds[0] else '<a href="/charts/#chartbook">Earlier editions</a> · ')
            + '<a href="/charts/">Every chart</a> · <a href="/research/">All research</a> · <a href="/subscribe/">Get new studies by email</a></p>']
@@ -2383,7 +2382,7 @@ def chartbook_body(ed, eds, home):
                        + (f'<figcaption>{e(i["caption"])}</figcaption>' if i['caption'] else '') + '</figure>'
                        + (f'<p><b>What it doesn\'t show.</b> {e(i["limits"])}</p>' if i['limits'] else '')
                        + f'<p class="cb-meta muted">Published {CHARTBOOK.long_date(i["published"])}'
-                       + (f' · Data: {e(USD.rewrite(i["period"]))}' if i['period'] else '')
+                       + (f' · Data: {e(_ym_us(USD.rewrite(i["period"])))}' if i['period'] else '')
                        + (f' · <a href="{i["chart_page"]}">Use this chart</a>' if not i['superseded'] else '') + f'.{later}</p></article>')
         out.append('</section>')
     out.append(f'<p>Free to republish under <a href="{LICENCE_URL}">CC BY 4.0</a> with credit to The Economic Node and a link to the study.</p>')
@@ -2450,7 +2449,7 @@ def chartbook_check():
 PIPELINE_STAGES = [('Exploration', 'First looks at the data to find a question worth testing; nothing is concluded at this stage.'),
                    ('Protocol development', 'The test, its data and its decision rules are being written down.'),
                    ('Frozen', 'The test and its decision rules are locked, with a dated proof on Bitcoin\'s public ledger, before it is run.'),
-                   ('Confirmation', 'The locked test is running on data it has not seen.'),
+                   ('Confirmation', 'The locked test is running, once, as written.'),
                    ('Writing up', 'The result is in and the study page is being written and checked.'),
                    ('Final review', 'Independent reviewers and final checks before release.')]
 
@@ -2492,7 +2491,7 @@ def releases_page():
                 + (qlist(active) if active else '<p class="muted">None listed right now.</p>'))
     body.append('<details class="pipe-key"><summary>What the stages mean</summary><dl>'
                 + ''.join(f'<dt>{e(STAGE_SHOWN.get(n, n))}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
-                '<p>Studies that end without a publishable result are recorded on the <a href="/methods/">methods</a> pages rather than dropped silently.</p></details>')
+                '<p>A study that finds nothing is still published as a study.</p></details>')
     return ({'title': 'Research program', 'path': '/releases/', 'nav': 'research',
              'seo_title': f'Bitcoin and money: our research program | {S["name"]}',
              'description': 'The Bitcoin economics questions we are investigating: published studies, approved releases with dates, and active investigations by stage.'},
@@ -2636,14 +2635,19 @@ def feed_did_json():
 
 MEDIA_KIT_ONE_LINER = ('The Economic Node is an independent research project that uses Bitcoin\'s public record to study how money, '
                        'prices and incentives work. Understanding money through Bitcoin, one finding at a time.')
+def _ym_us(text):
+    """Year-month data periods ("2015-01 to 2026-11") in U.S. form ("January 2015 to November 2026") for display."""
+    return re.sub(r'(?<![\w-])((?:19|20)\d{2})-(0[1-9]|1[0-2])(?![\w-])', lambda m: f'{USD.MONTHS[int(m.group(2)) - 1]} {m.group(1)}', text)
+
+
 MEDIA_KIT_BIO = ('The Economic Node is an independent research project in Bitcoin economics. Each study asks one plain question about money, '
                  'prices or incentives, answers it from Bitcoin\'s public record, and publishes the data and code so anyone can check the result. '
-                 'It has no product to sell and no token. A human editor approves every study before it is published. theeconomicnode.com')
+                 'It does not sell the financial, exchange, custody or analytics products it studies, and it has no token. A human editor approves every study before it is published. theeconomicnode.com')
 MEDIA_KIT_BOILERPLATE = ('The Economic Node is an independent research project that studies Bitcoin as an economic system. '
-                         'It works from the public Bitcoin record, in aggregate, and each study\'s test plan is written down and dated before the test is run. '
+                         'It works from the public Bitcoin record, in aggregate, and each study\'s test plan is written down before the test is run, and a public dated record shows which plans also have a Bitcoin timestamp from before the run. '
                          'Studies that found nothing are published too, with what they can and cannot rule out, and every correction is listed. '
                          'Data are free to reuse (CC0), code is MIT-licensed, and text and charts are CC BY 4.0. The project is self-funded, and the founder holds bitcoin, which we say openly. '
-                         'It sells no products and has no token. theeconomicnode.com/independence/')
+                         'It does not sell the financial, exchange, custody or analytics products it studies, and it has no token. theeconomicnode.com/independence/')
 
 def media_kit_body():
     """The media kit, /media-kit/ (founder approval, Dec 15, 2026): for journalists and writers who want to cover and link to
@@ -2657,7 +2661,7 @@ def media_kit_body():
     mail = S.get('contact_email')
     out = [MEDIA_KIT_CSS, '<h1>Media kit</h1>',
            '<p class="lede">Reporters and writers: find our findings with their limits, charts you may use, and how to credit and contact us.</p>',
-           '<p>Everything here comes from our published studies and is quoted word for word. Each finding links to its study, '
+           '<p>Everything here is taken from our published studies. Each finding links to its study, '
            'which carries the full method, data and limitations.</p>',
            '<h2 id="boilerplate">Copy and paste</h2>',
            '<p>Plain descriptions of The Economic Node, ready to use in a story, a program or a speaker note.</p>',
@@ -2728,8 +2732,8 @@ def media_kit_body():
             'Studies that found nothing are published too, with what they can and cannot rule out, and every correction is listed.</p>',
             '<p><b>Written for curious readers.</b> Each study opens with a plain question and a one-sentence finding, with the limits '
             'that change its reading kept in view. A human editor approves every publication before release.</p>',
-            '<p><b>Easy to check.</b> Each study\'s test plan is written down and dated before the test is run (see the <a href="/methods/timestamps/">dated record of our plans</a>), '
-            'and we publish the aggregate data and the code that recalculate every result. We are not a source of market signals, '
+            '<p><b>Easy to check.</b> Each study\'s test plan is written down before the test is run. The <a href="/methods/timestamps/">dated record of our plans</a> shows which plans also have a Bitcoin timestamp from before the run. '
+            'We publish the aggregate data and the code that recalculate every result. We are not a source of market signals, '
             'not a conventional on-chain analytics firm and not a source of investment advice.</p>',
             '<h2 id="contact">Media inquiries</h2>',
             '<p>Available for media discussions about Bitcoin, money, economics and findings from The Economic Node\'s research. '
