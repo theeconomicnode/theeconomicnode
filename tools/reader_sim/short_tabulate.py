@@ -23,7 +23,8 @@ SHORT_TITLE_KINDS = {'chart_title', 'chart_subtitle', 'chart_search_title', 'stu
 MAX_MISREAD_SHORT = 1
 # Founder, Dec 24, 2026 (card "How much ... from the smallest coins?" and "that standard would be fine for the future"): the question line of an
 # answer page uses search wording that newcomers often cannot picture, so it never blocks: a read below the pass mark is level 'floor'
-# (flagged), provided the page and card under it pass and the fact review has no critical (enforced in comprehension_gate.status).
+# (flagged, at least 1 of 6 must say it back), provided the page and card under it have non-failing records (enforced in
+# comprehension_gate.status); that the page's fact review has no critical is a manual step (NEWCOMER-WRITING.md).
 ANSWER_ASK = 'answer_ask'
 
 
@@ -41,7 +42,7 @@ def level(kind, n, ok, mis):
     titles: 4 of 6 or one misread too many; flagged to the writer, never blocks; founder Dec 21 19:07Z); else 'fail'.
     Titles, subtitles and other short titles stay strict: 5 of 6 and at most one misread (founder 18:36Z)."""
     if passes(kind, n, ok, mis): return 'pass'
-    if kind == ANSWER_ASK and n >= N_MIN: return 'floor'
+    if kind == ANSWER_ASK and n >= N_MIN and ok >= 1: return 'floor'   # at least one reader said it back
     if n < N_MIN or ok <= 3: return 'fail'
     if kind == 'post': return 'floor' if mis == 0 else 'fail'
     if kind in SHORT_TITLE_KINDS: return 'fail'

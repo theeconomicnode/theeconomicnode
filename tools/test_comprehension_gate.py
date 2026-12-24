@@ -162,6 +162,7 @@ class QuestionLineFloor(unittest.TestCase):
     def test_level_is_floor_not_fail(self):
         self.assertEqual(st.level('answer_ask', 6, 1, 5), 'floor')
         self.assertEqual(st.level('answer_ask', 6, 5, 1), 'pass')
+        self.assertEqual(st.level('answer_ask', 6, 0, 6), 'fail')
         self.assertEqual(st.level('study_reader_question', 6, 1, 5), 'fail')   # a study's reader question stays strict
 
     def test_floor_needs_card_and_page_ok(self):
