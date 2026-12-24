@@ -75,6 +75,26 @@ The founder's rule: the graphic is the most interesting part of a post. It shows
 
 - `picture = "dots"`: one or two blocks of 100 dots, `value` of them filled. For "about N of every 100". With `total` (2 to 16) each row is one line of that many dots, for counts such as "8 of 12 years".
 - `picture = "bars"`: up to three bars on one shared scale from zero to `scale`. For two figures that are compared. Set `whole = true` (and `scale = 100`) when the figures are parts of a whole ("of every 100"): a grey track then shows the whole. Otherwise no track is drawn.
+- `picture = "columns"`: the same comparison as upright bars, two to four of them, the figure in words over each and the label under it. Takes `scale` and `whole` as bars do.
+- `picture = "units"`: one small square for each one counted, so "about 74 times a year" is 74 squares. One or two rows, whole figures from 1 to 100, and `each` says what a square is ("Each square is one move a year").
+
+### Layouts: vary them, as long as the picture stays clear (founder, December 24, 2026)
+
+Three cards in a row were the same two bars. The founder's rule, for new graphics and for every study: keep varying the chart design from card to card and from study to study, as long as each one is still clear. The pool of approved layouts is `LAYOUTS` in `card.py`: bars, dots, columns and units. `python3 tools/distribute/postcards.py layout NAME` says which of them fit a card's finding and which to use: one that neither of the two carded posts before it (by send time) nor its study's last card used, when one fits. `postcards.py check` warns on a needless repeat and fails for posts due from January 4, 2027; cards queued and reviewed before the rule stay as they are, and nothing already posted is rebuilt. Every other card rule stands: the finding's own numbers as the picture, one limit line, the fit check, the palette, the article link bottom left.
+
+A layout joins the pool only after six simulated newcomers (`tools/reader_sim/personas.py --n 6`) meet it as a shared picture with no post beside it, on the same sample finding as the bars card, and say it back right with no misread that the layout itself caused; a layout that fails is deleted, not kept for later. The first round (December 24, 2026; sample: amounts of 100 bitcoin or more moved about 74 times a year in 2020–22 and about 17 in 2023–25):
+
+| Layout | Said back right | Misreads the layout caused | Result |
+|---|---|---|---|
+| bars (the control) | 6 of 6 | none | in the pool |
+| columns | 6 of 6 | none | in the pool |
+| units | 6 of 6 | none (one reader first took the squares for bitcoin, then read the key) | in the pool |
+| a sloping line between two periods | 6 of 6 | 3 of 6, in both of two tries: "a steady, gradual slide" (2), "bitcoin going downhill" (1) | dropped |
+| a line through three periods | 5 of 6 | 2 of 6, in both of two tries: read as bitcoin's price rising and crashing | dropped |
+| two dots on one line | 5 of 6 | 1 of 6 read the direction backwards; with two currencies, 2 of 6 read "a range" or "a slider" | dropped |
+| circles sized by area | 6 of 6 | 1 of 6 took circle size for the amount of bitcoin | dropped |
+
+So on a card shared alone, any line reads as a price chart or as a steady trend, and a shape with size reads as an amount of bitcoin. Do not try those again without a new idea for that misread. Readers who turned amounts into owners did so on every layout, the bars included: that comes from the words, and the limit line is what answers it. A finding that no approved layout fits takes the study's shared chart, as before.
 
 Each row has `label`, `value`, `big` (the figure in words, such as "about 22") and `small` (its unit, such as "of every 100");
 `pale = true` draws the earlier or reference row lighter. The card also needs `title` (the finding), `sub` (what was counted)

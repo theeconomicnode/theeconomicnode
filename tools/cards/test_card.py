@@ -67,5 +67,33 @@ class ArticleLink(unittest.TestCase):
         self.assertIn('Source: A study', alt)   # the alt text still names the source: a changed alt would need a new post review
 
 
+class Layouts(unittest.TestCase):
+    """Founder, December 24, 2026: vary the layout while it stays clear. The pool is the layouts that passed the reader test."""
+
+    def test_the_pool(self):
+        self.assertEqual(set(C.LAYOUTS), {'bars', 'dots', 'columns', 'units'})
+        for dropped in ('slope', 'line', 'points', 'circles'):
+            with self.assertRaises(SystemExit):
+                C.picture_card({**BASE, 'picture': dropped, 'scale': 80, 'rows': rows(74, 17)})
+
+    def test_columns_stand_on_one_scale(self):
+        doc, _, alt = C.picture_card({**BASE, 'picture': 'columns', 'scale': 80, 'rows': rows(74, 17, 0)})
+        self.assertIn('height:176px', doc)      # 74 of 80 of the 190px a column can be
+        self.assertIn('height:40px', doc)
+        self.assertIn('height:0px', doc)        # nothing found draws no column
+        self.assertIn('Columns on one scale', alt)
+        with self.assertRaises(SystemExit):
+            C.picture_card({**BASE, 'picture': 'columns', 'scale': 10, 'rows': rows(74, 17)})
+
+    def test_units_draw_one_square_each(self):
+        doc, _, alt = C.picture_card({**BASE, 'picture': 'units', 'each': 'Each square is one move a year', 'rows': rows(74, 17)})
+        self.assertEqual(doc.count('<rect'), 91)
+        self.assertIn('Each square is one move a year', doc)
+        self.assertIn('one for each one counted', alt)
+        for bad in ({'rows': rows(74, 17)}, {'each': 'x', 'rows': rows(2.6, 1)}, {'each': 'x', 'rows': rows(174, 17)}):
+            with self.assertRaises(SystemExit):
+                C.picture_card({**BASE, 'picture': 'units', **bad})
+
+
 if __name__ == '__main__':
     unittest.main()

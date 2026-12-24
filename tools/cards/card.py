@@ -387,11 +387,28 @@ def sentence_card(spec):
     alt = (f'Card from The Economic Node: {spec["sentence"]} Source: {src}.')[:1000]
     return shell(w, h, body), (w, h), alt
 
+# The approved picture layouts (founder, December 24, 2026: "continue varying chart design as long as it's still clear").
+# A layout is in this pool only once six simulated newcomers said back the same sample finding right from the picture
+# alone, with no misread that the layout caused (tools/cards/README.md "Layouts" has the results, and the four forms
+# that were tried and dropped: a sloping line, a line through periods, two dots on a line, circles sized by area).
+# `shapes` are the kinds of finding a layout may draw (postcards.py picks from them):
+#   parts   a count out of a whole ("22 of every 100")      change  the same thing in two periods
+#   groups  two to four things compared
+LAYOUTS = {
+    'bars':    {'rows': (1, 3), 'shapes': ('parts', 'change', 'groups'), 'what': 'bars lying on one scale that starts at zero'},
+    'dots':    {'rows': (1, 2), 'shapes': ('parts',),                    'what': 'blocks of 100 dots (or one row of 2 to 16), some filled'},
+    'columns': {'rows': (2, 4), 'shapes': ('parts', 'change', 'groups'), 'what': 'upright bars on one scale that starts at zero'},
+    'units':   {'rows': (1, 2), 'shapes': ('change', 'groups'),          'what': 'one small square for each one counted, whole counts up to 100'},
+}
+
+
 def picture_card(spec):
     """A card whose main part is a picture of the post's own numbers (founder, Dec 23, 2026: "the graphic should be the
     most interesting part of the post"). 1200x675. The spec: title (the finding, plain words), sub (what is counted),
-    picture "dots" (each row a block of 100 dots, `value` of them filled; or, with `total` 2 to 16, one row of that many dots) or "bars" (each row a bar on one shared scale
-    of 0 to `scale`; with `whole` true the scale is the whole, such as 100 of every 100, and a grey track shows it. Without
+    picture, one of LAYOUTS: "dots" (each row a block of 100 dots, `value` of them filled; or, with `total` 2 to 16, one row
+    of that many dots), "bars" (each row a bar on one shared scale of 0 to `scale`), "columns" (the same, upright) or
+    "units" (one small square for each one counted, whole counts up to 100, with `each` saying what a square is). For
+    bars and columns, `whole` true means the scale is the whole, such as 100 of every 100, and a grey track shows it. Without
     it no track is drawn, so a bar never looks like a part of something it is not: a reader took 11 of 100 on a scale of 15
     for "nearly all"), rows [{label, value, big, small, pale}], limit (the one thing the figures cannot show), source
     (study title, for the alt text) and url (printed bottom left as the article's short address). Every row carries its own label and its figure in words, so the picture works shared alone.
@@ -401,10 +418,11 @@ def picture_card(spec):
         if not spec.get(k):
             sys.exit(f'picture card needs {k}')
     kind, rows = spec['picture'], spec['rows']
-    if kind not in ('dots', 'bars'):
-        sys.exit('picture must be "dots" or "bars"')
-    if not 1 <= len(rows) <= (2 if kind == 'dots' else 3):
-        sys.exit('a picture card shows one or two blocks of dots, or up to three bars')
+    if kind not in LAYOUTS:
+        sys.exit('picture must be one of ' + ', '.join(f'"{k}"' for k in LAYOUTS))
+    lo, hi = LAYOUTS[kind]['rows']
+    if not lo <= len(rows) <= hi:
+        sys.exit(f'a "{kind}" picture takes {lo} to {hi} rows: {LAYOUTS[kind]["what"]}')
     for r in rows:
         for k in ('label', 'value', 'big', 'small'):
             if r.get(k) in (None, ''):
@@ -436,10 +454,34 @@ def picture_card(spec):
                     f'<svg style="flex:none" width="{gw}" height="{gh}" viewBox="0 0 {gw} {gh}" aria-hidden="true">{cells}</svg>'
                     f'<div data-fit="figure" data-min="18" style="flex:1;min-width:0;overflow:hidden;white-space:nowrap;font:400 26px/1.15 {SANS};color:{INK2}"><span style="font-weight:700;font-size:2.4em;line-height:1;color:{INK}">{esc(r["big"])}</span><br>{esc(r["small"])}</div></div>')
     else:
-        scale = float(spec.get('scale') or 0)
+        scale = float(spec.get('scale') or (max(float(r['value']) for r in rows) if kind == 'units' else 0))
         if scale <= 0 or any(not 0 <= float(r['value']) <= scale for r in rows):
-            sys.exit('bars need a scale, and every value between 0 and the scale (one shared scale, starting at zero)')
+            sys.exit(f'{kind} need a scale, and every value between 0 and the scale (one shared scale, starting at zero)')
         track = 480
+    fig = lambda r, px, em: (f'<div data-fit="figure" data-min="18" style="white-space:nowrap;font:400 {px}px/1.15 {SANS};color:{INK2}">'
+                             f'<span style="font-weight:700;font-size:{em}em;line-height:1;color:{INK}">{esc(r["big"])}</span><br>{esc(r["small"])}</div>')
+    if kind == 'columns':     # upright bars on one zero-based scale, the figure in words over each, the label under it
+        top = 190             # the tallest a column can be
+        for r in rows:
+            bh = max(6, round(top * float(r['value']) / scale)) if float(r['value']) > 0 else 0
+            pic += (f'<div style="flex:1 1 0;min-width:0;height:330px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center">'
+                    + fig(r, 23, 2.1) +
+                    f'<div style="flex:none;position:relative;margin-top:8px;width:150px;height:{top if spec.get("whole") else bh}px;background:{SOFT if spec.get("whole") else "transparent"};border-radius:4px 4px 0 0">'
+                    f'<div style="position:absolute;left:0;right:0;bottom:0;height:{bh}px;background:{pale if r.get("pale") else deep};border-radius:4px 4px 0 0"></div></div>'
+                    f'<div style="flex:none;align-self:stretch;border-top:2px solid {INK2};padding-top:8px;height:36px;overflow:hidden">'
+                    f'<span data-fit="row label" style="font:600 27px/1.15 {SANS};color:{INK}">{esc(r["label"])}</span></div></div>')
+        pic = f'<div style="display:flex;height:330px">{pic}</div>'
+    elif kind == 'units':     # one small square for each one counted, so 74 is 74 squares: nothing to read off a scale
+        if any(float(r['value']) != int(float(r['value'])) or not 1 <= float(r['value']) <= 100 for r in rows) or not spec.get('each'):
+            sys.exit('units draw one square for each one counted: whole values from 1 to 100, and `each` saying what one square is')
+        for r in rows:
+            cells = ''.join(f'<rect x="{(i % 25) * 20}" y="{(i // 25) * 20}" width="16" height="16" rx="2" fill="{pale if r.get("pale") else deep}"/>' for i in range(int(float(r['value']))))
+            pic += (f'<div style="display:flex;align-items:center;gap:24px;height:{290 // len(rows)}px">'
+                    f'<div data-fit="row label" style="flex:none;width:230px;font:600 28px/1.15 {SANS};color:{INK}">{esc(r["label"])}</div>'
+                    f'<div style="flex:none;width:496px"><svg style="display:block" width="496" height="{(nlines := -(-int(float(r["value"])) // 25)) * 20 - 4}" viewBox="0 0 496 {nlines * 20 - 4}" aria-hidden="true">{cells}</svg></div>'
+                    f'<div style="flex:1;min-width:0;overflow:hidden">' + fig(r, 24, 2.3) + '</div></div>')
+        pic += f'<div data-fit="key" data-min="18" style="height:36px;overflow:hidden;font:400 21px/36px {SANS};color:{INK2}"><span style="display:inline-block;width:16px;height:16px;border-radius:2px;background:{deep};vertical-align:-1px;margin-right:10px"></span>{esc(spec["each"])}</div>'
+    elif kind == 'bars':
         for r in rows:
             bw = max(6, round(track * float(r['value']) / scale)) if float(r['value']) > 0 else 0   # nothing found draws no bar
             pic += (f'<div style="display:flex;align-items:center;gap:24px;height:{min(140, 330 // len(rows))}px">'
@@ -461,8 +503,9 @@ def picture_card(spec):
   <div style="flex:none">{wordmark(24)}</div>
 </div>"""
     said = '; '.join(f'{r["label"]}: {r["big"]} {r["small"]}' for r in rows)
-    alt = (f'Picture card from The Economic Node. {spec["title"]}. {spec["sub"]}. '
-           + ((f'Rows of {spec["total"]} dots' if spec.get('total') else 'Blocks of 100 dots') if kind == 'dots' else 'Bars on one scale') + f'. {said}. {spec["limit"]} Source: {src}.')[:1000]
+    drawn = {'dots': f'Rows of {spec["total"]} dots' if spec.get('total') else 'Blocks of 100 dots', 'bars': 'Bars on one scale',
+             'columns': 'Columns on one scale', 'units': 'Rows of small squares, one for each one counted'}[kind]
+    alt = (f'Picture card from The Economic Node. {spec["title"]}. {spec["sub"]}. {drawn}. {said}. {spec["limit"]} Source: {src}.')[:1000]
     return shell(w, h, body), (w, h), alt
 
 # ---------- rendering ----------
