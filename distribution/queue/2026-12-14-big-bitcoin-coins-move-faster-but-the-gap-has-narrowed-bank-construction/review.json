@@ -1,97 +1,59 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-construction",
- "post_sha256": "0ab5764ebd1b34df4725348885c1fe377e6ebe2600f6b059ce5c370248b4950a",
+ "post_sha256": "186e03635d5d48482eb01bd5cd674748d09769d0cd96cda612cb5eaac1228a5f",
  "reviewer": "openai",
- "model": "gpt-6.2-sol",
- "date": "2026-12-17",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-24",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "0987076e2d2d3a053a6a07176402eb36557486a2e08435b0ebe7a4e47da643a4",
+ "source_sha256": "d777dd467175c3cf9ee71a5e5931fcc4adc1719c03a70607df6afc9abe7b106a",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0705,
+ "cost_usd": 0.0246,
  "usage": {
-  "prompt_tokens": 20052,
-  "completion_tokens": 3039,
-  "total_tokens": 23091,
+  "prompt_tokens": 34838,
+  "completion_tokens": 2880,
+  "total_tokens": 37718,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 2357,
+   "cache_write_tokens": 9478,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1904,
+   "reasoning_tokens": 2421,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Block publication as written. The study supports the rounded figures for a specific comparison of coin ages, but the posts leave the period and size groups unstated and can be read as explaining how often coins move, which this check did not measure.",
+ "verdict": "The finding is supported, but the card needs its period and average stated. The source citation and claim-table quotation also need correction.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1 opening",
-   "problem": "“The big-vs-small coin gap” and “bitcoin's coin-size gap” assume readers already know which gap is meant. They also use “coin” in the study's special sense without explaining it.",
-   "fix": "Lead with how old small and large pieces of bitcoin were when spent. Explain that a coin here is a separate piece of bitcoin that a later transaction uses up whole."
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“The smallest coins were about 14 times as old when spent as the biggest” gives neither the period nor that the comparison is an average.",
+   "fix": "In 2014–2025, the smallest coins were about 14 times as old, on average, when spent as the biggest."
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Part of the … gap comes from how transactions are built” states a causal interpretation before naming the measure. The check found a smaller age gap when the researchers compared each size using the same mix of transaction kinds; it did not recalculate how often each size was spent.",
-   "fix": "Replace the opening claim with the observed comparison and keep the source's distinction: “A separate check looked at how old coins were when spent, not how often they were spent.”"
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "The card cites “v1.2,” while the supplied page is version 1.3 with a revised title.",
+   "fix": "Source: In 2014–25, big coins were spent more, but less so lately, v1.3."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 numerical finding",
-   "problem": "“From 14 times to 5” and “from about 14 times to about 5” leave out what the ratio compares and when. It compares coins of 1,000–9,999 sats with coins of 100 BTC or more over 2014–2025 as a whole. The averages give more weight to pieces containing more bitcoin; they do not count every piece equally. The result does not apply to every size pair or every period.",
-   "fix": "Name the two size groups and 2014–2025. Say the smallest group was about 14 times as old when spent, on average, and about 5 times as old when compared using the same mix of transaction kinds. Explain that the averages give more weight to pieces containing more bitcoin."
-  },
-  {
-   "id": "F4",
-   "severity": "critical",
-   "rule": 4,
-   "where": "Bluesky and Nostr, part 1 numerical finding",
-   "problem": "“From 14 times to 5” presents rounded figures as exact. The measured ratios were 13.9 and 4.78; the article says “about” before both rounded figures.",
-   "fix": "Use “from about 14 times to about 5”, as the X version does."
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky and Nostr, part 1 threshold",
-   "problem": "“Above our bar of 2” does not say that 2 means twice as old or that the cutoff was set in advance. It can read as a benchmark chosen after seeing the result.",
-   "fix": "Say “still above twice as old, the smallest gap we set in advance as meaningful”, or omit the threshold."
-  },
-  {
-   "id": "F6",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1 use of “spent”",
-   "problem": "“When spent” can sound like a payment to someone else. The check measures pieces of bitcoin being used up in transactions, including transfers between one owner's own wallets.",
-   "fix": "When explaining what a coin is, add that a transaction can use it up even in a transfer between one owner's own wallets."
-  },
-  {
-   "id": "F7",
    "severity": "minor",
-   "rule": 7,
-   "where": "Bluesky and Nostr, part 1",
-   "problem": "Both versions repeat the same wording and link verbatim, beginning “Part of the big-vs-small coin gap”.",
-   "fix": "Lead one version with how old the two sizes were when spent and the other with what changes when each size is compared using the same mix of transaction kinds."
-  },
-  {
-   "id": "F8",
-   "severity": "note",
-   "rule": 4,
-   "where": "Claim table, source quotation",
-   "problem": "“A separate check on how old coins were when spent …” is a paraphrase in quotation marks. The page supports the finding, but it does not contain that sentence verbatim.",
-   "fix": "Label it a paraphrase or quote the page's consecutive sentences beginning “A separate check looked at how old coins were when spent, not how often they were spent.”"
+   "rule": 0,
+   "where": "Claim table",
+   "problem": "The support is presented as a quotation from the page, but combines and rewords separate sentences.",
+   "fix": "Page: “Giving every size the same mix of transaction kinds shrinks that age gap from about 14 times to about 5.” “The age gap is still above the factor of 2 we set in advance as the smallest gap that matters.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The card images were not supplied, so their visible text and its match to the alt text could not be checked."
+ ],
  "responses": {}
 }
