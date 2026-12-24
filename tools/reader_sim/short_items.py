@@ -34,6 +34,13 @@ KINDS = {
     'study_short_answer': "a short answer to the article's question, shown by itself",
     'study_reader_question': 'a question shown on a card or in an email, to invite you to read an article',
     'study_search_title': 'the title of an article in search results',
+    'study_discovery': 'the big number and its one sentence on a shareable picture',
+    'study_does_not_show': 'a sentence saying what an article does not show, seen by itself',
+    'study_limit': 'the first limit of an article, seen by itself (for example in a short video)',
+    'study_why_it_matters': "a sentence saying why an article's finding matters, seen by itself",
+    'study_for_you': 'a sentence saying what an article means for a reader, seen by itself',
+    'study_counterargument': 'the strongest objection to an article finding, seen by itself',
+    'study_search_description': 'the description under an article title in search results',
     'study_30s': 'one bullet of the "In 30 seconds" box of an article',
     'page_lede': 'the opening paragraph of a page',
     'answer_part': 'the short card of an answer about Bitcoin, shared on its own (you see nothing else)',
@@ -104,6 +111,15 @@ def study_items(d, root=ROOT):
                         ('reader_question', 'study_reader_question'), ('search_title', 'study_search_title')):
         # A title and a question are met without the finding beside them; the finding is what they should lead to.
         _item(items, f'{slug}:{field}', kind, meta.get(field), finding if field != 'finding_sentence' else finding)
+    # Every other study.json field that posts, cards, Shorts, the podcast and search reuse word for word (founder, Dec 22).
+    for field, kind in (('does_not_show', 'study_does_not_show'), ('why_it_matters', 'study_why_it_matters'), ('for_you', 'study_for_you'),
+                        ('counterargument', 'study_counterargument'), ('search_description', 'study_search_description')):
+        _item(items, f'{slug}:{field}', kind, meta.get(field), finding)
+    disc = meta.get('discovery') or {}
+    if disc.get('number'):
+        _item(items, f'{slug}:discovery', 'study_discovery', f"{disc['number']}. {disc.get('sentence', '')}", finding)
+    lims = meta.get('limitations') or []
+    if lims: _item(items, f'{slug}:limit:1', 'study_limit', lims[0], finding)
     page = open(os.path.join(d, 'index.html'), encoding='utf-8', errors='ignore').read() if os.path.isfile(os.path.join(d, 'index.html')) else ''
     m = re.search(r'<h2>In 30 seconds</h2>\s*<ul>(.*?)</ul>', page, re.S)
     for i, li in enumerate(re.findall(r'<li>(.*?)</li>', m.group(1), re.S) if m else []):
