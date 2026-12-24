@@ -321,7 +321,8 @@ def moat(root, reg, R):
         days = []
         for f in sorted(glob.glob(os.path.join(d, 'data', '*.csv'))):
             with open(f, newline='', encoding='utf-8') as fh:
-                rows = csv.reader(fh)
+                import itertools
+                rows = csv.reader(itertools.dropwhile(lambda line: line.startswith('#'), fh))   # '#' note lines above the header
                 head = next(rows, [])
                 if not head or head[0].lower() not in ('day', 'date', 'month', 'year'):
                     continue
