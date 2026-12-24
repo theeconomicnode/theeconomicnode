@@ -629,6 +629,18 @@ def link_errors(page):
         errs.append(f'GitHub browse link {m.group(0)[6:80]}…: link the file on this site instead (/research/<slug>/materials/)')
     return errs[:5]
 
+def question_entry_warnings(meta):
+    """Question layer (/questions/): a published study needs its own entry in questions.json or it never appears there.
+    build.py only prints a notice for a missing one, so this check is the reminder. WARN: the entry's public wording
+    still needs the full text chain (fact review, reader gate), so it is not made a hard stop."""
+    qf = os.path.join(ROOT, 'questions.json')
+    if not os.path.isfile(qf): return []
+    slug = meta.get('slug')
+    if slug in (json.load(open(qf, encoding='utf-8')).get('studies') or {}): return []
+    return [f'no entry for {slug} in questions.json, so it will not appear on /questions/ or in the MCP list_questions tool: add id, ask, status, card, found, '
+            'not_established, interpret (AGENTS.md, question layer data) and run them through the text chain in the release pull request']
+
+
 def connection_errors(meta, reg=None):
     """Check 20: connections stated (an empty list means none). Entries starting 'WARN ' are warnings."""
     if 'connections' not in meta:
@@ -1126,6 +1138,8 @@ def main(d):
     if rw: out('WARN', 'related research: ' + '; '.join(rw))
     out('FAIL' if re_ else 'PASS', 'related research' + (': ' + '; '.join(re_[:6]) if re_ else
         f': themes stated, {len(meta.get("related") or [])} typed relation(s)' + (' (none genuinely relate)' if meta.get('related') == [] else '')))
+    qe = question_entry_warnings(meta)
+    out('WARN' if qe else 'PASS', 'question page' + (': ' + qe[0] if qe else ': questions.json has this study\'s question and answer entry'))
     xe = explorer_theme_errors(meta)
     out('FAIL' if xe else 'PASS', 'explorer theme' + (': ' + '; '.join(xe) if xe else f': {json.load(open(os.path.join(ROOT, "explorer-themes.json")))["studies"][meta["slug"]]}'))
     ce = connection_errors(meta)
