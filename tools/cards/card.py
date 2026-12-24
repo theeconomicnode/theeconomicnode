@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = json.load(open(os.path.join(HERE, '..', '..', 'site.json')))
 sys.path.insert(0, os.path.join(HERE, '..'))
 import chart_palette as PALETTE
+import shortlink as SHORTLINK
 
 # Brand: the site's own text colours (static/style.css). Series colours come from the one shared palette
 # (tools/chart_palette.py: fixed order, fixed meanings, all at least 3:1 on white); every line still carries a direct
@@ -239,6 +240,18 @@ def validate(spec):
         if re.search(pat, text, re.I if 'peer' in pat or 'price' in pat else 0): errs.append(why)
     return errs
 
+def article_link(url):
+    """What a card prints bottom left: the address of the article it was drawn from (founder, December 24, 2026: the grey
+    line on every new graphic is a link to the article, not a note). A study page gives its short address,
+    theeconomicnode.com/s/<code> (tools/shortlink.py; build.py short_links() serves the redirect); any other page gives its
+    own address without the scheme. The alt text still names the source by its title."""
+    m = re.fullmatch(re.escape(SITE['base_url']) + r'/research/([^/]+)/?', url or '')
+    if m:
+        code = SHORTLINK.code(m.group(1))
+        if code:
+            return SITE['base_url'].split('://', 1)[1] + f'/s/{code}'
+    return re.sub(r'^https?://', '', url or '').rstrip('/')
+
 def chart_card(spec):
     errs = validate(spec)
     if errs: sys.exit('Spec refused:\n  ' + '\n  '.join(errs))
@@ -251,8 +264,7 @@ def chart_card(spec):
     ch -= drop
     plot = line_chart(spec, cw, ch, k) if spec['chart'] == 'line' else bar_chart(spec, cw, ch, k)
     src = spec['source']
-    src_txt = 'Synthetic example data' if spec['kind'] == 'example' else (
-        f'{src["title"]}' + (f', v{src["version"]}' if src.get('version') else '') + ' · ' + src['url'].replace('https://', ''))
+    src_txt = 'Source: synthetic example data' if spec['kind'] == 'example' else article_link(src['url'])
     stamp = ''
     if spec['kind'] == 'example':
         stamp = (f'<div style="position:absolute;right:72px;top:46px;border:2px solid #b3261e;color:#b3261e;border-radius:6px;'
@@ -267,7 +279,7 @@ def chart_card(spec):
   {boundary}
   <div data-fit="subtitle" data-min="{max(MIN_TYPE[shape], sub_px - 3)}" style="margin-top:10px;font:400 {sub_px}px/1.3 {SANS};color:{INK2};max-height:{round(sub_px * 1.3 * (3 if phone else 2)) + 2}px;overflow:hidden">{esc(spec.get('subtitle', ''))}</div>'''
     foot = (f'<div data-fit="source line" data-min="{max(MIN_TYPE[shape], foot_px - 2)}" style="font:400 {foot_px}px/1.35 {SANS};color:{INK3};max-height:{round(foot_px * 1.35 * (4 if phone else 3)) + 2}px;overflow:hidden">'
-            f'Source: {html.escape(src_txt)}{("<br>" + html.escape(spec["note"])) if spec.get("note") else ""}</div>')
+            f'{html.escape(src_txt)}{("<br>" + html.escape(spec["note"])) if spec.get("note") else ""}</div>')
     if phone:
         body = f'''
 <div style="position:absolute;left:0;top:0;right:0;height:10px;background:{BTC_BRAND}"></div>
@@ -325,7 +337,7 @@ def discovery_card(spec):
     <div class="caveat" style="margin-top:{28 if phone else 16}px;font:400 {cav / sent:.4f}em/1.35 {SANS};color:{INK2}">What it doesn't show: {esc(spec['caveat'])}</div>
   </div>
   <div style="flex:none;margin-top:14px;display:flex;{'flex-direction:column;gap:14px' if phone else 'justify-content:space-between;align-items:flex-end;gap:24px'};border-top:1px solid {LINE};padding-top:14px">
-    <div data-fit="source line" data-min="{max(MIN_TYPE[shape], foot - 2)}" style="font:400 {foot}px/1.35 {SANS};color:{INK3};max-height:{round(foot * 1.35 * (3 if phone else 2)) + 2}px;overflow:hidden">Source: {html.escape(src)}</div>
+    <div data-fit="source line" data-min="{max(MIN_TYPE[shape], foot - 2)}" style="font:400 {foot}px/1.35 {SANS};color:{INK3};max-height:{round(foot * 1.35 * (3 if phone else 2)) + 2}px;overflow:hidden">{html.escape(article_link(spec["url"]))}</div>
     <div style="flex:none">{wordmark(mark)}</div>
   </div>
 </div>'''
@@ -369,7 +381,7 @@ def sentence_card(spec):
   <div style="margin-top:70px;font:650 {size}px/1.18 {SERIF};color:{INK};letter-spacing:-0.01em;text-wrap:balance">{html.escape(spec["sentence"])}</div>
 </div>
 <div style="position:absolute;left:72px;right:72px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:14px">
-  <div style="font:400 19px/1.35 {SANS};color:{INK3}">Source: {html.escape(src)}</div>
+  <div style="font:400 19px/1.35 {SANS};color:{INK3}">{html.escape(article_link(spec["url"]))}</div>
   <div style="flex:none">{wordmark(24)}</div>
 </div>'''
     alt = (f'Card from The Economic Node: {spec["sentence"]} Source: {src}.')[:1000]
@@ -382,7 +394,7 @@ def picture_card(spec):
     of 0 to `scale`; with `whole` true the scale is the whole, such as 100 of every 100, and a grey track shows it. Without
     it no track is drawn, so a bar never looks like a part of something it is not: a reader took 11 of 100 on a scale of 15
     for "nearly all"), rows [{label, value, big, small, pale}], limit (the one thing the figures cannot show), source
-    (study title) and url. Every row carries its own label and its figure in words, so the picture works shared alone.
+    (study title, for the alt text) and url (printed bottom left as the article's short address). Every row carries its own label and its figure in words, so the picture works shared alone.
     In a simulated feed the picture was the most interesting part for 8 to 10 of 12 newcomers, against 0 to 3 for a
     plain-sentence card."""
     for k in ('title', 'sub', 'picture', 'rows', 'limit', 'source', 'url'):
@@ -445,7 +457,7 @@ def picture_card(spec):
 <div id="pic" style="position:absolute;left:64px;right:64px;top:196px;height:330px;overflow:hidden">{pic}</div>
 <div data-fit="limit" data-min="21" style="position:absolute;left:64px;right:64px;top:536px;height:64px;overflow:hidden;font:500 24px/1.3 {SANS};color:{INK}">{esc(spec["limit"])}</div>
 <div style="position:absolute;left:64px;right:64px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:1px solid {LINE};padding-top:12px">
-  <div style="font:400 18px/1.3 {SANS};color:{INK3};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Source: {esc(src)}</div>
+  <div style="font:400 18px/1.3 {SANS};color:{INK3};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(article_link(spec["url"]))}</div>
   <div style="flex:none">{wordmark(24)}</div>
 </div>"""
     said = '; '.join(f'{r["label"]}: {r["big"]} {r["small"]}' for r in rows)
