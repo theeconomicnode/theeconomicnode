@@ -1,21 +1,21 @@
-<!--{"title": "Quick check sample: miners and the difficulty clock", "description": "A sample Quick check review, written on our own published study of whether miners slow down before the difficulty reset.", "path": "/review/sample-quick/", "nav": "about", "seo_title": "Sample Quick check Bitcoin claim review | The Economic Node"}-->
+<!--{"title": "Focused analysis sample: miners and the difficulty reset", "description": "A sample Focused analysis report: a client asks whether miners slow down before the difficulty reset, and by how much. The evidence is our own published study.", "path": "/review/sample-focused/", "nav": "about", "seo_title": "Sample Bitcoin report: miners | The Economic Node"}-->
 <div class="rr">
 <header class="rr-head">
-<p class="rr-org">The Economic Node · Independent Research Review</p>
-<p class="rr-type">Quick check · Sample report · Not a client review</p>
-<p class="rr-intro">This is a Quick-check sample for the Independent Research Review. It reviews one of our own published studies, so it is not a client review. <a href="/review/">See the sizes and how a review works</a>.</p>
-<p class="label rr-cl">Claim reviewed</p>
-<h1>“Taken together, Bitcoin’s miners slow down before the two-weekly difficulty reset, to make mining easier.”</h1>
-<p>Tested as a network-wide average, not for any one miner.</p>
-<p class="rr-meta">Prepared by The Economic Node · Report date December 22, 2026 · Version 1</p>
-<p class="rr-fine">A client review is delivered with the reproduction code, the data extracts and sources, and an optional 30-minute call. Advisory only: not an audit, a certification, an assurance, a rating, or investment, legal, accounting or security advice.</p>
+<p class="rr-org">The Economic Node · Commissioned research</p>
+<p class="rr-type">Focused analysis · Sample report · An example of a commissioned research question</p>
+<p class="rr-intro">An illustrative Focused-analysis report from The Economic Node. It shows what a client receives when they commission a research question. The client and engagement are fictional; the underlying study and its findings are real. <a href="/review/">See the sizes and how an engagement works</a>.</p>
+<p class="label rr-cl">The question a client commissioned</p>
+<h1>Miners as an industry seem to have an incentive to slow down before the difficulty reset. Do they, and if so, by how much?</h1>
+<p>The blockchain records block heights and the times written into blocks, not who mined them or why. We therefore test the network as a whole, not any one miner or group.</p>
+<p class="rr-meta">Prepared by The Economic Node for an illustrative client · Report date December 24, 2026</p>
+<p class="rr-fine">A client report is delivered with the code, the data extracts and sources, and an optional 30-minute call. Commissioned research using publicly available data, including the public blockchain, is published six months after delivery, whatever it finds, and the client is never named. If the client cites or uses the result publicly sooner, we publish it immediately. Not an audit, certification, assurance opinion or rating. Not investment, legal, accounting or security advice.</p>
 </header>
 <h2 id="s-summary">1. Summary</h2>
 <div class="rr-verdicts">
-<div class="rr-v"><p class="label">Does the evidence support the claim?</p><p class="rr-verdict"><strong>Not supported</strong></p><p>On average across the network we found no sign of a slowdown or of later recorded times big enough to matter. This does not show that no miner or group ever did it.</p></div>
-<div class="rr-v"><p class="label">Could we rebuild the number?</p><p class="rr-verdict"><strong>Reproduced exactly</strong></p><p>Rerunning the frozen code on the published block times gave the published results file byte for byte (rerun log kept with the review package). The rebuild from the chain itself was not done here.</p></div>
+<div class="rr-v"><p class="label">What did we find?</p><p class="rr-verdict"><strong>No slowdown big enough to matter on average.</strong></p><p>On average across the network we found no sign of a slowdown or of later recorded times big enough to matter. This does not show that no miner or group ever did it.</p></div>
+<div class="rr-v"><p class="label">What can the blockchain say?</p><p class="rr-verdict"><strong>The network average only</strong></p><p>Block times answer the question for the network as a whole. They cannot show what any one miner or group did. Rerunning the frozen code on the published block times gave the published results file byte for byte; an independent read of the chain was not done here.</p></div>
 </div>
-<p>In short: the claim is that miners slow down together just before the two-weekly reset. The incentive exists, because a slower stretch makes mining easier for every miner. In the 235 stretches we tested, the average last day ran 1.6% slower than the five days before it, after subtracting the same comparison made in the middle of the stretch, and the last block of each stretch was dated 74 seconds later than expected from the gaps on either side of it, after subtracting the same measure averaged over the stretch’s other blocks. We had set 5% and 600 seconds as the smallest effects that would matter.</p>
+<p>In short: the question is whether miners slow down together just before the two-weekly reset. The incentive exists, because a slower stretch makes mining easier for every miner. In the 235 stretches we tested, the average last day ran 1.6% slower than the five days before it, after subtracting the same comparison made in the middle of the stretch, and the last block of each stretch was dated 74 seconds later than expected from the gaps on either side of it, after subtracting the same measure averaged over the stretch’s other blocks. We had set 5% and 600 seconds as the smallest effects that would matter.</p>
 <figure class="rr-fig">
 <svg class="rr-svg" viewBox="0 0 360 200" role="img" aria-label="Two results against the effect sizes set in advance. Last-day pace: 1.6% slower, interval −0.7% to +3.9%, against 5%. Last-block recorded time: 74 seconds later, interval 18 to 132 seconds, against 600 seconds." xmlns="http://www.w3.org/2000/svg">
 <text x="12" y="18" class="t1">Last-day pace against the five days before</text>
@@ -45,11 +45,10 @@
 <figcaption>Dot: estimate. Bar: interval. Dashed line: the smallest effect that would matter, set in advance. Network-wide averages.</figcaption>
 </figure>
 
-<h2 id="s-scope">2. The claim and the agreed scope</h2>
+<h2 id="s-scope">2. The question and the agreed scope</h2>
 <ul>
-<li><strong>Claim.</strong> Miners, taken together, slow the network down before the two-weekly difficulty reset, or write later times into the last block of a stretch, so the next reset makes mining easier. The claim is tested as a network-wide average, not for any one miner.</li>
-<li><strong>Question.</strong> Do blocks near the end of each two-week stretch show a slowdown, or later recorded times, big enough to matter?</li>
-<li><strong>Source.</strong> Our own published study of the question, with its frozen protocol and data. In a client review this is the document or statement you ask us to check.</li>
+<li><strong>Question.</strong> Do blocks near the end of each two-week stretch show a slowdown, or later recorded times, that would make the next difficulty reset easier, and by how much? Tested as a network-wide average, not for any one miner.</li>
+<li><strong>Evidence.</strong> The public blockchain, read by our own published study, with its frozen protocol, code and data. In a real engagement we agree the scope with the client and determine what can be established from public data.</li>
 <li><strong>Period.</strong> December 2009 to late November 2026, every other two-week stretch (235 of the 470 eligible).</li>
 <li><strong>Metric.</strong> The last day’s pace (a day is 144 blocks) against the trend of the five days before it, net of the same comparison in the middle of the stretch; and the gap-based shift in the recorded time of the last block, in seconds: half the difference between the gap into the last block and the gap out of it, minus the same quantity averaged over the stretch’s other blocks.</li>
 </ul>
@@ -61,7 +60,7 @@
 <li><strong>Checked the data package.</strong> It holds block heights and header times, the only two columns the tests use, read from our own node. The rerun log records 979,892 rows with heights 1 to 979,892 in sequence, and the rerun output matches the published results file.</li>
 <li><strong>Reran the frozen code</strong> on the tested half, the even-numbered stretches, and compared the output file with the published one.</li>
 <li><strong>Looked at what the averages could hide</strong>: the figures by group of years, and the half that was explored first.</li>
-<li><strong>Checked the wording</strong> of the published conclusion against the numbers.</li>
+<li><strong>Checked the wording</strong> of the published result against the numbers.</li>
 </ol>
 
 <h2 id="s-found">4. What we found</h2>
@@ -72,11 +71,11 @@
 <p><strong>One group of years looked slower on the last day.</strong> In 2018 to 2021 the last day ran 5.1% slower in the tested half (49 stretches) and 0.8% in the other half, on the same net measure. We did not test that group on its own, so the figure has no interval and is not a finding. It is above the 5% bar only in the tested half, for one group of years.</p>
 <p><strong>The small shift is not a finding about intent.</strong> The tested half leans later by 74 seconds, the other half leans earlier. Mining software or pool conventions at the end of a stretch could produce a small shift without anyone moving a clock.</p>
 
-<h2 id="s-repro">5. Reproduction note</h2>
+<h2 id="s-repro">5. Data and code</h2>
 <ul class="rr-record">
 <li>We reran the frozen script on the published block-time table for the even-numbered stretches. The output matched the published results file byte for byte.</li>
 <li>Both tests came out “ruled out”: the effect is smaller than the size we set as mattering.</li>
-<li>We reran the published package, not an independent rebuild from the chain. In a client review we rebuild the number from public data where it exists and fits the size agreed, and the code and data extracts are delivered with the report.</li>
+<li>We reran the published package, not an independent rebuild from the chain. In a client engagement we deliver the code and data extracts with the report and say where the blockchain cannot answer.</li>
 </ul>
 
 <h2 id="s-cannot">6. What this evidence cannot tell</h2>
@@ -87,13 +86,13 @@
 </ul>
 
 <h2 id="s-next">7. What would test it further</h2>
-<p>A test that follows individual mining pools across the same stretches, set in advance. It needs data on which pool mined each block, which this review did not use.</p>
+<p>A test that follows individual mining pools across the same stretches, set in advance. It needs data on which pool mined each block, which this report did not use.</p>
 
-<h2 id="s-limits">8. Limits of this review</h2>
+<h2 id="s-limits">8. Limits of this report</h2>
 <ul>
 <li>It checks the average across the network, not any one miner.</li>
 <li>The intervals treat each two-week stretch as independent of the others. Both results depend on that.</li>
 <li>It does not test the proposed attack where miners with most of the computing power misdate blocks, or whether a proposed rule change would stop it.</li>
-<li>It is an assessment of the evidence. It is not an audit, a certification, a rating or investment advice.</li>
+<li>It is not an audit, a certification, a rating or investment advice.</li>
 </ul>
 </div>

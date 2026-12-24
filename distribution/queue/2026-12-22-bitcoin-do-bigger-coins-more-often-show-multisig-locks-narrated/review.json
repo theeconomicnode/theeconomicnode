@@ -1,34 +1,43 @@
 {
  "post": "2026-12-22-bitcoin-do-bigger-coins-more-often-show-multisig-locks-narrated",
- "post_sha256": "608129dacb5ee2d0ac6c60748a7821a1cab03a228178af5354515ac47d9a735b",
+ "post_sha256": "3905a0db235652d66e085873d5b40957c6dafca54039e247cb2174698c341cdf",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-22",
+ "date": "2026-12-24",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d596d2f615f06ee7a314857f7107f9b54f0aff65eea19a817665da2920cc5656",
+ "source_sha256": "6928d1a47e0bce83f94888fe4952af0cb17a98e220050236457a8749994ba2b9",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0382,
+ "cost_usd": 0.0375,
  "usage": {
-  "prompt_tokens": 27192,
-  "completion_tokens": 2194,
-  "total_tokens": 29386,
+  "prompt_tokens": 27428,
+  "completion_tokens": 2008,
+  "total_tokens": 29436,
   "prompt_tokens_details": {
-   "cached_tokens": 9396,
+   "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2048,
+   "reasoning_tokens": 1788,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The supplied description and title accurately reflect the study.",
- "findings": [],
+ "verdict": "The figures and qualifications in the description are supported. The video title could state the question more precisely.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube video title",
+   "problem": "“Do bigger Bitcoin coins have locks with more keys?” asks about the number of keys, rather than how often locks named several keys.",
+   "fix": "Do bigger Bitcoin coins more often have a lock that names several keys?"
+  }
+ ],
  "could_not_verify": [
-  "The video and audio were not supplied, so the chart’s source, units, date range and caption cannot be checked on screen, nor can the narration be checked against the study’s wording."
+  "The video itself was not supplied, so its narration, subtitles, duration and chart presentation cannot be checked."
  ],
  "responses": {}
 }

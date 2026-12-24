@@ -19,6 +19,7 @@ studies/<slug>/
   protocol/
     protocol.md            the frozen confirmation protocol
     protocol.md.ots        its OpenTimestamps proof
+    definitions-as-implemented.md   optional, written after publication: how the frozen code defines each measure (no new claims; lists any place the protocol text and the code differ). Studies frozen from Dec 23, 2026 define every measure in protocol.md instead (research repo, process/measure-definitions-and-second-code-check.md)
   reviews/
     <reviewer>-<date>.md   each review, unedited (methods review: tools/review/brief-results.md, required; send it study.json
                            in full, with every chart's alt text and every reusable text, and the page text. The editorial
