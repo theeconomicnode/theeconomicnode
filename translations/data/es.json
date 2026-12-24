@@ -1,0 +1,1196 @@
+{
+ "lang": "es",
+ "source": "/data/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Data",
+   "tr": "Datos de la investigación"
+  },
+  {
+   "kind": "description",
+   "en": "Free CC0 Bitcoin economics datasets for economics and statistics classes: each with its question, every column explained, and Python and R code.",
+   "tr": "Conjuntos de datos CC0 gratuitos sobre la economía de Bitcoin para clases de economía y estadística: pregunta, columnas explicadas y código en Python y R."
+  },
+  {
+   "kind": "text",
+   "en": "Data for teaching and research",
+   "tr": "Datos para la enseñanza y la investigación"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's numbers are here to download for free. Each set answers one plain question about Bitcoin, with every column explained.",
+   "tr": "Los números de cada estudio están aquí para descargarlos gratis. Cada conjunto responde a una pregunta sencilla sobre Bitcoin, con todas las columnas explicadas."
+  },
+  {
+   "kind": "text",
+   "en": "All of it is <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>: use it in lectures, assignments, exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.",
+   "tr": "Todo está bajo <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>: úselo en clases, tareas, exámenes y libros de texto sin pedir permiso. Un enlace al estudio es bienvenido, pero no obligatorio. Los archivos son agregados construidos a partir de la cadena de bloques pública de Bitcoin; la página del estudio explica cómo se hizo cada uno y qué no muestra."
+  },
+  {
+   "kind": "text",
+   "en": "For programs: <a href=\"/data/index.json\">data API</a> (JSON, CSV, a machine-readable description of every file per study (<code>datapackage.json</code>), no key) and the <a href=\"https://pypi.org/project/theeconomicnode/\">Python package</a>. For AI assistants: <a href=\"/ai/\">connect your AI tool</a> to search our studies and read this data.",
+   "tr": "Para programas: <a href=\"/data/index.json\">API de datos</a> (JSON, CSV, una descripción legible por máquina de cada archivo por estudio (<code>datapackage.json</code>), sin clave) y el <a href=\"https://pypi.org/project/theeconomicnode/\">paquete de Python</a>. Para asistentes de IA: <a href=\"/ai/\">conecte su herramienta de IA</a> para buscar en nuestros estudios y leer estos datos."
+  },
+  {
+   "kind": "text",
+   "en": "Every study package is signed. <a href=\"/verify/\">How to check a file came from us</a>.",
+   "tr": "Cada paquete de estudio está firmado. <a href=\"/verify/\">Cómo comprobar que un archivo viene de nosotros</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [En Bitcoin, las monedas pequeñas cargan con muchas más comisiones que valor]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> On Bitcoin, do coins under 0.01 bitcoin carry more than their share of fees?",
+   "tr": "<strong>La pregunta.</strong> En Bitcoin, ¿cargan las monedas de menos de 0.01 bitcoin con más de su parte de las comisiones?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Coins (spent transaction outputs), by value band, with each fee split across the coins its transaction spends in proportion to value; one ratio per calendar year",
+   "tr": "<strong>Qué se mide.</strong> Monedas (salidas de transacción gastadas), por tramo de valor, con cada comisión repartida entre las monedas que gasta su transacción en proporción a su valor; una razón por año natural"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> January 1, 2015 to December 20, 2026",
+   "tr": "<strong>Periodo.</strong> 1 de enero de 2015 to 20 de diciembre de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/shares_by_year.csv\"><code>shares_by_year.csv</code></a>, 12 rows, 6 columns",
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/shares_by_year.csv\"><code>shares_by_year.csv</code></a>, 12 filas, 6 columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Columna"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Significado"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>primary_test_year</code>",
+   "tr": "<code>primary_test_year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>held_share_pct_coins_under_0.01_btc</code>",
+   "tr": "<code>held_share_pct_coins_under_0.01_btc</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee_share_pct_coins_under_0.01_btc</code>",
+   "tr": "<code>fee_share_pct_coins_under_0.01_btc</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>R</code>",
+   "tr": "<code>R</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>fees_share_of_miner_pay_pct</code>",
+   "tr": "<code>fees_share_of_miner_pay_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Preguntas abiertas del estudio</strong>, para que los estudiantes las desarrollen:"
+  },
+  {
+   "kind": "text",
+   "en": "On Bitcoin, how much of the fees assigned to small coins comes from transactions by exchanges and other services that move coins for many people?",
+   "tr": "En Bitcoin, ¿qué parte de las comisiones asignadas a las monedas pequeñas procede de transacciones de casas de cambio y otros servicios que mueven monedas de muchas personas?"
+  },
+  {
+   "kind": "text",
+   "en": "As the new bitcoin issued to miners keeps shrinking, does the share of fees assigned to small coins rise or fall?",
+   "tr": "A medida que el bitcoin nuevo emitido para los mineros sigue reduciéndose, ¿sube o baja la parte de las comisiones asignada a las monedas pequeñas?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Hugging Face</a>. Column notes: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/README.md\">data README</a>. All files: <a href=\"/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/index.json\">data API</a>.",
+   "tr": "También en <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Kaggle</a> (con un cuaderno que reproduce los gráficos del estudio) y <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Hugging Face</a>. Notas de las columnas: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/README.md\">README de los datos</a>. Todos los archivos: <a href=\"/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/index.json\">API de datos</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [¿Tienen las monedas de Bitcoin más grandes bloqueos con más claves?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Do bigger Bitcoin coins more often have a lock that names several keys?",
+   "tr": "<strong>La pregunta.</strong> ¿Tienen las monedas de Bitcoin más grandes con más frecuencia un bloqueo que nombra varias claves?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Inputs of single-input transactions (spends of one coin), by coin size band and period",
+   "tr": "<strong>Qué se mide.</strong> Entradas de transacciones de una sola entrada (monedas gastadas solas), por tramo de tamaño de moneda y periodo"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> January 1, 2013 to December 17, 2025",
+   "tr": "<strong>Periodo.</strong> 1 de enero de 2013 to 17 de diciembre de 2025"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/shares_by_band_and_period.csv\"><code>shares_by_band_and_period.csv</code></a>, 48 rows, 11 columns",
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/shares_by_band_and_period.csv\"><code>shares_by_band_and_period.csv</code></a>, 48 filas, 11 columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Columna"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Significado"
+  },
+  {
+   "kind": "text",
+   "en": "<code>grouping</code>",
+   "tr": "<code>grouping</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>single_input_spends</code>",
+   "tr": "<code>single_input_spends</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>revealing_multisig</code>",
+   "tr": "<code>revealing_multisig</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_pct</code>",
+   "tr": "<code>share_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>taproot_key_path_pct</code>",
+   "tr": "<code>taproot_key_path_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>maximum_possible_pct</code>",
+   "tr": "<code>maximum_possible_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_2of2_pct</code>",
+   "tr": "<code>share_2of2_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_2of3_pct</code>",
+   "tr": "<code>share_2of3_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_other_m_of_n_pct</code>",
+   "tr": "<code>share_other_m_of_n_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Preguntas abiertas del estudio</strong>, para que los estudiantes las desarrollen:"
+  },
+  {
+   "kind": "text",
+   "en": "After a well-publicized Bitcoin theft or wallet flaw, do more coins of a given size get moved into multisig locks, and does the change last?",
+   "tr": "Tras un robo de Bitcoin o un fallo de billetera muy difundidos, ¿se mueven más monedas de un tamaño dado a bloqueos multifirma, y dura el cambio?"
+  },
+  {
+   "kind": "text",
+   "en": "How much of the size pattern in Bitcoin multisig locks comes from exchanges and other services that hold coins for many people?",
+   "tr": "¿Qué parte del patrón por tamaño en los bloqueos multifirma de Bitcoin viene de casas de cambio y otros servicios que tienen monedas de muchas personas?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Hugging Face</a>. Column notes: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/README.md\">data README</a>. All files: <a href=\"/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/index.json\">data API</a>.",
+   "tr": "También en <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Kaggle</a> (con un cuaderno que reproduce los gráficos del estudio) y <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Hugging Face</a>. Notas de las columnas: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/README.md\">README de los datos</a>. Todos los archivos: <a href=\"/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/index.json\">API de datos</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Los mineros de Bitcoin podrían ralentizarlo juntos. ¿Lo hicieron?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Do blocks near the end of two weeks carry later times than they should?",
+   "tr": "<strong>La pregunta.</strong> ¿Llevan los bloques cercanos al final de dos semanas horas más tardías de lo que deberían?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> difficulty periods (2,016 blocks); block header times",
+   "tr": "<strong>Qué se mide.</strong> periodos de dificultad (2016 bloques); horas de la cabecera de los bloques"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> December 30, 2009 to December 12, 2026 (difficulty periods 16 to 485)",
+   "tr": "<strong>Periodo.</strong> 30 de diciembre de 2009 to 12 de diciembre de 2026 (periodos de dificultad 16 a 485)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/periods-f19.csv\"><code>periods-f19.csv</code></a>, 235 rows, 6 columns",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/periods-f19.csv\"><code>periods-f19.csv</code></a>, 235 filas, 6 columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Columna"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Significado"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>first_height</code>",
+   "tr": "<code>first_height</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>D1_log_ratio</code>",
+   "tr": "<code>D1_log_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>D2_seconds</code>",
+   "tr": "<code>D2_seconds</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>last12_log_ratio</code>",
+   "tr": "<code>last12_log_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<code>retarget_ratio</code>",
+   "tr": "<code>retarget_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Véase el README de los datos."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Preguntas abiertas del estudio</strong>, para que los estudiantes las desarrollen:"
+  },
+  {
+   "kind": "text",
+   "en": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
+   "tr": "¿Fijan los pools de minería, individualmente, las horas de sus bloques o sus sellos de tiempo de otra manera en torno al reinicio cada dos semanas, de formas que el promedio de toda la red oculta?"
+  },
+  {
+   "kind": "text",
+   "en": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "tr": "¿Qué produce el pequeño desplazamiento hacia delante en el último sello de tiempo de un periodo: el software de minería, los relojes de los pools u otra cosa?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Hugging Face</a>. Column notes: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/README.md\">data README</a>. All files: <a href=\"/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/index.json\">data API</a>.",
+   "tr": "También en <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Kaggle</a> (con un cuaderno que reproduce los gráficos del estudio) y <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Hugging Face</a>. Notas de las columnas: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/README.md\">README de los datos</a>. Todos los archivos: <a href=\"/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/index.json\">API de datos</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [A veces Bitcoin fue lento. ¿Subieron sus comisiones cuando ocurrió?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> When Bitcoin makes blocks (batches of transactions) less often, do the fees people pay go up?",
+   "tr": "<strong>La pregunta.</strong> Cuando Bitcoin genera bloques (lotes de transacciones) con menos frecuencia, ¿suben las comisiones que paga la gente?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> complete 2,016-block difficulty periods; blocks per day; period median of each block&#x27;s 10th, 50th and 90th percentile fee rate (sats per virtual byte, all transactions); consecutive-period log changes",
+   "tr": "<strong>Qué se mide.</strong> periodos de dificultad completos de 2016 bloques; bloques por día; mediana del periodo de la tasa de comisión de los percentiles 10, 50 y 90 de cada bloque (sats por byte virtual, todas las transacciones); cambios logarítmicos entre periodos consecutivos"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> 2016–2024 (test window); 2025–26 descriptive (fee floor)",
+   "tr": "<strong>Periodo.</strong> 2016–2024 (ventana de prueba); 2025–26 descriptivo (suelo de comisiones)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/periods020.csv\"><code>periods020.csv</code></a>, 462 rows, 11 columns",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/periods020.csv\"><code>periods020.csv</code></a>, 462 filas, 11 columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Columna"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Significado"
+  },
+  {
+   "kind": "text",
+   "en": "<code>e</code>",
+   "tr": "<code>e</code>"
+  },
+  {
+   "kind": "text",
+   "en": "difficulty period number (block height ÷ 2,016)",
+   "tr": "número del periodo de dificultad (altura de bloque ÷ 2016)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>y</code>",
+   "tr": "<code>y</code>"
+  },
+  {
+   "kind": "text",
+   "en": "year (UTC) of the period&#x27;s first block",
+   "tr": "año (UTC) del primer bloque del periodo"
+  },
+  {
+   "kind": "text",
+   "en": "<code>bpd</code>",
+   "tr": "<code>bpd</code>"
+  },
+  {
+   "kind": "text",
+   "en": "blocks per day: 2,015 intervals ÷ the span in days from the first to the last block&#x27;s timestamp",
+   "tr": "bloques por día: 2015 intervalos ÷ la duración en días desde el sello de tiempo del primer bloque hasta el del último"
+  },
+  {
+   "kind": "text",
+   "en": "<code>full</code>",
+   "tr": "<code>full</code>"
+  },
+  {
+   "kind": "text",
+   "en": "share of the period&#x27;s blocks with weight ≥ 3,998,000 WU (primary fullness definition)",
+   "tr": "parte de los bloques del periodo con peso ≥ 3 998 000 WU (definición principal de llenado)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>full_alt</code>",
+   "tr": "<code>full_alt</code>"
+  },
+  {
+   "kind": "text",
+   "en": "share with weight ≥ 3,990,000 WU (sensitivity)",
+   "tr": "parte con peso ≥ 3 990 000 WU (sensibilidad)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>hl</code>",
+   "tr": "<code>hl</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Herfindahl index of the period&#x27;s blocks by mapped mining pool: lower bound (each untagged or unmatched block a separate miner) and upper bound (all of them one miner)",
+   "tr": "índice de Herfindahl de los bloques del periodo por pool de minería asignado: cota inferior (cada bloque sin etiqueta o sin correspondencia es un minero distinto) y cota superior (todos ellos son un solo minero)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>hu</code>",
+   "tr": "<code>hu</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Herfindahl index of the period&#x27;s blocks by mapped mining pool: lower bound (each untagged or unmatched block a separate miner) and upper bound (all of them one miner)",
+   "tr": "índice de Herfindahl de los bloques del periodo por pool de minería asignado: cota inferior (cada bloque sin etiqueta o sin correspondencia es un minero distinto) y cota superior (todos ellos son un solo minero)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>ret</code>",
+   "tr": "<code>ret</code>"
+  },
+  {
+   "kind": "text",
+   "en": "log change in the BTC/USD daily close from the first to the last block&#x27;s day (blank where no price)",
+   "tr": "cambio logarítmico del cierre diario de BTC/USD desde el día del primer bloque hasta el del último (en blanco donde no hay precio)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr10</code>",
+   "tr": "<code>fr10</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "mediana, sobre los bloques del periodo (con al menos dos transacciones), de la tasa de comisión de los percentiles 10, 50 y 90 de cada bloque, sats por byte virtual"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr50</code>",
+   "tr": "<code>fr50</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "mediana, sobre los bloques del periodo (con al menos dos transacciones), de la tasa de comisión de los percentiles 10, 50 y 90 de cada bloque, sats por byte virtual"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr90</code>",
+   "tr": "<code>fr90</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "mediana, sobre los bloques del periodo (con al menos dos transacciones), de la tasa de comisión de los percentiles 10, 50 y 90 de cada bloque, sats por byte virtual"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Preguntas abiertas del estudio</strong>, para que los estudiantes las desarrollen:"
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?",
+   "tr": "Probado en los periodos de 2027, que nadie ha visto aún, ¿siguen subiendo las comisiones cuando los bloques llegan más lentos?"
+  },
+  {
+   "kind": "text",
+   "en": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
+   "tr": "Cuando las comisiones están en el suelo (la tasa más baja vista), ¿cuánto espacio de bloque queda sin usar, y qué ofrecen las transacciones que están por encima?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Hugging Face</a>. Column notes: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/README.md\">data README</a>. All files: <a href=\"/data/when-bitcoin-blocks-come-slower-fees-rise/v1/index.json\">data API</a>.",
+   "tr": "También en <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Kaggle</a> (con un cuaderno que reproduce los gráficos del estudio) y <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Hugging Face</a>. Notas de las columnas: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/README.md\">README de los datos</a>. Todos los archivos: <a href=\"/data/when-bitcoin-blocks-come-slower-fees-rise/v1/index.json\">API de datos</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Las monedas grandes se gastaron más, pero menos en los últimos tiempos]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Were large bitcoin coins spent more often than small ones for twelve years, and still are?",
+   "tr": "<strong>La pregunta.</strong> ¿Se gastaron las monedas grandes de bitcoin con más frecuencia que las pequeñas durante doce años, y se siguen gastando?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more, by size band in sats (b1 1,000–9,999 … b8 100 BTC or more); value and count turnover, mean age at spending",
+   "tr": "<strong>Qué se mide.</strong> salidas de transacción de 1000 sats o más, por tramo de tamaño en sats (b1 1000–9999 … b8 100 BTC o más); rotación en valor y en número, antigüedad media al gastarse"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> flows January 1, 2014 to December 31, 2025 in three periods (2014–19, 2020–22, 2023–25); January 1, 2026 to December 8, 2026 held out",
+   "tr": "<strong>Periodo.</strong> flujos del 1 de enero de 2014 al 31 de diciembre de 2025 en tres periodos (2014–19, 2020–22, 2023–25); del 1 de enero de 2026 al 8 de diciembre de 2026 reservado"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/econ_coins.csv\"><code>econ_coins.csv</code></a>, 53,887 rows, 7 columns",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/econ_coins.csv\"><code>econ_coins.csv</code></a>, 53 887 filas, 7 columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Columna"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Significado"
+  },
+  {
+   "kind": "text",
+   "en": "<code>day</code>",
+   "tr": "<code>day</code>"
+  },
+  {
+   "kind": "text",
+   "en": "UTC date of block time, YYYY-MM-DD",
+   "tr": "fecha UTC de la hora del bloque, AAAA-MM-DD"
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "size band in sats, lower bound included, upper excluded: b0 under 1,000; b1 1,000–9,999; b2 10,000–99,999; b3 100,000–999,999 (0.001 BTC); b4 0.01 BTC; b5 0.1 BTC; b6 1 BTC; b7 10 BTC; b8 100 BTC or more",
+   "tr": "tramo de tamaño en sats, cota inferior incluida y superior excluida: b0 menos de 1000; b1 1000–9999; b2 10 000–99 999; b3 100 000–999 999 (0.001 BTC); b4 0.01 BTC; b5 0.1 BTC; b6 1 BTC; b7 10 BTC; b8 100 BTC o más"
+  },
+  {
+   "kind": "text",
+   "en": "<code>created_n</code>",
+   "tr": "<code>created_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs created that day in the band, and their total value in sats",
+   "tr": "salidas creadas ese día en el tramo, y su valor total en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>created_sats</code>",
+   "tr": "<code>created_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs created that day in the band, and their total value in sats",
+   "tr": "salidas creadas ese día en el tramo, y su valor total en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_age_blocks</code>",
+   "tr": "<code>spent_age_blocks</code>"
+  },
+  {
+   "kind": "text",
+   "en": "sum over those spent outputs of (spending block height − creating block height)",
+   "tr": "suma, sobre esas salidas gastadas, de (altura del bloque que gasta − altura del bloque que crea)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs spent that day that had been created in the band (a spend is assigned to the band of the output it uses up), and their value",
+   "tr": "salidas gastadas ese día que habían sido creadas en el tramo (un gasto se asigna al tramo de la salida que consume), y su valor"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs spent that day that had been created in the band (a spend is assigned to the band of the output it uses up), and their value",
+   "tr": "salidas gastadas ese día que habían sido creadas en el tramo (un gasto se asigna al tramo de la salida que consume), y su valor"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Preguntas abiertas del estudio</strong>, para que los estudiantes las desarrollen:"
+  },
+  {
+   "kind": "text",
+   "en": "Why did so much more bitcoin settle into coins of 0.001 to 1 BTC after 2020?",
+   "tr": "¿Por qué se asentó tanto más bitcoin en monedas de 0.001 a 1 BTC después de 2020?"
+  },
+  {
+   "kind": "text",
+   "en": "Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?",
+   "tr": "¿Se aceleraron las monedas más pequeñas después de 2022 porque las condiciones de comisiones les permitieron moverse, o por cómo se crearon?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Hugging Face</a>. Column notes: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/README.md\">data README</a>. All files: <a href=\"/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/index.json\">data API</a>.",
+   "tr": "También en <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Kaggle</a> (con un cuaderno que reproduce los gráficos del estudio) y <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Hugging Face</a>. Notas de las columnas: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/README.md\">README de los datos</a>. Todos los archivos: <a href=\"/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/index.json\">API de datos</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [¿Se gasta bitcoin más o menos que antes?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Why is less bitcoin spent each year, when small coins are spent more often?",
+   "tr": "<strong>La pregunta.</strong> ¿Por qué se gasta menos bitcoin cada año, cuando las monedas pequeñas se gastan con más frecuencia?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more existing at each calendar-quarter start; value-weighted (sats) and count-weighted spending velocity per year; age bands from creation; size classes under 0.01 BTC, 0.01 to under 1 BTC, 1 BTC or more",
+   "tr": "<strong>Qué se mide.</strong> salidas de transacción de 1000 sats o más existentes al inicio de cada trimestre natural; velocidad de gasto ponderada por valor (sats) y por número, por año; tramos de antigüedad desde la creación; clases de tamaño de menos de 0.01 BTC, de 0.01 a menos de 1 BTC, de 1 BTC o más"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> quarters 2012 to 2026; base 2013–16; early window 2016–17; late window 2023–25; 2020–22 reported; 2026 to December 11 descriptive",
+   "tr": "<strong>Periodo.</strong> trimestres de 2012 a 2026; base 2013–16; ventana temprana 2016–17; ventana tardía 2023–25; 2020–22 informado; 2026 hasta el 11 de diciembre descriptivo"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size.csv\"><code>quarter_age_size.csv</code></a>, 3,500 rows, 9 columns",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size.csv\"><code>quarter_age_size.csv</code></a>, 3500 filas, 9 columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Columna"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Significado"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "el trimestre (UTC); el stock se mide en su primer instante"
+  },
+  {
+   "kind": "text",
+   "en": "<code>quarter</code>",
+   "tr": "<code>quarter</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "el trimestre (UTC); el stock se mide en su primer instante"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_from_years</code>",
+   "tr": "<code>age_from_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "clase de antigüedad al inicio del trimestre, en años de 365.25 días, desde el inicio del subintervalo de creación de la salida: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 o más (mostrado como 8–99)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_to_years</code>",
+   "tr": "<code>age_to_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "clase de antigüedad al inicio del trimestre, en años de 365.25 días, desde el inicio del subintervalo de creación de la salida: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 o más (mostrado como 8–99)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size_group</code>",
+   "tr": "<code>size_group</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the output&#x27;s own value: zero-value; under 1,000 sats (0-2: sats decades 0 to 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, under 0.01 BTC); 0.01 to under 1 BTC (6-7); 1 BTC or more (8+)",
+   "tr": "el valor propio de la salida: valor cero; menos de 1000 sats (0-2: décadas de sats 0 a 2); 1000–9999 sats (3); 10 000–99 999 (4); 100 000–999 999 (5, menos de 0.01 BTC); de 0.01 a menos de 1 BTC (6-7); 1 BTC o más (8+)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_n</code>",
+   "tr": "<code>stock_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "salidas sin gastar de la clase al inicio del trimestre, y su valor en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_sats</code>",
+   "tr": "<code>stock_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "salidas sin gastar de la clase al inicio del trimestre, y su valor en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "de ellas, las salidas gastadas durante el trimestre, y su valor en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "de ellas, las salidas gastadas durante el trimestre, y su valor en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size_loader_corrected.csv\"><code>quarter_age_size_loader_corrected.csv</code></a>, 3,499 rows, 9 columns",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size_loader_corrected.csv\"><code>quarter_age_size_loader_corrected.csv</code></a>, 3499 filas, 9 columnas"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How this file differs:</b> The same aggregate with spends made in 2009 deducted, built from the same bin-level files. Same columns; 3,499 rows (one 2010 Q1 row existed only because of the error). Its stocks no longer exceed scheduled issuance. &quot;Loader-corrected&quot; means only that: the node-level reconciliation of quarter boundaries, previous outputs and the full snapshot (see Validation) is still outstanding.",
+   "tr": "<b>En qué se diferencia este archivo:</b> El mismo agregado con las monedas gastadas en 2009 deducidas, construido a partir de los mismos archivos por intervalos. Mismas columnas; 3499 filas (una fila del primer trimestre de 2010 existía solo por el error). Sus stocks ya no superan la emisión prevista. «Corregido en el cargador» significa solo eso: la conciliación a nivel de nodo de los límites de trimestre, las salidas previas y la instantánea completa (véase Validación) sigue pendiente."
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Columna"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Significado"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "el trimestre (UTC); el stock se mide en su primer instante"
+  },
+  {
+   "kind": "text",
+   "en": "<code>quarter</code>",
+   "tr": "<code>quarter</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "el trimestre (UTC); el stock se mide en su primer instante"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_from_years</code>",
+   "tr": "<code>age_from_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "clase de antigüedad al inicio del trimestre, en años de 365.25 días, desde el inicio del subintervalo de creación de la salida: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 o más (mostrado como 8–99)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_to_years</code>",
+   "tr": "<code>age_to_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "clase de antigüedad al inicio del trimestre, en años de 365.25 días, desde el inicio del subintervalo de creación de la salida: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 o más (mostrado como 8–99)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size_group</code>",
+   "tr": "<code>size_group</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the output&#x27;s own value: zero-value; under 1,000 sats (0-2: sats decades 0 to 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, under 0.01 BTC); 0.01 to under 1 BTC (6-7); 1 BTC or more (8+)",
+   "tr": "el valor propio de la salida: valor cero; menos de 1000 sats (0-2: décadas de sats 0 a 2); 1000–9999 sats (3); 10 000–99 999 (4); 100 000–999 999 (5, menos de 0.01 BTC); de 0.01 a menos de 1 BTC (6-7); 1 BTC o más (8+)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_n</code>",
+   "tr": "<code>stock_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "salidas sin gastar de la clase al inicio del trimestre, y su valor en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_sats</code>",
+   "tr": "<code>stock_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "salidas sin gastar de la clase al inicio del trimestre, y su valor en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "de ellas, las salidas gastadas durante el trimestre, y su valor en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "de ellas, las salidas gastadas durante el trimestre, y su valor en sats"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Preguntas abiertas del estudio</strong>, para que los estudiantes las desarrollen:"
+  },
+  {
+   "kind": "text",
+   "en": "What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?",
+   "tr": "¿Qué tipos de transacciones gastan monedas pequeñas con más frecuencia que antes, y cambian las condiciones de comisiones cuándo se mueven?"
+  },
+  {
+   "kind": "text",
+   "en": "Did spending shift within a coin&#x27;s first year, from its first weeks to its later months?",
+   "tr": "¿Cambió el gasto durante el primer año de una moneda, de sus primeras semanas a sus meses posteriores?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Hugging Face</a>. Column notes: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/README.md\">data README</a>. All files: <a href=\"/data/small-bitcoin-coins-are-spent-more-often/v2/index.json\">data API</a>.",
+   "tr": "También en <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Kaggle</a> (con un cuaderno que reproduce los gráficos del estudio) y <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Hugging Face</a>. Notas de las columnas: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/README.md\">README de los datos</a>. Todos los archivos: <a href=\"/data/small-bitcoin-coins-are-spent-more-often/v2/index.json\">API de datos</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [¿Algo tiene precio en bitcoin, o todo está en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Did small coins in 2025 look priced in dollars, like $20.00, or in bitcoin?",
+   "tr": "<strong>La pregunta.</strong> En 2025, ¿las monedas pequeñas parecían fijadas en dólares, como 20.00 dólares, o en bitcoin?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more (not OP_RETURN, not coinbase), share round in dollars (net of chance) and share that are multiples of 10,000 or 1,000 sats",
+   "tr": "<strong>Qué se mide.</strong> salidas de transacción de 1000 sats o más (no OP_RETURN, no coinbase), parte redonda en dólares (neta del azar) y parte que son múltiplos de 10 000 o 1000 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> August 16, 2010 to December 9, 2026 (blocks 0 to 979,414; 2026 partial)",
+   "tr": "<strong>Periodo.</strong> 16 de agosto de 2010 to 9 de diciembre de 2026 (bloques 0 a 979 414; 2026 parcial)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/data/econ_shape.csv\"><code>econ_shape.csv</code></a>, 68,027 rows, 12 columns",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/data/econ_shape.csv\"><code>econ_shape.csv</code></a>, 68 027 filas, 12 columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Columnas"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Columna"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Significado"
+  },
+  {
+   "kind": "text",
+   "en": "<code>day</code>",
+   "tr": "<code>day</code>"
+  },
+  {
+   "kind": "text",
+   "en": "UTC date, YYYY-MM-DD",
+   "tr": "fecha UTC, AAAA-MM-DD"
+  },
+  {
+   "kind": "text",
+   "en": "<code>shape</code>",
+   "tr": "<code>shape</code>"
+  },
+  {
+   "kind": "text",
+   "en": "transaction shape: simple (1 or 2 outputs, not a consolidation), batch (10 or more outputs), consolidation (1 output from 3 or more inputs), other",
+   "tr": "forma de la transacción: simple (1 o 2 salidas, no una consolidación), por lotes (10 o más salidas), consolidación (1 salida a partir de 3 o más entradas), otra"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size</code>",
+   "tr": "<code>size</code>"
+  },
+  {
+   "kind": "text",
+   "en": "output value at the day&#x27;s USD close: small under $100, mid $100 to $10,000, large over $10,000",
+   "tr": "valor de la salida al cierre en USD del día: pequeña menos de 100 dólares, media de 100 a 10 000 dólares, grande más de 10 000 dólares"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_1000</code>",
+   "tr": "<code>btc_round_1000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "salidas cuya unidad redonda de bitcoin más grande es exactamente esa cantidad de sats (1000; 10 000; 100 000; 1 000 000; 10 000 000; 100 000 000). Las columnas son excluyentes: una salida se cuenta una vez, en su unidad más grande. «Múltiplo de 10 000 sats» es la suma de las columnas desde 10 000 en adelante; «múltiplo de 1000 sats» suma bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_10000</code>",
+   "tr": "<code>btc_round_10000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "salidas cuya unidad redonda de bitcoin más grande es exactamente esa cantidad de sats (1000; 10 000; 100 000; 1 000 000; 10 000 000; 100 000 000). Las columnas son excluyentes: una salida se cuenta una vez, en su unidad más grande. «Múltiplo de 10 000 sats» es la suma de las columnas desde 10 000 en adelante; «múltiplo de 1000 sats» suma bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_100000</code>",
+   "tr": "<code>btc_round_100000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "salidas cuya unidad redonda de bitcoin más grande es exactamente esa cantidad de sats (1000; 10 000; 100 000; 1 000 000; 10 000 000; 100 000 000). Las columnas son excluyentes: una salida se cuenta una vez, en su unidad más grande. «Múltiplo de 10 000 sats» es la suma de las columnas desde 10 000 en adelante; «múltiplo de 1000 sats» suma bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_1000000</code>",
+   "tr": "<code>btc_round_1000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "salidas cuya unidad redonda de bitcoin más grande es exactamente esa cantidad de sats (1000; 10 000; 100 000; 1 000 000; 10 000 000; 100 000 000). Las columnas son excluyentes: una salida se cuenta una vez, en su unidad más grande. «Múltiplo de 10 000 sats» es la suma de las columnas desde 10 000 en adelante; «múltiplo de 1000 sats» suma bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_10000000</code>",
+   "tr": "<code>btc_round_10000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "salidas cuya unidad redonda de bitcoin más grande es exactamente esa cantidad de sats (1000; 10 000; 100 000; 1 000 000; 10 000 000; 100 000 000). Las columnas son excluyentes: una salida se cuenta una vez, en su unidad más grande. «Múltiplo de 10 000 sats» es la suma de las columnas desde 10 000 en adelante; «múltiplo de 1000 sats» suma bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_100000000</code>",
+   "tr": "<code>btc_round_100000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "salidas cuya unidad redonda de bitcoin más grande es exactamente esa cantidad de sats (1000; 10 000; 100 000; 1 000 000; 10 000 000; 100 000 000). Las columnas son excluyentes: una salida se cuenta una vez, en su unidad más grande. «Múltiplo de 10 000 sats» es la suma de las columnas desde 10 000 en adelante; «múltiplo de 1000 sats» suma bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "eligible outputs: 1,000 sats or more, not OP_RETURN, not in a coinbase transaction",
+   "tr": "salidas elegibles: 1000 sats o más, no OP_RETURN, no en una transacción coinbase"
+  },
+  {
+   "kind": "text",
+   "en": "<code>usd_bg</code>",
+   "tr": "<code>usd_bg</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs in the background bands 3–5% away from those levels (about twice as wide), used for the chance correction: net dollar share = (usd_near − usd_bg / 2) / n",
+   "tr": "salidas en los tramos de fondo a un 3–5% de esos niveles (cerca del doble de anchos), usadas para la corrección por azar: parte neta en dólares = (usd_near − usd_bg / 2) / n"
+  },
+  {
+   "kind": "text",
+   "en": "<code>usd_near</code>",
+   "tr": "<code>usd_near</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day&#x27;s close, from $0.50",
+   "tr": "salidas dentro de ±1% (log-simétrico) de 1, 2, 2.5 o 5 × 10ⁿ dólares al cierre del día, desde 0.50 dólares"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Preguntas abiertas del estudio</strong>, para que los estudiantes las desarrollen:"
+  },
+  {
+   "kind": "text",
+   "en": "Does a bitcoin rounding test that scales with the amount tell the same story?",
+   "tr": "¿Cuenta la misma historia una prueba de redondeo en bitcoin que escala con el importe?"
+  },
+  {
+   "kind": "text",
+   "en": "Do recurring payments stay fixed in dollars or in bitcoin?",
+   "tr": "¿Los pagos recurrentes se mantienen fijos en dólares o en bitcoin?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Hugging Face</a>. Column notes: <a href=\"/research/does-anyone-price-in-bitcoin/data/README.md\">data README</a>. All files: <a href=\"/data/does-anyone-price-in-bitcoin/v1/index.json\">data API</a>.",
+   "tr": "También en <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Kaggle</a> (con un cuaderno que reproduce los gráficos del estudio) y <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Hugging Face</a>. Notas de las columnas: <a href=\"/research/does-anyone-price-in-bitcoin/data/README.md\">README de los datos</a>. Todos los archivos: <a href=\"/data/does-anyone-price-in-bitcoin/v1/index.json\">API de datos</a>."
+  }
+ ]
+}
