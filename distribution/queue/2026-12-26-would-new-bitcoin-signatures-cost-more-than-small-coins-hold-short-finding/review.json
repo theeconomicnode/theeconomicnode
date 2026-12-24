@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-short-finding",
+ "post_sha256": "dd13e5e7fa39e7430f1f75ca1b48b3deb180200adbf278d464f8f6cc136284a0",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-24",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "760be6a669fa1901df32d7b60c4b2efc2b1fd1412290d17c53b6c2e082eb8506",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.007,
+ "usage": {
+  "prompt_tokens": 30248,
+  "completion_tokens": 7877,
+  "total_tokens": 38125,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5432,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The description matches the study, but the finding and title use unexplained technical language.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube description and video alt text",
+   "problem": "“transaction” and “new signature” are unexplained for a newcomer.",
+   "fix": "Use “include when moving bitcoin” and “new proof that a coin may be spent.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“Would new Bitcoin signatures cost more than tiny coins hold?” uses “signatures” without explaining what they do.",
+   "fix": "Use: “Could new proof that a Bitcoin coin may be spent cost more than it holds?”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube description",
+   "problem": "“In a model” opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with “Think of postage.”"
+  }
+ ],
+ "could_not_verify": [
+  "The video itself was not supplied, so its narration, subtitles and chart presentation cannot be checked."
+ ],
+ "responses": {}
+}

@@ -1,0 +1,83 @@
+{
+ "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-video",
+ "post_sha256": "31d0e86f87e885e32340d8adde784fa559f86429c4273e3fb86f4adb4027708b",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-24",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "760be6a669fa1901df32d7b60c4b2efc2b1fd1412290d17c53b6c2e082eb8506",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.007,
+ "usage": {
+  "prompt_tokens": 30248,
+  "completion_tokens": 7877,
+  "total_tokens": 38125,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5432,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The modeled figures are supported, but the social text needs a limit and the video materials need clearer standalone language.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and X part 1; YouTube description and video alt text",
+   "problem": "“transaction” and “new signature” are unexplained for a newcomer.",
+   "fix": "Use “include when moving bitcoin” and “new proof that a coin may be spent.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and X, part 1",
+   "problem": "The finding has no sentence saying what the model does not show. The Bluesky pointer does not supply one.",
+   "fix": "Add: “The model does not show how fees would react.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“Would new Bitcoin signatures cost more than tiny coins hold?” uses “signatures” without explaining what they do.",
+   "fix": "Use: “Could new proof that a Bitcoin coin may be spent cost more than it holds?”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video alt text, chart descriptions",
+   "problem": "“Bars for six new signature types” omits the snapshot date; the description of “a typical small recorded amount” omits the period and does not name Bitcoin.",
+   "fix": "Add “Bitcoin” and “December 10, 2026” to the first chart description, and “Bitcoin” and “the year to December 10, 2026” to the second."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video alt text, second chart description",
+   "problem": "“ML-DSA” is an unexplained signature-type name.",
+   "fix": "Use “one of the larger drafts.”"
+  },
+  {
+   "id": "F6",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X part 1; YouTube description",
+   "problem": "“In a model” opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with “Think of postage.”"
+  }
+ ],
+ "could_not_verify": [
+  "The video itself was not supplied, so its narration, on-screen captions and chart presentation cannot be checked."
+ ],
+ "responses": {}
+}
