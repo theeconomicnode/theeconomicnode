@@ -85,6 +85,8 @@ class ReuseTests(unittest.TestCase):
             pkg = json.load(open(os.path.join(out, 'datapackage.json')))
             self.assertEqual([x['name'] for x in pkg['resources'][0]['schema']['fields']], ['year', 'band', 'n'])
             self.assertEqual(reuse.csv_rows(os.path.join(d, 'a_notes.csv'))[0], ['year', 'band', 'n'])
+            self.assertEqual(pkg['resources'][0]['dialect'], {'commentChar': '#'})
+            self.assertEqual(reuse.plain_first(root, 's', ['a_notes.csv', 't.csv']), ['t.csv', 'a_notes.csv'])
             self.assertIn('/t.csv', ex['python']); self.assertNotIn('a_notes', ex['python'])   # examples use a file with no notes
             try:
                 import pyarrow.parquet as pq

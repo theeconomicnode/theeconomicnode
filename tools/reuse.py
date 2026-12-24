@@ -150,11 +150,17 @@ def comment_lines(src_csv):
     return n
 
 
+def plain_first(root, slug, files):
+    """The data files with those that have no '#' note lines first: copy-paste examples and the notebook open the first
+    file with a plain reader, so it should be one whose first line is its header."""
+    return sorted(files, key=lambda f: bool(comment_lines(os.path.join(root, 'studies', slug, 'data', f))))
+
+
 def csv_rows(src_csv):
     """Rows of a CSV, header first, without the '#' note lines above the header."""
+    import itertools
     with open(src_csv, newline='', encoding='utf-8') as fh:
-        rows = list(csv.reader(fh))
-    return rows[comment_lines(src_csv):]
+        return list(csv.reader(itertools.dropwhile(lambda line: line.startswith('#'), fh)))   # notes go before parsing: a quote in one cannot swallow rows
 
 
 def write_parquet(src_csv, out_path, fields):
@@ -188,6 +194,8 @@ def data_package(root, site, entry, sj, rel, out, files, citation):
         stem = os.path.splitext(f)[0]
         res = {'name': re.sub(r'[^a-z0-9._-]', '-', stem.lower()), 'path': f'{b}/{rel}/{f}', 'format': 'csv', 'mediatype': 'text/csv',
                'encoding': 'utf-8', 'schema': {'fields': fields}}
+        if comment_lines(src):
+            res['dialect'] = {'commentChar': '#'}   # Frictionless CSV dialect: lines that start with '#' are notes, not rows
         if write_parquet(src, os.path.join(out, stem + '.parquet'), fields):
             parquet[stem] = f'{b}/{rel}/{stem}.parquet'
             res['x-parquet'] = parquet[stem]
@@ -206,8 +214,7 @@ def data_package(root, site, entry, sj, rel, out, files, citation):
         pkg['id'] = f'https://doi.org/{sj["doi"]}'
     json.dump({k: v for k, v in pkg.items() if v not in (None, '', [], {})}, open(os.path.join(out, 'datapackage.json'), 'w', encoding='utf-8'),
               indent=2, ensure_ascii=False)
-    plain = [f for f in files if not comment_lines(os.path.join(root, 'studies', entry['slug'], 'data', f))] or files
-    ex = examples(f'{b}/{rel}', [os.path.splitext(f)[0] for f in plain])   # the copy-paste examples use a file with no note lines
+    ex = examples(f'{b}/{rel}', [os.path.splitext(f)[0] for f in plain_first(root, entry['slug'], files)])
     doc = [f'# Data for "{entry["title"]}"', '', f'Version {pkg["version"]}, CC0 1.0. The study, with its methods and every limitation: {url}', '',
            f'Coverage: ' + '; '.join(f'{k}: {v}' for k, v in pkg.get('x-coverage', {}).items()) + '.', '', f'Update policy: {UPDATE_POLICY}', '',
            f'Cite: {citation}', '', 'Machine-readable description (Frictionless Data): datapackage.json in this folder.', ''] + \

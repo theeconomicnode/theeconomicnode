@@ -168,6 +168,8 @@ def data_api(root, site, reg, dist):
         files = _files(root, s['slug'], 'data', '.csv')
         if not files:
             continue
+        import reuse  # datapackage.json, README.md with examples, Parquet copies; reads past '#' note lines (tools/reuse.py)
+        files = reuse.plain_first(root, s['slug'], files)   # the first table is the default one: a file with no note lines
         sj = _sj(root, s['slug'])
         major = 'v' + (str(sj.get('version') or s.get('version') or '1').split('.')[0] or '1')
         rel = f'data/{s["slug"]}/{major}'
@@ -177,14 +179,12 @@ def data_api(root, site, reg, dist):
         for f in files:
             src = os.path.join(root, 'studies', s['slug'], 'data', f)
             shutil.copy(src, os.path.join(out, f))
-            import reuse  # csv_rows: the rows without '#' note lines above the header
             rows = reuse.csv_rows(src)
             stem = os.path.splitext(f)[0]
             json.dump({'columns': rows[0] if rows else [], 'rows': rows[1:]}, open(os.path.join(out, stem + '.json'), 'w', encoding='utf-8'),
                       ensure_ascii=False, separators=(',', ':'))
             eps.append({'name': stem, 'csv': f'{b}/{rel}/{f}', 'json': f'{b}/{rel}/{stem}.json', 'rows': max(len(rows) - 1, 0)})
         rec = study_record(root, site, reg, s)
-        import reuse  # datapackage.json, README.md with examples, Parquet copies (tools/reuse.py)
         parquet, ex = reuse.data_package(root, site, s, sj, rel, out, files, rec.get('citation'))
         download = reuse.download_zip(root, site, s, sj, out, rel, rec.get('citation'), files)
         for ep in eps:
