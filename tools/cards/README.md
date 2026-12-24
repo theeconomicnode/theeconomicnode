@@ -17,7 +17,7 @@ Regenerate the card after a change to the tagline or brand. Fonts follow the sit
 
 ## Chart cards
 
-A card is made from a JSON spec. Every card carries its kind, the source it was drawn from and alt text, so a card can't travel without its context.
+A card is made from a JSON spec. Every card carries its kind, the source it was drawn from and alt text, so a card can't travel without its context. Bottom left, in grey, a card prints the link to its article and nothing else (founder, December 24, 2026): a study's short address, `theeconomicnode.com/s/<code>`, or the page's own address for anything else. The source's title stays in the spec and in the alt text.
 
 | Field | Meaning |
 |---|---|
@@ -27,7 +27,7 @@ A card is made from a JSON spec. Every card carries its kind, the source it was 
 | `x`, `series` | x values or category labels; `[{"name": ..., "values": [...]}]`, `null` for a gap |
 | `unit`, `zero` | suffix for values (`%`, ` BTC`); `zero: false` lets a line chart's axis start above zero |
 | `source` | `title`, `url` on theeconomicnode.com, and `version` (required for research) |
-| `note` | optional one-line caveat shown under the source |
+| `note` | optional one-line caveat shown under the link |
 | `alt` | alt text for the image, under 1,000 characters: what the chart shows and its key values |
 
 The tool refuses a spec with no source or alt text, an unknown kind, more than four series, or text that looks like a Bitcoin address, a transaction id, a price prediction or a claim of "peer review". It does not check that the numbers match the study: cards must be built from a study's published `outputs/` (a rule for the distribution playbook), and the founder approves every card in the post pull request.
