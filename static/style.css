@@ -472,6 +472,20 @@ ul.rr-record{padding-left:34px}.rr-record h3{font:600 14px var(--sans);color:var
 .rr-t:has(tr.main) tr:not(.main) td{color:var(--ink2)}
 @media print{.rr-warn,.rr-t tr.main td{background:#fff!important}.rr-warn{border:1px solid #000;border-left-width:4px}.rr-appendix{break-before:page}}
 .rv .card.std{border:2px solid var(--acc);padding:20px 20px}
+/* Work With Us size cards (founder, Dec 24, 2026): one full-width row per size, what you get on the left and three example
+   questions on the right, so no card is a narrow column with empty space under it. Stacks on a phone. */
+.rv .tiers{display:grid;gap:14px;margin:16px 0}
+.rv .tiers .tier{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 32px;margin:0;padding:22px 24px}
+.rv .tier p{color:var(--ink);font-size:var(--t-small);line-height:1.55;margin:0}
+.rv .tier p.label{color:var(--acc);font-size:var(--t-label);margin:0 0 4px}
+.rv .tier p.go{margin-top:10px;font-weight:550}
+.rv .tier .qs{border-left:1px solid var(--line);padding-left:32px}
+.rv .tier .qs ul{list-style:none;margin:6px 0 0;padding:0}
+.rv .tier .qs li{margin:0 0 12px;font-size:var(--t-small);line-height:1.5;color:var(--ink);font-style:italic}
+.rv .tier .qs li:last-child{margin-bottom:0}
+.rv .tier .who{display:block;font:600 12px/1.4 var(--sans);font-style:normal;color:var(--ink2);margin-bottom:1px}
+@media (max-width:720px){.rv .tiers .tier{grid-template-columns:1fr;padding:18px 18px}
+  .rv .tier .qs{border-left:0;border-top:1px solid var(--line);padding:14px 0 0}}
 
 /* question list and answer pages (tools/questions.py) */
 .qa .qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:10px 0 24px}
