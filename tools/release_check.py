@@ -645,7 +645,7 @@ def undeclared_link_warnings(meta):
     for x in reg:
         if x.get('published') and x['slug'] != meta.get('slug') and et.get(x['slug']) == me and str(x['id']) not in declared and x['slug'] not in declared:
             out.append(f'{x["id"]} ({x["title"][:60]}) shares the theme "{me}" but is not in related or connections: add a typed relation with a note, or an untested connection')
-    return out
+    return out[-5:]   # the five most recent: with hundreds of studies a longer list would only be noise
 
 
 def question_entry_warnings(meta):

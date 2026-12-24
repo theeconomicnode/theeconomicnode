@@ -31,6 +31,7 @@ DATA = os.path.join(ROOT, 'reading-paths.json')
 CHAIN = re.compile(r'(?<!not a )(?<!not an )\b(next|then|builds? on|built on|follow[- ]?ups?|follows? on|leads? to|'
                    r'therefore|hence|as a result|which means|so)\b', re.I)
 SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+AUTO_MAX = 8   # most steps a path may reach through automatic additions; past that a person curates the path
 STEPS_SHOWN, PATHS_SHOWN = 5, 4   # what the script shows before "Show more" / "Show all"
 SHORT_MAX = 24   # longest short topic name, so the topic filter stays compact on a phone
 
@@ -131,7 +132,7 @@ def auto_steps(root, paths, published):
     """A published study that no reading path names yet is added to a path by itself (founder, Dec 24, 2026: nothing manual):
     the first path, in file order, holding a study with the same explorer theme (explorer-themes.json), else the first path of the
     same big question. Its "why" is the study's own reader question, so it says nothing the study does not. Hand-written steps
-    are never changed; to choose another path or wording, add the step to reading-paths.json."""
+    are never changed; a path stops growing by itself at AUTO_MAX steps, and a study that fits no path (or a full one) waits for an editor; to choose another path or wording, add the step to reading-paths.json."""
     try:
         et = json.load(open(os.path.join(root, 'explorer-themes.json'), encoding='utf-8'))
     except (OSError, ValueError):
@@ -145,7 +146,7 @@ def auto_steps(root, paths, published):
         match = next((p for p in paths if any(theme.get(st.get('study')) == theme[slug] for st in p['steps'])), None) \
             or next((p for p in paths if p.get('group') == question.get(theme[slug])), None)
         sj = _study(root, slug) or {}
-        if match is not None and (sj.get('reader_question') or '').strip():
+        if match is not None and len(match['steps']) < AUTO_MAX and (sj.get('reader_question') or '').strip():
             match['steps'].append({'study': slug, 'why': 'It tests this question: ' + sj['reader_question'].strip(), 'auto': True})
     return paths
 
