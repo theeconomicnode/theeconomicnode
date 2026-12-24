@@ -1,14 +1,16 @@
 # Outside review of 2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-bank-halvings-no-steps
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.05.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-24, about $0.01 (one call shared by 2 posts on the same source).
 
-Hold publication. The post implies causation, obscures what rose after each cut, and uses terms a newcomer is not expected to know.
+The findings are supported, but the posts need clearer context for newcomers.
 
 ## Findings
 
-- **F1** (critical, rule 3, Bluesky, Nostr and X, part 1): “Did each Bitcoin halving push ... up in a step? Not consistently” implies that a halving caused at least one rise. The study says the comparison cannot establish a cause.  
-  Fix: Replace the text with: “Bitcoin cuts new bitcoin for miners, who record transactions. Bitcoin moving for each bitcoin they earned rose after the 2016, 2020 and 2024 cuts, unusually so only in 2020. This cannot show why.”
-- **F2** (critical, rule 2, Bluesky, Nostr and X, part 1): “Not consistently” can read as saying the figure did not rise after every cut. It rose after all three; only the 2020 rise was unusually large.  
-  Fix: Use the rewrite above, which distinguishes a rise from an unusually large rise.
-- **F3** (critical, rule 8, Bluesky, Nostr and X, part 1): “Bitcoin halving” is unexplained, and “moved value per bitcoin of miner pay up in a step” relies on study language a newcomer cannot readily interpret.  
-  Fix: Use the rewrite above, which explains the cut and miners and states the comparison in plain words.
+- **F1** (major, rule 8, bluesky part 1; nostr part 1): The question opening, “Does more bitcoin move per bitcoin paid to miners…?”, requires the reader to continue for the finding.  
+  Fix: Lead with: “After cuts to the new bitcoin paid to miners in 2016, 2020 and 2024, bitcoin moved per bitcoin of pay rose.”
+- **F2** (major, rule 8, bluesky part 1; nostr part 1; x part 1): “Miners” is not explained for a newcomer.  
+  Fix: At first mention, use “miners, who add to Bitcoin’s public record.”
+- **F3** (major, rule 8, bluesky part 1; nostr part 1; x part 1): “In the half-year after” does not name the comparison period. The study compared the half-year after each cut with the half-year before.  
+  Fix: Say the figure was “higher in the half-year after each cut than in the half-year before.”
+- **F4** (minor, rule 0, x part 1): “Three times since 2016” opens without an everyday comparison or an expectation and its turn.  
+  Fix: Open with: “A few very valuable parcels can swing a comparison with a delivery company’s wage bill.”

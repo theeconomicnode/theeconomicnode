@@ -1,55 +1,63 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-bank-halvings-no-steps",
- "post_sha256": "312e91b8d0ce99e1364e1506a4f04407d42a84027bed8b3e2d5faea58ccc2228",
+ "post_sha256": "ddade5d85480f8ca016263aff46bb2d04069f80ed91a60617fa3470c1eb541b3",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-22",
+ "date": "2026-12-24",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d5d5c6ab0293698e9b2631aca0fa466bf2c653d70496df6a3137176c7257ec32",
+ "source_sha256": "e03b5c8e9cf8cec98ac55634e1424db6602ace2b10f43de159b16b287cbd0d41",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0524,
+ "reviewed_with": 2,
+ "cost_usd": 0.0136,
  "usage": {
-  "prompt_tokens": 23255,
-  "completion_tokens": 5820,
-  "total_tokens": 29075,
+  "prompt_tokens": 24490,
+  "completion_tokens": 5969,
+  "total_tokens": 30459,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 8999,
+   "cached_tokens": 9478,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5321,
+   "reasoning_tokens": 5022,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold publication. The post implies causation, obscures what rose after each cut, and uses terms a newcomer is not expected to know.",
+ "verdict": "The findings are supported, but the posts need clearer context for newcomers.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 3,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Did each Bitcoin halving push ... up in a step? Not consistently” implies that a halving caused at least one rise. The study says the comparison cannot establish a cause.",
-   "fix": "Replace the text with: “Bitcoin cuts new bitcoin for miners, who record transactions. Bitcoin moving for each bitcoin they earned rose after the 2016, 2020 and 2024 cuts, unusually so only in 2020. This cannot show why.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky part 1; nostr part 1",
+   "problem": "The question opening, “Does more bitcoin move per bitcoin paid to miners…?”, requires the reader to continue for the finding.",
+   "fix": "Lead with: “After cuts to the new bitcoin paid to miners in 2016, 2020 and 2024, bitcoin moved per bitcoin of pay rose.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Not consistently” can read as saying the figure did not rise after every cut. It rose after all three; only the 2020 rise was unusually large.",
-   "fix": "Use the rewrite above, which distinguishes a rise from an unusually large rise."
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "“Miners” is not explained for a newcomer.",
+   "fix": "At first mention, use “miners, who add to Bitcoin’s public record.”"
   },
   {
    "id": "F3",
-   "severity": "critical",
+   "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin halving” is unexplained, and “moved value per bitcoin of miner pay up in a step” relies on study language a newcomer cannot readily interpret.",
-   "fix": "Use the rewrite above, which explains the cut and miners and states the comparison in plain words."
+   "where": "bluesky part 1; nostr part 1; x part 1",
+   "problem": "“In the half-year after” does not name the comparison period. The study compared the half-year after each cut with the half-year before.",
+   "fix": "Say the figure was “higher in the half-year after each cut than in the half-year before.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "x part 1",
+   "problem": "“Three times since 2016” opens without an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “A few very valuable parcels can swing a comparison with a delivery company’s wage bill.”"
   }
  ],
  "could_not_verify": [],
