@@ -1,0 +1,111 @@
+# Content bank for F113 (PLAYBOOK.md section 7d), written Dec 21 2026 to VOICE.md, WRITING-STANDARD.md, EVIDENCE-WORDS.md
+# and the newcomer-comprehension notes. Wording rules: "coins" never "people" or "holders"; fees are "assigned" or "carried" (a split by
+# value across the coins a transaction spends), never "paid by"; never say who bore the fees; the rise is 2018 against 2025 only.
+# Read Dec 23 2026 (newcomer read of 6, feed test of 12): announcement 6/6, feed 3 stop, 0 misled; fees-and-value-2025 4/6 (floor),
+# feed 5; who-paid-unknown 6/6, feed 3; 2018-to-2025 5/6, feed 5 (never write that small coins "took" fees: one reader read it as
+# receiving them); room-not-value 6/6, feed 8; fees-small-part 6/6, feed 4. worked-example and services-open (optional, reserve) are not read yet.
+# The launch thread is the finding plus the link line, like the other launches.
+slug = "bitcoin-do-small-coins-pay-more-than-their-share-of-fees"
+standard = "8a7345f23f63"   # writing rules this bank was last read against (bank.py stamp)
+
+[announcement]
+
+[[announcement.part]]
+chart = "panels.svg"
+text = """On Bitcoin in 2025, the smallest coins, those under 0.01 bitcoin, held about 4 of every 1,000 bitcoin. Yet they carried about 57 of every 100 bitcoin paid in fees. A coin is not a person: one owner can have many coins, big and small."""
+x_text = """On Bitcoin in 2025, the smallest coins, those under 0.01 bitcoin, held about 4 of every 1,000 bitcoin. Yet they carried about 57 of every 100 bitcoin paid in fees. A coin is not a person: one owner can have many coins, big and small."""
+
+[[announcement.part]]
+text = """This post comes from a study by The Economic Node. You can read all of it for free, with its data and what it can't show, here:
+
+https://theeconomicnode.com/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/"""
+
+[[announcement.claims]]
+claim = """On Bitcoin in 2025, the smallest coins, those under 0.01 bitcoin, held about 4 of every 1,000 bitcoin. Yet they carried """
+support = """In 30 seconds: 'A small slice of value, a big slice of fees: in 2025, coins under 0.01 bitcoin held about 4 of every 1,000 bitcoin, on average across the year, yet carried about 57 of every 100 bitcoin paid in fees. These are coins, not people: big holders own small coins too.'"""
+
+[[post]]
+id = "fees-and-value-2025"
+type = "main-finding"
+priority = "essential"
+status = "initial"
+link_part = true
+text = """Small coins hold a tiny part of all bitcoin, yet carry most of the fees. In 2025, coins under 0.01 bitcoin held about 4 of every 1,000 bitcoin. They carried about 57 of every 100 bitcoin paid in fees. These are coins, not people. One person can own many."""
+x_text = """Small coins hold a tiny part of all bitcoin, yet carry most of the fees. In 2025, coins under 0.01 bitcoin held about 4 of every 1,000 bitcoin. They carried about 57 of every 100 bitcoin paid in fees. These are coins, not people. One person can own many."""
+[[post.claims]]
+claim = """Small coins hold a tiny part of all bitcoin, yet carry most of the fees. In 2025, coins under 0.01 bitcoin held about 4 """
+support = """In 30 seconds: 'A small slice of value, a big slice of fees: in 2025, coins under 0.01 bitcoin held about 4 of every 1,000 bitcoin, on average across the year, yet carried about 57 of every 100 bitcoin paid in fees. These are coins, not people: big holders own small coins too.'"""
+
+[[post]]
+id = "who-paid-unknown"
+type = "limitation"
+priority = "essential"
+status = "initial"
+link_part = true
+text = """A Bitcoin fee is paid for a whole transaction, not by one coin. To study fees, we split each fee across the coins the transaction spent, by their value. That shows which coins fees landed on. It can't show which person paid, or who owns small coins."""
+x_text = """A Bitcoin fee is paid for a whole transaction, not by one coin. To study fees, we split each fee across the coins the transaction spent, by their value. That shows which coins fees landed on. It can't show which person paid, or who owns small coins."""
+[[post.claims]]
+claim = """A Bitcoin fee is paid for a whole transaction, not by one coin. To study fees, we split each fee across the coins the tr"""
+support = """What we can't tell: 'Fees belong to transactions. We split each fee across the coins a transaction spends, by value. Splitting it equally makes the gap bigger, not smaller, but no split shows who actually paid.'; 'What it doesn't show: who owns the small coins, or who bore the fees.'"""
+
+[[post]]
+id = "2018-to-2025"
+type = "historical-change"
+priority = "high"
+status = "initial"
+link_part = true
+text = """Small coins hold a tiny part of all bitcoin, yet they carry a big part of the fees. That part grew: about 16 of every 100 bitcoin in fees in 2018, about 57 in 2025. We compared two years, so this is not a steady climb. Small means under 0.01 bitcoin. Coins are not people."""
+x_text = """Small coins hold a tiny part of all bitcoin, yet they carry a big part of the fees. That part grew: about 16 of every 100 bitcoin in fees in 2018, about 57 in 2025. We compared two years, so this is not a steady climb. Small means under 0.01 bitcoin. Coins are not people."""
+[[post.claims]]
+claim = """Small coins hold a tiny part of all bitcoin, yet they carry a big part of the fees. That part grew: about 16 of every 10"""
+support = """The surprising part: 'In 2018, coins under 0.01 bitcoin were assigned 16% of all fees while holding 0.26% of the bitcoin. By 2025 they were assigned 57% while holding 0.41%.'; 'That rise is between two chosen years, not a steady climb.'"""
+
+[[post]]
+id = "room-not-value"
+type = "implication"
+priority = "high"
+status = "initial"
+link_part = true
+text = """A truck charges by the space a box takes, not by what's inside. Bitcoin fees are like that: they pay for room, not value. So small coins may always carry more fees for their value. That is likely part of why, but not all. We measured the gap, not its cause."""
+x_text = """A truck charges by the space a box takes, not by what's inside. Bitcoin fees are like that: they pay for room, not value. So small coins may always carry more fees for their value. That is likely part of why, but not all. We measured the gap, not its cause."""
+[[post.claims]]
+claim = """A truck charges by the space a box takes, not by what's inside. Bitcoin fees are like that: they pay for room, not value"""
+support = """The strongest counterargument: 'fees pay for room in a block, not for value, so small coins will always carry more for their value. Room is likely part of the story, but not all of it.'; 'This study measured how big the gap was in each year, not which of these drove it.'"""
+
+[[post]]
+id = "fees-small-part"
+type = "secondary-finding"
+priority = "high"
+status = "reserve"
+link_part = true
+text = """Fees were a small part of what Bitcoin paid its miners: between 1% and 7% in the five years we tested. The rest was newly created bitcoin."""
+x_text = """Fees were a small part of what Bitcoin paid its miners: between 1% and 7% in the five years we tested. The rest was newly created bitcoin."""
+[[post.claims]]
+claim = """Fees were a small part of what Bitcoin paid its miners: between 1% and 7% in the five years we tested. The rest was newl"""
+support = """The surprising part: 'Fees themselves were a small part of what Bitcoin paid its miners: between 1% and 7% in the five tested years. The rest was newly created bitcoin.'"""
+
+[[post]]
+id = "worked-example"
+type = "method"
+priority = "optional"
+status = "reserve"
+text = """Say a Bitcoin transaction in 2024 spends two coins, worth 0.002 and 0.03 bitcoin, and pays a fee. We split the fee by value: about 6% goes to the small coin and about 94% to the larger one.
+
+https://theeconomicnode.com/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/"""
+x_text = """Say a Bitcoin transaction in 2024 spends two coins, worth 0.002 and 0.03 bitcoin, and pays a fee. We split the fee by value: about 6% goes to the small coin and about 94% to the larger one."""
+[[post.claims]]
+claim = """Say a Bitcoin transaction in 2024 spends two coins, worth 0.002 and 0.03 bitcoin, and pays a fee. We split the fee by va"""
+support = """How we measured, in short: 'Take a made-up transaction in 2024 that spends two coins, worth 0.002 and 0.03 bitcoin, and pays a fee. We split the fee by value: about 6% goes to the 0.002 coin, which counts as under 0.01 bitcoin, and about 94% to the larger one'"""
+
+[[post]]
+id = "services-open"
+type = "open-question"
+priority = "optional"
+status = "reserve"
+text = """Exchanges and other services also create and spend small coins. How much of the fees carried by small coins comes from them is still open.
+
+https://theeconomicnode.com/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/"""
+x_text = """Exchanges and other services also create and spend small coins. How much of the fees carried by small coins comes from them is still open."""
+[[post.claims]]
+claim = """Exchanges and other services also create and spend small coins. How much of the fees carried by small coins comes from t"""
+support = """Next questions: 'On Bitcoin, how much of the fees assigned to small coins comes from transactions by exchanges and other services that move coins for many people?'"""
