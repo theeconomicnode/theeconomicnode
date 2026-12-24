@@ -4698,7 +4698,7 @@ def check():
     bad += ['reading paths: ' + x for x in RPATHS.check_short(S.get('research_themes', {}))]
     bad += ['glossary: ' + x for x in GLOSSARY.check(ROOT)]
     gm = GLOSSARY.missing(ROOT, REG['studies'])
-    if gm: print('Measures of published studies with no glossary entry (add one to glossary.json):\n  ' + '\n  '.join(gm))
+    if gm: print('Measures of published studies with no hand-written glossary entry (an automatic one is shown; add a plainer one to glossary.json):\n  ' + '\n  '.join(gm))
     bad += conversion_check()
     bad += support_check()
     bad += lang_check()
