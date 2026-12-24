@@ -640,11 +640,12 @@ def undeclared_link_warnings(meta):
         return []
     me = et.get(meta.get('slug'))
     if not me: return []
+    if len((meta.get('link_review') or '').strip()) >= 20: return []   # the release thread decided and recorded why (founder, Dec 24, 2026)
     declared = {str(r.get('study')) for r in (meta.get('related') or []) + (meta.get('connections') or []) if isinstance(r, dict)}
     out = []
     for x in reg:
         if x.get('published') and x['slug'] != meta.get('slug') and et.get(x['slug']) == me and str(x['id']) not in declared and x['slug'] not in declared:
-            out.append(f'{x["id"]} ({x["title"][:60]}) shares the theme "{me}" but is not in related or connections: add a typed relation with a note, or an untested connection')
+            out.append(f'{x["id"]} ({x["title"][:60]}) shares the theme "{me}" but is not in related or connections: the release thread decides with its own judgement (never the founder): add a typed relation with a note, or an untested connection, or record in study.json "link_review" (one plain sentence, 20+ characters) why none fits')
     return out[-5:]   # the five most recent: with hundreds of studies a longer list would only be noise
 
 
