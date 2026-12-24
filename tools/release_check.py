@@ -629,6 +629,25 @@ def link_errors(page):
         errs.append(f'GitHub browse link {m.group(0)[6:80]}…: link the file on this site instead (/research/<slug>/materials/)')
     return errs[:5]
 
+def undeclared_link_warnings(meta):
+    """Earlier published studies in the same explorer theme that this study neither relates to nor connects to, so a genuine
+    link is not forgotten. Never links anything by itself (a link needs a typed, explained relation); the study page, the other
+    study's page, relations.json and the research map then show it both ways automatically."""
+    try:
+        et = json.load(open(os.path.join(ROOT, 'explorer-themes.json'), encoding='utf-8'))['studies']
+        reg = json.load(open(os.path.join(ROOT, 'studies.json'), encoding='utf-8'))['studies']
+    except (OSError, ValueError, KeyError):
+        return []
+    me = et.get(meta.get('slug'))
+    if not me: return []
+    declared = {str(r.get('study')) for r in (meta.get('related') or []) + (meta.get('connections') or []) if isinstance(r, dict)}
+    out = []
+    for x in reg:
+        if x.get('published') and x['slug'] != meta.get('slug') and et.get(x['slug']) == me and str(x['id']) not in declared and x['slug'] not in declared:
+            out.append(f'{x["id"]} ({x["title"][:60]}) shares the theme "{me}" but is not in related or connections: add a typed relation with a note, or an untested connection')
+    return out[-5:]   # the five most recent: with hundreds of studies a longer list would only be noise
+
+
 def question_entry_warnings(meta):
     """Question layer (/questions/): every published study gets its question page by itself. tools/questions.py makes an entry
     from study.json (reader_question, short_answer, finding_sentence, does_not_show, for_you) unless questions.json has a
@@ -1144,6 +1163,8 @@ def main(d):
         f': themes stated, {len(meta.get("related") or [])} typed relation(s)' + (' (none genuinely relate)' if meta.get('related') == [] else '')))
     qe = question_entry_warnings(meta)
     out('WARN' if qe and qe[0].startswith('no question page') else 'PASS', 'question page' + (': ' + qe[0] if qe else ': hand-written entry in questions.json'))
+    ul = undeclared_link_warnings(meta)
+    if ul: out('WARN', 'study links: ' + '; '.join(ul))
     xe = explorer_theme_errors(meta)
     out('FAIL' if xe else 'PASS', 'explorer theme' + (': ' + '; '.join(xe) if xe else f': {json.load(open(os.path.join(ROOT, "explorer-themes.json")))["studies"][meta["slug"]]}'))
     ce = connection_errors(meta)
