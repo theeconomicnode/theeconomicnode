@@ -61,6 +61,27 @@ class ZenodoTests(unittest.TestCase):
                 make_root(root, **kw)
                 self.assertEqual(Z.todo(root, state), [])
 
+    def test_new_version_with_an_older_doi_is_deposited_and_the_old_doi_moves_to_supersedes(self):
+        class Rec:
+            def __init__(self, version): self.v = version
+            def call(self, method, url, body=None, raw=None):
+                return {'metadata': {'version': self.v}}
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as state:
+            make_root(root, doi='10.5281/zenodo.5')
+            Z.save(state, 'a', '0.9', {'slug': 'a', 'version': '0.9', 'doi': '10.5281/zenodo.5'})
+            self.assertEqual(Z.todo(root, state), [])                       # no client: unchanged behaviour
+            self.assertEqual(Z.todo(root, state, Rec('1.0')), [])           # Zenodo already holds this version
+            self.assertEqual(len(Z.todo(root, state, Rec('0.9'))), 1)       # Zenodo holds an earlier one
+            Z.save(state, 'a', '1.0', {'slug': 'a', 'version': '1.0', 'doi': '10.5281/zenodo.8'})
+            self.assertEqual(Z.todo(root, state, Rec('0.9')), [])           # already deposited
+            from unittest import mock
+            fake_meta = mock.MagicMock(); fake_meta.outputs.return_value = {'zenodo.json': '{}\n', 'CITATION.cff': 'cff\n'}
+            with mock.patch.dict(sys.modules, {'zenodo_meta': fake_meta}):
+                self.assertEqual(Z.apply(root, state, log=lambda *_: None), ['a'])
+            sj = json.load(open(os.path.join(root, 'studies', 'a', 'study.json')))
+            self.assertEqual(sj['doi'], '10.5281/zenodo.8')
+            self.assertEqual(sj['supersedes'], [{'version': '0.9', 'doi': '10.5281/zenodo.5'}])
+
     def test_zip_has_the_package(self):
         with tempfile.TemporaryDirectory() as root:
             make_root(root)
