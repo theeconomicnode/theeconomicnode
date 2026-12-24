@@ -51,7 +51,12 @@ jobs:
       - name: Reviews of posts already on main
         # distribution-review.yml cannot push to the protected main, so it saves them on the post-reviews branch
         run: |
-          if git fetch --quiet origin post-reviews; then git checkout --quiet FETCH_HEAD -- distribution/reviews 2>/dev/null || true; fi
+          # a record answered on main is kept over the unanswered copy of the same review (overlay_reviews.py)
+          if git fetch --quiet origin post-reviews; then
+            mkdir -p "$RUNNER_TEMP/post-reviews"
+            git archive FETCH_HEAD distribution/reviews 2>/dev/null | tar -x -C "$RUNNER_TEMP/post-reviews" || true
+            python3 tools/distribute/overlay_reviews.py "$RUNNER_TEMP/post-reviews/distribution/reviews"
+          fi
       - name: Publish
         env:
           DISTRIBUTION_ENABLED: ${{ vars.DISTRIBUTION_ENABLED }}
