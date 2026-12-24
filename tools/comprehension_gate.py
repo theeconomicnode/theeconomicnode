@@ -44,8 +44,15 @@ def flagged(items, records):
 def status(items, records):
     """-> (missing, failed, ok): items with no record for their current hash, with a failed record, and passing."""
     missing, failed, ok = [], [], []
+    by_id = {i['id']: i for i in items}
     for it in items:
         r = records.get(it['sha256'])
+        if r and record_ok(r) and it['kind'] == 'answer_ask' and r.get('level') == 'floor':
+            # question-line floor (founder, Dec 24, 2026): below the pass mark only while the card and page under it pass
+            qid = it['id'].rsplit(':', 1)[0]
+            sib = [by_id.get(f'{qid}:card'), by_id.get(f'{qid}:page')]
+            if not all(x and x['sha256'] in records and record_ok(records[x['sha256']]) for x in sib):
+                failed.append(it); continue
         (ok if r and record_ok(r) else failed if r else missing).append(it)
     return missing, failed, ok
 

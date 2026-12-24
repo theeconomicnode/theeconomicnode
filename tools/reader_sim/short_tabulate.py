@@ -21,6 +21,10 @@ PASS_MIN, N_MIN = 5, 6
 # because the study clarifies"); everything else (posts, findings, bullets, captions, alts...) stays strict: none misreads.
 SHORT_TITLE_KINDS = {'chart_title', 'chart_subtitle', 'chart_search_title', 'study_title', 'study_search_title', 'study_reader_question'}
 MAX_MISREAD_SHORT = 1
+# Founder, Dec 24, 2026 (card "How much ... from the smallest coins?" and "that standard would be fine for the future"): the question line of an
+# answer page uses search wording that newcomers often cannot picture, so it never blocks: a read below the pass mark is level 'floor'
+# (flagged), provided the page and card under it pass and the fact review has no critical (enforced in comprehension_gate.status).
+ANSWER_ASK = 'answer_ask'
 
 
 LEVEL_RANK = {'pass': 0, 'floor': 1, 'borderline': 2, 'fail': 3}
@@ -37,6 +41,7 @@ def level(kind, n, ok, mis):
     titles: 4 of 6 or one misread too many; flagged to the writer, never blocks; founder Dec 21 19:07Z); else 'fail'.
     Titles, subtitles and other short titles stay strict: 5 of 6 and at most one misread (founder 18:36Z)."""
     if passes(kind, n, ok, mis): return 'pass'
+    if kind == ANSWER_ASK and n >= N_MIN: return 'floor'
     if n < N_MIN or ok <= 3: return 'fail'
     if kind == 'post': return 'floor' if mis == 0 else 'fail'
     if kind in SHORT_TITLE_KINDS: return 'fail'
@@ -44,7 +49,7 @@ def level(kind, n, ok, mis):
 
 
 def passes(kind, n, ok, mis):
-    return bool(n >= N_MIN and ok >= PASS_MIN and mis <= (MAX_MISREAD_SHORT if kind in SHORT_TITLE_KINDS else 0))
+    return bool(n >= N_MIN and ok >= PASS_MIN and mis <= (MAX_MISREAD_SHORT if kind in SHORT_TITLE_KINDS or kind == ANSWER_ASK else 0))
 EMPTY = {'', 'none', 'n/a', 'na', 'no', 'nothing', '-', '—', 'null', 'false'}
 
 
