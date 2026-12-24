@@ -46,3 +46,10 @@ def test_a_different_review_of_the_same_text_replaces_main(tmp_path):
     _put(main, 'p', {'post_sha256': 'a', 'findings': [{'id': 'F1'}], 'responses': {'F1': 'rejected: x'}})
     _put(saved, 'p', {'post_sha256': 'a', 'findings': [{'id': 'F1'}, {'id': 'F2'}], 'responses': {}})
     assert o.overlay(saved, main) == (['p'], [])
+
+
+def test_a_malformed_record_is_replaced_not_fatal(tmp_path):
+    main, saved = tmp_path / 'main', tmp_path / 'saved'
+    _put(main, 'p', ['not', 'a', 'record'])
+    _put(saved, 'p', {'post_sha256': 'a', 'findings': [], 'responses': {}})
+    assert o.overlay(saved, main) == (['p'], [])

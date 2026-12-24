@@ -17,9 +17,10 @@ import sys
 
 def _load(path):
     try:
-        return json.loads(path.read_text(encoding='utf-8'))
+        record = json.loads(path.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return None
+    return record if isinstance(record, dict) else None
 
 
 def keeps_main(main, saved):
