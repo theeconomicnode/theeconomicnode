@@ -1,7 +1,7 @@
 {
  "page": "/questions/",
  "lang": "zh-Hans",
- "translation_sha256": "29833609fd5916442c50cac7c2adf26f3c22badde34e8f6bd534a7b4f02e8755",
+ "translation_sha256": "1e6a717bedf55f116a2bb17c0ae6983a9ddd7d2916b606baa843142b8e0dee8f",
  "source_sha256": "0068bce743f9d99cf0fd1f8c7178608051fd477b27b66b18181a7aa7c589d0f7",
  "round": 1,
  "reviewer": "openai",
@@ -167,7 +167,27 @@
  "could_not_verify": [
   "The supplied segments do not define exactly which values qualify as “round dollar figures” in segments 9 and 33."
  ],
- "responses": {},
+ "responses": {
+  "F5": "rejected: \"each year a smaller share of all existing bitcoin was spent than in 2016 to 2017\" is rendered 全部现有比特币, which keeps \"all existing bitcoin\" as the base of each year's share",
+  "F6": "rejected: \"Do big Bitcoin coins move faster than small ones?\" is rendered 动得更快, the English wording, and the answer segment explains it as how often coins were spent",
+  "F8": "rejected: \"These larger coins still moved faster\" is rendered 仍然动得更快 straight after the frequency comparison of 39 times, so the context sets the meaning",
+  "F9": "rejected: \"Do Bitcoin fees rise when blocks are slow?\" is rendered 区块变慢时, following the English \"blocks are slow\"",
+  "F10": "rejected: \"more coins were spent about an hour (six to seven blocks) after arriving than just before or after\" is rendered 币到账约一小时后 and 刚好之前或之后, which keep the one-hour anchor",
+  "F13": "rejected: \"Far less for euro, yen, pound or yuan\" is rendered 则少得多 in the same elliptical form, after the 2.7 in every 100 excess",
+  "F14": "rejected: \"Do bigger Bitcoin coins use multisig more often?\" is rendered 较大的比特币币更常使用多重签名吗 word for word",
+  "F15": "rejected: \"mid-sized coins showed a lock naming several keys\" is rendered 中等大小的币出现写明多个密钥的锁, keeping both the size group and the lock wording",
+  "F16": "rejected: \"A newer kind of coin can hide this\" is rendered 一种较新的币可能会掩盖这一点, with the same \"can\" hedge and the same antecedent",
+  "F17": "rejected: \"coins under 0.01 bitcoin were assigned about 57% of Bitcoin's fees\" is rendered 被归入, so fees are assigned to coins as in the English, and the next sentence says it is not who paid",
+  "F18": "rejected: the English question is \"When an old Bitcoin wallet moves, does that mean someone is selling?\" and 旧的比特币钱包有动静 renders \"moves\"",
+  "F19": "rejected: \"Can fees pay for Bitcoin's security after the halving?\" is rendered 减半之后，手续费能否支撑比特币的安全？ with the same two parts",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "d3d45bd9522a08fe9d2bd0eb8a1fc2599c0ce7b3573b6a76746b7cc1a51b91b2",
@@ -178,6 +198,45 @@
     37
    ],
    "reason": "Reworded big-coins and multisig cards (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "29833609fd5916442c50cac7c2adf26f3c22badde34e8f6bd534a7b4f02e8755",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    9,
+    12,
+    13,
+    17,
+    33
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "4de434fc44c42847636cbf7033531e095425f9e5d6b77f286d1d62a294a5c981",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    9,
+    12,
+    13,
+    17,
+    33
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "1e6a717bedf55f116a2bb17c0ae6983a9ddd7d2916b606baa843142b8e0dee8f",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    9,
+    12,
+    13,
+    17,
+    33
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }
