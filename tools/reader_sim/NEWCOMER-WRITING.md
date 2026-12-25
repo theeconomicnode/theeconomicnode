@@ -58,7 +58,7 @@ The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write man
 4. **Levels** (`short_tabulate.level`): **pass** = 5 of 6 say it back and nobody misreads (titles, subtitles and other short titles
    may have one misread). **floor** (posts) = 4 of 6, no misread: it may go out once its feed test passes and the outside review has
    no criticals, with no approval card (founder, Dec 21, 2026, 19:45Z); it is flagged in the gate output. A question line on an
-   answer page has its own floor ("Question-line floor" below). **defendable** (captions, alts, posts; Dec 25, 2026) = fewer than 4 of 6 but no misread: flagged, never blocks ("Round cap" item 5). **borderline** (captions, alts, findings and other texts
+   answer page has its own floor ("Question-line floor" below). **defendable** (captions, alts, posts and the question-list cards; Dec 25, 2026) = fewer than 4 of 6 but no misread: flagged, never blocks ("Round cap" item 5). **borderline** (captions, alts, findings and other texts
    that are not titles) = 4 of 6 or one misread: flagged, never blocks. **fail** = 3 of 6 or fewer, or a misread beyond that,
    or any title below 5 of 6: blocks. Below the floor a post's slot stays empty.
 5. Each exact text is read once. A failed variant is never re-read; write a new one.
