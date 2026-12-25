@@ -1,0 +1,108 @@
+{
+ "page": "/independence/",
+ "lang": "de",
+ "translation_sha256": "fba2f126ab987c779e29cf820efdc493531c2ccab28a99320d1ad786a8091128",
+ "source_sha256": "0309b5e67a371c2dcb78ea7ece71433598c328427617f297cefe9201e508e4b2",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 61273,
+ "tokens_in": 13912,
+ "tokens_out": 4484,
+ "cost_usd": 0.0363,
+ "usage": {
+  "prompt_tokens": 13912,
+  "completion_tokens": 4484,
+  "total_tokens": 18396,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3435,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The material discrepancies concern what sponsors can see, what commissioned clients pay for, which data the project never sells, and which companies it may name.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Das Projekt finanziert sich heute selbst” can imply that the project covers its costs from its own revenue. “Self-funded today” describes the source of its funding, not whether it is financially self-sustaining.",
+   "fix": "Das Projekt wird derzeit aus eigenen Mitteln finanziert, und wir legen offen, dass sein Gründer Bitcoin besitzt."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Gekauften” means “bought” and suggests a corrupt bargain. The English heading says “sponsored,” not “bought.”",
+   "fix": "Keine gesponserten Schlussfolgerungen"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Keine Bewertung” denies that the report makes an assessment at all, even though the preceding sentence says it assesses the evidence. The English rules out a rating specifically.",
+   "fix": "Ein in Auftrag gegebener Bericht ist eine Einschätzung der Belege. Er ist kein Audit, keine Zertifizierung, kein Rating und keine Anlageberatung."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Förderer” names another group of funders. “Underwriting” names the financial support itself.",
+   "fix": "Sponsoren und finanzielle Förderung"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Damit kein Sponsor den Anschein erwecken kann” makes the sponsor the source of the impression. The English gives a broader reason for preferring general support: to avoid the impression that a sponsor paid for a conclusion, regardless of who creates that impression.",
+   "fix": "Wir bevorzugen allgemeine Unterstützung für das Forschungsprogramm gegenüber der Finanzierung einer einzelnen Untersuchung, damit nicht der Eindruck entstehen kann, ein Sponsor habe für eine Schlussfolgerung bezahlt."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Keine Durchsicht von Entwürfen” can mean that sponsors do not receive a review of the drafts. The policy says sponsors do not get to review drafts themselves.",
+   "fix": "Sponsoren dürfen keine Entwürfe prüfen."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Keine frühen … Befunde” can mean no preliminary findings. The English rules out giving sponsors findings ahead of time, even if those findings are already final.",
+   "fix": "Sie erhalten weder Befunde vorab noch vertrauliche Befunde."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "In “das veröffentlichte Ergebnis sagt, dass es bezahlt wurde,” “es” points to “Ergebnis.” This makes the disclosure say that the result was paid for, rather than that the research work was paid for.",
+   "fix": "Bei der Veröffentlichung des Ergebnisses geben wir an, dass die Arbeit bezahlt wurde, und nennen das Datum der Übergabe."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“Frühere … Daten” reads as older data, not data made available ahead of public release. “Bevorrechtigte Daten” also fails to make clear that the privilege is access to the data.",
+   "fix": "Wir verkaufen weder vorzeitigen Zugang zu Daten noch detailliertere Daten oder Daten, die nur einem bevorzugten Kreis zugänglich sind."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Private Unternehmen” commonly means private-sector companies in German, which can include publicly traded companies. That changes the scope of the privacy promise and makes it overlap with the next sentence’s exception.",
+   "fix": "Wir identifizieren weder Privatpersonen noch Unternehmen, deren Anteile nicht öffentlich gehandelt werden, noch unveröffentlichte Adressen, gleich wem sie gehören. Unternehmen, deren Anteile öffentlich gehandelt werden, können anhand ihrer eigenen öffentlichen Angaben genannt werden, und wir verknüpfen die veröffentlichten Bestände von Unternehmen nicht mit unveröffentlichten Adressen."
+  }
+ ],
+ "could_not_verify": [
+  "Whether “Mit uns arbeiten” is the approved German title of the linked “Work With Us” page in segment 16; the destination page’s title was not supplied."
+ ],
+ "responses": {}
+}
