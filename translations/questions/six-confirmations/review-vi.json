@@ -1,7 +1,7 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "vi",
- "translation_sha256": "063abb1f2f8a93780fb7e70f9ea8831deee475428bce6436d22dc2e9b9d00514",
+ "translation_sha256": "4c1583146234350a9ca36db3af1145825c328004b718582b43bac46b6af2196c",
  "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
  "round": 1,
  "reviewer": "openai",
@@ -83,5 +83,25 @@
  "could_not_verify": [
   "The English description in segment 2 is cut off at “than just before o”. Verify the exact comparison ending and whether the translation’s final sentence, “Đếm coin, không đếm người,” has an English counterpart in the full description. If it does not, remove it."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: breaks the description limit (160 of 160 already after F1 fix); English source text itself is cut off at source; 'coin bitcoin' is used and the page body glosses 'chi tiêu'.",
+  "F3": "rejected: the definition mirrors English 'waiting to be spent'; wording preference.",
+  "F5": "rejected: 'sau khi chúng đến so với ngay trước hoặc ngay sau đó' mirrors English 'after they arrived than just before or just after'.",
+  "F6": "rejected: 'đến 2022 đến 2025' and 'mức tăng đó mờ dần' mirror English 'By 2022 to 2025 that bump had mostly faded'; numbers unchanged.",
+  "F7": "rejected: 'được coi là cuối cùng' mirrors English 'counts as final'; wording preference.",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "063abb1f2f8a93780fb7e70f9ea8831deee475428bce6436d22dc2e9b9d00514",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
