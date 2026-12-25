@@ -1,7 +1,7 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "id",
- "translation_sha256": "44b9d403a5132b7d08a6b2845fb635cbaa275293e612285bed10c504f0f91944",
+ "translation_sha256": "3eb6fb7c02214e7d000a3b5b162b51c9bdcd2427cd797e96f809b7c6fffd0c26",
  "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
  "round": 1,
  "reviewer": "openai",
@@ -76,5 +76,24 @@
  "could_not_verify": [
   "The exact ending of the English description in segment 2: the supplied text cuts off at “than just before o”. The proposed comparison uses the complete parallel sentence in segment 8."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: adding 'enam sampai tujuh blok' and the comparison would make the description 211 characters, over the 160 limit; the page body states both",
+  "F2": "rejected: description is at its length limit; 'koin' and 'dibelanjakan' are glossed in the page body at first use",
+  "F3": "rejected: 'koin adalah satu potongan bitcoin yang menunggu untuk dibelanjakan' mirrors the English definition and the gloss '(dipindahkan)' is kept; wording preference",
+  "F4": "rejected: 'lonjakan' is a fair rendering of 'bump' and the years 2022 to 2025 and 'sebagian besar sudah memudar' are kept; meaning preserved",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "44b9d403a5132b7d08a6b2845fb635cbaa275293e612285bed10c504f0f91944",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    9,
+    10
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
