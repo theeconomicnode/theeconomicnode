@@ -1,20 +1,18 @@
 # Translation review: /es/methods/notes/how-to-reproduce-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `690fde9adce5b8593aa6b240408b286b16207976e883733833213c879c6f7eb0`; 15379 tokens in, 2932 out; about $0.06.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `5f35c114f18f66d84b8e58adc1e7bdbd4083b333ed8cc28e7be9fd8b4a1fe71a`; 15381 tokens in, 2822 out; about $0.06.
 
 ## Verdict
 
-Only after the fixes below. The description should identify what readers compare, the example should make clear that twelve is the combined total of tables and charts, and the note should preserve the redistribution limitation without adding a claim about rights.
+Only after the fixes below. The standalone description leaves the comparison unclear, and the example can be read as saying that twelve tables, rather than twelve tables and charts in total, are rebuilt.
 
 ## Findings
 
-- **F1** (major, segment 2): In the standalone description, «y compararlos» can read as an instruction to compare the tables and charts with one another, rather than to compare the rebuilt versions with the published originals.  
-  Proposed fix: No tiene por qué fiarse de nuestras cifras: cómo reconstruir cada tabla y cada gráfico de un estudio sobre Bitcoin a partir de sus datos y su código publicados, y comparar las copias con los originales.
-- **F2** (critical, segment 6): «Las doce tablas y gráficos» followed by «las doce» points to twelve tables alone. The English counts twelve items in total across both tables and charts.  
-  Proposed fix: Un script breve descarga sus datos, su código y los doce archivos que publicamos, entre tablas y gráficos. Luego vuelve a generar los doce archivos en su computadora y le dice si sus copias son idénticas a las nuestras.
-- **F3** (critical, segment 27): «No tenemos derecho a redistribuir» asserts a lack of redistribution rights. The English says the series is not theirs to redistribute without specifying the legal basis.  
-  Proposed fix: La comprobación de los días tranquilos necesita una serie diaria de precios máximos y mínimos que no nos corresponde redistribuir.
+- **F1** (major, segment 2): In «con sus datos y código publicados, y compararlos», «compararlos» can refer to the data and code. The standalone description does not make clear that readers compare the rebuilt tables and charts with the published versions.  
+  Proposed fix: No tiene por qué fiarse de nuestras cifras: aprenda a reconstruir todas las tablas y todos los gráficos de un estudio sobre Bitcoin a partir de sus datos y su código publicados, y a comparar cada resultado con su versión publicada.
+- **F2** (critical, segment 6): «Las doce tablas y gráficos» followed by «las doce» makes the number appear to refer to the tables alone. The English counts twelve tables and charts in total and says that the script rebuilds all twelve.  
+  Proposed fix: <b>Por ejemplo:</b> para el estudio <a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a> [¿Hay algo con precio en bitcoin o todo está en dólares?], un script breve descarga sus datos y su código, así como las tablas y los gráficos que publicamos (doce en total). Luego vuelve a generar todas las tablas y todos los gráficos en su computadora y le dice si sus copias son idénticas a las nuestras.
 
 ## Could not verify
 
-Nothing listed.
+- Whether the link labels in segments 10 and 26 are descriptive phrases or official page titles subject to the glossary’s citation rule; the linked pages were not supplied.

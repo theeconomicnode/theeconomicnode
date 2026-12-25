@@ -2,7 +2,7 @@
 
 A reading test with simulated newcomers (founder decision, December 20, 2026). It answers three questions about a piece of reader-facing text before a person sees it: where do people who know nothing about Bitcoin stop reading, can they say back what it found, and do they leave believing something it did not show?
 
-It is a simulation: AI readers playing a role. Read the direction, not the decimals. It does not replace the fact review, the outside methods and editorial reviews, or a human editor's approval.
+It is a simulation: AI readers playing a role. Read the direction, not the decimals. It does not replace the fact review, the outside methods review, or a human editor's approval.
 
 ## What it showed (study #6, 12 versions, 144 reads, and five readers on each of the six studies)
 

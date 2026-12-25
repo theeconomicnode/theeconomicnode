@@ -1,85 +1,139 @@
 {
  "page": "/methods/notes/when-a-transaction-is-not-a-payment/",
  "lang": "de",
- "translation_sha256": "226f9b7e572c2443371d6b36598a6091cc1350e3e5243d3f4dcc52f6d3c3c14a",
- "source_sha256": "5d45784438aacde74eb5cf1aa64b91ed80215489b89cbffc84936e358e842311",
- "round": 3,
+ "translation_sha256": "78a542eb7aeabe519f2c6810a31d8a619fcc4ae6888b2eb0260c9bea74732d7f",
+ "source_sha256": "51ce55dabcea20cb5bb559f8759ad406aabaccef7e3421682d037eee772e5563",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 35490,
- "tokens_in": 8517,
- "tokens_out": 3248,
- "cost_usd": 0.0248,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66909,
+ "tokens_in": 15734,
+ "tokens_out": 6037,
+ "cost_usd": 0.0918,
  "usage": {
-  "prompt_tokens": 8517,
-  "completion_tokens": 3248,
-  "total_tokens": 11765,
+  "prompt_tokens": 15734,
+  "completion_tokens": 6037,
+  "total_tokens": 21771,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2922,
+   "reasoning_tokens": 4408,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description should specify that it covers how the studies handle these patterns, and the note should preserve the stated cost in precision without recasting it as difficulty interpreting the measure.",
+ "verdict": "Only after the fixes below. The description loses context needed when read on its own, and the methods text misdescribes two criteria for excluding outputs. Several technical terms also need their required German wording or first-use explanations.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "„unser Umgang damit“ leaves out „our studies“ and can read as referring to the project's handling of these patterns in general rather than their treatment in the studies.",
-   "fix": "Replace „wie sie Bitcoin-Messgrößen verzerren und unser Umgang damit“ with „wie sie Bitcoin-Messgrößen verzerren und wie unsere Studien damit umgehen“."
+   "problem": "“Im Hauptbuch von Bitcoin” drops the fact that the record is public, “Geld zurückschicken” omits that the money goes back to the sender, and “eigene Coins” leaves the term unexplained in a standalone description.",
+   "fix": "Warum Beträge in Bitcoins öffentlichem Register keine Zahlungen sind: Eine Transaktion kann Zahlungen an viele Menschen bündeln, Geld an ihren Absender zurücksenden oder nur die eigenen Coins (einzelne Stücke Bitcoin) verschieben."
   },
   {
    "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Eine Verschiebung zwischen den eigenen Wallets bezahlt niemanden” is a literal calque that obscures the point: moving bitcoin between one's own wallets does not constitute a payment to anyone.",
+   "fix": "Eine Transaktion kann Zahlungen an viele Menschen umfassen. Wer Bitcoin zwischen eigenen Wallets verschiebt, leistet damit an niemanden eine Zahlung."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "The double relative clause in “die einzelnen Beträge auf, die sie erzeugen, die wir Outputs oder Coins nennen” obscures what is created and what is named. This is also an opportunity to identify the Blockchain as Bitcoin's record before the term first appears in a heading.",
+   "fix": "Das Hauptbuch von Bitcoin (die Blockchain) listet die Transaktionen und die einzelnen Bitcoin-Beträge auf, die aus ihnen entstehen. Diese Beträge nennen wir Outputs oder Coins."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Gibt frühere Outputs aus” introduces the technical sense of “ausgeben” without the required explanation. In this note, readers must not take it to mean making a payment.",
+   "fix": "Eine Bitcoin-Transaktion gibt frühere Outputs (ihre Inputs) aus und erzeugt neue. „Ausgeben“ bedeutet hier, Bitcoin auf der Blockchain weiterzubewegen, nicht unbedingt, jemanden zu bezahlen."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 13,
+   "problem": "The first use of “sats” leaves the unit undefined in the worked example. “Aus einer Coin” also violates the glossary's masculine form.",
+   "fix": "Um 30.000 sats aus einem Coin mit 100.000 sats zu zahlen, erzeugt eine Wallet zwei Outputs: 30.000 an den Empfänger und den Rest, abzüglich der Gebühr, zurück an sich selbst. Ein sat ist ein Hundertmillionstel eines Bitcoins."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“In die Cold Storage” leaves the destination of the transfer in unexplained English jargon.",
+   "fix": "Wer Coins zwischen eigenen Wallets verschiebt, offline verwahrt oder zwischen Konten bei einem Dienst verschiebt, hinterlässt auf der Blockchain dieselbe Art von Eintrag wie bei einer Zahlung an eine fremde Person."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Über Lightning” leaves the payment network unexplained at first use, making an example of what the blockchain cannot observe harder to understand.",
+   "fix": "Zahlungen über Lightning (ein separates Netzwerk für Bitcoin-Zahlungen) oder innerhalb von Konten bei Verwahrdiensten sind nur über die Transaktionen sichtbar, mit denen die Mittel dafür bereitgestellt oder die Zahlungen abgerechnet werden."
+  },
+  {
+   "id": "F8",
    "severity": "critical",
-   "segment": 30,
-   "problem": "„schränkt die Präzision ein, mit der sich die Messgröße deuten lässt“ recasts the loss of precision as a problem interpreting the measure. The English states the trade-off without that qualification, then explains that the share describes outputs rather than intended payment amounts.",
-   "fix": "Diese Entscheidung geht zulasten der Präzision."
+   "segment": 19,
+   "problem": "“Kein Datenträger-Output” suggests a storage medium rather than an output used to embed data. “Eine Transaktion, die neue Bitcoin erzeugt” also defines the Coinbase exclusion by new issuance alone, rather than identifying the block's mining-reward transaction. These are criteria for which outputs enter the table.",
+   "fix": "(mindestens 1.000 sats, kein Output zum Einbetten von Daten und nicht Teil einer Coinbase-Transaktion, also der ersten Transaktion eines Blocks, über die die Vergütung für das Mining gutgeschrieben wird)"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Gebündelte Auszahlungen von Dollarbeträgen” can read as withdrawals paid out in US dollars. The alternative explanation concerns withdrawals of bitcoin in amounts chosen with reference to dollars, not the currency actually transferred.",
+   "fix": "Ein Anstieg bei „Outputs mit rundem Dollar-Gegenwert“ könnte bedeuten, dass mehr Menschen Beträge in Dollar wählten oder dass es schlicht mehr gebündelte Auszahlungen von in Dollar bemessenen Bitcoin-Beträgen gab."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Die Präzision, mit der sich die Messgröße deuten lässt” narrows the stated cost to interpretation. “Die Annahmen niemandes sind in ihr verborgen” is a broken calque that obscures the trade-off: the measure loses precision but contains no hidden assumptions.",
+   "fix": "Diese Entscheidung geht auf Kosten der Präzision. Ein gemessener Anteil beschreibt Outputs – eine Mischung aus Zahlungen, Wechselgeld und Transfers –, nicht die Beträge, die Menschen zahlen wollten. Dafür ist die Messgröße 2013 und 2025 dieselbe, und sie enthält keine versteckten Annahmen."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Off-Chain-Zahlungen” substitutes English jargon for the glossary wording in a statement of what the record cannot show.",
+   "fix": "einschließlich Wechselgeld und Zahlungen außerhalb der Blockchain, soweit sie für die jeweilige Studie relevant sind"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“On-Chain-Messgröße” substitutes English jargon for the glossary wording in the note's main limitation.",
+   "fix": "Die Notiz erklärt, wie die Struktur von Transaktionen begrenzt, was sich aus einer Messgröße auf Basis von Daten der Blockchain ableiten lässt."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 43,
+   "problem": "After the linked question, “Ihre Zahlen” can read as a formal address to the reader, and “sie zählt” has no explicit antecedent. Both refer to the linked study.",
+   "fix": "<b>Als Nächstes lesen:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Wird irgendetwas in Bitcoin bepreist, oder alles in Dollar?] Die Tabelle auf dieser Seite verwendet die Zahlen aus dieser Studie. Die Studie zählt Beträge, nicht Zahlungen."
   }
  ],
  "could_not_verify": [
-  "The annual table rows and the Python script body were not supplied, so their correspondence between the English and German pages could not be checked."
+  "Whether “Was sie nicht zeigt” in segment 36 exactly matches the heading used in the German studies; those headings were not supplied."
  ],
  "responses": {
-  "F1": "rejected: description is at the length limit; 'unser Umgang damit' is faithful enough; round 3.",
-  "F2": "rejected: the translation keeps the stated trade-off (precision lost) and the following sentence says the share describes outputs; no factual or number error, so not critical; round 3."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "0dda4c5354abc3214bf513fe0a1ad02629506f0e049f75fde0621e911cad4749",
-   "date": "2026-12-21",
-   "segments": 11,
-   "delta": [
-    1,
-    4,
-    5,
-    6,
-    8,
-    9,
-    19,
-    43,
-    49,
-    50,
-    58
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "b45f5e0aa7d897f42365c044b212b65a87306f98eb6a70cb444e619bdfb9fae0",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
-  }
- ]
+  "F1": "rejected: wording or gloss preference; no number, limit, hedge or result claim",
+  "F2": "rejected: wording or gloss preference; no number, limit, hedge or result claim",
+  "F3": "rejected: wording or gloss preference; no number, limit, hedge or result claim",
+  "F4": "rejected: wording or gloss preference; no number, limit, hedge or result claim",
+  "F6": "rejected: wording or gloss preference; no number, limit, hedge or result claim",
+  "F7": "rejected: wording or gloss preference; no number, limit, hedge or result claim",
+  "F11": "rejected: wording or gloss preference; no number, limit, hedge or result claim",
+  "F12": "rejected: wording or gloss preference; no number, limit, hedge or result claim",
+  "F13": "rejected: wording or gloss preference; no number, limit, hedge or result claim"
+ }
 }

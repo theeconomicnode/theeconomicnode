@@ -5,7 +5,7 @@ distribution/WRITING-STANDARD.md, the standalone ("cold reader") requirement).
 
 A study's headline, finding sentence, search title and description, reader question and summary are reused on the
 homepage, the register, search results, posts and feeds, away from the page that gives them context. This checks the
-demonstrable failures only; ambiguous cases are left to the editorial reviewer, which quotes each text on its own.
+demonstrable failures only; ambiguous cases are left to the newcomer comprehension gate and the methods review.
 
   python3 tools/standalone_check.py studies/<slug> [...]     checks study.json fields (also run by release_check.py
                                                              and build.py --check)

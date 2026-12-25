@@ -563,18 +563,22 @@
     "public-goods"
    ],
    "related_studies": [
-    "when-bitcoin-blocks-come-slower-fees-rise"
+    "when-bitcoin-blocks-come-slower-fees-rise",
+    "bitcoin-do-small-coins-pay-more-than-their-share-of-fees"
    ],
    "note": {
-    "finding": "The block subsidy has fallen 93.75% across four halvings, and fees were 0.67% of miner revenue in the 90 days to 4 October 2026, with daily fee changes 11.7 times as volatile as price. The predicted fee-era instabilities have not been observed on Bitcoin so far; three pools made 60.8% of blocks in 30 days. Scenario arithmetic puts the subsidy near 12 billion USD a year now, halving each four years at constant prices.",
+    "finding": "The block subsidy has fallen 93.75% across four halvings, and fees were 0.67% of miner revenue in the 90 days to October 4, 2026, with daily fee changes 11.7 times as volatile as price. The predicted fee-era instabilities have not been observed on Bitcoin so far; three pools made 60.8% of blocks in 30 days. Scenario arithmetic puts the subsidy near 12 billion USD a year now, halving each four years at constant prices.",
     "method": "Synthesis of academic research, on-chain and market data, mining-cost estimates and a 2025 industry survey, with scenario calculations and a proposed security-budget indicator.",
-    "data": "Market and on-chain data to 4 October 2026 (Coin Metrics, Glassnode, mempool.space, CBECI); some series from 2010.",
+    "data": "Market and on-chain data to October 4, 2026 (Coin Metrics, Glassnode, mempool.space, CBECI); some series from 2010.",
     "evidence": "The scenarios are stated as not forecasts; cost estimates rest on assumed electricity prices and proxies; block-timing tests have limited power; pool tags may overstate independence. The link between Lightning use and lower congestion is an association."
    },
    "read": {
     "how": "Main text (CCAF report, October 2026), read through Part IV; Part V and the appendix did not load in our copy.",
     "date": "2026-12-16"
-   }
+   },
+   "aliases": [
+    "Cambridge Centre for Alternative Finance (2026), Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades"
+   ]
   },
   {
    "id": "carlsten-2016-instability",
@@ -600,7 +604,7 @@
    "note": {
     "finding": "Without a block subsidy, rewards vary so much from block to block that miners gain by forking a block rich in fees ('undercutting'); in equilibrium miners leave fees unclaimed and a backlog grows, and the strategy pays even when about two-thirds of miners behave by default. Selfish mining also pays slightly more. The authors suggest a permanent block reward may be worth its inflation cost.",
     "method": "Game-theoretic analysis with an equilibrium proof and a mining simulator in which miners learn strategies through no-regret algorithms.",
-    "data": "Simulation (for example 200 miners, 10,000 blocks per game) plus fee data from the 1,000 blocks before 11 July 2016.",
+    "data": "Simulation (for example 200 miners, 10,000 blocks per game) plus fee data from the 1,000 blocks before July 11, 2016.",
     "evidence": "Fees are assumed to arrive at a constant rate and blocks to have room for all transactions; pools, latency and electricity costs are left out or simplified, so the authors do not claim exact predictions."
    },
    "read": {
@@ -632,7 +636,7 @@
     "evidence": "Movement is not the same as selling, as the article notes; the link to price tops is a rule of thumb, not tested. Galaxy and the author disclose a financial interest in bitcoin."
    },
    "read": {
-    "how": "Full text (Galaxy Research web article, 17 July 2026), read in full; it is short and chart-led.",
+    "how": "Full text (Galaxy Research web article, July 17, 2026), read in full; it is short and chart-led.",
     "date": "2026-12-16"
    }
   },
@@ -658,7 +662,7 @@
    "note": {
     "finding": "Of 173.2 million unspent outputs at block 892,385, 49.1% hold under 1,000 sats; outputs linked to inscriptions are 29.6% of the set but hold about 415 BTC in total; taproot outputs are 34.2% of the count but 0.75% of the value; 112,109 old Counterparty outputs remain.",
     "method": "Script-type classification of one unspent-output snapshot, with inscription and Counterparty outputs identified from witness patterns, matched transaction ids and embedded tags.",
-    "data": "One snapshot at block 892,385 (14 April 2025).",
+    "data": "One snapshot at block 892,385 (April 14, 2025).",
     "evidence": "A single snapshot; the report says it is being re-run to fix a misclassification of short scripts; inscription matching covered only part of a reference list; spendability of the Counterparty outputs was not checked."
    },
    "read": {
@@ -740,7 +744,7 @@
    "note": {
     "finding": "Within each half-hour, fees are lower where paying for higher priority cuts waiting time more steeply (estimate -0.046). Replace-by-fee transactions pay about 93% more; each 10-point rise in block-space use goes with about 2.5% higher fees. The model explains differences between transactions at the same time, not the overall fee level.",
     "method": "Two stages: a random forest predicts waiting time from fee-rate rank and mempool state to get a local delay slope; then fee rates are fitted against that slope and other factors, allowing for differences between periods, framed as a priority-pricing model after Huberman et al. (2021).",
-    "data": "11.1 million confirmed transactions in 1,988 half-hour windows from a Bitcoin Core node, 3 August to 9 October 2025, with weights checked against mempool.space.",
+    "data": "11.1 million confirmed transactions in 1,988 half-hour windows from a Bitcoin Core node, August 3 to October 9, 2025, with weights checked against mempool.space.",
     "evidence": "About ten weeks in a fairly calm period; the delay slope is flat in about 80% of windows, so the result rests on the other 20%. The key estimate moves with the window and the first-stage model, and its fit on new data is modest (R-squared about 0.15 to 0.30)."
    },
    "read": {
@@ -897,7 +901,8 @@
    "related_studies": [
     "why-bitcoin-fees-weigh-more-on-small-transactions",
     "unusually-high-bitcoin-fees-are-most-common-on-quiet-days",
-    "when-bitcoin-blocks-come-slower-fees-rise"
+    "when-bitcoin-blocks-come-slower-fees-rise",
+    "bitcoin-do-small-coins-pay-more-than-their-share-of-fees"
    ],
    "note": {
     "finding": "Fees per block rose from about 0.1 BTC in 2012 to 0.25 BTC in mid-2013 and fell back in 2014, staying under 0.1% of value moved. Fee levels shifted mainly with wallet defaults and large services rather than through a market. Paying a fee shortened confirmation (median about 1,339 seconds with no fee against 600 seconds at 0.0005 BTC), and transactions whose outputs were spent quickly paid fees more often.",
@@ -966,7 +971,7 @@
    "note": {
     "finding": "Bitcoin investors sell winners more readily than losers (the disposition effect) over 2013 to 2021 as a whole (t about -8.6 on the standard measure), with evidence in 11 of 18 indicators. The effect is not steady over time: it is clearest from 2017, and mostly absent or reversed from 2013 to 2016.",
     "method": "Transfers from non-exchange entities to known exchange addresses are treated as sales and labeled as gains or losses against an hourly reference price or technical-indicator rules; counts compared with standard tests of difference. Entities grouped with the rule that inputs spent together share an owner.",
-    "data": "The full Bitcoin chain to 24 November 2021, hourly prices from Kaiko and CryptoSheets, exchange labels from walletexplorer.com.",
+    "data": "The full Bitcoin chain to November 24, 2021, hourly prices from Kaiko and CryptoSheets, exchange labels from walletexplorer.com.",
     "evidence": "Counts sales, not amounts; trades inside exchanges are invisible; how accurate the grouping into owners is, and how many exchange labels are missing, are unchecked; the measure is adapted from stock studies, so magnitudes are not directly comparable."
    },
    "read": {
@@ -1547,7 +1552,7 @@
    "note": {
     "finding": "Trades at exchanges that screen customers only above a 1,000 USD or EUR threshold pile up just below it (bitcoin-to-yen about eight times the expected level), while exchanges that screen everyone show no such pile-up. After the British Virgin Islands introduced screening, trades below the threshold rose (bitcoin-to-dollar about three times).",
     "method": "A method borrowed from tax research that compares the pile-up below a threshold with a smooth curve of what would be expected, with errors worked out by resampling, and a before-and-after comparison around the British Virgin Islands rule change, with other thresholds as checks.",
-    "data": "Bitcoin and Ethereum trades against fiat currencies pulled from exchange APIs, 1 July to 3 September 2020.",
+    "data": "Bitcoin and Ethereum trades against fiat currencies pulled from exchange APIs, July 1 to September 3, 2020.",
     "evidence": "A pile-up below a threshold is a statistical pattern, not evidence of individual wrongdoing; a two-month 2020 window; the paper gives different exchange counts in different places; the choice of other thresholds as checks is a judgment call."
    },
    "read": {
@@ -1716,11 +1721,11 @@
    "note": {
     "finding": "Median daily fees fell more than 80% from April 2024 to August 2025; about 15% of blocks were 'free' (1 sat/vB or less on average) and at times nearly half were not full. OP_RETURN transactions fell from 40% to 60% of daily transactions at the Runes peak to about 20%. The author suggests ETFs and other chains may have taken activity off Bitcoin.",
     "method": "Block-level fee statistics, share of non-full blocks, OP_RETURN parsing and unspent outputs by script type, from Galaxy's own node.",
-    "data": "Bitcoin chain data to 11 to 12 August 2025, with fee charts from January 2023.",
+    "data": "Bitcoin chain data to August 11 to 12, 2025, with fee charts from January 2023.",
     "evidence": "A point-in-time snapshot; the explanations (ETFs, other chains) are offered as possibilities, not measured; Galaxy states the third-party information was not independently verified."
    },
    "read": {
-    "how": "Full text (Galaxy Research web article, 20 August 2025), read in full.",
+    "how": "Full text (Galaxy Research web article, August 20, 2025), read in full.",
     "date": "2026-12-16"
    }
   },
@@ -1752,7 +1757,7 @@
    "note": {
     "finding": "At 100 sat/byte, roughly 35% to 45% of Bitcoin and Bitcoin Cash unspent outputs, and 67% of Litecoin's, cost more to spend than they hold, yet together they are about 0.01% of Bitcoin's supply. In Bitcoin the unprofitable share generally rose from block 100,000 to 500,000.",
     "method": "An open-source tool that decodes chainstate snapshots, with spend-cost estimates from input sizes (a lower bound and a chain-derived estimate) across fee rates from 0 to 349 sat/byte.",
-    "data": "Unspent-output snapshots of 6 February 2018 for Bitcoin, Bitcoin Cash and Litecoin, plus nine Bitcoin snapshots from block 100,000 to 500,000.",
+    "data": "Unspent-output snapshots of February 6, 2018 for Bitcoin, Bitcoin Cash and Litecoin, plus nine Bitcoin snapshots from block 100,000 to 500,000.",
     "evidence": "Static snapshots; input sizes for some script types are estimated from averages and can differ widely; the fee rate is a range, not observed; wallet behaviour is inferred, not observed."
    },
    "read": {
@@ -1848,7 +1853,7 @@
    "note": {
     "finding": "In simulated payments over a January 2023 snapshot of the Lightning Network (over 14,000 nodes, about 70,900 channels), the largest hubs earn more routing fees per unit of locked liquidity than smaller nodes, and the gap grows when routing favours large channels: a rich-get-richer pattern. Copying the channels of higher-earning nodes generally raised revenue for large nodes.",
     "method": "Discrete-event simulation of routing over the 1,000 highest-capacity nodes with simulated payments, testing channel-copying and fee or peer changes over repeated rounds.",
-    "data": "One public network snapshot (19 January 2023); payment traffic is simulated because Lightning does not publish it.",
+    "data": "One public network snapshot (January 19, 2023); payment traffic is simulated because Lightning does not publish it.",
     "evidence": "Simulation only: traffic, balances, rebalancing and channel costs are assumed or left out, and failed payments are dropped, so the results show what the model implies, not observed earnings."
    },
    "read": {
@@ -2290,7 +2295,7 @@
    "note": {
     "finding": "By May 2012, 78% of the 9.0 million bitcoins sat at addresses that had only ever received coins, and about 60% had not moved for more than three months (55% if coins from before July 2010 are left out). 97% of entities held under 10 BTC and made fewer than 10 transactions. Of 364 transactions of 50,000 BTC or more, 348 descend from a single 90,000 BTC transaction in November 2010, moved through long chains, splits and merges, and \"saving accounts\" of 5,000 BTC pieces.",
     "method": "Downloaded the whole transaction history, merged addresses into entities by the common-input rule (union-find), then described balances, dormancy, transaction sizes and the flows of the largest transactions.",
-    "data": "The full chain from the first block to 13 May 2012 (blocks 0 to about 180,000), 3.7 million addresses grouped into 2.5 million entities, collected from a public block explorer.",
+    "data": "The full chain from the first block to May 13, 2012 (blocks 0 to about 180,000), 3.7 million addresses grouped into 2.5 million entities, collected from a public block explorer.",
     "evidence": "An early, descriptive census. The common-input rule merges only some addresses of the same owner, so entity counts overstate the number of holders; one data source, not cross-checked; the data stop in 2012."
    },
    "read": {
@@ -2352,7 +2357,7 @@
     "evidence": "Stylized: no block subsidy, random block times and users who cannot see the queue. The fit to real fees rests on an assumed spread of waiting costs, so it is an illustration rather than a test."
    },
    "read": {
-    "how": "Full text of the Bank of Finland Research Discussion Paper 27/2017 version (30 August 2017), read in full; the 2021 journal version was not read.",
+    "how": "Full text of the Bank of Finland Research Discussion Paper 27/2017 version (August 30, 2017), read in full; the 2021 journal version was not read.",
     "date": "2026-12-16"
    }
   },
@@ -2378,7 +2383,7 @@
     "evidence": "One event, so other changes at the same time cannot be ruled out entirely, though those checks and earlier trends are flat. Reported exchange volumes include wash trading, and the control groups are small."
    },
    "read": {
-    "how": "Main text and tables of LawFin Working Paper No. 41 (draft of 30 June 2022, SSRN 3648406), read in full; the Management Science version and its separate internet appendix were not read.",
+    "how": "Main text and tables of LawFin Working Paper No. 41 (draft of June 30, 2022, SSRN 3648406), read in full; the Management Science version and its separate internet appendix were not read.",
     "date": "2026-12-16"
    }
   },
@@ -2432,7 +2437,7 @@
     "evidence": "Gaps in the gossip archive; those rules can miss private channels; payments caught at closing are a small and possibly unusual sample, so they show sizes, not total volume."
    },
    "read": {
-    "how": "Full text of arXiv 2409.15930v1 (24 September 2024), read in full.",
+    "how": "Full text of arXiv 2409.15930v1 (September 24, 2024), read in full.",
     "date": "2026-12-16"
    }
   },
@@ -2611,6 +2616,36 @@
    "read": {
     "how": "Chart and its description, read for the prior-research check of our study of multisig locks by coin size.",
     "date": "2026-12-20"
+   }
+  },
+  {
+   "id": "buterin-2016-inflation-fees",
+   "authors": [
+    "Vitalik Buterin"
+   ],
+   "title": "On Inflation, Transaction Fees and Cryptocurrency Monetary Policy",
+   "year": 2016,
+   "venue": "Ethereum Foundation Blog",
+   "kind": "research post",
+   "url": "https://blog.ethereum.org/2016/07/27/inflation-transaction-fees-cryptocurrency-monetary-policy/",
+   "aliases": [
+    "Buterin (2016), On Inflation, Transaction Fees and Cryptocurrency Monetary Policy"
+   ],
+   "topics": [
+    "fees"
+   ],
+   "related_studies": [
+    "bitcoin-do-small-coins-pay-more-than-their-share-of-fees"
+   ],
+   "note": {
+    "finding": "A blockchain can pay for security through new issuance, which taxes holding, or through fees, which tax transacting; rough estimates favor a mix.",
+    "method": "Economic argument using Ramsey pricing, with back-of-envelope figures the author calls unscientific.",
+    "data": "None; illustrative estimates.",
+    "evidence": "A framing of the choice, not a measurement; it does not say how fees fall across coin sizes."
+   },
+   "read": {
+    "how": "Full text, read for the final literature comparison of our study of fees by coin size.",
+    "date": "2026-12-21"
    }
   }
  ],

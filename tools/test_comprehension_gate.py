@@ -157,5 +157,23 @@ class Levels(unittest.TestCase):
         self.assertEqual(v.choose(spec, recs)[0]['variant'], 2)
 
 
+class QuestionLineFloor(unittest.TestCase):
+    """Founder, Dec 24, 2026: an answer page's question line may sit below the pass mark (level floor, flagged) while its card and page pass."""
+    def test_level_is_floor_not_fail(self):
+        self.assertEqual(st.level('answer_ask', 6, 1, 5), 'floor')
+        self.assertEqual(st.level('answer_ask', 6, 5, 1), 'pass')
+        self.assertEqual(st.level('answer_ask', 6, 0, 6), 'fail')
+        self.assertEqual(st.level('study_reader_question', 6, 1, 5), 'fail')   # a study's reader question stays strict
+
+    def test_floor_needs_card_and_page_ok(self):
+        mk = lambda k: {'id': f'q-x:{k}', 'kind': {'ask': 'answer_ask', 'card': 'answer_part', 'page': 'answer_page'}[k], 'text': k, 'sha256': si.sha(k)}
+        items = [mk('ask'), mk('card'), mk('page')]
+        ok = lambda lvl: {'passed': lvl == 'pass', 'level': lvl, 'readers_ok': 5, 'n': 6}
+        recs = {si.sha('ask'): ok('floor'), si.sha('card'): ok('pass'), si.sha('page'): ok('borderline')}
+        self.assertEqual(cg.status(items, recs)[1], [])
+        recs[si.sha('page')] = ok('fail')
+        self.assertEqual([i['id'] for i in cg.status(items, recs)[1]], ['q-x:ask', 'q-x:page'])
+
+
 if __name__ == '__main__':
     unittest.main()

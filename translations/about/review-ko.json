@@ -1,59 +1,129 @@
 {
  "page": "/about/",
  "lang": "ko",
- "translation_sha256": "308df924520b0102ea9a37ac07f56f9d454b8869e0dce32d572a818e58a48a1d",
- "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 3,
+ "translation_sha256": "baa29c5e74daccad9532ecc0a6531a15ae9f8593889f89d1e54319f0c9ebba61",
+ "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 51303,
- "tokens_in": 11771,
- "tokens_out": 2370,
- "cost_usd": 0.0472,
+ "bytes_sent": 66665,
+ "tokens_in": 15494,
+ "tokens_out": 6829,
+ "cost_usd": 0.0993,
  "usage": {
-  "prompt_tokens": 11771,
-  "completion_tokens": 2370,
-  "total_tokens": 14141,
+  "prompt_tokens": 15494,
+  "completion_tokens": 6829,
+  "total_tokens": 22323,
   "prompt_tokens_details": {
-   "cached_tokens": 10691,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 10838,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2059,
+   "reasoning_tokens": 5632,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. Segment 19 changes the timing of client disclosures, and segment 34 makes coordination through money sound like joint management of the currency.",
+ "verdict": "Only after the fixes below. The Korean needs to preserve the stated timing of client disclosures and clarify who makes design decisions, what the timestamp proves, and what is already running. The scope of the founder’s early-stage investment experience also needs clarification before that sentence is finalized.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "segment": 19,
-   "problem": "“의뢰를 수락하기 전에” says disclosure occurs before the founder accepts the commission. The English says “before an engagement” and does not specify acceptance as the cutoff.",
-   "fix": "연구와 관련된 이해관계는 해당 연구 페이지에서 독자에게 공개하고, 고객에게는 의뢰 업무가 시작되기 전에 공개합니다."
+   "severity": "major",
+   "segment": 16,
+   "problem": "“자신에게 올라온 설계 결정도 내립니다” can read as though completed design decisions are passed up to the founder. The English says the founder makes the decisions on design matters referred to them.",
+   "fix": "창립자 겸 연구 책임자가 저희가 발행하는 내용에 책임을 지며, 판단을 요청받은 연구 설계 사안에 대해서도 직접 결정합니다."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 34,
-   "problem": "“화폐 운용을 서로 조율” suggests that people jointly manage the currency. The English describes people coordinating money-related activity without anyone in charge.",
-   "fix": "2009년부터 비트코인은 총괄하는 주체 없이도 전 세계 사람들이 돈과 관련된 활동을 서로 조율할 수 있게 해 왔습니다."
+   "segment": 18,
+   "problem": "“비트코인과 기술 기업의 초기 단계 투자자” can readily be read as investing in bitcoin itself and in technology companies. If “Bitcoin” modifies “companies” in the English, that reading obscures the founder’s experience investing in Bitcoin companies.",
+   "fix": "If “companies” applies to both sectors, use “비트코인 관련 기업과 기술 기업에 초기 단계에서 투자한 경험도 있습니다.” If it means bitcoin itself plus technology companies, use “비트코인에 초기부터 투자했고 기술 기업에도 초기 단계에서 투자한 경험이 있습니다.”"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“의뢰를 수락하기 전에” commits to disclosure before the request is accepted. The English says before the engagement, without specifying acceptance as the deadline.",
+   "fix": "연구와 관련된 이해관계는 해당 연구 페이지에서 독자에게 공개하고, 고객에게는 해당 업무가 시작되기 전에 공개합니다."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“후원자와 고객” can be read as referring only to sponsors or donors and clients, particularly after “용도에 제한이 없는 후원.” The English restriction applies to all funders, including grantmakers and institutional funders.",
+   "fix": "자금 제공자와 고객은 질문을 제안하거나 조사에 자금을 댈 수 있지만, 어떤 경우에도 방법, 발견, 발행을 통제하지 않습니다."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“실행 전에 고정한 검정” reads as referring specifically to statistical hypothesis tests. The English heading refers more broadly to the tests in each study’s test plan.",
+   "fix": "<b>실행 전에 고정한 테스트.</b>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“그 계획의 날짜가 적힌 증명” can mean proof bearing the date of the plan itself. The English refers to a dated proof and what it shows about when the proof was recorded on the ledger.",
+   "fix": "그 계획에 대한 증명을 날짜와 함께 비트코인의 공개 원장에도 남긴 경우(타임스탬프), 그 증명으로 언제 원장에 남겼는지 확인할 수 있습니다."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“검증 방법” leaves readers guessing what the methods page shows them how to verify. In context, “verify one” refers to an individual timestamp.",
+   "fix": "개별 타임스탬프를 검증하는 방법은 <a href=\"/methods/\">저희의 방법</a>에서 설명합니다."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 27,
+   "problem": "Bare “지문” ordinarily means a person’s fingerprint. In this verification instruction, it needs to be clear that the fingerprints identify the files.",
+   "fix": "각 연구의 데이터, 코드, 프로토콜은 파일을 식별하는 디지털 지문과 함께 나열되고 저희 공개 키로 서명되어 있어"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“실제로 보여 준 것” can mean something was merely presented, rather than shown to work. This blurs the distinction between what has been built and what has been demonstrated.",
+   "fix": "저희는 설계된 것, 구축된 것, 실제로 작동함을 보여 준 것을 구분합니다."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“잠긴 테스트 계획은 현재 운영되고 있습니다” makes the plans themselves sound as though they are being administered. The operational claim is that testing under locked plans is already running.",
+   "fix": "풀 노드는 현재 가동 중이며, 데이터 스캔과 고정된 계획에 따른 테스트도 현재 진행 중입니다."
   }
  ],
  "could_not_verify": [
-  "Whether the gloss for “코인” in segment 35 appears at the term’s first use on /about/."
+  "Segment 18: The English does not unambiguously establish whether “Bitcoin and technology companies” means two categories of companies or bitcoin itself plus technology companies."
  ],
- "responses": {},
- "scope_segments": [
-  19,
-  34,
-  35,
-  44,
-  46
+ "responses": {
+  "F1": "rejected: the Korean says the founder takes responsibility for what is published and decides on design matters brought to them; no number, limit or claim strength changes, and the proposed rewrite adds a clause the English lacks",
+  "F2": "rejected: the English phrase is as ambiguous as the Korean; the reviewer's two readings both change meaning, so no guess is added; no number, limit or result claim is affected",
+  "F4": "rejected: wording preference; the sentence keeps the English restriction (no control over methods, findings or publication) and no number, hedge or limit changes",
+  "F5": "rejected: 검정 is a standard term for a test and the plan the English refers to; wording preference with no effect on a number, limit, hedge or result claim",
+  "F7": "rejected: the page is about the method and the English link text is kept; no number, hedge or claim strength is affected",
+  "F8": "rejected: 지문 is the glossary-adjacent term already used on every Korean page for a file fingerprint; the sentence names the files and the signature, so no meaning changes",
+  "F9": "rejected: 보여 준 means shown in practice, matching the English 'demonstrated'; no number, hedge or claim strength changes"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ef1bdb4f679c7f230b0084f4f4f3a3ce8c354f4e8bdb7e51db96aaf3af96f21c",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    5,
+    24,
+    43
+   ],
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+  }
  ]
 }

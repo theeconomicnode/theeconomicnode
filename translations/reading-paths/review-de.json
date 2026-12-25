@@ -1,109 +1,129 @@
 {
  "page": "/reading-paths/",
  "lang": "de",
- "translation_sha256": "4c6ee9c04bae527fba3e4b19639045f06d2d285a265dc4acca64ecf294513f9f",
- "source_sha256": "ddd5209f61690e65a09882c832fc2c36b10db08bbb5fc1d10b13f342018276fc",
+ "translation_sha256": "266b7d9f1ed7ff329c1af5f089874b459eb82c5b7deb2e86dfc5b665682119ff",
+ "source_sha256": "4f025b55e4efb0a5e47c0d72a8edf8a1dd80c4e7785ba8f990b1df22fe12f2ba",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 66054,
- "tokens_in": 16064,
- "tokens_out": 6195,
- "cost_usd": 0.047,
+ "bytes_sent": 67382,
+ "tokens_in": 16390,
+ "tokens_out": 6580,
+ "cost_usd": 0.0986,
  "usage": {
-  "prompt_tokens": 16064,
-  "completion_tokens": 6195,
-  "total_tokens": 22259,
+  "prompt_tokens": 16390,
+  "completion_tokens": 6580,
+  "total_tokens": 22970,
   "prompt_tokens_details": {
-   "cached_tokens": 10370,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4910,
+   "reasoning_tokens": 5242,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The description weakens an explicit limitation, and several reading-path entries could mislead readers about which users are being compared, what was measured, or whether miners were tested for breaking rules rather than gaming them.",
+ "verdict": "Publish as a labelled translation only after the fixes below. The German drops or weakens limitations, omits parts of two study titles, and obscures what was measured in the block-timing studies.",
  "findings": [
   {
    "id": "F1",
    "severity": "critical",
    "segment": 2,
-   "problem": "„Was Studien ergaben und was sie nicht zeigen“ drops „our“ and turns what the studies cannot show into what they do not show. The standalone description also uses „ausgegeben“ without the required first-use gloss, inviting readers to take it to mean payment.",
-   "fix": "Neu hier? Beginnen Sie mit einer einfachen Frage zum Thema Geld, etwa ob Bitcoin ausgegeben (also im Bitcoin-Netzwerk bewegt, nicht unbedingt als Zahlung) oder gespart wird. Lesen Sie, was unsere Studien ergeben haben und was sich mit ihnen nicht zeigen lässt."
+   "problem": "“Was Studien ergaben und was sie nicht zeigen” drops “our” and changes what the studies cannot show into what they do not show. The standalone description also leaves “ausgegeben” open to being read as payment.",
+   "fix": "Neu hier? Beginnen Sie mit einer einfachen Frage zu Geld, etwa ob Bitcoin ausgegeben (also bewegt, nicht unbedingt für eine Zahlung) oder gespart wird. Lesen Sie, was unsere Studien ergeben haben und was sie nicht zeigen können."
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 7,
-   "problem": "„Kleine Nutzer“ is a literal rendering that does not tell German readers that the question concerns people who use Bitcoin on a small scale.",
-   "fix": "<a href=\"#fees\">Sind die Gebühren für Nutzer fair, die Bitcoin in kleinem Umfang verwenden?</a>"
+   "segment": 8,
+   "problem": "At the first visible use of “ausgegeben,” the required gloss is missing. Readers can take the question to be about payments rather than movement on the blockchain.",
+   "fix": "<a href=\"#spent\">Wird Bitcoin ausgegeben oder gespart?</a> („Ausgegeben“ heißt hier: auf der Blockchain bewegt, nicht unbedingt für eine Zahlung.)"
   },
   {
    "id": "F3",
    "severity": "critical",
    "segment": 19,
-   "problem": "„Wir sehen keine Menschen“ reports what is not seen rather than what cannot be observed. The gloss „nicht unbedingt bezahlt“ can also suggest that the Coins themselves are being paid for, rather than that moving them does not necessarily constitute a payment.",
-   "fix": "Ist Bitcoin vor allem ein Zahlungsmittel oder ein Wertspeicher? Wir können keine Menschen beobachten, sondern nur Coins (einzelne Stücke Bitcoin): wie oft sie bewegt werden und wie groß sie sind. „Ausgegeben“ heißt hier: bewegt, nicht unbedingt als Zahlung. Das liefert Hinweise, aber nicht die ganze Antwort."
+   "problem": "“Wir sehen keine Menschen” says that the researchers do not see people, rather than that the data does not let them observe people. The English states a limit of the evidence.",
+   "fix": "Wir können keine Menschen beobachten, sondern nur Coins (einzelne Stücke Bitcoin): wie oft sie bewegt werden und wie groß sie sind."
   },
   {
    "id": "F4",
-   "severity": "major",
-   "segment": 38,
-   "problem": "„Runde US-Dollar-Beträge“ can be read as amounts denominated in dollars. The measured items are Bitcoin amounts whose converted values are round in US dollars.",
-   "fix": "Von je 100 Bitcoin-Beträgen im Gegenwert von unter 10.000 US-Dollar ergeben bei der Umrechnung etwa 2,7 mehr einen runden US-Dollar-Betrag, als zufällig zu erwarten wäre. Dieser Überschuss betrifft vor allem Beträge im Gegenwert von unter 3.000 US-Dollar; Euro, Yuan, Yen und Pfund hinterlassen kaum oder keine Spur."
+   "severity": "critical",
+   "segment": 24,
+   "problem": "The German title omits “In 2014–25” and leaves “Coins” unqualified. “Zuletzt aber weniger deutlich” can also suggest weaker evidence rather than a smaller difference in how often the coins were spent.",
+   "fix": "[2014–25 wurden große Bitcoin-Coins häufiger ausgegeben als kleine; zuletzt war der Unterschied geringer]"
   },
   {
    "id": "F5",
    "severity": "major",
-   "segment": 42,
-   "problem": "„Kleine Nutzer“ leaves the comparison group unclear in German. The heading should identify small-scale Bitcoin users and match the links that point to it.",
-   "fix": "Sind die Gebühren für Nutzer fair, die Bitcoin in kleinem Umfang verwenden?"
+   "segment": 37,
+   "problem": "The German title omits “like $50,” the concrete example that shows a general reader what a round dollar figure means.",
+   "fix": "[Entsprechen Bitcoin-Beträge runden Dollarbeträgen, etwa 50 US-Dollar?]"
   },
   {
    "id": "F6",
    "severity": "major",
-   "segment": 43,
-   "problem": "„Zahlen kleine Nutzer am Ende mehr als ihren Anteil?“ leaves both the group and the comparison unclear. The question is whether small-scale users pay disproportionately much, not whether they pay more than an assigned share.",
-   "fix": "Zahlen Nutzer, die Bitcoin in kleinem Umfang verwenden, am Ende unverhältnismäßig viel?"
+   "segment": 38,
+   "problem": "“Den Beträgen daneben” does not clearly identify the comparison as amounts just above or below the round dollar figures. It can sound like a reference to entries placed beside them in a table.",
+   "fix": "Seit 2020 entsprechen Bitcoin-Beträge unter 10.000 US-Dollar häufiger runden Dollarbeträgen als Beträgen knapp darüber oder darunter. Runden Beträgen in Euro, Yen, Pfund und Yuan entsprechen sie weit seltener."
   },
   {
    "id": "F7",
-   "severity": "major",
+   "severity": "critical",
    "segment": 45,
-   "problem": "„Am günstigen Ende des Gebührenmarkts“ is an opaque calque in a standalone finding. It obscures which part of the market saw the largest rise.",
-   "fix": "Von 2016 bis 2024 waren die Gebührensätze in Zeiten höher, in denen bei Bitcoin weniger Blöcke pro Tag entstanden. Am stärksten stiegen sie bei den günstigsten Transaktionen."
+   "problem": "“Langsamere Blöcke” can mean that individual blocks took longer to process. The finding concerns the time between successive blocks.",
+   "fix": "Von 2016 bis 2024 gingen größere Abstände zwischen Bitcoin-Blöcken mit höheren Gebühren einher; die niedrigsten Gebühren stiegen am stärksten."
   },
   {
    "id": "F8",
-   "severity": "major",
+   "severity": "critical",
    "segment": 54,
-   "problem": "„Verstößt jemand gegen die Regeln“ narrows the question to outright rule-breaking. In this reading path, „cheating Bitcoin’s rules“ is about gaming the rules to earn more, which need not involve a direct violation.",
-   "fix": "[Trickst jemand die Regeln von Bitcoin aus, um mehr zu verdienen? Wir haben es geprüft]"
+   "problem": "“Könnten gemeinsam bremsen” frames the possibility as present and leaves unclear what the miners could slow down. The English asks whether they used a capability they had during the period studied to slow Bitcoin down.",
+   "fix": "[Bitcoins Miner hatten die Möglichkeit, das Netzwerk gemeinsam zu verlangsamen. Haben sie das getan?]"
   },
   {
    "id": "F9",
    "severity": "major",
    "segment": 55,
-   "problem": "„Das Mining des nächsten Zeitraums erleichterten“ leaves the tested effect buried in jargon for a standalone German reader: whether miners jointly made it easier to produce blocks in the next period.",
-   "fix": "In 235 Zweiwochenzeiträumen seit 2009 fanden wir keinen Hinweis darauf, dass Bitcoin-Miner gemeinsam die Erzeugung von Blöcken im nächsten Zeitraum erleichterten: Die Abstände zwischen den Blöcken wurden nicht nennenswert größer, und die aufgezeichneten Zeitangaben wurden kaum verschoben."
+   "problem": "“Blockzeiten” can be read as the times recorded on blocks, obscuring the distinction between the two measurements in the result.",
+   "fix": "In 235 Zweiwochenzeiträumen des Bitcoin-Netzwerks zeigte der netzwerkweite Durchschnitt weder bei den Abständen zwischen den Blöcken noch bei den auf den Blöcken vermerkten Zeitangaben ein Muster, das stark genug war, um ins Gewicht zu fallen."
   },
   {
    "id": "F10",
    "severity": "major",
-   "segment": 60,
-   "problem": "„Kleine Nutzer“ repeats the unclear group label. The link text must match the corrected heading in segment 42.",
-   "fix": "Ihr Befund und ihre Grenzen sind zusammengefasst unter <a href=\"#fees\">Sind die Gebühren für Nutzer fair, die Bitcoin in kleinem Umfang verwenden?</a>."
+   "segment": 56,
+   "problem": "“Die Regel zu manipulieren, die alle zwei Wochen zurücksetzt, wie schwer das Mining ist” can imply that miners changed the rule itself and that difficulty returned to an earlier setting. The English describes testing whether miners worked together to exploit the rule that sets the difficulty anew.",
+   "fix": "<b>Warum sie in diesem Pfad steht:</b> Sie prüft, ob Miner zusammenarbeiteten, um die Regel auszunutzen, nach der alle zwei Wochen neu festgelegt wird, wie schwierig das Mining ist."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 57,
+   "problem": "“Einzelne Miner oder Gruppen von Minern … nicht ausschließen” can sound like an inability to exclude those miners from the sample. The limitation is that the study cannot rule out action by one miner or one group acting on its own.",
+   "fix": "<b>Was die Studie nicht zeigt:</b> Sie kann nicht ausschließen, dass ein einzelner Miner oder eine einzelne Gruppe von Minern allein handelte. Ebenso wenig kann sie Effekte ausschließen, die kleiner sind als der Schwellenwert, den wir vorab als relevant festgelegt haben."
   }
  ],
  "could_not_verify": [
-  "Whether the rendered buttons use the German tooltip text supplied separately in segments 13–15; the title attributes shown in segment 12 are still in English.",
-  "Whether the cited English titles and any reused German section labels match the exact wording on the linked study pages, which were not supplied."
+  "Whether the localized strings in segments 13–15 are inserted into the button title attributes in segment 12 on the rendered German page.",
+  "Whether the cited titles and their bracketed German translations match the titles on the linked study pages."
  ],
- "responses": {}
+ "responses": {},
+ "carried_over": [
+  {
+   "from_translation_sha256": "494b42339a05bfdd5bd89473b1ecee7cc7aa2f12e792be1945d65fae172d4e20",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  }
+ ]
 }

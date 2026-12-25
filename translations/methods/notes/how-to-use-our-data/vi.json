@@ -30,7 +30,7 @@
   {
    "kind": "text",
    "en": "<b>For example:</b> the file behind <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> has one row for each day. In a spreadsheet, pick out the 2025 rows for small amounts, add up three columns, do one small sum, and you arrive at 3.9%, the same figure the study reports.",
-   "tr": "<b>Ví dụ:</b> tệp đằng sau <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Có thứ gì được định giá bằng bitcoin không, hay tất cả đều bằng đô la?] có một hàng cho mỗi ngày. Trong bảng tính, hãy chọn các hàng năm 2025 cho các số tiền nhỏ, cộng ba cột, làm một phép tính nhỏ, và bạn sẽ ra 3,9%, đúng con số mà nghiên cứu báo cáo."
+   "tr": "<b>Ví dụ:</b> tệp đằng sau <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Có thứ gì được định giá bằng bitcoin không, hay tất cả đều bằng đô la?] có một hàng cho mỗi ngày. Trong bảng tính, hãy chọn các hàng năm 2025 cho các số tiền nhỏ, cộng riêng từng cột trong ba cột, làm một phép tính nhỏ, và bạn sẽ ra 3,9%, đúng con số mà nghiên cứu báo cáo."
   },
   {
    "kind": "attr",
@@ -65,7 +65,7 @@
   {
    "kind": "text",
    "en": "Work out (<code>usd_near</code> minus half of <code>usd_bg</code>) divided by <code>n</code>. You should get 3.9%: the share of these coins that were round in dollars, after correcting for chance, which is the figure in the study.",
-   "tr": "Tính (<code>usd_near</code> trừ một nửa <code>usd_bg</code>) chia cho <code>n</code>. Kết quả dự kiến là 3,9%: tỷ lệ các coin (đồng tiền riêng lẻ) này tròn theo đô la, sau khi hiệu chỉnh cho yếu tố ngẫu nhiên, đó là con số trong nghiên cứu."
+   "tr": "Tính (<code>usd_near</code> trừ một nửa <code>usd_bg</code>) chia cho <code>n</code>. Kết quả dự kiến là 3,9%: tỷ lệ các coin này (mỗi coin là một phần bitcoin riêng biệt) tròn theo đô la, sau khi hiệu chỉnh cho yếu tố ngẫu nhiên, đó là con số trong nghiên cứu."
   },
   {
    "kind": "text",
@@ -125,7 +125,7 @@
   {
    "kind": "text",
    "en": "The <code>btc_round_*</code> columns are exclusive: an output is counted once, at its largest round unit. \"Multiple of 10,000 sats\" is the sum of the columns from 10,000 up; \"multiple of 1,000 sats\" adds <code>btc_round_1000</code>.",
-   "tr": "Các cột <code>btc_round_*</code> loại trừ nhau: mỗi đầu ra chỉ được đếm một lần, ở cột ứng với đơn vị tròn lớn nhất mà số tiền của đầu ra đó là bội số của nó. \"Bội số của 10.000 sats\" là tổng các cột từ 10.000 trở lên; \"bội số của 1.000 sats\" cộng thêm <code>btc_round_1000</code>."
+   "tr": "Các cột <code>btc_round_*</code> loại trừ nhau: mỗi đầu ra chỉ được đếm một lần, ở cột ứng với đơn vị tròn lớn nhất mà số tiền của đầu ra đó là bội số của nó. Một sat là một phần trăm triệu của một bitcoin. \"Bội số của 10.000 sats\" là tổng các cột từ 10.000 trở lên; \"bội số của 1.000 sats\" cộng thêm <code>btc_round_1000</code>."
   },
   {
    "kind": "text",
@@ -205,7 +205,7 @@
   {
    "kind": "text",
    "en": "Once the published number matches, change one thing at a time. Swap <code>year(day) = 2025</code> for <code>GROUP BY year(day)</code> to get a yearly series. Change <code>size</code> to <code>large</code> to see the opposite pattern in large outputs (see the finding about large outputs). Change <code>shape</code> to <code>batch</code> to see how batched transactions differ (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> explains why that matters).",
-   "tr": "Khi con số đã công bố khớp, hãy mỗi lần chỉ đổi một thứ. Thay <code>year(day) = 2025</code> bằng <code>GROUP BY year(day)</code> để có chuỗi theo năm. Lọc cột <code>size</code> theo giá trị <code>large</code> để thấy mô thức ngược lại ở các đầu ra lớn (xem phát hiện về các đầu ra lớn). Lọc cột <code>shape</code> theo giá trị <code>batch</code> để xem các giao dịch gộp khác ra sao (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [khi một giao dịch không phải là thanh toán] giải thích vì sao điều đó quan trọng)."
+   "tr": "Khi con số đã công bố khớp, hãy mỗi lần chỉ đổi một thứ. Thay <code>year(day) = 2025</code> bằng <code>GROUP BY year(day)</code> để có chuỗi theo năm. Lọc cột <code>size</code> theo giá trị <code>large</code> để thấy mô thức ngược lại ở các đầu ra lớn (xem phát hiện về các đầu ra lớn). Lọc cột <code>shape</code> theo giá trị <code>batch</code> để xem các giao dịch theo lô khác ra sao (<a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">when a transaction is not a payment</a> [khi một giao dịch không phải là thanh toán] giải thích vì sao điều đó quan trọng)."
   },
   {
    "kind": "text",
@@ -220,7 +220,7 @@
   {
    "kind": "text",
    "en": "<b>The limits travel with the data.</b> The table counts outputs, change included, values them at a daily closing price, and cannot see payments made over Lightning or inside custodial accounts. Every limitation in the study's \"What it doesn't show\" section applies to anything you build from it.",
-   "tr": "<b>Các giới hạn đi cùng dữ liệu.</b> Bảng đếm các đầu ra, kể cả tiền thừa, định giá chúng theo giá đóng cửa hằng ngày, và không thể thấy các khoản thanh toán qua Lightning hay bên trong các tài khoản lưu ký. Mọi hạn chế trong phần \"Những gì nghiên cứu không cho thấy\" của nghiên cứu đều áp dụng cho bất cứ thứ gì bạn xây dựng từ nó."
+   "tr": "<b>Các giới hạn đi cùng dữ liệu.</b> Bảng đếm các đầu ra, kể cả tiền thừa, định giá chúng theo giá đóng cửa hằng ngày, và không thể thấy các khoản thanh toán qua Lightning (mạng thanh toán xây trên Bitcoin) hay bên trong các tài khoản lưu ký. Mọi hạn chế trong phần \"Những gì nghiên cứu không cho thấy\" của nghiên cứu đều áp dụng cho bất cứ thứ gì bạn xây dựng từ nó."
   },
   {
    "kind": "text",
