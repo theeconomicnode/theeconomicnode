@@ -1,56 +1,93 @@
 {
  "page": "/about/",
  "lang": "id",
- "translation_sha256": "ad4f08e57b146f1e923359c156e35cc265990781461b109b1699fa5f2bd7ecee",
- "source_sha256": "b9676451486f84997dffe653a9c20fd55bf9eb2d28d275bd03e5b0f7e44af23f",
- "round": 3,
+ "translation_sha256": "66e24ed57e94d71cacdcc1e8261f5eeed32f497bd2425132e9d203862b3d1d1a",
+ "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
  "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
- "bytes_sent": 48585,
- "tokens_in": 11187,
- "tokens_out": 1537,
- "cost_usd": 0.0377,
+ "bytes_sent": 65638,
+ "tokens_in": 15309,
+ "tokens_out": 6472,
+ "cost_usd": 0.0953,
  "usage": {
-  "prompt_tokens": 11187,
-  "completion_tokens": 1537,
-  "total_tokens": 12724,
+  "prompt_tokens": 15309,
+  "completion_tokens": 6472,
+  "total_tokens": 21781,
   "prompt_tokens_details": {
-   "cached_tokens": 10691,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1283,
+   "reasoning_tokens": 5759,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The heading should state what The Economic Node is not, and the methods summary should make clear that separate AI reviewers actively challenged the tests.",
+ "verdict": "Only after the fixes below. The translation should preserve the scope of the conflict-of-interest policy, what the timestamp establishes, why negative results are published, and when a study’s DOI is displayed.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 29,
-   "problem": "“Apa yang tidak menggambarkan kami” asks what does not describe the organization, rather than introducing categories that the organization explicitly says it does not belong to.",
-   "fix": "Kami bukan …"
+   "segment": 20,
+   "problem": "“Konflik kepentingan yang material” can be read as conflicts involving money or property. The English refers to significant conflicts, whether financial or not.",
+   "fix": "Konflik kepentingan yang signifikan diungkapkan bersama studi yang dapat terdampak oleh konflik tersebut."
   },
   {
    "id": "F2",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Bukti itu menunjukkan kapan rencana tersebut ada” supplies a specific claim that the English leaves unstated. It can be read as saying the timestamp establishes when the plan came into existence, rather than providing dated evidence of its existence.",
+   "fix": "Jika kami juga mencatat bukti bertanggal atas rencana itu di buku besar publik Bitcoin (cap waktu), bukti itu menunjukkan waktunya;"
+  },
+  {
+   "id": "F3",
    "severity": "major",
-   "segment": 44,
-   "problem": "“Dipertanyakan” can mean that the tests were merely queried or that their validity was doubted. It does not clearly convey the active critical review in “challenged by separate AI reviewers.”",
-   "fix": "<b>Metode yang dapat diperiksa</b><span>Uji ditetapkan sebelum proses konfirmasi dijalankan, lalu dikritisi oleh peninjau AI yang terpisah.</span>"
+   "segment": 26,
+   "problem": "“Hasil yang tidak menemukan apa-apa” can sound as though the study produced no result at all. The point is that a result is published even when the test did not find what it was looking for.",
+   "fix": "<b>Hasil tetap diterbitkan meskipun pengujian tidak menemukan tanda-tanda yang dicari.</b> <a href=\"/research/\">Daftar riset</a> mencantumkan setiap hasil, termasuk hasil tanpa tanda-tanda yang dicari, hasil yang lebih sempit, dan hasil yang tidak konklusif."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Setelah pengarsipannya selesai” ties display of the DOI to completion of the archival process. The English ties it specifically to the study’s deposit in Zenodo.",
+   "fix": "DOI sebuah studi muncul di halaman studi tersebut begitu studi itu disimpan di Zenodo."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“Analitik konvensional atas data blockchain” can mean analytics about the blockchain. “On-chain analytics” specifically refers to analytics using data recorded on the chain, and the glossary specifies “di rantai.”",
+   "fix": "<b>Bukan analitik konvensional atas data yang tercatat di rantai.</b>"
   }
  ],
- "could_not_verify": [],
- "responses": {},
- "scope_segments": [
-  16,
-  21,
-  29,
-  44
+ "could_not_verify": [
+  "Segment 18: The English can refer either to early-stage investing in Bitcoin companies and technology companies or to early investing in Bitcoin itself as well as in technology companies. The translation takes the first reading.",
+  "Segment 24: The exact referent of “when” in “the proof shows when” is not explicit in the English."
+ ],
+ "responses": {
+  "F1": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F2": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F3": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F4": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F5": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ce50551857dcca01aa43375d70fde2c423b878132e0c7a2b6c6c7119b3ea95cf",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    5,
+    24,
+    43
+   ],
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+  }
  ]
 }

@@ -1,18 +1,18 @@
 # Translation review: /pt/methods/notes/how-to-reproduce-a-study/
 
-Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `7e83277c6217137d17068786c2c1105f5f8353dd1dce649b852d79009b7c31f5`; 15363 tokens in, 2478 out; about $0.06.
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `e14e79a6b2271a256fae85dd7c65051fa56e4dab440a25b761cf58f91faf8dce`; 15365 tokens in, 2751 out; about $0.06.
 
 ## Verdict
 
-Only after the fixes below. The translation needs to make clear that the script rebuilds all twelve files across tables and charts, and that the fingerprint in the data-verification step is the fingerprint of the data.
+Only after the fixes below. The translation needs to make clear that twelve is the combined total of tables and charts and that the link about talking to an AI points to instructions.
 
 ## Findings
 
-- **F1** (critical, segment 6): “Refaz as doze” points back to the feminine noun “tabelas” and can be read as saying the script rebuilds twelve tables, rather than all twelve files across tables and charts.  
-  Proposed fix: um script curto baixa os dados, o código e os doze arquivos que publicamos (tabelas e gráficos). Em seguida, recria todos esses arquivos no seu computador e diz se as suas cópias são idênticas às nossas.
-- **F2** (major, segment 14): In “A impressão digital deles”, “deles” can refer to “os testes” rather than “os dados”. The English says the study records the fingerprint of the data.  
-  Proposed fix: A impressão digital dos dados está registrada no estudo.
+- **F1** (critical, segment 6): “As doze tabelas e gráficos” can be read as twelve tables plus an unspecified number of charts, and “refaz as doze” points back to the tables alone. The English counts twelve files in total and says all twelve are rebuilt.  
+  Proposed fix: Um script curto baixa os dados e o código do estudo, além dos doze arquivos de tabelas e gráficos que publicamos. Em seguida, refaz todos os doze arquivos no seu computador e diz se as suas cópias são idênticas às nossas.
+- **F2** (major, segment 10): “Veja conversar com uma IA sobre um estudo” reads as an invitation to watch someone talk to an AI, rather than a reference to instructions the reader can follow.  
+  Proposed fix: (veja <a href="/methods/notes/asking-an-ai-about-a-study/">como conversar com uma IA sobre um estudo</a>)
 
 ## Could not verify
 
-- Whether the bracketed Portuguese titles match the titles used on the linked pages; those pages were not supplied.
+- The official titles of the linked methods notes in segments 10 and 26 were not supplied separately, so the link wording could not be checked against those titles.

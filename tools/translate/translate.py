@@ -144,7 +144,7 @@ def main():
                 word = 'WAIT'; details = [held_note(path, lang)] + list(details)
             elif st == 'incomplete' and (path, lang) in stale:
                 word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
-            if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = ['published as an INTERIM page (machine-translated, review pending; translations/interim.json)'] + list(details)
+            if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = ['published as an INTERIM page (machine-translated, reviewed once; English is the official version; translations/interim.json)'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
@@ -190,7 +190,7 @@ def settle(path, note):
     T.record_settled(path, note.strip())
     print(f'{path} settled; `todo` lists it from now on.')
 
-ROUNDS_FACTOR = 1.45   # rounds 2-3 cost about 45% on top of round 1 (daily API audits, Dec 2026)
+ROUNDS_FACTOR = 1.0    # one review round only since Dec 23, 2026 (rounds 2-3 used to add about 45%; daily API audits, Dec 2026)
 
 def english_changes(base):
     """Builds the English site at base and at this branch. Returns (lost, kept, cost) or None when the base cannot be

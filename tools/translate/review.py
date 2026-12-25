@@ -6,7 +6,7 @@ hours, at most 24). Same reviewer model as tools/review/review.py.
 Runs in CI (.github/workflows/translation-review.yml) on translation pull requests:
 
   python3 tools/translate/review.py submit     send every translation that passes the mechanical check and has no review
-                                               of its exact current text (at most 3 rounds each) as one batch; the
+                                               of its exact current text (one round each) as one batch; the
                                                batch id is kept in translations/_batch.json on the branch
   python3 tools/translate/review.py collect    if that batch is finished, write translations/<page>/review-<lang>.json
                                                (machine-readable, tied to the translation's sha256) and review-<lang>.md,
@@ -45,7 +45,7 @@ MAX_BYTES = 400_000
 SPEND_LIMIT = re.compile(r'insufficient_quota|exceeded your current quota|billing_hard_limit|hard limit|budget', re.I)   # a rate limit (tokens per minute) is not a spend limit
 DIRECT_FACTOR = 2     # a direct (non-batch) request costs about twice the batch price
 EFFORT = _ROUTE.get('effort') or 'high'   # reasoning effort; see tools/review-calibration/2026-12-11-effort/
-MAX_ROUNDS = 3        # founder rule, Dec 10, 2026: at most 3 review rounds per translation of one English version
+MAX_ROUNDS = 1        # founder rule, Dec 23, 2026: one review round per translation of one English version (was 3 from Dec 10; rounds 2-4 never converged)
 FLAG_MAX_SHARE = 0.6  # a round 2-3 review sends only the flagged and edited segments, unless they are more than this share of the page
 
 NO_CACHE = os.path.join(T.TDIR, '_no_cache_options')   # written by collect if OpenAI ever rejects the cache fields

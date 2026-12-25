@@ -9,7 +9,8 @@
  "question": "In the 235 even-numbered Bitcoin difficulty periods 16 to 484 (December 30, 2009 to November 27, 2026), do blocks come measurably slower on the last day before a difficulty reset than the trend predicts, and is the last block's timestamp pushed forward, by at least the smallest economically meaningful amounts set in advance (5% slower; 600 seconds)?",
  "short_answer": "Bitcoin resets its mining pace every two weeks. In 235 of these stretches, we found no slowdown or late timestamps big enough to matter, on average.",
  "finding_sentence": "In 235 of Bitcoin's two-week periods, the network-wide average showed no pattern in block times, or in the times written on blocks, big enough to matter.",
- "does_not_show": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering.",
+ "does_not_show": "It cannot rule out one miner or group of miners acting alone. It also cannot rule out effects smaller than the size we decided in advance would matter.",
+ "feed_summary": "Nothing big enough to matter showed up in 235 two-week periods of Bitcoin: not in how long blocks (batches of payments) took, and not in the times written on them, across the whole network. This cannot exclude one miner or group acting alone, or effects below the size we set in advance.",
  "why_it_matters": "Slowing down together could ease mining for all miners, yet the tested periods showed no slowdown or late recorded times big enough to matter, on average.",
  "for_you": "If you hold or use bitcoin, the two-week reset is one of the rules that keeps blocks coming about every ten minutes. Across the network, on average, we found no slowdown or timestamp push big enough to matter. A group of miners could still have moved the average, but these data cannot say what any group did. Nor does this say an attack on the rule is impossible. A proposed rule change, BIP 54, aims to close one, where miners with most of the computing power misdate blocks. This study does not test that attack, or whether the change would work. The question is older than Bitcoin. In a shared flat, everyone's bill falls if all turn the heating down, but each person is warmer leaving theirs on. Economists call it a collective-action problem. The comparison is loose: a miner who holds back gives up a reward now for a gain that comes later and is shared. In the periods we tested, the network-wide average showed no sign big enough to matter. This is one case, not evidence about other markets.",
  "discovery": {
@@ -212,7 +213,7 @@
    "file": "phase.svg",
    "figure": "chart-phase",
    "caption": "Averaged over the tested periods, Bitcoin's blocks ran 1.4% slower than usual on each two-week period's last day. The dashed 5% line is for scale.",
-   "alt": "Line chart, one point per day for 14 days. Each point is the average of 235 two-week stretches. Bitcoin never ran more than 1.4% slower than usual, and day 14 was the slowest. The dashed line at 5% is only for scale."
+   "alt": "Blocks (Bitcoin's batches of payments) slowed a little at the end of each two-week period: on average, day 14 ran 1.4% slower than usual, the slowest of the 14 days. The dashed line only gives a sense of size."
   },
   {
    "file": "eras.svg",
@@ -225,7 +226,7 @@
   "file": "phase.svg",
   "figure": "chart-phase",
   "caption": "Averaged over the tested periods, Bitcoin's blocks ran 1.4% slower than usual on each two-week period's last day. The dashed 5% line is for scale.",
-  "alt": "Line chart, one point per day for 14 days. Each point is the average of 235 two-week stretches. Bitcoin never ran more than 1.4% slower than usual, and day 14 was the slowest. The dashed line at 5% is only for scale."
+  "alt": "Blocks (Bitcoin's batches of payments) slowed a little at the end of each two-week period: on average, day 14 ran 1.4% slower than usual, the slowest of the 14 days. The dashed line only gives a sense of size."
  },
  "themes": {
   "question": "Understanding what the blockchain reveals",
@@ -540,7 +541,7 @@
  },
  "quote_line": {
   "finding": "In 235 of Bitcoin's two-week periods, the network-wide average showed no pattern in block times, or in the times written on blocks, big enough to matter.",
-  "limit": "It cannot rule out one miner or group of miners acting alone, or effects smaller than the size we set in advance as mattering."
+  "limit": "It cannot rule out one miner or group of miners acting alone. It also cannot rule out effects smaller than the size we decided in advance would matter."
  },
  "doi": "10.5281/zenodo.25475286"
 }

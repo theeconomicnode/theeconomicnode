@@ -1,18 +1,32 @@
 # Translation review: /tr/about/
 
-Outside AI review, not peer review. Round 2 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `fa5d6ea14d4f08cd8409a370a377c07ba3e56a026dbdd57272ee64acb33ccd52`; 12144 tokens in, 2935 out; about $0.05.
-
-Segments reviewed this round: [16, 18, 24, 26, 31, 35, 44, 46] (flagged last round or edited since; the others had no finding and were not changed).
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `f3f68d91b960737fc9c9ff02baa924080392d41a728f5b5fc7bcc3b969e6608d`; 15509 tokens in, 6257 out; about $0.09.
 
 ## Verdict
 
-Only after the fix below. The research-register description should distinguish narrower results from inconclusive results.
+Only after the fixes below. Several passages could mislead readers about who makes research decisions, what the project does not sell, what readers can verify, and how the project reports its results.
 
 ## Findings
 
-- **F1** (major, segment 26): “Daha dar ve sonuçsuz olarak sınıflandırılanlar” can be read as referring to results that are both narrower and inconclusive. The English lists them as separate result types.  
-  Proposed fix: <b>Sıfır sonuçlar (null) yayımlanır.</b> <a href="/research/">Araştırma kaydı</a>, sıfır sonuçlar (null), daha dar kapsamlı sonuçlar ve “sonuçsuz” olanlar da dahil olmak üzere her sonucu listeler.
+- **F1** (major, segment 10): “Sözümüze güvenmeyin” tells readers not to trust the project. The English asks them not to rely on its word alone.  
+  Proposed fix: Yalnızca sözümüze dayanmayın. Kendiniz görebileceğiniz üç şey
+- **F2** (major, segment 16): “Kendisine sunulan tasarım kararlarını da o verir” makes it sound as though completed decisions are presented to the director. The English says the director makes the decisions on the design questions put to them.  
+  Proposed fix: Yayımladıklarımızdan Kurucu ve Araştırma Direktörü sorumludur; karar vermesi için kendisine sunulan tasarım konularında da kararı o alır.
+- **F3** (major, segment 18): “Kredi değerlendirme (underwriting)” conveys assessment alone. Credit underwriting also covers the lending decision and its terms; retaining the English word does not explain that distinction to a Turkish reader.  
+  Proposed fix: büyük finans kuruluşlarında satış, operasyon ve kredi tahsisi alanlarında çalışma geçmişi
+- **F4** (major, segment 20): “Borsa ürünleri” can be read as securities or other instruments traded on an exchange. Here “exchange products” refers to products for exchanging assets, parallel to products for custody or analytics.  
+  Proposed fix: The Economic Node, finans, alım satım, saklama veya veri analizi alanlarında incelediği ürünleri satmaz.
+- **F5** (major, segment 21): “Kamusal araştırma programı” can suggest a public-sector program. Here “public” distinguishes research open to everyone from work commissioned for an individual organization.  
+  Proposed fix: Bunlar, bağımsız ve herkese açık araştırma programından ayrıdır.
+- **F6** (major, segment 22): “Çalışmalarımızı nasıl kontrol edebilirsiniz” points to checking individual studies. The heading introduces ways to verify the project's claims about how it works, including how it handles corrections.  
+  Proposed fix: Çalışma biçimimizi nasıl doğrulayabilirsiniz?
+- **F7** (major, segment 26): “Hiçbir şey bulamayan sonuçlar” makes the results do the finding. “Sonuçsuz kalanlar” can then sound like studies that produced no result, rather than results that did not settle the research question.  
+  Proposed fix: <b>Aranan olgu saptanmadığında da sonuçlar yayımlanır.</b> <a href="/research/">Araştırma kaydı</a>, aranan olgunun saptanmadığı, bulgunun daha dar kapsamlı olduğu ve araştırma sorusunun yanıtlanamadığı durumlar da dâhil olmak üzere her sonucu listeler.
+- **F8** (major, segment 44): “Önce belirlenir” says the tests are chosen beforehand but does not convey that they are finalized before the run that confirms the result.  
+  Proposed fix: <b>Kontrol edilebilir yöntemler</b><span>Testler, sonucu doğrulayan analiz yürütülmeden önce kesinleştirilir; ardından ayrı yapay zekâ inceleme sistemleri bu testleri sorgular.</span>
+- **F9** (major, segment 47): “Kilitlenmiş test planları bugün çalışıyor” makes the plans sound like software executing today. The English describes their current operational status: the locked plans are in use.  
+  Proposed fix: Tam düğüm şu anda çalışıyor, veri taramaları yürütülüyor ve kilitlenmiş test planları kullanımda.
 
 ## Could not verify
 
-- Whether the explanations of “zincir” and “coin” appear at their first use on the full page, since earlier segments were not supplied.
+Nothing listed.

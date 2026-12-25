@@ -202,6 +202,18 @@ SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/gloss
               '/contact/', '/privacy/', '/terms/', '/licence/', '/media-kit/', '/support/', '/podcast/', '/ai/', '/verify/',
               '/research/open-questions/', '/research/extraction/')
 
+def _question_pages():
+    """/questions/ and one answer page per entry of questions.json (founder, Dec 23, 2026: every new page goes into the
+    translation queue). The pages exist in dist only once the question layer is live (questions.json pages_live, or the
+    TEN_QUESTIONS_PREVIEW preview), so while it is off source_doc finds no English page and `todo` skips them."""
+    try:
+        with open(os.path.join(ROOT, 'questions.json'), encoding='utf-8') as f: data = json.load(f)
+    except (OSError, ValueError): return ()
+    ids = sorted(e['id'] for e in data.get('studies', {}).values() if e.get('id'))
+    return ('/questions/',) + tuple('/questions/' + (i[2:] if i.startswith('q-') else i) + '/' for i in ids)
+
+SITE_PAGES = SITE_PAGES + _question_pages()
+
 def strip_keep(doc):
     """The page with every kept block replaced by an empty numbered slot (a block element, so it never joins a segment)."""
     n = iter(range(10 ** 6))
@@ -822,17 +834,17 @@ def mark_english(doc, path, base, langs):
 def dist_file(dist, path):
     return os.path.join(dist, path.strip('/'), 'index.html') if path.endswith('/') else os.path.join(dist, path.strip('/'))
 
-INTERIM = {   # plain notice shown on an interim page, in the reader's language (founder exception, Dec 23, 2026)
-    'es': 'Traducción automática, revisión en curso. La versión oficial es la página en inglés.',
-    'pt-BR': 'Tradução automática, revisão em andamento. A versão oficial é a página em inglês.',
-    'zh-Hans': '机器翻译，审校进行中。官方版本为英文页面。',
-    'ja': '機械翻訳です。レビューは進行中です。公式版は英語のページです。',
-    'ko': '기계 번역이며 검토가 진행 중입니다. 공식 버전은 영어 페이지입니다.',
-    'tr': 'Makine çevirisi, inceleme sürüyor. Resmî sürüm İngilizce sayfadır.',
-    'vi': 'Bản dịch máy, đang chờ rà soát. Bản chính thức là trang tiếng Anh.',
-    'hi': 'मशीन अनुवाद, समीक्षा जारी है। आधिकारिक संस्करण अंग्रेज़ी पेज है।',
-    'id': 'Terjemahan mesin, tinjauan sedang berlangsung. Versi resmi adalah halaman bahasa Inggris.',
-    'de': 'Maschinelle Übersetzung, Prüfung läuft. Maßgeblich ist die englische Seite.',
+INTERIM = {   # plain notice shown on an interim page, in the reader's language (founder exception Dec 23, 2026; reworded the same day for the one-round rule: the page was reviewed once, the English page is the official version)
+    'es': 'Traducción automática, revisada una vez por una IA. La página en inglés se escribió primero y es la versión oficial.',
+    'pt-BR': 'Tradução automática, revisada uma vez por uma IA. A página em inglês foi escrita primeiro e é a versão oficial.',
+    'zh-Hans': '机器翻译，由AI审校一次。英文页面是原文，也是官方版本。',
+    'ja': '機械翻訳で、AIが一度確認しました。英語のページが原文であり、公式版です。',
+    'ko': '기계 번역이며 AI가 한 번 검토했습니다. 영어 페이지가 원문이자 공식 버전입니다.',
+    'tr': 'Makine çevirisi, bir yapay zekâ tarafından bir kez gözden geçirildi. İngilizce sayfa önce yazıldı ve resmî sürümdür.',
+    'vi': 'Bản dịch máy, được một AI rà soát một lần. Trang tiếng Anh được viết trước và là bản chính thức.',
+    'hi': 'मशीन अनुवाद, जिसे एक AI ने एक बार जाँचा है। अंग्रेज़ी पेज पहले लिखा गया था और वही आधिकारिक संस्करण है।',
+    'id': 'Terjemahan mesin, ditinjau satu kali oleh AI. Halaman bahasa Inggris ditulis lebih dulu dan menjadi versi resmi.',
+    'de': 'Maschinelle Übersetzung, einmal von einer KI geprüft. Die englische Seite wurde zuerst geschrieben und ist die maßgebliche Fassung.',
 }
 
 def interim_langs(path):

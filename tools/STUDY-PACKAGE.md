@@ -19,10 +19,13 @@ studies/<slug>/
   protocol/
     protocol.md            the frozen confirmation protocol
     protocol.md.ots        its OpenTimestamps proof
+    definitions-as-implemented.md   optional, written after publication: how the frozen code defines each measure (no new claims; lists any place the protocol text and the code differ). Studies frozen from Dec 23, 2026 define every measure in protocol.md instead (research repo, process/measure-definitions-and-second-code-check.md)
   reviews/
-    <reviewer>-<date>.md   each review, unedited (methods review: tools/review/brief-results.md; editorial three-reader review:
-                           tools/review/brief-editorial.md, against PLAYBOOK §7c Audience and Language Standard
-                           and distribution/VOICE.md, both sent with the draft)
+    <reviewer>-<date>.md   each review, unedited (methods review: tools/review/brief-results.md, required; send it study.json
+                           in full, with every chart's alt text and every reusable text, and the page text. The editorial
+                           three-reader review, tools/review/brief-editorial.md, is no longer a step: founder, December 23,
+                           2026, 49 runs with no critical; the newcomer comprehension gate reads clarity and the methods
+                           review reads claims. Run it only on the founder's request; reviews already on file stay)
     responses.md           our answer to every finding: fixed / rejected (reason) / limitation
   LICENSE.md               CC BY 4.0 text and charts, MIT code, CC0 data (template in LICENSING.md)
   SHA256SUMS, SHA256SUMS.sig   every file's SHA-256 and our signature of the list; written last by tools/sign.py (release check 23)
@@ -108,7 +111,7 @@ Study pages had become runs of horizontal bar charts. Pick the form that fits ea
 - **An estimate and its uncertainty:** points with interval whiskers, with the pre-stated meaningful effect as a reference line.
 - **A distribution:** a histogram or a strip/box summary.
 - **Composition:** a stacked bar or a 100% bar, only with few parts.
-No two neighbouring charts on a page share a form unless the comparison truly calls for it, and a page with four charts uses at least two forms. Every chart still comes from `outputs/` through `rebuild.py`, has a phone layout and a written caption. Applies to every new or revised page, including the v1.1 of #9, #8, #160 and #6.
+No two neighbouring charts on a page share a form unless the comparison truly calls for it, and a page with four charts uses at least two forms. Across studies too (founder, December 24, 2026: "continue varying chart design as long as it's still clear"; new studies only): a new study's main chart does not take the form that the main charts of both of the two studies published before it took, unless its comparison truly calls for that form; say which form and why in the release pull request. Clarity comes first: the variety sits inside the chart presentation rule (`distribution/WRITING-STANDARD.md` 3b) and the reader tests below, and a chart that will be shared alone as a post graphic is drawn in one of the card layouts that passed the shared-picture reader test (`tools/cards/README.md` "Layouts": on a card with no article, a line was read as bitcoin's price or as a steady slide). Every chart still comes from `outputs/` through `rebuild.py`, has a phone layout and a written caption. Applies to every new or revised page, including the v1.1 of #9, #8, #160 and #6.
 
 Layer labels: the disclosures read "Layer 2" and "Layer 3" with their titles, never "optional" (founder, December 12, 2026); the release check fails a label that says "optional".
 
@@ -118,6 +121,10 @@ Founder rule, December 10, 2026: every chart reads on a 390px-wide phone screen,
 - **Page charts** (drawn by the page's script): under about 520px, the plot uses the full width, with a legend and the end values above it instead of labels at the line ends. Band labels go in the top margin, there are fewer axis ticks, and the type is at least 11px. Bars leave room for their value label inside the figure.
 - **Published chart files** (`outputs/*.svg` from rebuild.py, also used for embeds and chart cards) use a 600-wide canvas, type of at least 13px (15–16px for axes and legends) and a legend above the plot. They stay legible when shown about 350px wide.
 - **Social and chart cards** (tools/cards): small print (source line, caveat) is at least 19px on the 1200px canvas.
+
+## Header order on every study page (founder, December 23, 2026)
+
+Title, "N-minute read", then the **Listen player** ("Listen · read by an AI voice") directly under the read-time line, then the standfirst, the lede and the article. There is no "By The Economic Node" byline on study pages (founder, December 23, 2026: obvious and repetitive); `add_byline` strips one. Readers see the player before the long opening paragraph, not after it. `build.py` `move_listen_up` does this for every study page, published and future, so a package needs nothing extra; never place a Listen line inside the article source. Test: `python3 -m unittest tools/test_listen_order.py`.
 
 ## Narration (podcast and long video)
 

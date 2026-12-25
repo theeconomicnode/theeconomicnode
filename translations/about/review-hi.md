@@ -1,20 +1,38 @@
 # Translation review: /hi/about/
 
-Outside AI review, not peer review. Round 3 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `f66a15beb1f9e660965fc8f3472d42a93eaf82e14b1d13eedacea7e5b8478d77`; 11427 tokens in, 2128 out; about $0.04.
-
-Segments reviewed this round: [21, 35, 39] (flagged last round or edited since; the others had no finding and were not changed).
+Outside AI review, not peer review. Round 1 of at most 3. Reviewer gpt-6.2-sol (OpenAI), 2026-12-23; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `3802cbb0dbf5657aa08e8025121c7dd8a230310a0bddccb229f0ea1c7f88532e`; 15661 tokens in, 6539 out; about $0.10.
 
 ## Verdict
 
-Only after the fixes below. The translation should state plainly what the public record does not reveal and make clear that the broader implications come from studying Bitcoin.
+Only after the fixes below. The translation obscures when test plans are locked, what the timestamp dates and what readers can verify. It also blurs the separation between the AI systems that do the research and those that challenge it.
 
 ## Findings
 
-- **F1** (major, segment 35): “लोगों या उनके कारणों की जानकारी नहीं दिखती” does not clearly convey that the record shows neither who made the transactions nor why. In particular, “उनके कारणों” leaves unclear what the reasons are for.  
-  Proposed fix: रिकॉर्ड में सिक्के (बिटकॉइन के अलग-अलग हिस्से, चाहे उनमें बिटकॉइन की मात्रा कितनी भी हो), राशियाँ, शुल्क और लेनदेन का समय दिखता है। लेकिन रिकॉर्ड यह नहीं दिखाता कि लेनदेन किसने किए या उन्होंने ऐसा क्यों किया।
-- **F2** (major, segment 39): In “Bitcoin साधन है; इसके निहितार्थ व्यापक हो सकते हैं,” “इसके” points to Bitcoin itself. The English contrasts Bitcoin as a research instrument with the potentially broader implications of the evidence from studying it.  
-  Proposed fix: Bitcoin अध्ययन का साधन है; उससे मिले साक्ष्यों के निहितार्थ व्यापक हो सकते हैं।
+- **F1** (major, segment 10): “हमारी बात पर भरोसा न करें” tells readers not to trust the project. “Don't take our word” tells them not to accept its claims on its word alone.  
+  Proposed fix: सिर्फ़ हमारे कहने पर यक़ीन न करें। तीन चीज़ें जो आप खुद देख सकते हैं
+- **F2** (major, segment 20): “निष्कर्ष प्रमाण से तय होते हैं” can read as saying that conclusions are determined by proof, rather than by evidence.  
+  Proposed fix: इसके निष्कर्ष साक्ष्य के आधार पर तय होते हैं, किसी ग्राहक के हितों के आधार पर नहीं।
+- **F3** (critical, segment 24): “परीक्षण रन से पहले तय” can be read as referring to a “test run” without saying what was fixed. “लिखकर बंद कर दी जाती है” and “बंद की गई हर योजना” suggest closing or discontinuing the plans, not fixing them before the run so they cannot be changed for it.  
+  Proposed fix: Use “<b>विश्लेषण चलाने से पहले परीक्षण तय किए जाते हैं।</b> नतीजे की पुष्टि करने वाला विश्लेषण चलाने से पहले हर अध्ययन की परीक्षण योजना लिखकर उसे अंतिम रूप दिया जाता है, ताकि उस विश्लेषण के लिए उसमें फिर बदलाव न हो। फिर उसे अध्ययन के साथ प्रकाशित किया जाता है।” In the timestamp-record sentence, replace “हमारी बंद की गई हर योजना” with “हर वह योजना जिसे हमने इस तरह अंतिम रूप दिया है”.
+- **F4** (critical, segment 24): “वह प्रमाण बताता है कि योजना कब की थी” says the proof dates the plan itself. The English does not say that the timestamp establishes when the plan was originally made.  
+  Proposed fix: जहाँ हम योजना का तारीख़-सहित प्रमाण Bitcoin के सार्वजनिक बहीखाते में भी दर्ज करते हैं (इसे टाइमस्टैम्प कहते हैं), वहाँ वह प्रमाण दिखाता है कि उसे कब दर्ज किया गया था।
+- **F5** (major, segment 24): “किसी योजना को कैसे जाँचा जाए” directs the reader to verify a plan. In context, “one” most naturally refers to a timestamp or dated proof, not to the plan itself.  
+  Proposed fix: <a href="/methods/">हमारे तरीके</a> बताते हैं कि ऐसे किसी टाइमस्टैम्प की जाँच कैसे की जाए।
+- **F6** (major, segment 25): “सुधार खुले में” is a literal rendering that can sound as though the corrections are made outdoors. The heading says that corrections are publicly visible.  
+  Proposed fix: <b>सुधार सार्वजनिक हैं।</b>
+- **F7** (major, segment 31): “प्रमाण का मानक” can be read as a standard of proof. The English refers to the standard applied to evidence.  
+  Proposed fix: हमारा योगदान आर्थिक सवाल और साक्ष्य का मानक है।
+- **F8** (major, segment 34): “बिना किसी के नियंत्रण के पैसे का तालमेल बिठाने दिया है” sounds as though people are reconciling or aligning money. The English says people can coordinate with each other in how they use money without anyone being in charge of the system.  
+  Proposed fix: 2009 से Bitcoin ने दुनिया भर के लोगों को पैसे के इस्तेमाल में आपस में तालमेल बिठाने का तरीका दिया है, जिसमें कोई भी पूरी व्यवस्था का प्रभारी नहीं है। उसके बहीखाते में दर्ज हर लेनदेन सार्वजनिक है, उसकी तारीख़ दर्ज है और उसे हमारे अपने फुल नोड से जाँचा जा सकता है।
+- **F9** (major, segment 35): “लोगों या उनके कारणों” does not clearly distinguish people's reasons for acting from causes associated with those people. The English explicitly says that the record does not show people's own reasons.  
+  Proposed fix: रिकॉर्ड में सिक्के (बिटकॉइन के अलग-अलग हिस्से, चाहे उनमें बिटकॉइन की मात्रा कितनी भी हो), राशियाँ, शुल्क और लेनदेन का समय दिखता है। उससे न लोगों के बारे में पता चलता है, न यह कि उन्होंने लेनदेन क्यों किए।
+- **F10** (major, segment 44): “अलग-अलग AI समीक्षकों” describes reviewers who are different from one another, rather than reviewers separate from the AI systems that do the work. “चुनौती दिए गए” is also ungrammatical and obscures what the reviewers challenge.  
+  Proposed fix: <b>जाँचे जा सकने वाले तरीके</b><span>नतीजे की पुष्टि करने वाला विश्लेषण चलाने से पहले परीक्षण तय किए जाते हैं। फिर शोध करने वाले AI सिस्टमों से अलग AI समीक्षक उन परीक्षणों पर सवाल उठाते हैं।</span>
+- **F11** (major, segment 46): “प्रमाण का मानक कठोर बना रहे” can read as requiring a demanding standard of proof. The English calls for a demanding standard of evidence.  
+  Proposed fix: लेकिन तभी जब साक्ष्य का मानक कठोर बना रहे
+- **F12** (critical, segment 47): “बंद की गई परीक्षण योजनाएँ आज चल रही हैं” makes it sound as though discontinued plans are running. The status disclosure says that plans fixed in advance are already in use.  
+  Proposed fix: फुल नोड और डेटा स्कैन अभी चल रहे हैं, और जिन परीक्षण योजनाओं को पहले से अंतिम रूप दिया गया है, वे अभी अमल में हैं।
 
 ## Could not verify
 
-- Whether the coin gloss in segment 35 appears at the first use on the page; earlier segments were not supplied for this follow-up.
+- In segment 24, the English leaves the referents of “shows when” and “verify one” implicit. The fixes read these as the time the proof was recorded and verification of a timestamp, respectively; the linked methods text was not supplied to confirm those readings.

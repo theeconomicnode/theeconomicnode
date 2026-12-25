@@ -30,7 +30,7 @@
   {
    "kind": "text",
    "en": "<b>For example:</b> one study decided in advance that a gap had to change at least twofold to count. The measured change was about eightfold, so it counted. In another test the bar was a cut of at least 50%, and the result was at most 47.2%. That near miss was reported as not met.",
-   "tr": "<b>Zum Beispiel:</b> Eine Studie legte vorab fest, dass sich ein Abstand mindestens um das Zweifache ändern musste, um zu zählen. Die gemessene Änderung lag bei etwa dem Achtfachen, also zählte sie. In einem anderen Test lag die Schwelle bei einer Senkung um mindestens 50 %, und das Ergebnis lag bei höchstens 47,2 %. Dieses knappe Verfehlen wurde als nicht erfüllt berichtet."
+   "tr": "<b>Zum Beispiel:</b> Eine Studie legte vorab fest, dass sich ein Abstand mindestens um den Faktor zwei ändern musste, um zu zählen. Der gemessene Faktor lag bei etwa acht, also zählte er. In einem anderen Test lag die Schwelle bei einer Senkung um mindestens 50 %, und das Ergebnis lag bei höchstens 47,2 %. Die Senkung blieb knapp unter der Schwelle; die Anforderung wurde daher als „nicht erfüllt“ berichtet."
   },
   {
    "kind": "attr",
@@ -45,7 +45,7 @@
   {
    "kind": "text",
    "en": "With hundreds of millions of transactions, almost any difference between two groups passes the usual test for a real difference. That tells you the data are hard to reconcile with no difference at all. It does not tell you whether it is large enough to change how anyone should understand Bitcoin. So before a test is run, each of our written test plans now fixes two more numbers: the smallest effect that would matter, and the smallest effect the test can detect.",
-   "tr": "Bei Hunderten von Millionen Transaktionen besteht fast jeder Unterschied zwischen zwei Gruppen den üblichen Test auf einen echten Unterschied. Das besagt nur, dass sich die Daten nur schwer mit der Annahme vereinbaren lassen, es gebe gar keinen Unterschied. Es besagt nicht, ob der Unterschied groß genug ist, um zu verändern, wie jemand Bitcoin verstehen sollte. Deshalb legt jeder unserer schriftlichen Testpläne vor dem Test nun zwei weitere Zahlen fest: den kleinsten Effekt, der zählen würde, und den kleinsten Effekt, den der Test erkennen kann."
+   "tr": "Bei Hunderten von Millionen Transaktionen besteht fast jeder Unterschied zwischen zwei Gruppen den üblichen Test auf einen echten Unterschied. Das besagt, dass sich die Daten nur schwer mit der Annahme vereinbaren lassen, es gebe gar keinen Unterschied. Es besagt nicht, ob der Unterschied groß genug ist, um zu verändern, wie jemand Bitcoin verstehen sollte. Deshalb legt jeder unserer schriftlichen Testpläne vor dem Test nun zwei weitere Zahlen fest: den kleinsten Effekt, der zählen würde, und den kleinsten Effekt, den der Test erkennen kann."
   },
   {
    "kind": "text",
@@ -110,17 +110,17 @@
   {
    "kind": "text",
    "en": "<b>Just below the bar.</b> A second test asked whether removing the very largest coins (those created at 10,000 BTC or more) would cut the turnover of 100+ BTC coins in 2020–22 by at least half. It cut it by at most 47.2%. That is a large effect, and close to the line, but the line was 50%, so the test is reported as not supported. A near miss is never rounded up after the fact.",
-   "tr": "<b>Knapp unter der Schwelle.</b> Ein zweiter Test fragte, ob das Entfernen der allergrößten Coins (jener, die mit 10.000 BTC oder mehr entstanden sind) den Umschlag der Coins mit 100+ BTC in 2020–22 um mindestens die Hälfte senken würde. Er sank um höchstens 47,2 %. Das ist ein großer Effekt, nahe an der Linie, aber die Linie lag bei 50 %; als Ergebnis des Tests wird daher „nicht gestützt“ ausgewiesen. Ein knappes Verfehlen wird nachträglich nie aufgerundet."
+   "tr": "<b>Knapp unter der Schwelle.</b> Ein zweiter Test fragte, ob das Entfernen der allergrößten Coins (jener, die mit 10.000 BTC oder mehr entstanden sind) den Umschlag der Coins mit 100+ BTC in 2020–22 um mindestens die Hälfte senken würde. Der Ausschluss verringerte den Umschlag um höchstens 47,2 %. Das ist ein großer Effekt, nahe an der Linie, aber die Linie lag bei 50 %; als Ergebnis des Tests wird daher „nicht gestützt“ ausgewiesen. Ein knappes Verfehlen wird nachträglich nie aufgerundet."
   },
   {
    "kind": "text",
    "en": "Detection: when \"nothing found\" means \"could not tell\"",
-   "tr": "Nachweisfähigkeit: wenn „nichts gefunden“ heißt „keine Aussage möglich“"
+   "tr": "Nachweisfähigkeit: wenn „nichts gefunden“ heißt „ob ein Effekt vorlag, ließ sich mit dem Test nicht feststellen“"
   },
   {
    "kind": "text",
    "en": "The second number protects against a different mistake: calling something absent because the test was too weak to see it. Our rule is that if the test cannot detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".",
-   "tr": "Die zweite Zahl schützt vor einem anderen Fehler: etwas für nicht vorhanden zu erklären, weil der Test zu schwach war, es zu sehen. Unsere Regel lautet: Kann der Test einen Effekt, der zählen würde, nicht erkennen, wird ein Nullergebnis als „keine Aussage möglich“ gemeldet, niemals als „kein Effekt“."
+   "tr": "Die zweite Zahl schützt vor einem anderen Fehler: etwas für nicht vorhanden zu erklären, weil der Test zu schwach war, es zu sehen. Unsere Regel lautet: Kann der Test einen Effekt, der zählen würde, nicht erkennen, wird ein Nullergebnis als „ob ein Effekt vorlag, ließ sich mit dem Test nicht feststellen“ gemeldet, niemals als „kein Effekt“."
   },
   {
    "kind": "text",
@@ -130,12 +130,12 @@
   {
    "kind": "text",
    "en": "<b>Population counts.</b> The coin-size study counts every coin. Its intervals come from resampling months, and they describe how much a figure depends on particular months, not uncertainty from sampling. Its protocol notes that the effects seen in exploration (size ratios of roughly 8 to over 100) far exceed a factor of 2, so a failure would have been informative.",
-   "tr": "<b>Zählungen der Grundgesamtheit.</b> Die Studie zur Coin-Größe zählt jeden Coin. Ihre Intervalle stammen aus dem wiederholten Ziehen von Monaten und beschreiben, wie stark eine Zahl von bestimmten Monaten abhängt, nicht eine Unsicherheit durch Stichprobenziehung. Ihr Protokoll hält fest, dass die in der Exploration gesehenen Effekte (Größenverhältnisse von etwa 8 bis über 100) den Faktor 2 weit übersteigen, sodass ein Scheitern aufschlussreich gewesen wäre."
+   "tr": "<b>Zählungen der Grundgesamtheit.</b> Die Studie zur Coin-Größe zählt jeden Coin. Ihre Intervalle stammen aus dem wiederholten Ziehen von Monaten und beschreiben, wie stark eine Zahl von bestimmten Monaten abhängt, nicht eine Unsicherheit durch Stichprobenziehung. Ihr Protokoll hält fest, dass die in der Exploration gesehenen Effekte (Umschlagsverhältnisse zwischen den Coin-Größengruppen von etwa 8 bis über 100) den Faktor 2 weit übersteigen, sodass ein Scheitern aufschlussreich gewesen wäre."
   },
   {
    "kind": "text",
    "en": "<b>Bounds.</b> Some quantities are known only within limits. In the same study the stock of the largest coins is bounded, not exact, so its test was decided by those bounds, and \"unresolved by bounds\" was written into the protocol as a possible outcome in advance. A result that falls between the bounds is reported as unresolved, not forced to a verdict.",
-   "tr": "<b>Schranken.</b> Manche Größen sind nur innerhalb von Grenzen bekannt. In derselben Studie ist der Bestand der größten Coins nur eingegrenzt, nicht exakt; sein Test wurde deshalb anhand dieser Schranken entschieden, und „durch Schranken ungeklärt“ wurde vorab als mögliches Ergebnis ins Protokoll geschrieben. Ein Ergebnis, das zwischen den Schranken liegt, wird als ungeklärt berichtet und nicht zu einem Urteil gezwungen."
+   "tr": "<b>Schranken.</b> Manche Größen sind nur innerhalb von Grenzen bekannt. In derselben Studie ist der Bestand der größten Coins nur eingegrenzt, nicht exakt; sein Test wurde deshalb anhand dieser Schranken entschieden, und „anhand der Schranken nicht geklärt“ wurde vorab als mögliches Ergebnis ins Protokoll geschrieben. Ein Ergebnis, das zwischen den Schranken liegt, wird als „nicht geklärt“ berichtet und nicht zu einem Urteil gezwungen."
   },
   {
    "kind": "text",
