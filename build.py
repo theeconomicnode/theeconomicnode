@@ -4343,12 +4343,15 @@ SEARCH_CRAWLERS = ('Googlebot', 'Bingbot')
 SEARCH_SKIP = ('/*.md$', '/*.json$', '/*.txt$', '/*.bib$', '/*.ris$', '/*.cff$', '/*.sig$', '/*.ots$', '/*SHA256SUMS$', '/feed.xml')
 SEARCH_KEEP = ('/llms.txt', '/llms-full.txt') + ((f'/{S["indexnow_key"]}.txt',) if S.get('indexnow_key') else ())  # Bing reads the IndexNow key
 
+# Content signals (contentsignals.org, IETF aipref draft): founder decision, December 25, 2026: all uses allowed.
+CONTENT_SIGNAL = 'Content-Signal: search=yes, ai-input=yes, ai-train=yes\n'
+
 def robots_txt():
     ai = [a for a in AI_CRAWLERS if a not in SEARCH_CRAWLERS]
-    return (''.join(f'User-agent: {a}\n' for a in ai) + 'Allow: /\n\n'
-            + ''.join(f'User-agent: {a}\n' for a in SEARCH_CRAWLERS) + ''.join(f'Disallow: {p}\n' for p in SEARCH_SKIP)
+    return (''.join(f'User-agent: {a}\n' for a in ai) + CONTENT_SIGNAL + 'Allow: /\n\n'
+            + ''.join(f'User-agent: {a}\n' for a in SEARCH_CRAWLERS) + CONTENT_SIGNAL + ''.join(f'Disallow: {p}\n' for p in SEARCH_SKIP)
             + ''.join(f'Allow: {p}\n' for p in SEARCH_KEEP) + 'Allow: /\n\n'
-            f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
+            f'User-agent: *\n{CONTENT_SIGNAL}Allow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
 
 def robots_blocks(path):
     """True when the search-crawler group of robots.txt keeps search engines off this path (Google's matching rules:
@@ -4599,6 +4602,8 @@ def robots_check():
         if not robots_blocks(p): bad.append(f'robots.txt lets search engines index the machine copy {p}')
     for p in ('/', '/research/x/', '/research/x/data/a.csv', '/charts/img/a.png') + SEARCH_KEEP:
         if robots_blocks(p): bad.append(f'robots.txt blocks search engines from {p}')
+    rt = open(os.path.join(DIST, 'robots.txt'), encoding='utf-8').read()
+    if rt.count(CONTENT_SIGNAL) != rt.count('\nAllow: /\n'): bad.append('robots.txt: every group needs the Content-Signal line')
     return bad
 
 def search_title_check():
