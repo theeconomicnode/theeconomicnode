@@ -1,7 +1,7 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "hi",
- "translation_sha256": "bdf812e8faae9680f1a3152d4574fd9af7c0162bb5ecd528acdac6e5f87d4bf7",
+ "translation_sha256": "a8eda1199feea7368abf34f177576732054d38ffdbb809a9c73c85c27534d1b6",
  "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
  "round": 1,
  "reviewer": "openai",
@@ -83,5 +83,25 @@
  "could_not_verify": [
   "Segment 2’s English ends at “than just before o”. The suggested ending “or just after” follows segment 8, but the exact ending of the description could not be verified."
  ],
- "responses": {}
+ "responses": {
+  "F3": "rejected: wording preference; the English description says only \"coins were spent\" and a gloss would add words the English lacks (audit rule: never explain or complete); the terms are explained in the page body",
+  "F4": "rejected: meaning preserved; \"खर्च होने का इंतज़ार करता है\" renders the English definition \"one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
+  "F5": "rejected: duplicate of F4; wording preference, the explanation of spending is on the study pages and adding it here goes beyond the English",
+  "F7": "rejected: meaning preserved; \"हर सेवा अपना इंतज़ार खुद चुनती है\" renders \"each service picks its own wait\"; wording preference",
+  "F2": "rejected: breaks the 160-character description limit (141 characters now, the added comparison would pass 180); the full comparison with just before and just after is in the page body",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "bdf812e8faae9680f1a3152d4574fd9af7c0162bb5ecd528acdac6e5f87d4bf7",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

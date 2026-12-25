@@ -1,7 +1,7 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "hi",
- "translation_sha256": "e640f48c4ed3b426f46fbd714b84e6623d20004226c54b330c1de884f4e60ed0",
+ "translation_sha256": "ca35c372026f723d88c6d79c41f39e3529f3ec7aabe87458a69f7663ebcefa7a",
  "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
  "round": 1,
  "reviewer": "openai",
@@ -91,5 +91,26 @@
   "Segment 2: the scope of the final limitation, because the English description ends mid-sentence.",
   "Segment 8: how the tested half was constituted; the supplied English does not specify whether the split was by period count."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: meaning preserved; \"कठिनाई समायोजन से छेड़छाड़\" renders \"game the difficulty adjustment\" and is the page's own title; wording preference",
+  "F2": "rejected: English source text itself is cut off at source (the description ends \"This cannot rule out is\"), so the limitation cannot be restored or completed here",
+  "F3": "rejected: duplicate of F1; meaning preserved, same wording as the page title",
+  "F4": "rejected: meaning preserved; the Hindi follows the English definition \"a coin is one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
+  "F6": "rejected: meaning preserved; \"देर से स्टैम्प हुआ\" renders \"was stamped later than expected\" with 74 and 600 seconds unchanged",
+  "F7": "rejected: meaning preserved; \"अकेले माइनर या समूह की कार्रवाई\" renders \"one miner or group acting alone\"; hedge and limit unchanged",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "e640f48c4ed3b426f46fbd714b84e6623d20004226c54b330c1de884f4e60ed0",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    8,
+    10
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
