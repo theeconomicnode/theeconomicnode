@@ -1,0 +1,1196 @@
+{
+ "lang": "zh-Hans",
+ "source": "/data/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Data",
+   "tr": "开放的比特币经济学数据"
+  },
+  {
+   "kind": "description",
+   "en": "Free CC0 Bitcoin economics datasets for economics and statistics classes: each with its question, every column explained, and Python and R code.",
+   "tr": "为经济学和统计学课程提供的免费 CC0 比特币经济学数据集：每个都附有其问题、对每一列的说明，以及 Python 和 R 代码。"
+  },
+  {
+   "kind": "text",
+   "en": "Data for teaching and research",
+   "tr": "供教学与研究使用的数据"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's numbers are here to download for free. Each set answers one plain question about Bitcoin, with every column explained.",
+   "tr": "每项研究的数字都可以在这里免费下载。每个数据集回答一个关于比特币的通俗问题，并说明每一列。"
+  },
+  {
+   "kind": "text",
+   "en": "All of it is <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>: use it in lectures, assignments, exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.",
+   "tr": "全部为 <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>：可在讲课、作业、考试和教科书中使用，无需征求同意。欢迎附上该研究的链接，但不是必须的。这些文件是依据公开的比特币区块链汇总而成的；研究页面说明了每个文件是如何制作的，以及它没有显示什么。"
+  },
+  {
+   "kind": "text",
+   "en": "For programs: <a href=\"/data/index.json\">data API</a> (JSON, CSV, a machine-readable description of every file per study (<code>datapackage.json</code>), no key) and the <a href=\"https://pypi.org/project/theeconomicnode/\">Python package</a>. For AI assistants: <a href=\"/ai/\">connect your AI tool</a> to search our studies and read this data.",
+   "tr": "供程序使用：<a href=\"/data/index.json\">数据 API</a>（JSON、CSV、每项研究中每个文件的机器可读说明（<code>datapackage.json</code>），无需密钥）和 <a href=\"https://pypi.org/project/theeconomicnode/\">Python 包</a>。供 AI 助手使用：<a href=\"/ai/\">连接你的 AI 工具</a>，以搜索我们的研究并读取这些数据。"
+  },
+  {
+   "kind": "text",
+   "en": "Every study package is signed. <a href=\"/verify/\">How to check a file came from us</a>.",
+   "tr": "每个研究包都有签名。<a href=\"/verify/\">如何核实一个文件来自我们</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> On Bitcoin, do coins under 0.01 bitcoin carry more than their share of fees?",
+   "tr": "<strong>问题。</strong>在比特币上，不足 0.01 比特币的币所承担的手续费，是否多于其应占的份额？"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Coins (spent transaction outputs), by value band, with each fee split across the coins its transaction spends in proportion to value; one ratio per calendar year",
+   "tr": "<strong>衡量的内容。</strong>币（被花费的交易输出），按价值区间划分，每笔手续费按价值比例分摊给其交易所花费的各枚币；每个日历年一个比率"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> January 1, 2015 to December 20, 2026",
+   "tr": "<strong>时期。</strong>2015 年 1 月 1 日至2026 年 12 月 20 日"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/shares_by_year.csv\"><code>shares_by_year.csv</code></a>, 12 rows, 6 columns",
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/shares_by_year.csv\"><code>shares_by_year.csv</code></a>，12 行，6 列"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "列"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "列名"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "含义"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>primary_test_year</code>",
+   "tr": "<code>primary_test_year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>held_share_pct_coins_under_0.01_btc</code>",
+   "tr": "<code>held_share_pct_coins_under_0.01_btc</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee_share_pct_coins_under_0.01_btc</code>",
+   "tr": "<code>fee_share_pct_coins_under_0.01_btc</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>R</code>",
+   "tr": "<code>R</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fees_share_of_miner_pay_pct</code>",
+   "tr": "<code>fees_share_of_miner_pay_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>来自该研究的未决问题</strong>，供学生进一步研究："
+  },
+  {
+   "kind": "text",
+   "en": "On Bitcoin, how many fees on small coins come from one payment that pays many receivers at once?",
+   "tr": "在比特币上，小额币的手续费中，有多少来自一笔同时向许多接收方付款的支付？"
+  },
+  {
+   "kind": "text",
+   "en": "As the new bitcoin issued to miners keeps shrinking, does the share of fees assigned to small coins rise or fall?",
+   "tr": "随着发给矿工的新比特币不断减少，分配给小额币的手续费份额是上升还是下降？"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Hugging Face</a>. Column notes: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/README.md\">data README</a>. All files: <a href=\"/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/index.json\">data API</a>.",
+   "tr": "另见 <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Kaggle</a>（附带可复现该研究图表的笔记本）和 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Hugging Face</a>。各列的说明：<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/README.md\">data README</a>。全部文件：<a href=\"/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/index.json\">数据 API</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Do bigger Bitcoin coins more often have a lock that names several keys?",
+   "tr": "<strong>问题。</strong>较大的比特币币是否更常有指明多个密钥的锁？"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Inputs of single-input transactions (spends of one coin), by coin size band and period",
+   "tr": "<strong>衡量的内容。</strong>单输入交易的输入（即花费一枚币），按币的大小区间和时期划分"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> January 1, 2013 to December 17, 2025",
+   "tr": "<strong>时期。</strong>2013 年 1 月 1 日至2025 年 12 月 17 日"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/shares_by_band_and_period.csv\"><code>shares_by_band_and_period.csv</code></a>, 48 rows, 11 columns",
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/shares_by_band_and_period.csv\"><code>shares_by_band_and_period.csv</code></a>，48 行，11 列"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "列"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "列名"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "含义"
+  },
+  {
+   "kind": "text",
+   "en": "<code>grouping</code>",
+   "tr": "<code>grouping</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>single_input_spends</code>",
+   "tr": "<code>single_input_spends</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>revealing_multisig</code>",
+   "tr": "<code>revealing_multisig</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_pct</code>",
+   "tr": "<code>share_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>taproot_key_path_pct</code>",
+   "tr": "<code>taproot_key_path_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>maximum_possible_pct</code>",
+   "tr": "<code>maximum_possible_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_2of2_pct</code>",
+   "tr": "<code>share_2of2_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_2of3_pct</code>",
+   "tr": "<code>share_2of3_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_other_m_of_n_pct</code>",
+   "tr": "<code>share_other_m_of_n_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>来自该研究的未决问题</strong>，供学生进一步研究："
+  },
+  {
+   "kind": "text",
+   "en": "After a well-publicized Bitcoin theft or wallet flaw, do more coins of a given size get moved into multisig locks, and does the change last?",
+   "tr": "在一次广为人知的比特币失窃或钱包缺陷之后，某一大小的币中是否有更多被转入多重签名锁，这种变化是否持续？"
+  },
+  {
+   "kind": "text",
+   "en": "How much of the size pattern in Bitcoin multisig locks comes from exchanges and other services that hold coins for many people?",
+   "tr": "比特币多重签名锁中与大小相关的规律，有多少来自为许多人保管币的交易所和其他服务？"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Hugging Face</a>. Column notes: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/README.md\">data README</a>. All files: <a href=\"/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/index.json\">data API</a>.",
+   "tr": "另见 <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Kaggle</a>（附带可复现该研究图表的笔记本）和 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Hugging Face</a>。各列的说明：<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/README.md\">data README</a>。全部文件：<a href=\"/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/index.json\">数据 API</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Do blocks near the end of two weeks carry later times than they should?",
+   "tr": "<strong>问题。</strong>接近两周末尾的区块，所带的时间是否比应有的更晚？"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> difficulty periods (2,016 blocks); block header times",
+   "tr": "<strong>衡量的内容。</strong>难度周期（2,016 个区块）；区块头时间"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> December 30, 2009 to December 12, 2026 (difficulty periods 16 to 485)",
+   "tr": "<strong>时期。</strong>2009 年 12 月 30 日至 2026 年 12 月 12 日（难度周期 16 至 485）"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/periods-f19.csv\"><code>periods-f19.csv</code></a>, 235 rows, 6 columns",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/periods-f19.csv\"><code>periods-f19.csv</code></a>，235 行，6 列"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "列"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "列名"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "含义"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>first_height</code>",
+   "tr": "<code>first_height</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>D1_log_ratio</code>",
+   "tr": "<code>D1_log_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>D2_seconds</code>",
+   "tr": "<code>D2_seconds</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>last12_log_ratio</code>",
+   "tr": "<code>last12_log_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>retarget_ratio</code>",
+   "tr": "<code>retarget_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "见数据 README。"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>来自该研究的未决问题</strong>，供学生进一步研究："
+  },
+  {
+   "kind": "text",
+   "en": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
+   "tr": "各个矿池在每两周一次的重置前后，是否以不同方式安排其区块或时间戳，而这些差异被全网平均值掩盖了？"
+  },
+  {
+   "kind": "text",
+   "en": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "tr": "一个周期最后一个时间戳出现的小幅前移，由什么造成：挖矿软件、矿池时钟，还是其他原因？"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Hugging Face</a>. Column notes: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/README.md\">data README</a>. All files: <a href=\"/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/index.json\">data API</a>.",
+   "tr": "另见 <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Kaggle</a>（附带可复现该研究图表的笔记本）和 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Hugging Face</a>。各列的说明：<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/README.md\">data README</a>。全部文件：<a href=\"/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/index.json\">数据 API</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> When Bitcoin makes blocks (batches of transactions) less often, do the fees people pay go up?",
+   "tr": "<strong>问题。</strong>当比特币出块（成批的交易）不那么频繁时，人们支付的手续费是否上升？"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> complete 2,016-block difficulty periods; blocks per day; period median of each block&#x27;s 10th, 50th and 90th percentile fee rate (sats per virtual byte, all transactions); consecutive-period log changes",
+   "tr": "<strong>衡量的内容。</strong>完整的 2,016 个区块的难度周期；每天的区块数；每个区块的第 10、第 50 和第 90 百分位手续费率（每虚拟字节的 sats，所有交易）的周期中位数；相邻周期的对数变化"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> 2016–2024 (test window); 2025–26 descriptive (fee floor)",
+   "tr": "<strong>时期。</strong>2016–2024（检验窗口）；2025–26 仅作描述（手续费下限）"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/periods020.csv\"><code>periods020.csv</code></a>, 462 rows, 11 columns",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/periods020.csv\"><code>periods020.csv</code></a>，462 行，11 列"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "列"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "列名"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "含义"
+  },
+  {
+   "kind": "text",
+   "en": "<code>e</code>",
+   "tr": "<code>e</code>"
+  },
+  {
+   "kind": "text",
+   "en": "difficulty period number (block height ÷ 2,016)",
+   "tr": "难度周期编号（区块高度 ÷ 2,016）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>y</code>",
+   "tr": "<code>y</code>"
+  },
+  {
+   "kind": "text",
+   "en": "year (UTC) of the period&#x27;s first block",
+   "tr": "该周期第一个区块所在的年份（UTC）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>bpd</code>",
+   "tr": "<code>bpd</code>"
+  },
+  {
+   "kind": "text",
+   "en": "blocks per day: 2,015 intervals ÷ the span in days from the first to the last block&#x27;s timestamp",
+   "tr": "每天的区块数：2,015 个间隔 ÷ 从第一个区块到最后一个区块的时间戳之间的天数"
+  },
+  {
+   "kind": "text",
+   "en": "<code>full</code>",
+   "tr": "<code>full</code>"
+  },
+  {
+   "kind": "text",
+   "en": "share of the period&#x27;s blocks with weight ≥ 3,998,000 WU (primary fullness definition)",
+   "tr": "该周期中重量 ≥ 3,998,000 WU 的区块的份额（主要的已满定义）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>full_alt</code>",
+   "tr": "<code>full_alt</code>"
+  },
+  {
+   "kind": "text",
+   "en": "share with weight ≥ 3,990,000 WU (sensitivity)",
+   "tr": "重量 ≥ 3,990,000 WU 的份额（敏感性检验）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>hl</code>",
+   "tr": "<code>hl</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Herfindahl index of the period&#x27;s blocks by mapped mining pool: lower bound (each untagged or unmatched block a separate miner) and upper bound (all of them one miner)",
+   "tr": "按对应矿池计算的该周期区块的赫芬达尔指数：下界（每个未标记或未匹配的区块算作一个单独的矿工）和上界（它们全部算作同一个矿工）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>hu</code>",
+   "tr": "<code>hu</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Herfindahl index of the period&#x27;s blocks by mapped mining pool: lower bound (each untagged or unmatched block a separate miner) and upper bound (all of them one miner)",
+   "tr": "按对应矿池计算的该周期区块的赫芬达尔指数：下界（每个未标记或未匹配的区块算作一个单独的矿工）和上界（它们全部算作同一个矿工）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>ret</code>",
+   "tr": "<code>ret</code>"
+  },
+  {
+   "kind": "text",
+   "en": "log change in the BTC/USD daily close from the first to the last block&#x27;s day (blank where no price)",
+   "tr": "第一个区块所在日到最后一个区块所在日的 BTC/USD 每日收盘价的对数变化（无价格处留空）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr10</code>",
+   "tr": "<code>fr10</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "该周期各区块（至少含两笔交易）的第 10、第 50 和第 90 百分位手续费率的中位数，单位为每虚拟字节的 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr50</code>",
+   "tr": "<code>fr50</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "该周期各区块（至少含两笔交易）的第 10、第 50 和第 90 百分位手续费率的中位数，单位为每虚拟字节的 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr90</code>",
+   "tr": "<code>fr90</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "该周期各区块（至少含两笔交易）的第 10、第 50 和第 90 百分位手续费率的中位数，单位为每虚拟字节的 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>来自该研究的未决问题</strong>，供学生进一步研究："
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?",
+   "tr": "在尚无人见过的 2027 年各周期上检验，区块变慢时手续费是否仍然上升？"
+  },
+  {
+   "kind": "text",
+   "en": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
+   "tr": "当手续费处于下限（所见的最低费率）时，有多少区块空间未被使用，高于它的那些交易提供了什么？"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Hugging Face</a>. Column notes: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/README.md\">data README</a>. All files: <a href=\"/data/when-bitcoin-blocks-come-slower-fees-rise/v1/index.json\">data API</a>.",
+   "tr": "另见 <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Kaggle</a>（附带可复现该研究图表的笔记本）和 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Hugging Face</a>。各列的说明：<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/README.md\">data README</a>。全部文件：<a href=\"/data/when-bitcoin-blocks-come-slower-fees-rise/v1/index.json\">数据 API</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Were large bitcoin coins spent more often than small ones for twelve years, and still are?",
+   "tr": "<strong>问题。</strong>十二年间，大额比特币币被花费的频率是否高于小额币，现在是否仍然如此？"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more, by size band in sats (b1 1,000–9,999 … b8 100 BTC or more); value and count turnover, mean age at spending",
+   "tr": "<strong>衡量的内容。</strong>1,000 sats 或以上的交易输出，按以 sats 计的大小区间划分（b1 1,000–9,999 … b8 100 BTC 或以上）；价值周转和数量周转，花费时的平均币龄"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> flows January 1, 2014 to December 31, 2025 in three periods (2014–19, 2020–22, 2023–25); January 1, 2026 to December 8, 2026 held out",
+   "tr": "<strong>时期。</strong>2014 年 1 月 1 日至 2025 年 12 月 31 日的流量，分为三个时期（2014–19、2020–22、2023–25）；2026 年 1 月 1 日至 2026 年 12 月 8 日留出未用"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/econ_coins.csv\"><code>econ_coins.csv</code></a>, 53,887 rows, 7 columns",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/econ_coins.csv\"><code>econ_coins.csv</code></a>，53,887 行，7 列"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "列"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "列名"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "含义"
+  },
+  {
+   "kind": "text",
+   "en": "<code>day</code>",
+   "tr": "<code>day</code>"
+  },
+  {
+   "kind": "text",
+   "en": "UTC date of block time, YYYY-MM-DD",
+   "tr": "区块时间的 UTC 日期，YYYY-MM-DD"
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "size band in sats, lower bound included, upper excluded: b0 under 1,000; b1 1,000–9,999; b2 10,000–99,999; b3 100,000–999,999 (0.001 BTC); b4 0.01 BTC; b5 0.1 BTC; b6 1 BTC; b7 10 BTC; b8 100 BTC or more",
+   "tr": "以 sats 计的大小区间，含下界，不含上界：b0 不足 1,000；b1 1,000–9,999；b2 10,000–99,999；b3 100,000–999,999（0.001 BTC）；b4 0.01 BTC；b5 0.1 BTC；b6 1 BTC；b7 10 BTC；b8 100 BTC 或以上"
+  },
+  {
+   "kind": "text",
+   "en": "<code>created_n</code>",
+   "tr": "<code>created_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs created that day in the band, and their total value in sats",
+   "tr": "当天在该区间中创建的输出，及其以 sats 计的总价值"
+  },
+  {
+   "kind": "text",
+   "en": "<code>created_sats</code>",
+   "tr": "<code>created_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs created that day in the band, and their total value in sats",
+   "tr": "当天在该区间中创建的输出，及其以 sats 计的总价值"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_age_blocks</code>",
+   "tr": "<code>spent_age_blocks</code>"
+  },
+  {
+   "kind": "text",
+   "en": "sum over those spent outputs of (spending block height − creating block height)",
+   "tr": "这些被花费的输出的（花费它的区块高度 − 创建它的区块高度）之和"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs spent that day that had been created in the band (a spend is assigned to the band of the output it uses up), and their value",
+   "tr": "当天被花费的、创建于该区间的输出（一次花费归入被它用掉的那个输出所在的区间），及其价值"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs spent that day that had been created in the band (a spend is assigned to the band of the output it uses up), and their value",
+   "tr": "当天被花费的、创建于该区间的输出（一次花费归入被它用掉的那个输出所在的区间），及其价值"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>来自该研究的未决问题</strong>，供学生进一步研究："
+  },
+  {
+   "kind": "text",
+   "en": "Why did so much more bitcoin settle into coins of 0.001 to 1 BTC after 2020?",
+   "tr": "为什么 2020 年之后，这么多比特币沉淀在 0.001 至 1 BTC 的币中？"
+  },
+  {
+   "kind": "text",
+   "en": "Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?",
+   "tr": "2022 年之后最小额的币加快了，是因为手续费状况让它们得以移动，还是因为它们的创建方式？"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Hugging Face</a>. Column notes: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/README.md\">data README</a>. All files: <a href=\"/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/index.json\">data API</a>.",
+   "tr": "另见 <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Kaggle</a>（附带可复现该研究图表的笔记本）和 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Hugging Face</a>。各列的说明：<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/README.md\">data README</a>。全部文件：<a href=\"/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/index.json\">数据 API</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Why is less bitcoin spent each year, when small coins are spent more often?",
+   "tr": "<strong>问题。</strong>小额币被花费得更频繁，为什么每年被花费的比特币却更少？"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more existing at each calendar-quarter start; value-weighted (sats) and count-weighted spending velocity per year; age bands from creation; size classes under 0.01 BTC, 0.01 to under 1 BTC, 1 BTC or more",
+   "tr": "<strong>衡量的内容。</strong>每个日历季度初已存在的、1,000 sats 或以上的交易输出；每年按价值（sats）加权和按数量加权的花费速度；自创建起的币龄区间；大小类别：不足 0.01 BTC、0.01 至不足 1 BTC、1 BTC 或以上"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> quarters 2012 to 2026; base 2013–16; early window 2016–17; late window 2023–25; 2020–22 reported; 2026 to December 11 descriptive",
+   "tr": "<strong>时期。</strong>2012 年至 2026 年的各季度；基期 2013–16；早期窗口 2016–17；晚期窗口 2023–25；报告 2020–22；2026 年至 12 月 11 日仅作描述"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size.csv\"><code>quarter_age_size.csv</code></a>, 3,500 rows, 9 columns",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size.csv\"><code>quarter_age_size.csv</code></a>，3,500 行，9 列"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "列"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "列名"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "含义"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "该季度（UTC）；存量在其最初一刻测量"
+  },
+  {
+   "kind": "text",
+   "en": "<code>quarter</code>",
+   "tr": "<code>quarter</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "该季度（UTC）；存量在其最初一刻测量"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_from_years</code>",
+   "tr": "<code>age_from_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "季度开始时的币龄类别，以 365.25 天为一年，自该输出创建子区间的起点算起：0–0.25、0.25–0.5、0.5–1、1–2、2–3、3–4、4–5、5–8、8 或以上（显示为 8–99）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_to_years</code>",
+   "tr": "<code>age_to_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "季度开始时的币龄类别，以 365.25 天为一年，自该输出创建子区间的起点算起：0–0.25、0.25–0.5、0.5–1、1–2、2–3、3–4、4–5、5–8、8 或以上（显示为 8–99）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size_group</code>",
+   "tr": "<code>size_group</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the output&#x27;s own value: zero-value; under 1,000 sats (0-2: sats decades 0 to 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, under 0.01 BTC); 0.01 to under 1 BTC (6-7); 1 BTC or more (8+)",
+   "tr": "该输出自身的价值：零价值；不足 1,000 sats（0-2：sats 的 0 至 2 个数量级）；1,000–9,999 sats（3）；10,000–99,999（4）；100,000–999,999（5，不足 0.01 BTC）；0.01 至不足 1 BTC（6-7）；1 BTC 或以上（8+）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_n</code>",
+   "tr": "<code>stock_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "该类别在季度初尚未花费的输出，及其以 sats 计的价值"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_sats</code>",
+   "tr": "<code>stock_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "该类别在季度初尚未花费的输出，及其以 sats 计的价值"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "其中在该季度内被花费的输出，及其以 sats 计的价值"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "其中在该季度内被花费的输出，及其以 sats 计的价值"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size_loader_corrected.csv\"><code>quarter_age_size_loader_corrected.csv</code></a>, 3,499 rows, 9 columns",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size_loader_corrected.csv\"><code>quarter_age_size_loader_corrected.csv</code></a>，3,499 行，9 列"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How this file differs:</b> The same aggregate with spends made in 2009 deducted, built from the same bin-level files. Same columns; 3,499 rows (one 2010 Q1 row existed only because of the error). Its stocks no longer exceed scheduled issuance. &quot;Loader-corrected&quot; means only that: the node-level reconciliation of quarter boundaries, previous outputs and the full snapshot (see Validation) is still outstanding.",
+   "tr": "<b>此文件有何不同：</b>同一份汇总，扣除了 2009 年做出的花费，由同样的区间级文件构建。列相同；3,499 行（2010 年第一季度的一行只是因为那个错误才存在）。它的存量不再超过计划发行量。“Loader-corrected”仅指此意：对季度边界、先前输出和完整快照的节点级核对（见 Validation）仍未完成。"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "列"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "列名"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "含义"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "该季度（UTC）；存量在其最初一刻测量"
+  },
+  {
+   "kind": "text",
+   "en": "<code>quarter</code>",
+   "tr": "<code>quarter</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "该季度（UTC）；存量在其最初一刻测量"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_from_years</code>",
+   "tr": "<code>age_from_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "季度开始时的币龄类别，以 365.25 天为一年，自该输出创建子区间的起点算起：0–0.25、0.25–0.5、0.5–1、1–2、2–3、3–4、4–5、5–8、8 或以上（显示为 8–99）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_to_years</code>",
+   "tr": "<code>age_to_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "季度开始时的币龄类别，以 365.25 天为一年，自该输出创建子区间的起点算起：0–0.25、0.25–0.5、0.5–1、1–2、2–3、3–4、4–5、5–8、8 或以上（显示为 8–99）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size_group</code>",
+   "tr": "<code>size_group</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the output&#x27;s own value: zero-value; under 1,000 sats (0-2: sats decades 0 to 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, under 0.01 BTC); 0.01 to under 1 BTC (6-7); 1 BTC or more (8+)",
+   "tr": "该输出自身的价值：零价值；不足 1,000 sats（0-2：sats 的 0 至 2 个数量级）；1,000–9,999 sats（3）；10,000–99,999（4）；100,000–999,999（5，不足 0.01 BTC）；0.01 至不足 1 BTC（6-7）；1 BTC 或以上（8+）"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_n</code>",
+   "tr": "<code>stock_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "该类别在季度初尚未花费的输出，及其以 sats 计的价值"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_sats</code>",
+   "tr": "<code>stock_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "该类别在季度初尚未花费的输出，及其以 sats 计的价值"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "其中在该季度内被花费的输出，及其以 sats 计的价值"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "其中在该季度内被花费的输出，及其以 sats 计的价值"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>来自该研究的未决问题</strong>，供学生进一步研究："
+  },
+  {
+   "kind": "text",
+   "en": "What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?",
+   "tr": "哪些类型的交易比以前更频繁地花费小额币，手续费状况是否改变它们移动的时机？"
+  },
+  {
+   "kind": "text",
+   "en": "Did spending shift within a coin&#x27;s first year, from its first weeks to its later months?",
+   "tr": "花费是否在币的第一年内发生了转移，从最初几周转到了后几个月？"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Hugging Face</a>. Column notes: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/README.md\">data README</a>. All files: <a href=\"/data/small-bitcoin-coins-are-spent-more-often/v2/index.json\">data API</a>.",
+   "tr": "另见 <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Kaggle</a>（附带可复现该研究图表的笔记本）和 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Hugging Face</a>。各列的说明：<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/README.md\">data README</a>。全部文件：<a href=\"/data/small-bitcoin-coins-are-spent-more-often/v2/index.json\">数据 API</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Did small coins in 2025 look priced in dollars, like $20.00, or in bitcoin?",
+   "tr": "<strong>问题。</strong>2025 年的小额币，看起来是以美元标价（如 $20.00），还是以比特币标价？"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more (not OP_RETURN, not coinbase), share round in dollars (net of chance) and share that are multiples of 10,000 or 1,000 sats",
+   "tr": "<strong>衡量的内容。</strong>1,000 sats 或以上的交易输出（不含 OP_RETURN，不含创币（coinbase）），以美元计为整数的份额（扣除偶然因素）和为 10,000 或 1,000 sats 的倍数的份额"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> August 16, 2010 to December 9, 2026 (blocks 0 to 979,414; 2026 partial)",
+   "tr": "<strong>时期。</strong>2010 年 8 月 16 日至 2026 年 12 月 9 日（区块 0 至 979,414；2026 年为部分数据）"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/data/econ_shape.csv\"><code>econ_shape.csv</code></a>, 68,027 rows, 12 columns",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/data/econ_shape.csv\"><code>econ_shape.csv</code></a>，68,027 行，12 列"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "列"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "列名"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "含义"
+  },
+  {
+   "kind": "text",
+   "en": "<code>day</code>",
+   "tr": "<code>day</code>"
+  },
+  {
+   "kind": "text",
+   "en": "UTC date, YYYY-MM-DD",
+   "tr": "UTC 日期，YYYY-MM-DD"
+  },
+  {
+   "kind": "text",
+   "en": "<code>shape</code>",
+   "tr": "<code>shape</code>"
+  },
+  {
+   "kind": "text",
+   "en": "transaction shape: simple (1 or 2 outputs, not a consolidation), batch (10 or more outputs), consolidation (1 output from 3 or more inputs), other",
+   "tr": "交易形态：simple（1 或 2 个输出，不是合并）、batch（10 个或更多输出）、consolidation（3 个或更多输入合并为 1 个输出）、other"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size</code>",
+   "tr": "<code>size</code>"
+  },
+  {
+   "kind": "text",
+   "en": "output value at the day&#x27;s USD close: small under $100, mid $100 to $10,000, large over $10,000",
+   "tr": "按当天美元收盘价计的输出价值：small 不足 $100，mid $100 至 $10,000，large 超过 $10,000"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_1000</code>",
+   "tr": "<code>btc_round_1000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "其最大的整数比特币单位恰好是该数量 sats 的输出（1,000；10,000；100,000；1,000,000；10,000,000；100,000,000）。各列互不重叠：一个输出只按其最大单位计一次。“10,000 sats 的倍数”是从 10,000 起各列之和；“1,000 sats 的倍数”则再加上"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_10000</code>",
+   "tr": "<code>btc_round_10000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "其最大的整数比特币单位恰好是该数量 sats 的输出（1,000；10,000；100,000；1,000,000；10,000,000；100,000,000）。各列互不重叠：一个输出只按其最大单位计一次。“10,000 sats 的倍数”是从 10,000 起各列之和；“1,000 sats 的倍数”则再加上"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_100000</code>",
+   "tr": "<code>btc_round_100000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "其最大的整数比特币单位恰好是该数量 sats 的输出（1,000；10,000；100,000；1,000,000；10,000,000；100,000,000）。各列互不重叠：一个输出只按其最大单位计一次。“10,000 sats 的倍数”是从 10,000 起各列之和；“1,000 sats 的倍数”则再加上"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_1000000</code>",
+   "tr": "<code>btc_round_1000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "其最大的整数比特币单位恰好是该数量 sats 的输出（1,000；10,000；100,000；1,000,000；10,000,000；100,000,000）。各列互不重叠：一个输出只按其最大单位计一次。“10,000 sats 的倍数”是从 10,000 起各列之和；“1,000 sats 的倍数”则再加上"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_10000000</code>",
+   "tr": "<code>btc_round_10000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "其最大的整数比特币单位恰好是该数量 sats 的输出（1,000；10,000；100,000；1,000,000；10,000,000；100,000,000）。各列互不重叠：一个输出只按其最大单位计一次。“10,000 sats 的倍数”是从 10,000 起各列之和；“1,000 sats 的倍数”则再加上"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_100000000</code>",
+   "tr": "<code>btc_round_100000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "其最大的整数比特币单位恰好是该数量 sats 的输出（1,000；10,000；100,000；1,000,000；10,000,000；100,000,000）。各列互不重叠：一个输出只按其最大单位计一次。“10,000 sats 的倍数”是从 10,000 起各列之和；“1,000 sats 的倍数”则再加上"
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "eligible outputs: 1,000 sats or more, not OP_RETURN, not in a coinbase transaction",
+   "tr": "符合条件的输出：1,000 sats 或以上，不是 OP_RETURN，不在创币（coinbase）交易中"
+  },
+  {
+   "kind": "text",
+   "en": "<code>usd_bg</code>",
+   "tr": "<code>usd_bg</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs in the background bands 3–5% away from those levels (about twice as wide), used for the chance correction: net dollar share = (usd_near − usd_bg / 2) / n",
+   "tr": "落在距这些水平 3–5% 的背景区间内的输出（宽度约为两倍），用于偶然因素校正：净美元份额 = (usd_near − usd_bg / 2) / n"
+  },
+  {
+   "kind": "text",
+   "en": "<code>usd_near</code>",
+   "tr": "<code>usd_near</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day&#x27;s close, from $0.50",
+   "tr": "当天收盘价下，处于 1、2、2.5 或 5 × 10ⁿ 美元的 ±1%（对数对称）以内的输出，自 $0.50 起"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>来自该研究的未决问题</strong>，供学生进一步研究："
+  },
+  {
+   "kind": "text",
+   "en": "Does a bitcoin rounding test that scales with the amount tell the same story?",
+   "tr": "随金额缩放的比特币取整检验，讲述的是同样的故事吗？"
+  },
+  {
+   "kind": "text",
+   "en": "Do recurring payments stay fixed in dollars or in bitcoin?",
+   "tr": "定期支付是固定以美元计，还是固定以比特币计？"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Hugging Face</a>. Column notes: <a href=\"/research/does-anyone-price-in-bitcoin/data/README.md\">data README</a>. All files: <a href=\"/data/does-anyone-price-in-bitcoin/v1/index.json\">data API</a>.",
+   "tr": "另见 <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Kaggle</a>（附带可复现该研究图表的笔记本）和 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Hugging Face</a>。各列的说明：<a href=\"/research/does-anyone-price-in-bitcoin/data/README.md\">data README</a>。全部文件：<a href=\"/data/does-anyone-price-in-bitcoin/v1/index.json\">数据 API</a>。"
+  }
+ ]
+}

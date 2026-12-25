@@ -1,0 +1,101 @@
+{
+ "page": "/questions/miners-difficulty-clock/",
+ "lang": "id",
+ "translation_sha256": "d2c3db841203fcf091f4e082e309ce7f3f8e5f0bc93bf847d8f9ddb891e2c4d9",
+ "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50722,
+ "tokens_in": 11805,
+ "tokens_out": 4098,
+ "cost_usd": 0.0323,
+ "usage": {
+  "prompt_tokens": 11805,
+  "completion_tokens": 4098,
+  "total_tokens": 15903,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3008,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The English description must be completed before its omitted limitation can be translated and checked.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In “mempermainkan penyesuaian kesulitan,” the object of “kesulitan” is unclear in a standalone title, and “mempermainkan” can sound like toying with the adjustment rather than deliberately manipulating it.",
+   "fix": "Apakah penambang Bitcoin memanipulasi penyesuaian tingkat kesulitan untuk menemukan blok?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The translation stops at “rata-rata” and omits the limitation that begins “This cannot rule out is”. The English breaks off before it identifies what cannot be ruled out.",
+   "fix": "Use “Bitcoin menyesuaikan tingkat kesulitan menemukan blok setiap dua minggu. Dalam 235 periode, kami tidak menemukan perlambatan rata-rata yang cukup besar untuk dianggap berarti.” Then append the limitation beginning “Temuan ini tidak dapat mengesampingkan kemungkinan …” once the complete English clause is available."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Mempermainkan penyesuaian tingkat kesulitan” leaves the reader to infer what becomes more or less difficult and does not clearly convey deliberate manipulation.",
+   "fix": "Apakah penambang Bitcoin memanipulasi penyesuaian tingkat kesulitan untuk menemukan blok?"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Dicap sekitar 74 detik lebih lambat” can be read as a delay in applying the timestamp. The 74 seconds refer to the difference between the time recorded on the last block and the expected time, not the speed or timing of the stamping process.",
+   "fix": "Pada paruh data yang diuji, cap waktu pada blok terakhir setiap periode menunjukkan waktu sekitar 74 detik lebih akhir daripada yang diperkirakan. Selisih itu jauh di bawah ambang 600 detik yang kami tetapkan untuk menentukan apakah selisihnya berarti. Selisih ini bukan ukuran kesalahan jam."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditetapkan” suggests something was not set or decided, rather than marking the limits of what the evidence establishes.",
+   "fix": "Apa yang tidak dapat disimpulkan dari studi ini"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Tidak dapat menyingkirkan satu penambang atau satu kelompok” says the study cannot remove or exclude the miner or group itself. It is the possibility that a miner or group acted alone that the study cannot rule out.",
+   "fix": "Studi ini tidak dapat mengesampingkan kemungkinan bahwa satu penambang atau satu kelompok bertindak sendiri, atau bahwa ada efek yang lebih kecil daripada ambang yang kami tetapkan sebelumnya."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Satu rentang … berada di atas batas pada satu separuh data” makes it sound as though the date range itself exceeded the threshold, rather than the result for that range in one half of the data.",
+   "fix": "Pada salah satu dari dua paruh data, hasil untuk rentang 2018 sampai 2021 melampaui ambang tersebut. Rentang itu tidak diuji secara terpisah."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Ini melihat semua penambang secara bersama” can suggest the miners acted together. The sentence describes how the analysis treats the miners collectively, not how they acted.",
+   "fix": "Analisis ini melihat hasil gabungan untuk semua penambang."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Penambang Bitcoin bisa melambat bersama” says the miners themselves could slow down; the source says they could slow something down by acting together. The citation also replaces the English title instead of retaining it and adding the translation in square brackets.",
+   "fix": "Ditulis berdasarkan studi <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they? [Penambang Bitcoin bisa memperlambatnya jika bertindak bersama. Apakah mereka melakukannya?]</a>, 17 Desember 2026."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: the scope of the final limitation, because the supplied English ends at “This cannot rule out is”."
+ ],
+ "responses": {}
+}
