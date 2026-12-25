@@ -1,0 +1,94 @@
+{
+ "page": "/questions/six-confirmations/",
+ "lang": "pt-BR",
+ "translation_sha256": "fb21d61bb34c7ed951452871f3e7181221350835ff70dd782fd675f246825226",
+ "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50616,
+ "tokens_in": 11783,
+ "tokens_out": 4139,
+ "cost_usd": 0.0325,
+ "usage": {
+  "prompt_tokens": 11783,
+  "completion_tokens": 4139,
+  "total_tokens": 15922,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3268,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description weakens the study’s main limitation and drops the comparison that defines the finding. The translation also needs to distinguish waiting from expecting and explain that spending a coin means moving it on the blockchain, not necessarily making a payment.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “esperam seis confirmações” can mean that people expect six confirmations. The English asks whether they wait until there are six.",
+   "fix": "As pessoas esperam até que haja seis confirmações no Bitcoin?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“A blockchain não mostra” says the blockchain does not show whether anyone waited. The English states a limitation: the blockchain cannot show it.",
+   "fix": "A blockchain não permite saber se alguém esperou."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Mais moedas de bitcoin foram gastas” leaves out what the count was higher than. The English fragment starts that comparison, and segment 8 supplies it in full: there were more coins spent around the one-hour mark than just before or just after.",
+   "fix": "De 2015 a 2018, mais moedas de bitcoin foram gastas cerca de uma hora (seis a sete blocos) depois de chegarem do que pouco antes ou pouco depois dessa marca."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “moedas de bitcoin foram gastas” can be read as whole bitcoins used to pay for something. The count is of separate pieces of bitcoin of any size that were moved, whether or not there was a payment.",
+   "fix": "mais moedas de bitcoin (porções separadas de qualquer tamanho) foram gastas (isto é, movidas na blockchain, não necessariamente em um pagamento)"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Esperam seis confirmações” again leaves open whether people expect six confirmations or wait for them.",
+   "fix": "As pessoas esperam até que haja seis confirmações no Bitcoin?"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Uma peça de bitcoin esperando para ser gasta” makes the coin sound like it is doing the waiting and does not explain “gasta” at its first use in the body. In this study, it means moved on the blockchain, not necessarily used to pay.",
+   "fix": "Uma moeda é uma porção separada de bitcoin disponível para ser gasta (isto é, movida na blockchain, não necessariamente em um pagamento)."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“O que o estudo achou” can read as what the study thought rather than what it found. The heading introduces empirical findings, not an opinion.",
+   "fix": "O que o estudo encontrou"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Quanto esperar” can mean how much to expect, and “cada serviço escolhe a sua espera” does not clearly say that each service sets the length of its waiting period.",
+   "fix": "Isto é sobre como ler a blockchain, não sobre quanto tempo esperar. Nenhuma regra do Bitcoin diz quando um pagamento passa a valer como definitivo: cada serviço define seu próprio tempo de espera."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2’s English description is cut off after “than just before o”. Segment 8 supplies the full comparison, but the exact continuation of the description cannot be verified."
+ ],
+ "responses": {}
+}

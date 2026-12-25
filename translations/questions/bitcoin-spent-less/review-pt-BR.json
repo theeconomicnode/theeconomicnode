@@ -1,0 +1,80 @@
+{
+ "page": "/questions/bitcoin-spent-less/",
+ "lang": "pt-BR",
+ "translation_sha256": "f5e7b0649f4e6c34929032706a2afd8f3da33840a6dcfdbf79521260bfe4fa95",
+ "source_sha256": "60b915cb6cf916001248ec0fd743ba147b7b974f39ac6afd2a21f717af9953ab",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50696,
+ "tokens_in": 11844,
+ "tokens_out": 4205,
+ "cost_usd": 0.0329,
+ "usage": {
+  "prompt_tokens": 11844,
+  "completion_tokens": 4205,
+  "total_tokens": 16049,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3507,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below and verification of the missing end of the English description.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Mas uma proporção menor de todo o bitcoin foi gasta” omits “each year” and does not explicitly preserve “existing.” The English describes a yearly share of the bitcoin already in existence, not one share for the period as a whole.",
+   "fix": "Replace “Mas uma proporção menor de todo o bitcoin” with “Mas, a cada ano, uma proporção menor de todo o bitcoin existente”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description opens with “Moedas pequenas foram gastas,” which can read as ordinary small-denomination money being used for purchases. It does not identify the coins as separate pieces of bitcoin or explain what “gastas” means here.",
+   "fix": "Moedas pequenas de bitcoin (porções separadas de bitcoin) foram gastas (movidas, não necessariamente em pagamentos) com frequência um pouco maior recentemente do que as da mesma idade no período de 2013 a 2016."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Uma peça de bitcoin esperando para ser gasta” does not clearly identify the unit as a separate portion of bitcoin, and leaves “gasta” open to the ordinary reading of being used to pay for something.",
+   "fix": "Uma moeda de bitcoin é uma porção separada de bitcoin que ainda não foi gasta (ou seja, movida, não necessariamente em um pagamento)."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Um resultado estreito” does not convey that the finding is limited in scope. It can instead suggest that the result was close to a cutoff.",
+   "fix": "um resultado de alcance restrito"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Quanto da oferta existente se moveu” can read as how much the supply itself changed. The English refers to how much of the bitcoin already in existence was moved.",
+   "fix": "Entenda isso como uma medida de quanto do bitcoin já existente foi movimentado a cada ano, e não como sinal de que menos pessoas usaram o Bitcoin."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Se a idade explica a maior parte, isso não está estabelecido” can be read as a conditional. In the English, whether age explains most of the decline is itself the unresolved question.",
+   "fix": "Não está estabelecido se a idade explica a maior parte da queda."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English ends after “was,” so the final verb and any comparison or qualification that follows cannot be verified from the supplied text."
+ ],
+ "responses": {}
+}
