@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/how-to-reproduce-a-study/",
  "lang": "tr",
- "translation_sha256": "efd38752bc530d5638eea9b141b5f5e3ef39636e519741e2092160fda0ccfa6e",
+ "translation_sha256": "1c6157eafade9e84ae26ff14db52f33a9c3e8ff4993bd802ccdd66916ac32158",
  "source_sha256": "9578c9ee4de568df784f629349dba0fe7c3c2a4b3ef41a25bb9a2a3134976a39",
  "round": 1,
  "reviewer": "openai",
@@ -105,5 +105,27 @@
   "Whether the supplied link labels match the official titles and established Turkish title translations on the destination pages.",
   "The script and terminal output introduced in segments 20 and 21 were not included."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: wording preference; \"körü körüne\" renders accepting without checking, and the sentence describes the guide without changing a claim",
+  "F2": "rejected: wording preference; \"yeniden kurun\" is clear in context beside the commands to rebuild the results and no number changes",
+  "F3": "rejected: meaning preserved; the Turkish title question asks whether anything is priced in bitcoin or everything in dollars, as the English does",
+  "F4": "rejected: wording preference; the sentence says readers need not trust the numbers blindly, which keeps the English meaning",
+  "F5": "rejected: meaning preserved; same as F3",
+  "F6": "rejected: wording preference; \"çekinmeyen\" is a plain rendering of readers comfortable running a few commands and the audience statement is unchanged",
+  "F7": "rejected: wording preference; the links sit in the materials section of each study page as the English says",
+  "F9": "rejected: meaning preserved; same as F3",
+  "F10": "rejected: wording preference; citation title kept in Turkish, not a number, hedge or result claim, one-round policy Dec 23 2026",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "efd38752bc530d5638eea9b141b5f5e3ef39636e519741e2092160fda0ccfa6e",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    29
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/contact/",
  "lang": "tr",
- "translation_sha256": "d5e9f2713eb0723a835927f25e036bdd7f0412bd922a28335e8ddfde61f83ee8",
+ "translation_sha256": "7f1c6eeefafbab7da53e5d24d3d5e3a533b0018e97e58ea99b39458c5298446f",
  "source_sha256": "f5cfb15cb92909243061f6e9d9db8aa81c4a5361cae3bf0f765e669bf9ee1d69",
  "round": 1,
  "reviewer": "openai",
@@ -83,5 +83,24 @@
  "could_not_verify": [
   "Whether “Bizimle Çalışın” in segment 18 matches the Turkish title of the linked page; the destination page was not supplied."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: wording preference; \"basın soruları\" and the paid-work heading render the English headings and no claim or number changes",
+  "F2": "rejected: meaning preserved; \"kendi kaynaklarıyla yürütülüyor\" renders \"self-funded\" and the next sentence says nobody has paid for a result",
+  "F4": "rejected: wording preference; \"basın soruları\" renders \"media inquiries\" in a short heading",
+  "F5": "rejected: wording preference; \"basın görüşmeleri\" renders the English wording and does not narrow the offer",
+  "F6": "rejected: wording preference; the heading renders \"What we can't help with\" and the list below names the topics",
+  "F7": "rejected: wording preference; the item renders \"Reviews or endorsements of products, tokens or companies\" as a list entry",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "d5e9f2713eb0723a835927f25e036bdd7f0412bd922a28335e8ddfde61f83ee8",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    14
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

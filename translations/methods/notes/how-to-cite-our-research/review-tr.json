@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "tr",
- "translation_sha256": "c5590678d93b185a904d83f6241f1fbb843fefd043392a571a2cf15ee8d40fca",
+ "translation_sha256": "0722048d5555933d903f55983d7aac2894db0223924a637c8d50e4eb5a135c51",
  "source_sha256": "fe503d6cc38d1402d943109197a75058a4f557b068a25a34774d406de81d16b4",
  "round": 1,
  "reviewer": "openai",
@@ -146,5 +146,34 @@
  "could_not_verify": [
   "Whether the linked study already has an approved Turkish title and whether the Turkish interface localizes the “Cite this study” label; neither was supplied."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: breaks title limit; adding \"alıntı\" to the title would pass 62 characters, and the description and body already say quote and cite",
+  "F2": "rejected: wording preference; the description names the formats and says the guide gives ready-made citations and finding links, as the English does",
+  "F3": "rejected: breaks title limit; same as F1",
+  "F4": "rejected: wording preference; the UI label Cite this study stays in bold English with a bracketed gloss at first use, as the rules require",
+  "F5": "rejected: meaning preserved; the Turkish title question asks whether anything is priced in bitcoin or everything in dollars, as the English does",
+  "F6": "rejected: meaning preserved; same as F5",
+  "F8": "rejected: wording preference; \"eski bir kaynak\" renders \"an old reference\" and the sentence keeps the English claim that it never points to new numbers",
+  "F10": "rejected: meaning preserved; the Turkish mirrors the English \"the decline in bitcoin rounding\" and the finding is linked on the same line",
+  "F11": "rejected: meaning preserved; \"kapsamını sınırlandırırsa\" and \"çelişirse\" render qualifies and contradicts, and the status list in the same sentence matches the English",
+  "F12": "rejected: wording preference; the instruction applies where the status is given as the English does and nothing numeric changes",
+  "F13": "rejected: wording preference; the word order mirrors the English and the DOI is named in the same sentence",
+  "F14": "rejected: wording preference; sat is an unchanged glossary unit and the page explains the 1.000 and 10.000 sat steps in the same sentence",
+  "F15": "rejected: meaning preserved; same as F5",
+  "F16": "rejected: wording preference; citation title kept in Turkish, not a number, hedge or result claim, one-round policy Dec 23 2026",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "c5590678d93b185a904d83f6241f1fbb843fefd043392a571a2cf15ee8d40fca",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    19,
+    23
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
