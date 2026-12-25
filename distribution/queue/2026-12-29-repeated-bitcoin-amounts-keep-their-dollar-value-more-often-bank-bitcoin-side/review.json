@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-bitcoin-side",
+ "post_sha256": "db68ad631ebe1c8b5c8a9610af92ed5125e1ae461cd7d07c21b0878437850eb2",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-25",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "4d7df411932ad24ee3389fc0bec3a47034e6bad82bbf602c55162098a9e2eb8f",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0258,
+ "usage": {
+  "prompt_tokens": 27255,
+  "completion_tokens": 4857,
+  "total_tokens": 32112,
+  "prompt_tokens_details": {
+   "cached_tokens": 9396,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4412,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise before publication. The Bluesky and Nostr versions leave a Bitcoin term unexplained.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 8,
+   "where": "Bluesky part 1; Nostr part 1",
+   "problem": "“Bitcoin address” is not explained for a newcomer.",
+   "fix": "Use “Bitcoin address (the code bitcoin is sent to)” and move the link to a pointer-only second part if needed."
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1; Nostr part 1",
+   "problem": "The post gives no sentence about what the finding does not show.",
+   "fix": "Add: “An amount can stay the same because nothing changed it.” Move the link to a pointer-only second part if needed."
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky part 1; Nostr part 1; X part 1",
+   "problem": "The openings set up the measurement but do not offer an everyday comparison or an expectation and its turn.",
+   "fix": "Open with “A bill can stay the same while the amount sent changes.” Shorten the remaining text and move the study link to a pointer-only second part where needed."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the shared charts themselves show their source, labels, units, dates and captions; only their alt text is supplied."
+ ],
+ "responses": {}
+}
