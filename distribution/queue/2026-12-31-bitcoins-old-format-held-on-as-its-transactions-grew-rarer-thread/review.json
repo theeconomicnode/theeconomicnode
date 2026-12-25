@@ -1,59 +1,59 @@
 {
  "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-thread",
- "post_sha256": "c5953ccf8bc81c5f66c2d8d6d35ec20f09d19f6de82fcad3a110ccef3a9466a7",
+ "post_sha256": "158a014d0baae958149216c2d5ec015a2fdc0c94d856889b468375141fd8ea79",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-25",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "e97e013234dce9916e394444480a8d9b94dd295994c601632cb2e2ccc2fc69d7",
+ "source_sha256": "4e7746d1de586a62b55029ba494d4e06dbe3c7cfc9dc21c4ded78cd13628bf65",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.014,
+ "reviewed_with": 1,
+ "cost_usd": 0.0133,
  "usage": {
-  "prompt_tokens": 28476,
-  "completion_tokens": 5518,
-  "total_tokens": 33994,
+  "prompt_tokens": 27931,
+  "completion_tokens": 5036,
+  "total_tokens": 32967,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4639,
+   "reasoning_tokens": 4214,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The first part presents a result for a selected group as though it covered old-style transactions generally. Revise it before publication.",
+ "verdict": "The figures and stated limits match the study. The thread parts need clearer standalone context.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“About 19 in every 20 sent it to the same old kind” applies the figure to transactions from the oldest addresses generally. The study reports it only for transactions whose change it could infer; it cannot extend that share to the rest.",
-   "fix": "Replace that sentence with: “Of 20 old-style Bitcoin transactions whose change we could tell apart, about 19 sent it back to the old style in 2019–20 and 2023–26, though a cheaper kind existed.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“In the years we tested” does not name the years, and “the original kind of Bitcoin address” does not explain what an address is.",
+   "fix": "Use: “Think of the change a shop hands back. Bitcoin has it too. In 2019–20 and 2023–26, about 19 in 20 transactions from Bitcoin's original kind of address, where bitcoin is received, sent change back to that kind. We only counted transactions whose change we could tell apart.”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "Part 2 opens with the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open: “Fewer Bitcoin transactions may sound like fewer users. From old-style addresses, there were about an eighth as many a week in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "“Old-style addresses (the original kind)” does not explain what an address is. “Tested 2019–20, 2023–26” also leaves unclear why 2026 is named after a comparison ending in 2025.",
+   "fix": "Use: “Bitcoin transactions from its original kind of address, where bitcoin is received, averaged about an eighth as many a week in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users.”"
   },
   {
    "id": "F3",
-   "severity": "note",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "The “about an eighth” comparison is based on transactions whose change could be inferred. The study also found a similar fall when it counted the relevant two-output transactions without that selection.",
-   "fix": "No change needed."
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X part 2",
+   "problem": "The substantive second part opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “Think of cash. A shop may see fewer cash purchases every year.”"
   }
  ],
  "could_not_verify": [
-  "The chart images were not supplied, so their visible source lines, units, dates and captions cannot be checked."
+  "The visible source lines, labels and captions of the Bluesky and Nostr charts are not provided; only their alt text is supplied."
  ],
  "responses": {}
 }
