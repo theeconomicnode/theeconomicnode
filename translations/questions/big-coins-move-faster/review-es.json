@@ -1,7 +1,7 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "es",
- "translation_sha256": "361a40351122461774698a2ad2b8d1c821766d40b8ea7308eb6814d822fcadf6",
+ "translation_sha256": "d3625efc06f8ac50b88cdf68b4fa6519d8b67ee62b9bd1ffe383b51dff89321a",
  "source_sha256": "9de275425f480f151a0995d51a4febf72aa531c69adfd043539280178ff83ead",
  "round": 1,
  "reviewer": "openai",
@@ -104,7 +104,18 @@
  "could_not_verify": [
   "El final exacto de la descripción del segmento 2: el inglés termina en «Big coins still». La continuación propuesta se basa en el segmento 8 y debe cotejarse con el original completo."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: breaks the 62-character title limit; comparison is implied",
+  "F2": "rejected: meaning preserved; 'unas 39 veces más a menudo' is the English 'about 39 times as often'",
+  "F3": "rejected: English description is itself cut off at source; meaning preserved",
+  "F4": "rejected: repeat of F1; breaks the title limit",
+  "F5": "rejected: meaning preserved; 'espera ser gastada' is the English 'waiting to be spent'",
+  "F6": "rejected: repeat of F5; meaning preserved",
+  "F7": "rejected: meaning preserved; 'para la misma cantidad de bitcoin' is the English 'for the same amount of bitcoin'",
+  "F8": "rejected: meaning preserved; 'billeteras de una misma persona' follows 'one owner's own wallets'",
+  "F9": "rejected: meaning preserved; 'gastos de grandes tenedores' follows 'big holders spending'",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "2261a5b8c21d29083c2c635a243737ce6c4c1fe6e8291518bf7fd5686c923a15",
@@ -114,6 +125,15 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "361a40351122461774698a2ad2b8d1c821766d40b8ea7308eb6814d822fcadf6",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }
