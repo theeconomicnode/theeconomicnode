@@ -1,0 +1,66 @@
+{
+ "page": "/questions/miners-difficulty-clock/",
+ "lang": "es",
+ "translation_sha256": "fc7bc3c2f7f69d908aeb40c81da9bc728b93473b554c53bc2108c883286aef9c",
+ "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50730,
+ "tokens_in": 11803,
+ "tokens_out": 2025,
+ "cost_usd": 0.0219,
+ "usage": {
+  "prompt_tokens": 11803,
+  "completion_tokens": 2025,
+  "total_tokens": 13828,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1468,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Solo después de aplicar las correcciones indicadas y recuperar la frase inglesa completa que expresa la limitación en la descripción.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "La descripción termina en «una ralentización que importe» y omite la salvedad que empieza con «This cannot rule out is». El original está truncado, por lo que no se sabe qué no puede descartarse.",
+   "fix": "Recupere la última frase completa del original y tradúzcala a partir de «Esto no permite descartar…». No publique la descripción sin esa salvedad."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "«Espera ser gastada» no incluye la aclaración obligatoria en el primer uso de «gastada»: se refiere a un movimiento en la cadena de bloques, no necesariamente a un pago.",
+   "fix": "Una moneda es una pieza separada de bitcoin que aún no se ha gastado. Aquí, «gastarse» significa moverse en la cadena de bloques, no necesariamente para hacer un pago."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "«Se selló unos 74 segundos más tarde» se puede leer como un retraso en el acto de sellar el bloque. Los 74 segundos se refieren a la diferencia entre la hora registrada en el sello de tiempo y la esperada.",
+   "fix": "En la mitad de los datos sometida a prueba, el sello de tiempo del último bloque de cada periodo marcaba una hora unos 74 segundos posterior a la esperada, muy por debajo de los 600 segundos que fijamos como umbral de importancia."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "«Que un minero o un grupo actúe por su cuenta» puede leerse como una posibilidad presente o futura. La limitación se refiere a lo que pudo haber ocurrido durante el periodo estudiado.",
+   "fix": "El estudio no puede descartar que un minero o un grupo haya actuado por su cuenta, ni que se hayan producido efectos menores que el umbral que fijamos de antemano."
+  }
+ ],
+ "could_not_verify": [
+  "El alcance exacto de la salvedad del segmento 2: el original inglés termina en «This cannot rule out is»."
+ ],
+ "responses": {}
+}

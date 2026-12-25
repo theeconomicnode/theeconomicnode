@@ -1,0 +1,115 @@
+{
+ "page": "/questions/big-coins-move-faster/",
+ "lang": "zh-Hans",
+ "translation_sha256": "e0861a7086a2d4cad3745246324d3da5be4f776d3021cca9bf55e6e231b92fe3",
+ "source_sha256": "ab0f3163e3812fc4499be43b8b56ffe1101ca9aba6ae349294f1e9a4545b86bc",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50273,
+ "tokens_in": 11801,
+ "tokens_out": 3131,
+ "cost_usd": 0.0275,
+ "usage": {
+  "prompt_tokens": 11801,
+  "completion_tokens": 3131,
+  "total_tokens": 14932,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2048,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation misstates what the 100-bitcoin threshold measures, makes a coin sound like one whole bitcoin, and blurs the distinction between how often coins moved and how quickly they moved.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“动得更快” can read as a question about how quickly a transfer happens. The study compares how often coins were transferred.",
+   "fix": "比特币的大额币比小额币更常被转移吗？"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“100 枚及以上” counts separate coins. As segment 8 makes explicit, the threshold is at least 100 bitcoin in each coin.",
+   "fix": "Replace “100 枚及以上的大额币中的比特币” with “每枚含有至少 100 比特币的大额币中的比特币”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “被花费” lacks the required gloss and can be read as payment rather than movement.",
+   "fix": "At first use, write “被花费（即被转移，不一定是支付）”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“大额币仍然动得更快。” supplies a complete claim where the supplied English stops at “Big coins still”.",
+   "fix": "End the description at “近来这一差距缩小了。” until the complete English sentence is available."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“动得更快” can suggest faster transfers rather than more frequent transfers.",
+   "fix": "比特币的大额币比小额币更常被转移吗？"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“一枚独立的比特币” suggests one whole bitcoin, not a separate piece of bitcoin of any size. The first body use of “花费” also lacks the required gloss distinguishing movement from payment.",
+   "fix": "币是比特币中尚未被花费（即被转移，不一定是支付）的独立一份，数额不限。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“一枚等待被花费的比特币” suggests one whole bitcoin and misdefines the unit being compared.",
+   "fix": "这里的币是比特币中尚未被花费的独立一份，数额不限。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“大额币仍然动得更快” can imply that large coins took less time to transfer. The comparison is about how often they were transferred.",
+   "fix": "大额币仍然更常被转移。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“它没有确立什么” can be read as saying the study established nothing, rather than introducing specific conclusions it did not establish.",
+   "fix": "这项研究未确立的结论"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“大额持有者” can be read as holders of large individual coins. “Big holders” refers to people who hold a large total amount of bitcoin, regardless of the size of any individual coin.",
+   "fix": "大额币被转移，并不等于持有大量比特币的人在花费比特币。"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“十二年间” replaces the explicit study period “2014–25” with an unanchored duration. “被花费得更多” can also suggest a greater amount rather than a higher frequency, and the translated title does not identify the coins as Bitcoin coins.",
+   "fix": "根据研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 年，比特币的大额币更常被花费，但近来差距缩小了]写成，2026 年 12 月 14 日。"
+  }
+ ],
+ "could_not_verify": [
+  "The intended ending of the English description in segment 2, which stops after “Big coins still”."
+ ],
+ "responses": {}
+}

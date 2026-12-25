@@ -1,0 +1,108 @@
+{
+ "page": "/questions/multisig-by-coin-size/",
+ "lang": "de",
+ "translation_sha256": "ca64d7cb126d97a4d02a237fc2371953346186c40e257580f700704b2e69fb9a",
+ "source_sha256": "c7c62af403d3c56149c9fb8c27f14ae64a7f132de9a9aa37725508f6892f2b95",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50921,
+ "tokens_in": 11878,
+ "tokens_out": 4225,
+ "cost_usd": 0.033,
+ "usage": {
+  "prompt_tokens": 11878,
+  "completion_tokens": 4225,
+  "total_tokens": 16103,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3195,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German description drops a limitation, and several passages blur the distinction between keys visible in a coin’s lock and keys needed to sign. The end of the description also needs to be checked against the complete English source.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "The standalone title leaves «Multisig» unexplained and makes the coins the users of it («Nutzen größere Bitcoin-Coins …»), rather than asking what their locks show.",
+   "fix": "Sind in den Sperren größerer Bitcoin-Coins häufiger mehrere digitale Schlüssel angegeben?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The German description omits «A newer kind of coin can hide this.» Without that limitation, readers may take the comparison of visible locks to cover all such locks.",
+   "fix": "Nach dem ersten Satz ergänzen: Bei einer neueren Art von Bitcoin-Coins kann verborgen bleiben, dass ein Coin an mehrere Schlüssel gebunden ist."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The heading leaves «Multisig» unexplained and says the coins «nutzen» it, rather than asking what their locks show.",
+   "fix": "Sind in den Sperren größerer Bitcoin-Coins häufiger mehrere digitale Schlüssel angegeben?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "At its first use, «ausgegeben» is not glossed. A general reader can take it to mean paid to someone, whereas here it means moved on the blockchain.",
+   "fix": "Ein Coin ist ein einzelnes Stück Bitcoin, das noch nicht ausgegeben wurde. «Ausgegeben» heißt hier: auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "«In jedem Ausgeben mit einem Schlüssel» can mean that one key was used to sign, rather than that only one key was visible. «Der Abstand … würde sich … umkehren» also obscures that the point estimate would reverse the direction of the difference, not its magnitude.",
+   "fix": "Wäre bei jedem Ausgeben, bei dem nur ein Schlüssel erkennbar war, durch einen neueren Coin-Typ eine solche Sperre verborgen geblieben, hätte die Punktschätzung für 2023 bis 2025 einen Unterschied in der entgegengesetzten Richtung ergeben."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "«Sagt nichts über das Vermögen einer Person» claims that coin size conveys no information about wealth. The English says that the size of a coin is not a person’s wealth.",
+   "fix": "Die Größe eines Coins ist nicht mit dem Vermögen einer Person gleichzusetzen."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 10,
+   "problem": "«Nur eine Unterschrift verlangen» refers to the number of signatures but leaves out the key distinction: only one of the several named keys may be needed to sign.",
+   "fix": "Eine Sperre kann mehrere Schlüssel nennen, obwohl zum Signieren einer davon genügt."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 12,
+   "problem": "«Große Besitzer» does not say what is large and can suggest important owners. «Big holders» means holders with large Bitcoin holdings.",
+   "fix": "Lesen Sie daraus nicht ab, dass Halter mit großen Bitcoin-Beständen sorgfältiger waren."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "«Ein datiertes Bild» sounds like a dated illustration and does not clearly limit the observation to the period studied.",
+   "fix": "Für den untersuchten Zeitraum zeigt die Studie, welche Sperren Coins verschiedener Größe beim Ausgeben hatten."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 12,
+   "problem": "«Nach Bitcoin-Größe» does not clearly identify the grouping variable as the amount of bitcoin in each coin, as distinct from that coin’s dollar value.",
+   "fix": "Das Muster hängt davon ab, ob die Coins nach ihrem Betrag in Bitcoin oder nach ihrem Dollarwert gruppiert werden."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2 ends mid-sentence in the supplied English («This counts»). The missing continuation is needed to check what was counted and to complete the German description."
+ ],
+ "responses": {}
+}

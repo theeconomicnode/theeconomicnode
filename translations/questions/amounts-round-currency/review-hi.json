@@ -1,0 +1,73 @@
+{
+ "page": "/questions/amounts-round-currency/",
+ "lang": "hi",
+ "translation_sha256": "51b7723299b5ac36b4715791888ba0c3927a69f17f5c636e7e71631398721c52",
+ "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52423,
+ "tokens_in": 11869,
+ "tokens_out": 4643,
+ "cost_usd": 0.0351,
+ "usage": {
+  "prompt_tokens": 11869,
+  "completion_tokens": 4643,
+  "total_tokens": 16512,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3838,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below and verification of the missing end of the English description. The Hindi description obscures what was counted and what it was compared with, and the definition of a coin needs to distinguish movement on the blockchain from payment.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“आसपास की राशियों से हर 100 में लगभग 2.7 ज़्यादा गोल डॉलर थीं” makes dollars sound like the things counted and does not clearly state the benchmark. The finding is about 2.7 more amounts per 100 matching round dollar figures than would be expected from nearby amounts.",
+   "fix": "Replace the first sentence with: “2020 से नवंबर 2026 तक, 10,000 डॉलर से कम की हर 100 राशियों में, डॉलर में गोल संख्याओं के बराबर वाली राशियाँ आसपास की राशियों के आधार पर अपेक्षित संख्या से लगभग 2.7 अधिक थीं।”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“जो खर्च होने का इंतज़ार करता है” makes the coin the doer of the waiting and leaves “खर्च” open to its everyday meaning of making a purchase. The first use must explain that it means movement on the blockchain, not necessarily payment.",
+   "fix": "सिक्का बिटकॉइन का एक अलग टुकड़ा है, जो अभी खर्च नहीं हुआ है (यहाँ ‘खर्च होना’ यानी ब्लॉकचेन पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो)।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“ठीक ऊपर और नीचे की राशियों के हिसाब से अपेक्षा से” leaves the benchmark hard to parse, and “यह बहुत कम था” can be read as referring to the overall frequency rather than the excess over that benchmark.",
+   "fix": "2020 से नवंबर 2026 तक, 10,000 डॉलर से कम की हर 100 बिटकॉइन राशियों में, 50 डॉलर जैसी गोल संख्याओं के बराबर वाली राशियाँ ठीक ऊपर और नीचे की राशियों के आधार पर अपेक्षित संख्या से लगभग 2.7 अधिक थीं। यूरो, येन, पाउंड और युआन के लिए यह अंतर बहुत कम था।"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“वॉलेटों के बीच की हरकतें” suggests actions or antics rather than amounts moved between wallets. The point is that the measured amounts include transfers between wallets belonging to the same person.",
+   "fix": "इनमें चेंज और किसी के अपने ही वॉलेटों के बीच भेजी गई राशियाँ शामिल हैं।"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "The bracketed Hindi title drops “like $50?”. The digits are present in the unchanged English link text, but the translated title omits the example.",
+   "fix": "Replace the bracketed title with “[क्या Bitcoin की राशियाँ 50 डॉलर जैसी गोल संख्याओं के बराबर होती हैं?]” and leave the linked English title unchanged."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The supplied English stops at “Far less for eu”. The full currency list in the Hindi description cannot be verified against that description’s English source, although the same list appears in segment 8."
+ ],
+ "responses": {}
+}

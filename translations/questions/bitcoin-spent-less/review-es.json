@@ -1,0 +1,88 @@
+{
+ "page": "/questions/bitcoin-spent-less/",
+ "lang": "es",
+ "translation_sha256": "2f2813ff43e05c906d7e2fed4bdc74801e3e32fde919b5aca77d52bfbc8bced3",
+ "source_sha256": "60b915cb6cf916001248ec0fd743ba147b7b974f39ac6afd2a21f717af9953ab",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50726,
+ "tokens_in": 11846,
+ "tokens_out": 4312,
+ "cost_usd": 0.0334,
+ "usage": {
+  "prompt_tokens": 11846,
+  "completion_tokens": 4312,
+  "total_tokens": 16158,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3475,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publicable como traducción identificada solo después de aplicar las correcciones y cotejar el final de la descripción con el original completo. La descripción confunde una proporción con una cantidad, y varios pasajes pueden llevar a interpretar mal qué se midió o con qué alcance.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "«Se gasta Bitcoin» puede leerse como una pregunta sobre compras. Leído por separado, el título no aclara que «gastar» significa mover bitcoin en la cadena de bloques.",
+   "fix": "¿Se gasta bitcoin —es decir, se mueve en la cadena de bloques— menos que antes?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "«Las monedas pequeñas se gastaron» puede sugerir compras con monedas de baja denominación. La primera frase de la descripción no identifica esas monedas como piezas separadas de bitcoin ni aclara qué significa «gastar».",
+   "fix": "Últimamente, las monedas pequeñas de bitcoin (piezas separadas de bitcoin) se gastaron —es decir, se movieron en la cadena de bloques, no necesariamente como pago— algo más a menudo que las de la misma antigüedad en el periodo de 2013 a 2016."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Se gastó menos bitcoin existente» afirma que se gastó una cantidad absoluta menor. «A smaller share of all existing bitcoin» se refiere a una proporción menor del total existente.",
+   "fix": "Sustituir «menos bitcoin existente» por «una proporción menor de todo el bitcoin existente» y cotejar el cierre de la frase con el original completo."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "En «Se gasta Bitcoin», el primer uso visible de «gastar» no distingue los movimientos en la cadena de bloques de los pagos.",
+   "fix": "¿Se gasta bitcoin —es decir, se mueve en la cadena de bloques— menos que antes?"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "«Un resultado ajustado» puede entenderse como un resultado sometido a un ajuste estadístico. «A narrow result» limita la lectura del resultado, pero no dice que se haya aplicado un ajuste.",
+   "fix": "un resultado limitado"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 8,
+   "problem": "«Que en 2016 y 2017» puede leerse como dos comparaciones, una con cada año. «Than in 2016 to 2017» nombra un solo periodo de referencia.",
+   "fix": "que en el periodo de 2016 a 2017"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 12,
+   "problem": "«Si la antigüedad explica la mayor parte no está zanjado» puede leerse como una condición. El original deja abierta la pregunta de si la antigüedad explica la mayor parte de la caída.",
+   "fix": "No está zanjado si la antigüedad explica la mayor parte de la caída."
+  }
+ ],
+ "could_not_verify": [
+  "El original del segmento 2 se corta después de «was». No se puede verificar el final de la frase ni si contenía alguna precisión adicional.",
+  "El segmento 8 no especifica si «a narrow result» se refiere al alcance del resultado o al margen con que se obtuvo."
+ ],
+ "responses": {}
+}
