@@ -1,91 +1,51 @@
 {
  "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-video",
- "post_sha256": "92167aed590f3c395d788dab303d98f570a0d8c57346906cca61bbb00b093ccb",
+ "post_sha256": "a3c97040a830ca0f313c3c87f1f7495b7fb7fcf6bb21741c72d56c22dbd51a22",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "c1f7683873662565984960c8e9b60f6a4bf40ed637f52e98716ab3107f04d30b",
+ "source_sha256": "e97e013234dce9916e394444480a8d9b94dd295994c601632cb2e2ccc2fc69d7",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0259,
+ "reviewed_with": 2,
+ "cost_usd": 0.014,
  "usage": {
-  "prompt_tokens": 26963,
-  "completion_tokens": 4975,
-  "total_tokens": 31938,
+  "prompt_tokens": 28476,
+  "completion_tokens": 5518,
+  "total_tokens": 33994,
   "prompt_tokens_details": {
-   "cached_tokens": 9478,
+   "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4025,
+   "reasoning_tokens": 4639,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold publication. The 19-in-20 figure is presented for a wider group than the study supports, and the video alt text also widens the figures and tested years.",
+ "verdict": "The finding matches the study, but the posts and video need a plain explanation of Bitcoin change. The video title could also identify its subject more clearly.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "Bluesky part 1; X part 1; YouTube part 1; video title card",
-   "problem": "“Old-style Bitcoin addresses sent leftover money to a same-kind address about 19 times in 20” presents the figure for old-style transactions generally. It covers only transactions where the study inferred which amount was change; the page says the result cannot be extended to those left out.",
-   "fix": "In 2019–20 and 2023–26, of 20 transactions from old-style Bitcoin addresses whose change we could tell apart, about 19 sent it back to old-style addresses."
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, X and YouTube part 1; video title card",
+   "problem": "“Whose change we could tell apart” assumes a newcomer knows what change means in a Bitcoin transaction. The Bluesky and X posts and the described video also lack a separate sentence saying what the finding does not show.",
+   "fix": "Use: “Pay with a banknote and you get change. Bitcoin transactions can send change back too. In 2019–20 and 2023–26, about 19 in 20 old-style transactions whose change we could tell apart sent it back to the old style. Such transactions grew rarer by 2023–25. We guessed which part was change.”"
   },
   {
    "id": "F2",
-   "severity": "critical",
-   "rule": 4,
-   "where": "Video alt, first chart",
-   "problem": "“In each year from 2019 to 2026” includes 2021 and 2022, which were not tested. The percentages are also presented for transactions generally rather than those whose change could be inferred.",
-   "fix": "In 2019–20 and 2023–26, of 20 transactions from old-style Bitcoin addresses whose change we could tell apart, about 19 sent it back to old-style addresses."
-  },
-  {
-   "id": "F3",
-   "severity": "critical",
-   "rule": 4,
-   "where": "Video alt, second chart",
-   "problem": "“Bitcoin transactions a week from old-style addresses ... fell from about 69,400 ... to about 8,800” presents the figures as counts of all such transactions. They count only transactions whose change could be told apart.",
-   "fix": "Among Bitcoin transactions whose change could be told apart, the original kind of address sent about an eighth as many a week in 2023 to 2025 as in 2019 to 2020."
-  },
-  {
-   "id": "F4",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky part 1; X part 1; video",
-   "problem": "The finding has no sentence saying what the study cannot show. The YouTube description supplies a limit, but the video itself does not.",
-   "fix": "Add: “The record shows addresses, not people, so it cannot say who made these transactions or why.”"
-  },
-  {
-   "id": "F5",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky part 1; X part 1; YouTube part 1; video title card",
-   "problem": "“Old-style Bitcoin addresses” and “leftover money” are used without explaining what an address is or why a transaction has money left over.",
-   "fix": "Open: “Pay with a banknote and you get change. Bitcoin does the same.” Explain that an address is where bitcoin is received."
-  },
-  {
-   "id": "F6",
    "severity": "major",
    "rule": 8,
    "where": "Video title",
-   "problem": "“Bitcoin's old format” does not tell a cold reader that the subject is an address style.",
-   "fix": "Bitcoin's old-style addresses kept receiving leftover money"
-  },
-  {
-   "id": "F7",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky part 1; X part 1; YouTube part 1; video title card",
-   "problem": "“In 2019–20 and 2023–26” opens directly with the study period rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open: “Pay with a banknote and you get change. Bitcoin does the same.”"
+   "problem": "“Bitcoin's old format held on” does not tell a cold reader that the format concerns addresses or change.",
+   "fix": "Use: “Bitcoin transactions from old-style addresses grew rarer.”"
   }
  ],
  "could_not_verify": [
-  "Whether the rendered video charts retain their visible source lines, units and date ranges."
+  "The video and chart images were not supplied, so their visible source lines, units, dates and captions cannot be checked."
  ],
  "responses": {}
 }
