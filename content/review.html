@@ -47,9 +47,9 @@ function briefCard(){
   return '<div class="rv"><div class="card"><p class="label">Research briefings</p><p>We explain the studies we have already published and how they fit together: what they show, what they do not, and why they matter. A briefing is an explanation, not a new investigation. It publishes nothing new.</p><p><a href="/research/">See the published studies</a></p></div></div>';
 }
 function dataNote(d){
-  if(d==='public')return '<p><b>Data.</b> Public blockchain data is enough, so the work is published six months after delivery and you are never named. If you use it publicly sooner, we publish it at once.</p>';
+  if(d==='public')return '<p><b>Data.</b> Work that uses only public data, including the public blockchain, is published as commissioned research six months after delivery, and you are never named. If you use it publicly sooner, we publish it at once.</p>';
   if(d==='own')return '<p><b>Data.</b> Work on your own confidential data stays private. We would agree separate terms with you in writing before you send anything, so please do not send data yet.</p>';
-  if(d==='unsure')return '<p><b>Data.</b> Tell us what you have, without sending it. If it is confidential, work on it stays private. We agree the scope in writing before any work starts.</p>';
+  if(d==='unsure')return '<p><b>Data.</b> Tell us what you have, without sending it. If it is confidential, work on it stays private. We agree separate terms in writing before you send any data.</p>';
   return '';
 }
 function speedNote(k,sp){
@@ -62,7 +62,7 @@ function contactBlock(summary,withLast){
   SQ_PICKED=summary.picked||'';
   return '<div class="contact">'+(summary.q?'<h3>Your message is ready to send</h3><p class="fitnote">Last step. Edit your question if you like, then send it from your own email.':'<h3>Send us your message</h3><p class="fitnote">Last step. Write your question, then send it from your own email.')+' We reply within 48 hours. Please do not include confidential data in this message.</p>'
   +'<label for="sq-q">Your question, in your own words</label><textarea id="sq-q">'+esc(summary.q||'')+'</textarea>'
-  +'<p class="hint">We add what you picked, your data and your timing to the message for you.</p>'
+  +'<p class="hint">'+(summary.picked==='Research briefing'?'We add that you want a research briefing to the message for you.':'We add what you picked, your data and your timing to the message for you.')+'</p>'
   +'<p style="margin:14px 0 0"><a class="btn alt-mail" href="'+mailHref(summary)+'">Open in my email app</a> <button type="button" class="btn alt copy" onclick="sqCopy()">Copy message</button></p>'
   +'<p class="hint">Or write to <a href="mailto:research@theeconomicnode.com">research@theeconomicnode.com</a> yourself.</p>'
   +'<div class="sent" id="sq-sent" role="status" hidden></div></div>';
