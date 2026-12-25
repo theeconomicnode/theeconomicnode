@@ -1,43 +1,59 @@
 {
  "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-thread",
- "post_sha256": "1abe15047c0996b32f581cf7bea03cc09d209ebdd505ed61cd01b1cf63237741",
+ "post_sha256": "c5953ccf8bc81c5f66c2d8d6d35ec20f09d19f6de82fcad3a110ccef3a9466a7",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-23",
+ "date": "2026-12-25",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "c1f7683873662565984960c8e9b60f6a4bf40ed637f52e98716ab3107f04d30b",
+ "source_sha256": "e97e013234dce9916e394444480a8d9b94dd295994c601632cb2e2ccc2fc69d7",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.021,
+ "reviewed_with": 2,
+ "cost_usd": 0.014,
  "usage": {
-  "prompt_tokens": 27057,
-  "completion_tokens": 2998,
-  "total_tokens": 30055,
+  "prompt_tokens": 28476,
+  "completion_tokens": 5518,
+  "total_tokens": 33994,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9478,
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2750,
+   "reasoning_tokens": 4639,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The claims are defensible against the source. The chart images themselves were not supplied for review.",
+ "verdict": "The first part presents a result for a selected group as though it covered old-style transactions generally. Revise it before publication.",
  "findings": [
   {
    "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“About 19 in every 20 sent it to the same old kind” applies the figure to transactions from the oldest addresses generally. The study reports it only for transactions whose change it could infer; it cannot extend that share to the rest.",
+   "fix": "Replace that sentence with: “Of 20 old-style Bitcoin transactions whose change we could tell apart, about 19 sent it back to the old style in 2019–20 and 2023–26, though a cheaper kind existed.”"
+  },
+  {
+   "id": "F2",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "Part 2 opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “Fewer Bitcoin transactions may sound like fewer users. From old-style addresses, there were about an eighth as many a week in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users.”"
+  },
+  {
+   "id": "F3",
    "severity": "note",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "The comparison of transactions that averaged “about an eighth as many a week” is based on those whose change could be identified. The source reports a similar fall when counting all old-style two-output transactions.",
+   "problem": "The “about an eighth” comparison is based on transactions whose change could be inferred. The study also found a similar fall when it counted the relevant two-output transactions without that selection.",
    "fix": "No change needed."
   }
  ],
  "could_not_verify": [
-  "The Bluesky and Nostr chart images were not supplied, so their visible source lines, labels, units, date ranges and captions could not be checked."
+  "The chart images were not supplied, so their visible source lines, units, dates and captions cannot be checked."
  ],
  "responses": {}
 }
