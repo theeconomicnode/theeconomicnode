@@ -1,7 +1,7 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "vi",
- "translation_sha256": "74f62a302c4188c2a62a742c61895fa3024d2077eb13e3337d4c499dafac5fc8",
+ "translation_sha256": "8554ee68eb8426d1ee9772ca1dff693e5a55881621347b8cd757c303615eb908",
  "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
  "round": 1,
  "reviewer": "openai",
@@ -76,5 +76,23 @@
  "could_not_verify": [
   "Segment 2: the English ends at “This cannot rule out is”, so the exact scope of the final limitation cannot be verified."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 'lợi dụng việc điều chỉnh độ khó' mirrors English 'game the difficulty adjustment'; wording preference.",
+  "F3": "rejected: repeat of F1.",
+  "F4": "rejected: the definition mirrors English 'a coin is one piece of bitcoin waiting to be spent'; wording preference.",
+  "F5": "rejected: 'được đóng dấu muộn hơn dự kiến khoảng 74 giây' mirrors English 'was stamped about 74 seconds later than expected'; 74 and 600 unchanged.",
+  "F6": "rejected: 'xem xét tất cả thợ đào cùng nhau' mirrors English 'looks at all miners together'; the next sentence states the limit.",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "74f62a302c4188c2a62a742c61895fa3024d2077eb13e3337d4c499dafac5fc8",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/questions/",
  "lang": "vi",
- "translation_sha256": "e4cac27a532183a8d71056f3c5d495d289024b48934c4e8ef2de9963aabdda38",
+ "translation_sha256": "d6e81bce2ac19813d91caf2d6dcf651aaaa738c197b40471ac458bf177187a98",
  "source_sha256": "0068bce743f9d99cf0fd1f8c7178608051fd477b27b66b18181a7aa7c589d0f7",
  "round": 1,
  "reviewer": "openai",
@@ -158,7 +158,26 @@
   }
  ],
  "could_not_verify": [],
- "responses": {},
+ "responses": {
+  "F1": "rejected: 'kèm điều nghiên cứu tìm thấy và không xác lập' mirrors English 'with what the study found and what it does not establish'; both clauses are kept.",
+  "F2": "rejected: the description mirrors English 'answered only from our published tests'; the fix lengthens it past the 160-character limit.",
+  "F3": "rejected: 'bước bitcoin lớn / bước nhỏ' mirrors English 'large bitcoin steps / small steps'; numbers unchanged.",
+  "F4": "rejected: the question mirrors the English link text, which has no gloss for 'spent'; adding one to a link label is a presentation choice, not an error in a number, hedge, claim or meaning.",
+  "F5": "rejected: 'toàn bộ bitcoin hiện có' mirrors English 'all existing bitcoin'; the years are stated in the sentence.",
+  "F6": "rejected: quoted wording is not in the current translation; it already reads 'các coin từ 100 bitcoin trở lên' with the unit.",
+  "F7": "rejected: 'các khối chậm' mirrors English 'blocks are slow'; wording preference.",
+  "F8": "rejected: 'lợi dụng việc điều chỉnh độ khó' mirrors English 'game the difficulty adjustment'; wording preference.",
+  "F9": "rejected: 'sáu xác nhận' mirrors English 'six confirmations'; the term is explained on the linked page.",
+  "F11": "rejected: 'có trông như được đặt theo đô la' mirrors English 'look set in dollars'; wording preference.",
+  "F12": "rejected: 'mức các khoản lân cận cho thấy' mirrors English 'than nearby amounts would give'; 2,7 and the comparison are kept.",
+  "F13": "rejected: 'multisig' is kept as in the English link text, which uses the same technical word.",
+  "F15": "rejected: 'đóng góp bao nhiêu phần phí' mirrors English 'How much of Bitcoin's fees come from'; wording preference.",
+  "F16": "rejected: 'chỉ chiếm dưới nửa phần trăm' keeps the 'under half a percent' figure; 'chỉ' is mild emphasis, no number changes.",
+  "F17": "rejected: 'một ví Bitcoin cũ di chuyển' mirrors English 'an old Bitcoin wallet moves'; wording preference.",
+  "F18": "rejected: 'halving' is kept as in the English; wording preference.",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F14": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "582b154bced97e588b009121d02af674afc86a93d1ae6cdf113d1359f731bb8b",
@@ -169,6 +188,16 @@
     37
    ],
    "reason": "Reworded big-coins and multisig cards (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "e4cac27a532183a8d71056f3c5d495d289024b48934c4e8ef2de9963aabdda38",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    29,
+    37
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }
