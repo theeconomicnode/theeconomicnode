@@ -1,0 +1,109 @@
+{
+ "page": "/questions/small-coins-fees/",
+ "lang": "zh-Hans",
+ "translation_sha256": "4ccc4deea7b7f684449bdd63057128e14f981198a1a020aa773376a65e78435a",
+ "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50949,
+ "tokens_in": 11928,
+ "tokens_out": 5237,
+ "cost_usd": 0.0381,
+ "usage": {
+  "prompt_tokens": 11928,
+  "completion_tokens": 5237,
+  "total_tokens": 17165,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3898,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description and results reverse which way fees were assigned, the coin definition can be read as one whole bitcoin, and the cited study title changes a comparison of shares into a comparison of fees with coin value. The English description is also cut off, so its final sentence needs to be checked against the complete source before publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “最小额的币” can be read as referring to currencies or tokens rather than separate pieces of bitcoin. “比特币的” modifies the fees, not the coins.",
+   "fix": "比特币的手续费有多少来自金额最小的币（每枚币是单独的一份比特币）？"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“币被归入了比特币约 57% 的手续费” reverses the allocation: fees were assigned to coins, not coins to fees. The standalone description also leaves “币” undefined.",
+   "fix": "2025 年，比特币手续费总额的约 57% 被分摊给了金额不足 0.01 比特币的币（每枚币是单独的一份比特币），但这些币所含的比特币占当年比特币总量的比例不到百分之零点五。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The repeated question leaves “最小额的币” open to being read as currencies or tokens rather than separate pieces of bitcoin.",
+   "fix": "比特币的手续费有多少来自金额最小的币（每枚币是单独的一份比特币）？"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“一枚独立的比特币” reads as one whole bitcoin, whereas a coin is a separate piece of any size. “被花费” is also left unexplained and can be read as payment rather than movement.",
+   "fix": "一枚币是单独的一份比特币，尚待花费（这里的“花费”指通过比特币交易转移，不一定涉及支付）。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“其交易所花费” can be read as “spent by its exchange.” The English refers to the coins spent by the transaction to which the fee belongs.",
+   "fix": "每笔交易的手续费都按该交易中各枚被花费的币的价值比例，分摊给这些币。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“不足 0.01 比特币的币，2018 年被归入约 16% 的手续费，2025 年约 57%” reverses the allocation in both years. The percentages are shares of fees assigned to these coins.",
+   "fix": "2018 年，约 16% 的手续费被分摊给了金额不足 0.01 比特币的币；2025 年，这一比例约为 57%。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“它没有确立什么” can read as a statement that the study established little or nothing, rather than a heading identifying which conclusions the study does not establish.",
+   "fix": "哪些结论不能从这项研究中得出"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“大额持有者” can be read as holders of high-value coins rather than holders of large amounts of bitcoin. “是谁的钱支付的” also obscures the limitation: the study cannot identify whose funds were used for any given fee.",
+   "fix": "交易所、支付服务机构和比特币持有量较大的持有者也会花费金额不足 0.01 比特币的币，因此这项研究无法确定支付任何一笔手续费所用的资金属于谁。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“按币的大小落在哪里” does not clearly describe fee allocation by coin value, and “小额持有者” can mean holders of small coins rather than holders of small amounts of bitcoin. “币闲置时” also suggests economic inactivity rather than simply that the coins had not been spent.",
+   "fix": "这里说的是不同金额的币各被分摊了多少手续费，而不是说比特币持有量较少的持有者支付了更多手续费。差异的一部分可能来自统计方式：手续费在币被花费时计入，比特币的量则按尚未花费的币所含的比特币计算。"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“小额币承担的手续费远多于其价值” says that the fees exceed the coins’ value and that the coins bear those fees. The title compares the share of fees assigned to small coins with their share of all bitcoin.",
+   "fix": "[在比特币网络中，分摊给小额币的手续费占比远高于小额币所含比特币占总量的比例]"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English ends at “That shows where”. The remainder of the translated final sentence cannot be verified from the supplied text.",
+  "Segment 8: “Five years tested in advance” does not make clear whether the years were selected in advance or the tests were performed in advance. The translation assumes advance specification."
+ ],
+ "responses": {}
+}
