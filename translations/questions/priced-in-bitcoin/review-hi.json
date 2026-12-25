@@ -1,7 +1,7 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "hi",
- "translation_sha256": "626c6ed58910898661046f59c9e64ccd54254e96c2ede12ecb4b41287eb0ec7d",
+ "translation_sha256": "14180658007ea6f2719cce4a83112a7fb35fa2baeb45845ed3edad8dc02252ca",
  "source_sha256": "8c6a9c90603f79245a825538abb20894d4068ea633e8d58a5fc17900b23da7ed",
  "round": 1,
  "reviewer": "openai",
@@ -97,5 +97,27 @@
  "could_not_verify": [
   "Segment 2: The supplied English description ends at “round fig”. Its exact ending and any qualification after that point could not be verified."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: meaning preserved; \"Bitcoin वाले\" renders \"people who use Bitcoin\" in plain Hindi and matches the question's title elsewhere; wording preference",
+  "F2": "rejected: English source text itself is cut off at source (the description ends \"more common than round fig\"), so the comparison cannot be completed; the Hindi covers the English as it stands",
+  "F3": "rejected: meaning preserved; the Hindi follows the English definition \"one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
+  "F4": "rejected: meaning preserved; \"चरण\" renders the English \"steps\" in \"large bitcoin steps\"; wording preference",
+  "F5": "rejected: meaning preserved; \"यह साफ़ गिनती नहीं है\" renders \"this is not a clean count\" and \"केवल संकेत\" keeps the hedge",
+  "F7": "rejected: meaning preserved; \"चेंज\" renders the English \"change\" used on every Hindi study page for this term; wording preference",
+  "F8": "rejected: duplicate of F4; meaning preserved, \"steps\" follows the English",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "626c6ed58910898661046f59c9e64ccd54254e96c2ede12ecb4b41287eb0ec7d",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    10,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
