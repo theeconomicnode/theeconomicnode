@@ -1,7 +1,7 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "ja",
- "translation_sha256": "667a8172c1d3489a1ab18337f0da2a2442f099980079bb4ad9252b1071f02ab8",
+ "translation_sha256": "faedd23607dec7d8d45f2b30ee3a169dc88d389f2b94827547c90af101f87640",
  "source_sha256": "9de275425f480f151a0995d51a4febf72aa531c69adfd043539280178ff83ead",
  "round": 1,
  "reviewer": "openai",
@@ -105,7 +105,18 @@
   "The English description in segment 2 is truncated after “Big coins still”, so its full meaning and the exact Japanese ending cannot be verified.",
   "The linked study's Japanese page was not supplied, so the proposed bracketed title in segment 13 could not be checked against any existing Japanese title."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: title follows the English 'move faster'; the answer explains that it is about how often coins are spent; wording preference and the title limit is tight",
+  "F2": "rejected: 100ビットコイン以上のコイン matches 'coins of 100 bitcoin or more'; the 39 times figure is unchanged",
+  "F3": "rejected: English source text itself is cut off at source (the description ends 'These la'), so there is no complete sentence to translate",
+  "F4": "rejected: repeat of F1 on the same title",
+  "F5": "rejected: wording preference; 断片 follows 'one piece of bitcoin' and no number or claim changes",
+  "F6": "rejected: the English source is cut off at source at this point, and the Japanese follows the available English; wording preference for the rest",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "rejected: 言えません is the plain Japanese for 'does not say' (the study does not say why the gap narrowed); meaning preserved",
+  "F9": "rejected: 大口の保有者が使う follows 'big holders spending'; meaning preserved",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "c0f6c9866f62c25b8d929a293a8f45f668ae483c62aaf90c5ad909e129134ab5",
@@ -115,6 +126,26 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "667a8172c1d3489a1ab18337f0da2a2442f099980079bb4ad9252b1071f02ab8",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    9,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "f0e372859b59254dd6accb466f1d97f0b9763b04fb2c7f7051cbf9c9dc06d858",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    9,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }
