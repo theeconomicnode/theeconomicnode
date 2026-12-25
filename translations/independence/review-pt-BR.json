@@ -1,7 +1,7 @@
 {
  "page": "/independence/",
  "lang": "pt-BR",
- "translation_sha256": "b92ce90098304133c03987efed539b25abf2888137f13081d135033f2e30d1b9",
+ "translation_sha256": "268d001e39c01a9ebda7f68743fa406f7991643719851db24d3fbee9a7069b27",
  "source_sha256": "0309b5e67a371c2dcb78ea7ece71433598c328427617f297cefe9201e508e4b2",
  "round": 1,
  "reviewer": "openai",
@@ -104,5 +104,27 @@
  "could_not_verify": [
   "The linked Work With Us page was not supplied, so the exact types of work sizes and samples referred to in segment 16 could not be verified."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"briefing\" is common business usage in pt-BR and is used the same way in our other pages; the sentence lists examples of paid work, so the meaning is clear. Wording preference.",
+  "F2": "rejected: \"tamanhos, as amostras\" mirrors the English \"sizes, samples\" and the link goes to the Work With Us page, which shows the sample reports; no number or claim changes.",
+  "F3": "rejected: \"não têm veto, nem revisão de rascunhos\" is a list of things sponsors do not get, as in the English \"no veto, no review of drafts\"; \"achados antecipados\" means findings given early. Meaning preserved.",
+  "F4": "rejected: \"comprometido\" is the standard Portuguese for funding already committed (pledged); the rule that it cannot be withdrawn is kept. Wording preference.",
+  "F5": "rejected: \"poderiam influenciar de forma razoável\" keeps the English \"could reasonably influence\" with the same ordering and the same threshold; no hedge is lost.",
+  "F6": "rejected: \"o seu escopo, a confidencialidade e os conflitos são combinados antes de o trabalho começar\" follows the English \"their scope, confidentiality and conflicts are agreed before work begins\"; the timing and the agreement are kept.",
+  "F7": "rejected: \"mérito da pesquisa\" translates \"research merit\" directly; no claim about audience demand or method changes. Wording preference.",
+  "F8": "rejected: \"dados antecipados\" in the list \"antecipados, mais detalhados ou privilegiados\" follows the English \"earlier, more detailed or privileged\" and the sentence is about what we sell; meaning preserved.",
+  "F10": "rejected: \"posições\" is the usual finance term for holdings and sits next to \"divulgações públicas\" and \"endereços\", so it cannot be read as stances; meaning preserved.",
+  "F9": "fixed: text edited 2026-12-25 (\"empresas de capital fechado\", so the contrast with empresas de capital aberto in the next sentence holds); the edited segment goes to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "b92ce90098304133c03987efed539b25abf2888137f13081d135033f2e30d1b9",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    37
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

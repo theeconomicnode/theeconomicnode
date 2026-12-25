@@ -1,7 +1,7 @@
 {
  "page": "/questions/bitcoin-spent-less/",
  "lang": "pt-BR",
- "translation_sha256": "f5e7b0649f4e6c34929032706a2afd8f3da33840a6dcfdbf79521260bfe4fa95",
+ "translation_sha256": "aa7854409a96055e28a8b5411c91e38282ed64da789efdbe1199e85419b6fb4e",
  "source_sha256": "60b915cb6cf916001248ec0fd743ba147b7b974f39ac6afd2a21f717af9953ab",
  "round": 1,
  "reviewer": "openai",
@@ -76,5 +76,23 @@
  "could_not_verify": [
   "Segment 2: The English ends after “was,” so the final verb and any comparison or qualification that follows cannot be verified from the supplied text."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: \"moedas pequenas foram gastas\" mirrors the English description and the page's first-use definition explains the terms; the description is at the 160 limit.",
+  "F3": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English definition; wording preference.",
+  "F4": "rejected: \"um resultado estreito\" mirrors \"a narrow result\" in the English and keeps the hedge; wording preference.",
+  "F5": "rejected: \"quanto da oferta existente se moveu\" renders \"how much of the existing supply moved\"; meaning preserved.",
+  "F6": "rejected: \"se a idade explica a maior parte, isso não está estabelecido\" mirrors \"Whether age explains most is not settled\"; the open question and the hedge are kept.",
+  "F1": "fixed: text edited 2026-12-25 (\"a cada ano\" and \"existente\" are added, as in the English \"each year ... all existing bitcoin\"); the edited segment goes to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "f5e7b0649f4e6c34929032706a2afd8f3da33840a6dcfdbf79521260bfe4fa95",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

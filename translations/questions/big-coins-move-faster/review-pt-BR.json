@@ -1,7 +1,7 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "pt-BR",
- "translation_sha256": "76b6b941fda99c0b2053fed4ceeb633412de70c39ed0d562af1b06aba197c384",
+ "translation_sha256": "fc28b653068632e1449a2810b28b187b6694b3d591f3d1fae89dc412965dc2e0",
  "source_sha256": "9de275425f480f151a0995d51a4febf72aa531c69adfd043539280178ff83ead",
  "round": 1,
  "reviewer": "openai",
@@ -83,7 +83,15 @@
  "could_not_verify": [
   "The intended ending of segment 2: the supplied English description ends mid-sentence at “Big coins still”."
  ],
- "responses": {},
+ "responses": {
+  "F2": "rejected: English source text itself is cut off at source (the description ends mid-word at 158 characters), so there is nothing further to translate; the missing last sentence (big coins still moved faster) is already in the translated body segment.",
+  "F3": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English definition of a coin; wording preference.",
+  "F4": "rejected: \"o que o estudo achou\" is the site's heading for \"What the study found\"; meaning preserved.",
+  "F5": "rejected: repeat of F3 on the same sentence; mirrors the English definition.",
+  "F6": "rejected: \"39 vezes mais vezes\" renders \"39 times as often\" and \"para a mesma quantidade de bitcoin\" is kept; numbers 39 and 100 match.",
+  "F7": "rejected: the link text keeps the English study title as published and the date, as the English page does; adding a bracketed gloss is a style choice, with no claim or number affected.",
+  "F1": "fixed: text edited 2026-12-25 (\"39 vezes mais vezes\" now says frequency, as the English \"39 times as often\", so the ratio is not read as an amount); the edited segment goes to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "2c3e9f1de0a3e5c05125ffba4b5a6d9d3d4543bc023e271bbb8fe083cd665220",
@@ -93,6 +101,15 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "76b6b941fda99c0b2053fed4ceeb633412de70c39ed0d562af1b06aba197c384",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }
