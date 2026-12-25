@@ -8,7 +8,7 @@ before the gate; run it on every draft.
 
 **Enforced (founder, Dec 24, 2026):** every kind of public text needs a passing record for its exact wording, and the site build fails on a new or changed text without one (`content/comprehension-grandfathered.json` lists the Dec 24 backlog; AGENTS.md "Newcomer reader check"). Write for the first read: about 6 in 10 texts written under these rules still fail it.
 
-## The seven patterns that failed
+## The eight patterns that failed
 1. **Undefined shorthand.** "hour-old coins", "coins of each size", "difficulty reset", "six-block bunching", "multiples of
    10,000 sats", "nearby ages predict". Say the thing: "bitcoin that had sat unspent for an hour"; "when Bitcoin adjusts how hard
    mining is (every two weeks)".
@@ -22,6 +22,7 @@ before the gate; run it on every draft.
 6. **A title that needs the chart.** The reader sees only the words (shared alone). Put the unit and the thing compared in
    the title; one clause in the subtitle; the gap/blank labelled in plain words ("2021-22 held out of testing").
 7. **Piles of numbers.** More than two figures in one line, or a figure with no "of what" ("about 18 more"). One number, with its base.
+8. **A subset passed off as the whole.** Dec 25, 2026 (F23 outside review, three criticals): a finding sentence about a subset states the subset in the sentence (example: "whose change we could tell apart"), and chart text and alt text that carry the same figure say the same; a limit kept only in the next sentence or on the page does not count.
 
 ## Define it where it appears
 A newcomer who meets a term in a title cannot scroll for the definition. Either use the everyday phrase, or put the meaning
