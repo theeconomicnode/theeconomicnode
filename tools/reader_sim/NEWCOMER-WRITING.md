@@ -8,7 +8,7 @@ before the gate; run it on every draft.
 
 **Enforced (founder, Dec 24, 2026):** every kind of public text needs a passing record for its exact wording, and the site build fails on a new or changed text without one (`content/comprehension-grandfathered.json` lists the Dec 24 backlog; AGENTS.md "Newcomer reader check"). Write for the first read: about 6 in 10 texts written under these rules still fail it.
 
-## The seven patterns that failed
+## The eight patterns that failed
 1. **Undefined shorthand.** "hour-old coins", "coins of each size", "difficulty reset", "six-block bunching", "multiples of
    10,000 sats", "nearby ages predict". Say the thing: "bitcoin that had sat unspent for an hour"; "when Bitcoin adjusts how hard
    mining is (every two weeks)".
@@ -22,6 +22,7 @@ before the gate; run it on every draft.
 6. **A title that needs the chart.** The reader sees only the words (shared alone). Put the unit and the thing compared in
    the title; one clause in the subtitle; the gap/blank labelled in plain words ("2021-22 held out of testing").
 7. **Piles of numbers.** More than two figures in one line, or a figure with no "of what" ("about 18 more"). One number, with its base.
+8. **A subset passed off as the whole.** Dec 25, 2026 (F23 outside review, three criticals): a finding sentence about a subset states the subset in the sentence (example: "whose change we could tell apart"), and chart text and alt text that carry the same figure say the same; a limit kept only in the next sentence or on the page does not count.
 
 ## Define it where it appears
 A newcomer who meets a term in a title cannot scroll for the definition. Either use the everyday phrase, or put the meaning
@@ -82,6 +83,10 @@ Why: the 41 texts of the first answer pages took three rounds because they were 
 8. **Order of work:** fact review first, then 3 variants per text, then one batch read of all variants. Rounds: "Round cap and simplification rule" item 1.
 
 **Question-line floor (founder, December 24, 2026, card "Which F113 question line should ship", then "that standard would be fine for the future"):** the question at the top of an answer page (item kind `answer_ask`, id `<qid>:ask`) is search wording that newcomers often cannot picture ("coins", "fees"), and twelve F113 wordings all failed the strict read. A question line therefore never blocks: a read below 5 of 6 (but at least 1 of 6 saying it back) is level `floor` and flagged, provided (1) the card and the page under it have non-failing records (pass or borderline) (`comprehension_gate.status` fails the line otherwise) and (2) the fact review of the page finds no critical (a manual step; the code cannot check it). The wording still follows the most likely search wording (Dec 23 rule), stays true to the study, and never names people as payers ("pay" misled readers). Study reader questions and titles stay strict. F113's line "How much of Bitcoin's fees come from the smallest coins?" is the first at the floor (1 of 6).
+
+**Plain wording the page backs beats the method's exact wording (founder, December 24, 2026, card "Pick the wording for the three #159 video descriptions": he kept "costs more to use").** The outside reviewer blocked "using one costs more than it holds" because the study measures the extra fee of adding a coin to a transaction. Its wording ("adding one to a transaction costs more than it holds") was said back by 2 of 6 newcomers, twice; the plain wording by 6 of 6. So, for posts, cards, Shorts and video descriptions: when (1) the plain wording says what the page's own finding, short answer or "In 30 seconds" line says, (2) the text names what it is (a model, an estimate, a count of coins), and (3) the exact wording fails the newcomer read where the plain one passes, keep the plain wording. Answer the finding in `review.json` ("rejected: plain wording backed by the page; exact wording read N of 6; NEWCOMER-WRITING.md") and do not send him a card. The exact definition stays on the page. The posts reviewer's brief says the same (`tools/distribute/brief-posts.md`, the "plain compression" bullet).
+
+**A founder's wording vote becomes a rule the same day (founder, December 24, 2026: "when i vote on things like this or give instructions it should get implemented into voice or not ask me future questions, you should be self improving").** When he picks a wording or settles a style point, the agent that asked writes the choice and its reason here (or in `distribution/VOICE.md` for voice, the reviewer's brief when the reviewer raised it) in the same pass, as an edit to the operative line, and adds a decision-log row. Later cases of the same kind are decided by that rule without asking. He is asked only for a new kind of choice, with options and a recommendation.
 
 ## Misread triggers (from 16,380 simulated reads, December 23, 2026)
 
