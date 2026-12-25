@@ -1,0 +1,73 @@
+{
+ "page": "/challenge/",
+ "lang": "tr",
+ "translation_sha256": "625262da496f2c21c0cd853917cfb4ed928c79f5508f6909ff38c56a76fb93f1",
+ "source_sha256": "aa42ed31a7b0130e3ea58c06ebf68a763efd8cb6f9263769457cf84d5e1e2b00",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50751,
+ "tokens_in": 11848,
+ "tokens_out": 2239,
+ "cost_usd": 0.023,
+ "usage": {
+  "prompt_tokens": 11848,
+  "completion_tokens": 2239,
+  "total_tokens": 14087,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1576,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation obscures what counts as a replication, which GitHub feature to use, and what readers should describe in a submission. It also makes the final sentence unclear about what does not determine whether the project responds.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “bir yinelemeyi” reads as an unspecified repetition rather than an attempt to repeat the study. “Bir Economic Node çalışmasına … iletebileceğiniz” also makes the study sound like the recipient rather than the subject of the submission.",
+   "fix": "Bir Economic Node çalışmasıyla ilgili yöntemsel bir itirazın, çalışmayı tekrarlama girişiminin, çalışmanın sonucuyla çelişen bir sonucun veya bir düzeltmenin nasıl iletileceği."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Bir yineleme” does not tell readers that the project accepts attempts to repeat the study, whether or not they succeed.",
+   "fix": "Başarılı olsun ya da olmasın, çalışmayı tekrarlama girişimi veya çalışmanın sonucuyla çelişen bir sonuç."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Bir konu açın” sounds like an instruction to start a discussion thread rather than to open an issue in GitHub Issues.",
+   "fix": "\"Challenge\" şablonunu kullanarak <a href=\"https://github.com/theeconomicnode/theeconomicnode/issues/new/choose\">GitHub depomuzda</a> bir sorun kaydı (issue) açın ya da <a href=\"mailto:research@theeconomicnode.com\">research@theeconomicnode.com</a> adresine e-posta gönderin."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Sizi neyin ilgilendirdiğini söyleyin” asks what interests or concerns the reader in a general sense, not what they see as a problem in the study.",
+   "fix": "Size neyin sorunlu göründüğünü bize söyleyin ve mümkünse ne bulduğunuzu gösterin."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Hacme değil” is a literal rendering of “not to volume” that leaves Turkish readers unable to tell what is being contrasted with evidence and argument.",
+   "fix": "Bu bir yorum bölümü değildir. Başvuru sayısına değil, sunulan kanıtlara ve gerekçelere yanıt veririz."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 16: The English does not specify whether “volume” means the number of submissions or how loudly or insistently objections are voiced. The proposed fix uses the submission-count reading."
+ ],
+ "responses": {}
+}
