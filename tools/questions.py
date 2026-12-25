@@ -278,6 +278,19 @@ def answer_body(S, root, REG, slug):
             f'<p><a class="btn" href="{base}">Read the full study</a></p></div>')
 
 
+def meta_description(card, lo=70, hi=160):
+    """Search description from a card: the whole card when it fits, else its first sentence when that is 70 to 160
+    characters, else the card cut at the last whole word (no ellipsis, no trailing punctuation mark but a full stop)."""
+    card = ' '.join(card.split())
+    if len(card) <= hi:
+        return card
+    m = re.match(r'(.+?[.!?])(?:\s|$)', card)
+    if m and lo <= len(m.group(1)) <= hi:
+        return m.group(1)
+    cut = card[:hi + 1].rsplit(' ', 1)[0]
+    return cut.rstrip(' ,;:-\u2013\u2014(')
+
+
 def pages(S, root, REG):
     """[(meta, body)] for /questions/ and one answer page per published study with an entry. Empty unless live()."""
     data = load(root)
@@ -294,7 +307,7 @@ def pages(S, root, REG):
         if not (s.get('published') and e):
             continue
         out.append(({'title': e['ask'], 'path': f'/questions/{slug_of(e["id"])}/', 'nav': 'start', 'noindex': noindex,
-                     'seo_title': (f'{e["ask"]} | {S["name"]}' if len(e['ask']) + len(S['name']) + 3 <= 62 else (e['ask'] if len(e['ask']) <= 62 else (e.get('seo_title') or e['ask'][:62]))), 'description': e['card'][:158]},
+                     'seo_title': (f'{e["ask"]} | {S["name"]}' if len(e['ask']) + len(S['name']) + 3 <= 62 else (e['ask'] if len(e['ask']) <= 62 else (e.get('seo_title') or e['ask'][:62]))), 'description': meta_description(e['card'])},
                     answer_body(S, root, REG, s['slug'])))
     return out
 
