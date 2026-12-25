@@ -123,3 +123,13 @@ Standing for every thread and writer of reader-facing text.
 1. **Run reads in parallel.** Start every reader batch of a job at once, one fresh session per batch (about 20 texts, 6 readers each) and one per grading batch; never run batches one after another. Writers draft all variants of all texts first, then launch every read in a single step. (Dec 23: 23 reader sessions plus 7 graders took about 5 minutes for 8 study bodies and 121 variants.)
 2. **Two fix rounds per text** (founder, December 23, 2026, 20:39Z: "allow 2 rounds always"; it was one). The numbers are in "Round cap and simplification rule" item 1 above, the one place they are set.
 3. **Review when written, not at the slot.** Every new or changed public text (study text, page, note, glossary entry, email, post, video, caption, card) gets its whole chain (precheck, newcomer read, outside review, chart check) in the same job that writes it, never later when its release slot nears. A text with an open step is not released.
+
+## Story toolbox (optional tips, founder approved Dec 25, 2026)
+
+For narrated videos, threads and posts. These are tips only: no check, gate, reader test or reviewer rule depends on them, and every line a tip produces must still pass the defendable test above (true, backed by the page).
+
+1. **Open on the finding or the change** (the 5-second moment), and **end on the strongest number**. No wind-down line after it.
+2. **In threads, join parts with "but" or "therefore"**, never "and then". Each post should follow from the one before it.
+3. **In narrated videos, raise the question early and answer it at the end** (an open loop).
+
+Not adopted: in medias res, story spine, story circle, hero's journey, customer-as-hero and kishotenketsu. They are built for personal or brand stories and push toward drama and overclaiming.
