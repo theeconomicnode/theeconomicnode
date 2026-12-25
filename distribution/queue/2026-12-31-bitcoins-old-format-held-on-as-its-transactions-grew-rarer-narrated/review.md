@@ -2,15 +2,13 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-25, about $0.01 (one call shared by 2 posts on the same source).
 
-The finding is supported, but the description and title need more context for a newcomer.
+Publication is blocked by an overgeneralization in the YouTube description. The period reference and video title also need clarification.
 
 ## Findings
 
-- **F1** (major, rule 8, youtube part 1): “In the years we tested” points outside the description without saying when the finding applies.  
-  Fix: Use the study’s 2019 figure instead: “In 2019, 95.6% of Bitcoin transactions from old-style addresses whose change we could tell apart sent it back to an old-style address.”
-- **F2** (major, rule 8, youtube part 1): “Old-style addresses (the original kind)” does not explain what a Bitcoin address is.  
-  Fix: Add: “A Bitcoin address is where bitcoin is received.”
-- **F3** (major, rule 8, video title): “Bitcoin’s old format” does not say what the format refers to.  
-  Fix: Use “Bitcoin’s old address style held on as its transactions fell”.
-- **F4** (minor, rule 0, youtube part 1): The description opens with the finding rather than an everyday comparison or an expectation and its turn.  
-  Fix: Open with: “Pay with a banknote and you get change. Bitcoin does the same.”
+- **F1** (critical, rule 1, YouTube part 1): “A Bitcoin transaction hands part of the amount back to the sender” presents change as a feature of every transaction. The study says this often happens.  
+  Fix: Change “hands” to “often hands.”
+- **F2** (major, rule 8, YouTube part 1): “In the years we tested” refers to a period the description does not identify.  
+  Fix: Replace it with “across some years from 2019.”
+- **F3** (major, rule 8, Video title): “Bitcoin's old format” does not tell a standalone reader what kind of format is meant.  
+  Fix: Use “Bitcoin's old address style held on as transactions grew rarer.”
