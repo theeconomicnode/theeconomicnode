@@ -1,7 +1,7 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "zh-Hans",
- "translation_sha256": "02185bbe39c60703cdbd65663ea198ae315a70bf8208c27a6b8c271518b9d404",
+ "translation_sha256": "30925755faac8a41a93a69cf958ca650f4c0efbf96a194d17440b91250eb2f44",
  "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
  "round": 1,
  "reviewer": "openai",
@@ -97,5 +97,56 @@
  "could_not_verify": [
   "Segment 2: The English description is truncated after “Far less for eu”; the complete comparison and any subsequent disclosure could not be verified."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: English source text itself is cut off at source: the meta description stops mid-word at 158 characters (\"Far less for eu\"), so the finding cannot be checked against it; the full claim is in the page body",
+  "F5": "rejected: \"For the euro, yen, pound and yuan it was far less\" is rendered 则少得多 straight after the 2.7 excess, so it reads as a smaller excess, as in the English",
+  "F6": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the limits sit below it, so the heading does not say nothing was established",
+  "F8": "rejected: \"so it does not say most people use dollars\" is rendered 所以不能说大多数人使用美元, which limits the claim to what this study says",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "02185bbe39c60703cdbd65663ea198ae315a70bf8208c27a6b8c271518b9d404",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    2,
+    6,
+    8,
+    12,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "c1d9a794d1860e516753d211a2e8f0649bb8fa9be96e14bc3ece0152779398dc",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    2,
+    6,
+    8,
+    12,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "30925755faac8a41a93a69cf958ca650f4c0efbf96a194d17440b91250eb2f44",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    2,
+    6,
+    8,
+    12,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

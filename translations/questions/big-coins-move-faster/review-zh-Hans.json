@@ -1,7 +1,7 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "zh-Hans",
- "translation_sha256": "5e637e917422c17e88af68899c77c745d521d19a4cd6df52694f9c9fc612dff4",
+ "translation_sha256": "ba32b6b67a83b12080f28f6f6d313b44b73e054dc52a214661f98646950e8f3b",
  "source_sha256": "9de275425f480f151a0995d51a4febf72aa531c69adfd043539280178ff83ead",
  "round": 1,
  "reviewer": "openai",
@@ -111,7 +111,19 @@
  "could_not_verify": [
   "The intended ending of the English description in segment 2, which stops after “Big coins still”."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: \"Do big Bitcoin coins move faster than small ones?\" is rendered 动得更快, the English wording, and segment 8 states the 39 times frequency comparison",
+  "F3": "rejected: the description uses \"spent\" as the English does, 花费 is glossed as moved in segments 6 and 8, and a gloss in the description would crowd the 110-character limit",
+  "F4": "rejected: the full English segment ends \"Big coins still moved faster.\" and 大额币仍然动得更快 renders it; the English is not cut off",
+  "F5": "rejected: the repeated question \"Do big Bitcoin coins move faster than small ones?\" is rendered 动得更快 as in the title, with the same meaning",
+  "F8": "rejected: \"Big coins still moved faster.\" is rendered 大额币仍然动得更快 straight after the 39 times frequency sentence",
+  "F9": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the specific limits are listed right below it, so it does not say the study established nothing",
+  "F10": "rejected: \"Big coins moving is not the same as big holders spending\" is rendered 大额币在动，不等于大额持有者在花费 with \"big holders\" kept",
+  "F11": "rejected: number check: the English link text \"In 2014–25, big coins were spent more, but less so lately\" already carries the years, and repeating 2014–25 in the Chinese gloss doubles the digits and fails the check",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "e0861a7086a2d4cad3745246324d3da5be4f776d3021cca9bf55e6e231b92fe3",
@@ -121,6 +133,28 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "5e637e917422c17e88af68899c77c745d521d19a4cd6df52694f9c9fc612dff4",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    6,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "ba32b6b67a83b12080f28f6f6d313b44b73e054dc52a214661f98646950e8f3b",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    6,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }

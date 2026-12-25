@@ -1,7 +1,7 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "zh-Hans",
- "translation_sha256": "03b77a8ce9c7461df30e2c2207dfed4090aea150f13fa7950e77e2e949a16428",
+ "translation_sha256": "bea4e62921f41fc8f8c5541407292364dde25389894474aa4e710539e1849e4c",
  "source_sha256": "8c6a9c90603f79245a825538abb20894d4068ea633e8d58a5fc17900b23da7ed",
  "round": 1,
  "reviewer": "openai",
@@ -77,5 +77,45 @@
   "The exact ending of segment 2, including its comparison group and whether it contains the small-increment qualification, because the supplied English ends at “round fig”.",
   "The exact criterion for a round dollar figure; the supplied segments do not define it."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: English source text itself is cut off at source: the meta description stops mid-word at 158 characters (\"round fig\"), so the finding cannot be checked against it; the full claim is in the page body",
+  "F4": "rejected: \"The two tests are built differently, so this is not a clean count\" is rendered 这两项检验的构造不同，所以这不是干净的计数, keeping the stated reason",
+  "F5": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the specific limits are listed right below it, so it does not say the study established nothing",
+  "F6": "rejected: \"In 2025 the dollar test beat the test for large bitcoin steps but not the one for small steps\" is rendered 美元检验胜过较大比特币步长的检验，但没有胜过较小步长的检验, with the same comparison",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "03b77a8ce9c7461df30e2c2207dfed4090aea150f13fa7950e77e2e949a16428",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    6
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "a07a61e00561b2c7eedeb0b9dc4f66eb776f8e230b46a6257376847fd7e7580f",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    6,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "bea4e62921f41fc8f8c5541407292364dde25389894474aa4e710539e1849e4c",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    6,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

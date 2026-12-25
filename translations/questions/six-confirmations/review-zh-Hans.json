@@ -1,7 +1,7 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "zh-Hans",
- "translation_sha256": "9153099c26428f2499085d2b69ab78002b585aa9c9ae74ada45bbd9621882024",
+ "translation_sha256": "bfbe0af99fdec2d065350301dcb30ad5a862867eaef59fbae1c6f2d28f2c708c",
  "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
  "round": 1,
  "reviewer": "openai",
@@ -83,5 +83,33 @@
  "could_not_verify": [
   "Segment 2: the English ends mid-phrase at “than just before o”. The remainder of the comparison and the translated statements “而且这种情况大多后来消退了。这统计的是币，不是人。” cannot be verified against the English description provided. Segment 8 contains similar statements but does not establish what the description said."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"Do people wait for six confirmations on Bitcoin?\" is rendered 比特币的六次确认 word for word",
+  "F2": "rejected: English source text itself is cut off at source: the meta description stops mid-word at 158 characters (\"more coins were spent about an hour (six to seven blocks) after arriving than just before o\"), so the finding cannot be checked against it; the full claim is in the page body",
+  "F3": "rejected: the repeated question \"Do people wait for six confirmations on Bitcoin?\" is rendered the same way as the title",
+  "F5": "rejected: \"more coins were spent about an hour (six to seven blocks) after they arrived than just before or just after ... that bump had mostly faded\" is rendered 币到账约一小时后, 刚好之前或刚好之后 and 这一凸起大多已经消退",
+  "F6": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the specific limits are listed right below it, so it does not say the study established nothing",
+  "F7": "rejected: \"it cannot show how long anyone waited, then or now\" is rendered 无法显示当时或现在有人等待了多久 inside the negation, so it does not assume anyone waited",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "9153099c26428f2499085d2b69ab78002b585aa9c9ae74ada45bbd9621882024",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    6
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "bfbe0af99fdec2d065350301dcb30ad5a862867eaef59fbae1c6f2d28f2c708c",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    6
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
