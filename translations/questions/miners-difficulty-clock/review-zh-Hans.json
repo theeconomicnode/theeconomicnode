@@ -1,0 +1,116 @@
+{
+ "page": "/questions/miners-difficulty-clock/",
+ "lang": "zh-Hans",
+ "translation_sha256": "ebc3a130d4e19cc914ef473e793c4a35a31faa3cedffe842ff3d41db2cf0ddb5",
+ "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50650,
+ "tokens_in": 11844,
+ "tokens_out": 3585,
+ "cost_usd": 0.0298,
+ "usage": {
+  "prompt_tokens": 11844,
+  "completion_tokens": 3585,
+  "total_tokens": 15429,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2424,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description is not ready to publish: its English source ends mid-sentence, and the translation supplies two limitations that cannot be verified against it.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“会操纵……吗” can ask whether miners will manipulate the adjustment or are able to do so. The English asks whether they actually do.",
+   "fix": "比特币矿工是否操纵难度调整？"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The English ends at “This cannot rule out is”. The translation supplies “无法排除个别的减速，也无法排除某一个矿工单独行动”, but neither limitation can be verified against the incomplete sentence.",
+   "fix": "Hold the description until the complete English sentence is available. Then replace “这无法排除个别的减速，也无法排除某一个矿工单独行动。” with a translation of the restored sentence."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In this standalone description, “寻找区块” can sound like looking for existing blocks, and “减速，就平均而言” leaves the reader to infer what slowed and how the average qualifies the finding.",
+   "fix": "比特币每两周调整一次挖出新区块的难度。从 235 个周期的平均情况看，我们没有发现出块速度有足以产生影响的下降。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "As in the title, “会操纵……吗” can ask about future behavior or ability rather than whether miners actually manipulate the adjustment.",
+   "fix": "比特币矿工是否操纵难度调整？"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“一枚独立的比特币” reads as one whole bitcoin. The English defines one separate piece of bitcoin, regardless of its amount.",
+   "fix": "Replace “一枚独立的比特币” with “一份独立的比特币”."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“被花费” lacks the required first-use gloss, so a general reader can take it to mean that the bitcoin was used to pay someone.",
+   "fix": "Replace the second sentence with “币是尚未花费的一份独立的比特币（这里的‘花费’指转移，不一定是支付）。”"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“寻找区块的难度” can sound like the difficulty of locating blocks that already exist. The sentence refers to the difficulty of mining new blocks.",
+   "fix": "比特币每两周调整一次挖出新区块的难度。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“它没有确立什么” can be read as saying the study established nothing. The English heading introduces the specific conclusions the study does not establish.",
+   "fix": "这项研究没有确立的结论"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“一段时期……高于这一门槛” makes the time period itself sound like the quantity above the threshold. It was the result for that period in one half of the data; the period was not tested separately.",
+   "fix": "2018 年至 2021 年这段时期的结果在其中一半数据中超过了这一门槛，但研究没有单独检验这段时期。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“可能改变了结果” can be read as saying that a miner or group may have changed the study’s result. “Could still have changed things” leaves the possible effect unspecified.",
+   "fix": "单个矿工或某个矿工群体仍有可能造成过影响，而这些数据无法显示任何一个矿工群体采取了什么行动。"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "In the translated study title, “可以一起让它变慢” states an ability. The English “could slow it down together” presents a possibility, which the glossary renders with “可能”.",
+   "fix": "Replace only the bracketed translation with [比特币矿工可能联手让它变慢。他们这么做了吗？]."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The intended ending of the English description and whether it supports either limitation supplied in the translation.",
+  "Segment 8: Whether “about 74 seconds” is meant as an average across the tested periods or as a description of each tested period. The translation preserves the English wording, and the supplied text does not resolve the distinction."
+ ],
+ "responses": {}
+}

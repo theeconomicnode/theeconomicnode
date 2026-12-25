@@ -31,14 +31,14 @@ def load_records(path=None):
 
 
 def record_ok(r):
-    """A record blocks only when its level is 'fail' ('floor' is for posts, 'borderline' for other non-title texts; see
+    """A record blocks only when its level is 'fail' ('floor' is for posts, 'borderline' for other non-title texts, 'defendable' for captions, alts and posts with 0 misreads (Dec 25, 2026); see
     short_tabulate.level). Records made before levels existed use passed."""
     return (r.get('level') != 'fail') if 'level' in r else bool(r.get('passed'))
 
 
 def flagged(items, records):
     """Borderline items: they do not block, but the writer should rework them (4 of 6, or one misread more than the kind allows)."""
-    return [i for i in items if (records.get(i['sha256']) or {}).get('level') in ('borderline', 'floor')]
+    return [i for i in items if (records.get(i['sha256']) or {}).get('level') in ('borderline', 'floor', 'defendable')]
 
 
 def status(items, records):

@@ -1,0 +1,192 @@
+{
+ "page": "/independence/",
+ "lang": "tr",
+ "translation_sha256": "2e163f4f276501d5c01b2cd9b4c29abb4b02c315f435735bb944e108244f5546",
+ "source_sha256": "0309b5e67a371c2dcb78ea7ece71433598c328427617f297cefe9201e508e4b2",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 60795,
+ "tokens_in": 14133,
+ "tokens_out": 8400,
+ "cost_usd": 0.0561,
+ "usage": {
+  "prompt_tokens": 14133,
+  "completion_tokens": 8400,
+  "total_tokens": 22533,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5970,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve the policy’s distinctions between funding research and buying a conclusion, between public and private use of a result, and between paid work and the disclosures that accompany it.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“okur talebinden” limits the standalone description to readers, whereas “audience demand” also covers audiences for other formats, including study audio.",
+   "fix": "The Economic Node araştırmalarını fon sağlayanlardan, müşterilerden, kişisel çıkarlardan ve yayınlarını takip eden kitlenin taleplerinden nasıl bağımsız tutar."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“Yalnızca kamuya açık verilere dayanan” tests which data the work relies on, not which data it uses. This could extend the six-month publication rule to work that uses private data without relying on it.",
+   "fix": "Yalnızca kamuya açık verileri kullanan ücretli işler, teslimden altı ay sonra yayımlanır."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“kendi kaynaklarıyla yürütülüyor” says the project operates with its own resources but does not explicitly disclose that it currently finances itself.",
+   "fix": "Proje şu anda kendi kendini finanse ediyor ve kurucusunun elinde bitcoin var; bunu açıkça söylüyoruz."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Sponsorlu sonuç yok” can be read as ruling out results from sponsor-funded studies. The policy allows those studies but does not let sponsors buy or dictate the conclusion.",
+   "fix": "Sponsorlar araştırmanın varacağı sonucu belirleyemez"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“bir sonucu satın alamaz ve elverişsiz bir sonucu bastıramaz” uses the same undifferentiated word for the conclusion a funder cannot buy and the unfavorable result they cannot suppress. “Bastıramaz” also leaves it unclear that the rule bars preventing disclosure.",
+   "fix": "Araştırmanın varacağı sonucu satın alamaz ve kendi açısından olumsuz bir sonucun açıklanmasını engelleyemez."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "In “sonucu daha erken alıntılar ya da kamuya açık biçimde kullanırsa,” the public-use condition attaches only to use. The translation therefore also makes a private citation a trigger for immediate publication.",
+   "fix": "Müşteri bu süre dolmadan sonucu kamuya açık biçimde alıntılar ya da kamuya açık biçimde kullanırsa sonucu hemen yayımlarız."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“ayrı ve özeldir” can mean that advisory engagements are separate and special or bespoke. It does not clearly say that they are private.",
+   "fix": "Danışmanlık işleri ayrı yürütülür ve kamuya açık değildir; bu kural bu işler için geçerli değildir (aşağıdaki Çıkar çatışmaları bölümüne bakın)."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Boyutlar” does not tell a Turkish reader what is being sized and readily suggests physical dimensions. The link is about the scale of research engagements.",
+   "fix": "İşlerin ölçeği, örnekler ve işlerin nasıl yürütüldüğü hakkında bilgi için <a href=\"/review/\">Work With Us</a> [Bizimle Çalışın] sayfasına bakın."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“destekçiler” introduces a second group of people or organizations. “Underwriting” refers to financial backing, not to a second group.",
+   "fix": "Sponsorlar ve mali destek"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“bir sonuç için ödeme yapmış gibi” can mean paying to receive a research result, which the policy allows. Here the concern is the appearance that a sponsor paid to determine the conclusion.",
+   "fix": "Tek bir araştırmayı finanse etmek yerine araştırma programına genel destek verilmesini tercih ederiz; böylece hiçbir sponsor araştırmanın varacağı sonucu belirlemek için ödeme yapmış gibi görünemez."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“erken ... bulgulara erişim” can mean access to preliminary findings. The rule bars sponsors from receiving findings in advance, even if those findings are final.",
+   "fix": "Sponsorların veto hakkı yoktur; taslakları inceleyemez, bulgulara yayımdan önce erişemez, gizli bulguları veya kamuya açık olmayan çalışma materyallerimizi göremezler."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "In “Bir sponsorun ödediği bir çalışma bunu belirtir,” “bunu” points to sponsorship. The English requires the study to state that it was paid work, not specifically to say that a sponsor paid for it.",
+   "fix": "Bir sponsorun finanse ettiği çalışmada, çalışmanın ücretli olarak yapıldığı belirtilir; çalışma, diğer ücretli işler gibi teslimden 6 ay sonra yayımlanır."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“çalışma seslerinde” does not clearly identify the audio recordings or audio versions of studies, leaving one of the places where sponsor branding is banned unclear.",
+   "fix": "Sponsor adları ve logoları çalışma sayfalarında, verilerde, grafiklerde ya da çalışmalara ait ses kayıtlarında asla yer almaz."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“makul biçimde etkileyebilecek” can describe influence exerted in a reasonable manner. The English uses reasonableness to qualify whether the interest could influence the work at all, which is the disclosure threshold.",
+   "fix": "Önemli çıkar çatışmalarını açıklarız: bunlar, belirli bir çalışmayı, o çalışmanın nasıl yorumlandığını ya da bir öneriyi etkileyebileceği makul olarak düşünülebilen çıkarlardır."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“dolar tutmanın olmadığı gibi” leaves out what dollar holdings are not and can be read as saying that no dollars are held. The comparison is that holding dollars is not in itself a material conflict for dollar research.",
+   "fix": "Bitcoin’i inceleyen araştırmalarda bitcoin sahibi olmak kendi başına önemli bir çıkar çatışması değildir; benzer şekilde, doları inceleyen araştırmalarda elinde dolar bulundurmak da kendi başına önemli bir çıkar çatışması değildir."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Danışmanlık işleri” collapses “advisory and consulting engagements,” and “çatışmaları ... kararlaştırılır” can read as arranging disputes rather than reaching agreement about conflicts of interest in advance.",
+   "fix": "Tavsiye verme ve danışmanlık işleri kamuya açık araştırma programından ayrıdır ve asla yayımlanmış araştırma olarak sunulmaz; bu işlerin kapsamı, gizlilik koşulları ve çıkar çatışmaları konusunda işe başlanmadan önce anlaşmaya varılır."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "“yayımlanan sonuç ücretli olduğunu söyler” makes the published result itself sound as if it costs money. The disclosure is that the underlying work was paid for.",
+   "fix": "Yayımlanan sonuçta, çalışmanın ücretli olarak yapıldığı belirtilir ve teslim tarihi verilir."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Hiçbir şey bulamayan sonuçları” makes the results themselves do the investigating and can sound like failed research rather than a report that the research found nothing.",
+   "fix": "Bir bulguya ulaşılmadığını bildiren sonuçları, daha dar kapsamlı bulguları ve düzeltmeleri yayımlarız; yaygın anlatılarla çelişen bulguları da yayımlarız."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Okur talebi” restricts the independence rule to readers. The English applies the rule to the whole audience, then refers specifically to readers when discussing who can suggest questions.",
+   "fix": "Yayınlarımızı takip eden kitlenin talepleri bir yöntemi, hükmü ya da sonucu asla değiştirmez. Okurlar soru önerebilir; soruları araştırma değerine göre biz seçeriz."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“Daha erken ... veri” can mean data from an earlier period. The promise is not to sell data ahead of its public release, rather than not to sell older data.",
+   "fix": "Verilere erken erişimi, daha ayrıntılı verileri ya da ayrıcalıklı erişimle sunulan verileri asla satmayız."
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“özel şirketleri” can mean private-sector companies, including publicly traded companies. That conflicts with the following sentence, which allows publicly traded companies to be named from their own disclosures. “Belirlemeyiz” also fails to express clearly the commitment not to reveal identities.",
+   "fix": "Özel kişilerin veya halka açık olmayan şirketlerin kimliğini ya da herhangi birine ait yayımlanmamış adresleri asla açığa çıkarmayız."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“şirketlerin yayımlanmış varlıklarını” says that the assets themselves were published. The English refers to holdings whose existence or extent has been made public.",
+   "fix": "Şirketlerin ellerinde bulunduğu kamuya açıklanmış varlıkları yayımlanmamış adreslerle ilişkilendirmeyiz."
+  }
+ ],
+ "could_not_verify": [
+  "The linked Work With Us page was not supplied, so the precise meaning of “sizes” in segment 16 (for example, scope or engagement tiers) could not be verified."
+ ],
+ "responses": {}
+}

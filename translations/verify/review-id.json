@@ -1,0 +1,87 @@
+{
+ "page": "/verify/",
+ "lang": "id",
+ "translation_sha256": "ffc52a1e6a48182e564e4adbf823b34882c9cfb7748982cdb883d0eda79e15d5",
+ "source_sha256": "1c74e15cbc1e8e9678b629065ef4827da0711f4a9a13b74530877b7363ba69b5",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 53194,
+ "tokens_in": 12626,
+ "tokens_out": 3060,
+ "cost_usd": 0.0279,
+ "usage": {
+  "prompt_tokens": 12626,
+  "completion_tokens": 3060,
+  "total_tokens": 15686,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2091,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation preserves the security disclosure, but several instructions could mislead readers about which key to use, how to interpret the verification results, or when to report a failure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “kunci penandatanganan publik kami” can be read as a key used to sign publicly. The reader uses the public key to verify the signature, not to sign.",
+   "fix": "Cara memastikan bahwa berkas data, kode, atau protokol suatu studi benar-benar berasal dari The Economic Node dan belum diubah, dengan menggunakan kunci publik kami untuk memverifikasi tanda tangan."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Memeriksa salinan … terhadap tanda tangan kami” reads like an instruction to compare the copy directly with the signature, rather than to use the signature to check the copy.",
+   "fix": "Anda dapat menggunakan tanda tangan kami untuk memeriksa apakah salinan yang Anda temukan di mana pun telah diubah."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Kunci polosnya” does not tell readers what distinguishes the second download from the first: it contains just the public key, not the key in the format used by the check below.",
+   "fix": "Unduh <a href=\"/allowed_signers\" download>allowed_signers</a> (kunci dalam format yang digunakan untuk pemeriksaan di bawah) atau <a href=\"/signing-key.pub\" download>signing-key.pub</a>, yang hanya berisi kunci publik. Sidik jarinya adalah:"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Diperiksa terhadap kunci sebelumnya” says the older copy is checked against the previous key but does not clearly convey that the previous key works for verifying signatures made before that date.",
+   "fix": "Salinan yang ditandatangani sebelum tanggal itu, misalnya salinan yang diarsipkan di Zenodo, dapat diverifikasi dengan kunci sebelumnya: gunakan <a href=\"/retired_signers\" download>retired_signers</a> sebagai pengganti <code>allowed_signers</code> dalam perintah di bawah."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Yang ada bersama macOS, Linux, dan Windows” does not clearly say that the required tool comes with the named operating systems, so readers may think they need to obtain it separately.",
+   "fix": "Anda hanya memerlukan <code>ssh-keygen</code> yang disertakan dalam macOS, Linux, serta Windows 10 atau versi Windows yang lebih baru."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Mencetak” can suggest a physical printout, and “setiap berkas … menampilkan” makes the file itself sound like the source of the status. The fingerprint and status are outputs of the check.",
+   "fix": "Di macOS, gunakan <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>; di Windows, <code>certutil -hashfile &lt;file&gt; SHA256</code> menampilkan sidik jari berkas untuk dibandingkan dengan baris yang sesuai dalam daftar. Hasil pemeriksaan untuk setiap berkas yang Anda unduh seharusnya menunjukkan <code>OK</code>."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 18,
+   "problem": "After “Unduh lagi,” the phrase “jika masih gagal” can refer to the download failing again. The English asks readers to report a file that still fails verification after being downloaded again.",
+   "fix": "Unduh lagi berkas itu dari halaman materi studi di situs ini. Jika berkas yang diunduh ulang masih gagal dalam pemeriksaan, mohon <a href=\"/contact/\">beri tahu kami</a>."
+  }
+ ],
+ "could_not_verify": [
+  "The command blocks introduced in segments 14 and 15 were not included, so their preservation could not be checked."
+ ],
+ "responses": {}
+}

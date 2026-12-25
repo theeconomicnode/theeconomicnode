@@ -8,7 +8,7 @@ before the gate; run it on every draft.
 
 **Enforced (founder, Dec 24, 2026):** every kind of public text needs a passing record for its exact wording, and the site build fails on a new or changed text without one (`content/comprehension-grandfathered.json` lists the Dec 24 backlog; AGENTS.md "Newcomer reader check"). Write for the first read: about 6 in 10 texts written under these rules still fail it.
 
-## The seven patterns that failed
+## The eight patterns that failed
 1. **Undefined shorthand.** "hour-old coins", "coins of each size", "difficulty reset", "six-block bunching", "multiples of
    10,000 sats", "nearby ages predict". Say the thing: "bitcoin that had sat unspent for an hour"; "when Bitcoin adjusts how hard
    mining is (every two weeks)".
@@ -22,6 +22,7 @@ before the gate; run it on every draft.
 6. **A title that needs the chart.** The reader sees only the words (shared alone). Put the unit and the thing compared in
    the title; one clause in the subtitle; the gap/blank labelled in plain words ("2021-22 held out of testing").
 7. **Piles of numbers.** More than two figures in one line, or a figure with no "of what" ("about 18 more"). One number, with its base.
+8. **A subset passed off as the whole.** Dec 25, 2026 (F23 outside review, three criticals): a finding sentence about a subset states the subset in the sentence (example: "whose change we could tell apart"), and chart text and alt text that carry the same figure say the same; a limit kept only in the next sentence or on the page does not count.
 
 ## Define it where it appears
 A newcomer who meets a term in a title cannot scroll for the definition. Either use the everyday phrase, or put the meaning
@@ -57,7 +58,7 @@ The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write man
 4. **Levels** (`short_tabulate.level`): **pass** = 5 of 6 say it back and nobody misreads (titles, subtitles and other short titles
    may have one misread). **floor** (posts) = 4 of 6, no misread: it may go out once its feed test passes and the outside review has
    no criticals, with no approval card (founder, Dec 21, 2026, 19:45Z); it is flagged in the gate output. A question line on an
-   answer page has its own floor ("Question-line floor" below). **borderline** (captions, alts, findings and other texts
+   answer page has its own floor ("Question-line floor" below). **defendable** (captions, alts, posts and the question-list cards; Dec 25, 2026) = fewer than 4 of 6 but no misread: flagged, never blocks ("Round cap" item 5). **borderline** (captions, alts, findings and other texts
    that are not titles) = 4 of 6 or one misread: flagged, never blocks. **fail** = 3 of 6 or fewer, or a misread beyond that,
    or any title below 5 of 6: blocks. Below the floor a post's slot stays empty.
 5. Each exact text is read once. A failed variant is never re-read; write a new one.
@@ -83,6 +84,10 @@ Why: the 41 texts of the first answer pages took three rounds because they were 
 
 **Question-line floor (founder, December 24, 2026, card "Which F113 question line should ship", then "that standard would be fine for the future"):** the question at the top of an answer page (item kind `answer_ask`, id `<qid>:ask`) is search wording that newcomers often cannot picture ("coins", "fees"), and twelve F113 wordings all failed the strict read. A question line therefore never blocks: a read below 5 of 6 (but at least 1 of 6 saying it back) is level `floor` and flagged, provided (1) the card and the page under it have non-failing records (pass or borderline) (`comprehension_gate.status` fails the line otherwise) and (2) the fact review of the page finds no critical (a manual step; the code cannot check it). The wording still follows the most likely search wording (Dec 23 rule), stays true to the study, and never names people as payers ("pay" misled readers). Study reader questions and titles stay strict. F113's line "How much of Bitcoin's fees come from the smallest coins?" is the first at the floor (1 of 6).
 
+**Plain wording the page backs beats the method's exact wording (founder, December 24, 2026, card "Pick the wording for the three #159 video descriptions": he kept "costs more to use").** The outside reviewer blocked "using one costs more than it holds" because the study measures the extra fee of adding a coin to a transaction. Its wording ("adding one to a transaction costs more than it holds") was said back by 2 of 6 newcomers, twice; the plain wording by 6 of 6. So, for posts, cards, Shorts and video descriptions: when (1) the plain wording says what the page's own finding, short answer or "In 30 seconds" line says, (2) the text names what it is (a model, an estimate, a count of coins), and (3) the exact wording fails the newcomer read where the plain one passes, keep the plain wording. Answer the finding in `review.json` ("rejected: plain wording backed by the page; exact wording read N of 6; NEWCOMER-WRITING.md") and do not send him a card. The exact definition stays on the page. The posts reviewer's brief says the same (`tools/distribute/brief-posts.md`, the "plain compression" bullet).
+
+**A founder's wording vote becomes a rule the same day (founder, December 24, 2026: "when i vote on things like this or give instructions it should get implemented into voice or not ask me future questions, you should be self improving").** When he picks a wording or settles a style point, the agent that asked writes the choice and its reason here (or in `distribution/VOICE.md` for voice, the reviewer's brief when the reviewer raised it) in the same pass, as an edit to the operative line, and adds a decision-log row. Later cases of the same kind are decided by that rule without asking. He is asked only for a new kind of choice, with options and a recommendation.
+
 ## Misread triggers (from 16,380 simulated reads, December 23, 2026)
 
 Why: a text can be understood by most readers and still be misread by some. `ledger/READER-READS.jsonl.gz` (research repo) holds 16,380 reads, 2,967 flagged `would_misread` (18% on average). The patterns below are the ones whose texts were misread far more often than that. They are checked before any reader sees a draft (`newcomer_precheck.py` misread triggers; the writer step is `WRITER-PROMPT-ANSWER.md`). People-word and "held back" ideas that seemed likely were measured too and are NOT rules: texts that name holders misread 2%, texts with "hide / held back / pushed" 11%.
@@ -105,6 +110,7 @@ Wording work has a limit, so a sentence cannot loop for hours. It applies to eve
 2. **At most 2 outside-review rounds on settled wording.** Rebuild posts once per round, only after the page wording is settled. A critical that survives round 2 goes to the founder with the two best candidates; the best text readers pass goes out meanwhile, with the remaining critical flagged.
 3. **Simplify before rewording.** Headline sentences (title, finding, discovery card, 30-second bullets) carry no year ranges and few figures; the exact figures stay in the short answer, charts and tables. Define at most one term per sentence.
 4. **A repeated stop phrase is removed**, not reworded around, when two rounds in a row show the same one.
+5. **Defendable test for captions, alts and posts (founder, December 25, 2026, 15:32Z, card "Which simpler scoring rule should replace the multi-round newcomer reads?", chose "Defendable test"):** a chart caption, a chart alt, or a social or thread post needs ONE read of 6 with 0 misreads, and the text must be true and backed by the page; the limit may sit on the page or in the link, so a read that drops the limit but misreads nothing passes. Level `defendable` (`short_tabulate.level`: 0 misreads with fewer than 4 of 6 saying it back; 4 of 6 or more keeps its usual level): flagged, never blocks, records carry a note citing this rule. Writers confirm "true and backed by the page" by hand (the code cannot). It extends the Dec 23 tweet rule (PLAYBOOK 7b) to captions, alts and threads. **Titles and finding sentences stay strict** (5 of 6, no misread beyond the title limit, 3 read rounds), and so do the outside review and the method and fact reviews. Every rule stops at two fix rounds; a text with a misread after round 2 ships only as its best true wording and is flagged.
 5. Write subject first, past tense with the years measured, and name the periods compared in any "highest" or "most" claim.
 6. Budget: about 40 texts read per study for page wording; ask before going past it.
 
@@ -117,3 +123,13 @@ Standing for every thread and writer of reader-facing text.
 1. **Run reads in parallel.** Start every reader batch of a job at once, one fresh session per batch (about 20 texts, 6 readers each) and one per grading batch; never run batches one after another. Writers draft all variants of all texts first, then launch every read in a single step. (Dec 23: 23 reader sessions plus 7 graders took about 5 minutes for 8 study bodies and 121 variants.)
 2. **Two fix rounds per text** (founder, December 23, 2026, 20:39Z: "allow 2 rounds always"; it was one). The numbers are in "Round cap and simplification rule" item 1 above, the one place they are set.
 3. **Review when written, not at the slot.** Every new or changed public text (study text, page, note, glossary entry, email, post, video, caption, card) gets its whole chain (precheck, newcomer read, outside review, chart check) in the same job that writes it, never later when its release slot nears. A text with an open step is not released.
+
+## Story toolbox (optional tips, founder approved Dec 25, 2026)
+
+For narrated videos, threads and posts. These are tips only: no check, gate, reader test or reviewer rule depends on them, and every line a tip produces must still pass the defendable test above (true, backed by the page).
+
+1. **Open on the finding or the change** (the 5-second moment), and **end on the strongest number**. No wind-down line after it.
+2. **In threads, join parts with "but" or "therefore"**, never "and then". Each post should follow from the one before it.
+3. **In narrated videos, raise the question early and answer it at the end** (an open loop).
+
+Not adopted: in medias res, story spine, story circle, hero's journey, customer-as-hero and kishotenketsu. They are built for personal or brand stories and push toward drama and overclaiming.

@@ -1,0 +1,80 @@
+{
+ "page": "/questions/amounts-round-currency/",
+ "lang": "tr",
+ "translation_sha256": "7025f4571139a3b907bc86d7d843917f6e503892bfd3012315cd8d4c074e8d26",
+ "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50666,
+ "tokens_in": 11866,
+ "tokens_out": 3022,
+ "cost_usd": 0.027,
+ "usage": {
+  "prompt_tokens": 11866,
+  "completion_tokens": 3022,
+  "total_tokens": 14888,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2105,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Turkish needs to restore the comparison behind the main figure and clarify what was counted. The description’s currency comparison cannot be cleared for publication until the complete English source is available.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Her 100'de yaklaşık 2,7 daha fazlası yuvarlak dolardı” omits the comparison with nearby amounts. The 2.7 is the excess per 100 over the expected count, not the total number of round amounts per 100.",
+   "fix": "2020'den Kasım 2026'ya kadar, 10.000 doların altındaki tutarlar arasında, dolar cinsinden yuvarlak değerlere denk gelen tutarların sayısı, yakın değerlere bakılarak beklenenden her 100 tutarda yaklaşık 2,7 daha yüksekti."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Euro, yen, sterlin, yuan'da çok daha az” gives a finding for four currencies, but the supplied English description cuts off at “Far less for eu”. The list in segment 8 does not establish what the description said.",
+   "fix": "Restore the complete English sentence, then use “Bu fark … için çok daha küçüktü.” with only the currencies named in that sentence."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Harcanmayı bekleyen” leaves “harcanmak” unexplained at first use, so readers may take it to mean paying for something rather than moving the piece of bitcoin.",
+   "fix": "Coin, harcanmayı bekleyen ayrı bir bitcoin parçasıdır. Burada harcanmak, bu parçanın aktarılması demektir; aktarımın bir ödeme olması gerekmez."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Hemen üstündeki ve altındaki tutarların vereceğinden” does not say what those amounts are just above and below. Readers could take the reference to be the 10.000-dollar cutoff rather than each round dollar value used in the comparison.",
+   "fix": "2020'den Kasım 2026'ya kadar, 10.000 doların altındaki Bitcoin tutarları arasında, 50 dolar gibi yuvarlak dolar değerlerine denk gelen tutarların sayısı, bu yuvarlak değerlerin hemen üstündeki ve altındaki tutarlara bakılarak beklenenden her 100 tutarda yaklaşık 2,7 daha yüksekti. Euro, yen, sterlin ve yuan için bu fark çok daha küçüktü."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Yuvarlak dolar tutarlarındaki fazlalık” can be read as an excess in the size of the amounts rather than in how often they occurred. “Hangilerinin olduğunu” also leaves unclear which property the study cannot identify for individual amounts.",
+   "fix": "Dolar cinsinden yuvarlak değerlere denk gelen tutarların beklenenden daha sık görülmesi, bazı tutarların bir kişi ya da yazılım tarafından dolar üzerinden belirlendiğini düşündürür. Çalışma hangi tutarların dolar üzerinden belirlendiğini söyleyemez; bu yüzden çoğu kişinin dolar kullandığını söylemez."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 13,
+   "problem": "The bracketed Turkish title, “Bitcoin tutarları yuvarlak dolar rakamlarına denk geliyor mu?”, omits the concrete example “like $50”.",
+   "fix": "Keep the English link unchanged and replace the bracketed title with “[Bitcoin tutarları 50 dolar gibi yuvarlak dolar değerlerine denk geliyor mu?]”."
+  }
+ ],
+ "could_not_verify": [
+  "The full currency comparison in segment 2: the supplied English ends mid-word at “Far less for eu”."
+ ],
+ "responses": {}
+}

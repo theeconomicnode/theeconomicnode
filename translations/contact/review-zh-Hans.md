@@ -1,0 +1,26 @@
+# Translation review: /zh/contact/
+
+Outside AI review, not peer review. Round 1 of at most 1. Reviewer gpt-6.2-sol (OpenAI), 2026-12-25; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `eaa2c66fe15eeebc4590908da10a465426f7267a646a503dad493574fd361436`; 12085 tokens in, 2301 out; about $0.02.
+
+## Verdict
+
+Only after the fixes below. The translation needs to make clear who funds the research, what cannot be bought, and what level of data the project publishes. Several contact and service descriptions also risk being misread.
+
+## Findings
+
+- **F1** (major, segment 6): “研究由自己出资” leaves “自己” without a clear referent and can read as if the research itself pays. The English says the project funds its own research.  
+  Proposed fix: <b>目前由谁出资：</b>研究经费由我们自行承担。没有人为任何结果付过费。
+- **F2** (critical, segment 7): “一项发表的决定” can mean a decision that was published, not a decision to publish. The heading “没有人能买到什么” also obscures that the list names specific things nobody can buy.  
+  Proposed fix: <b>任何人都买不到：</b>研究发现、标题或发表研究的决定。
+- **F3** (major, segment 10): “可以写信告诉我们的事” frames the section as things readers can tell the project, rather than topics they can contact it about, including questions and requests.  
+  Proposed fix: 可以就哪些话题联系我们
+- **F4** (major, segment 16): “接受媒体交流” is not idiomatic and leaves it unclear whether the project is available to discuss these topics with the media or merely receives media inquiries.  
+  Proposed fix: 我们可以与媒体交流，话题包括比特币、货币、经济学以及 The Economic Node 的研究发现。
+- **F5** (major, segment 18): “为你的团队做简报” can be read as preparing a briefing document for the team. The English offers to brief the team.  
+  Proposed fix: 向你的团队介绍相关情况
+- **F6** (critical, segment 21): “只发表汇总结果” can mean that the project publishes only summaries of its findings. The English sets a limit on the level of detail published: only aggregates, not individual-level records.  
+  Proposed fix: 识别或追踪个人、公司或地址。我们只发布经过汇总的数据。
+
+## Could not verify
+
+Nothing listed.
