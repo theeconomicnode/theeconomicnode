@@ -1,7 +1,7 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "id",
- "translation_sha256": "a09fbeb743648fc3a292d47a7df788d38e3b001eab9b04ceb49ed238c31b17fb",
+ "translation_sha256": "574227a00b141f600823d1c644da3a4bdf437f744c69987e921eeb657967b645",
  "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
  "round": 1,
  "reviewer": "openai",
@@ -76,5 +76,25 @@
  "could_not_verify": [
   "Segment 2: The English description ends mid-phrase at “Far less for eu”. The exact ending and full list of currencies cannot be verified against “Jauh lebih sedikit untuk euro, yen, pound.”"
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: 'sekitar 2,7 lebih banyak dari setiap 100 ... daripada yang akan diberikan jumlah tepat di atas dan di bawahnya' mirrors the English comparison and keeps 2.7, 100 and $10.000; wording preference",
+  "F6": "rejected: the citation shows the study's Indonesian title as published on its own page; 'berupa angka dolar AS bulat' is that title; format and wording preference, no number or claim changed",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "a09fbeb743648fc3a292d47a7df788d38e3b001eab9b04ceb49ed238c31b17fb",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    9,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

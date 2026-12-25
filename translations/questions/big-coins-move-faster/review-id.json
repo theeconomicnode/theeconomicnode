@@ -1,7 +1,7 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "id",
- "translation_sha256": "ed735f318429f8e618be466758e41b546a73597b9e7e2c8cf801d1d8f360127e",
+ "translation_sha256": "d303cff28d998983bccd9ef474d7147678b3a3146477315c9d89fb0951dfe3d6",
  "source_sha256": "9de275425f480f151a0995d51a4febf72aa531c69adfd043539280178ff83ead",
  "round": 1,
  "reviewer": "openai",
@@ -83,7 +83,15 @@
  "could_not_verify": [
   "The exact continuation of the English description in segment 2: the supplied text ends at “Big coins still”. The proposed completion is based on segment 8."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: description is at its length limit; 'koin 100 bitcoin atau lebih' keeps the number and unit of the English 'coins of 100 bitcoin or more' (English description itself is cut off at source)",
+  "F2": "rejected: description is at its length limit and the term is glossed in the page body; wording preference",
+  "F3": "rejected: the English description is itself cut off mid-sentence at source ('These la'), so nothing can be added; the page body says large coins still moved faster",
+  "F5": "rejected: 'siapa memiliki apa' mirrors 'who holds what' and the sentence already says moves between one owner's wallets count; meaning preserved",
+  "F6": "rejected: 'pemegang besar yang membelanjakan' mirrors 'big holders spending'; the study defines both and no number or claim changes",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "1db149f551bbee60a5516b1484cc172faa841588c4cec96db7a785aa9b6c1ad9",
@@ -93,6 +101,16 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "ed735f318429f8e618be466758e41b546a73597b9e7e2c8cf801d1d8f360127e",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    9,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }

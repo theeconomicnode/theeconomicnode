@@ -1,7 +1,7 @@
 {
  "page": "/questions/bitcoin-spent-less/",
  "lang": "id",
- "translation_sha256": "e9cfdfd72502d2a33b4bde0a9d4053dea0eb3fbc52883b576b518ff5e11def71",
+ "translation_sha256": "095403f5742fe03b3344bbe4aee47cbd4a4fd779cb7a2121d36858b3d4e7903f",
  "source_sha256": "60b915cb6cf916001248ec0fd743ba147b7b974f39ac6afd2a21f717af9953ab",
  "round": 1,
  "reviewer": "openai",
@@ -97,5 +97,26 @@
  "could_not_verify": [
   "Segment 2: the English description ends after «was». The predicate and any comparison or qualification that follows cannot be checked from the supplied text."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: title kept short for the title limit; 'dibelanjakan' is glossed in the page body at first use in a sentence",
+  "F2": "rejected: description is at its 160-character limit; 'kini' in place of 'lately' cannot be lengthened without breaking it, and the body says 'belakangan ini'",
+  "F3": "rejected: description is at its length limit and the English description is cut off at source; the page title and body name bitcoin and gloss 'dibelanjakan'",
+  "F4": "rejected: the English description is itself cut off mid-sentence at source ('was '), so the denominator cannot be verified or extended; the page body states the full comparison",
+  "F5": "rejected: repeated heading kept as the question title; 'dibelanjakan' is glossed in the page body; title/heading length",
+  "F6": "rejected: 'sebuah hasil yang tipis' mirrors 'a narrow result'; wording preference",
+  "F7": "rejected: the sentence mirrors the English share-of-bitcoin comparison and keeps 2016 to 2017 and the quarter-start basis; wording preference",
+  "F9": "rejected: the cited title matches the study's published Indonesian title; wording preference",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "e9cfdfd72502d2a33b4bde0a9d4053dea0eb3fbc52883b576b518ff5e11def71",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    9
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
