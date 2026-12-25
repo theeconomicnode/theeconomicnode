@@ -2506,12 +2506,13 @@ def data_page():
         csvs = sorted(f for f in os.listdir(os.path.join(ROOT, 'studies', slug, 'data')) if f.endswith('.csv'))
         if not csvs:
             continue
+        csvs = REUSE.plain_first(ROOT, slug, csvs)   # the example code opens csvs[0] with a plain reader: a file with no '#' note lines
         files, known = [], {}
         readme = os.path.join(ROOT, 'studies', slug, 'data', 'README.md')
         rtext = open(readme, encoding='utf-8').read() if os.path.isfile(readme) else ''
         for f in csvs:
             with open(os.path.join(ROOT, 'studies', slug, 'data', f), encoding='utf-8') as fh:
-                n = sum(1 for _ in fh) - 1
+                n = sum(1 for _ in fh) - 1 - REUSE.comment_lines(os.path.join(ROOT, 'studies', slug, 'data', f))   # data rows: not the header, not '#' notes
             cols = measured_variables(slug, [f'data/{f}'])
             # A companion file whose README section says "Same columns" reuses the first file's meanings (Dec 18, 2026 audit).
             for c in cols:
@@ -2735,6 +2736,14 @@ def _open_csv(path):
         return gzip.open(path, 'rt', encoding='utf-8')
     return open(path, encoding='utf-8')
 
+def _csv_header(path):
+    """Column names of a published CSV: its first line that is not a '#' note (a data file may carry notes above its header)."""
+    with _open_csv(path) as fh:
+        for line in fh:
+            if not line.startswith('#'):
+                return line.strip().split(',')
+    return []
+
 def iso_coverage(slug, csvs, period=''):
     """The data's own time span as an ISO 8601 interval ("2014-01-01/2025-12-31" or "2016/2026"), which Google Dataset
     Search reads as temporalCoverage. Taken from the published CSVs' date or year columns (day, date, year, y); when none
@@ -2774,7 +2783,7 @@ def measured_variables(slug, csvs):
             if cols.lower() == 'column' or set(cols) <= set('-: '): continue
             for c in re.split(r'\s*,\s*', cols.replace('`', '')): desc[c] = meaning.replace('`', '')
         path = os.path.join(ROOT, 'studies', slug, f)
-        header = _open_csv(path).readline().strip().split(',') if os.path.isfile(path) else []
+        header = _csv_header(path) if os.path.isfile(path) else []
         for c in header or list(desc):
             if c in seen: continue
             seen.add(c)
