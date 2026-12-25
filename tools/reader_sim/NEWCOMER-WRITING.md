@@ -133,3 +133,15 @@ For narrated videos, threads and posts. These are tips only: no check, gate, rea
 3. **In narrated videos, raise the question early and answer it at the end** (an open loop).
 
 Not adopted: in medias res, story spine, story circle, hero's journey, customer-as-hero and kishotenketsu. They are built for personal or brand stories and push toward drama and overclaiming.
+
+## AI-sounding patterns (optional tips, founder asked for suggestions Dec 25, 2026)
+
+For every kind of public text. These are tips only, like the story toolbox: no check, gate, reader test or reviewer rule depends on them, `distribution/VOICE.md` is unchanged, and every line a tip produces must still be true and backed by the page. Source: a ten-card "signs your posts sound like AI" graphic the founder shared; we do not quote its statistics (one unverified source).
+
+1. **"Not just X, but Y" and "rather than merely".** Say what it is, then stop. Search a draft for "not just", "not simply", "not merely" and "rather than"; delete the first half of the sentence.
+2. **Empty feel-good adjectives** (dependable, practical, meaningful, powerful, robust). Swap each for the number, place or fact it stands for.
+3. **"This matters because".** Don't announce importance; show the consequence in the next sentence.
+4. **A last line that repeats the opening** on short posts. Stop when the point is made.
+5. **Removing em dashes alone does not remove the AI sound.** Fix the sentence shape, not the punctuation.
+
+Not adopted: first-person "I" openings, drafting from voice notes, named people and places, and restoring brackets or exclamation marks. We are an anonymous institution: we never invent anecdotes, never identify private people, and the house voice is already set.
