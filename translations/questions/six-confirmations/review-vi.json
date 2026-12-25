@@ -1,0 +1,87 @@
+{
+ "page": "/questions/six-confirmations/",
+ "lang": "vi",
+ "translation_sha256": "063abb1f2f8a93780fb7e70f9ea8831deee475428bce6436d22dc2e9b9d00514",
+ "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51032,
+ "tokens_in": 11871,
+ "tokens_out": 4851,
+ "cost_usd": 0.0361,
+ "usage": {
+  "prompt_tokens": 11871,
+  "completion_tokens": 4851,
+  "total_tokens": 16722,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3887,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below and verification of the complete English description. The translation obscures what the blockchain cannot show, what the study compared, and when the difference had largely disappeared.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Không cho thấy ai đã chờ” can mean that the blockchain does not identify who waited. The English says it cannot show whether anyone waited at all.",
+   "fix": "Chuỗi khối (blockchain) của Bitcoin không thể cho biết có ai đã chờ hay không."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Nhiều coin bitcoin được chi tiêu hơn sau khoảng một giờ” omits both the starting point for the hour and the comparison. The standalone description also leaves “coin” and “chi tiêu” unexplained, so readers may think the study counted purchases. The proposed ending follows the parallel sentence in segment 8 and must be checked against the complete English description.",
+   "fix": "Từ 2015 đến 2018, số coin (từng phần bitcoin riêng biệt) được chi tiêu (tức được chuyển đi, không nhất thiết là để thanh toán) vào khoảng một giờ (sáu đến bảy khối) sau khi xuất hiện trên chuỗi cao hơn số coin được chi tiêu ngay trước hoặc ngay sau mốc đó."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Đang chờ được chi tiêu” leaves “chi tiêu” in its everyday sense of spending money. This definition needs to make clear that an on-chain move is not necessarily a payment.",
+   "fix": "Coin là một phần bitcoin riêng biệt chưa được chi tiêu (ở đây, chi tiêu nghĩa là được chuyển đi, không nhất thiết là để thanh toán)."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Không cho thấy” says what the blockchain does not show, but drops the English limitation that it cannot show whether anyone waited.",
+   "fix": "Chuỗi khối không thể cho biết có ai đã chờ hay không."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "In “sau khi chúng đến so với ngay trước hoặc ngay sau đó,” “chúng đến” leaves the point of arrival unclear, and “đó” can refer to arrival rather than the one-hour mark. The comparison is between counts of coins spent around that mark and counts just before or after it.",
+   "fix": "Từ 2015 đến 2018, số coin được chi tiêu vào khoảng một giờ (sáu đến bảy khối) sau khi xuất hiện trên chuỗi cao hơn số coin được chi tiêu ngay trước hoặc ngay sau mốc đó."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Đến 2022 đến 2025” does not clearly identify 2022 to 2025 as the later comparison period. “Mức tăng đó phần lớn đã mờ dần” can suggest that a rise over time was slowing, rather than that the excess at the one-hour mark had largely disappeared by that period.",
+   "fix": "Đến giai đoạn 2022 đến 2025, phần lớn mức chênh lệch đó đã biến mất."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Một khoản thanh toán được coi là cuối cùng” can mean the last payment in a series. The English refers to when a payment is treated as final.",
+   "fix": "Không có quy tắc nào của Bitcoin quy định khi nào một khoản thanh toán được coi là đã hoàn tất dứt điểm: mỗi dịch vụ tự chọn thời gian chờ."
+  }
+ ],
+ "could_not_verify": [
+  "The English description in segment 2 is cut off at “than just before o”. Verify the exact comparison ending and whether the translation’s final sentence, “Đếm coin, không đếm người,” has an English counterpart in the full description. If it does not, remove it."
+ ],
+ "responses": {}
+}

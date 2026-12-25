@@ -1,0 +1,99 @@
+{
+ "page": "/questions/slow-blocks-fees/",
+ "lang": "vi",
+ "translation_sha256": "6f400cf4e17573f4d7f7081ddf8e9ef6943e59bc09e8a9abef1a25b04820f828",
+ "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51279,
+ "tokens_in": 11945,
+ "tokens_out": 3934,
+ "cost_usd": 0.0316,
+ "usage": {
+  "prompt_tokens": 11945,
+  "completion_tokens": 3934,
+  "total_tokens": 15879,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2906,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Vietnamese can be read as saying that the daily block count fell below 10% of a reference count, rather than that it was 10% lower. The translation also needs to distinguish fees per unit of block space from what users paid, and an observed pattern from a model.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Khi các khối chậm” makes the blocks themselves sound slow. The standalone title needs to say that blocks were being produced more slowly.",
+   "fix": "Phí Bitcoin có tăng khi các khối được tạo ra chậm hơn không?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Trên mỗi đơn vị không gian” does not tell a reader seeing the description on its own that the fee is measured per unit of capacity in a Bitcoin block.",
+   "fix": "mức phí điển hình trên mỗi đơn vị dung lượng khối cao hơn"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Khi các khối chậm” does not make clear that the question is about how slowly blocks were produced, not a property of the blocks themselves.",
+   "fix": "Phí Bitcoin có tăng khi các khối được tạo ra chậm hơn không?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "The first use of “chi tiêu” lacks the required gloss. In ordinary Vietnamese it suggests spending money, whereas here a coin is moved and need not be used to pay anyone.",
+   "fix": "Coin là một phần bitcoin riêng biệt đang chờ được chi tiêu (tức là được di chuyển, không nhất thiết là để thanh toán cho ai)."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Ít hơn 10% số khối mỗi ngày” can mean fewer than 10% of the daily blocks. The English means a daily block count that was 10% lower. “Đơn vị không gian” also leaves the fee denominator unclear: it is a unit of block capacity.",
+   "fix": "Xét theo các giai đoạn hai tuần, chênh lệch 10% theo hướng ít khối hơn mỗi ngày đi kèm với mức phí điển hình trên mỗi đơn vị dung lượng khối cao hơn khoảng một phần ba."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Đó không phải là mức người dùng đã trả” can sound like a claim that users did not pay the rate just described. The limitation is about what was measured: fees per unit of block space, not the total fee a user paid.",
+   "fix": "Nghiên cứu đo phí trên mỗi đơn vị dung lượng khối, không đo tổng số tiền phí mà người dùng đã trả."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Giữ lại không gian trong các khối” can suggest reserving space for later use. The possibility the study cannot rule out is that some miners left part of the available block capacity unused.",
+   "fix": "Nghiên cứu không thể loại trừ khả năng một số thợ đào đã để trống một phần dung lượng khối."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Một phần của mô hình này” makes demand changes sound like an explanation for part of a model. The English says they could explain part of the observed association.",
+   "fix": "nên thay đổi về nhu cầu có thể giải thích một phần mối liên hệ quan sát được."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Một mô hình” and “mô hình trước đó” identify the 2016–2024 observation as a model. What the later check does not show to have disappeared is the earlier observed association.",
+   "fix": "Mối liên hệ này được quan sát trong giai đoạn từ 2016 đến 2024; đó không phải là dự báo về mức phí tiếp theo của bạn. Trong một phép kiểm tra riêng cho 2025 và 2026, phí ở mức rất thấp và mức thay đổi gần bằng không và không chắc chắn. Điều đó không cho thấy mối liên hệ trước đó đã biến mất."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
