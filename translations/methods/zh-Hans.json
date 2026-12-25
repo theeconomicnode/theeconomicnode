@@ -1,0 +1,336 @@
+{
+ "lang": "zh-Hans",
+ "source": "/methods/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "How our methods work",
+   "tr": "我们的方法如何运作"
+  },
+  {
+   "kind": "description",
+   "en": "How we test Bitcoin findings: we write each test down and timestamp it, AI reviewers try to break it, and we publish data, code, criticisms and corrections.",
+   "tr": "我们如何检验比特币的发现：每项检验先写下并加盖时间戳，由 AI 审查者设法推翻它，并公开数据、代码、质疑与更正。"
+  },
+  {
+   "kind": "text",
+   "en": "How our methods work",
+   "tr": "我们的方法如何运作"
+  },
+  {
+   "kind": "text",
+   "en": "How can anyone know our findings are right? Three ways: we write each test down first, we publish our data and code, and we publish every criticism.",
+   "tr": "别人怎么知道我们的发现是对的？有三种办法：先写下每项检验，公开我们的数据和代码，并公开每一条质疑。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>We decide the test before we look.</b> Before running a study we write down what we will measure and what result would prove us wrong. Each study says whether a proof of that plan was also recorded on Bitcoin's public record (a \"timestamp\") before the run.",
+   "tr": "<b>先定检验，再看结果。</b>开展研究之前，我们先写下要测量什么，以及什么结果会证明我们错了。每项研究都会说明，在运行之前，这份计划的证明是否也已记录在比特币的公开账本上（即“时间戳”）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Others try to break it.</b> Separate reviewers, which are AI models and not people, try to break each study. We publish their criticisms and our answers with it.",
+   "tr": "<b>由别人来设法推翻。</b>独立的审查者（是 AI 模型，不是人）会设法推翻每项研究。我们把他们的质疑和我们的回应一并公布。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>You can check it yourself.</b> The summary data and the code behind every number are free to download, and every mistake we fix is listed in public.",
+   "tr": "<b>你可以自己核查。</b>汇总数据和每个数字背后的代码都可免费下载，我们修正的每一处错误也都公开列出。"
+  },
+  {
+   "kind": "text",
+   "en": "Want one example? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests before looking at the results</a>. Want to try it? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Check our results yourself, on your own computer</a>.",
+   "tr": "想看一个例子？<a href=\"/methods/notes/why-we-timestamp-protocols/\">为什么我们在看结果之前先给检验加盖时间戳</a>。想自己试试？<a href=\"/methods/notes/how-to-reproduce-a-study/\">在你自己的电脑上核查我们的结果</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "The detail follows, for those who want it.",
+   "tr": "想了解细节的读者，请继续往下看。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The short version, in five stages.</b>",
+   "tr": "<b>简短版本，共五个阶段。</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Choose a worthwhile question,</b> and try to argue it away first.",
+   "tr": "<b>选一个值得问的问题，</b>并先设法把它驳倒。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Write the test down before running it,</b> and record a proof of the plan on Bitcoin.",
+   "tr": "<b>先写下检验，再运行，</b>并把计划的证明记录在比特币上。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Run it as written,</b> then check the result against other reasonable choices.",
+   "tr": "<b>按写好的内容运行，</b>再用其他合理的选择核对结果。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Have it challenged and rebuilt.</b> AI reviewers try to break it, we publish their criticisms and our answers, and every chart is rebuilt from the released data.",
+   "tr": "<b>接受质疑并重新构建。</b>AI 审查者设法推翻它，我们公布他们的质疑和我们的回应，每张图表都用公开的数据重新生成。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decide what the evidence supports.</b> A human editor approves publication, and we fix mistakes in the open.",
+   "tr": "<b>判断证据支持什么。</b>由一位人类编辑批准发布，我们公开更正错误。"
+  },
+  {
+   "kind": "attr",
+   "en": "On this page",
+   "tr": "本页内容"
+  },
+  {
+   "kind": "text",
+   "en": "<b>On this page:</b> <a href=\"#aim\">What we aim for</a> · <a href=\"#path\">The process we use now</a> · <a href=\"#examples\">The rules in practice</a> · <a href=\"#measurements\">What our measurements are, and aren't</a> · <a href=\"#adds\">What a study claims to add</a> · <a href=\"#versions\">Versions and corrections</a> · <a href=\"#notes\">Guides and methods notes</a> · <a href=\"#disagree\">Disagree with something?</a>",
+   "tr": "<b>本页内容：</b><a href=\"#aim\">我们的目标</a> · <a href=\"#path\">我们现在采用的流程</a> · <a href=\"#examples\">规则的实际运用</a> · <a href=\"#measurements\">我们的测量是什么，不是什么</a> · <a href=\"#adds\">一项研究声称增加了什么</a> · <a href=\"#versions\">版本与更正</a> · <a href=\"#notes\">指南与方法说明</a> · <a href=\"#disagree\">不同意某些内容？</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What we aim for",
+   "tr": "我们的目标"
+  },
+  {
+   "kind": "text",
+   "en": "We ask how Bitcoin's economy behaves, not whether it behaves the way we hope. We set each question so that any answer would teach us something: a yes, a \"yes, but\", a no, or \"nothing there\".",
+   "tr": "我们问的是比特币的经济实际上如何运转，而不是它是否按我们希望的方式运转。我们这样设定每个问题：无论答案是什么，都能让我们学到东西，无论是“是”、“是，但……”、“不是”，还是“什么也没有”。"
+  },
+  {
+   "kind": "text",
+   "en": "The conclusion we publish is the strongest one the evidence supports. It is no weaker, to look cautious, and no stronger, to look interesting. A result also has to be more than statistically convincing. A pattern can be very unlikely to be chance and still be too small to change the economic picture. For example, a tiny difference per transaction might stay negligible even across all the activity in the study. So we ask whether a result is reliable and whether it is big enough to matter, and it must clearly improve what we understand or clearly show what we still don't.",
+   "tr": "我们发布的结论，是证据所能支持的最强结论。我们不会为了显得谨慎而把它说弱，也不会为了显得有趣而把它说强。一个结果还必须不止于统计上令人信服。一种模式可能极不可能出于偶然，却仍然小到改变不了经济图景。例如，每笔交易上的微小差异，即使加总研究中的全部活动，也可能仍可忽略。所以我们既问结果是否可靠，也问它是否大到值得在意，而且它必须明确增进我们的理解，或明确显示我们仍不清楚的地方。"
+  },
+  {
+   "kind": "text",
+   "en": "The process we use now",
+   "tr": "我们现在采用的流程"
+  },
+  {
+   "kind": "text",
+   "en": "This is our current twelve-step process. Earlier studies may have been completed under earlier standards. Each study page explains which checks it received and where it falls short of the current process.",
+   "tr": "这是我们目前的十二步流程。较早的研究可能是按较早的标准完成的。每个研究页面都会说明它经过了哪些检查，以及与当前流程相比有哪些不足。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge.</b> Before any work, we try to argue the question away. Is it wrong, uninteresting or already answered elsewhere?",
+   "tr": "<b>质疑。</b>在做任何工作之前，我们先设法把这个问题驳倒。它是错的、无趣的，还是别处已经回答过了？"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Prior research check.</b> We search for work that asks the same question, studies the same behavior, uses a similar measurement or tests the same explanation. We record what we searched and when. Similar work is not a reason to drop a useful study. It decides whether we extend, update, deepen or differ from it. A search record is not proof that nothing comparable exists.",
+   "tr": "<b>既有研究检查。</b>我们搜索提出同一问题、研究同一行为、使用相似测量或检验同一解释的工作，并记录搜索了什么、何时搜索的。出现相似工作，并不是放弃一项有用研究的理由，而是用来决定我们是扩展、更新、深化还是与之不同。搜索记录不能证明不存在可比的工作。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration.</b> Early results are hints, never findings. Before we lock the plan, we search the earlier work again with those hints in mind.",
+   "tr": "<b>探索。</b>早期结果只是线索，绝不是发现。在锁定计划之前，我们带着这些线索再搜索一遍已有工作。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lock the plan (a \"frozen protocol\").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically (a change too small to matter to anyone doesn't count as a finding), and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".\n<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed by that date, before the results. It does not show that the plan was a good one, that the data were accurate or that the conclusion is true. Where the stamp was made only after the run, the study says so.\n<br>Two disclosures: plans locked before December 11, 2026 did not state the two effect sizes in advance. Where a plan lacks them, the study states them afterwards and says so. And if the data for the run had already been explored, the study says that too. Its result is then a check fixed in advance on data we had already seen, not a confirmation on fresh data.",
+   "tr": "<b>锁定计划（即“冻结方案”）。</b>在进行确认性运行之前，我们写下检验、定义和通过/不通过的规则。我们还写下两个大小：在经济上有意义的最小效应（小到对任何人都无关紧要的变化不算发现），以及我们的检验能够检测到的最小效应。如果检验检测不到有意义的效应，无效结果会被报告为“无法判断”，绝不报告为“没有效应”。\n<br>我们的标准是在运行之前，用一个名为 OpenTimestamps 的免费工具，把计划的指纹记录在比特币上。这样任何人都可以验证该计划在那个日期、在结果出来之前就已存在。它并不表明计划是好的、数据是准确的，或结论是真的。如果时间戳是在运行之后才加盖的，研究会说明。\n<br>两项披露：2026年12月11日之前锁定的计划，没有事先写明这两个效应大小。计划缺少它们时，研究会事后补写，并说明这一点。另外，如果运行所用的数据此前已被探索过，研究也会说明。那么它的结果只是对我们已经看过的数据所做的、事先确定的检验，而不是在全新数据上的确认。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmation.</b> The tests run exactly as written. No thresholds, groups or years are swapped after the fact.",
+   "tr": "<b>确认。</b>检验严格按写好的内容运行。事后不更换阈值、分组或年份。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What survives.</b> We rerun each finding under the other reasonable choices we could have made: a different time window, sample, measurement, way of adding up the data, or way of handling missing data. The study says whether the finding holds, weakens or fails under each, even when that weakens the headline. This applies from our study on block supply and fees onward. Earlier studies add it at their next version.",
+   "tr": "<b>什么经得起考验。</b>我们用本可以做出的其他合理选择重新运行每项发现：不同的时间窗口、样本、测量、数据汇总方式，或缺失数据的处理方式。研究会说明，在每种情况下，这项发现是成立、减弱还是不成立，即使这会削弱标题结论。从我们关于区块供给与手续费的研究开始适用。较早的研究将在下一个版本中加入。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Technical review</b> of the code, data and definitions.",
+   "tr": "对代码、数据和定义进行<b>技术审查</b>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge by separate reviewers.</b> Each study is reviewed by an AI model from a separate developer, which checks the data, code and reasoning of the version we publish. Each study lists the reviews it received. No outside human expert has reviewed one of our studies yet. This is not peer review, and we don't call it that. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work. AI reviews are tough checks of the reasoning, code and wording. They are not replication, which means someone else rebuilding the result from the data.",
+   "tr": "<b>由独立审查者提出质疑。</b>每项研究都由另一家开发者的 AI 模型审查，它会检查我们所发布版本的数据、代码和推理。每项研究都会列出它收到的审查。尚无外部人类专家审查过我们的任何一项研究。这不是同行评审，我们也不这样称呼。任何人都可以下载<a href=\"/data/\">数据</a>和代码，核查或重复我们的工作。AI 审查是对推理、代码和措辞的严格检查，不是复现，复现指别人根据数据重建结果。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Responses.</b> Every criticism is answered: fixed, rejected with reasons, or added as a limitation. The reviews and our responses are published with the study.",
+   "tr": "<b>回应。</b>每条质疑都有回应：修正、附理由驳回，或作为局限补充。审查意见和我们的回应会随研究一并发布。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reproducibility check.</b> Before publication, we rebuild every chart and table from the released data.",
+   "tr": "<b>可复现性检查。</b>发布之前，我们用公开的数据重建每张图表和每个表格。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Contribution check.</b> We compare the results in full with the earlier work, and cut our statement of what the study adds down to what the results and sources support.",
+   "tr": "<b>贡献检查。</b>我们把结果与已有工作做完整对比，并把对研究增加了什么的说法，削减到结果和来源所能支持的范围。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decision.</b> A human editor approves publication, judging three things separately: is the result reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. \"Not informative enough to publish\" is a legitimate outcome.",
+   "tr": "<b>决定。</b>由一位人类编辑批准发布，并分别判断三件事：结果是否可靠，是否大到在经济上有意义，以及是否改变了已知的认识。通过其中一项并不意味着通过其他几项。“信息量不足，不予发布”是一个正当的结果。"
+  },
+  {
+   "kind": "text",
+   "en": "Each study carries labels from its locked plan, such as \"supported\", \"unresolved\", \"ruled out\" or its research outcome. What each label means, with the study that first used it, is in the <a href=\"/glossary/#supported-unresolved\">glossary</a>.",
+   "tr": "每项研究都带有来自其锁定计划的标签，例如“成立”、“无定论”、“已排除”或其研究结果。每个标签的含义，以及最早使用它的研究，见<a href=\"/glossary/#supported-unresolved\">术语表</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What our AI review is, and isn't.</b> An AI model from a separate developer challenges our data, code and reasoning. No outside human expert has reviewed one of our studies yet. AI review is not peer review, and it is not independent replication by another researcher. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work.",
+   "tr": "<b>我们的 AI 审查是什么，不是什么。</b>另一家开发者的 AI 模型对我们的数据、代码和推理提出质疑。尚无外部人类专家审查过我们的任何一项研究。AI 审查不是同行评审，也不是其他研究者的独立复现。任何人都可以下载<a href=\"/data/\">数据</a>和代码，核查或重复我们的工作。"
+  },
+  {
+   "kind": "text",
+   "en": "The rules in practice",
+   "tr": "规则的实际运用"
+  },
+  {
+   "kind": "text",
+   "en": "These rules change what we are allowed to conclude. Three of our published studies show how.",
+   "tr": "这些规则改变了我们可以得出什么结论。我们已发布的三项研究说明了这一点。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>An amount is not necessarily a payment.</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> looks at whether small amounts recorded on Bitcoin's network are round in dollars or in bitcoin. A round-dollar amount is a clue, not proof that a shop set that price, and it could have other explanations. The study says it can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>一个金额不一定是一笔支付。</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［有什么东西是用比特币标价的吗，还是全都用美元？］考察记录在比特币网络上的小额金额，是以美元为整数，还是以比特币为整数。以美元为整数的金额只是一条线索，并不证明商家定了这个价格，也可能有别的解释。该研究说明，它无法区分储蓄、支付和账户之间的转移。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>A moving coin is not necessarily a moving person.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> counts how often coins are spent. A coin can also move between one owner's own wallets, so the study reports coin movement, not people changing hands.",
+   "tr": "<b>一枚币在移动，不一定是一个人在移动。</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>［在比特币上，大额币移动得更快，但差距已经缩小］统计币被花费的频率。一枚币也可能在同一所有者自己的钱包之间移动，所以该研究报告的是币的移动，而不是人与人之间的易手。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>A pattern is not a cause.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> reports that the two moved together from 2016 to 2024. It says it cannot rule out every other influence, so it describes a historical association, not a reason people paid more.",
+   "tr": "<b>规律不等于原因。</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a>［比特币区块变慢时，手续费上升］报告说，2016年至2024年间两者同向变动。它说明无法排除所有其他影响，所以描述的是一种历史上的关联，而不是人们多付费的原因。"
+  },
+  {
+   "kind": "text",
+   "en": "What our measurements are, and aren't",
+   "tr": "我们的测量是什么，不是什么"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's public ledger records <b>outputs</b>: amounts recorded on Bitcoin's network, each locked by a condition (a script), at a moment in time. An output is not a payment, a person or a purchase. Each study says what it counts, what that can and can't show, and whether a finding is descriptive (what happened), predictive (what tends to come next) or causal (what makes it happen).",
+   "tr": "比特币的公开账本记录的是<b>输出</b>：记录在比特币网络上的金额，每笔都由一个条件（脚本）锁定，对应某一时刻。输出不是一笔支付、一个人或一次购买。每项研究都会说明它统计什么，这能说明什么、不能说明什么，以及一项发现是描述性的（发生了什么）、预测性的（接下来往往会怎样）还是因果性的（是什么导致了它）。"
+  },
+  {
+   "kind": "text",
+   "en": "Each study also says what every material claim rests on, using one of three labels:",
+   "tr": "每项研究还会用三种标签之一，说明每个重要论断依据什么："
+  },
+  {
+   "kind": "text",
+   "en": "<b>Node data:</b> observed directly on Bitcoin's public ledger or in its protocol, such as when a block arrived.",
+   "tr": "<b>节点数据：</b>直接在比特币的公开账本或协议中观察到的，例如某个区块何时到达。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proxy:</b> an indirect measure used to infer an economic behavior, such as treating round-dollar amounts as a sign of pricing in dollars.",
+   "tr": "<b>代理指标：</b>用来推断某种经济行为的间接测量，例如把以美元为整数的金额视为以美元定价的迹象。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>External dataset:</b> evidence from outside the ledger, such as a price series.",
+   "tr": "<b>外部数据集：</b>来自账本之外的证据，例如价格序列。"
+  },
+  {
+   "kind": "text",
+   "en": "The labels sit in each study's methods section, and the article never presents a proxy or outside result as something observed directly.",
+   "tr": "这些标签位于每项研究的方法部分，文章绝不会把代理指标或外部结果当作直接观察到的内容来呈现。"
+  },
+  {
+   "kind": "text",
+   "en": "We use outside data only when it clearly advances a question about Bitcoin's economy, never to replace Bitcoin as the subject, and only where its license allows. Each study names its source and license, what was done to the data and which claims rely on it. Public companies may be named from their own public disclosures. We never identify private individuals or private companies, and never link anyone to an address they haven't published themselves.",
+   "tr": "只有当外部数据明确推进了一个关于比特币经济的问题时，我们才会使用，绝不用它取代比特币作为研究对象，而且只在其许可允许时使用。每项研究都会注明数据来源和许可、对数据做了什么处理，以及哪些论断依赖它。上市公司可以依据其自身的公开披露被提及。我们绝不识别私人个人或私营公司，也绝不把任何人与其本人未公开的地址联系起来。"
+  },
+  {
+   "kind": "text",
+   "en": "What a study claims to add",
+   "tr": "一项研究声称增加了什么"
+  },
+  {
+   "kind": "text",
+   "en": "We don't claim to be first unless the literature review supports it, and we don't present known patterns as new discoveries. Each study credits and links the closest related work. In its methods section, under \"What this adds to earlier work\", it says what it contributes: updated evidence, a different measurement, a new comparison, an economic interpretation or a challenge to an earlier result. A careful update of an older finding can be as useful as a new one.",
+   "tr": "除非文献综述支持，我们不声称自己是第一个，也不把已知的规律当作新发现。每项研究都会注明并链接最接近的相关工作。在其方法部分的“这对既有工作增加了什么”下，它会说明自己的贡献：更新的证据、不同的测量、新的对比、经济学解释，或对既有结果的质疑。对旧发现的认真更新，可以和新发现一样有用。"
+  },
+  {
+   "kind": "text",
+   "en": "Our literature standard has four parts:",
+   "tr": "我们的文献标准有四点："
+  },
+  {
+   "kind": "text",
+   "en": "We search academic and working-paper literature as well as industry research, and read the closest sources in full.",
+   "tr": "我们搜索学术和工作论文文献以及行业研究，并通读最接近的来源。"
+  },
+  {
+   "kind": "text",
+   "en": "Each study compares every source it relies on with its own data, period, method and findings.",
+   "tr": "每项研究都把它所依赖的每个来源，与自己的数据、时期、方法和发现逐一比较。"
+  },
+  {
+   "kind": "text",
+   "en": "Each study publishes how it searched (where, with which terms and when), and lists relevant work it found but could not obtain in full.",
+   "tr": "每项研究都会公布它怎么搜索的（在哪里、用什么词、何时），并列出它找到但无法获得全文的相关工作。"
+  },
+  {
+   "kind": "text",
+   "en": "We cite only what we have read and assessed. A paper we could not read is never cited or relied on, not even through its abstract, and is not treated as irrelevant either.",
+   "tr": "我们只引用自己读过并评估过的内容。读不到的论文绝不引用或依赖，即使只看摘要也不行，同时也不会被当作无关而忽略。"
+  },
+  {
+   "kind": "text",
+   "en": "A study's list of sources is the work it engaged with, not a complete review of the field.",
+   "tr": "一项研究的来源清单，是它实际参考过的工作，而不是对该领域的完整综述。"
+  },
+  {
+   "kind": "text",
+   "en": "Versions and corrections",
+   "tr": "版本与更正"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a version number and a stable web address. A study gets a <b>new version</b> whenever a finding, a published number, a chart or the interpretation changes, or when new literature bears on the interpretation. Changes to wording, presentation or links keep the version number. They are logged with their date, and the study page shows the latest as \"Last revised\".",
+   "tr": "每项研究都有版本号和稳定的网址。每当一项发现、一个已发布的数字、一张图表或解释发生变化，或新的文献影响到解释时，研究就会有一个<b>新版本</b>。措辞、呈现或链接的变化保留原版本号，并连同日期一起记录，研究页面会把最近一次显示为“最后修订”。"
+  },
+  {
+   "kind": "text",
+   "en": "When a study gets a new version, the previous version stays online, unchanged, at its own address (<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>), marked as superseded and linked to the current one. Every change is listed with its date, what changed and why, on the study's revision log and on the <a href=\"/corrections/\">corrections page</a>. Each published study also has permanent identifiers (DOIs) from its <a href=\"https://zenodo.org/\">Zenodo</a> deposit, an open archive for research. They appear on its page and in its citation files.",
+   "tr": "研究有了新版本时，上一版本会原样保留在线上，位于它自己的网址（<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>），标记为已被取代，并链接到当前版本。每处变更连同日期、改了什么以及原因，都列在该研究的修订记录和<a href=\"/corrections/\">更正页面</a>上。每项已发布的研究还在其 <a href=\"https://zenodo.org/\">Zenodo</a>（一个开放的研究存档）存放处获得永久标识符（DOI）。它们显示在页面和引用文件中。"
+  },
+  {
+   "kind": "text",
+   "en": "Guides and methods notes",
+   "tr": "指南与方法说明"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes explain how we work: our tools, procedures and their limits. Guides show how to use what we publish. Neither is a research finding. If you want to take part, the two easiest ways are to <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chat with an AI about any study</a> and to <a href=\"/challenge/\">challenge our research</a> when something looks wrong or incomplete. All of them are also listed in the <a href=\"/research/#methods-notes\">research register</a>.",
+   "tr": "方法说明解释我们如何工作：我们的工具、程序及其局限。指南说明如何使用我们发布的内容。两者都不是研究发现。如果你想参与，最简单的两种方式是<a href=\"/methods/notes/asking-an-ai-about-a-study/\">就任何一项研究与 AI 聊一聊</a>，以及在某些内容看起来有误或不完整时<a href=\"/challenge/\">质疑我们的研究</a>。它们也都列在<a href=\"/research/#methods-notes\">研究登记册</a>中。"
+  },
+  {
+   "kind": "text",
+   "en": "Guides",
+   "tr": "指南"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes",
+   "tr": "方法说明"
+  },
+  {
+   "kind": "text",
+   "en": "Disagree with something?",
+   "tr": "不同意某些内容？"
+  },
+  {
+   "kind": "text",
+   "en": "We want to hear it. See <a href=\"/challenge/\">challenge our research</a>.",
+   "tr": "我们想听听你的意见。请见<a href=\"/challenge/\">质疑我们的研究</a>。"
+  }
+ ]
+}
