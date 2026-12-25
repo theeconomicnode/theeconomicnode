@@ -1,16 +1,18 @@
 # Outside review of 2026-12-19-which-currencies-do-bitcoin-amounts-round-to-short-limits
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-21, about $0.01 (one call shared by 3 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-25, about $0.03.
 
-The opening misdefines the measured amounts, and the post does not identify the finding its limits qualify. Revise before publication.
+The post gives a useful limitation but omits the study’s observed finding. The video title and comparison also need clearer context.
 
 ## Findings
 
-- **F1** (critical, rule 1, YouTube part 1, opening): “Outputs (individual payment amounts on the chain)” calls the amounts payments, although the study includes change and transfers between a person’s own wallets.  
-  Fix: Use “Every Bitcoin transaction creates one or more amounts, including any change back to the sender.”
-- **F2** (major, rule 8, YouTube part 1, opening): “These are outputs” has no antecedent, and the post never states the finding to which its limitations apply.  
-  Fix: Open with: “From 2020 to November 2026, Bitcoin amounts under $10,000 landed on round US dollar figures more often than luck gives, far more than on euro, yen, pound or yuan figures.”
-- **F3** (critical, rule 8, YouTube part 1): “Daily close” and “the bands” are used without a plain explanation of the price or the ranges being counted.  
-  Fix: Use “Converting at the day’s closing price misses round amounts set at other times of day. The error need not be equal across currencies.”
-- **F4** (major, rule 8, YouTube video title): “What this study does not establish” points outside the title, while “which shows up most in Bitcoin?” does not identify the round-amount comparison.  
-  Fix: Use “What Bitcoin’s round amounts don’t show”.
+- **F1** (major, rule 8, YouTube part 1): The post explains that “Round dollar amounts are a clue” but never says what the study found in Bitcoin amounts.  
+  Fix: Add: “From 2020 to 2026, Bitcoin amounts clustered at round dollar figures like $50.”
+- **F2** (major, rule 8, YouTube part 1): “Only the dollar figure was round” does not identify the other figure in the comparison. The page explains that the bitcoin figure could have a long tail of decimals.  
+  Fix: Add: “The record could then hold an awkward-looking number of bitcoin with a long tail of decimals.” Change “was round” to “would be round.”
+- **F3** (major, rule 8, Video title): “What this study does not establish: Dollars, euros or yen: which shows up most in Bitcoin?” does not say that the comparison concerns round amounts. The prefix also makes it unclear whether the study found a currency pattern at all.  
+  Fix: Use: “Bitcoin amounts clustered at round dollar figures, 2020 to 2026.”
+- **F4** (major, rule 10, Claim table): The table presents “Only the dollar figure was round” and “the unit an amount was set in” as quotations from the page. The page says “would be round” and “may have been set in.”  
+  Fix: Use the page’s exact wording in the support quotations: “Only the dollar figure would be round” and “Round dollar amounts are a clue to the unit an amount may have been set in, not proof.”
+- **F5** (minor, rule 8, Video alt): The alt text identifies the study by its former headline, “Dollars, euros or yen: which shows up most in Bitcoin?” The published page now has a different title.  
+  Fix: Use the current title: “Do Bitcoin amounts match round dollar figures, like $50?”
