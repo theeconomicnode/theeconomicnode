@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-narrated",
+ "post_sha256": "c7e09f33a1694da02234463142a3ac7eea53928a9ef18a510b0f44e8827142c3",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-25",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "01f3de226467cba57227fa0db5a5d56f5f9b758a9a076af9a281d25f636f6f97",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.014,
+ "usage": {
+  "prompt_tokens": 28082,
+  "completion_tokens": 5616,
+  "total_tokens": 33698,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4608,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding is supported, but the description and title need more context for a newcomer.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "youtube part 1",
+   "problem": "“In the years we tested” points outside the description without saying when the finding applies.",
+   "fix": "Use the study’s 2019 figure instead: “In 2019, 95.6% of Bitcoin transactions from old-style addresses whose change we could tell apart sent it back to an old-style address.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "youtube part 1",
+   "problem": "“Old-style addresses (the original kind)” does not explain what a Bitcoin address is.",
+   "fix": "Add: “A Bitcoin address is where bitcoin is received.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "video title",
+   "problem": "“Bitcoin’s old format” does not say what the format refers to.",
+   "fix": "Use “Bitcoin’s old address style held on as its transactions fell”."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "youtube part 1",
+   "problem": "The description opens with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “Pay with a banknote and you get change. Bitcoin does the same.”"
+  }
+ ],
+ "could_not_verify": [
+  "The video itself was not supplied, so the narration and whether the chart visibly retains its source, units, dates and caption cannot be checked."
+ ],
+ "responses": {}
+}
