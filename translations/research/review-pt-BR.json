@@ -1,0 +1,71 @@
+{
+ "page": "/research/",
+ "lang": "pt-BR",
+ "translation_sha256": "2f4163f7a913b9c40310d3c5e526d23edf7ae01204471c5b41ba56a73133d32f",
+ "source_sha256": "1c4e7482411654ee617380adbf21bec2527deb9c4221255dfe9fa19cac0d5ab2",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 53640,
+ "tokens_in": 12483,
+ "tokens_out": 2643,
+ "cost_usd": 0.0257,
+ "usage": {
+  "prompt_tokens": 12483,
+  "completion_tokens": 2643,
+  "total_tokens": 15126,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2069,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve how studies are tested, distinguish reviews from revisions, and state that methods notes are exempt from the study requirements rather than saying they do not follow them.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Testados com um protocolo” presents the protocol as something used to run the tests. “Tested against a protocol” says the findings were evaluated against criteria fixed before the run.",
+   "fix": "Achados empíricos originais, testados segundo os critérios de um protocolo fixado antes da execução."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Um carimbo de tempo do Bitcoin” can be read as a timestamp belonging to the Bitcoin network, rather than a timestamp made using Bitcoin to document when the tests and rules were fixed.",
+   "fix": "um carimbo de tempo feito por meio da blockchain do Bitcoin antes da execução"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Revisões” and “Cada revisão” can be read as changes to the study, especially because “revisões” means exactly that in segments 27 and 28. Here the English means evaluations published unedited alongside the authors’ responses.",
+   "fix": "<b>Avaliações e respostas.</b> Cada avaliação, sem edição, e nossa resposta a cada ponto."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“Não seguem esta lista” says methods notes do not follow the list. “Are not held to this list” says they are not required to follow it; they can still meet some of its requirements.",
+   "fix": "As notas metodológicas não precisam cumprir os requisitos desta lista."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Registro público de protocolos” drops the glossary distinction between the protocol ledger and the publication register. “O carimbo de tempo do Bitcoin” again makes it sound like a timestamp of the network rather than one made using Bitcoin.",
+   "fix": "Nosso registro contábil público de protocolos lista a impressão digital do protocolo de cada estudo publicado, com as datas reais do protocolo e a indicação de se o carimbo de tempo foi feito por meio da blockchain do Bitcoin antes ou depois da execução."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

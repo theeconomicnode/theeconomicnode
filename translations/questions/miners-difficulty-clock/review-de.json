@@ -1,0 +1,80 @@
+{
+ "page": "/questions/miners-difficulty-clock/",
+ "lang": "de",
+ "translation_sha256": "436ae3d00b5b39fb34ecda7ede32445cd96139cf627c705f4c5b4b97b6b3ce26",
+ "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50840,
+ "tokens_in": 11825,
+ "tokens_out": 4119,
+ "cost_usd": 0.0324,
+ "usage": {
+  "prompt_tokens": 11825,
+  "completion_tokens": 4119,
+  "total_tokens": 15944,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3379,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description drops an explicit limitation whose full wording must be recovered from the English source. The German also needs to distinguish an on-chain transfer from a payment and clarify who and what the study’s conclusions cover.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "The standalone title leaves “Miner” unexplained. In German it can also refer to mining hardware, whereas the question is about the actors who produce Bitcoin blocks.",
+   "fix": "Nutzen die Erzeuger von Bitcoin-Blöcken die Anpassung der Schwierigkeit beim Finden neuer Blöcke aus?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The description ends at “die ins Gewicht fiele” and omits the qualification beginning “This cannot rule out is”. The supplied English cuts off before the qualification can be recovered.",
+   "fix": "Obtain the complete English sentence and add its qualification after the finding: „Das schließt … nicht aus.“ Replace the ellipsis with exactly what the restored source says cannot be ruled out."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The heading repeats the unexplained “Miner”, which can denote hardware rather than the actors the study asks about.",
+   "fix": "Nutzen die Erzeuger von Bitcoin-Blöcken die Anpassung der Schwierigkeit beim Finden neuer Blöcke aus?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Ausgegeben zu werden” lacks the required first-use gloss. A reader could take it to mean that the coin is used to pay for something, rather than transferred on the blockchain.",
+   "fix": "Ein Coin ist ein einzelnes Stück Bitcoin, das noch nicht ausgegeben wurde. „Ausgegeben“ bedeutet hier: auf der Blockchain, dem öffentlichen Transaktionsregister von Bitcoin, weiterübertragen, nicht unbedingt als Zahlung."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "In “dass ein einzelner Miner oder eine Gruppe allein handelte, oder Effekte”, the switch from a subordinate clause to a noun phrase obscures that smaller effects are a second possibility the study cannot rule out.",
+   "fix": "Die Studie kann weder ausschließen, dass ein einzelner Miner oder eine einzelne Gruppe allein handelte, noch dass es Effekte unterhalb der vorab festgelegten Schwelle gab."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "After introducing “eine Gruppe”, the wording “was eine Gruppe getan hat” can be read as referring only to that hypothetical group. “What any group did” applies to groups individually, in contrast to the analysis of all miners together.",
+   "fix": "Die Studie betrachtet alle Miner zusammen. Ein einzelner Miner oder eine einzelne Gruppe könnte dennoch etwas verändert haben. Was einzelne Gruppen getan haben, lässt sich aus diesen Daten nicht ablesen."
+  }
+ ],
+ "could_not_verify": [
+  "The exact scope and wording of the omitted limitation in segment 2, because the English ends at “This cannot rule out is”."
+ ],
+ "responses": {}
+}

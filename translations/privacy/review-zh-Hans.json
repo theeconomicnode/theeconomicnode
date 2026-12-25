@@ -1,0 +1,71 @@
+{
+ "page": "/privacy/",
+ "lang": "zh-Hans",
+ "translation_sha256": "b59f2906f180ca560df505812f18df7287c7eaeddbbf90e08acc7634c9b9253f",
+ "source_sha256": "08dbfb6b9d7bb183bfe51417ebe4312aeda989046506ecff3f97dc8d41795023",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 60571,
+ "tokens_in": 14103,
+ "tokens_out": 4627,
+ "cost_usd": 0.0372,
+ "usage": {
+  "prompt_tokens": 14103,
+  "completion_tokens": 4627,
+  "total_tokens": 18730,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3895,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publish as a labelled translation only after the fixes below. The translation needs to distinguish the limits on data sharing from the limits on data use, clarify when Google machine translation is offered and what referral information is recorded, and accurately state the research disclosure and app sign-in policies.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“并且只用于这一目的” reads as a restriction on all uses of the information. The English limits the purpose for which the information is shared, not all uses of it.",
+   "fix": "我们只为运行本网站和发送我们的电子邮件而共享这些信息，且只与承担这些工作的服务商共享。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“我们翻译的语言之一” does not clearly say that the browser language is a language the site translates into. “如果没有” also leaves unclear what must be missing before the same notice offers Google machine translation.",
+   "fix": "如果你的浏览器所用的语言是我们的目标翻译语言之一，英文页面可能会显示一条简短提示，提供我们审查过的该语言译文；如果该页面没有经我们审查的该语言译文，提示则会提供 Google 的机器翻译。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 14,
+   "problem": "In “从其他网站或我们的某篇帖子进来的，该网站的名称”, “该网站” points back to “其他网站”, leaving it unclear what is recorded when a reader arrives via a post. The English says the signup records the referring site's name in either case, not the name of the post.",
+   "fix": "订阅时还会记录你是从我们的哪个页面订阅的。如果你是从其他网站或我们的某篇帖子进入本网站的，还会记录来源网站的名称，以便我们了解哪些渠道带来读者。我们只查看这些数据的汇总统计。"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“私营公司／公共公司” suggests a distinction between private-sector and public-sector companies, not between private and public companies. “从不识别” also reads as a promise never to ascertain identities or addresses, rather than a limit on what the research discloses.",
+   "fix": "我们从不在研究结果中披露非公众人士或非公众公司的身份，也不披露任何人未公开的地址；对于公众公司，我们可以根据其自行公开披露的信息列出公司名称。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“它不让访客登录” says the app prevents visitors from signing in. The English says the app does not sign visitors in; it does not claim to block sign-ins.",
+   "fix": "该应用不会为访客执行登录操作，也不收集、存储或共享任何关于 YouTube 或 Google 用户的数据。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

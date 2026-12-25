@@ -1,0 +1,96 @@
+{
+ "lang": "vi",
+ "source": "/verify/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check a file came from us",
+   "tr": "Kiểm tra một tệp có đến từ chúng tôi"
+  },
+  {
+   "kind": "description",
+   "en": "How to verify that a study&#x27;s data, code or protocol file really came from The Economic Node and has not been changed, using our public signing key.",
+   "tr": "Cách xác minh dữ liệu, mã hoặc tệp giao thức của một nghiên cứu thật sự đến từ The Economic Node và chưa bị thay đổi, bằng khóa ký công khai của chúng tôi."
+  },
+  {
+   "kind": "text",
+   "en": "Check a file came from us",
+   "tr": "Kiểm tra một tệp có đến từ chúng tôi"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's data, code and plan are signed by us. You can check a copy you found anywhere against our signature to see if it was changed.",
+   "tr": "Dữ liệu, mã và kế hoạch của mọi nghiên cứu đều do chúng tôi ký. Bạn có thể kiểm tra một bản sao tìm thấy ở bất kỳ đâu với chữ ký của chúng tôi để xem nó có bị thay đổi không."
+  },
+  {
+   "kind": "text",
+   "en": "<b>In short:</b> this page shows how to prove that a file is ours and has not been changed. It takes a few typed computer commands, and most readers will never need it. If you only want to know whether we fix mistakes, see the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "<b>Tóm lại:</b> trang này cho thấy cách chứng minh một tệp là của chúng tôi và chưa bị thay đổi. Cần gõ vài lệnh máy tính, và phần lớn độc giả sẽ không bao giờ cần đến. Nếu bạn chỉ muốn biết chúng tôi có sửa sai không, xem <a href=\"/corrections/\">trang hiệu chỉnh</a>."
+  },
+  {
+   "kind": "text",
+   "en": "How it works",
+   "tr": "Cách hoạt động"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's research materials include <code>SHA256SUMS</code>, a list of every file with its SHA-256 fingerprint, and <code>SHA256SUMS.sig</code>, our signature of that list. A file whose fingerprint is on a list that verifies came from us unchanged. The signature covers the files, not the web page around them.",
+   "tr": "Tài liệu nghiên cứu của mỗi nghiên cứu gồm <code>SHA256SUMS</code>, danh sách mọi tệp kèm vân tay SHA-256 của chúng, và <code>SHA256SUMS.sig</code>, chữ ký của chúng tôi cho danh sách đó. Một tệp có vân tay nằm trong danh sách được xác minh là đến từ chúng tôi, không bị thay đổi. Chữ ký bao gồm các tệp, không bao gồm trang web xung quanh chúng."
+  },
+  {
+   "kind": "text",
+   "en": "Our public key",
+   "tr": "Khóa công khai của chúng tôi"
+  },
+  {
+   "kind": "text",
+   "en": "Download <a href=\"/allowed_signers\" download>allowed_signers</a> (the key in the form the check below reads) or the bare key, <a href=\"/signing-key.pub\" download>signing-key.pub</a>. Its fingerprint is:",
+   "tr": "Tải <a href=\"/allowed_signers\" download>allowed_signers</a> (khóa ở dạng mà phép kiểm tra bên dưới đọc) hoặc khóa trần, <a href=\"/signing-key.pub\" download>signing-key.pub</a>. Vân tay của nó là:"
+  },
+  {
+   "kind": "text",
+   "en": "<code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code>",
+   "tr": "<code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Older copies and the key change",
+   "tr": "Bản sao cũ và việc đổi khóa"
+  },
+  {
+   "kind": "text",
+   "en": "We replaced our signing key on December 19, 2026, as a precaution after a security review, and signed every study again with the new one. No file was found changed. A copy signed before that date, such as one archived on Zenodo, checks against the previous key: use <a href=\"/retired_signers\" download>retired_signers</a> in place of <code>allowed_signers</code> in the command below. The previous key's fingerprint was <code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code>.",
+   "tr": "Chúng tôi đã thay khóa ký vào ngày 19 tháng 12 năm 2026, như một biện pháp phòng ngừa sau một đợt rà soát bảo mật, và ký lại mọi nghiên cứu bằng khóa mới. Không tệp nào được phát hiện bị thay đổi. Một bản sao được ký trước ngày đó, như bản lưu trên Zenodo, được kiểm tra với khóa trước: hãy dùng <a href=\"/retired_signers\" download>retired_signers</a> thay cho <code>allowed_signers</code> trong lệnh bên dưới. Vân tay của khóa trước là <code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code>."
+  },
+  {
+   "kind": "text",
+   "en": "Check a study",
+   "tr": "Kiểm tra một nghiên cứu"
+  },
+  {
+   "kind": "text",
+   "en": "You need only the <code>ssh-keygen</code> that comes with macOS, Linux and Windows 10 or later. From a study's research materials page, download <code>SHA256SUMS</code>, <code>SHA256SUMS.sig</code> and the files you want to check into one folder with <code>allowed_signers</code>, then run:",
+   "tr": "Bạn chỉ cần <code>ssh-keygen</code> đi kèm macOS, Linux và Windows 10 trở lên. Từ trang tài liệu nghiên cứu của một nghiên cứu, tải <code>SHA256SUMS</code>, <code>SHA256SUMS.sig</code> và các tệp bạn muốn kiểm tra vào một thư mục cùng với <code>allowed_signers</code>, rồi chạy:"
+  },
+  {
+   "kind": "text",
+   "en": "It should say <code>Good \"file\" signature for theeconomicnode.com</code>. Then compare each file with the list:",
+   "tr": "Nó sẽ báo <code>Good \"file\" signature for theeconomicnode.com</code>. Sau đó so sánh từng tệp với danh sách:"
+  },
+  {
+   "kind": "text",
+   "en": "On macOS use <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>; on Windows, <code>certutil -hashfile &lt;file&gt; SHA256</code> prints a file's fingerprint to compare with its line in the list. Every file you downloaded should show <code>OK</code>.",
+   "tr": "Trên macOS dùng <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>; trên Windows, <code>certutil -hashfile &lt;file&gt; SHA256</code> in vân tay của một tệp để so với dòng của nó trong danh sách. Mọi tệp bạn đã tải xuống nên hiện <code>OK</code>."
+  },
+  {
+   "kind": "text",
+   "en": "If a check fails",
+   "tr": "Nếu một phép kiểm tra thất bại"
+  },
+  {
+   "kind": "text",
+   "en": "Don't rely on the file. Download it again from the study's materials page on this site, and if it still fails, please <a href=\"/contact/\">tell us</a>. If we ever replace this key, we will announce it here and on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "Đừng dựa vào tệp đó. Hãy tải lại từ trang tài liệu của nghiên cứu trên trang web này, và nếu vẫn thất bại, vui lòng <a href=\"/contact/\">cho chúng tôi biết</a>. Nếu chúng tôi thay khóa này, chúng tôi sẽ thông báo ở đây và trên <a href=\"/corrections/\">trang hiệu chỉnh</a>."
+  }
+ ]
+}

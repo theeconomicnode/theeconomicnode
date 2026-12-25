@@ -1,0 +1,85 @@
+{
+ "page": "/contact/",
+ "lang": "vi",
+ "translation_sha256": "e07892d5f796c7dd7275a8167a98f48bbed1195fe525b9c421155c0dd8f4e7bf",
+ "source_sha256": "f5cfb15cb92909243061f6e9d9db8aa81c4a5361cae3bf0f765e669bf9ee1d69",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52618,
+ "tokens_in": 12213,
+ "tokens_out": 2618,
+ "cost_usd": 0.0253,
+ "usage": {
+  "prompt_tokens": 12213,
+  "completion_tokens": 2618,
+  "total_tokens": 14831,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1848,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation blurs which data readers can ask about, who funds the research, where readers should submit objections, and what services The Economic Node does and does not offer.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Một nghiên cứu hoặc dữ liệu đã công bố” does not tie the data to the study and can be read as saying only the data must have been published. “Yêu cầu từ truyền thông” reads as demands or requests from the media rather than inquiries.",
+   "fix": "Liên hệ The Economic Node về một nghiên cứu đã công bố hoặc dữ liệu của nghiên cứu đó, về công việc nghiên cứu có trả phí hoặc tài trợ nghiên cứu, hoặc để gửi câu hỏi hay đề nghị trao đổi từ giới truyền thông."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Nghiên cứu tự tài trợ” makes the research itself the source of funding, rather than saying that The Economic Node covers its own research costs.",
+   "fix": "<b>Ai chi trả hiện nay:</b> chúng tôi tự trang trải chi phí nghiên cứu. Chưa ai trả tiền cho một kết quả."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Hãy dùng … để ý kiến của bạn” omits “instead,” so readers may not realize they should use the linked route rather than the general contact address. “Ý kiến” also weakens “objection” to a general comment.",
+   "fix": "Nếu bạn cho rằng một phát hiện là sai, thay vì gửi câu hỏi qua địa chỉ liên hệ chung, hãy <a href=\"/challenge/\">gửi ý kiến phản bác nghiên cứu của chúng tôi</a> để chúng tôi công bố phản hồi cho ý kiến phản bác đó."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Yêu cầu từ truyền thông” can be read as demands from the media, not as a heading inviting media inquiries.",
+   "fix": "Liên hệ từ giới truyền thông"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Điều tra một câu hỏi” suggests a formal investigation rather than research into a question. “Trình bày cho nhóm của bạn” offers an unspecified presentation rather than a briefing for the team.",
+   "fix": "Bạn muốn chúng tôi nghiên cứu một câu hỏi về nền kinh tế Bitcoin, kiểm tra một nhận định, tóm lược thông tin cho nhóm của bạn hoặc tư vấn cho tổ chức của bạn?"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Chúng tôi không thể giúp việc gì” can read as a blanket statement that the team cannot help with anything, rather than as a heading for specific exclusions.",
+   "fix": "Những việc chúng tôi không thể hỗ trợ"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Bảo chứng” suggests providing a guarantee or vouching for quality. The English also rules out endorsements that make no such guarantee.",
+   "fix": "Đánh giá hoặc bày tỏ sự ủng hộ đối với sản phẩm, token hoặc công ty."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

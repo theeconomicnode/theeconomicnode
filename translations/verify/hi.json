@@ -1,0 +1,96 @@
+{
+ "lang": "hi",
+ "source": "/verify/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check a file came from us",
+   "tr": "जाँचें कि फ़ाइल हमसे आई है"
+  },
+  {
+   "kind": "description",
+   "en": "How to verify that a study&#x27;s data, code or protocol file really came from The Economic Node and has not been changed, using our public signing key.",
+   "tr": "सार्वजनिक हस्ताक्षर कुंजी से कैसे जाँचें कि किसी अध्ययन की डेटा, कोड या प्रोटोकॉल फ़ाइल सचमुच The Economic Node से आई है और बदली नहीं गई है।"
+  },
+  {
+   "kind": "text",
+   "en": "Check a file came from us",
+   "tr": "जाँचें कि फ़ाइल हमसे आई है"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's data, code and plan are signed by us. You can check a copy you found anywhere against our signature to see if it was changed.",
+   "tr": "हर अध्ययन का डेटा, कोड और योजना हमारे हस्ताक्षर से हस्ताक्षरित है। आप कहीं भी मिली किसी प्रति को हमारे हस्ताक्षर से मिलाकर देख सकते हैं कि वह बदली गई या नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In short:</b> this page shows how to prove that a file is ours and has not been changed. It takes a few typed computer commands, and most readers will never need it. If you only want to know whether we fix mistakes, see the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "<b>संक्षेप में:</b> यह पन्ना दिखाता है कि कैसे साबित करें कि कोई फ़ाइल हमारी है और बदली नहीं गई है। इसमें कंप्यूटर पर टाइप करके कुछ कमांड चलाने पड़ते हैं, और ज़्यादातर पाठकों को इसकी कभी ज़रूरत नहीं पड़ेगी। अगर आप बस यह जानना चाहते हैं कि हम गलतियाँ सुधारते हैं या नहीं, तो <a href=\"/corrections/\">सुधार पन्ना</a> देखें।"
+  },
+  {
+   "kind": "text",
+   "en": "How it works",
+   "tr": "यह कैसे काम करता है"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's research materials include <code>SHA256SUMS</code>, a list of every file with its SHA-256 fingerprint, and <code>SHA256SUMS.sig</code>, our signature of that list. A file whose fingerprint is on a list that verifies came from us unchanged. The signature covers the files, not the web page around them.",
+   "tr": "हर अध्ययन की शोध सामग्री में <code>SHA256SUMS</code> शामिल है, जो हर फ़ाइल की SHA-256 फ़िंगरप्रिंट के साथ सूची है, और <code>SHA256SUMS.sig</code>, जो उस सूची पर हमारा हस्ताक्षर है। जिस फ़ाइल की फ़िंगरप्रिंट ऐसी सूची में है जो सत्यापित होती है, वह हमसे बिना बदले आई है। हस्ताक्षर फ़ाइलों को कवर करता है, उनके आसपास के वेब पन्ने को नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "Our public key",
+   "tr": "हमारी सार्वजनिक कुंजी"
+  },
+  {
+   "kind": "text",
+   "en": "Download <a href=\"/allowed_signers\" download>allowed_signers</a> (the key in the form the check below reads) or the bare key, <a href=\"/signing-key.pub\" download>signing-key.pub</a>. Its fingerprint is:",
+   "tr": "<a href=\"/allowed_signers\" download>allowed_signers</a> (नीचे की जाँच जिस रूप में कुंजी पढ़ती है) या सीधी कुंजी, <a href=\"/signing-key.pub\" download>signing-key.pub</a>, डाउनलोड करें। इसकी फ़िंगरप्रिंट है:"
+  },
+  {
+   "kind": "text",
+   "en": "<code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code>",
+   "tr": "<code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Older copies and the key change",
+   "tr": "पुरानी प्रतियाँ और कुंजी बदलना"
+  },
+  {
+   "kind": "text",
+   "en": "We replaced our signing key on December 19, 2026, as a precaution after a security review, and signed every study again with the new one. No file was found changed. A copy signed before that date, such as one archived on Zenodo, checks against the previous key: use <a href=\"/retired_signers\" download>retired_signers</a> in place of <code>allowed_signers</code> in the command below. The previous key's fingerprint was <code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code>.",
+   "tr": "हमने 19 दिसंबर 2026 को, एक सुरक्षा समीक्षा के बाद एहतियात के तौर पर, अपनी हस्ताक्षर कुंजी बदली और हर अध्ययन पर नई कुंजी से दोबारा हस्ताक्षर किए। कोई फ़ाइल बदली हुई नहीं मिली। उस तारीख़ से पहले हस्ताक्षरित प्रति, जैसे Zenodo पर संग्रहीत, पिछली कुंजी से जाँची जाती है: नीचे की कमांड में <code>allowed_signers</code> की जगह <a href=\"/retired_signers\" download>retired_signers</a> इस्तेमाल करें। पिछली कुंजी की फ़िंगरप्रिंट <code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code> थी।"
+  },
+  {
+   "kind": "text",
+   "en": "Check a study",
+   "tr": "किसी अध्ययन की जाँच करें"
+  },
+  {
+   "kind": "text",
+   "en": "You need only the <code>ssh-keygen</code> that comes with macOS, Linux and Windows 10 or later. From a study's research materials page, download <code>SHA256SUMS</code>, <code>SHA256SUMS.sig</code> and the files you want to check into one folder with <code>allowed_signers</code>, then run:",
+   "tr": "आपको केवल <code>ssh-keygen</code> चाहिए, जो macOS, Linux और Windows 10 या उसके बाद के संस्करण के साथ आता है। किसी अध्ययन के शोध सामग्री पन्ने से <code>SHA256SUMS</code>, <code>SHA256SUMS.sig</code> और जिन फ़ाइलों को आप जाँचना चाहते हैं, उन्हें <code>allowed_signers</code> के साथ एक ही फ़ोल्डर में डाउनलोड करें, फिर चलाएँ:"
+  },
+  {
+   "kind": "text",
+   "en": "It should say <code>Good \"file\" signature for theeconomicnode.com</code>. Then compare each file with the list:",
+   "tr": "इसे <code>Good \"file\" signature for theeconomicnode.com</code> कहना चाहिए। फिर हर फ़ाइल को सूची से मिलाएँ:"
+  },
+  {
+   "kind": "text",
+   "en": "On macOS use <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>; on Windows, <code>certutil -hashfile &lt;file&gt; SHA256</code> prints a file's fingerprint to compare with its line in the list. Every file you downloaded should show <code>OK</code>.",
+   "tr": "macOS पर <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code> इस्तेमाल करें; Windows पर <code>certutil -hashfile &lt;file&gt; SHA256</code> किसी फ़ाइल की फ़िंगरप्रिंट छापता है, जिसे सूची में उसकी पंक्ति से मिलाएँ। आपकी डाउनलोड की हर फ़ाइल को <code>OK</code> दिखाना चाहिए।"
+  },
+  {
+   "kind": "text",
+   "en": "If a check fails",
+   "tr": "अगर जाँच विफल हो"
+  },
+  {
+   "kind": "text",
+   "en": "Don't rely on the file. Download it again from the study's materials page on this site, and if it still fails, please <a href=\"/contact/\">tell us</a>. If we ever replace this key, we will announce it here and on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "फ़ाइल पर भरोसा न करें। उसे इस साइट पर अध्ययन के सामग्री पन्ने से फिर डाउनलोड करें, और अगर फिर भी विफल हो, तो कृपया <a href=\"/contact/\">हमें बताएँ</a>। अगर हम कभी यह कुंजी बदलते हैं, तो हम इसकी घोषणा यहाँ और <a href=\"/corrections/\">सुधार पन्ने</a> पर करेंगे।"
+  }
+ ]
+}

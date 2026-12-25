@@ -1,0 +1,95 @@
+{
+ "page": "/questions/small-coins-fees/",
+ "lang": "es",
+ "translation_sha256": "9fc2033a08e8f6a02eda014f82dbf8cd944553dbc9ee526a1fe96017cb0c8aed",
+ "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51220,
+ "tokens_in": 11942,
+ "tokens_out": 3542,
+ "cost_usd": 0.0297,
+ "usage": {
+  "prompt_tokens": 11942,
+  "completion_tokens": 3542,
+  "total_tokens": 15484,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2559,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title and repeated heading ask for a count rather than a share of fees, and the description and cited study title need to distinguish the share of fees assigned to the coins from the share of bitcoin they contained. Obtain the complete English description before publishing.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 1,
+   "problem": "“Cuántas comisiones” asks for the number of fees, not the share of total fees. “Monedas pequeñas” also drops the superlative and does not expressly identify the coins as pieces of bitcoin.",
+   "fix": "¿Qué proporción de las comisiones de Bitcoin proviene de las monedas de bitcoin de menor valor?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Tenían menos del medio por ciento del bitcoin” leaves the denominator and its period implicit. The English specifies less than half a percent of all bitcoin that year.",
+   "fix": "En 2025, a las monedas de menos de 0.01 bitcoin se les asignó aproximadamente el 57 % de las comisiones de Bitcoin, aunque contenían menos de medio por ciento de todo el bitcoin ese año."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“Cuántas comisiones” repeats the change from a share of fees to a count. “Monedas pequeñas” again loses “smallest” and leaves the type of coin implicit.",
+   "fix": "¿Qué proporción de las comisiones de Bitcoin proviene de las monedas de bitcoin de menor valor?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Espera ser gastada” leaves the first use of “gastar” unexplained. A general reader can take it to mean making a purchase rather than moving a coin.",
+   "fix": "Una moneda es una pieza separada de bitcoin que aún no se ha gastado. Aquí, gastar una moneda significa moverla, no necesariamente hacer un pago."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Cinco años puestos a prueba de antemano” makes the years themselves sound like the object of a trial, rather than identifying their data as what was examined.",
+   "fix": "Para cada uno de los cinco años cuyos datos se examinaron de antemano, cada comisión se repartió entre las monedas que gastó su transacción, en proporción al valor de cada moneda."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“De quién era el dinero que pagó una comisión” leaves the scope of the limitation implicit. The English explicitly says the study cannot identify whose money paid any fee.",
+   "fix": "Así que el estudio no puede determinar, para ninguna comisión, de quién era el dinero con el que se pagó."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Dónde caen las comisiones” is a literal calque that can suggest fees falling rather than how the study allocated them by coin size.",
+   "fix": "Interprete el resultado como una indicación de cómo se asignaron las comisiones según el tamaño de las monedas, no como señal de que los tenedores con menos bitcoin pagaran más."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Cargan con muchas más comisiones que valor” suggests that the coins bear the fees and reads as a comparison of a fee count with a value. The comparison is between the share of fees assigned to the coins and the share of total bitcoin they contain.",
+   "fix": "[En Bitcoin, a las monedas de bitcoin de menor valor se les asigna una proporción de las comisiones mucho mayor que la proporción del total de bitcoin que contienen]"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English description ends mid-sentence at “That shows where”. The Spanish has no counterpart for that fragment; the complete English sentence is needed to verify and translate it.",
+  "Segment 8: The excerpt does not specify what “in advance” is relative to. It does not establish whether the years were selected in advance or whether the checks were specified in advance."
+ ],
+ "responses": {}
+}

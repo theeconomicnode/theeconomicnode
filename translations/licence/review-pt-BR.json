@@ -1,0 +1,71 @@
+{
+ "page": "/licence/",
+ "lang": "pt-BR",
+ "translation_sha256": "88b16a7b77315e823bcd5fe76791bfda537a092af0a784159a98be9d30e2784e",
+ "source_sha256": "95e1f0731ba2e04696ffb64a620c92bfd2fab9000b10dc739e673a2e3f9197ef",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51647,
+ "tokens_in": 12129,
+ "tokens_out": 1606,
+ "cost_usd": 0.0202,
+ "usage": {
+  "prompt_tokens": 12129,
+  "completion_tokens": 1606,
+  "total_tokens": 13735,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1127,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation makes required attribution sound optional and leaves parts of the reuse instructions open to misreading.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Construir sobre ela” is a literal calque that obscures the permission to use the research as the basis for new work.",
+   "fix": "Você pode copiá-la, compartilhá-la e usá-la como base para novos trabalhos, de graça, até para ganhar dinheiro."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“Texto e gráficos pedem crédito” makes attribution sound like a request rather than a requirement.",
+   "fix": "É preciso dar crédito ao reutilizar textos ou gráficos; código e dados têm menos regras."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“O link para o estudo e para a sua licença” can suggest that one link is enough and leaves it unclear whose license is meant. The English asks readers to link to both the study and the study’s license.",
+   "fix": "Dê crédito ao The Economic Node, inclua um link para o estudo e outro para a licença do estudo e informe se fez alguma alteração."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Cópias substanciais do código” does not make clear that the condition concerns how much of the original code a copy reproduces, not the size or number of copies.",
+   "fix": "Mantenha o aviso de direitos autorais e de licença junto com as cópias que reproduzam o código inteiro ou uma parte substancial dele."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Por que aberto” leaves the reader guessing what “aberto” describes. The heading introduces why the project makes its research openly available.",
+   "fix": "Por que nossa pesquisa é aberta?"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

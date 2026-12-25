@@ -1,0 +1,108 @@
+{
+ "page": "/questions/amounts-round-currency/",
+ "lang": "ja",
+ "translation_sha256": "e566d7150334dd8f6b3e59b6b5221370a1b211c2540f1cbde8cce9b5b5bd0f6d",
+ "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50982,
+ "tokens_in": 11940,
+ "tokens_out": 4206,
+ "cost_usd": 0.033,
+ "usage": {
+  "prompt_tokens": 11940,
+  "completion_tokens": 4206,
+  "total_tokens": 16146,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2953,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes a key limitation, blurs the comparison behind the finding, and leaves the standalone description without its Bitcoin subject or currency comparison. The complete English description is needed to finalize segment 2.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「10,000ドル未満の金額」 does not identify what was measured. Read on its own, the description does not tell readers that these are Bitcoin amounts.",
+   "fix": "2020年から2026年11月までの10,000ドル未満のビットコインの金額のうち、きりのよいドル額は、近い金額から見込まれるよりも100件につき約2.7件多く見られました。"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The translation ends at 「きりのよいドル額でした」 and omits the substantially smaller excess introduced by “Far less for eu”. Segment 8 supports a euro comparison, but the end of the description is missing from the supplied English.",
+   "fix": "Restore the comparison after checking the complete English. For the euro comparison supported by segment 8, use 「ユーロでは、この差ははるかに小さいものでした。」"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "In 「約十分ごとに加えられるビットコインのトランザクションのまとまり」, the timing can be read as applying to individual transactions rather than to blocks.",
+   "fix": "ブロックは、ビットコインのトランザクションをひとまとめにしたもので、約十分ごとに追加されます。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "「使われるのを待っている」 lacks the required first-use gloss for “spent”. A reader may take it to mean that the bitcoin is waiting to be used for a purchase, rather than that this separate piece has not yet been moved.",
+   "fix": "コインは、まだ使われていない、ひとまとまりのビットコインです。ここで「使われる」とは、ビットコインの記録上で移動することで、必ずしも支払いを意味しません。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「その上下の金額」 omits “just” and can refer to amounts above and below generally. The 2.7 extra cases per 100 are measured against amounts immediately above and below the round figures.",
+   "fix": "2020年から2026年11月までの10,000ドル未満のビットコインの金額のうち、50ドルのようなきりのよいドル額は、そのすぐ上と下の金額から見込まれるよりも、100件につき約2.7件多く見られました。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 9,
+   "problem": "「確立できていないこと」 reads as what has not been established to date, rather than marking what does not follow from this study.",
+   "fix": "この研究からは言えないこと"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "「きりのよいドル額が多いこと」 describes round dollar amounts as numerous, not more numerous than expected. The excess is what supports the inference.",
+   "fix": "きりのよいドル額が見込みよりも多かったことは、一部の金額がドルで決められていた可能性を示しています。"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "「どちらかは研究では分からない」 refers back to the person-versus-software distinction. “Which ones” refers to which individual amounts were set in dollars.",
+   "fix": "どの金額がドルで決められていたかは、この研究では分からないため"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "「多くの人がドルを使っているとは言えません」 changes “most people” to “many people” and recasts what the study does not claim as what cannot be said.",
+   "fix": "大半の人がドルを使っているとは述べていません。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「[和訳]」 is a placeholder, not the required Japanese translation of the cited study title.",
+   "fix": "この回答は、2026年12月19日の研究 <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [ビットコインの金額は、50ドルのようなきりのよいドル額と一致しますか。] に基づいています。"
+  }
+ ],
+ "could_not_verify": [
+  "The complete currency comparison in segment 2: the supplied English ends at “Far less for eu”. Segment 8 supplies context but does not establish the intended ending of the standalone description."
+ ],
+ "responses": {}
+}
