@@ -1,7 +1,7 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "de",
- "translation_sha256": "dba895838c5b8a74cd4601cd21a8e599885350c1c7b63fd77a81fd703f0fe085",
+ "translation_sha256": "45aaea8f9249515e3238cda6577c80e77079483442aec9d7ff82c4b582fcc772",
  "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
  "round": 1,
  "reviewer": "openai",
@@ -98,5 +98,26 @@
   "Segment 2: The English description ends at “That shows where”; the rest of that sentence is unavailable.",
   "Segment 8: The material does not establish whether “in advance” refers to testing the years or selecting them."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"stammt von den kleinsten Coins\" follows the English \"come from the smallest coins\"; title kept within its limit; wording preference",
+  "F3": "rejected: English source text itself is cut off at source (the meta description ends \"That shows where\"); the German ends at a complete sentence",
+  "F4": "rejected: same as F1; heading follows the English; wording preference",
+  "F5": "rejected: the sentence follows the English \"waiting to be spent\"; wording preference",
+  "F6": "rejected: \"vorab festgelegten Jahren\" follows the English \"five years tested in advance\"; meaning preserved",
+  "F7": "rejected: \"große Besitzer\" follows the English \"large holders\"; meaning preserved",
+  "F8": "rejected: \"kleine Besitzer\" follows the English \"small holders\"; meaning preserved",
+  "F9": "rejected: the link text follows the English headline \"carry far more fees than value\"; meaning preserved",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "dba895838c5b8a74cd4601cd21a8e599885350c1c7b63fd77a81fd703f0fe085",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
