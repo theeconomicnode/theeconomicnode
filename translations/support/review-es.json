@@ -1,0 +1,52 @@
+{
+ "page": "/support/",
+ "lang": "es",
+ "translation_sha256": "ea9a369cc92b1ad756b7afaf26e1ed60602196e49d38bea19e8ce772cd067729",
+ "source_sha256": "b413b491acb3ab35c428a48d48bf05328b4e16fb179096abfa22ab220cb75282",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52051,
+ "tokens_in": 12527,
+ "tokens_out": 1563,
+ "cost_usd": 0.0203,
+ "usage": {
+  "prompt_tokens": 12527,
+  "completion_tokens": 1563,
+  "total_tokens": 14090,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1258,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The card heading should make clear that the contribution, not the card, is monthly or one-time. The first mention of Lightning in the page body also needs its own gloss so readers do not have to see the search description to understand the payment option.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "In «Tarjeta — mensual o única», the feminine adjectives appear to describe the card. The English distinguishes how often the contribution is made, not what type of card is used.",
+   "fix": "Tarjeta <span>— aporte mensual o por única vez</span>"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 16,
+   "problem": "«Bitcoin — Lightning» is the first mention of Lightning in the page body, but the required gloss appears only in the separate description. A reader who lands on the page without seeing that description is not told what Lightning is.",
+   "fix": "Bitcoin <span>— Lightning (red de pagos de Bitcoin)</span>"
+  }
+ ],
+ "could_not_verify": [
+  "Segments 8 and 10 specify USD, but the English uses only the symbol «$». The supplied text does not establish which currency Stripe charges."
+ ],
+ "responses": {}
+}

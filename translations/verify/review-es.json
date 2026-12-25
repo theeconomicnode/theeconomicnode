@@ -1,0 +1,45 @@
+{
+ "page": "/verify/",
+ "lang": "es",
+ "translation_sha256": "16d62c20ba68621b5b1532f53aa7a3b12585b517a469cee3ff94950e476daac3",
+ "source_sha256": "1c74e15cbc1e8e9678b629065ef4827da0711f4a9a13b74530877b7363ba69b5",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 53125,
+ "tokens_in": 12566,
+ "tokens_out": 2102,
+ "cost_usd": 0.0231,
+ "usage": {
+  "prompt_tokens": 12566,
+  "completion_tokens": 2102,
+  "total_tokens": 14668,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1888,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. The translation needs to make clear that a matching fingerprint establishes the file’s origin and integrity only if the list’s signature passes verification.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "“Una lista que se verifica” can mean a list that is checked, regardless of the outcome. The English requires the check to succeed: the list’s signature must be valid.",
+   "fix": "Si se comprueba que la firma de la lista es válida y la huella del archivo figura en la lista, el archivo procede de nosotros y no se ha modificado."
+  }
+ ],
+ "could_not_verify": [
+  "The signature-verification command introduced in segment 14 is not included in the supplied segments, so its preservation could not be checked."
+ ],
+ "responses": {}
+}

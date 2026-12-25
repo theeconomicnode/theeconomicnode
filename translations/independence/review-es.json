@@ -1,0 +1,94 @@
+{
+ "page": "/independence/",
+ "lang": "es",
+ "translation_sha256": "1fea9a2fb64ea4fe9421e13625477d74484090479887d9821a98989103c2eb13",
+ "source_sha256": "0309b5e67a371c2dcb78ea7ece71433598c328427617f297cefe9201e508e4b2",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 60885,
+ "tokens_in": 13856,
+ "tokens_out": 3791,
+ "cost_usd": 0.0328,
+ "usage": {
+  "prompt_tokens": 13856,
+  "completion_tokens": 3791,
+  "total_tokens": 17647,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2838,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Spanish needs to distinguish testing a claim from proving it and state more precisely what sponsors and clients can access, what data are not sold, and which companies may be named.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 10,
+   "problem": "«La prueba de una afirmación» can mean proof that the claim is true. The English offers to test the claim, without promising to substantiate it.",
+   "fix": "Un cliente puede pagarnos por un trabajo de investigación, como una indagación, un informe breve o una evaluación que ponga a prueba una afirmación."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 13,
+   "problem": "«En el alcance por escrito» does not clearly identify where the decision is recorded. The English specifies the written scope of work, not merely that the decision is written down.",
+   "fix": "Dejamos constancia de qué vía se aplica en el documento que define el alcance del trabajo, antes de aceptar dato alguno, y el cliente no puede cambiarla después de ver los hallazgos."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 16,
+   "problem": "«Los tamaños, las muestras» does not tell readers what varies in size or what the samples are. In context, the link points to engagement options and examples of the work.",
+   "fix": "Véase <a href=\"/review/\">Work With Us</a> [Trabaje con nosotros] para conocer las opciones de alcance, ver ejemplos del trabajo y saber cómo funciona un encargo."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "«No tienen […] revisión de borradores, ni hallazgos anticipados» can be read as saying sponsors are not provided with a draft review or preliminary findings. The policy bars sponsors from reviewing drafts and from receiving findings early, even if those findings are final.",
+   "fix": "Los patrocinadores no tienen derecho de veto ni pueden revisar borradores. Tampoco reciben hallazgos por adelantado ni hallazgos confidenciales, ni tienen acceso a nuestro material de trabajo privado."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "«Los datos que los respaldan» can limit the confidentiality rule to data that support the findings. The English covers all data underlying the unpublished findings.",
+   "fix": "Los clientes de asesoría nunca ven hallazgos sin publicar ni los datos en los que se basan esos hallazgos."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 30,
+   "problem": "«Resultados que no encontraron nada» makes the results the thing doing the looking and obscures the commitment to publish results even when the research did not detect anything.",
+   "fix": "Publicamos los resultados de las investigaciones en las que no encontramos nada, los hallazgos más acotados y las correcciones, incluidos los hallazgos que contradicen narrativas populares."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "«Datos anteriores» reads as historical data. In context, «earlier» refers to access ahead of public release, so the translation changes what the project promises not to sell.",
+   "fix": "Nunca vendemos acceso anticipado a los datos ni datos más detallados o de acceso privilegiado."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "«Empresas privadas» commonly means companies that are not state-owned, which can include listed companies. The next sentence permits naming listed companies, so the translation blurs the boundary of the privacy rule.",
+   "fix": "Nunca identificamos a particulares, empresas que no cotizan en bolsa ni direcciones sin publicar de nadie. Las empresas que cotizan en bolsa pueden nombrarse a partir de sus propias declaraciones públicas, y no vinculamos las tenencias publicadas de las empresas con direcciones sin publicar."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 16: the exact engagement categories meant by «sizes» and the approved Spanish title of the linked page could not be verified from the supplied text."
+ ],
+ "responses": {}
+}
