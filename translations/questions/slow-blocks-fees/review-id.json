@@ -1,0 +1,106 @@
+{
+ "page": "/questions/slow-blocks-fees/",
+ "lang": "id",
+ "translation_sha256": "7b15592779616ce5c034d48c2d769ed672358395b9c260ddfcb5e2268e7c1d14",
+ "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50765,
+ "tokens_in": 11837,
+ "tokens_out": 3329,
+ "cost_usd": 0.0285,
+ "usage": {
+  "prompt_tokens": 11837,
+  "completion_tokens": 3329,
+  "total_tokens": 15166,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2352,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to clarify what it means for blocks to be slow, preserve the fee measure and the limits of the analysis, and restore the cited study’s English title.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “blok lambat” can mean individual blocks are slow to process, rather than that new blocks arrive less often. “Biaya Bitcoin” can also be read as the cost of acquiring or using Bitcoin generally, rather than transaction fees.",
+   "fix": "Apakah biaya transaksi Bitcoin naik ketika blok baru lebih jarang muncul?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Lebih sedikit blok” drops “(batches of transactions),” the explanation that makes the description intelligible to a reader who encounters it on its own.",
+   "fix": "lebih sedikit blok (kumpulan transaksi)"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Biaya umum per satuan ruang” reads as a general fee, not the typical fee per unit of block space.",
+   "fix": "biaya tipikal per satuan ruang blok"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Blok lambat” can refer to slow processing of individual blocks rather than less frequent arrival of new blocks. “Biaya Bitcoin” does not clearly identify transaction fees.",
+   "fix": "Apakah biaya transaksi Bitcoin naik ketika blok baru lebih jarang muncul?"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Biaya umum per satuan ruang” makes the roughly one-third increase sound like a change in a general fee, rather than in the typical fee per unit of block space.",
+   "fix": "Dalam periode dua minggu, 10% lebih sedikit blok per hari disertai biaya tipikal per satuan ruang blok yang sekitar sepertiga lebih tinggi."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Bukan yang dibayar pengguna” can be read as saying the cheapest fees just mentioned were not paid by users. The limitation is that the study measured a fee per unit of space, not the amount a user paid.",
+   "fix": "Yang diukur adalah biaya per satuan ruang blok, bukan jumlah yang dibayar pengguna."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditetapkan” suggests something was not set or specified, rather than something the study’s evidence does not establish.",
+   "fix": "Yang tidak dapat disimpulkan dari studi ini"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Menahan ruang dalam blok” can suggest reserving space for later use. The possibility the study cannot rule out is that some miners left space unused.",
+   "fix": "Studi ini tidak dapat mengesampingkan kemungkinan bahwa sebagian penambang membiarkan sebagian ruang di dalam blok tidak terpakai."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Hanya menyesuaikan perubahan harga bitcoin” makes the price change itself the object of the adjustment. The study adjusted its analysis for that change and did not adjust for other factors.",
+   "fix": "Dalam analisisnya, studi ini hanya melakukan penyesuaian untuk memperhitungkan perubahan harga bitcoin, sehingga perubahan permintaan bisa saja menjelaskan sebagian pola itu."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bitcoin kadang berjalan lambat. Apakah biayanya naik saat itu?” replaces the cited study’s English title. The glossary requires the exact English title followed by the Indonesian translation in square brackets.",
+   "fix": "Ditulis berdasarkan studi <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did? [Bitcoin kadang berjalan lambat. Apakah biayanya naik saat itu?]</a>, 15 Desember 2026."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}
