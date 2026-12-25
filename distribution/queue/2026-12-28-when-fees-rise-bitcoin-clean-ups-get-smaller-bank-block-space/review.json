@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-28-when-fees-rise-bitcoin-clean-ups-get-smaller-bank-block-space",
+ "post_sha256": "c3ea41e7b4e94abbb0b59b40763e5a0d86dad51f841127f65974a4c61ab1f182",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-25",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "0aadb8ec86c6f88850eef4d7d80af9afb1775709858a6317a2fe4d8a88c6d222",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0209,
+ "usage": {
+  "prompt_tokens": 26794,
+  "completion_tokens": 3009,
+  "total_tokens": 29803,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2560,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for revision. The wider-count figures in the image alt text are attributed to a narrower group than the study measured.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Transactions shaped like coin merges” and “the room used” leave a newcomer to infer what was combined and what used the room.",
+   "fix": "Replace the finding sentence with: “Since 2015, transactions combining several coins into one took about a fifth of the space Bitcoin transactions used.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“Transactions that combine several pieces of bitcoin into one” followed by “On our loosest count they took over a third to over a half” attributes the wider-count figures to that one-output group. The wider count also includes other activity.",
+   "fix": "Replace the final sentence with: “A looser count, which includes other activity, gives over a third to over a half.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "The alt text does not give the period covered by the chart.",
+   "fix": "Begin: “Bar chart, 2015 to 2026:”"
+  }
+ ],
+ "could_not_verify": [
+  "The visible source, units, date range and caption on the Bluesky and Nostr images: only their alt text was supplied."
+ ],
+ "responses": {}
+}
