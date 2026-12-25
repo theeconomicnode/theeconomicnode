@@ -41,27 +41,26 @@ function sizeCard(k,heading){
   +'<div class="qs"><p class="label">Example questions</p><ul>'+z.qs.map(q=>'<li><span class="who">'+q[0]+'</span>\u201c'+esc(q[1])+'\u201d</li>').join('')+'</ul></div></div></div>';
 }
 function threeSizes(){
-  return '<div class="three">'+['focused','standard','complex'].map(k=>'<div><b>'+SIZES[k].name+'</b>'+SIZES[k].time+'. '+SIZES[k].desc.split('. ')[0].replace(/\.$/,'')+'.</div>').join('')+'</div><p class="fitnote">Send us your question and we will say which size fits, in writing, before anything starts.</p>';
+  return '<div class="three">'+['focused','standard','complex'].map(k=>'<div><b>'+SIZES[k].name+'</b>'+SIZES[k].time+'. '+SIZES[k].desc.split('. ')[0].replace(/\.$/,'')+'.</div>').join('')+'</div><p class="fitnote">Send us your question and we will reply by email.</p>';
 }
 function briefCard(){
-  return '<div class="rv"><div class="card"><p class="label">Research briefings</p><p>We explain the studies we have already published and how they fit together: what they show, what they do not, and why they matter. A briefing is an explanation, not a new investigation.</p><p><a href="/research/">See the published studies</a></p></div></div>';
+  return '<div class="rv"><div class="card"><p class="label">Research briefings</p><p>We explain the studies we have already published and how they fit together: what they show, what they do not, and why they matter. A briefing is an explanation, not a new investigation. It publishes nothing new.</p><p><a href="/research/">See the published studies</a></p></div></div>';
 }
 function dataNote(d){
-  if(d==='public')return '<p><b>Data.</b> Public blockchain data is enough, so the work is published six months after delivery and you are never named. If you cite it publicly sooner, we publish it at once.</p>';
-  if(d==='own')return '<p><b>Data.</b> Work that relies on your own confidential data is scoped and quoted separately, and may stay private. We agree that in writing before you send anything, so please do not send data yet.</p>';
-  if(d==='unsure')return '<p><b>Data.</b> Tell us what you have. We decide in the written scope whether it is used and whether the work stays private.</p>';
+  if(d==='public')return '<p><b>Data.</b> Public blockchain data is enough, so the work is published six months after delivery and you are never named. If you use it publicly sooner, we publish it at once.</p>';
+  if(d==='own')return '<p><b>Data.</b> Work on your own confidential data stays private. We would agree separate terms with you in writing before you send anything, so please do not send data yet.</p>';
+  if(d==='unsure')return '<p><b>Data.</b> Tell us what you have, without sending it. If it is confidential, work on it stays private. We agree the scope in writing before any work starts.</p>';
   return '';
 }
 function speedNote(k,sp){
   if(!sp)return '';
-  if(sp==='none')return '<p><b>Timing.</b> '+(k&&SIZES[k]?SIZES[k].time+' for this size. ':'')+'The delivery date is agreed in writing before work starts.</p>';
-  if(!k||!SIZES[k])return '<p><b>Timing.</b> Tell us your date. The delivery date is agreed in writing before work starts.</p>';
-  if(sp==='week'&&k==='complex')return '<p><b>Timing.</b> This size is typically 7 to 10 business days, so a one-week date is tight. Tell us your date and we will say what is possible.</p>';
-  return '<p><b>Timing.</b> '+SIZES[k].time+'. That is within the usual delivery window for this size. We confirm the delivery date in writing before work starts.</p>';
+  if(!k||!SIZES[k])return '<p><b>Timing.</b> Tell us your date. We agree the delivery date in writing before work starts.</p>';
+  if(sp==='week'&&k==='complex')return '<p><b>Timing.</b> This size is typically 7 to 10 business days, which is longer than one week. We agree the delivery date in writing before work starts.</p>';
+  return '<p><b>Timing.</b> '+SIZES[k].time+' for this size. We agree the delivery date in writing before work starts.</p>';
 }
 function contactBlock(summary,withLast){
   SQ_PICKED=summary.picked||'';
-  return '<div class="contact"><h3>Your message is ready</h3><p class="fitnote">Last step. Edit your question if you like, then send it from your own email. We reply within 48 hours. Please do not include confidential data in this message.</p>'
+  return '<div class="contact">'+(summary.q?'<h3>Your message is ready to send</h3><p class="fitnote">Last step. Edit your question if you like, then send it from your own email.':'<h3>Send us your message</h3><p class="fitnote">Last step. Write your question, then send it from your own email.')+' We reply within 48 hours. Please do not include confidential data in this message.</p>'
   +'<label for="sq-q">Your question, in your own words</label><textarea id="sq-q">'+esc(summary.q||'')+'</textarea>'
   +'<p class="hint">We add what you picked, your data and your timing to the message for you.</p>'
   +'<p style="margin:14px 0 0"><a class="btn alt-mail" href="'+mailHref(summary)+'">Open in my email app</a> <button type="button" class="btn alt copy" onclick="sqCopy()">Copy message</button></p>'
@@ -97,8 +96,8 @@ document.getElementById('g-ex').addEventListener('change',e=>{cur=e.target.value
 function draw(){
   const a=document.getElementById('after');
   const none=cur==='none'||cur==='brief',brief=cur==='brief',ex=none?null:list[+cur];
-  let h='<h3 class="q" id="qh" tabindex="-1">'+(brief?'A research briefing fits what you asked for':none?'Tell us your question and we will suggest a size':'A question like that usually fits a '+SIZES[ex.k].name.toLowerCase())+'</h3>';
-  h+=brief?briefCard():none?threeSizes():sizeCard(ex.k,'The size that usually fits that kind of question')+'<p class="fitnote"><b>This is a starting point, not a quote.</b> The sample report shows the kind of work, not a promise of identical work. We confirm the size, scope, fee and delivery date with you in writing before anything starts.</p>';
+  let h='<h3 class="q" id="qh" tabindex="-1">'+(brief?'A research briefing fits what you asked for':none?'Here are the three sizes':'A question like that usually fits a '+SIZES[ex.k].name.toLowerCase())+'</h3>';
+  h+=brief?briefCard():none?threeSizes():sizeCard(ex.k,'The size that usually fits that kind of question')+'<p class="fitnote"><b>This is a starting point, not a quote.</b> The sample report shows the kind of work, not a promise of identical work. We agree the delivery date in writing before any work starts.</p>';
   h+=(brief?'':'<div class="contact"><h3>Make it your own</h3><p class="fitnote">'+(none?'Write your question in your own words.':'Change the example into your question. Keep it as one question if you can.')+'</p>'
    +'<label for="sq-d">How would the answer rely on data? <span class="opt-tag">(optional)</span></label><select id="sq-d"><option value="">Choose</option>'+Object.entries(DATA).map(([k,v])=>'<option value="'+k+'">'+v.l+'</option>').join('')+'</select>'
    +'<label for="sq-s">How soon do you need it? <span class="opt-tag">(optional)</span></label><select id="sq-s"><option value="">Choose</option>'+Object.entries(SPEED).map(([k,v])=>'<option value="'+k+'">'+v.l+'</option>').join('')+'</select>'
