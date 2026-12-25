@@ -1,7 +1,7 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "de",
- "translation_sha256": "4d421eedac364db15c6240bdd2ad7cc5cb4bdcda64f7aba7c7ac07017c3f64be",
+ "translation_sha256": "8da22cffe98a5bfba30a22544d10f7987735878057a5b3877552c1342812609d",
  "source_sha256": "3b7dea90d8f3262c28e6789a3f22c646ca0e1bd8ef87658e8f2dd1c7e8f7bbfd",
  "round": 4,
  "reviewer": "openai",
@@ -85,7 +85,15 @@
   "The actual German heading „Validierungsgrenzen“ and the German title of the table cited in segment 182 were not supplied, so exact matches could not be checked.",
   "In segments 118 and 201, the English does not unambiguously identify whether „the larger“ means the larger coin-size class or the class with the larger residual. The German chooses the larger size class."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: meaning preserved; description is within its limit and the page glosses \"ausgegeben\" in the body; wording preference",
+  "F4": "rejected: meaning preserved; \"linked Bitcoin's chain to exchanges\" is the English wording; wording preference",
+  "F5": "rejected: meaning preserved; English says \"+0.22 a year ahead\" and the next sentence in the translation already states the comparison with the rate expected from age alone",
+  "F6": "rejected: meaning preserved; \"waited four to eight years\" is rendered as age, the page's defined term for time unspent; no number or claim changed",
+  "F7": "rejected: meaning preserved; the sentence says the 2013-16 comparison carries that period's habits, as the English does",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "scope_segments": [
   2,
   101,
@@ -108,6 +116,16 @@
     201
    ],
    "reason": "Added a sentence: the H3 bound also moves with the random draws"
+  },
+  {
+   "from_translation_sha256": "4d421eedac364db15c6240bdd2ad7cc5cb4bdcda64f7aba7c7ac07017c3f64be",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    101,
+    105
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }

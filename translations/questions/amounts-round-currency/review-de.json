@@ -1,7 +1,7 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "de",
- "translation_sha256": "a39c29111a6e3e78464bacc249e687847ec03818770adc7ccea84ea864b23b72",
+ "translation_sha256": "057fd0880eee28ff6ddb6eee7760c8e8e5fed13930eb06b5c4b9e077f177bd46",
  "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
  "round": 1,
  "reviewer": "openai",
@@ -83,5 +83,24 @@
  "could_not_verify": [
   "The exact ending of the English description in segment 2 after „Far less for eu“. Segment 8 supports the euro comparison but does not establish whether the description names any other currencies."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: English source text itself is cut off at source (the meta description ends \"Far less for eu\"); the German follows the complete sentence of the English; nothing to translate",
+  "F3": "rejected: \"Beträge unter 10.000 $\" is the German of the English description \"amounts under $10,000\"; wording preference",
+  "F4": "rejected: the sentence follows the English \"waiting to be spent\"; the page defines \"ausgegeben\" in its later sections; wording preference",
+  "F6": "rejected: meaning preserved; the sentence says an app may have chosen the dollar rather than a person, as the English does",
+  "F7": "rejected: the example \"$50\" stays in the linked English title; the bracket gloss only carries the meaning; wording preference",
+  "F1": "rejected: breaks the description limit (the German description would be 162 characters); the clearer wording is applied in the body (F5)",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "a39c29111a6e3e78464bacc249e687847ec03818770adc7ccea84ea864b23b72",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
