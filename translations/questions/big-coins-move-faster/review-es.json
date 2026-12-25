@@ -1,0 +1,108 @@
+{
+ "page": "/questions/big-coins-move-faster/",
+ "lang": "es",
+ "translation_sha256": "2261a5b8c21d29083c2c635a243737ce6c4c1fe6e8291518bf7fd5686c923a15",
+ "source_sha256": "ab0f3163e3812fc4499be43b8b56ffe1101ca9aba6ae349294f1e9a4545b86bc",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50485,
+ "tokens_in": 11776,
+ "tokens_out": 3869,
+ "cost_usd": 0.0311,
+ "usage": {
+  "prompt_tokens": 11776,
+  "completion_tokens": 3869,
+  "total_tokens": 15645,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2602,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Solo después de aplicar las correcciones indicadas y cotejar el final de la descripción con el original completo. La traducción omite la comparación de la pregunta principal y altera referencias que afectan la lectura del resultado y de sus limitaciones.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "«¿Se mueven más rápido las monedas grandes de bitcoin?» omite «than small ones», por lo que el título no dice con qué se comparan las monedas grandes.",
+   "fix": "¿Las monedas grandes de bitcoin se mueven más rápido que las pequeñas?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Monedas de 100 o más» no indica que 100 es la cantidad de bitcoin por moneda. «Unas 39 veces más a menudo» admite una lectura aditiva, mientras que el inglés da una razón de aproximadamente 39 a 1. Además, en una descripción que se lee sola, «se gastó» puede entenderse como un pago.",
+   "fix": "En doce años, el bitcoin contenido en monedas de 100 bitcoin o más se gastó (es decir, se movió en la cadena de bloques, no necesariamente como pago) con unas 39 veces la frecuencia con que se gastó el bitcoin de las monedas más pequeñas."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«La brecha se redujo, pero siguió» omite que la reducción fue reciente y pone a la brecha como sujeto de «siguió», mientras que el fragmento siguiente del inglés comienza con «Big coins still». El segmento 8 ofrece una continuación coherente, pero aquí el original está truncado.",
+   "fix": "La brecha se redujo en los últimos tiempos. Las monedas grandes de bitcoin siguieron moviéndose más rápido."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "La pregunta «¿Se mueven más rápido las monedas grandes de bitcoin?» omite la comparación explícita con las monedas pequeñas.",
+   "fix": "¿Las monedas grandes de bitcoin se mueven más rápido que las pequeñas?"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "«Que espera ser gastada» presenta a la moneda como si esperara algo y, en el primer uso de «gastada» en el cuerpo, falta aclarar que se trata de un movimiento en la cadena, no necesariamente de un pago.",
+   "fix": "Una moneda es una pieza separada de bitcoin que aún no se ha gastado. Aquí, gastar una moneda significa moverla en la cadena de bloques, no necesariamente hacer un pago."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 8,
+   "problem": "«Que espera ser gastada» atribuye una expectativa a la moneda en vez de expresar que todavía no se ha gastado.",
+   "fix": "Aquí, una moneda es una pieza separada de bitcoin que aún no se ha gastado."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "«Para la misma cantidad de bitcoin» no deja claro que se iguala la cantidad de bitcoin entre los dos grupos para comparar sus frecuencias. «Unas 39 veces más a menudo» también admite una lectura aditiva que el inglés no tiene.",
+   "fix": "En un periodo de doce años, al comparar cantidades iguales de bitcoin en ambos grupos, las monedas grandes (de 100 bitcoin o más) se gastaron con unas 39 veces la frecuencia de las monedas más pequeñas."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "«Entre billeteras de una misma persona» restringe a personas lo que el inglés aplica a cualquier propietario. La salvedad es que también cuentan los movimientos entre billeteras del mismo propietario, sea o no una persona.",
+   "fix": "también cuentan los movimientos entre billeteras de un mismo propietario"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "«No es lo mismo que gastos de grandes tenedores» convierte la acción de gastar en «gastos», que puede leerse como compras o desembolsos. El inglés distingue el movimiento observado de las monedas de una acción atribuida a sus tenedores.",
+   "fix": "El movimiento de monedas grandes no equivale a que los tenedores de grandes cantidades de bitcoin gasten bitcoin."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "El título entre corchetes omite «In 2014–25». Además, «pero menos en los últimos tiempos» puede significar que bajó la frecuencia de gasto de las monedas grandes en términos absolutos, cuando «less so» indica que se redujo la diferencia respecto de las pequeñas.",
+   "fix": "Escrito a partir del estudio <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero la diferencia se redujo en los últimos tiempos], 14 de diciembre de 2026."
+  }
+ ],
+ "could_not_verify": [
+  "El final exacto de la descripción del segmento 2: el inglés termina en «Big coins still». La continuación propuesta se basa en el segmento 8 y debe cotejarse con el original completo."
+ ],
+ "responses": {}
+}

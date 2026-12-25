@@ -1,0 +1,71 @@
+{
+ "page": "/privacy/",
+ "lang": "de",
+ "translation_sha256": "819265181b0c26c89ef180d21ce2c2c1050cd88741612cc2035ac0cf0ae68278",
+ "source_sha256": "08dbfb6b9d7bb183bfe51417ebe4312aeda989046506ecff3f97dc8d41795023",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 61647,
+ "tokens_in": 14203,
+ "tokens_out": 4244,
+ "cost_usd": 0.0354,
+ "usage": {
+  "prompt_tokens": 14203,
+  "completion_tokens": 4244,
+  "total_tokens": 18447,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3627,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German needs to make clear which companies the study does not identify, who uses the YouTube app, what Google data it handles, and that readers can make requests about individual items of stored data.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“veröffentlichen nur Aggregate” uses a German noun that commonly refers to machinery and does not clearly tell readers that only summarized data is published.",
+   "fix": "Unsere Studien nutzen öffentliche Daten der Bitcoin-Blockchain und veröffentlichen nur zusammengefasste Daten."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“private Unternehmen” can mean all privately owned companies, including listed ones. That blurs the English distinction and makes the promise conflict with the following clause about “börsennotierte Unternehmen”.",
+   "fix": "Replace “private Unternehmen” with “nicht börsennotierte Unternehmen”."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“Nur wir nutzen sie, um auf unserem eigenen Kanal zu veröffentlichen” can mean that only the project uses the app for that particular channel, leaving open whether others use it for other purposes. The English excludes all other users.",
+   "fix": "Die App wird ausschließlich von uns genutzt, und zwar zum Veröffentlichen von Videos auf unserem eigenen YouTube-Kanal."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Zugangsberechtigung” names the permission to access the channel, not the credential used to obtain access. The distinction matters because this sentence identifies the only Google data the app handles and what is stored encrypted.",
+   "fix": "Die App verarbeitet keine Google-Daten außer dem Zugangsnachweis für unseren eigenen Kanal. Dieser wird als verschlüsseltes Geheimnis aufbewahrt und ausschließlich zum Hochladen unserer Videos verwendet."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "“alles einzusehen, zu berichtigen oder zu löschen” can read as an all-or-nothing request. “Anything we hold about you” also covers a request about a single item.",
+   "fix": "Wenn Sie etwas einsehen, berichtigen oder löschen lassen möchten, das wir über Sie gespeichert haben, etwa ein Abonnement oder eine von Ihnen gesendete E-Mail, schreiben Sie an <a href=\"mailto:research@theeconomicnode.com\">research@theeconomicnode.com</a>."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

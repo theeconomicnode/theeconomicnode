@@ -1,0 +1,155 @@
+{
+ "page": "/questions/",
+ "lang": "tr",
+ "translation_sha256": "599e29fe2fbe9eb39377db6998464bb476889d43a128db67b334e36f6a6689a5",
+ "source_sha256": "e02761e837d694c4d91085b1054eaaa9bca0e5e10948d39f3b39673b72db0424",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 58892,
+ "tokens_in": 14282,
+ "tokens_out": 7595,
+ "cost_usd": 0.0523,
+ "usage": {
+  "prompt_tokens": 14282,
+  "completion_tokens": 7595,
+  "total_tokens": 21877,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5449,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation leaves the 100-bitcoin threshold without a unit, blurs what the 2.7-per-100 figure is compared with, and weakens the statement that the one-hour pattern largely faded. Several standalone questions also need clearer Turkish to preserve what the English asks.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Kendi yayımladığımız testler” says the authors published the tests themselves, but not that they conducted them. The English limits the answers to the authors’ own published tests.",
+   "fix": "Yanıtlarımız yalnızca Bitcoin blokzincirini incelemek için yaptığımız ve yayımladığımız testlere dayanır."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“BTC ile mi, dolarla mı fiyatlandırır?” leaves the role of the two currencies unclear. The question is about the unit in which prices are set, not what people use to pay.",
+   "fix": "<a href=\"/questions/priced-in-bitcoin/\">Bitcoin kullananlar fiyatları BTC cinsinden mi, dolar cinsinden mi belirliyor?</a>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Neyle fiyatlandırıldığını” does not explicitly identify the currency in which prices are set, and “büyük bitcoin adımları” does not explain that the comparison is with round bitcoin amounts spaced at wider intervals.",
+   "fix": "Blokzincir, herhangi bir şeyin fiyatının hangi para birimi cinsinden belirlendiğini gösteremez. Yalnızca zayıf bir ipucu var: 2025'te 100 doların altındaki tutarlar arasında, dolar cinsinden yuvarlak tutarlar, bitcoin cinsinden geniş aralıklarla dizilen yuvarlak tutarlardan daha yaygındı. Bitcoin cinsinden dar aralıklarla dizilen yuvarlak tutarlarla karşılaştırıldığında ise dolar cinsinden yuvarlak tutarlar daha yaygın değildi."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 12,
+   "problem": "At its first use, “harcanıyor” can be read as paying for something. The gloss in the following text does not travel with this standalone question.",
+   "fix": "<a href=\"/questions/bitcoin-spent-less/\">Bitcoin eskisinden daha az mı harcanıyor (yani blokzincir üzerinde daha az mı taşınıyor)?</a>"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“100 veya daha büyük coin'lerdeki bitcoin” leaves 100 without a unit. The threshold is at least 100 bitcoin in each coin, not a count of coins.",
+   "fix": "“100 veya daha büyük coin'lerdeki bitcoin” yerine “her biri en az 100 bitcoin içeren coin'lerdeki bitcoin”."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Bloklar yavaş olduğunda” can sound as if individual blocks are slow to process. The question is about blocks being produced less frequently.",
+   "fix": "<a href=\"/questions/slow-blocks-fees/\">Bitcoin blokları daha seyrek üretildiğinde ücretler yükselir mi?</a>"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Birim alan başına” sounds like a unit of physical area and does not identify the denominator as space in a Bitcoin block.",
+   "fix": "2016'dan 2024'e kadar, Bitcoin'in daha az blok (işlem grubu) ürettiği zamanlarda, blokta kullanılan alanın birimi başına düşen tipik ücret daha yüksekti. Nedenini netleştiremedik."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Zorluk ayarlamasını oyuna getiriyor mu?” uses an idiom for tricking someone. The question asks whether miners manipulate the adjustment to their advantage.",
+   "fix": "<a href=\"/questions/miners-difficulty-clock/\">Bitcoin madencileri blok bulma zorluğunun ayarlanmasını kendi lehlerine yönlendiriyor mu?</a>"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“Tek başına hareket eden bir madenciyi dışlayamaz” makes the miner the object of exclusion. The limitation is that the result cannot rule out the possibility that a miner acted alone.",
+   "fix": "Bu sonuç, münferit yavaşlamalar yaşanmış olabileceğini veya bir madencinin tek başına hareket etmiş olabileceğini dışlamaz."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Bu da çoğunlukla azaldı” can mean the pattern decreased in most cases. The English says the excess at about one hour largely faded.",
+   "fix": "Blokzincir, birinin bekleyip beklemediğini gösteremez. 2015–2018'de, kayda geçtikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan coin sayısı, bu zaman aralığının hemen öncesinde ya da sonrasında harcanan coin sayısından daha yüksekti. Bu fark sonradan büyük ölçüde kayboldu. Burada kişiler değil, coin'ler sayılıyor."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Dolarla belirlenmiş” does not clearly distinguish amounts set in dollar terms from amounts associated with dollar payments.",
+   "fix": "<a href=\"/questions/amounts-round-currency/\">Bitcoin tutarları dolar cinsinden belirlenmiş gibi mi görünüyor?</a>"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Yakın tutarların vereceğinden her 100 tutarda yaklaşık 2,7 tane daha fazlası” obscures what the 2.7 measures: the excess number of round dollar amounts per 100 over the number expected from nearby values. “Çok daha azdı” then leaves it unclear whether the other currencies had a smaller excess or simply fewer observations.",
+   "fix": "2020'den Kasım 2026'ya kadar, 10.000 doların altındaki her 100 Bitcoin tutarında, yuvarlak dolar tutarlarının sayısı, yakın değerlerin sıklığına göre beklenen sayıdan yaklaşık 2,7 fazlaydı. Bu fark euro, yen, sterlin veya yuan için çok daha küçüktü. Bu, para birimlerinin kullanım sıralaması değildir."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Multisig'i daha sık mı kullanır?” leaves an unexplained loanword in a standalone question and makes the coins sound like users rather than objects secured by several keys.",
+   "fix": "<a href=\"/questions/multisig-by-coin-size/\">Daha büyük Bitcoin coin'leri birden fazla anahtara daha sık mı kilitleniyor?</a>"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Ufacık coin'lerin dört katından fazla sıklıktaydı” makes the comparison sound as if it is with the tiny coins themselves, rather than with how often those coins were locked to several keys at once.",
+   "fix": "2017'den 2025'e kadar, orta boy coin'lerin aynı anda birden fazla anahtara kilitli olma sıklığı, çok küçük coin'lerdeki sıklığın dört katından fazlaydı."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Ücretlerini fazla öder” can be read as paying high fees. “Overpay” asks why people pay more than they need to.",
+   "fix": "<span>İnsanlar neden Bitcoin işlemleri için gerekenden fazla ücret ödüyor?</span><span class=\"qst qst-in-progress\">Test sürüyor</span>"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Cüzdanı hareket ettiğinde” can be read as the wallet itself moving, and “birinin sattığı” leaves the object of the sale unstated. The question is whether movement of bitcoin from the old wallet indicates a sale.",
+   "fix": "<span>Eski bir Bitcoin cüzdanından bitcoin taşındığında, bu birinin bitcoin sattığı anlamına mı gelir?</span><span class=\"qst qst-in-progress\">Test sürüyor</span>"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“Halving” is left as an unexplained English term in a standalone question. “Güvenliğini karşılayabilir mi?” also obscures the financial question: whether fees can cover what it costs to secure Bitcoin.",
+   "fix": "<span>Blok başına verilen yeni bitcoin miktarı yarıya indikten sonra, ücretler Bitcoin ağını güvende tutmanın maliyetini karşılayabilir mi?</span><span class=\"qst qst-planned\">Planlandı</span>"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

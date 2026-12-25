@@ -1,0 +1,85 @@
+{
+ "page": "/privacy/",
+ "lang": "tr",
+ "translation_sha256": "9c09d8ce0bb193db91c3759a3655b5e7c2dc7dbb2e10e06fec7a01d1f930c66c",
+ "source_sha256": "08dbfb6b9d7bb183bfe51417ebe4312aeda989046506ecff3f97dc8d41795023",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 61340,
+ "tokens_in": 14426,
+ "tokens_out": 5227,
+ "cost_usd": 0.0406,
+ "usage": {
+  "prompt_tokens": 14426,
+  "completion_tokens": 5227,
+  "total_tokens": 19653,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4146,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Turkish needs to state more precisely what the site records, whom the research does not identify, and what the YouTube app does not do. The standalone description also needs to say that the page explains how the app uses Google data.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description leaves the object of “kimin işlediği” implicit and replaces “how our YouTube app uses Google data” with the awkward nominal phrase “YouTube uygulamamızın Google verilerini kullanımı.”",
+   "fix": "The Economic Node’un okurlar, aboneler ve kendisine yazan kişiler hakkında hangi bilgileri topladığı (çok az bilgi), bu bilgileri kimin işlediği ve YouTube uygulamamızın Google verilerini nasıl kullandığı."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Aralarından tahmin edilecek iki yanıt” makes the answers sound like things the reader must guess rather than choices for answering the question. “Sizinle ilgili hiçbir şey değil” does not clearly say that the service records nothing about the reader.",
+   "fix": "<b>Tahmin düğmeleri.</b> Bazı çalışma sayfaları bir sonraki çalışmanın sorusunu sorar ve tahmininizi belirtmek için seçebileceğiniz iki yanıt sunar. Bir yanıta dokunursanız, aynı hizmet bu dokunuşu bir ziyaret gibi sayar. Yalnızca hangi soruda iki yanıttan hangisini seçtiğinizi kaydeder; sizinle ilgili hiçbir bilgi kaydetmez. Çerez bırakılmaz. Abone olursanız tahmininiz e-posta adresinizle ilişkilendirilmez ve biz yalnızca toplamları görürüz."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“GitHub deposumuzun sürümlerinde” can be read as saying the files are stored in versions of the repository itself. The English refers to the repository’s GitHub Releases.",
+   "fix": "Bölümlerin ses dosyaları, herkese açık GitHub depomuzun Sürümler (Releases) bölümünde saklanır."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“İtiraz söz konusuysa ... ele almak” leaves the object of “ele almak” unstated. It can read as though the challenge procedure applies to the message and address, rather than to the challenge itself.",
+   "fix": "<a href=\"mailto:research@theeconomicnode.com\">research@theeconomicnode.com</a> adresine e-posta gönderirseniz, mesajınızı ve adresinizi yalnızca size yanıt vermek ve araştırmamıza itiraz ediyorsanız bu itirazı <a href=\"/challenge/\">itiraz sayfamızın</a> anlattığı biçimde ele almak için kullanırız."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Açılan konular” is generic. The disclosure is specifically about records opened through GitHub’s Issues feature, not repository topics generally.",
+   "fix": "<a href=\"https://github.com/theeconomicnode/theeconomicnode\">GitHub depomuzda</a> Issues özelliği üzerinden açılan kayıtlar herkese açıktır ve GitHub’ın şartlarına tabidir."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“Özel şirketleri” can include publicly traded companies in Turkish, since it can mean companies in the private sector. That obscures the distinction from “halka açık şirketler.” In the same sentence, “belirlemeyiz” reads as a claim about not determining identities or addresses, whereas the contrast with naming public companies concerns what the research discloses.",
+   "fix": "Bireylerin veya halka açık olmayan şirketlerin kimliklerini ya da herhangi bir kişi veya kuruluşun yayımlanmamış adreslerini asla açıklamayız. Halka açık şirketlerin adlarını ise kendi kamuya açık açıklamalarına dayanarak verebiliriz."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Ziyaretçilerin oturum açmasını sağlamaz” says the app does not facilitate or ensure sign-in by visitors. The English specifically says the app does not sign visitors in.",
+   "fix": "Uygulama ziyaretçiler adına oturum açmaz ve hiçbir YouTube veya Google kullanıcısı hakkında veri toplamaz, saklamaz veya paylaşmaz."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

@@ -137,15 +137,15 @@ class Levels(unittest.TestCase):
     def test_levels_by_kind(self):
         self.assertEqual(st.level('post', 6, 5, 0), 'pass')
         self.assertEqual(st.level('post', 6, 4, 0), 'floor')
-        self.assertEqual(st.level('post', 6, 4, 1), 'fail'); self.assertEqual(st.level('post', 6, 3, 0), 'fail')
+        self.assertEqual(st.level('post', 6, 4, 1), 'fail'); self.assertEqual(st.level('post', 6, 3, 0), 'defendable'); self.assertEqual(st.level('post', 6, 3, 1), 'fail')
         self.assertEqual(st.level('chart_title', 6, 4, 0), 'fail'); self.assertEqual(st.level('chart_title', 6, 5, 1), 'pass')
         self.assertEqual(st.level('chart_title', 6, 5, 2), 'fail')
-        self.assertEqual(st.level('chart_caption', 6, 4, 0), 'borderline'); self.assertEqual(st.level('chart_caption', 6, 3, 0), 'fail')
+        self.assertEqual(st.level('chart_caption', 6, 4, 0), 'borderline'); self.assertEqual(st.level('chart_caption', 6, 3, 0), 'defendable'); self.assertEqual(st.level('chart_alt', 6, 0, 0), 'defendable'); self.assertEqual(st.level('chart_alt', 6, 3, 1), 'fail'); self.assertEqual(st.level('chart_caption', 5, 3, 0), 'fail')
         self.assertEqual(st.level('study_finding', 6, 6, 1), 'borderline'); self.assertEqual(st.level('study_finding', 6, 6, 2), 'fail')
-        self.assertEqual(st.level('study_finding', 5, 5, 0), 'fail')
+        self.assertEqual(st.level('study_finding', 5, 5, 0), 'fail'); self.assertEqual(st.level('study_finding', 6, 3, 0), 'fail'); self.assertEqual(st.level('study_title', 6, 3, 0), 'fail')   # titles and findings stay strict
 
     def test_record_ok_blocks_only_fail(self):
-        for lv, ok in (('pass', True), ('floor', True), ('borderline', True), ('fail', False)):
+        for lv, ok in (('pass', True), ('floor', True), ('defendable', True), ('borderline', True), ('fail', False)):
             self.assertEqual(cg.record_ok({'level': lv, 'passed': lv == 'pass'}), ok)
         self.assertTrue(cg.record_ok({'passed': True})); self.assertFalse(cg.record_ok({'passed': False}))
 

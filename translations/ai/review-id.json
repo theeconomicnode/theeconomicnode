@@ -1,0 +1,87 @@
+{
+ "page": "/ai/",
+ "lang": "id",
+ "translation_sha256": "fb167c4291bb09b3481a6409fc1de86a4206b7d92778c3510ffb9c0c1afdd2b5",
+ "source_sha256": "92780d1dc3d27092bb2f641b63c57ece401e9f5a88025421681300d15badd64c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 55001,
+ "tokens_in": 13050,
+ "tokens_out": 2190,
+ "cost_usd": 0.024,
+ "usage": {
+  "prompt_tokens": 13050,
+  "completion_tokens": 2190,
+  "total_tokens": 15240,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1428,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should clarify what readers need to paste, what the example questions refer to, and how readers should verify and cite a finding.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "\"tempelkan hasilnya\" can point to the study's results rather than the text supplied by the \"Ask your AI\" button.",
+   "fix": "Buka studi mana pun, ketuk \"Ask your AI\", lalu tempelkan teks yang diberikan tombol itu ke asisten yang sudah Anda gunakan."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 16,
+   "problem": "\"biaya Bitcoin\" can mean the general costs of using Bitcoin, not the transaction fees the question asks about.",
+   "fix": "\"Apa yang ditemukan The Economic Node tentang biaya transaksi Bitcoin? Sertakan apa yang tidak ditunjukkan oleh setiap studi.\""
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 18,
+   "problem": "\"studi koin kecil\" does not identify the coins as pieces of bitcoin or explain what a coin is at first use. \"Kecil\" can also suggest physical size rather than a small amount of bitcoin.",
+   "fix": "\"Tunjukkan baris untuk tahun 2025 dari data yang mendasari studi tentang koin bitcoin bernilai kecil (setiap koin adalah satu bagian bitcoin yang terpisah).\""
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 19,
+   "problem": "\"kutipan BibTeX\" can be read as a quotation rather than a bibliographic citation, and \"blok yang lebih lambat\" can suggest slower block processing rather than blocks arriving less often.",
+   "fix": "\"Berikan sitasi dalam format BibTeX untuk studi tentang jeda yang lebih panjang antarblok Bitcoin dan biaya transaksi.\""
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 20,
+   "problem": "\"makalah luar\" leaves it unclear what the papers are outside of and can suggest foreign papers. The source means papers from outside The Economic Node.",
+   "fix": "\"Apa saja makalah tentang penambangan dari pihak lain yang telah mereka baca, dan bagaimana studi mereka menanggapinya?\""
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 26,
+   "problem": "\"Riset luar\" can suggest research from abroad rather than research by others.",
+   "fix": "<b>Riset dari pihak lain</b>: <a href=\"/research-index/\">indeks riset ekonomi Bitcoin</a> kami, dengan catatan tentang karya yang sudah kami baca sepenuhnya."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 28,
+   "problem": "\"periksa klaim yang penting terhadap halaman studi\" obscures the instruction to check claims against the contents of the linked study. \"Kutip studinya\" can be read as an instruction to quote it verbatim rather than cite it as the source.",
+   "fix": "Alat AI tetap bisa salah memahami atau melebih-lebihkan suatu hasil. Karena itu, cocokkan setiap klaim penting dengan isi halaman studi yang ditautkan oleh alat AI tersebut, dan jadikan studi itu sebagai rujukan, bukan asistennya."
+  }
+ ],
+ "could_not_verify": [
+  "The MCP settings example introduced in segment 13 was not included in the supplied segments."
+ ],
+ "responses": {}
+}

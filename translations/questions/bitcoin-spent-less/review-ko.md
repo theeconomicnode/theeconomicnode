@@ -1,0 +1,29 @@
+# Translation review: /ko/questions/bitcoin-spent-less/
+
+Outside AI review, not peer review. Round 1 of at most 1. Reviewer gpt-6.2-sol (OpenAI), 2026-12-25; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `6b7b89464bcfd5b3ba426f529911e4794ad6743b129bad7fc9a4b0d82d126b9f`; 11953 tokens in, 3677 out; about $0.03.
+
+## Verdict
+
+Only after the fixes below. Restore and check the missing end of the English description before publication. The Korean also needs to distinguish on-chain movement from payment, describe the limited scope of the finding without implying a narrow margin, and make the 2016–2017 comparison unambiguous.
+
+## Findings
+
+- **F1** (major, segment 1): In the standalone title, “덜 지출되나요?” reads as a question about spending money. Here “spent” means moved, whether or not a payment took place.  
+  Proposed fix: 비트코인은 예전보다 덜 지출(이동)됩니까?
+- **F2** (major, segment 2): The standalone description opens with “작은 코인” without saying that these are separate pieces of bitcoin with small amounts, and “지출되었습니다” can be read as payment rather than movement.  
+  Proposed fix: 최근에는 작은 코인(비트코인의 개별 조각 중 금액이 작은 것)이 2013년부터 2016년까지 같은 나이였던 작은 코인보다 조금 더 자주 지출되었습니다(여기서 지출은 옮겨졌다는 뜻입니다).
+- **F3** (critical, segment 2): The English ends at “was,” but “지출된 비율은 더 작았습니다” supplies a complete finding. The missing ending could contain a comparison or qualification that the Korean does not carry.  
+  Proposed fix: 영문 끝부분을 복원한 뒤 둘째 문장을 완성하십시오. 확인 전에는 “그러나 매년 당시 존재하던 비트코인 전체 중 더 작은 비율이 …”까지만 옮길 수 있습니다.
+- **F4** (major, segment 5): The repeated heading “덜 지출되나요?” has the same payment reading as the page title. Use the same wording in both places.  
+  Proposed fix: 비트코인은 예전보다 덜 지출(이동)됩니까?
+- **F5** (critical, segment 8): “근소한 결과” suggests a small margin or a result that barely met a threshold. “A narrow result” limits the scope of the finding.  
+  Proposed fix: 조금 더 자주 지출되었습니다. 이 결과가 적용되는 범위는 제한적입니다.
+- **F6** (critical, segment 8): “2016년부터 2017년보다” can be parsed as “from 2016 onward, lower than in 2017.” The comparison is with the corresponding share for the full 2016–2017 period.  
+  Proposed fix: 매년 각 분기 초에 존재하던 비트코인 가운데 지출된 비율은 2016년부터 2017년까지의 해당 비율보다 낮았습니다.
+- **F7** (major, segment 13): In the translated study title, “더 많이 지출되나요” invites a reading specifically about a larger amount of bitcoin. The English leaves “more or less” open to amount or frequency.  
+  Proposed fix: 연구 <a href="/research/small-bitcoin-coins-are-spent-more-often/">Is bitcoin spent more or less than it used to be?</a> [비트코인은 예전보다 더 지출됩니까, 아니면 덜 지출됩니까?]를 바탕으로 작성했습니다. 2026년 12월 13일.
+
+## Could not verify
+
+- The missing end of the English description in segment 2, including whether it specifies a comparison or qualification.
+- The official Korean title used on the linked study page; that page’s translation was not supplied.
