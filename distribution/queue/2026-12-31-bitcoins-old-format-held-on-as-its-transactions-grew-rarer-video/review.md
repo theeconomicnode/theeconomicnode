@@ -1,12 +1,14 @@
 # Outside review of 2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-video
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-25, about $0.01 (one call shared by 2 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-25, about $0.01.
 
-The finding matches the study, but the posts and video need a plain explanation of Bitcoin change. The video title could also identify its subject more clearly.
+The finding matches the study, but the social copy needs an explanation of change and the old format. The X and Bluesky finding posts also need a limit sentence.
 
 ## Findings
 
-- **F1** (major, rule 8, Bluesky, X and YouTube part 1; video title card): “Whose change we could tell apart” assumes a newcomer knows what change means in a Bitcoin transaction. The Bluesky and X posts and the described video also lack a separate sentence saying what the finding does not show.  
-  Fix: Use: “Pay with a banknote and you get change. Bitcoin transactions can send change back too. In 2019–20 and 2023–26, about 19 in 20 old-style transactions whose change we could tell apart sent it back to the old style. Such transactions grew rarer by 2023–25. We guessed which part was change.”
-- **F2** (major, rule 8, Video title): “Bitcoin's old format held on” does not tell a cold reader that the format concerns addresses or change.  
-  Fix: Use: “Bitcoin transactions from old-style addresses grew rarer.”
+- **F1** (major, rule 8, Bluesky part 1, X part 1, YouTube part 1 and video finding): “old-style Bitcoin transactions whose change we could tell apart” does not explain what the old style is or how Bitcoin change works.  
+  Fix: Use: “Pay with a banknote and you get change. Bitcoin does the same. In 2019–20 and 2023–26, about 19 in 20 transactions from Bitcoin’s original kind of address whose change we could tell apart sent it back to that kind.”
+- **F2** (major, rule 8, Bluesky part 1 and X part 1): The finding has no sentence saying what it does not show. The Bluesky pointer does not supply that limit, and the X post has no second part.  
+  Fix: Add: “The record shows addresses, not people.”
+- **F3** (major, rule 8, Video title): “Bitcoin’s old format” does not tell a cold reader that the format is a kind of address.  
+  Fix: Use: “Bitcoin’s old addresses held on as transactions grew rarer”.

@@ -1,51 +1,59 @@
 {
  "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-video",
- "post_sha256": "a3c97040a830ca0f313c3c87f1f7495b7fb7fcf6bb21741c72d56c22dbd51a22",
+ "post_sha256": "b8b1748dc26df02ae009465a00b82003813eaa050c719a32c903030531cb9d7f",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-25",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "e97e013234dce9916e394444480a8d9b94dd295994c601632cb2e2ccc2fc69d7",
+ "source_sha256": "dc01390d6ece4301849d218b508ab64535bda1a41b10d9716fe1ac3d38843dae",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.014,
+ "reviewed_with": 1,
+ "cost_usd": 0.0138,
  "usage": {
-  "prompt_tokens": 28476,
-  "completion_tokens": 5518,
-  "total_tokens": 33994,
+  "prompt_tokens": 28457,
+  "completion_tokens": 5327,
+  "total_tokens": 33784,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4639,
+   "reasoning_tokens": 4476,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding matches the study, but the posts and video need a plain explanation of Bitcoin change. The video title could also identify its subject more clearly.",
+ "verdict": "The finding matches the study, but the social copy needs an explanation of change and the old format. The X and Bluesky finding posts also need a limit sentence.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, X and YouTube part 1; video title card",
-   "problem": "“Whose change we could tell apart” assumes a newcomer knows what change means in a Bitcoin transaction. The Bluesky and X posts and the described video also lack a separate sentence saying what the finding does not show.",
-   "fix": "Use: “Pay with a banknote and you get change. Bitcoin transactions can send change back too. In 2019–20 and 2023–26, about 19 in 20 old-style transactions whose change we could tell apart sent it back to the old style. Such transactions grew rarer by 2023–25. We guessed which part was change.”"
+   "where": "Bluesky part 1, X part 1, YouTube part 1 and video finding",
+   "problem": "“old-style Bitcoin transactions whose change we could tell apart” does not explain what the old style is or how Bitcoin change works.",
+   "fix": "Use: “Pay with a banknote and you get change. Bitcoin does the same. In 2019–20 and 2023–26, about 19 in 20 transactions from Bitcoin’s original kind of address whose change we could tell apart sent it back to that kind.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
+   "where": "Bluesky part 1 and X part 1",
+   "problem": "The finding has no sentence saying what it does not show. The Bluesky pointer does not supply that limit, and the X post has no second part.",
+   "fix": "Add: “The record shows addresses, not people.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
    "where": "Video title",
-   "problem": "“Bitcoin's old format held on” does not tell a cold reader that the format concerns addresses or change.",
-   "fix": "Use: “Bitcoin transactions from old-style addresses grew rarer.”"
+   "problem": "“Bitcoin’s old format” does not tell a cold reader that the format is a kind of address.",
+   "fix": "Use: “Bitcoin’s old addresses held on as transactions grew rarer”."
   }
  ],
  "could_not_verify": [
-  "The video and chart images were not supplied, so their visible source lines, units, dates and captions cannot be checked."
+  "The complete video narration, on-screen text and chart images were not supplied. The alt description alone does not establish whether the video includes a limit or whether the charts retain their visible source lines and captions."
  ],
  "responses": {}
 }
