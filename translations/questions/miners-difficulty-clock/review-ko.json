@@ -1,7 +1,7 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "ko",
- "translation_sha256": "e2e4f567ff86d79a0ab57396b42a510f6be8561b74169395aba8a89c456a88b0",
+ "translation_sha256": "5006891f5723ecd93a3f04275af5c3eb244c9103bbe9c57132d4f7be16ff2c7d",
  "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
  "round": 1,
  "reviewer": "openai",
@@ -84,5 +84,25 @@
   "Segment 2: What the result cannot rule out; the English sentence is truncated.",
   "Segment 13: Whether December 17, 2026 dates the cited study or the answer; the English does not explicitly attach the date to either."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: the English description is itself cut off at source (\"This cannot rule out is\"); the missing limitation cannot be translated from the supplied text and the Korean body segments carry the limits (reported in the PR)",
+  "F4": "rejected: \"지출(다른 곳으로 옮겨짐)\" is the page's first-use gloss for the glossary term spent and renders \"waiting to be spent\"; wording preference",
+  "F5": "rejected: \"검증한 절반\" renders \"the tested half\" and the 74 and 600 second figures are unchanged; meaning preserved",
+  "F6": "rejected: \"여전히 ... 바꿨을 수 있으며\" renders \"could still have changed things\" and keeps the limit that these data cannot show what any group did",
+  "F7": "rejected: \"함께 속도를 늦출 수 있었습니다\" renders the English title \"could slow it down together\" and the question \"실제로 그랬을까요?\" keeps the hypothetical; meaning preserved",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "e2e4f567ff86d79a0ab57396b42a510f6be8561b74169395aba8a89c456a88b0",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    1,
+    5
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

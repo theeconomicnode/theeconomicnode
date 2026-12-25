@@ -1,7 +1,7 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "ko",
- "translation_sha256": "63b6d13fafe4d20ac4924c874cf011b32743b72e8602ac092be45459564aed48",
+ "translation_sha256": "9dac299e741aa87d0518b3402ccea284aacf14dfb5dd18eb99d28c647d772103",
  "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
  "round": 1,
  "reviewer": "openai",
@@ -97,5 +97,27 @@
  "could_not_verify": [
   "The English description in segment 2 is cut off after “than just before o”. Segment 8 supplies the apparent completion of the comparison, but the exact ending of the description cannot be verified."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"여섯 번의 확인\" renders \"six confirmations\", the standard Bitcoin term, and mirrors the English title; wording preference",
+  "F3": "rejected: the 110-character description limit leaves no room for the gloss, and the English description has no gloss; the body segment explains coin and spent",
+  "F4": "rejected: duplicate of F1; the heading renders the English question with the standard term",
+  "F5": "rejected: \"지출(다른 곳으로 옮겨짐)\" is the page's first-use gloss for the glossary term spent and renders \"waiting to be spent\"; wording preference",
+  "F8": "rejected: \"여섯 번의 확인이 충분한지도 말하지 않습니다\" renders \"It does not say whether six confirmations are enough\"; meaning preserved",
+  "F9": "rejected: \"지불이 언제 확정된 것으로 보는지 정한 규칙이 없습니다\" renders \"No rule on Bitcoin says when a payment counts as final\"; meaning preserved",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "63b6d13fafe4d20ac4924c874cf011b32743b72e8602ac092be45459564aed48",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

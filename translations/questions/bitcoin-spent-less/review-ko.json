@@ -1,7 +1,7 @@
 {
  "page": "/questions/bitcoin-spent-less/",
  "lang": "ko",
- "translation_sha256": "6b7b89464bcfd5b3ba426f529911e4794ad6743b129bad7fc9a4b0d82d126b9f",
+ "translation_sha256": "4c1e5334add5eaa5f03cf78e7a389ce19c31994a7146a9ce692bb3ca822d63fc",
  "source_sha256": "60b915cb6cf916001248ec0fd743ba147b7b974f39ac6afd2a21f717af9953ab",
  "round": 1,
  "reviewer": "openai",
@@ -84,5 +84,24 @@
   "The missing end of the English description in segment 2, including whether it specifies a comparison or qualification.",
   "The official Korean title used on the linked study page; that page’s translation was not supplied."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"덜 지출되나요?\" renders \"spent less\" with the glossary term; the first-use explanation sits in the body; wording preference",
+  "F2": "rejected: the Korean description keeps the English wording; the 110-character description limit leaves no room for the longer gloss",
+  "F3": "rejected: the English description is itself cut off at source (\"was\"); the Korean description completes the sentence as the body segment does, so nothing can be restored (reported in the PR)",
+  "F4": "rejected: duplicate of F1; the heading renders the English question with the same glossary term",
+  "F5": "rejected: \"근소한 결과\" renders \"a narrow result\" and keeps the hedge; meaning preserved",
+  "F7": "rejected: the bracketed title mirrors the English \"more or less\", which is equally open to amount or frequency; wording preference",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "6b7b89464bcfd5b3ba426f529911e4794ad6743b129bad7fc9a4b0d82d126b9f",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

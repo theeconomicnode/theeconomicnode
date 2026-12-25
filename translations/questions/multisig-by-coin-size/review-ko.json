@@ -1,7 +1,7 @@
 {
  "page": "/questions/multisig-by-coin-size/",
  "lang": "ko",
- "translation_sha256": "3b0835cfcc6451eff149dccfff3fbd155b1ab7e6c2c4996f433ebbbb0bd42458",
+ "translation_sha256": "a0ad97a10eb3fd63d1e96f56fac6ef7bf7801cd72d1976dee74385836d70fb3c",
  "source_sha256": "733e13d46b43a5eaf7dd313c61d84d7867ba8903c5a4989edeb9a022210ca4dc",
  "round": 1,
  "reviewer": "openai",
@@ -111,7 +111,19 @@
  "could_not_verify": [
   "Segment 2: The English stops at “This counts,” so the population counted and any qualification in the rest of the sentence cannot be verified."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: \"멀티시그\" is the glossary term and the title mirrors the English \"use multisig more often\"; wording preference",
+  "F3": "rejected: the English description is itself cut off at source (\"This counts c\"); nothing can be restored from the supplied text (reported in the PR)",
+  "F4": "rejected: duplicate of F1; the heading renders the English question with the glossary term",
+  "F6": "rejected: \"키 하나짜리 지출마다 하나씩 가린다면\" renders \"hid one in every one-key spend\" and keeps the hypothetical and \"점 추정치\" hedge; meaning preserved",
+  "F7": "rejected: \"코인의 크기는 누군가의 재산이 아니며\" renders \"A coin's size is not anyone's wealth\"; meaning preserved",
+  "F8": "rejected: \"큰 보유자\" renders \"big holders\" as in the English; meaning preserved",
+  "F9": "rejected: \"특정 시점의 그림\" renders \"a dated picture\" and keeps the limit that the pattern is tied to the period; meaning preserved",
+  "F10": "rejected: \"비트코인 크기로 묶는지 달러 가치로 묶는지\" renders \"by bitcoin size or by dollar value\"; meaning preserved",
+  "F11": "rejected: the date follows the sentence as in the English (\"Written from the study ..., December 22, 2026\"); wording preference",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "d022d42b885eb3f1a050a51993f153a4afbe4ed8b658a89d959f61e5922a1e5d",
@@ -121,6 +133,15 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "3b0835cfcc6451eff149dccfff3fbd155b1ab7e6c2c4996f433ebbbb0bd42458",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }
