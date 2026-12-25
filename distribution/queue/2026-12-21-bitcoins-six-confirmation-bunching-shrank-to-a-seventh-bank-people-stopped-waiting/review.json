@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-people-stopped-waiting",
+ "post_sha256": "32a610e7e332b20b96bf18ec56ecab133c41863a64e4a753899f8fe88f220864",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-25",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "6e170f1161cbcbfe5cc9aa26c636407b942696c238cd74f407b2cbabb126cbd9",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0184,
+ "usage": {
+  "prompt_tokens": 21602,
+  "completion_tokens": 3045,
+  "total_tokens": 24647,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 8285,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2519,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Revise before publication. All three versions misstate the measured decline and leave a study-specific term unexplained.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 2,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Coins spent less often at six blocks old”—“exactly six” on X—presents a decline in spending at that age. The main result is a decline in extra spending at ages six and seven relative to nearby ages, after allowing for the general tendency to spend young coins.",
+   "fix": "Replace the finding with: “In 2015 to 2018, coins six or seven blocks old were spent far more often than nearby ages would lead you to expect. By 2022 to 2025, that extra spending was much smaller.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "rule": 8,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Coins” has a special meaning in the study that is not explained, and “six blocks old” does not explain how a coin’s age is counted.",
+   "fix": "Explain that coins are separately spendable pieces of bitcoin and that a coin’s age counts the blocks between its creation and its spending."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“Waiting six blocks” does not tell a cold reader what people are waiting for or why six matters.",
+   "fix": "Add: “Once a payment is six blocks deep, roughly an hour, it is often treated as settled. Six confirmations is a convention, not a rule of Bitcoin itself.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the absolute number or share of coins spent at exactly six blocks old fell between the periods; the supplied source reports excess measures rather than those raw counts or shares."
+ ],
+ "responses": {}
+}
