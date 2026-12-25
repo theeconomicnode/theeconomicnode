@@ -58,7 +58,7 @@ The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write man
 4. **Levels** (`short_tabulate.level`): **pass** = 5 of 6 say it back and nobody misreads (titles, subtitles and other short titles
    may have one misread). **floor** (posts) = 4 of 6, no misread: it may go out once its feed test passes and the outside review has
    no criticals, with no approval card (founder, Dec 21, 2026, 19:45Z); it is flagged in the gate output. A question line on an
-   answer page has its own floor ("Question-line floor" below). **borderline** (captions, alts, findings and other texts
+   answer page has its own floor ("Question-line floor" below). **defendable** (captions, alts, posts; Dec 25, 2026) = fewer than 4 of 6 but no misread: flagged, never blocks ("Round cap" item 5). **borderline** (captions, alts, findings and other texts
    that are not titles) = 4 of 6 or one misread: flagged, never blocks. **fail** = 3 of 6 or fewer, or a misread beyond that,
    or any title below 5 of 6: blocks. Below the floor a post's slot stays empty.
 5. Each exact text is read once. A failed variant is never re-read; write a new one.
@@ -110,6 +110,7 @@ Wording work has a limit, so a sentence cannot loop for hours. It applies to eve
 2. **At most 2 outside-review rounds on settled wording.** Rebuild posts once per round, only after the page wording is settled. A critical that survives round 2 goes to the founder with the two best candidates; the best text readers pass goes out meanwhile, with the remaining critical flagged.
 3. **Simplify before rewording.** Headline sentences (title, finding, discovery card, 30-second bullets) carry no year ranges and few figures; the exact figures stay in the short answer, charts and tables. Define at most one term per sentence.
 4. **A repeated stop phrase is removed**, not reworded around, when two rounds in a row show the same one.
+5. **Defendable test for captions, alts and posts (founder, December 25, 2026, 15:32Z, card "Which simpler scoring rule should replace the multi-round newcomer reads?", chose "Defendable test"):** a chart caption, a chart alt, or a social or thread post needs ONE read of 6 with 0 misreads, and the text must be true and backed by the page; the limit may sit on the page or in the link, so a read that drops the limit but misreads nothing passes. Level `defendable` (`short_tabulate.level`: 0 misreads with fewer than 4 of 6 saying it back; 4 of 6 or more keeps its usual level): flagged, never blocks, records carry a note citing this rule. Writers confirm "true and backed by the page" by hand (the code cannot). It extends the Dec 23 tweet rule (PLAYBOOK 7b) to captions, alts and threads. **Titles and finding sentences stay strict** (5 of 6, no misread beyond the title limit, 3 read rounds), and so do the outside review and the method and fact reviews. Every rule stops at two fix rounds; a text with a misread after round 2 ships only as its best true wording and is flagged.
 5. Write subject first, past tense with the years measured, and name the periods compared in any "highest" or "most" claim.
 6. Budget: about 40 texts read per study for page wording; ask before going past it.
 
