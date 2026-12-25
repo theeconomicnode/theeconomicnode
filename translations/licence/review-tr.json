@@ -1,0 +1,78 @@
+{
+ "page": "/licence/",
+ "lang": "tr",
+ "translation_sha256": "d5a5ed3e59fc2ffe0668ea2078777e89e2f0419d16ea687a77eac9c1d355212b",
+ "source_sha256": "95e1f0731ba2e04696ffb64a620c92bfd2fab9000b10dc739e673a2e3f9197ef",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51735,
+ "tokens_in": 12189,
+ "tokens_out": 2391,
+ "cost_usd": 0.0241,
+ "usage": {
+  "prompt_tokens": 12189,
+  "completion_tokens": 2391,
+  "total_tokens": 14580,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1779,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation narrows one reuse permission, misstates when the MIT notice must be kept, and changes the version identifier in the attribution example. The CC0 explanation and two other usage conditions also need clearer Turkish.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Üzerine ekleme yapabilirsiniz” limits “build on it” to adding to the existing material. The English also permits using the research as the basis for new work.",
+   "fix": "Araştırmamızı, para kazanmak amacıyla bile, ücretsiz olarak kopyalayabilir, paylaşabilir ve kendi çalışmalarınıza temel olarak kullanabilirsiniz."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Kodun önemli kopyalarında” makes the notice requirement depend on whether the copies are important, rather than on how much of the code they contain.",
+   "fix": "Kodun tamamını veya kayda değer bir bölümünü içeren kopyalarla birlikte telif hakkı ve lisans bildirimini de muhafaza edin."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Public domain dedication” is an explanatory gloss, not part of the fixed identifier. Leaving it in English removes the Turkish reader’s explanation of what CC0 does.",
+   "fix": "<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0 Universal (kamu malı olarak kullanıma sunma)</a>"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“Sürüm 1,0” treats “1.0” as a decimal number. It is a version identifier and must retain its dot in the attribution example.",
+   "fix": "sürüm 1.0"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Çalışmamızı kullanımınızı” is grammatically malformed and obscures the second part of the caution: readers must not imply endorsement of their use of the work.",
+   "fix": "Lütfen sizi ya da çalışmamızı kullanmanızı onayladığımızı ima etmeyin."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“O materyal kendi şartlarını korur” does not clearly tell readers that third-party material remains subject to its own terms of use.",
+   "fix": "ve bu materyal kendi kullanım koşullarına tabi olmaya devam eder."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

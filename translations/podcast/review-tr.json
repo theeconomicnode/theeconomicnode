@@ -1,0 +1,101 @@
+{
+ "page": "/podcast/",
+ "lang": "tr",
+ "translation_sha256": "39902c24a4352382015fec5343d15b1bf17ec9122a8aa01c3bfb6270a69a89b5",
+ "source_sha256": "df084da82189f1f9c8e4c6bbb564bab3b6f391715a9ffc115ece29adcf83090e",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66378,
+ "tokens_in": 16447,
+ "tokens_out": 5823,
+ "cost_usd": 0.0456,
+ "usage": {
+  "prompt_tokens": 16447,
+  "completion_tokens": 5823,
+  "total_tokens": 22270,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4732,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Turkish episode titles must preserve the fee-share comparison, the dollar example, and the study period, and make clear that on-chain movement does not necessarily mean a payment.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Belirtilmiş bir yapay zekâ sesiyle” suggests that a particular AI voice is specified, rather than that the use of an AI-generated voice is disclosed.",
+   "fix": "The Economic Node’un yayımlanmış çalışmalarının özgün metinlerini sesli olarak dinleyin. Kayıtların metin dökümleri sunulur ve kullanılan sesin yapay zekâ ile üretildiği açıkça belirtilir."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Metinden konuşmaya modeli” is a literal calque that obscures what Phonon does in the narrator disclosure.",
+   "fix": "Replace “açık kaynaklı bir metinden konuşmaya modeli olan” with “yazılı metni seslendiren açık kaynaklı bir model olan”."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Değerlerinden çok daha fazla ücret taşır” reads as saying that the fees exceed the coins’ own value. The finding compares their share of total fees with their share of total value. This is also the first use of “coin'ler” on the page, without the required gloss.",
+   "fix": "[Bitcoin'de düşük tutarlı coin'lerin (ayrı bitcoin parçalarının) toplam ücretlerdeki payı, toplam değerdeki payından çok daha yüksek]"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Daha büyük Bitcoin coin'lerinin” does not make clear that size means the amount of bitcoin in a separate piece. “Kilitlerinde daha fazla anahtar var mı” also sounds as if the keys are inside the locks, rather than associated with them.",
+   "fix": "[Daha yüksek tutarlı Bitcoin coin'lerinin (ayrı bitcoin parçalarının) kilitlerine daha fazla anahtar mı bağlı?]"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Harcandı” is the first use of “spent” on the page. Without the required gloss, the standalone title can be read as asking about payments rather than movements recorded on the blockchain.",
+   "fix": "[Bir saat sonra bitcoin olağandan daha sık mı harcandı (yani blokzincir üzerinde aktarıldı)?]"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Yuvarlak dolar rakamlarına denk geliyor mu?” omits the $50 example from the Turkish title. Keeping it in the English citation does not restore it to the translation.",
+   "fix": "[Bitcoin tutarlarının ABD doları karşılığı 50 dolar gibi yuvarlak rakamlara denk geliyor mu?]"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Bitcoin bazen yavaşladı” describes Bitcoin becoming slower. The English asks whether fees rose on occasions when Bitcoin was running slowly, not specifically when it slowed down.",
+   "fix": "[Bitcoin zaman zaman yavaş işledi. Böyle zamanlarda Bitcoin'deki ücretler arttı mı?]"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“Büyük bitcoin coin'leri daha çok harcandı, fark daraldı” omits both the 2014–25 study period and the qualification that the gap was smaller lately. Without a gloss for “harcandı”, the title can also be read as a claim about payments.",
+   "fix": "[2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha çok harcandı (yani blokzincir üzerinde aktarıldı), ancak son dönemde bu fark daraldı]"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 19,
+   "problem": "Read on its own, “Bitcoin eskisine göre daha çok mu, daha az mı harcanıyor?” can be understood as a question about purchases. The title needs to make clear that “harcanıyor” means on-chain movement here.",
+   "fix": "[Bitcoin eskisine göre daha çok mu, daha az mı harcanıyor (yani blokzincir üzerinde aktarılıyor)?]"
+  }
+ ],
+ "could_not_verify": [
+  "The English titles in segments 18 and 19 do not specify the exact measure behind “more” or “less”. The proposed fixes keep that comparison general."
+ ],
+ "responses": {}
+}
