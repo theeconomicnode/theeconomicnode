@@ -1,0 +1,113 @@
+# Content bank for F23 (PLAYBOOK.md section 7d); rewritten Dec 21 2026 with the article (reading-order rebuild) to the
+# Dec 20 social rules (READING-ORDER.md "Social posts"): an everyday comparison or an expectation first, one number, no
+# unit up front, the limit as one sentence. Wording rules: transactions, never wallets, users or people as the subject;
+# "old-style addresses" (Bitcoin's original kind, starting with 1); never "switched" or "turnover" as a finding; the two
+# observations stay separate (no measured split of the decline); fees are a comparison, never money lost.
+slug = "bitcoins-old-format-held-on-as-its-transactions-grew-rarer"
+standard = "aca796d25a21"   # writing rules this bank was last read against (bank.py stamp)
+
+[announcement]
+[[announcement.part]]
+chart = "share.svg"
+alt = """Bar chart by year of where Bitcoin transactions from old-style addresses (starting with 1) sent what looked like their change, the part returned to the sender. In each year tested from 2019 to 2026 (2021 and 2022 were not tested), 89.1% to 95.6% went back to an old-style address; all tested years together, 94.7%."""
+text = """Think of the change a shop hands back. Bitcoin transactions have it too. From the oldest kind of address, about 19 in every 20 sent it to the same old kind in 2019–20 and 2023–26, though a cheaper kind existed. We inferred which part was change, and can't see who sent it."""
+x_text = """Think of the change a shop hands back. Bitcoin transactions have it too. From the oldest kind of address, about 19 in every 20 sent it to the same old kind in 2019–20 and 2023–26, though a cheaper kind existed. We inferred which part was change, and can't see who sent it."""
+[[announcement.part]]
+chart = "count.svg"
+alt = """Bitcoin transactions from old-style addresses whose change could be told apart: two bars of the average number per week, about 69,400 in 2019 to 2020 and about 8,800 in 2023 to 2025."""
+text = """Bitcoin transactions from old-style addresses (the original kind) averaged about an eighth as many a week in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Bitcoin transactions from old-style addresses (the original kind) averaged about an eighth as many a week in 2023–25 as in 2019–20. Fewer transactions does not mean fewer users."""
+[[announcement.claims]]
+claim = "In 2019-20 and 2023-26 inferred change from old-style addresses went back to the same kind 19 times in 20; a cheaper kind had arrived"
+support = "The finding in one sentence: 'In 2019–20 and 2023–26, of 20 old-style Bitcoin transactions whose change we could tell apart, about 19 sent it back to old-style addresses, as those transactions grew rarer by 2023–25.' Lede: 'In 2017 Bitcoin gained a newer kind of address (where bitcoin is received) that is cheaper to spend from.'"
+[[announcement.claims]]
+claim = "Average weekly count in 2023-25 about an eighth of 2019-20; fewer transactions not fewer users"
+support = "Discovery: 'In 2019 to 2020 we identified, on average, about 69,400 Bitcoin transactions a week ... In 2023 to 2025 the average was about 8,800, about an eighth as many.' and 'Fewer transactions does not mean fewer users.'"
+[[announcement.claims]]
+claim = "Shows addresses, not who is behind them"
+support = "What we can't tell: 'The record shows addresses, not people, so it cannot say who made these transactions or why they kept the old style.'"
+
+[[post]]
+id = "no-step-2020"
+type = "unexpected"
+priority = "essential"
+status = "initial"
+chart = "weekly.svg"
+text = """In June 2020 one popular Bitcoin program began using a newer kind of address for its leftover money. From the oldest kind, we saw no sudden move to newer ones. A slow shift could have been missed.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """In June 2020 one popular Bitcoin program began sending leftover money, like shop change, to a newer kind of address. From the original kind, we saw no jump in the share of leftovers going to newer kinds in four weeks. One program is not all software."""
+[[post.claims]]
+claim = "June 2020 Bitcoin Core began sending its own change to the newer kind; no jump in transactions from old-style addresses; one program among many"
+support = "The surprising part: 'In June 2020 Bitcoin Core, a well-known program, began sending its own change to the newer kind of address. In the four weeks from the release week, transactions from old-style addresses (the original kind) taken together, showed no detectable jump away from the old style.' and 'Bitcoin Core is one program among many, and a slow shift could be missed by this four-week comparison.'"
+
+[[post]]
+id = "two-trends"
+type = "historical-change"
+priority = "essential"
+status = "initial"
+chart = "count.svg"
+alt = """Bitcoin transactions from old-style addresses whose change could be told apart: two bars of the average number per week, about 69,400 in 2019 to 2020 and about 8,800 in 2023 to 2025."""
+text = """From 2019–20 to 2023–25, weekly Bitcoin transactions from the oldest kind of address shrank to about an eighth. Those we counted from a newer kind grew fourfold. Did the old ones switch? We can't tell.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Bitcoin transactions from the original kind of address averaged about an eighth as many a week in 2023–25 as in 2019–20. One kind of transaction from newer addresses became about four times as common. That does not show that any moved over."""
+[[post.claims]]
+claim = "Old-format two-output per week 2023-25 about an eighth of 2019-20; native SegWit two-output about four times; a backdrop, not proof of moving"
+support = "Methods and full results, Far fewer such transactions: 'They fell to about the same fraction (0.13 of their earlier weekly number).' and 'two-output transactions spending only from native SegWit single-key addresses (P2WPKH, one kind starting with bc1q) became about four times as common (4.0 times). That is a backdrop, not proof that the missing transactions moved there.'"
+
+[[post]]
+id = "fee-comparison"
+type = "implication"
+priority = "high"
+status = "initial"
+text = """Take $10 of fees on the old-style Bitcoin transactions we studied. With a newer, cheaper kind of address (a receiving code) and nothing else changed, it would have been about $6. That is only a what-if.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Take $10 of fees on the old-style Bitcoin transactions we studied. With a newer, cheaper kind of address (a receiving code) and nothing else changed, it would have been about $6. That is only a what-if. The difference is not money anyone lost."""
+[[post.claims]]
+claim = "Total fees about two fifths lower (40.4 to 43.1 percent each year) under assumed newer-kind inputs at the same fee rate; comparison not money lost"
+support = "What this means for you: 'Suppose every coin spent by old-style transactions creating two amounts in the study years had sat at a newer address starting with bc1q, taking 79 fewer units of room, with the same amounts and price per unit. Their fees in total would have been about two fifths lower each year. That is a comparison, not money anyone lost.' Methods and full results: 'Each year's total fees would then have been 40.4 to 43.1 percent lower, depending on the year.'"
+
+[[post]]
+id = "back-office"
+type = "open-question"
+priority = "high"
+status = "initial"
+text = """Who still sends Bitcoin transactions from the original kind of address? It may be a few automated systems, such as exchanges, never updated. Our study counts no operators, so it can't say.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Who still sends Bitcoin transactions from the original kind of address? It may be a few automated systems, such as exchanges, never updated. Our study counts no operators, so it can't say."""
+[[post.claims]]
+claim = "Remaining transactions may be a few automated systems never updated; no operator count, can't rule out"
+support = "The strongest counterargument: 'A handful of automated systems, such as exchanges, payment processors or mining payout services, could make most of these transactions. If their software was never updated, the change could stay old-style for years.' and 'Nothing here counts who runs what, so we cannot rule this out.'"
+
+[[post]]
+id = "share-held"
+type = "secondary-finding"
+priority = "high"
+status = "reserve"
+chart = "share.svg"
+alt = """Bar chart by year of where Bitcoin transactions from old-style addresses (starting with 1) sent what looked like their change, the part returned to the sender. In each year tested from 2019 to 2026 (2021 and 2022 were not tested), 89.1% to 95.6% went back to an old-style address; all tested years together, 94.7%."""
+text = """Bitcoin transactions can hand back change, like a shop. In 2019–20 and 2023–26, change we could spot from the oldest kind of address went to that kind about 19 times in 20. We can't see who sent it.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """Bitcoin transactions can hand back change, like a shop. In 2019–20 and 2023–26, change we could spot from the oldest kind of address went to that kind about 19 times in 20. We can't see who sent it."""
+[[post.claims]]
+claim = "Inferred change from old-style addresses went back to the same kind 19 times in 20 in 2019-20 and 2023-26; addresses not people"
+support = "The finding in one sentence: 'of 20 old-style Bitcoin transactions whose change we could tell apart, about 19 sent it back to old-style addresses'. What we can't tell: 'The record shows addresses, not people'."
+
+[[post]]
+id = "who-stays"
+type = "open-question"
+priority = "optional"
+status = "reserve"
+text = """A next question from our study of Bitcoin's original kind of address. Which activity makes up the transactions still sent from it? Mining payouts and exchange withdrawals are two candidates.
+
+https://theeconomicnode.com/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/"""
+x_text = """A next question from our study of Bitcoin's original kind of address. Which activity makes up the transactions still sent from it? Mining payouts and exchange withdrawals are two candidates."""
+[[post.claims]]
+claim = "Open question: which kinds of activity make up the remaining old-style transactions"
+support = "Next questions: 'Which kinds of activity, such as mining payouts, exchange withdrawals or long-held coins, make up the transactions that still pay from old-style addresses?'"

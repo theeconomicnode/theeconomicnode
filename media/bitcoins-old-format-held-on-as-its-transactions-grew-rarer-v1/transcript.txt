@@ -1,0 +1,87 @@
+From The Economic Node: a study, read by an AI-generated voice. Apart from this introduction and a closing note, what follows is the published text, version 1, without additions.
+
+# Bitcoin's old format held on as its transactions grew rarer
+
+Pay with a banknote and you get change. Bitcoin does the same: a transaction often hands part of the amount back to the sender, as change. In 2017 Bitcoin gained a newer kind of address (where bitcoin is received) that is cheaper to spend from. Nobody had to switch. We looked at transactions from the original kind, old-style addresses. Where did their change go?
+
+## The finding in one sentence
+
+In 2019–20 and 2023–26, of 20 old-style Bitcoin transactions whose change we could tell apart, about 19 sent it back to old-style addresses, as those transactions grew rarer by 2023–25.
+
+## In 30 seconds
+
+The change stayed old-style: old-style addresses are Bitcoin's original kind and start with a 1. Of 20 whose change we could tell apart, about 19 sent it back to old-style addresses.
+
+Far fewer such transactions: among those whose change we could tell apart, about 69,400 a week in 2019–20 and about 8,800 in 2023–25.
+
+No jump when a wallet switched: in June 2020, a popular wallet program began sending its own leftovers to newer addresses. Leftovers from old-style addresses did not jump.
+
+What it doesn't show: who made these transactions, or why. Fewer transactions does not mean fewer users. We could tell the change apart in at most one in ten.
+
+Below: both halves as charts, the software switch, and why a few machines could explain it all.
+
+## What this means for you
+
+If your wallet gives you addresses that start with a 1, it uses the old style. Nothing here estimates your own fees or says which wallet to use. Bitcoin held at old-style addresses takes more room to spend, and fees are charged for room. So, at the same price for room, it costs more to move. Suppose every coin spent by old-style transactions creating two amounts in the study years had sat at a newer address starting with bc1q, taking 79 fewer units of room, with the same amounts and price per unit. Their fees in total would have been about two fifths lower each year. That is a comparison, not money anyone lost, and it leaves out the cost of moving coins.
+
+The wider question is how an old way of doing things ends once a cheaper one exists. Think of cash. A shop may see fewer cash purchases every year. Yet almost every one that remains still gets its change in coins and notes. Unlike cash, though, Bitcoin software can give change a new format within the same transaction. An old standard can show up far less often even while it remains the norm in the transactions that still use it. That is the pattern here. The record cannot split the fall. Some of it may be switching to the newer kind. Some may be activity that simply stopped.
+
+The other half of the finding is how many of these transactions there were. In 2019 to 2020 we identified, on average, about 69,400 Bitcoin transactions a week from old-style addresses (the original kind) with change we could tell apart. In 2023 to 2025 the average was about 8,800, about an eighth as many. This count compares 2019–20 with 2023–25; the share above combines 2019–20 with 2023–26.
+
+## The surprising part: a well-known program changed its default, and no jump showed
+
+A wallet, the program that builds a person's transactions, usually picks where the change goes. So a change in well-known software looked like one way the numbers could move. In June 2020 Bitcoin Core, a well-known program, began sending its own change to the newer kind of address. In the four weeks from the release week, compared with the eight before, transactions from old-style addresses (the original kind), taken together, showed no detectable jump away from the old style. The share of their change going to newer kinds even slipped a little.
+
+That does not mean software settings never matter. Bitcoin Core is one program among many, and a slow shift could be missed by this four-week comparison.
+
+## The strongest counterargument: a few machines, not many people
+
+The old style may have lasted in a few machines rather than among many people. A handful of automated systems, such as exchanges, payment processors or mining payout services, could make most of these transactions. If their software was never updated, the change could stay old-style for years. The fall in numbers could then be those systems doing less or being retired. Nothing here counts who runs what, so we cannot rule this out.
+
+Telling these apart would take a way to sort old-style transactions by kind of activity, which we did not attempt. So the open question is who still sends from old-style addresses, and why.
+
+## How we measured, in short
+
+Take a transaction that spends only from old-style addresses and creates two amounts, say 0.05 bitcoin and 0.01347 bitcoin. Bitcoin's public record does not say which one is the change. We guess that the round amount went to someone else and that the ragged one is the change. That is an informed guess, not a certainty. Then we note which kind of address the change went to.
+
+We did this for 2019–20 and 2023–26, which gave 8.7 million transactions. Most transactions have no round amount, or two, so they are left out of the share. The full method is in Methods and full results.
+
+## What we can't tell
+
+Three limits matter most:
+
+People and reasons. The record shows addresses, not people, so it cannot say who made these transactions or why they kept the old style. Habit, the cost of changing software and simple inattention are all possible.
+
+Fewer transactions, not fewer users. The same users could simply have made fewer such transactions. The record shows the fall, not its cause.
+
+A slice, and a guess. The 19 in 20 rests on the transactions where a round amount pointed to the change: roughly 6 to 10% of old-style transactions with two amounts in the tested years, not of all Bitcoin transactions. Which amount is the change is our guess, and which way a wrong guess would tilt the result is unknown.
+
+The full list of limits is in Methods and full results.
+
+## What comes next
+
+Next questions (these feed our list of future studies):
+
+Which kinds of activity, such as mining payouts, exchange withdrawals or long-held coins, make up the transactions that still pay from old-style addresses?
+
+Did any change to a software default in Bitcoin ever move the kinds of address used on-chain by a visible step, or do formats change only as the mix of activity shifts?
+
+## Questions
+
+## What are old-style addresses?
+
+Bitcoin's original kind of address, which starts with a 1. The title calls it the old format. Newer kinds arrived from 2017. Bitcoin held at them takes less room to spend, so it costs less in fees. Old-style addresses still work, and nobody is forced to switch.
+
+## Are old-style addresses unsafe?
+
+This study does not assess security, and nothing in it is a verdict on old-style addresses. It measures which kinds of address were used and what the fee difference would have been under one assumed comparison.
+
+## Why only transactions with one round amount?
+
+Bitcoin's public record does not say which amount is the change. When exactly one of the two amounts is a round number of bitcoin, the other is a reasonable guess for the change, though not a certainty. In other transactions we cannot tell reliably, so we leave them out of the share. The count of all such transactions, change spotted or not, fell by about as much. The 19 in 20 itself covers only transactions with spotted change.
+
+## Will these numbers change?
+
+The results, through November 29, 2026, are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.
+
+That was "Bitcoin's old format held on as its transactions grew rarer", a study published by The Economic Node on December 31, 2026. You heard an AI-generated voice reading the published text, which a human editor approved. The full study, with its frozen protocol, data, code and reviews, is at theeconomicnode.com. Research, not financial advice.
