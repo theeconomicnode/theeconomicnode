@@ -1,7 +1,7 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "es",
- "translation_sha256": "f9a92e1375b927db363bc9d37e4938f671781f42f3172cf94d8f9f30d3340a91",
+ "translation_sha256": "ee664cbc032d7f2b8dd9fd09c1dbbf46aa29bef62ee7549a675b8259af53feaa",
  "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
  "round": 1,
  "reviewer": "openai",
@@ -76,5 +76,23 @@
  "could_not_verify": [
   "The exact ending of the English description in segment 2. It stops at «than just before o»; segment 8 supports «or just after» but does not verify the missing wording."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: English description is itself cut off at source ('than just before o'); nothing more to translate",
+  "F3": "rejected: the English has no gloss of spent in the description; meaning preserved",
+  "F4": "rejected: meaning preserved; 'espera ser gastada' is the English 'waiting to be spent'",
+  "F5": "rejected: meaning preserved; 'ese repunte se había desvanecido en su mayor parte' is the English 'that bump had mostly faded'",
+  "F6": "rejected: meaning preserved; 'casas de cambio' is the English 'exchanges'",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "f9a92e1375b927db363bc9d37e4938f671781f42f3172cf94d8f9f30d3340a91",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
