@@ -1,7 +1,7 @@
 {
  "page": "/questions/",
  "lang": "ja",
- "translation_sha256": "f013d1030517f8f15f9e905a21ed51ef3df98cf49893a45f1147b0cc5f93e1f7",
+ "translation_sha256": "c199b0159602f28d1be410a3c62a4d9ffd2d2158a6cec4ea37083677f376b001",
  "source_sha256": "0068bce743f9d99cf0fd1f8c7178608051fd477b27b66b18181a7aa7c589d0f7",
  "round": 1,
  "reviewer": "openai",
@@ -181,7 +181,29 @@
  "could_not_verify": [
   "Segment 17 leaves the denomination after “100” implicit. The context points to 100 BTC per coin, but the linked study's definition was not supplied for verification."
  ],
- "responses": {},
+ "responses": {
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F2": "rejected: wording preference; 独自のテスト renders 'our own tests' and meaning is preserved",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "rejected: the question is a plain rendering of 'spent less than it used to be'; the gloss for 使われる is given on the answer page; wording preference",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "rejected: 大きなコイン follows 'big coins' as used across the site; the amount-based meaning is explained in the answer; wording preference",
+  "F7": "rejected: 100ビットコイン以上のコイン matches 'coins of 100 bitcoin or more'; the 39 times figure is unchanged",
+  "F8": "rejected: wording preference; ブロックが遅い follows 'blocks are slow' and the answer explains the spacing between blocks",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "rejected: 操作 renders 'game' as used for this question title on the linked study pages; wording preference",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "rejected: 六承認 is the established term for six confirmations and the answer below explains it; wording preference",
+  "F13": "rejected: それ refers to the excess just described, as 'that mostly faded' does in the English; 2015 to 2018 and six to seven blocks are unchanged",
+  "F14": "rejected: マルチシグ is the glossary term and the question follows the English; wording preference",
+  "F15": "rejected: 中程度の大きさのコイン and 四倍 match the English 'mid-sized coins' and 'four times'; wording preference",
+  "F16": "rejected: the 57% and under-half-percent figures are unchanged; the share is that of all bitcoin as in the English",
+  "F17": "rejected: the sentence sits under the heading of these common questions, so 'them' is understood; meaning preserved",
+  "F18": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F19": "rejected: ウォレットが動いたら is the usual phrase for a wallet's coins moving; wording preference",
+  "F20": "rejected: 半減期 is the glossary term for the halving; wording preference, the card text must stay short",
+  "F21": "rejected: 当サイトは扱いません renders 'We do not study this' in the context of a question card label; wording preference"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "43cf4711820bc418d83b0b7a42cbe412785b208993c181c1c9c4f4a7a7b152f0",
@@ -192,6 +214,20 @@
     37
    ],
    "reason": "Reworded big-coins and multisig cards (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "f013d1030517f8f15f9e905a21ed51ef3df98cf49893a45f1147b0cc5f93e1f7",
+   "date": "2026-12-25",
+   "segments": 6,
+   "delta": [
+    2,
+    9,
+    13,
+    21,
+    25,
+    45
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }

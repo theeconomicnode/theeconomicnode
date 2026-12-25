@@ -1,7 +1,7 @@
 {
  "page": "/questions/multisig-by-coin-size/",
  "lang": "ja",
- "translation_sha256": "637b8de0ed3a7f0ccd046eb38abd0bb615f562e8c2beebff984cc4ebe71f4429",
+ "translation_sha256": "a30fe47ea036f45817a8945ac78c85310eeeb7909e646000e16eabcdb389b5b1",
  "source_sha256": "733e13d46b43a5eaf7dd313c61d84d7867ba8903c5a4989edeb9a022210ca4dc",
  "round": 1,
  "reviewer": "openai",
@@ -104,7 +104,18 @@
  "could_not_verify": [
   "The continuation of segment 2 after “This counts,” including what is counted and whether the missing text adds a scope condition or limitation."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: title follows the English 'bigger coins use multisig more often'; マルチシグ is the glossary term; the title limit is tight",
+  "F2": "rejected: 中程度の大きさ and 新しい種類 follow 'mid-sized' and 'newer kind'; the four-times figure is unchanged",
+  "F3": "rejected: English source text itself is cut off at source (the description ends 'This counts c'), so the rest cannot be translated",
+  "F4": "rejected: repeat of F1 on the same heading",
+  "F5": "rejected: wording preference; the definition follows the English 'waiting to be spent'",
+  "F6": "rejected: the hypothetical about one-key spends follows the English; the 2023 to 2025 gap and its reversal are stated as in the English",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "rejected: コインの大きさは誰かの資産ではなく follows 'A coin's size is not anyone's wealth'; meaning preserved",
+  "F9": "rejected: ビットコインの大きさ is contrasted with the dollar value in the same sentence as in the English; wording preference",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "78986ffb64867a332bda180e49cedc8d588138fe30c97594d4266a0e559d3ea5",
@@ -114,6 +125,16 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "637b8de0ed3a7f0ccd046eb38abd0bb615f562e8c2beebff984cc4ebe71f4429",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    9,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "ja",
- "translation_sha256": "6cb964498aec04846fffe01e479f2e2fee03f446153d831bc5559af374111ffd",
+ "translation_sha256": "8341fe2551cf4224a104385dbb9a3e3460e667f903c19d6d4869f206a7e6ad4d",
  "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
  "round": 1,
  "reviewer": "openai",
@@ -91,5 +91,27 @@
   "The English description in segment 2 is cut off after “than just before o”. Segment 8 supports the translation’s 「その直前や直後」, but the exact ending of the English description was not supplied.",
   "The Japanese title used on the linked study page was not supplied, so the proposed title in segment 13 could not be checked against that page."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 六承認 is the established term for six confirmations and the answer text explains it; wording preference and the title limit is tight",
+  "F2": "rejected: wording preference; the description follows the English and the 使われた wording is explained in the answer text",
+  "F3": "rejected: repeat of F1 on the same heading",
+  "F4": "rejected: wording preference; the definition follows the English 'waiting to be spent'",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "rejected: 誰がどれだけ待ったか and 研究では言えません follow 'how long anyone waited' and 'It does not say'; meaning preserved",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "6cb964498aec04846fffe01e479f2e2fee03f446153d831bc5559af374111ffd",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    8,
+    9,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
