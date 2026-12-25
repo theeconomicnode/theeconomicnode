@@ -1,0 +1,66 @@
+{
+ "page": "/questions/amounts-round-currency/",
+ "lang": "es",
+ "translation_sha256": "6fce7319bf57cda1a0be54ca0ca455b56741223bce335fe8565dba994eef1498",
+ "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50643,
+ "tokens_in": 11820,
+ "tokens_out": 2535,
+ "cost_usd": 0.0245,
+ "usage": {
+  "prompt_tokens": 11820,
+  "completion_tokens": 2535,
+  "total_tokens": 14355,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1811,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Solo después de aplicar las correcciones indicadas y cotejar el final de la descripción con el original completo. La descripción omite la referencia con la que se calculó el exceso de importes redondos, y el texto principal no expresa con suficiente claridad qué representan los 2.7 de cada 100.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Unos 2.7 de cada 100 más» omite «than nearby amounts would give». Los 2.7 de cada 100 son el exceso respecto de lo esperable a partir de los importes cercanos, no la frecuencia observada ni un aumento a lo largo del tiempo.",
+   "fix": "Sustituir la primera oración por: «De 2020 a noviembre de 2026, por cada 100 importes de Bitcoin inferiores a 10 000 dólares, hubo alrededor de 2.7 importes redondos en dólares más de los que cabría esperar a partir de los importes cercanos»."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "En su primera aparición, «gastada» no se explica. En español puede entenderse como usada para pagar una compra, aunque aquí solo significa que la moneda se movió.",
+   "fix": "Una moneda es una pieza separada de bitcoin que aún no se ha gastado (aquí, gastar significa mover en la cadena de bloques de Bitcoin, no necesariamente pagar)."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "La construcción «unos 2.7 de cada 100 más fueron cifras redondas en dólares, como 50 dólares, de lo que darían los importes justo por encima y por debajo» deja poco claro que 2.7 de cada 100 es una diferencia, no la frecuencia observada, y que los importes de referencia están justo por encima y por debajo de las cifras redondas.",
+   "fix": "De 2020 a noviembre de 2026, entre los importes de Bitcoin inferiores a 10 000 dólares, se observaron alrededor de 2.7 importes redondos en dólares más por cada 100 de los que cabría esperar a partir de los importes justo por encima y por debajo de esas cifras redondas, como 50 dólares. Para el euro, el yen, la libra y el yuan, el exceso fue mucho menor."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 13,
+   "problem": "El título traducido entre corchetes omite «like $50», el ejemplo concreto que aclara qué se entiende por una cifra redonda.",
+   "fix": "Mantener intacto el enlace con el título en inglés y sustituir el texto entre corchetes por «[¿Coinciden los importes de Bitcoin con cifras redondas en dólares, como 50 dólares?]»."
+  }
+ ],
+ "could_not_verify": [
+  "Segmento 2: el original termina en «Far less for eu». No se puede verificar si «Mucho menos con el euro» reproduce el alcance completo de la comparación."
+ ],
+ "responses": {}
+}
