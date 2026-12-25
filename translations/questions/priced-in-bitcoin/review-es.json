@@ -1,0 +1,73 @@
+{
+ "page": "/questions/priced-in-bitcoin/",
+ "lang": "es",
+ "translation_sha256": "c8bda1abb9c12a8beece4409e753b60e2574da9b50cecff421649b0e805f237f",
+ "source_sha256": "8c6a9c90603f79245a825538abb20894d4068ea633e8d58a5fc17900b23da7ed",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50808,
+ "tokens_in": 11824,
+ "tokens_out": 2244,
+ "cost_usd": 0.023,
+ "usage": {
+  "prompt_tokens": 11824,
+  "completion_tokens": 2244,
+  "total_tokens": 14068,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1472,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Solo después de aplicar las correcciones indicadas y cotejar la descripción con el original inglés completo. La descripción omite la comparación que sustenta el indicio, y el cuerpo confunde los incrementos usados para evaluar el redondeo con intervalos de importes.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Solo un indicio débil, con importes de menos de 100 dólares en 2025» conserva la muestra y el periodo, pero omite el hallazgo: las cifras redondas en dólares fueron más comunes que las del grupo de comparación. El inglés se corta en «round fig»; la corrección propuesta reconstruye la comparación a partir del segmento 8.",
+   "fix": "La cadena de bloques no permite saber en qué moneda se fija un precio. Solo hay un indicio débil: en 2025, entre los importes de menos de 100 dólares, las cifras redondas en dólares fueron más comunes que las cifras redondas en bitcoin con incrementos grandes, pero no más comunes que las cifras redondas en bitcoin con incrementos pequeños."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "«Espera ser gastada» no aclara en el primer uso que «gastarse» significa moverse en la cadena, no necesariamente realizar un pago. La definición puede leerse como si la moneda estuviera destinada a una compra.",
+   "fix": "Una moneda es una pieza separada de bitcoin pendiente de gastarse (es decir, de moverse en la cadena, no necesariamente como pago)."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "«Tramos grandes de bitcoin» y «tramos pequeños» sugieren intervalos de importes. El hallazgo compara la frecuencia de las cifras redondas en dólares con la de las cifras redondas en bitcoin según se usen incrementos grandes o pequeños.",
+   "fix": "En 2025, entre los importes de menos de 100 dólares, las cifras redondas en dólares fueron más comunes que las cifras redondas en bitcoin con incrementos grandes, pero no más comunes que las cifras redondas en bitcoin con incrementos pequeños."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "«No es un recuento limpio» puede sugerir un problema con la calidad de los datos. La limitación es que las pruebas se construyeron de forma distinta y, por tanto, sus recuentos no son directamente comparables.",
+   "fix": "Las dos pruebas se construyeron de forma distinta, así que sus recuentos no son directamente comparables."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "«La de los tramos grandes de bitcoin» y «la de los tramos pequeños» hacen pensar que las pruebas se hicieron con grupos de importes de distinto tamaño, cuando la diferencia está en los incrementos usados para evaluar el redondeo.",
+   "fix": "En 2025, la prueba del dólar superó a la prueba con incrementos grandes en bitcoin, pero no a la prueba con incrementos pequeños."
+  }
+ ],
+ "could_not_verify": [
+  "El final de la descripción inglesa del segmento 2, truncado después de «round fig», incluido si menciona allí la salvedad sobre los incrementos pequeños."
+ ],
+ "responses": {}
+}

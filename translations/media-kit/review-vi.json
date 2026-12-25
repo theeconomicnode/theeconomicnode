@@ -1,0 +1,537 @@
+{
+ "page": "/media-kit/",
+ "lang": "vi",
+ "translation_sha256": "2c335406e39b82899be2c96aa0b055519055de6ae6eeff0da4bfabb06957c874",
+ "source_sha256": "9c8cc85697b53b1dd808c57b4b8b07751d4a27f9be8378df0137e363770224d7",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 137901,
+ "tokens_in": 36425,
+ "tokens_out": 17304,
+ "cost_usd": 0.1229,
+ "usage": {
+  "prompt_tokens": 36425,
+  "completion_tokens": 17304,
+  "total_tokens": 53729,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6901,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Vietnamese translation changes several findings or disclosures as written: it blurs assigned fees with fees borne, loses the unit or comparison behind some figures, and turns a record of which test plans were timestamped into a claim that all were. Several chart captions and alt texts also need wording that makes the measured quantity clear when read on their own.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Dành cho nhà báo” omits writers. “Kèm điều kiện” sounds like conditions on access or use rather than qualifications on the findings, and “dùng tự do” can imply unrestricted use rather than use free of charge.",
+   "fix": "Dành cho nhà báo và người viết: các phát hiện chính của chúng tôi về kinh tế học Bitcoin, kèm những lưu ý về cách hiểu các phát hiện đó; biểu đồ có thể sử dụng miễn phí; cách ghi công, trích dẫn và liên hệ báo chí."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Coin nhỏ gánh phí” reads as small coins bearing the fees, not having a share of fees assigned to them. This is also the first use of “coin” on the page, with no explanation that it means a separate piece of bitcoin.",
+   "fix": "Replace only the bracketed translation with “[Trên Bitcoin, các coin (từng phần bitcoin riêng biệt) có giá trị nhỏ được phân bổ tỷ trọng phí lớn hơn nhiều so với tỷ trọng giá trị mà chúng chiếm]”."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Trong năm năm được kiểm tra, 2018–25” can present 2018–25 as the five-year period itself. The result is for five tested years within that span.",
+   "fix": "<b>Phát hiện.</b> Trên Bitcoin, trong năm năm được kiểm tra thuộc giai đoạn 2018–25, tỷ trọng phí được quy cho các coin dưới 0,01 bitcoin gấp khoảng 60 đến 140 lần tỷ trọng của các coin đó trong tổng lượng bitcoin."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 19,
+   "problem": "In the standalone alt text, “các coin … mang khoảng 12% đến 57% tổng phí” does not clearly distinguish fees attributed to these coins from fees they actually bore.",
+   "fix": "Trên Bitcoin, trong mỗi năm tính từ 2015 đến ngày 20 tháng 12 năm 2026, các coin dưới 0,01 bitcoin chiếm chưa đến nửa phần trăm tổng lượng bitcoin, nhưng phần phí được quy cho nhóm này chiếm khoảng 12% đến 57% tổng phí. Coin không phải là chủ sở hữu."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Mang khoảng 12% đến 57% tổng phí” is unclear about whether the chart allocates fees to coins or shows who bore them.",
+   "fix": "Trên Bitcoin, trong mỗi năm tính từ 2015 đến ngày 20 tháng 12 năm 2026, các coin dưới 0,01 bitcoin chiếm chưa đến nửa phần trăm tổng lượng bitcoin, nhưng phần phí được quy cho nhóm này chiếm khoảng 12% đến 57% tổng phí. Coin không phải là chủ sở hữu."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Tỷ lệ tổng phí Bitcoin do các coin … mang” reads as fees borne by coins. The chart compares the share of fees allocated to the group with the share of bitcoin in that group.",
+   "fix": "Trong mỗi năm tính từ 2015 đến ngày 20 tháng 12 năm 2026: tỷ trọng phí trên mạng Bitcoin được quy cho các coin dưới 0,01 bitcoin và tỷ trọng của nhóm coin này trong tổng lượng bitcoin. Coin lớn hơn được quy phần lớn hơn trong mỗi khoản phí. Coin không phải là chủ sở hữu."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Tỷ lệ tổng phí Bitcoin do các coin … mang” obscures the allocation being plotted and can be read as fees borne by coins.",
+   "fix": "Trong mỗi năm tính từ 2015 đến ngày 20 tháng 12 năm 2026: tỷ trọng phí trên mạng Bitcoin được quy cho các coin dưới 0,01 bitcoin và tỷ trọng của nhóm coin này trong tổng lượng bitcoin. Coin lớn hơn được quy phần lớn hơn trong mỗi khoản phí. Coin không phải là chủ sở hữu."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Khóa yêu cầu nhiều khóa hơn” changes the question from how many keys are associated with the lock to how many keys are required to open it.",
+   "fix": "Replace only the bracketed translation with “[Các coin Bitcoin lớn hơn có cơ chế khóa ghi nhiều khóa mật mã hơn không?]”."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Cao hơn bốn lần” does not unambiguously mean more than four times as often. “Có khóa” reports actual presence rather than what was visible, and “bị che giấu” suggests deliberate concealment. This is also the first use of “chi tiêu,” without the required distinction from making a payment.",
+   "fix": "Trên Bitcoin, trong giai đoạn 2017–25, ở các coin cỡ vừa được chi tiêu riêng lẻ (tức được chuyển đi, không nhất thiết trả cho ai), tần suất quan sát thấy cơ chế khóa ghi nhiều khóa mật mã gấp hơn bốn lần tần suất tương ứng ở các coin rất nhỏ; một số cơ chế khóa có thể không hiện ra trong dữ liệu."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "“Có khóa … thường xuyên hơn bốn lần” blurs both the observed-versus-actual distinction and the strict frequency ratio. “Một số” also leaves open whether the hidden things are coins, keys, or locks.",
+   "fix": "<b>Phát hiện.</b> Trên Bitcoin, trong giai đoạn 2017–25, ở các coin cỡ vừa được chi tiêu riêng lẻ, tần suất quan sát thấy cơ chế khóa ghi nhiều khóa mật mã gấp hơn bốn lần tần suất tương ứng ở các coin rất nhỏ; một số cơ chế khóa có thể không hiện ra trong dữ liệu."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Kích cỡ của một coin không phải là tài sản của bất kỳ ai” can read as a denial of ownership. The limitation is that the size of a coin does not tell us anyone’s wealth.",
+   "fix": "<b>Điều nghiên cứu không cho thấy.</b> Kích cỡ của một coin không cho biết ai đó có bao nhiêu tài sản, và cơ chế khóa của coin đó không phải là thước đo mức độ an toàn của nó."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 39,
+   "problem": "The percentages followed by “có khóa chỉ định nhiều khóa” read as proportions that actually had such locks. They are proportions for which a lock naming several keys was visible.",
+   "fix": "Mỗi giai đoạn trong ba giai đoạn có hai cột. Tỷ lệ quan sát thấy cơ chế khóa ghi nhiều khóa mật mã lần lượt là 5,0%, 4,1% và 0,5% ở các coin rất nhỏ, và 21,0%, 23,7% và 11,1% ở các coin cỡ vừa. Trong giai đoạn cuối, một số cơ chế khóa không hiện ra trong dữ liệu."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“Hiếm khi có khóa” converts visibility into actual presence. “Có thường xuyên hơn bốn lần” does not clearly express a ratio strictly greater than four, and “che khuất một số” does not identify what may be hidden.",
+   "fix": "Trên Bitcoin, hiếm khi quan sát thấy cơ chế khóa ghi nhiều khóa mật mã ở các coin rất nhỏ. Từ năm 2017 đến năm 2025, tần suất quan sát thấy cơ chế đó ở các coin cỡ vừa gấp hơn bốn lần. Một định dạng mới hơn có thể khiến một số cơ chế khóa không hiện ra trong dữ liệu."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 46,
+   "problem": "Read on its own, “bitcoin có được chi tiêu” naturally asks about paying for things, not about bitcoin moving on the chain.",
+   "fix": "Replace only the bracketed translation with “[Sau một giờ, bitcoin có được chi tiêu (tức được chuyển đi, không nhất thiết để thanh toán) thường xuyên hơn bình thường không?]”."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“Mức tăng đó” can mean growth over time. The English refers to the excess over the expected count at about one hour after arrival.",
+   "fix": "Trong bốn năm kể từ năm 2015, số coin được chi tiêu trên Bitcoin vào khoảng một giờ sau khi xuất hiện cao hơn mức dự kiến; đến năm 2025, phần vượt mức dự kiến này chỉ còn lại một phần nhỏ."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“Sau khi đến trong bốn năm từ 2015” attaches the four-year window to arrival, rather than placing the finding in those four years. “Mức tăng” also obscures the comparison with the expected count.",
+   "fix": "<b>Phát hiện.</b> Trong bốn năm kể từ năm 2015, số coin được chi tiêu trên Bitcoin vào khoảng một giờ sau khi xuất hiện cao hơn mức dự kiến; đến năm 2025, phần vượt mức dự kiến này chỉ còn lại một phần nhỏ."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 53,
+   "problem": "In the standalone alt text, “được chi tiêu một giờ sau khi đến” sounds like purchases an hour after arrival at an unspecified destination. The bars compare counts of coins moved at neighboring ages.",
+   "fix": "Mỗi năm từ 2015 đến 2025 có một cột. Cột cao nghĩa là số coin được chi tiêu (tức được chuyển đi) trên Bitcoin đúng một giờ sau khi xuất hiện cao hơn nhiều so với số coin được chuyển đi ngay trước hoặc ngay sau mốc đó. Bốn cột đầu cao. Ba cột cuối rất thấp, cho thấy phần lớn chênh lệch đã biến mất."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 54,
+   "problem": "The standalone “được chi tiêu … sau khi đến” leaves both the meaning of “chi tiêu” and what the coins arrived in unclear. The comparison is between counts of coin movements around the one-hour mark.",
+   "fix": "Từ năm 2015 đến năm 2018, trên Bitcoin, số coin được chi tiêu (tức được chuyển đi) khoảng một giờ sau khi xuất hiện cao hơn số coin được chuyển đi ngay trước hoặc ngay sau mốc đó. Vài năm sau, phần lớn chênh lệch này đã biến mất."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“Việc chi tiêu Bitcoin từng tăng lên một giờ sau khi coin đến” can read as increased purchases, and “Nó phần lớn thấp hơn” leaves the reader guessing what fell. The line tracks the excess at the one-hour mark.",
+   "fix": "Trên Bitcoin, số coin được chuyển đi từng tăng lên ở mốc một giờ sau khi chúng xuất hiện. Đường biểu diễn theo tháng cho thấy phần tăng này giảm dần từ năm 2015 cho đến khi gần như biến mất. Phần tăng này thường thấp hơn sau tháng 11 năm 2018, mốc được đánh dấu bằng một đường đứt nét."
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 57,
+   "problem": "“Mức chi tiêu thêm” suggests additional expenditure, “sáu đến bảy khối tuổi” does not explain the age being measured, and “bước giảm đơn khớp nhất” obscures that November 2018 is the best fit for a one-step model, not an established break date.",
+   "fix": "Từ năm 2015 đến năm 2026, số coin trên Bitcoin được chi tiêu (tức được chuyển đi) khi đã qua sáu đến bảy khối kể từ lúc xuất hiện ngày càng ít vượt mức dự kiến. Khi khớp dữ liệu theo tháng bằng một mô hình chỉ có một bước giảm, tháng 11 năm 2018 là thời điểm khớp nhất cho bước giảm đó."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 65,
+   "problem": "“Chúng tôi thấy rõ đô la” is not a clear description of the finding. “Mức các khoản ngay trên và ngay dưới cho thấy” obscures that those neighboring values supply the expected count against which the excess of about 2.7 is measured.",
+   "fix": "Kết quả cho thấy rõ các mốc tròn theo đô la Mỹ: cứ 100 số tiền bằng bitcoin có giá trị dưới 10.000 đô la, có thêm khoảng 2,7 số tiền trùng với một mốc tròn như 50 đô la, so với số dự kiến tính từ các giá trị ngay trên và ngay dưới mốc đó."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Các khoản bên cạnh” does not identify the comparison as slightly higher and lower monetary values. “Các khoản Bitcoin … rơi vào số tiền” also makes it hard to tell that these are observed amounts, not payments.",
+   "fix": "<b>Phát hiện.</b> Kể từ năm 2020, trong các số tiền bằng bitcoin có giá trị dưới 10.000 đô la Mỹ, các mốc tròn theo đô la xuất hiện thường xuyên hơn các giá trị ngay trên và ngay dưới những mốc đó; các mốc tròn theo euro, yên, bảng Anh và nhân dân tệ ít phổ biến hơn nhiều."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 69,
+   "problem": "“Các khoản tròn theo đô la cao hơn các khoản lân cận 2,57 trên mỗi 100” reads as a difference in monetary value. The figure is an excess count per 100 amounts.",
+   "fix": "Biểu đồ cột từ năm 2023 đến tháng 11 năm 2026, chỉ tính các số tiền bằng bitcoin có giá trị dưới 10.000 đô la Mỹ. Trên mỗi 100 số tiền, số trùng mốc tròn theo đô la cao hơn mức dự kiến từ các giá trị lân cận là 2,57. Mức chênh lệch tương ứng là 0,19 với euro, 0,15 với nhân dân tệ (quá nhỏ để có thể chắc chắn), −0,01 với yên và −0,09 với bảng Anh; hai mức âm cho thấy không có phần vượt nào."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 75,
+   "problem": "“Đường tròn theo đô la” and “Đường tròn theo euro” mean circular lines in Vietnamese. The lines show how much more often amounts matched round values in each currency.",
+   "fix": "Biểu đồ theo năm của các số tiền bằng bitcoin có giá trị dưới 10.000 đô la Mỹ, từ năm 2020 đến tháng 11 năm 2026. Đường biểu diễn phần vượt ở các mốc tròn theo đô la nằm rõ rệt trên mức 0 mỗi năm, với mức từ 1,9 đến 3,2 trên mỗi 100 số tiền. Đường tương ứng với các mốc tròn theo euro luôn dưới 0,4; các điểm từ năm 2020 đến năm 2022 quá thiếu ổn định để tin cậy."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 76,
+   "problem": "“Các khoản … nghiêng về” and especially “được nghiêng về” make an observed frequency sound like a preference without making the measured comparison clear.",
+   "fix": "Trong từng năm kể từ 2020, các số tiền bằng bitcoin có giá trị dưới 10.000 đô la Mỹ trùng với các mốc tròn theo đô la thường xuyên hơn so với các giá trị ngay trên hoặc ngay dưới các mốc đó. Mức chênh lệch tương ứng ở các mốc tròn theo euro nhỏ hơn nhiều."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 78,
+   "problem": "“Mức ngẫu nhiên đơn thuần cho, nhiều nhất 0,06 dôi ra trên mỗi 100” does not tell the reader what is in excess or what is counted per 100. The following currency values inherit that ambiguity.",
+   "fix": "Biểu đồ chấm về các số tiền bằng bitcoin, từ năm 2023 đến tháng 11 năm 2026. Mười sáu đồng tiền giả định cho thấy riêng yếu tố ngẫu nhiên có thể tạo ra mức vượt không quá 0,06 số tiền trùng mốc tròn trên mỗi 100 số tiền. Mức vượt của euro cao hơn nhiều, ở 0,19. Nhân dân tệ và yên nằm trong phạm vi do ngẫu nhiên tạo ra; bảng Anh nằm dưới phạm vi đó."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 79,
+   "problem": "“Các khoản ở số tiền tròn theo euro cao hơn cả 16 loại tiền” compares monetary amounts with currencies. The result is that the excess of round euro amounts exceeded the corresponding excess for each of the 16 controls. This is also the first unglossed use of “chuỗi.”",
+   "fix": "Trên chuỗi khối Bitcoin (sổ ghi giao dịch công khai của mạng), mức vượt ở các mốc tròn theo euro cao hơn mức tương ứng của cả 16 đồng tiền giả định khi áp dụng cùng một phép thử. Các mốc tròn theo nhân dân tệ, yên và bảng Anh không vượt cả 16 đồng tiền giả định."
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 85,
+   "problem": "“Làm nó chậm lại” leaves the object of the action unclear in the Vietnamese title when read on its own.",
+   "fix": "Replace only the bracketed translation with “[Các thợ đào Bitcoin có thể phối hợp làm chậm mạng Bitcoin. Họ có làm vậy không?]”."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Ngày cuối … nằm trong vòng 2% so với xu hướng của nó” assigns the percentage to the day rather than the measurement on that day. “Trừ cùng phép so sánh từ giữa chu kỳ” also fails to say that the corresponding mid-period difference was subtracted.",
+   "fix": "Các thợ đào có chung động cơ này, và động cơ đó lặp lại hai tuần một lần. Tuy vậy, qua 470 chu kỳ đủ điều kiện kể từ tháng 12 năm 2009, mức đo vào ngày cuối trước khi điều chỉnh độ khó lệch trung bình không quá 2% so với xu hướng trong mỗi nửa bộ dữ liệu, sau khi trừ đi chênh lệch tính theo cùng cách ở giữa chu kỳ (−0,8% ở một nửa, +1,6% ở nửa kia)."
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 89,
+   "problem": "“Thời gian khối” is too opaque to distinguish the observed time between blocks from the time written on each block. The finding concerns both measures separately.",
+   "fix": "<b>Phát hiện.</b> Trong 235 chu kỳ hai tuần của Bitcoin, số liệu trung bình toàn mạng không cho thấy một mẫu hình nào đủ lớn để đáng kể, dù xét khoảng thời gian giữa các khối hay thời điểm ghi trên các khối."
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 90,
+   "problem": "“Một thợ đào hoặc nhóm thợ đào hành động một mình” can read as a single person acting alone, making the qualification about an independently acting group unclear.",
+   "fix": "<b>Điều nghiên cứu không cho thấy.</b> Nghiên cứu không thể loại trừ khả năng một thợ đào hoặc một nhóm thợ đào hành động độc lập với những thợ đào khác. Nghiên cứu cũng không thể loại trừ các tác động nhỏ hơn mức mà chúng tôi đã xác định trước là đủ lớn để đáng kể."
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 92,
+   "problem": "“Ngày 14 chậm hơn” makes the day itself the thing that slowed. The figure refers to how slowly blocks arrived on day 14, on average.",
+   "fix": "Các khối (các lô thanh toán của Bitcoin) xuất hiện chậm hơn một chút vào cuối mỗi chu kỳ hai tuần: tính trung bình, các khối xuất hiện chậm hơn bình thường 1,4% vào ngày thứ 14, chậm nhất trong 14 ngày. Đường đứt nét chỉ giúp hình dung độ lớn của chênh lệch."
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 95,
+   "problem": "“Được ghi ngày muộn” means a late date was recorded. The figure in seconds is about the time written on the closing block, not its calendar date or the time the block arrived.",
+   "fix": "Biểu đồ cột. Dấu thời gian ghi trên khối cuối của mỗi chu kỳ hai tuần muộn trung bình 35 giây đến hết năm 2012, 73 giây từ năm 2013 đến năm 2017, 32 giây từ năm 2018 đến năm 2021 và 131 giây từ năm 2022 đến năm 2026. Đường đứt nét ở 600 giây cho biết mức chênh lệch nào mới đủ lớn để đáng kể. Mọi cột đều thấp hơn mức đó nhiều."
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 96,
+   "problem": "“Được ghi ngày muộn trung bình 32 đến 131 giây” confuses a calendar date with the recorded time. The averages are also for the groups of years represented by the bars.",
+   "fix": "Mỗi cột là một nhóm năm. Một khối là một lô thanh toán; dấu thời gian ghi trên khối cuối của mỗi chu kỳ hai tuần muộn trung bình từ 32 đến 131 giây, tùy nhóm năm. Mức chênh lệch này quá nhỏ để đáng kể."
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 104,
+   "problem": "“Mức phí điển hình (trung vị)” can mean the median total fee. The 36% figure and the 21% to 46% range are for the median fee rate, not the fee amount.",
+   "fix": "Từ năm 2016 đến năm 2024, khi các khối xuất hiện chậm hơn 10%, mức phí trên mỗi đơn vị không gian khối điển hình (trung vị) cao hơn khoảng 36%, với khoảng dao động từ 21% đến 46%."
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 106,
+   "problem": "“Giữ lại không gian khối” can mean reserving space rather than withholding it from use, and “các tổng này” does not clearly identify the aggregate data that might miss the behavior.",
+   "fix": "<b>Điều nghiên cứu không cho thấy.</b> Chúng tôi không thể khẳng định rằng không có thợ đào nào chủ động hạn chế lượng không gian khối được cung cấp. Nếu một nhóm làm vậy, các số liệu tổng hợp này có thể không cho thấy điều đó."
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 108,
+   "problem": "“Khi mỗi ngày ít hơn 10%” drops what was 10% lower: the number of blocks per day. “Mỗi đơn vị không gian” should also make clear that the fee denominator is block space.",
+   "fix": "Bitcoin thêm một khối, tức một lô giao dịch, khoảng mười phút một lần. Các cột cho thấy khi số khối mỗi ngày ít hơn 10%, mức phí điển hình trên mỗi đơn vị không gian khối cao hơn khoảng 36%."
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 109,
+   "problem": "“Khi mỗi ngày ít hơn 10%” leaves the 10% without a referent in the caption. It is a reduction in blocks per day, not in the duration of a day or in fees.",
+   "fix": "Bitcoin thêm một lô giao dịch (một khối) khoảng mười phút một lần. Khi số khối mỗi ngày ít hơn 10%, mức phí điển hình trên mỗi đơn vị không gian khối cao hơn khoảng 36%."
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 114,
+   "problem": "“Các chu kỳ hai tuần thực tế chạy cao hơn nhiều và thấp hơn nhiều” leaves the reader comparing periods themselves with a daily block count. The line shows actual blocks per day within those periods.",
+   "fix": "Quy tắc của Bitcoin đặt mục tiêu duy trì 144 khối (lô giao dịch) mỗi ngày. Đường biểu diễn cho thấy số khối mỗi ngày trong các chu kỳ hai tuần thực tế có lúc cao hơn nhiều và có lúc thấp hơn nhiều so với mục tiêu đó."
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 115,
+   "problem": "“Các chu kỳ hai tuần thực tế trôi cao hơn và thấp hơn nhiều” does not say what varied above and below 144. It was the number of blocks per day, not the length of the periods.",
+   "fix": "Quy tắc của Bitcoin đặt mục tiêu duy trì 144 lô giao dịch (khối) mỗi ngày, nhưng số khối mỗi ngày trong các chu kỳ hai tuần thực tế có lúc cao hơn nhiều và có lúc thấp hơn nhiều so với mục tiêu đó."
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 121,
+   "problem": "“Trong những năm đó” removes the 2014–25 scope from the Vietnamese title. “Gần đây ít hơn” can mean large coins are now spent less, or less than small coins, rather than that the gap narrowed. The title also says “coin” without naming Bitcoin.",
+   "fix": "Replace only the bracketed translation with “[Trong giai đoạn 2014–25, các coin Bitcoin lớn được chi tiêu (tức được chuyển đi) thường xuyên hơn các coin nhỏ, nhưng gần đây chênh lệch đã thu hẹp]”."
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 123,
+   "problem": "“Vẽ một đường qua cả tám cỡ” sounds like connecting eight points, and “với cùng lượng bitcoin” can sound like the groups contained identical amounts. The comparison uses a line across all eight groups and normalizes each group’s frequency by the amount of bitcoin in it.",
+   "fix": "Khi dùng một đường xu hướng chung cho cả tám nhóm kích cỡ và tính tần suất trên mỗi bitcoin có trong từng nhóm, bitcoin trong các coin lớn nhất được chi tiêu thường xuyên gấp khoảng 54 lần bitcoin trong các coin nhỏ nhất trong giai đoạn 2014–19, gấp 38 lần trong 2020–22 và gấp 6,5 lần trong 2023–25."
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“Thường xuyên hơn trên mỗi bitcoin” leaves out that the denominator is the bitcoin in each size group, not a count of whole bitcoins individually observed to move.",
+   "fix": "Biểu đồ màu, mỗi năm từ 2014 đến 2025 có một hàng, cộng thêm một hàng cho phần năm 2026 đã có dữ liệu; mỗi nhóm kích cỡ coin có một cột. Màu càng đậm thì tần suất chi tiêu tính trên mỗi bitcoin có trong nhóm càng cao. Nhóm coin lớn nhất (từ 100 bitcoin trở lên) có màu đậm nhất trong hầu hết các năm, đạt đỉnh 106,8 lần vào năm 2022."
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 133,
+   "problem": "“Coin lớn và nhỏ gần nhau hơn” leaves the standalone alt text unclear about what moved closer together. The plotted values are annual spending frequencies, not coin sizes.",
+   "fix": "Biểu đồ chấm thể hiện số lần chi tiêu mỗi năm theo từng nhóm trong tám nhóm kích cỡ coin, qua ba giai đoạn; trong 2023–25, tần suất của các nhóm coin lớn và nhỏ gần nhau hơn nhiều."
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 134,
+   "problem": "“Với tốc độ gần nhau hơn” can refer to how fast a transfer happens. The chart shows how often coins were spent. “Coin là bitcoin” also fails to distinguish a separate piece of bitcoin from bitcoin in general.",
+   "fix": "Một coin là một phần bitcoin riêng biệt chưa được chi tiêu, tức chưa được chuyển đi. Xét cả tám nhóm kích cỡ, đến giai đoạn 2023–25, tần suất chi tiêu của các nhóm coin lớn và nhỏ đã gần nhau hơn nhiều. Biểu đồ đếm coin, không đếm người."
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 136,
+   "problem": "“Trên mỗi bitcoin” does not identify the amount in each size group as the denominator. “Các đường hội tụ” can also imply the rates meet, although the listed values remain distinct.",
+   "fix": "Biểu đồ đường nối qua ba giai đoạn, thể hiện số lần chi tiêu mỗi năm của từng nhóm kích cỡ coin, tính trên mỗi bitcoin có trong nhóm. Nhóm coin từ 100 bitcoin trở lên: 43,7; 74,4; 16,8. Nhóm coin nhỏ nhất: 0,66; 0,65; 1,95. Các đường xích lại gần nhau trong 2023–25."
+  },
+  {
+   "id": "F47",
+   "severity": "critical",
+   "segment": 137,
+   "problem": "“Tính theo từng bitcoin” suggests following individual whole bitcoins. The 44 and 17 are annual frequencies compared on an equal-amount-of-bitcoin basis.",
+   "fix": "Trên Bitcoin, khi so sánh trên cùng một lượng bitcoin, tần suất chi tiêu của các coin lớn nhất giảm từ 44 xuống 17 lần mỗi năm trong mười hai năm, trong khi tần suất của các coin nhỏ nhất tăng."
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 139,
+   "problem": "“Tổng mức chi tiêu của coin lớn” reads as expenditure by coins. The chart attributes recorded movements to coin groups, not purchases or expenditure by an owner.",
+   "fix": "Ba cột so sánh ba giai đoạn. Các coin lớn nhất chiếm hơn một nửa tổng hoạt động chuyển đi ghi nhận ở nhóm coin lớn trong 2020–22, và chiếm tỷ trọng thấp hơn nhiều trong hai giai đoạn còn lại. Biểu đồ nói về coin, không phải người."
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 140,
+   "problem": "“Coin là bitcoin” omits the distinction between a separate piece and bitcoin in general. “Mức chi tiêu của coin lớn” suggests expenditure rather than coin movement.",
+   "fix": "Một coin là một phần bitcoin riêng biệt chưa được chi tiêu, tức chưa được chuyển đi. Trong 2020–22, các coin lớn nhất chiếm hơn một nửa tổng hoạt động chuyển đi ghi nhận ở nhóm coin lớn, và chúng được chuyển đi chưa đầy một ngày sau khi được tạo. Biểu đồ đếm coin, không đếm người."
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 142,
+   "problem": "“Chúng tôi giữ 2026 lại cho đến cuối công việc” fails to say that the 2026 data were set aside and only examined at the end. The standalone text also leaves “18,0” without its explicit annual unit.",
+   "fix": "Biểu đồ thể hiện tần suất chi tiêu hằng năm của các coin lớn nhất trên Bitcoin (từ 100 bitcoin trở lên), so sánh trên cùng một lượng bitcoin. Số liệu năm 2026 đến ngày 8 tháng 12 là 18,0 lần mỗi năm, gần mức 16,8 của giai đoạn 2023–25. Chúng tôi để riêng dữ liệu năm 2026 và chỉ xem xét khi công việc đã đến giai đoạn cuối."
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 143,
+   "problem": "“Xem 2026 sau cùng, đến đầu tháng Mười Hai” can place the early-December cutoff on the review rather than the data. “Ba năm gần nhất” can include 2026, whereas the comparison is with the preceding three years.",
+   "fix": "Khi xét sau cùng dữ liệu năm 2026, chỉ tính đến đầu tháng mười hai, các coin lớn nhất được chi tiêu khoảng 18 lần mỗi năm, gần với mức của ba năm liền trước."
+  },
+  {
+   "id": "F52",
+   "severity": "major",
+   "segment": 149,
+   "problem": "The standalone title “Bitcoin được chi tiêu nhiều hơn hay ít hơn” can be read as a question about purchases. The study title is about bitcoin movement.",
+   "fix": "Replace only the bracketed translation with “[So với trước đây, bitcoin được chi tiêu (tức được chuyển đi, không nhất thiết để thanh toán) nhiều hơn hay ít hơn?]”."
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 152,
+   "problem": "“+0,18 mỗi năm mỗi coin” drops the event unit: this is +0.18 spends per coin per year, not an amount of bitcoin. “Sats” is also introduced without its required definition.",
+   "fix": "Các coin nhỏ được chi tiêu thường xuyên hơn: trong 2023–25, các coin từ 1.000 sats (mỗi sat là một phần trăm triệu của một bitcoin) đến dưới 0,01 BTC được chi tiêu thường xuyên hơn các coin cùng tuổi trong 2013–16, với khoảng một lần chuyển đi nhiều hơn mỗi năm trên mỗi năm hoặc sáu coin (+0,18 lần mỗi năm trên mỗi coin, trong khoảng từ +0,10 đến +0,28)."
+  },
+  {
+   "id": "F54",
+   "severity": "critical",
+   "segment": 156,
+   "problem": "“Các coin … nằm trên số không” makes the coins, not the difference in annual frequency, the quantity above zero. “+0,18 mỗi năm mỗi coin” also omits that the unit is additional spends.",
+   "fix": "Biểu đồ đường từ năm 2014 đến năm 2026 cho thấy, theo từng nhóm kích cỡ, mỗi coin được chi tiêu nhiều hơn bao nhiêu lần mỗi năm so với coin cùng tuổi trong 2013–16. Với các coin dưới 0,01 bitcoin, chênh lệch này lớn hơn 0 từ năm 2018 và vào khoảng +0,18 lần mỗi năm trên mỗi coin trong 2023–25; với các coin lớn hơn, chênh lệch ở gần hoặc dưới 0."
+  },
+  {
+   "id": "F55",
+   "severity": "critical",
+   "segment": 157,
+   "problem": "“Được chi tiêu nhiều hơn” can mean that a larger amount of bitcoin was spent. The same-age comparison is about frequency.",
+   "fix": "Hãy xét các coin cùng một độ tuổi, chẳng hạn bốn năm tuổi. Hiện nay, các coin bốn năm tuổi có giá trị dưới một phần trăm của một bitcoin được chi tiêu thường xuyên hơn các coin cùng độ tuổi trong 2013–16."
+  },
+  {
+   "id": "F56",
+   "severity": "critical",
+   "segment": 162,
+   "problem": "“Trong mỗi 100 bitcoin hiện có” can put today’s supply in the denominator of the historical figures. The comparison is per 100 bitcoin in existence in the respective periods.",
+   "fix": "Biểu đồ đường đi xuống, từ năm 2012 đến năm 2026. Cứ 100 bitcoin tồn tại trong giai đoạn 2016–17 thì gần 100 bitcoin được chi tiêu trong một năm; mức tương ứng trong 2023–25 là khoảng 67 bitcoin. Các coin lâu năm hơn giải thích một phần chênh lệch. Chỉ tính coin."
+  },
+  {
+   "id": "F57",
+   "severity": "critical",
+   "segment": 165,
+   "problem": "“Thang nhảy mười lần ở mỗi đường lưới” can mean ten jumps at each gridline rather than a tenfold change between neighboring gridlines.",
+   "fix": "Replace “trên thang nhảy mười lần ở mỗi đường lưới” with “trên thang mà giá trị ở mỗi vạch lưới cao hơn gấp mười lần giá trị ở vạch ngay dưới”."
+  },
+  {
+   "id": "F58",
+   "severity": "critical",
+   "segment": 174,
+   "problem": "“Tròn đến 1.000 sats” suggests amounts rounded to 1,000 sats, or amounts equal to 1,000 sats. The percentages are shares of amounts that already fall on multiples of 1,000 sats.",
+   "fix": "Tỷ lệ này đã giảm: tính theo từng năm, tỷ lệ số tiền bằng bitcoin là bội số của 1.000 sats đạt trung bình 21,5% trong 2015–19 và 6,7% trong 2022–26."
+  },
+  {
+   "id": "F59",
+   "severity": "critical",
+   "segment": 175,
+   "problem": "“Cũng thường tròn theo bitcoin như vậy” can read as merely saying both patterns were common. “Just as often” explicitly compares their frequencies as equal.",
+   "fix": "<b>Phát hiện.</b> Năm 2025, các coin nhỏ (dưới 100 đô la) thường có giá trị bằng một số nguyên đô la, nhưng cũng trùng với các mốc tròn theo bitcoin với tần suất ngang nhau."
+  },
+  {
+   "id": "F60",
+   "severity": "major",
+   "segment": 179,
+   "problem": "“Giá trị đô la gọn gàng,” “bước bitcoin thô” and “bước mịn” do not tell a reader what is counted or that the bitcoin comparison uses wider and narrower spacing between round-value marks.",
+   "fix": "Trong năm gần nhất có đủ dữ liệu cả năm, số tiền trùng mốc tròn theo đô la xuất hiện thường xuyên hơn số tiền trùng các mốc theo bitcoin cách nhau xa hơn, nhưng ít thường xuyên hơn số tiền trùng các mốc theo bitcoin cách nhau gần hơn. Các mức trung bình hằng năm trong tiêu đề là của các mốc theo bitcoin cách nhau gần hơn."
+  },
+  {
+   "id": "F61",
+   "severity": "critical",
+   "segment": 181,
+   "problem": "“Bước bitcoin mười đô la” is unclear, and “bước một đô la” can be mistaken for the round-dollar series. Both are series of marks in bitcoin; the dollar values describe their spacing.",
+   "fix": "Biểu đồ cột cho năm 2025, chia theo giá trị số tiền. Dưới 100 đô la: 3,9% trùng mốc tròn theo đô la, 2,0% trùng mốc theo bitcoin với khoảng cách giữa các mốc tương ứng mười đô la, và 5,6% trùng mốc theo bitcoin với khoảng cách tương ứng một đô la. Từ 100 đến 10.000 đô la: lần lượt 3,0%, 5,8% và 8,4%. Trên 10.000 đô la: lần lượt 0,4%, 10,9% và 12,2%."
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 184,
+   "problem": "“Theo mức giá biến động trong ngày” can read as grouping by the price level, not the size of the price movement. “Theo bước bitcoin mười đô la” leaves the second series unclear.",
+   "fix": "Biểu đồ cột cho năm 2025 về các số tiền dưới 100 đô la, chia theo mức biến động giá trong ngày. Những ngày ít biến động nhất (dưới 2%): 5,5% trùng mốc tròn theo đô la và 1,9% trùng mốc theo bitcoin với khoảng cách giữa các mốc tương ứng mười đô la. Từ 2% đến 4%: lần lượt 4,1% và 2,1%. Từ 4% đến 8%: 2,0% và 2,1%. Trên 8%: 1,2% và 2,8%."
+  },
+  {
+   "id": "F63",
+   "severity": "critical",
+   "segment": 187,
+   "problem": "“Thắng đô la trong mọi ngày” asserts a win on every individual day. The all-days comparison is for the days taken together, as distinct from the calm-days subset. “Các bước bitcoin thô/mịn” also fails to describe the comparison being plotted.",
+   "fix": "Các cột theo năm, từ 2018 đến 2026 (năm 2026 chưa đủ dữ liệu cả năm), cho thấy trên mỗi 100 coin nhỏ, số tiền trùng mốc tròn theo đô la nhiều hơn bao nhiêu so với số tiền trùng các mốc theo bitcoin cách nhau xa hơn. Mốc tròn theo đô la dẫn trước vào năm 2021, 2022, 2025 và 2026. Năm 2025, khi gộp tất cả các ngày, các mốc theo bitcoin cách nhau gần hơn xuất hiện thường xuyên hơn các mốc tròn theo đô la."
+  },
+  {
+   "id": "F64",
+   "severity": "critical",
+   "segment": 188,
+   "problem": "“Giá niêm yết bằng đô la” asserts actual listed prices, which the study explicitly does not establish. “Trong mọi ngày” also changes the pooled all-days comparison into a claim about every day.",
+   "fix": "Trong năm gần nhất có đủ dữ liệu cả năm, khi gộp tất cả các ngày, số tiền trùng các mốc theo bitcoin cách nhau gần hơn xuất hiện thường xuyên hơn số tiền trùng mốc tròn theo đô la. Các mốc tròn theo đô la vẫn phổ biến hơn các mốc theo bitcoin cách nhau xa hơn, cả khi tính chung tất cả các ngày lẫn khi chỉ xét những ngày giá ít biến động."
+  },
+  {
+   "id": "F65",
+   "severity": "major",
+   "segment": 194,
+   "problem": "“Biểu đồ dùng tự do” can imply unrestricted use, whereas the English gives permission to reuse the charts without charge under the stated license.",
+   "fix": "Biểu đồ có thể sử dụng miễn phí"
+  },
+  {
+   "id": "F66",
+   "severity": "major",
+   "segment": 195,
+   "problem": "“Trên báo in hay trực tuyến” narrows print republication to printed newspapers. Permission also covers other printed formats.",
+   "fix": "Replace “trên báo in hay trực tuyến” with “dưới dạng in hoặc trực tuyến”."
+  },
+  {
+   "id": "F67",
+   "severity": "major",
+   "segment": 196,
+   "problem": "“Điều nó không cho thấy” does not match the limitation label used on this page, “Điều nghiên cứu không cho thấy,” making it less clear which line must travel with the chart.",
+   "fix": "Vui lòng giữ chú thích và dòng “Điều nghiên cứu không cho thấy” đi kèm biểu đồ, đồng thời đặt liên kết đến nghiên cứu."
+  },
+  {
+   "id": "F68",
+   "severity": "major",
+   "segment": 201,
+   "problem": "“Dùng … phản bác nghiên cứu” does not clearly name the submission route for publishing a response or use the glossary term “ý kiến phản bác.” “Hiệu chỉnh” can suggest technical calibration rather than public corrections to the work.",
+   "fix": "Nếu bạn cho rằng một phát hiện là sai, vui lòng <a href=\"/challenge/\">gửi ý kiến phản bác về nghiên cứu của chúng tôi</a> để phản hồi được công bố. Mọi đính chính đều được liệt kê trên <a href=\"/corrections/\">trang đính chính</a>."
+  },
+  {
+   "id": "F69",
+   "severity": "major",
+   "segment": 204,
+   "problem": "The list “các sản phẩm tài chính, sàn giao dịch, lưu ký hay phân tích” can read as a claim about selling exchanges themselves. The disclosure applies to the exchange products the project studies, alongside its other product categories.",
+   "fix": "Replace “các sản phẩm tài chính, sàn giao dịch, lưu ký hay phân tích mà chúng tôi nghiên cứu” with “các sản phẩm về tài chính, giao dịch qua sàn, lưu ký hoặc phân tích mà chúng tôi nghiên cứu”."
+  },
+  {
+   "id": "F70",
+   "severity": "major",
+   "segment": 206,
+   "problem": "“Một phát hiện một câu” and “các hạn chế làm thay đổi cách đọc được giữ trong tầm nhìn” are literal calques that obscure the editorial commitment: each study states its finding in one sentence and keeps the limitations that affect its interpretation visible.",
+   "fix": "<b>Viết cho độc giả tò mò.</b> Mỗi nghiên cứu mở đầu bằng một câu hỏi dễ hiểu và một câu nêu phát hiện, đồng thời nêu rõ những hạn chế ảnh hưởng đến cách hiểu phát hiện đó. Một biên tập viên là người duyệt mọi ấn phẩm trước khi phát hành."
+  },
+  {
+   "id": "F71",
+   "severity": "critical",
+   "segment": 207,
+   "problem": "“Kế hoạch nào cũng có dấu thời gian Bitcoin” says every plan has a Bitcoin timestamp. The English says the record identifies which plans also had one before the test was run.",
+   "fix": "<a href=\"/methods/timestamps/\">Hồ sơ có ghi ngày về các kế hoạch của chúng tôi</a> cho biết những kế hoạch nào còn có dấu thời gian Bitcoin được ghi trước khi thực hiện phép kiểm tra."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the bracketed Vietnamese study titles and the quoted limitation headings exactly match those on the linked Vietnamese study pages.",
+  "Whether “Embed this chart” in segment 195 matches the actual visible link label on the Vietnamese study pages.",
+  "Whether the chart title referred to in segment 179 displays the stated averages for the more closely spaced bitcoin marks; the rendered chart title was not supplied."
+ ],
+ "responses": {}
+}

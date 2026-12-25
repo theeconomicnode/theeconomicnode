@@ -1,0 +1,94 @@
+{
+ "page": "/questions/miners-difficulty-clock/",
+ "lang": "tr",
+ "translation_sha256": "3b8a87efc973a5713a6956e491553bd87675b5ce1f5a8345d6bc184c90970fd6",
+ "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50722,
+ "tokens_in": 11846,
+ "tokens_out": 4267,
+ "cost_usd": 0.0332,
+ "usage": {
+  "prompt_tokens": 11846,
+  "completion_tokens": 4267,
+  "total_tokens": 16113,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3307,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description cannot be cleared for publication until the complete English limitation is available.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Zorluk ayarlamasını oyuna getiriyor” sounds as though the adjustment itself can be tricked. As a standalone title, it does not clearly ask whether miners steer the adjustment in their favor.",
+   "fix": "Bitcoin madencileri blok bulma zorluğuna yapılan ayarlamaları kendi lehlerine yönlendiriyor mu?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Bu, tekil yavaşlamaları dışlayamaz” specifies isolated slowdowns, but the English stops at “This cannot rule out is”. The object of the limitation cannot be verified.",
+   "fix": "Restore the complete English sentence before publication, then replace “Bu, tekil yavaşlamaları dışlayamaz” with a translation that names exactly what the study cannot rule out."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Zorluk ayarlamasını oyuna getiriyor” does not clearly convey that the question is whether miners steer the adjustment in their favor.",
+   "fix": "Bitcoin madencileri blok bulma zorluğuna yapılan ayarlamaları kendi lehlerine yönlendiriyor mu?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Harcanmayı bekleyen” leaves “spent” unglossed at first use, so readers may take it to mean that the coin will be used for a payment rather than moved in a Bitcoin transaction.",
+   "fix": "Coin, henüz harcanmamış ayrı bir bitcoin parçasıdır. Burada harcanmak, bir Bitcoin işlemiyle taşınmak demektir; bu işlem mutlaka bir ödeme değildir."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“74 saniye geç damgalandı” can mean that the act of stamping occurred late, rather than that the recorded timestamp was later than expected. “Önemli saydığımız 600 saniye” also leaves out that the researchers set that threshold.",
+   "fix": "Verilerin sınanan yarısında her dönemin son bloğundaki zaman damgası, beklenen zamandan yaklaşık 74 saniye sonrasını gösteriyordu. Bu fark, önemli sayılacak bir fark için belirlediğimiz 600 saniyelik eşiğin çok altındaydı. Bu fark, saat hatasının bir ölçüsü değildir."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Tek başına hareket eden bir madenciyi ya da grubu … dışlayamaz” makes the miner or group the object of exclusion. The limitation is that the study cannot rule out the possibility that a miner or group acted alone.",
+   "fix": "Çalışma, bir madencinin ya da bir grubun tek başına hareket etmiş olabileceğini veya önceden belirlediğimiz büyüklükten daha küçük etkiler olmuş olabileceğini dışlayamaz."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“2018–2021 arasındaki bir dönem” can mean an unspecified stretch within those years. The English identifies 2018 to 2021 as the stretch itself.",
+   "fix": "2018–2021 dönemi için sonuç, verilerin bir yarısında eşiğin üzerindeydi; bu dönem ayrı olarak sınanmadı."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Yavaşlatabilirdi” can suggest an unrealized past possibility. The English states what miners could do together and leaves whether they did it open.",
+   "fix": "[Bitcoin madencileri ağı birlikte yavaşlatabilir. Yavaşlattılar mı?]"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The final sentence of the English description is truncated, so the intended limitation cannot be verified."
+ ],
+ "responses": {}
+}
