@@ -184,6 +184,9 @@ def errors(root, REG):
         if e.get('id') in ids:
             bad.append(f'questions.json: duplicate id {e.get("id")}')
         ids.add(e.get('id'))
+        d = ' '.join((e.get('description') or '').split())
+        if 'description' in e and not (70 <= len(d) <= 160 and d[-1] in '.!?'):
+            bad.append(f'questions.json: {slug} "description" must be one whole sentence of 70 to 160 characters ending in . ! or ? (now {len(d)})')
         bad += _editorial(root, slug, e)
     for slug, e in entries(root, REG).items():
         if e.get('auto'):
@@ -278,9 +281,12 @@ def answer_body(S, root, REG, slug):
             f'<p><a class="btn" href="{base}">Read the full study</a></p></div>')
 
 
-def meta_description(card, lo=70, hi=160):
-    """Search description from a card: the whole card when it fits, else its first sentence when that is 70 to 160
-    characters, else the card cut at the last whole word (no ellipsis, no trailing punctuation mark but a full stop)."""
+def meta_description(card, lo=70, hi=160, description=None):
+    """Search description from a card: a hand-written `description` when the entry has one (70 to 160 characters, a
+    whole sentence; checked by errors()), else the whole card when it fits, else its first sentence when that is 70 to
+    160 characters, else the card cut at the last whole word (no ellipsis, no trailing punctuation mark but a full stop)."""
+    if description and description.strip():
+        return ' '.join(description.split())
     card = ' '.join(card.split())
     if len(card) <= hi:
         return card
@@ -307,7 +313,7 @@ def pages(S, root, REG):
         if not (s.get('published') and e):
             continue
         out.append(({'title': e['ask'], 'path': f'/questions/{slug_of(e["id"])}/', 'nav': 'start', 'noindex': noindex,
-                     'seo_title': (f'{e["ask"]} | {S["name"]}' if len(e['ask']) + len(S['name']) + 3 <= 62 else (e['ask'] if len(e['ask']) <= 62 else (e.get('seo_title') or e['ask'][:62]))), 'description': meta_description(e['card'])},
+                     'seo_title': (f'{e["ask"]} | {S["name"]}' if len(e['ask']) + len(S['name']) + 3 <= 62 else (e['ask'] if len(e['ask']) <= 62 else (e.get('seo_title') or e['ask'][:62]))), 'description': meta_description(e['card'], description=e.get('description'))},
                     answer_body(S, root, REG, s['slug'])))
     return out
 
