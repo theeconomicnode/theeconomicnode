@@ -1,8 +1,8 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "tr",
- "translation_sha256": "be7dcb073776b386b476c89e07414d825d64837ac741ade232ec51417b45f6ba",
- "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
+ "translation_sha256": "11b4bb04d1b0e9292a66437a4d3d20c96cd39c93b4ea583bf44e021bd31270fb",
+ "source_sha256": "63328edf3fc2fc846065ab5d4309e1b2cca3b73f4b5209c411ecc7f9b7810727",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -119,5 +119,29 @@
   "Segment 2: The English description ends mid-sentence at “That shows where”. The missing continuation cannot be checked or translated from the supplied text.",
   "Segment 8: “Tested in advance” does not say what the testing preceded or whether the authors meant that the years or checks were specified in advance. The proposed wording preserves the explicit reference to testing without adding a claim about prior selection."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: wording preference; \"atfedildi\" renders \"were assigned\" as in the English, a calculation in which fees are split by coin value",
+  "F2": "rejected: wording preference; same as F1",
+  "F3": "rejected: wording preference; same as F1",
+  "F4": "rejected: wording preference; \"harcanmayı bekleyen\" renders \"waiting to be spent\" and the body explains what spent means",
+  "F5": "rejected: meaning preserved; \"önceden belirlenen beş yıl\" says the five years were set in advance, which is what \"tested in advance\" means, and the 16% and 57% figures are unchanged",
+  "F6": "rejected: meaning preserved; the sentence mirrors the English, with the share of all bitcoin averaged over each year",
+  "F7": "rejected: wording preference; \"büyük sahipler\" renders \"large holders\" as in the English sentence",
+  "F8": "rejected: meaning preserved; \"kimin yüklendiğini değil\" renders \"not who bore them\", as in the English",
+  "F9": "rejected: wording preference; the sentence keeps the English contrast between fees counted at spending and bitcoin counted while coins sit",
+  "F10": "rejected: wording preference; same as F9",
+  "F11": "rejected: wording preference; \"tahmin değil\" renders \"not a forecast\" in the sentence about a past picture",
+  "F12": "rejected: meaning preserved; the bracketed title renders the English title wording, and the page states the share of fees against the share of bitcoin held"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "be7dcb073776b386b476c89e07414d825d64837ac741ade232ec51417b45f6ba",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/licence/",
  "lang": "zh-Hans",
- "translation_sha256": "9cff579d0ad4bd720cb6c14f19305527b1d975266210be84e51d9cdb34d8ca70",
+ "translation_sha256": "bcba2071ae0ebc1a34b43ae0dd60ed9ef819cf6d2d6d4c03fe682d2fea483bcd",
  "source_sha256": "95e1f0731ba2e04696ffb64a620c92bfd2fab9000b10dc739e673a2e3f9197ef",
  "round": 1,
  "reviewer": "openai",
@@ -74,5 +74,32 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: the English title is only \"License\" and 我们研究的许可 adds the object while staying short; the reuse meaning is set by the description",
+  "F2": "rejected: \"How you may reuse\" is rendered 如何重复使用 and the three licences follow in the same order as the English",
+  "F3": "rejected: \"copy, share and build on it for free\" is rendered with 在其基础上继续创作 for \"build on it\", a phrase that is not limited to creative work",
+  "F4": "rejected: \"Credit The Economic Node, link to the study and its license\" is rendered 注明 The Economic Node，链接到该研究及其许可 with the same three steps",
+  "F6": "rejected: \"how to credit us\" is rendered 如何注明我们的出处, the same credit wording used on the terms page",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "9cff579d0ad4bd720cb6c14f19305527b1d975266210be84e51d9cdb34d8ca70",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "bcba2071ae0ebc1a34b43ae0dd60ed9ef819cf6d2d6d4c03fe682d2fea483bcd",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

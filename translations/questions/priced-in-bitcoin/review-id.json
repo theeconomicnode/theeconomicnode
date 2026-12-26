@@ -1,8 +1,8 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "id",
- "translation_sha256": "7a808a8341c9a855e67e895cf745a7286de3bdc43d3001a1ea4998c5fb342585",
- "source_sha256": "8c6a9c90603f79245a825538abb20894d4068ea633e8d58a5fc17900b23da7ed",
+ "translation_sha256": "2c280c633050f4daa8e329bf4f8b43ee1d8777091f8153ee17373215b99c7d78",
+ "source_sha256": "e6a305bfadc128df45624e6fc30b87244317b5d29a2032ed8bcc035e982bee83",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -83,5 +83,42 @@
  "could_not_verify": [
   "Segment 2: The English description ends mid-phrase at “round fig”. Segment 8 supports the proposed comparison with round figures at large bitcoin steps, but the exact missing wording and any further qualification cannot be verified."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: the English description is itself cut off at source ('round fig'); the translation keeps the $100 cutoff and the year 2025 and the description is at its limit",
+  "F2": "rejected: 'tetapi tidak dalam kelipatan kecil' mirrors 'but not in small steps'; meaning preserved",
+  "F3": "rejected: 'dibangun secara berbeda, jadi ini bukan hitungan yang bersih' mirrors the English limitation; wording preference",
+  "F5": "rejected: 'menghitung jumlah di rantai blok' mirrors 'counts amounts on the blockchain' and keeps the change caveat; wording preference",
+  "F6": "rejected: 'dalam apa sesuatu dihargai' mirrors 'what anything is priced in'; meaning preserved",
+  "F7": "rejected: wording and format preference; the cited title is the study's own published Indonesian title and meaning, numbers and hedges are preserved",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "7a808a8341c9a855e67e895cf745a7286de3bdc43d3001a1ea4998c5fb342585",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    9
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "c1ece07d230af0d395161d33ddc62186a64f19e026d1ff36561f2bb6bae8d4af",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "3e141545970aa63cd693f63a8af401bd5f32ca84fc949963dccc2d601c2603e9",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

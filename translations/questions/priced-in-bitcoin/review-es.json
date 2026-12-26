@@ -1,8 +1,8 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "es",
- "translation_sha256": "c8bda1abb9c12a8beece4409e753b60e2574da9b50cecff421649b0e805f237f",
- "source_sha256": "8c6a9c90603f79245a825538abb20894d4068ea633e8d58a5fc17900b23da7ed",
+ "translation_sha256": "d36f68d4ab4470d3195bcf47e19cccf64cb3ed9dd445f52fd093618715813e16",
+ "source_sha256": "e6a305bfadc128df45624e6fc30b87244317b5d29a2032ed8bcc035e982bee83",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -69,5 +69,31 @@
  "could_not_verify": [
   "El final de la descripción inglesa del segmento 2, truncado después de «round fig», incluido si menciona allí la salvedad sobre los incrementos pequeños."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: English description is itself cut off at source ('round fig'); the comparison is in the body",
+  "F2": "rejected: the English has no gloss of spent here; meaning preserved",
+  "F3": "rejected: meaning preserved; 'tramos' follows the English 'steps'",
+  "F4": "rejected: meaning preserved; 'no es un recuento limpio' is the English 'not a clean count'",
+  "F5": "rejected: repeat of F3; meaning preserved"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "c8bda1abb9c12a8beece4409e753b60e2574da9b50cecff421649b0e805f237f",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "1740fb5c8aec46e62f34e8c22abfef804142d6e60bf7b6e6ffec49fffc331330",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

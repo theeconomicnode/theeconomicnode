@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "id",
- "translation_sha256": "d2c3db841203fcf091f4e082e309ce7f3f8e5f0bc93bf847d8f9ddb891e2c4d9",
- "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "translation_sha256": "7ae49d7239ca5d4562c25681cf64a268e9c14b9ff5c36412f5e3c6335e7d35a2",
+ "source_sha256": "8dedfde5e85d566c76707aff8c6c19eeeedafb4613d20384e75666ff8e151a7f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -97,5 +97,46 @@
  "could_not_verify": [
   "Segment 2: the scope of the final limitation, because the supplied English ends at “This cannot rule out is”."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 'mempermainkan' is the rendering of 'game' used in the study's own published title; wording preference",
+  "F2": "rejected: the English description is itself cut off mid-sentence at source ('This cannot rule out is'), so the limitation cannot be completed; 235 periods and the average are kept",
+  "F3": "rejected: same as F1; the heading matches the study title",
+  "F4": "rejected: 'dicap ... lebih lambat daripada yang diperkirakan' mirrors 'stamped later than expected' and keeps 74 seconds and 600 seconds; meaning preserved",
+  "F7": "rejected: 'Satu rentang, 2018 sampai 2021, berada di atas batas pada satu separuh data' mirrors the English wording and years; wording preference",
+  "F8": "rejected: 'melihat semua penambang secara bersama' mirrors 'looks at all miners together' and the next sentence says what a group could still have done; meaning preserved",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "d2c3db841203fcf091f4e082e309ce7f3f8e5f0bc93bf847d8f9ddb891e2c4d9",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    9,
+    10,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "e8be0ad174a06a119d5e7ca51cd698210b9eafde39c0b1b8d4559a1b2d073a01",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "4ae425f5a4ef5d57d966ea45a099d23c95355aa271cc7af2e183f3b129e6be11",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

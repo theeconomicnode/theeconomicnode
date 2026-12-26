@@ -1,8 +1,8 @@
 {
  "page": "/questions/bitcoin-spent-less/",
  "lang": "zh-Hans",
- "translation_sha256": "7204b904111692316ccd2ae5bec31558607c89c5ef46755aa7398b125d0c35eb",
- "source_sha256": "60b915cb6cf916001248ec0fd743ba147b7b974f39ac6afd2a21f717af9953ab",
+ "translation_sha256": "b326a679d9fbe35fa2aa9e1ea93ca2b0860c264b5f9aaeb4b987fef6c7d55a8f",
+ "source_sha256": "4f9d04521a90a4364d370e997e87346f4b0e13350b2f2aef9c4247b372448679",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -98,5 +98,52 @@
   "Segment 2: The English description ends at “was”; its full predicate and any comparison or qualification that follows are unavailable.",
   "Segment 8: The English does not specify whether “a narrow result” refers to the scope of the finding or to a small margin."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: English source text itself is cut off at source: the meta description stops mid-word at 158 characters (\"was\"), so the finding cannot be checked against it; the full claim is in the page body",
+  "F3": "rejected: English source text itself is cut off at source: the meta description stops mid-word at 158 characters (\"a smaller share of all existing bitcoin was\"), so the finding cannot be checked against it; the full claim is in the page body; the body says the 2016 to 2017 comparison",
+  "F7": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the specific limits are listed right below it, so it does not say the study established nothing",
+  "F8": "rejected: \"how much of the existing supply moved each year\" is rendered 每年有多少现有供应量发生了移动 and the next clause says it is not fewer people using Bitcoin",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "7204b904111692316ccd2ae5bec31558607c89c5ef46755aa7398b125d0c35eb",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    1,
+    5,
+    6,
+    8,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "e2e6c0c98a490032e55ea674162bc87656877e8f2ba37d6b61e662e29fa2093e",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    1,
+    5,
+    6,
+    8,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "e2e6c0c98a490032e55ea674162bc87656877e8f2ba37d6b61e662e29fa2093e",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

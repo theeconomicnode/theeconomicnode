@@ -1,8 +1,8 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "hi",
- "translation_sha256": "dc907eb1020d7e3b4ddd16bf4fcaa80c43a06d44836ae9d88a8c45a509520b01",
- "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
+ "translation_sha256": "73631ec23036c1bc312ad4141abe1fe699253e11cefcdb120c4a8b1619fbbc29",
+ "source_sha256": "63328edf3fc2fc846065ab5d4309e1b2cca3b73f4b5209c411ecc7f9b7810727",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -84,5 +84,34 @@
   "Segment 2: The English description ends mid-sentence at “That shows where”, and the Hindi omits that fragment. The rest of the English sentence is needed to translate and verify it.",
   "Segment 8: The supplied text does not resolve whether “five years tested in advance” means earlier testing or advance selection of the years to be tested. The proposed fix follows the literal wording."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: meaning preserved; the Hindi follows the English definition \"one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
+  "F5": "rejected: meaning preserved; \"शुल्क कहाँ सौंपे गए\" renders the English \"where fees were assigned\", and the same sentence says it is not who bore them",
+  "F6": "rejected: meaning preserved; \"सिक्के के आकार के हिसाब से शुल्क कहाँ पड़ते हैं\" renders \"where fees fall by coin size\" and \"not as small holders paying more\" is kept",
+  "F7": "rejected: meaning preserved; the bracketed Hindi mirrors the English title of the cited study, and the study's body carries the share comparison",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "dc907eb1020d7e3b4ddd16bf4fcaa80c43a06d44836ae9d88a8c45a509520b01",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "943a74fe90a3b0fc9f67fccc1f75c2f49fe369ceeffea4f3fae6fb3271c8bd0b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

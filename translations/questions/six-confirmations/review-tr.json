@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "tr",
- "translation_sha256": "9b15c0b610b1e21d00e1f039c8228bfe6a351e87d768625f1350e22e1dbae52b",
- "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
+ "translation_sha256": "51111b91073133c4f406339236d679a1de6e7ce8e235e83dcbfc15439291fb9d",
+ "source_sha256": "87614ed02b45b90b839e8e70a44240eca8fbe185a7105002dbd61c027fa1349d",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -69,5 +69,40 @@
  "could_not_verify": [
   "The English description in segment 2 ends at “than just before o”. Its exact continuation and whether any further text follows cannot be verified from the supplied description; segment 8 supplies the complete comparison used in the proposed fix."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: wording preference; \"harcanmayı bekleyen\" renders \"waiting to be spent\" and the body explains what spent means",
+  "F3": "rejected: meaning preserved; the Turkish body says more coins were spent about an hour after arriving than just before or after, with the same years, as the English does",
+  "F4": "rejected: meaning preserved; \"bu artış büyük ölçüde azalmıştı\" renders \"that bump had mostly faded\", with the same years",
+  "F5": "rejected: wording preference; \"çalışmadan yazıldı\" renders \"Written from the study\" and the linked study follows it",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "9b15c0b610b1e21d00e1f039c8228bfe6a351e87d768625f1350e22e1dbae52b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "2edc0196d416fa62a794a03846755bf8ae714a4fa5890c093c20e9f660bcbe6b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "a3380c71e1dac5829c54100929d0c53de6323074033c7d830882db030b8e96fe",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

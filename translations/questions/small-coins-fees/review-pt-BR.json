@@ -1,8 +1,8 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "pt-BR",
- "translation_sha256": "6ad741b493b06b65bfbea604e9ee01de5688b36f8d5fe073471cdbdb560a825b",
- "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
+ "translation_sha256": "8efa8b2ca73870c8d9b1363b37bf53fe255b92e66690876c968eb32ff3ab4909",
+ "source_sha256": "63328edf3fc2fc846065ab5d4309e1b2cca3b73f4b5209c411ecc7f9b7810727",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -83,5 +83,24 @@
  "could_not_verify": [
   "Segment 2: The English description ends mid-sentence after “That shows where,” so the content and scope of the rest of that sentence cannot be verified."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"as menores moedas\" mirrors the English question and \"moedas\" is defined in the page's first-use segment; the title is near the 62 limit.",
+  "F2": "rejected: English source text itself is cut off at source (the description ends mid-word at 158 characters), so the full sentence is not available; \"naquele ano\" would take the description to 168 characters, over the 160 limit; the year 2025 is already in the sentence.",
+  "F3": "rejected: repeat of F1 on the page heading.",
+  "F4": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English definition; wording preference.",
+  "F5": "rejected: \"o que o estudo achou\" is the site's heading for \"What the study found\"; meaning preserved.",
+  "F6": "rejected: \"onde as taxas recaem por tamanho de moeda\" mirrors \"where fees fall by coin size\" and the sentence itself adds \"não como pequenos detentores pagando mais\". Meaning preserved.",
+  "F7": "rejected: the bracketed gloss mirrors the English title \"carry far more fees than value\"; wording preference."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "6ad741b493b06b65bfbea604e9ee01de5688b36f8d5fe073471cdbdb560a825b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

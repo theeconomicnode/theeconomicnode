@@ -1,8 +1,8 @@
 {
  "page": "/questions/",
  "lang": "ko",
- "translation_sha256": "ae8f120f0bf5c13f08648e331754e9c7b8a932ac4716010700091e4962e2648e",
- "source_sha256": "e02761e837d694c4d91085b1054eaaa9bca0e5e10948d39f3b39673b72db0424",
+ "translation_sha256": "bca8a6981232349d4e1da864a0e2b6a21f5ebf268397eca6b88a23bf57ad9d03",
+ "source_sha256": "32ccbc7690468288cc8e46a2613d4032c3e742daf1d34dbee7ba61a2a0cc60eb",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -137,5 +137,54 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"비트코인을 돈으로 보는 쉬운 질문들\" renders \"Plain questions about Bitcoin as money\" and the 110-character description limit leaves no room for the longer version",
+  "F2": "rejected: \"직접 발표한 검증\" renders \"our own published tests\"; meaning preserved, wording preference",
+  "F3": "rejected: \"큰 비트코인 단위\" and \"작은 단위\" render the English \"large bitcoin steps\" and \"small steps\"; the 2025 and $100 figures and the weak-hint hedge are unchanged",
+  "F4": "rejected: a first-use gloss of \"지출\" inside the link text would lengthen the English-matching question; the glossary term is used consistently (wording preference)",
+  "F5": "rejected: the Korean mirrors the English comparison (\"than in 2016 to 2017\") and all years are unchanged; the first-use gloss of 코인 is a wording preference",
+  "F6": "rejected: \"블록이 느릴 때\" mirrors the English \"when blocks are slow\"; wording preference",
+  "F7": "rejected: \"공간 단위당 일반적인 수수료\" renders \"the typical fee per unit of space\"; meaning and the \"could not settle why\" hedge are preserved",
+  "F9": "rejected: \"여섯 번의 확인\" renders \"six confirmations\", the standard Bitcoin term; wording preference",
+  "F12": "rejected: \"멀티시그\" is the glossary term for multisig and the title mirrors the English question; wording preference",
+  "F13": "rejected: \"네 배 넘게 자주 나타났습니다\" renders \"over four times as often\" and keeps \"not people\" and \"does not show safety\"; numbers and limits unchanged",
+  "F14": "rejected: \"지갑이 움직이면\" renders the English question \"When an old Bitcoin wallet moves\"; wording preference",
+  "F15": "rejected: \"반감기\" is the standard Korean term for the halving and the English question has no gloss; wording preference",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ae8f120f0bf5c13f08648e331754e9c7b8a932ac4716010700091e4962e2648e",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    17,
+    37
+   ],
+   "reason": "Reworded big-coins and multisig cards (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "7b0e291b0b57b5022bdc859209054862273598dfac514b79b4abe29b67baaa33",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    24,
+    29,
+    33
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "4b4c70c5b8f7c475fbeda18c327d1b7b2c640760777ce7382e1da396a92e93b7",
+   "date": "2026-12-26",
+   "segments": 2,
+   "delta": [
+    51,
+    52
+   ],
+   "reason": "two new We do not study this entries (Fed rates, price targets)"
+  }
+ ]
 }

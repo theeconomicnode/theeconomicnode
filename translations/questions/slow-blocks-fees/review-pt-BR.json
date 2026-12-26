@@ -1,7 +1,7 @@
 {
  "page": "/questions/slow-blocks-fees/",
  "lang": "pt-BR",
- "translation_sha256": "cb3e49d3d205753e968459d32949891e0f1a77a66c17ce0b16137709721ffaae",
+ "translation_sha256": "4d2b374e857efc1eb8f3b16f71e5787abc8d300e9671999561777cbb4a294dda",
  "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
  "round": 1,
  "reviewer": "openai",
@@ -69,5 +69,22 @@
  "could_not_verify": [
   "Não foi possível verificar se o título em português entre colchetes no segmento 13 coincide com o título da versão traduzida do estudo citado, caso ela exista."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"os blocos estão lentos\" mirrors the study's own English title \"when blocks are slow\", which the page body defines as fewer blocks; the title is near the 62 limit.",
+  "F3": "rejected: repeat of F1 on the page heading.",
+  "F4": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English definition; wording preference.",
+  "F5": "rejected: \"não consegue excluir que alguns mineradores tenham retido espaço\" mirrors \"cannot rule out that some miners held back space\"; the hedge is kept and no intent is claimed.",
+  "F2": "fixed: text edited 2026-12-25 (\"não pudemos apurar por quê\" says the analysis could not settle why, as in the English \"We could not settle why\"); the edited segment goes to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "cb3e49d3d205753e968459d32949891e0f1a77a66c17ce0b16137709721ffaae",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

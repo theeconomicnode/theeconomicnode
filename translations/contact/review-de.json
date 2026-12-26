@@ -1,8 +1,8 @@
 {
  "page": "/contact/",
  "lang": "de",
- "translation_sha256": "088ccc542191c0aa34916294c658074ac9e683745fa9f2e8ab77d4540003377b",
- "source_sha256": "f5cfb15cb92909243061f6e9d9db8aa81c4a5361cae3bf0f765e669bf9ee1d69",
+ "translation_sha256": "59efc07991a14a2f33d363af11c64c75d59dbd7e95463564e47f8ec4a51616c2",
+ "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -60,5 +60,28 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F2": "rejected: meaning preserved; \"Schlagzeile\" and \"Entscheidung zu veröffentlichen\" follow the English \"headline\" and \"decision to publish\"; wording preference",
+  "F4": "rejected: \"Aggregate\" is the page-wide German term for aggregated results (same on /independence/ and /privacy/); \"zu verfolgen\" renders \"tracing\"; wording preference",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "088ccc542191c0aa34916294c658074ac9e683745fa9f2e8ab77d4540003377b",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    6,
+    14
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "1d651eea1cb0c009308d46b4bde8503fcf1b176ac70ea0a80f2d3a32c5cb44fc",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
 }
