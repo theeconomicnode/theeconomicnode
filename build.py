@@ -253,6 +253,10 @@ def footer():
             # 2026). English-only so the footer of translated pages, and their reviews, stay as they are.
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
                                   '<!--/en-only--><li><a href="/releases/">', 1)
+        if head == 'About':
+            # Work With Us (founder, Dec 22, 2026; label renamed Dec 23, the address moved to /work-with-us/ on Dec 26): footer link only, English-only so the footers of
+            # translated pages, and their reviews, stay as they are.
+            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/work-with-us/">Work With Us</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -1837,6 +1841,12 @@ def where_next(paths, slug):
         st, path = other
         lis.insert(1, f'<!--en-only--><li><b>Another study on this question.</b> <a href="/research/{st["slug"]}/">{html.escape(st["title"])}</a> '
                       f'<span class="muted">(reading path: <a href="/reading-paths/#{html.escape(path["id"])}">{html.escape(path["question"])}</a>)</span></li><!--/en-only-->')
+    ans = QUESTIONS.entries(ROOT, REG).get(slug) if QUESTIONS.live() else None
+    if ans and f'/questions/{QUESTIONS.slug_of(ans["id"])}/' in have:
+        # Each study links to its own answer page, so answer pages are reached from the study and not only from the
+        # question list (December 24, 2026: every answer page had one inbound link). One link per study, the question
+        # in its approved wording, English-only like the line above.
+        lis.insert(1, f'<!--en-only--><li><b>The short answer.</b> <a href="/questions/{html.escape(QUESTIONS.slug_of(ans["id"]))}/">{html.escape(ans["ask"])}</a></li><!--/en-only-->')
     return f'<nav class="where-next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{"".join(lis)}</ul></nav>'
 
 def path_neighbour(slug):
@@ -2445,33 +2455,14 @@ def chartbook_check():
             if not re.search(r'<img src="' + re.escape(i['img']) + r'" alt="[^"]{20,}"', doc): bad.append(f'chartbook/{ed["id"]}: {i["slug"]} chart lacks alt text')
     return bad
 
-# Stage labels the pipeline export uses (research repo tools/pipeline/public_export.py), with what each means.
-PIPELINE_STAGES = [('Exploration', 'First looks at the data to find a question worth testing; nothing is concluded at this stage.'),
-                   ('Protocol development', 'The test, its data and its decision rules are being written down.'),
-                   ('Frozen', 'The test and its decision rules are locked, with a dated proof on Bitcoin\'s public ledger, before it is run.'),
-                   ('Confirmation', 'The locked test is running, once, as written.'),
-                   ('Writing up', 'The result is in and the study page is being written and checked.'),
-                   ('Final review', 'Independent reviewers and final checks before release.')]
-
-STAGE_SHOWN = {'Frozen': 'Test locked', 'Confirmation': 'Test running', 'Protocol development': 'Test plan being written'}   # plain stage names on the page (Dec 21, 2026)
-
-def pipeline_entries():
-    f = os.path.join(ROOT, 'distribution', 'pipeline.json')
-    return json.load(open(f, encoding='utf-8')).get('studies', []) if os.path.isfile(f) else []
-
 def releases_page():
     """/releases/, the research program (founder, December 16, 2026): published research, booked releases with dates,
-    and active investigations (the approved-pipeline list was dropped December 18, 2026: accepted questions open at once, so it was always empty). In-progress studies show their question and stage only, from
-    distribution/pipeline.json (exported from the private pipeline record); never findings, estimates, charts or dates."""
-    e = html.escape; rel = CHARTBOOK.releases(ROOT); pipe = pipeline_entries()
-    active = [p for p in pipe if p.get('section') == 'active' and p.get('stage') != 'Paused']
+    (the approved-pipeline list was dropped December 18, 2026, and the "Active investigations" and "What the stages mean"
+    sections on December 24, 2026, founder). Unfinished work is never listed: no findings, estimates, charts or dates."""
+    e = html.escape; rel = CHARTBOOK.releases(ROOT)
     pub = sorted((x for x in REG['studies'] if x.get('published') and kind_of(x) == 'study'), key=lambda x: x.get('date') or '', reverse=True)
-    def qlist(items):
-        return '<ul class="pipe-list">' + ''.join(f'<li><span class="pipe-stage">{e(STAGE_SHOWN.get(p["stage"], p["stage"]))}</span> {e(p["question"])}</li>' for p in items) + '</ul>'
     body = ['<h1>Research program</h1>',
-            '<p class="lede">The questions we are investigating about Bitcoin\'s economy: what is published, what comes next, and what is still being worked on.</p>',
-            '<p class="note">Studies in progress are listed by their question and stage only. Findings, estimates and charts appear only when a '
-            'study is published, so no result is announced before its test has run, and a question can still end with nothing found.</p>',
+            '<p class="lede">The questions we are investigating about Bitcoin\'s economy: what is published and what comes next.</p>',
             f'<h2 id="published">Published research <span class="muted">({len(pub)})</span></h2>',
             '<ul class="pipe-pub">' + ''.join(f'<li><a href="/research/{x["slug"]}/">{e(x["title"])}</a> <span class="muted">· {CHARTBOOK.long_date(x["date"])}</span></li>' for x in pub) + '</ul>'
             '<p>Every study with its data, methods and DOI is in the <a href="/research/">research register</a>; the key charts are on our <a href="/charts/">charts page</a>.</p>',
@@ -2486,20 +2477,14 @@ def releases_page():
         body.append('<p class="muted">No release is booked right now.</p>')
     body.append('<p>Add these dates to your calendar app with our <a href="/releases/calendar.ics">calendar file</a>, follow them with the '
                 '<a href="/releases/feed.xml">release feed</a>, or <a href="/subscribe/">get each new study by email</a>.</p>')
-    body.append(f'<h2 id="active">Active investigations <span class="muted">({len(active)})</span></h2>'
-                '<p>Questions we are working on now, with how far each has got. No dates until a study is finished and approved.</p>'
-                + (qlist(active) if active else '<p class="muted">None listed right now.</p>'))
-    body.append('<details class="pipe-key"><summary>What the stages mean</summary><dl>'
-                + ''.join(f'<dt>{e(STAGE_SHOWN.get(n, n))}</dt><dd>{e(d)}</dd>' for n, d in PIPELINE_STAGES) + '</dl>'
-                '<p>A study that finds nothing is still published as a study.</p></details>')
     return ({'title': 'Research program', 'path': '/releases/', 'nav': 'research',
              'seo_title': f'Bitcoin and money: our research program | {S["name"]}',
-             'description': 'The Bitcoin economics questions we are investigating: published studies, approved releases with dates, and active investigations by stage.'},
+             'description': 'The Bitcoin economics questions we are investigating: published studies and approved releases with dates.'},
             CHARTBOOK_CSS + PIPE_CSS + ''.join(body))
 
-PIPE_CSS = ('<style>.pipe-list,.pipe-pub{list-style:none;padding:0}.pipe-list li{padding:9px 0;border-bottom:1px solid var(--line,#d0d7de)}'
-            '.pipe-pub li{margin:6px 0}.pipe-stage{display:inline-block;min-width:11em;font-size:var(--t-small);font-weight:600;color:var(--ink2,#5f5f5f)}'
-            '.rel-list h3{font-size:1.15em;margin:4px 0}.pipe-key{margin:24px 0}.pipe-key dt{font-weight:600;margin-top:8px}.pipe-key dd{margin:0}</style>')
+PIPE_CSS = ('<style>.pipe-pub{list-style:none;padding:0}'
+            '.pipe-pub li{margin:6px 0}'
+            '.rel-list h3{font-size:1.15em;margin:4px 0}</style>')
 
 def write_release_feeds():
     rel = CHARTBOOK.releases(ROOT); now = CHARTBOOK.today()
@@ -2521,12 +2506,13 @@ def data_page():
         csvs = sorted(f for f in os.listdir(os.path.join(ROOT, 'studies', slug, 'data')) if f.endswith('.csv'))
         if not csvs:
             continue
+        csvs = REUSE.plain_first(ROOT, slug, csvs)   # the example code opens csvs[0] with a plain reader: a file with no '#' note lines
         files, known = [], {}
         readme = os.path.join(ROOT, 'studies', slug, 'data', 'README.md')
         rtext = open(readme, encoding='utf-8').read() if os.path.isfile(readme) else ''
         for f in csvs:
             with open(os.path.join(ROOT, 'studies', slug, 'data', f), encoding='utf-8') as fh:
-                n = sum(1 for _ in fh) - 1
+                n = sum(1 for _ in fh) - 1 - REUSE.comment_lines(os.path.join(ROOT, 'studies', slug, 'data', f))   # data rows: not the header, not '#' notes
             cols = measured_variables(slug, [f'data/{f}'])
             # A companion file whose README section says "Same columns" reuses the first file's meanings (Dec 18, 2026 audit).
             for c in cols:
@@ -2750,6 +2736,14 @@ def _open_csv(path):
         return gzip.open(path, 'rt', encoding='utf-8')
     return open(path, encoding='utf-8')
 
+def _csv_header(path):
+    """Column names of a published CSV: its first line that is not a '#' note (a data file may carry notes above its header)."""
+    with _open_csv(path) as fh:
+        for line in fh:
+            if not line.startswith('#'):
+                return line.strip().split(',')
+    return []
+
 def iso_coverage(slug, csvs, period=''):
     """The data's own time span as an ISO 8601 interval ("2014-01-01/2025-12-31" or "2016/2026"), which Google Dataset
     Search reads as temporalCoverage. Taken from the published CSVs' date or year columns (day, date, year, y); when none
@@ -2789,7 +2783,7 @@ def measured_variables(slug, csvs):
             if cols.lower() == 'column' or set(cols) <= set('-: '): continue
             for c in re.split(r'\s*,\s*', cols.replace('`', '')): desc[c] = meaning.replace('`', '')
         path = os.path.join(ROOT, 'studies', slug, f)
-        header = _open_csv(path).readline().strip().split(',') if os.path.isfile(path) else []
+        header = _csv_header(path) if os.path.isfile(path) else []
         for c in header or list(desc):
             if c in seen: continue
             seen.add(c)
@@ -2824,7 +2818,7 @@ def study_head(entry, sj, files, head_doc=''):
     dataset['includedInDataCatalog'] = {'@type': 'DataCatalog', 'name': f'{S["name"]} research catalog', 'url': f'{b}/research/'}
     art = {'@type': 'ScholarlyArticle', '@id': url + '#article', 'headline': sj['title'][:110], 'name': sj['title'], 'url': url,
            'abstract': reused_abstract(sj), 'description': reused_abstract(sj), 'datePublished': sj['date'],
-           'dateModified': sj.get('updated', sj['date']), 'version': str(sj.get('version', '')), 'genre': kind,
+           'dateModified': sj.get('updated') or last_revised(sj, sj['date']) or sj['date'], 'version': str(sj.get('version', '')), 'genre': kind,
            'about': entry.get('territory', ''), 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'license': LICENCE_URL,
            'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
            # The study's own big-number card (1200x675, also its og:image), so Google's article image matches the share image.
@@ -4077,7 +4071,9 @@ def build():
     # lastmod only where the date is known (a note's or study's own date), never the build date: search engines
     # ignore lastmod once it proves unreliable.
     urls = {S['base_url'] + m['path']: m.get('updated') or m.get('date') for m, _ in pages if not m.get('noindex')}
-    urls.update({f'{S["base_url"]}/research/{s["slug"]}/': s.get('date') for s in REG['studies'] if s.get('published')})
+    # A study's lastmod is its latest dated revision in the changelog (the record the revision log shows), else its date.
+    urls.update({f'{S["base_url"]}/research/{s["slug"]}/': last_revised(study_json(s['slug']), s.get('date')) or s.get('date')
+                 for s in REG['studies'] if s.get('published')})
     urls.update(translated)
     # Chart pages list their image too (Google image sitemap extension), so the charts are found by image search.
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -4097,7 +4093,7 @@ def build():
             f'- [Media kit]({S["base_url"]}/media-kit/): key findings with their qualifications, charts free to use, how to credit and cite us',
             f'- [Charts]({S["base_url"]}/charts/): every chart from our studies on its own page, with caption, limits, data and credit (CC BY 4.0)',
             f'- [Chartbook]({S["base_url"]}/charts/#chartbook): the key chart of every published study on one page and in a PDF, one dated edition a month at /chartbook/<YYYY-MM>/',
-            f'- [Research program]({S["base_url"]}/releases/): published studies, approved studies booked for release with dates, and active investigations by stage (question and stage only); calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
+            f'- [Research program]({S["base_url"]}/releases/): published studies, approved studies booked for release with dates; calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
             f'- [Bitcoin economics research index]({S["base_url"]}/research-index/): outside papers and reports on Bitcoin economics with authors, title, year and link; plain notes (finding, method, data, how solid the evidence is) only for work read in full; JSON {S["base_url"]}/research-index.json',
             f'- [Open questions]({S["base_url"]}/research/open-questions/): the questions each published study could not answer, and possible links between studies not yet tested, with the later study that takes each up',
             f'- [Reading paths]({S["base_url"]}/reading-paths/): reader questions, each with a short list of our studies that bear on it; an editorial reading order, not a chain of proven steps',
@@ -4347,12 +4343,15 @@ SEARCH_CRAWLERS = ('Googlebot', 'Bingbot')
 SEARCH_SKIP = ('/*.md$', '/*.json$', '/*.txt$', '/*.bib$', '/*.ris$', '/*.cff$', '/*.sig$', '/*.ots$', '/*SHA256SUMS$', '/feed.xml')
 SEARCH_KEEP = ('/llms.txt', '/llms-full.txt') + ((f'/{S["indexnow_key"]}.txt',) if S.get('indexnow_key') else ())  # Bing reads the IndexNow key
 
+# Content signals (contentsignals.org, IETF aipref draft): founder decision, December 25, 2026: all uses allowed.
+CONTENT_SIGNAL = 'Content-Signal: search=yes, ai-input=yes, ai-train=yes\n'
+
 def robots_txt():
     ai = [a for a in AI_CRAWLERS if a not in SEARCH_CRAWLERS]
-    return (''.join(f'User-agent: {a}\n' for a in ai) + 'Allow: /\n\n'
-            + ''.join(f'User-agent: {a}\n' for a in SEARCH_CRAWLERS) + ''.join(f'Disallow: {p}\n' for p in SEARCH_SKIP)
+    return (''.join(f'User-agent: {a}\n' for a in ai) + CONTENT_SIGNAL + 'Allow: /\n\n'
+            + ''.join(f'User-agent: {a}\n' for a in SEARCH_CRAWLERS) + CONTENT_SIGNAL + ''.join(f'Disallow: {p}\n' for p in SEARCH_SKIP)
             + ''.join(f'Allow: {p}\n' for p in SEARCH_KEEP) + 'Allow: /\n\n'
-            f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
+            f'User-agent: *\n{CONTENT_SIGNAL}Allow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
 
 def robots_blocks(path):
     """True when the search-crawler group of robots.txt keeps search engines off this path (Google's matching rules:
@@ -4603,6 +4602,8 @@ def robots_check():
         if not robots_blocks(p): bad.append(f'robots.txt lets search engines index the machine copy {p}')
     for p in ('/', '/research/x/', '/research/x/data/a.csv', '/charts/img/a.png') + SEARCH_KEEP:
         if robots_blocks(p): bad.append(f'robots.txt blocks search engines from {p}')
+    rt = open(os.path.join(DIST, 'robots.txt'), encoding='utf-8').read()
+    if rt.count(CONTENT_SIGNAL) != rt.count('\nAllow: /\n'): bad.append('robots.txt: every group needs the Content-Signal line')
     return bad
 
 def search_title_check():
@@ -4694,7 +4695,7 @@ def check():
     bad += ['reading paths: ' + x for x in RPATHS.check_short(S.get('research_themes', {}))]
     bad += ['glossary: ' + x for x in GLOSSARY.check(ROOT)]
     gm = GLOSSARY.missing(ROOT, REG['studies'])
-    if gm: print('Measures of published studies with no glossary entry (add one to glossary.json):\n  ' + '\n  '.join(gm))
+    if gm: print('Measures of published studies with no hand-written glossary entry (an automatic one is shown; add a plainer one to glossary.json):\n  ' + '\n  '.join(gm))
     bad += conversion_check()
     bad += support_check()
     bad += lang_check()
@@ -4726,6 +4727,11 @@ def check():
         cg_problems, cg_ok = comprehension_gate.report(cg_items, comprehension_gate.load_records())
         for w in cg_problems: print('WARNING: newcomer comprehension: ' + w)
         print(f'Newcomer comprehension: {cg_ok} of {len(cg_items)} short texts have a passing reading')
+        # Founder, Dec 24, 2026: new or changed public texts must have a passing reader check; the Dec 24 backlog is listed in content/comprehension-grandfathered.json.
+        for i in comprehension_gate.blocking(cg_items, comprehension_gate.load_records())[:20]:
+            msg = f'{i["id"]}: new or changed text with no passing newcomer reading (tools/comprehension_gate.py; reader_sim/NEWCOMER-WRITING.md)'
+            if os.environ.get('TEN_STRICT_COMPREHENSION') != '0': bad.append(msg)
+            else: print('WARNING: ' + msg)
     except Exception as e:   # noqa: BLE001 a collection fault must not stop unrelated commits; the gate itself (--all) is strict
         print(f'WARNING: newcomer comprehension could not be collected ({type(e).__name__}: {e})')
     for pth in comprehension_coverage.uncovered(ROOT):   # a public text source no collector reads cannot ship unread

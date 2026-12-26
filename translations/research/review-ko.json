@@ -1,0 +1,120 @@
+{
+ "page": "/research/",
+ "lang": "ko",
+ "translation_sha256": "ecb9e9b7bc2de02b427f1fe58f7d2e3d3a6f8f5e449cd06152b3a9fba8321e7f",
+ "source_sha256": "1c4e7482411654ee617380adbf21bec2527deb9c4221255dfe9fa19cac0d5ab2",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 53842,
+ "tokens_in": 12579,
+ "tokens_out": 5540,
+ "cost_usd": 0.0403,
+ "usage": {
+  "prompt_tokens": 12579,
+  "completion_tokens": 5540,
+  "total_tokens": 18119,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4573,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation changes what the register says it publishes, risks presenting tested findings as validated, and misstates where methods notes disclose whether they include supporting materials.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “트랜잭션 비용” leaves a technical loanword unexplained where the English “transaction costs” is accessible to a general reader.",
+   "fix": "트랜잭션(비트코인 이동 등을 기록하는 단위)에 드는 비용"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“어느 것도 다른 연구를 필요로 하지 않습니다” reads as a claim that the studies do not rely on one another, rather than telling readers they can read any study without first reading the others.",
+   "fix": "어느 연구든 다른 연구를 먼저 읽지 않고 이해할 수 있습니다."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“기대보다 적게 나온 결과” can mean that fewer results were produced or that a measured value was lower than expected. The English says the studies found less than the authors expected.",
+   "fix": "최신순으로 나열하며, 발견이 없었거나 발견한 내용이 예상에 못 미친 경우에도 결과를 함께 싣습니다."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“현재 버전이 적혀” suggests that the study page states the version, rather than hosting the current version of the study itself.",
+   "fix": "각 연구의 페이지에는 해당 연구의 현재 버전이 실려 있으며, 정정 사항은 아래에 나열되어 있습니다."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“프로토콜에 따라 검증한 ... 발견” can be read as findings that were validated. The English says they were tested against the protocol, without saying they passed.",
+   "fix": "직접 얻은 실증적 발견으로, 분석 실행 전에 확정한 프로토콜을 기준으로 점검했습니다."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“검증 내용” can mean a description of what was checked. The English says the study supplies the tests themselves, alongside the rules for deciding whether they pass or fail.",
+   "fix": "테스트와 통과 여부를 판정하는 규칙, 그리고 이 테스트와 규칙을 언제 확정했는지 보여 주는 증거를 담습니다."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“집계한 데이터 세트와 모든 차트와 표를 다시 만들어 내는 코드” can be read as a single deliverable: code that rebuilds the datasets as well as the charts and tables. The English lists the aggregate datasets separately and says the code rebuilds every chart and table.",
+   "fix": "<b>데이터와 코드.</b> 집계 데이터 세트를 제공하며, 모든 차트와 표를 다시 만드는 코드도 제공합니다."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“공개 자료와 대조하고” leaves unstated what is checked and reads as though the notes do the checking. The English says the notes themselves are checked against public sources.",
+   "fix": "방법론 노트는 발견을 보고하는 대신 절차를 설명합니다. 노트의 내용은 공개 자료와 대조해 확인하며, 노트는 공개 전에 승인을 받습니다."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“노트 자체에 있다고 밝힌 경우” makes the note the place where the materials are said to be. In the English, the note itself is where their inclusion must be disclosed.",
+   "fix": "프로토콜, 데이터 또는 코드는 노트 자체에서 제공한다고 명시한 경우에만 포함됩니다."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: \"트랜잭션 비용\" is the glossary term and meaning matches \"transaction costs\"; the added gloss would break the 110-character description limit",
+  "F2": "rejected: \"어느 것도 다른 연구를 필요로 하지 않습니다\" renders \"none needs the others\" and meaning is preserved (wording preference)",
+  "F3": "rejected: \"아무것도 찾지 못했거나 기대보다 적게 나온 결과\" keeps the English sense (found nothing, or less than expected); meaning preserved, wording preference",
+  "F4": "rejected: \"현재 버전이 적혀 있으며\" renders \"carries its current version\"; meaning preserved, wording preference",
+  "F6": "rejected: \"검증 내용\" renders \"the tests\" in context, and the pass/fail rules follow in the same sentence; meaning preserved, wording preference",
+  "F7": "rejected: the Korean lists the aggregate data sets and the code that rebuilds every chart and table in the same order as the English; meaning preserved",
+  "F8": "rejected: the Korean keeps the English structure (notes are checked against public sources and approved); meaning preserved, wording preference",
+  "F9": "rejected: \"노트 자체에 있다고 밝힌 경우\" renders \"only where the note itself says so\"; meaning preserved, wording preference",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "4fc63d2e315c63517f248203f06938d271157c78f18bbad1c7c637ca99a128ae",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

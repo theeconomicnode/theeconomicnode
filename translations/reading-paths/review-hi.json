@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "hi",
- "translation_sha256": "0444b5492bbc9fcbe6344e156670b46b0f48887713a3e59bf7764bd06ee7ad24",
- "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "translation_sha256": "4e875395c31e082a3cc4ea09019fefec872f81ba364144f62a5c83eca01a2ea1",
+ "source_sha256": "4f025b55e4efb0a5e47c0d72a8edf8a1dd80c4e7785ba8f990b1df22fe12f2ba",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -161,5 +161,50 @@
   "Whether the linked study titles match the exact current titles on their destination pages, or whether any quoted section labels match the headings on those pages.",
   "Whether the separately supplied Hindi tooltip strings in segments 13–15 replace the English title attributes in segment 12 on the rendered page."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: wording preference; the description keeps the English wording (\"is bitcoin spent or saved\") and \"spent\" is explained on the study pages; adding a gloss would be more than the English says",
+  "F2": "rejected: wording preference; the English link text is only \"Is bitcoin spent or saved?\" and adding an explanation would exceed it (audit rule: never explain or complete)",
+  "F3": "rejected: meaning preserved; \"अपने आप में पूरा\" renders \"stands on its own\", right after the sentence that the order is only a suggestion",
+  "F5": "rejected: meaning preserved; the English itself says small coins \"had whole-dollar amounts\" and the Hindi keeps that claim and the \"just as often round in bitcoin\" comparison unchanged",
+  "F6": "rejected: meaning preserved; \"किस रूप में दर्ज हैं\" follows the English \"how amounts are written\" and the next clause names dollars or bitcoin",
+  "F8": "rejected: meaning preserved; \"बिटकॉइन की बराबर मात्रा के लिए\" is the English \"for equal amounts of bitcoin\" and the number, period and direction are unchanged",
+  "F9": "rejected: meaning preserved; the Hindi follows the English (follows only coins that exist at the start of each three-month period, leaves out coins created during it)",
+  "F10": "rejected: duplicate of F4 (same bracketed title, fixed there); the quoted text is now the study's own published Hindi title",
+  "F13": "rejected: meaning preserved; \"धीमे ब्लॉकों के साथ शुल्क ज़्यादा\" follows the English \"slower blocks went with higher fees\" and the numbers (2016, 2024) are unchanged",
+  "F14": "rejected: meaning preserved; \"हर खर्च पर शुल्क\" follows the English \"each spend pays a fee\" in the same sentence that defines spending coins; wording preference",
+  "F15": "rejected: meaning preserved; \"मोड़ना\" and \"इनाम\" follow the English \"bend\" and \"reward\"; wording preference",
+  "F16": "rejected: meaning preserved; the Hindi keeps both measurements (block times, and the times written on blocks) and the number 235 unchanged",
+  "F17": "rejected: meaning preserved; \"नियम को मोड़ा\" follows the English \"bend the rule\" and \"मिलकर\" keeps \"worked together\"",
+  "F18": "rejected: meaning preserved; \"अकेले कार्य करने\" and the pre-set size follow the English \"acting alone\" and \"size we decided in advance would matter\"; hedge and limit unchanged",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "0444b5492bbc9fcbe6344e156670b46b0f48887713a3e59bf7764bd06ee7ad24",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  },
+  {
+   "from_translation_sha256": "0e49e8e9b097301293dc4cbcb3293d3d680d9d3a7b5a52b986ea6614797154c1",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    20,
+    24,
+    38,
+    41,
+    42
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

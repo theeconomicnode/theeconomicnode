@@ -21,6 +21,17 @@ class T(unittest.TestCase):
     def test_good(self):
         self.assertEqual(Q.errors(make(GOOD), REG), [])
 
+    def test_description_field(self):
+        card = 'x' * 200
+        self.assertEqual(Q.meta_description(card, description='One whole sentence of the right length that is written by hand for search, and it ends well.'),
+                         'One whole sentence of the right length that is written by hand for search, and it ends well.')
+        self.assertEqual(Q.meta_description('It did.'), 'It did.')
+        ok = dict(GOOD['a-study'], description='One whole sentence of the right length that is written by hand for search, and it ends well.')
+        self.assertEqual(Q.errors(make({'a-study': ok}), REG), [])
+        for bad in ('Too short.', 'No full stop at the end of this hand written description that is long enough to pass', 'x. ' * 60):
+            e = dict(GOOD['a-study'], description=bad)
+            self.assertTrue(any('"description"' in m for m in Q.errors(make({'a-study': e}), REG)), bad)
+
     def test_missing_entry(self):
         d = make({})
         self.assertEqual(Q.errors(d, REG), [])
@@ -60,3 +71,16 @@ class T(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AutoEntryTest(unittest.TestCase):
+    def test_new_study_gets_an_entry_without_questions_json(self):
+        import questions as Q
+        slug = 'bitcoin-do-small-coins-pay-more-than-their-share-of-fees'
+        e = Q.auto_entry(Q.ROOT, slug)
+        self.assertTrue(e and e['auto'] and e['ask'].endswith('?'))
+        self.assertEqual(e['status'], 'partly')
+        self.assertEqual(Q._editorial(Q.ROOT, slug, e), [])
+        reg = {'studies': [{'slug': slug, 'published': True}]}
+        self.assertIn(slug, Q.entries(Q.ROOT, reg))
+        self.assertEqual(Q.missing(Q.ROOT, reg), [])

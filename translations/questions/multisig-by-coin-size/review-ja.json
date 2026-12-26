@@ -1,0 +1,149 @@
+{
+ "page": "/questions/multisig-by-coin-size/",
+ "lang": "ja",
+ "translation_sha256": "1fe747de2d8dc8c87189a35351bc8681a5ce7a9908ae6ec49a70c02f58edac53",
+ "source_sha256": "ff58b22c3e43e52f9a1999fc69f8c2e40cc9acb9c3ce3c3ae098b4454d8c3838",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51517,
+ "tokens_in": 12071,
+ "tokens_out": 5222,
+ "cost_usd": 0.0382,
+ "usage": {
+  "prompt_tokens": 12071,
+  "completion_tokens": 5222,
+  "total_tokens": 17293,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3738,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The titles need to make the comparison understandable on their own, the body needs to distinguish an apparently single-key spend from a genuinely single-key lock, and the description cannot be approved until the English after “This counts” is supplied and translated.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“大きなコイン” can suggest physical size, and “マルチシグが多く” leaves standalone readers to guess both what multisig means and whether the comparison is about a count or a proportion.",
+   "fix": "ビットコインのコイン（一つひとつに分かれたまとまり）は、含まれるビットコインの量が多いほうが、ロックに複数の鍵を指定する仕組み（マルチシグ）が使われている割合が高いですか。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“中程度の大きさのコイン” does not make clear on its own that size means the amount of bitcoin in a coin. “新しい種類” also loses the relative wording of “a newer kind.”",
+   "fix": "2017年から2025年まで、ビットコインのコイン（一つひとつに分かれたまとまり）のうち、中くらいの金額のコインで、ロックに複数の鍵が同時に指定されていた割合は、ごく少額のコインの四倍を超えていました。より新しい種類のコインでは、こうしたロックが見えないことがあります。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The translation ends at “見えなくなることがあります。” and silently drops “This counts.” The English ends mid-sentence, so the scope of what is counted cannot be recovered from this segment.",
+   "fix": "Obtain the rest of the authoritative English and translate the whole sentence. Do not publish an unfinished “ここで数えているのは” or guess its continuation."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The repeated heading has the same ambiguity as the title: “大きなコイン” does not specify an amount of bitcoin, and “マルチシグが多く” leaves the term and the frequency comparison unclear.",
+   "fix": "ビットコインのコイン（一つひとつに分かれたまとまり）は、含まれるビットコインの量が多いほうが、ロックに複数の鍵を指定する仕組み（マルチシグ）が使われている割合が高いですか。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“使われるのを待っている” does not give the required first-use gloss for “spent.” A reader can take “使われる” to mean paid to someone, which would misstate what the study counts.",
+   "fix": "コインとは、まだ使われていないビットコインの一つひとつのまとまりです。ここで「使われる」とは、ブロックチェーン上で移動することを指し、必ずしも支払いを意味しません。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“一鍵の使用のすべてにこれを一つずつ隠していた” can read as though the spends genuinely needed just one key. The hypothetical concerns spends that appear to show one key, with one hidden multi-key lock in each. “これ” also leaves the hidden item unclear.",
+   "fix": "より新しい種類のコインで、鍵が一つしか見えない使用のすべてに、複数の鍵を指定するロックが一つずつ隠れていたとすれば、2023年から2025年の差は、点推定では逆転することになります。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“確立できていないこと” reads as what has not yet been established generally, rather than what this study's evidence does not establish.",
+   "fix": "この研究からは言えないこと"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“誰かの資産ではなく” can sound like a denial that the coin is anyone's asset. The limitation is that a coin's amount does not tell us how wealthy anyone is. “安全性の尺度” also drops the reference to how safe that particular coin was.",
+   "fix": "コインに含まれるビットコインの量は、誰かがどれほどの資産を持っているかを示すものではありません。また、コインのロックは、そのコインが当時どれほど安全だったかを測る尺度でもありません。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“ビットコインの大きさでまとめる” does not identify the grouping variable as the amount of bitcoin in each coin. The English contrasts that amount with the dollar value of the same coin.",
+   "fix": "この傾向は、各コインに含まれるビットコインの量で分類するか、ドル換算の金額で分類するかによって変わります。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“[和訳]” is a placeholder, not the required Japanese translation of the cited study's title.",
+   "fix": "このページは、2026年12月22日付の研究 <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [ビットコインのコインは、金額が大きいほうが、ロックに指定される鍵の数が多いですか。] に基づいています。"
+  }
+ ],
+ "could_not_verify": [
+  "The continuation of segment 2 after “This counts,” including what is counted and whether the missing text adds a scope condition or limitation."
+ ],
+ "responses": {
+  "F1": "rejected: title follows the English 'bigger coins use multisig more often'; マルチシグ is the glossary term; the title limit is tight",
+  "F2": "rejected: 中程度の大きさ and 新しい種類 follow 'mid-sized' and 'newer kind'; the four-times figure is unchanged",
+  "F3": "rejected: English source text itself is cut off at source (the description ends 'This counts c'), so the rest cannot be translated",
+  "F4": "rejected: repeat of F1 on the same heading",
+  "F5": "rejected: wording preference; the definition follows the English 'waiting to be spent'",
+  "F6": "rejected: the hypothetical about one-key spends follows the English; the 2023 to 2025 gap and its reversal are stated as in the English",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "rejected: コインの大きさは誰かの資産ではなく follows 'A coin's size is not anyone's wealth'; meaning preserved",
+  "F9": "rejected: ビットコインの大きさ is contrasted with the dollar value in the same sentence as in the English; wording preference",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "78986ffb64867a332bda180e49cedc8d588138fe30c97594d4266a0e559d3ea5",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "637b8de0ed3a7f0ccd046eb38abd0bb615f562e8c2beebff984cc4ebe71f4429",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    9,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "a30fe47ea036f45817a8945ac78c85310eeeb7909e646000e16eabcdb389b5b1",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

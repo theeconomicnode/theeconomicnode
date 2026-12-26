@@ -1,0 +1,104 @@
+{
+ "page": "/questions/slow-blocks-fees/",
+ "lang": "hi",
+ "translation_sha256": "6346ce1095c328c293e696c6172cc07f7e81c5fcdccc2b597ea88c6d81c52d45",
+ "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52699,
+ "tokens_in": 11943,
+ "tokens_out": 3433,
+ "cost_usd": 0.0291,
+ "usage": {
+  "prompt_tokens": 11943,
+  "completion_tokens": 3433,
+  "total_tokens": 15376,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2559,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to distinguish how often blocks were made from how long they took to make, make clear that the study compared fee rates rather than users’ total fees, and state what the analysis adjusted for.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “ब्लॉक धीमे बनने” can suggest that individual blocks took longer to assemble, rather than that Bitcoin produced blocks less often.",
+   "fix": "क्या Bitcoin के शुल्क तब बढ़ते हैं जब ब्लॉक कम बार बनते हैं?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“जगह की प्रति इकाई सामान्य शुल्क” leaves the kind of space unclear in the standalone description, and “सामान्य शुल्क” can read as a standard charge rather than the typical fee observed.",
+   "fix": "2016 से 2024 के बीच, जब Bitcoin ने कम ब्लॉक (लेनदेन के समूह) बनाए, तब ब्लॉक में जगह की प्रति इकाई के शुल्क का सामान्य स्तर ज़्यादा था। हम यह तय नहीं कर सके कि ऐसा क्यों हुआ।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“ब्लॉक धीमे बनने” can refer to the time taken to assemble individual blocks. The question is about blocks being made less often.",
+   "fix": "क्या Bitcoin के शुल्क तब बढ़ते हैं जब ब्लॉक कम बार बनते हैं?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“खर्च होने का इंतज़ार करता है” makes the coin sound as if it is waiting and leaves “खर्च” open to the everyday reading of making a payment. The first use needs to explain that it means moving the coin on the chain, not necessarily paying anyone.",
+   "fix": "सिक्का बिटकॉइन का एक अलग टुकड़ा है, जिसे अभी खर्च नहीं किया गया है (यहाँ खर्च होने का मतलब है चेन, यानी ब्लॉकों की शृंखला, पर आगे भेजा जाना; यह ज़रूरी नहीं कि भुगतान हो)।"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“रोज़ 10% कम ब्लॉक” can read as 10% fewer blocks on every individual day. The comparison uses the number of blocks per day over two-week periods. “सामान्य शुल्क” also risks making the typical observed fee rate sound like a standard charge.",
+   "fix": "दो हफ़्ते की अवधियों में, प्रति दिन ब्लॉकों की संख्या 10% कम होने के साथ ब्लॉक में जगह की प्रति इकाई के शुल्क का सामान्य स्तर लगभग एक तिहाई ज़्यादा था।"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“यह वह नहीं जो किसी उपयोगकर्ता ने चुकाया” can sound like a claim that no user paid the stated fee. The limitation is that the comparison measures fees per unit of space, not the total fee a user paid.",
+   "fix": "यह तुलना ब्लॉक में जगह की प्रति इकाई के शुल्क की है, किसी उपयोगकर्ता के चुकाए कुल शुल्क की नहीं।"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“बिटकॉइन की कीमत में बदलाव का समायोजन किया” can mean that the study adjusted the price change itself. The English says the analysis adjusted for that change and no other factor.",
+   "fix": "विश्लेषण में केवल बिटकॉइन की कीमत में बदलाव को ध्यान में रखकर समायोजन किया गया था, इसलिए माँग में बदलाव से इस पैटर्न का कुछ हिस्सा समझाया जा सकता है।"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: meaning preserved; \"ब्लॉक धीमे बनने\" renders the English \"when blocks are slow\", which is the page's published title and is explained as fewer blocks in the description; wording preference",
+  "F2": "rejected: meaning preserved; \"सामान्य शुल्क\" renders \"typical fee\" and the years 2016 and 2024 and the hedge \"could not settle why\" are unchanged",
+  "F3": "rejected: duplicate of F1 on the page heading; meaning preserved, same wording as the title",
+  "F4": "rejected: meaning preserved; the Hindi follows the English definition \"one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
+  "F5": "rejected: meaning preserved; \"रोज़ 10% कम ब्लॉक\" renders \"10% fewer blocks a day\" and \"about a third higher\" is unchanged; wording preference",
+  "F6": "rejected: meaning preserved; \"यह वह नहीं जो किसी उपयोगकर्ता ने चुकाया\" renders the English \"Not what a user paid\", which says the figure is a per-space fee and not a user's total",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "703d6d2e2a773191231018c97f3e7e9c974d13fa9bb43976c9c6b3b019676943",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    10
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

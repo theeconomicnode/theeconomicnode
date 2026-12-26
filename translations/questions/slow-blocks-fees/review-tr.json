@@ -1,0 +1,85 @@
+{
+ "page": "/questions/slow-blocks-fees/",
+ "lang": "tr",
+ "translation_sha256": "7fb6a5eee0d3bdeffce698637dd9361b0ba987813ea4a5b0b482e9070409e12e",
+ "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50876,
+ "tokens_in": 11939,
+ "tokens_out": 3746,
+ "cost_usd": 0.0307,
+ "usage": {
+  "prompt_tokens": 11939,
+  "completion_tokens": 3746,
+  "total_tokens": 15685,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2996,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The titles should distinguish less frequent block production from slower processing of individual blocks, and the text should make clear what the fee measure and the study’s limitations refer to.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Bloklar yavaş olduğunda” can mean individual blocks are processed slowly. The question is about blocks being produced less frequently.",
+   "fix": "Bitcoin’de bloklar daha seyrek üretildiğinde ücretler artar mı?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “birim alan başına” does not say what space is being measured and can suggest physical area. The fee is measured per unit of space occupied in a Bitcoin block.",
+   "fix": "2016’dan 2024’e kadar Bitcoin daha az blok (işlem grubu) ürettiğinde, blokta kaplanan birim alan başına tipik ücret daha yüksekti. Nedenini netleştiremedik."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Bloklar yavaş olduğunda” can mean individual blocks are processed slowly rather than produced less frequently.",
+   "fix": "Bitcoin’de bloklar daha seyrek üretildiğinde ücretler artar mı?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "At first use, “harcanmayı” lacks the required gloss. A reader can take it to mean making a purchase rather than moving bitcoin in a transaction that need not be a payment.",
+   "fix": "Coin, henüz harcanmamış ayrı bir bitcoin parçasıdır. Burada “harcanmak”, bir Bitcoin işlemiyle aktarılmak demektir; aktarımın bir ödeme olması gerekmez."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Birim alan başına” leaves the kind of space unspecified, and “Bir kullanıcının ödediği değil” does not clearly attach to the fee measure. The comparison is about fees per unit of block space, not the total fee an individual user paid.",
+   "fix": "İki haftalık dönemlerde, günde %10 daha az blok üretilmesi, blokta kaplanan birim alan başına tipik ücretin yaklaşık üçte bir oranında daha yüksek olmasıyla birlikte görüldü. Yüzde olarak en büyük artış en düşük ücretlerde görüldü. Burada karşılaştırılan, bir kullanıcının ödediği toplam ücret değil, blokta kaplanan birim alan başına ücrettir."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Bloklardaki alanı geri tutmuş” does not clearly convey what the miners might have done: left some space available for transactions unfilled. The study cannot rule that out; it does not say it happened.",
+   "fix": "Çalışma, bazı madencilerin bloklarda işlemler için kullanılabilecek alanın bir kısmını boş bırakmış olma ihtimalini dışlayamaz."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: wording preference; \"bloklar yavaş olduğunda\" renders \"when blocks are slow\" as the study title does",
+  "F2": "rejected: wording preference; \"birim alan başına\" renders \"per unit of space\" as in the English description",
+  "F3": "rejected: wording preference; same as F1",
+  "F4": "rejected: wording preference; \"harcanmayı bekleyen\" renders \"waiting to be spent\" and the body explains what spent means",
+  "F5": "rejected: wording preference; the sentence keeps the English figures (10% fewer blocks, about a third higher) and \"bir kullanıcının ödediği değil\" renders \"Not what a user paid\"",
+  "F6": "rejected: meaning preserved; the sentence says the study cannot rule out miners holding block space back, as in the English"
+ }
+}

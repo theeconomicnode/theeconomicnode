@@ -1,0 +1,77 @@
+{
+ "page": "/terms/",
+ "lang": "es",
+ "translation_sha256": "96b43b8c85c0f81581f48ed598905954b09282712f1475e2c3ec9d11ee00f0ae",
+ "source_sha256": "6668bf053e044a2f9770d0f7aabb3b827991d5d4dd0b3f8dabe0a7841bc88c08",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52766,
+ "tokens_in": 12236,
+ "tokens_out": 1477,
+ "cost_usd": 0.0196,
+ "usage": {
+  "prompt_tokens": 12236,
+  "completion_tokens": 1477,
+  "total_tokens": 13713,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1003,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should distinguish giving credit from citing the source and make the scope of the financial-advice, branding, and external-site clauses explicit.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Si nos cita” can be read as requiring a citation or quotation. The English requires giving The Economic Node credit, including when reusing charts.",
+   "fix": "Puede reutilizar nuestro texto y nuestros gráficos si reconoce nuestra autoría, y nuestros datos sin pedirnos permiso."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“Nada de lo que aquí se dice” limits the financial-advice disclaimer to what is said, whereas “Nothing here” covers all material provided here.",
+   "fix": "Nada de lo que se ofrece aquí constituye asesoramiento financiero."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Cómo citarnos” describes how to cite the source, whereas the English says the license page explains how to give The Economic Node credit.",
+   "fix": "Nuestra <a href=\"/licence/\">página de licencias</a> explica qué exige cada licencia y cómo reconocer nuestra autoría."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Usarse como marca propia” does not say whose branding is meant and can be read as referring to a brand name alone. The restriction concerns using The Economic Node’s name or design as the user’s own branding.",
+   "fix": "No se concede licencia para que use nuestro nombre ni nuestro diseño como parte de su propia identidad de marca."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“No los controlamos” can refer to the links rather than the external sites. The disclaimer concerns control over the sites.",
+   "fix": "Los enlaces a otros sitios se ofrecen como referencia; no controlamos esos sitios."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: meaning preserved; 'si nos cita' keeps the English 'credit us' at the same register; wording preference",
+  "F2": "rejected: meaning preserved; 'nada de lo que aquí se dice' covers the same as 'nothing here'",
+  "F3": "rejected: meaning preserved; 'cómo citarnos' is the English 'how to credit us'; wording preference",
+  "F4": "rejected: meaning preserved; the English says 'your own branding'; 'marca propia' follows it",
+  "F5": "rejected: meaning preserved; 'no los controlamos' refers to the other sites, as in the English"
+ }
+}

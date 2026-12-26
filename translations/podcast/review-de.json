@@ -1,0 +1,96 @@
+{
+ "page": "/podcast/",
+ "lang": "de",
+ "translation_sha256": "23cd37c56d7419a6091d45e3b7875a5f7279fdf9ff33e842ad031f8678335835",
+ "source_sha256": "df084da82189f1f9c8e4c6bbb564bab3b6f391715a9ffc115ece29adcf83090e",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65814,
+ "tokens_in": 16209,
+ "tokens_out": 5082,
+ "cost_usd": 0.0416,
+ "usage": {
+  "prompt_tokens": 16209,
+  "completion_tokens": 5082,
+  "total_tokens": 21291,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4264,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publish as a labelled translation only after the fixes below. The fee headline blurs a comparison of shares, and the headline about large coins can be read as reporting an absolute decline rather than a narrowing gap.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "„Einer offengelegten KI-Stimme“ makes it sound as though the voice itself was made public. The disclosure is that the narration uses AI.",
+   "fix": "Hören Sie sich veröffentlichte Studien von The Economic Node im Originalwortlaut an. Eine als solche gekennzeichnete KI-Stimme liest die Studien vor; Transkripte stehen zur Verfügung."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "„Tragen … weit mehr Gebühren als Wert“ can mean that the fees exceed the value of the coins. The finding compares the share of fees attributable to small coins with their share of the value.",
+   "fix": "Auf kleine Bitcoin-Coins entfällt ein weit größerer Anteil an den Gebühren als am Gesamtwert"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 12,
+   "problem": "„Kleine Coins“ is the first use of „Coins“ on the page but does not explain that a coin is a separate piece of bitcoin, not a whole bitcoin or a separate currency.",
+   "fix": "At first use, write „kleine Bitcoin-Coins (einzelne Teilbeträge von Bitcoin)“."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 14,
+   "problem": "„Ausgegeben“ first appears without the required gloss. A reader can take the question to be about purchases or payments rather than movements on the blockchain.",
+   "fix": "Wurde Bitcoin nach einer Stunde häufiger als üblich ausgegeben (also auf der Blockchain bewegt, nicht unbedingt als Zahlung)?"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 16,
+   "problem": "„Bitcoins Miner könnten gemeinsam bremsen“ drops the object of „slow it down“. It can mean that the miners could cut back their own activity, without saying what they could slow down.",
+   "fix": "Bitcoins Miner könnten das Netzwerk gemeinsam verlangsamen. Haben sie das getan?"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "„Zuletzt weniger“ can mean that fewer large coins were spent, or that they were spent less often in absolute terms. „Less so lately“ refers to a smaller difference, not necessarily a decline in spending frequency.",
+   "fix": "2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, doch gegen Ende des Zeitraums war der Unterschied geringer"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 19,
+   "problem": "„Mehr oder weniger ausgegeben“ naturally reads as a comparison of the amount of bitcoin spent. The English headline is ambiguous on its own, but the linked study’s URL points to spending frequency.",
+   "fix": "If the headline refers to frequency, use „Wird Bitcoin heute häufiger oder seltener ausgegeben als früher?“"
+  }
+ ],
+ "could_not_verify": [
+  "Whether segment 19’s headline refers to spending frequency or the amount of bitcoin spent. The link path suggests frequency, but the study text was not provided.",
+  "Whether the podcast’s link labels match the canonical English titles of the linked studies. The linked pages were not provided."
+ ],
+ "responses": {
+  "F1": "rejected: \"offengelegte KI-Stimme\" follows the English \"disclosed AI voice\"; meaning preserved",
+  "F2": "rejected: the link text follows the English headline \"carry far more fees than value\"; the linked study defines the comparison; meaning preserved",
+  "F3": "rejected: the glossary gloss for coin sits in the study text; the link texts follow the English headlines; wording preference",
+  "F4": "rejected: the link text follows the English headline \"spent more often than usual\"; the gloss for \"ausgegeben\" belongs in the study; wording preference",
+  "F5": "rejected: the link text keeps the English hedge \"could slow it down together\"; meaning preserved",
+  "F6": "rejected: \"zuletzt weniger\" matches the study's own German title and the English \"less so lately\"; meaning preserved",
+  "F7": "rejected: the link text follows the English headline \"spent more or less than it used to be\", which is ambiguous at source; meaning preserved"
+ }
+}

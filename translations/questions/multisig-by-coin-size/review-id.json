@@ -1,0 +1,174 @@
+{
+ "page": "/questions/multisig-by-coin-size/",
+ "lang": "id",
+ "translation_sha256": "b33b70d57f3945ad9a846a558ceefce4de00bea22d65fc4eb3df17ee85b118b1",
+ "source_sha256": "ff58b22c3e43e52f9a1999fc69f8c2e40cc9acb9c3ce3c3ae098b4454d8c3838",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50938,
+ "tokens_in": 11909,
+ "tokens_out": 5527,
+ "cost_usd": 0.0395,
+ "usage": {
+  "prompt_tokens": 11909,
+  "completion_tokens": 5527,
+  "total_tokens": 17436,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4036,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation blurs the distinction between a lock and its keys, misstates part of the sample and the hypothetical reversal, and omits a limitation from the description. The description also needs the complete English source before publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Koin Bitcoin besar” refers to large coins rather than preserving the comparison in “bigger.” The standalone title also leaves “multisig” unexplained for Indonesian readers.",
+   "fix": "Apakah koin Bitcoin yang lebih besar lebih sering memiliki aturan penguncian yang mencantumkan beberapa kunci?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Dikunci pada beberapa kunci sekaligus” blurs the difference between an arrangement that names several keys and one that requires several keys to sign. The fourfold comparison is between the proportions of coins showing this kind of lock in the two size groups.",
+   "fix": "Dari 2017 hingga 2025, proporsi koin bitcoin berukuran menengah dengan aturan penguncian yang mencantumkan beberapa kunci sekaligus lebih dari empat kali proporsi koin yang sangat kecil dengan aturan penguncian seperti itu."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The translation stops after the comparison with “koin sangat kecil” and omits “A newer kind of coin can hide this,” a limitation on what can be observed. It also omits the final English fragment “This counts,” whose continuation is not supplied.",
+   "fix": "Tambahkan: “Jenis koin yang lebih baru dapat menyamarkan hal ini.” Lengkapi teks sumber setelah “This counts” sebelum menerjemahkan bagian terakhir."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Memakai multisig” leaves the heading’s central term unexplained for Indonesian readers and does not distinguish a lock naming several keys from a requirement for several signatures.",
+   "fix": "Apakah koin Bitcoin yang lebih besar lebih sering memiliki aturan penguncian yang mencantumkan beberapa kunci?"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Koin yang dibelanjakan sendiri” can mean coins spent by the spender personally, rather than coins spent without any other coin in the same transaction. It obscures the sample restriction.",
+   "fix": "Di antara koin yang dibelanjakan tanpa koin lain dalam transaksi yang sama,"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Menunjukkan kunci yang menyebut beberapa kunci” uses “kunci” for both the lock and the keys it names, obscuring what was counted in the comparison.",
+   "fix": "proporsi koin berukuran 0,1 hingga 1 bitcoin yang terlihat memiliki aturan penguncian yang mencantumkan beberapa kunci lebih dari empat kali proporsi serupa pada koin di bawah 0,01 bitcoin, selama periode 2017 hingga 2025."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Menyembunyikan satu dari setiap pembelanjaan satu kunci” reads as hiding a spend rather than hiding one multi-key lock within each one-key spend. “Berbalik sebagai estimasi titik” also obscures that it is the estimated direction of the gap that would reverse.",
+   "fix": "Jika jenis koin yang lebih baru menyembunyikan satu aturan penguncian yang mencantumkan beberapa kunci setiap kali koin dibelanjakan dengan satu kunci, estimasi titik selisih untuk periode 2023 hingga 2025 akan berbalik arah."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditetapkan” means what was not set or specified, rather than what the finding does not establish.",
+   "fix": "Hal yang tidak dapat disimpulkan dari temuan ini"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Kuncinya” and “Sebuah kunci bisa menyebut beberapa kunci” mistake the lock for a key. “Hanya membutuhkan satu tanda tangan” also leaves out that only one of the listed keys may be needed to sign.",
+   "fix": "Ukuran sebuah koin bukan kekayaan siapa pun, dan aturan pengunciannya bukan ukuran seberapa aman koin itu pada saat itu. Aturan penguncian dapat mencantumkan beberapa kunci, tetapi tetap hanya memerlukan tanda tangan dari salah satunya."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Jangan membaca ini sebagai pemegang besar” does not clearly convey the warning against inferring that people with large bitcoin holdings are more careful.",
+   "fix": "Jangan menyimpulkan dari temuan ini bahwa pemegang bitcoin dalam jumlah besar lebih berhati-hati."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Gambaran bertanggal” suggests a description bearing a date, rather than a snapshot limited to the period studied.",
+   "fix": "Temuan ini menggambarkan bagaimana koin dari berbagai ukuran dikunci saat dibelanjakan pada periode yang dikaji."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Menurut ukuran bitcoin” does not clearly identify the grouping variable as the amount of bitcoin in each coin. “Dolar AS” specifies a currency that the supplied English calls only “dollar.”",
+   "fix": "Polanya bergantung pada cara koin dikelompokkan: menurut jumlah bitcoin dalam tiap koin atau menurut nilainya dalam dolar."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Memiliki kunci dengan lebih banyak kunci” renders both “locks” and “keys” as “kunci,” making the bracketed study title read as if keys contain other keys.",
+   "fix": "[Apakah koin Bitcoin yang lebih besar memiliki aturan penguncian yang mencantumkan lebih banyak kunci?]"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English description ends at “This counts,” so the intended scope and translation of its last clause cannot be verified.",
+  "Segment 12: The supplied English does not identify which dollar currency was used."
+ ],
+ "responses": {
+  "F1": "rejected: 'yang lebih besar' would make the title 67 characters, over the 62-character limit; 'multisig' stays as the study's own term",
+  "F2": "rejected: 'dikunci pada beberapa kunci sekaligus' / 'menyebut beberapa kunci' keeps 2017 to 2025 and the fourfold ratio; wording preference",
+  "F3": "rejected: the English description is itself cut off mid-sentence at source ('This counts c') and the description is at its length limit; the limitation about newer coin types is stated in the page body",
+  "F4": "rejected: 'multisig' is kept as the term in the study title and explained in the body ('kunci yang menyebut beberapa kunci'); wording preference",
+  "F6": "rejected: 'menunjukkan kunci yang menyebut beberapa kunci' mirrors 'showed a lock naming several keys'; ratio and years kept",
+  "F7": "rejected: the sentence mirrors the English including the hedge 'point estimate' and the years 2023 to 2025; wording preference",
+  "F9": "rejected: 'Sebuah kunci bisa menyebut beberapa kunci dan tetap hanya membutuhkan satu tanda tangan' mirrors the English 'a lock can name several keys and still need only one to sign'; meaning preserved",
+  "F10": "rejected: 'Jangan membaca ini sebagai pemegang besar yang lebih berhati-hati' mirrors the English warning; meaning preserved",
+  "F11": "rejected: 'gambaran bertanggal' mirrors 'a dated picture' used on every question page; wording preference",
+  "F12": "rejected: 'ukuran bitcoin' and 'nilai dolar AS' mirror the English and the site's usual 'dolar AS'; wording preference",
+  "F13": "rejected: the bracket gloss of the study's English title mirrors the English 'locks with more keys'; wording preference",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "469e6f98dfa1b9959f3c1ffece59327a8eddd0539b6a965e7dbd750be8d514fe",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "6f4c1c760d1a622efc6c8e1fee727cb74f741ef16b72d359d2dc38247afc6675",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    8,
+    9
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "a220fc778d4a0c077747ed3497dff2043204708e71bd6138e884c6443544821c",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

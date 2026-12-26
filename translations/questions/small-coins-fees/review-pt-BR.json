@@ -1,0 +1,106 @@
+{
+ "page": "/questions/small-coins-fees/",
+ "lang": "pt-BR",
+ "translation_sha256": "8efa8b2ca73870c8d9b1363b37bf53fe255b92e66690876c968eb32ff3ab4909",
+ "source_sha256": "63328edf3fc2fc846065ab5d4309e1b2cca3b73f4b5209c411ecc7f9b7810727",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51059,
+ "tokens_in": 11912,
+ "tokens_out": 4163,
+ "cost_usd": 0.0327,
+ "usage": {
+  "prompt_tokens": 11912,
+  "completion_tokens": 4163,
+  "total_tokens": 16075,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3383,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title and heading need to identify the coins as pieces of bitcoin, and the explanation must distinguish how fees were assigned from who actually bore them. The missing end of the English description must also be recovered before the translation can be finalized.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“As menores moedas” can read as the smallest denominations of a currency. The standalone title must identify them as pieces of bitcoin.",
+   "fix": "Que parcela das taxas do Bitcoin vem das menores moedas de bitcoin?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The translation stops after “todo o bitcoin,” omitting the start of the second sentence (“That shows where”). It also leaves the year of the comparison implicit rather than retaining “that year.”",
+   "fix": "Em 2025, cerca de 57% das taxas do Bitcoin foram atribuídas às moedas de menos de 0,01 bitcoin, embora elas contivessem menos de meio por cento de todo o bitcoin naquele ano. [Completar a tradução da segunda frase, que começa com «Isso mostra onde», após recuperar o restante do original.]"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“As menores moedas” does not identify the coins as pieces of bitcoin and can be read as referring to currency denominations.",
+   "fix": "Que parcela das taxas do Bitcoin vem das menores moedas de bitcoin?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Esperando para ser gasta” leaves the first use of “gasta” open to the everyday reading that someone used the coin to make a purchase. The required gloss distinguishes movement from payment.",
+   "fix": "Uma moeda é uma porção separada de bitcoin que ainda não foi gasta (isto é, movimentada, não necessariamente em um pagamento)."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“O que o estudo achou” can read as what the study thought, rather than what it found.",
+   "fix": "Achados do estudo"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Onde as taxas recaem por tamanho de moeda” can suggest that the study measured who ultimately bore the fees. The sentence is about how fees were assigned by coin size, not who paid more.",
+   "fix": "Interprete o resultado como uma atribuição de taxas por tamanho de moeda, não como uma indicação de que os pequenos detentores tenham pago mais."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Carregam muito mais taxas do que valor” can imply that the fees exceeded the value of the coins. The cited title compares the share of fees assigned to small coins with their share of all bitcoin.",
+   "fix": "[A parcela das taxas do Bitcoin atribuída às moedas de bitcoin de baixo valor é muito maior que a parcela de todo o bitcoin que elas contêm]"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English description ends mid-sentence after “That shows where,” so the content and scope of the rest of that sentence cannot be verified."
+ ],
+ "responses": {
+  "F1": "rejected: \"as menores moedas\" mirrors the English question and \"moedas\" is defined in the page's first-use segment; the title is near the 62 limit.",
+  "F2": "rejected: English source text itself is cut off at source (the description ends mid-word at 158 characters), so the full sentence is not available; \"naquele ano\" would take the description to 168 characters, over the 160 limit; the year 2025 is already in the sentence.",
+  "F3": "rejected: repeat of F1 on the page heading.",
+  "F4": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English definition; wording preference.",
+  "F5": "rejected: \"o que o estudo achou\" is the site's heading for \"What the study found\"; meaning preserved.",
+  "F6": "rejected: \"onde as taxas recaem por tamanho de moeda\" mirrors \"where fees fall by coin size\" and the sentence itself adds \"não como pequenos detentores pagando mais\". Meaning preserved.",
+  "F7": "rejected: the bracketed gloss mirrors the English title \"carry far more fees than value\"; wording preference."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "6ad741b493b06b65bfbea604e9ee01de5688b36f8d5fe073471cdbdb560a825b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

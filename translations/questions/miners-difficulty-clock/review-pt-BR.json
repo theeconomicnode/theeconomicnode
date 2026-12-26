@@ -1,0 +1,115 @@
+{
+ "page": "/questions/miners-difficulty-clock/",
+ "lang": "pt-BR",
+ "translation_sha256": "9feef933478b745b5f52b0c39b4f075ba9407d31bd125e339d289a82dd5e4472",
+ "source_sha256": "8dedfde5e85d566c76707aff8c6c19eeeedafb4613d20384e75666ff8e151a7f",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50732,
+ "tokens_in": 11800,
+ "tokens_out": 2712,
+ "cost_usd": 0.0254,
+ "usage": {
+  "prompt_tokens": 11800,
+  "completion_tokens": 2712,
+  "total_tokens": 14512,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1912,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below and recovery of the complete English description. The translation omits the start of a limitation, blurs what the 74 seconds measure, and weakens a statement about what the data cannot show.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“A dificuldade dos blocos” does not say what becomes harder or easier. The English specifies the difficulty of finding blocks, which matters in a standalone description.",
+   "fix": "O Bitcoin ajusta a dificuldade de encontrar blocos a cada duas semanas."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The translation ends at “em média” and omits the limitation that begins “This cannot rule out is”. The supplied English is cut off, so the scope of the limitation cannot be verified.",
+   "fix": "Recover the complete English sentence and translate it after “em média”. Begin with “Isso não permite descartar” and use the recovered source to complete the limitation."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Esperando para ser gasta” leaves the first use of “gasta” open to the everyday reading of spending money on a purchase. Here it means the coin is moved, not necessarily used in a payment.",
+   "fix": "Uma moeda é uma porção separada de bitcoin que ainda não foi gasta. Aqui, “gasta” significa movimentada, não necessariamente usada em um pagamento."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Foi marcado com cerca de 74 segundos a mais do que o esperado” does not identify the 74 seconds as the difference between the time recorded in the block timestamp and the expected time.",
+   "fix": "Na metade testada, o carimbo de tempo do último bloco de cada período indicava um horário cerca de 74 segundos posterior ao esperado. Essa diferença ficou bem abaixo dos 600 segundos que definimos como relevantes."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Não consegue excluir um minerador ou um grupo agindo sozinho” can be read as an inability to exclude miners from the analysis, rather than an inability to rule out independent action. “O tamanho que definimos” also leaves the effect-size threshold unclear.",
+   "fix": "O estudo não permite descartar a possibilidade de que um minerador ou um grupo tenha agido sozinho, nem a possibilidade de efeitos menores do que o limiar que definimos de antemão."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Isto olha todos os mineradores juntos” is an unnatural calque, and “mineradores juntos” can suggest that the miners acted together. The English says they were analyzed together.",
+   "fix": "O estudo analisa todos os mineradores em conjunto."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Estes dados não mostram o que um grupo fez” says what the data do not show, rather than what they cannot show. It also fails to make clear that the limitation applies to any individual group.",
+   "fix": "Esses dados não permitem determinar o que fez nenhum grupo em particular."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English description ends mid-sentence at “This cannot rule out is”, so the full limitation cannot be verified."
+ ],
+ "responses": {
+  "F1": "rejected: \"a dificuldade dos blocos\" mirrors \"how hard blocks are to find\" in the context of the title; the description is limited to 160 characters and the English is cut at source.",
+  "F2": "rejected: English source text itself is cut off at source (the description ends mid-word at 158 characters), so there is nothing further to translate; the limitation itself is stated in the translated body (\"o estudo não consegue excluir...\").",
+  "F3": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English definition; wording preference.",
+  "F4": "rejected: \"foi marcado com cerca de 74 segundos a mais do que o esperado\" mirrors \"was stamped about 74 seconds later than expected\"; 74 and 600 seconds match.",
+  "F5": "rejected: \"não consegue excluir\" keeps \"cannot rule out\" (the hedge) and \"o tamanho que definimos de antemão\" renders \"the size we set in advance\"; meaning preserved.",
+  "F6": "rejected: \"olha todos os mineradores juntos\" mirrors \"looks at all miners together\" and the next clause says a group could still have changed things. Wording preference.",
+  "F7": "rejected: \"estes dados não mostram o que um grupo fez\" mirrors the English, which has \"cannot show\" in the same sentence's modal context; the limit is kept. Wording preference."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "b22ab101c05b78a312d810966615a61316e092e1320c1bba90653592c3a635b8",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "fdae80578c9733581d01b19cd7c26095ed0514fbbcc42157e6bf03bb59358692",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

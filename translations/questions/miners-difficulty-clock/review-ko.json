@@ -1,0 +1,126 @@
+{
+ "page": "/questions/miners-difficulty-clock/",
+ "lang": "ko",
+ "translation_sha256": "650a7d4fe268c1b0ffa5f7d61003490c2611aaca92a0a655b9b2d87e33850129",
+ "source_sha256": "8dedfde5e85d566c76707aff8c6c19eeeedafb4613d20384e75666ff8e151a7f",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51004,
+ "tokens_in": 11901,
+ "tokens_out": 4182,
+ "cost_usd": 0.0328,
+ "usage": {
+  "prompt_tokens": 11901,
+  "completion_tokens": 4182,
+  "total_tokens": 16083,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3293,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation weakens the question about manipulation and shifts the cited title’s hypothetical claim into the past. The description also omits an unfinished limitation; obtain the complete English sentence and translate it before publishing.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“난이도 조정을 이용하나요?” asks whether miners use the adjustment, not whether they deliberately exploit it to their advantage, as “game” implies.",
+   "fix": "비트코인 채굴자들은 난이도 조정 방식을 악용하나요?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The translation omits the limitation beginning “This cannot rule out is”. The English cuts off before identifying what cannot be ruled out, so the missing qualification cannot be translated faithfully from the supplied text.",
+   "fix": "Obtain the complete English sentence and append its Korean translation using “다만 이 결과로는 …을 배제할 수 없습니다.” Replace the ellipsis with the limitation stated in the complete source before publishing."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“난이도 조정을 이용하나요?” again reduces “game” to ordinary use, changing the question the page answers.",
+   "fix": "비트코인 채굴자들은 난이도 조정 방식을 악용하나요?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“다른 곳으로 옮겨짐” makes spending sound as though it requires a different destination. The glossary defines it as movement, not necessarily a payment or a move to a different recipient.",
+   "fix": "코인은 아직 지출되지 않은 비트코인의 개별 조각입니다. 여기서 ‘지출되다’는 옮겨졌다는 뜻입니다."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“검증한 절반” can read as the half of the data that was verified. “In the tested half” identifies the half used to run the test, not data that passed a verification step.",
+   "fix": "데이터의 두 부분 중 검정에 사용한 절반에서는"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“여전히 상황을 바꿨을 수” can make “still” sound temporal, as if the miner or group kept changing things. The English means that the network-wide result leaves open the possibility that one miner or group changed things.",
+   "fix": "그렇더라도 한 채굴자나 한 집단이 상황을 바꿨을 가능성은 있습니다."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“속도를 늦출 수 있었습니다” presents the ability to slow things down as a fact about the past. “Could slow it down together” states a hypothetical possibility; the next question separately asks whether it happened.",
+   "fix": "연구 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [비트코인 채굴자들이 함께 행동하면 블록이 발견되는 속도를 늦출 수 있습니다. 실제로 그랬을까요?]를 바탕으로 작성했습니다. 2026년 12월 17일."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: What the result cannot rule out; the English sentence is truncated.",
+  "Segment 13: Whether December 17, 2026 dates the cited study or the answer; the English does not explicitly attach the date to either."
+ ],
+ "responses": {
+  "F2": "rejected: the English description is itself cut off at source (\"This cannot rule out is\"); the missing limitation cannot be translated from the supplied text and the Korean body segments carry the limits (reported in the PR)",
+  "F4": "rejected: \"지출(다른 곳으로 옮겨짐)\" is the page's first-use gloss for the glossary term spent and renders \"waiting to be spent\"; wording preference",
+  "F5": "rejected: \"검증한 절반\" renders \"the tested half\" and the 74 and 600 second figures are unchanged; meaning preserved",
+  "F6": "rejected: \"여전히 ... 바꿨을 수 있으며\" renders \"could still have changed things\" and keeps the limit that these data cannot show what any group did",
+  "F7": "rejected: \"함께 속도를 늦출 수 있었습니다\" renders the English title \"could slow it down together\" and the question \"실제로 그랬을까요?\" keeps the hypothetical; meaning preserved",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "e2e4f567ff86d79a0ab57396b42a510f6be8561b74169395aba8a89c456a88b0",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    1,
+    5
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "5006891f5723ecd93a3f04275af5c3eb244c9103bbe9c57132d4f7be16ff2c7d",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "b6ac8ebd14f147ca8f8802eb53866c742a6f0879a90db420226fd12ff89afb9d",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

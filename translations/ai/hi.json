@@ -1,0 +1,151 @@
+{
+ "lang": "hi",
+ "source": "/ai/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Use our research in your AI tool",
+   "tr": "अपने AI टूल में हमारे शोध का उपयोग करें"
+  },
+  {
+   "kind": "description",
+   "en": "Connect Claude, ChatGPT or a coding assistant to our Bitcoin economics research to search studies, quote findings with their limits and cite them.",
+   "tr": "Claude, ChatGPT या कोडिंग असिस्टेंट को हमारे Bitcoin अर्थशास्त्र शोध से जोड़ें: अध्ययन खोजें, निष्कर्षों को सीमाओं सहित उद्धृत करें और उनका हवाला दें।"
+  },
+  {
+   "kind": "text",
+   "en": "Use our research in your AI tool",
+   "tr": "अपने AI टूल में हमारे शोध का उपयोग करें"
+  },
+  {
+   "kind": "text",
+   "en": "Ask ChatGPT, Claude or another AI about our Bitcoin research. Follow the steps here and it can look up our studies and answer from them.",
+   "tr": "ChatGPT, Claude या किसी और AI से हमारे Bitcoin शोध के बारे में पूछें। यहाँ के चरणों का पालन करें और वह हमारे अध्ययन देखकर उन्हीं से उत्तर दे सकता है।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Just want to ask an AI about one study?</b> You don't need this page. Open any study, tap \"Ask your AI\" and paste what it gives you into the assistant you already use. <a href=\"/methods/notes/asking-an-ai-about-a-study/\">How that works</a>. The rest of this page is the set-up for people who want their AI tool connected to all our studies.",
+   "tr": "<b>बस किसी एक अध्ययन के बारे में AI से पूछना है?</b> आपको इस पन्ने की ज़रूरत नहीं। कोई भी अध्ययन खोलें, \"Ask your AI\" पर टैप करें और जो मिले उसे अपने इस्तेमाल के असिस्टेंट में चिपका दें। <a href=\"/methods/notes/asking-an-ai-about-a-study/\">यह कैसे काम करता है</a>। इस पन्ने का बाकी हिस्सा उन लोगों के लिए सेट-अप है जो अपने AI टूल को हमारे सभी अध्ययनों से जोड़ना चाहते हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "The address",
+   "tr": "पता"
+  },
+  {
+   "kind": "text",
+   "en": "<code>https://ten-research-mcp.theeconomicnode.workers.dev/mcp</code>",
+   "tr": "<code>https://ten-research-mcp.theeconomicnode.workers.dev/mcp</code>"
+  },
+  {
+   "kind": "text",
+   "en": "It is a free, read-only connection that uses the Model Context Protocol (MCP), an open standard many AI tools support for connecting to outside sources. No account, sign-in or key is needed.",
+   "tr": "यह एक मुफ़्त, केवल-पढ़ने वाला कनेक्शन है जो Model Context Protocol (MCP) का उपयोग करता है, जो एक खुला मानक है और कई AI टूल बाहरी स्रोतों से जुड़ने के लिए इसे समर्थन देते हैं। किसी खाते, साइन-इन या कुंजी की ज़रूरत नहीं।"
+  },
+  {
+   "kind": "text",
+   "en": "How to connect",
+   "tr": "कैसे जोड़ें"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Claude</b> (web and desktop): open <b>Customize</b>, then <b>Connectors</b>, choose <b>Add custom connector</b>, paste the address and choose <b>No sign-in</b> if asked. Free accounts can add one custom connector. <a href=\"https://claude.com/docs/connectors/custom/add-unlisted\">Claude's instructions</a>.",
+   "tr": "<b>Claude</b> (वेब और डेस्कटॉप): <b>Customize</b> खोलें, फिर <b>Connectors</b>, <b>Add custom connector</b> चुनें, पता चिपकाएँ और पूछे जाने पर <b>No sign-in</b> चुनें। मुफ़्त खाते एक कस्टम कनेक्टर जोड़ सकते हैं। <a href=\"https://claude.com/docs/connectors/custom/add-unlisted\">Claude के निर्देश</a>।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>ChatGPT</b> (web, on plans that allow custom connections): add a custom MCP server, paste the address and choose no authentication. <a href=\"https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt\">ChatGPT's instructions</a>.",
+   "tr": "<b>ChatGPT</b> (वेब, उन प्लान पर जो कस्टम कनेक्शन की अनुमति देते हैं): एक कस्टम MCP सर्वर जोड़ें, पता चिपकाएँ और प्रमाणीकरण के लिए “कोई नहीं” चुनें। <a href=\"https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt\">ChatGPT के निर्देश</a>।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Claude Code</b>: run <code>claude mcp add --transport http economic-node https://ten-research-mcp.theeconomicnode.workers.dev/mcp</code>",
+   "tr": "<b>Claude Code</b>: चलाएँ <code>claude mcp add --transport http economic-node https://ten-research-mcp.theeconomicnode.workers.dev/mcp</code>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Cursor, VS Code and other tools</b> that read an MCP settings file: add a server with the type <code>http</code> and the address above. For example:",
+   "tr": "<b>Cursor, VS Code और अन्य टूल</b> जो MCP सेटिंग फ़ाइल पढ़ते हैं: प्रकार <code>http</code> और ऊपर के पते के साथ एक सर्वर जोड़ें। उदाहरण के लिए:"
+  },
+  {
+   "kind": "text",
+   "en": "Menus change often. If yours look different, search your tool's help for \"custom connector\" or \"remote MCP server\".",
+   "tr": "मेनू अक्सर बदलते हैं। अगर आपके अलग दिखें, तो अपने टूल की सहायता में \"custom connector\" या \"remote MCP server\" खोजें।"
+  },
+  {
+   "kind": "text",
+   "en": "What you can ask",
+   "tr": "आप क्या पूछ सकते हैं"
+  },
+  {
+   "kind": "text",
+   "en": "\"What has The Economic Node found about Bitcoin fees? Include what each study does not show.\"",
+   "tr": "\"The Economic Node ने Bitcoin शुल्क के बारे में क्या पाया है? हर अध्ययन क्या नहीं दिखाता, यह भी बताएँ।\""
+  },
+  {
+   "kind": "text",
+   "en": "\"How do they define a calm day, and which studies use that measure?\"",
+   "tr": "\"वे शांत दिन को कैसे परिभाषित करते हैं, और कौन-से अध्ययन इस माप का उपयोग करते हैं?\""
+  },
+  {
+   "kind": "text",
+   "en": "\"Show me the 2025 rows of the data behind the small-coins study.\"",
+   "tr": "\"छोटे सिक्कों वाले अध्ययन के पीछे के डेटा की 2025 की पंक्तियाँ दिखाएँ।\""
+  },
+  {
+   "kind": "text",
+   "en": "\"Give me a BibTeX citation for the study on slower blocks and fees.\"",
+   "tr": "\"धीमे ब्लॉक और शुल्क वाले अध्ययन के लिए BibTeX उद्धरण दें।\""
+  },
+  {
+   "kind": "text",
+   "en": "\"Which outside papers on mining have they read, and how do their studies respond?\"",
+   "tr": "\"माइनिंग पर बाहर के कौन-से शोधपत्र उन्होंने पढ़े हैं, और उनके अध्ययन उनका क्या जवाब देते हैं?\""
+  },
+  {
+   "kind": "text",
+   "en": "What it gives your assistant",
+   "tr": "यह आपके असिस्टेंट को क्या देता है"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Studies and findings</b>: each study's question, one-sentence finding, every individual finding with how it was tested (set in advance, or exploratory), what it does not show, and its limits.",
+   "tr": "<b>अध्ययन और निष्कर्ष</b>: हर अध्ययन का प्रश्न, एक-वाक्य का निष्कर्ष, हर अलग निष्कर्ष और उसे कैसे परखा गया (पहले से तय, या खोजपरक), वह क्या नहीं दिखाता, और उसकी सीमाएँ।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Measures</b>: the exact definition behind each published number, from our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "<b>माप</b>: हर प्रकाशित संख्या के पीछे की सटीक परिभाषा, हमारे <a href=\"/methods/measures/\">माप पन्ने</a> से।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data</b>: every column of each study's <a href=\"/data/\">open data</a> (free to reuse, CC0), and the rows themselves, 200 at a time.",
+   "tr": "<b>डेटा</b>: हर अध्ययन के <a href=\"/data/\">खुले डेटा</a> (दोबारा उपयोग के लिए मुफ़्त, CC0) का हर कॉलम, और पंक्तियाँ भी, 200 एक बार में।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Citations</b>: plain text, BibTeX and RIS, with the DOI.",
+   "tr": "<b>उद्धरण</b>: सादा पाठ, BibTeX और RIS, DOI के साथ।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Outside research</b>: our <a href=\"/research-index/\">Bitcoin economics research index</a>, with notes on works we have read in full.",
+   "tr": "<b>बाहरी शोध</b>: हमारा <a href=\"/research-index/\">Bitcoin अर्थशास्त्र शोध सूचकांक</a>, उन कृतियों पर नोट के साथ जो हमने पूरी पढ़ी हैं।"
+  },
+  {
+   "kind": "text",
+   "en": "What it cannot do",
+   "tr": "यह क्या नहीं कर सकता"
+  },
+  {
+   "kind": "text",
+   "en": "It only shows what is already published on this site, and it changes nothing. It stores nothing you send it. An AI tool can still misread or overstate a result, so check any claim that matters against the study page it links to, and cite the study, not the assistant.",
+   "tr": "यह केवल वही दिखाता है जो इस साइट पर पहले से प्रकाशित है, और कुछ बदलता नहीं। आप इसे जो भी भेजते हैं, यह उसे संग्रहीत नहीं करता। कोई AI टूल फिर भी किसी नतीजे को गलत समझ या बढ़ा-चढ़ाकर बता सकता है, इसलिए जो भी दावा मायने रखता हो उसे उस अध्ययन पन्ने से मिलाएँ जिससे वह जुड़ता है, और असिस्टेंट का नहीं, अध्ययन का हवाला दें।"
+  },
+  {
+   "kind": "text",
+   "en": "If you would rather work with files, the same material is on our <a href=\"/data/\">data page</a>, in the <a href=\"/research/catalogue.json\">research catalog</a> and in <a href=\"/llms-full.txt\">one plain-text file</a>.",
+   "tr": "अगर आप फ़ाइलों के साथ काम करना पसंद करें, तो वही सामग्री हमारे <a href=\"/data/\">डेटा पन्ने</a> पर, <a href=\"/research/catalogue.json\">शोध कैटलॉग</a> में और <a href=\"/llms-full.txt\">एक सादे-पाठ फ़ाइल</a> में है।"
+  }
+ ]
+}

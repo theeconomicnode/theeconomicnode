@@ -35,14 +35,80 @@ def _study(root, slug):
         return json.load(f)
 
 
+
+def _words(t):
+    return (t or '').split()
+
+
+def _sentences(t):
+    return [x.strip() for x in re.split(r'(?<=[.!?])\s+', (t or '').strip()) if x.strip()]
+
+
+def _fit(text, limit):
+    """Whole sentences of text, as many as fit in `limit` words; '' if even the first does not fit."""
+    out = []
+    for sent in _sentences(text):
+        if len(_words(' '.join(out + [sent]))) > limit:
+            break
+        out.append(sent)
+    return ' '.join(out)
+
+
+def auto_entry(root, slug):
+    """An answer entry made from the study's own study.json when questions.json has no hand-written one (founder, Dec 24, 2026:
+    a new study's question must appear by itself, nothing manual). Every sentence is copied whole from text that already passed
+    the study's own review: ask = reader_question, card = short_answer, found = finding_sentence, not established
+    = does_not_show (or the first limitation), interpret = the first sentences of for_you. Status is study.json "question_status"
+    if the study sets one, otherwise 'partly', the most cautious label (a hand-written entry in questions.json replaces this one
+    and is the place to set a different status). Returns None if the study lacks the fields."""
+    try:
+        j = _study(root, slug)
+    except (OSError, ValueError):
+        return None
+    ask = (j.get('reader_question') or '').strip()
+    if not ask.endswith('?') or 'itcoin' not in ask:
+        return None
+    short, fs = (j.get('short_answer') or '').strip(), (j.get('finding_sentence') or '').strip()
+    dns = (j.get('does_not_show') or '').strip()
+    if dns and dns[0].islower():
+        dns = 'The study does not show ' + dns
+    if not dns:
+        dns = next((x.strip() for x in (j.get('limitations') or []) if isinstance(x, str) and x.strip()), '')
+    card = _fit(short, LIMITS['card']) or _fit(fs, LIMITS['card'])
+    found = _fit(fs, LIMITS['found']) or card
+    interpret = _fit(j.get('for_you'), LIMITS['interpret'])
+    status = j.get('question_status') if j.get('question_status') in STATUSES else 'partly'
+    if not (card and found and dns and interpret):
+        return None
+    words = [w for w in re.findall(r'[a-z0-9]+', slug.lower()) if w != 'bitcoin'][:6]
+    return {'id': 'q-' + '-'.join(words), 'ask': ask, 'status': status, 'card': card, 'found': found,
+            'not_established': _fit(dns, LIMITS['not_established']) or ' '.join(_words(dns)[:LIMITS['not_established']]),
+            'interpret': interpret, 'auto': True, 'seo_title': (j.get('search_title') or '').strip()}
+
+
+def entries(root, REG):
+    """{slug: entry} for every published study: the hand-written entry in questions.json, else the automatic one."""
+    data = load(root)
+    out = {}
+    for s in REG['studies']:
+        slug = s['slug']
+        if not s.get('published') or not os.path.isdir(os.path.join(root, 'studies', slug)):
+            continue
+        e = data['studies'].get(slug) or auto_entry(root, slug)
+        if e:
+            out[slug] = e
+    return out
+
+
 def payload(root, S, REG):
     """The public JSON: published studies only, answers copied from study.json."""
     data = load(root)
     base = S['base_url']
     out = []
+    ent = entries(root, REG)
     for s in REG['studies']:
         slug = s['slug']
-        e = data['studies'].get(slug)
+        e = ent.get(slug)
         if not s.get('published') or not e:
             continue
         j = _study(root, slug)
@@ -63,7 +129,7 @@ def missing(root, REG):
     """Published studies with no entry yet: listed as a notice (like glossary entries), not a failure, so a release branch
     that predates this file still builds; the release pull request adds the entry."""
     data = load(root)
-    return [s['slug'] for s in REG['studies'] if s.get('published') and os.path.isdir(os.path.join(root, 'studies', s['slug'])) and s['slug'] not in data['studies']]
+    return [s['slug'] for s in REG['studies'] if s.get('published') and os.path.isdir(os.path.join(root, 'studies', s['slug'])) and s['slug'] not in entries(root, REG)]
 
 
 NUM_RE = re.compile(r'\d[\d,]*(?:\.\d+)?')
@@ -118,7 +184,16 @@ def errors(root, REG):
         if e.get('id') in ids:
             bad.append(f'questions.json: duplicate id {e.get("id")}')
         ids.add(e.get('id'))
+        d = ' '.join((e.get('description') or '').split())
+        if 'description' in e and not (70 <= len(d) <= 160 and d[-1] in '.!?'):
+            bad.append(f'questions.json: {slug} "description" must be one whole sentence of 70 to 160 characters ending in . ! or ? (now {len(d)})')
         bad += _editorial(root, slug, e)
+    for slug, e in entries(root, REG).items():
+        if e.get('auto'):
+            if e['id'] in ids:
+                bad.append(f'questions.json: automatic id {e["id"]} for {slug} clashes with another entry (add a hand-written entry with its own id)')
+            ids.add(e['id'])
+            bad += _editorial(root, slug, e)
     for n in data['not_answered_yet']:
         if n.get('state') not in STATES:
             bad.append(f'questions.json: {n.get("id")} state must be one of {", ".join(STATES)}')
@@ -162,8 +237,9 @@ def _chip(data, key):
 def list_body(S, root, REG):
     data = load(root)
     rows = []
+    ent = entries(root, REG)
     for s in REG['studies']:
-        e = data['studies'].get(s['slug'])
+        e = ent.get(s['slug'])
         if s.get('published') and e:
             rows.append((s, e))
     cards = ''.join(
@@ -192,7 +268,7 @@ def _us_date(iso):
 
 def answer_body(S, root, REG, slug):
     data = load(root)
-    e = data['studies'][slug]
+    e = entries(root, REG)[slug]
     j = _study(root, slug)
     base = '/research/' + slug + '/'
     return ('<div class="qa qans"><p class="kicker-top"><a href="/questions/">All questions</a> · Answer</p>'
@@ -205,6 +281,22 @@ def answer_body(S, root, REG, slug):
             f'<p><a class="btn" href="{base}">Read the full study</a></p></div>')
 
 
+def meta_description(card, lo=70, hi=160, description=None):
+    """Search description from a card: a hand-written `description` when the entry has one (70 to 160 characters, a
+    whole sentence; checked by errors()), else the whole card when it fits, else its first sentence when that is 70 to
+    160 characters, else the card cut at the last whole word (no ellipsis, no trailing punctuation mark but a full stop)."""
+    if description and description.strip():
+        return ' '.join(description.split())
+    card = ' '.join(card.split())
+    if len(card) <= hi:
+        return card
+    m = re.match(r'(.+?[.!?])(?:\s|$)', card)
+    if m and lo <= len(m.group(1)) <= hi:
+        return m.group(1)
+    cut = card[:hi + 1].rsplit(' ', 1)[0]
+    return cut.rstrip(' ,;:-\u2013\u2014(')
+
+
 def pages(S, root, REG):
     """[(meta, body)] for /questions/ and one answer page per published study with an entry. Empty unless live()."""
     data = load(root)
@@ -215,12 +307,13 @@ def pages(S, root, REG):
              'seo_title': f'Plain questions about Bitcoin\'s economy | {S["name"]}',
              'description': 'Plain questions about Bitcoin as money, each answered only from our published tests, with what the study found and what it does not establish.'},
             list_body(S, root, REG))]
+    ent = entries(root, REG)
     for s in REG['studies']:
-        e = data['studies'].get(s['slug'])
+        e = ent.get(s['slug'])
         if not (s.get('published') and e):
             continue
         out.append(({'title': e['ask'], 'path': f'/questions/{slug_of(e["id"])}/', 'nav': 'start', 'noindex': noindex,
-                     'seo_title': (f'{e["ask"]} | {S["name"]}' if len(e['ask']) + len(S['name']) + 3 <= 62 else e['ask']), 'description': e['card'][:158]},
+                     'seo_title': (f'{e["ask"]} | {S["name"]}' if len(e['ask']) + len(S['name']) + 3 <= 62 else (e['ask'] if len(e['ask']) <= 62 else (e.get('seo_title') or e['ask'][:62]))), 'description': meta_description(e['card'], description=e.get('description'))},
                     answer_body(S, root, REG, s['slug'])))
     return out
 

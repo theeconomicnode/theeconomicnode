@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "zh-Hans",
- "translation_sha256": "429d63112b62c238de04af6541fd760b370176cfb8f851326e59c9398c0dcd9e",
- "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "translation_sha256": "1d08450dbb545daae7fc7a734b2756b589405b6ed56843d0562b936a32861fa8",
+ "source_sha256": "4f025b55e4efb0a5e47c0d72a8edf8a1dd80c4e7785ba8f990b1df22fe12f2ba",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -189,5 +189,100 @@
   "Whether the cited titles and repeated section labels match the exact wording on the destination pages, which were not supplied.",
   "Whether the rendered buttons use the Chinese tooltips from segments 13–15 in place of the English title attributes shown in segment 12."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: the description quotes the English \"is bitcoin spent or saved\" and the page explains 花费 as moving on the chain in its \"spent\" note; adding the gloss would crowd the 110-character description limit",
+  "F2": "rejected: the link text is the English question \"Is bitcoin spent or saved?\" and the explanation of 花费 sits in the \"spent\" note on the same page; repeating it in every link is a wording preference",
+  "F4": "rejected: \"round in dollars or round in bitcoin\" is rendered with the site-wide term 以美元计为整额, a held decline pattern; the meaning is the same",
+  "F5": "rejected: number check: the English link title carries \"2014–25\" and a Chinese gloss that repeats the years doubles the digits; the gloss keeps the claim without them",
+  "F7": "rejected: the title \"Is bitcoin spent more or less than it used to be?\" is rendered 比特币的花费比以前更多还是更少, with 花费 as the glossary word for spent",
+  "F9": "rejected: \"asks whether coins simply got older\" is carried by 这是否只是因为现有的币存在的时间变长了, and the frequency measurement is named separately in the same sentence",
+  "F10": "rejected: 整额 is the site-wide term for round amounts and 谁在想什么 renders \"what anyone was thinking\"; neither changes the meaning",
+  "F11": "rejected: \"how often amounts are round in dollars and how often round in bitcoin\" is rendered with the held site-wide term 整额",
+  "F14": "rejected: the title \"Bitcoin sometimes ran slow\" is rendered 比特币有时会变慢, keeping \"sometimes\", and the next sentence asks what happened to fees then",
+  "F15": "rejected: \"From 2016 to 2024, slower blocks went with higher fees, and the lowest fees rose the most\" is rendered 区块变慢时手续费更高 with the same years and the same \"lowest fees rose most\" claim",
+  "F17": "rejected: the quoted 扣留区块空间 no longer appears in this page, and the current limitation sentence says one miner or group acting alone cannot be ruled out",
+  "F18": "rejected: the title \"Is bitcoin spent more or less than it used to be?\" is rendered 比特币的花费比以前更多还是更少, the same wording as the F7 title, so the meaning is unchanged",
+  "F20": "rejected: \"no pattern in block times, or in the times written on blocks, big enough to matter\" is rendered with 区块时间 and 区块上所写的时间 for the two items, and 没有 states the finding as the English does",
+  "F21": "rejected: the English says \"effects smaller than the size we decided in advance would matter\" and 小于我们预先设定的重要程度的影响 keeps both the preset and the size comparison",
+  "F22": "rejected: the title \"Bitcoin sometimes ran slow. Did its fees go up when it did?\" is rendered 比特币有时会变慢。变慢时，它的手续费涨了吗？ with \"sometimes\" kept",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F13": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F16": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F19": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "429d63112b62c238de04af6541fd760b370176cfb8f851326e59c9398c0dcd9e",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  },
+  {
+   "from_translation_sha256": "7a63c595f3aa754c8703dafb94d0a7c8889a0d24c6f5bfb3d3227f3e12e7fbd2",
+   "date": "2026-12-25",
+   "segments": 6,
+   "delta": [
+    21,
+    25,
+    29,
+    41,
+    50,
+    66
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "5eee3019a98426c40f05cbfef614f6d33d1a3addff3c4619adf8f92e5404fdba",
+   "date": "2026-12-25",
+   "segments": 7,
+   "delta": [
+    21,
+    25,
+    29,
+    41,
+    42,
+    50,
+    66
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "eb26d4d397cdb6d8b17d110cde1e35cf9f733019fabff7760365710d702b77cf",
+   "date": "2026-12-25",
+   "segments": 7,
+   "delta": [
+    21,
+    25,
+    29,
+    41,
+    42,
+    50,
+    66
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "1d08450dbb545daae7fc7a734b2756b589405b6ed56843d0562b936a32861fa8",
+   "date": "2026-12-25",
+   "segments": 7,
+   "delta": [
+    21,
+    25,
+    29,
+    41,
+    42,
+    50,
+    66
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

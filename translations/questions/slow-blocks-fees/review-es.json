@@ -1,0 +1,93 @@
+{
+ "page": "/questions/slow-blocks-fees/",
+ "lang": "es",
+ "translation_sha256": "626de7d7fd20a307362183bac9acc0af5fd792709b14490362e8b4b0f7ffa119",
+ "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50896,
+ "tokens_in": 11880,
+ "tokens_out": 2982,
+ "cost_usd": 0.0268,
+ "usage": {
+  "prompt_tokens": 11880,
+  "completion_tokens": 2982,
+  "total_tokens": 14862,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2212,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish slower block production from slow individual blocks, keep the main comparison clearly tied to fees per unit of block space rather than what users paid, and clarify the scope of the separate check.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Si los bloques son lentos” can suggest that individual blocks are slow to process. The question is about blocks arriving less often.",
+   "fix": "¿Suben las comisiones de Bitcoin cuando pasa más tiempo entre bloques?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “De 2016 a 2024, con menos bloques de Bitcoin” can read as though the whole study period had fewer blocks, rather than as a comparison between times when Bitcoin produced more or fewer blocks.",
+   "fix": "De 2016 a 2024, cuando Bitcoin generó menos bloques (lotes de transacciones), la comisión típica por unidad de espacio de bloque fue más alta. No pudimos determinar por qué."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Si los bloques son lentos” can suggest that individual blocks are slow to process, rather than that more time passes between blocks.",
+   "fix": "¿Suben las comisiones de Bitcoin cuando pasa más tiempo entre bloques?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "At first use, “espera ser gastada” leaves “gastada” open to its everyday reading of being used to make a purchase. Here it means moved on the blockchain, not necessarily used for a payment.",
+   "fix": "Una moneda es una pieza separada de bitcoin aún sin gastar (aquí, gastar significa moverla en la cadena de bloques, no necesariamente hacer un pago)."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Las comisiones más baratas subieron más. No es lo que pagó un usuario” leaves the measurement unclear: readers can take the percentage increase to refer to the lowest total fees users paid rather than the lowest fees per unit of space.",
+   "fix": "Las comisiones por unidad de espacio de bloque más bajas registraron el mayor aumento porcentual. La comparación se refiere a la comisión por unidad de espacio, no al total que pagó un usuario."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Retuvieran espacio en los bloques” can sound as though miners reserved space for themselves. The possibility the study cannot rule out is that some miners left available block space unused.",
+   "fix": "No puede descartar que algunos mineros dejaran sin usar parte del espacio disponible en los bloques."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Una comprobación aparte de 2025 y 2026” does not clearly identify 2025 and 2026 as the years covered by the data in the separate check.",
+   "fix": "En una comprobación por separado con datos de 2025 y 2026, las comisiones fueron muy bajas y el cambio fue cercano a cero e incierto."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: breaks the 62-character title limit; meaning preserved",
+  "F2": "rejected: meaning preserved; 'con menos bloques de Bitcoin' is the English 'when Bitcoin made fewer blocks'",
+  "F3": "rejected: repeat of F1; meaning preserved",
+  "F4": "rejected: meaning preserved; 'espera ser gastada' is the English 'waiting to be spent'",
+  "F5": "rejected: meaning preserved; 'las comisiones más baratas subieron más' is the English 'the cheapest fees rose most'",
+  "F6": "rejected: meaning preserved; 'retuvieran espacio' is the English 'held back space'",
+  "F7": "rejected: meaning preserved; 'una comprobación aparte de 2025 y 2026' is the English 'a separate check of 2025 and 2026'"
+ }
+}

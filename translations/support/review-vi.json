@@ -1,0 +1,69 @@
+{
+ "page": "/support/",
+ "lang": "vi",
+ "translation_sha256": "039d9267afad131a1608ed6b6835de814cb7e114e717477d5d2f76ea65dff07e",
+ "source_sha256": "b413b491acb3ab35c428a48d48bf05328b4e16fb179096abfa22ab220cb75282",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52247,
+ "tokens_in": 12566,
+ "tokens_out": 2135,
+ "cost_usd": 0.0232,
+ "usage": {
+  "prompt_tokens": 12566,
+  "completion_tokens": 2135,
+  "total_tokens": 14701,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1708,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish the publication from the act of publishing, make clear what Stripe hosts, and explain the two Bitcoin payment options where they appear on the page.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“hỗ trợ việc công bố” means the contributions support the act of publishing, rather than the publication itself.",
+   "fix": "Các khoản đóng góp hỗ trợ ấn phẩm này và không ảnh hưởng đến các phát hiện của nghiên cứu."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Thanh toán an toàn do Stripe lưu trữ” reads as though Stripe stores the payment. The English says Stripe hosts the checkout page.",
+   "fix": "Trang thanh toán an toàn nằm trên hệ thống của Stripe. Stripe gửi biên nhận cho bạn. Có thể dừng khoản đóng góp hằng tháng bất kỳ lúc nào."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“trên chuỗi” is not glossed at first use. A reader unfamiliar with Bitcoin cannot tell what “chuỗi” refers to or how this option differs from Lightning.",
+   "fix": "Bitcoin <span>— trên chuỗi (giao dịch được ghi trực tiếp vào sổ cái Bitcoin)</span>"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Lightning” is explained in the page description but not at its first use in the visible page text. Readers who arrive without seeing the description are given only the name of the payment network.",
+   "fix": "Bitcoin <span>— Lightning (mạng thanh toán nhanh bằng bitcoin)</span>"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: 'hỗ trợ việc công bố' mirrors English 'support the publication'; meaning preserved.",
+  "F2": "rejected: 'do Stripe lưu trữ' mirrors English 'hosted by Stripe'; meaning preserved.",
+  "F3": "rejected: 'trên chuỗi' mirrors the English option label 'on-chain'; a gloss in a payment-option label is a wording preference.",
+  "F4": "rejected: Lightning is already explained in the page description ('mạng thanh toán nhanh'); the option label mirrors English."
+ }
+}

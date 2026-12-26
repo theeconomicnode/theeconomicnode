@@ -1,0 +1,124 @@
+{
+ "page": "/licence/",
+ "lang": "de",
+ "translation_sha256": "2c6c94055fbdb1b16f96f02a04cdc42412f964a04a6121056920f0d04950781c",
+ "source_sha256": "95e1f0731ba2e04696ffb64a620c92bfd2fab9000b10dc739e673a2e3f9197ef",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51736,
+ "tokens_in": 12124,
+ "tokens_out": 3373,
+ "cost_usd": 0.029,
+ "usage": {
+  "prompt_tokens": 12124,
+  "completion_tokens": 3373,
+  "total_tokens": 15497,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2459,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German needs to state the reuse permissions and attribution requirements directly, make clear that the MIT notice must accompany the relevant copies, and distinguish a permission the licenses do not grant from an outright prohibition.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“wiederverwenden können” describes what readers can do rather than what the licenses permit. The standalone description should state the permission directly.",
+   "fix": "Wie Sie die Forschung von The Economic Node wiederverwenden dürfen: Text und Diagramme unter CC BY 4.0, Code unter MIT, Datensätze unter CC0 1.0."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Sie können sie kostenlos kopieren” leaves the permission implicit. “You may” expressly permits copying, sharing and building on the research, including for commercial purposes.",
+   "fix": "Sie dürfen sie kostenlos kopieren, teilen und darauf aufbauen, auch um Geld zu verdienen."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Nennen Sie The Economic Node” asks readers to mention the project without specifying that it must be credited as the source.",
+   "fix": "Nennen Sie The Economic Node als Quelle, verlinken Sie die Studie und ihre Lizenz und geben Sie an, wenn Sie etwas geändert haben."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“bei umfangreichen Kopien … den … Hinweis bei[behalten]” does not clearly require the notice to accompany the copies. “Umfangreich” can also be read as referring to absolute size rather than to how much of the code is copied.",
+   "fix": "Fügen Sie den Urheberrechts- und Lizenzhinweis Kopien des gesamten Codes oder wesentlicher Teile davon bei."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“public domain dedication” is left in English. It is an explanation of CC0, not part of the fixed name “CC0 1.0 Universal”, and German readers may miss what it means.",
+   "fix": "<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0 Universal (Freigabe als gemeinfrei)</a>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“So nennen Sie uns” reads as a heading about what to call the project, not how to credit it when reusing its work.",
+   "fix": "So geben Sie uns als Quelle an"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“unterstützen” can be read as providing practical or financial support. “Endorse” also covers publicly backing the reader or approving their use, even if no assistance is provided.",
+   "fix": "Bitte erwecken Sie nicht den Eindruck, dass wir hinter Ihnen stehen oder Ihre Nutzung unserer Arbeit gutheißen."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "“die Lizenzen erlauben nicht” can read as a prohibition. The English says only that the licenses themselves grant no permission to use the name and design as the reader’s own branding.",
+   "fix": "<b>Unser Name.</b> „The Economic Node“ und das Design der Website kennzeichnen uns; die Lizenzen räumen Ihnen kein Recht ein, beides für Ihren eigenen Markenauftritt zu verwenden."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Die öffentliche Forschung” can mean publicly funded or public-sector research. Here “public” refers to the project’s publicly accessible research.",
+   "fix": "Die öffentlich zugängliche Forschung sowie die Daten und der Code, die zu ihrer Reproduktion nötig sind, bleiben kostenlos."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F4": "rejected: meaning preserved; \"bei umfangreichen Kopien\" follows the English \"with substantial copies\"; wording preference",
+  "F5": "rejected: \"CC0 1.0 Universal (public domain dedication)\" is the official English name of the licence and the link text of the legal page; kept as in the English",
+  "F7": "rejected: meaning preserved; \"unterstützen\" follows the English \"endorse\" in context; wording preference",
+  "F9": "rejected: \"Die öffentliche Forschung\" follows the English \"The public research\"; meaning preserved",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "3e7691571d1ed7f72a3c2d08461bc75d054ce14e7fe49a06a47c9a476660aec4",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    2,
+    4,
+    10,
+    17,
+    23
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

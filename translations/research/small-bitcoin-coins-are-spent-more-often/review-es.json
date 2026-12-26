@@ -1,7 +1,7 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "es",
- "translation_sha256": "caa35ee4c150a30df9e73d379c07b7e29b506b34caec6214c51b71dd260e0337",
+ "translation_sha256": "05e75e5d8c91d72a02ca00df71763a4efefbb7a780ec620766f89532fcc94df5",
  "source_sha256": "3b7dea90d8f3262c28e6789a3f22c646ca0e1bd8ef87658e8f2dd1c7e8f7bbfd",
  "round": 4,
  "reviewer": "openai",
@@ -71,7 +71,13 @@
   "In segment 118, the English «the larger of the other sizes» does not establish whether the comparison is with the largest coin-size group or with the group that has the larger residual. «El mayor de los otros tamaños» reads as the former.",
   "In segment 253, the English «which barely differ» does not establish whether it refers to the minimum sizes, the settings more generally, or the results of the runs. The Spanish «que apenas difieren» leaves that reference open too."
  ],
- "responses": {},
+ "responses": {
+  "F3": "rejected: the English title link just before the gloss already carries the digits; repeating them in the gloss fails the number check",
+  "F4": "rejected: the English title link just before the gloss already carries the digits; repeating them in the gloss fails the number check",
+  "F1": "rejected: meaning preserved; 'monedas' is the glossary word for coin and the description is already at the 160 limit",
+  "F5": "rejected: meaning preserved; heading follows the English 'coins, not people'; coin is explained in the body",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "scope_segments": [
   2,
   25,
@@ -94,6 +100,15 @@
     201
    ],
    "reason": "Added a sentence: the H3 bound also moves with the random draws"
+  },
+  {
+   "from_translation_sha256": "caa35ee4c150a30df9e73d379c07b7e29b506b34caec6214c51b71dd260e0337",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }

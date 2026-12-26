@@ -1,0 +1,98 @@
+{
+ "page": "/podcast/",
+ "lang": "es",
+ "translation_sha256": "46c007c3fa90df3917999c048641fb4d6cd5c29079f24b0002c0fc139bfca0b0",
+ "source_sha256": "df084da82189f1f9c8e4c6bbb564bab3b6f391715a9ffc115ece29adcf83090e",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66502,
+ "tokens_in": 16383,
+ "tokens_out": 3968,
+ "cost_usd": 0.0362,
+ "usage": {
+  "prompt_tokens": 16383,
+  "completion_tokens": 3968,
+  "total_tokens": 20351,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3167,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Spanish needs to preserve the fee-share comparison, the study period and narrowing gap, and the authority of the written version. It also needs to restore the $50 example and clarify two technical terms for general readers.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“La versión de referencia” does not clearly say that the written page takes precedence over the audio. The English explicitly identifies the written page as authoritative.",
+   "fix": "La versión escrita de la página es la que prevalece, y la pronunciación puede ser imperfecta."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Cargan con muchas más comisiones que valor” can be read as saying that the fees exceed the coins’ face value, or that the coins incur more individual fees. The English compares the coins’ share of total fees with their share of total value. This first use of “monedas” also lacks the required gloss.",
+   "fix": "Replace the bracketed translation with: [En Bitcoin, las monedas pequeñas (porciones individuales de bitcoin de bajo importe) representan una proporción mucho mayor del total de las comisiones que del valor total]"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bloqueos con más claves” can suggest that the coins are blocked or frozen, rather than protected by a mechanism configured with more keys. “Más grandes” also leaves the dimension of size unclear in the standalone title.",
+   "fix": "Replace the bracketed translation with: [¿Las monedas de bitcoin de mayor importe tienen mecanismos de protección configurados con más claves?]"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Se gastó bitcoin” is the first use of “spent,” but it lacks the required gloss. In ordinary Spanish it can be read as spending bitcoin on purchases, rather than moving it on the blockchain, with or without a payment.",
+   "fix": "Replace the bracketed translation with: [Pasada una hora, ¿se gastó bitcoin (es decir, se movió en la cadena de bloques, no necesariamente como pago) más a menudo de lo habitual?]"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "The Spanish title omits “like $50,” the concrete example of a round dollar figure.",
+   "fix": "Replace the bracketed translation with: [¿Coinciden los importes en bitcoin con cifras redondas en dólares estadounidenses, como 50 dólares?]"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“Las monedas grandes se gastaron más, pero menos en los últimos tiempos” omits the 2014–25 period and does not identify the coins as bitcoin. It also suggests that spending of larger coins itself fell, rather than that the gap between larger and smaller coins narrowed.",
+   "fix": "Replace the bracketed translation with: [En el período 2014–25, las monedas de bitcoin de mayor importe se gastaron más que las de menor importe, pero la diferencia se redujo hacia el final del período]"
+  }
+ ],
+ "could_not_verify": [
+  "The supplied titles do not specify the exact spending measure behind “were spent more” in segment 18 or “spent more or less” in segment 19."
+ ],
+ "responses": {
+  "F5": "rejected: the English title link just before the gloss already carries the digits; repeating them in the gloss fails the number check",
+  "F1": "rejected: meaning preserved; 'versión de referencia' is the English 'authoritative version'",
+  "F2": "rejected: meaning preserved; follows the English 'carry far more fees than value'; same wording as the study page",
+  "F3": "rejected: meaning preserved; 'bloqueos' is the glossary term for lock",
+  "F4": "rejected: meaning preserved; 'se gastó bitcoin' follows the English 'was bitcoin spent'; the coin sense is glossed in the study",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "a40d035375478429ff6016cfa370075159e103844b53e905241c5360da1a9981",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    18
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

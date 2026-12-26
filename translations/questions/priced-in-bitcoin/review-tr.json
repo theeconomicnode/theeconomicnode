@@ -1,0 +1,133 @@
+{
+ "page": "/questions/priced-in-bitcoin/",
+ "lang": "tr",
+ "translation_sha256": "5038bf01f4f4329eec44239e51ae2ad6170577d40a30c4329d98ba9db8f53e08",
+ "source_sha256": "e6a305bfadc128df45624e6fc30b87244317b5d29a2032ed8bcc035e982bee83",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50844,
+ "tokens_in": 11884,
+ "tokens_out": 5081,
+ "cost_usd": 0.0373,
+ "usage": {
+  "prompt_tokens": 11884,
+  "completion_tokens": 5081,
+  "total_tokens": 16965,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4083,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The search description must be checked against the complete English before publication: the Turkish drops the comparison and does not preserve the full qualification. The body also needs to distinguish a higher result in one test from passing a test.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “BTC ile mi, dolarla mı fiyatlandırır?” does not clearly say that the question is about the currency in which prices are set, not the currency used to pay.",
+   "fix": "Bitcoin kullananlar fiyatları BTC cinsinden mi, dolar cinsinden mi belirler?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Zayıf bir ipucu” retains “weak” but drops “Only.” The sentence also ends at “daha yaygındı,” omitting the comparison that begins “than round fig…” in the supplied English. As a standalone description, it does not say what round dollar amounts were more common than.",
+   "fix": "Blokzincir, herhangi bir şeyin fiyatının hangi para birimi cinsinden belirlendiğini gösteremez. Bu konuda yalnızca zayıf bir ipucu var: 2025'te 100 doların altındaki tutarlar arasında, dolar cinsinden yuvarlak tutarlar [tam İngilizce açıklamada belirtilen diğer yuvarlak tutarlardan] daha yaygındı."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Fiyatlandırmayı BTC ile mi, dolarla mı yapar?” leaves the currency as a means of doing something rather than explicitly naming the unit in which the price is set.",
+   "fix": "Bitcoin kullananlar fiyatları BTC cinsinden mi, dolar cinsinden mi belirler?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Harcanmayı bekleyen” lacks the required first-use gloss. In ordinary Turkish, “harcanmak” can imply spending money on a purchase; here it means being moved on the blockchain, whether or not a payment occurs.",
+   "fix": "Coin, henüz harcanmamış ayrı bir bitcoin parçasıdır. Burada harcanmak, blokzincir üzerinde taşınmak demektir; bunun bir ödeme olması gerekmez."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Büyük bitcoin adımlarındaki yuvarlak rakamlar” and “küçük adımlarda” do not make it clear that the steps are the wider and narrower intervals used to define round bitcoin amounts, not changes in the amounts themselves.",
+   "fix": "2025'te 100 doların altındaki tutarlar arasında, dolar cinsinden yuvarlak tutarlar, bitcoin cinsinden geniş aralıklarla belirlenen yuvarlak tutarlardan daha sık görülüyordu; dar aralıklarla belirlenen yuvarlak bitcoin tutarlarından ise daha sık görülmüyordu."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Bu temiz bir sayım değildir” can suggest a problem with data quality or counting. The English limitation is that the two tests were built differently, so their counts are not directly comparable on the same basis.",
+   "fix": "İki test farklı biçimde tasarlandığı için bu sayım bire bir karşılaştırma sağlamaz. Bu, yalnızca bir ipucudur."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Testini geçti” and “testini geçmedi” read as passing or failing a test. The English compares the dollar test's result with the results of the two bitcoin tests; it does not report a pass or fail.",
+   "fix": "2025'te dolar testinin sonucu, geniş aralıklarla belirlenen yuvarlak bitcoin tutarlarına ilişkin testin sonucundan daha yüksekti; dar aralıkların kullanıldığı testin sonucundan ise daha yüksek değildi."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2's English description ends mid-word at “than round fig”. The exact comparison group and any qualification after it cannot be verified from the supplied text."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; \"fiyatlandırır\" renders the English \"price in\" and the description says the blockchain cannot say what anything is priced in",
+  "F3": "rejected: wording preference; the quoted wording is not in the current page and the heading renders the English question",
+  "F4": "rejected: wording preference; \"harcanmayı bekleyen\" renders \"waiting to be spent\" and the body explains what spent means",
+  "F5": "rejected: wording preference; \"büyük/küçük bitcoin adımları\" renders the English \"large/small bitcoin steps\" and the sentence keeps the hedge that this is only a hint",
+  "F6": "rejected: wording preference; \"temiz bir sayım değildir\" renders \"not a clean count\" as in the English, after the sentence saying the two tests are built differently",
+  "F7": "rejected: meaning preserved; \"testini geçti\" renders the English comparison of the dollar test with the two bitcoin tests and the closing sentence keeps the hedge that neither shows what is priced",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "cb71906068da3d5ecacd1b15371ca596f1a53fde0c5933afb4980435b6d9eba1",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "77ea416b6e02775e47529cc690ad63b0240c49201cc1eb047d330ae463ca8eb0",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "b7f145b36e96de21814aede58eb7814f2fce0a9a33033cbef07c78beed038894",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "9e40f27021bcfda9c7321c7bfd3c13a1db4cd86d55db72c07703cff583401510",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

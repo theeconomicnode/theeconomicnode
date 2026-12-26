@@ -1,0 +1,116 @@
+{
+ "page": "/questions/six-confirmations/",
+ "lang": "es",
+ "translation_sha256": "56b27ff9b4fd771692d88247dc05194bf03edf20c1ef9d39065d47592b16fd92",
+ "source_sha256": "87614ed02b45b90b839e8e70a44240eca8fbe185a7105002dbd61c027fa1349d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50671,
+ "tokens_in": 11790,
+ "tokens_out": 4664,
+ "cost_usd": 0.0351,
+ "usage": {
+  "prompt_tokens": 11790,
+  "completion_tokens": 4664,
+  "total_tokens": 16454,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3931,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description omits both the approximate timing and the comparison that defines the finding. The English description also ends mid-comparison, so its exact ending should be checked before publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«una hora» drops “about” and presents the timing as exact.",
+   "fix": "aproximadamente una hora"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The sentence ends at «después de llegar», leaving «más» without a comparison. The visible English compares the count with the count just before the one-hour mark; segment 8 also compares it with the count just after. Check the full English description before using the proposed ending.",
+   "fix": "después de llegar que justo antes o justo después de ese momento."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, «se gastaron más monedas de bitcoin» can be read as more bitcoin being used for purchases. The finding counts separate pieces of bitcoin moved on the blockchain, not purchases or an amount of bitcoin.",
+   "fix": "se gastaron (se movieron en la cadena de bloques, no necesariamente como pago) más monedas de bitcoin (piezas separadas de cualquier tamaño)"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "«que espera ser gastada» makes the coin the thing that waits, blurring the page’s distinction between a coin remaining unspent and a person waiting. It also leaves «gastada» unexplained, inviting a reading about purchases.",
+   "fix": "Una moneda es una pieza separada de bitcoin que aún no se ha gastado. Aquí, «gastar» significa moverla en la cadena de bloques, no necesariamente hacer un pago."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "«En 2022 a 2025 ese repunte» can sound like a rebound in spending over calendar time. “That bump” is the higher count at about one hour compared with the counts just before or after, and the English says it had already mostly faded by the later period.",
+   "fix": "Para el período de 2022 a 2025, esa diferencia en el número de monedas gastadas ya se había reducido en gran medida."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 10,
+   "problem": "«casas de cambio» can mean physical currency-exchange offices to Latin American readers. The limitation concerns waits internal to bitcoin exchanges and other services, which the blockchain does not show.",
+   "fix": "Las esperas internas de las plataformas de intercambio de bitcoin y de otros servicios no son visibles en la cadena de bloques."
+  }
+ ],
+ "could_not_verify": [
+  "The exact ending of the English description in segment 2. It stops at «than just before o»; segment 8 supports «or just after» but does not verify the missing wording."
+ ],
+ "responses": {
+  "F2": "rejected: English description is itself cut off at source ('than just before o'); nothing more to translate",
+  "F3": "rejected: the English has no gloss of spent in the description; meaning preserved",
+  "F4": "rejected: meaning preserved; 'espera ser gastada' is the English 'waiting to be spent'",
+  "F5": "rejected: meaning preserved; 'ese repunte se había desvanecido en su mayor parte' is the English 'that bump had mostly faded'",
+  "F6": "rejected: meaning preserved; 'casas de cambio' is the English 'exchanges'",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "f9a92e1375b927db363bc9d37e4938f671781f42f3172cf94d8f9f30d3340a91",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "ee664cbc032d7f2b8dd9fd09c1dbbf46aa29bef62ee7549a675b8259af53feaa",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "3c4446184183795a5eeab76d089fdf4bdf1a2554f5d5b395d647f3401ca9aac0",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

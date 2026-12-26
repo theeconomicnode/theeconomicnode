@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "es",
- "translation_sha256": "108fc1bef7031ec4d0131c45d3be7c7166e74c3386d9ac5f1028badf7be4cbe3",
- "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "translation_sha256": "c912e02a23344762c11903cc160485efcc58f044fe642c40a13ce69ea1d76e3c",
+ "source_sha256": "4f025b55e4efb0a5e47c0d72a8edf8a1dd80c4e7785ba8f990b1df22fe12f2ba",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -161,5 +161,48 @@
   "Whether the separately translated attributes in segments 13–15 replace the English tooltips shown in segment 12 on the rendered page.",
   "Whether the cited study titles and the repeated section label «Lo que no muestra» exactly match the titles and headings on the destination pages, which were not supplied."
  ],
- "responses": {}
+ "responses": {
+  "F8": "rejected: the English title link just before the gloss already carries the digits; repeating them in the gloss fails the number check",
+  "F2": "rejected: meaning preserved; 'usuarios pequeños' is the English 'small users'; same point repeated in F10, F11, F18",
+  "F3": "rejected: adds an explanation the English does not have (never upgrade, explain or complete)",
+  "F6": "rejected: meaning preserved; 'durante doce años' is the English 'over twelve years'",
+  "F7": "rejected: wording preference; glossary lint forbids ageing verbs with coins as subject",
+  "F9": "rejected: meaning preserved; same comparison as the English; wording preference",
+  "F10": "rejected: repeat of F2; meaning preserved",
+  "F11": "rejected: repeat of F2; meaning preserved",
+  "F12": "rejected: meaning preserved; 'sobre todo' keeps 'most of all'",
+  "F13": "rejected: meaning preserved; 'retenga espacio de bloque' follows the English 'hold space back'",
+  "F14": "rejected: meaning preserved; 'en cada gasto' follows 'each spend'; the coin sense is glossed elsewhere",
+  "F15": "rejected: meaning preserved; keeps the English metaphor 'bend the rules'; wording preference",
+  "F16": "rejected: meaning preserved; 'horas escritas en los bloques' is the English 'times written on blocks'",
+  "F17": "rejected: meaning preserved; 'manipular la regla' is close to 'bend the rule'; wording preference",
+  "F18": "rejected: repeat of F2; meaning preserved",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "108fc1bef7031ec4d0131c45d3be7c7166e74c3386d9ac5f1028badf7be4cbe3",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  },
+  {
+   "from_translation_sha256": "65e814dcd97aee3d938778147cbd8e639a3664b1c4e4263bf8634a0589dbd2f7",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    21,
+    24
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

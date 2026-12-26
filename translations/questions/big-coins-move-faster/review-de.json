@@ -1,0 +1,117 @@
+{
+ "page": "/questions/big-coins-move-faster/",
+ "lang": "de",
+ "translation_sha256": "5d081d9523b56d8f38d4f23a27b688a07b25f0859fe96c3ca940dddd07e47d82",
+ "source_sha256": "edd1f848706aa275c994959e37d236b6088a11f7c40c10fd330cd53285e84da6",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50479,
+ "tokens_in": 11759,
+ "tokens_out": 3350,
+ "cost_usd": 0.0285,
+ "usage": {
+  "prompt_tokens": 11759,
+  "completion_tokens": 3350,
+  "total_tokens": 15109,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2560,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German needs to state what the 100 Bitcoin threshold applies to, make the basis of the 39-fold comparison clear, and preserve the distinction between movement on the blockchain and spending by holders. The description’s final claim also needs to be checked against the complete English source.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Coins ab 100” does not say that the threshold is 100 Bitcoin in each individual Coin; it can be read as a count of Coins. The standalone description also leaves “ausgegeben” open to being read as a payment.",
+   "fix": "Über zwölf Jahre hinweg wurde Bitcoin in einzelnen Bitcoin-Stücken (Coins) mit jeweils mindestens 100 Bitcoin etwa 39-mal so oft ausgegeben (auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung) wie Bitcoin in den kleinsten Coins. Der Abstand ist zuletzt geschrumpft."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The German ends at “Der Abstand ist zuletzt geschrumpft.” The English continues with “Big coins still”, so a qualification to the finding is missing, but the supplied source cuts off before stating it in full.",
+   "fix": "Restore the final sentence from the complete English description. If it matches segment 8, append: „Große Bitcoin-Coins bewegten sich weiterhin schneller.“"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "At the first use in the body, “ausgegeben zu werden” can be read as being used to pay someone. The required gloss distinguishing movement on the blockchain from payment is missing.",
+   "fix": "Ein Coin ist ein einzelnes, noch nicht ausgegebenes Stück Bitcoin. „Ausgegeben“ heißt hier: auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "The ungrammatical “bei gleicher Bitcoin-Betrag” obscures what is being held equal. The 39-fold comparison is for the same amount of Bitcoin in each size group, not for individual Coins of the same value.",
+   "fix": "Auf denselben Bitcoin-Betrag je Größenklasse gerechnet, wurden große Coins (100 Bitcoin oder mehr) über zwölf Jahre hinweg etwa 39-mal so oft ausgegeben wie die kleinsten Coins."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“große Besitzer ausgeben” neither identifies people who hold large amounts of Bitcoin nor says what they are spending. This blurs the distinction between movement of large Coins and spending by those holders.",
+   "fix": "Dass sich große Coins bewegen, ist nicht damit gleichzusetzen, dass Halter großer Bitcoin-Bestände Bitcoin ausgeben."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "The bracketed German title drops “2014–25”. Its “zuletzt aber weniger” can also mean that large Coins were spent less often in absolute terms, rather than that the difference narrowed.",
+   "fix": "Replace only the bracketed translation with: [2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Abstand aber kleiner]"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English description ends mid-sentence at “Big coins still”, so its exact final claim cannot be verified."
+ ],
+ "responses": {
+  "F1": "rejected: \"Coins ab 100 Bitcoin\" states the threshold in Bitcoin as the English \"coins of 100 bitcoin or more\" does; the description is within its limit; wording preference",
+  "F2": "rejected: English source text itself is cut off at source (the meta description ends \"These la\"); nothing further to translate; the finding is stated in the body",
+  "F3": "rejected: the sentence follows the English \"waiting to be spent\"; the glossary gloss is wording preference, not a number, limit, hedge or result claim",
+  "F5": "rejected: \"große Besitzer\" follows the English \"big holders\"; meaning preserved",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "4d8620839d999ccefeb8f40f2b2a8e3d6c585f62036ae28a476f67ecee4b409c",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "3ea889ee6338a01a045bcd09f5edd9d09218ba0f0937eb301e385d13f9f606ba",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    8,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "6502490d1605cbce3638232f65a41c9aba13f2114d3a1f1bc0b42c7ff0db2f5f",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

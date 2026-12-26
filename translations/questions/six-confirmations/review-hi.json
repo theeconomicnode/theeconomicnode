@@ -1,0 +1,125 @@
+{
+ "page": "/questions/six-confirmations/",
+ "lang": "hi",
+ "translation_sha256": "ba48ab9cc2f54ba41133cbdda13017c41db496301cc3cdd87c137a1d62dd2f8a",
+ "source_sha256": "87614ed02b45b90b839e8e70a44240eca8fbe185a7105002dbd61c027fa1349d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52475,
+ "tokens_in": 11876,
+ "tokens_out": 3887,
+ "cost_usd": 0.0313,
+ "usage": {
+  "prompt_tokens": 11876,
+  "completion_tokens": 3887,
+  "total_tokens": 15763,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3035,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The search description changes a key limitation and drops the comparison that defines the finding. The body also needs to make clear what ‘spent’ means and that 2022 to 2025 is the later observation period.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“नहीं दिखा सकता कि किसी ने इंतज़ार किया” says the blockchain cannot show that someone waited. The English says it cannot determine whether anyone waited or not.",
+   "fix": "ब्लॉकचेन से यह पता नहीं चलता कि किसी ने इंतज़ार किया या नहीं।"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“ज़्यादा बिटकॉइन सिक्के खर्च हुए” omits what the count was higher than. The visible English specifies at least the comparison with just before the one-hour mark; segment 8 also specifies just after.",
+   "fix": "Replace “(छह से सात ब्लॉक) ज़्यादा” with “(छह से सात ब्लॉक), उससे ठीक पहले या ठीक बाद की तुलना में ज़्यादा”, subject to checking the full English description."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “बिटकॉइन सिक्के खर्च हुए” leaves both terms unglossed. A reader could take the count to be of whole bitcoins or take spending to mean making payments.",
+   "fix": "Replace “बिटकॉइन सिक्के खर्च हुए” with “सिक्के (बिटकॉइन के अलग-अलग टुकड़े) खर्च हुए (यानी ब्लॉकचेन पर आगे भेजे गए, ज़रूरी नहीं कि भुगतान के लिए)।”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“जो खर्च होने का इंतज़ार करता है” makes the coin an actor that waits. The English describes a piece of bitcoin that has not yet been spent.",
+   "fix": "सिक्का बिटकॉइन का एक अलग टुकड़ा है जो अभी खर्च नहीं हुआ है।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“खर्च होने” is not glossed at its first use in the body. In ordinary Hindi it can imply payment or expenditure, which is not what the study counts.",
+   "fix": "After the coin definition, add: “यहाँ ‘खर्च होना’ का मतलब है ब्लॉकचेन पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान के लिए।”"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“2022 से 2025 तक वह उभार ज़्यादातर फीका पड़ गया” can read as a decline that took place from 2022 through 2025. The English says the bump had already mostly faded by that later observation period.",
+   "fix": "2022 से 2025 की अवधि में वह उभार ज़्यादातर फीका पड़ चुका था।"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“हर सेवा अपना इंतज़ार खुद चुनती है” does not clearly say that each service sets the waiting time before it counts a payment as final.",
+   "fix": "हर सेवा खुद तय करती है कि भुगतान को अंतिम मानने से पहले कितना इंतज़ार किया जाए।"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2’s English ends at “than just before o”. The suggested ending “or just after” follows segment 8, but the exact ending of the description could not be verified."
+ ],
+ "responses": {
+  "F3": "rejected: wording preference; the English description says only \"coins were spent\" and a gloss would add words the English lacks (audit rule: never explain or complete); the terms are explained in the page body",
+  "F4": "rejected: meaning preserved; \"खर्च होने का इंतज़ार करता है\" renders the English definition \"one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
+  "F5": "rejected: duplicate of F4; wording preference, the explanation of spending is on the study pages and adding it here goes beyond the English",
+  "F7": "rejected: meaning preserved; \"हर सेवा अपना इंतज़ार खुद चुनती है\" renders \"each service picks its own wait\"; wording preference",
+  "F2": "rejected: breaks the 160-character description limit (141 characters now, the added comparison would pass 180); the full comparison with just before and just after is in the page body",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "bdf812e8faae9680f1a3152d4574fd9af7c0162bb5ecd528acdac6e5f87d4bf7",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "a8eda1199feea7368abf34f177576732054d38ffdbb809a9c73c85c27534d1b6",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "cc4f9a312b954932af9fa3a5c00241a70d756d065e1cd2fab18ecc175abac543",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

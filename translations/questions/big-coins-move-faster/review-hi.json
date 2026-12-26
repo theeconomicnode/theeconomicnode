@@ -1,0 +1,142 @@
+{
+ "page": "/questions/big-coins-move-faster/",
+ "lang": "hi",
+ "translation_sha256": "85c8a71171c31c835c40c40b14c6b0f22fffabd7789e04fc76616cb132a231c2",
+ "source_sha256": "edd1f848706aa275c994959e37d236b6088a11f7c40c10fd330cd53285e84da6",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52191,
+ "tokens_in": 11858,
+ "tokens_out": 4116,
+ "cost_usd": 0.0324,
+ "usage": {
+  "prompt_tokens": 11858,
+  "completion_tokens": 4116,
+  "total_tokens": 15974,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2852,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to distinguish how often bitcoin moved from how much moved, how fast it moved, and whether anyone made a payment. The complete English ending of the description is also needed before that segment can be approved.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“तेज़ चलते हैं” can make the standalone title sound like a question about transfer speed. The study compares how often the coins were moved.",
+   "fix": "क्या बिटकॉइन के बड़े सिक्के छोटे सिक्कों की तुलना में ज़्यादा बार आगे भेजे जाते हैं?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“100 या ज़्यादा के सिक्कों” leaves the unit unclear: 100 is the amount of bitcoin in each large coin, not a count of coins. “लगभग 39 गुना ज़्यादा खर्च हुआ” makes the ratio sound like an amount spent rather than a frequency. Without a gloss, “खर्च हुआ” can also be read as a payment.",
+   "fix": "बारह वर्षों में, 100 बिटकॉइन या उससे अधिक वाले सिक्कों में मौजूद बिटकॉइन सबसे छोटे सिक्कों में मौजूद बिटकॉइन की तुलना में लगभग 39 गुना अधिक बार खर्च हुआ (यानी आगे भेजा गया, ज़रूरी नहीं कि भुगतान के लिए)।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“फिर भी बड़े सिक्के आगे” reads like a ranking or headline flourish and does not say in what sense big coins remained ahead. The supplied English cuts off at “Big coins still”.",
+   "fix": "Keep “हाल में अंतर घटा।” Recover the complete English sentence before translating the ending. If it is “Big coins still moved faster,” as in segment 8, use “फिर भी बड़े सिक्के छोटे सिक्कों से ज़्यादा बार आगे भेजे गए।”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“तेज़ चलते हैं” suggests speed of movement rather than how often coins were moved.",
+   "fix": "क्या बिटकॉइन के बड़े सिक्के छोटे सिक्कों की तुलना में ज़्यादा बार आगे भेजे जाते हैं?"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“खर्च होने का इंतज़ार करता है” personifies the coin and omits the required first-use explanation that spending means moving it on the blockchain, not necessarily making a payment.",
+   "fix": "सिक्का बिटकॉइन का एक अलग टुकड़ा है, जिसे अभी खर्च नहीं किया गया है। यहाँ खर्च होने का मतलब चेन (ब्लॉकचेन) पर आगे भेजा जाना है, ज़रूरी नहीं कि भुगतान के लिए।"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“उतने ही बिटकॉइन के लिए” does not clearly say that the comparison uses equal amounts of bitcoin. “तेज़ चले” then makes the remaining gap sound like a difference in transfer speed rather than spending frequency.",
+   "fix": "यहाँ सिक्का बिटकॉइन का एक अलग टुकड़ा है, जिसे अभी खर्च नहीं किया गया है। बारह वर्षों में, बिटकॉइन की समान मात्रा की तुलना करने पर, बड़े सिक्के (100 बिटकॉइन या उससे अधिक वाले) सबसे छोटे सिक्कों की तुलना में लगभग 39 गुना अधिक बार खर्च हुए। हाल में यह अंतर काफ़ी कम था। फिर भी बड़े सिक्के सबसे छोटे सिक्कों से ज़्यादा बार खर्च हुए।"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“वॉलेटों के बीच की हरकतें” does not clearly identify what is counted. The limitation is that bitcoin movements between wallets belonging to the same owner count too.",
+   "fix": "एक ही मालिक के अपने वॉलेटों के बीच बिटकॉइन भेजे जाने को भी गिना जाता है"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“बड़े सिक्कों का चलना” obscures the distinction between recorded coin movements and spending by people who hold large amounts of bitcoin. “सही न निकले” also makes a pattern sound like a prediction that might turn out to be wrong, rather than an observed pattern that may not persist.",
+   "fix": "बड़े सिक्कों का चेन पर आगे भेजा जाना और बड़ी मात्रा में बिटकॉइन रखने वाले धारकों का खर्च करना एक ही बात नहीं है। किसी एक अवधि में दिखा पैटर्न अगली अवधि में भी बना रहे, यह ज़रूरी नहीं है।"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "The bracketed translation “बड़े सिक्के ज़्यादा खर्च हुए, पर हाल में कम” omits the 2014–25 period and leaves out Bitcoin from the translated title. It also suggests that large coins were spent less in absolute terms lately, whereas the comparison with small coins narrowed.",
+   "fix": "Leave the English link unchanged and replace the bracketed translation with “[2014–25 में बिटकॉइन के बड़े सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए, लेकिन हाल में यह अंतर कम था]”."
+  }
+ ],
+ "could_not_verify": [
+  "The end of the English description in segment 2: the supplied text stops at “Big coins still”, so the exact final clause cannot be verified."
+ ],
+ "responses": {
+  "F1": "rejected: meaning preserved; \"तेज़ चलते हैं\" renders the English title \"move faster\" and matches the page's published title; wording preference",
+  "F2": "rejected: meaning preserved; the Hindi keeps 100 bitcoin, 39 times and twelve years unchanged, and \"ज़्यादा बार\" says frequency; the English description is cut off at source (ends \"These la\"), so nothing further can be translated",
+  "F3": "rejected: English source text itself is cut off at source (the description ends \"These la\"), so the missing ending cannot be translated; the Hindi covers the English as it stands",
+  "F4": "rejected: duplicate of F1; meaning preserved, same wording as the English title",
+  "F5": "rejected: meaning preserved; the Hindi follows the English definition \"a coin ... waiting to be spent\"; wording preference; audit rule: never explain or complete",
+  "F6": "rejected: meaning preserved; \"उतने ही बिटकॉइन के लिए\" renders \"for the same amount of bitcoin\" and \"तेज़ चले\" renders \"moved faster\", with 39 and twelve years unchanged",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "346cddbf0948da48a58ea024753df50f5001af2024ea38d767c60217831e44de",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "e05384ce4de5d9b5f39f2bdd055d13d8ef3c9b72970f9a12f014a4191e63b6e7",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    10,
+    12,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "063a4a4b9da2cafe08d81224faff4d86e20c80632474684ba0389c02cc0d912d",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

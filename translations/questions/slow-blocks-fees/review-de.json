@@ -1,0 +1,93 @@
+{
+ "page": "/questions/slow-blocks-fees/",
+ "lang": "de",
+ "translation_sha256": "c5ae6ba73393b0a21490c9921e5800a5337865f9fcbf0ecbfd494eb61d519f11",
+ "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50932,
+ "tokens_in": 11890,
+ "tokens_out": 4155,
+ "cost_usd": 0.0327,
+ "usage": {
+  "prompt_tokens": 11890,
+  "completion_tokens": 4155,
+  "total_tokens": 16045,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3377,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German needs to distinguish how often new blocks were added from how fast an individual block arrived, and the fee for a given amount of block space from the total fee a user paid. The description must also keep the limitation specific to what the study could not determine.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, „wenn Blöcke langsam kommen“ can sound like individual blocks are slow to arrive rather than new blocks being added less often.",
+   "fix": "Steigen die Gebühren bei Bitcoin, wenn seltener neue Blöcke hinzukommen?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, „je Platzeinheit“ does not make clear what kind of space the fee is measured against.",
+   "fix": "Von 2016 bis 2024 war die typische Gebühr für dieselbe Menge Platz in einem Block höher, wenn Bitcoin weniger Blöcke (Bündel von Transaktionen) erzeugte."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "„Warum, ist nicht geklärt“ makes a general claim that the reason remains unresolved. The English says only that the authors could not determine why.",
+   "fix": "Warum das so war, konnten wir nicht klären."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "„Wenn Blöcke langsam kommen“ can suggest that individual blocks are slow to arrive. The question is about how often new blocks were added.",
+   "fix": "Steigen die Gebühren bei Bitcoin, wenn seltener neue Blöcke hinzukommen?"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "At first use, „ausgegeben“ lacks the required gloss. A reader can take it to mean that the coin was used to pay someone rather than moved in a Bitcoin transaction.",
+   "fix": "Ein Coin ist ein einzelnes Stück Bitcoin, das noch nicht ausgegeben wurde. „Ausgegeben“ heißt hier: bei einer Bitcoin-Transaktion weiterbewegt, nicht unbedingt als Zahlung."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 8,
+   "problem": "„Je Platzeinheit“ obscures the basis of the fee comparison, and the detached „Nicht, was ein Nutzer zahlte“ leaves unclear how that measure differs from the total fee a user paid.",
+   "fix": "In zweiwöchigen Zeiträumen gingen 10 % weniger Blöcke pro Tag mit einer um etwa ein Drittel höheren typischen Gebühr für dieselbe Menge Platz in einem Block einher. In Prozent stiegen die günstigsten Gebühren am stärksten. Gemeint ist die Gebühr bezogen auf den Platz im Block, nicht der gesamte Betrag, den ein Nutzer an Gebühren zahlte."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 12,
+   "problem": "„In einer gesonderten Prüfung von 2025 und 2026“ can be read as dating the check itself. The years identify the data examined.",
+   "fix": "Bei einer gesonderten Prüfung der Daten für 2025 und 2026"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: \"wenn Blöcke langsam kommen\" follows the English \"when blocks are slow\"; wording preference",
+  "F2": "rejected: \"je Platzeinheit\" follows the English \"per unit of space\"; meaning preserved",
+  "F4": "rejected: same as F1; heading follows the English; wording preference",
+  "F5": "rejected: the sentence follows the English \"waiting to be spent\"; wording preference",
+  "F6": "rejected: \"je Platzeinheit\" and \"Nicht, was ein Nutzer zahlte\" follow the English \"per unit of space\" and \"Not what a user paid\"; meaning preserved",
+  "F7": "rejected: \"In einer gesonderten Prüfung von 2025 und 2026\" follows the English \"In a separate check of 2025 and 2026\"; meaning preserved",
+  "F3": "rejected: breaks the description limit (the German description would be 162 characters); the body already says \"Warum, konnten wir nicht klären\", the English hedge"
+ }
+}

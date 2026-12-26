@@ -1,0 +1,131 @@
+{
+ "page": "/questions/bitcoin-spent-less/",
+ "lang": "id",
+ "translation_sha256": "c2c4c3ddf277fd8acbe1e316cb268f2119717206ce5110dd758f1c336a07a66c",
+ "source_sha256": "4f9d04521a90a4364d370e997e87346f4b0e13350b2f2aef9c4247b372448679",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50723,
+ "tokens_in": 11852,
+ "tokens_out": 4400,
+ "cost_usd": 0.0339,
+ "usage": {
+  "prompt_tokens": 11852,
+  "completion_tokens": 4400,
+  "total_tokens": 16252,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3339,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The standalone title and description need to distinguish bitcoin moving from bitcoin being used for purchases. The description also needs its denominator restored and must be checked against the complete English source.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, «dibelanjakan» without a gloss reads as spending on purchases. The English uses «spent» for bitcoin that moved, whether or not it paid anyone.",
+   "fix": "Apakah Bitcoin kini lebih sedikit dibelanjakan (dipindahkan) daripada dulu?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Kini dibelanjakan» presents the comparison as a current pattern rather than a finding about a recent past period. The English says «were spent … lately».",
+   "fix": "Replace «kini» with «belakangan ini» and frame the comparison as an observation from that period."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "On its own, «Koin kecil … dibelanjakan» can mean small or low-denomination currency coins used for purchases. The description neither names bitcoin nor explains the technical sense of «dibelanjakan».",
+   "fix": "Belakangan ini, koin bitcoin yang masing-masing berisi sedikit bitcoin dibelanjakan (dipindahkan) sedikit lebih sering daripada koin sejenis yang berusia sama pada 2013–2016."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Bagian bitcoin yang dibelanjakan tiap tahun lebih kecil» omits the explicit denominator in «a smaller share of all existing bitcoin». The English also cuts off after «was», so the ending supplied by the translation cannot be verified.",
+   "fix": "Restore the denominator with «proporsi dari seluruh bitcoin yang ada». If the full English confirms that the missing predicate is «spent», use «Namun, setiap tahun, proporsi dari seluruh bitcoin yang ada yang dibelanjakan lebih kecil», and retain any comparison or qualification in the missing text."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The repeated heading also uses «dibelanjakan» before the reader encounters the definition, so it can be read as a question about purchases rather than bitcoin moving.",
+   "fix": "Apakah Bitcoin kini lebih sedikit dibelanjakan (dipindahkan) daripada dulu?"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "«Sebuah hasil yang tipis» suggests a slim margin or a result that only just passed a test. The English calls the result «narrow» without saying that it barely passed a test.",
+   "fix": "Replace «sebuah hasil yang tipis» with «ini temuan yang terbatas»."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 8,
+   "problem": "The stacked clauses in «bagian bitcoin yang ada pada awal tiap kuartal yang dibelanjakan lebih kecil» obscure what is being compared. The finding concerns a proportion, not an absolute amount: its denominator is the bitcoin that existed at the start of each quarter.",
+   "fix": "Setiap tahun, jika dihitung dari bitcoin yang sudah ada pada awal tiap kuartal, proporsi yang dibelanjakan lebih kecil daripada pada 2016 sampai 2017."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 9,
+   "problem": "«Apa yang tidak ditetapkan» reads as what was not set or decided, rather than what the study's evidence does not establish.",
+   "fix": "Hal yang tidak dapat dipastikan dari studi ini"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 13,
+   "problem": "The citation drops the required exact English title. Its replacement, «lebih sering atau jarang», also restricts «more or less» to frequency and makes «less» sound like «rarely» rather than a comparison with the past.",
+   "fix": "Ditulis berdasarkan studi <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be? [Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]</a>, 13 Desember 2026."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: the English description ends after «was». The predicate and any comparison or qualification that follows cannot be checked from the supplied text."
+ ],
+ "responses": {
+  "F1": "rejected: title kept short for the title limit; 'dibelanjakan' is glossed in the page body at first use in a sentence",
+  "F2": "rejected: description is at its 160-character limit; 'kini' in place of 'lately' cannot be lengthened without breaking it, and the body says 'belakangan ini'",
+  "F3": "rejected: description is at its length limit and the English description is cut off at source; the page title and body name bitcoin and gloss 'dibelanjakan'",
+  "F4": "rejected: the English description is itself cut off mid-sentence at source ('was '), so the denominator cannot be verified or extended; the page body states the full comparison",
+  "F5": "rejected: repeated heading kept as the question title; 'dibelanjakan' is glossed in the page body; title/heading length",
+  "F6": "rejected: 'sebuah hasil yang tipis' mirrors 'a narrow result'; wording preference",
+  "F7": "rejected: the sentence mirrors the English share-of-bitcoin comparison and keeps 2016 to 2017 and the quarter-start basis; wording preference",
+  "F9": "rejected: the cited title matches the study's published Indonesian title; wording preference",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "e9cfdfd72502d2a33b4bde0a9d4053dea0eb3fbc52883b576b518ff5e11def71",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    9
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "095403f5742fe03b3344bbe4aee47cbd4a4fd779cb7a2121d36858b3d4e7903f",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

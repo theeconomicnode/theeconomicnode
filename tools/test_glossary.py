@@ -51,3 +51,20 @@ class Glossary(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class AutoGlossaryTest(unittest.TestCase):
+    def test_measure_without_entry_shows_automatically(self):
+        import glossary as G
+        reg = json.load(open(os.path.join(G.ROOT, 'studies.json'), encoding='utf-8'))['studies']
+        data = G.load()
+        keep = [x for x in data['entries'] if x.get('measure') != 'six-confirmation-bunching']
+        orig = G.load
+        try:
+            G.load = lambda root=G.ROOT: {**data, 'entries': keep}
+            shown = {x['id']: x for x in G.entries(G.ROOT, reg)}
+        finally:
+            G.load = orig
+        self.assertTrue(shown['six-confirmation-bunching'].get('auto'))
+        # a measure with no hand-written entry never holds a release: each one is shown automatically (founder, Dec 24, 2026)
+        self.assertTrue(all(shown[m].get('auto') for m in G.missing(G.ROOT, reg)))

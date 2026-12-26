@@ -1,0 +1,141 @@
+{
+ "page": "/questions/six-confirmations/",
+ "lang": "ko",
+ "translation_sha256": "497cc159ab6494d51b890b92e6c473f5023f1c66fbfd8d0d776547d23aec6763",
+ "source_sha256": "87614ed02b45b90b839e8e70a44240eca8fbe185a7105002dbd61c027fa1349d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51064,
+ "tokens_in": 11919,
+ "tokens_out": 4093,
+ "cost_usd": 0.0324,
+ "usage": {
+  "prompt_tokens": 11919,
+  "completion_tokens": 4093,
+  "total_tokens": 16012,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2913,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description and main finding compare the one-hour mark with the time around arrival, rather than with the times just before and after the one-hour mark. The translation also needs to distinguish Bitcoin’s six confirmations from six separate checks and preserve the timing of the later finding.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“여섯 번의 확인” can read as six separate checks. The standalone title does not tell a general reader that the count starts with the block that records the transaction.",
+   "fix": "비트코인에서 사람들은 트랜잭션이 기록된 블록을 포함해 블록이 여섯 개 쌓일 때까지 기다립니까?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“도착하기 직전이나 직후보다” compares the one-hour mark with times just before or after arrival. The comparison is with times just before or after the one-hour mark, as the complete sentence in segment 8 makes clear.",
+   "fix": "2015년부터 2018년까지, 도착한 지 약 한 시간(블록 여섯~일곱 개가 추가되는 시간)이 지났을 때 지출된 비트코인 코인이 그보다 조금 이르거나 늦은 시점에 지출된 코인보다 많았습니다."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “지출된 비트코인 코인” can be read as bitcoin paid to someone or as whole bitcoins. The finding counts separate pieces that moved, regardless of whether a payment took place.",
+   "fix": "In the corrected sentence, use “지출된(옮겨진) 비트코인 코인(비트코인의 개별 조각)” at first mention."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“여섯 번의 확인” again sounds like six separate checks rather than a count of blocks. Use the same wording as in the page title.",
+   "fix": "비트코인에서 사람들은 트랜잭션이 기록된 블록을 포함해 블록이 여섯 개 쌓일 때까지 기다립니까?"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“다른 곳으로 옮겨짐” suggests that a coin must move to a different destination to count as spent. The glossary requires only that it moved.",
+   "fix": "코인은 아직 지출되지 않은 비트코인의 개별 조각입니다. 여기서 ‘지출되다’는 ‘옮겨지다’라는 뜻이며, 반드시 누군가에게 지불했다는 뜻은 아닙니다."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“도착하기 직전이나 직후보다” attaches the comparison to arrival. The study compares the number of coins spent at about one hour with the numbers spent at nearby times on either side of that mark.",
+   "fix": "2015년부터 2018년까지, 도착한 지 약 한 시간(블록 여섯~일곱 개가 추가되는 시간)이 지났을 때 지출된 코인이 그보다 조금 이르거나 늦은 시점에 지출된 코인보다 많았습니다."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“2022년부터 2025년에는 이 솟아오름이 대부분 사라졌습니다” can place the decline within 2022–2025. The English says that the excess was already mostly gone by the period examined.",
+   "fix": "2022년부터 2025년까지의 기간에는 도착한 지 약 한 시간 뒤에 지출된 코인이 앞뒤 시점보다 많았던 현상이 이미 대부분 사라진 상태였습니다."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“여섯 번의 확인이 충분한지” can be read as asking whether six separate checks are enough, rather than whether six blocks counted from the block recording the transaction are enough.",
+   "fix": "트랜잭션이 기록된 블록을 포함해 블록이 여섯 개 쌓이면 충분한지도 블록체인은 알려 주지 않습니다."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“지불이 언제 확정된 것으로 보는지” makes the payment the grammatical subject of “보는지” and does not clearly distinguish a payment being considered final from an individual confirmation.",
+   "fix": "비트코인에는 지불을 언제 최종적으로 확정된 것으로 간주할지 정하는 규칙이 없습니다."
+  }
+ ],
+ "could_not_verify": [
+  "The English description in segment 2 is cut off after “than just before o”. Segment 8 supplies the apparent completion of the comparison, but the exact ending of the description cannot be verified."
+ ],
+ "responses": {
+  "F1": "rejected: \"여섯 번의 확인\" renders \"six confirmations\", the standard Bitcoin term, and mirrors the English title; wording preference",
+  "F3": "rejected: the 110-character description limit leaves no room for the gloss, and the English description has no gloss; the body segment explains coin and spent",
+  "F4": "rejected: duplicate of F1; the heading renders the English question with the standard term",
+  "F5": "rejected: \"지출(다른 곳으로 옮겨짐)\" is the page's first-use gloss for the glossary term spent and renders \"waiting to be spent\"; wording preference",
+  "F8": "rejected: \"여섯 번의 확인이 충분한지도 말하지 않습니다\" renders \"It does not say whether six confirmations are enough\"; meaning preserved",
+  "F9": "rejected: \"지불이 언제 확정된 것으로 보는지 정한 규칙이 없습니다\" renders \"No rule on Bitcoin says when a payment counts as final\"; meaning preserved",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "63b6d13fafe4d20ac4924c874cf011b32743b72e8602ac092be45459564aed48",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "9dac299e741aa87d0518b3402ccea284aacf14dfb5dd18eb99d28c647d772103",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "099315903e0ec8cdedcdb3a72ac8e5984513d8948e366d16725c87ffbbbe374c",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

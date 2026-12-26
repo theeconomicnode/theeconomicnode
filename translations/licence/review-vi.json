@@ -1,0 +1,85 @@
+{
+ "page": "/licence/",
+ "lang": "vi",
+ "translation_sha256": "ab39d28e5c14038b2cf088e3bc175a9d127a5c42b490c661c86d35765d97419e",
+ "source_sha256": "95e1f0731ba2e04696ffb64a620c92bfd2fab9000b10dc739e673a2e3f9197ef",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52125,
+ "tokens_in": 12193,
+ "tokens_out": 3211,
+ "cost_usd": 0.0282,
+ "usage": {
+  "prompt_tokens": 12193,
+  "completion_tokens": 3211,
+  "total_tokens": 15404,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2477,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Vietnamese needs to make clear when the MIT notice must accompany copied code and what the CC0 dedication means. The search description and the closing section also contain wording that readers could misread.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “mã theo MIT” does not clearly identify software code: “mã” can also mean an identifier or reference code.",
+   "fix": "Cách bạn có thể dùng lại nghiên cứu của The Economic Node: văn bản và biểu đồ theo giấy phép CC BY 4.0, mã lập trình theo giấy phép MIT và bộ dữ liệu theo CC0 1.0."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Các bản sao đáng kể của mã” attaches “đáng kể” to the copies rather than to how much code they contain. It obscures when the copyright and license notice must accompany a copy.",
+   "fix": "Giữ kèm thông báo bản quyền và giấy phép với mọi bản sao chứa toàn bộ hoặc một phần đáng kể của mã."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Tuyên bố cống hiến cho phạm vi công cộng” reads as a declaration of contribution to the public rather than a declaration placing the datasets in the public domain.",
+   "fix": "<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0 Universal (tuyên bố đưa bộ dữ liệu vào phạm vi công cộng)</a>"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Vì sao mở” reads like an unfinished question about opening something. It does not convey that the section explains why the research is openly available for reuse.",
+   "fix": "Vì sao chúng tôi công khai nghiên cứu và cho phép dùng lại"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Phản bác chúng” and “phản bác nghiên cứu của chúng tôi” suggest refuting the findings or research, rather than raising objections. Both should use the glossary term “ý kiến phản bác”.",
+   "fix": "Use “Các phát hiện chỉ hữu ích nếu người khác có thể kiểm tra, dùng lại và nêu ý kiến phản bác các phát hiện đó.” and “Xem <a href=\"/independence/\">chính sách độc lập</a> của chúng tôi và cách <a href=\"/challenge/\">nêu ý kiến phản bác về nghiên cứu của chúng tôi</a>.”"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Tái tạo nó” can mean recreating the published material. The English refers to using the data and code to reproduce the research results, not to making another copy of the publication.",
+   "fix": "Nghiên cứu công khai, cùng với dữ liệu và mã lập trình cần để tái lập kết quả nghiên cứu, vẫn được cung cấp miễn phí."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: description limit; 'mã' follows the glossary and the English 'code under MIT'.",
+  "F2": "rejected: 'các bản sao đáng kể của mã' mirrors English 'substantial copies of the code'; meaning preserved.",
+  "F3": "rejected: 'tuyên bố cống hiến cho phạm vi công cộng' is a literal rendering of 'public domain dedication'; meaning preserved.",
+  "F4": "rejected: heading 'Vì sao mở' mirrors 'Why open'; wording preference.",
+  "F5": "rejected: 'phản bác' = challenge; meaning preserved.",
+  "F6": "rejected: 'tái tạo' = reproduce, as in English 'needed to reproduce it'; wording preference."
+ }
+}

@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "pt-BR",
- "translation_sha256": "426228772ecd8a000d8ebb4cd05185a16122381790381e575d5dbb7fe2493471",
- "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "translation_sha256": "1def8f913d2a6ba2b29c3ea94347e4dce930ac9768ce98e3b295ead84c7bb0d9",
+ "source_sha256": "4f025b55e4efb0a5e47c0d72a8edf8a1dd80c4e7785ba8f990b1df22fe12f2ba",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -125,5 +125,32 @@
  "could_not_verify": [
   "Whether the label «O que não mostra» matches the corresponding section headings on the linked Portuguese study pages, which were not supplied."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: the description is close to the 160 limit and mirrors the English \"is bitcoin spent or saved\"; the body of the page explains \"gasto\" and \"os estudos\" matches \"our studies\" in meaning.",
+  "F2": "rejected: \"manipular as regras do Bitcoin a seu favor\" already carries the English \"game\" sense of taking advantage; meaning preserved.",
+  "F3": "rejected: \"divisa\" is a normal Portuguese word for currency here and the question mirrors \"Which currency are bitcoin amounts set in?\"; wording preference.",
+  "F4": "rejected: the sentence mirrors the English \"whole-dollar amounts ... just as often round in bitcoin\" and keeps 2025 and the $100 limit; wording preference.",
+  "F5": "rejected: the bracketed title mirrors the English title \"big coins were spent more, but less so lately\" including its hedge; the omissions are in the English title as well.",
+  "F6": "rejected: repeat of F3 on the same question heading elsewhere on the page; wording preference.",
+  "F7": "rejected: the quoted word \"cinquenta\" is not in the current text; the Portuguese already uses \"US$ 50\" in digits as in the English.",
+  "F8": "rejected: \"taxas por unidade de tamanho\" means fees per unit of size, which is the English \"fee rates\" in effect; meaning preserved, only the glossary wording differs.",
+  "F9": "rejected: \"poderiam não mostrar isso\" mirrors \"might not show it\"; the limitation and its hedge are kept.",
+  "F10": "rejected: the quoted phrase belongs to another sentence and repeats F2; the sentence here mirrors the English and its claim is unchanged.",
+  "F11": "rejected: \"tempos de bloco\" and \"horários gravados nos blocos\" mirror \"block times\" and \"times written on blocks\"; 235 and the threshold wording are kept.",
+  "F12": "rejected: \"distorcer a regra\" mirrors \"bend the rule\" and the sentence keeps \"a cada duas semanas\"; meaning preserved.",
+  "F13": "rejected: repeat of F8; \"taxas por unidade de tamanho\" is the same meaning as fee rates, and no number or claim changes."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "426228772ecd8a000d8ebb4cd05185a16122381790381e575d5dbb7fe2493471",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  }
+ ]
 }

@@ -1,0 +1,145 @@
+{
+ "page": "/questions/slow-blocks-fees/",
+ "lang": "zh-Hans",
+ "translation_sha256": "4d4b31ef3ec75851fcdcfe32aa547db14bd5f9c12956b24715750cb2f495c96d",
+ "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50665,
+ "tokens_in": 11870,
+ "tokens_out": 4982,
+ "cost_usd": 0.0368,
+ "usage": {
+  "prompt_tokens": 11870,
+  "completion_tokens": 4982,
+  "total_tokens": 16852,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3828,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve what was counted, describe the fee result as an observed association, and make clear that a bitcoin coin need not be one whole bitcoin.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“区块变慢时” makes the blocks themselves sound slow and suggests a change in speed. The question is about periods when Bitcoin produced blocks less frequently.",
+   "fix": "比特币生成区块的频率较低时，手续费会上升吗？"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In this standalone description, “每单位空间” leaves the fee denominator unclear. It is space in a block, not space in general.",
+   "fix": "每单位区块空间的典型手续费更高"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“部分回答” can label an excerpt or a portion of an answer rather than report that the question has been only partly answered.",
+   "fix": "<span class=\"qst qst-partly\">已部分解答</span>"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“区块变慢时” does not say what is slower: the rate at which Bitcoin produces blocks.",
+   "fix": "比特币生成区块的频率较低时，手续费会上升吗？"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“一枚独立的比特币” can mean one whole bitcoin, but a coin here is a separate piece of bitcoin of any size. “花费” also lacks the first-use gloss and can be read as making a payment.",
+   "fix": "币是指一份独立的、尚未花费的比特币，金额可大可小。这里的“花费”指转移，不一定是支付。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“每天的区块少 10%” can mean that the count was 10% lower on each individual day. The comparison is between daily block rates over two-week periods. “每单位空间” also leaves the fee denominator unclear.",
+   "fix": "以两周为一个周期，日均区块数少 10% 时，对应的每单位区块空间的典型手续费约高出三分之一。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“它没有确立什么” can be read as saying that the study established little or nothing. The heading introduces specific conclusions the study does not establish.",
+   "fix": "这项研究没有确定什么？"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“扣留了区块中的部分空间” suggests seizing or retaining space. The possibility the study cannot rule out is that some miners left some block space unused.",
+   "fix": "这项研究不能排除有些矿工让区块中的一部分空间空着的可能性。"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“可能解释了这一规律的一部分” calls the observed pattern a regular rule and makes the possible explanation sound like something that may already have been established. The English leaves demand changes as a possible partial explanation.",
+   "fix": "这项研究只对比特币价格的变化做了调整，因此需求变化可能解释观察到的部分关联。"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“一种规律” and “较早的规律” make the earlier association sound like an established rule. The English describes a pattern observed in 2016–2024 and does not establish that it later disappeared.",
+   "fix": "这是 2016 年至 2024 年观察到的关联，不是对你下一笔交易手续费的预测。在对 2025 年和 2026 年的另一项检验中，手续费很低，变化接近零且不确定。这并不表明此前观察到的关联已经消失。"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“比特币有时会变慢” turns the cited title’s past observation into a general tendency. The English title asks what happened on past occasions.",
+   "fix": "根据研究 <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [比特币过去有时运行较慢。运行较慢时，手续费上涨了吗？] 写成，2026 年 12 月 15 日。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: \"Do Bitcoin fees rise when blocks are slow?\" is rendered 区块变慢时, following the English \"blocks are slow\"",
+  "F2": "rejected: \"the typical fee per unit of space was higher\" is rendered 每单位空间的典型手续费更高, the same wording",
+  "F3": "rejected: the English status label \"Partly answered\" is rendered 部分回答 for the same status",
+  "F4": "rejected: the repeated question \"Do Bitcoin fees rise when blocks are slow?\" is rendered 区块变慢时 as in the title",
+  "F6": "rejected: \"10% fewer blocks a day went with the typical fee per unit of space about a third higher\" is rendered 每天的区块少 10%，对应…高出约三分之一 with the 10% and a third kept",
+  "F7": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the specific limits are listed right below it, so it does not say the study established nothing",
+  "F8": "rejected: \"It cannot rule out that some miners held back space in blocks\" is rendered 无法排除某些矿工扣留了区块中的部分空间 and keeps it as a possibility",
+  "F9": "rejected: \"changes in demand could explain part of the pattern\" is rendered 可能解释了这一规律的一部分, keeping \"could\" and \"part\"",
+  "F10": "rejected: \"This is a pattern from 2016 to 2024, not a forecast\" is rendered 2016 年至 2024 年的一种规律 and the Chinese ends with 并不说明较早的规律消失了, the same non-claim",
+  "F11": "rejected: the cited title \"Bitcoin sometimes ran slow. Did its fees go up when it did?\" is rendered 比特币有时会变慢, with \"sometimes\" kept as in the English",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "1f2b4ecb4fed182f55dd3e40050e92d0d7921862f075cbe05637059e3cdab9b7",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    6
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "4d4b31ef3ec75851fcdcfe32aa547db14bd5f9c12956b24715750cb2f495c96d",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    6
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

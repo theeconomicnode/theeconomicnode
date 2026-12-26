@@ -1,0 +1,124 @@
+{
+ "page": "/questions/priced-in-bitcoin/",
+ "lang": "id",
+ "translation_sha256": "2c280c633050f4daa8e329bf4f8b43ee1d8777091f8153ee17373215b99c7d78",
+ "source_sha256": "e6a305bfadc128df45624e6fc30b87244317b5d29a2032ed8bcc035e982bee83",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50727,
+ "tokens_in": 11807,
+ "tokens_out": 2861,
+ "cost_usd": 0.0261,
+ "usage": {
+  "prompt_tokens": 11807,
+  "completion_tokens": 2861,
+  "total_tokens": 14668,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1897,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description misstates what was compared, and the body needs to distinguish more clearly between what the study counted and what it cannot establish about prices. The complete English description is needed to verify the final wording of segment 2.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Di bawah $100” does not say that the cutoff applies to the recorded amounts. “Dolar AS bulat lebih umum daripada kelipatan besar bitcoin” makes the comparison sound like one between dollars and bitcoin multiples, rather than between how often amounts matched round figures on each scale. “Mata uang harga” also obscures the opening limitation when the description is read on its own. The proposed ending draws on segment 8 because the English description is cut off.",
+   "fix": "Rantai blok (blockchain) tidak dapat menunjukkan dalam mata uang apa harga ditetapkan. Hanya ada petunjuk lemah: di antara jumlah di bawah $100 pada 2025, angka bulat dalam dolar AS lebih sering muncul daripada angka bulat dalam bitcoin jika jarak antarangka bulat dalam bitcoin lebar."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Tetapi tidak dalam kelipatan kecil” can read as saying that round figures did not occur at small bitcoin steps. The English says that round dollar figures were not more common than round bitcoin figures when the bitcoin steps were small.",
+   "fix": "Pada 2025, di antara jumlah di bawah $100, angka bulat dalam dolar AS lebih sering muncul daripada angka bulat dalam bitcoin jika jarak antarangka bulat dalam bitcoin lebar. Jika jaraknya sempit, angka bulat dalam dolar AS tidak lebih sering muncul."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Kedua uji itu dibangun secara berbeda, jadi ini bukan hitungan yang bersih” does not clearly convey the methodological limitation: the two counts were produced by differently designed tests, so the comparison is not straightforward.",
+   "fix": "Kedua uji dirancang secara berbeda, sehingga hasil hitungannya tidak bisa langsung dibandingkan."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditetapkan” suggests something was not set or decided, possibly a price. The heading is about what the evidence does not establish.",
+   "fix": "Apa yang tidak dapat disimpulkan dari temuan ini"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Menghitung jumlah di rantai blok” can mean calculating a total value. The study counts occurrences of recorded amounts, including change that it cannot distinguish from payments.",
+   "fix": "Studi ini menghitung kemunculan jumlah yang tercatat di rantai blok, termasuk kembalian yang tidak dapat dibedakannya dari pembayaran."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Dalam apa sesuatu dihargai” leaves the object of the limitation unclear. The English specifically says that neither test identifies the currency in which prices were set.",
+   "fix": "Jadi, tidak satu pun dari kedua uji itu menunjukkan dalam mata uang apa harga ditetapkan."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Adakah yang dihargai dalam bitcoin, atau semuanya dolar AS?” replaces the cited study’s English title instead of retaining it with the Indonesian translation in brackets. “Semuanya dolar AS” also drops the idea that it is the prices that are denominated in dollars.",
+   "fix": "Ditulis berdasarkan studi <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars? [Adakah yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar AS?]</a>, 10 Desember 2026."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English description ends mid-phrase at “round fig”. Segment 8 supports the proposed comparison with round figures at large bitcoin steps, but the exact missing wording and any further qualification cannot be verified."
+ ],
+ "responses": {
+  "F1": "rejected: the English description is itself cut off at source ('round fig'); the translation keeps the $100 cutoff and the year 2025 and the description is at its limit",
+  "F2": "rejected: 'tetapi tidak dalam kelipatan kecil' mirrors 'but not in small steps'; meaning preserved",
+  "F3": "rejected: 'dibangun secara berbeda, jadi ini bukan hitungan yang bersih' mirrors the English limitation; wording preference",
+  "F5": "rejected: 'menghitung jumlah di rantai blok' mirrors 'counts amounts on the blockchain' and keeps the change caveat; wording preference",
+  "F6": "rejected: 'dalam apa sesuatu dihargai' mirrors 'what anything is priced in'; meaning preserved",
+  "F7": "rejected: wording and format preference; the cited title is the study's own published Indonesian title and meaning, numbers and hedges are preserved",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "7a808a8341c9a855e67e895cf745a7286de3bdc43d3001a1ea4998c5fb342585",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    9
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "c1ece07d230af0d395161d33ddc62186a64f19e026d1ff36561f2bb6bae8d4af",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "3e141545970aa63cd693f63a8af401bd5f32ca84fc949963dccc2d601c2603e9",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

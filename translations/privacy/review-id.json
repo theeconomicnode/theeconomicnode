@@ -1,0 +1,139 @@
+{
+ "page": "/privacy/",
+ "lang": "id",
+ "translation_sha256": "5d7eb45fa7154897c8111beeb5e6f26cf223553263241e847ff6a6181a9792d5",
+ "source_sha256": "08dbfb6b9d7bb183bfe51417ebe4312aeda989046506ecff3f97dc8d41795023",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 61403,
+ "tokens_in": 14252,
+ "tokens_out": 4724,
+ "cost_usd": 0.0379,
+ "usage": {
+  "prompt_tokens": 14252,
+  "completion_tokens": 4724,
+  "total_tokens": 18976,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3584,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Indonesian text can mislead readers about what is counted, whose data is covered, what unsubscribing stops, and whether the app signs in visitors.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “pelanggan” can mean paying customers, “penulis surat” suggests letter writers rather than people who write to the project, and “aplikasi YouTube” can be read as the YouTube app itself.",
+   "fix": "Data yang dikumpulkan The Economic Node tentang pembaca, orang yang berlangganan, dan orang yang menulis kepada kami (sangat sedikit), siapa yang memproses data itu, serta cara aplikasi kami untuk YouTube menggunakan data Google."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“jumlah kunjungan anonim” can mean a count limited to anonymous visits. The English says the visit counts are anonymous, not that only anonymous visits are counted.",
+   "fix": "jumlah kunjungan yang dihitung tanpa mengidentifikasi pengunjung"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“tidak ada hal lain tentang Anda” means nothing else about the reader, implying that the question and answer recorded are already information about the reader. The English says nothing about the reader is recorded.",
+   "fix": "Jika Anda mengetuk salah satunya, layanan yang sama menghitung ketukan itu seperti menghitung kunjungan. Layanan itu mencatat pertanyaan dan pilihan jawaban yang diketuk, tanpa mencatat apa pun tentang Anda."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“salah satu yang kami terjemahkan” loses the direction of “one we translate into,” changing the condition for showing the translation note.",
+   "fix": "Jika kami menerjemahkan halaman ke dalam bahasa peramban Anda, halaman berbahasa Inggris bisa menampilkan catatan singkat yang menawarkan terjemahan kami yang sudah ditinjau atau, jika terjemahan itu tidak tersedia, terjemahan mesin dari Google."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“data permintaan teknis” can be read as data from technical requests only. The English refers to technical data about requests to the site.",
+   "fix": "data teknis tentang permintaan ke situs, seperti alamat IP"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“menghentikan semua surat” reads as stopping all letters. In the email updates section, “stops all mail” is a commitment to stop sending email to the person who unsubscribes.",
+   "fix": "Setiap email memiliki tautan untuk berhenti berlangganan dengan satu klik. Jika Anda berhenti berlangganan, kami tidak akan lagi mengirim email kepada Anda."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“penulis surat” suggests postal correspondents and obscures the assurance that people who email the project are not added to any list.",
+   "fix": "Kami tidak menambahkan orang yang menulis kepada kami ke daftar mana pun."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Isu yang dibuka” can be read as problems raised in general, rather than entries filed through GitHub’s Issues feature. The distinction matters because the sentence tells readers what will be public.",
+   "fix": "Entri yang dibuat melalui fitur Issues di <a href=\"https://github.com/theeconomicnode/theeconomicnode\">repositori GitHub</a> kami dapat dilihat oleh publik dan tunduk pada ketentuan GitHub."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“perusahaan pribadi” can suggest a company owned by one person. The English commitment not to identify private companies covers nonpublic companies regardless of how many owners they have.",
+   "fix": "perusahaan nonpublik"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Aplikasi penerbitan YouTube kami” can be read as the name of a YouTube publishing product rather than a heading about the project’s own app for posting to YouTube.",
+   "fix": "Aplikasi kami untuk mengunggah video ke YouTube"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“tidak memasukkan pengunjung ke akun” can mean that the app does not add visitors to an account. The English disclosure is that the app does not sign visitors in.",
+   "fix": "Aplikasi itu tidak menangani proses masuk (login) pengunjung dan tidak mengumpulkan, menyimpan, atau membagikan data tentang pengguna YouTube atau Google mana pun."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: description is at its length limit and 'penulis surat' / 'aplikasi YouTube' mirror the English; wording preference (the body text of the page is clear)",
+  "F2": "rejected: 'jumlah kunjungan anonim' mirrors 'anonymous visit counts'; meaning preserved",
+  "F4": "rejected: 'salah satu yang kami terjemahkan' mirrors 'one we translate into' and the next clause states the note offers our translation; meaning preserved",
+  "F5": "rejected: 'data permintaan teknis' mirrors 'technical request data' followed by the example IP addresses; no meaning error",
+  "F8": "rejected: 'Isu yang dibuka di repositori GitHub' mirrors 'Issues opened on our GitHub repository', and the same term is used on the challenge page; wording preference",
+  "F9": "rejected: 'perusahaan pribadi' mirrors 'private companies' and contrasts with 'perusahaan publik' in the same sentence; meaning preserved",
+  "F10": "rejected: 'Aplikasi penerbitan YouTube kami' mirrors 'Our YouTube publishing app', the name used site-wide; wording preference",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "029b49415e0fa240e5fa2f6ad48acde23f08fc20e765652a5967e5e64dd41dd2",
+   "date": "2026-12-25",
+   "segments": 4,
+   "delta": [
+    9,
+    14,
+    18,
+    24
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

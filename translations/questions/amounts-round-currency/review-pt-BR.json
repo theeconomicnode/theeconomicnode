@@ -1,0 +1,90 @@
+{
+ "page": "/questions/amounts-round-currency/",
+ "lang": "pt-BR",
+ "translation_sha256": "8f0f29315da16b638227b6eaf50179382b7f3830d68c190f40851f22123ccd3a",
+ "source_sha256": "ee6b39639d0e5ca36a7857ea9b4f98d82561a3904551d9167d3cd6dd0925981c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50490,
+ "tokens_in": 11782,
+ "tokens_out": 3083,
+ "cost_usd": 0.0272,
+ "usage": {
+  "prompt_tokens": 11782,
+  "completion_tokens": 3083,
+  "total_tokens": 14865,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2285,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description’s closing comparison must be recovered from the complete English source before publication, and the Portuguese wording must make clear what the counts were compared with and what “gasta” means here.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The translation ends at “os valores próximos dariam” and omits the comparison that begins “Far less for eu”. The English is cut off, but it clearly says the excess was much smaller in the comparison that follows.",
+   "fix": "Recover the complete English sentence and translate it. If it names the same four currencies as segment 8, append: “O excesso foi bem menor para o euro, o iene, a libra e o yuan.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Do que os valores próximos dariam” does not make clear that nearby amounts are used to estimate how many round dollar figures would be expected. As a standalone description, it also leaves the amounts unnamed.",
+   "fix": "De 2020 a novembro de 2026, entre os valores de bitcoin abaixo de US$ 10.000, houve, a cada 100, cerca de 2,7 valores redondos em dólares a mais do que se esperaria com base nos valores próximos."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Uma peça de bitcoin esperando para ser gasta” can suggest a physical coin and leaves “gasta” open to its ordinary reading as money used for a purchase. The first-use definition must distinguish a separate portion of bitcoin from a whole bitcoin and movement from payment.",
+   "fix": "Uma moeda é uma porção separada de bitcoin que ainda não foi gasta. Aqui, gastar significa movimentar essa porção, não necessariamente usá-la para fazer um pagamento."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Do que os valores logo acima e logo abaixo dariam” obscures the benchmark: the amounts just above and below the round figures are used to estimate the expected count, not compared directly with a count.",
+   "fix": "De 2020 a novembro de 2026, entre os valores de bitcoin abaixo de US$ 10.000, houve, a cada 100, cerca de 2,7 valores redondos em dólares (como US$ 50) a mais do que se esperaria com base nos valores logo acima e logo abaixo desses valores redondos. O excesso foi bem menor para o euro, o iene, a libra e o yuan."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 13,
+   "problem": "The citation gives only “Do Bitcoin amounts match round dollar figures, like $50?”. The glossary requires the exact English title followed by its Portuguese translation in square brackets so Portuguese readers can identify the study.",
+   "fix": "Escrito a partir do estudo <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [Os valores de bitcoin correspondem a valores redondos em dólares, como US$ 50?], 19 de dezembro de 2026."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: the exact wording and currencies in the closing comparison cannot be verified because the English ends at “Far less for eu”."
+ ],
+ "responses": {
+  "F1": "rejected: English source text itself is cut off at source (the description ends mid-word at 158 characters), so there is nothing further to translate; the Portuguese description stops at the same point; the full sentence is in segment 8 of the page, which is translated.",
+  "F2": "rejected: \"do que os valores próximos dariam\" mirrors \"than nearby amounts would give\"; the description is at the 160 limit, so the longer version would break it.",
+  "F3": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors \"one piece of bitcoin waiting to be spent\", the site's first-use definition; wording preference.",
+  "F4": "rejected: \"do que os valores logo acima e logo abaixo dariam\" mirrors the English \"than the amounts just above and below would give\"; numbers 2,7, $10.000 and 2020 to November 2026 match.",
+  "F5": "rejected: the citation keeps the exact English study title as the link and the date, as the English page does; adding a bracketed gloss is a style choice, with no claim or number affected."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "5db45af44599a96e46edd11e26361b92cd9b649e36bb9e7fce9b4e4287c6a668",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

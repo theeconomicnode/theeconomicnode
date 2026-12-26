@@ -1,0 +1,88 @@
+{
+ "page": "/challenge/",
+ "lang": "de",
+ "translation_sha256": "74339ad5eba272960a082c6e9ffe17020c880e8e38ef70991ec9a0c27cd22a43",
+ "source_sha256": "aa42ed31a7b0130e3ea58c06ebf68a763efd8cb6f9263769457cf84d5e1e2b00",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50798,
+ "tokens_in": 11782,
+ "tokens_out": 2325,
+ "cost_usd": 0.0234,
+ "usage": {
+  "prompt_tokens": 11782,
+  "completion_tokens": 2325,
+  "total_tokens": 14107,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1833,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title and heading should preserve the invitation to challenge the research, and the submission guidance should make clear which errors and supporting materials readers can submit and what determines whether a challenge gets a response.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "The standalone title „Einspruch gegen unsere Forschung“ can read as the label for an existing objection, whereas „Challenge our research“ invites the reader to raise one.",
+   "fix": "Erheben Sie Einspruch gegen unsere Forschung"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 3,
+   "problem": "The heading „Einspruch gegen unsere Forschung“ names an objection instead of addressing the reader with the source's invitation.",
+   "fix": "Erheben Sie Einspruch gegen unsere Forschung"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "„Rechnerischen Fehler“ limits „numerical error“ to a calculation mistake. The English also covers an incorrect figure that did not result from a calculation.",
+   "fix": "Einen sachlichen Fehler oder eine falsche Zahlenangabe."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 13,
+   "problem": "„Falls Sie welche haben“ refers back to the plural „Belege“, but not to the singular „Code“. The English makes both kinds of supporting material optional.",
+   "fix": "Bitte nennen Sie die Studie und die Version, sagen Sie, was Ihrer Meinung nach falsch ist und warum, und fügen Sie Ihre Belege oder Ihren Code bei, sofern vorhanden."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 16,
+   "problem": "„Nicht auf Menge“ leaves unclear what is being counted and can be read as dismissing the amount of evidence, rather than saying that the volume of submissions does not drive responses.",
+   "fix": "Das ist kein Kommentarbereich. Für unsere Antworten zählen Belege und Argumente, nicht, wie viel zu einem Einwand eingereicht wird."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: \"Einspruch gegen unsere Forschung\" is the site-wide glossary term for challenge and fits the title limit; the imperative is a wording preference",
+  "F2": "rejected: same as F1; glossary term \"Einspruch\" kept in the heading",
+  "F4": "rejected: \"falls Sie welche haben\" covers evidence and code; meaning preserved",
+  "F5": "rejected: meaning preserved; \"nicht auf Menge\" follows the English \"not to volume\"",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "1bb7cb42b4c16dc8baaa3381f224a6d8e4c9d9031ce69af07e7789381c27e88d",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    9
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}
