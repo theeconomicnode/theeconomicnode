@@ -1316,6 +1316,86 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
    "tr": "इनमें उपयोग हुआ: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">बिटकॉइन में छोटे सिक्के अपने मूल्य से कहीं ज़्यादा शुल्क उठाते हैं</a> [क्या कुछ भी बिटकॉइन में तय होता है, या सब कुछ डॉलर में?]"
+  },
+  {
+   "kind": "text",
+   "en": "Share of coins costing more to add than they hold",
+   "tr": "उन सिक्कों का हिस्सा जिन्हें जोड़ना उनमें मौजूद मूल्य से ज़्यादा महँगा पड़ता है"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share-of-coins-costing-more-than-they-hold</code> · version 1, December 24, 2026 · share of coins",
+   "tr": "<code>share-of-coins-costing-more-than-they-hold</code> · संस्करण 1, 24 दिसंबर 2026 · सिक्कों का हिस्सा"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "हर हस्ताक्षर प्रकार और शुल्क दर के लिए: उन सिक्कों का हिस्सा जिनका मूल्य उस प्रकार का एक इनपुट लेनदेन में जोड़ने के शुल्क (शुल्क दर गुणा इनपुट का वर्चुअल साइज़) से ज़्यादा नहीं है, जो एक ब्लॉक पर अव्ययित आउटपुट के समूह से गिना गया है, और हर सिक्के को एक निश्चित शुल्क दर पर आँका गया है; साथ ही उन सिक्कों में मौजूद कुल बिटकॉइन का हिस्सा, और वह हिस्सा जो इस रेखा को नए सिरे से पार करता है, उस स्थिति की तुलना में जब हर सिक्के को Taproot या उसके अपने मौजूदा प्रकार के रूप में आँका जाए।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)",
+   "tr": "<b>सूत्र:</b> हिस्सा(योजना, शुल्क दर) = उन सिक्कों की संख्या जिनका मूल्य &lt;= शुल्क दर x इनपुट का वर्चुअल साइज़ / स्नैपशॉट पर सिक्कों की संख्या (मूल्य वर्ग के भीतर के सिक्के लघुगणकीय पैमाने पर समान रूप से रखे गए)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All coins (unspent outputs, zero-value ones included) at the snapshot block",
+   "tr": "<b>भाजक:</b> स्नैपशॉट ब्लॉक पर सभी सिक्के (अव्ययित आउटपुट, शून्य मूल्य वाले भी शामिल)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> The unspent-output set at block 979,536 (December 10, 2026) and block 980,538; seven signature types; fee rates of 1, 5, 20 and 100 sats per unit of size.",
+   "tr": "<b>कवरेज:</b> ब्लॉक 979,536 (10 दिसंबर 2026) और ब्लॉक 980,538 पर अव्ययित आउटपुट का समूह; सात हस्ताक्षर प्रकार; आकार की प्रति इकाई 1, 5, 20 और 100 sats की शुल्क दरें।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "<b>सीमाएँ:</b> एक और इनपुट की सीमांत लागत, किसी सिक्के को अकेले खर्च करने की लागत नहीं; एक निश्चित शुल्क मूल्य; मसौदा हस्ताक्षर आकार और मान लिया गया खर्च का ढाँचा; सिक्का मालिक नहीं होता।"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>ज्ञात संवेदनशीलताएँ:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "input sizes counted literally (Amendment 1)",
+   "tr": "इनपुट आकार शब्दशः गिने गए (संशोधन 1)"
+  },
+  {
+   "kind": "text",
+   "en": "a second coin set 1,002 blocks later",
+   "tr": "1,002 ब्लॉक बाद का दूसरा सिक्का समूह"
+  },
+  {
+   "kind": "text",
+   "en": "exact counts at the cutoffs",
+   "tr": "सीमा-बिंदुओं पर सटीक गिनतियाँ"
+  },
+  {
+   "kind": "text",
+   "en": "own-type baseline",
+   "tr": "अपने ही प्रकार का आधार"
+  },
+  {
+   "kind": "text",
+   "en": "fee rate",
+   "tr": "शुल्क दर"
+  },
+  {
+   "kind": "text",
+   "en": "coins of 1,000 sats or more only",
+   "tr": "केवल 1,000 sats या उससे अधिक के सिक्के"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<b>प्रस्तुत करने वाला अध्ययन:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [क्या नए Bitcoin हस्ताक्षर छोटे सिक्कों में मौजूद मूल्य से ज़्यादा महँगे पड़ेंगे?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "इनमें उपयोग हुआ: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [क्या नए Bitcoin हस्ताक्षर छोटे सिक्कों में मौजूद मूल्य से ज़्यादा महँगे पड़ेंगे?]"
   }
  ]
 }

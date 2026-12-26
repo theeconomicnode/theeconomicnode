@@ -1316,6 +1316,86 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
    "tr": "Verwendet in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">Bei Bitcoin tragen kleine Coins weit mehr Gebühren als Wert</a> [Wird etwas in Bitcoin bepreist, oder alles in Dollar?]"
+  },
+  {
+   "kind": "text",
+   "en": "Share of coins costing more to add than they hold",
+   "tr": "Anteil der Coins, die beim Hinzufügen mehr kosten, als sie enthalten"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share-of-coins-costing-more-than-they-hold</code> · version 1, December 24, 2026 · share of coins",
+   "tr": "<code>share-of-coins-costing-more-than-they-hold</code> · Version 1, 24. Dezember 2026 · Anteil der Coins"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "Für jeden Signaturtyp und Gebührensatz: der Anteil der Coins, deren Wert höchstens der Gebühr für das Hinzufügen eines Inputs dieses Typs zu einer Transaktion entspricht (Gebührensatz mal virtuelle Größe des Inputs), gezählt aus dem Bestand nicht ausgegebener Outputs in einem Block, wobei jeder Coin mit einem festen Gebührensatz bewertet wird; außerdem der Anteil des gesamten Bitcoin, den diese Coins enthalten, und der Anteil, der neu über diese Linie fällt, verglichen damit, dass jeder Coin als Taproot oder mit seinem eigenen aktuellen Typ bewertet wird."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)",
+   "tr": "<b>Formel:</b> Anteil(Schema, Gebührensatz) = Anzahl der Coins mit Wert &lt;= Gebührensatz x virtuelle Input-Größe / Anzahl der Coins im Schnappschuss (Coins innerhalb eines Wertbands, gleichmäßig auf einer logarithmischen Skala verteilt)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All coins (unspent outputs, zero-value ones included) at the snapshot block",
+   "tr": "<b>Nenner:</b> Alle Coins (nicht ausgegebene Outputs, einschließlich solcher mit dem Wert null) im Schnappschuss-Block"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> The unspent-output set at block 979,536 (December 10, 2026) and block 980,538; seven signature types; fee rates of 1, 5, 20 and 100 sats per unit of size.",
+   "tr": "<b>Abdeckung:</b> Der Bestand nicht ausgegebener Outputs bei Block 979.536 (10. Dezember 2026) und bei Block 980.538; sieben Signaturtypen; Gebührensätze von 1, 5, 20 und 100 Sats pro Größeneinheit."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "<b>Einschränkungen:</b> Die Grenzkosten eines weiteren Inputs, nicht die Kosten, einen Coin allein auszugeben; ein fester Gebührenpreis; Entwurfsgrößen der Signaturen und ein angenommenes Ausgabe-Layout; ein Coin ist kein Eigentümer."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Bekannte Empfindlichkeiten:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "input sizes counted literally (Amendment 1)",
+   "tr": "Input-Größen wörtlich gezählt (Änderung 1)"
+  },
+  {
+   "kind": "text",
+   "en": "a second coin set 1,002 blocks later",
+   "tr": "ein zweiter Coin-Bestand 1.002 Blöcke später"
+  },
+  {
+   "kind": "text",
+   "en": "exact counts at the cutoffs",
+   "tr": "exakte Zählungen an den Schwellen"
+  },
+  {
+   "kind": "text",
+   "en": "own-type baseline",
+   "tr": "Basislinie mit dem eigenen Typ"
+  },
+  {
+   "kind": "text",
+   "en": "fee rate",
+   "tr": "Gebührensatz"
+  },
+  {
+   "kind": "text",
+   "en": "coins of 1,000 sats or more only",
+   "tr": "nur Coins von 1.000 Sats oder mehr"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<b>Eingeführt durch:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Würden neue Bitcoin-Signaturen mehr kosten, als winzige Coins enthalten?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "Verwendet in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Würden neue Bitcoin-Signaturen mehr kosten, als winzige Coins enthalten?]"
   }
  ]
 }

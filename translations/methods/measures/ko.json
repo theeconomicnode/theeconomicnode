@@ -1316,6 +1316,86 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
    "tr": "사용한 연구: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [비트코인에서 작은 코인은 가치보다 훨씬 많은 수수료를 떠안는다]"
+  },
+  {
+   "kind": "text",
+   "en": "Share of coins costing more to add than they hold",
+   "tr": "추가 비용이 코인이 가진 가치보다 큰 코인의 비율"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share-of-coins-costing-more-than-they-hold</code> · version 1, December 24, 2026 · share of coins",
+   "tr": "<code>share-of-coins-costing-more-than-they-hold</code> · 버전 1, 2026년 12월 24일 · 코인의 비율"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "서명 유형과 수수료율마다, 가치가 그 유형의 입력 하나를 트랜잭션에 추가하는 수수료(수수료율 곱하기 입력의 가상 크기) 이하인 코인의 비율입니다. 한 블록 시점의 지출되지 않은 출력 집합에서 세며, 각 코인은 하나의 고정 수수료율로 평가합니다. 이 코인들이 가진 비트코인이 전체 비트코인에서 차지하는 비율도 함께 보여 주며, 모든 코인을 Taproot로 또는 각자의 현재 유형으로 평가했을 때와 비교해 새로 그 선을 넘은 코인의 비율도 보여 줍니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)",
+   "tr": "<b>공식:</b> 비율(방식, 수수료율) = 가치 &lt;= 수수료율 x 입력의 가상 크기 인 코인 수 / 스냅샷 시점의 코인 수(가치 구간 안의 코인은 로그 눈금에서 고르게 배치)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All coins (unspent outputs, zero-value ones included) at the snapshot block",
+   "tr": "<b>분모:</b> 스냅샷 블록의 모든 코인(지출되지 않은 출력, 가치가 없는 것 포함)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> The unspent-output set at block 979,536 (December 10, 2026) and block 980,538; seven signature types; fee rates of 1, 5, 20 and 100 sats per unit of size.",
+   "tr": "<b>범위:</b> 블록 979,536(2026년 12월 10일)과 블록 980,538의 지출되지 않은 출력 집합. 서명 유형은 일곱 가지. 수수료율은 크기 단위당 1, 5, 20, 100 sats."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "<b>한계:</b> 입력 하나를 더 추가하는 한계 비용이며, 코인 하나를 따로 지출하는 비용이 아닙니다. 수수료 가격은 하나로 고정했습니다. 서명 크기는 초안 값이고 지출 구성은 가정입니다. 코인은 소유자가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>알려진 민감도:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "input sizes counted literally (Amendment 1)",
+   "tr": "입력 크기를 글자 그대로 계산(수정 1)"
+  },
+  {
+   "kind": "text",
+   "en": "a second coin set 1,002 blocks later",
+   "tr": "1,002개 블록 뒤의 두 번째 코인 집합"
+  },
+  {
+   "kind": "text",
+   "en": "exact counts at the cutoffs",
+   "tr": "기준선에서의 정확한 개수"
+  },
+  {
+   "kind": "text",
+   "en": "own-type baseline",
+   "tr": "자기 유형 기준선"
+  },
+  {
+   "kind": "text",
+   "en": "fee rate",
+   "tr": "수수료율"
+  },
+  {
+   "kind": "text",
+   "en": "coins of 1,000 sats or more only",
+   "tr": "1,000 sats 이상의 코인만"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<b>도입한 연구:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [새 비트코인 서명은 작은 코인이 가진 가치보다 더 비쌀까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "사용한 연구: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [새 비트코인 서명은 작은 코인이 가진 가치보다 더 비쌀까요?]"
   }
  ]
 }
