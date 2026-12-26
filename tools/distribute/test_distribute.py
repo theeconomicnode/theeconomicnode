@@ -307,8 +307,8 @@ text = "t"
         """Moves a sent record back in time, as if it went out before the steady-stream gap."""
         f = os.path.join(self.state, 'posts', pid, f'{platform}.json')
         rec = json.load(open(f))
-        rec['recorded_at'] = (dt.datetime.now(dt.timezone.utc)
-                              - dt.timedelta(minutes=minutes or self.publish.PLATFORM_GAP_MINUTES + 1)).isoformat()
+        rec['recorded_at'] = rec['sent_at'] = (dt.datetime.now(dt.timezone.utc)
+                                               - dt.timedelta(minutes=minutes or self.publish.PLATFORM_GAP_MINUTES + 1)).isoformat()
         json.dump(rec, open(f, 'w'))
 
     def test_two_posts_never_reach_one_platform_together(self):
