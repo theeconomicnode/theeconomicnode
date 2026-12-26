@@ -266,25 +266,17 @@ def _us_date(iso):
     return f'{d.strftime("%B")} {d.day}, {d.year}'
 
 
-# Offer block on three answer pages (founder, Dec 26, 2026: "merge" after the HTML preview; a small test, not every page).
-# Key = question id, value = what the buyer could ask to have tested. English only (<!--en-only-->), so no translation changes.
-CTA_VARIANTS = {
-    'q-small-coins-fees': 'a different period or size band',
-    'q-slow-blocks-fees': 'a different period or a different cut of the data',
-    'q-big-coins-move-faster': 'a different period or size band',
-}
+# Offer block on every answer page (founder, Dec 26, 2026: "all pages should be same", translated like the rest of the site).
+OFFER_HEADING = 'Want this tested for a different period or a different cut of the data?'
 
 
-def offer_block(qid):
-    var = CTA_VARIANTS.get(qid)
-    if not var:
-        return ''
-    return ('<!--en-only--><aside class="qcta" style="margin:28px 0;padding:18px 20px;border:1px solid #d9d4c9;border-radius:10px;background:#faf8f3">'
-            f'<h2 style="margin-top:0">Want this tested for {_e(var)}?</h2>'
+def offer_block():
+    return ('<aside class="qcta" style="margin:28px 0;padding:18px 20px;border:1px solid #d9d4c9;border-radius:10px;background:#faf8f3">'
+            f'<h2 style="margin-top:0">{_e(OFFER_HEADING)}</h2>'
             '<p>We run one-question analyses on the public Bitcoin blockchain. A Focused analysis is one question and one stated method, delivered with a short method note, data and code.</p>'
             '<p>A Focused analysis starts at $1,000 and typically takes 2 to 3 business days. The final scope and fee are agreed in writing. '
             '<a href="/work-with-us/">See the sizes and example questions</a> or email <a href="mailto:research@theeconomicnode.com">research@theeconomicnode.com</a>.</p>'
-            '</aside><!--/en-only-->')
+            '</aside>')
 
 
 def answer_body(S, root, REG, slug):
@@ -298,7 +290,7 @@ def answer_body(S, root, REG, slug):
             f'<h2>What the study found</h2><p>{_e(e["found"])}</p>'
             f'<h2>What it does not establish</h2><p>{_e(e["not_established"])}</p>'
             f'<h2>How to interpret this finding</h2><p>{_e(e["interpret"])}</p>'
-            f'{offer_block(e["id"])}'
+            f'{offer_block()}'
             f'<p class="qsrc">Written from the study <a href="{base}">{_e(j.get("title"))}</a>, {_e(_us_date(j.get("date")))}.</p>'
             f'<p><a class="btn" href="{base}">Read the full study</a></p></div>')
 
