@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-video",
+ "post_sha256": "a4822eaa7d5241ab4c455980edf31feea1606359251708955f995d49ff3a84a5",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-26",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0159,
+ "usage": {
+  "prompt_tokens": 28160,
+  "completion_tokens": 7098,
+  "total_tokens": 35258,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6401,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The figures and main finding are supported, but the posts and video title need more context.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky part 1, X part 1 and YouTube part 1",
+   "problem": "“In the years we tested” does not tell a reader when the finding applies.",
+   "fix": "Replace it with “in years tested since 2019.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“Bitcoin's old format” does not tell a newcomer that the title is about addresses; the comparison period is also unnamed.",
+   "fix": "Use “Fewer Bitcoin transactions came from the original kind of address after 2019.”"
+  }
+ ],
+ "could_not_verify": [
+  "The video audio and visuals were not supplied, so the narration, captions and chart presentation cannot be checked."
+ ],
+ "responses": {}
+}

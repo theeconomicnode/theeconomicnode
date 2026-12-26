@@ -749,3 +749,17 @@ class MediaDataTests(unittest.TestCase):
     def test_without_a_media_file_study_json_is_read(self):
         st = {'slug': 'no-such-study-media', 'video': {'slides': []}}
         self.assertIs(q.with_media(st), st)
+
+    def test_narrated_post_text_reads_the_hand_set_post_or_falls_back(self):
+        import package
+        with tempfile.TemporaryDirectory() as d:
+            saved = q.MEDIA_DIR; q.MEDIA_DIR = d
+            try:
+                open(os.path.join(d, 'hand.toml'), 'w').write('[narrated]\npost = "  Set by hand.  "\n')
+                self.assertEqual(package.narrated_post_text({'slug': 'hand'}, {}), 'Set by hand.')
+                open(os.path.join(d, 'none.toml'), 'w').write('[narrated]\ndescription = "Only a description."\n')
+                with mock.patch.object(package, 'standalone', return_value='From the page.'):
+                    self.assertEqual(package.narrated_post_text({'slug': 'none'}, {}), 'From the page.')
+                    self.assertEqual(package.narrated_post_text({'slug': 'absent'}, {}), 'From the page.')
+            finally:
+                q.MEDIA_DIR = saved
