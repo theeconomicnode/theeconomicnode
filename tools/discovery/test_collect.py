@@ -145,6 +145,25 @@ class Run(unittest.TestCase):
             C.NEWS_FEEDS.clear()
             C.NEWS_FEEDS.update(saved_feeds)
 
+    def test_markets_keeps_topic_titles_once_without_odds(self):
+        def fake_get(url, params=None, headers=None, as_json=True):
+            if 'polymarket' in url:
+                return {'events': [{'slug': 'q', 'title': 'Quantum breaks Bitcoin by ___?', 'volume': 191558.4},
+                                   {'slug': 'x', 'title': 'Who wins the Super Bowl?', 'volume': 9}]}
+            return {'events': [{'event_ticker': 'KXRSA', 'title': 'Will the RSA-2048 challenge number be factored?',
+                                'category': 'Science and Technology'}], 'cursor': ''}
+        old, old_sleep, old_topics = C.get, C.time.sleep, C.MARKET_TOPICS
+        C.get, C.time.sleep, C.MARKET_TOPICS = fake_get, lambda s: None, ['quantum']
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                rows, st = C.markets(d, NOW)
+                self.assertEqual(sorted(r['platform'] for r in rows), ['kalshi', 'polymarket'])
+                self.assertTrue(all('odds' not in r and 'price' not in r for r in rows))
+                rows2, _ = C.markets(d, NOW)
+                self.assertEqual(rows2, [])
+        finally:
+            C.get, C.time.sleep, C.MARKET_TOPICS = old, old_sleep, old_topics
+
     def test_dry_run_writes_nothing(self):
         C.SOURCES.clear()
         C.SOURCES.update({'x': lambda s, n: []})
