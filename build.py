@@ -254,9 +254,9 @@ def footer():
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
                                   '<!--/en-only--><li><a href="/releases/">', 1)
         if head == 'About':
-            # Work With Us (founder, Dec 22, 2026; label renamed Dec 23, the address stays /review/): footer link only, English-only so the footers of
+            # Work With Us (founder, Dec 22, 2026; label renamed Dec 23, the address moved to /work-with-us/ on Dec 26): footer link only, English-only so the footers of
             # translated pages, and their reviews, stay as they are.
-            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/review/">Work With Us</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
+            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/work-with-us/">Work With Us</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
