@@ -57,7 +57,9 @@ RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower t
 # One label per video format (founder, December 26, 2026, decision card "Add a short format label": two videos of one
 # study with the same title looked like the same video posted twice on YouTube and TikTok). The limits Short keeps its
 # own heading as its label. check.py same_video_title blocks two videos with one title on a platform.
-VIDEO_LABELS = {'finding': 'The finding', 'video': 'In charts', 'narrated': 'Full study, read aloud'}
+# A narrated video that reads only the top of the page (every one so far) must not say "full study".
+VIDEO_LABELS = {'finding': 'The finding', 'video': 'In charts', 'narrated': 'Full study, read aloud',
+                'narrated-top': 'Summary, read aloud'}
 
 
 def video_title(fmt, title, label=None):
@@ -492,6 +494,7 @@ def narrated_video_text(M, ep, st, entry, url):
     page top (episode.json "video"); the podcast has the whole article."""
     v = ep.get('video') or {}
     top = v.get('cut') == 'top'
+    title = video_title('narrated-top' if top else 'narrated', entry['title'])
     chs = v.get('chapters', ep.get('chapters', [])) if v else ep.get('chapters', [])
     chap = '\n'.join(f'{M.clock(t)} {c}' for t, c in chs)
     # The chapters go last (Dec 22, 2026): they are navigation, and with them above the sign-off readers lost the limit.
@@ -499,7 +502,6 @@ def narrated_video_text(M, ep, st, entry, url):
             + (f'\n\nChapters\n{chap}' if len(chs) >= 3 else ''))
     # The title is the study's own behind its format label (founder, Dec 26, 2026, replacing the Dec 16 "no label" rule);
     # the AI voice is disclosed in the description and by YouTube's altered-or-synthetic label (containsSyntheticMedia).
-    title = video_title('narrated', entry['title'])
     dur = M.clock(v.get('duration_s', ep['duration_s']))
     alt = (f'Narrated video, {dur} long. An AI-generated voice reads the top of the study "{entry["title"]}" (its finding, '
            'summary and what it means) over a title card, one card per section and the study\'s key chart, with subtitles of '

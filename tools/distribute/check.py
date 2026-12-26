@@ -418,7 +418,7 @@ VIDEO_TITLE_RULE_FROM = dt.datetime(2026, 12, 27, tzinfo=dt.timezone.utc)
 
 def same_video_title(post, posts):
     v = post.data.get('video') or {}
-    if not v.get('title') or not isinstance(post.scheduled, dt.datetime) or post.scheduled < VIDEO_TITLE_RULE_FROM:
+    if not v.get('title') or not isinstance(post.scheduled, dt.datetime) or post.scheduled.tzinfo is None or post.scheduled < VIDEO_TITLE_RULE_FROM:
         return []
     twins = sorted(o.id for o in posts if o.id != post.id and (o.data.get('video') or {}).get('title') == v['title']
                    and set(o.platforms) & set(post.platforms))

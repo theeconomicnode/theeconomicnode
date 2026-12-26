@@ -429,7 +429,7 @@ class VideoTitleTests(unittest.TestCase):
         import package
         titles = {package.video_title(f, 'A study title') for f in package.VIDEO_LABELS}
         titles.add(package.video_title(None, 'A study title', 'What this study does not establish'))
-        self.assertEqual(len(titles), 4)
+        self.assertEqual(len(titles), 5)
         long = package.video_title('narrated', 'word ' * 40)
         self.assertLessEqual(len(long), 100); self.assertTrue(long.startswith('Full study, read aloud: '))
 
