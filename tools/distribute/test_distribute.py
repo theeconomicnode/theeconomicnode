@@ -424,6 +424,8 @@ class VideoTitleTests(unittest.TestCase):
         self.assertEqual(check.same_video_title(b, [a, b, c, d]), [])      # went out before the rule: left alone
         self.assertEqual(check.same_video_title(c, [a, b, c, d]), [])      # no shared platform
         self.assertEqual(check.same_video_title(d, [a, b, c, d]), [])
+        e = self.post('e', 'T', ['youtube'], dt.datetime(2027, 1, 5))    # a date with no time zone is reported elsewhere, never a crash
+        self.assertEqual(check.same_video_title(e, [a, e]), [])
 
     def test_each_format_has_its_own_label_and_fits_youtube(self):
         import package
