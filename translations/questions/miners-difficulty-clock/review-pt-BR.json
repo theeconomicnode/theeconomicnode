@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "pt-BR",
- "translation_sha256": "b22ab101c05b78a312d810966615a61316e092e1320c1bba90653592c3a635b8",
- "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "translation_sha256": "9feef933478b745b5f52b0c39b4f075ba9407d31bd125e339d289a82dd5e4472",
+ "source_sha256": "8dedfde5e85d566c76707aff8c6c19eeeedafb4613d20384e75666ff8e151a7f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -83,5 +83,33 @@
  "could_not_verify": [
   "Segment 2: The English description ends mid-sentence at “This cannot rule out is”, so the full limitation cannot be verified."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"a dificuldade dos blocos\" mirrors \"how hard blocks are to find\" in the context of the title; the description is limited to 160 characters and the English is cut at source.",
+  "F2": "rejected: English source text itself is cut off at source (the description ends mid-word at 158 characters), so there is nothing further to translate; the limitation itself is stated in the translated body (\"o estudo não consegue excluir...\").",
+  "F3": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English definition; wording preference.",
+  "F4": "rejected: \"foi marcado com cerca de 74 segundos a mais do que o esperado\" mirrors \"was stamped about 74 seconds later than expected\"; 74 and 600 seconds match.",
+  "F5": "rejected: \"não consegue excluir\" keeps \"cannot rule out\" (the hedge) and \"o tamanho que definimos de antemão\" renders \"the size we set in advance\"; meaning preserved.",
+  "F6": "rejected: \"olha todos os mineradores juntos\" mirrors \"looks at all miners together\" and the next clause says a group could still have changed things. Wording preference.",
+  "F7": "rejected: \"estes dados não mostram o que um grupo fez\" mirrors the English, which has \"cannot show\" in the same sentence's modal context; the limit is kept. Wording preference."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "b22ab101c05b78a312d810966615a61316e092e1320c1bba90653592c3a635b8",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "fdae80578c9733581d01b19cd7c26095ed0514fbbcc42157e6bf03bb59358692",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

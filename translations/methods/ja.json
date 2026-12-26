@@ -1,0 +1,336 @@
+{
+ "lang": "ja",
+ "source": "/methods/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "How our methods work",
+   "tr": "私たちの方法のしくみ"
+  },
+  {
+   "kind": "description",
+   "en": "How we test Bitcoin findings: we write each test down and timestamp it, AI reviewers try to break it, and we publish data, code, criticisms and corrections.",
+   "tr": "ビットコインの知見をどう検証するか：各テストを書き出してタイムスタンプを付け、AI レビュアーが崩しにかかり、データ・コード・批判・訂正を公開します。"
+  },
+  {
+   "kind": "text",
+   "en": "How our methods work",
+   "tr": "私たちの方法のしくみ"
+  },
+  {
+   "kind": "text",
+   "en": "How can anyone know our findings are right? Three ways: we write each test down first, we publish our data and code, and we publish every criticism.",
+   "tr": "私たちの知見が正しいと、どうすれば分かるのでしょうか。方法は三つあります。各テストを先に書き出すこと、データとコードを公開すること、そしてすべての批判を公開することです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>We decide the test before we look.</b> Before running a study we write down what we will measure and what result would prove us wrong. Each study says whether a proof of that plan was also recorded on Bitcoin's public record (a \"timestamp\") before the run.",
+   "tr": "<b>結果を見る前にテストを決めます。</b>研究を実行する前に、何を測るか、どんな結果が出れば私たちが間違っていたことになるかを書き出します。各研究には、その計画の証明が実行前にビットコインの公開記録にも残されたか（「タイムスタンプ」）が示されています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Others try to break it.</b> Separate reviewers, which are AI models and not people, try to break each study. We publish their criticisms and our answers with it.",
+   "tr": "<b>ほかの人が崩しにかかります。</b>別のレビュアー（人ではなく AI モデル）が各研究を崩しにかかります。その批判と私たちの回答を、研究とあわせて公開します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>You can check it yourself.</b> The summary data and the code behind every number are free to download, and every mistake we fix is listed in public.",
+   "tr": "<b>ご自身で確かめられます。</b>要約データと、すべての数字の裏にあるコードは無料でダウンロードでき、修正した誤りもすべて公開で一覧にしています。"
+  },
+  {
+   "kind": "text",
+   "en": "Want one example? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests before looking at the results</a>. Want to try it? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Check our results yourself, on your own computer</a>.",
+   "tr": "例を見てみませんか。<a href=\"/methods/notes/why-we-timestamp-protocols/\">なぜ結果を見る前にテストへタイムスタンプを付けるのか</a>。試してみたい方は、<a href=\"/methods/notes/how-to-reproduce-a-study/\">ご自身のパソコンで私たちの結果を確かめる</a>をご覧ください。"
+  },
+  {
+   "kind": "text",
+   "en": "The detail follows, for those who want it.",
+   "tr": "詳しい内容は、ご希望の方のために以下に続きます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The short version, in five stages.</b>",
+   "tr": "<b>短い版：五つの段階。</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Choose a worthwhile question,</b> and try to argue it away first.",
+   "tr": "<b>取り組む価値のある問いを選び、</b>まずその問いを退ける議論を試みます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Write the test down before running it,</b> and record a proof of the plan on Bitcoin.",
+   "tr": "<b>実行する前にテストを書き出し、</b>計画の証明をビットコインに記録します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Run it as written,</b> then check the result against other reasonable choices.",
+   "tr": "<b>書いたとおりに実行し、</b>そのあと、ほかの妥当な選択でも結果を確かめます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Have it challenged and rebuilt.</b> AI reviewers try to break it, we publish their criticisms and our answers, and every chart is rebuilt from the released data.",
+   "tr": "<b>異議を受け、作り直します。</b>AI レビュアーが崩しにかかり、私たちは批判と回答を公開し、すべての図は公開データから作り直します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decide what the evidence supports.</b> A human editor approves publication, and we fix mistakes in the open.",
+   "tr": "<b>証拠が支えることを判断します。</b>人間の編集者が公開を承認し、誤りは公開の場で直します。"
+  },
+  {
+   "kind": "attr",
+   "en": "On this page",
+   "tr": "このページの内容"
+  },
+  {
+   "kind": "text",
+   "en": "<b>On this page:</b> <a href=\"#aim\">What we aim for</a> · <a href=\"#path\">The process we use now</a> · <a href=\"#examples\">The rules in practice</a> · <a href=\"#measurements\">What our measurements are, and aren't</a> · <a href=\"#adds\">What a study claims to add</a> · <a href=\"#versions\">Versions and corrections</a> · <a href=\"#notes\">Guides and methods notes</a> · <a href=\"#disagree\">Disagree with something?</a>",
+   "tr": "<b>このページの内容：</b><a href=\"#aim\">私たちの目標</a> · <a href=\"#path\">現在のプロセス</a> · <a href=\"#examples\">ルールの実際</a> · <a href=\"#measurements\">私たちの測定が何であり、何でないか</a> · <a href=\"#adds\">研究が付け加えると主張すること</a> · <a href=\"#versions\">バージョンと訂正</a> · <a href=\"#notes\">ガイドと方法ノート</a> · <a href=\"#disagree\">意見が異なりますか。</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What we aim for",
+   "tr": "私たちの目標"
+  },
+  {
+   "kind": "text",
+   "en": "We ask how Bitcoin's economy behaves, not whether it behaves the way we hope. We set each question so that any answer would teach us something: a yes, a \"yes, but\", a no, or \"nothing there\".",
+   "tr": "私たちが問うのは、ビットコインの経済が実際にどう動くかであり、私たちの望むとおりに動くかどうかではありません。各問いは、どの答えが出ても何かが分かるように立てます。「はい」でも、「はい、ただし」でも、「いいえ」でも、「何もない」でもです。"
+  },
+  {
+   "kind": "text",
+   "en": "The conclusion we publish is the strongest one the evidence supports. It is no weaker, to look cautious, and no stronger, to look interesting. A result also has to be more than statistically convincing. A pattern can be very unlikely to be chance and still be too small to change the economic picture. For example, a tiny difference per transaction might stay negligible even across all the activity in the study. So we ask whether a result is reliable and whether it is big enough to matter, and it must clearly improve what we understand or clearly show what we still don't.",
+   "tr": "公開する結論は、証拠が支える最も強いものです。慎重に見せるために弱くすることも、面白く見せるために強くすることもしません。結果は、統計的に説得力があるだけでは足りません。偶然である可能性が非常に低いパターンでも、経済の全体像を変えるには小さすぎることがあります。たとえば、一件あたりのごく小さな差は、研究で扱う全体の活動を合わせても無視できるままかもしれません。そこで、結果が信頼できるかどうかと、意味を持つほど大きいかどうかの両方を問います。そして結果は、私たちの理解を明らかに進めるか、まだ分かっていないことを明らかに示すものでなければなりません。"
+  },
+  {
+   "kind": "text",
+   "en": "The process we use now",
+   "tr": "現在のプロセス"
+  },
+  {
+   "kind": "text",
+   "en": "This is our current twelve-step process. Earlier studies may have been completed under earlier standards. Each study page explains which checks it received and where it falls short of the current process.",
+   "tr": "これは現在の 十二段階のプロセスです。以前の研究は、以前の基準で完了したものがあります。各研究ページには、どの確認を受けたか、現在のプロセスに対してどこが足りないかを説明しています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge.</b> Before any work, we try to argue the question away. Is it wrong, uninteresting or already answered elsewhere?",
+   "tr": "<b>異議の検討。</b>作業に入る前に、問いを退ける議論を試みます。誤りではないか、面白みがないのではないか、すでにほかで答えが出ていないか、という点です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Prior research check.</b> We search for work that asks the same question, studies the same behavior, uses a similar measurement or tests the same explanation. We record what we searched and when. Similar work is not a reason to drop a useful study. It decides whether we extend, update, deepen or differ from it. A search record is not proof that nothing comparable exists.",
+   "tr": "<b>先行研究の確認。</b>同じ問いを立てている研究、同じ行動を調べている研究、似た測定を使っている研究、同じ説明を検証している研究を探します。何をいつ探したかを記録します。似た研究があることは、有用な研究をやめる理由にはなりません。それは、拡張するのか、更新するのか、深めるのか、違いを出すのかを決める材料になります。検索の記録は、比較できる研究が存在しないことの証明ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration.</b> Early results are hints, never findings. Before we lock the plan, we search the earlier work again with those hints in mind.",
+   "tr": "<b>探索。</b>初期の結果はヒントであり、知見ではありません。計画を固定する前に、そのヒントを踏まえて先行研究をもう一度探します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lock the plan (a \"frozen protocol\").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically (a change too small to matter to anyone doesn't count as a finding), and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".\n<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed by that date, before the results. It does not show that the plan was a good one, that the data were accurate or that the conclusion is true. Where the stamp was made only after the run, the study says so.\n<br>Two disclosures: plans locked before December 11, 2026 did not state the two effect sizes in advance. Where a plan lacks them, the study states them afterwards and says so. And if the data for the run had already been explored, the study says that too. Its result is then a check fixed in advance on data we had already seen, not a confirmation on fresh data.",
+   "tr": "<b>計画を固定する（「凍結プロトコル」）。</b>確認のための実行の前に、テスト、定義、合否のルールを書き出します。あわせて二つの大きさも書き出します。経済的に意味を持つ最小の効果（誰にとっても意味のないほど小さな変化は知見に数えません）と、私たちのテストが検出できる最小の効果です。意味を持つ効果をテストが検出できない場合、ヌル（効果なし）の結果は「判断できなかった」と報告し、「効果なし」とは決して報告しません。\n<br>私たちの標準は、実行前に、OpenTimestamps という無料のツールを使って、計画のフィンガープリントをビットコインに記録することです。そうすれば誰でも、その計画が結果より前のその日までに存在したことを確かめられます。これは、計画が良いものだったこと、データが正確だったこと、結論が正しいことを示すものではありません。スタンプが実行後に付けられた場合は、研究にそう書いてあります。\n<br>二つの開示があります。2026年12月11日より前に固定した計画は、二つの効果の大きさを事前に示していませんでした。計画にそれがない場合、研究は後からそれを示し、そのことも書きます。また、実行に使うデータがすでに探索済みだった場合も、研究にそう書きます。その場合の結果は、すでに見ていたデータに対して事前に固定した確認であり、新しいデータでの確認ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmation.</b> The tests run exactly as written. No thresholds, groups or years are swapped after the fact.",
+   "tr": "<b>確認。</b>テストは書いたとおりに実行します。しきい値、グループ、年を後から入れ替えることはありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What survives.</b> We rerun each finding under the other reasonable choices we could have made: a different time window, sample, measurement, way of adding up the data, or way of handling missing data. The study says whether the finding holds, weakens or fails under each, even when that weakens the headline. This applies from our study on block supply and fees onward. Earlier studies add it at their next version.",
+   "tr": "<b>何が残るか。</b>私たちが選び得たほかの妥当な選択でも、各知見をもう一度実行します。別の期間、標本、測定、データの足し上げ方、欠測データの扱い方です。各場合に、知見が成り立つか、弱まるか、崩れるかを研究が示します。それが見出しを弱めることになってもです。これはブロック供給と手数料の研究以降に適用されます。それ以前の研究は、次のバージョンで加えます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Technical review</b> of the code, data and definitions.",
+   "tr": "コード、データ、定義の<b>技術レビュー</b>。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge by separate reviewers.</b> Each study is reviewed by an AI model from a separate developer, which checks the data, code and reasoning of the version we publish. Each study lists the reviews it received. No outside human expert has reviewed one of our studies yet. This is not peer review, and we don't call it that. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work. AI reviews are tough checks of the reasoning, code and wording. They are not replication, which means someone else rebuilding the result from the data.",
+   "tr": "<b>別のレビュアーによる異議申し立て。</b>各研究は、別の開発元の AI モデルがレビューし、公開するバージョンのデータ、コード、推論を確認します。各研究は、受けたレビューを一覧にしています。外部の人間の専門家が私たちの研究をレビューしたことは、まだありません。これは査読ではなく、そう呼ぶこともしません。誰でも<a href=\"/data/\">データ</a>とコードをダウンロードして、私たちの作業を確かめたり繰り返したりできます。AI レビューは、推論、コード、文章に対する厳しい確認です。再現ではありません。再現とは、ほかの誰かがデータから結果を作り直すことです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Responses.</b> Every criticism is answered: fixed, rejected with reasons, or added as a limitation. The reviews and our responses are published with the study.",
+   "tr": "<b>回答。</b>すべての批判に答えます。修正する、理由を添えて退ける、または限界として加えるのいずれかです。レビューと私たちの回答は、研究とあわせて公開します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reproducibility check.</b> Before publication, we rebuild every chart and table from the released data.",
+   "tr": "<b>再現性の確認。</b>公開の前に、公開データからすべての図と表を作り直します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Contribution check.</b> We compare the results in full with the earlier work, and cut our statement of what the study adds down to what the results and sources support.",
+   "tr": "<b>貢献の確認。</b>結果を先行研究とすべて照らし合わせ、研究が付け加えることについての私たちの記述を、結果と出典が支える範囲まで絞ります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decision.</b> A human editor approves publication, judging three things separately: is the result reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. \"Not informative enough to publish\" is a legitimate outcome.",
+   "tr": "<b>判断。</b>人間の編集者が公開を承認し、三つの点を別々に判断します。結果は信頼できるか、経済的に意味を持つほど大きいか、これまでに分かっていることを変えるか、です。一つを満たしても、ほかを満たすことにはなりません。「公開するほど有益ではない」も正当な結論です。"
+  },
+  {
+   "kind": "text",
+   "en": "Each study carries labels from its locked plan, such as \"supported\", \"unresolved\", \"ruled out\" or its research outcome. What each label means, with the study that first used it, is in the <a href=\"/glossary/#supported-unresolved\">glossary</a>.",
+   "tr": "各研究には、固定した計画から付けたラベルがあります。たとえば「支持された」「未解決」「除外された」や、その研究結果の種類です。各ラベルの意味と、最初にそれを使った研究は、<a href=\"/glossary/#supported-unresolved\">用語集</a>にあります。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What our AI review is, and isn't.</b> An AI model from a separate developer challenges our data, code and reasoning. No outside human expert has reviewed one of our studies yet. AI review is not peer review, and it is not independent replication by another researcher. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work.",
+   "tr": "<b>私たちの AI レビューとは何か、何でないか。</b>別の開発元の AI モデルが、私たちのデータ、コード、推論に異議を投げかけます。外部の人間の専門家が私たちの研究をレビューしたことは、まだありません。AI レビューは査読ではなく、ほかの研究者による独立した再現でもありません。誰でも<a href=\"/data/\">データ</a>とコードをダウンロードして、私たちの作業を確かめたり繰り返したりできます。"
+  },
+  {
+   "kind": "text",
+   "en": "The rules in practice",
+   "tr": "ルールの実際"
+  },
+  {
+   "kind": "text",
+   "en": "These rules change what we are allowed to conclude. Three of our published studies show how.",
+   "tr": "これらのルールは、私たちが何を結論してよいかを変えます。公開済みの三つの研究が、その例です。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>An amount is not necessarily a payment.</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> looks at whether small amounts recorded on Bitcoin's network are round in dollars or in bitcoin. A round-dollar amount is a clue, not proof that a shop set that price, and it could have other explanations. The study says it can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>金額は、必ずしも支払いではありません。</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>［ビットコイン建ての価格はあるのか、それともすべてドル建てか］は、ビットコインのネットワークに記録された少額の金額が、ドルで切りの良い数字なのか、ビットコインで切りの良い数字なのかを調べます。ドルで切りの良い金額は手がかりであって、店がその価格を付けた証拠ではなく、ほかの説明もあり得ます。この研究は、貯蓄、支払い、口座間の移動を区別できないと述べています。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>A moving coin is not necessarily a moving person.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> counts how often coins are spent. A coin can also move between one owner's own wallets, so the study reports coin movement, not people changing hands.",
+   "tr": "<b>動いたコインは、必ずしも動いた人ではありません。</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>［ビットコインでは大きなコインほど速く動くが、差は縮まった］は、コインがどれくらいの頻度で使われるかを数えます。コインは同じ所有者のウォレット間でも動くことがあるため、この研究が報告するのはコインの動きであり、人の手に渡ることではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>A pattern is not a cause.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> reports that the two moved together from 2016 to 2024. It says it cannot rule out every other influence, so it describes a historical association, not a reason people paid more.",
+   "tr": "<b>パターンは原因ではありません。</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a>［ビットコインのブロックが遅くなると手数料が上がる］は、2016年から2024年にかけて両者が一緒に動いたと報告します。ほかの影響をすべては除けないと述べているので、記述しているのは過去の関連であり、人々がより多く支払った理由ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "What our measurements are, and aren't",
+   "tr": "私たちの測定が何であり、何でないか"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's public ledger records <b>outputs</b>: amounts recorded on Bitcoin's network, each locked by a condition (a script), at a moment in time. An output is not a payment, a person or a purchase. Each study says what it counts, what that can and can't show, and whether a finding is descriptive (what happened), predictive (what tends to come next) or causal (what makes it happen).",
+   "tr": "ビットコインの公開台帳に記録されるのは<b>出力（アウトプット）</b>です。ビットコインのネットワークに記録された金額で、それぞれがある条件（スクリプト）によってロックされ、ある時点にあります。出力は、支払いでも、人でも、購入でもありません。各研究は、何を数えるか、それで何が示せて何が示せないか、そして知見が記述的（何が起きたか）、予測的（次に何が起きやすいか）、因果的（何がそれを起こすか）のどれかを示します。"
+  },
+  {
+   "kind": "text",
+   "en": "Each study also says what every material claim rests on, using one of three labels:",
+   "tr": "各研究は、重要な主張がそれぞれ何に基づくかも、次の三つのラベルのどれかで示します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Node data:</b> observed directly on Bitcoin's public ledger or in its protocol, such as when a block arrived.",
+   "tr": "<b>ノードのデータ：</b>ブロックがいつ届いたかなど、ビットコインの公開台帳やプロトコルで直接観察したもの。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proxy:</b> an indirect measure used to infer an economic behavior, such as treating round-dollar amounts as a sign of pricing in dollars.",
+   "tr": "<b>代理指標：</b>経済的な行動を推測するために使う間接的な測定。たとえば、ドルで切りの良い金額を、ドルで値付けされている兆候とみなすことです。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>External dataset:</b> evidence from outside the ledger, such as a price series.",
+   "tr": "<b>外部データセット：</b>価格の時系列など、台帳の外からの証拠。"
+  },
+  {
+   "kind": "text",
+   "en": "The labels sit in each study's methods section, and the article never presents a proxy or outside result as something observed directly.",
+   "tr": "ラベルは各研究の方法のセクションにあり、記事が代理指標や外部の結果を、直接観察したものとして示すことはありません。"
+  },
+  {
+   "kind": "text",
+   "en": "We use outside data only when it clearly advances a question about Bitcoin's economy, never to replace Bitcoin as the subject, and only where its license allows. Each study names its source and license, what was done to the data and which claims rely on it. Public companies may be named from their own public disclosures. We never identify private individuals or private companies, and never link anyone to an address they haven't published themselves.",
+   "tr": "外部データを使うのは、ビットコインの経済についての問いを明らかに前に進める場合に限り、ビットコインを主題の座から外すためには決して使わず、ライセンスが許す場合に限ります。各研究は、出典とライセンス、データに何をしたか、どの主張がそれに依拠するかを示します。上場企業は、その企業自身の公開情報に基づいて名前を挙げることがあります。私たちは、個人や非公開の会社を特定することはなく、本人が公開していないアドレスと誰かを結び付けることもありません。"
+  },
+  {
+   "kind": "text",
+   "en": "What a study claims to add",
+   "tr": "研究が付け加えると主張すること"
+  },
+  {
+   "kind": "text",
+   "en": "We don't claim to be first unless the literature review supports it, and we don't present known patterns as new discoveries. Each study credits and links the closest related work. In its methods section, under \"What this adds to earlier work\", it says what it contributes: updated evidence, a different measurement, a new comparison, an economic interpretation or a challenge to an earlier result. A careful update of an older finding can be as useful as a new one.",
+   "tr": "文献レビューが裏付けない限り、私たちは最初だと主張せず、既知のパターンを新発見として示すこともしません。各研究は、最も近い関連研究を挙げてリンクします。方法のセクションの「先行研究に何を加えるか」で、貢献を述べます。更新された証拠、異なる測定、新しい比較、経済的な解釈、または以前の結果への異議のいずれかです。古い知見の丁寧な更新は、新しい知見と同じくらい役に立つことがあります。"
+  },
+  {
+   "kind": "text",
+   "en": "Our literature standard has four parts:",
+   "tr": "私たちの文献の基準は四つの部分からなります。"
+  },
+  {
+   "kind": "text",
+   "en": "We search academic and working-paper literature as well as industry research, and read the closest sources in full.",
+   "tr": "学術論文とワーキングペーパー、業界の調査を探し、最も近い出典は全文を読みます。"
+  },
+  {
+   "kind": "text",
+   "en": "Each study compares every source it relies on with its own data, period, method and findings.",
+   "tr": "各研究は、頼るすべての出典を、自分のデータ、期間、方法、知見と比較します。"
+  },
+  {
+   "kind": "text",
+   "en": "Each study publishes how it searched (where, with which terms and when), and lists relevant work it found but could not obtain in full.",
+   "tr": "各研究は、どう探したか（どこで、どの語で、いつ）を公開し、見つけたが全文を入手できなかった関連研究を一覧にします。"
+  },
+  {
+   "kind": "text",
+   "en": "We cite only what we have read and assessed. A paper we could not read is never cited or relied on, not even through its abstract, and is not treated as irrelevant either.",
+   "tr": "引用するのは、私たちが読んで評価したものだけです。読めなかった論文は、要旨を通してでも、引用も依拠もせず、無関係として扱うこともありません。"
+  },
+  {
+   "kind": "text",
+   "en": "A study's list of sources is the work it engaged with, not a complete review of the field.",
+   "tr": "研究の出典リストは、その研究が取り組んだ研究の一覧であり、分野全体の網羅的なレビューではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "Versions and corrections",
+   "tr": "バージョンと訂正"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a version number and a stable web address. A study gets a <b>new version</b> whenever a finding, a published number, a chart or the interpretation changes, or when new literature bears on the interpretation. Changes to wording, presentation or links keep the version number. They are logged with their date, and the study page shows the latest as \"Last revised\".",
+   "tr": "各研究にはバージョン番号と、変わらないウェブアドレスがあります。知見、公開した数字、図、解釈が変わったとき、または新しい文献が解釈に関わるときに、研究は<b>新しいバージョン</b>になります。文章、見せ方、リンクの変更では、バージョン番号は変わりません。それらは日付とともに記録され、研究ページには最新のものが「最終改訂」として示されます。"
+  },
+  {
+   "kind": "text",
+   "en": "When a study gets a new version, the previous version stays online, unchanged, at its own address (<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>), marked as superseded and linked to the current one. Every change is listed with its date, what changed and why, on the study's revision log and on the <a href=\"/corrections/\">corrections page</a>. Each published study also has permanent identifiers (DOIs) from its <a href=\"https://zenodo.org/\">Zenodo</a> deposit, an open archive for research. They appear on its page and in its citation files.",
+   "tr": "研究が新しいバージョンになると、前のバージョンは変更せずに、それ自身のアドレス（<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>）に残り、置き換えられたものと表示され、現在のバージョンへのリンクが付きます。すべての変更は、日付、何が変わったか、なぜかとともに、その研究の改訂履歴と<a href=\"/corrections/\">訂正のページ</a>に載ります。公開された各研究には、研究のための公開アーカイブである <a href=\"https://zenodo.org/\">Zenodo</a> の登録から得た恒久的な識別子（DOI）もあります。それらは、ページと引用ファイルに表示されます。"
+  },
+  {
+   "kind": "text",
+   "en": "Guides and methods notes",
+   "tr": "ガイドと方法ノート"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes explain how we work: our tools, procedures and their limits. Guides show how to use what we publish. Neither is a research finding. If you want to take part, the two easiest ways are to <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chat with an AI about any study</a> and to <a href=\"/challenge/\">challenge our research</a> when something looks wrong or incomplete. All of them are also listed in the <a href=\"/research/#methods-notes\">research register</a>.",
+   "tr": "方法ノートは、私たちの仕事の進め方を説明します。ツール、手順、その限界です。ガイドは、公開しているものの使い方を示します。どちらも研究の知見ではありません。参加したい場合の最も簡単な二つの方法は、<a href=\"/methods/notes/asking-an-ai-about-a-study/\">どの研究についても AI と話すこと</a>と、何かが誤りまたは不完全に見えるときに<a href=\"/challenge/\">私たちの研究に異議を申し立てること</a>です。いずれも<a href=\"/research/#methods-notes\">研究登録簿</a>にも一覧があります。"
+  },
+  {
+   "kind": "text",
+   "en": "Guides",
+   "tr": "ガイド"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes",
+   "tr": "方法ノート"
+  },
+  {
+   "kind": "text",
+   "en": "Disagree with something?",
+   "tr": "意見が異なりますか。"
+  },
+  {
+   "kind": "text",
+   "en": "We want to hear it. See <a href=\"/challenge/\">challenge our research</a>.",
+   "tr": "ぜひお聞かせください。<a href=\"/challenge/\">私たちの研究に異議を申し立てる</a>をご覧ください。"
+  }
+ ]
+}

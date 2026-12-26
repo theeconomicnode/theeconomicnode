@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "tr",
- "translation_sha256": "63ef92b9b49382ccf62e1b74ac89038b6715267d1d099276f8552c4f5ae72fdc",
- "source_sha256": "9de275425f480f151a0995d51a4febf72aa531c69adfd043539280178ff83ead",
+ "translation_sha256": "d7c4db8c691a33530a88f0dce8536134796a377fdf8344e5fb546f20d999c8c1",
+ "source_sha256": "edd1f848706aa275c994959e37d236b6088a11f7c40c10fd330cd53285e84da6",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -76,7 +76,14 @@
  "could_not_verify": [
   "The end of the English description in segment 2 after “Big coins still.”"
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: meaning preserved; the description says the coins of 100 bitcoin or more compared with the smallest coins, with the 39 times figure unchanged",
+  "F3": "rejected: English source text itself is cut off at source (the description ends at \"Big coins still\"); the Turkish body segment states the finding as in the full English",
+  "F4": "rejected: wording preference; the body explains the term spent where the English does and \"harcanmayı bekleyen\" renders \"waiting to be spent\"",
+  "F5": "rejected: wording preference; \"büyük sahipler\" renders \"big holders\" in the English sentence and no number changes",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "94e9eee92d565a32a29d5a478d221084d6e003fb0390b7fef21142808f1fa9c2",
@@ -86,6 +93,35 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "63ef92b9b49382ccf62e1b74ac89038b6715267d1d099276f8552c4f5ae72fdc",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "4a86ae577663929940a312dca8fd20c7b85a5a8ebef5a453f1413b975bae9fba",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "25465fadae78e1020cc998af67c9a808cc75f935023989cd75defa90b43ec9f7",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
   }
  ]
 }

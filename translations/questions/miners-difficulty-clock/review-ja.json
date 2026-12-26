@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "ja",
- "translation_sha256": "70c2b0f997689134893f1eef331967c4eca6b847848cfc495e6f869c6a8d8ec4",
- "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "translation_sha256": "56a96907679eff48a92f6a0020c988fbfb17468bb04cce7c53948af7cd571b52",
+ "source_sha256": "8dedfde5e85d566c76707aff8c6c19eeeedafb4613d20384e75666ff8e151a7f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -119,5 +119,47 @@
   "Segment 2: what the description was intended to say the study cannot rule out, because the English is truncated.",
   "Segment 13: whether the cited study already has an approved Japanese title. The proposed wording reads “it” as the pace at which Bitcoin blocks were added, based on the supplied page."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 操作 renders 'game' in this question title as on the study pages; wording preference",
+  "F2": "rejected: English source text itself is cut off at source (it ends 'This cannot rule out is'), so the missing limitation cannot be translated",
+  "F3": "rejected: 影響が出るほどの減速 renders 'big enough to matter'; the 235 periods and the average are unchanged",
+  "F4": "rejected: repeat of F1 on the same title",
+  "F5": "rejected: wording preference; 加えられる attaches to the block as in the English",
+  "F6": "rejected: wording preference; the definition follows the English",
+  "F7": "rejected: meaning preserved; the 600-second cutoff is stated in the answer text and not in this description",
+  "F8": "rejected: 時刻が遅く記録されていました renders 'stamped about 74 seconds later'; 74 and 600 seconds are unchanged",
+  "F9": "rejected: マイナー is the term for the miner as in the English 'one miner or group acting alone'; meaning preserved",
+  "F10": "rejected: データの半分では基準を上回りました follows 'above the bar in one half of the data'; meaning preserved",
+  "F11": "rejected: どのグループが何をしたかは分かりません renders 'cannot show what any group did'; meaning preserved",
+  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "70c2b0f997689134893f1eef331967c4eca6b847848cfc495e6f869c6a8d8ec4",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "afb55ed33e3313b764d36abeaa75d0db8f07e9b42c14543ed9c33ffd20b37f89",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "3170f5764265f2cc2bb7fea38dbf0d2ff529b70d4a436d15ab730a3c074b63ee",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

@@ -1,8 +1,8 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "tr",
- "translation_sha256": "7025f4571139a3b907bc86d7d843917f6e503892bfd3012315cd8d4c074e8d26",
- "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
+ "translation_sha256": "992df0e7990bb0d8d0768c5dbac92555d63c494b409a23cf01f89d5b1b8fc4b0",
+ "source_sha256": "ee6b39639d0e5ca36a7857ea9b4f98d82561a3904551d9167d3cd6dd0925981c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -76,5 +76,32 @@
  "could_not_verify": [
   "The full currency comparison in segment 2: the supplied English ends mid-word at “Far less for eu”."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: English source text itself is cut off at source (the description ends at \"Far less for eu\"); the Turkish names the four currencies, which the full English page lists in the body",
+  "F3": "rejected: wording preference; \"harcanmayı bekleyen\" renders \"waiting to be spent\" and the body explains what spent means",
+  "F4": "rejected: meaning preserved; \"hemen üstündeki ve altındaki tutarların vereceğinden\" renders \"than the amounts just above and below it would give\" as in the English",
+  "F5": "rejected: meaning preserved; \"fazlalık\" renders \"excess\" in the English sentence about how often amounts were round, and the hedge that the study cannot tell which is unchanged",
+  "F6": "rejected: wording preference; citation title kept in Turkish with a gloss, and the $50 example is in the English link text beside it",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "7025f4571139a3b907bc86d7d843917f6e503892bfd3012315cd8d4c074e8d26",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "20277af95c0a1f492f4f22a194d9841338eda1b32cab4ca5b73f7ce5540b052c",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

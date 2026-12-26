@@ -12,6 +12,7 @@
       "ask": "Do people who use Bitcoin price in BTC or dollars?",
       "status": "partly",
       "card": "The blockchain cannot say what anything is priced in. Only a weak hint: among amounts under $100 in 2025, round dollar figures were more common than round figures in large bitcoin steps, but not in small steps.",
+      "description": "The blockchain cannot say what anything is priced in; it gives only a weak hint from amounts under $100 in 2025.",
       "found": "The blockchain cannot say what anything is priced in. In 2025, among amounts under $100, round dollar figures were more common than round figures in large bitcoin steps, but not in small steps. The two tests are built differently, so this is not a clean count. It is only a hint.",
       "not_established": "No result here shows what currency any goods or services are priced in. The study counts amounts on the blockchain, including change it cannot separate from payments. It cannot see shop prices, or payments made off the blockchain.",
       "interpret": "Rounding shows a pattern in recorded amounts, not which currency anyone used to set a price. In 2025 the dollar test beat the test for large bitcoin steps but not the one for small steps. So neither shows what anything is priced in.",
@@ -61,6 +62,7 @@
       "ask": "Do Bitcoin miners game the difficulty adjustment?",
       "status": "null",
       "card": "Bitcoin adjusts how hard blocks are to find every two weeks. Across 235 periods we found no slowdown big enough to matter, on average. This cannot rule out isolated slowdowns or one miner acting alone.",
+      "description": "Bitcoin adjusts how hard blocks are to find every two weeks. Across 235 periods we found no slowdown big enough to matter, on average.",
       "found": "Bitcoin adjusts how hard blocks are to find every two weeks. Across 235 periods, the network-wide average showed no slowdown big enough to matter. In the tested half, each period's last block was stamped about 74 seconds later than expected, well under the 600 seconds we set as mattering. That is not a measure of clock error.",
       "not_established": "The study cannot rule out one miner or group acting alone, or effects smaller than the size we set in advance. One stretch, 2018 to 2021, ran above the bar in one half of the data and was not tested on its own.",
       "interpret": "This looks at all miners together. One miner or a group could still have changed things, and these data cannot show what any group did.",
@@ -74,6 +76,7 @@
       "ask": "Do people wait for six confirmations on Bitcoin?",
       "status": "record_cannot_say",
       "card": "The blockchain cannot show whether anyone waited. In 2015 to 2018, more coins were spent about an hour (six to seven blocks) after arriving than just before or after, and that mostly faded. This counts coins, not people.",
+      "description": "In 2015 to 2018, more coins were spent about an hour (six to seven blocks) after arriving than just before or after, and that mostly faded.",
       "found": "The blockchain cannot show whether anyone waited. From 2015 to 2018, more coins were spent about an hour (six to seven blocks) after they arrived than just before or just after. By 2022 to 2025 that bump had mostly faded. This counts coins, not people.",
       "not_established": "The blockchain counts coins, not people. So it cannot show how long anyone waited, then or now. It does not say whether six confirmations are enough. Waiting inside exchanges and other services is invisible on the blockchain.",
       "interpret": "This is about reading the blockchain, not about how long to wait. No rule on Bitcoin says when a payment counts as final: each service picks its own wait."
@@ -161,6 +164,18 @@
     {
       "id": "n-price-or-investment",
       "ask": "Will the price of bitcoin go up, or is it a good investment?",
+      "state": "out_of_scope",
+      "public": true
+    },
+    {
+      "id": "n-fed-rates",
+      "ask": "Will Fed interest rate cuts push bitcoin up?",
+      "state": "out_of_scope",
+      "public": true
+    },
+    {
+      "id": "n-price-targets",
+      "ask": "Will bitcoin reach a set price target this year?",
       "state": "out_of_scope",
       "public": true
     }

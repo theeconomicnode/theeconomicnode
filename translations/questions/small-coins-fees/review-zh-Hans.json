@@ -1,8 +1,8 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "zh-Hans",
- "translation_sha256": "4ccc4deea7b7f684449bdd63057128e14f981198a1a020aa773376a65e78435a",
- "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
+ "translation_sha256": "cc47d03a57091057c057aea6520f972d0cd5abe156653e57713dd91a71aa845f",
+ "source_sha256": "63328edf3fc2fc846065ab5d4309e1b2cca3b73f4b5209c411ecc7f9b7810727",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -105,5 +105,47 @@
   "Segment 2: The English ends at “That shows where”. The remainder of the translated final sentence cannot be verified from the supplied text.",
   "Segment 8: “Five years tested in advance” does not make clear whether the years were selected in advance or the tests were performed in advance. The translation assumes advance specification."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"How much of Bitcoin's fees come from the smallest coins?\" is rendered 比特币的手续费有多少来自最小额的币, and the title carries 比特币, as the glossary requires",
+  "F2": "rejected: \"coins under 0.01 bitcoin were assigned about 57% of Bitcoin's fees\" is rendered 被归入, so fees are assigned to coins as in the English; the English description is also cut off at source",
+  "F3": "rejected: the repeated question \"How much of Bitcoin's fees come from the smallest coins?\" is rendered 最小额的币 as in the title",
+  "F6": "rejected: \"Coins under 0.01 bitcoin were assigned about 16% of fees in 2018 and about 57% in 2025\" is rendered 被归入约 16% 的手续费 and 2025 年约 57%, keeping assigned and both numbers",
+  "F7": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the specific limits are listed right below it, so it does not say the study established nothing",
+  "F8": "rejected: \"Exchanges, payment services and large holders also spend coins under 0.01 bitcoin\" is rendered 大额持有者 for \"large holders\", and the limit \"cannot say whose money paid any fee\" is kept",
+  "F9": "rejected: \"not as small holders paying more\" and \"bitcoin while coins sit\" are rendered 小额持有者 and 币闲置时, the same words as the English",
+  "F10": "rejected: the cited title \"small coins carry far more fees than value\" is rendered 承担的手续费远多于其价值, which is the same wording as the English title",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "4ccc4deea7b7f684449bdd63057128e14f981198a1a020aa773376a65e78435a",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    6,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "4e4ee46900e52ed4871024fe72bf7bb7cf80b5f8626e2cb15328ec84e1de8275",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    6,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "4e4ee46900e52ed4871024fe72bf7bb7cf80b5f8626e2cb15328ec84e1de8275",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

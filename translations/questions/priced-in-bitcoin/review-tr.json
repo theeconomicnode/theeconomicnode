@@ -1,8 +1,8 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "tr",
- "translation_sha256": "cb71906068da3d5ecacd1b15371ca596f1a53fde0c5933afb4980435b6d9eba1",
- "source_sha256": "8c6a9c90603f79245a825538abb20894d4068ea633e8d58a5fc17900b23da7ed",
+ "translation_sha256": "5038bf01f4f4329eec44239e51ae2ad6170577d40a30c4329d98ba9db8f53e08",
+ "source_sha256": "e6a305bfadc128df45624e6fc30b87244317b5d29a2032ed8bcc035e982bee83",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -83,5 +83,51 @@
  "could_not_verify": [
   "Segment 2's English description ends mid-word at “than round fig”. The exact comparison group and any qualification after it cannot be verified from the supplied text."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: wording preference; \"fiyatlandırır\" renders the English \"price in\" and the description says the blockchain cannot say what anything is priced in",
+  "F3": "rejected: wording preference; the quoted wording is not in the current page and the heading renders the English question",
+  "F4": "rejected: wording preference; \"harcanmayı bekleyen\" renders \"waiting to be spent\" and the body explains what spent means",
+  "F5": "rejected: wording preference; \"büyük/küçük bitcoin adımları\" renders the English \"large/small bitcoin steps\" and the sentence keeps the hedge that this is only a hint",
+  "F6": "rejected: wording preference; \"temiz bir sayım değildir\" renders \"not a clean count\" as in the English, after the sentence saying the two tests are built differently",
+  "F7": "rejected: meaning preserved; \"testini geçti\" renders the English comparison of the dollar test with the two bitcoin tests and the closing sentence keeps the hedge that neither shows what is priced",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "cb71906068da3d5ecacd1b15371ca596f1a53fde0c5933afb4980435b6d9eba1",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "77ea416b6e02775e47529cc690ad63b0240c49201cc1eb047d330ae463ca8eb0",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "b7f145b36e96de21814aede58eb7814f2fce0a9a33033cbef07c78beed038894",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "9e40f27021bcfda9c7321c7bfd3c13a1db4cd86d55db72c07703cff583401510",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

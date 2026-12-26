@@ -1,8 +1,8 @@
 {
  "page": "/questions/multisig-by-coin-size/",
  "lang": "vi",
- "translation_sha256": "52346207cc7c2d4904ecbac811ca586340d4c3a094cfc44b9e6c3a2c2ae81048",
- "source_sha256": "733e13d46b43a5eaf7dd313c61d84d7867ba8903c5a4989edeb9a022210ca4dc",
+ "translation_sha256": "f1f47e5925d8b3c46879b86f3daff82bc811c022d588aa609b361271bd9404f9",
+ "source_sha256": "ff58b22c3e43e52f9a1999fc69f8c2e40cc9acb9c3ce3c3ae098b4454d8c3838",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -111,7 +111,19 @@
  "could_not_verify": [
   "Segment 2: The English description ends at “This counts.” The object of the count and any qualification that follows are not supplied."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: 'dùng multisig' mirrors English 'use multisig'; wording preference.",
+  "F3": "rejected: English source text itself is cut off at source ('This counts c...'); nothing to carry over into the description.",
+  "F4": "rejected: repeat of F1.",
+  "F5": "rejected: the definition mirrors English 'waiting to be spent'; wording preference.",
+  "F7": "rejected: 'chủ sở hữu cẩn thận' mirrors English 'careful holders'; wording preference.",
+  "F8": "rejected: 'đã che một khóa' and 'ước lượng điểm' mirror English 'hid one' and 'as a point estimate'; wording preference.",
+  "F9": "rejected: 'kích thước' mirrors English 'size'; the sentence about one key signing is kept.",
+  "F10": "rejected: 'chủ sở hữu lớn', 'bức tranh có mốc thời gian' and 'mô hình' mirror English 'big holders', 'a dated picture' and 'pattern'; wording preference.",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "468181cd41fda4409be9c5e182dc919f9303c61b63b0328e134d676ea004a40f",
@@ -121,6 +133,26 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "52346207cc7c2d4904ecbac811ca586340d4c3a094cfc44b9e6c3a2c2ae81048",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    8,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "732c6b4a7a23402d7c3ad92d49ff7e4402bfc695b60ac77f2b139c0ce4a46f2c",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
   }
  ]
 }

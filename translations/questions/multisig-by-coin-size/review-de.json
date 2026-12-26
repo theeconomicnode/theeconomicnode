@@ -1,8 +1,8 @@
 {
  "page": "/questions/multisig-by-coin-size/",
  "lang": "de",
- "translation_sha256": "66e55fa7435434de0a60555ed519b6edbe15e68c7ba4ac9861853a105f3d3ced",
- "source_sha256": "733e13d46b43a5eaf7dd313c61d84d7867ba8903c5a4989edeb9a022210ca4dc",
+ "translation_sha256": "bcf307727bd6e2517d3630d1dad65437df30b97eafe23df8f330e0adc0c6a15a",
+ "source_sha256": "ff58b22c3e43e52f9a1999fc69f8c2e40cc9acb9c3ce3c3ae098b4454d8c3838",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -104,7 +104,18 @@
  "could_not_verify": [
   "Segment 2 ends mid-sentence in the supplied English («This counts»). The missing continuation is needed to check what was counted and to complete the German description."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: \"Nutzen ... Multisig\" follows the English \"use multisig\"; wording preference",
+  "F2": "rejected: the German description is held at the 160-character limit; the English sentence \"A newer kind of coin can hide this\" is in the body; breaks the description limit",
+  "F3": "rejected: same as F1; heading follows the English; wording preference",
+  "F4": "rejected: the sentence follows the English \"waiting to be spent\"; wording preference",
+  "F5": "rejected: meaning preserved; \"in jedem Ausgeben mit einem Schlüssel\" and \"Punktschätzung umkehren\" follow the English \"every one-key spend\" and \"reverse as a point estimate\"",
+  "F7": "rejected: \"nur eine Unterschrift verlangen\" follows the English \"still need only one to sign\"; meaning preserved",
+  "F8": "rejected: \"große Besitzer\" follows the English \"big holders\"; meaning preserved",
+  "F9": "rejected: \"ein datiertes Bild\" follows the English \"a dated picture\"; meaning preserved",
+  "F10": "rejected: \"nach Bitcoin-Größe\" follows the English \"by bitcoin size\"; meaning preserved",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "ca64d7cb126d97a4d02a237fc2371953346186c40e257580f700704b2e69fb9a",
@@ -114,6 +125,24 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "66e55fa7435434de0a60555ed519b6edbe15e68c7ba4ac9861853a105f3d3ced",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    10
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "0bd1f044e0ef892dd9b441283cac56627c848f22967cd2d198345f4ff02952be",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
   }
  ]
 }

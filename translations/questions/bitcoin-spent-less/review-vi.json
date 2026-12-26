@@ -1,8 +1,8 @@
 {
  "page": "/questions/bitcoin-spent-less/",
  "lang": "vi",
- "translation_sha256": "e1e9d4c1b96e5b3a930353a3aaa4222252ea445c35b79f449675a1b8a571eaf0",
- "source_sha256": "60b915cb6cf916001248ec0fd743ba147b7b974f39ac6afd2a21f717af9953ab",
+ "translation_sha256": "7efe02023edeb0955a939c031f2ef87b24ad75602e29be4334b8fe16fc915147",
+ "source_sha256": "4f9d04521a90a4364d370e997e87346f4b0e13350b2f2aef9c4247b372448679",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -84,5 +84,34 @@
   "Segment 2: The English description ends after “was,” so its missing ending cannot be checked.",
   "Segment 8: The English does not explicitly say whether “narrow” refers to the scope of the result or to a small margin. The proposed wording follows the scope reading."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: the title mirrors English 'Is Bitcoin spent less than it used to be?'; the gloss for 'chi tiêu' is a wording preference and the title is near its limit.",
+  "F4": "rejected: the description is at 158 of 160 characters after the F2/F3 fixes, so a first-use gloss does not fit.",
+  "F5": "rejected: repeat of F1.",
+  "F6": "rejected: 'sát ngưỡng' for 'a narrow result' keeps the point that the small-coin result passed narrowly; wording preference.",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "e1e9d4c1b96e5b3a930353a3aaa4222252ea445c35b79f449675a1b8a571eaf0",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "ffe0045267d745cde3557dddb012597f7f88b5fc8b98e7f602d76edc26121a19",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

@@ -1,8 +1,8 @@
 {
  "page": "/independence/",
  "lang": "es",
- "translation_sha256": "1fea9a2fb64ea4fe9421e13625477d74484090479887d9821a98989103c2eb13",
- "source_sha256": "0309b5e67a371c2dcb78ea7ece71433598c328427617f297cefe9201e508e4b2",
+ "translation_sha256": "c0d538e0545d7cc5fecffd41bf280056f461e9df39b4045b72b4017807ee141c",
+ "source_sha256": "49c766e7487da103713357b8c454458635272562377b44e9de0cc0d8f9def45a",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -90,5 +90,32 @@
  "could_not_verify": [
   "Segment 16: the exact engagement categories meant by «sizes» and the approved Spanish title of the linked page could not be verified from the supplied text."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: meaning preserved; 'en el alcance por escrito' is the English 'in the written scope'",
+  "F3": "rejected: meaning preserved; literal rendering of the English 'sizes, samples'",
+  "F4": "rejected: meaning preserved; 'revisión de borradores, hallazgos anticipados' follows the English 'no review of drafts, no early findings'",
+  "F5": "rejected: meaning preserved; 'los datos que los respaldan' is the English 'the data behind them' (all data behind the findings)",
+  "F6": "rejected: meaning preserved; 'resultados que no encontraron nada' is the English 'results that found nothing'",
+  "F8": "rejected: house term; 'empresas privadas' is paired with 'empresas que cotizan' in the next sentence, as in the English",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "1fea9a2fb64ea4fe9421e13625477d74484090479887d9821a98989103c2eb13",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    10,
+    34
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "097ed736dffcf49a724e4e340367ad6025712dec59a039b11933395ba007f044",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
 }
