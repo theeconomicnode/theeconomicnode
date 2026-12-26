@@ -39,9 +39,9 @@ MIRROR_GAP_HOURS = 2   # was 3 (founder, Dec 16); 2 since Dec 19 so three stagge
 # Steady stream (founder, December 26, 2026: "all posts on same platform should have steady stream not two separate
 # posts same time"). Two different posts never go to the same platform closer together than this, whether two slots sit
 # close together or a late run catches up on several due posts. The later one waits for a later run; a thread's own
-# parts still go out together, as one post. 90 minutes keeps the three daily slots (9:45 AM, 12:30 PM, 4 PM New York)
-# on time and moves only a post booked within 90 minutes of another.
-PLATFORM_GAP_MINUTES = 90
+# parts still go out together, as one post. Two hours is the founder's choice (December 26, 2026, 16:09Z: "Do 2 hours";
+# it was 90 minutes for an hour). The three daily slots (9:45 AM, 12:30 PM, 4 PM New York) are further apart than that.
+PLATFORM_GAP_MINUTES = 120
 BACKFILL_REASON = 'expired before the platform was switched on'
 PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
 REWRITE_MAP = os.path.join('distribution', 'history-rewrite-map.tsv')
