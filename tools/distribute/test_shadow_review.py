@@ -26,6 +26,9 @@ class ShadowReview(unittest.TestCase):
             rec = json.load(open(S.pair_path(store, 'p1', 'b' * 64)))
             self.assertEqual(rec['claude']['findings'][0]['severity'], 'critical')
             self.assertFalse(os.path.exists(S.pair_path(store, 'p2', 'c' * 64)))
+            json.dump({'error': 'no'}, open(os.path.join(work, 'p2.answer.json'), 'w'))   # another shape is not a pass
+            self.assertEqual(S.record(store, work, 'claude-sonnet-5-6'), 1)
+            self.assertFalse(os.path.exists(S.pair_path(store, 'p2', 'c' * 64)))
 
     def test_report_counts_agreement_and_lists_one_sided_blocks(self):
         with tempfile.TemporaryDirectory() as d:
@@ -40,7 +43,10 @@ class ShadowReview(unittest.TestCase):
 
     def test_nothing_is_exported_after_the_end_date(self):
         with tempfile.TemporaryDirectory() as d:
-            self.assertEqual(S.export(os.path.join(d, 's'), os.path.join(d, 'w'), today=S.END + dt.timedelta(days=1)), [])
+            work = os.path.join(d, 'w'); os.makedirs(work)
+            open(os.path.join(work, 'manifest.json'), 'w').write('[{"post": "kept"}]')
+            self.assertEqual(S.export(os.path.join(d, 's'), work, today=S.END + dt.timedelta(days=1)), [])
+            self.assertIn('kept', open(os.path.join(work, 'manifest.json')).read())   # the last days' answers can still be recorded
 
     def test_the_test_never_gates_a_post(self):
         root = os.path.dirname(os.path.abspath(__file__))

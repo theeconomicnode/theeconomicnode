@@ -21,7 +21,7 @@ block, release or change a post.
 The Claude reviewer must be a FRESH session that sees only the request file (it must not have written the post).
 The test ends on END; `export` then writes nothing.
 """
-import argparse, datetime as dt, glob, json, os, sys
+import argparse, datetime as dt, glob, hashlib, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -52,28 +52,35 @@ def export(store, work, today=None, limit=12):
     today = today or dt.date.today()
     os.makedirs(work, exist_ok=True)
     manifest = []
-    if today > END:
+    if today > END:   # the last days' manifest stays as it is, so `record` can still save its answers
         print(f'The test ended on {END}: nothing exported. Run `report`.')
-    else:
-        system = RP.system_prompt()
-        posts, _ = q.load_all()
-        for p in sorted(posts, key=lambda p: str(p.scheduled)):
-            if len(manifest) >= limit:
-                break
-            if not q.needs_review(p):
-                continue
-            _, rec = q.current_review(p)
-            if not rec or rec.get('reviewer') != 'openai' or rec.get('date', '') < START.isoformat():
-                continue
-            sha = rec['post_sha256']
-            if os.path.isfile(pair_path(store, p.id, sha)):
-                continue
-            src = RP.source_text(p)
-            request = (system + '\n\n===== REQUEST =====\n' + SINGLE + f'\n\n===== POST {p.id} =====\n' + RP.post_text(p)
-                       + '\n\n' + (src or '(no published source text found for this post)'))
-            open(os.path.join(work, f'{p.id}.request.txt'), 'w', encoding='utf-8').write(request)
-            manifest.append({'post': p.id, 'post_sha256': sha, 'request_chars': len(request), 'outside': rec})
-            print(f'Exported {p.id}')
+        return manifest
+    system = RP.system_prompt()
+    posts, _ = q.load_all()
+    for p in sorted(posts, key=lambda p: str(p.scheduled)):
+        if len(manifest) >= limit:
+            break
+        if not q.needs_review(p):
+            continue
+        _, rec = q.current_review(p)
+        if not rec or rec.get('reviewer') != 'openai' or rec.get('date', '') < START.isoformat():
+            continue
+        sha = rec['post_sha256']
+        if os.path.isfile(pair_path(store, p.id, sha)):
+            continue
+        if rec.get('source_sha256') and rec['source_sha256'] != RP.source_sha(p):
+            print(f'Skipped {p.id}: its page changed after the outside review, so the two would not see the same source.')
+            continue
+        src = RP.source_text(p)
+        request = (system + '\n\n===== REQUEST =====\n' + SINGLE + f'\n\n===== POST {p.id} =====\n' + RP.post_text(p)
+                   + '\n\n' + (src or '(no published source text found for this post)'))
+        open(os.path.join(work, f'{p.id}.request.txt'), 'w', encoding='utf-8').write(request)
+        old = os.path.join(work, f'{p.id}.answer.json')
+        if os.path.isfile(old):   # an answer left from an earlier text of this post
+            os.remove(old)
+        manifest.append({'post': p.id, 'post_sha256': sha, 'request_chars': len(request), 'outside': rec,
+                         'brief_sha256': hashlib.sha256(system.encode()).hexdigest()})
+        print(f'Exported {p.id}')
     json.dump(manifest, open(os.path.join(work, 'manifest.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print(f'{len(manifest)} post(s) to review; answers go to {work}/<post id>.answer.json')
     return manifest
@@ -88,12 +95,14 @@ def record(store, work, model, today=None):
         try:
             raw = open(f, encoding='utf-8').read()
             out = json.loads(raw)
-            assert isinstance(out, dict) and isinstance(out.get('findings', []), list)
+            if isinstance(out, dict) and isinstance(out.get('posts'), list) and len(out['posts']) == 1:
+                out = out['posts'][0]
+            assert isinstance(out, dict) and 'verdict' in out and isinstance(out.get('findings'), list)
         except (OSError, ValueError, AssertionError):
             print(f'No usable answer for {m["post"]}: left for the next run.')
             continue
         claude = {'post': m['post'], 'post_sha256': m['post_sha256'], 'reviewer': 'claude', 'model': model,
-                  'date': today.isoformat(), 'request_chars': m['request_chars'], 'answer_chars': len(raw),
+                  'date': today.isoformat(), 'brief_sha256': m.get('brief_sha256'), 'request_chars': m['request_chars'], 'answer_chars': len(raw),
                   'verdict': out.get('verdict', ''), 'findings': findings_of(out),
                   'could_not_verify': out.get('could_not_verify') or []}
         json.dump({'post': m['post'], 'post_sha256': m['post_sha256'], 'outside': m['outside'], 'claude': claude},
