@@ -1,0 +1,46 @@
+{
+ "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-short-finding",
+ "post_sha256": "7be38f80da2666cb70c2e4db10ca0f0119ec7d7d08ad6f57283919d884bb2848",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-24",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "760be6a669fa1901df32d7b60c4b2efc2b1fd1412290d17c53b6c2e082eb8506",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.0141,
+ "usage": {
+  "prompt_tokens": 30222,
+  "completion_tokens": 8016,
+  "total_tokens": 38238,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6702,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold publication: the description presents modeled costs of adding coins as costs of using them.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "youtube part 1",
+   "problem": "“Using one costs more than it holds” and “Today about 1 in 10 coins cost more to use than they hold” present costs of using coins. The figures measure the modeled extra cost of adding each coin to a transaction, not the full cost of using it.",
+   "fix": "Replace the opening claim with “In a model, adding one to a transaction costs more than it holds.” Replace the 1-in-10 sentence with “In the model, about 1 in 10 coins would cost more to add to a transaction than they hold with their current signatures.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Short’s chart retains its source, units, date range and caption; the chart image is not supplied.",
+  "Whether the narration reads the study’s published sentences; the audio is not supplied."
+ ],
+ "responses": {
+  "F1": "rejected: the founder chose to keep this wording on December 24, 2026 (decision card, 17:26Z). It follows the page's own short answer (\"nearly half of Bitcoin's coins would cost as much in fees as they hold\"). The reviewer's wording (\"adding one to a transaction costs more than it holds\") was read by simulated newcomers on December 24 and 2 of 6 could say it back, twice; this wording read 6 of 6. The description says it is a model with a fixed fee price, and the study page carries the exact definition."
+ }
+}
