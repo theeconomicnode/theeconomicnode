@@ -136,7 +136,13 @@ For narrated videos, threads and posts. These are tips only: no check, gate, rea
 2. **In threads, join parts with "but" or "therefore"**, never "and then". Each post should follow from the one before it.
 3. **In narrated videos, raise the question early and answer it at the end** (an open loop).
 
+4. **Keep one odd, true detail.** Pick the one specific fact from the data that a reader would repeat to a friend (a single number, date or comparison), and keep it in the text instead of a general statement.
+5. **Plan, then break it, only when the record shows it.** If the frozen protocol set a prediction or test in advance and the result differed, say what was set, then what happened, in that order. Take the wording from the protocol; never write "we expected" unless it is recorded there.
+6. **Open on the contrast, when the data holds it.** If the finding is a real reversal (one measure rose while another fell), start with the two facts side by side before any background.
+
 Not adopted: in medias res, story spine, story circle, hero's journey, customer-as-hero and kishotenketsu. They are built for personal or brand stories and push toward drama and overclaiming.
+
+Also not adopted, from a ten-tip "elite storyteller" carousel the founder shared on Dec 26 (its tips on starting near the end, "but/so", the odd detail, plan then break it, slowing down at the peak and opening on the opposite of the ending are covered above): lead with a personal story, show the danger early as a personal story, quote someone else's clever line, and tell the story behind what you sell. They need first-person anecdotes, named people or a founder story, which we never write or invent. Its recall and save figures are second-hand and unverified, so we do not quote them.
 
 ## AI-sounding patterns (optional tips, founder asked for suggestions Dec 25, 2026)
 
