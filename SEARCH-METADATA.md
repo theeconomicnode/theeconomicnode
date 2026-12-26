@@ -48,6 +48,8 @@ The rules are `MATERIAL_RULES` in `build.py`. A study can override any one file 
 ## Machine copies stay out of search results
 A study also exists as `press.md`, `ai-context.md`, `study.json`, feeds, citation files and embed snippets. In search results these competed with the study page itself (seen for "Does anyone price in bitcoin?", December 18, 2026). `robots.txt` (`robots_txt()` in `build.py`) tells Googlebot and Bingbot to skip those files; every HTML page, data CSV, chart image, `llms.txt` and the IndexNow key stay crawlable, and AI crawlers keep access to everything. `build.py --check` (`robots_check()`) fails if robots.txt would block a sitemap page or stop blocking the machine copies. Any new machine-readable format a study gains should be one of the skipped file types or get its own rule.
 
+Every `robots.txt` group also carries `Content-Signal: search=yes, ai-input=yes, ai-train=yes` (contentsignals.org): founder decision, December 25, 2026, all uses allowed, because the aim is to be found and cited. `robots_check()` fails if a group lacks it. It states a preference; it does not block or enforce anything.
+
 ## Structured data
 Study pages carry ScholarlyArticle + Dataset + BreadcrumbList (Home › Research › study). The article image is the study's own `cards/discovery.png`, the same as its share image.
 

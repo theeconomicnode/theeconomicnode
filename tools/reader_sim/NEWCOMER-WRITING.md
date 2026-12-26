@@ -88,6 +88,10 @@ Why: the 41 texts of the first answer pages took three rounds because they were 
 
 **A founder's wording vote becomes a rule the same day (founder, December 24, 2026: "when i vote on things like this or give instructions it should get implemented into voice or not ask me future questions, you should be self improving").** When he picks a wording or settles a style point, the agent that asked writes the choice and its reason here (or in `distribution/VOICE.md` for voice, the reviewer's brief when the reviewer raised it) in the same pass, as an edit to the operative line, and adds a decision-log row. Later cases of the same kind are decided by that rule without asking. He is asked only for a new kind of choice, with options and a recommendation.
 
+## "record" or "blockchain" in titles (read test, December 26, 2026)
+
+Two feeds of six search-style titles, 24 simulated newcomers per wording (12 per feed), three texts each way: the home search title, the "what can't it tell us" note title and the "which questions can the public record answer" note title. "Record" was tapped 10 times and "blockchain" 6; the reader's expectation matched the page 17 times against 12 (of 36). "Blockchain" was named as the word they could not picture by 8 to 10 of 12 readers on each title and was pictured as "computer code" or "a chain of computers"; "record" was pictured as a ledger or history, with some "hospital records" and "price history" reads. Rule: keep "record" ("Bitcoin's record", "public record") in titles and search titles; use "blockchain" only where a text defines it in the same clause. No title needed to change. Raw reads: project files status/record-vs-blockchain-dec26/.
+
 ## Misread triggers (from 16,380 simulated reads, December 23, 2026)
 
 Why: a text can be understood by most readers and still be misread by some. `ledger/READER-READS.jsonl.gz` (research repo) holds 16,380 reads, 2,967 flagged `would_misread` (18% on average). The patterns below are the ones whose texts were misread far more often than that. They are checked before any reader sees a draft (`newcomer_precheck.py` misread triggers; the writer step is `WRITER-PROMPT-ANSWER.md`). People-word and "held back" ideas that seemed likely were measured too and are NOT rules: texts that name holders misread 2%, texts with "hide / held back / pushed" 11%.
@@ -133,3 +137,15 @@ For narrated videos, threads and posts. These are tips only: no check, gate, rea
 3. **In narrated videos, raise the question early and answer it at the end** (an open loop).
 
 Not adopted: in medias res, story spine, story circle, hero's journey, customer-as-hero and kishotenketsu. They are built for personal or brand stories and push toward drama and overclaiming.
+
+## AI-sounding patterns (optional tips, founder asked for suggestions Dec 25, 2026)
+
+For every kind of public text. These are tips only, like the story toolbox: no check, gate, reader test or reviewer rule depends on them, `distribution/VOICE.md` is unchanged, and every line a tip produces must still be true and backed by the page. Source: a ten-card "signs your posts sound like AI" graphic the founder shared; we do not quote its statistics (one unverified source).
+
+1. **"Not just X, but Y" and "rather than merely".** Say what it is, then stop. Search a draft for "not just", "not simply", "not merely" and "rather than"; delete the first half of the sentence.
+2. **Empty feel-good adjectives** (dependable, practical, meaningful, powerful, robust). Swap each for the number, place or fact it stands for.
+3. **"This matters because".** Don't announce importance; show the consequence in the next sentence.
+4. **A last line that repeats the opening** on short posts. Stop when the point is made.
+5. **Removing em dashes alone does not remove the AI sound.** Fix the sentence shape, not the punctuation.
+
+Not adopted: first-person "I" openings, drafting from voice notes, named people and places, and restoring brackets or exclamation marks. We are an anonymous institution: we never invent anecdotes, never identify private people, and the house voice is already set.

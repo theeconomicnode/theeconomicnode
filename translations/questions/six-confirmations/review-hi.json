@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "hi",
- "translation_sha256": "bdf812e8faae9680f1a3152d4574fd9af7c0162bb5ecd528acdac6e5f87d4bf7",
- "source_sha256": "9121bbe2917388fad995d21cd4f081543cf4a471cd91c9c783df557138831790",
+ "translation_sha256": "ba48ab9cc2f54ba41133cbdda13017c41db496301cc3cdd87c137a1d62dd2f8a",
+ "source_sha256": "87614ed02b45b90b839e8e70a44240eca8fbe185a7105002dbd61c027fa1349d",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -83,5 +83,43 @@
  "could_not_verify": [
   "Segment 2’s English ends at “than just before o”. The suggested ending “or just after” follows segment 8, but the exact ending of the description could not be verified."
  ],
- "responses": {}
+ "responses": {
+  "F3": "rejected: wording preference; the English description says only \"coins were spent\" and a gloss would add words the English lacks (audit rule: never explain or complete); the terms are explained in the page body",
+  "F4": "rejected: meaning preserved; \"खर्च होने का इंतज़ार करता है\" renders the English definition \"one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
+  "F5": "rejected: duplicate of F4; wording preference, the explanation of spending is on the study pages and adding it here goes beyond the English",
+  "F7": "rejected: meaning preserved; \"हर सेवा अपना इंतज़ार खुद चुनती है\" renders \"each service picks its own wait\"; wording preference",
+  "F2": "rejected: breaks the 160-character description limit (141 characters now, the added comparison would pass 180); the full comparison with just before and just after is in the page body",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "bdf812e8faae9680f1a3152d4574fd9af7c0162bb5ecd528acdac6e5f87d4bf7",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "a8eda1199feea7368abf34f177576732054d38ffdbb809a9c73c85c27534d1b6",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "cc4f9a312b954932af9fa3a5c00241a70d756d065e1cd2fab18ecc175abac543",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

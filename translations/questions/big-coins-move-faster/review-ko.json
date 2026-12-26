@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "ko",
- "translation_sha256": "9bdcd2ec1824ec2a10a34a7fdb509c9e27a9eb908ae4a83e44eb33edf8a66946",
- "source_sha256": "ab0f3163e3812fc4499be43b8b56ffe1101ca9aba6ae349294f1e9a4545b86bc",
+ "translation_sha256": "856dfae766a907014e55a1130a561d5dd32acc44bbc500dad5310b38aa8618e4",
+ "source_sha256": "edd1f848706aa275c994959e37d236b6088a11f7c40c10fd330cd53285e84da6",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -97,5 +97,35 @@
  "could_not_verify": [
   "The intended ending of the English description in segment 2, which stops after “Big coins still”."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"더 빨리 움직이나요?\" renders the English title \"move faster\"; the body defines it as how often coins are spent; wording preference",
+  "F2": "rejected: the English description is itself cut off at source (\"These la\"), and the 110-character limit leaves no room for the glosses; the body segment carries the explanation of coin and spend",
+  "F3": "rejected: the English description is itself cut off at source (\"Big coins still\"); the Korean body sentence mirrors the complete English in the body segment",
+  "F4": "rejected: duplicate of F1; \"더 빨리 움직이나요?\" renders the English heading",
+  "F5": "rejected: \"격차는 최근 훨씬 작아졌습니다\" renders \"The gap was much smaller lately\" and the study itself reports the gap narrowed; meaning preserved",
+  "F6": "rejected: \"큰 코인이 더 빨리 움직였습니다\" renders \"Big coins still moved faster\" right after the frequency sentence; wording preference",
+  "F7": "rejected: \"확립하지 못한 것\" renders the English heading \"What it does not establish\", used the same way on every answer page; wording preference",
+  "F8": "rejected: \"큰 보유자\" renders \"big holders\" as in the English; meaning preserved",
+  "F9": "rejected: a Korean gloss in brackets would repeat 2014–25, which the English segment carries once (number check fails)"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "9bdcd2ec1824ec2a10a34a7fdb509c9e27a9eb908ae4a83e44eb33edf8a66946",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "23d1fd400fb6d3829fbbc2ed5fd071740d9a6681595a62ee19a628f1916b67b7",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/ai/",
  "lang": "ko",
- "translation_sha256": "402ebb1eafa598d9e9ec0157b8f42bff065a40383080e95f044eb0afcf5c9fd3",
+ "translation_sha256": "3ec529263f5f7b00b9d6668f0212e10a5327e4b6b322d20ca34f52f9181a7767",
  "source_sha256": "92780d1dc3d27092bb2f641b63c57ece401e9f5a88025421681300d15badd64c",
  "round": 1,
  "reviewer": "openai",
@@ -126,5 +126,30 @@
   "Whether the Korean study pages use “Ask your AI” as the displayed button label in segment 5.",
   "Whether “calm day” already has an established Korean label on the measures or study pages referenced by segment 17."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"쓰기\" is the ordinary Korean rendering of \"Use\" in \"Use our research in your AI tool\"; wording preference",
+  "F2": "rejected: \"Claude, ChatGPT, 코딩 어시스턴트를\" mirrors the English list \"Claude, ChatGPT or a coding assistant\" and the cite clause is kept; wording preference",
+  "F3": "rejected: duplicate of F1; \"쓰기\" renders \"Use\" in the title",
+  "F4": "rejected: \"나머지는 ... 설정입니다\" renders \"The rest of this page is the set-up\"; meaning preserved",
+  "F5": "rejected: \"차분한 날\" renders the English \"calm day\"; wording preference",
+  "F6": "rejected: first-use gloss of 코인 is a wording preference in a sample prompt; not a number, limit, hedge or claim (one-round policy Dec 23, 2026)",
+  "F7": "rejected: \"더 느린 블록\" mirrors the English \"slower blocks\" and \"BibTeX 인용\" is a citation record; meaning preserved",
+  "F8": "rejected: \"그들의 연구는 그것에 어떻게 응답하나요?\" renders \"how do their studies respond\" to the outside papers just named; meaning preserved",
+  "F9": "rejected: \"미리 정했는지, 탐색적인지\" renders \"set in advance, or exploratory\" after \"how it was tested\"; meaning preserved",
+  "F10": "rejected: \"각 숫자 뒤의 정확한 정의\" renders \"the exact definition behind each published number\"; meaning preserved",
+  "F12": "rejected: \"인용\" renders \"cite\" in the list of what the page offers and the three formats follow; wording preference",
+  "F13": "rejected: \"전문을 읽은 작업에 대한 노트\" renders \"notes on works we have read in full\"; wording preference",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "402ebb1eafa598d9e9ec0157b8f42bff065a40383080e95f044eb0afcf5c9fd3",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    24
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

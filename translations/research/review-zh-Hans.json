@@ -1,7 +1,7 @@
 {
  "page": "/research/",
  "lang": "zh-Hans",
- "translation_sha256": "1428c35a69c7a87fedbea354724e689d152c9ccbaa2a40afc9b7975e642fa9c8",
+ "translation_sha256": "934c289bf9655d7242f92e40891f2fb5531db88f5f97c3962dc131ccffce4927",
  "source_sha256": "1c4e7482411654ee617380adbf21bec2527deb9c4221255dfe9fa19cac0d5ab2",
  "round": 1,
  "reviewer": "openai",
@@ -81,5 +81,35 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: the English lists \"monetary structure, economic behavior, transaction costs and changing use\" and 用途变化 renders \"changing use\" without limiting it to what Bitcoin is used for",
+  "F2": "rejected: \"none needs the others\" is rendered 彼此互不依赖 right after 挑你感兴趣的看即可, so it reads as reading order, not independence of the studies",
+  "F4": "rejected: the English says \"earlier versions stay online at their own addresses, unchanged\" and 早期版本原样保留在线，位于各自的地址 says exactly that",
+  "F5": "rejected: \"a Bitcoin timestamp made before the run where we have one, otherwise our internal record\" is carried by 若有，则是运行前打下的比特币时间戳，否则是我们的内部记录, and the study says which",
+  "F6": "rejected: \"the code that rebuilds every chart and table\" is rendered 可重建每张图表, where 图表 covers charts and tables, so nothing is dropped",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "1428c35a69c7a87fedbea354724e689d152c9ccbaa2a40afc9b7975e642fa9c8",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    4,
+    29
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "934c289bf9655d7242f92e40891f2fb5531db88f5f97c3962dc131ccffce4927",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    4,
+    29
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

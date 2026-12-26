@@ -1,7 +1,7 @@
 {
  "page": "/support/",
  "lang": "ja",
- "translation_sha256": "096629e7aae0ccbe4cf633c6fc7f0e39883496457739e710ce995ec358a84d6b",
+ "translation_sha256": "9fe4b39751663b1b809eb41043c009e02f796764390e634c571d557b6e4c0df3",
  "source_sha256": "b413b491acb3ab35c428a48d48bf05328b4e16fb179096abfa22ab220cb75282",
  "round": 1,
  "reviewer": "openai",
@@ -55,5 +55,20 @@
  "could_not_verify": [
   "Whether the Lightning gloss in segment 2 is visible on the page or appears only in metadata. If it is metadata-only, the first visible use in segment 16 also needs a gloss."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 研究の公開を支える follows 'support the publication'; no number or claim changed, and the description is near the 110-character limit",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "rejected: this is a payment-option label; オンチェーン is the glossary term and the page explains payment methods below; adding a gloss is a preference"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "096629e7aae0ccbe4cf633c6fc7f0e39883496457739e710ce995ec358a84d6b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    6
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

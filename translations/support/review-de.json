@@ -1,7 +1,7 @@
 {
  "page": "/support/",
  "lang": "de",
- "translation_sha256": "03c5d3a8b15a9ba46fb8d0db0a3a0b150914bbf342b2a8b55130b4596ea6394a",
+ "translation_sha256": "38e5cb09c4a040ced3c705e0fc016228ddc102a444677243fc3e2a360bc0d2fb",
  "source_sha256": "b413b491acb3ab35c428a48d48bf05328b4e16fb179096abfa22ab220cb75282",
  "round": 1,
  "reviewer": "openai",
@@ -81,5 +81,25 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: the English description has no gloss for Lightning and the German description would pass its length limit; meaning preserved",
+  "F2": "rejected: \"Beiträge unterstützen die Veröffentlichung\" follows the English \"support the publication\"; wording preference",
+  "F4": "rejected: the English says only \"on-chain\"; the German label keeps that; a gloss inside a payment-option label is a wording preference",
+  "F5": "rejected: the English label \"via Lightning\" has no gloss; the payment option is explained by the surrounding text; wording preference",
+  "F6": "rejected: \"Zahlen Sie sofort\" follows the English \"Pay instantly\"; meaning preserved",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "03c5d3a8b15a9ba46fb8d0db0a3a0b150914bbf342b2a8b55130b4596ea6394a",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    11,
+    20
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

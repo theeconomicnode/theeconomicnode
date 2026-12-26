@@ -21,6 +21,17 @@ class T(unittest.TestCase):
     def test_good(self):
         self.assertEqual(Q.errors(make(GOOD), REG), [])
 
+    def test_description_field(self):
+        card = 'x' * 200
+        self.assertEqual(Q.meta_description(card, description='One whole sentence of the right length that is written by hand for search, and it ends well.'),
+                         'One whole sentence of the right length that is written by hand for search, and it ends well.')
+        self.assertEqual(Q.meta_description('It did.'), 'It did.')
+        ok = dict(GOOD['a-study'], description='One whole sentence of the right length that is written by hand for search, and it ends well.')
+        self.assertEqual(Q.errors(make({'a-study': ok}), REG), [])
+        for bad in ('Too short.', 'No full stop at the end of this hand written description that is long enough to pass', 'x. ' * 60):
+            e = dict(GOOD['a-study'], description=bad)
+            self.assertTrue(any('"description"' in m for m in Q.errors(make({'a-study': e}), REG)), bad)
+
     def test_missing_entry(self):
         d = make({})
         self.assertEqual(Q.errors(d, REG), [])

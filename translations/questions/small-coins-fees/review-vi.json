@@ -1,8 +1,8 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "vi",
- "translation_sha256": "249a7e08a60f8ee88d6bf2a70724f58715aa4182c09676e7489e0e68b39b6209",
- "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
+ "translation_sha256": "de2cc7fa254003dc6867dd08e00c106fe2176e2f029fb122b88586e36656dc1f",
+ "source_sha256": "63328edf3fc2fc846065ab5d4309e1b2cca3b73f4b5209c411ecc7f9b7810727",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -98,5 +98,26 @@
   "Segment 2: The source ends after “That shows where”, so the rest of the English description could not be checked.",
   "Segment 8: “Tested in advance” does not say what the testing preceded or whether the tests were performed beforehand or merely specified beforehand. The supplied text does not resolve that distinction."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 'đóng góp bao nhiêu phí' mirrors English 'How much of Bitcoin's fees come from'; wording preference.",
+  "F2": "rejected: breaks the description limit (159 of 160 characters already); English source text itself is cut off at source ('That shows where...').",
+  "F3": "rejected: English source text itself is cut off at source ('That shows where...'); the Vietnamese ending is the translator's completion of the same limitation stated in segment 8.",
+  "F4": "rejected: repeat of F1.",
+  "F5": "rejected: the definition mirrors English 'waiting to be spent'; wording preference.",
+  "F6": "rejected: 'được chia cho các coin ... theo tỷ lệ với giá trị coin' mirrors English 'split across the coins its transaction spent, in proportion to coin value'.",
+  "F7": "rejected: 'những người nắm giữ lớn' and 'tiền của ai' mirror English 'large holders' and 'whose money'.",
+  "F8": "rejected: 'rơi vào đâu theo kích thước coin' and 'chủ sở hữu nhỏ' mirror English 'where fees fall by coin size' and 'small holders'; the counting caveat is kept.",
+  "F9": "rejected: 'mang nhiều phí hơn hẳn giá trị của chúng' mirrors the English study title 'carry far more fees than value'."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "249a7e08a60f8ee88d6bf2a70724f58715aa4182c09676e7489e0e68b39b6209",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }
