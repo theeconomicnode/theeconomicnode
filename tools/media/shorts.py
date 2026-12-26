@@ -32,6 +32,11 @@ import narration as N  # noqa: E402
 
 ROOT, S = N.ROOT, N.S
 W, H, FPS = 1080, 1920, 30
+# Vertical layout bands, in pixels from the top of the 1920 frame. Words and chart end at CONTENT_BOTTOM; the burned-in
+# captions sit in the band below it (two lines of 58 px, bottom edge at H - CAPTION_MARGIN_V), so a caption never covers
+# a chart's notes or source line. Below the caption band the apps draw their own title and buttons.
+CONTENT_BOTTOM = 1320
+CAPTION_MARGIN_V = 400
 TARGET_S = 58          # estimated from words; YouTube treats vertical videos up to 3 minutes as Shorts
 TARGET_S_HOOK = 40     # studies with a published hook (study.json `hook`): video/audio audit Dec 20, 2026
 HARD_MAX_S = 90        # measured after synthesis
@@ -167,8 +172,11 @@ def frame(sj, study_dir, sc, end=False):
     if sc['chart']:
         img = os.path.join(study_dir, 'outputs', sc['chart']['file'])
         if os.path.isfile(img):
-            chart = (f'<img src="file://{os.path.abspath(img)}" style="position:absolute;left:40px;top:640px;width:1000px;'
-                     f'border:1px solid {LINE};border-radius:12px">')
+            # The chart sits right under the words and ends above the caption band (founder, Dec 26, 2026: a caption
+            # covered the chart's source line, and a fixed chart position left an empty gap under a short headline).
+            chart = (f'<div style="flex:1;min-height:0;margin-top:44px;display:flex;justify-content:center;align-items:flex-start">'
+                     f'<img src="file://{os.path.abspath(img)}" style="width:100%;max-height:100%;'
+                     f'object-fit:contain;object-position:top center"></div>')
     # The big words are the first spoken line when the Short opens on the plain line (Dec 20, 2026), else the title.
     first = sc['lines'][0][0] if sc.get('opens_plain') else ''
     big = first or sj['title']
@@ -176,10 +184,10 @@ def frame(sj, study_dir, sc, end=False):
     head = '' if first else (f'<div style="font:600 30px/1.2 {SANS};letter-spacing:.06em;text-transform:uppercase;color:{INK2}">'
                              f'{html.escape(sc["heading"])}</div>')
     return shell(W, H, f'''<div style="position:absolute;inset:0;background:#fff"></div>{rule}{top}
-<div style="position:absolute;left:72px;right:72px;top:{240 if first else 260}px">
- {head}
- <div style="margin-top:22px;font:600 {size}px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(big)}</div>
-</div>{chart}''')
+<div style="position:absolute;left:40px;right:40px;top:{240 if first else 260}px;bottom:{H - CONTENT_BOTTOM}px;display:flex;flex-direction:column">
+ <div style="padding:0 32px">{head}
+ <div style="margin-top:22px;font:600 {size}px/1.12 {SERIF};color:{INK};letter-spacing:-.01em;text-wrap:balance">{html.escape(big)}</div></div>
+{chart}</div>''')
 
 
 def ass(cues):
@@ -188,7 +196,7 @@ def ass(cues):
     head = (f'[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n'
             '[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, '
             'Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n'
-            'Style: Default,Inter,58,&H00191919,&H00191919,&H00F2F5F6,&H00F2F5F6,1,0,0,0,100,100,0,0,3,18,0,2,80,150,400,1\n\n'
+            f'Style: Default,Inter,58,&H00191919,&H00191919,&H00F2F5F6,&H00F2F5F6,1,0,0,0,100,100,0,0,3,18,0,2,80,150,{CAPTION_MARGIN_V},1\n\n'
             '[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n')
     return head + ''.join(f'Dialogue: 0,{t(a)},{t(b)},Default,,0,0,0,,{esc(x)}\n' for a, b, x in cues)
 
