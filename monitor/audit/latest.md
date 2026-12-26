@@ -1,10 +1,11 @@
-# Daily audit, 2026-12-25
+# Daily audit, 2026-12-26
 
-**Result: 18 problem(s)** (run 2026-12-25T17:24Z)
+**Result: 22 problem(s)** (run 2026-12-26T10:57Z)
 
 ## Workflows failing on main: problem
+- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-51824902170" (issue 1199, https://github.com/theeconomicnode/theeconomicnode/issues/1199)
 - Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-51792194930" (issue 1187, https://github.com/theeconomicnode/theeconomicnode/issues/1187)
-- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-51638210123" (issue 1158, https://github.com/theeconomicnode/theeconomicnode/issues/1158)
+- Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-51638210123" (issue 1158, https://github.com/theeconomicnode/theeconomicnode/issues/1158)
 - Open escalation for 1 day(s): "Merge Zenodo DOIs from branch zenodo/doi-51588286394" (issue 1125, https://github.com/theeconomicnode/theeconomicnode/issues/1125)
 - Open escalation for 1 day(s): "Merge narration from branch narration/catch-up-51584076318" (issue 1124, https://github.com/theeconomicnode/theeconomicnode/issues/1124)
 
@@ -14,9 +15,12 @@
 - 2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-discovery: due Sat Dec 26 with no outside review of its current text (dispatch distribution-review.yml, or wait for the nightly run)
 
 ## Independent archive copies: problem
-- No Internet Archive copy yet: https://theeconomicnode.com/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/
+- No Internet Archive copy yet: https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.4.zip
+- No Internet Archive copy yet: https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.3.zip
+- No Internet Archive copy yet: https://theeconomicnode.com/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/no-sign-of-miners-gaming-bitcoins-difficulty-clock-v1.1.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/v1/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-v1.1.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.1.zip
+- No Internet Archive copy yet: https://theeconomicnode.com/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/bitcoin-do-bigger-coins-more-often-show-multisig-locks-v1.0.zip
 - Re-requested the "Archive published studies" workflow
 
 ## Weekly freshness coverage: problem
