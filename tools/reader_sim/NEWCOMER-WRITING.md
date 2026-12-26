@@ -149,3 +149,15 @@ For every kind of public text. These are tips only, like the story toolbox: no c
 5. **Removing em dashes alone does not remove the AI sound.** Fix the sentence shape, not the punctuation.
 
 Not adopted: first-person "I" openings, drafting from voice notes, named people and places, and restoring brackets or exclamation marks. We are an anonymous institution: we never invent anecdotes, never identify private people, and the house voice is already set.
+
+## Video and post packaging (optional tips, founder approved Dec 26, 2026)
+
+For video titles, thumbnails, narrated videos, Shorts and post graphics. These are tips only, like the two sections above: no check, gate, reader test or reviewer rule depends on them, and every title or line a tip produces must still be true, backed by the page and no more conclusive than the finding. Source: four pages of notes on a popular video maker's methods that the founder shared.
+
+1. **Test every title on one question:** would a curious person, with no stake in Bitcoin, want to read or watch this? It is the two-reader test in one line.
+2. **Give the payoff in the first 5 to 10 seconds.** Say the finding at once, with no greeting, no "in this video" and no wasted words.
+3. **One subject per graphic, readable at a glance.** One number or one comparison; if it needs a second look to parse, simplify it. (The card rules in `tools/cards/README.md` still decide layout.)
+4. **Read retention after each upload.** Once YouTube shows where viewers drop off, cut or tighten that kind of passage in the next narration.
+5. **Take the critique and apply it.** A review or a reader comment that names a dull or unclear part is used in the next piece, not argued with.
+
+Not adopted: extreme titles and thumbnails (they push a claim past its evidence), dropping an idea because its thumbnail is weak (research value picks our studies, never packaging), and mystery or puzzle hooks (we lead with the answer).
