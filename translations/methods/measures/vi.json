@@ -1316,6 +1316,86 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
    "tr": "Được dùng trong: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Trên Bitcoin, coin nhỏ gánh phí nhiều hơn hẳn so với giá trị]"
+  },
+  {
+   "kind": "text",
+   "en": "Share of coins costing more to add than they hold",
+   "tr": "Tỷ lệ coin có chi phí thêm vào cao hơn giá trị chúng chứa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share-of-coins-costing-more-than-they-hold</code> · version 1, December 24, 2026 · share of coins",
+   "tr": "<code>share-of-coins-costing-more-than-they-hold</code> · phiên bản 1, ngày 24 tháng 12 năm 2026 · tỷ lệ coin"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "Với mỗi loại chữ ký và mức phí: tỷ lệ coin có giá trị tối đa bằng khoản phí để thêm một đầu vào loại đó vào giao dịch (mức phí nhân với kích thước ảo của đầu vào), đếm từ tập đầu ra chưa chi tiêu tại một khối, mỗi coin được định giá theo một mức phí cố định; cùng tỷ lệ trên toàn bộ bitcoin mà các coin đó chứa, và tỷ lệ mới vượt ngưỡng đó so với khi mọi coin được định giá như Taproot hoặc theo loại hiện tại của chính nó."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)",
+   "tr": "<b>Công thức:</b> tỷ lệ(phương án, mức phí) = số coin có giá trị &lt;= mức phí x kích thước ảo của đầu vào / số coin tại thời điểm chụp (các coin trong một nhóm giá trị được đặt đều trên thang logarit)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All coins (unspent outputs, zero-value ones included) at the snapshot block",
+   "tr": "<b>Mẫu số:</b> Mọi coin (đầu ra chưa chi tiêu, gồm cả đầu ra có giá trị bằng không) tại khối chụp"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> The unspent-output set at block 979,536 (December 10, 2026) and block 980,538; seven signature types; fee rates of 1, 5, 20 and 100 sats per unit of size.",
+   "tr": "<b>Phạm vi:</b> Tập đầu ra chưa chi tiêu tại khối 979.536 (ngày 10 tháng 12 năm 2026) và khối 980.538; bảy loại chữ ký; mức phí 1, 5, 20 và 100 sats trên mỗi đơn vị kích thước."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "<b>Hạn chế:</b> Chi phí biên của việc thêm một đầu vào nữa, không phải chi phí chi tiêu một coin riêng lẻ; một mức giá phí cố định; kích thước chữ ký là bản nháp và cách chi tiêu là giả định; một coin không phải là một chủ sở hữu."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Độ nhạy đã biết:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "input sizes counted literally (Amendment 1)",
+   "tr": "kích thước đầu vào được đếm theo nghĩa đen (Sửa đổi 1)"
+  },
+  {
+   "kind": "text",
+   "en": "a second coin set 1,002 blocks later",
+   "tr": "một tập coin thứ hai sau 1.002 khối"
+  },
+  {
+   "kind": "text",
+   "en": "exact counts at the cutoffs",
+   "tr": "số đếm chính xác tại các ngưỡng"
+  },
+  {
+   "kind": "text",
+   "en": "own-type baseline",
+   "tr": "mức nền theo loại của chính nó"
+  },
+  {
+   "kind": "text",
+   "en": "fee rate",
+   "tr": "mức phí"
+  },
+  {
+   "kind": "text",
+   "en": "coins of 1,000 sats or more only",
+   "tr": "chỉ các coin từ 1.000 sats trở lên"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<b>Giới thiệu bởi:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Chữ ký Bitcoin mới có tốn hơn số tiền mà các coin siêu nhỏ chứa không?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "Được dùng trong: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Chữ ký Bitcoin mới có tốn hơn số tiền mà các coin siêu nhỏ chứa không?]"
   }
  ]
 }
