@@ -410,6 +410,32 @@ text = "A published sentence. https://theeconomicnode.com/research/x/"
         self.assertEqual(q.mirror_platforms(post), [])
 
 
+class VideoTitleTests(unittest.TestCase):
+    # Founder, Dec 26, 2026: two videos of one study with the same title looked like one video posted twice.
+    def post(self, pid, title, platforms, when):
+        return type('P', (), {'id': pid, 'data': {'video': {'title': title}}, 'platforms': platforms, 'scheduled': when})()
+
+    def test_two_videos_may_not_share_a_title_on_a_platform(self):
+        import check
+        new = check.VIDEO_TITLE_RULE_FROM + dt.timedelta(days=1); old = check.VIDEO_TITLE_RULE_FROM - dt.timedelta(days=3)
+        a = self.post('a', 'T', ['youtube'], new); b = self.post('b', 'T', ['youtube', 'x'], old)
+        c = self.post('c', 'T', ['bluesky'], new); d = self.post('d', 'The finding: T', ['youtube'], new)
+        self.assertTrue(check.same_video_title(a, [a, b, c, d]))           # same title as a sent video on YouTube
+        self.assertEqual(check.same_video_title(b, [a, b, c, d]), [])      # went out before the rule: left alone
+        self.assertEqual(check.same_video_title(c, [a, b, c, d]), [])      # no shared platform
+        self.assertEqual(check.same_video_title(d, [a, b, c, d]), [])
+        e = self.post('e', 'T', ['youtube'], dt.datetime(2027, 1, 5))    # a date with no time zone is reported elsewhere, never a crash
+        self.assertEqual(check.same_video_title(e, [a, e]), [])
+
+    def test_each_format_has_its_own_label_and_fits_youtube(self):
+        import package
+        titles = {package.video_title(f, 'A study title') for f in package.VIDEO_LABELS}
+        titles.add(package.video_title(None, 'A study title', 'What this study does not establish'))
+        self.assertEqual(len(titles), 5)
+        long = package.video_title('narrated', 'word ' * 40)
+        self.assertLessEqual(len(long), 100); self.assertTrue(long.startswith('Full study, read aloud: '))
+
+
 class VideoEmailCheckTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
