@@ -286,10 +286,7 @@ def compose(items, today, next_q=None, email=False):
             L += [f'**Coming up:** {next_q}', '']
         L += [REPLY_LINE, ''] + SIGN_OFF + ['']
     L += ['---', '', f'{FOOTER_START}: {SITE}/reading-paths/. A word you do not know: {SITE}/glossary/.', '',
-          'Each study page has its data, its method and a ready-made citation. '
-          f'Everything we publish is listed in the research register: {SITE}/research/. '
-          f'Our key charts, one per study, in a monthly chartbook: {SITE}/charts/#chartbook. '
-          'Text and charts CC BY 4.0. Research, not financial advice.', '',
+          f'Everything we publish: {SITE}/research/. Text and charts CC BY 4.0. Research, not financial advice.', '',
           f'You get this because you subscribed at {SITE}/subscribe/. {EMAIL_PROMISE}']
     return subject, '\n'.join(L) + '\n'
 
