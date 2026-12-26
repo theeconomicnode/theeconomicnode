@@ -1,8 +1,8 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "pt-BR",
- "translation_sha256": "8bd6f3bff1a578b94fb8862d27759fbd96aabfce9419266fe6613c19ff8650c1",
- "source_sha256": "cc4351c39b2c922b05b7299407c702145bee98322ad37b210cad8ee477cc4991",
+ "translation_sha256": "e2a1a0da42d6f211141f685c6af5ef3a4075b004081992a0eaeb9bf7e553839c",
+ "source_sha256": "088233d686038c56541ef9e36fb81daca5fb39b0b952e98a80665677480519d9",
  "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -71,7 +71,11 @@
   "Whether the page provides the required glosses at the first occurrences of “sats” and “coinbase”; the intervening segments were not supplied."
  ],
  "responses": {
-  "F33@r1@r2@r3": "rejected: the reviewer itself notes (could_not_verify) that a generic noun needs no correction; the link text is a plain label for the deliverables section and the target anchor is unchanged"
+  "F33@r1@r2@r3": "rejected: the reviewer itself notes (could_not_verify) that a generic noun needs no correction; the link text is a plain label for the deliverables section and the target anchor is unchanged",
+  "F1": "rejected: the title is at the 62-character limit; the reviewer's longer title would break it, and \"diferença cai\" already renders \"less so lately\" in the page's short style.",
+  "F2": "rejected: the description is near the 160 limit, \"razão caiu de cerca de 54 para 6,5\" states that 54 and 6,5 are ratios, and the numbers and years match the English.",
+  "F4": "rejected: \"As menores moedas aceleraram porque o bitcoin gasto a partir delas cresceu mais rápido do que a quantidade de bitcoin nelas contida\" mirrors the English and states that spending grew faster than the amount held; meaning preserved.",
+  "F3": "fixed: text edited 2026-12-25 (\"posterior à execução\" states that the 47.2% check came after the test run, as in the English); the edited segment goes to the next minimal-diff review"
  },
  "scope_segments": [
   1,
@@ -84,5 +88,16 @@
   191,
   276,
   418
+ ],
+ "carried_over": [
+  {
+   "from_translation_sha256": "8bd6f3bff1a578b94fb8862d27759fbd96aabfce9419266fe6613c19ff8650c1",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    103
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "zh-Hans",
- "translation_sha256": "ebc3a130d4e19cc914ef473e793c4a35a31faa3cedffe842ff3d41db2cf0ddb5",
- "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "translation_sha256": "d467ed262f05bf33ef5df9f501012abf52fbe60367034fa98b5e3ed7a6f355a8",
+ "source_sha256": "8dedfde5e85d566c76707aff8c6c19eeeedafb4613d20384e75666ff8e151a7f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -112,5 +112,57 @@
   "Segment 2: The intended ending of the English description and whether it supports either limitation supplied in the translation.",
   "Segment 8: Whether “about 74 seconds” is meant as an average across the tested periods or as a description of each tested period. The translation preserves the English wording, and the supplied text does not resolve the distinction."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"Do Bitcoin miners game the difficulty adjustment?\" is rendered 会操纵…吗, the same present-tense question about what miners do",
+  "F2": "rejected: English source text itself is cut off at source: the meta description stops mid-word at 158 characters (\"This cannot rule out is\"), so the finding cannot be checked against it; the full claim is in the page body",
+  "F3": "rejected: \"how hard blocks are to find\" is rendered 寻找区块的难度 and the English description is also cut off at source at \"This cannot rule out is\"",
+  "F4": "rejected: the repeated question \"Do Bitcoin miners game the difficulty adjustment?\" is rendered 会操纵…吗 as in the title",
+  "F7": "rejected: \"Bitcoin adjusts how hard blocks are to find every two weeks\" is rendered 寻找区块的难度 word for word, and the mining sense is in the next sentence about slowdowns",
+  "F8": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the specific limits are listed right below it, so it does not say the study established nothing",
+  "F9": "rejected: \"One stretch, 2018 to 2021, ran above the bar in one half of the data and was not tested on its own\" is rendered with the same years, 数据的一半 and 没有单独检验",
+  "F10": "rejected: \"One miner or a group could still have changed things\" is rendered 仍然可能改变了结果, keeping \"could still\", and the data-limit clause follows",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ebc3a130d4e19cc914ef473e793c4a35a31faa3cedffe842ff3d41db2cf0ddb5",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    6,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "5f54e2ce16a12474df5cafdf55123d8b5da24b896c71a4fbd916c4cdc3d77cfa",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    6,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "5f54e2ce16a12474df5cafdf55123d8b5da24b896c71a4fbd916c4cdc3d77cfa",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "253613dba4163af431ba0eaf02dcf5383245a35c9b0dc3fcb5d8c8d1fefd828a",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

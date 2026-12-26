@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "hi",
- "translation_sha256": "e05384ce4de5d9b5f39f2bdd055d13d8ef3c9b72970f9a12f014a4191e63b6e7",
- "source_sha256": "9de275425f480f151a0995d51a4febf72aa531c69adfd043539280178ff83ead",
+ "translation_sha256": "85c8a71171c31c835c40c40b14c6b0f22fffabd7789e04fc76616cb132a231c2",
+ "source_sha256": "edd1f848706aa275c994959e37d236b6088a11f7c40c10fd330cd53285e84da6",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -97,7 +97,17 @@
  "could_not_verify": [
   "The end of the English description in segment 2: the supplied text stops at “Big coins still”, so the exact final clause cannot be verified."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: meaning preserved; \"तेज़ चलते हैं\" renders the English title \"move faster\" and matches the page's published title; wording preference",
+  "F2": "rejected: meaning preserved; the Hindi keeps 100 bitcoin, 39 times and twelve years unchanged, and \"ज़्यादा बार\" says frequency; the English description is cut off at source (ends \"These la\"), so nothing further can be translated",
+  "F3": "rejected: English source text itself is cut off at source (the description ends \"These la\"), so the missing ending cannot be translated; the Hindi covers the English as it stands",
+  "F4": "rejected: duplicate of F1; meaning preserved, same wording as the English title",
+  "F5": "rejected: meaning preserved; the Hindi follows the English definition \"a coin ... waiting to be spent\"; wording preference; audit rule: never explain or complete",
+  "F6": "rejected: meaning preserved; \"उतने ही बिटकॉइन के लिए\" renders \"for the same amount of bitcoin\" and \"तेज़ चले\" renders \"moved faster\", with 39 and twelve years unchanged",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "346cddbf0948da48a58ea024753df50f5001af2024ea38d767c60217831e44de",
@@ -107,6 +117,26 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "e05384ce4de5d9b5f39f2bdd055d13d8ef3c9b72970f9a12f014a4191e63b6e7",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    10,
+    12,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "063a4a4b9da2cafe08d81224faff4d86e20c80632474684ba0389c02cc0d912d",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
   }
  ]
 }

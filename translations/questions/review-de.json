@@ -1,8 +1,8 @@
 {
  "page": "/questions/",
  "lang": "de",
- "translation_sha256": "5a4a8226e5d848c7234b098e33c750a545065439c37f89839e27781bc8fc1e79",
- "source_sha256": "0068bce743f9d99cf0fd1f8c7178608051fd477b27b66b18181a7aa7c589d0f7",
+ "translation_sha256": "7f53ef7742330c5705d791ff54b21283ae41a8456bedad612872a749c3271b07",
+ "source_sha256": "32ccbc7690468288cc8e46a2613d4032c3e742daf1d34dbee7ba61a2a0cc60eb",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -137,7 +137,23 @@
   }
  ],
  "could_not_verify": [],
- "responses": {},
+ "responses": {
+  "F2": "rejected: the question text follows the English \"spent\"; the gloss for \"ausgegeben\" sits on the answer page; wording preference",
+  "F3": "rejected: meaning preserved; the question page glosses coin; \"des gesamten vorhandenen Bitcoin\" follows the English \"all existing bitcoin\"",
+  "F5": "rejected: \"je Platzeinheit\" follows the English \"per unit of space\"; meaning preserved",
+  "F8": "rejected: the sentence follows the English \"about 2.7 more in every 100 were round dollar figures than nearby amounts would give\"; numbers unchanged; meaning preserved",
+  "F9": "rejected: \"Nutzen ... Multisig\" follows the English \"use multisig\"; the glossary keeps Multisig; wording preference",
+  "F11": "rejected: \"des gesamten Bitcoin\" follows the English \"all bitcoin\"; \"wo Gebühren zugeordnet wurden\" keeps the English \"where fees were assigned\"; meaning preserved",
+  "F12": "rejected: \"der günstigste Zeitpunkt\" is the plain German for \"the cheapest time\"; meaning preserved",
+  "F13": "rejected: \"wenn sich ein altes Bitcoin-Wallet bewegt\" follows the English \"when an old Bitcoin wallet moves\"; meaning preserved",
+  "F14": "rejected: \"nach dem Halving\" keeps the English \"after the halving\"; Halving is explained on the linked pages; wording preference",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F15": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "6f891bce132abc9c9a890409c32631316a24e370a32a620b7d1fe1538b2ec8e7",
@@ -148,6 +164,30 @@
     37
    ],
    "reason": "Reworded big-coins and multisig cards (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "5a4a8226e5d848c7234b098e33c750a545065439c37f89839e27781bc8fc1e79",
+   "date": "2026-12-25",
+   "segments": 6,
+   "delta": [
+    8,
+    17,
+    25,
+    29,
+    37,
+    50
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "3f919d61136f3145a93ca2752f913a9ba44693bbf0463e4ddc277e3cd02a63cf",
+   "date": "2026-12-26",
+   "segments": 2,
+   "delta": [
+    51,
+    52
+   ],
+   "reason": "two new We do not study this entries (Fed rates, price targets)"
   }
  ]
 }

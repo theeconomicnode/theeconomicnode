@@ -1,7 +1,7 @@
 {
  "page": "/challenge/",
  "lang": "ja",
- "translation_sha256": "812a39417530b837e128e294172aeb5e7490ca282092ce2400e11353651c70bd",
+ "translation_sha256": "f8e0a6a2d2dc0bc81da09f36e790ff9a5896a91d3840993fdd7510cc778b2062",
  "source_sha256": "aa42ed31a7b0130e3ea58c06ebf68a763efd8cb6f9263769457cf84d5e1e2b00",
  "round": 1,
  "reviewer": "openai",
@@ -60,5 +60,21 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 説明が... meaning preserved; the description is length-limited (110) and the longer wording would break it",
+  "F2": "rejected: 成功したかどうかを問わない再現 states that failed replications are accepted, as in the English; wording preference",
+  "F3": "rejected: 説明が抜けている is the natural Japanese for 'missed an explanation'; meaning preserved",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "812a39417530b837e128e294172aeb5e7490ca282092ce2400e11353651c70bd",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    15
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

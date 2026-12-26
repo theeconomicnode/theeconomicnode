@@ -1,8 +1,8 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "vi",
- "translation_sha256": "50799208b5da4f379a806e141039b4925ae4f6fef883559b9c613324239b7d27",
- "source_sha256": "8c6a9c90603f79245a825538abb20894d4068ea633e8d58a5fc17900b23da7ed",
+ "translation_sha256": "83e73c0222887d84f9ed085c1eef8f051d631b0f3e7a08cae06f9127c1bb9236",
+ "source_sha256": "e6a305bfadc128df45624e6fc30b87244317b5d29a2032ed8bcc035e982bee83",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -76,5 +76,41 @@
  "could_not_verify": [
   "Segment 2 ends at “round fig” in the supplied English. The exact comparison and whether the description itself included the small-step qualification cannot be verified from that segment."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: breaks the description limit (already 156 of 160); English source text itself is cut off at source ('round fig...'), and the weak-hint hedge 'gợi ý yếu' is kept.",
+  "F2": "rejected: the definition mirrors English 'waiting to be spent'; wording preference.",
+  "F3": "rejected: 'không phải một phép đếm sạch' mirrors English 'not a clean count'; the limitation is kept.",
+  "F4": "rejected: 'các khoản' mirrors English 'amounts'; the description is near its limit.",
+  "F5": "rejected: 'việc làm tròn' and 'mô hình' mirror English 'Rounding shows a pattern'; the limit that it does not show the currency is kept.",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "50799208b5da4f379a806e141039b4925ae4f6fef883559b9c613324239b7d27",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "0b3f0c9e542571ba379eedc4bcf1f35db0bda69d7bac6768d6cf20b8d6e29a96",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "72eafc2b575aea786102dd9e6131b22ab0904a91478d7c8e5b6c9d8d7b5f9d3c",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

@@ -1,8 +1,8 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "ja",
- "translation_sha256": "de438a98ae3ca5b3e892f6f3168e3a3443cfdb5762b8f37a3ef5492183421318",
- "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
+ "translation_sha256": "70e49a6289a21c77d434ab716f25bb13bd375c7502935906c3ea80f4ff76dfe8",
+ "source_sha256": "63328edf3fc2fc846065ab5d4309e1b2cca3b73f4b5209c411ecc7f9b7810727",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -90,5 +90,37 @@
  "could_not_verify": [
   "Segment 2: The English description cuts off at “That shows where”. The Japanese stops before that fragment. The complete English sentence is needed to verify and translate the missing text."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: wording preference; 加えられる attaches to the block as in the English",
+  "F2": "rejected: wording preference; the definition follows the English 'waiting to be spent'",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "rejected: 誰のお金が手数料を払ったのか follows 'whose money paid any fee'; meaning preserved",
+  "F6": "rejected: コインの大きさ別に手数料がどこにかかるか follows 'where fees fall by coin size'; wording preference",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "de438a98ae3ca5b3e892f6f3168e3a3443cfdb5762b8f37a3ef5492183421318",
+   "date": "2026-12-25",
+   "segments": 4,
+   "delta": [
+    8,
+    9,
+    12,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "af847d47e6acdbf597f06a6003401eb16a929e79d0c57974a76ab95ea8b50632",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

@@ -1,8 +1,8 @@
 {
  "page": "/questions/multisig-by-coin-size/",
  "lang": "id",
- "translation_sha256": "6f4c1c760d1a622efc6c8e1fee727cb74f741ef16b72d359d2dc38247afc6675",
- "source_sha256": "733e13d46b43a5eaf7dd313c61d84d7867ba8903c5a4989edeb9a022210ca4dc",
+ "translation_sha256": "b33b70d57f3945ad9a846a558ceefce4de00bea22d65fc4eb3df17ee85b118b1",
+ "source_sha256": "ff58b22c3e43e52f9a1999fc69f8c2e40cc9acb9c3ce3c3ae098b4454d8c3838",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -126,7 +126,21 @@
   "Segment 2: The English description ends at “This counts,” so the intended scope and translation of its last clause cannot be verified.",
   "Segment 12: The supplied English does not identify which dollar currency was used."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: 'yang lebih besar' would make the title 67 characters, over the 62-character limit; 'multisig' stays as the study's own term",
+  "F2": "rejected: 'dikunci pada beberapa kunci sekaligus' / 'menyebut beberapa kunci' keeps 2017 to 2025 and the fourfold ratio; wording preference",
+  "F3": "rejected: the English description is itself cut off mid-sentence at source ('This counts c') and the description is at its length limit; the limitation about newer coin types is stated in the page body",
+  "F4": "rejected: 'multisig' is kept as the term in the study title and explained in the body ('kunci yang menyebut beberapa kunci'); wording preference",
+  "F6": "rejected: 'menunjukkan kunci yang menyebut beberapa kunci' mirrors 'showed a lock naming several keys'; ratio and years kept",
+  "F7": "rejected: the sentence mirrors the English including the hedge 'point estimate' and the years 2023 to 2025; wording preference",
+  "F9": "rejected: 'Sebuah kunci bisa menyebut beberapa kunci dan tetap hanya membutuhkan satu tanda tangan' mirrors the English 'a lock can name several keys and still need only one to sign'; meaning preserved",
+  "F10": "rejected: 'Jangan membaca ini sebagai pemegang besar yang lebih berhati-hati' mirrors the English warning; meaning preserved",
+  "F11": "rejected: 'gambaran bertanggal' mirrors 'a dated picture' used on every question page; wording preference",
+  "F12": "rejected: 'ukuran bitcoin' and 'nilai dolar AS' mirror the English and the site's usual 'dolar AS'; wording preference",
+  "F13": "rejected: the bracket gloss of the study's English title mirrors the English 'locks with more keys'; wording preference",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "469e6f98dfa1b9959f3c1ffece59327a8eddd0539b6a965e7dbd750be8d514fe",
@@ -136,6 +150,25 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "6f4c1c760d1a622efc6c8e1fee727cb74f741ef16b72d359d2dc38247afc6675",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    8,
+    9
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "a220fc778d4a0c077747ed3497dff2043204708e71bd6138e884c6443544821c",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "de",
- "translation_sha256": "b21c0e6b16c02d333b4ed6884a0ff44037f2fa98337868053e14ea32337524d7",
- "source_sha256": "8c6a9c90603f79245a825538abb20894d4068ea633e8d58a5fc17900b23da7ed",
+ "translation_sha256": "a69fbfc24fa748acf4d3b94955b75d34bdce0c4f3464a68f2281c7389e755392",
+ "source_sha256": "e6a305bfadc128df45624e6fc30b87244317b5d29a2032ed8bcc035e982bee83",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -62,5 +62,40 @@
  "could_not_verify": [
   "Segment 2 ends in English at “round fig”. The exact comparison and any qualification after that point cannot be verified from the supplied description."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: English source text itself is cut off at source (the meta description ends \"...round fig\"); the German keeps the hedge \"nur ein schwacher Hinweis\"; the finding is stated in the body",
+  "F4": "rejected: the sentence follows the English \"waiting to be spent\"; wording preference",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "b21c0e6b16c02d333b4ed6884a0ff44037f2fa98337868053e14ea32337524d7",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    1,
+    5
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "98b0c4c0a279cb02bdaa76f02342be88f1792a7e58473e282423a25e2fcdd80b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "d6bc7befd4268b325089e3fda349eee16c5e854720807b408036195eb854090d",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

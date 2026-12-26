@@ -1,8 +1,8 @@
 {
  "page": "/questions/multisig-by-coin-size/",
  "lang": "es",
- "translation_sha256": "ad0709dca4779303bca78904b4741d52166baca7faf98dff504f452f9ddf5c65",
- "source_sha256": "733e13d46b43a5eaf7dd313c61d84d7867ba8903c5a4989edeb9a022210ca4dc",
+ "translation_sha256": "bbfc62ef5d81506b27ee484aa00fc30c16a6212ba150b87015d3de380229cf57",
+ "source_sha256": "ff58b22c3e43e52f9a1999fc69f8c2e40cc9acb9c3ce3c3ae098b4454d8c3838",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -83,7 +83,15 @@
  "could_not_verify": [
   "The full description in segment 2: the supplied English stops at “This counts,” so its intended continuation and any further omissions cannot be verified."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: meaning preserved; title follows the English; wording preference",
+  "F2": "rejected: English description is itself cut off at source ('This counts c'); nothing more to translate",
+  "F3": "rejected: repeat of F1; meaning preserved",
+  "F4": "rejected: the English has no gloss of spent here; meaning preserved",
+  "F5": "rejected: meaning preserved; 'gastadas solas' is the English 'spent on their own'",
+  "F6": "rejected: meaning preserved; follows the English 'hid one in every one-key spend'",
+  "F7": "rejected: meaning preserved; follows the English 'locked when spent'"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "7bb47bf4854d7a3f5499799b9120716ce4d0b3596cead6618c50da95c13cefb9",
@@ -93,6 +101,15 @@
     2
    ],
    "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "ad0709dca4779303bca78904b4741d52166baca7faf98dff504f452f9ddf5c65",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
   }
  ]
 }

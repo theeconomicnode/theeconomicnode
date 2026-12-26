@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "es",
- "translation_sha256": "fc7bc3c2f7f69d908aeb40c81da9bc728b93473b554c53bc2108c883286aef9c",
- "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "translation_sha256": "6c41924119a3b01dddb81e0866b95ad9e017efe3c1db7d7272e3e222da94d2d0",
+ "source_sha256": "8dedfde5e85d566c76707aff8c6c19eeeedafb4613d20384e75666ff8e151a7f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -62,5 +62,30 @@
  "could_not_verify": [
   "El alcance exacto de la salvedad del segmento 2: el original inglés termina en «This cannot rule out is»."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: English description is itself cut off at source ('This cannot rule out is'); nothing more to translate",
+  "F2": "rejected: the English has no gloss of spent here; meaning preserved",
+  "F3": "rejected: meaning preserved; 'se selló unos 74 segundos más tarde de lo esperado' is the English 'stamped about 74 seconds later than expected'",
+  "F4": "rejected: meaning preserved; 'actúe por su cuenta' follows the English 'acting alone'"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "fc7bc3c2f7f69d908aeb40c81da9bc728b93473b554c53bc2108c883286aef9c",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "0b6ef0525465deb2c799f76d6c719466886847fc3473174dcb1fb1d120511504",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

@@ -1,8 +1,8 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "es",
- "translation_sha256": "6fce7319bf57cda1a0be54ca0ca455b56741223bce335fe8565dba994eef1498",
- "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
+ "translation_sha256": "1c35d037f65508eac95674c1bc0ec4b80278b2621a088ef59e240a593097b5a1",
+ "source_sha256": "ee6b39639d0e5ca36a7857ea9b4f98d82561a3904551d9167d3cd6dd0925981c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -62,5 +62,21 @@
  "could_not_verify": [
   "Segmento 2: el original termina en «Far less for eu». No se puede verificar si «Mucho menos con el euro» reproduce el alcance completo de la comparación."
  ],
- "responses": {}
+ "responses": {
+  "F4": "rejected: the English title link just before the gloss already carries the digits; repeating them in the gloss fails the number check",
+  "F1": "rejected: English description is itself cut off at source ('Far less for eu'); the full sentence with its baseline is in the body (segment 7)",
+  "F2": "rejected: the English has no gloss of spent here; meaning preserved",
+  "F3": "rejected: meaning preserved; same construction as the English, which also gives the baseline"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "6fce7319bf57cda1a0be54ca0ca455b56741223bce335fe8565dba994eef1498",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

@@ -1,8 +1,8 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "ja",
- "translation_sha256": "e566d7150334dd8f6b3e59b6b5221370a1b211c2540f1cbde8cce9b5b5bd0f6d",
- "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
+ "translation_sha256": "bd693cfe76ca3d09249c4876a132e3ba3965b8f013d73f023c4d083c451d6ac7",
+ "source_sha256": "ee6b39639d0e5ca36a7857ea9b4f98d82561a3904551d9167d3cd6dd0925981c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -104,5 +104,49 @@
  "could_not_verify": [
   "The complete currency comparison in segment 2: the supplied English ends at “Far less for eu”. Segment 8 supplies context but does not establish the intended ending of the standalone description."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: meaning preserved; the description is near the 110-character limit, so adding 'Bitcoin amounts' would break it",
+  "F2": "rejected: English source text itself is cut off at source (it ends 'Far less for eu'), so there is no complete sentence to translate; the Japanese stops at the last complete English sentence",
+  "F3": "rejected: 約十分ごとに加えられる modifies the block in the Japanese as in the English; wording preference",
+  "F4": "rejected: 使われる is explained in the answer text on this page; the definition follows the English 'waiting to be spent'; wording preference",
+  "F5": "rejected: その上下の金額 renders 'the amounts just above and below'; 2.7 and the other figures are unchanged; wording preference",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "e566d7150334dd8f6b3e59b6b5221370a1b211c2540f1cbde8cce9b5b5bd0f6d",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    9,
+    12,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "e8db03bb564136d0a02c066027970c2467718980ef42e58f8ecbd950054673e8",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    9,
+    12,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "1e2e916f7e003caf517ca03bc3765c11e037b1f71cb617482b00b173dc1bfcb5",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

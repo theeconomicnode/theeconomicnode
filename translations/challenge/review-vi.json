@@ -1,7 +1,7 @@
 {
  "page": "/challenge/",
  "lang": "vi",
- "translation_sha256": "cb5c8394ac0af22bfa9da94c58dc9335ec169b6c0bb2710c4daf09731648cc4b",
+ "translation_sha256": "ea8374849824c56737f21ae1e1a91c74a86f6e4fad29a2e93d263b45d3a05e0c",
  "source_sha256": "aa42ed31a7b0130e3ea58c06ebf68a763efd8cb6f9263769457cf84d5e1e2b00",
  "round": 1,
  "reviewer": "openai",
@@ -97,5 +97,27 @@
  "could_not_verify": [
   "Segment 16: The context favors reading “volume” as the number of submissions, but the English does not establish whether it also means the loudness or intensity of objections."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: wording preference; 'phản bác' is the title word for 'challenge' (glossary: ý kiến phản bác) and the short title keeps the title limit.",
+  "F2": "rejected: 'bản tái lập', 'kết quả mâu thuẫn' and 'hiệu chỉnh' keep English replication, contradictory result and correction; extra words risk the 160-character description limit.",
+  "F3": "rejected: repeat of F1.",
+  "F4": "rejected: 'mọi thư' means every message in ordinary Vietnamese; wording preference.",
+  "F5": "rejected: repeat of F2; terms keep the English meaning.",
+  "F7": "rejected: 'phản bác chúng tôi' matches 'challenge us'; the same bold sentence goes on to cover questions and single numbers.",
+  "F9": "rejected: 'không phải số lượng' = not volume, as in English; wording preference.",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "cb5c8394ac0af22bfa9da94c58dc9335ec169b6c0bb2710c4daf09731648cc4b",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    9,
+    15
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

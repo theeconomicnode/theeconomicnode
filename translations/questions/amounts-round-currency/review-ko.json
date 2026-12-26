@@ -1,8 +1,8 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "ko",
- "translation_sha256": "89ff0155da5ab93337ed7ceacad946dc0037bcca3ec42ce8f3520beafe006089",
- "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
+ "translation_sha256": "44a4716bac0f35e92795f8234105f2073ef04717dbcfb107ecefe8af83bed00b",
+ "source_sha256": "ee6b39639d0e5ca36a7857ea9b4f98d82561a3904551d9167d3cd6dd0925981c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -76,5 +76,34 @@
  "could_not_verify": [
   "The exact ending and currency list of the English description in segment 2, which is cut off at “Far less for eu.”"
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: the English description is itself cut off at source (\"Far less for eu\"); the Korean description completes the same sentence as segment 8, so there is nothing to restore (reported in the PR)",
+  "F5": "rejected: \"어느 것인지 알 수 없으므로\" renders \"cannot tell which ones\" and the sentence already states the study does not say most people use dollars; meaning preserved",
+  "F6": "rejected: adding \"$50\" to the bracketed title would repeat a figure the English segment carries once (number check fails); the English link text keeps it",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "89ff0155da5ab93337ed7ceacad946dc0037bcca3ec42ce8f3520beafe006089",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    8,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "397ba4adcea76224bc1e9a5b3df69cb53d6d726a4dbe7311acaced60778bcc79",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

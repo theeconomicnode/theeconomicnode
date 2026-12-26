@@ -1,8 +1,8 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "ko",
- "translation_sha256": "12a9b84fa5fdc7ff71ebacb9255877f08dafc7ca75c32c0aff902ccb57772b66",
- "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
+ "translation_sha256": "07cf5d695cbb09ed290a92cf8122fc2fb5124e40f1d2c671a6f314f2139838f0",
+ "source_sha256": "63328edf3fc2fc846065ab5d4309e1b2cca3b73f4b5209c411ecc7f9b7810727",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -84,5 +84,33 @@
   "Segment 2: The English description ends mid-sentence at “That shows where”. The Korean omits that fragment, and the intended ending cannot be checked without the complete English.",
   "Segment 8: The supplied material does not establish whether the tests were performed in advance or specified in advance."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"지출(다른 곳으로 옮겨짐)\" is the page's first-use gloss for the glossary term spent and renders \"waiting to be spent\"; wording preference",
+  "F3": "rejected: \"큰 보유자\" renders \"large holders\" as in the English; meaning preserved",
+  "F4": "rejected: \"누구의 돈이 어떤 수수료를 냈는지 말할 수 없습니다\" renders \"cannot say whose money paid any fee\"; meaning preserved",
+  "F5": "rejected: \"수수료가 어디에 떨어지는지\" renders \"where fees fall\" and \"작은 보유자\" renders \"small holders\", followed by the limit that this is not small holders paying more; meaning preserved",
+  "F6": "rejected: \"수수료는 코인이 지출될 때, 비트코인은 코인이 놓여 있는 동안 셉니다\" renders \"fees when coins are spent, bitcoin while coins sit\"; meaning preserved",
+  "F7": "rejected: the bracketed gloss mirrors the English title \"carry far more fees than value\" word for word; wording preference",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "12a9b84fa5fdc7ff71ebacb9255877f08dafc7ca75c32c0aff902ccb57772b66",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "446e1ba8124bf28c057b8b59edade8d668321780b3afd232874567994ba4d980",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

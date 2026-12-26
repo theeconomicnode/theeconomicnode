@@ -1,7 +1,7 @@
 {
  "page": "/reading-paths/",
  "lang": "id",
- "translation_sha256": "c783540e75bc6530180d5d6df7f3e133b347947648dde4e267a0491095d7fd76",
+ "translation_sha256": "1bdd76a62d16b11fe9f5bca1b30dc6315b2e0509656b9d0ab578699ad9581d0e",
  "source_sha256": "4f025b55e4efb0a5e47c0d72a8edf8a1dd80c4e7785ba8f990b1df22fe12f2ba",
  "round": 1,
  "reviewer": "openai",
@@ -119,7 +119,20 @@
   "Whether the Indonesian tooltip text in segments 13–15 is applied to the rendered buttons; the HTML in segment 12 retains the English title attributes.",
   "Whether the bracketed Indonesian study titles match the titles on the linked Indonesian pages, which were not supplied."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: restoring 'see what our studies found' makes the description 195 characters, over the 160 limit",
+  "F3": "rejected: 'koin kecil (di bawah $100)' mirrors the English; coin is glossed at first use on the page and the $100 cutoff is kept as written",
+  "F4": "rejected: the number check counts digits across the whole segment and the English title already carries 2014-25 once, so repeating the years in the gloss makes the digits differ",
+  "F5": "rejected: the gloss 'lebih sering atau lebih jarang dibelanjakan' matches the study's own published Indonesian title (lebih sering atau jarang dibelanjakan); changing one would make them differ",
+  "F7": "rejected: 'Di bawah $10.000 ... lebih sering jatuh pada angka dolar bulat' mirrors the English wording and keeps the number and cutoff; wording preference",
+  "F8": "rejected: the quoted fix does not match the segment; 'blok yang lebih lambat disertai biaya yang lebih tinggi' keeps 2016, 2024 and the finding, and mirrors the study title",
+  "F9": "rejected: 'menahan ruang' mirrors 'hold space back' and the hedge 'mungkin' is kept; meaning preserved",
+  "F10": "rejected: finding repeats F5 for a different title; the gloss of 'Bitcoin sometimes ran slow...' is correct and unrelated",
+  "F12": "rejected: 'waktu blok, atau waktu yang tertulis pada blok' already separates the two timings as the English does; the quoted text is not in the page",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "7a400f21cb20143da78ff7a93f1025ce2dd7cebe7a8813df44eab1d6d4c43ba2",
@@ -131,6 +144,17 @@
     63
    ],
    "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  },
+  {
+   "from_translation_sha256": "c783540e75bc6530180d5d6df7f3e133b347947648dde4e267a0491095d7fd76",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    10,
+    36,
+    53
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }
