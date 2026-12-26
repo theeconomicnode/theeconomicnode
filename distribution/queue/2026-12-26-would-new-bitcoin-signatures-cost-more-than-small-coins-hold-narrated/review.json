@@ -1,6 +1,6 @@
 {
  "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-narrated",
- "post_sha256": "611049e8f2baa53accf7f81656d452c0e2d472165207a2070e615a96b71adf0d",
+ "post_sha256": "dd1e38eafbb22608e81c06d73ea87c72ab41efd69fc14c363f35ad62fd1802a4",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-26",
@@ -8,52 +8,36 @@
  "source_sha256": "760be6a669fa1901df32d7b60c4b2efc2b1fd1412290d17c53b6c2e082eb8506",
  "source_sent": true,
  "reviewed_with": 3,
- "cost_usd": 0.019,
+ "cost_usd": 0.0177,
  "usage": {
-  "prompt_tokens": 28903,
-  "completion_tokens": 5612,
-  "total_tokens": 34515,
+  "prompt_tokens": 28896,
+  "completion_tokens": 4816,
+  "total_tokens": 33712,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4663,
+   "reasoning_tokens": 4149,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold: the title misdescribes the narration, and one claim is not established by the source.",
+ "verdict": "No critical findings. The description has one minor voice issue.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "YouTube video title",
-   "problem": "“Full study, read aloud” conflicts with the video alt text, which says the narration reads the top of the study.",
-   "fix": "Change “Full study, read aloud” to “Study finding, read aloud”."
-  },
-  {
-   "id": "F2",
-   "severity": "critical",
-   "rule": 1,
-   "where": "YouTube part 1",
-   "problem": "“None is in use” is not established by the study. It describes reference sizes and proposed designs, but does not establish that none is in use on Bitcoin.",
-   "fix": "Cut “None is in use.”"
-  },
-  {
-   "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "YouTube part 1",
-   "problem": "The finding gives three figures: “1 in 10”, “nearly half” and “0.002%”, rather than at most two.",
-   "fix": "Change “together they hold about 0.002% of all bitcoin” to “they hold almost no bitcoin”."
+   "problem": "The finding uses three figures: “1 in 10,” “nearly half,” and “0.002%.” The social voice calls for one or two.",
+   "fix": "Replace “Those coins are tiny: together they hold about 0.002% of all bitcoin” with “They hold almost no bitcoin.”"
   }
  ],
  "could_not_verify": [
-  "Whether the chart as shown retains its source, units and date."
+  "Whether the narration uses the study’s own words and the chart retains its source, units, date and caption; the video is not supplied."
  ],
  "responses": {}
 }
