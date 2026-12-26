@@ -15,6 +15,8 @@ Nothing is sent unless every one of these holds:
   4. Its scheduled time has passed and it has not expired (default 72 hours after the scheduled time), so switching
      on a platform later does not flood it with old posts. Mirrors (TikTok, Instagram, Threads, Facebook) are the
      exception: they catch up on older posts, oldest first, one at a time, MIRROR_GAP_HOURS apart.
+     On every other platform two different posts are never sent less than PLATFORM_GAP_MINUTES apart: the later one
+     waits for a later run (steady stream; founder, December 26, 2026).
   5. The platform's credentials are present (and for X, X_ENABLED is "true", since X charges per post).
   6. The state record (one file per post and platform, kept on the distribution-log branch) shows it was not sent.
 
@@ -34,6 +36,12 @@ MAX_ATTEMPTS = 3
 # new account from posting a backlog in one burst, each mirror gets at most one send per run and MIRROR_GAP_HOURS
 # between sends.
 MIRROR_GAP_HOURS = 2   # was 3 (founder, Dec 16); 2 since Dec 19 so three staggered posts a day (9:45, 12:30, 16:00 NY) all mirror on time
+# Steady stream (founder, December 26, 2026: "all posts on same platform should have steady stream not two separate
+# posts same time"). Two different posts never go to the same platform closer together than this, whether two slots sit
+# close together or a late run catches up on several due posts. The later one waits for a later run; a thread's own
+# parts still go out together, as one post. 90 minutes keeps the three daily slots (9:45 AM, 12:30 PM, 4 PM New York)
+# on time and moves only a post booked within 90 minutes of another.
+PLATFORM_GAP_MINUTES = 90
 BACKFILL_REASON = 'expired before the platform was switched on'
 PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
 REWRITE_MAP = os.path.join('distribution', 'history-rewrite-map.tsv')
@@ -198,6 +206,7 @@ def main(argv):
     ok &= publish_profile(state, dry, enabled)
 
     last_mirror = mirror_last_sent(state)
+    last_sent = platform_last_sent(state)
     # Deleted posts (distribution/retract.toml) are never sent again, not even to a mirror that was switched on later
     # (founder, Dec 16, 2026: delete and redo; the old text must never go out).
     import retract
@@ -281,6 +290,12 @@ def main(argv):
                 if wait:
                     log(f'[{post.id}] {p}: spacing mirror posts; next one after {wait:%Y-%m-%d %H:%M} UTC')
                     continue
+            else:
+                wait = platform_wait(last_sent.get(p), now)
+                if wait:
+                    log(f'[{post.id}] {p}: steady stream, another post went out less than {PLATFORM_GAP_MINUTES} minutes ago; '
+                        f'this one goes after {wait:%Y-%m-%d %H:%M} UTC')
+                    continue
             parts = q.mirror_parts(post, p) if p in q.MIRRORS else post.parts(p)
             if p == 'nostr' and post.data.get('video'):
                 # Nostr has no video upload: the note links the YouTube upload, so it waits until that is out.
@@ -297,6 +312,8 @@ def main(argv):
                 continue
             if p in q.MIRRORS:
                 last_mirror[p] = now
+            else:
+                last_sent[p] = now      # also in a dry run, so it shows what one real run would send
             if dry:
                 log(f'[{post.id}] {p}: would send {len(parts)} part(s)')
                 continue
@@ -359,6 +376,29 @@ def mirror_last_sent(state):
                 if p not in last or t > last[p]:
                     last[p] = t
     return last
+
+
+def platform_last_sent(state):
+    """{platform: time its latest post went out} for the platforms that are not mirrors, from the state records. The
+    'profile' record (bio and pin updates) is not a post and does not count."""
+    last = {}
+    root = os.path.join(state.root, 'posts')
+    for pid in (os.listdir(root) if os.path.isdir(root) else []):
+        for p in q.PLATFORMS:
+            rec = state.get(pid, p)
+            if rec and rec.get('status') in ('posted', 'partial') and rec.get('recorded_at'):
+                t = dt.datetime.fromisoformat(rec['recorded_at'])
+                if p not in last or t > last[p]:
+                    last[p] = t
+    return last
+
+
+def platform_wait(last, now):
+    """None when a platform may take another post now, else the time it may take the next one (PLATFORM_GAP_MINUTES)."""
+    if last is None:
+        return None
+    nxt = last + dt.timedelta(minutes=PLATFORM_GAP_MINUTES)
+    return nxt if nxt > now else None
 
 
 def mirror_wait(last, now):
