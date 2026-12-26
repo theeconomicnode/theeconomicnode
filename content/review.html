@@ -5,116 +5,7 @@
 <p>Bring us a question about Bitcoin’s economy. We investigate it using on-chain evidence and, where it is suitable and agreed in the scope, your own confidential data. We deliver an independent, written assessment of what the evidence shows, what it doesn’t, and why it matters. You can also bring a hypothesis, a claim or a proposed method for us to examine. The scope, fixed fee and delivery date are agreed in writing before work starts.</p>
 <h2>Who this is for</h2>
 <p>People and organizations who want independent, evidence-based answers about Bitcoin’s economy: traders, investors, funds, banks, companies, researchers, analysts and policymakers. We study on-chain activity. We do not give trading or investment recommendations.</p>
-<p class="rr-cta"><a class="btn" id="find-size-cta" href="mailto:research@theeconomicnode.com?subject=Work%20with%20The%20Economic%20Node">Ask us a question</a></p>
-<section class="sq" id="find-size" hidden aria-labelledby="sq-h"><h2 id="sq-h">Find the right size for your question</h2>
-<fieldset><legend>Which of these questions is closest to yours?</legend><p class="fitnote">They are examples, not a menu. Pick the nearest one and you can change the wording after.</p><div class="opts" id="g-ex"></div></fieldset>
-<div id="after"></div></section>
-<script>(function(){
-const SIZES={
- focused:{name:'Focused analysis',time:'Typically 2 to 3 business days',
-  desc:'One clearly defined question, answered with one stated method and a tightly bounded set of measures, described in a short method note. We deliver the result, its interpretation and limits, and the supporting code and data. A 30-minute call to go through the report is included if you want one.',
-  url:'/review/sample-focused/',
-  sq:'Miners as an industry seem to have an incentive to slow down before the difficulty reset. Do they, and if so, by how much?',
-  sf:'Across all miners, there was no slowdown big enough to matter. The study cannot say whether one miner or group did it.',
-  qs:[['Researcher','Do miners slow down before the difficulty reset?'],['Company','Were Bitcoin fees higher on weekdays than on weekends over the past two years?'],['Analyst','What share of all bitcoin has not moved in more than five years, and how has that share changed?']]},
- standard:{name:'Standard investigation',time:'Typically 4 to 5 business days',
-  desc:'One question that needs several analytical steps, comparisons across periods or groups, and sensitivity testing. A 30-minute call to go through the report is included if you want one.',
-  url:'/review/sample-standard/',
-  sq:'Are larger Bitcoin holdings secured with more complex key arrangements, and how is that changing over time?',
-  sf:'Mid-sized coins showed a lock naming several keys more often than tiny coins, in all three periods we compared. This cannot say who owns a coin or why it has that lock.',
-  qs:[['Company','Are larger Bitcoin coins more likely to use multi-key locks, and how has that changed?'],['Analyst','When Bitcoin\u2019s blocks (batches of payments) arrive more slowly, do fees rise in both busy and quiet periods?'],['Policymaker','Since 2020, have small transfers become a bigger or smaller part of all Bitcoin transfers?']]},
- complex:{name:'Complex investigation',time:'Typically 7 to 10 business days',
-  desc:'A question requiring substantial data preparation or reconstruction, several connected analytical stages, or more involved methods and testing. We agree the analytical approach, tests and deliverables in writing before work begins, and document the data work. A 30-minute call to go through the report is included if you want one.',
-  url:'/review/sample-complex/',
-  sq:'Do Bitcoin amounts line up more closely with round dollar values than with round values in other currencies?',
-  sf:'Yes, for smaller amounts: round dollar figures were more common than the amounts beside them, and much more than round euro, yen, pound or yuan figures. This is a pattern in amounts, not proof that anything was priced in dollars.',
-  qs:[['Researcher','Do Bitcoin amounts line up more closely with round dollar values than with round values in other currencies?'],['Fund','Bitcoin cuts the block subsidy (new bitcoin) paid to miners roughly every four years. In how many past years would fees have covered the next cut?'],['Builder','What kinds of transactions have filled Bitcoin\u2019s blocks since 2017, and which kinds paid the most to get in?']]}
-};
-const DATA={public:{l:'Only public Bitcoin data',d:'The public blockchain is enough.'},own:{l:'Public data plus my own data',d:'I have information the blockchain does not show.'},unsure:{l:'I\u2019m not sure',d:'Tell me what would help.'}};
-const SPEED={week:{l:'Within a week'},weeks:{l:'In a few weeks'},none:{l:'No fixed date'}};
-const KIND={invest:'Investigate a question',claim:'Test a claim or hypothesis',brief:'Research briefings'};
-function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function sizeCard(k,heading){
-  const z=SIZES[k];
-  return '<div class="rv"><div class="card tier"><div class="what"><p class="label">'+(heading||'The size that fits')+'</p><h3>'+z.name+' \u00b7 '+z.time.toLowerCase()+'</h3><p>'+z.desc+'</p>'
-  +'<p class="go" style="margin-top:12px"><span class="label" style="display:block">A past study like yours</span><em>\u201c'+esc(z.sq)+'\u201d</em><br>What it found: '+esc(z.sf)+'<br><a href="'+z.url+'">Read the sample report</a></p></div>'
-  +'<div class="qs"><p class="label">Example questions</p><ul>'+z.qs.map(q=>'<li><span class="who">'+q[0]+'</span>\u201c'+esc(q[1])+'\u201d</li>').join('')+'</ul></div></div></div>';
-}
-function threeSizes(){
-  return '<div class="three">'+['focused','standard','complex'].map(k=>'<div><b>'+SIZES[k].name+'</b>'+SIZES[k].time+'. '+SIZES[k].desc.split('. ')[0].replace(/\.$/,'')+'.</div>').join('')+'</div><p class="fitnote">Send us your question and we will reply by email.</p>';
-}
-function briefCard(){
-  return '<div class="rv"><div class="card"><p class="label">Research briefings</p><p>We explain the studies we have already published and how they fit together: what they show, what they do not, and why they matter. A briefing is an explanation, not a new investigation. It publishes nothing new.</p><p><a href="/research/">See the published studies</a></p></div></div>';
-}
-function dataNote(d){
-  if(d==='public')return '<p><b>Data.</b> Work that uses only public data, including the public blockchain, is published as commissioned research six months after delivery, and you are never named. If you use it publicly sooner, we publish it at once.</p>';
-  if(d==='own')return '<p><b>Data.</b> Work on your own confidential data stays private. We would agree separate terms with you in writing before you send anything, so please do not send data yet.</p>';
-  if(d==='unsure')return '<p><b>Data.</b> Tell us what you have, without sending it. If it is confidential, work on it stays private. We agree separate terms in writing before you send any data.</p>';
-  return '';
-}
-function speedNote(k,sp){
-  if(!sp)return '';
-  if(!k||!SIZES[k])return '<p><b>Timing.</b> Tell us your date. We agree the delivery date in writing before work starts.</p>';
-  if(sp==='week'&&k==='complex')return '<p><b>Timing.</b> This size is typically 7 to 10 business days, which is longer than one week. We agree the delivery date in writing before work starts.</p>';
-  return '<p><b>Timing.</b> '+SIZES[k].time+' for this size. We agree the delivery date in writing before work starts.</p>';
-}
-function contactBlock(summary,withLast){
-  SQ_PICKED=summary.picked||'';
-  return '<div class="contact">'+(summary.q?'<h3>Your message is ready to send</h3><p class="fitnote">Last step. Edit your question if you like, then send it from your own email.':'<h3>Send us your message</h3><p class="fitnote">Last step. Write your question, then send it from your own email.')+' We reply within 48 hours. Please do not include confidential data in this message.</p>'
-  +'<label for="sq-q">Your question, in your own words</label><textarea id="sq-q">'+esc(summary.q||'')+'</textarea>'
-  +'<p class="hint">'+(summary.picked==='Research briefing'?'We add that you want a research briefing to the message for you.':'We add what you picked, your data and your timing to the message for you.')+'</p>'
-  +'<p style="margin:14px 0 0"><a class="btn alt-mail" href="'+mailHref(summary)+'">Open in my email app</a> <button type="button" class="btn alt copy" onclick="sqCopy()">Copy message</button></p>'
-  +'<p class="hint">Or write to <a href="mailto:research@theeconomicnode.com">research@theeconomicnode.com</a> yourself.</p>'
-  +'<div class="sent" id="sq-sent" role="status" hidden></div></div>';
-}
-function mailHref(sm){
-  return 'mailto:research@theeconomicnode.com?subject='+encodeURIComponent('Work with The Economic Node: my question')+'&body='+encodeURIComponent(sqBody(sm));
-}
-var SQ_PICKED='';
-function sqNow(){
-  const sel=id=>{const x=document.getElementById(id);return x&&x.value&&x.selectedOptions?x.selectedOptions[0].text:''};
-  return {q:(document.getElementById('sq-q')||{}).value||'',picked:SQ_PICKED,data:sel('sq-d'),speed:sel('sq-s')};
-}
-function sqBody(sm){return 'My question:\n'+sm.q+'\n\nWhat I picked: '+(sm.picked||'-')+'\nData: '+(sm.data||'-')+'\nTiming: '+(sm.speed||'-')}
-async function sqCopy(){
-  const out=document.getElementById('sq-sent'),txt=sqBody(sqNow());
-  try{await navigator.clipboard.writeText(txt);out.textContent='Copied. Paste it into an email to research@theeconomicnode.com.'}
-  catch(_){const q=document.getElementById('sq-q');q.focus();q.select();out.textContent='Could not copy automatically. Select your question above, copy it, and email it to research@theeconomicnode.com.'}
-  out.hidden=false;
-}
-
-const EX=[];
-['focused','standard','complex'].forEach(k=>SIZES[k].qs.forEach(q=>EX.push({k:k,who:q[0],q:q[1]})));
-// interleave so the sizes are not grouped
-const order=[0,3,6,1,4,7,2,5,8];
-const list=order.map(n=>EX[n]);
-document.getElementById('g-ex').innerHTML=list.map((e,n)=>'<label class="opt"><input class="ro" type="radio" name="ex" value="'+n+'"><span class="who">'+e.who+'</span><em>\u201c'+esc(e.q)+'\u201d</em></label>').join('')
- +'<label class="opt"><input class="ro" type="radio" name="ex" value="brief"><b>I want help understanding published research</b><span>I\u2019d like the findings explained, not a new investigation.</span></label>'
- +'<label class="opt"><input class="ro" type="radio" name="ex" value="none"><b>None of these is close</b><span>I\u2019ll describe my question in my own words.</span></label>';
-let cur=null,data='',speed='';
-document.getElementById('g-ex').addEventListener('change',e=>{cur=e.target.value;draw()});
-function draw(){
-  const a=document.getElementById('after');
-  const none=cur==='none'||cur==='brief',brief=cur==='brief',ex=none?null:list[+cur];
-  let h='<h3 class="q" id="qh" tabindex="-1">'+(brief?'A research briefing fits what you asked for':none?'Here are the three sizes':'A question like that usually fits a '+SIZES[ex.k].name.toLowerCase())+'</h3>';
-  h+=brief?briefCard():none?threeSizes():sizeCard(ex.k,'The size that usually fits that kind of question')+'<p class="fitnote"><b>This is a starting point, not a quote.</b> The sample report shows the kind of work, not a promise of identical work. We agree the delivery date in writing before any work starts.</p>';
-  h+=(brief?'':'<div class="contact"><h3>Make it your own</h3><p class="fitnote">'+(none?'Write your question in your own words.':'Change the example into your question. Keep it as one question if you can.')+'</p>'
-   +'<label for="sq-d">How would the answer rely on data? <span class="opt-tag">(optional)</span></label><select id="sq-d"><option value="">Choose</option>'+Object.entries(DATA).map(([k,v])=>'<option value="'+k+'">'+v.l+'</option>').join('')+'</select>'
-   +'<label for="sq-s">How soon do you need it? <span class="opt-tag">(optional)</span></label><select id="sq-s"><option value="">Choose</option>'+Object.entries(SPEED).map(([k,v])=>'<option value="'+k+'">'+v.l+'</option>').join('')+'</select>'
-   +'<div id="notes"></div></div>');
-  h+=contactBlock({q:ex?ex.q:'',picked:brief?'Research briefing':ex?'Closest example ('+SIZES[ex.k].name+')':'None of the examples',data:'',speed:''});
-  a.innerHTML=h;
-  if(none){const t=document.getElementById('sq-q');t.value='';if(brief)t.placeholder='Which of our published findings would you like explained?';else t.placeholder='What do you want to know about Bitcoin\u2019s economy?'}
-  const upd=()=>{if(brief){const al=a.querySelector('.alt-mail');if(al)al.href=mailHref({q:document.getElementById('sq-q').value,picked:'Research briefing',data:'',speed:''});return}data=document.getElementById('sq-d').value;speed=document.getElementById('sq-s').value;
-    document.getElementById('notes').innerHTML=(data||speed)?'<div class="notes">'+dataNote(data)+speedNote(ex?ex.k:null,speed)+'</div>':'';
-    const al=a.querySelector('.alt-mail');if(al)al.href=mailHref({q:document.getElementById('sq-q').value,picked:ex?'Closest example ('+SIZES[ex.k].name+')':'None of the examples',data:data?DATA[data].l:'',speed:speed?SPEED[speed].l:''})};
-  if(!brief){document.getElementById('sq-d').onchange=upd;document.getElementById('sq-s').onchange=upd;}document.getElementById('sq-q').oninput=upd;
-  a.querySelector('#qh').focus({preventScroll:true});
-}
-window.sqCopy=sqCopy;
-var s=document.getElementById('find-size');s.hidden=false;
-var c=document.getElementById('find-size-cta');if(c){c.textContent='Find the right size';c.setAttribute('href','#find-size');}
-})();</script>
+<p class="rr-cta"><a class="btn" href="mailto:research@theeconomicnode.com?subject=Work%20with%20The%20Economic%20Node">Ask us a question</a></p>
 
 <h2>What we can do for you</h2>
 <div class="grid plain">
@@ -127,9 +18,9 @@ var c=document.getElementById('find-size-cta');if(c){c.textContent='Find the rig
 <h2 id="sizes">Sizes and prices</h2>
 <p>These are starting scopes for an original investigation. The final scope depends on the question and the data work. Larger or unusual projects, and work that uses confidential client data, are quoted separately. Nothing starts until we both sign the written scope, which records the fixed fee and the delivery date.</p>
 <div class="tiers">
-<div class="card tier"><div class="what"><p class="label">Focused analysis</p><h3>$1,000 · 2 to 3 business days</h3><p>One clearly defined question, answered with one stated method and a tightly bounded set of measures, described in a short method note. We deliver the result, its interpretation and limits, and the supporting code and data. A 30-minute call to go through the report is included if you want one.</p><p class="go"><a href="/review/sample-focused/">Read the sample report</a></p></div><div class="qs"><p class="label">Example questions</p><ul><li><span class="who">Researcher</span>“Do miners slow down before the difficulty reset?”</li><li><span class="who">Company</span>“Were Bitcoin fees higher on weekdays than on weekends over the past two years?”</li><li><span class="who">Analyst</span>“What share of all bitcoin has not moved in more than five years, and how has that share changed?”</li></ul></div></div>
-<div class="card tier std"><div class="what"><p class="label">Standard investigation</p><h3>$2,500 · 4 to 5 business days</h3><p>One question that needs several analytical steps, comparisons across periods or groups, and sensitivity testing. A 30-minute call to go through the report is included if you want one.</p><p class="go"><a href="/review/sample-standard/">Read the sample report</a></p></div><div class="qs"><p class="label">Example questions</p><ul><li><span class="who">Company</span>“Are larger Bitcoin coins more likely to use multi-key locks, and how has that changed?”</li><li><span class="who">Analyst</span>“When Bitcoin’s blocks (batches of payments) arrive more slowly, do fees rise in both busy and quiet periods?”</li><li><span class="who">Policymaker</span>“Since 2020, have small transfers become a bigger or smaller part of all Bitcoin transfers?”</li></ul></div></div>
-<div class="card tier"><div class="what"><p class="label">Complex investigation</p><h3>From $5,000 · 7 to 10 business days</h3><p>A question requiring substantial data preparation or reconstruction, several connected analytical stages, or more involved methods and testing. We agree the analytical approach, tests and deliverables in writing before work begins, and document the data work. A 30-minute call to go through the report is included if you want one.</p><p class="go"><a href="/review/sample-complex/">Read the sample report</a></p></div><div class="qs"><p class="label">Example questions</p><ul><li><span class="who">Researcher</span>“Do Bitcoin amounts line up more closely with round dollar values than with round values in other currencies?”</li><li><span class="who">Fund</span>“Bitcoin cuts the block subsidy (new bitcoin) paid to miners roughly every four years. In how many past years would fees have covered the next cut?”</li><li><span class="who">Builder</span>“What kinds of transactions have filled Bitcoin’s blocks since 2017, and which kinds paid the most to get in?”</li></ul></div></div>
+<div class="card tier"><div class="what"><p class="label">Focused analysis</p><h3>$1,000 · 2 to 3 business days</h3><p>One clearly defined question, answered with established methods and a tightly bounded set of measures. We deliver the result, its interpretation and limits, and the supporting code and data. Includes a 30-minute call.</p><p class="go"><a href="/review/sample-focused/">Read the sample report</a></p></div><div class="qs"><p class="label">Example questions</p><ul><li><span class="who">Researcher</span>“Do miners slow down before the difficulty reset?”</li><li><span class="who">Company</span>“Were Bitcoin fees higher on weekdays than on weekends over the past two years?”</li><li><span class="who">Analyst</span>“What share of all bitcoin has not moved in more than five years, and how has that share changed?”</li></ul></div></div>
+<div class="card tier std"><div class="what"><p class="label">Standard investigation</p><h3>$2,500 · 4 to 5 business days</h3><p>One question that needs several analytical steps, comparisons across periods or groups, and sensitivity testing. Includes a 30-minute call.</p><p class="go"><a href="/review/sample-standard/">Read the sample report</a></p></div><div class="qs"><p class="label">Example questions</p><ul><li><span class="who">Company</span>“Are larger Bitcoin coins more likely to use multi-key locks, and how has that changed?”</li><li><span class="who">Analyst</span>“When Bitcoin’s blocks (batches of payments) arrive more slowly, do fees rise in both busy and quiet periods?”</li><li><span class="who">Policymaker</span>“Since 2020, have small transfers become a bigger or smaller part of all Bitcoin transfers?”</li></ul></div></div>
+<div class="card tier"><div class="what"><p class="label">Complex investigation</p><h3>From $5,000 · 7 to 10 business days</h3><p>A question requiring substantial data preparation or reconstruction, several connected analytical stages, or more involved methods and testing. We agree the analytical approach, tests and deliverables in writing before work begins, and document the data work. Includes a 30-minute call.</p><p class="go"><a href="/review/sample-complex/">Read the sample report</a></p></div><div class="qs"><p class="label">Example questions</p><ul><li><span class="who">Researcher</span>“Do Bitcoin amounts line up more closely with round dollar values than with round values in other currencies?”</li><li><span class="who">Fund</span>“Bitcoin cuts the reward for mining every four years. In how many past years would fees have covered the next cut?”</li><li><span class="who">Builder</span>“What kinds of transactions have filled Bitcoin’s blocks since 2017, and which kinds paid the most to get in?”</li></ul></div></div>
 </div>
 <h2>See what an investigation delivers</h2>
 <div class="card">
