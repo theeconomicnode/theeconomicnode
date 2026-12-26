@@ -137,15 +137,15 @@ class Levels(unittest.TestCase):
     def test_levels_by_kind(self):
         self.assertEqual(st.level('post', 6, 5, 0), 'pass')
         self.assertEqual(st.level('post', 6, 4, 0), 'floor')
-        self.assertEqual(st.level('post', 6, 4, 1), 'fail'); self.assertEqual(st.level('post', 6, 3, 0), 'fail')
+        self.assertEqual(st.level('post', 6, 4, 1), 'fail'); self.assertEqual(st.level('post', 6, 3, 0), 'defendable'); self.assertEqual(st.level('post', 6, 3, 1), 'fail')
         self.assertEqual(st.level('chart_title', 6, 4, 0), 'fail'); self.assertEqual(st.level('chart_title', 6, 5, 1), 'pass')
         self.assertEqual(st.level('chart_title', 6, 5, 2), 'fail')
-        self.assertEqual(st.level('chart_caption', 6, 4, 0), 'borderline'); self.assertEqual(st.level('chart_caption', 6, 3, 0), 'fail')
+        self.assertEqual(st.level('chart_caption', 6, 4, 0), 'borderline'); self.assertEqual(st.level('chart_caption', 6, 3, 0), 'defendable'); self.assertEqual(st.level('chart_alt', 6, 0, 0), 'defendable'); self.assertEqual(st.level('chart_alt', 6, 3, 1), 'fail'); self.assertEqual(st.level('chart_caption', 5, 3, 0), 'fail')
         self.assertEqual(st.level('study_finding', 6, 6, 1), 'borderline'); self.assertEqual(st.level('study_finding', 6, 6, 2), 'fail')
-        self.assertEqual(st.level('study_finding', 5, 5, 0), 'fail')
+        self.assertEqual(st.level('study_finding', 5, 5, 0), 'fail'); self.assertEqual(st.level('study_finding', 6, 3, 0), 'fail'); self.assertEqual(st.level('study_title', 6, 3, 0), 'fail')   # titles and findings stay strict
 
     def test_record_ok_blocks_only_fail(self):
-        for lv, ok in (('pass', True), ('floor', True), ('borderline', True), ('fail', False)):
+        for lv, ok in (('pass', True), ('floor', True), ('defendable', True), ('borderline', True), ('fail', False)):
             self.assertEqual(cg.record_ok({'level': lv, 'passed': lv == 'pass'}), ok)
         self.assertTrue(cg.record_ok({'passed': True})); self.assertFalse(cg.record_ok({'passed': False}))
 
@@ -155,6 +155,24 @@ class Levels(unittest.TestCase):
         recs = {si.sha(si.clean(spec[0]['variants'][0])): {'level': 'floor', 'readers_ok': 4, 'would_misread': 0},
                 si.sha(si.clean(spec[0]['variants'][1])): {'level': 'pass', 'readers_ok': 5, 'would_misread': 0, 'passed': True}}
         self.assertEqual(v.choose(spec, recs)[0]['variant'], 2)
+
+
+class QuestionLineFloor(unittest.TestCase):
+    """Founder, Dec 24, 2026: an answer page's question line may sit below the pass mark (level floor, flagged) while its card and page pass."""
+    def test_level_is_floor_not_fail(self):
+        self.assertEqual(st.level('answer_ask', 6, 1, 5), 'floor')
+        self.assertEqual(st.level('answer_ask', 6, 5, 1), 'pass')
+        self.assertEqual(st.level('answer_ask', 6, 0, 6), 'fail')
+        self.assertEqual(st.level('study_reader_question', 6, 1, 5), 'fail')   # a study's reader question stays strict
+
+    def test_floor_needs_card_and_page_ok(self):
+        mk = lambda k: {'id': f'q-x:{k}', 'kind': {'ask': 'answer_ask', 'card': 'answer_part', 'page': 'answer_page'}[k], 'text': k, 'sha256': si.sha(k)}
+        items = [mk('ask'), mk('card'), mk('page')]
+        ok = lambda lvl: {'passed': lvl == 'pass', 'level': lvl, 'readers_ok': 5, 'n': 6}
+        recs = {si.sha('ask'): ok('floor'), si.sha('card'): ok('pass'), si.sha('page'): ok('borderline')}
+        self.assertEqual(cg.status(items, recs)[1], [])
+        recs[si.sha('page')] = ok('fail')
+        self.assertEqual([i['id'] for i in cg.status(items, recs)[1]], ['q-x:ask', 'q-x:page'])
 
 
 if __name__ == '__main__':

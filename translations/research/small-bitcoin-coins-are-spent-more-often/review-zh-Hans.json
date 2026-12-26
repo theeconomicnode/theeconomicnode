@@ -1,7 +1,7 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "zh-Hans",
- "translation_sha256": "34bd045713e41cc30e471eac3bb9d3a81ac83e08a67ca9fb80ed5e77d54ffc76",
+ "translation_sha256": "bbb254d9ba55cd790bdd3ed3d7b5d96f5b98ee8599ab664d7780632d0686bb31",
  "source_sha256": "3b7dea90d8f3262c28e6789a3f22c646ca0e1bd8ef87658e8f2dd1c7e8f7bbfd",
  "round": 4,
  "reviewer": "openai",
@@ -112,7 +112,19 @@
   "In segments 270 and 278, “jumps by ten” could mean an increase of ten units or a tenfold increase. The Chinese chooses a tenfold increase, but no chart or axis tick labels were supplied to verify that reading.",
   "The excerpts do not establish where the glossary terms first appear on the full page, so page-level first-use glosses could not be verified."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: number check: the English link text \"In 2014–25, big coins were spent more, but less so lately\" already carries the years, so repeating 2014–25 in the Chinese gloss doubles the digits and the check fails; the gloss keeps the claim without digits",
+  "F2": "rejected: the English asks whether \"the rise in how much the smallest coin sizes move\" is the same change, and 在链上转移得更多 says the smallest size groups moved more, so the meaning is the same",
+  "F3": "rejected: number check: the English link text \"In 2014–25, big coins were spent more, but less so lately\" already carries the years, so repeating 2014–25 in the Chinese gloss doubles the digits and the check fails; the gloss keeps the claim without digits",
+  "F4": "rejected: \"cohort tables\" is rendered 队列表, the usual term for cohort tables, and the English does not say the outputs were regrouped differently",
+  "F5": "rejected: the English \"a separate result\" counted coin by coin is rendered 单独的计数结果, which keeps the separate count; the suggested 另行 wording is a style preference",
+  "F6": "rejected: the English says \"the larger of the other two\" and 另外两组中较大的一组 repeats that wording; any ambiguity is already in the source sentence",
+  "F7": "rejected: the English says \"We chose that bar after we had seen rough estimates, so this was not a blind prediction\" and the Chinese keeps both the rough-estimates disclosure and the not-blind conclusion",
+  "F9": "rejected: the alt text says \"share of value spent in a year\" and 被花费的比例 renders it; 花费 is glossed as moved, not paid, at first use on the page",
+  "F10": "rejected: same alt text, \"share of value spent in a year\" is rendered 每年被花费的比例 and the page already glosses 花费 as moved; repeating it per figure is a wording preference",
+  "F11": "rejected: the caption opens \"Bitcoin made in earlier years was spent less often lately than in 2016–17\" and the Chinese matches it; 花费 is glossed as moved earlier on the page",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
  "scope_segments": [
   101,
   105,
@@ -134,6 +146,24 @@
     201
    ],
    "reason": "Added a sentence: the H3 bound also moves with the random draws"
+  },
+  {
+   "from_translation_sha256": "34bd045713e41cc30e471eac3bb9d3a81ac83e08a67ca9fb80ed5e77d54ffc76",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    201
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "bbb254d9ba55cd790bdd3ed3d7b5d96f5b98ee8599ab664d7780632d0686bb31",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    201
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }

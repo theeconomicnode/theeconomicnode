@@ -1,0 +1,117 @@
+{
+ "page": "/questions/small-coins-fees/",
+ "lang": "hi",
+ "translation_sha256": "73631ec23036c1bc312ad4141abe1fe699253e11cefcdb120c4a8b1619fbbc29",
+ "source_sha256": "63328edf3fc2fc846065ab5d4309e1b2cca3b73f4b5209c411ecc7f9b7810727",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 53164,
+ "tokens_in": 11983,
+ "tokens_out": 5565,
+ "cost_usd": 0.0398,
+ "usage": {
+  "prompt_tokens": 11983,
+  "completion_tokens": 5565,
+  "total_tokens": 17548,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4500,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi must distinguish fees assigned to coins in the analysis from fees actually paid or borne. The complete English description is also needed to finish its translation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“सिक्कों के हिस्से Bitcoin के लगभग 57% शुल्क आए” can read as fees received by the coins. The English reports an allocation made in the analysis, not who received or paid the fees.",
+   "fix": "विश्लेषण में, 2025 के लिए Bitcoin के कुल शुल्क का लगभग 57% उन सिक्कों (बिटकॉइन के अलग-अलग टुकड़ों) को आवंटित किया गया जिनमें 0.01 बिटकॉइन से कम था। उस साल कुल बिटकॉइन में उन सिक्कों का हिस्सा आधे प्रतिशत से कम था।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“खर्च होने का इंतज़ार करता है” does not give the required first-use gloss. A Hindi reader can take “खर्च होना” to mean making a purchase rather than moving bitcoin on the chain.",
+   "fix": "सिक्का बिटकॉइन का एक अलग टुकड़ा है, जो अभी खर्च नहीं हुआ है (यहाँ ‘खर्च होना’ यानी चेन (ब्लॉकचेन) पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो)।"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“पहले से तय पाँच वर्षों” says that the five years were selected in advance. The English attaches “in advance” to “tested”; it does not explicitly say that the years were selected in advance.",
+   "fix": "पहले से जाँचे गए पाँच वर्षों में से हर एक के लिए, हर शुल्क को उन सिक्कों के मूल्य के अनुपात में बाँटा गया जो उस लेनदेन में खर्च हुए थे।"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“सिक्कों के हिस्से … शुल्क आए” can suggest fees received rather than fees assigned. Both percentages are shares of fees allocated to the specified coins.",
+   "fix": "2018 में कुल शुल्क का लगभग 16% और 2025 में लगभग 57% उन सिक्कों को आवंटित किया गया जिनमें 0.01 बिटकॉइन से कम था।"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“शुल्क कहाँ सौंपे गए” suggests that the fees were handed over somewhere. The limitation distinguishes how fees were allocated in the analysis from who actually bore them.",
+   "fix": "शुल्क एक लेनदेन का होता है, इसलिए उसे सिक्कों के मूल्य के अनुपात में बाँटने से पता चलता है कि हिसाब में शुल्क का कौन-सा हिस्सा किन सिक्कों को आवंटित हुआ, न कि शुल्क का भार किसने उठाया।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“सिक्के के आकार के हिसाब से शुल्क कहाँ पड़ते हैं” can read as where fees are actually levied, and “आकार” can suggest physical size. The sentence is about how the analysis allocates fees according to how much bitcoin is in each coin.",
+   "fix": "इसे सिक्कों में बिटकॉइन की मात्रा के हिसाब से शुल्क के बँटवारे के तौर पर समझें, न कि इस निष्कर्ष के तौर पर कि छोटे धारकों ने ज़्यादा शुल्क चुकाया।"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“छोटे सिक्के मूल्य से कहीं ज़्यादा शुल्क उठाते हैं” makes the coins bear the fees and can imply that the fees exceed the coins’ value in absolute terms. The comparison is between the share of total fees assigned to small coins and their share of total bitcoin.",
+   "fix": "[Bitcoin के कुल शुल्क का छोटे सिक्कों को आवंटित हिस्सा कुल बिटकॉइन में उनके हिस्से से कहीं ज़्यादा है]"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English description ends mid-sentence at “That shows where”, and the Hindi omits that fragment. The rest of the English sentence is needed to translate and verify it.",
+  "Segment 8: The supplied text does not resolve whether “five years tested in advance” means earlier testing or advance selection of the years to be tested. The proposed fix follows the literal wording."
+ ],
+ "responses": {
+  "F2": "rejected: meaning preserved; the Hindi follows the English definition \"one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
+  "F5": "rejected: meaning preserved; \"शुल्क कहाँ सौंपे गए\" renders the English \"where fees were assigned\", and the same sentence says it is not who bore them",
+  "F6": "rejected: meaning preserved; \"सिक्के के आकार के हिसाब से शुल्क कहाँ पड़ते हैं\" renders \"where fees fall by coin size\" and \"not as small holders paying more\" is kept",
+  "F7": "rejected: meaning preserved; the bracketed Hindi mirrors the English title of the cited study, and the study's body carries the share comparison",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "dc907eb1020d7e3b4ddd16bf4fcaa80c43a06d44836ae9d88a8c45a509520b01",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "943a74fe90a3b0fc9f67fccc1f75c2f49fe369ceeffea4f3fae6fb3271c8bd0b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

@@ -1,0 +1,1506 @@
+{
+ "lang": "tr",
+ "source": "/data/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Data",
+   "tr": "Veri kümeleri"
+  },
+  {
+   "kind": "description",
+   "en": "Free CC0 Bitcoin economics datasets for economics and statistics classes: each with its question, every column explained, and Python and R code.",
+   "tr": "Ekonomi ve istatistik dersleri için ücretsiz CC0 Bitcoin ekonomisi veri kümeleri: her biri sorusuyla, her sütunun açıklamasıyla ve Python ile R koduyla."
+  },
+  {
+   "kind": "text",
+   "en": "Data for teaching and research",
+   "tr": "Öğretim ve araştırma için veri"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's numbers are here to download for free. Each set answers one plain question about Bitcoin, with every column explained.",
+   "tr": "Her çalışmanın sayıları ücretsiz indirilmek üzere burada. Her veri kümesi Bitcoin hakkında tek bir sade soruyu yanıtlar ve her sütun açıklanır."
+  },
+  {
+   "kind": "text",
+   "en": "All of it is <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>: use it in lectures, assignments, exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.",
+   "tr": "Hepsi <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>: ders, ödev, sınav ve ders kitaplarında sormadan kullanın. Çalışmaya bağlantı verilmesi makbuldür ancak zorunlu değildir. Dosyalar herkese açık Bitcoin blokzincirinden oluşturulmuş toplulaştırılmış verilerdir; çalışma sayfası her birinin nasıl oluşturulduğunu ve neyi göstermediğini açıklar."
+  },
+  {
+   "kind": "text",
+   "en": "For programs: <a href=\"/data/index.json\">data API</a> (JSON, CSV, a machine-readable description of every file per study (<code>datapackage.json</code>), no key) and the <a href=\"https://pypi.org/project/theeconomicnode/\">Python package</a>. For AI assistants: <a href=\"/ai/\">connect your AI tool</a> to search our studies and read this data.",
+   "tr": "Programlar için: <a href=\"/data/index.json\">veri API'si</a> (JSON, CSV, çalışma başına her dosyanın makine tarafından okunabilir açıklaması (<code>datapackage.json</code>), anahtarsız) ve <a href=\"https://pypi.org/project/theeconomicnode/\">Python paketi</a>. Yapay zekâ asistanları için: çalışmalarımızda arama yapmak ve bu veriyi okumak üzere <a href=\"/ai/\">yapay zekâ aracınızı bağlayın</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Every study package is signed. <a href=\"/verify/\">How to check a file came from us</a>.",
+   "tr": "Her çalışma paketi imzalıdır. <a href=\"/verify/\">Bir dosyanın bizden geldiği nasıl kontrol edilir</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Yeni Bitcoin imzaları, küçücük coin'lerin içerdiğinden daha pahalıya mal olur mu?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Would new Bitcoin signatures make a small coin cost more to add to a transaction than it holds?",
+   "tr": "<strong>Soru.</strong> Yeni Bitcoin imzaları, küçük bir coin'i bir işleme eklemeyi, o coin'in içerdiğinden daha pahalı hale getirir mi?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Coins (unspent transaction outputs) by output type and value band, each priced at a fixed fee for one more input; recorded output amounts by shape and band",
+   "tr": "<strong>Ölçülen.</strong> Coin'ler (harcanmamış işlem çıktıları), çıktı türüne ve değer bandına göre; her biri bir girdi daha eklemek için sabit bir ücretle fiyatlanır; kayıtlı çıktı tutarları biçime ve banda göre"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> December 10, 2025 to December 10, 2026 (recorded amounts); coin set on December 10, 2026",
+   "tr": "<strong>Dönem.</strong> 10 Aralık 2025 ile 10 Aralık 2026 arası (kayıtlı tutarlar); coin kümesi 10 Aralık 2026 tarihli"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/pay_hist.csv\"><code>pay_hist.csv</code></a>, 857 rows, 5 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/pay_hist.csv\"><code>pay_hist.csv</code></a>, 857 satır, 5 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>shape</code>",
+   "tr": "<code>shape</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_lo_sats</code>",
+   "tr": "<code>band_lo_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_hi_sats</code>",
+   "tr": "<code>band_hi_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats</code>",
+   "tr": "<code>sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_A.csv\"><code>utxo_hist_A.csv</code></a>, 1,381 rows, 5 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_A.csv\"><code>utxo_hist_A.csv</code></a>, 1.381 satır, 5 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>type</code>",
+   "tr": "<code>type</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_lo_sats</code>",
+   "tr": "<code>band_lo_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_hi_sats</code>",
+   "tr": "<code>band_hi_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats</code>",
+   "tr": "<code>sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_B.csv\"><code>utxo_hist_B.csv</code></a>, 1,374 rows, 5 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_B.csv\"><code>utxo_hist_B.csv</code></a>, 1.374 satır, 5 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>type</code>",
+   "tr": "<code>type</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_lo_sats</code>",
+   "tr": "<code>band_lo_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_hi_sats</code>",
+   "tr": "<code>band_hi_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats</code>",
+   "tr": "<code>sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/fee_rate_bands.csv\"><code>fee_rate_bands.csv</code></a>, 147 rows, 4 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/fee_rate_bands.csv\"><code>fee_rate_bands.csv</code></a>, 147 satır, 4 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>vbytes</code>",
+   "tr": "<code>vbytes</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Çalışmadan açık sorular</strong>, öğrencilerin daha ileri götürmesi için:"
+  },
+  {
+   "kind": "text",
+   "en": "If transactions carried bigger signatures, how would fees and the way transactions are built respond?",
+   "tr": "İşlemler daha büyük imzalar taşısaydı, ücretler ve işlemlerin oluşturulma biçimi buna nasıl tepki verirdi?"
+  },
+  {
+   "kind": "text",
+   "en": "What would moving old coins into new signatures cost, coin by coin, as a one-time cost?",
+   "tr": "Eski coin'leri yeni imzalara taşımak, coin başına tek seferlik bir maliyet olarak neye mal olurdu?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Hugging Face</a>. Column notes: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/README.md\">data README</a>. All files: <a href=\"/data/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/v1/index.json\">data API</a>.",
+   "tr": "Ayrıca <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Kaggle</a>'da (çalışmanın grafiklerini yeniden üreten bir not defteriyle) ve <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Hugging Face</a>'te. Sütun notları: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/README.md\">veri README</a>. Tüm dosyalar: <a href=\"/data/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/v1/index.json\">veri API'si</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Bitcoin'de küçük coin'ler değerlerinden çok daha fazla ücret taşır]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> On Bitcoin, do coins under 0.01 bitcoin carry more than their share of fees?",
+   "tr": "<strong>Soru.</strong> Bitcoin'de 0,01 bitcoin'in altındaki coin'ler, ücretlerden paylarından fazlasını taşır mı?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Coins (spent transaction outputs), by value band, with each fee split across the coins its transaction spends in proportion to value; one ratio per calendar year",
+   "tr": "<strong>Ölçülen.</strong> Coin'ler (harcanmış işlem çıktıları), değer bandına göre; her ücret, işleminin harcadığı coin'lere değerle orantılı olarak bölünmüştür; takvim yılı başına bir oran"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> January 1, 2015 to December 20, 2026",
+   "tr": "<strong>Dönem.</strong> 1 Ocak 2015 ile 20 Aralık 2026 arası"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/shares_by_year.csv\"><code>shares_by_year.csv</code></a>, 12 rows, 6 columns",
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/shares_by_year.csv\"><code>shares_by_year.csv</code></a>, 12 satır, 6 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>primary_test_year</code>",
+   "tr": "<code>primary_test_year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>held_share_pct_coins_under_0.01_btc</code>",
+   "tr": "<code>held_share_pct_coins_under_0.01_btc</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee_share_pct_coins_under_0.01_btc</code>",
+   "tr": "<code>fee_share_pct_coins_under_0.01_btc</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>R</code>",
+   "tr": "<code>R</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>fees_share_of_miner_pay_pct</code>",
+   "tr": "<code>fees_share_of_miner_pay_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Çalışmadan açık sorular</strong>, öğrencilerin daha ileri götürmesi için:"
+  },
+  {
+   "kind": "text",
+   "en": "On Bitcoin, how many fees on small coins come from one payment that pays many receivers at once?",
+   "tr": "Bitcoin'de, küçük coin'lerin ücretlerinin ne kadarı, aynı anda birçok alıcıya ödeme yapan tek bir ödemeden gelir?"
+  },
+  {
+   "kind": "text",
+   "en": "As the new bitcoin issued to miners keeps shrinking, does the share of fees assigned to small coins rise or fall?",
+   "tr": "Madencilere ihraç edilen yeni bitcoin küçülmeye devam ettikçe, küçük coin'lere atfedilen ücret payı artar mı, azalır mı?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Hugging Face</a>. Column notes: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/README.md\">data README</a>. All files: <a href=\"/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/index.json\">data API</a>.",
+   "tr": "Ayrıca <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Kaggle</a>'da (çalışmanın grafiklerini yeniden üreten bir not defteriyle) ve <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Hugging Face</a>'te. Sütun notları: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/README.md\">veri README</a>. Tüm dosyalar: <a href=\"/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/index.json\">veri API'si</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [Daha büyük Bitcoin coin'lerinin kilitlerinde daha fazla anahtar var mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Do bigger Bitcoin coins more often have a lock that names several keys?",
+   "tr": "<strong>Soru.</strong> Daha büyük Bitcoin coin'leri, birden çok anahtarı adlandıran bir kilide daha sık mı sahiptir?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Inputs of single-input transactions (spends of one coin), by coin size band and period",
+   "tr": "<strong>Ölçülen.</strong> Tek girdili işlemlerin girdileri (tek bir coin'in harcanması), coin büyüklüğü bandına ve döneme göre"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> January 1, 2013 to December 17, 2025",
+   "tr": "<strong>Dönem.</strong> 1 Ocak 2013 ile 17 Aralık 2025 arası"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/shares_by_band_and_period.csv\"><code>shares_by_band_and_period.csv</code></a>, 48 rows, 11 columns",
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/shares_by_band_and_period.csv\"><code>shares_by_band_and_period.csv</code></a>, 48 satır, 11 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>grouping</code>",
+   "tr": "<code>grouping</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>single_input_spends</code>",
+   "tr": "<code>single_input_spends</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>revealing_multisig</code>",
+   "tr": "<code>revealing_multisig</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_pct</code>",
+   "tr": "<code>share_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>taproot_key_path_pct</code>",
+   "tr": "<code>taproot_key_path_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>maximum_possible_pct</code>",
+   "tr": "<code>maximum_possible_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_2of2_pct</code>",
+   "tr": "<code>share_2of2_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_2of3_pct</code>",
+   "tr": "<code>share_2of3_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_other_m_of_n_pct</code>",
+   "tr": "<code>share_other_m_of_n_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Çalışmadan açık sorular</strong>, öğrencilerin daha ileri götürmesi için:"
+  },
+  {
+   "kind": "text",
+   "en": "After a well-publicized Bitcoin theft or wallet flaw, do more coins of a given size get moved into multisig locks, and does the change last?",
+   "tr": "İyi duyurulmuş bir Bitcoin hırsızlığından ya da cüzdan açığından sonra, belirli bir büyüklükteki daha fazla coin multisig kilitlerine taşınır mı ve bu değişiklik kalıcı olur mu?"
+  },
+  {
+   "kind": "text",
+   "en": "How much of the size pattern in Bitcoin multisig locks comes from exchanges and other services that hold coins for many people?",
+   "tr": "Bitcoin multisig kilitlerindeki büyüklük örüntüsünün ne kadarı, birçok kişi adına coin saklayan borsalardan ve diğer hizmetlerden gelir?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Hugging Face</a>. Column notes: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/README.md\">data README</a>. All files: <a href=\"/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/index.json\">data API</a>.",
+   "tr": "Ayrıca <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Kaggle</a>'da (çalışmanın grafiklerini yeniden üreten bir not defteriyle) ve <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Hugging Face</a>'te. Sütun notları: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/README.md\">veri README</a>. Tüm dosyalar: <a href=\"/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/index.json\">veri API'si</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Madenciler Bitcoin'i birlikte yavaşlatabilirdi. Yaptılar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Do blocks near the end of two weeks carry later times than they should?",
+   "tr": "<strong>Soru.</strong> İki haftanın sonuna yakın bloklar, olması gerekenden daha geç zamanlar taşır mı?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> difficulty periods (2,016 blocks); block header times",
+   "tr": "<strong>Ölçülen.</strong> zorluk dönemleri (2.016 blok); blok başlığı zamanları"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> December 30, 2009 to December 12, 2026 (difficulty periods 16 to 485)",
+   "tr": "<strong>Dönem.</strong> 30 Aralık 2009 ile 12 Aralık 2026 arası (zorluk dönemleri 16 ile 485)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/periods-f19.csv\"><code>periods-f19.csv</code></a>, 235 rows, 6 columns",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/periods-f19.csv\"><code>periods-f19.csv</code></a>, 235 satır, 6 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>first_height</code>",
+   "tr": "<code>first_height</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>D1_log_ratio</code>",
+   "tr": "<code>D1_log_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>D2_seconds</code>",
+   "tr": "<code>D2_seconds</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>last12_log_ratio</code>",
+   "tr": "<code>last12_log_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<code>retarget_ratio</code>",
+   "tr": "<code>retarget_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Veri README dosyasına bakın."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Çalışmadan açık sorular</strong>, öğrencilerin daha ileri götürmesi için:"
+  },
+  {
+   "kind": "text",
+   "en": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
+   "tr": "Tek tek madencilik havuzları, ağ genelindeki ortalamanın gizlediği biçimlerde, iki haftalık sıfırlama çevresinde bloklarının ya da zaman damgalarının zamanlamasını farklı mı ayarlar?"
+  },
+  {
+   "kind": "text",
+   "en": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "tr": "Bir dönemin son zaman damgasındaki küçük ileri kaymaya ne yol açar: madencilik yazılımı, havuz saatleri ya da başka bir şey?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Hugging Face</a>. Column notes: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/README.md\">data README</a>. All files: <a href=\"/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/index.json\">data API</a>.",
+   "tr": "Ayrıca <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Kaggle</a>'da (çalışmanın grafiklerini yeniden üreten bir not defteriyle) ve <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Hugging Face</a>'te. Sütun notları: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/README.md\">veri README</a>. Tüm dosyalar: <a href=\"/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/index.json\">veri API'si</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [Bitcoin bazen yavaşladı. Ücretler de o zaman arttı mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> When Bitcoin makes blocks (batches of transactions) less often, do the fees people pay go up?",
+   "tr": "<strong>Soru.</strong> Bitcoin blokları (işlem grupları) daha seyrek ürettiğinde, insanların ödediği ücretler yükselir mi?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> complete 2,016-block difficulty periods; blocks per day; period median of each block&#x27;s 10th, 50th and 90th percentile fee rate (sats per virtual byte, all transactions); consecutive-period log changes",
+   "tr": "<strong>Ölçülen.</strong> tam 2.016 bloklu zorluk dönemleri; günlük blok sayısı; her bloğun 10., 50. ve 90. yüzdelik ücret oranının dönem medyanı (sanal bayt başına sat, tüm işlemler); ardışık dönemlerin log değişimleri"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> 2016–2024 (test window); 2025–26 descriptive (fee floor)",
+   "tr": "<strong>Dönem.</strong> 2016–2024 (test penceresi); 2025–26 betimleyici (ücret tabanı)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/periods020.csv\"><code>periods020.csv</code></a>, 462 rows, 11 columns",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/periods020.csv\"><code>periods020.csv</code></a>, 462 satır, 11 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>e</code>",
+   "tr": "<code>e</code>"
+  },
+  {
+   "kind": "text",
+   "en": "difficulty period number (block height ÷ 2,016)",
+   "tr": "zorluk dönemi numarası (blok yüksekliği ÷ 2.016)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>y</code>",
+   "tr": "<code>y</code>"
+  },
+  {
+   "kind": "text",
+   "en": "year (UTC) of the period&#x27;s first block",
+   "tr": "dönemin ilk bloğunun yılı (UTC)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>bpd</code>",
+   "tr": "<code>bpd</code>"
+  },
+  {
+   "kind": "text",
+   "en": "blocks per day: 2,015 intervals ÷ the span in days from the first to the last block&#x27;s timestamp",
+   "tr": "günde blok sayısı: 2.015 aralık ÷ ilk bloğun zaman damgasından sonuncusununkine kadar gün cinsinden süre"
+  },
+  {
+   "kind": "text",
+   "en": "<code>full</code>",
+   "tr": "<code>full</code>"
+  },
+  {
+   "kind": "text",
+   "en": "share of the period&#x27;s blocks with weight ≥ 3,998,000 WU (primary fullness definition)",
+   "tr": "dönemin bloklarından ağırlığı ≥ 3.998.000 WU olanların payı (birincil doluluk tanımı)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>full_alt</code>",
+   "tr": "<code>full_alt</code>"
+  },
+  {
+   "kind": "text",
+   "en": "share with weight ≥ 3,990,000 WU (sensitivity)",
+   "tr": "ağırlığı ≥ 3.990.000 WU olanların payı (duyarlılık)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>hl</code>",
+   "tr": "<code>hl</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Herfindahl index of the period&#x27;s blocks by mapped mining pool: lower bound (each untagged or unmatched block a separate miner) and upper bound (all of them one miner)",
+   "tr": "dönemin bloklarının eşlenen madencilik havuzuna göre Herfindahl endeksi: alt sınır (etiketsiz ya da eşleşmeyen her blok ayrı bir madenci) ve üst sınır (hepsi tek bir madenci)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>hu</code>",
+   "tr": "<code>hu</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Herfindahl index of the period&#x27;s blocks by mapped mining pool: lower bound (each untagged or unmatched block a separate miner) and upper bound (all of them one miner)",
+   "tr": "dönemin bloklarının eşlenen madencilik havuzuna göre Herfindahl endeksi: alt sınır (etiketsiz ya da eşleşmeyen her blok ayrı bir madenci) ve üst sınır (hepsi tek bir madenci)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>ret</code>",
+   "tr": "<code>ret</code>"
+  },
+  {
+   "kind": "text",
+   "en": "log change in the BTC/USD daily close from the first to the last block&#x27;s day (blank where no price)",
+   "tr": "ilk bloğun gününden sonuncusunun gününe BTC/USD günlük kapanışındaki log değişimi (fiyat yoksa boş)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr10</code>",
+   "tr": "<code>fr10</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "dönemin blokları üzerinden (en az iki işlemli), her bloğun 10., 50. ve 90. yüzdelik ücret oranının medyanı, sanal bayt başına sat"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr50</code>",
+   "tr": "<code>fr50</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "dönemin blokları üzerinden (en az iki işlemli), her bloğun 10., 50. ve 90. yüzdelik ücret oranının medyanı, sanal bayt başına sat"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr90</code>",
+   "tr": "<code>fr90</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "dönemin blokları üzerinden (en az iki işlemli), her bloğun 10., 50. ve 90. yüzdelik ücret oranının medyanı, sanal bayt başına sat"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Çalışmadan açık sorular</strong>, öğrencilerin daha ileri götürmesi için:"
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?",
+   "tr": "Henüz kimsenin görmediği 2027 dönemlerinde sınandığında, bloklar yavaşlayınca ücretler yine yükselir mi?"
+  },
+  {
+   "kind": "text",
+   "en": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
+   "tr": "Ücretler tabandayken (görülen en düşük oran), blok alanının ne kadarı kullanılmadan kalır ve onun üstündeki işlemler ne sunar?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Hugging Face</a>. Column notes: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/README.md\">data README</a>. All files: <a href=\"/data/when-bitcoin-blocks-come-slower-fees-rise/v1/index.json\">data API</a>.",
+   "tr": "Ayrıca <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Kaggle</a>'da (çalışmanın grafiklerini yeniden üreten bir not defteriyle) ve <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Hugging Face</a>'te. Sütun notları: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/README.md\">veri README</a>. Tüm dosyalar: <a href=\"/data/when-bitcoin-blocks-come-slower-fees-rise/v1/index.json\">veri API'si</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [büyük bitcoin coin'leri daha çok harcandı, fark daraldı]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Were large bitcoin coins spent more often than small ones for twelve years, and still are?",
+   "tr": "<strong>Soru.</strong> Büyük bitcoin coin'leri on iki yıl boyunca küçüklerden daha sık harcandı mı ve hâlâ harcanıyor mu?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more, by size band in sats (b1 1,000–9,999 … b8 100 BTC or more); value and count turnover, mean age at spending",
+   "tr": "<strong>Ölçülen.</strong> 1.000 sat veya daha büyük işlem çıktıları, sat cinsinden büyüklük bandına göre (b1 1.000–9.999 … b8 100 BTC veya daha fazlası); değer ve sayı devir hızı, harcamadaki ortalama yaş"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> flows January 1, 2014 to December 31, 2025 in three periods (2014–19, 2020–22, 2023–25); January 1, 2026 to December 8, 2026 held out",
+   "tr": "<strong>Dönem.</strong> akışlar 1 Ocak 2014 ile 31 Aralık 2025 arası üç dönemde (2014–19, 2020–22, 2023–25); 1 Ocak 2026 ile 8 Aralık 2026 arası ayrı tutuldu"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/econ_coins.csv\"><code>econ_coins.csv</code></a>, 53,887 rows, 7 columns",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/econ_coins.csv\"><code>econ_coins.csv</code></a>, 53.887 satır, 7 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>day</code>",
+   "tr": "<code>day</code>"
+  },
+  {
+   "kind": "text",
+   "en": "UTC date of block time, YYYY-MM-DD",
+   "tr": "blok zamanının UTC tarihi, YYYY-MM-DD"
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "size band in sats, lower bound included, upper excluded: b0 under 1,000; b1 1,000–9,999; b2 10,000–99,999; b3 100,000–999,999 (0.001 BTC); b4 0.01 BTC; b5 0.1 BTC; b6 1 BTC; b7 10 BTC; b8 100 BTC or more",
+   "tr": "sat cinsinden büyüklük bandı, alt sınır dahil, üst sınır hariç: b0 1.000'in altı; b1 1.000–9.999; b2 10.000–99.999; b3 100.000–999.999 (0,001 BTC); b4 0,01 BTC; b5 0,1 BTC; b6 1 BTC; b7 10 BTC; b8 100 BTC veya daha fazlası"
+  },
+  {
+   "kind": "text",
+   "en": "<code>created_n</code>",
+   "tr": "<code>created_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs created that day in the band, and their total value in sats",
+   "tr": "o gün banttaki oluşturulan çıktılar ve sat cinsinden toplam değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<code>created_sats</code>",
+   "tr": "<code>created_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs created that day in the band, and their total value in sats",
+   "tr": "o gün banttaki oluşturulan çıktılar ve sat cinsinden toplam değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_age_blocks</code>",
+   "tr": "<code>spent_age_blocks</code>"
+  },
+  {
+   "kind": "text",
+   "en": "sum over those spent outputs of (spending block height − creating block height)",
+   "tr": "harcanan bu çıktılar üzerinden (harcama bloğu yüksekliği − oluşturma bloğu yüksekliği) toplamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs spent that day that had been created in the band (a spend is assigned to the band of the output it uses up), and their value",
+   "tr": "o gün harcanan ve banttaki olarak oluşturulmuş çıktılar (bir harcama, tükettiği çıktının bandına atanır) ve değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs spent that day that had been created in the band (a spend is assigned to the band of the output it uses up), and their value",
+   "tr": "o gün harcanan ve banttaki olarak oluşturulmuş çıktılar (bir harcama, tükettiği çıktının bandına atanır) ve değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Çalışmadan açık sorular</strong>, öğrencilerin daha ileri götürmesi için:"
+  },
+  {
+   "kind": "text",
+   "en": "Why did so much more bitcoin settle into coins of 0.001 to 1 BTC after 2020?",
+   "tr": "0,001 ile 1 BTC arası coin'lere 2020'den sonra neden bu kadar daha fazla bitcoin yerleşti?"
+  },
+  {
+   "kind": "text",
+   "en": "Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?",
+   "tr": "En küçük coin'ler 2022'den sonra, ücret koşulları hareket etmelerine izin verdiği için mi, yoksa nasıl oluşturuldukları yüzünden mi hızlandı?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Hugging Face</a>. Column notes: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/README.md\">data README</a>. All files: <a href=\"/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/index.json\">data API</a>.",
+   "tr": "Ayrıca <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Kaggle</a>'da (çalışmanın grafiklerini yeniden üreten bir not defteriyle) ve <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Hugging Face</a>'te. Sütun notları: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/README.md\">veri README</a>. Tüm dosyalar: <a href=\"/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/index.json\">veri API'si</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Bitcoin eskisine göre daha çok mu, daha az mı harcanıyor?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Why is less bitcoin spent each year, when small coins are spent more often?",
+   "tr": "<strong>Soru.</strong> Küçük coin'ler daha sık harcanırken neden her yıl daha az bitcoin harcanıyor?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more existing at each calendar-quarter start; value-weighted (sats) and count-weighted spending velocity per year; age bands from creation; size classes under 0.01 BTC, 0.01 to under 1 BTC, 1 BTC or more",
+   "tr": "<strong>Ölçülen.</strong> her takvim çeyreğinin başında var olan 1.000 sat veya daha büyük işlem çıktıları; yıl başına değer ağırlıklı (sat) ve sayı ağırlıklı harcama hızı; oluşturulmadan itibaren yaş bantları; 0,01 BTC'nin altı, 0,01 ile 1 BTC'nin altı, 1 BTC veya daha fazlası büyüklük sınıfları"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> quarters 2012 to 2026; base 2013–16; early window 2016–17; late window 2023–25; 2020–22 reported; 2026 to December 11 descriptive",
+   "tr": "<strong>Dönem.</strong> 2012–2026 çeyrekleri; baz 2013–16; erken pencere 2016–17; geç pencere 2023–25; 2020–22 raporlandı; 2026'nın 11 Aralık'a kadarı betimleyici"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size.csv\"><code>quarter_age_size.csv</code></a>, 3,500 rows, 9 columns",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size.csv\"><code>quarter_age_size.csv</code></a>, 3.500 satır, 9 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "çeyrek (UTC); stok ilk anında ölçülür"
+  },
+  {
+   "kind": "text",
+   "en": "<code>quarter</code>",
+   "tr": "<code>quarter</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "çeyrek (UTC); stok ilk anında ölçülür"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_from_years</code>",
+   "tr": "<code>age_from_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "çeyrek başındaki yaş sınıfı, 365,25 günlük yıl cinsinden, çıktının oluşturulma alt kutusunun başlangıcından: 0–0,25, 0,25–0,5, 0,5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 veya daha fazlası (8–99 olarak gösterilir)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_to_years</code>",
+   "tr": "<code>age_to_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "çeyrek başındaki yaş sınıfı, 365,25 günlük yıl cinsinden, çıktının oluşturulma alt kutusunun başlangıcından: 0–0,25, 0,25–0,5, 0,5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 veya daha fazlası (8–99 olarak gösterilir)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size_group</code>",
+   "tr": "<code>size_group</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the output&#x27;s own value: zero-value; under 1,000 sats (0-2: sats decades 0 to 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, under 0.01 BTC); 0.01 to under 1 BTC (6-7); 1 BTC or more (8+)",
+   "tr": "çıktının kendi değeri: sıfır değerli; 1.000 sat'ın altı (0-2: sat onluk basamakları 0 ile 2); 1.000–9.999 sat (3); 10.000–99.999 (4); 100.000–999.999 (5, 0,01 BTC'nin altı); 0,01 ile 1 BTC'nin altı (6-7); 1 BTC veya daha fazlası (8+)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_n</code>",
+   "tr": "<code>stock_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "çeyrek başında sınıftaki harcanmamış çıktılar ve sat cinsinden değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_sats</code>",
+   "tr": "<code>stock_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "çeyrek başında sınıftaki harcanmamış çıktılar ve sat cinsinden değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "bunlardan çeyrek boyunca harcanan çıktılar ve sat cinsinden değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "bunlardan çeyrek boyunca harcanan çıktılar ve sat cinsinden değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size_loader_corrected.csv\"><code>quarter_age_size_loader_corrected.csv</code></a>, 3,499 rows, 9 columns",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size_loader_corrected.csv\"><code>quarter_age_size_loader_corrected.csv</code></a>, 3.499 satır, 9 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How this file differs:</b> The same aggregate with spends made in 2009 deducted, built from the same bin-level files. Same columns; 3,499 rows (one 2010 Q1 row existed only because of the error). Its stocks no longer exceed scheduled issuance. &quot;Loader-corrected&quot; means only that: the node-level reconciliation of quarter boundaries, previous outputs and the full snapshot (see Validation) is still outstanding.",
+   "tr": "<b>Bu dosya nasıl farklı:</b> 2009'da yapılan harcamaların düşüldüğü aynı toplulaştırma, aynı bant düzeyindeki dosyalardan oluşturulmuştur. Aynı sütunlar; 3.499 satır (bir 2010 Q1 satırı yalnızca hata nedeniyle vardı). Stokları artık planlanmış ihracı aşmıyor. &quot;Loader-corrected&quot; yalnızca bunu ifade eder: çeyrek sınırlarının, önceki çıktıların ve tam anlık görüntünün düğüm düzeyinde mutabakatı (bkz. Doğrulama) hâlâ beklemektedir."
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "çeyrek (UTC); stok ilk anında ölçülür"
+  },
+  {
+   "kind": "text",
+   "en": "<code>quarter</code>",
+   "tr": "<code>quarter</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "çeyrek (UTC); stok ilk anında ölçülür"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_from_years</code>",
+   "tr": "<code>age_from_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "çeyrek başındaki yaş sınıfı, 365,25 günlük yıl cinsinden, çıktının oluşturulma alt kutusunun başlangıcından: 0–0,25, 0,25–0,5, 0,5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 veya daha fazlası (8–99 olarak gösterilir)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_to_years</code>",
+   "tr": "<code>age_to_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "çeyrek başındaki yaş sınıfı, 365,25 günlük yıl cinsinden, çıktının oluşturulma alt kutusunun başlangıcından: 0–0,25, 0,25–0,5, 0,5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 veya daha fazlası (8–99 olarak gösterilir)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size_group</code>",
+   "tr": "<code>size_group</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the output&#x27;s own value: zero-value; under 1,000 sats (0-2: sats decades 0 to 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, under 0.01 BTC); 0.01 to under 1 BTC (6-7); 1 BTC or more (8+)",
+   "tr": "çıktının kendi değeri: sıfır değerli; 1.000 sat'ın altı (0-2: sat onluk basamakları 0 ile 2); 1.000–9.999 sat (3); 10.000–99.999 (4); 100.000–999.999 (5, 0,01 BTC'nin altı); 0,01 ile 1 BTC'nin altı (6-7); 1 BTC veya daha fazlası (8+)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_n</code>",
+   "tr": "<code>stock_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "çeyrek başında sınıftaki harcanmamış çıktılar ve sat cinsinden değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_sats</code>",
+   "tr": "<code>stock_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "çeyrek başında sınıftaki harcanmamış çıktılar ve sat cinsinden değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "bunlardan çeyrek boyunca harcanan çıktılar ve sat cinsinden değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "bunlardan çeyrek boyunca harcanan çıktılar ve sat cinsinden değerleri"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Çalışmadan açık sorular</strong>, öğrencilerin daha ileri götürmesi için:"
+  },
+  {
+   "kind": "text",
+   "en": "What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?",
+   "tr": "Hangi tür işlemler küçük coin'leri eskisinden daha sık harcıyor ve ücret koşulları ne zaman hareket ettiklerini değiştiriyor mu?"
+  },
+  {
+   "kind": "text",
+   "en": "Did spending shift within a coin&#x27;s first year, from its first weeks to its later months?",
+   "tr": "Harcama, bir coin'in ilk yılı içinde, ilk haftalarından sonraki aylarına doğru kaydı mı?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Hugging Face</a>. Column notes: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/README.md\">data README</a>. All files: <a href=\"/data/small-bitcoin-coins-are-spent-more-often/v2/index.json\">data API</a>.",
+   "tr": "Ayrıca <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Kaggle</a>'da (çalışmanın grafiklerini yeniden üreten bir not defteriyle) ve <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Hugging Face</a>'te. Sütun notları: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/README.md\">veri README</a>. Tüm dosyalar: <a href=\"/data/small-bitcoin-coins-are-spent-more-often/v2/index.json\">veri API'si</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Bitcoin cinsinden fiyatlanan bir şey var mı, hepsi dolar mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Did small coins in 2025 look priced in dollars, like $20.00, or in bitcoin?",
+   "tr": "<strong>Soru.</strong> 2025'te küçük coin'ler, $20,00 gibi dolarla mı yoksa bitcoin cinsinden mi fiyatlanmış göründü?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more (not OP_RETURN, not coinbase), share round in dollars (net of chance) and share that are multiples of 10,000 or 1,000 sats",
+   "tr": "<strong>Ölçülen.</strong> 1.000 sat veya daha büyük işlem çıktıları (OP_RETURN değil, coinbase değil), dolar cinsinden yuvarlak olanların payı (şansa göre net) ve 10.000 ya da 1.000 sat'ın katı olanların payı"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> August 16, 2010 to December 9, 2026 (blocks 0 to 979,414; 2026 partial)",
+   "tr": "<strong>Dönem.</strong> 16 Ağustos 2010 ile 9 Aralık 2026 arası (0 ile 979.414 arası bloklar; 2026 kısmi)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/data/econ_shape.csv\"><code>econ_shape.csv</code></a>, 68,027 rows, 12 columns",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/data/econ_shape.csv\"><code>econ_shape.csv</code></a>, 68.027 satır, 12 sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Sütunlar"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Sütun"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Anlamı"
+  },
+  {
+   "kind": "text",
+   "en": "<code>day</code>",
+   "tr": "<code>day</code>"
+  },
+  {
+   "kind": "text",
+   "en": "UTC date, YYYY-MM-DD",
+   "tr": "UTC tarihi, YYYY-MM-DD"
+  },
+  {
+   "kind": "text",
+   "en": "<code>shape</code>",
+   "tr": "<code>shape</code>"
+  },
+  {
+   "kind": "text",
+   "en": "transaction shape: simple (1 or 2 outputs, not a consolidation), batch (10 or more outputs), consolidation (1 output from 3 or more inputs), other",
+   "tr": "işlem şekli: basit (1 ya da 2 çıktı, birleştirme değil), toplu (10 veya daha fazla çıktı), birleştirme (3 veya daha fazla girdiden 1 çıktı), diğer"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size</code>",
+   "tr": "<code>size</code>"
+  },
+  {
+   "kind": "text",
+   "en": "output value at the day&#x27;s USD close: small under $100, mid $100 to $10,000, large over $10,000",
+   "tr": "çıktı değeri, günün USD kapanışında: küçük $100'ün altı, orta $100 ile $10.000, büyük $10.000'in üstü"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_1000</code>",
+   "tr": "<code>btc_round_1000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "en büyük yuvarlak bitcoin birimi tam olarak bu kadar sat olan çıktılar (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Sütunlar birbirini dışlar: bir çıktı, en büyük birimiyle yalnızca bir kez sayılır. &quot;10.000 sat'ın katı&quot;, 10.000'den itibaren sütunların toplamıdır; &quot;1.000 sat'ın katı&quot; bunlara bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_10000</code>",
+   "tr": "<code>btc_round_10000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "en büyük yuvarlak bitcoin birimi tam olarak bu kadar sat olan çıktılar (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Sütunlar birbirini dışlar: bir çıktı, en büyük birimiyle yalnızca bir kez sayılır. &quot;10.000 sat'ın katı&quot;, 10.000'den itibaren sütunların toplamıdır; &quot;1.000 sat'ın katı&quot; bunlara bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_100000</code>",
+   "tr": "<code>btc_round_100000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "en büyük yuvarlak bitcoin birimi tam olarak bu kadar sat olan çıktılar (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Sütunlar birbirini dışlar: bir çıktı, en büyük birimiyle yalnızca bir kez sayılır. &quot;10.000 sat'ın katı&quot;, 10.000'den itibaren sütunların toplamıdır; &quot;1.000 sat'ın katı&quot; bunlara bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_1000000</code>",
+   "tr": "<code>btc_round_1000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "en büyük yuvarlak bitcoin birimi tam olarak bu kadar sat olan çıktılar (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Sütunlar birbirini dışlar: bir çıktı, en büyük birimiyle yalnızca bir kez sayılır. &quot;10.000 sat'ın katı&quot;, 10.000'den itibaren sütunların toplamıdır; &quot;1.000 sat'ın katı&quot; bunlara bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_10000000</code>",
+   "tr": "<code>btc_round_10000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "en büyük yuvarlak bitcoin birimi tam olarak bu kadar sat olan çıktılar (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Sütunlar birbirini dışlar: bir çıktı, en büyük birimiyle yalnızca bir kez sayılır. &quot;10.000 sat'ın katı&quot;, 10.000'den itibaren sütunların toplamıdır; &quot;1.000 sat'ın katı&quot; bunlara bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_100000000</code>",
+   "tr": "<code>btc_round_100000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "en büyük yuvarlak bitcoin birimi tam olarak bu kadar sat olan çıktılar (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Sütunlar birbirini dışlar: bir çıktı, en büyük birimiyle yalnızca bir kez sayılır. &quot;10.000 sat'ın katı&quot;, 10.000'den itibaren sütunların toplamıdır; &quot;1.000 sat'ın katı&quot; bunlara bt"
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "eligible outputs: 1,000 sats or more, not OP_RETURN, not in a coinbase transaction",
+   "tr": "uygun çıktılar: 1.000 sat veya daha fazlası, OP_RETURN değil, coinbase işleminde değil"
+  },
+  {
+   "kind": "text",
+   "en": "<code>usd_bg</code>",
+   "tr": "<code>usd_bg</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs in the background bands 3–5% away from those levels (about twice as wide), used for the chance correction: net dollar share = (usd_near − usd_bg / 2) / n",
+   "tr": "bu seviyelerden %3–5 uzaktaki arka plan bantlarındaki çıktılar (yaklaşık iki kat geniş), şans düzeltmesi için kullanılır: net dolar payı = (usd_near − usd_bg / 2) / n"
+  },
+  {
+   "kind": "text",
+   "en": "<code>usd_near</code>",
+   "tr": "<code>usd_near</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day&#x27;s close, from $0.50",
+   "tr": "günün kapanışında 1, 2, 2,5 veya 5 × 10ⁿ doların ±%1 (log-simetrik) içindeki çıktılar, $0,50'den başlayarak"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Çalışmadan açık sorular</strong>, öğrencilerin daha ileri götürmesi için:"
+  },
+  {
+   "kind": "text",
+   "en": "Does a bitcoin rounding test that scales with the amount tell the same story?",
+   "tr": "Tutarla ölçeklenen bir bitcoin yuvarlama testi aynı hikâyeyi mi anlatır?"
+  },
+  {
+   "kind": "text",
+   "en": "Do recurring payments stay fixed in dollars or in bitcoin?",
+   "tr": "Yinelenen ödemeler dolar cinsinden mi, bitcoin cinsinden mi sabit kalır?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Hugging Face</a>. Column notes: <a href=\"/research/does-anyone-price-in-bitcoin/data/README.md\">data README</a>. All files: <a href=\"/data/does-anyone-price-in-bitcoin/v1/index.json\">data API</a>.",
+   "tr": "Ayrıca <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Kaggle</a>'da (çalışmanın grafiklerini yeniden üreten bir not defteriyle) ve <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Hugging Face</a>'te. Sütun notları: <a href=\"/research/does-anyone-price-in-bitcoin/data/README.md\">veri README</a>. Tüm dosyalar: <a href=\"/data/does-anyone-price-in-bitcoin/v1/index.json\">veri API'si</a>."
+  }
+ ]
+}

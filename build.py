@@ -255,9 +255,9 @@ def footer():
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
                                   '<!--/en-only--><li><a href="/releases/">', 1)
         if head == 'About':
-            # Work With Us (founder, Dec 22, 2026; label renamed Dec 23, the address stays /review/): footer link only, English-only so the footers of
+            # Work With Us (founder, Dec 22, 2026; label renamed Dec 23, the address moved to /work-with-us/ on Dec 26): footer link only, English-only so the footers of
             # translated pages, and their reviews, stay as they are.
-            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/review/">Work With Us</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
+            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/work-with-us/">Work With Us</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -1842,6 +1842,12 @@ def where_next(paths, slug):
         st, path = other
         lis.insert(1, f'<!--en-only--><li><b>Another study on this question.</b> <a href="/research/{st["slug"]}/">{html.escape(st["title"])}</a> '
                       f'<span class="muted">(reading path: <a href="/reading-paths/#{html.escape(path["id"])}">{html.escape(path["question"])}</a>)</span></li><!--/en-only-->')
+    ans = QUESTIONS.entries(ROOT, REG).get(slug) if QUESTIONS.live() else None
+    if ans and f'/questions/{QUESTIONS.slug_of(ans["id"])}/' in have:
+        # Each study links to its own answer page, so answer pages are reached from the study and not only from the
+        # question list (December 24, 2026: every answer page had one inbound link). One link per study, the question
+        # in its approved wording, English-only like the line above.
+        lis.insert(1, f'<!--en-only--><li><b>The short answer.</b> <a href="/questions/{html.escape(QUESTIONS.slug_of(ans["id"]))}/">{html.escape(ans["ask"])}</a></li><!--/en-only-->')
     return f'<nav class="where-next" aria-label="Where to go next"><h2>Where to go next</h2><ul>{"".join(lis)}</ul></nav>'
 
 def path_neighbour(slug):
@@ -2501,12 +2507,13 @@ def data_page():
         csvs = sorted(f for f in os.listdir(os.path.join(ROOT, 'studies', slug, 'data')) if f.endswith('.csv'))
         if not csvs:
             continue
+        csvs = REUSE.plain_first(ROOT, slug, csvs)   # the example code opens csvs[0] with a plain reader: a file with no '#' note lines
         files, known = [], {}
         readme = os.path.join(ROOT, 'studies', slug, 'data', 'README.md')
         rtext = open(readme, encoding='utf-8').read() if os.path.isfile(readme) else ''
         for f in csvs:
             with open(os.path.join(ROOT, 'studies', slug, 'data', f), encoding='utf-8') as fh:
-                n = sum(1 for _ in fh) - 1
+                n = sum(1 for _ in fh) - 1 - REUSE.comment_lines(os.path.join(ROOT, 'studies', slug, 'data', f))   # data rows: not the header, not '#' notes
             cols = measured_variables(slug, [f'data/{f}'])
             # A companion file whose README section says "Same columns" reuses the first file's meanings (Dec 18, 2026 audit).
             for c in cols:
@@ -2730,6 +2737,14 @@ def _open_csv(path):
         return gzip.open(path, 'rt', encoding='utf-8')
     return open(path, encoding='utf-8')
 
+def _csv_header(path):
+    """Column names of a published CSV: its first line that is not a '#' note (a data file may carry notes above its header)."""
+    with _open_csv(path) as fh:
+        for line in fh:
+            if not line.startswith('#'):
+                return line.strip().split(',')
+    return []
+
 def iso_coverage(slug, csvs, period=''):
     """The data's own time span as an ISO 8601 interval ("2014-01-01/2025-12-31" or "2016/2026"), which Google Dataset
     Search reads as temporalCoverage. Taken from the published CSVs' date or year columns (day, date, year, y); when none
@@ -2769,7 +2784,7 @@ def measured_variables(slug, csvs):
             if cols.lower() == 'column' or set(cols) <= set('-: '): continue
             for c in re.split(r'\s*,\s*', cols.replace('`', '')): desc[c] = meaning.replace('`', '')
         path = os.path.join(ROOT, 'studies', slug, f)
-        header = _open_csv(path).readline().strip().split(',') if os.path.isfile(path) else []
+        header = _csv_header(path) if os.path.isfile(path) else []
         for c in header or list(desc):
             if c in seen: continue
             seen.add(c)
@@ -2804,7 +2819,7 @@ def study_head(entry, sj, files, head_doc=''):
     dataset['includedInDataCatalog'] = {'@type': 'DataCatalog', 'name': f'{S["name"]} research catalog', 'url': f'{b}/research/'}
     art = {'@type': 'ScholarlyArticle', '@id': url + '#article', 'headline': sj['title'][:110], 'name': sj['title'], 'url': url,
            'abstract': reused_abstract(sj), 'description': reused_abstract(sj), 'datePublished': sj['date'],
-           'dateModified': sj.get('updated', sj['date']), 'version': str(sj.get('version', '')), 'genre': kind,
+           'dateModified': sj.get('updated') or last_revised(sj, sj['date']) or sj['date'], 'version': str(sj.get('version', '')), 'genre': kind,
            'about': entry.get('territory', ''), 'inLanguage': 'en-GB', 'isAccessibleForFree': True, 'license': LICENCE_URL,
            'author': {'@id': b + '/#org'}, 'publisher': {'@id': b + '/#org'},
            # The study's own big-number card (1200x675, also its og:image), so Google's article image matches the share image.
@@ -3116,7 +3131,7 @@ def serve_versions():
             # Same page layout as current studies (founder, Dec 14, 2026: "on all languages, past and future studies"):
             # navigation only, the kept text is unchanged. No earlier-versions line at the top; one slim Contents bar.
             doc = re.sub(r'(?:<!--en-only-->)?<(p|details) class="earlier-versions[^"]*">.*?</\1>(?:<!--/en-only-->)?', '', doc, flags=re.S)
-            # A kept version never carries today's "Next question" box (it belongs to the live page).
+            # Kept versions saved before Dec 26, 2026 still hold the removed in-article sign-up box; no page shows it now.
             doc = re.sub(r'<!--en-only--><aside class="follow-box mid".*?</aside><!--/en-only-->\n?', '', doc, flags=re.S)
             doc = add_kept_citation(add_who_answers(compact_top(doc), s), s, v, str(s.get('date') or '')[:4] or str(dt.date.today().year))
             open(f, 'w', encoding='utf-8').write(doc)
@@ -3158,7 +3173,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = add_mid_box(CLAIM_BOX.add(add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj), S, s['slug']), s['slug'])
+                new = CLAIM_BOX.add(add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj), S, s['slug'])
                 new = regroup_layers(layer_contents(new), s)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
@@ -3225,9 +3240,6 @@ def localize_release_notes():
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
-              '.follow-box.mid{margin:26px 0}.follow-box .nq{font-size:1.15em;font-weight:600;margin:4px 0 10px}'
-              '.guess{margin:0 0 12px}.guess-ask{margin:0 0 6px}.guess button{font:500 15px/1 var(--sans);padding:10px 14px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);cursor:pointer}'
-              '.guess button[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.guess[data-done] button{cursor:default}'
               '.topbar{position:relative;font-family:var(--sans);'
               'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
               '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
@@ -3344,88 +3356,6 @@ def add_check_claim(doc, entry, sj=None):
     if 'id="check-claim"' in doc: return doc
     m = re.search(r'<details class="layer" id="materials">.*?<h2 class="vh">.*?</h2>', doc, re.S)
     return doc if not m else doc[:m.end()] + check_claim_block(entry, sj) + doc[m.end():]
-
-def next_question(slug=None):
-    """The next booked release with a reader question, other than the page's own study (on its release day a study is
-    live and still booked): {slug, title, date, question, guess} or None. The question only: a booked study's result
-    is never shown or hinted at before its page is live."""
-    return next((r for r in CHARTBOOK.releases(ROOT) if r.get('question') and r['slug'] != slug), None)
-
-MID_BOX_JS = ("<script>(function(){function gc(p){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true})}catch(e){}}"
-              "document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-guess]');if(!b)return;"
-              "var w=b.closest('.guess');if(!w||w.getAttribute('data-done'))return;w.setAttribute('data-done','1');b.setAttribute('aria-pressed','true');"
-              "gc('guess-'+w.getAttribute('data-q')+'-'+b.getAttribute('data-guess'));var d=w.querySelector('.guess-done');if(d)d.hidden=false})})()</script>")
-
-def mid_box(slug):
-    """The sign-up box inside the article, after "What this means for you" (return, sign-up and trust audit, founder
-    approval Dec 20, 2026: 1 of 12 simulated newcomers reached the box at the end of the page, 8 to 10 of 12 reach it
-    here). It offers the next booked study's question, never its result; with none booked it repeats the email promise.
-    A question whose booking carries two `guess` answers gets two buttons (four-week trial) once site.json
-    newsletter.box_events is on: a tap is counted as a no-cookie event named after the question and the answer, and
-    nothing about the reader is stored. The switch stays off until the Privacy page says such taps are counted. No share
-    of other readers' guesses is shown. Sign-ups from this box are told apart by the form's utm_campaign, which ends in
-    #mid. English page only; the box at the end of the page stays for every language."""
-    nl = S.get('newsletter') or {}
-    if not nl.get('buttondown_username'): return ''
-    e = html.escape; q = next_question(slug)
-    if q:
-        when = f'{q["date"].strftime("%A")}, {CHARTBOOK.long_date(q["date"])}'
-        g = [str(x).strip() for x in (q.get('guess') or []) if str(x).strip()]
-        guess = ('' if len(g) != 2 or not nl.get('box_events') else
-                 f'<div class="guess" data-q="{e(q["slug"])}"><p class="guess-ask">Take a guess:</p>'
-                 + ''.join(f'<button type="button" data-guess="{k + 1}" aria-pressed="false">{e(t)}</button> ' for k, t in enumerate(g))
-                 + f'<p class="guess-done" role="status" hidden>Noted. The answer is out on {e(when)}.</p></div>')
-        body = (f'<h2>Next question</h2><p class="nq">{e(q["question"])}</p>{guess}'
-                f'<p>The answer is out on {e(when)}, with one chart and what it can\'t tell us. Get it by email:</p>')
-    else:
-        body = '<h2>Get the next finding</h2>'
-    # The form without its nested English-only markers (a nested pair would end this block early). The form's own last
-    # line carries the one email promise.
-    form = subscribe_form(f'/research/{slug}/#mid', 'sub-email-mid').replace('<!--en-only-->', '').replace('<!--/en-only-->', '')
-    return ('<!--en-only--><aside class="follow-box mid" aria-label="Get the next finding" data-audio="skip">' + body
-            + form + (MID_BOX_JS if 'data-guess' in body else '')
-            + '</aside><!--/en-only-->\n')
-
-MID_BOX_AFTER = re.compile(r'<h2\b(?:[^>]*\bid="s-what-this-means-for-you"[^>]*>|[^>]*>\s*What this means for you\s*</h2>)')
-MID_BOX_STOPS = ('<nav class="related"', '<nav class="connections"', '<nav class="where-next"', '<aside', '<!--en-only-->')
-
-def add_mid_box(doc, slug):
-    """Places the box where "What this means for you" ends: before the next figure or heading of the article, or, when
-    that section is the article's last, where the article ends. Never inside a block build.py added after the article
-    (related research, the end box, an English-only block) and never inside a fold-out layer. Once; a page without
-    that section keeps only the box at the end."""
-    if 'class="follow-box mid"' in doc: return doc
-    m = MID_BOX_AFTER.search(doc)
-    if not m: return doc
-    end = doc.find('<details class="layer"', m.end())
-    if end < 0: return doc
-    stop = min([i for i in (doc.find(k, m.end()) for k in MID_BOX_STOPS) if 0 <= i < end] or [end])
-    nxt = re.search(r'<(?:figure|h2)[ >]', doc[m.end():stop])
-    box = mid_box(slug)
-    if not box: return doc
-    i = m.end() + nxt.start() if nxt else stop
-    return doc[:i] + box + doc[i:]
-
-def mid_box_missing(doc):
-    """build.py --check: a study page that has the section but got no box (advisory)."""
-    return bool(MID_BOX_AFTER.search(doc)) and 'class="follow-box mid"' not in doc
-
-def next_question_warnings():
-    """build.py --check: a booked release with no reader question leaves the box inside every article without its
-    "Next question"; a `guess` that is not exactly two answers shows no buttons. Advisory."""
-    out = []
-    for k, r in enumerate(CHARTBOOK.releases(ROOT)):
-        if k == 0 and not r.get('question'):
-            out.append(f'next booked release {r["slug"]} has no reader question: the sign-up box inside each article falls back to '
-                       '"Get the next finding" (release_slot.py assign --question, or reader_question in its study.json)')
-        if r.get('guess') and len([x for x in r['guess'] if str(x).strip()]) != 2:
-            out.append(f'booked release {r["slug"]}: guess needs exactly two short answers; no buttons are shown')
-    if (S.get('newsletter') or {}).get('buttondown_username'):
-        for s in REG['studies']:
-            f = os.path.join(DIST, 'research', s['slug'], 'index.html')
-            if s.get('published') and kind_of(s) == 'study' and os.path.isfile(f) and mid_box_missing(open(f, encoding='utf-8').read()):
-                out.append(f'{s["slug"]}: has "What this means for you" but no sign-up box inside the article')
-    return out
 
 def disclosure():
     """The funding and interests sentence (site.json study_disclosure; founder, Dec 20, 2026: the sentence already live
@@ -4057,7 +3987,9 @@ def build():
     # lastmod only where the date is known (a note's or study's own date), never the build date: search engines
     # ignore lastmod once it proves unreliable.
     urls = {S['base_url'] + m['path']: m.get('updated') or m.get('date') for m, _ in pages if not m.get('noindex')}
-    urls.update({f'{S["base_url"]}/research/{s["slug"]}/': s.get('date') for s in REG['studies'] if s.get('published')})
+    # A study's lastmod is its latest dated revision in the changelog (the record the revision log shows), else its date.
+    urls.update({f'{S["base_url"]}/research/{s["slug"]}/': last_revised(study_json(s['slug']), s.get('date')) or s.get('date')
+                 for s in REG['studies'] if s.get('published')})
     urls.update(translated)
     # Chart pages list their image too (Google image sitemap extension), so the charts are found by image search.
     open(os.path.join(DIST, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -4327,12 +4259,15 @@ SEARCH_CRAWLERS = ('Googlebot', 'Bingbot')
 SEARCH_SKIP = ('/*.md$', '/*.json$', '/*.txt$', '/*.bib$', '/*.ris$', '/*.cff$', '/*.sig$', '/*.ots$', '/*SHA256SUMS$', '/feed.xml')
 SEARCH_KEEP = ('/llms.txt', '/llms-full.txt') + ((f'/{S["indexnow_key"]}.txt',) if S.get('indexnow_key') else ())  # Bing reads the IndexNow key
 
+# Content signals (contentsignals.org, IETF aipref draft): founder decision, December 25, 2026: all uses allowed.
+CONTENT_SIGNAL = 'Content-Signal: search=yes, ai-input=yes, ai-train=yes\n'
+
 def robots_txt():
     ai = [a for a in AI_CRAWLERS if a not in SEARCH_CRAWLERS]
-    return (''.join(f'User-agent: {a}\n' for a in ai) + 'Allow: /\n\n'
-            + ''.join(f'User-agent: {a}\n' for a in SEARCH_CRAWLERS) + ''.join(f'Disallow: {p}\n' for p in SEARCH_SKIP)
+    return (''.join(f'User-agent: {a}\n' for a in ai) + CONTENT_SIGNAL + 'Allow: /\n\n'
+            + ''.join(f'User-agent: {a}\n' for a in SEARCH_CRAWLERS) + CONTENT_SIGNAL + ''.join(f'Disallow: {p}\n' for p in SEARCH_SKIP)
             + ''.join(f'Allow: {p}\n' for p in SEARCH_KEEP) + 'Allow: /\n\n'
-            f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
+            f'User-agent: *\n{CONTENT_SIGNAL}Allow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
 
 def robots_blocks(path):
     """True when the search-crawler group of robots.txt keeps search engines off this path (Google's matching rules:
@@ -4583,6 +4518,8 @@ def robots_check():
         if not robots_blocks(p): bad.append(f'robots.txt lets search engines index the machine copy {p}')
     for p in ('/', '/research/x/', '/research/x/data/a.csv', '/charts/img/a.png') + SEARCH_KEEP:
         if robots_blocks(p): bad.append(f'robots.txt blocks search engines from {p}')
+    rt = open(os.path.join(DIST, 'robots.txt'), encoding='utf-8').read()
+    if rt.count(CONTENT_SIGNAL) != rt.count('\nAllow: /\n'): bad.append('robots.txt: every group needs the Content-Signal line')
     return bad
 
 def search_title_check():
@@ -4725,7 +4662,7 @@ def check():
         print(f'WARNING: newcomer comprehension could not be collected ({type(e).__name__}: {e})')
     for pth in comprehension_coverage.uncovered(ROOT):   # a public text source no collector reads cannot ship unread
         bad.append(f'{pth}: public text source not covered by the newcomer-comprehension gate (tools/comprehension_coverage.py)')
-    for w in guide_example_warnings() + next_question_warnings() + discovery_warnings(): print('WARNING: ' + w)
+    for w in guide_example_warnings() + discovery_warnings(): print('WARNING: ' + w)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad

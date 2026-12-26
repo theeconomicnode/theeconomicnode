@@ -1,0 +1,165 @@
+{
+ "page": "/questions/miners-difficulty-clock/",
+ "lang": "ja",
+ "translation_sha256": "56a96907679eff48a92f6a0020c988fbfb17468bb04cce7c53948af7cd571b52",
+ "source_sha256": "8dedfde5e85d566c76707aff8c6c19eeeedafb4613d20384e75666ff8e151a7f",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51165,
+ "tokens_in": 11960,
+ "tokens_out": 6036,
+ "cost_usd": 0.0421,
+ "usage": {
+  "prompt_tokens": 11960,
+  "completion_tokens": 6036,
+  "total_tokens": 17996,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4357,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Japanese needs to distinguish gaming the adjustment from directly controlling it, a later timestamp from a delay in recording it, and a network-wide result from evidence about individual groups. The English description also ends mid-sentence, so its missing limitation must be clarified before the translation can be published.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "「難易度調整を操作していますか」 can mean directly controlling the adjustment. “Game” asks whether miners take advantage of how the adjustment works.",
+   "fix": "ビットコインのマイナー（採掘者）は、ブロックの見つけにくさを調整する仕組みを逆手に取っていますか。"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The description ends at 「見つかりませんでした」 and omits the limitation introduced by “This cannot rule out.” The English ends with the incomplete phrase “This cannot rule out is,” so the missing object cannot be translated reliably.",
+   "fix": "著者に英文の末尾を確認し、除外できない対象を確定したうえで、「ただし、この結果からは［原文で明示された可能性］を排除できません。」と補ってください。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「影響が出るほどの減速」 can imply a slowdown that produced a separate effect. The English qualifies the size of the slowdown itself.",
+   "fix": "235の調整期間を通じた平均では、重要といえるほど大きな減速は見つかりませんでした。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "「難易度調整を操作していますか」 again suggests direct control rather than taking advantage of the adjustment mechanism.",
+   "fix": "ビットコインのマイナー（採掘者）は、ブロックの見つけにくさを調整する仕組みを逆手に取っていますか。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "In 「約十分ごとに加えられるビットコインのトランザクションのまとまり」, the modifier can attach to 「トランザクション」. The roughly ten-minute interval refers to blocks being added, not transactions being added.",
+   "fix": "ブロックはビットコインのトランザクションをまとめたもので、約十分ごとに追加されます。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 6,
+   "problem": "「ビットコインの一つの断片」 can suggest a fraction broken off a whole bitcoin rather than a separate piece of any size. At first use, 「使われる」 also lacks the required gloss that it means moved, not necessarily paid to anyone.",
+   "fix": "コインは、まだ使われていない、ビットコインの独立したひとまとまりです。ここで「使われる」とは、ビットコインの記録上で移動することで、支払いとは限りません。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「影響が出るほど」 and 「影響があるとみなす基準」 suggest a threshold for a separate effect. The English describes how large a slowdown would count as meaningful and gives the cutoff the researchers set.",
+   "fix": "235の調整期間を通じて、ネットワーク全体の平均では、重要といえるほど大きな減速は見られませんでした。／この差は、私たちが重要とみなす基準に定めた600秒を大きく下回っています。"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「時刻が、予想より約74秒遅く記録されていました」 can mean that the act of recording took place late. The 74 seconds refer to the time shown by the timestamp, not to a delay in writing it.",
+   "fix": "検証した半分のデータでは、各期間の最後のブロックに付けられたタイムスタンプが、予想より約74秒遅い時刻を示していました。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 10,
+   "problem": "「一つのマイナーやグループが単独で動いた場合」 can make 「マイナー」 sound like a piece of equipment. The limitation concerns the possibility that an individual miner or a group acted on its own.",
+   "fix": "この研究では、あるマイナーまたはグループが単独で行動した可能性も、事前に定めた大きさを下回る影響があった可能性も排除できません。"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "「データの半分では基準を上回りました」 can be read as saying that half the observations exceeded the threshold. The result was above the threshold in one of the two data halves. 「単独では検証していません」 should also make clear that the 2018–2021 stretch itself was not tested separately.",
+   "fix": "2018年から2021年の区間では、二分したデータの一方で基準を上回りましたが、この区間だけを対象とした検証は行っていません。"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "「どのグループが何をしたかは分かりません」 can suggest that group actions are visible but cannot be attributed. The English says the data cannot show the actions of any individual group.",
+   "fix": "これらのデータからは、個々のグループがどう行動したかは分かりません。"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「[和訳]」 is a placeholder, not the required Japanese title in square brackets. The English title and link should remain unchanged.",
+   "fix": "この記事は、2026年12月17日付の研究 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [ビットコインのマイナーは、足並みをそろえれば、ブロックが追加されるペースを落とせるかもしれません。実際にそうしたのでしょうか。] に基づいています。"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: what the description was intended to say the study cannot rule out, because the English is truncated.",
+  "Segment 13: whether the cited study already has an approved Japanese title. The proposed wording reads “it” as the pace at which Bitcoin blocks were added, based on the supplied page."
+ ],
+ "responses": {
+  "F1": "rejected: 操作 renders 'game' in this question title as on the study pages; wording preference",
+  "F2": "rejected: English source text itself is cut off at source (it ends 'This cannot rule out is'), so the missing limitation cannot be translated",
+  "F3": "rejected: 影響が出るほどの減速 renders 'big enough to matter'; the 235 periods and the average are unchanged",
+  "F4": "rejected: repeat of F1 on the same title",
+  "F5": "rejected: wording preference; 加えられる attaches to the block as in the English",
+  "F6": "rejected: wording preference; the definition follows the English",
+  "F7": "rejected: meaning preserved; the 600-second cutoff is stated in the answer text and not in this description",
+  "F8": "rejected: 時刻が遅く記録されていました renders 'stamped about 74 seconds later'; 74 and 600 seconds are unchanged",
+  "F9": "rejected: マイナー is the term for the miner as in the English 'one miner or group acting alone'; meaning preserved",
+  "F10": "rejected: データの半分では基準を上回りました follows 'above the bar in one half of the data'; meaning preserved",
+  "F11": "rejected: どのグループが何をしたかは分かりません renders 'cannot show what any group did'; meaning preserved",
+  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "70c2b0f997689134893f1eef331967c4eca6b847848cfc495e6f869c6a8d8ec4",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "afb55ed33e3313b764d36abeaa75d0db8f07e9b42c14543ed9c33ffd20b37f89",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "3170f5764265f2cc2bb7fea38dbf0d2ff529b70d4a436d15ab730a3c074b63ee",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

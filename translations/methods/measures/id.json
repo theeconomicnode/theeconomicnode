@@ -1316,6 +1316,86 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
    "tr": "Dipakai dalam: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">Di Bitcoin, koin kecil menanggung biaya jauh lebih banyak daripada nilainya</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Share of coins costing more to add than they hold",
+   "tr": "Bagian koin yang lebih mahal ditambahkan daripada nilai yang dikandungnya"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share-of-coins-costing-more-than-they-hold</code> · version 1, December 24, 2026 · share of coins",
+   "tr": "<code>share-of-coins-costing-more-than-they-hold</code> · versi 1, 24 Desember 2026 · bagian koin"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "Untuk setiap jenis tanda tangan dan tarif biaya: bagian koin yang nilainya paling banyak sama dengan biaya menambahkan satu input jenis itu ke transaksi (tarif biaya dikali ukuran virtual input), dihitung dari kumpulan output yang belum dibelanjakan pada satu blok, dengan setiap koin dihargai pada satu tarif biaya tetap; juga bagian dari seluruh bitcoin yang dikandung koin-koin itu, dan bagian yang baru melewati batas itu dibandingkan dengan jika setiap koin dihargai sebagai Taproot atau menurut jenisnya sendiri saat ini."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)",
+   "tr": "<b>Rumus:</b> bagian(skema, tarif biaya) = jumlah koin dengan nilai &lt;= tarif biaya x ukuran virtual input / jumlah koin pada snapshot (koin di dalam sebuah pita nilai ditempatkan merata pada skala logaritmik)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All coins (unspent outputs, zero-value ones included) at the snapshot block",
+   "tr": "<b>Penyebut:</b> Semua koin (output yang belum dibelanjakan, termasuk yang bernilai nol) pada blok snapshot"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> The unspent-output set at block 979,536 (December 10, 2026) and block 980,538; seven signature types; fee rates of 1, 5, 20 and 100 sats per unit of size.",
+   "tr": "<b>Cakupan:</b> Kumpulan output yang belum dibelanjakan pada blok 979.536 (10 Desember 2026) dan blok 980.538; tujuh jenis tanda tangan; tarif biaya 1, 5, 20, dan 100 sats per satuan ukuran."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "<b>Keterbatasan:</b> Biaya marginal satu input tambahan, bukan biaya membelanjakan sebuah koin sendirian; satu harga biaya tetap; ukuran tanda tangan masih draf dan tata letak pembelanjaan diasumsikan; koin bukan pemilik."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Kepekaan yang diketahui:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "input sizes counted literally (Amendment 1)",
+   "tr": "ukuran input dihitung apa adanya (Amandemen 1)"
+  },
+  {
+   "kind": "text",
+   "en": "a second coin set 1,002 blocks later",
+   "tr": "kumpulan koin kedua 1.002 blok kemudian"
+  },
+  {
+   "kind": "text",
+   "en": "exact counts at the cutoffs",
+   "tr": "hitungan persis pada batas"
+  },
+  {
+   "kind": "text",
+   "en": "own-type baseline",
+   "tr": "garis dasar jenis sendiri"
+  },
+  {
+   "kind": "text",
+   "en": "fee rate",
+   "tr": "tarif biaya"
+  },
+  {
+   "kind": "text",
+   "en": "coins of 1,000 sats or more only",
+   "tr": "hanya koin 1.000 sats atau lebih"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<b>Diperkenalkan oleh:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Apakah tanda tangan Bitcoin baru akan lebih mahal daripada isi koin-koin kecil?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "Dipakai dalam: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Apakah tanda tangan Bitcoin baru akan lebih mahal daripada isi koin-koin kecil?]"
   }
  ]
 }

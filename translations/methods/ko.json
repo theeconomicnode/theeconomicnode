@@ -1,0 +1,336 @@
+{
+ "lang": "ko",
+ "source": "/methods/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "How our methods work",
+   "tr": "우리의 방법은 어떻게 작동하나"
+  },
+  {
+   "kind": "description",
+   "en": "How we test Bitcoin findings: we write each test down and timestamp it, AI reviewers try to break it, and we publish data, code, criticisms and corrections.",
+   "tr": "비트코인 연구 결과를 검증하는 방법: 각 검증을 미리 적고 타임스탬프를 찍고, AI 검토자가 깨뜨리려 시도하며, 데이터·코드·비판·정정을 공개합니다."
+  },
+  {
+   "kind": "text",
+   "en": "How our methods work",
+   "tr": "우리의 방법은 어떻게 작동하나"
+  },
+  {
+   "kind": "text",
+   "en": "How can anyone know our findings are right? Three ways: we write each test down first, we publish our data and code, and we publish every criticism.",
+   "tr": "우리의 발견이 옳다는 것을 어떻게 알 수 있을까요? 세 가지 방법이 있습니다. 각 검증을 먼저 적어 두고, 데이터와 코드를 공개하고, 모든 비판을 공개합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>We decide the test before we look.</b> Before running a study we write down what we will measure and what result would prove us wrong. Each study says whether a proof of that plan was also recorded on Bitcoin's public record (a \"timestamp\") before the run.",
+   "tr": "<b>보기 전에 검증을 정합니다.</b> 연구를 실행하기 전에 무엇을 측정할지, 어떤 결과가 나오면 우리가 틀렸다는 것이 되는지를 적어 둡니다. 각 연구는 그 계획의 증명이 실행 전에 비트코인의 공개 기록에도 남았는지(“타임스탬프”) 밝힙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Others try to break it.</b> Separate reviewers, which are AI models and not people, try to break each study. We publish their criticisms and our answers with it.",
+   "tr": "<b>다른 사람들이 깨뜨리려 시도합니다.</b> 별도의 검토자들, 곧 사람이 아닌 AI 모델이 각 연구를 깨뜨리려 시도합니다. 그 비판과 우리의 답변을 연구와 함께 공개합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>You can check it yourself.</b> The summary data and the code behind every number are free to download, and every mistake we fix is listed in public.",
+   "tr": "<b>직접 확인할 수 있습니다.</b> 요약 데이터와 모든 숫자 뒤에 있는 코드는 무료로 내려받을 수 있고, 우리가 고친 모든 오류는 공개로 목록에 올라 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Want one example? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests before looking at the results</a>. Want to try it? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Check our results yourself, on your own computer</a>.",
+   "tr": "예시가 필요하신가요? <a href=\"/methods/notes/why-we-timestamp-protocols/\">결과를 보기 전에 검증에 타임스탬프를 찍는 이유</a>. 직접 해 보고 싶으신가요? <a href=\"/methods/notes/how-to-reproduce-a-study/\">본인 컴퓨터에서 우리 결과를 직접 확인하기</a>."
+  },
+  {
+   "kind": "text",
+   "en": "The detail follows, for those who want it.",
+   "tr": "자세한 내용은 원하시는 분을 위해 아래에 이어집니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The short version, in five stages.</b>",
+   "tr": "<b>짧은 설명, 다섯 단계.</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Choose a worthwhile question,</b> and try to argue it away first.",
+   "tr": "<b>다룰 만한 질문을 고르고,</b> 먼저 그 질문을 반박해 봅니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Write the test down before running it,</b> and record a proof of the plan on Bitcoin.",
+   "tr": "<b>실행하기 전에 검증을 적고,</b> 계획의 증명을 비트코인에 기록합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Run it as written,</b> then check the result against other reasonable choices.",
+   "tr": "<b>적은 대로 실행하고,</b> 그 결과를 다른 합리적인 선택들과 대조해 확인합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Have it challenged and rebuilt.</b> AI reviewers try to break it, we publish their criticisms and our answers, and every chart is rebuilt from the released data.",
+   "tr": "<b>이의 제기를 받고 다시 만듭니다.</b> AI 검토자들이 깨뜨리려 시도하고, 우리는 그 비판과 우리의 답변을 공개하며, 모든 차트는 공개된 데이터로 다시 만듭니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decide what the evidence supports.</b> A human editor approves publication, and we fix mistakes in the open.",
+   "tr": "<b>증거가 뒷받침하는 것을 판단합니다.</b> 사람 편집자가 공개를 승인하고, 오류는 공개적으로 고칩니다."
+  },
+  {
+   "kind": "attr",
+   "en": "On this page",
+   "tr": "이 페이지에서"
+  },
+  {
+   "kind": "text",
+   "en": "<b>On this page:</b> <a href=\"#aim\">What we aim for</a> · <a href=\"#path\">The process we use now</a> · <a href=\"#examples\">The rules in practice</a> · <a href=\"#measurements\">What our measurements are, and aren't</a> · <a href=\"#adds\">What a study claims to add</a> · <a href=\"#versions\">Versions and corrections</a> · <a href=\"#notes\">Guides and methods notes</a> · <a href=\"#disagree\">Disagree with something?</a>",
+   "tr": "<b>이 페이지에서:</b> <a href=\"#aim\">우리가 목표로 하는 것</a> · <a href=\"#path\">지금 쓰는 절차</a> · <a href=\"#examples\">규칙의 실제 적용</a> · <a href=\"#measurements\">우리의 측정이 무엇이고 무엇이 아닌가</a> · <a href=\"#adds\">연구가 더하겠다고 주장하는 것</a> · <a href=\"#versions\">버전과 정정</a> · <a href=\"#notes\">가이드와 방법론 노트</a> · <a href=\"#disagree\">동의하지 않는 부분이 있나요?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What we aim for",
+   "tr": "우리가 목표로 하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "We ask how Bitcoin's economy behaves, not whether it behaves the way we hope. We set each question so that any answer would teach us something: a yes, a \"yes, but\", a no, or \"nothing there\".",
+   "tr": "우리는 비트코인 경제가 우리가 바라는 대로 움직이는지가 아니라, 실제로 어떻게 움직이는지를 묻습니다. 어떤 답이 나오더라도 배울 것이 있도록 각 질문을 세웁니다. “그렇다”, “그렇지만”, “아니다”, “아무것도 없다” 모두 해당합니다."
+  },
+  {
+   "kind": "text",
+   "en": "The conclusion we publish is the strongest one the evidence supports. It is no weaker, to look cautious, and no stronger, to look interesting. A result also has to be more than statistically convincing. A pattern can be very unlikely to be chance and still be too small to change the economic picture. For example, a tiny difference per transaction might stay negligible even across all the activity in the study. So we ask whether a result is reliable and whether it is big enough to matter, and it must clearly improve what we understand or clearly show what we still don't.",
+   "tr": "우리가 공개하는 결론은 증거가 뒷받침하는 가장 강한 결론입니다. 신중해 보이려고 더 약하게 하지도, 흥미로워 보이려고 더 강하게 하지도 않습니다. 결과는 통계적으로 설득력 있는 것 이상이어야 합니다. 어떤 패턴이 우연일 가능성이 매우 낮더라도, 경제의 큰 그림을 바꾸기에는 너무 작을 수 있습니다. 예를 들어 거래당 아주 작은 차이는 연구에 포함된 모든 활동을 합쳐도 무시할 만한 수준일 수 있습니다. 그래서 우리는 결과가 믿을 만한지, 그리고 의미가 있을 만큼 큰지를 함께 묻고, 결과는 우리의 이해를 분명히 높이거나 아직 모르는 것을 분명히 보여 주어야 합니다."
+  },
+  {
+   "kind": "text",
+   "en": "The process we use now",
+   "tr": "지금 쓰는 절차"
+  },
+  {
+   "kind": "text",
+   "en": "This is our current twelve-step process. Earlier studies may have been completed under earlier standards. Each study page explains which checks it received and where it falls short of the current process.",
+   "tr": "이것이 현재의 열두 단계 절차입니다. 이전 연구는 이전 기준으로 끝났을 수 있습니다. 각 연구 페이지는 어떤 점검을 받았는지, 현재 절차에 비해 어디가 부족한지 설명합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge.</b> Before any work, we try to argue the question away. Is it wrong, uninteresting or already answered elsewhere?",
+   "tr": "<b>반박 시도.</b> 어떤 작업을 하기 전에, 질문을 반박해 봅니다. 틀린 질문인가, 흥미롭지 않은가, 이미 다른 곳에서 답이 나왔는가?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Prior research check.</b> We search for work that asks the same question, studies the same behavior, uses a similar measurement or tests the same explanation. We record what we searched and when. Similar work is not a reason to drop a useful study. It decides whether we extend, update, deepen or differ from it. A search record is not proof that nothing comparable exists.",
+   "tr": "<b>선행 연구 점검.</b> 같은 질문을 던지거나, 같은 행동을 연구하거나, 비슷한 측정을 쓰거나, 같은 설명을 검증하는 연구를 찾습니다. 무엇을 언제 찾았는지 기록합니다. 비슷한 연구가 있다는 것은 쓸모 있는 연구를 버릴 이유가 아닙니다. 그것은 우리가 확장할지, 갱신할지, 깊이 파고들지, 차별화할지를 정합니다. 검색 기록이 비교할 만한 연구가 없다는 증명은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration.</b> Early results are hints, never findings. Before we lock the plan, we search the earlier work again with those hints in mind.",
+   "tr": "<b>탐색.</b> 초기 결과는 단서일 뿐 발견이 아닙니다. 계획을 고정하기 전에, 그 단서를 염두에 두고 선행 연구를 다시 찾습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lock the plan (a \"frozen protocol\").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically (a change too small to matter to anyone doesn't count as a finding), and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".\n<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed by that date, before the results. It does not show that the plan was a good one, that the data were accurate or that the conclusion is true. Where the stamp was made only after the run, the study says so.\n<br>Two disclosures: plans locked before December 11, 2026 did not state the two effect sizes in advance. Where a plan lacks them, the study states them afterwards and says so. And if the data for the run had already been explored, the study says that too. Its result is then a check fixed in advance on data we had already seen, not a confirmation on fresh data.",
+   "tr": "<b>계획 고정(“동결된 프로토콜”).</b> 확인 실행 전에 검증, 정의, 통과/실패 규칙을 적어 둡니다. 두 가지 크기도 적습니다. 경제적으로 의미가 있을 가장 작은 효과(누구에게도 의미가 없을 만큼 작은 변화는 발견으로 세지 않습니다)와 우리의 검증이 탐지할 수 있는 가장 작은 효과입니다. 의미 있는 효과를 검증이 탐지하지 못한다면, 영(null) 결과는 “판단할 수 없었다”로 보고하고 “효과 없음”으로는 절대 보고하지 않습니다.\n<br>우리의 기준은 실행 전에 OpenTimestamps라는 무료 도구로 계획의 지문을 비트코인에 기록하는 것입니다. 그러면 누구나 그 계획이 결과보다 앞선 그 날짜에 존재했음을 확인할 수 있습니다. 이것이 계획이 좋았다거나, 데이터가 정확했다거나, 결론이 참이라는 것을 보여 주지는 않습니다. 스탬프를 실행 후에야 찍었다면 연구가 그렇게 밝힙니다.\n<br>두 가지를 밝힙니다. 2026년 12월 11일 이전에 고정된 계획은 두 가지 효과 크기를 미리 적지 않았습니다. 계획에 그것이 없으면 연구가 나중에 그 크기를 적고 그렇다고 밝힙니다. 또 실행에 쓸 데이터를 이미 탐색한 상태였다면, 연구가 그것도 밝힙니다. 그 경우 결과는 새 데이터에서의 확인이 아니라, 이미 본 데이터에 대해 미리 고정해 둔 점검입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmation.</b> The tests run exactly as written. No thresholds, groups or years are swapped after the fact.",
+   "tr": "<b>확인.</b> 검증은 적은 그대로 실행합니다. 기준값, 그룹, 연도를 사후에 바꾸지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What survives.</b> We rerun each finding under the other reasonable choices we could have made: a different time window, sample, measurement, way of adding up the data, or way of handling missing data. The study says whether the finding holds, weakens or fails under each, even when that weakens the headline. This applies from our study on block supply and fees onward. Earlier studies add it at their next version.",
+   "tr": "<b>무엇이 살아남는가.</b> 우리가 할 수 있었던 다른 합리적인 선택들, 곧 다른 기간, 표본, 측정, 데이터를 합산하는 방법, 결측 데이터를 다루는 방법으로 각 발견을 다시 실행합니다. 연구는 각 경우에 발견이 유지되는지, 약해지는지, 무너지는지를 밝힙니다. 그것이 핵심 결과를 약하게 만들더라도 마찬가지입니다. 이는 블록 공급과 수수료에 관한 연구부터 적용됩니다. 이전 연구는 다음 버전에서 이를 추가합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Technical review</b> of the code, data and definitions.",
+   "tr": "코드, 데이터, 정의에 대한 <b>기술 검토</b>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge by separate reviewers.</b> Each study is reviewed by an AI model from a separate developer, which checks the data, code and reasoning of the version we publish. Each study lists the reviews it received. No outside human expert has reviewed one of our studies yet. This is not peer review, and we don't call it that. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work. AI reviews are tough checks of the reasoning, code and wording. They are not replication, which means someone else rebuilding the result from the data.",
+   "tr": "<b>별도의 검토자의 이의 제기.</b> 각 연구는 다른 개발사의 AI 모델이 검토하며, 우리가 공개하는 버전의 데이터, 코드, 추론을 확인합니다. 각 연구는 받은 검토를 나열합니다. 외부의 사람 전문가가 우리 연구를 검토한 적은 아직 없습니다. 이것은 동료 심사가 아니며, 우리는 그렇게 부르지 않습니다. 누구나 <a href=\"/data/\">데이터</a>와 코드를 내려받아 우리 작업을 확인하거나 반복할 수 있습니다. AI 검토는 추론, 코드, 표현에 대한 엄격한 점검입니다. 재현이 아닙니다. 재현은 다른 누군가가 데이터로 결과를 다시 만드는 것을 뜻합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Responses.</b> Every criticism is answered: fixed, rejected with reasons, or added as a limitation. The reviews and our responses are published with the study.",
+   "tr": "<b>답변.</b> 모든 비판에 답합니다. 고치거나, 이유를 들어 반려하거나, 한계로 추가합니다. 검토와 우리의 답변은 연구와 함께 공개합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reproducibility check.</b> Before publication, we rebuild every chart and table from the released data.",
+   "tr": "<b>재현성 점검.</b> 공개 전에, 공개된 데이터로 모든 차트와 표를 다시 만듭니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Contribution check.</b> We compare the results in full with the earlier work, and cut our statement of what the study adds down to what the results and sources support.",
+   "tr": "<b>기여 점검.</b> 결과를 선행 연구와 전부 비교하고, 연구가 무엇을 더하는지에 대한 우리의 서술을 결과와 출처가 뒷받침하는 범위로 줄입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decision.</b> A human editor approves publication, judging three things separately: is the result reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. \"Not informative enough to publish\" is a legitimate outcome.",
+   "tr": "<b>결정.</b> 사람 편집자가 공개를 승인하며, 세 가지를 따로 판단합니다. 결과가 믿을 만한가, 경제적으로 의미가 있을 만큼 큰가, 알려진 것을 바꾸는가입니다. 하나를 통과한다고 나머지를 통과하는 것은 아닙니다. “공개할 만큼 유익하지 않음”도 정당한 결과입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Each study carries labels from its locked plan, such as \"supported\", \"unresolved\", \"ruled out\" or its research outcome. What each label means, with the study that first used it, is in the <a href=\"/glossary/#supported-unresolved\">glossary</a>.",
+   "tr": "각 연구는 고정된 계획에서 온 라벨을 달고 있습니다. 예를 들어 “뒷받침됨”, “미해결”, “배제됨” 또는 그 연구의 결과 유형입니다. 각 라벨의 의미와 그것을 처음 쓴 연구는 <a href=\"/glossary/#supported-unresolved\">용어집</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What our AI review is, and isn't.</b> An AI model from a separate developer challenges our data, code and reasoning. No outside human expert has reviewed one of our studies yet. AI review is not peer review, and it is not independent replication by another researcher. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work.",
+   "tr": "<b>우리의 AI 검토가 무엇이고 무엇이 아닌가.</b> 다른 개발사의 AI 모델이 우리의 데이터, 코드, 추론에 이의를 제기합니다. 외부의 사람 전문가가 우리 연구를 검토한 적은 아직 없습니다. AI 검토는 동료 심사가 아니며, 다른 연구자의 독립적인 재현도 아닙니다. 누구나 <a href=\"/data/\">데이터</a>와 코드를 내려받아 우리 작업을 확인하거나 반복할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The rules in practice",
+   "tr": "규칙의 실제 적용"
+  },
+  {
+   "kind": "text",
+   "en": "These rules change what we are allowed to conclude. Three of our published studies show how.",
+   "tr": "이 규칙들은 우리가 내릴 수 있는 결론을 바꿉니다. 공개된 연구 세 건이 그 예입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>An amount is not necessarily a payment.</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> looks at whether small amounts recorded on Bitcoin's network are round in dollars or in bitcoin. A round-dollar amount is a clue, not proof that a shop set that price, and it could have other explanations. The study says it can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>금액이 반드시 지불은 아닙니다.</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있을까, 아니면 모두 달러일까?]는 비트코인 네트워크에 기록된 소액이 달러 기준으로 딱 떨어지는지, 비트코인 기준으로 딱 떨어지는지를 살펴봅니다. 달러로 딱 떨어지는 금액은 단서일 뿐, 가게가 그 가격을 정했다는 증명이 아니며 다른 설명도 가능합니다. 이 연구는 저축, 지불, 계정 간 이동을 구별할 수 없다고 밝힙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A moving coin is not necessarily a moving person.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> counts how often coins are spent. A coin can also move between one owner's own wallets, so the study reports coin movement, not people changing hands.",
+   "tr": "<b>움직이는 코인이 반드시 움직이는 사람은 아닙니다.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [비트코인에서 큰 코인이 더 빨리 움직이지만 그 격차는 줄었다]는 코인이 얼마나 자주 지출되는지(옮겨지는지) 셉니다. 코인은 한 소유자의 지갑들 사이에서도 움직일 수 있으므로, 이 연구는 사람이 바뀐 것이 아니라 코인의 이동을 보고합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A pattern is not a cause.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> reports that the two moved together from 2016 to 2024. It says it cannot rule out every other influence, so it describes a historical association, not a reason people paid more.",
+   "tr": "<b>패턴이 원인은 아닙니다.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> [비트코인 블록이 느려지면 수수료가 오른다]는 2016년부터 2024년까지 둘이 함께 움직였다고 보고합니다. 다른 모든 영향을 배제할 수는 없다고 밝히므로, 이 연구가 설명하는 것은 과거의 연관이지 사람들이 더 많이 낸 이유가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "What our measurements are, and aren't",
+   "tr": "우리의 측정이 무엇이고 무엇이 아닌가"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's public ledger records <b>outputs</b>: amounts recorded on Bitcoin's network, each locked by a condition (a script), at a moment in time. An output is not a payment, a person or a purchase. Each study says what it counts, what that can and can't show, and whether a finding is descriptive (what happened), predictive (what tends to come next) or causal (what makes it happen).",
+   "tr": "비트코인의 공개 원장은 <b>출력</b>을 기록합니다. 비트코인 네트워크에 기록된 금액으로, 각각 어떤 조건(스크립트)으로 잠겨 있으며 특정 시점에 있습니다. 출력은 지불도, 사람도, 구매도 아닙니다. 각 연구는 무엇을 세는지, 그것이 무엇을 보여 줄 수 있고 없는지, 그리고 발견이 기술적(무슨 일이 있었는가), 예측적(다음에 무엇이 오기 쉬운가), 인과적(무엇이 그것을 일으키는가) 중 어느 것인지 밝힙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Each study also says what every material claim rests on, using one of three labels:",
+   "tr": "각 연구는 중요한 주장 하나하나가 무엇에 근거하는지도 세 가지 라벨 중 하나로 밝힙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Node data:</b> observed directly on Bitcoin's public ledger or in its protocol, such as when a block arrived.",
+   "tr": "<b>노드 데이터:</b> 블록이 도착한 시점처럼, 비트코인의 공개 원장이나 프로토콜에서 직접 관찰한 것."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proxy:</b> an indirect measure used to infer an economic behavior, such as treating round-dollar amounts as a sign of pricing in dollars.",
+   "tr": "<b>대리 지표:</b> 경제 행동을 추론하려고 쓰는 간접 측정. 예를 들어 달러로 딱 떨어지는 금액을 달러로 가격을 매긴다는 신호로 보는 것."
+  },
+  {
+   "kind": "text",
+   "en": "<b>External dataset:</b> evidence from outside the ledger, such as a price series.",
+   "tr": "<b>외부 데이터셋:</b> 가격 시계열처럼 원장 밖에서 온 증거."
+  },
+  {
+   "kind": "text",
+   "en": "The labels sit in each study's methods section, and the article never presents a proxy or outside result as something observed directly.",
+   "tr": "라벨은 각 연구의 방법 섹션에 있으며, 기사는 대리 지표나 외부 결과를 직접 관찰한 것처럼 제시하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "We use outside data only when it clearly advances a question about Bitcoin's economy, never to replace Bitcoin as the subject, and only where its license allows. Each study names its source and license, what was done to the data and which claims rely on it. Public companies may be named from their own public disclosures. We never identify private individuals or private companies, and never link anyone to an address they haven't published themselves.",
+   "tr": "외부 데이터는 비트코인 경제에 관한 질문을 분명히 앞으로 나아가게 할 때만 쓰며, 비트코인이 주제 자리에서 밀려나게 하는 데는 쓰지 않고, 라이선스가 허용하는 경우에만 씁니다. 각 연구는 출처와 라이선스, 데이터에 무엇을 했는지, 어떤 주장이 그것에 의존하는지 밝힙니다. 상장 기업은 그 기업 자신의 공시를 바탕으로 이름을 거론할 수 있습니다. 우리는 개인이나 비공개 기업을 특정하지 않으며, 본인이 직접 공개하지 않은 주소와 누구를 연결하지도 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What a study claims to add",
+   "tr": "연구가 더하겠다고 주장하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "We don't claim to be first unless the literature review supports it, and we don't present known patterns as new discoveries. Each study credits and links the closest related work. In its methods section, under \"What this adds to earlier work\", it says what it contributes: updated evidence, a different measurement, a new comparison, an economic interpretation or a challenge to an earlier result. A careful update of an older finding can be as useful as a new one.",
+   "tr": "문헌 검토가 뒷받침하지 않는 한 우리가 최초라고 주장하지 않으며, 이미 알려진 패턴을 새 발견으로 내놓지도 않습니다. 각 연구는 가장 가까운 관련 연구를 인용하고 링크합니다. 방법 섹션의 “이전 연구에 무엇을 더하는가”에서 연구가 기여하는 바를 밝힙니다. 갱신된 증거, 다른 측정, 새로운 비교, 경제적 해석, 또는 이전 결과에 대한 이의 제기입니다. 오래된 발견을 신중하게 갱신하는 일은 새 발견만큼 쓸모 있을 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Our literature standard has four parts:",
+   "tr": "우리의 문헌 기준은 네 부분으로 이루어집니다."
+  },
+  {
+   "kind": "text",
+   "en": "We search academic and working-paper literature as well as industry research, and read the closest sources in full.",
+   "tr": "학술 논문과 워킹 페이퍼, 그리고 업계 연구를 찾고, 가장 가까운 출처는 전문을 읽습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Each study compares every source it relies on with its own data, period, method and findings.",
+   "tr": "각 연구는 기대는 모든 출처를 자신의 데이터, 기간, 방법, 발견과 비교합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Each study publishes how it searched (where, with which terms and when), and lists relevant work it found but could not obtain in full.",
+   "tr": "각 연구는 어떻게 찾았는지(어디서, 어떤 용어로, 언제)를 공개하고, 찾았지만 전문을 구하지 못한 관련 연구를 나열합니다."
+  },
+  {
+   "kind": "text",
+   "en": "We cite only what we have read and assessed. A paper we could not read is never cited or relied on, not even through its abstract, and is not treated as irrelevant either.",
+   "tr": "우리가 읽고 평가한 것만 인용합니다. 읽지 못한 논문은 초록을 통해서라도 인용하거나 의존하지 않으며, 그렇다고 무관한 것으로 취급하지도 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "A study's list of sources is the work it engaged with, not a complete review of the field.",
+   "tr": "연구의 출처 목록은 그 연구가 다룬 작업이지, 분야 전체에 대한 완전한 검토가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Versions and corrections",
+   "tr": "버전과 정정"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a version number and a stable web address. A study gets a <b>new version</b> whenever a finding, a published number, a chart or the interpretation changes, or when new literature bears on the interpretation. Changes to wording, presentation or links keep the version number. They are logged with their date, and the study page shows the latest as \"Last revised\".",
+   "tr": "각 연구에는 버전 번호와 변하지 않는 웹 주소가 있습니다. 발견, 공개된 숫자, 차트, 해석이 바뀌거나 새 문헌이 해석에 영향을 줄 때마다 연구는 <b>새 버전</b>을 얻습니다. 문구, 표현, 링크의 변경은 버전 번호를 유지합니다. 그런 변경은 날짜와 함께 기록되며, 연구 페이지에는 가장 최근 것이 “마지막 개정”으로 표시됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "When a study gets a new version, the previous version stays online, unchanged, at its own address (<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>), marked as superseded and linked to the current one. Every change is listed with its date, what changed and why, on the study's revision log and on the <a href=\"/corrections/\">corrections page</a>. Each published study also has permanent identifiers (DOIs) from its <a href=\"https://zenodo.org/\">Zenodo</a> deposit, an open archive for research. They appear on its page and in its citation files.",
+   "tr": "연구가 새 버전을 얻으면, 이전 버전은 변경 없이 자기 주소(<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>)에 온라인으로 남고, 대체됨으로 표시되며 현재 버전으로 연결됩니다. 모든 변경은 날짜, 무엇이 바뀌었는지, 이유와 함께 그 연구의 개정 기록과 <a href=\"/corrections/\">정정 페이지</a>에 올라갑니다. 공개된 각 연구에는 연구용 공개 아카이브인 <a href=\"https://zenodo.org/\">Zenodo</a> 보관본에서 받은 영구 식별자(DOI)도 있습니다. 이는 연구 페이지와 인용 파일에 나타납니다."
+  },
+  {
+   "kind": "text",
+   "en": "Guides and methods notes",
+   "tr": "가이드와 방법론 노트"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes explain how we work: our tools, procedures and their limits. Guides show how to use what we publish. Neither is a research finding. If you want to take part, the two easiest ways are to <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chat with an AI about any study</a> and to <a href=\"/challenge/\">challenge our research</a> when something looks wrong or incomplete. All of them are also listed in the <a href=\"/research/#methods-notes\">research register</a>.",
+   "tr": "방법론 노트는 우리가 일하는 방식, 곧 도구, 절차, 그리고 그 한계를 설명합니다. 가이드는 우리가 공개한 것을 활용하는 방법을 보여 줍니다. 둘 다 연구 발견이 아닙니다. 참여하고 싶다면 가장 쉬운 두 가지 방법은 <a href=\"/methods/notes/asking-an-ai-about-a-study/\">어떤 연구든 AI와 대화해 보는 것</a>과, 무언가 틀렸거나 불완전해 보일 때 <a href=\"/challenge/\">우리 연구에 이의를 제기하는 것</a>입니다. 모두 <a href=\"/research/#methods-notes\">연구 등록부</a>에도 나열되어 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Guides",
+   "tr": "가이드"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes",
+   "tr": "방법론 노트"
+  },
+  {
+   "kind": "text",
+   "en": "Disagree with something?",
+   "tr": "동의하지 않는 부분이 있나요?"
+  },
+  {
+   "kind": "text",
+   "en": "We want to hear it. See <a href=\"/challenge/\">challenge our research</a>.",
+   "tr": "의견을 듣고 싶습니다. <a href=\"/challenge/\">우리 연구에 이의 제기</a>를 보세요."
+  }
+ ]
+}

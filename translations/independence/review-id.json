@@ -1,0 +1,202 @@
+{
+ "page": "/independence/",
+ "lang": "id",
+ "translation_sha256": "e566bed79ba722480e8883dc128ef183764e04efb2db6da38308cbb728b3edb1",
+ "source_sha256": "49c766e7487da103713357b8c454458635272562377b44e9de0cc0d8f9def45a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 60849,
+ "tokens_in": 14019,
+ "tokens_out": 6001,
+ "cost_usd": 0.044,
+ "usage": {
+  "prompt_tokens": 14019,
+  "completion_tokens": 6001,
+  "total_tokens": 20020,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4166,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Indonesian version changes the scope of several publication, confidentiality, and privacy commitments, and some references do not match the headings readers need to find.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “permintaan audiens” can mean specific requests from readers rather than what the audience wants to see from the project.",
+   "fix": "Cara The Economic Node menjaga risetnya tetap independen dari pendana, klien, kepentingan pribadi, dan apa yang diinginkan audiens."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Membayar untuk sebuah hasil” can read as a ban on paying for a research deliverable, although the policy allows paid research and forbids paying to obtain a particular result.",
+   "fix": "<b>Singkatnya:</b> tidak seorang pun dapat membeli hasil tertentu."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“Data pribadi klien” suggests personal data rather than any nonpublic data supplied by the client. “Hasilnya tetap bersifat pribadi” also narrows the confidentiality rule to the result, whereas “it” refers to the paid work.",
+   "fix": "Jika pekerjaan itu secara substansial bergantung pada data nonpublik dari klien, pekerjaan itu tetap dirahasiakan."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "“Menekan hasil yang tidak menguntungkan” can mean pushing a result down or distorting it. The English separately forbids keeping an unfavorable result from being made public.",
+   "fix": "dan mereka tidak dapat membeli kesimpulan atau menghalangi pengungkapan hasil yang tidak menguntungkan."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Data pribadi klien” limits the sole exception to personal data. The exception also covers nonpublic business or institutional data from a client. “Hasil tetap bersifat pribadi” does not clearly convey that the result is kept confidential.",
+   "fix": "Data nonpublik dari klien adalah satu-satunya alasan suatu hasil tetap dirahasiakan, dan hal itu disepakati sebelum pekerjaan dimulai."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Data pribadi dari klien” narrows the condition for nonpublication to personal data. The condition is material reliance on the client's nonpublic data, regardless of whether those data concern individuals.",
+   "fix": "Jika suatu penyelidikan secara substansial bergantung pada data nonpublik dari klien, hasilnya tetap dirahasiakan: hasil itu tidak diterbitkan sama sekali, dan pekerjaan tersebut tidak pernah disajikan sebagai riset yang diterbitkan."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Penugasan konsultasi bersifat terpisah dan pribadi” makes the engagements sound personal rather than confidential and uses the broader “konsultasi” for the specific advisory engagements covered by this exception.",
+   "fix": "Penugasan untuk memberikan nasihat ditangani secara terpisah dan dijaga kerahasiaannya; aturan ini tidak berlaku untuk penugasan tersebut (lihat Konflik kepentingan di bawah)."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 16,
+   "problem": "The own-page title “Work With Us” lacks the required Indonesian gloss, and bare “ukuran” can suggest physical dimensions rather than the scale of an engagement.",
+   "fix": "Lihat <a href=\"/review/\">Work With Us [Bekerja Sama dengan Kami]</a> untuk pilihan skala penugasan, contoh, dan penjelasan tentang cara penugasan berlangsung."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 19,
+   "problem": "The cross-reference “Paid work” does not match the Indonesian heading “Pekerjaan berbayar” in segment 9.",
+   "fix": "Pendanaan untuk penyelidikan tertentu mengikuti aturan pada bagian “Pekerjaan berbayar” di atas."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Temuan awal” means preliminary findings and leaves open whether sponsors can receive final findings early. “Bahan kerja pribadi kami” also suggests personal materials rather than nonpublic project materials.",
+   "fix": "Sponsor tidak mendapat hak veto atau kesempatan untuk meninjau draf. Mereka tidak menerima temuan lebih awal ataupun temuan rahasia, dan tidak mendapat akses ke bahan kerja internal kami."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Memegang dolar AS bukan konflik” makes the analogy categorical. The English carries over both qualifications from the first clause: ownership in itself is not a material conflict.",
+   "fix": "Kepemilikan bitcoin, dengan sendirinya, bukan konflik kepentingan yang material bagi riset tentang Bitcoin, sebagaimana kepemilikan dolar AS, dengan sendirinya, bukan konflik kepentingan yang material bagi riset tentang dolar AS."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“Klien penasihat” can be read as clients who act as advisers, reversing who gives and who receives the advice.",
+   "fix": "Klien yang menerima layanan pemberian nasihat tidak pernah melihat temuan yang belum diterbitkan atau data yang mendasarinya"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 28,
+   "problem": "The cross-reference “Paid work” does not match the Indonesian heading “Pekerjaan berbayar” in segment 9.",
+   "fix": "Pekerjaan berbayar lainnya mengikuti aturan pada bagian “Pekerjaan berbayar” di atas:"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "“Data pribadi klien tetap pribadi” reads as a commitment about personal data only. The English says that the client's nonpublic data stay confidential.",
+   "fix": "data nonpublik dari klien tetap dirahasiakan"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Permintaan audiens” can mean individual requests, which the next sentence expressly allows readers to make. “Berdasarkan manfaat riset” also shifts the selection criterion from the merit of each proposed question to the benefits of research.",
+   "fix": "Apa yang diinginkan audiens tidak pernah mengubah metode, putusan, atau kesimpulan. Pembaca dapat mengusulkan pertanyaan; kami memilihnya berdasarkan nilai masing-masing pertanyaan sebagai topik riset."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“Data yang lebih awal” can mean older data rather than earlier access, and “data yang ... istimewa” suggests exceptional data rather than data reserved for privileged access. Both obscure what the project promises not to sell.",
+   "fix": "Kami tidak pernah menjual akses lebih awal ke data, data yang lebih rinci, atau data yang aksesnya terbatas pada pihak tertentu."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Individu pribadi” does not clearly identify private individuals, and “perusahaan pribadi” suggests a person's own business rather than the category of privately held companies contrasted with public companies. This makes the identification policy unclear.",
+   "fix": "Kami tidak pernah mengidentifikasi orang yang bukan figur publik, perusahaan tertutup, atau alamat siapa pun yang belum dipublikasikan. Perusahaan terbuka boleh disebut namanya berdasarkan pengungkapan publik mereka sendiri, dan kami tidak mengaitkan kepemilikan yang dipublikasikan perusahaan dengan alamat yang belum dipublikasikan."
+  }
+ ],
+ "could_not_verify": [
+  "The linked Work With Us page was not supplied, so the exact options referred to by “sizes” and any existing Indonesian rendering of that page title could not be checked."
+ ],
+ "responses": {
+  "F1": "rejected: 'permintaan audiens' mirrors 'audience demand' and the description is near its length limit; wording preference",
+  "F2": "rejected: 'tidak seorang pun dapat membayar untuk sebuah hasil' mirrors 'nobody can pay for a result' and the next sentences say what a funder can and cannot do; meaning preserved",
+  "F17": "rejected: 'individu pribadi' and 'perusahaan pribadi' mirror 'private individuals/companies' and are contrasted with 'perusahaan publik' in the next sentence; meaning preserved",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F13": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F14": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F15": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F16": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "5351578ba9d569557361b03d9652c6c4615715eed8accf5c72e78855d987e65b",
+   "date": "2026-12-25",
+   "segments": 11,
+   "delta": [
+    5,
+    7,
+    8,
+    13,
+    15,
+    16,
+    21,
+    27,
+    28,
+    32,
+    34
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "6136bc27ab366a9de5dce0c374dd201d9cdd3d92991ee9e4fac31505184c1652",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
+}

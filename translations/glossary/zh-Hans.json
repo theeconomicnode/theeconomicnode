@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "41 entries",
-   "tr": "41 个条目"
+   "en": "42 entries",
+   "tr": "42 个条目"
   },
   {
    "kind": "text",
@@ -979,8 +979,8 @@
   },
   {
    "kind": "text",
-   "en": "How big a share of fees a group of coins is assigned, compared with its share of all bitcoin held. A 100 means 100 times its share.",
-   "tr": "一组币被分摊到的手续费份额，与其在全部所持比特币中所占份额相比有多大。100 表示是其所占份额的 100 倍。"
+   "en": "If a group of coins holds 1 in every 100 bitcoin, you might expect it to account for 1 in every 100 of the fees. This number says how many times more than that it did: 100 means 100 times as many.",
+   "tr": "如果一组币持有每 100 个比特币中的 1 个，你会预期它占手续费的 100 份之 1。这个数字说明它实际占的比例是该预期的多少倍：100 表示 100 倍。"
   },
   {
    "kind": "text",
@@ -1644,8 +1644,8 @@
   },
   {
    "kind": "text",
-   "en": "The share of coins whose value in a given currency is close to a round figure, beyond what luck alone would give.",
-   "tr": "按某种给定货币计算，价值接近整齐数字的币所占的比例，超出单靠运气所能达到的部分。"
+   "en": "Out of every 100 coins counted, how many are worth close to a round figure (like 500 or 5,000) in a given currency, after taking away the number that luck alone would give.",
+   "tr": "在每 100 枚被统计的币中，有多少枚的价值接近某种货币下的整数金额（如 500 或 5,000），并已扣除仅靠运气就会出现的数量。"
   },
   {
    "kind": "text",
@@ -1964,6 +1964,76 @@
   },
   {
    "kind": "text",
+   "en": "Share of coins costing more to add than they hold<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>",
+   "tr": "加入成本高于自身价值的币的占比<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Link to Share of coins costing more to add than they hold",
+   "tr": "链接到 加入成本高于自身价值的币的占比"
+  },
+  {
+   "kind": "text",
+   "en": "Reading results · Registry <a href=\"/methods/measures/#share-of-coins-costing-more-than-they-hold\">version 1</a>, December 24, 2026",
+   "tr": "解读结果 · 登记册 <a href=\"/methods/measures/#share-of-coins-costing-more-than-they-hold\">第 1 版</a>，2026 年 12 月 24 日"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "对每种签名类型和手续费率：价值不高于把该类型的一个输入加入交易所需手续费（手续费率乘以输入的虚拟大小）的币的占比，按某一区块上的未花费输出集合统计，每枚币都按同一固定手续费率定价；同时给出这些币所含比特币占全部比特币的比例，以及与把所有币都按 Taproot 或各自当前类型定价相比，新越过这条线的币的占比。"
+  },
+  {
+   "kind": "text",
+   "en": "How we measure it",
+   "tr": "我们如何度量"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "对每种签名类型和手续费率：价值不高于把该类型的一个输入加入交易所需手续费（手续费率乘以输入的虚拟大小）的币的占比，按某一区块上的未花费输出集合统计，每枚币都按同一固定手续费率定价；同时给出这些币所含比特币占全部比特币的比例，以及与把所有币都按 Taproot 或各自当前类型定价相比，新越过这条线的币的占比。"
+  },
+  {
+   "kind": "text",
+   "en": "Formula",
+   "tr": "公式"
+  },
+  {
+   "kind": "text",
+   "en": "<code class=\"f\">share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)</code>",
+   "tr": "<code class=\"f\">占比(方案, 手续费率) = 价值 &lt;= 手续费率 x 输入虚拟大小 的币数 / 快照时的币总数（价值区间内的币在对数刻度上均匀分布）</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Limits",
+   "tr": "局限"
+  },
+  {
+   "kind": "text",
+   "en": "The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "多加入一个输入的边际成本，而不是单独花费一枚币的成本；一个固定的手续费价格；草案中的签名大小和假设的花费结构；币不等于所有者。"
+  },
+  {
+   "kind": "text",
+   "en": "First used in",
+   "tr": "首次使用于"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">新的比特币签名，会比小额币本身的价值更贵吗？</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Cite this definition",
+   "tr": "引用此定义"
+  },
+  {
+   "kind": "text",
+   "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Share of coins costing more to add than they hold. In TEN operational definitions. https://theeconomicnode.com/glossary/#share-of-coins-costing-more-than-they-hold\" hidden>Copy citation</button>",
+   "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Share of coins costing more to add than they hold. In TEN operational definitions. https://theeconomicnode.com/glossary/#share-of-coins-costing-more-than-they-hold\" hidden>复制引用</button>"
+  },
+  {
+   "kind": "text",
    "en": "Simple transaction<a class=\"perm\" href=\"#simple-transaction\" aria-label=\"Link to Simple transaction\">#</a>",
    "tr": "简单交易<a class=\"perm\" href=\"#simple-transaction\" aria-label=\"Link to Simple transaction\">#</a>"
   },
@@ -2169,8 +2239,8 @@
   },
   {
    "kind": "text",
-   "en": "The dollar size group a round amount falls in: under $3,000, $3,000 to $10,000, $10,000 to $30,000, or $30,000 or more.",
-   "tr": "整额金额所属的美元大小组：低于 $3,000、$3,000 至 $10,000、$10,000 至 $30,000，或 $30,000 及以上。"
+   "en": "Which of four dollar size groups a round amount belongs to, using its dollar value at the day&#x27;s close: under $3,000, $3,000 to $10,000, $10,000 to $30,000, or $30,000 or more. For example, $5,000 is in the second group.",
+   "tr": "一笔整数金额属于四个美元金额档中的哪一档，按当日收盘时的美元价值计算：低于 $3,000、$3,000 至 $10,000、$10,000 至 $30,000，或 $30,000 及以上。例如，$5,000 属于第二档。"
   },
   {
    "kind": "text",

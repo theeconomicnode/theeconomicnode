@@ -1,0 +1,125 @@
+{
+ "page": "/questions/big-coins-move-faster/",
+ "lang": "id",
+ "translation_sha256": "47b27934466941bd95f206b7e62b7f4a3136cfe8a7302b94a64cad30999cafe8",
+ "source_sha256": "edd1f848706aa275c994959e37d236b6088a11f7c40c10fd330cd53285e84da6",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50407,
+ "tokens_in": 11785,
+ "tokens_out": 3745,
+ "cost_usd": 0.0305,
+ "usage": {
+  "prompt_tokens": 11785,
+  "completion_tokens": 3745,
+  "total_tokens": 15530,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2954,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The standalone description leaves the 100-bitcoin cutoff ambiguous and omits the recent-period qualification. The translation also needs to distinguish holding bitcoin from owning it and make clear that the cited study reports a narrower gap, not a reversal.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“koin 100 atau lebih” leaves the unit and what is being counted unclear. The cutoff is 100 bitcoin in each coin, not 100 coins.",
+   "fix": "bitcoin dalam koin yang masing-masing berisi 100 bitcoin atau lebih"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “dibelanjakan” without a gloss can be read as referring to purchases rather than movements.",
+   "fix": "dibelanjakan (dipindahkan)"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Selisihnya menyempit” omits “lately,” and the translation drops the final fragment “Big coins still.” Segment 8 supplies the likely completion—that large coins still moved faster—but the full description source should be checked before publication.",
+   "fix": "Belakangan ini selisihnya menyempit. Koin bitcoin besar tetap berpindah lebih cepat."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditetapkan” reads as what was not set or decided, rather than what the study does not establish.",
+   "fix": "Hal yang tidak dapat disimpulkan dari studi ini"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“siapa memiliki apa” turns the limitation about identifying who holds which coins into a limitation about identifying who owns them. Holding and ownership are not necessarily the same.",
+   "fix": "dan blockchain tidak menunjukkan siapa yang memegang koin mana."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“pemegang besar yang membelanjakan” leaves it unclear what makes the holders ‘large’ and what they spend. The contrast is between large individual coins moving and holders of large amounts of bitcoin spending bitcoin.",
+   "fix": "Perpindahan koin besar tidak sama dengan pembelanjaan bitcoin oleh pemegang bitcoin dalam jumlah besar."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“kini kurang” can suggest that large coins are now spent less often, rather than that their lead narrowed late in the study period. The citation also replaces the required exact English title instead of retaining it and adding the translation in square brackets.",
+   "fix": "Ditulis berdasarkan studi <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately [Pada 2014–25, koin bitcoin besar lebih sering dibelanjakan, tetapi selisihnya menyempit belakangan ini]</a>, 14 Desember 2026."
+  }
+ ],
+ "could_not_verify": [
+  "The exact continuation of the English description in segment 2: the supplied text ends at “Big coins still”. The proposed completion is based on segment 8."
+ ],
+ "responses": {
+  "F1": "rejected: description is at its length limit; 'koin 100 bitcoin atau lebih' keeps the number and unit of the English 'coins of 100 bitcoin or more' (English description itself is cut off at source)",
+  "F2": "rejected: description is at its length limit and the term is glossed in the page body; wording preference",
+  "F3": "rejected: the English description is itself cut off mid-sentence at source ('These la'), so nothing can be added; the page body says large coins still moved faster",
+  "F5": "rejected: 'siapa memiliki apa' mirrors 'who holds what' and the sentence already says moves between one owner's wallets count; meaning preserved",
+  "F6": "rejected: 'pemegang besar yang membelanjakan' mirrors 'big holders spending'; the study defines both and no number or claim changes",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "1db149f551bbee60a5516b1484cc172faa841588c4cec96db7a785aa9b6c1ad9",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "ed735f318429f8e618be466758e41b546a73597b9e7e2c8cf801d1d8f360127e",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    9,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "d303cff28d998983bccd9ef474d7147678b3a3146477315c9d89fb0951dfe3d6",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

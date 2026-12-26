@@ -1,0 +1,107 @@
+{
+ "page": "/questions/priced-in-bitcoin/",
+ "lang": "ko",
+ "translation_sha256": "ef2f8489f6551b4b26ccc2ebbf4c343ab6acd5ad67f3cc41f88eab4215149014",
+ "source_sha256": "e6a305bfadc128df45624e6fc30b87244317b5d29a2032ed8bcc035e982bee83",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51208,
+ "tokens_in": 11956,
+ "tokens_out": 4298,
+ "cost_usd": 0.0334,
+ "usage": {
+  "prompt_tokens": 11956,
+  "completion_tokens": 4298,
+  "total_tokens": 16254,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3318,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publish as a labelled translation only after the fixes below and a check against the complete English description. As supplied, the description drops the comparison behind the weak hint, and the body does not always make clear what was counted or how the two tests can be compared.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“딱 떨어지는 달러 금액이 더 흔했습니다” does not say what round dollar amounts were more common than. The supplied English cuts off at “than round fig”; segment 8 identifies the comparison as round amounts at large bitcoin steps.",
+   "fix": "Restore the full English description before finalizing. Based on segment 8, the known comparison can read: “비트코인 블록체인만으로는 무엇의 가격이 어떤 통화로 매겨졌는지 알 수 없습니다. 약한 단서만 있습니다. 2025년 100달러 미만 금액 가운데 달러로 딱 떨어지는 금액은 비트코인 기준으로 큰 간격의 배수에 해당하는 금액보다 더 흔했습니다.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“지출(다른 곳으로 옮겨짐)되지 않은” interrupts the verb with a gloss that suggests the coin must go to a different destination. The definition is about whether it has moved, not where it went or whether it was used for a payment.",
+   "fix": "코인은 아직 지출되지 않은 비트코인 조각 하나입니다. 여기서 ‘지출되다’는 옮겨졌다는 뜻이며, 반드시 지불이 이루어졌다는 뜻은 아닙니다."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“큰 비트코인 단위의 딱 떨어지는 금액” can be read as amounts in a larger bitcoin denomination, and “작은 단위에서는” does not clearly say that the smaller spacing applies to the bitcoin side of the comparison.",
+   "fix": "2025년 100달러 미만 금액 가운데 달러로 딱 떨어지는 금액은 비트코인 기준으로 큰 간격의 배수에 해당하는 금액보다 더 흔했습니다. 비트코인 기준으로 간격을 작게 잡았을 때는 그렇지 않았습니다."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“깔끔한 집계가 아닙니다” can suggest the count was messy or poorly done. The limitation is that the two tests were constructed differently, so their counts were not made on the same basis.",
+   "fix": "두 검사는 방식이 달라 같은 기준으로 집계한 결과는 아닙니다."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“블록체인의 금액을 세며” can be read as counting up the money to obtain a total. The study counts occurrences of recorded amounts, including change it cannot distinguish from payments.",
+   "fix": "연구는 블록체인에 기록된 금액이 나타난 횟수를 집계하며, 지불과 구분할 수 없는 거스름돈도 집계에 포함합니다."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“달러 검증은 큰 비트코인 단위 검증보다 앞섰지만” sounds like a ranking of the tests themselves and leaves the measured comparison unclear. The comparison is between frequencies of round amounts, with different spacings on the bitcoin side.",
+   "fix": "2025년 검사에서는 달러로 딱 떨어지는 금액이 비트코인 기준으로 큰 간격의 배수에 해당하는 금액보다 더 흔했지만, 비트코인 기준으로 간격을 작게 잡았을 때는 그렇지 않았습니다. 따라서 어느 검사도 무엇의 가격이 어떤 통화로 매겨졌는지 보여 주지 않습니다."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English description ends mid-word at “than round fig”. Its exact ending and any further qualification in that description cannot be verified from the supplied text."
+ ],
+ "responses": {
+  "F1": "rejected: the English description is itself cut off at source (\"than round fig\"); the Korean description cannot be completed from the supplied text, and the body segment states the full comparison (reported in the PR)",
+  "F2": "rejected: \"지출(다른 곳으로 옮겨짐)\" is the page's first-use gloss for the glossary term spent and renders \"waiting to be spent\"; wording preference",
+  "F3": "rejected: \"큰 비트코인 단위\" and \"작은 단위\" render the English \"large bitcoin steps\" and \"small steps\"; the 2025 and $100 figures and the hedge are unchanged",
+  "F4": "rejected: \"깔끔한 집계가 아닙니다\" renders \"this is not a clean count\" and the reason (two tests built differently) is kept",
+  "F5": "rejected: \"블록체인의 금액을 세며\" renders \"counts amounts on the blockchain\" and keeps the change limitation; meaning preserved",
+  "F6": "rejected: \"달러 검증은 큰 비트코인 단위 검증보다 앞섰지만 ... 앞서지 않았습니다\" renders \"the dollar test beat the test for large bitcoin steps but not the one for small steps\"; meaning preserved"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "55c4f74a917898626fd981b04d1f4bf86fe64f0c86aff67942e609b64c552538",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "cf9d0011e30b431515edcd6cd261be04680aac62d2e291cf754f99e9b6580a7e",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

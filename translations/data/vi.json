@@ -1,0 +1,1506 @@
+{
+ "lang": "vi",
+ "source": "/data/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Data",
+   "tr": "Dữ liệu nghiên cứu mở"
+  },
+  {
+   "kind": "description",
+   "en": "Free CC0 Bitcoin economics datasets for economics and statistics classes: each with its question, every column explained, and Python and R code.",
+   "tr": "Bộ dữ liệu kinh tế học Bitcoin CC0 miễn phí cho lớp kinh tế và thống kê: mỗi bộ có câu hỏi, giải thích từng cột, và mã Python và R."
+  },
+  {
+   "kind": "text",
+   "en": "Data for teaching and research",
+   "tr": "Dữ liệu cho giảng dạy và nghiên cứu"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's numbers are here to download for free. Each set answers one plain question about Bitcoin, with every column explained.",
+   "tr": "Số liệu của mọi nghiên cứu đều có ở đây để tải miễn phí. Mỗi bộ trả lời một câu hỏi đơn giản về Bitcoin, với từng cột được giải thích."
+  },
+  {
+   "kind": "text",
+   "en": "All of it is <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>: use it in lectures, assignments, exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.",
+   "tr": "Tất cả đều theo <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>: dùng trong bài giảng, bài tập, bài thi và sách giáo khoa mà không cần hỏi. Một liên kết đến nghiên cứu được hoan nghênh nhưng không bắt buộc. Các tệp là số liệu tổng hợp được xây dựng từ chuỗi khối Bitcoin công khai; trang nghiên cứu giải thích cách tạo từng tệp và điều nó không cho thấy."
+  },
+  {
+   "kind": "text",
+   "en": "For programs: <a href=\"/data/index.json\">data API</a> (JSON, CSV, a machine-readable description of every file per study (<code>datapackage.json</code>), no key) and the <a href=\"https://pypi.org/project/theeconomicnode/\">Python package</a>. For AI assistants: <a href=\"/ai/\">connect your AI tool</a> to search our studies and read this data.",
+   "tr": "Cho chương trình: <a href=\"/data/index.json\">API dữ liệu</a> (JSON, CSV, một mô tả đọc được bằng máy cho mọi tệp của từng nghiên cứu (<code>datapackage.json</code>), không cần khóa) và <a href=\"https://pypi.org/project/theeconomicnode/\">gói Python</a>. Cho trợ lý AI: <a href=\"/ai/\">kết nối công cụ AI của bạn</a> để tìm các nghiên cứu của chúng tôi và đọc dữ liệu này."
+  },
+  {
+   "kind": "text",
+   "en": "Every study package is signed. <a href=\"/verify/\">How to check a file came from us</a>.",
+   "tr": "Mọi gói nghiên cứu đều được ký. <a href=\"/verify/\">Cách kiểm tra một tệp có đến từ chúng tôi</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Chữ ký Bitcoin mới có tốn hơn số tiền mà các coin siêu nhỏ chứa không?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Would new Bitcoin signatures make a small coin cost more to add to a transaction than it holds?",
+   "tr": "<strong>Câu hỏi.</strong> Chữ ký Bitcoin mới có làm cho việc thêm một coin nhỏ vào giao dịch tốn nhiều hơn giá trị mà coin đó chứa không?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Coins (unspent transaction outputs) by output type and value band, each priced at a fixed fee for one more input; recorded output amounts by shape and band",
+   "tr": "<strong>Điều được đo.</strong> Coin (đầu ra giao dịch chưa chi tiêu) theo loại đầu ra và nhóm giá trị, mỗi coin được định giá bằng một mức phí cố định cho việc thêm một đầu vào nữa; các số tiền đầu ra đã ghi nhận theo hình dạng và nhóm"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> December 10, 2025 to December 10, 2026 (recorded amounts); coin set on December 10, 2026",
+   "tr": "<strong>Giai đoạn.</strong> Từ ngày 10 tháng 12 năm 2025 đến ngày 10 tháng 12 năm 2026 (các số tiền đã ghi nhận); tập coin vào ngày 10 tháng 12 năm 2026"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/pay_hist.csv\"><code>pay_hist.csv</code></a>, 857 rows, 5 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/pay_hist.csv\"><code>pay_hist.csv</code></a>, 857 dòng, 5 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>shape</code>",
+   "tr": "<code>shape</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_lo_sats</code>",
+   "tr": "<code>band_lo_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_hi_sats</code>",
+   "tr": "<code>band_hi_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats</code>",
+   "tr": "<code>sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_A.csv\"><code>utxo_hist_A.csv</code></a>, 1,381 rows, 5 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_A.csv\"><code>utxo_hist_A.csv</code></a>, 1.381 dòng, 5 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>type</code>",
+   "tr": "<code>type</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_lo_sats</code>",
+   "tr": "<code>band_lo_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_hi_sats</code>",
+   "tr": "<code>band_hi_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats</code>",
+   "tr": "<code>sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_B.csv\"><code>utxo_hist_B.csv</code></a>, 1,374 rows, 5 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_B.csv\"><code>utxo_hist_B.csv</code></a>, 1.374 dòng, 5 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>type</code>",
+   "tr": "<code>type</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_lo_sats</code>",
+   "tr": "<code>band_lo_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_hi_sats</code>",
+   "tr": "<code>band_hi_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats</code>",
+   "tr": "<code>sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/fee_rate_bands.csv\"><code>fee_rate_bands.csv</code></a>, 147 rows, 4 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/fee_rate_bands.csv\"><code>fee_rate_bands.csv</code></a>, 147 dòng, 4 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>vbytes</code>",
+   "tr": "<code>vbytes</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Các câu hỏi mở từ nghiên cứu</strong>, để sinh viên tìm hiểu thêm:"
+  },
+  {
+   "kind": "text",
+   "en": "If transactions carried bigger signatures, how would fees and the way transactions are built respond?",
+   "tr": "Nếu các giao dịch mang chữ ký lớn hơn, phí và cách xây dựng giao dịch sẽ phản ứng ra sao?"
+  },
+  {
+   "kind": "text",
+   "en": "What would moving old coins into new signatures cost, coin by coin, as a one-time cost?",
+   "tr": "Chuyển các coin cũ sang chữ ký mới sẽ tốn bao nhiêu, tính theo từng coin, như một chi phí một lần?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Hugging Face</a>. Column notes: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/README.md\">data README</a>. All files: <a href=\"/data/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/v1/index.json\">data API</a>.",
+   "tr": "Cũng có trên <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Kaggle</a> (kèm một notebook tái tạo các biểu đồ của nghiên cứu) và <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Hugging Face</a>. Ghi chú cột: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/README.md\">README dữ liệu</a>. Mọi tệp: <a href=\"/data/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/v1/index.json\">API dữ liệu</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Trên Bitcoin, các coin nhỏ mang nhiều phí hơn hẳn giá trị của chúng]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> On Bitcoin, do coins under 0.01 bitcoin carry more than their share of fees?",
+   "tr": "<strong>Câu hỏi.</strong> Trên Bitcoin, các coin (mẩu bitcoin riêng lẻ) dưới 0,01 bitcoin có mang nhiều hơn phần phí của chúng không?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Coins (spent transaction outputs), by value band, with each fee split across the coins its transaction spends in proportion to value; one ratio per calendar year",
+   "tr": "<strong>Điều được đo.</strong> Coin (đầu ra (output) giao dịch đã chi tiêu), theo nhóm giá trị, với mỗi khoản phí được chia cho các coin mà giao dịch của nó chi tiêu theo tỷ lệ với giá trị; một tỷ số cho mỗi năm dương lịch"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> January 1, 2015 to December 20, 2026",
+   "tr": "<strong>Giai đoạn.</strong> 1 tháng 1 năm 2015 đến 20 tháng 12 năm 2026"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/shares_by_year.csv\"><code>shares_by_year.csv</code></a>, 12 rows, 6 columns",
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/shares_by_year.csv\"><code>shares_by_year.csv</code></a>, 12 hàng, 6 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>primary_test_year</code>",
+   "tr": "<code>primary_test_year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>held_share_pct_coins_under_0.01_btc</code>",
+   "tr": "<code>held_share_pct_coins_under_0.01_btc</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee_share_pct_coins_under_0.01_btc</code>",
+   "tr": "<code>fee_share_pct_coins_under_0.01_btc</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>R</code>",
+   "tr": "<code>R</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>fees_share_of_miner_pay_pct</code>",
+   "tr": "<code>fees_share_of_miner_pay_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Các câu hỏi mở từ nghiên cứu</strong>, để sinh viên tìm hiểu thêm:"
+  },
+  {
+   "kind": "text",
+   "en": "On Bitcoin, how many fees on small coins come from one payment that pays many receivers at once?",
+   "tr": "Trên Bitcoin, bao nhiêu phần phí của các coin nhỏ đến từ một khoản thanh toán duy nhất trả cho nhiều người nhận cùng lúc?"
+  },
+  {
+   "kind": "text",
+   "en": "As the new bitcoin issued to miners keeps shrinking, does the share of fees assigned to small coins rise or fall?",
+   "tr": "Khi bitcoin mới phát hành cho thợ đào tiếp tục giảm, tỷ lệ phí được gán cho các coin nhỏ tăng hay giảm?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Hugging Face</a>. Column notes: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/README.md\">data README</a>. All files: <a href=\"/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/index.json\">data API</a>.",
+   "tr": "Cũng có trên <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Kaggle</a> (kèm một notebook tái tạo các biểu đồ của nghiên cứu) và <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Hugging Face</a>. Ghi chú cột: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/README.md\">README dữ liệu</a>. Mọi tệp: <a href=\"/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/index.json\">API dữ liệu</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [Các coin bitcoin lớn hơn có khóa với nhiều khóa hơn không?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Do bigger Bitcoin coins more often have a lock that names several keys?",
+   "tr": "<strong>Câu hỏi.</strong> Các coin bitcoin lớn hơn có thường xuyên có khóa chỉ định nhiều khóa hơn không?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Inputs of single-input transactions (spends of one coin), by coin size band and period",
+   "tr": "<strong>Điều được đo.</strong> Đầu vào của các giao dịch một đầu vào (các lần chi tiêu một coin), theo nhóm kích cỡ coin và giai đoạn"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> January 1, 2013 to December 17, 2025",
+   "tr": "<strong>Giai đoạn.</strong> 1 tháng 1 năm 2013 đến 17 tháng 12 năm 2025"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/shares_by_band_and_period.csv\"><code>shares_by_band_and_period.csv</code></a>, 48 rows, 11 columns",
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/shares_by_band_and_period.csv\"><code>shares_by_band_and_period.csv</code></a>, 48 hàng, 11 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>grouping</code>",
+   "tr": "<code>grouping</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>single_input_spends</code>",
+   "tr": "<code>single_input_spends</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>revealing_multisig</code>",
+   "tr": "<code>revealing_multisig</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_pct</code>",
+   "tr": "<code>share_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>taproot_key_path_pct</code>",
+   "tr": "<code>taproot_key_path_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>maximum_possible_pct</code>",
+   "tr": "<code>maximum_possible_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_2of2_pct</code>",
+   "tr": "<code>share_2of2_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_2of3_pct</code>",
+   "tr": "<code>share_2of3_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_other_m_of_n_pct</code>",
+   "tr": "<code>share_other_m_of_n_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Các câu hỏi mở từ nghiên cứu</strong>, để sinh viên tìm hiểu thêm:"
+  },
+  {
+   "kind": "text",
+   "en": "After a well-publicized Bitcoin theft or wallet flaw, do more coins of a given size get moved into multisig locks, and does the change last?",
+   "tr": "Sau một vụ trộm Bitcoin hay lỗi ví được công bố rộng rãi, có nhiều coin cùng kích cỡ hơn được chuyển vào khóa multisig không, và thay đổi đó có kéo dài không?"
+  },
+  {
+   "kind": "text",
+   "en": "How much of the size pattern in Bitcoin multisig locks comes from exchanges and other services that hold coins for many people?",
+   "tr": "Bao nhiêu phần của mô hình kích cỡ trong các khóa multisig Bitcoin đến từ các sàn giao dịch và dịch vụ khác giữ coin cho nhiều người?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Hugging Face</a>. Column notes: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/README.md\">data README</a>. All files: <a href=\"/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/index.json\">data API</a>.",
+   "tr": "Cũng có trên <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Kaggle</a> (kèm một notebook tái tạo các biểu đồ của nghiên cứu) và <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Hugging Face</a>. Ghi chú cột: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/README.md\">README dữ liệu</a>. Mọi tệp: <a href=\"/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/index.json\">API dữ liệu</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Thợ đào có thể cùng làm chậm Bitcoin. Họ đã làm vậy chưa?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Do blocks near the end of two weeks carry later times than they should?",
+   "tr": "<strong>Câu hỏi.</strong> Các khối gần cuối hai tuần có mang thời gian muộn hơn mức đáng có không?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> difficulty periods (2,016 blocks); block header times",
+   "tr": "<strong>Điều được đo.</strong> chu kỳ độ khó (2.016 khối); thời gian trong tiêu đề khối"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> December 30, 2009 to December 12, 2026 (difficulty periods 16 to 485)",
+   "tr": "<strong>Giai đoạn.</strong> 30 tháng 12 năm 2009 đến 12 tháng 12 năm 2026 (chu kỳ độ khó 16 đến 485)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/periods-f19.csv\"><code>periods-f19.csv</code></a>, 235 rows, 6 columns",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/periods-f19.csv\"><code>periods-f19.csv</code></a>, 235 hàng, 6 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>first_height</code>",
+   "tr": "<code>first_height</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>D1_log_ratio</code>",
+   "tr": "<code>D1_log_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>D2_seconds</code>",
+   "tr": "<code>D2_seconds</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>last12_log_ratio</code>",
+   "tr": "<code>last12_log_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<code>retarget_ratio</code>",
+   "tr": "<code>retarget_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "Xem README dữ liệu."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Các câu hỏi mở từ nghiên cứu</strong>, để sinh viên tìm hiểu thêm:"
+  },
+  {
+   "kind": "text",
+   "en": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
+   "tr": "Từng nhóm đào riêng lẻ có định thời điểm cho khối hoặc dấu thời gian khác nhau quanh lần đặt lại hai tuần một lần, theo cách mà mức trung bình toàn mạng che đi không?"
+  },
+  {
+   "kind": "text",
+   "en": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "tr": "Điều gì tạo ra sự dịch chuyển nhỏ về phía trước trong dấu thời gian cuối cùng của một chu kỳ: phần mềm đào, đồng hồ của nhóm đào, hay điều gì khác?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Hugging Face</a>. Column notes: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/README.md\">data README</a>. All files: <a href=\"/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/index.json\">data API</a>.",
+   "tr": "Cũng có trên <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Kaggle</a> (kèm một notebook tái tạo các biểu đồ của nghiên cứu) và <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Hugging Face</a>. Ghi chú cột: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/README.md\">README dữ liệu</a>. Mọi tệp: <a href=\"/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/index.json\">API dữ liệu</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [Bitcoin đôi khi chạy chậm. Phí có tăng lên khi đó không?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> When Bitcoin makes blocks (batches of transactions) less often, do the fees people pay go up?",
+   "tr": "<strong>Câu hỏi.</strong> Khi Bitcoin tạo khối (các lô giao dịch) ít thường xuyên hơn, phí mà mọi người trả có tăng không?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> complete 2,016-block difficulty periods; blocks per day; period median of each block&#x27;s 10th, 50th and 90th percentile fee rate (sats per virtual byte, all transactions); consecutive-period log changes",
+   "tr": "<strong>Điều được đo.</strong> các chu kỳ độ khó đủ 2.016 khối; số khối mỗi ngày; trung vị theo chu kỳ của mức phí phân vị thứ 10, 50 và 90 của mỗi khối (sats mỗi byte ảo, mọi giao dịch); thay đổi lôgarit giữa các chu kỳ liên tiếp"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> 2016–2024 (test window); 2025–26 descriptive (fee floor)",
+   "tr": "<strong>Giai đoạn.</strong> 2016–2024 (cửa sổ kiểm tra); 2025–26 mô tả (mức phí sàn)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/periods020.csv\"><code>periods020.csv</code></a>, 462 rows, 11 columns",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/periods020.csv\"><code>periods020.csv</code></a>, 462 hàng, 11 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>e</code>",
+   "tr": "<code>e</code>"
+  },
+  {
+   "kind": "text",
+   "en": "difficulty period number (block height ÷ 2,016)",
+   "tr": "số chu kỳ độ khó (chiều cao khối ÷ 2.016)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>y</code>",
+   "tr": "<code>y</code>"
+  },
+  {
+   "kind": "text",
+   "en": "year (UTC) of the period&#x27;s first block",
+   "tr": "năm (UTC) của khối đầu tiên của chu kỳ"
+  },
+  {
+   "kind": "text",
+   "en": "<code>bpd</code>",
+   "tr": "<code>bpd</code>"
+  },
+  {
+   "kind": "text",
+   "en": "blocks per day: 2,015 intervals ÷ the span in days from the first to the last block&#x27;s timestamp",
+   "tr": "số khối mỗi ngày: 2.015 khoảng cách ÷ khoảng thời gian tính bằng ngày từ dấu thời gian của khối đầu tiên đến khối cuối cùng"
+  },
+  {
+   "kind": "text",
+   "en": "<code>full</code>",
+   "tr": "<code>full</code>"
+  },
+  {
+   "kind": "text",
+   "en": "share of the period&#x27;s blocks with weight ≥ 3,998,000 WU (primary fullness definition)",
+   "tr": "tỷ lệ các khối của chu kỳ có trọng lượng ≥ 3.998.000 WU (định nghĩa chính về độ đầy)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>full_alt</code>",
+   "tr": "<code>full_alt</code>"
+  },
+  {
+   "kind": "text",
+   "en": "share with weight ≥ 3,990,000 WU (sensitivity)",
+   "tr": "tỷ lệ có trọng lượng ≥ 3.990.000 WU (kiểm tra độ nhạy)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>hl</code>",
+   "tr": "<code>hl</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Herfindahl index of the period&#x27;s blocks by mapped mining pool: lower bound (each untagged or unmatched block a separate miner) and upper bound (all of them one miner)",
+   "tr": "chỉ số Herfindahl của các khối trong chu kỳ theo nhóm đào đã ghép: cận dưới (mỗi khối không gắn thẻ hoặc không khớp là một thợ đào riêng) và cận trên (tất cả là một thợ đào)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>hu</code>",
+   "tr": "<code>hu</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Herfindahl index of the period&#x27;s blocks by mapped mining pool: lower bound (each untagged or unmatched block a separate miner) and upper bound (all of them one miner)",
+   "tr": "chỉ số Herfindahl của các khối trong chu kỳ theo nhóm đào đã ghép: cận dưới (mỗi khối không gắn thẻ hoặc không khớp là một thợ đào riêng) và cận trên (tất cả là một thợ đào)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>ret</code>",
+   "tr": "<code>ret</code>"
+  },
+  {
+   "kind": "text",
+   "en": "log change in the BTC/USD daily close from the first to the last block&#x27;s day (blank where no price)",
+   "tr": "thay đổi lôgarit của giá đóng cửa hằng ngày BTC/USD từ ngày của khối đầu tiên đến ngày của khối cuối cùng (để trống nếu không có giá)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr10</code>",
+   "tr": "<code>fr10</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "trung vị trên các khối của chu kỳ (có ít nhất hai giao dịch) của mức phí phân vị thứ 10, 50 và 90 của mỗi khối, sats mỗi byte ảo"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr50</code>",
+   "tr": "<code>fr50</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "trung vị trên các khối của chu kỳ (có ít nhất hai giao dịch) của mức phí phân vị thứ 10, 50 và 90 của mỗi khối, sats mỗi byte ảo"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr90</code>",
+   "tr": "<code>fr90</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "trung vị trên các khối của chu kỳ (có ít nhất hai giao dịch) của mức phí phân vị thứ 10, 50 và 90 của mỗi khối, sats mỗi byte ảo"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Các câu hỏi mở từ nghiên cứu</strong>, để sinh viên tìm hiểu thêm:"
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?",
+   "tr": "Được kiểm tra trên các chu kỳ của năm 2027, mà chưa ai thấy, phí có còn tăng khi các khối đến chậm hơn không?"
+  },
+  {
+   "kind": "text",
+   "en": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
+   "tr": "Khi phí ở mức sàn (mức thấp nhất từng thấy), bao nhiêu không gian khối không được dùng, và các giao dịch ở trên mức đó đưa ra điều gì?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Hugging Face</a>. Column notes: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/README.md\">data README</a>. All files: <a href=\"/data/when-bitcoin-blocks-come-slower-fees-rise/v1/index.json\">data API</a>.",
+   "tr": "Cũng có trên <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Kaggle</a> (kèm một notebook tái tạo các biểu đồ của nghiên cứu) và <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Hugging Face</a>. Ghi chú cột: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/README.md\">README dữ liệu</a>. Mọi tệp: <a href=\"/data/when-bitcoin-blocks-come-slower-fees-rise/v1/index.json\">API dữ liệu</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [Các coin bitcoin lớn được chi tiêu nhiều hơn, nhưng gần đây thì ít hơn]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Were large bitcoin coins spent more often than small ones for twelve years, and still are?",
+   "tr": "<strong>Câu hỏi.</strong> Các coin bitcoin lớn có được chi tiêu thường xuyên hơn các coin nhỏ trong mười hai năm, và hiện vẫn vậy không?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more, by size band in sats (b1 1,000–9,999 … b8 100 BTC or more); value and count turnover, mean age at spending",
+   "tr": "<strong>Điều được đo.</strong> đầu ra giao dịch từ 1.000 sats trở lên, theo nhóm kích cỡ tính bằng sats (b1 1.000–9.999 … b8 100 BTC trở lên); vòng quay theo giá trị và theo số lượng, tuổi trung bình khi chi tiêu"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> flows January 1, 2014 to December 31, 2025 in three periods (2014–19, 2020–22, 2023–25); January 1, 2026 to December 8, 2026 held out",
+   "tr": "<strong>Giai đoạn.</strong> các dòng chảy 1 tháng 1 năm 2014 đến 31 tháng 12 năm 2025 trong ba giai đoạn (2014–19, 2020–22, 2023–25); 1 tháng 1 năm 2026 đến 8 tháng 12 năm 2026 được giữ lại"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/econ_coins.csv\"><code>econ_coins.csv</code></a>, 53,887 rows, 7 columns",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/econ_coins.csv\"><code>econ_coins.csv</code></a>, 53.887 hàng, 7 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>day</code>",
+   "tr": "<code>day</code>"
+  },
+  {
+   "kind": "text",
+   "en": "UTC date of block time, YYYY-MM-DD",
+   "tr": "ngày UTC của thời gian khối, YYYY-MM-DD"
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "size band in sats, lower bound included, upper excluded: b0 under 1,000; b1 1,000–9,999; b2 10,000–99,999; b3 100,000–999,999 (0.001 BTC); b4 0.01 BTC; b5 0.1 BTC; b6 1 BTC; b7 10 BTC; b8 100 BTC or more",
+   "tr": "nhóm kích cỡ tính bằng sats, gồm cận dưới, loại cận trên: b0 dưới 1.000; b1 1.000–9.999; b2 10.000–99.999; b3 100.000–999.999 (0,001 BTC); b4 0,01 BTC; b5 0,1 BTC; b6 1 BTC; b7 10 BTC; b8 100 BTC trở lên"
+  },
+  {
+   "kind": "text",
+   "en": "<code>created_n</code>",
+   "tr": "<code>created_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs created that day in the band, and their total value in sats",
+   "tr": "đầu ra được tạo trong ngày đó ở nhóm, và tổng giá trị của chúng tính bằng sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>created_sats</code>",
+   "tr": "<code>created_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs created that day in the band, and their total value in sats",
+   "tr": "đầu ra được tạo trong ngày đó ở nhóm, và tổng giá trị của chúng tính bằng sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_age_blocks</code>",
+   "tr": "<code>spent_age_blocks</code>"
+  },
+  {
+   "kind": "text",
+   "en": "sum over those spent outputs of (spending block height − creating block height)",
+   "tr": "tổng trên các đầu ra đã chi tiêu đó của (chiều cao khối chi tiêu − chiều cao khối tạo ra)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs spent that day that had been created in the band (a spend is assigned to the band of the output it uses up), and their value",
+   "tr": "đầu ra được chi tiêu trong ngày đó đã được tạo ở nhóm (một lần chi tiêu được gán cho nhóm của đầu ra mà nó dùng hết), và giá trị của chúng"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs spent that day that had been created in the band (a spend is assigned to the band of the output it uses up), and their value",
+   "tr": "đầu ra được chi tiêu trong ngày đó đã được tạo ở nhóm (một lần chi tiêu được gán cho nhóm của đầu ra mà nó dùng hết), và giá trị của chúng"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Các câu hỏi mở từ nghiên cứu</strong>, để sinh viên tìm hiểu thêm:"
+  },
+  {
+   "kind": "text",
+   "en": "Why did so much more bitcoin settle into coins of 0.001 to 1 BTC after 2020?",
+   "tr": "Vì sao nhiều bitcoin hơn hẳn đã nằm trong các coin từ 0,001 đến 1 BTC sau năm 2020?"
+  },
+  {
+   "kind": "text",
+   "en": "Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?",
+   "tr": "Các coin nhỏ nhất tăng tốc sau năm 2022 vì điều kiện phí cho phép chúng di chuyển, hay vì cách chúng được tạo ra?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Hugging Face</a>. Column notes: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/README.md\">data README</a>. All files: <a href=\"/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/index.json\">data API</a>.",
+   "tr": "Cũng có trên <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Kaggle</a> (kèm một notebook tái tạo các biểu đồ của nghiên cứu) và <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Hugging Face</a>. Ghi chú cột: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/README.md\">README dữ liệu</a>. Mọi tệp: <a href=\"/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/index.json\">API dữ liệu</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [Bitcoin được chi tiêu nhiều hơn hay ít hơn so với trước đây?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Why is less bitcoin spent each year, when small coins are spent more often?",
+   "tr": "<strong>Câu hỏi.</strong> Vì sao mỗi năm có ít bitcoin được chi tiêu hơn, trong khi các coin nhỏ được chi tiêu thường xuyên hơn?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more existing at each calendar-quarter start; value-weighted (sats) and count-weighted spending velocity per year; age bands from creation; size classes under 0.01 BTC, 0.01 to under 1 BTC, 1 BTC or more",
+   "tr": "<strong>Điều được đo.</strong> đầu ra giao dịch từ 1.000 sats trở lên tồn tại vào đầu mỗi quý dương lịch; tốc độ chi tiêu mỗi năm theo trọng số giá trị (sats) và theo số lượng; các nhóm tuổi kể từ khi tạo; các nhóm kích cỡ dưới 0,01 BTC, từ 0,01 đến dưới 1 BTC, 1 BTC trở lên"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> quarters 2012 to 2026; base 2013–16; early window 2016–17; late window 2023–25; 2020–22 reported; 2026 to December 11 descriptive",
+   "tr": "<strong>Giai đoạn.</strong> các quý 2012 đến 2026; cơ sở 2013–16; cửa sổ đầu 2016–17; cửa sổ cuối 2023–25; 2020–22 được báo cáo; 2026 đến 11 tháng 12 mô tả"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size.csv\"><code>quarter_age_size.csv</code></a>, 3,500 rows, 9 columns",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size.csv\"><code>quarter_age_size.csv</code></a>, 3.500 hàng, 9 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "quý (UTC); lượng tồn được đo tại thời điểm đầu tiên của quý"
+  },
+  {
+   "kind": "text",
+   "en": "<code>quarter</code>",
+   "tr": "<code>quarter</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "quý (UTC); lượng tồn được đo tại thời điểm đầu tiên của quý"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_from_years</code>",
+   "tr": "<code>age_from_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "nhóm tuổi vào đầu quý, tính bằng năm 365,25 ngày, từ đầu ô con thời điểm tạo của đầu ra: 0–0,25, 0,25–0,5, 0,5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 trở lên (hiển thị là 8–99)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_to_years</code>",
+   "tr": "<code>age_to_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "nhóm tuổi vào đầu quý, tính bằng năm 365,25 ngày, từ đầu ô con thời điểm tạo của đầu ra: 0–0,25, 0,25–0,5, 0,5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 trở lên (hiển thị là 8–99)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size_group</code>",
+   "tr": "<code>size_group</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the output&#x27;s own value: zero-value; under 1,000 sats (0-2: sats decades 0 to 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, under 0.01 BTC); 0.01 to under 1 BTC (6-7); 1 BTC or more (8+)",
+   "tr": "giá trị riêng của đầu ra: giá trị bằng không; dưới 1.000 sats (0-2: các bậc sats từ 0 đến 2); 1.000–9.999 sats (3); 10.000–99.999 (4); 100.000–999.999 (5, dưới 0,01 BTC); 0,01 đến dưới 1 BTC (6-7); 1 BTC trở lên (8+)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_n</code>",
+   "tr": "<code>stock_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "đầu ra chưa chi tiêu trong nhóm vào đầu quý, và giá trị của chúng tính bằng sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_sats</code>",
+   "tr": "<code>stock_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "đầu ra chưa chi tiêu trong nhóm vào đầu quý, và giá trị của chúng tính bằng sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "trong số đó, các đầu ra được chi tiêu trong quý, và giá trị của chúng tính bằng sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "trong số đó, các đầu ra được chi tiêu trong quý, và giá trị của chúng tính bằng sats"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size_loader_corrected.csv\"><code>quarter_age_size_loader_corrected.csv</code></a>, 3,499 rows, 9 columns",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size_loader_corrected.csv\"><code>quarter_age_size_loader_corrected.csv</code></a>, 3.499 hàng, 9 cột"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How this file differs:</b> The same aggregate with spends made in 2009 deducted, built from the same bin-level files. Same columns; 3,499 rows (one 2010 Q1 row existed only because of the error). Its stocks no longer exceed scheduled issuance. &quot;Loader-corrected&quot; means only that: the node-level reconciliation of quarter boundaries, previous outputs and the full snapshot (see Validation) is still outstanding.",
+   "tr": "<b>Tệp này khác ở đâu:</b> Cùng một số liệu tổng hợp với các lần chi tiêu năm 2009 được trừ ra, được xây dựng từ cùng các tệp theo ô. Cùng các cột; 3.499 hàng (một hàng 2010 Q1 chỉ tồn tại vì lỗi). Lượng tồn của nó không còn vượt quá lượng phát hành theo lịch. &quot;Loader-corrected&quot; chỉ có nghĩa như vậy: việc đối chiếu ở cấp nút cho các ranh giới quý, các đầu ra trước đó và ảnh chụp đầy đủ (xem Validation) vẫn còn tồn đọng."
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "quý (UTC); lượng tồn được đo tại thời điểm đầu tiên của quý"
+  },
+  {
+   "kind": "text",
+   "en": "<code>quarter</code>",
+   "tr": "<code>quarter</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "quý (UTC); lượng tồn được đo tại thời điểm đầu tiên của quý"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_from_years</code>",
+   "tr": "<code>age_from_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "nhóm tuổi vào đầu quý, tính bằng năm 365,25 ngày, từ đầu ô con thời điểm tạo của đầu ra: 0–0,25, 0,25–0,5, 0,5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 trở lên (hiển thị là 8–99)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_to_years</code>",
+   "tr": "<code>age_to_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "nhóm tuổi vào đầu quý, tính bằng năm 365,25 ngày, từ đầu ô con thời điểm tạo của đầu ra: 0–0,25, 0,25–0,5, 0,5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 trở lên (hiển thị là 8–99)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size_group</code>",
+   "tr": "<code>size_group</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the output&#x27;s own value: zero-value; under 1,000 sats (0-2: sats decades 0 to 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, under 0.01 BTC); 0.01 to under 1 BTC (6-7); 1 BTC or more (8+)",
+   "tr": "giá trị riêng của đầu ra: giá trị bằng không; dưới 1.000 sats (0-2: các bậc sats từ 0 đến 2); 1.000–9.999 sats (3); 10.000–99.999 (4); 100.000–999.999 (5, dưới 0,01 BTC); 0,01 đến dưới 1 BTC (6-7); 1 BTC trở lên (8+)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_n</code>",
+   "tr": "<code>stock_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "đầu ra chưa chi tiêu trong nhóm vào đầu quý, và giá trị của chúng tính bằng sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_sats</code>",
+   "tr": "<code>stock_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "đầu ra chưa chi tiêu trong nhóm vào đầu quý, và giá trị của chúng tính bằng sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "trong số đó, các đầu ra được chi tiêu trong quý, và giá trị của chúng tính bằng sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "trong số đó, các đầu ra được chi tiêu trong quý, và giá trị của chúng tính bằng sats"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Các câu hỏi mở từ nghiên cứu</strong>, để sinh viên tìm hiểu thêm:"
+  },
+  {
+   "kind": "text",
+   "en": "What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?",
+   "tr": "Những loại giao dịch nào chi tiêu các coin nhỏ thường xuyên hơn trước, và điều kiện phí có thay đổi lúc chúng di chuyển không?"
+  },
+  {
+   "kind": "text",
+   "en": "Did spending shift within a coin&#x27;s first year, from its first weeks to its later months?",
+   "tr": "Việc chi tiêu có dịch chuyển trong năm đầu của một coin, từ những tuần đầu sang những tháng sau không?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Hugging Face</a>. Column notes: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/README.md\">data README</a>. All files: <a href=\"/data/small-bitcoin-coins-are-spent-more-often/v2/index.json\">data API</a>.",
+   "tr": "Cũng có trên <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Kaggle</a> (kèm một notebook tái tạo các biểu đồ của nghiên cứu) và <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Hugging Face</a>. Ghi chú cột: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/README.md\">README dữ liệu</a>. Mọi tệp: <a href=\"/data/small-bitcoin-coins-are-spent-more-often/v2/index.json\">API dữ liệu</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Có gì được định giá bằng bitcoin, hay tất cả đều bằng đô la?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Did small coins in 2025 look priced in dollars, like $20.00, or in bitcoin?",
+   "tr": "<strong>Câu hỏi.</strong> Các coin nhỏ năm 2025 trông như được định giá bằng đô la, như $20.00, hay bằng bitcoin?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more (not OP_RETURN, not coinbase), share round in dollars (net of chance) and share that are multiples of 10,000 or 1,000 sats",
+   "tr": "<strong>Điều được đo.</strong> đầu ra giao dịch từ 1.000 sats trở lên (không phải OP_RETURN, không phải coinbase), tỷ lệ tròn theo đô la (đã trừ yếu tố ngẫu nhiên) và tỷ lệ là bội của 10.000 hoặc 1.000 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> August 16, 2010 to December 9, 2026 (blocks 0 to 979,414; 2026 partial)",
+   "tr": "<strong>Giai đoạn.</strong> 16 tháng 8 năm 2010 đến 9 tháng 12 năm 2026 (khối 0 đến 979.414; 2026 một phần)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/data/econ_shape.csv\"><code>econ_shape.csv</code></a>, 68,027 rows, 12 columns",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/data/econ_shape.csv\"><code>econ_shape.csv</code></a>, 68.027 hàng, 12 cột"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "Cột"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "Ý nghĩa"
+  },
+  {
+   "kind": "text",
+   "en": "<code>day</code>",
+   "tr": "<code>day</code>"
+  },
+  {
+   "kind": "text",
+   "en": "UTC date, YYYY-MM-DD",
+   "tr": "ngày UTC, YYYY-MM-DD"
+  },
+  {
+   "kind": "text",
+   "en": "<code>shape</code>",
+   "tr": "<code>shape</code>"
+  },
+  {
+   "kind": "text",
+   "en": "transaction shape: simple (1 or 2 outputs, not a consolidation), batch (10 or more outputs), consolidation (1 output from 3 or more inputs), other",
+   "tr": "hình dạng giao dịch: đơn giản (1 hoặc 2 đầu ra, không phải hợp nhất), gộp lô (10 đầu ra trở lên), hợp nhất (1 đầu ra từ 3 đầu vào trở lên), khác"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size</code>",
+   "tr": "<code>size</code>"
+  },
+  {
+   "kind": "text",
+   "en": "output value at the day&#x27;s USD close: small under $100, mid $100 to $10,000, large over $10,000",
+   "tr": "giá trị đầu ra theo giá đóng cửa USD của ngày: nhỏ dưới $100, vừa $100 đến $10.000, lớn trên $10.000"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_1000</code>",
+   "tr": "<code>btc_round_1000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "đầu ra có đơn vị bitcoin tròn lớn nhất đúng bằng số sats đó (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Các cột loại trừ nhau: một đầu ra được đếm một lần, ở đơn vị lớn nhất của nó. &quot;Bội của 10.000 sats&quot; là tổng các cột từ 10.000 trở lên; &quot;bội của 1.000 sats&quot; thêm vào đó cột btc_round_1000."
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_10000</code>",
+   "tr": "<code>btc_round_10000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "đầu ra có đơn vị bitcoin tròn lớn nhất đúng bằng số sats đó (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Các cột loại trừ nhau: một đầu ra được đếm một lần, ở đơn vị lớn nhất của nó. &quot;Bội của 10.000 sats&quot; là tổng các cột từ 10.000 trở lên; &quot;bội của 1.000 sats&quot; thêm vào đó cột btc_round_1000."
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_100000</code>",
+   "tr": "<code>btc_round_100000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "đầu ra có đơn vị bitcoin tròn lớn nhất đúng bằng số sats đó (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Các cột loại trừ nhau: một đầu ra được đếm một lần, ở đơn vị lớn nhất của nó. &quot;Bội của 10.000 sats&quot; là tổng các cột từ 10.000 trở lên; &quot;bội của 1.000 sats&quot; thêm vào đó cột btc_round_1000."
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_1000000</code>",
+   "tr": "<code>btc_round_1000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "đầu ra có đơn vị bitcoin tròn lớn nhất đúng bằng số sats đó (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Các cột loại trừ nhau: một đầu ra được đếm một lần, ở đơn vị lớn nhất của nó. &quot;Bội của 10.000 sats&quot; là tổng các cột từ 10.000 trở lên; &quot;bội của 1.000 sats&quot; thêm vào đó cột btc_round_1000."
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_10000000</code>",
+   "tr": "<code>btc_round_10000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "đầu ra có đơn vị bitcoin tròn lớn nhất đúng bằng số sats đó (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Các cột loại trừ nhau: một đầu ra được đếm một lần, ở đơn vị lớn nhất của nó. &quot;Bội của 10.000 sats&quot; là tổng các cột từ 10.000 trở lên; &quot;bội của 1.000 sats&quot; thêm vào đó cột btc_round_1000."
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_100000000</code>",
+   "tr": "<code>btc_round_100000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "đầu ra có đơn vị bitcoin tròn lớn nhất đúng bằng số sats đó (1.000; 10.000; 100.000; 1.000.000; 10.000.000; 100.000.000). Các cột loại trừ nhau: một đầu ra được đếm một lần, ở đơn vị lớn nhất của nó. &quot;Bội của 10.000 sats&quot; là tổng các cột từ 10.000 trở lên; &quot;bội của 1.000 sats&quot; thêm vào đó cột btc_round_1000."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "eligible outputs: 1,000 sats or more, not OP_RETURN, not in a coinbase transaction",
+   "tr": "đầu ra đủ điều kiện: từ 1.000 sats trở lên, không phải OP_RETURN, không nằm trong giao dịch coinbase"
+  },
+  {
+   "kind": "text",
+   "en": "<code>usd_bg</code>",
+   "tr": "<code>usd_bg</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs in the background bands 3–5% away from those levels (about twice as wide), used for the chance correction: net dollar share = (usd_near − usd_bg / 2) / n",
+   "tr": "đầu ra trong các dải nền cách các mức đó 3–5% (rộng gấp khoảng hai lần), dùng để hiệu chỉnh yếu tố ngẫu nhiên: tỷ lệ đô la ròng = (usd_near − usd_bg / 2) / n"
+  },
+  {
+   "kind": "text",
+   "en": "<code>usd_near</code>",
+   "tr": "<code>usd_near</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day&#x27;s close, from $0.50",
+   "tr": "đầu ra trong phạm vi ±1% (đối xứng lôgarit) của 1, 2, 2,5 hoặc 5 × 10ⁿ đô la theo giá đóng cửa của ngày, từ $0,50"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>Các câu hỏi mở từ nghiên cứu</strong>, để sinh viên tìm hiểu thêm:"
+  },
+  {
+   "kind": "text",
+   "en": "Does a bitcoin rounding test that scales with the amount tell the same story?",
+   "tr": "Một phép kiểm tra làm tròn bitcoin tỷ lệ theo số tiền có kể cùng một câu chuyện không?"
+  },
+  {
+   "kind": "text",
+   "en": "Do recurring payments stay fixed in dollars or in bitcoin?",
+   "tr": "Các khoản thanh toán định kỳ giữ cố định theo đô la hay theo bitcoin?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Hugging Face</a>. Column notes: <a href=\"/research/does-anyone-price-in-bitcoin/data/README.md\">data README</a>. All files: <a href=\"/data/does-anyone-price-in-bitcoin/v1/index.json\">data API</a>.",
+   "tr": "Cũng có trên <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Kaggle</a> (kèm một notebook tái tạo các biểu đồ của nghiên cứu) và <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Hugging Face</a>. Ghi chú cột: <a href=\"/research/does-anyone-price-in-bitcoin/data/README.md\">README dữ liệu</a>. Mọi tệp: <a href=\"/data/does-anyone-price-in-bitcoin/v1/index.json\">API dữ liệu</a>."
+  }
+ ]
+}

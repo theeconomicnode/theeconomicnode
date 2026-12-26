@@ -73,7 +73,7 @@ Materials open without an account: build.py hosts every package file on the site
 
 ### What build.py adds to every study page (return, sign-up and trust audit, founder approval December 20, 2026)
 
-Do not write these by hand in a study's index.html, and do not put them in the signed package: build.py adds them to the English page at build time. A sign-up box where "What this means for you" ends with the next booked study's reader question, and "Who answers for this study" as the first block of "Research materials, code and data". The box needs the section heading "What this means for you" and a chart or heading after it. Rules and test results: `distribution/READING-ORDER.md`, "Coming back and signing up". Test: `python3 -m unittest tools/test_return_levers.py`.
+Do not write these by hand in a study's index.html, and do not put them in the signed package: build.py adds them to the English page at build time. "Who answers for this study" as the first block of "Research materials, code and data". The sign-up box inside the article was removed on December 26, 2026; the one box at the end of the page stays. Rules and test results: `distribution/READING-ORDER.md`, "Coming back and signing up". Test: `python3 -m unittest tools/test_return_levers.py`.
 
 ## Chart rhythm
 
@@ -111,7 +111,7 @@ Study pages had become runs of horizontal bar charts. Pick the form that fits ea
 - **An estimate and its uncertainty:** points with interval whiskers, with the pre-stated meaningful effect as a reference line.
 - **A distribution:** a histogram or a strip/box summary.
 - **Composition:** a stacked bar or a 100% bar, only with few parts.
-No two neighbouring charts on a page share a form unless the comparison truly calls for it, and a page with four charts uses at least two forms. Every chart still comes from `outputs/` through `rebuild.py`, has a phone layout and a written caption. Applies to every new or revised page, including the v1.1 of #9, #8, #160 and #6.
+No two neighbouring charts on a page share a form unless the comparison truly calls for it, and a page with four charts uses at least two forms. Across studies too (founder, December 24, 2026: "continue varying chart design as long as it's still clear"; new studies only): a new study's main chart does not take the form that the main charts of both of the two studies published before it took, unless its comparison truly calls for that form; say which form and why in the release pull request. Clarity comes first: the variety sits inside the chart presentation rule (`distribution/WRITING-STANDARD.md` 3b) and the reader tests below, and a chart that will be shared alone as a post graphic is drawn in one of the card layouts that passed the shared-picture reader test (`tools/cards/README.md` "Layouts": on a card with no article, a line was read as bitcoin's price or as a steady slide). Every chart still comes from `outputs/` through `rebuild.py`, has a phone layout and a written caption. Applies to every new or revised page, including the v1.1 of #9, #8, #160 and #6.
 
 Layer labels: the disclosures read "Layer 2" and "Layer 3" with their titles, never "optional" (founder, December 12, 2026); the release check fails a label that says "optional".
 

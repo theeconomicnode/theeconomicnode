@@ -1,0 +1,116 @@
+{
+ "page": "/questions/miners-difficulty-clock/",
+ "lang": "vi",
+ "translation_sha256": "3630be41747eef67cf2a43b303c5601ea2c2d55f870c4004106f2375c8d70793",
+ "source_sha256": "8dedfde5e85d566c76707aff8c6c19eeeedafb4613d20384e75666ff8e151a7f",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51179,
+ "tokens_in": 11874,
+ "tokens_out": 2800,
+ "cost_usd": 0.0259,
+ "usage": {
+  "prompt_tokens": 11874,
+  "completion_tokens": 2800,
+  "total_tokens": 14674,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2153,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The complete English description must also be recovered before its final limitation can be verified.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“lợi dụng việc điều chỉnh độ khó” can mean benefiting from an adjustment without influencing it. “Game” asks whether miners manipulate the adjustment mechanism.",
+   "fix": "Thợ đào Bitcoin có thao túng cơ chế điều chỉnh độ khó tìm khối không?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Chưa loại trừ ca đơn lẻ” says isolated cases have not yet been ruled out. “This cannot rule out” states a limit on what the result can establish, and the truncated English does not let us verify “ca đơn lẻ.”",
+   "fix": "Begin the final sentence with “Kết quả này không thể loại trừ…” and complete it from the full English source once recovered."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“lợi dụng việc điều chỉnh độ khó” can suggest taking advantage of an adjustment rather than manipulating how the adjustment works.",
+   "fix": "Thợ đào Bitcoin có thao túng cơ chế điều chỉnh độ khó tìm khối không?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“được chi tiêu” lacks the required first-use gloss. Readers may take it to mean that the coin is used to pay someone, rather than simply moved.",
+   "fix": "Coin là một mẩu bitcoin riêng lẻ đang chờ được chi tiêu (tức là được di chuyển, không nhất thiết là được trả cho ai)."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“được đóng dấu muộn hơn dự kiến khoảng 74 giây” reads as if the act of stamping happened later. The 74 seconds refer to the time recorded in the block’s timestamp, not when the stamping took place.",
+   "fix": "dấu thời gian của khối cuối cùng trong mỗi chu kỳ ghi thời điểm muộn hơn dự kiến khoảng 74 giây"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“xem xét tất cả thợ đào cùng nhau” can read as examining miners acting together. The sentence describes how the data are analyzed, not how miners acted.",
+   "fix": "Nghiên cứu phân tích dữ liệu gộp của tất cả thợ đào."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: the English ends at “This cannot rule out is”, so the exact scope of the final limitation cannot be verified."
+ ],
+ "responses": {
+  "F1": "rejected: 'lợi dụng việc điều chỉnh độ khó' mirrors English 'game the difficulty adjustment'; wording preference.",
+  "F3": "rejected: repeat of F1.",
+  "F4": "rejected: the definition mirrors English 'a coin is one piece of bitcoin waiting to be spent'; wording preference.",
+  "F5": "rejected: 'được đóng dấu muộn hơn dự kiến khoảng 74 giây' mirrors English 'was stamped about 74 seconds later than expected'; 74 and 600 unchanged.",
+  "F6": "rejected: 'xem xét tất cả thợ đào cùng nhau' mirrors English 'looks at all miners together'; the next sentence states the limit.",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "74f62a302c4188c2a62a742c61895fa3024d2077eb13e3337d4c499dafac5fc8",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "8554ee68eb8426d1ee9772ca1dff693e5a55881621347b8cd757c303615eb908",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "90fea28c0632a33374c097cbc499a982961fad7a6210c4375a040308d1b15f4b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

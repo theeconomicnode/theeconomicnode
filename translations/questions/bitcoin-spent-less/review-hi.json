@@ -1,0 +1,157 @@
+{
+ "page": "/questions/bitcoin-spent-less/",
+ "lang": "hi",
+ "translation_sha256": "373cdb79e8222c67323f119280f8a79645e663adc10ea69f971d48cc262cba14",
+ "source_sha256": "4f9d04521a90a4364d370e997e87346f4b0e13350b2f2aef9c4247b372448679",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52757,
+ "tokens_in": 11916,
+ "tokens_out": 6390,
+ "cost_usd": 0.0439,
+ "usage": {
+  "prompt_tokens": 11916,
+  "completion_tokens": 6390,
+  "total_tokens": 18306,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4874,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi obscures the distinction between how often coins moved and how much bitcoin moved, weakens the comparison with 2016 to 2017, and changes the strength of one finding. The complete English description is also needed before segment 2 can be approved.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “खर्च होता है” can be read as paying for purchases. The required first-use gloss must make clear that the question is about bitcoin moving on the chain, not necessarily being used for payment.",
+   "fix": "क्या बिटकॉइन पहले की तुलना में कम खर्च होता है [खर्च होने का मतलब है चेन (बिटकॉइन के सार्वजनिक लेनदेन रिकॉर्ड) पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो]?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“थोड़ा ज़्यादा खर्च हुए” can mean that a larger amount was spent, rather than that coins moved a little more often. “उसी उम्र के सिक्कों” also drops the requirement that the comparison coins were small.",
+   "fix": "Replace “2013 से 2016 के उसी उम्र के सिक्कों से थोड़ा ज़्यादा खर्च हुए” with “2013 से 2016 की अवधि में उतनी ही उम्र वाले कम राशि के सिक्कों की तुलना में थोड़ा ज़्यादा बार खर्च हुए”."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“छोटा हिस्सा” says the share was small; the English says it was smaller. The supplied English also ends at “was”, so the completed predicate “खर्च हुआ” cannot yet be verified.",
+   "fix": "Replace “कुल मौजूद बिटकॉइन का छोटा हिस्सा” with “मौजूद कुल बिटकॉइन का कम हिस्सा”. Check the rest of the sentence against the complete English before publication."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 2,
+   "problem": "On its own, “छोटे सिक्के” can mean small physical coins, and “खर्च हुए” can imply purchases. The description must identify the coins as separate pieces of bitcoin and explain what spending means here.",
+   "fix": "Replace the opening “छोटे सिक्के” with “कम राशि वाले बिटकॉइन सिक्के (सिक्का यानी बिटकॉइन का एक अलग टुकड़ा)”. After the first “खर्च हुए”, add “[यानी चेन (बिटकॉइन के सार्वजनिक लेनदेन रिकॉर्ड) पर आगे भेजे गए, ज़रूरी नहीं कि भुगतान हुआ हो]”."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The visible page heading repeats “खर्च होता है” without explaining that it refers to movement rather than necessarily to payment. A reader should not need to have seen the search title or description for that distinction.",
+   "fix": "क्या बिटकॉइन पहले की तुलना में कम खर्च होता है [खर्च होने का मतलब है चेन (बिटकॉइन के सार्वजनिक लेनदेन रिकॉर्ड) पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो]?"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“खर्च होने का इंतज़ार करता है” makes the coin actively wait, rather than plainly defining it as a separate piece of bitcoin that has not yet been spent.",
+   "fix": "सिक्का बिटकॉइन का एक अलग टुकड़ा है, जो अभी तक खर्च नहीं हुआ है।"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“मुश्किल से टिकने वाला नतीजा” says the result barely holds up. “A narrow result” does not say the result is fragile or barely passes a test.",
+   "fix": "Replace “, जो एक मुश्किल से टिकने वाला नतीजा है।” with “। यह एक सीमित निष्कर्ष है।”"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“एक छोटा हिस्सा खर्च हुआ, 2016 से 2017 की तुलना में” describes a small share and tacks on the comparison. The finding is that the share spent was lower than the share in the 2016 to 2017 comparison period.",
+   "fix": "हर साल, हर तिमाही की शुरुआत में मौजूद बिटकॉइन में से खर्च हुआ हिस्सा 2016 से 2017 की अवधि की तुलना में कम था।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“सिक्कों को देखता है” says the study looks at those coins, but does not convey that it tracks what happens to the coins that were already present at the start of each period.",
+   "fix": "अध्ययन केवल उन्हीं सिक्कों पर आगे नज़र रखता है जो हर तीन महीने की अवधि की शुरुआत में मौजूद थे।"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“आपूर्ति का कितना हिस्सा चला” can be read as how much bitcoin was in circulation or use. The English refers to the share of the existing supply that moved.",
+   "fix": "इसे इस बात का माप समझें कि हर साल पहले से मौजूद बिटकॉइन का कितना हिस्सा चेन पर आगे भेजा गया, न कि इस बात का कि बिटकॉइन इस्तेमाल करने वाले लोगों की संख्या घटी।"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“सिक्के की उम्र का मतलब यह नहीं कि किसी ने उसे कितने समय रखा” does not clearly state the limitation: the age of a coin is not the length of time a person held it.",
+   "fix": "सिक्के की उम्र से यह पता नहीं चलता कि किसी ने उसे कितने समय तक अपने पास रखा।"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“उम्र ज़्यादातर को समझाती है” leaves “ज़्यादातर” without a clear referent. The unresolved question is whether coin age explains most of the decline.",
+   "fix": "यह तय नहीं है कि सिक्कों की उम्र से गिरावट के अधिकांश हिस्से की व्याख्या हो सकती है या नहीं।"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: the English description is cut off after “was”. The missing predicate and any following qualification or comparison cannot be checked against the material supplied."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; the English title is \"Is Bitcoin spent less than it used to be?\" and a gloss would add words the English lacks (audit rule: never explain or complete); spent is glossed in the page body",
+  "F3": "rejected: English source text itself is cut off at source (the description ends at \"was\"), so the predicate cannot be checked or completed; the earlier \"छोटा हिस्सा\" wording is fixed in segment 8 where the English is complete",
+  "F4": "rejected: wording preference; the English description is cut off at source and adding a gloss would exceed it (audit rule: never explain or complete)",
+  "F5": "rejected: wording preference; the heading is the Hindi of the English question and the body defines spending on this page; adding a gloss to a heading goes beyond the English",
+  "F6": "rejected: meaning preserved; the Hindi follows the English definition \"one piece of bitcoin waiting to be spent\"; wording preference",
+  "F9": "rejected: meaning preserved; \"सिक्कों को देखता है\" renders \"follows only coins that existed at the start of each three-month period\"; wording preference",
+  "F10": "rejected: meaning preserved; \"आपूर्ति का कितना हिस्सा चला\" renders \"how much of the existing supply moved\"; wording preference",
+  "F11": "rejected: meaning preserved; the Hindi says a coin's age does not mean how long anyone held it, as the English does",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "569c5822328fabaf8ac93e30c8047dfc5af1293d77126479a1acc6008961ab52",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    8,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "274bceb843d37e3a90820b96552a8530625fe80b4c3732b936e12857e6436943",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

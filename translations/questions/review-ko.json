@@ -1,0 +1,190 @@
+{
+ "page": "/questions/",
+ "lang": "ko",
+ "translation_sha256": "bca8a6981232349d4e1da864a0e2b6a21f5ebf268397eca6b88a23bf57ad9d03",
+ "source_sha256": "32ccbc7690468288cc8e46a2613d4032c3e742daf1d34dbee7ba61a2a0cc60eb",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 59399,
+ "tokens_in": 14350,
+ "tokens_out": 7081,
+ "cost_usd": 0.0498,
+ "usage": {
+  "prompt_tokens": 14350,
+  "completion_tokens": 7081,
+  "total_tokens": 21431,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5023,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Korean changes several comparisons and leaves some standalone questions open to a materially different reading.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“비트코인을 돈으로 보는 쉬운 질문들” suggests that the questions assume Bitcoin is money and are easy. The English describes plainly worded questions about Bitcoin in its role as money.",
+   "fix": "돈으로서의 비트코인에 관해 쉬운 말로 묻습니다. 각 질문에는 우리가 발표한 검증만을 근거로 답하며, 연구에서 무엇을 발견했는지와 그 결과만으로는 어떤 결론을 내릴 수 없는지를 함께 설명합니다."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“직접 발표한 검증” says that the project published the tests itself, but not that it conducted them. The English limits the answers to tests the project both conducted and published.",
+   "fix": "우리는 비트코인 블록체인을 대상으로 직접 수행하고 발표한 검증만을 근거로 답합니다."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“큰 비트코인 단위” and “작은 단위” can be read as different denominations. The finding compares round dollar amounts with amounts that fall exactly on Bitcoin increments, and changes when those increments are smaller.",
+   "fix": "블록체인은 가격이 어떤 단위로 매겨졌는지 말해 주지 못합니다. 약한 단서만 있습니다. 2025년 100달러 미만 금액 가운데 달러로 딱 떨어지는 금액은 비트코인으로 표시했을 때 큰 간격의 배수에 딱 맞는 금액보다 더 흔했습니다. 비트코인 금액을 더 작은 간격으로 비교했을 때는 그렇지 않았습니다."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“덜 지출되나요?” can be read as asking about purchases or payments. This is the first use of the term on the page, and the standalone question does not explain that it means movement on the blockchain.",
+   "fix": "<a href=\"/questions/bitcoin-spent-less/\">비트코인은 예전보다 덜 지출되나요? (여기서 ‘지출’은 블록체인에서 옮겨졌다는 뜻이며, 반드시 지급이나 결제를 뜻하지는 않습니다.)</a>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 13,
+   "problem": "The first use of “작은 코인” does not say that a coin is a separate piece of bitcoin, not a different currency or one whole bitcoin. The comparison “비율은 2016년부터 2017년보다” also leaves the earlier reference share implicit in a way that makes the Korean hard to parse.",
+   "fix": "작은 비트코인 코인(비트코인이 적게 담긴 개별 조각)은 최근에 2013년부터 2016년까지 같은 나이였던 작은 코인보다 조금 더 자주 지출되었습니다. 그러나 해마다 지출된 비트코인이 그해 존재하던 비트코인 전체에서 차지한 비율은 2016년부터 2017년까지의 지출 비율보다 낮았습니다."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“블록이 느릴 때” can suggest that individual blocks take longer to process. The standalone question is about blocks being produced less frequently.",
+   "fix": "<a href=\"/questions/slow-blocks-fees/\">비트코인 블록이 뜸하게 생성될 때 수수료가 오르나요?</a>"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“공간 단위당 일반적인 수수료” leaves the denominator unclear in Korean. This is the typical fee per unit of space in a block, not the typical total fee.",
+   "fix": "2016년부터 2024년까지 비트코인 블록(트랜잭션 묶음)이 더 적게 생성됐을 때는 블록 공간 한 단위를 사용하는 데 드는 수수료의 일반적인 수준이 더 높았습니다. 그 이유는 확정하지 못했습니다."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“난이도 조정을 이용하나요?” can mean ordinary use of the adjustment. “Game” asks whether miners try to turn it to their own advantage.",
+   "fix": "<a href=\"/questions/miners-difficulty-clock/\">비트코인 채굴자들은 난이도 조정 결과가 자신들에게 유리해지도록 편법을 쓰나요?</a>"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“여섯 번의 확인” can sound like six separate checks. A standalone reader needs to know that Bitcoin confirmations are counted in blocks, starting with the block that includes the transaction.",
+   "fix": "<a href=\"/questions/six-confirmations/\">사람들은 비트코인 트랜잭션이 담긴 블록부터 세어 블록이 여섯 개 쌓일 때까지 기다리나요?</a>"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“도착하기 직전이나 직후보다” compares the one-hour mark with times around arrival. The English compares it with times just before and after the one-hour mark.",
+   "fix": "블록체인은 누군가가 기다렸는지 보여 주지 못합니다. 2015년부터 2018년까지는 비트코인 코인이 도착하고 약 한 시간(블록 여섯 개에서 일곱 개)이 지났을 때 지출된 코인이 그 시점보다 조금 일찍 또는 늦게 지출된 코인보다 더 많았습니다. 이후 이 차이는 대부분 사라졌습니다. 센 것은 사람이 아니라 코인입니다."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“유로, 엔, 파운드, 위안은 훨씬 적었습니다” can be read as saying those currencies had fewer round amounts outright or were used less. The finding is that their excess of round amounts over the nearby-amount comparison was much smaller.",
+   "fix": "유로, 엔, 파운드, 위안으로 따졌을 때는 딱 떨어지는 금액이 주변 금액을 기준으로 예상한 것보다 더 많이 나타난 정도가 훨씬 작았습니다. 이 비교는 통화별 사용 빈도의 순위를 보여 주지 않습니다."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 36,
+   "problem": "The standalone question leaves “멀티시그” unexplained, and “코인이 … 쓰나요?” can obscure that the question is about how the coins are locked.",
+   "fix": "<a href=\"/questions/multisig-by-coin-size/\">금액이 큰 비트코인 코인에는 여러 키를 쓰는 다중 서명 방식이 더 자주 적용되나요?</a>"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“경우가 네 배 넘게 많았습니다” suggests a ratio of raw case counts. The English compares the proportions of coins locked to several keys within the two size groups.",
+   "fix": "2017년부터 2025년까지, 중간 크기 코인 중 여러 개의 키에 동시에 묶인 코인의 비율은 아주 작은 코인에서 나타난 비율의 네 배를 넘었습니다."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“비트코인 지갑이 움직이면” leaves the standalone reader to guess what actually moved. The question concerns bitcoin moving from the old wallet, not the wallet itself being moved.",
+   "fix": "<span>오래된 비트코인 지갑에 있던 비트코인이 옮겨지면 누군가 비트코인을 팔고 있다는 뜻인가요?</span><span class=\"qst qst-in-progress\">검증 진행 중</span>"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“반감기” on its own can read as a half-life rather than an event, and the standalone question gives a general reader no way to tell what is halved.",
+   "fix": "<span>새로 발행되는 비트코인으로 받는 채굴 보상이 절반으로 줄어드는 반감기 이후, 수수료로 비트코인의 보안 비용을 충당할 수 있나요?</span><span class=\"qst qst-planned\">계획됨</span>"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: \"비트코인을 돈으로 보는 쉬운 질문들\" renders \"Plain questions about Bitcoin as money\" and the 110-character description limit leaves no room for the longer version",
+  "F2": "rejected: \"직접 발표한 검증\" renders \"our own published tests\"; meaning preserved, wording preference",
+  "F3": "rejected: \"큰 비트코인 단위\" and \"작은 단위\" render the English \"large bitcoin steps\" and \"small steps\"; the 2025 and $100 figures and the weak-hint hedge are unchanged",
+  "F4": "rejected: a first-use gloss of \"지출\" inside the link text would lengthen the English-matching question; the glossary term is used consistently (wording preference)",
+  "F5": "rejected: the Korean mirrors the English comparison (\"than in 2016 to 2017\") and all years are unchanged; the first-use gloss of 코인 is a wording preference",
+  "F6": "rejected: \"블록이 느릴 때\" mirrors the English \"when blocks are slow\"; wording preference",
+  "F7": "rejected: \"공간 단위당 일반적인 수수료\" renders \"the typical fee per unit of space\"; meaning and the \"could not settle why\" hedge are preserved",
+  "F9": "rejected: \"여섯 번의 확인\" renders \"six confirmations\", the standard Bitcoin term; wording preference",
+  "F12": "rejected: \"멀티시그\" is the glossary term for multisig and the title mirrors the English question; wording preference",
+  "F13": "rejected: \"네 배 넘게 자주 나타났습니다\" renders \"over four times as often\" and keeps \"not people\" and \"does not show safety\"; numbers and limits unchanged",
+  "F14": "rejected: \"지갑이 움직이면\" renders the English question \"When an old Bitcoin wallet moves\"; wording preference",
+  "F15": "rejected: \"반감기\" is the standard Korean term for the halving and the English question has no gloss; wording preference",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ae8f120f0bf5c13f08648e331754e9c7b8a932ac4716010700091e4962e2648e",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    17,
+    37
+   ],
+   "reason": "Reworded big-coins and multisig cards (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "7b0e291b0b57b5022bdc859209054862273598dfac514b79b4abe29b67baaa33",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    24,
+    29,
+    33
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "4b4c70c5b8f7c475fbeda18c327d1b7b2c640760777ce7382e1da396a92e93b7",
+   "date": "2026-12-26",
+   "segments": 2,
+   "delta": [
+    51,
+    52
+   ],
+   "reason": "two new We do not study this entries (Fed rates, price targets)"
+  }
+ ]
+}

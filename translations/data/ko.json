@@ -1,0 +1,1506 @@
+{
+ "lang": "ko",
+ "source": "/data/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Data",
+   "tr": "무료 연구 데이터 내려받기"
+  },
+  {
+   "kind": "description",
+   "en": "Free CC0 Bitcoin economics datasets for economics and statistics classes: each with its question, every column explained, and Python and R code.",
+   "tr": "경제학과 통계학 수업을 위한 무료 CC0 비트코인 경제 데이터셋입니다. 각각 질문, 모든 열의 설명, Python과 R 코드가 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Data for teaching and research",
+   "tr": "교육과 연구를 위한 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's numbers are here to download for free. Each set answers one plain question about Bitcoin, with every column explained.",
+   "tr": "모든 연구의 숫자를 무료로 내려받을 수 있습니다. 각 데이터셋은 비트코인에 대한 쉬운 질문 하나에 답하며, 모든 열을 설명합니다."
+  },
+  {
+   "kind": "text",
+   "en": "All of it is <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>: use it in lectures, assignments, exams and textbooks without asking. A link to the study is welcome but not required. The files are aggregates built from the public Bitcoin blockchain; the study page explains how each was made and what it does not show.",
+   "tr": "전부 <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>입니다. 강의, 과제, 시험, 교재에 허락 없이 쓰십시오. 연구로 가는 링크는 환영하지만 필수는 아닙니다. 파일은 공개 비트코인 블록체인에서 만든 집계이며, 각각을 어떻게 만들었고 무엇을 보여 주지 않는지는 연구 페이지에서 설명합니다."
+  },
+  {
+   "kind": "text",
+   "en": "For programs: <a href=\"/data/index.json\">data API</a> (JSON, CSV, a machine-readable description of every file per study (<code>datapackage.json</code>), no key) and the <a href=\"https://pypi.org/project/theeconomicnode/\">Python package</a>. For AI assistants: <a href=\"/ai/\">connect your AI tool</a> to search our studies and read this data.",
+   "tr": "프로그램용: <a href=\"/data/index.json\">데이터 API</a>(JSON, CSV, 연구별 모든 파일의 기계가 읽을 수 있는 설명(<code>datapackage.json</code>), 키 없음)와 <a href=\"https://pypi.org/project/theeconomicnode/\">Python 패키지</a>. AI 어시스턴트용: <a href=\"/ai/\">AI 도구를 연결</a>해 우리 연구를 검색하고 이 데이터를 읽으십시오."
+  },
+  {
+   "kind": "text",
+   "en": "Every study package is signed. <a href=\"/verify/\">How to check a file came from us</a>.",
+   "tr": "모든 연구 패키지는 서명되어 있습니다. <a href=\"/verify/\">파일이 우리에게서 나왔는지 확인하는 방법</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">새 비트코인 서명은 작은 코인이 가진 가치보다 더 비쌀까요?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Would new Bitcoin signatures make a small coin cost more to add to a transaction than it holds?",
+   "tr": "<strong>질문.</strong> 새 비트코인 서명 때문에 작은 코인을 트랜잭션에 추가하는 비용이 그 코인이 가진 가치보다 커질까요?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Coins (unspent transaction outputs) by output type and value band, each priced at a fixed fee for one more input; recorded output amounts by shape and band",
+   "tr": "<strong>측정 대상.</strong> 코인(지출되지 않은 트랜잭션 출력)을 출력 유형과 가치 구간별로 나누고, 각각 입력 하나를 더 추가하는 고정 수수료로 평가합니다. 기록된 출력 금액은 형태와 구간별로 나눕니다"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> December 10, 2025 to December 10, 2026 (recorded amounts); coin set on December 10, 2026",
+   "tr": "<strong>기간.</strong> 2025년 12월 10일부터 2026년 12월 10일까지(기록된 금액), 코인 집합은 2026년 12월 10일 기준"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/pay_hist.csv\"><code>pay_hist.csv</code></a>, 857 rows, 5 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/pay_hist.csv\"><code>pay_hist.csv</code></a>, 857행, 5열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>shape</code>",
+   "tr": "<code>shape</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_lo_sats</code>",
+   "tr": "<code>band_lo_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_hi_sats</code>",
+   "tr": "<code>band_hi_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats</code>",
+   "tr": "<code>sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_A.csv\"><code>utxo_hist_A.csv</code></a>, 1,381 rows, 5 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_A.csv\"><code>utxo_hist_A.csv</code></a>, 1,381행, 5열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>type</code>",
+   "tr": "<code>type</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_lo_sats</code>",
+   "tr": "<code>band_lo_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_hi_sats</code>",
+   "tr": "<code>band_hi_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats</code>",
+   "tr": "<code>sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_B.csv\"><code>utxo_hist_B.csv</code></a>, 1,374 rows, 5 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/utxo_hist_B.csv\"><code>utxo_hist_B.csv</code></a>, 1,374행, 5열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>type</code>",
+   "tr": "<code>type</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_lo_sats</code>",
+   "tr": "<code>band_lo_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band_hi_sats</code>",
+   "tr": "<code>band_hi_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>sats</code>",
+   "tr": "<code>sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/fee_rate_bands.csv\"><code>fee_rate_bands.csv</code></a>, 147 rows, 4 columns",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/fee_rate_bands.csv\"><code>fee_rate_bands.csv</code></a>, 147행, 4열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>vbytes</code>",
+   "tr": "<code>vbytes</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>연구에서 나온 열린 질문</strong>(학생이 더 이어 갈 수 있도록):"
+  },
+  {
+   "kind": "text",
+   "en": "If transactions carried bigger signatures, how would fees and the way transactions are built respond?",
+   "tr": "트랜잭션이 더 큰 서명을 담게 된다면, 수수료와 트랜잭션을 구성하는 방식은 어떻게 달라질까요?"
+  },
+  {
+   "kind": "text",
+   "en": "What would moving old coins into new signatures cost, coin by coin, as a one-time cost?",
+   "tr": "오래된 코인을 새 서명으로 옮기는 데는, 한 번만 드는 비용으로 코인 하나당 얼마가 들까요?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Hugging Face</a>. Column notes: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/README.md\">data README</a>. All files: <a href=\"/data/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/v1/index.json\">data API</a>.",
+   "tr": "<a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Kaggle</a>(연구의 차트를 재현하는 노트북 포함)과 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-would-new-bitcoin-signatures-cost-mo\">Hugging Face</a>에도 있습니다. 열 설명: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/data/README.md\">데이터 README</a>. 모든 파일: <a href=\"/data/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/v1/index.json\">데이터 API</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [비트코인에서 작은 코인은 가치보다 훨씬 많은 수수료를 담습니다]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> On Bitcoin, do coins under 0.01 bitcoin carry more than their share of fees?",
+   "tr": "<strong>질문.</strong> 비트코인에서 0.01 비트코인 미만 코인은 자기 몫보다 더 많은 수수료를 담나요?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Coins (spent transaction outputs), by value band, with each fee split across the coins its transaction spends in proportion to value; one ratio per calendar year",
+   "tr": "<strong>측정 대상.</strong> 코인(지출된, 즉 옮겨진 트랜잭션 출력)을 가치 구간별로 나눕니다. 각 수수료는 그 트랜잭션이 지출하는 코인들에 가치에 비례해 나누며, 달력 연도마다 비율 하나입니다"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> January 1, 2015 to December 20, 2026",
+   "tr": "<strong>기간.</strong> 2015년 1월 1일부터 2026년 12월 20일까지"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/shares_by_year.csv\"><code>shares_by_year.csv</code></a>, 12 rows, 6 columns",
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/shares_by_year.csv\"><code>shares_by_year.csv</code></a>, 12행, 6열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>primary_test_year</code>",
+   "tr": "<code>primary_test_year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>held_share_pct_coins_under_0.01_btc</code>",
+   "tr": "<code>held_share_pct_coins_under_0.01_btc</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>fee_share_pct_coins_under_0.01_btc</code>",
+   "tr": "<code>fee_share_pct_coins_under_0.01_btc</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>R</code>",
+   "tr": "<code>R</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>fees_share_of_miner_pay_pct</code>",
+   "tr": "<code>fees_share_of_miner_pay_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>연구에서 나온 열린 질문</strong>(학생이 더 이어 갈 수 있도록):"
+  },
+  {
+   "kind": "text",
+   "en": "On Bitcoin, how many fees on small coins come from one payment that pays many receivers at once?",
+   "tr": "비트코인에서 작은 코인의 수수료 중 얼마가, 한 번의 지급으로 여러 수취인에게 동시에 지급하는 거래에서 나오나요?"
+  },
+  {
+   "kind": "text",
+   "en": "As the new bitcoin issued to miners keeps shrinking, does the share of fees assigned to small coins rise or fall?",
+   "tr": "채굴자에게 새로 발행되는 비트코인이 계속 줄어들면, 작은 코인에 배정되는 수수료의 비중은 오르나요, 내리나요?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Hugging Face</a>. Column notes: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/README.md\">data README</a>. All files: <a href=\"/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/index.json\">data API</a>.",
+   "tr": "<a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Kaggle</a>(연구의 차트를 재현하는 노트북 포함)과 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-small-coins-pay-more-than\">Hugging Face</a>에도 있습니다. 열 설명: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/data/README.md\">데이터 README</a>. 모든 파일: <a href=\"/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/index.json\">데이터 API</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [더 큰 비트코인 코인은 키가 더 많은 잠금을 갖나요?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Do bigger Bitcoin coins more often have a lock that names several keys?",
+   "tr": "<strong>질문.</strong> 더 큰 비트코인 코인이 여러 키를 지정하는 잠금을 더 자주 갖나요?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> Inputs of single-input transactions (spends of one coin), by coin size band and period",
+   "tr": "<strong>측정 대상.</strong> 입력이 하나인 트랜잭션의 입력(코인 하나의 지출)을 코인 크기 구간과 기간별로"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> January 1, 2013 to December 17, 2025",
+   "tr": "<strong>기간.</strong> 2013년 1월 1일부터 2025년 12월 17일까지"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/shares_by_band_and_period.csv\"><code>shares_by_band_and_period.csv</code></a>, 48 rows, 11 columns",
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/shares_by_band_and_period.csv\"><code>shares_by_band_and_period.csv</code></a>, 48행, 11열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>grouping</code>",
+   "tr": "<code>grouping</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>single_input_spends</code>",
+   "tr": "<code>single_input_spends</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>revealing_multisig</code>",
+   "tr": "<code>revealing_multisig</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_pct</code>",
+   "tr": "<code>share_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>taproot_key_path_pct</code>",
+   "tr": "<code>taproot_key_path_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>maximum_possible_pct</code>",
+   "tr": "<code>maximum_possible_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_2of2_pct</code>",
+   "tr": "<code>share_2of2_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_2of3_pct</code>",
+   "tr": "<code>share_2of3_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>share_other_m_of_n_pct</code>",
+   "tr": "<code>share_other_m_of_n_pct</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>연구에서 나온 열린 질문</strong>(학생이 더 이어 갈 수 있도록):"
+  },
+  {
+   "kind": "text",
+   "en": "After a well-publicized Bitcoin theft or wallet flaw, do more coins of a given size get moved into multisig locks, and does the change last?",
+   "tr": "널리 알려진 비트코인 도난이나 지갑 결함 뒤에 일정 크기의 코인이 더 많이 멀티시그 잠금으로 옮겨지나요? 그 변화는 이어지나요?"
+  },
+  {
+   "kind": "text",
+   "en": "How much of the size pattern in Bitcoin multisig locks comes from exchanges and other services that hold coins for many people?",
+   "tr": "비트코인 멀티시그 잠금의 크기별 패턴 중 얼마가 여러 사람을 위해 코인을 맡아 두는 거래소와 다른 서비스에서 나오나요?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Hugging Face</a>. Column notes: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/README.md\">data README</a>. All files: <a href=\"/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/index.json\">data API</a>.",
+   "tr": "<a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Kaggle</a>(연구의 차트를 재현하는 노트북 포함)과 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-bitcoin-do-bigger-coins-more-often-s\">Hugging Face</a>에도 있습니다. 열 설명: <a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/data/README.md\">데이터 README</a>. 모든 파일: <a href=\"/data/bitcoin-do-bigger-coins-more-often-show-multisig-locks/v1/index.json\">데이터 API</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a>",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [비트코인 채굴자들은 함께 속도를 늦출 수 있었습니다. 실제로 그랬을까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Do blocks near the end of two weeks carry later times than they should?",
+   "tr": "<strong>질문.</strong> 두 주가 끝날 무렵의 블록은 원래보다 늦은 시각을 담고 있나요?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> difficulty periods (2,016 blocks); block header times",
+   "tr": "<strong>측정 대상.</strong> 난이도 기간(2,016개 블록), 블록 헤더 시각"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> December 30, 2009 to December 12, 2026 (difficulty periods 16 to 485)",
+   "tr": "<strong>기간.</strong> 2009년 12월 30일부터 2026년 12월 12일까지(난이도 기간 16부터 485까지)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/periods-f19.csv\"><code>periods-f19.csv</code></a>, 235 rows, 6 columns",
+   "tr": "<a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/periods-f19.csv\"><code>periods-f19.csv</code></a>, 235행, 6열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>period</code>",
+   "tr": "<code>period</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>first_height</code>",
+   "tr": "<code>first_height</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>D1_log_ratio</code>",
+   "tr": "<code>D1_log_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>D2_seconds</code>",
+   "tr": "<code>D2_seconds</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>last12_log_ratio</code>",
+   "tr": "<code>last12_log_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<code>retarget_ratio</code>",
+   "tr": "<code>retarget_ratio</code>"
+  },
+  {
+   "kind": "text",
+   "en": "See the data README.",
+   "tr": "데이터 README를 참고하세요."
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>연구에서 나온 열린 질문</strong>(학생이 더 이어 갈 수 있도록):"
+  },
+  {
+   "kind": "text",
+   "en": "Do individual mining pools time their blocks or timestamps differently around the two-weekly reset, in ways the network-wide average hides?",
+   "tr": "개별 마이닝 풀은 두 주마다 오는 초기화 전후에 블록이나 타임스탬프의 시점을 다르게 잡나요? 네트워크 전체 평균이 가리는 방식으로요?"
+  },
+  {
+   "kind": "text",
+   "en": "What produces the small forward shift in the last timestamp of a period: mining software, pool clocks, or something else?",
+   "tr": "한 기간의 마지막 타임스탬프가 조금 앞으로 밀리는 현상은 무엇이 만드나요? 채굴 소프트웨어, 풀의 시계, 아니면 다른 것인가요?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Hugging Face</a>. Column notes: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/README.md\">data README</a>. All files: <a href=\"/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/index.json\">data API</a>.",
+   "tr": "<a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Kaggle</a>(연구의 차트를 재현하는 노트북 포함)과 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-no-sign-of-miners-gaming-bitcoins-di\">Hugging Face</a>에도 있습니다. 열 설명: <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/data/README.md\">데이터 README</a>. 모든 파일: <a href=\"/data/no-sign-of-miners-gaming-bitcoins-difficulty-clock/v1/index.json\">데이터 API</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a>",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> [비트코인이 가끔 느려졌습니다. 그럴 때 수수료가 올랐나요?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> When Bitcoin makes blocks (batches of transactions) less often, do the fees people pay go up?",
+   "tr": "<strong>질문.</strong> 비트코인이 블록(트랜잭션 묶음)을 덜 자주 만들면, 사람들이 내는 수수료가 오르나요?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> complete 2,016-block difficulty periods; blocks per day; period median of each block&#x27;s 10th, 50th and 90th percentile fee rate (sats per virtual byte, all transactions); consecutive-period log changes",
+   "tr": "<strong>측정 대상.</strong> 2,016개 블록이 모두 있는 난이도 기간, 하루 블록 수, 각 블록의 10번째, 50번째, 90번째 백분위 수수료율(가상 바이트당 sats(비트코인의 일억분의 일), 모든 트랜잭션)의 기간 중앙값, 연속한 기간의 로그 변화"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> 2016–2024 (test window); 2025–26 descriptive (fee floor)",
+   "tr": "<strong>기간.</strong> 2016~2024(검증 구간), 2025~26 기술적 서술(수수료 하한)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/periods020.csv\"><code>periods020.csv</code></a>, 462 rows, 11 columns",
+   "tr": "<a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/periods020.csv\"><code>periods020.csv</code></a>, 462행, 11열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>e</code>",
+   "tr": "<code>e</code>"
+  },
+  {
+   "kind": "text",
+   "en": "difficulty period number (block height ÷ 2,016)",
+   "tr": "난이도 기간 번호(블록 높이 ÷ 2,016)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>y</code>",
+   "tr": "<code>y</code>"
+  },
+  {
+   "kind": "text",
+   "en": "year (UTC) of the period&#x27;s first block",
+   "tr": "기간의 첫 블록의 연도(UTC)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>bpd</code>",
+   "tr": "<code>bpd</code>"
+  },
+  {
+   "kind": "text",
+   "en": "blocks per day: 2,015 intervals ÷ the span in days from the first to the last block&#x27;s timestamp",
+   "tr": "하루 블록 수: 2,015개 간격 ÷ 첫 블록과 마지막 블록의 타임스탬프 사이의 일수"
+  },
+  {
+   "kind": "text",
+   "en": "<code>full</code>",
+   "tr": "<code>full</code>"
+  },
+  {
+   "kind": "text",
+   "en": "share of the period&#x27;s blocks with weight ≥ 3,998,000 WU (primary fullness definition)",
+   "tr": "무게가 3,998,000 WU 이상인 기간 내 블록의 비중(주된 가득참 정의)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>full_alt</code>",
+   "tr": "<code>full_alt</code>"
+  },
+  {
+   "kind": "text",
+   "en": "share with weight ≥ 3,990,000 WU (sensitivity)",
+   "tr": "무게가 3,990,000 WU 이상인 비중(민감도 점검)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>hl</code>",
+   "tr": "<code>hl</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Herfindahl index of the period&#x27;s blocks by mapped mining pool: lower bound (each untagged or unmatched block a separate miner) and upper bound (all of them one miner)",
+   "tr": "연결된 마이닝 풀별 기간 블록의 허핀달 지수: 하한(태그가 없거나 맞지 않는 블록 하나하나를 별개의 채굴자로 봄)과 상한(그런 블록 전부를 한 채굴자로 봄)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>hu</code>",
+   "tr": "<code>hu</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Herfindahl index of the period&#x27;s blocks by mapped mining pool: lower bound (each untagged or unmatched block a separate miner) and upper bound (all of them one miner)",
+   "tr": "연결된 마이닝 풀별 기간 블록의 허핀달 지수: 하한(태그가 없거나 맞지 않는 블록 하나하나를 별개의 채굴자로 봄)과 상한(그런 블록 전부를 한 채굴자로 봄)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>ret</code>",
+   "tr": "<code>ret</code>"
+  },
+  {
+   "kind": "text",
+   "en": "log change in the BTC/USD daily close from the first to the last block&#x27;s day (blank where no price)",
+   "tr": "첫 블록의 날부터 마지막 블록의 날까지 BTC/USD 일일 종가의 로그 변화(가격이 없으면 비워 둠)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr10</code>",
+   "tr": "<code>fr10</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "기간 내 블록(트랜잭션이 두 개 이상인 블록)의 각 블록의 10번째, 50번째, 90번째 백분위 수수료율의 중앙값, 가상 바이트당 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr50</code>",
+   "tr": "<code>fr50</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "기간 내 블록(트랜잭션이 두 개 이상인 블록)의 각 블록의 10번째, 50번째, 90번째 백분위 수수료율의 중앙값, 가상 바이트당 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<code>fr90</code>",
+   "tr": "<code>fr90</code>"
+  },
+  {
+   "kind": "text",
+   "en": "median over the period&#x27;s blocks (with at least two transactions) of each block&#x27;s 10th, 50th and 90th percentile fee rate, sats per virtual byte",
+   "tr": "기간 내 블록(트랜잭션이 두 개 이상인 블록)의 각 블록의 10번째, 50번째, 90번째 백분위 수수료율의 중앙값, 가상 바이트당 sats"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>연구에서 나온 열린 질문</strong>(학생이 더 이어 갈 수 있도록):"
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the periods of 2027, which nobody has seen yet, do fees still rise when blocks come slower?",
+   "tr": "아직 아무도 보지 못한 2027년의 기간에서 검증하면, 블록이 더 느려질 때 수수료는 여전히 오르나요?"
+  },
+  {
+   "kind": "text",
+   "en": "When fees sit at the floor (the lowest rate seen), how much block space goes unused, and what do the transactions above it offer?",
+   "tr": "수수료가 하한(관찰된 가장 낮은 수준)에 있을 때 블록 공간은 얼마나 쓰이지 않고 남으며, 그 위의 트랜잭션은 무엇을 제공하나요?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Hugging Face</a>. Column notes: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/README.md\">data README</a>. All files: <a href=\"/data/when-bitcoin-blocks-come-slower-fees-rise/v1/index.json\">data API</a>.",
+   "tr": "<a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Kaggle</a>(연구의 차트를 재현하는 노트북 포함)과 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-when-bitcoin-blocks-come-slower-fees\">Hugging Face</a>에도 있습니다. 열 설명: <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/data/README.md\">데이터 README</a>. 모든 파일: <a href=\"/data/when-bitcoin-blocks-come-slower-fees-rise/v1/index.json\">데이터 API</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Were large bitcoin coins spent more often than small ones for twelve years, and still are?",
+   "tr": "<strong>질문.</strong> 큰 비트코인 코인은 열두 해 동안 작은 코인보다 더 자주 지출되었고, 지금도 그런가요?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more, by size band in sats (b1 1,000–9,999 … b8 100 BTC or more); value and count turnover, mean age at spending",
+   "tr": "<strong>측정 대상.</strong> 1,000 sats 이상의 트랜잭션 출력을 sats 단위 크기 구간별로(b1 1,000~9,999 … b8 100 BTC 이상), 가치와 개수 회전율, 지출 시점의 평균 나이"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> flows January 1, 2014 to December 31, 2025 in three periods (2014–19, 2020–22, 2023–25); January 1, 2026 to December 8, 2026 held out",
+   "tr": "<strong>기간.</strong> 흐름은 2014년 1월 1일부터 2025년 12월 31일까지를 세 기간(2014~19, 2020~22, 2023~25)으로 나눔. 2026년 1월 1일부터 2026년 12월 8일까지는 따로 남겨 둠"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/econ_coins.csv\"><code>econ_coins.csv</code></a>, 53,887 rows, 7 columns",
+   "tr": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/econ_coins.csv\"><code>econ_coins.csv</code></a>, 53,887행, 7열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>day</code>",
+   "tr": "<code>day</code>"
+  },
+  {
+   "kind": "text",
+   "en": "UTC date of block time, YYYY-MM-DD",
+   "tr": "블록 시각의 UTC 날짜, YYYY-MM-DD"
+  },
+  {
+   "kind": "text",
+   "en": "<code>band</code>",
+   "tr": "<code>band</code>"
+  },
+  {
+   "kind": "text",
+   "en": "size band in sats, lower bound included, upper excluded: b0 under 1,000; b1 1,000–9,999; b2 10,000–99,999; b3 100,000–999,999 (0.001 BTC); b4 0.01 BTC; b5 0.1 BTC; b6 1 BTC; b7 10 BTC; b8 100 BTC or more",
+   "tr": "sats 단위 크기 구간. 하한 포함, 상한 제외: b0 1,000 미만, b1 1,000~9,999, b2 10,000~99,999, b3 100,000~999,999(0.001 BTC), b4 0.01 BTC, b5 0.1 BTC, b6 1 BTC, b7 10 BTC, b8 100 BTC 이상"
+  },
+  {
+   "kind": "text",
+   "en": "<code>created_n</code>",
+   "tr": "<code>created_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs created that day in the band, and their total value in sats",
+   "tr": "그날 그 구간에서 만들어진 출력과 그 총 가치(sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>created_sats</code>",
+   "tr": "<code>created_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs created that day in the band, and their total value in sats",
+   "tr": "그날 그 구간에서 만들어진 출력과 그 총 가치(sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_age_blocks</code>",
+   "tr": "<code>spent_age_blocks</code>"
+  },
+  {
+   "kind": "text",
+   "en": "sum over those spent outputs of (spending block height − creating block height)",
+   "tr": "그렇게 지출된 출력 전체에 대한 (지출한 블록 높이 − 만든 블록 높이)의 합"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs spent that day that had been created in the band (a spend is assigned to the band of the output it uses up), and their value",
+   "tr": "그날 지출된 출력 중 그 구간에서 만들어진 것(지출은 소진되는 출력의 구간에 배정됨)과 그 가치"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs spent that day that had been created in the band (a spend is assigned to the band of the output it uses up), and their value",
+   "tr": "그날 지출된 출력 중 그 구간에서 만들어진 것(지출은 소진되는 출력의 구간에 배정됨)과 그 가치"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>연구에서 나온 열린 질문</strong>(학생이 더 이어 갈 수 있도록):"
+  },
+  {
+   "kind": "text",
+   "en": "Why did so much more bitcoin settle into coins of 0.001 to 1 BTC after 2020?",
+   "tr": "2020년 이후 왜 그렇게 많은 비트코인이 0.001에서 1 BTC 사이의 코인에 자리 잡았나요?"
+  },
+  {
+   "kind": "text",
+   "en": "Did the smallest coins speed up after 2022 because fee conditions let them move, or because of how they were created?",
+   "tr": "2022년 이후 가장 작은 코인이 빨라진 것은 수수료 조건 때문에 움직일 수 있었기 때문인가요, 아니면 만들어진 방식 때문인가요?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Hugging Face</a>. Column notes: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/README.md\">data README</a>. All files: <a href=\"/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/index.json\">data API</a>.",
+   "tr": "<a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Kaggle</a>(연구의 차트를 재현하는 노트북 포함)과 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-big-bitcoin-coins-move-faster-but-th\">Hugging Face</a>에도 있습니다. 열 설명: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/data/README.md\">데이터 README</a>. 모든 파일: <a href=\"/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/index.json\">데이터 API</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [비트코인은 예전보다 더 많이 지출되나요, 덜 지출되나요?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Why is less bitcoin spent each year, when small coins are spent more often?",
+   "tr": "<strong>질문.</strong> 작은 코인은 더 자주 지출되는데 왜 매년 지출되는 비트코인은 더 적나요?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more existing at each calendar-quarter start; value-weighted (sats) and count-weighted spending velocity per year; age bands from creation; size classes under 0.01 BTC, 0.01 to under 1 BTC, 1 BTC or more",
+   "tr": "<strong>측정 대상.</strong> 각 달력 분기 초에 존재하는 1,000 sats 이상의 트랜잭션 출력, 연간 가치 가중(sats)과 개수 가중 지출 속도, 생성 후의 나이 구간, 크기 등급(0.01 BTC 미만, 0.01 BTC 이상 1 BTC 미만, 1 BTC 이상)"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> quarters 2012 to 2026; base 2013–16; early window 2016–17; late window 2023–25; 2020–22 reported; 2026 to December 11 descriptive",
+   "tr": "<strong>기간.</strong> 2012년부터 2026년까지의 분기, 기준 2013~16, 초기 구간 2016~17, 후기 구간 2023~25, 2020~22 보고, 2026년은 12월 11일까지 기술적 서술"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size.csv\"><code>quarter_age_size.csv</code></a>, 3,500 rows, 9 columns",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size.csv\"><code>quarter_age_size.csv</code></a>, 3,500행, 9열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "분기(UTC), 존재하는 코인의 총량은 분기 첫 순간에 측정"
+  },
+  {
+   "kind": "text",
+   "en": "<code>quarter</code>",
+   "tr": "<code>quarter</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "분기(UTC), 존재하는 코인의 총량은 분기 첫 순간에 측정"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_from_years</code>",
+   "tr": "<code>age_from_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "분기 초의 나이 구간, 365.25일 기준의 연 단위, 출력 생성 하위 구간의 시작부터: 0~0.25, 0.25~0.5, 0.5~1, 1~2, 2~3, 3~4, 4~5, 5~8, 8 이상(8~99로 표시)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_to_years</code>",
+   "tr": "<code>age_to_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "분기 초의 나이 구간, 365.25일 기준의 연 단위, 출력 생성 하위 구간의 시작부터: 0~0.25, 0.25~0.5, 0.5~1, 1~2, 2~3, 3~4, 4~5, 5~8, 8 이상(8~99로 표시)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size_group</code>",
+   "tr": "<code>size_group</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the output&#x27;s own value: zero-value; under 1,000 sats (0-2: sats decades 0 to 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, under 0.01 BTC); 0.01 to under 1 BTC (6-7); 1 BTC or more (8+)",
+   "tr": "출력 자체의 가치: 가치가 영인 것, 1,000 sats 미만(0-2: sats 십진 자릿수 0에서 2), 1,000~9,999 sats(3), 10,000~99,999(4), 100,000~999,999(5, 0.01 BTC 미만), 0.01 BTC 이상 1 BTC 미만(6-7), 1 BTC 이상(8+)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_n</code>",
+   "tr": "<code>stock_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "분기 초에 그 등급에서 지출되지 않은 출력과 그 가치(sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_sats</code>",
+   "tr": "<code>stock_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "분기 초에 그 등급에서 지출되지 않은 출력과 그 가치(sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "그중 분기 동안 지출된 출력과 그 가치(sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "그중 분기 동안 지출된 출력과 그 가치(sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size_loader_corrected.csv\"><code>quarter_age_size_loader_corrected.csv</code></a>, 3,499 rows, 9 columns",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/quarter_age_size_loader_corrected.csv\"><code>quarter_age_size_loader_corrected.csv</code></a>, 3,499행, 9열"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How this file differs:</b> The same aggregate with spends made in 2009 deducted, built from the same bin-level files. Same columns; 3,499 rows (one 2010 Q1 row existed only because of the error). Its stocks no longer exceed scheduled issuance. &quot;Loader-corrected&quot; means only that: the node-level reconciliation of quarter boundaries, previous outputs and the full snapshot (see Validation) is still outstanding.",
+   "tr": "<b>이 파일의 차이:</b> 2009년에 이루어진 지출을 뺀 같은 집계로, 같은 구간 단위 파일에서 만들었습니다. 열은 같고 3,499행입니다(2010 Q1의 한 행은 오류 때문에만 존재했습니다). 이 파일의 총량은 더 이상 예정된 발행량을 넘지 않습니다. “Loader-corrected”는 그 뜻일 뿐입니다. 분기 경계, 이전 출력, 전체 스냅샷에 대한 노드 수준의 대조(Validation 참조)는 아직 남아 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>year</code>",
+   "tr": "<code>year</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "분기(UTC), 존재하는 코인의 총량은 분기 첫 순간에 측정"
+  },
+  {
+   "kind": "text",
+   "en": "<code>quarter</code>",
+   "tr": "<code>quarter</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the quarter (UTC); the stock is measured at its first moment",
+   "tr": "분기(UTC), 존재하는 코인의 총량은 분기 첫 순간에 측정"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_from_years</code>",
+   "tr": "<code>age_from_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "분기 초의 나이 구간, 365.25일 기준의 연 단위, 출력 생성 하위 구간의 시작부터: 0~0.25, 0.25~0.5, 0.5~1, 1~2, 2~3, 3~4, 4~5, 5~8, 8 이상(8~99로 표시)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>age_to_years</code>",
+   "tr": "<code>age_to_years</code>"
+  },
+  {
+   "kind": "text",
+   "en": "age class at the quarter start, in years of 365.25 days, from the start of the output&#x27;s creation sub-bin: 0–0.25, 0.25–0.5, 0.5–1, 1–2, 2–3, 3–4, 4–5, 5–8, 8 or more (shown as 8–99)",
+   "tr": "분기 초의 나이 구간, 365.25일 기준의 연 단위, 출력 생성 하위 구간의 시작부터: 0~0.25, 0.25~0.5, 0.5~1, 1~2, 2~3, 3~4, 4~5, 5~8, 8 이상(8~99로 표시)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size_group</code>",
+   "tr": "<code>size_group</code>"
+  },
+  {
+   "kind": "text",
+   "en": "the output&#x27;s own value: zero-value; under 1,000 sats (0-2: sats decades 0 to 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, under 0.01 BTC); 0.01 to under 1 BTC (6-7); 1 BTC or more (8+)",
+   "tr": "출력 자체의 가치: 가치가 영인 것, 1,000 sats 미만(0-2: sats 십진 자릿수 0에서 2), 1,000~9,999 sats(3), 10,000~99,999(4), 100,000~999,999(5, 0.01 BTC 미만), 0.01 BTC 이상 1 BTC 미만(6-7), 1 BTC 이상(8+)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_n</code>",
+   "tr": "<code>stock_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "분기 초에 그 등급에서 지출되지 않은 출력과 그 가치(sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>stock_sats</code>",
+   "tr": "<code>stock_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "unspent outputs in the class at the quarter start, and their value in sats",
+   "tr": "분기 초에 그 등급에서 지출되지 않은 출력과 그 가치(sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_n</code>",
+   "tr": "<code>spent_n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "그중 분기 동안 지출된 출력과 그 가치(sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<code>spent_sats</code>",
+   "tr": "<code>spent_sats</code>"
+  },
+  {
+   "kind": "text",
+   "en": "of those, the outputs spent during the quarter, and their value in sats",
+   "tr": "그중 분기 동안 지출된 출력과 그 가치(sats)"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>연구에서 나온 열린 질문</strong>(학생이 더 이어 갈 수 있도록):"
+  },
+  {
+   "kind": "text",
+   "en": "What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?",
+   "tr": "어떤 종류의 트랜잭션이 예전보다 작은 코인을 더 자주 지출하며, 수수료 조건이 코인이 움직이는 때를 바꾸나요?"
+  },
+  {
+   "kind": "text",
+   "en": "Did spending shift within a coin&#x27;s first year, from its first weeks to its later months?",
+   "tr": "코인의 첫 해 안에서, 첫 몇 주에서 이후 몇 달로 지출이 옮겨 갔나요?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Hugging Face</a>. Column notes: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/README.md\">data README</a>. All files: <a href=\"/data/small-bitcoin-coins-are-spent-more-often/v2/index.json\">data API</a>.",
+   "tr": "<a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Kaggle</a>(연구의 차트를 재현하는 노트북 포함)과 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-small-bitcoin-coins-are-spent-more-o\">Hugging Face</a>에도 있습니다. 열 설명: <a href=\"/research/small-bitcoin-coins-are-spent-more-often/data/README.md\">데이터 README</a>. 모든 파일: <a href=\"/data/small-bitcoin-coins-are-spent-more-often/v2/index.json\">데이터 API</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있나요, 아니면 모두 달러인가요?]"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>The question.</strong> Did small coins in 2025 look priced in dollars, like $20.00, or in bitcoin?",
+   "tr": "<strong>질문.</strong> 2025년의 작은 코인은 $20.00 같은 달러로 가격이 매겨진 것처럼 보였나요, 아니면 비트코인으로 매겨진 것처럼 보였나요?"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>What is measured.</strong> transaction outputs of 1,000 sats or more (not OP_RETURN, not coinbase), share round in dollars (net of chance) and share that are multiples of 10,000 or 1,000 sats",
+   "tr": "<strong>측정 대상.</strong> 1,000 sats 이상의 트랜잭션 출력(OP_RETURN과 coinbase(블록 보상 트랜잭션) 제외), 달러로 딱 떨어지는 비중(우연 보정 후), 10,000 sats 또는 1,000 sats의 배수인 비중"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Period.</strong> August 16, 2010 to December 9, 2026 (blocks 0 to 979,414; 2026 partial)",
+   "tr": "<strong>기간.</strong> 2010년 8월 16일부터 2026년 12월 9일까지(블록 0부터 979,414까지, 2026년은 일부)"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/does-anyone-price-in-bitcoin/data/econ_shape.csv\"><code>econ_shape.csv</code></a>, 68,027 rows, 12 columns",
+   "tr": "<a href=\"/research/does-anyone-price-in-bitcoin/data/econ_shape.csv\"><code>econ_shape.csv</code></a>, 68,027행, 12열"
+  },
+  {
+   "kind": "text",
+   "en": "Columns",
+   "tr": "열 설명"
+  },
+  {
+   "kind": "text",
+   "en": "Column",
+   "tr": "열"
+  },
+  {
+   "kind": "text",
+   "en": "Meaning",
+   "tr": "의미"
+  },
+  {
+   "kind": "text",
+   "en": "<code>day</code>",
+   "tr": "<code>day</code>"
+  },
+  {
+   "kind": "text",
+   "en": "UTC date, YYYY-MM-DD",
+   "tr": "UTC 날짜, YYYY-MM-DD"
+  },
+  {
+   "kind": "text",
+   "en": "<code>shape</code>",
+   "tr": "<code>shape</code>"
+  },
+  {
+   "kind": "text",
+   "en": "transaction shape: simple (1 or 2 outputs, not a consolidation), batch (10 or more outputs), consolidation (1 output from 3 or more inputs), other",
+   "tr": "트랜잭션 형태: simple(출력 1개 또는 2개, 통합 아님), batch(출력 10개 이상), consolidation(입력 3개 이상에서 출력 1개), other"
+  },
+  {
+   "kind": "text",
+   "en": "<code>size</code>",
+   "tr": "<code>size</code>"
+  },
+  {
+   "kind": "text",
+   "en": "output value at the day&#x27;s USD close: small under $100, mid $100 to $10,000, large over $10,000",
+   "tr": "그날 USD 종가 기준 출력 가치: small은 $100 미만, mid는 $100에서 $10,000, large는 $10,000 초과"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_1000</code>",
+   "tr": "<code>btc_round_1000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "정확히 그 sats 수가 가장 큰 둥근 비트코인 단위인 출력(1,000, 10,000, 100,000, 1,000,000, 10,000,000, 100,000,000). 열은 서로 겹치지 않습니다. 출력은 가장 큰 단위에서 한 번만 셉니다. “10,000 sats의 배수”는 10,000 이상의 열을 합한 값이고, “1,000 sats의 배수”는 …"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_10000</code>",
+   "tr": "<code>btc_round_10000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "정확히 그 sats 수가 가장 큰 둥근 비트코인 단위인 출력(1,000, 10,000, 100,000, 1,000,000, 10,000,000, 100,000,000). 열은 서로 겹치지 않습니다. 출력은 가장 큰 단위에서 한 번만 셉니다. “10,000 sats의 배수”는 10,000 이상의 열을 합한 값이고, “1,000 sats의 배수”는 …"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_100000</code>",
+   "tr": "<code>btc_round_100000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "정확히 그 sats 수가 가장 큰 둥근 비트코인 단위인 출력(1,000, 10,000, 100,000, 1,000,000, 10,000,000, 100,000,000). 열은 서로 겹치지 않습니다. 출력은 가장 큰 단위에서 한 번만 셉니다. “10,000 sats의 배수”는 10,000 이상의 열을 합한 값이고, “1,000 sats의 배수”는 …"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_1000000</code>",
+   "tr": "<code>btc_round_1000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "정확히 그 sats 수가 가장 큰 둥근 비트코인 단위인 출력(1,000, 10,000, 100,000, 1,000,000, 10,000,000, 100,000,000). 열은 서로 겹치지 않습니다. 출력은 가장 큰 단위에서 한 번만 셉니다. “10,000 sats의 배수”는 10,000 이상의 열을 합한 값이고, “1,000 sats의 배수”는 …"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_10000000</code>",
+   "tr": "<code>btc_round_10000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "정확히 그 sats 수가 가장 큰 둥근 비트코인 단위인 출력(1,000, 10,000, 100,000, 1,000,000, 10,000,000, 100,000,000). 열은 서로 겹치지 않습니다. 출력은 가장 큰 단위에서 한 번만 셉니다. “10,000 sats의 배수”는 10,000 이상의 열을 합한 값이고, “1,000 sats의 배수”는 …"
+  },
+  {
+   "kind": "text",
+   "en": "<code>btc_round_100000000</code>",
+   "tr": "<code>btc_round_100000000</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs whose largest round bitcoin unit is exactly that many sats (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000). Columns are exclusive: an output is counted once, at its largest unit. &quot;Multiple of 10,000 sats&quot; is the sum of the columns from 10,000 up; &quot;multiple of 1,000 sats&quot; adds bt",
+   "tr": "정확히 그 sats 수가 가장 큰 둥근 비트코인 단위인 출력(1,000, 10,000, 100,000, 1,000,000, 10,000,000, 100,000,000). 열은 서로 겹치지 않습니다. 출력은 가장 큰 단위에서 한 번만 셉니다. “10,000 sats의 배수”는 10,000 이상의 열을 합한 값이고, “1,000 sats의 배수”는 …"
+  },
+  {
+   "kind": "text",
+   "en": "<code>n</code>",
+   "tr": "<code>n</code>"
+  },
+  {
+   "kind": "text",
+   "en": "eligible outputs: 1,000 sats or more, not OP_RETURN, not in a coinbase transaction",
+   "tr": "대상 출력: 1,000 sats 이상, OP_RETURN 아님, coinbase(블록 보상) 트랜잭션에 없음"
+  },
+  {
+   "kind": "text",
+   "en": "<code>usd_bg</code>",
+   "tr": "<code>usd_bg</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs in the background bands 3–5% away from those levels (about twice as wide), used for the chance correction: net dollar share = (usd_near − usd_bg / 2) / n",
+   "tr": "그 수준에서 3~5% 떨어진 배경 구간(폭이 약 두 배)의 출력으로 우연 보정에 씀: 순 달러 비중 = (usd_near − usd_bg / 2) / n"
+  },
+  {
+   "kind": "text",
+   "en": "<code>usd_near</code>",
+   "tr": "<code>usd_near</code>"
+  },
+  {
+   "kind": "text",
+   "en": "outputs within ±1% (log-symmetric) of 1, 2, 2.5 or 5 × 10ⁿ dollars at the day&#x27;s close, from $0.50",
+   "tr": "그날 종가 기준 1, 2, 2.5 또는 5 × 10ⁿ 달러의 ±1%(로그 대칭) 이내의 출력, $0.50부터"
+  },
+  {
+   "kind": "text",
+   "en": "<strong>Open questions from the study</strong>, for students to take further:",
+   "tr": "<strong>연구에서 나온 열린 질문</strong>(학생이 더 이어 갈 수 있도록):"
+  },
+  {
+   "kind": "text",
+   "en": "Does a bitcoin rounding test that scales with the amount tell the same story?",
+   "tr": "금액에 비례해 커지는 비트코인 반올림 검증은 같은 이야기를 하나요?"
+  },
+  {
+   "kind": "text",
+   "en": "Do recurring payments stay fixed in dollars or in bitcoin?",
+   "tr": "반복 결제는 달러로 고정되나요, 비트코인으로 고정되나요?"
+  },
+  {
+   "kind": "text",
+   "en": "Also on <a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Kaggle</a> (with a notebook that reproduces the study's charts) and <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Hugging Face</a>. Column notes: <a href=\"/research/does-anyone-price-in-bitcoin/data/README.md\">data README</a>. All files: <a href=\"/data/does-anyone-price-in-bitcoin/v1/index.json\">data API</a>.",
+   "tr": "<a href=\"https://www.kaggle.com/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Kaggle</a>(연구의 차트를 재현하는 노트북 포함)과 <a href=\"https://huggingface.co/datasets/theeconomicnode/economic-node-does-anyone-price-in-bitcoin\">Hugging Face</a>에도 있습니다. 열 설명: <a href=\"/research/does-anyone-price-in-bitcoin/data/README.md\">데이터 README</a>. 모든 파일: <a href=\"/data/does-anyone-price-in-bitcoin/v1/index.json\">데이터 API</a>."
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 {
  "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
  "lang": "pt-BR",
- "translation_sha256": "fa0a4cd9a2639b32e57a32bdc4a7fa2849cc2a093000380a862e354f1cec85bd",
- "source_sha256": "f140161e451a74162a420023af60eecd0a9092f447fbb5a4baa2c3fe312099db",
+ "translation_sha256": "821b7c66c2483a94722836b3fb821ee8914e2cf3daef05b2aa5911906c5329bc",
+ "source_sha256": "6bf2422d720b110f44faa39aac639437b3516af07d0171d38c71d5bee593fb13",
  "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -64,7 +64,10 @@
   "Com os trechos fornecidos, não foi possível verificar se as explicações de “cadeia” e “moeda” aparecem na primeira ocorrência de cada termo na página."
  ],
  "responses": {
-  "F1@r1@r2@r3": "rejected: the title has a 62-character limit and 'Fizeram?' is a natural short question in pt-BR; the page heading already says 'Eles fizeram isso?'."
+  "F1@r1@r2@r3": "rejected: the title has a 62-character limit and 'Fizeram?' is a natural short question in pt-BR; the page heading already says 'Eles fizeram isso?'.",
+  "F1": "rejected: the description is at the 160 limit and \"mineradores\" and \"ajuste\" follow the English \"miners\" and \"the next difficulty reset\" in context; the hedge \"não se descartam efeitos pequenos ou isolados\" is kept.",
+  "F2": "fixed: text edited 2026-12-25 (the sentence now says that the network-wide average timing was measured and no meaningful average push was found, as in the English); the edited segment goes to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25 (\"não foram fisicamente mantidos à parte\" renders \"not physically withheld\"); the edited segment goes to the next minimal-diff review"
  },
  "scope_segments": [
   2,
@@ -91,6 +94,16 @@
     33
    ],
    "reason": "Chart alt text corrected: 1.4% is an average, not a limit on each period"
+  },
+  {
+   "from_translation_sha256": "fa0a4cd9a2639b32e57a32bdc4a7fa2849cc2a093000380a862e354f1cec85bd",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    101,
+    121
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }

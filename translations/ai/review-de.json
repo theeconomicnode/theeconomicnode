@@ -1,0 +1,98 @@
+{
+ "page": "/ai/",
+ "lang": "de",
+ "translation_sha256": "4986ce8f050051a5168d894e5d2fd0342a1002aeee44173bab4690880d861366",
+ "source_sha256": "92780d1dc3d27092bb2f641b63c57ece401e9f5a88025421681300d15badd64c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 55424,
+ "tokens_in": 13088,
+ "tokens_out": 3759,
+ "cost_usd": 0.0319,
+ "usage": {
+  "prompt_tokens": 13088,
+  "completion_tokens": 3759,
+  "total_tokens": 16847,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3015,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German description loses the economic focus of the research and blurs the distinction between quoting a finding and citing its source. The setup instructions also need to make the free-account limit and the use of a custom server explicit.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“unserer Bitcoin-Forschung” makes the standalone description sound as if the project researches Bitcoin generally; the English specifies Bitcoin economics.",
+   "fix": "Replace “mit unserer Bitcoin-Forschung” with “mit unserer Forschung zur Ökonomie von Bitcoin”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Befunde samt Grenzen zu zitieren” collapses two actions: quoting findings with their limitations and providing source citations.",
+   "fix": "um Studien zu durchsuchen, Befunde zusammen mit ihren Einschränkungen zu zitieren und die zugehörigen Quellen anzugeben."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“einen eigenen Connector hinzufügen” can mean that free accounts may add a custom connector without making clear that they are limited to one.",
+   "fix": "Mit einem kostenlosen Konto können Sie höchstens einen benutzerdefinierten Connector hinzufügen."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“eigene Verbindungen” and especially “einen eigenen MCP-Server” can imply that users must provide their own server. The English tells them to add a custom connection to the server at the supplied address.",
+   "fix": "<b>ChatGPT</b> (Web, in Tarifen, die benutzerdefinierte Verbindungen zulassen): Fügen Sie einen benutzerdefinierten MCP-Server hinzu, fügen Sie die Adresse ein und wählen Sie die Option ohne Authentifizierung. <a href=\"https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt\">Anleitung von ChatGPT</a>."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“kleinen Coins” lacks the required first-use gloss and can be read as referring to small cryptocurrencies rather than separate pieces of bitcoin containing small amounts.",
+   "fix": "„Zeige mir die Zeilen für 2025 aus den Daten, die der Studie zu kleinen Bitcoin-Coins (einzelnen Bitcoin-Stücken mit kleinem Betrag) zugrunde liegen.“"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“was er nicht zeigt, und seine Einschränkungen” assigns both qualifications to a finding. The English “it” is ambiguous, but the list is framed around each study and can refer to what the study does not show and to its limitations.",
+   "fix": "Replace “, was er nicht zeigt, und seine Einschränkungen” with “ sowie Angaben dazu, was nicht gezeigt wird und welche Einschränkungen gelten”."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 5: The supplied material does not show whether the study page displays “Ask your AI” or a localized German button label."
+ ],
+ "responses": {
+  "F4": "rejected: meaning preserved; \"eigenen MCP-Server\" renders \"a custom MCP server\" and the address is pasted as the English says; wording preference",
+  "F5": "rejected: the quoted prompt is a prompt text that follows the English study name \"small-coins study\"; a gloss inside a copyable prompt is a wording preference",
+  "F6": "rejected: \"was er nicht zeigt, und seine Einschränkungen\" follows the English \"it\"/\"its\", which is ambiguous at source; meaning preserved",
+  "F1": "rejected: breaks the description limit (the German description would be 198 characters); the English scope \"Bitcoin economics research\" is stated in the page title and body",
+  "F2": "rejected: breaks the description limit (the German description would be 198 characters); citing with sources is covered in the body",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "7b6124464fa841e7d569a75528424c3edd28aff71c0d104c5ed39cc562d7c556",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    10
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

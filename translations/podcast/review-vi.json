@@ -1,0 +1,164 @@
+{
+ "page": "/podcast/",
+ "lang": "vi",
+ "translation_sha256": "83f640539eab69feb42c380ba2661cce233a2e1c7f4b254c085d812049b8c717",
+ "source_sha256": "d56a0c8256bdd685a1f26c4c0827147f7ecabf999756dcaa8f5495a598bf74fd",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66224,
+ "tokens_in": 16341,
+ "tokens_out": 5131,
+ "cost_usd": 0.042,
+ "usage": {
+  "prompt_tokens": 16341,
+  "completion_tokens": 5131,
+  "total_tokens": 21472,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3569,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The nine study links lack the Vietnamese titles required by the glossary, and the description and voice disclosure need to distinguish the AI narration from the human approval of the written text and make clear which version takes precedence.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Được đọc to” can mean read loudly rather than read aloud. “Một giọng AI được công bố rõ” sounds as if the voice itself was publicly released, rather than saying that the use of an AI-generated voice is disclosed.",
+   "fix": "Nghe các nghiên cứu đã công bố của The Economic Node được đọc thành tiếng theo nguyên văn. Có bản chép lời, và giọng đọc được ghi rõ là do AI tạo ra."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Được đọc to” suggests reading loudly; the English says the research is read aloud, without specifying volume.",
+   "fix": "Các nghiên cứu đã công bố của chúng tôi được đọc thành tiếng. Mỗi tập là toàn văn của một nghiên cứu."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Người dẫn” identifies Phonon as a host or presenter, rather than as the model that performs the narration.",
+   "fix": "Giọng đọc do <a href=\"https://huggingface.co/gradium/phonon-31m-en\">Phonon</a> tạo ra. Phonon là một mô hình chuyển văn bản thành giọng nói mã nguồn mở, không phải người thật."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“Mọi từ đều là văn bản đã công bố, được một biên tập viên là người duyệt” does not clearly convey that every word is taken verbatim from the published text and that a human editor approved that text. “Là người duyệt” can identify the editor as the approver without specifying that the editor is human.",
+   "fix": "Ngoài phần mở đầu và kết thúc cố định nêu rõ điều đó, từng lời đều lấy nguyên văn từ văn bản đã công bố. Văn bản này đã được một biên tập viên là người thật phê duyệt; bảng, mã và biểu đồ được lược bỏ."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“Trang viết là bản chính thức” calls the written version official but does not make clear that it takes precedence over the audio.",
+   "fix": "Bản viết trên trang nghiên cứu là bản chuẩn; giọng đọc có thể phát âm chưa chính xác."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The link label “On Bitcoin, small coins carry far more fees than value” lacks the required Vietnamese title. The Vietnamese title also needs to explain “coin” at its first use and convey that the comparison is between shares.",
+   "fix": "On Bitcoin, small coins carry far more fees than value [Trên mạng Bitcoin, các coin có giá trị nhỏ (mỗi coin là một phần bitcoin riêng biệt) chiếm tỷ trọng phí lớn hơn nhiều so với tỷ trọng giá trị của chúng]"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 13,
+   "problem": "The link label “Do bigger Bitcoin coins have locks with more keys?” lacks the required Vietnamese title.",
+   "fix": "Do bigger Bitcoin coins have locks with more keys? [Các coin bitcoin có giá trị lớn hơn có khóa dùng nhiều chìa khóa hơn không?]"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "The link label “After an hour, was bitcoin spent more often than usual?” lacks the required Vietnamese title and the first-use gloss distinguishing “spent” from a payment.",
+   "fix": "After an hour, was bitcoin spent more often than usual? [Sau một giờ, bitcoin có được chi tiêu (tức là được di chuyển, không nhất thiết là trả cho ai) thường xuyên hơn bình thường không?]"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 15,
+   "problem": "The link label “Do Bitcoin amounts match round dollar figures, like $50?” lacks the required Vietnamese title.",
+   "fix": "Do Bitcoin amounts match round dollar figures, like $50? [Các số tiền bằng bitcoin có khớp với các số tròn tính bằng đô la Mỹ như $50 không?]"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 16,
+   "problem": "The link label “Bitcoin's miners could slow it down together. Did they?” lacks the required Vietnamese title.",
+   "fix": "Bitcoin&#x27;s miners could slow it down together. Did they? [Các thợ đào Bitcoin có thể cùng nhau làm mạng Bitcoin chậm lại. Họ đã làm vậy hay không?]"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 17,
+   "problem": "The link label “Bitcoin sometimes ran slow. Did its fees go up when it did?” lacks the required Vietnamese title.",
+   "fix": "Bitcoin sometimes ran slow. Did its fees go up when it did? [Mạng Bitcoin từng có lúc hoạt động chậm. Phí có tăng vào những lúc đó không?]"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link label “In 2014–25, big coins were spent more, but less so lately” lacks the required Vietnamese title, leaving the period and the narrowing difference in spending frequency untranslated.",
+   "fix": "In 2014–25, big coins were spent more, but less so lately [Trong giai đoạn 2014–25, các coin bitcoin có giá trị lớn được chi tiêu thường xuyên hơn các coin có giá trị nhỏ hơn, nhưng chênh lệch này thu hẹp về cuối giai đoạn]"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 19,
+   "problem": "The link label “Is bitcoin spent more or less than it used to be?” lacks the required Vietnamese title.",
+   "fix": "Is bitcoin spent more or less than it used to be? [So với trước đây, bitcoin có được chi tiêu thường xuyên hơn hay ít thường xuyên hơn?]"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 20,
+   "problem": "The link label “Is anything priced in bitcoin, or is it all dollars?” lacks the required Vietnamese title.",
+   "fix": "Is anything priced in bitcoin, or is it all dollars? [Có thứ gì được định giá bằng bitcoin không, hay tất cả đều được định giá bằng đô la Mỹ?]"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the English link labels match the current titles on the linked research pages. The fixes preserve the English labels supplied for this page."
+ ],
+ "responses": {
+  "F1": "rejected: 'được đọc to' = read aloud, as in English; the disclosed AI voice is kept; wording preference.",
+  "F2": "rejected: repeat of F1; 'đọc to' = read aloud.",
+  "F3": "rejected: 'người dẫn' for 'narrator' follows English; the sentence also says it is a text-to-speech model, not a person.",
+  "F4": "rejected: 'mọi từ đều là văn bản đã công bố, được một biên tập viên là người duyệt' keeps English 'every word is the published text, which a human editor approved'.",
+  "F5": "rejected: 'trang viết là bản chính thức' mirrors 'The written page is the authoritative version'; meaning preserved.",
+  "F6": "rejected: the page keeps English study titles as link text; adding a bracketed title is a presentation choice, not an error in a number, hedge, claim or meaning.",
+  "F7": "rejected: same as F6; titles stay in English link text.",
+  "F8": "rejected: same as F6; titles stay in English link text.",
+  "F9": "rejected: same as F6; titles stay in English link text.",
+  "F10": "rejected: same as F6; titles stay in English link text.",
+  "F11": "rejected: same as F6; titles stay in English link text.",
+  "F12": "rejected: same as F6; titles stay in English link text.",
+  "F13": "rejected: same as F6; titles stay in English link text.",
+  "F14": "rejected: same as F6; titles stay in English link text."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "55d820663571cdb98bbdd720bd5a069f7599473efcaa0b4bd052021f1c58e524",
+   "date": "2026-12-26",
+   "segments": 3,
+   "delta": [
+    12,
+    13,
+    14
+   ],
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  }
+ ]
+}

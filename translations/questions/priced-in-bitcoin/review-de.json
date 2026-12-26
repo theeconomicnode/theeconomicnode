@@ -1,0 +1,101 @@
+{
+ "page": "/questions/priced-in-bitcoin/",
+ "lang": "de",
+ "translation_sha256": "a69fbfc24fa748acf4d3b94955b75d34bdce0c4f3464a68f2281c7389e755392",
+ "source_sha256": "e6a305bfadc128df45624e6fc30b87244317b5d29a2032ed8bcc035e982bee83",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50800,
+ "tokens_in": 11804,
+ "tokens_out": 2564,
+ "cost_usd": 0.0246,
+ "usage": {
+  "prompt_tokens": 11804,
+  "completion_tokens": 2564,
+  "total_tokens": 14368,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2015,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publish as a labelled translation only after the fixes below and after checking the complete English description. The German title and question obscure the act of setting prices, the description omits the comparison behind the weak hint, and the definition of a Coin does not explain what “spent” means on the blockchain.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In “Preisen Menschen … in BTC oder Dollar?”, “preisen” ordinarily means “to praise” and does not clearly mean setting prices. The standalone title obscures the question.",
+   "fix": "Setzen Menschen, die Bitcoin nutzen, Preise in BTC oder in Dollar fest?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Nur ein schwacher Hinweis bei Beträgen unter 100 $ im Jahr 2025” names the scope but omits the finding that round dollar figures were more common than the comparison figures. The proposed wording uses the comparison in segment 8 provisionally because the English description is truncated.",
+   "fix": "Aus der Blockchain geht nicht hervor, in welcher Währung Preise festgelegt werden. Es gibt nur einen schwachen Hinweis: Bei Beträgen unter 100 $ waren 2025 runde Dollarbeträge häufiger als Beträge, die bei großen Abstufungen in Bitcoin rund sind."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Preisen Menschen … in BTC oder Dollar?” does not clearly ask which currency people use to set prices.",
+   "fix": "Setzen Menschen, die Bitcoin nutzen, Preise in BTC oder in Dollar fest?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“das darauf wartet, ausgegeben zu werden” describes the Coin as waiting and leaves “ausgegeben” unexplained. A reader could take it to mean that the Coin has yet to be used for a payment, rather than that it has yet to move on the blockchain.",
+   "fix": "Ein Coin ist ein einzelnes Stück Bitcoin, das noch nicht ausgegeben wurde. „Ausgegeben“ heißt hier: auf der Blockchain bewegt, nicht unbedingt als Zahlung."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2 ends in English at “round fig”. The exact comparison and any qualification after that point cannot be verified from the supplied description."
+ ],
+ "responses": {
+  "F2": "rejected: English source text itself is cut off at source (the meta description ends \"...round fig\"); the German keeps the hedge \"nur ein schwacher Hinweis\"; the finding is stated in the body",
+  "F4": "rejected: the sentence follows the English \"waiting to be spent\"; wording preference",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "b21c0e6b16c02d333b4ed6884a0ff44037f2fa98337868053e14ea32337524d7",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    1,
+    5
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "98b0c4c0a279cb02bdaa76f02342be88f1792a7e58473e282423a25e2fcdd80b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "d6bc7befd4268b325089e3fda349eee16c5e854720807b408036195eb854090d",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

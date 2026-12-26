@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "ko",
- "translation_sha256": "cb308fdf38f794eba4c6d5e539f8e927ea87cf24b314b9acea8c73d8a35f2916",
- "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "translation_sha256": "57a0b4ee05d5798c887a25ba2d3b71e762d8a02ddfc583088910b338c0b2f4f9",
+ "source_sha256": "bf1f00a80b593d8cc279bbc0e0e5762c9411483763763de553fc7581dcebcabd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -112,5 +112,52 @@
   "Whether the rendered page uses the Korean tooltip text from segments 13–15 in place of the English title attributes in segment 12.",
   "Whether the citations and any reused section labels exactly match the titles and headings on the linked study pages, which were not supplied."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"지출\" is the glossary term for spent; a gloss would break the 110-character description limit and the English has no gloss here",
+  "F2": "rejected: the English link text \"Is bitcoin spent or saved?\" carries no gloss; adding one changes the heading and cross-links (wording preference, title/link consistency)",
+  "F4": "rejected: a bracketed gloss repeating 2014–25 would add digits the English segment carries only once (number check fails); \"더 많이 지출되었지만\" mirrors the English \"spent more\"",
+  "F5": "rejected: the Korean asks whether the change is simply due to coins getting older, which matches the English question; meaning preserved",
+  "F6": "rejected: the English title has no \"like $50\"; the translated title must not add content beyond it",
+  "F7": "rejected: \"그 옆의 금액\" renders \"amounts beside them\" and the comparison is the same as the English; meaning preserved",
+  "F9": "rejected: \"지출할 때마다 수수료를 내지만\" renders \"Each spend pays a fee\"; meaning preserved, wording preference",
+  "F10": "rejected: title translation preserves the English meaning (\"could slow it down together\"); wording preference",
+  "F11": "rejected: \"블록 시간\" and \"블록에 적힌 시간\" are kept as two separate phrases as in the English; meaning preserved",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "cb308fdf38f794eba4c6d5e539f8e927ea87cf24b314b9acea8c73d8a35f2916",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  },
+  {
+   "from_translation_sha256": "2f0f8fec2ed3f65f6c8d4f8e3e765cb47dcd389e69e5e336f9b3865439a8890b",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    21,
+    49
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "d0a096b6d2d9fac3710a63f4cdf8e41f6072b69a00f7fdde4ccbae8f31966266",
+   "date": "2026-12-26",
+   "segments": 4,
+   "delta": [
+    63,
+    64,
+    65,
+    66
+   ],
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  }
+ ]
 }

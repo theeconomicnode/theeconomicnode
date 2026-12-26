@@ -1,0 +1,190 @@
+{
+ "page": "/questions/",
+ "lang": "es",
+ "translation_sha256": "e1b57ff220973ccc48628e28736780fb1208264c4ebff26e5c2f2f294c7210f1",
+ "source_sha256": "32ccbc7690468288cc8e46a2613d4032c3e742daf1d34dbee7ba61a2a0cc60eb",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 58897,
+ "tokens_in": 14099,
+ "tokens_out": 6613,
+ "cost_usd": 0.0472,
+ "usage": {
+  "prompt_tokens": 14099,
+  "completion_tokens": 6613,
+  "total_tokens": 20712,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4682,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Solo después de aplicar las correcciones siguientes. La traducción conserva la estructura de la página, pero algunas formulaciones cambian o vuelven ambiguos los grupos comparados, la magnitud de los hallazgos y el alcance de las limitaciones.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "«Tramos grandes de bitcoin» y «tramos pequeños» sugieren intervalos de importes. El inglés compara importes redondos en dólares con importes que coinciden con múltiplos de incrementos de distinto tamaño en bitcoin.",
+   "fix": "La cadena de bloques no puede decir en qué moneda se fija un precio. Solo hay un indicio débil: entre los importes de menos de 100 dólares en 2025, los importes redondos en dólares fueron más frecuentes que los múltiplos de incrementos grandes en bitcoin, pero no más frecuentes que los múltiplos de incrementos pequeños en bitcoin."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 12,
+   "problem": "«Se gasta» aparece por primera vez sin la glosa exigida. Fuera de contexto, la pregunta se puede entender como referida a compras o pagos, no a movimientos en la cadena.",
+   "fix": "<a href=\"/questions/bitcoin-spent-less/\">¿El bitcoin se gasta menos que antes? (Aquí, «gastar» significa moverlo en la cadena, no necesariamente hacer un pago).</a>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 13,
+   "problem": "«Las monedas pequeñas» es la primera aparición de «monedas» en la página. Sin la glosa, puede entenderse como monedas físicas o como divisas, no como piezas individuales de bitcoin.",
+   "fix": "Las monedas pequeñas de bitcoin (piezas individuales de bitcoin) se gastaron últimamente con algo más de frecuencia que las monedas pequeñas de la misma antigüedad entre 2013 y 2016."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "«Que en 2016 y 2017» permite leer los dos años como referencias separadas. El inglés da un solo periodo de comparación: «2016 to 2017».",
+   "fix": "Pero cada año se gastó una proporción menor de todo el bitcoin existente que en el periodo de 2016 a 2017."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "«Monedas de 100 o más» no identifica la unidad del umbral. Además, «39 veces más a menudo» puede leerse como un aumento de 39 veces sobre la frecuencia de referencia, cuando el inglés da una razón de aproximadamente 39 a 1.",
+   "fix": "Durante doce años, la frecuencia con que se gastó el bitcoin contenido en monedas de 100 bitcoin o más fue aproximadamente 39 veces la del bitcoin contenido en las monedas más pequeñas."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 20,
+   "problem": "«Cuando los bloques son lentos» puede entenderse como que cada bloque se procesa lentamente. La pregunta se refiere a que los bloques tardan más en llegar.",
+   "fix": "<a href=\"/questions/slow-blocks-fees/\">¿Suben las comisiones de Bitcoin cuando los bloques tardan más en llegar?</a>"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "En «no encontramos, en promedio, ninguna ralentización», «en promedio» parece calificar el acto de encontrar. Lo que se evalúa es la magnitud de la ralentización promedio a lo largo de los 235 periodos, no si hubo una ralentización relevante en algún periodo aislado.",
+   "fix": "Al examinar 235 periodos, no encontramos una ralentización promedio lo bastante grande como para ser relevante. Esto no permite descartar ralentizaciones aisladas ni que un solo minero haya actuado por su cuenta."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 29,
+   "problem": "«Después de llegar» deja sin identificar el punto desde el que se cuenta la hora y puede sugerir que se observó la llegada de fondos a manos de alguien. «Eso se fue diluyendo en su mayor parte» tampoco identifica con claridad qué disminuyó: la diferencia en el número de monedas gastadas según el momento.",
+   "fix": "De 2015 a 2018, se gastaron más monedas de bitcoin aproximadamente una hora (de seis a siete bloques) después de aparecer en la cadena que justo antes o después de ese momento. Con el tiempo, esa diferencia desapareció en gran medida. Se contaron monedas, no personas."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "«Unos 2.7 de cada 100 más […] de lo que darían los importes cercanos» no deja claro que 2.7 es el número adicional por cada 100 importes respecto de lo esperado, no la proporción total de importes redondos.",
+   "fix": "De 2020 a noviembre de 2026, entre los importes de bitcoin inferiores a 10 000 dólares, se observaron más importes redondos en dólares de los que cabría esperar a partir de importes de valores cercanos: unos 2.7 más por cada 100. El exceso fue mucho menor para el euro, el yen, la libra y el yuan."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "«No es una clasificación de uso» puede entenderse como que no se clasifican los tipos de uso. La limitación es que el resultado no ordena las monedas según cuánto se usan.",
+   "fix": "Esto no indica cuáles de esas monedas se usaron más."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 36,
+   "problem": "«Usan las monedas […] la multifirma» presenta a las monedas como agentes y deja sin explicar «multifirma» en una pregunta que puede leerse por separado. Se compara cómo están bloqueadas las monedas, no qué deciden hacer sus usuarios.",
+   "fix": "<a href=\"/questions/multisig-by-coin-size/\">¿Es más frecuente que las monedas de bitcoin de mayor tamaño estén bloqueadas con varias claves?</a>"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "«Más de cuatro veces más a menudo» permite leer un aumento de más de cuatro veces sobre la frecuencia de referencia. El inglés dice que la frecuencia observada superó el cuádruple de la frecuencia de referencia.",
+   "fix": "De 2017 a 2025, la proporción de monedas de bitcoin de tamaño medio bloqueadas con varias claves a la vez superó el cuádruple de la proporción correspondiente a las monedas diminutas."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "«No muestra seguridad» puede entenderse como que el estudio no encontró seguridad. La limitación es que el recuento no permite evaluarla.",
+   "fix": "Este recuento no permite evaluar la seguridad."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 47,
+   "problem": "«Cuando se mueve una billetera» sugiere que se desplaza la billetera misma, no que se mueven fondos de ella.",
+   "fix": "<span>Cuando se mueven fondos de una billetera antigua de Bitcoin, ¿significa que alguien está vendiendo?</span><span class=\"qst qst-in-progress\">Prueba en curso</span>"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 48,
+   "problem": "«Halving» queda sin explicar en una pregunta que debe poder entenderse por sí sola. Un lector no familiarizado con el término no puede saber qué se reduce a la mitad.",
+   "fix": "<span>¿Pueden las comisiones cubrir el costo de la seguridad de Bitcoin después de que se reduzca a la mitad la cantidad de bitcoin nuevo que reciben los mineros por bloque?</span><span class=\"qst qst-planned\">Prevista</span>"
+  }
+ ],
+ "could_not_verify": [
+  "El segmento 17 no explicita la unidad de «100 or more» en inglés. La corrección propuesta interpreta, por el contexto, que el umbral es de 100 bitcoin por moneda."
+ ],
+ "responses": {
+  "F1": "rejected: meaning preserved; 'tramos' follows the English 'steps'",
+  "F2": "rejected: the English has no gloss of spent here; meaning preserved",
+  "F3": "rejected: the English has no gloss of coin here; meaning preserved",
+  "F5": "rejected: meaning preserved; '39 veces más a menudo' is the English 'about 39 times as often'",
+  "F6": "rejected: meaning preserved; 'bloques son lentos' is the English 'blocks are slow'",
+  "F7": "rejected: meaning preserved; 'en promedio' placement follows the English",
+  "F8": "rejected: meaning preserved; 'después de llegar' and 'se fue diluyendo' follow the English",
+  "F9": "rejected: meaning preserved; the figure and its baseline follow the English",
+  "F10": "rejected: meaning preserved; 'no es una clasificación de uso' is the English 'no ranking of use'",
+  "F11": "rejected: meaning preserved; title follows the English question",
+  "F12": "rejected: meaning preserved; 'más de cuatro veces más a menudo' is the English 'over four times as often'",
+  "F13": "rejected: meaning preserved; 'no muestra seguridad' is the English 'does not show safety'",
+  "F14": "rejected: meaning preserved; 'se mueve una billetera' is the English 'wallet moves'",
+  "F15": "rejected: meaning preserved; 'halving' is kept as in the English",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "3120796aab0a41e7f1b4dc5a54b1e605361817bd7f2d484add2dbf6244dd96c1",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    17,
+    37
+   ],
+   "reason": "Reworded big-coins and multisig cards (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "8ac32acc73a3dc44d128b1a2ccac36440f98cdda3b3fe100d5374866fb15c039",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "41c8b0ab5d275beafda2ffa775d907bd13dc4ae5e819dc3d1e6ef66f791183e3",
+   "date": "2026-12-26",
+   "segments": 2,
+   "delta": [
+    51,
+    52
+   ],
+   "reason": "two new We do not study this entries (Fed rates, price targets)"
+  }
+ ]
+}

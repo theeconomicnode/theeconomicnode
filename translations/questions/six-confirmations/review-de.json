@@ -1,0 +1,99 @@
+{
+ "page": "/questions/six-confirmations/",
+ "lang": "de",
+ "translation_sha256": "b53c1a1a4c844f832343c2d3351935031891da33f92e95831583ef8e40b7e60d",
+ "source_sha256": "87614ed02b45b90b839e8e70a44240eca8fbe185a7105002dbd61c027fa1349d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50708,
+ "tokens_in": 11800,
+ "tokens_out": 2672,
+ "cost_usd": 0.0252,
+ "usage": {
+  "prompt_tokens": 11800,
+  "completion_tokens": 2672,
+  "total_tokens": 14472,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2017,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German description weakens a limitation of the blockchain data and omits what the one-hour interval was measured from. Its final comparison should also be checked against the complete English description before publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "„Die Blockchain zeigt nicht“ says that the blockchain does not show whether anyone waited. The English says it cannot show this: it is a limitation of the data.",
+   "fix": "Aus der Blockchain lässt sich nicht ablesen, ob jemand gewartet hat."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "„nach etwa einer Stunde“ omits „after arriving“, so the reader cannot tell what starts the one-hour interval. „als kurz davor“ also gives only the earlier side of the comparison; segment 8 gives both sides, although the English description is cut off.",
+   "fix": "Use „etwa eine Stunde (sechs bis sieben Blöcke) nachdem die Coins auf der Blockchain erschienen waren“. If the complete English description matches segment 8, end the comparison with „als kurz vor oder kurz nach diesem Zeitpunkt“."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, „Bitcoin-Coins ausgegeben“ leaves readers to guess whether the count is of whole bitcoins or separate pieces, and whether spending necessarily means paying someone.",
+   "fix": "Use „Bitcoin-Coins (einzelne Stücke Bitcoin)“ at first mention and „ausgegeben (auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung)“ at first use."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "„das darauf wartet“ makes the coin sound like the party doing the waiting, a misleading distinction on this page. The first use of „ausgegeben“ in the body also lacks the required explanation that this means movement on the blockchain, not necessarily payment.",
+   "fix": "Ein Coin ist ein einzelnes Stück Bitcoin, das noch nicht ausgegeben wurde. „Ausgegeben“ bedeutet hier: auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "„diese Spitze“ suggests a sharp peak. „That bump“ refers to the higher count around one hour compared with the counts just before and after, without specifying a sharp peak.",
+   "fix": "2022 bis 2025 war diese Häufung um die Ein-Stunden-Marke größtenteils verschwunden."
+  }
+ ],
+ "could_not_verify": [
+  "The exact ending of the English description in segment 2: it stops at „than just before o“. Segment 8 supports „or just after“, but the complete description was not supplied."
+ ],
+ "responses": {
+  "F2": "rejected: English source text itself is cut off at source (the meta description ends \"just before o\"); the description is held at its limit and the full comparison (\"kurz davor oder kurz danach\") is in the body; breaks the description limit",
+  "F3": "rejected: the description follows the English \"coins ... were spent\"; the gloss for coin and spent is wording preference",
+  "F4": "rejected: the sentence follows the English \"waiting to be spent\"; wording preference",
+  "F5": "rejected: \"diese Spitze\" renders \"that bump\"; meaning preserved; wording preference",
+  "F1": "rejected: breaks the description limit (the German description would be 175 characters); the body says \"kann nicht zeigen, ob jemand gewartet hat\""
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "586d376b9165c70c09dad1dab24ad0001ddafdd30e8f7ca957787c44eb1f9098",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "702378425e92cfdbae6ef803186d0384fc1e2f4114891c5471380e0e44682e6e",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

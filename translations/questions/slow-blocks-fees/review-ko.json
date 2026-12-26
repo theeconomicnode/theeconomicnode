@@ -1,0 +1,98 @@
+{
+ "page": "/questions/slow-blocks-fees/",
+ "lang": "ko",
+ "translation_sha256": "a8cfaa46d45e2c8314c78722f13a8e514beb26d9928cf82870cde9e0bfc285da",
+ "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51207,
+ "tokens_in": 12005,
+ "tokens_out": 4519,
+ "cost_usd": 0.0346,
+ "usage": {
+  "prompt_tokens": 12005,
+  "completion_tokens": 4519,
+  "total_tokens": 16524,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3632,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Korean title does not clearly say that blocks arrived less often, and the results should distinguish the observed 2016–2024 association from a general rule and the single later check from separate yearly checks.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “블록이 느릴 때” can mean that individual blocks are slow to process rather than that new blocks are added less often.",
+   "fix": "비트코인 블록이 뜸하게 추가될 때 수수료가 오릅니까?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description leaves “트랜잭션” unexplained and does not say what “공간” refers to. “일반적인 수수료” can also sound like a standard charge rather than the typical fee observed per unit of block space.",
+   "fix": "2016년부터 2024년까지 비트코인이 블록(비트코인 거래 기록인 트랜잭션을 묶은 단위)을 더 적게 만들었을 때, 블록 공간 한 단위당 통상적인 수수료가 더 높았습니다. 그 이유는 확정하지 못했습니다."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The repeated heading “블록이 느릴 때” can refer to slow processing of individual blocks rather than less frequent block arrivals.",
+   "fix": "비트코인 블록이 뜸하게 추가될 때 수수료가 오릅니까?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "The first-use gloss “지출(다른 곳으로 옮겨짐)되지 않은” splits the verb and suggests a different destination. The distinction readers need is that a coin was moved, not necessarily used to pay someone.",
+   "fix": "코인은 아직 지출되지 않은 비트코인의 개별 조각입니다. 여기서 ‘지출되다’는 코인이 옮겨졌다는 뜻이며, 반드시 누군가에게 지불했다는 뜻은 아닙니다."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“하루 블록 수가 10% 적으면” reads as a general if–then rule. The English reports an association observed across two-week periods, not what happens whenever the daily block count is lower.",
+   "fix": "두 주 단위로 살펴보았을 때, 하루당 블록 수가 10% 적었던 기간에는 블록 공간 한 단위당 통상적인 수수료가 약 3분의 1 더 높았습니다."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“2025년과 2026년을 따로 점검했을 때” can mean that the two years were checked separately. The English describes one check covering both years, separate from the 2016–2024 analysis. The placement also makes “변화” easy to misread as a change from one year to the next rather than the fee difference associated with fewer blocks.",
+   "fix": "2025년과 2026년을 대상으로 한 별도의 점검에서는 수수료가 매우 낮았고, 블록이 더 적게 만들어졌을 때의 수수료 변화는 0에 가까웠으며 불확실했습니다."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 13: The English does not make clear whether December 15, 2026 dates the cited study or the answer page. The cited study’s Korean title was not supplied for comparison with the bracketed translation."
+ ],
+ "responses": {
+  "F1": "rejected: \"블록이 느릴 때\" renders the English title \"when blocks are slow\"; wording preference",
+  "F2": "rejected: the Korean description renders the English (\"fewer blocks (batches of transactions)\", \"typical fee per unit of space\") and the 110-character limit leaves no room for a longer gloss",
+  "F3": "rejected: duplicate of F1; the heading renders the English question",
+  "F4": "rejected: \"지출(다른 곳으로 옮겨짐)\" is the page's first-use gloss for the glossary term spent and renders \"waiting to be spent\"; wording preference",
+  "F6": "rejected: \"2025년과 2026년을 따로 점검했을 때\" renders \"In a separate check of 2025 and 2026\" and keeps \"영에 가깝고 불확실했습니다\"; meaning and hedge preserved",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ad4b945769a24722f873b4c7decfc791bdcce46eda21381fe26c9886208b1ebb",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

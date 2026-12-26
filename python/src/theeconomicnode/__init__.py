@@ -107,5 +107,13 @@ def load(slug, name=None, as_frame=None):
             if as_frame:
                 raise
         else:
-            return pd.read_csv(io.BytesIO(_get(f['csv'])))
-    return list(csv.DictReader(io.StringIO(_get(f['csv']).decode('utf-8'))))
+            return pd.read_csv(io.StringIO(_table_text(f['csv'])))
+    return list(csv.DictReader(io.StringIO(_table_text(f['csv']))))
+
+
+def _table_text(url):
+    """A table's CSV text without the '#' note lines some files carry above their header row."""
+    lines = _get(url).decode('utf-8').splitlines(keepends=True)
+    while lines and lines[0].startswith('#'):
+        lines.pop(0)
+    return ''.join(lines)

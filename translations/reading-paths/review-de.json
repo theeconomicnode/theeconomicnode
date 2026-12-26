@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "de",
- "translation_sha256": "494b42339a05bfdd5bd89473b1ecee7cc7aa2f12e792be1945d65fae172d4e20",
- "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "translation_sha256": "6047ed8082333a7ad50cb7f9bbcaf1aeefbde48de24512e94d6550d9884cbcae",
+ "source_sha256": "bf1f00a80b593d8cc279bbc0e0e5762c9411483763763de553fc7581dcebcabd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -112,5 +112,51 @@
   "Whether the localized strings in segments 13–15 are inserted into the button title attributes in segment 12 on the rendered German page.",
   "Whether the cited titles and their bracketed German translations match the titles on the linked study pages."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: the page glosses \"ausgegeben\" in the first explanatory paragraph (moved, not necessarily paid); a gloss inside a navigation link would break the list; meaning preserved",
+  "F3": "rejected: meaning preserved; \"Wir sehen keine Menschen, nur Coins\" keeps the English limit (coins, not people)",
+  "F5": "rejected: the example \"$50\" stays in the linked English title; the bracket gloss only carries the meaning; wording preference",
+  "F6": "rejected: \"den Beträgen daneben\" follows the English \"amounts beside them\"; meaning preserved",
+  "F7": "rejected: \"langsamere Blöcke\" follows the English \"slower blocks\" (the English itself is the compressed form); meaning preserved",
+  "F8": "rejected: \"könnten gemeinsam bremsen\" keeps the English hedge \"could slow it down together\"; meaning preserved",
+  "F9": "rejected: \"Blockzeiten\" follows the English \"block times\"; meaning preserved",
+  "F10": "rejected: \"die Regel zu manipulieren\" matches the English \"bend the rule\"; meaning preserved",
+  "F11": "rejected: the translation already says \"kann nicht ausschließen, dass ein einzelner Miner oder eine Gruppe von Minern allein handelt\"; meaning preserved",
+  "F1": "rejected: breaks the description limit (the German description would be 180 characters); the body states the limits of the studies",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "494b42339a05bfdd5bd89473b1ecee7cc7aa2f12e792be1945d65fae172d4e20",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  },
+  {
+   "from_translation_sha256": "266b7d9f1ed7ff329c1af5f089874b459eb82c5b7deb2e86dfc5b665682119ff",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    24
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "57f6a2b9d94a182695a074995b478828b00e6ecf39e45ef013f918673b63896a",
+   "date": "2026-12-26",
+   "segments": 4,
+   "delta": [
+    63,
+    64,
+    65,
+    66
+   ],
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  }
+ ]
 }

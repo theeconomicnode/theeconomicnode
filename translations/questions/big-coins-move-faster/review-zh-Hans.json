@@ -1,0 +1,169 @@
+{
+ "page": "/questions/big-coins-move-faster/",
+ "lang": "zh-Hans",
+ "translation_sha256": "d47f532ea94c653b5fe152d03891c86c42718bc224c6517acc04519a00409e57",
+ "source_sha256": "edd1f848706aa275c994959e37d236b6088a11f7c40c10fd330cd53285e84da6",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50273,
+ "tokens_in": 11801,
+ "tokens_out": 3131,
+ "cost_usd": 0.0275,
+ "usage": {
+  "prompt_tokens": 11801,
+  "completion_tokens": 3131,
+  "total_tokens": 14932,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2048,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation misstates what the 100-bitcoin threshold measures, makes a coin sound like one whole bitcoin, and blurs the distinction between how often coins moved and how quickly they moved.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“动得更快” can read as a question about how quickly a transfer happens. The study compares how often coins were transferred.",
+   "fix": "比特币的大额币比小额币更常被转移吗？"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“100 枚及以上” counts separate coins. As segment 8 makes explicit, the threshold is at least 100 bitcoin in each coin.",
+   "fix": "Replace “100 枚及以上的大额币中的比特币” with “每枚含有至少 100 比特币的大额币中的比特币”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “被花费” lacks the required gloss and can be read as payment rather than movement.",
+   "fix": "At first use, write “被花费（即被转移，不一定是支付）”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“大额币仍然动得更快。” supplies a complete claim where the supplied English stops at “Big coins still”.",
+   "fix": "End the description at “近来这一差距缩小了。” until the complete English sentence is available."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“动得更快” can suggest faster transfers rather than more frequent transfers.",
+   "fix": "比特币的大额币比小额币更常被转移吗？"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“一枚独立的比特币” suggests one whole bitcoin, not a separate piece of bitcoin of any size. The first body use of “花费” also lacks the required gloss distinguishing movement from payment.",
+   "fix": "币是比特币中尚未被花费（即被转移，不一定是支付）的独立一份，数额不限。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“一枚等待被花费的比特币” suggests one whole bitcoin and misdefines the unit being compared.",
+   "fix": "这里的币是比特币中尚未被花费的独立一份，数额不限。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“大额币仍然动得更快” can imply that large coins took less time to transfer. The comparison is about how often they were transferred.",
+   "fix": "大额币仍然更常被转移。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“它没有确立什么” can be read as saying the study established nothing, rather than introducing specific conclusions it did not establish.",
+   "fix": "这项研究未确立的结论"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“大额持有者” can be read as holders of large individual coins. “Big holders” refers to people who hold a large total amount of bitcoin, regardless of the size of any individual coin.",
+   "fix": "大额币被转移，并不等于持有大量比特币的人在花费比特币。"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“十二年间” replaces the explicit study period “2014–25” with an unanchored duration. “被花费得更多” can also suggest a greater amount rather than a higher frequency, and the translated title does not identify the coins as Bitcoin coins.",
+   "fix": "根据研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 年，比特币的大额币更常被花费，但近来差距缩小了]写成，2026 年 12 月 14 日。"
+  }
+ ],
+ "could_not_verify": [
+  "The intended ending of the English description in segment 2, which stops after “Big coins still”."
+ ],
+ "responses": {
+  "F1": "rejected: \"Do big Bitcoin coins move faster than small ones?\" is rendered 动得更快, the English wording, and segment 8 states the 39 times frequency comparison",
+  "F3": "rejected: the description uses \"spent\" as the English does, 花费 is glossed as moved in segments 6 and 8, and a gloss in the description would crowd the 110-character limit",
+  "F4": "rejected: the full English segment ends \"Big coins still moved faster.\" and 大额币仍然动得更快 renders it; the English is not cut off",
+  "F5": "rejected: the repeated question \"Do big Bitcoin coins move faster than small ones?\" is rendered 动得更快 as in the title, with the same meaning",
+  "F8": "rejected: \"Big coins still moved faster.\" is rendered 大额币仍然动得更快 straight after the 39 times frequency sentence",
+  "F9": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the specific limits are listed right below it, so it does not say the study established nothing",
+  "F10": "rejected: \"Big coins moving is not the same as big holders spending\" is rendered 大额币在动，不等于大额持有者在花费 with \"big holders\" kept",
+  "F11": "rejected: number check: the English link text \"In 2014–25, big coins were spent more, but less so lately\" already carries the years, and repeating 2014–25 in the Chinese gloss doubles the digits and fails the check",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "e0861a7086a2d4cad3745246324d3da5be4f776d3021cca9bf55e6e231b92fe3",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "5e637e917422c17e88af68899c77c745d521d19a4cd6df52694f9c9fc612dff4",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    6,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "ba32b6b67a83b12080f28f6f6d313b44b73e054dc52a214661f98646950e8f3b",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    6,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "ba32b6b67a83b12080f28f6f6d313b44b73e054dc52a214661f98646950e8f3b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

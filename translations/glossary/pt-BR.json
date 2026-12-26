@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "41 entries",
-   "tr": "41 verbetes"
+   "en": "42 entries",
+   "tr": "42 verbetes"
   },
   {
    "kind": "text",
@@ -979,8 +979,8 @@
   },
   {
    "kind": "text",
-   "en": "How big a share of fees a group of coins is assigned, compared with its share of all bitcoin held. A 100 means 100 times its share.",
-   "tr": "Que parcela das taxas é atribuída a um grupo de moedas, em comparação com a parcela dele em todo o bitcoin detido. Um valor de 100 significa 100 vezes a parcela dele."
+   "en": "If a group of coins holds 1 in every 100 bitcoin, you might expect it to account for 1 in every 100 of the fees. This number says how many times more than that it did: 100 means 100 times as many.",
+   "tr": "Se um grupo de moedas detém 1 em cada 100 bitcoin, seria de esperar que respondesse por 1 em cada 100 das taxas. Este número diz quantas vezes mais do que isso ele respondeu: 100 significa 100 vezes mais."
   },
   {
    "kind": "text",
@@ -1644,8 +1644,8 @@
   },
   {
    "kind": "text",
-   "en": "The share of coins whose value in a given currency is close to a round figure, beyond what luck alone would give.",
-   "tr": "A proporção de moedas cujo valor em determinada divisa fica perto de um número redondo, além do que o acaso sozinho daria."
+   "en": "Out of every 100 coins counted, how many are worth close to a round figure (like 500 or 5,000) in a given currency, after taking away the number that luck alone would give.",
+   "tr": "De cada 100 moedas contadas, quantas valem quase um valor redondo (como 500 ou 5.000) em uma determinada moeda, depois de descontar o número que o acaso sozinho daria."
   },
   {
    "kind": "text",
@@ -1964,6 +1964,76 @@
   },
   {
    "kind": "text",
+   "en": "Share of coins costing more to add than they hold<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>",
+   "tr": "Proporção de moedas que custam mais para acrescentar do que contêm<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Link to Share of coins costing more to add than they hold",
+   "tr": "Link para Proporção de moedas que custam mais para acrescentar do que contêm"
+  },
+  {
+   "kind": "text",
+   "en": "Reading results · Registry <a href=\"/methods/measures/#share-of-coins-costing-more-than-they-hold\">version 1</a>, December 24, 2026",
+   "tr": "Leitura de resultados · Registro <a href=\"/methods/measures/#share-of-coins-costing-more-than-they-hold\">versão 1</a>, 24 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "Para cada tipo de assinatura e valor de taxa: a proporção de moedas cujo valor é, no máximo, a taxa para acrescentar a uma transação uma entrada desse tipo (taxa por unidade de tamanho vezes o tamanho virtual da entrada), contada a partir do conjunto de saídas não gastas em um bloco, com cada moeda avaliada a uma única taxa fixa; também a proporção de todo o bitcoin que essas moedas contêm, e a proporção que passa pela primeira vez dessa linha em comparação com avaliar todas as moedas como Taproot ou pelo seu próprio tipo atual."
+  },
+  {
+   "kind": "text",
+   "en": "How we measure it",
+   "tr": "Como medimos"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "Para cada tipo de assinatura e valor de taxa: a proporção de moedas cujo valor é, no máximo, a taxa para acrescentar a uma transação uma entrada desse tipo (taxa por unidade de tamanho vezes o tamanho virtual da entrada), contada a partir do conjunto de saídas não gastas em um bloco, com cada moeda avaliada a uma única taxa fixa; também a proporção de todo o bitcoin que essas moedas contêm, e a proporção que passa pela primeira vez dessa linha em comparação com avaliar todas as moedas como Taproot ou pelo seu próprio tipo atual."
+  },
+  {
+   "kind": "text",
+   "en": "Formula",
+   "tr": "Fórmula"
+  },
+  {
+   "kind": "text",
+   "en": "<code class=\"f\">share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)</code>",
+   "tr": "<code class=\"f\">proporção(esquema, taxa) = nº de moedas com valor &lt;= taxa x tamanho virtual da entrada / nº de moedas no instantâneo (moedas dentro de uma faixa de valor distribuídas de modo uniforme em escala logarítmica)</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Limits",
+   "tr": "Limitações"
+  },
+  {
+   "kind": "text",
+   "en": "The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "O custo marginal de mais uma entrada, não o custo de gastar uma moeda sozinha; um único preço de taxa fixo; tamanhos de assinatura provisórios e um formato de gasto presumido; uma moeda não é um dono."
+  },
+  {
+   "kind": "text",
+   "en": "First used in",
+   "tr": "Usado pela primeira vez em"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">As novas assinaturas do Bitcoin custariam mais do que as moedas minúsculas contêm?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Cite this definition",
+   "tr": "Citar esta definição"
+  },
+  {
+   "kind": "text",
+   "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Share of coins costing more to add than they hold. In TEN operational definitions. https://theeconomicnode.com/glossary/#share-of-coins-costing-more-than-they-hold\" hidden>Copy citation</button>",
+   "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Share of coins costing more to add than they hold. In TEN operational definitions. https://theeconomicnode.com/glossary/#share-of-coins-costing-more-than-they-hold\" hidden>Copiar citação</button>"
+  },
+  {
+   "kind": "text",
    "en": "Simple transaction<a class=\"perm\" href=\"#simple-transaction\" aria-label=\"Link to Simple transaction\">#</a>",
    "tr": "Transação simples<a class=\"perm\" href=\"#simple-transaction\" aria-label=\"Link to Simple transaction\">#</a>"
   },
@@ -2169,8 +2239,8 @@
   },
   {
    "kind": "text",
-   "en": "The dollar size group a round amount falls in: under $3,000, $3,000 to $10,000, $10,000 to $30,000, or $30,000 or more.",
-   "tr": "O grupo de tamanho em dólares em que um valor redondo se enquadra: abaixo de US$ 3.000, de US$ 3.000 a US$ 10.000, de US$ 10.000 a US$ 30.000, ou US$ 30.000 ou mais."
+   "en": "Which of four dollar size groups a round amount belongs to, using its dollar value at the day&#x27;s close: under $3,000, $3,000 to $10,000, $10,000 to $30,000, or $30,000 or more. For example, $5,000 is in the second group.",
+   "tr": "A qual de quatro faixas de valor em dólares pertence uma quantia redonda, usando seu valor em dólares no fechamento do dia: menos de $3.000, de $3.000 a $10.000, de $10.000 a $30.000, ou $30.000 ou mais. Por exemplo, $5.000 está na segunda faixa."
   },
   {
    "kind": "text",

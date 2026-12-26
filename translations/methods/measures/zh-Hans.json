@@ -1316,6 +1316,86 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
    "tr": "用于：<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>［在比特币上，小额币承担的手续费远多于其价值］"
+  },
+  {
+   "kind": "text",
+   "en": "Share of coins costing more to add than they hold",
+   "tr": "加入成本高于自身价值的币的占比"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share-of-coins-costing-more-than-they-hold</code> · version 1, December 24, 2026 · share of coins",
+   "tr": "<code>share-of-coins-costing-more-than-they-hold</code> · 第 1 版，2026 年 12 月 24 日 · 币的占比"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "对每种签名类型和手续费率：价值不高于把该类型的一个输入加入交易所需手续费（手续费率乘以输入的虚拟大小）的币的占比，按某一区块上的未花费输出集合统计，每枚币都按同一固定手续费率定价；同时给出这些币所含比特币占全部比特币的比例，以及与把所有币都按 Taproot 或各自当前类型定价相比，新越过这条线的币的占比。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)",
+   "tr": "<b>公式：</b> 占比(方案, 手续费率) = 价值 &lt;= 手续费率 x 输入虚拟大小 的币数 / 快照时的币总数（价值区间内的币在对数刻度上均匀分布）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All coins (unspent outputs, zero-value ones included) at the snapshot block",
+   "tr": "<b>分母：</b> 快照区块上的所有币（未花费的输出，包括价值为零的输出）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> The unspent-output set at block 979,536 (December 10, 2026) and block 980,538; seven signature types; fee rates of 1, 5, 20 and 100 sats per unit of size.",
+   "tr": "<b>覆盖范围：</b> 区块 979,536（2026 年 12 月 10 日）和区块 980,538 上的未花费输出集合；七种签名类型；手续费率为每单位大小 1、5、20 和 100 sats。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "<b>局限：</b> 多加入一个输入的边际成本，而不是单独花费一枚币的成本；一个固定的手续费价格；草案中的签名大小和假设的花费结构；币不等于所有者。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>已知敏感性：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "input sizes counted literally (Amendment 1)",
+   "tr": "输入大小按字面计算（修订 1）"
+  },
+  {
+   "kind": "text",
+   "en": "a second coin set 1,002 blocks later",
+   "tr": "1,002 个区块之后的第二个币集合"
+  },
+  {
+   "kind": "text",
+   "en": "exact counts at the cutoffs",
+   "tr": "临界值处的精确计数"
+  },
+  {
+   "kind": "text",
+   "en": "own-type baseline",
+   "tr": "按自身类型定价的基线"
+  },
+  {
+   "kind": "text",
+   "en": "fee rate",
+   "tr": "手续费率"
+  },
+  {
+   "kind": "text",
+   "en": "coins of 1,000 sats or more only",
+   "tr": "仅限 1,000 sats 及以上的币"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<b>提出于：</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>［新的比特币签名，会比小额币本身的价值更贵吗？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "用于： <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>［新的比特币签名，会比小额币本身的价值更贵吗？］"
   }
  ]
 }

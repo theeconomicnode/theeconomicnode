@@ -1,0 +1,149 @@
+{
+ "page": "/questions/bitcoin-spent-less/",
+ "lang": "zh-Hans",
+ "translation_sha256": "b326a679d9fbe35fa2aa9e1ea93ca2b0860c264b5f9aaeb4b987fef6c7d55a8f",
+ "source_sha256": "4f9d04521a90a4364d370e997e87346f4b0e13350b2f2aef9c4247b372448679",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50616,
+ "tokens_in": 11881,
+ "tokens_out": 5328,
+ "cost_usd": 0.0385,
+ "usage": {
+  "prompt_tokens": 11881,
+  "completion_tokens": 5328,
+  "total_tokens": 17209,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4227,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title and repeated heading narrow the question to a count of spending events, and several passages need to distinguish the number of coins, the share of existing bitcoin, and the time a person held a coin. Verify the missing end of the English description before publishing the translation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 1,
+   "problem": "“被花费的次数” makes the standalone title ask specifically about the number of spending events. The English leaves the measure open. Without a gloss, “花费” can also be read as spending on purchases rather than moving bitcoin.",
+   "fix": "比特币被花费得比以前少了吗？（这里的“花费”指转移，不一定是支付。）"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description opens with unexplained “小额币” and “币龄”, and “被花费” can be read as referring to purchases. Identify the coins as separate pieces of bitcoin, explain what it means for them to be the same age, and gloss spending as movement.",
+   "fix": "在已存在同样长时间的比特币小额币（一份份金额较小的比特币）中，近来被花费（即被转移，不一定是支付）的频率比 2013 年至 2016 年略高。"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“每年被花费的份额……变小了” can imply that the share fell from one year to the next. The finding in segment 8 compares annual shares with an earlier period; it does not establish a year-on-year decline. The supplied English description ends at “was”, so the rest of its comparison cannot be checked.",
+   "fix": "If the full English sentence simply ends with “was spent”, use “但按年看，当时已有的比特币中，被花费的比例比以前低。” If it continues, preserve the comparison and any qualifications in the full source."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“被花费的次数” again restricts the question to the number of spending events, a measure the English heading does not specify.",
+   "fix": "比特币被花费得比以前少了吗？（这里的“花费”指转移，不一定是支付。）"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“一枚独立的比特币” can make the definition read as one whole bitcoin. The English defines a coin as one separate piece of bitcoin, regardless of its amount.",
+   "fix": "币指一份独立的、尚未被花费的比特币，不论金额大小。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“范围很窄” adds the intensifier “很” and makes the qualification specifically about scope. “A narrow result” does not say “very” or explicitly identify what is narrow.",
+   "fix": "Replace “这是一个范围很窄的结果” with “这一结果较为有限”。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“它没有确立什么” can be read as a statement that the study established nothing, rather than as a heading identifying what the study does not establish.",
+   "fix": "这项研究未确立的结论"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“有多少现有供应量发生了移动” can be read as an absolute quantity of bitcoin. “This” refers back to the annual share of existing bitcoin that moved.",
+   "fix": "这里衡量的是每年已有的比特币中有多大比例被转移，而不是说使用比特币的人变少了。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“拥有它的时间” substitutes ownership for holding. The limitation is that the age of the coin does not measure how long anyone held it.",
+   "fix": "一枚币的币龄衡量的不是任何人持有这枚币的时间。"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English description ends at “was”; its full predicate and any comparison or qualification that follows are unavailable.",
+  "Segment 8: The English does not specify whether “a narrow result” refers to the scope of the finding or to a small margin."
+ ],
+ "responses": {
+  "F2": "rejected: English source text itself is cut off at source: the meta description stops mid-word at 158 characters (\"was\"), so the finding cannot be checked against it; the full claim is in the page body",
+  "F3": "rejected: English source text itself is cut off at source: the meta description stops mid-word at 158 characters (\"a smaller share of all existing bitcoin was\"), so the finding cannot be checked against it; the full claim is in the page body; the body says the 2016 to 2017 comparison",
+  "F7": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the specific limits are listed right below it, so it does not say the study established nothing",
+  "F8": "rejected: \"how much of the existing supply moved each year\" is rendered 每年有多少现有供应量发生了移动 and the next clause says it is not fewer people using Bitcoin",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "7204b904111692316ccd2ae5bec31558607c89c5ef46755aa7398b125d0c35eb",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    1,
+    5,
+    6,
+    8,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "e2e6c0c98a490032e55ea674162bc87656877e8f2ba37d6b61e662e29fa2093e",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    1,
+    5,
+    6,
+    8,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "e2e6c0c98a490032e55ea674162bc87656877e8f2ba37d6b61e662e29fa2093e",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

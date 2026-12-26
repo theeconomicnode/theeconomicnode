@@ -1,0 +1,109 @@
+{
+ "page": "/questions/amounts-round-currency/",
+ "lang": "id",
+ "translation_sha256": "a3bcbf5626a88202fc6e07917a6aabbcc23cd5926e69ccacf10bd285815826c9",
+ "source_sha256": "ee6b39639d0e5ca36a7857ea9b4f98d82561a3904551d9167d3cd6dd0925981c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50608,
+ "tokens_in": 11808,
+ "tokens_out": 4239,
+ "cost_usd": 0.033,
+ "usage": {
+  "prompt_tokens": 11808,
+  "completion_tokens": 4239,
+  "total_tokens": 16047,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3278,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below and verification of the missing end of the English description. The translation obscures what the reported 2.7 per 100 measures and makes the interpretation sound more certain than the English does.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“sekitar 2,7 dari 100 jumlah lebih banyak berupa dolar AS bulat” can be read as 2.7 round amounts in total per 100. The English reports about 2.7 more per 100 than nearby amounts would give, but the translation omits that comparison. The description also leaves the reader to infer that the amounts are Bitcoin amounts.",
+   "fix": "Replace the first sentence with: “Dari 2020 hingga November 2026, di antara jumlah Bitcoin di bawah $10.000, angka bulat dalam dolar AS muncul lebih sering daripada yang diperkirakan berdasarkan jumlah yang nilainya berdekatan, dengan selisih sekitar 2,7 kemunculan per 100 jumlah yang diamati.”"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“sekitar 2,7 lebih banyak dari setiap 100” makes 100 sound like the comparison rather than the denominator. “yang akan diberikan jumlah tepat di atas dan di bawahnya” does not clearly say that the amounts just above and below each round figure are used to estimate how often round figures would occur.",
+   "fix": "Dari 2020 hingga November 2026, di antara jumlah Bitcoin di bawah $10.000, angka bulat dalam dolar AS, seperti $50, muncul lebih sering daripada yang diperkirakan berdasarkan jumlah yang nilainya tepat di atas dan di bawah angka bulat tersebut. Selisihnya sekitar 2,7 kemunculan per 100 jumlah yang diamati. Untuk euro, yen, pound, dan yuan, selisihnya jauh lebih kecil."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditetapkan” reads as what was not set or specified, rather than what the study does not establish.",
+   "fix": "Apa yang tidak dapat disimpulkan dari studi ini"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“menunjukkan bahwa sebagian jumlah ditetapkan” presents the interpretation more firmly than “suggests.” “Kelebihan jumlah dolar AS yang bulat” can also sound like a surplus of dollars rather than more Bitcoin amounts matching round dollar figures than expected.",
+   "fix": "Angka bulat dalam dolar AS yang muncul lebih sering daripada yang diperkirakan mengisyaratkan bahwa sebagian jumlah Bitcoin ditetapkan dalam dolar AS, baik oleh seseorang maupun oleh perangkat lunak."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 12,
+   "problem": "After “oleh seseorang atau oleh perangkat lunak,” the phrase “tidak dapat mengatakan yang mana” can be read as uncertainty about whether a person or software chose the amounts. “Which ones” refers to which amounts were set in dollars.",
+   "fix": "Studi ini tidak dapat menentukan jumlah mana yang ditetapkan dalam dolar AS, sehingga tidak menyatakan bahwa sebagian besar orang memakai dolar AS."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 13,
+   "problem": "The citation replaces the project's exact English title instead of retaining it and adding the Indonesian title in brackets. The translation “berupa angka dolar AS bulat” also blurs the distinction between amounts matching round dollar figures and amounts being stated in dollars.",
+   "fix": "Disusun berdasarkan studi <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50? [Apakah jumlah Bitcoin sesuai dengan angka bulat dalam dolar AS, seperti $50?]</a>, 19 Desember 2026."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English description ends mid-phrase at “Far less for eu”. The exact ending and full list of currencies cannot be verified against “Jauh lebih sedikit untuk euro, yen, pound.”"
+ ],
+ "responses": {
+  "F2": "rejected: 'sekitar 2,7 lebih banyak dari setiap 100 ... daripada yang akan diberikan jumlah tepat di atas dan di bawahnya' mirrors the English comparison and keeps 2.7, 100 and $10.000; wording preference",
+  "F6": "rejected: the citation shows the study's Indonesian title as published on its own page; 'berupa angka dolar AS bulat' is that title; format and wording preference, no number or claim changed",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "a09fbeb743648fc3a292d47a7df788d38e3b001eab9b04ceb49ed238c31b17fb",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    9,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "574227a00b141f600823d1c644da3a4bdf437f744c69987e921eeb657967b645",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

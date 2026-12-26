@@ -537,6 +537,34 @@
     "top 1% of fee-paying blocks dropped"
    ],
    "alternatives": []
+  },
+  {
+   "id": "share-of-coins-costing-more-than-they-hold",
+   "name": "Share of coins costing more to add than they hold",
+   "unit": "share of coins",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-24",
+     "definition": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+     "sha256": "9ba9ee15ad45b68856ceb9d6ccaf785482fd8ff7dc2d3fa73788e808ee4cd541",
+     "formula": "share(scheme, fee rate) = #coins with value <= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)",
+     "denominator": "All coins (unspent outputs, zero-value ones included) at the snapshot block",
+     "spec_sha256": "8d40e14f486f351af4d9ea2964d92c95ef6cb0a6b8380804cf05997b38908f53"
+    }
+   ],
+   "introduced_by": "would-new-bitcoin-signatures-cost-more-than-small-coins-hold",
+   "coverage": "The unspent-output set at block 979,536 (December 10, 2026) and block 980,538; seven signature types; fee rates of 1, 5, 20 and 100 sats per unit of size.",
+   "limitations": "The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "sensitivities": [
+    "input sizes counted literally (Amendment 1)",
+    "a second coin set 1,002 blocks later",
+    "exact counts at the cutoffs",
+    "own-type baseline",
+    "fee rate",
+    "coins of 1,000 sats or more only"
+   ],
+   "alternatives": []
   }
  ]
 }

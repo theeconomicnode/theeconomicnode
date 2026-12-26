@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "vi",
- "translation_sha256": "0635a8e09fd603431809a2c314cb422509b1344c687355025c1583f4ef3b272c",
- "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "translation_sha256": "b8e6d64098e77ac99bfdf8cea7a2529ad35a1df6291f7e42eb962ffe3088664e",
+ "source_sha256": "bf1f00a80b593d8cc279bbc0e0e5762c9411483763763de553fc7581dcebcabd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -160,5 +160,61 @@
  "could_not_verify": [
   "Whether the Vietnamese attribute translations in segments 13–15 are inserted into the rendered tooltips; the HTML supplied in segment 12 retains the English title attributes."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: wording preference; 'các số tiền ghi trên mạng Bitcoin' means bitcoin amounts, and the label must match the English link text and its heading.",
+  "F5": "rejected: 'chưa ngã ngũ' renders 'unsettled' as in English; meaning preserved.",
+  "F6": "rejected: meaning preserved; the sentence reads as how often existing bitcoin is spent overall, as in English.",
+  "F7": "rejected: same as F2; the heading must match the navigation link and keeps the meaning.",
+  "F8": "rejected: the gloss is a short bracket; the $50 example stays in the English link text and in the body ('như 50 đô la'), so no figure is lost.",
+  "F9": "rejected: mirrors English 'land on round dollar figures more than on amounts beside them'; the sentence is about frequency, not size; wording preference.",
+  "F10": "rejected: 'các khối chậm hơn' mirrors English 'slower blocks'; wording preference.",
+  "F11": "rejected: 'nhóm giao dịch rẻ nhất' mirrors English 'the cheapest transactions' and the sentence is about fee rates.",
+  "F12": "rejected: the quoted wording is not in the current translation.",
+  "F13": "rejected: the fee attaches to each spend in both versions ('Each spend pays a fee'); meaning preserved.",
+  "F14": "rejected: 'đòi hỏi ... phải tuân thủ' keeps the strength of English 'ask ... to behave' for a rule-following sentence; wording preference.",
+  "F15": "rejected: the sentence already separates 'thời gian khối' from 'thời điểm ghi trên các khối', as the English does.",
+  "F16": "rejected: 'bẻ cong quy tắc' mirrors English 'bend the rule' and does not say the rule was rewritten.",
+  "F17": "rejected: the quoted wording is not in the current translation.",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F18": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "0635a8e09fd603431809a2c314cb422509b1344c687355025c1583f4ef3b272c",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  },
+  {
+   "from_translation_sha256": "e427101f0c45bba064b1ca42edbfd5f343b71c080e82447b425cb12b1b6e9ad2",
+   "date": "2026-12-25",
+   "segments": 4,
+   "delta": [
+    2,
+    21,
+    24,
+    79
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "8a84a3b48f8ec04922a14a1e7d1fe5f7dcedf9c09cd95242fc3ee800d6805ff9",
+   "date": "2026-12-26",
+   "segments": 4,
+   "delta": [
+    63,
+    64,
+    65,
+    66
+   ],
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  }
+ ]
 }

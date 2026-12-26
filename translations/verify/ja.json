@@ -1,0 +1,96 @@
+{
+ "lang": "ja",
+ "source": "/verify/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Check a file came from us",
+   "tr": "ファイルが当サイトのものか確認する"
+  },
+  {
+   "kind": "description",
+   "en": "How to verify that a study&#x27;s data, code or protocol file really came from The Economic Node and has not been changed, using our public signing key.",
+   "tr": "当サイトの公開署名鍵を使って、研究のデータ、コード、プロトコルのファイルが、本当にThe Economic Nodeのものであり、変更されていないかを確認する方法です。"
+  },
+  {
+   "kind": "text",
+   "en": "Check a file came from us",
+   "tr": "ファイルが当サイトのものか確認する"
+  },
+  {
+   "kind": "text",
+   "en": "Every study's data, code and plan are signed by us. You can check a copy you found anywhere against our signature to see if it was changed.",
+   "tr": "すべての研究のデータ、コード、計画には、当サイトの署名があります。どこかで見つけたコピーが変更されていないかを、当サイトの署名と照らして確認できます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>In short:</b> this page shows how to prove that a file is ours and has not been changed. It takes a few typed computer commands, and most readers will never need it. If you only want to know whether we fix mistakes, see the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "<b>要点：</b>このページは、ファイルが当サイトのものであり、変更されていないことを証明する方法を示します。コンピューターのコマンドをいくつか入力する必要があり、ほとんどの読者には必要ありません。当サイトが誤りを直しているかを知りたいだけなら、<a href=\"/corrections/\">訂正のページ</a>をご覧ください。"
+  },
+  {
+   "kind": "text",
+   "en": "How it works",
+   "tr": "仕組み"
+  },
+  {
+   "kind": "text",
+   "en": "Each study's research materials include <code>SHA256SUMS</code>, a list of every file with its SHA-256 fingerprint, and <code>SHA256SUMS.sig</code>, our signature of that list. A file whose fingerprint is on a list that verifies came from us unchanged. The signature covers the files, not the web page around them.",
+   "tr": "各研究の研究資料には、すべてのファイルとそのSHA-256のフィンガープリントを並べた一覧の<code>SHA256SUMS</code>と、その一覧に対する当サイトの署名の<code>SHA256SUMS.sig</code>が含まれています。検証が通る一覧にフィンガープリントが載っているファイルは、変更されていない、当サイトのものです。署名が対象とするのはファイルであり、その周りのウェブページではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "Our public key",
+   "tr": "当サイトの公開鍵"
+  },
+  {
+   "kind": "text",
+   "en": "Download <a href=\"/allowed_signers\" download>allowed_signers</a> (the key in the form the check below reads) or the bare key, <a href=\"/signing-key.pub\" download>signing-key.pub</a>. Its fingerprint is:",
+   "tr": "<a href=\"/allowed_signers\" download>allowed_signers</a>（下の確認が読み込む形式の鍵）または、鍵だけの<a href=\"/signing-key.pub\" download>signing-key.pub</a>をダウンロードしてください。そのフィンガープリントは次のとおりです。"
+  },
+  {
+   "kind": "text",
+   "en": "<code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code>",
+   "tr": "<code>SHA256:cKxwXlsIZI5tzzH0pKzHHUxznkdjHHKBE87URjIp35c</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Older copies and the key change",
+   "tr": "古いコピーと鍵の変更"
+  },
+  {
+   "kind": "text",
+   "en": "We replaced our signing key on December 19, 2026, as a precaution after a security review, and signed every study again with the new one. No file was found changed. A copy signed before that date, such as one archived on Zenodo, checks against the previous key: use <a href=\"/retired_signers\" download>retired_signers</a> in place of <code>allowed_signers</code> in the command below. The previous key's fingerprint was <code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code>.",
+   "tr": "2026年12月19日に、セキュリティレビューの後の予防措置として署名鍵を交換し、すべての研究に新しい鍵で署名し直しました。変更されたファイルは見つかりませんでした。その日付より前に署名されたコピー（Zenodoに保管されたものなど）は、以前の鍵で確認します。下のコマンドの<code>allowed_signers</code>の代わりに<a href=\"/retired_signers\" download>retired_signers</a>を使ってください。以前の鍵のフィンガープリントは<code>SHA256:FojFNbbLeX8CYdst68igdp5KRhIM+U5l2buxK0pLe78</code>でした。"
+  },
+  {
+   "kind": "text",
+   "en": "Check a study",
+   "tr": "研究を確認する"
+  },
+  {
+   "kind": "text",
+   "en": "You need only the <code>ssh-keygen</code> that comes with macOS, Linux and Windows 10 or later. From a study's research materials page, download <code>SHA256SUMS</code>, <code>SHA256SUMS.sig</code> and the files you want to check into one folder with <code>allowed_signers</code>, then run:",
+   "tr": "必要なのは、macOS、Linux、Windows 10以降に付属している<code>ssh-keygen</code>だけです。研究の研究資料のページから、<code>SHA256SUMS</code>、<code>SHA256SUMS.sig</code>、確認したいファイルを、<code>allowed_signers</code>と同じフォルダーにダウンロードし、次を実行してください。"
+  },
+  {
+   "kind": "text",
+   "en": "It should say <code>Good \"file\" signature for theeconomicnode.com</code>. Then compare each file with the list:",
+   "tr": "<code>Good \"file\" signature for theeconomicnode.com</code>と表示されるはずです。次に、各ファイルを一覧と照らします。"
+  },
+  {
+   "kind": "text",
+   "en": "On macOS use <code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>; on Windows, <code>certutil -hashfile &lt;file&gt; SHA256</code> prints a file's fingerprint to compare with its line in the list. Every file you downloaded should show <code>OK</code>.",
+   "tr": "macOSでは<code>shasum -a 256 -c --ignore-missing SHA256SUMS</code>を使います。Windowsでは、<code>certutil -hashfile &lt;file&gt; SHA256</code>がファイルのフィンガープリントを表示するので、一覧のその行と比べてください。ダウンロードしたすべてのファイルに<code>OK</code>と表示されるはずです。"
+  },
+  {
+   "kind": "text",
+   "en": "If a check fails",
+   "tr": "確認に失敗した場合"
+  },
+  {
+   "kind": "text",
+   "en": "Don't rely on the file. Download it again from the study's materials page on this site, and if it still fails, please <a href=\"/contact/\">tell us</a>. If we ever replace this key, we will announce it here and on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "そのファイルを信頼しないでください。このサイトの研究の資料ページからもう一度ダウンロードし、それでも失敗する場合は、<a href=\"/contact/\">ご連絡</a>ください。この鍵を交換することがあれば、ここと<a href=\"/corrections/\">訂正のページ</a>でお知らせします。"
+  }
+ ]
+}

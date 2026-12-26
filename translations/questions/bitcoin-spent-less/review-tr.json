@@ -1,0 +1,107 @@
+{
+ "page": "/questions/bitcoin-spent-less/",
+ "lang": "tr",
+ "translation_sha256": "5a33126e3cd71f1b1c4869b637a7cd6adf53a61da1d85317b6bdc0016396a882",
+ "source_sha256": "4f9d04521a90a4364d370e997e87346f4b0e13350b2f2aef9c4247b372448679",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50717,
+ "tokens_in": 11892,
+ "tokens_out": 3715,
+ "cost_usd": 0.0305,
+ "usage": {
+  "prompt_tokens": 11892,
+  "completion_tokens": 3715,
+  "total_tokens": 15607,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3002,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description omits the same-age comparison and the denominator for the annual share, and the body leaves unclear what coin age might explain. The description’s complete English source is needed before publication.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "The standalone title uses “harcanıyor” without the required first-use gloss. A reader could take it to mean use for purchases rather than movement recorded in Bitcoin transactions.",
+   "fix": "Bitcoin eskisinden daha az mı harcanıyor (yani işlemlerle daha az mı taşınıyor)?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“2013–2016'dakinden” omits “small coins of the same age.” The comparison is with small coins of the same age in that period, not with small coins from that period generally.",
+   "fix": "Az miktarda bitcoin içeren coin'ler (ayrı bitcoin parçaları), son dönemde 2013–2016 dönemindeki aynı yaşta ve düşük tutarlı coin'lerden biraz daha sık harcandı (yani işlemlerle taşındı; bu, mutlaka ödeme yapıldığı anlamına gelmez)."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Harcanan pay” omits the denominator, “all existing bitcoin,” leaving the standalone description unclear about what the annual share is a share of.",
+   "fix": "Replace “Ama harcanan pay her yıl daha küçüktü” with “Ancak mevcut bitcoin'in tamamı içinde harcanan pay her yıl daha küçüktü.” Check the full sentence against the complete English source before publication."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Harcanıyor” is unglossed in the visible page heading, so readers can mistake the question about recorded movement for a question about purchases.",
+   "fix": "Bitcoin eskisinden daha az mı harcanıyor (yani işlemlerle daha az mı taşınıyor)?"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Bu dar bir sonuçtur” does not clearly tell Turkish readers that the same-age finding is limited in scope; it can be read as saying the difference was small.",
+   "fix": "Bu bulgunun kapsamı sınırlıdır."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Yaşın çoğunu açıklayıp açıklamadığı netleşmedi” leaves “çoğunu” without a clear referent. The unresolved question is whether coin age explains most of the decline.",
+   "fix": "Coin'lerin yaşının düşüşün büyük bölümünü açıklayıp açıklamadığı netleşmedi."
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2’s English ends at “was.” The omitted continuation, including any further comparison or qualification, cannot be verified."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; \"harcanıyor\" renders the English title and the body text explains that spent means moved on the blockchain",
+  "F3": "rejected: breaks description limit; adding the denominator would pass the 160 characters, and the English description itself is cut off at source (\"a smaller share of all existing bitcoin was\")",
+  "F4": "rejected: wording preference; same as F1",
+  "F5": "rejected: wording preference; \"bu dar bir sonuçtur\" renders the English remark that the finding is narrow, as the study page says",
+  "F6": "rejected: meaning preserved; \"çoğunu\" refers to most of the decline, as in the English \"whether age explains most is not settled\"",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "849d0d34d9624e6f0574eb74c05756dce5c1555025ce51acdb2bac011e70e17e",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "115a59244c8135bc357e5bba9882bc168781eb244b67c8b0cd246c9d8fa30a94",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

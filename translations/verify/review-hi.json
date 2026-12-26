@@ -1,0 +1,90 @@
+{
+ "page": "/verify/",
+ "lang": "hi",
+ "translation_sha256": "c98b4a33522a7ae0463a96194746e35e0713d5c1f6bc355fff8e3a06dc51cbbd",
+ "source_sha256": "1c74e15cbc1e8e9678b629065ef4827da0711f4a9a13b74530877b7363ba69b5",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 56118,
+ "tokens_in": 12723,
+ "tokens_out": 3376,
+ "cost_usd": 0.0296,
+ "usage": {
+  "prompt_tokens": 12723,
+  "completion_tokens": 3376,
+  "total_tokens": 16099,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2575,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to identify whose public key to use and distinguish the files, checks, and expected results more clearly.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“सार्वजनिक हस्ताक्षर कुंजी से” omits “our.” The standalone description no longer specifies that the check uses The Economic Node’s public signing key.",
+   "fix": "हमारी सार्वजनिक हस्ताक्षर कुंजी से यह जाँचने का तरीका कि किसी अध्ययन की कोई फ़ाइल—डेटा, कोड या प्रोटोकॉल की—सचमुच The Economic Node से आई है और उसमें कोई बदलाव नहीं किया गया है।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“जो हर फ़ाइल की SHA-256 फ़िंगरप्रिंट के साथ सूची है” does not clearly say that the list pairs each file with its own fingerprint. “जो सत्यापित होती है” also leaves unclear what must verify before the list can be trusted.",
+   "fix": "हर अध्ययन की शोध सामग्री में <code>SHA256SUMS</code> शामिल है, जिसमें हर फ़ाइल का नाम और उसका SHA-256 फ़िंगरप्रिंट दर्ज है, और <code>SHA256SUMS.sig</code>, जिसमें उस सूची पर हमारा हस्ताक्षर है। अगर सूची के हस्ताक्षर की जाँच सफल हो और किसी फ़ाइल का फ़िंगरप्रिंट उस सूची में दर्ज हो, तो वह फ़ाइल हमसे आई है और उसमें कोई बदलाव नहीं हुआ है। हस्ताक्षर फ़ाइलों पर लागू होता है, उस वेब पन्ने पर नहीं जिस पर वे दी गई हैं।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“सीधी कुंजी” reads as “direct key.” It does not explain that the second download contains just the public key, without the format used by the check.",
+   "fix": "<a href=\"/allowed_signers\" download>allowed_signers</a> (कुंजी उस प्रारूप में जिसे नीचे दी गई जाँच पढ़ती है) या सिर्फ़ सार्वजनिक कुंजी वाली फ़ाइल <a href=\"/signing-key.pub\" download>signing-key.pub</a> डाउनलोड करें। इस कुंजी का फ़िंगरप्रिंट है:"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“पिछली कुंजी से जाँची जाती है” says only that an older copy is checked with the previous key. The English says that its signature verifies with that key.",
+   "fix": "उस तारीख़ से पहले हस्ताक्षरित किसी प्रति का हस्ताक्षर पिछली कुंजी से सत्यापित होता है, जैसे Zenodo पर संग्रहीत ऐसी किसी प्रति का हस्ताक्षर।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“इसे … कहना चाहिए” can read as an instruction to call something by that name, rather than as the output to expect from the command.",
+   "fix": "कमांड चलाने पर <code>Good \"file\" signature for theeconomicnode.com</code> दिखना चाहिए। फिर हर फ़ाइल को सूची से मिलाएँ:"
+  }
+ ],
+ "could_not_verify": [
+  "The command introduced by “then run:” in segment 14 was not supplied, so its preservation in the Hindi version could not be checked."
+ ],
+ "responses": {
+  "F2": "rejected: meaning preserved; the Hindi follows the English sentence (a list of every file with its fingerprint; a list that verifies); wording preference",
+  "F3": "rejected: meaning preserved; \"सीधी कुंजी\" renders \"bare key\" next to the file name signing-key.pub; wording preference",
+  "F4": "rejected: meaning preserved; the English says a copy signed before that date \"checks against the previous key\" and the Hindi says the same, with the retired_signers instruction following",
+  "F5": "rejected: meaning preserved; the English \"It should say\" is a command-output expectation and the Hindi keeps the quoted output unchanged; wording preference",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ad574631692abb8ebe9f9462e6d8b7749a41529393b5deeb8db28fd28592bcad",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

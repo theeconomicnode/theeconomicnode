@@ -1,0 +1,43 @@
+{
+ "post": "2026-12-26-would-new-bitcoin-signatures-cost-more-than-small-coins-hold-bank-small-amount-fee",
+ "post_sha256": "45d703d4ce822be214867718a484d4e64ce78cb84a5b581d7aa3875536b1c64a",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-24",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "760be6a669fa1901df32d7b60c4b2efc2b1fd1412290d17c53b6c2e082eb8506",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.0141,
+ "usage": {
+  "prompt_tokens": 30222,
+  "completion_tokens": 8016,
+  "total_tokens": 38238,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6702,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The modeled comparison is supported, but the post should explain what the $10.82 represents.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "“The fee on about $10.82” does not tell a cold reader that this is a typical small amount recorded on Bitcoin.",
+   "fix": "Say: “In a model, the fee on a small recorded amount is about 3% with today's signature. With a bigger one that is not in use, it would be about 23%.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the bluesky and nostr chart images retain the source, units, date range and caption; only their alt text is supplied."
+ ],
+ "responses": {}
+}

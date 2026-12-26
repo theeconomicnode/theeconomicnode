@@ -1,0 +1,124 @@
+{
+ "page": "/questions/amounts-round-currency/",
+ "lang": "vi",
+ "translation_sha256": "5966e65307034d31ee1401be87b9d373b297a7968ae6f99a32d0942624922d38",
+ "source_sha256": "ee6b39639d0e5ca36a7857ea9b4f98d82561a3904551d9167d3cd6dd0925981c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51033,
+ "tokens_in": 11878,
+ "tokens_out": 3975,
+ "cost_usd": 0.0318,
+ "usage": {
+  "prompt_tokens": 11878,
+  "completion_tokens": 3975,
+  "total_tokens": 15853,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2866,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description omits the comparison that defines the main finding, and the body needs to distinguish the estimated comparison, the observed excess, and what that excess suggests.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "The standalone title “Các khoản Bitcoin có trông như được đặt theo đô la không?” does not clearly identify monetary amounts or convey that their values appear to have been set in dollars. “Được đặt theo” is particularly unclear in Vietnamese.",
+   "fix": "Số tiền bằng bitcoin có vẻ được ấn định theo đô la không?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Cứ 100 khoản có thêm khoảng 2,7 khoản tròn theo đô la” omits “than nearby amounts would give.” Without that benchmark, readers cannot tell what the extra 2.7 per 100 are extra relative to.",
+   "fix": "Từ năm 2020 đến tháng 11 năm 2026, trong các số tiền bằng bitcoin có giá trị dưới 10.000 đô la, cứ 100 trường hợp thì có thêm khoảng 2,7 trường hợp có giá trị tròn tính bằng đô la so với mức ước tính từ các số tiền gần những mốc tròn đó."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "As in the title, “Các khoản Bitcoin có trông như được đặt theo đô la không?” leaves unclear what is being set and what “được đặt theo” means.",
+   "fix": "Số tiền bằng bitcoin có vẻ được ấn định theo đô la không?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Được chi tiêu” is used without the required first-use gloss. In ordinary Vietnamese it suggests expenditure, but here it means a coin was moved, not necessarily paid to anyone.",
+   "fix": "Coin là một phần bitcoin riêng lẻ đang chờ được chi tiêu (tức là được di chuyển, không nhất thiết là được trả cho ai)."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Có nhiều hơn khoảng 2,7 khoản” can be read as a count above roughly 2.7 rather than an excess of about 2.7 per 100. “Mức mà các khoản ngay trên và ngay dưới cho thấy” also leaves unclear that the comparison is with an estimate based on amounts immediately above and below the round values.",
+   "fix": "Từ năm 2020 đến tháng 11 năm 2026, trong các số tiền bằng bitcoin có giá trị dưới 10.000 đô la, cứ 100 trường hợp thì có thêm khoảng 2,7 trường hợp có giá trị tròn tính bằng đô la (chẳng hạn 50 đô la) so với mức ước tính từ các số tiền ngay trên và ngay dưới những mốc tròn đó. Với euro, yên, bảng Anh và nhân dân tệ, mức chênh lệch này nhỏ hơn nhiều."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Một ứng dụng có thể đã chọn đô la thay cho một người” can mean that the app chose on a person's behalf. The English contrasts two possible choosers: an app and a person.",
+   "fix": "Chúng tôi không thể biết ai đã chọn những số tiền đó, và có thể đô la là lựa chọn của một ứng dụng chứ không phải của một người."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Số tiền tròn theo đô la nhiều hơn” can refer to larger amounts rather than more occurrences of round amounts than expected. “Cho thấy … có thể” also shifts the hedge: the English says the excess suggests that some amounts were set in dollars, not that it shows this was possible.",
+   "fix": "Việc các số tiền tròn tính bằng đô la xuất hiện nhiều hơn mức ước tính gợi ý rằng con người hoặc phần mềm đã ấn định một số khoản theo đô la."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "The bracketed Vietnamese study title omits “like $50?” The example remains in the English link text but is missing for readers relying on the translation.",
+   "fix": "[Số tiền bằng bitcoin có khớp với các mốc tròn tính bằng đô la, chẳng hạn 50 đô la, không?]"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 2: The English ends mid-word at “Far less for eu”. Segment 8 supports the comparison for both the euro and the yen, but the supplied description does not establish which currencies its final sentence was meant to name."
+ ],
+ "responses": {
+  "F1": "rejected: 'có trông như được đặt theo đô la' mirrors English 'look set in dollars'; wording preference.",
+  "F3": "rejected: repeat of F1.",
+  "F4": "rejected: mirrors the English definition 'waiting to be spent', which carries no gloss; adding one is a presentation choice, not an error in a number, hedge, claim or meaning.",
+  "F5": "rejected: 'có nhiều hơn khoảng 2,7 khoản' with 'cứ 100 khoản' is the excess per 100 as in English; 'mức mà các khoản ngay trên và ngay dưới cho thấy' mirrors the baseline; numbers unchanged.",
+  "F6": "rejected: 'một ứng dụng có thể đã chọn đô la thay cho một người' mirrors English 'an app may have chosen the dollar rather than a person'.",
+  "F8": "rejected: the bracket is a short gloss of the English link text, which keeps the '$50' example.",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "463ae38ff8ea719f34e77db26235b63fc9ace444265ef4b0ca8857f78b87dbcb",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "2670417d31b0c9fdfa40066901b08b6c81206a5906cdacb8930dfe38aa8faa46",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

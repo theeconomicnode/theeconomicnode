@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "ja",
- "translation_sha256": "2f7f258ccddbb6a5fcbe5fd02171d1ce69eac08b2e2c444248d8488257ef1ed4",
- "source_sha256": "1ce56e68beb1a030e066cb3547aa3019272f62c2844d0771c4c0edd31b18a412",
+ "translation_sha256": "4ba7024c0e931d816b0ae3f8c644610c61a636401ec33dbbec25a32f07821387",
+ "source_sha256": "bf1f00a80b593d8cc279bbc0e0e5762c9411483763763de553fc7581dcebcabd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -188,5 +188,77 @@
  "could_not_verify": [
   "Whether the rendered page uses the translated strings in segments 13–15 as the button tooltips. The title attributes in the supplied markup for segment 12 remain in English."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: meaning preserved; the example question is kept and the description is near the 110-character limit, so adding 'about money' risks it",
+  "F2": "rejected: 少額の利用者 renders 'small users' consistently across the page; wording preference",
+  "F3": "rejected: wording preference; 悪用 is the rendering of 'game' used in the linked study titles and changing it here would diverge from them",
+  "F4": "rejected: 'stands on its own' is rendered as each study being independent, which in context means readable alone; meaning preserved",
+  "F5": "rejected: ちょうどのドル額 conveys whole-dollar amounts as in the English; the 2025 and $100 figures are unchanged",
+  "F6": "rejected: the bracketed gloss cannot carry 2014–25 because the number check counts the digits twice (the English title in the link already has them); gloss stays 'この期間' and the study page carries the full title",
+  "F7": "rejected: 同じビットコイン量であれば keeps the English 'for equal amounts of bitcoin'; meaning preserved",
+  "F8": "rejected: 2013〜16年の同じ年齢のコイン matches 'coins of the same age were in 2013–16'; the contrast with less bitcoin spent is kept; wording preference",
+  "F9": "rejected: meaning preserved; 全体 follows 'overall' and no claim changes",
+  "F10": "rejected: bracketed gloss is a short plain-language rendering of the English title; the $50 example is in the body segment; wording preference",
+  "F11": "rejected: そのすぐ隣の金額 and はるかに少なく follow the English 'amounts beside them' and 'far less common'; the 10,000-dollar and 2020 figures match",
+  "F12": "rejected: repeat of F2 (少額の利用者); wording preference",
+  "F13": "rejected: repeat of F2 and F12; the sentence follows the English question",
+  "F14": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F15": "rejected: the quoted text 絞る does not appear anywhere in the current Japanese page; no matching segment to fix",
+  "F16": "rejected: repeat of F3; wording preference",
+  "F17": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F18": "rejected: ブロック時間 plus ブロックに書かれた時刻 already separates the two ideas as the English does; wording preference",
+  "F19": "rejected: 操作した follows 'bend the rule'; meaning preserved",
+  "F20": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F21": "rejected: repeat of F2 and F12",
+  "F22": "rejected: meaning preserved; the sentence describes the email and the site never makes price predictions"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "2f7f258ccddbb6a5fcbe5fd02171d1ce69eac08b2e2c444248d8488257ef1ed4",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    12,
+    15,
+    63
+   ],
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+  },
+  {
+   "from_translation_sha256": "cc8662c2245e0ac16db28c9fe5ef402a808448df52801f956e9eafd3407a088e",
+   "date": "2026-12-25",
+   "segments": 4,
+   "delta": [
+    24,
+    49,
+    66,
+    71
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "3bc4218b5f308a256f86afe0c9269f83d12d9ee917e50f8f8350524f2cea2663",
+   "date": "2026-12-25",
+   "segments": 4,
+   "delta": [
+    24,
+    49,
+    66,
+    71
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "348e7714016b914cef8222188b8a7387326a4d26cd2ff1955b96aac37e2e99fb",
+   "date": "2026-12-26",
+   "segments": 4,
+   "delta": [
+    63,
+    64,
+    65,
+    66
+   ],
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  }
+ ]
 }

@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(HERE))
 import short_items as si, newcomer_precheck as npc
-RANK = {'pass': 0, 'floor': 1, 'borderline': 2, 'fail': 3}
+RANK = {'pass': 0, 'floor': 1, 'defendable': 2, 'borderline': 3, 'fail': 4}
 
 
 def build(spec, folder, size=20):

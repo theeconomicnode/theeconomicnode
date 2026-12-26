@@ -1,0 +1,61 @@
+{
+ "page": "/support/",
+ "lang": "tr",
+ "translation_sha256": "b3750429f25a5b1d18a6b549f8ff9d4a14629912d1ed9c02d1160e5990165081",
+ "source_sha256": "b413b491acb3ab35c428a48d48bf05328b4e16fb179096abfa22ab220cb75282",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52005,
+ "tokens_in": 12575,
+ "tokens_out": 1265,
+ "cost_usd": 0.0189,
+ "usage": {
+  "prompt_tokens": 12575,
+  "completion_tokens": 1265,
+  "total_tokens": 13840,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 918,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The standalone description and the on-chain payment heading need first-use explanations, and the independence disclosure should refer to funding rather than to a specific fund.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description leaves “Lightning” unexplained. A reader seeing only the description may not know that it is a payment network for Bitcoin.",
+   "fix": "Bitcoin ekonomisi üzerine bağımsız araştırmayı kartla, bitcoinle ya da Lightning (Bitcoin için ayrı bir ödeme ağı) üzerinden destekleyin. Üyelik ya da özel erişim yok."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 12,
+   "problem": "At its first use, “zincir üzerinde” does not identify the chain or explain what it means for this payment option.",
+   "fix": "Bitcoin <span>— zincir üzerinde (işlemlerin kaydedildiği Bitcoin blokzincirinde)</span>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Fonu” can be read as referring to a specific fund. The English says the policy explains how the project keeps its funding separate from its findings.",
+   "fix": "Finansmanı bulgulardan nasıl ayrı tuttuğumuzu <a href=\"/independence/\">bağımsızlık politikamızda</a> açıklıyoruz."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: wording preference; \"Lightning\" is an unchanged name and the description keeps the three ways to give (card, bitcoin, Lightning)",
+  "F2": "rejected: wording preference; \"zincir üzerinde\" renders \"on-chain\" in a payment option label and the page explains the options below",
+  "F3": "rejected: wording preference; \"fonu\" renders \"funding\" in the sentence about keeping funding apart from findings and the independence policy is linked"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "page": "/licence/",
+ "lang": "ja",
+ "translation_sha256": "eb8a91d6329ce54f4543ef0c741fd34b68c3b11300345c17875830b9c03091e4",
+ "source_sha256": "95e1f0731ba2e04696ffb64a620c92bfd2fab9000b10dc739e673a2e3f9197ef",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52370,
+ "tokens_in": 12292,
+ "tokens_out": 3040,
+ "cost_usd": 0.0275,
+ "usage": {
+  "prompt_tokens": 12292,
+  "completion_tokens": 3040,
+  "total_tokens": 15332,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2428,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Japanese needs to state more precisely what reuse is allowed, when MIT notices must be retained, and what users may not imply about The Economic Node’s endorsement.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「再利用する方法」 frames the standalone description as instructions for how to reuse the research, rather than describing what reuse the licenses permit.",
+   "fix": "The Economic Nodeの研究は、次のライセンスの条件で再利用できます。文章とチャートはCC BY 4.0、コードはMIT、データセットはCC0 1.0です。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「発展させる」 reads as developing the original research further. In a statement of reuse rights, it does not clearly convey that readers may use the research as a basis for new work, including for profit.",
+   "fix": "営利目的であっても、無料で複製・共有したり、この研究をもとに新たなものを作ったりできます。"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "「実質的な複製」 can mean something that is effectively a copy. The English makes the notice requirement depend on how much of the code is copied.",
+   "fix": "コードの全体または相当な部分を複製する場合は、著作権表示とライセンス表示を複製物に残してください。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 16,
+   "problem": "「引用していただけると」 can be read as asking users to quote or reproduce part of the dataset. The English asks them to cite the dataset as a source, while making clear this is optional.",
+   "fix": "条件はありません。出典を明記していただけるとありがたいですが、必須ではありません。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 20,
+   "problem": "「推奨している」 narrows endorsement to active recommendation, leaving out implied approval or support. 「当サイトの仕事の利用」 also obscures that the sentence refers to reuse of the project’s work.",
+   "fix": "私たちが、利用者ご本人や、その方による私たちの成果物の利用を支持しているかのような表現はお控えください。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: meaning preserved; 再利用する方法 states what reuse the licenses allow in context, and the description is near the 110-character limit",
+  "F2": "rejected: 発展させる renders 'build on'; meaning preserved, no number or limit changed",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "rejected: 引用 is the ordinary Japanese for citing a source as well as quoting; the 'optional' hedge is kept",
+  "F5": "rejected: 推奨している covers 'endorse' in context; wording preference, meaning preserved"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "7087dc7f6e0f59eaa06744426ff29a1d04b6bd38d6c6543b97cf67a2ca94c146",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

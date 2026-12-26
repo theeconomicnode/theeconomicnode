@@ -1,0 +1,135 @@
+{
+ "page": "/questions/six-confirmations/",
+ "lang": "ja",
+ "translation_sha256": "e805a194842b584119476305c580f36a3220f5a14d002b1540c3352f1511c72b",
+ "source_sha256": "87614ed02b45b90b839e8e70a44240eca8fbe185a7105002dbd61c027fa1349d",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51181,
+ "tokens_in": 11944,
+ "tokens_out": 4669,
+ "cost_usd": 0.0353,
+ "usage": {
+  "prompt_tokens": 11944,
+  "completion_tokens": 4669,
+  "total_tokens": 16613,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3542,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title and heading leave the six-confirmation threshold unexplained, the first uses of 「使われる」 do not distinguish movement on the blockchain from payment, and two passages change the timing or scope of the study’s claims.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "「六承認」 is unexplained Bitcoin shorthand. A reader seeing the title on its own may read it as six separate approvals rather than six blocks counted from the block that records the transaction.",
+   "fix": "ビットコインでは、取引を記録したブロックから数えて、ブロックが六つ連なるまで待つ人はいますか。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, 「使われたコイン」 leaves both terms unexplained. A reader could take this as bitcoin used to make purchases rather than a count of separate pieces of bitcoin moved on the blockchain.",
+   "fix": "Replace 「使われたコインが」 with 「使われた（ブロックチェーン上で移動したという意味で、支払いとは限りません）コイン（ひとまとまりのビットコイン）の数が」."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The heading uses 「六承認」 without saying what is counted or when the count starts.",
+   "fix": "ビットコインでは、取引を記録したブロックから数えて、ブロックが六つ連なるまで待つ人はいますか。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "「使われるのを待っている」 makes the coin sound as though it is waiting and leaves 「使われる」 unexplained. The definition needs to distinguish coins that have not yet moved from purchases or payments.",
+   "fix": "コインは、まだ使われていない、ひとまとまりのビットコインです。ここで「使われる」とは、ブロックチェーン上で移動することを指し、支払いとは限りません。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「2022年から2025年には、その盛り上がりはほとんど薄れました」 can place the fading within 2022–2025. The English describes the state of the measured difference by that later period: most of it had already faded.",
+   "fix": "2022年から2025年には、約一時間後に使われたコインの数と、その直前や直後に使われたコインの数との差は、すでに大部分がなくなっていました。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 9,
+   "problem": "「確立できていないこと」 reads as something not yet established, rather than a heading about what cannot be concluded from this study’s evidence.",
+   "fix": "この研究からは結論づけられないこと"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "「誰がどれだけ待ったか」 adds the question of who waited to the stated limitation about how long anyone waited. 「この研究では言えません」 also changes the referent of “it” from the blockchain to the study, making that limitation sound specific to this analysis.",
+   "fix": "そのため、当時も今も、人がどれだけ待ったかはブロックチェーンからは分かりません。取引を記録したブロックから数えて六つのブロックで十分かどうかも、ブロックチェーンからは分かりません。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「[和訳]」 is a placeholder, not the required Japanese translation of the cited study title.",
+   "fix": "2026年12月21日付の研究 <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [ビットコインは一時間後に通常よりも頻繁に使われましたか。] に基づいています。"
+  }
+ ],
+ "could_not_verify": [
+  "The English description in segment 2 is cut off after “than just before o”. Segment 8 supports the translation’s 「その直前や直後」, but the exact ending of the English description was not supplied.",
+  "The Japanese title used on the linked study page was not supplied, so the proposed title in segment 13 could not be checked against that page."
+ ],
+ "responses": {
+  "F1": "rejected: 六承認 is the established term for six confirmations and the answer text explains it; wording preference and the title limit is tight",
+  "F2": "rejected: wording preference; the description follows the English and the 使われた wording is explained in the answer text",
+  "F3": "rejected: repeat of F1 on the same heading",
+  "F4": "rejected: wording preference; the definition follows the English 'waiting to be spent'",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "rejected: 誰がどれだけ待ったか and 研究では言えません follow 'how long anyone waited' and 'It does not say'; meaning preserved",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "6cb964498aec04846fffe01e479f2e2fee03f446153d831bc5559af374111ffd",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    8,
+    9,
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "8341fe2551cf4224a104385dbb9a3e3460e667f903c19d6d4869f206a7e6ad4d",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "cc3ad0b1642093cecd30eb2c1e0f9abcdd887a4c5629e5cafc10b518cc2f881c",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
+}

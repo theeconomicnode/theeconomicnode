@@ -1,0 +1,131 @@
+{
+ "page": "/questions/big-coins-move-faster/",
+ "lang": "ko",
+ "translation_sha256": "856dfae766a907014e55a1130a561d5dd32acc44bbc500dad5310b38aa8618e4",
+ "source_sha256": "edd1f848706aa275c994959e37d236b6088a11f7c40c10fd330cd53285e84da6",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50687,
+ "tokens_in": 11844,
+ "tokens_out": 4272,
+ "cost_usd": 0.0332,
+ "usage": {
+  "prompt_tokens": 11844,
+  "completion_tokens": 4272,
+  "total_tokens": 16116,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3184,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Korean needs to distinguish how often bitcoin moved from how quickly a transfer happened, and the standalone description must not complete a claim cut off in the supplied English.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “더 빨리 움직이나요?” can be read as asking whether transfers finish faster. The study compares how often bitcoin moved.",
+   "fix": "금액이 큰 비트코인 코인은 작은 코인보다 더 자주 옮겨집니까?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description leaves “지출되었습니다” open to the ordinary reading of money being spent on purchases. The gloss in the body does not travel with this text. The wording “100 비트코인 이상 코인” also does not clearly state that the threshold applies to the amount in each coin.",
+   "fix": "열두 해 동안, 코인(비트코인의 개별 조각) 하나에 100 비트코인 이상이 담긴 경우 그 비트코인의 지출 빈도는 가장 작은 코인에 담긴 비트코인의 지출 빈도의 약 39배였습니다. 여기서 ‘지출’은 비트코인이 옮겨졌다는 뜻이며, 반드시 지불을 뜻하지는 않습니다."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "The English ends at “Big coins still”. The Korean adds a complete finding, “그래도 큰 코인이 더 빨리 움직였습니다.” Segment 8 contains a similar sentence, but it does not establish what the missing description text says.",
+   "fix": "완전한 영어 원문을 확인하기 전에는 ‘격차는 최근 줄었습니다.’에서 설명을 끝냅니다."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“더 빨리 움직이나요?” can ask about the speed of an individual transfer rather than how often bitcoin moved.",
+   "fix": "금액이 큰 비트코인 코인은 작은 코인보다 더 자주 옮겨집니까?"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“격차는 최근 훨씬 작아졌습니다” places the narrowing in the recent period. The English says the gap observed in that period was much smaller, without specifying when the narrowing took place.",
+   "fix": "최근 기간에는 그 격차가 훨씬 작았습니다."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“큰 코인이 더 빨리 움직였습니다” can be read as a finding about transfer speed. Here “moved faster” sums up the difference in frequency just described.",
+   "fix": "그래도 금액이 큰 코인이 더 자주 옮겨졌습니다."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“확립하지 못한 것” suggests the study tried and failed to establish something. The heading marks what readers cannot conclude from the study, not a failed research objective.",
+   "fix": "이 연구만으로는 결론 내릴 수 없는 점"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“큰 보유자” does not clearly mean people who hold large amounts of bitcoin; it can suggest prominent or large-scale actors. That distinction matters because a coin’s size does not identify its holder.",
+   "fix": "금액이 큰 코인이 옮겨지는 것과 비트코인을 많이 보유한 사람이 비트코인을 지출하는 것은 같은 일이 아닙니다."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 13,
+   "problem": "The cited study title, “In 2014–25, big coins were spent more, but less so lately”, is left in English only. A citation to the project’s own page must also give the Korean title in square brackets.",
+   "fix": "2026년 12월 14일자 연구 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25년에 금액이 큰 비트코인 코인은 더 자주 지출됐지만, 최근에는 그 차이가 더 작았습니다]를 바탕으로 작성했습니다."
+  }
+ ],
+ "could_not_verify": [
+  "The intended ending of the English description in segment 2, which stops after “Big coins still”."
+ ],
+ "responses": {
+  "F1": "rejected: \"더 빨리 움직이나요?\" renders the English title \"move faster\"; the body defines it as how often coins are spent; wording preference",
+  "F2": "rejected: the English description is itself cut off at source (\"These la\"), and the 110-character limit leaves no room for the glosses; the body segment carries the explanation of coin and spend",
+  "F3": "rejected: the English description is itself cut off at source (\"Big coins still\"); the Korean body sentence mirrors the complete English in the body segment",
+  "F4": "rejected: duplicate of F1; \"더 빨리 움직이나요?\" renders the English heading",
+  "F5": "rejected: \"격차는 최근 훨씬 작아졌습니다\" renders \"The gap was much smaller lately\" and the study itself reports the gap narrowed; meaning preserved",
+  "F6": "rejected: \"큰 코인이 더 빨리 움직였습니다\" renders \"Big coins still moved faster\" right after the frequency sentence; wording preference",
+  "F7": "rejected: \"확립하지 못한 것\" renders the English heading \"What it does not establish\", used the same way on every answer page; wording preference",
+  "F8": "rejected: \"큰 보유자\" renders \"big holders\" as in the English; meaning preserved",
+  "F9": "rejected: a Korean gloss in brackets would repeat 2014–25, which the English segment carries once (number check fails)"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "9bdcd2ec1824ec2a10a34a7fdb509c9e27a9eb908ae4a83e44eb33edf8a66946",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "23d1fd400fb6d3829fbbc2ed5fd071740d9a6681595a62ee19a628f1916b67b7",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
+}

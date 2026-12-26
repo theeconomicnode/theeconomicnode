@@ -2588,6 +2588,76 @@
     "how": "Full text, read for the final literature comparison of our study of fees by coin size.",
     "date": "2026-12-21"
    }
+  },
+  {
+   "id": "perez-sola-2019-another-coin-bites-the-dust",
+   "authors": [
+    "Sergi Pérez-Solà",
+    "Sergi Delgado-Segura",
+    "Guillermo Navarro-Arribas",
+    "Jordi Herrera-Joancomartí"
+   ],
+   "title": "Another coin bites the dust: an analysis of dust in UTXO-based cryptocurrencies",
+   "year": 2019,
+   "venue": "Royal Society Open Science",
+   "kind": "journal article",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6366196/",
+   "aliases": [
+    "Pérez-Solà, Delgado-Segura, Navarro-Arribas and Herrera-Joancomartí (2019), Another coin bites the dust: an analysis of dust in UTXO-based cryptocurrencies, Royal Society Open Science",
+    "Pérez-Solà and co-authors (2019)"
+   ],
+   "topics": [
+    "fees",
+    "holding"
+   ],
+   "related_studies": [
+    "would-new-bitcoin-signatures-cost-more-than-small-coins-hold"
+   ],
+   "note": {
+    "finding": "Dust, outputs that cost more to spend than they hold, depends on the fee rate and the size of the input; over half of coins were dust at about 116 sat/B, holding about 0.01% of supply.",
+    "method": "Counting unspent outputs whose value is below the cost of spending them, at a range of fee rates and input sizes.",
+    "data": "Bitcoin unspent outputs at one block in February 2018, about 60 million coins.",
+    "evidence": "One snapshot before Taproot and before post-quantum signatures; it prices spending by input size, as we do, but does not cover bigger signatures."
+   },
+   "read": {
+    "how": "Full text (PMC), read for the prior-research check of our study of new signature costs.",
+    "date": "2026-12-11"
+   }
+  },
+  {
+   "id": "pont-2024-downtime-bitcoin-quantum-safety",
+   "authors": [
+    "Jamie J. Pont",
+    "Joseph J. Kearney",
+    "Jack Moyler",
+    "Carlos A. Perez-Delgado"
+   ],
+   "title": "Downtime Required for Bitcoin Quantum-Safety",
+   "year": 2024,
+   "venue": "arXiv 2410.16965",
+   "kind": "preprint",
+   "url": "https://arxiv.org/abs/2410.16965",
+   "aliases": [
+    "Pont, Kearney, Moyler and Perez-Delgado (2024), Downtime Required for Bitcoin Quantum-Safety, arXiv 2410.16965",
+    "Pont and co-authors (2024)"
+   ],
+   "topics": [
+    "mining",
+    "institutions"
+   ],
+   "related_studies": [
+    "would-new-bitcoin-signatures-cost-more-than-small-coins-hold"
+   ],
+   "note": {
+    "finding": "Moving every vulnerable coin to a quantum-safe type needs at least about 76 days of full blocks, longer if only part of block space is used.",
+    "method": "A lower-bound calculation of the transactions and block capacity needed for the transition.",
+    "data": "The Bitcoin unspent-output set and block capacity as of 2024.",
+    "evidence": "A deliberately optimistic lower bound; it counts time, not fees, and does not split cost by coin size."
+   },
+   "read": {
+    "how": "Full text (arXiv HTML, version 1), read for the prior-research check of our study of new signature costs.",
+    "date": "2026-12-22"
+   }
   }
  ],
  "not_included": [
@@ -2718,6 +2788,26 @@
    "aliases": [
     "Swambo (2022), Evolving Bitcoin Custody, PhD thesis, King's College London"
    ]
+  },
+  {
+   "id": "galaxy-research-2026-post-quantum-migration",
+   "authors": [
+    "Galaxy Research"
+   ],
+   "title": "Post-quantum migration of Bitcoin: block space and time (analysis, December 2026)",
+   "year": 2026,
+   "venue": "Galaxy Research (thread on X; read through a press summary)",
+   "kind": "report",
+   "url": "https://pro.edgex.exchange/en-US/news/article/bitcoin-post-quantum-migration-galaxy-research",
+   "aliases": [
+    "Galaxy Research (December 2026), analysis of a post-quantum migration of Bitcoin (read through a press summary)",
+    "Galaxy Research"
+   ],
+   "topics": [
+    "mining",
+    "institutions"
+   ],
+   "reason": "The primary source is a thread on X that could not be fetched; its figures were read in four press reproductions, so the work is credited but not assessed."
   }
  ],
  "exclude": [

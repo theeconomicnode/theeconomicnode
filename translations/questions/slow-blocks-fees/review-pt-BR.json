@@ -1,0 +1,90 @@
+{
+ "page": "/questions/slow-blocks-fees/",
+ "lang": "pt-BR",
+ "translation_sha256": "4d2b374e857efc1eb8f3b16f71e5787abc8d300e9671999561777cbb4a294dda",
+ "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 50871,
+ "tokens_in": 11876,
+ "tokens_out": 2869,
+ "cost_usd": 0.0262,
+ "usage": {
+  "prompt_tokens": 11876,
+  "completion_tokens": 2869,
+  "total_tokens": 14745,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2269,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "A tradução pode ser publicada como tradução identificada somente após as correções abaixo. Os títulos devem deixar claro que a pergunta é sobre a frequência de produção dos blocos, e a descrição deve preservar a limitação do estudo sobre o motivo do padrão observado.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "Isolada como título, a expressão “os blocos estão lentos” pode sugerir que cada bloco demora mais para ser processado. A pergunta é sobre o que acontece quando os blocos são produzidos com menos frequência.",
+   "fix": "As taxas do Bitcoin sobem quando os blocos são produzidos com menos frequência?"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Não sabemos dizer por quê” expressa desconhecimento no presente. “We could not settle why” informa que a análise não conseguiu determinar o motivo do padrão observado.",
+   "fix": "Não conseguimos determinar o motivo."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Os blocos estão lentos” pode ser entendido como lentidão no processamento de cada bloco, em vez de menor frequência de produção de blocos.",
+   "fix": "As taxas do Bitcoin sobem quando os blocos são produzidos com menos frequência?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Uma peça de bitcoin” não deixa claro que se trata de uma porção separada, e “ser gasta” não traz a explicação exigida no primeiro uso. O leitor pode entender que a moeda está à espera de ser usada em uma compra, quando o termo indica apenas movimentação.",
+   "fix": "Uma moeda é uma porção separada de bitcoin que ainda não foi gasta (aqui, gastar significa mover, não necessariamente fazer um pagamento)."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Tenham retido espaço nos blocos” pode sugerir que os mineradores reservaram espaço para uso próprio. O inglês diz que o estudo não pode descartar que eles tenham deixado de disponibilizar parte desse espaço.",
+   "fix": "O estudo não pode descartar que alguns mineradores tenham deixado de disponibilizar parte do espaço nos blocos."
+  }
+ ],
+ "could_not_verify": [
+  "Não foi possível verificar se o título em português entre colchetes no segmento 13 coincide com o título da versão traduzida do estudo citado, caso ela exista."
+ ],
+ "responses": {
+  "F1": "rejected: \"os blocos estão lentos\" mirrors the study's own English title \"when blocks are slow\", which the page body defines as fewer blocks; the title is near the 62 limit.",
+  "F3": "rejected: repeat of F1 on the page heading.",
+  "F4": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English definition; wording preference.",
+  "F5": "rejected: \"não consegue excluir que alguns mineradores tenham retido espaço\" mirrors \"cannot rule out that some miners held back space\"; the hedge is kept and no intent is claimed.",
+  "F2": "fixed: text edited 2026-12-25 (\"não pudemos apurar por quê\" says the analysis could not settle why, as in the English \"We could not settle why\"); the edited segment goes to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "cb3e49d3d205753e968459d32949891e0f1a77a66c17ce0b16137709721ffaae",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}
