@@ -3130,7 +3130,7 @@ def serve_versions():
             # Same page layout as current studies (founder, Dec 14, 2026: "on all languages, past and future studies"):
             # navigation only, the kept text is unchanged. No earlier-versions line at the top; one slim Contents bar.
             doc = re.sub(r'(?:<!--en-only-->)?<(p|details) class="earlier-versions[^"]*">.*?</\1>(?:<!--/en-only-->)?', '', doc, flags=re.S)
-            # A kept version never carries today's "Next question" box (it belongs to the live page).
+            # Kept versions saved before Dec 26, 2026 still hold the removed in-article sign-up box; no page shows it now.
             doc = re.sub(r'<!--en-only--><aside class="follow-box mid".*?</aside><!--/en-only-->\n?', '', doc, flags=re.S)
             doc = add_kept_citation(add_who_answers(compact_top(doc), s), s, v, str(s.get('date') or '')[:4] or str(dt.date.today().year))
             open(f, 'w', encoding='utf-8').write(doc)
@@ -3172,7 +3172,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = add_mid_box(add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj), s['slug'])
+                new = add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj)
                 new = regroup_layers(layer_contents(new), s)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
@@ -3239,9 +3239,6 @@ def localize_release_notes():
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
 TOPBAR_CSS = ('<style>nav.layers,.use-bar:not(.use-end){display:none}'
-              '.follow-box.mid{margin:26px 0}.follow-box .nq{font-size:1.15em;font-weight:600;margin:4px 0 10px}'
-              '.guess{margin:0 0 12px}.guess-ask{margin:0 0 6px}.guess button{font:500 15px/1 var(--sans);padding:10px 14px;margin:0 6px 6px 0;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink);cursor:pointer}'
-              '.guess button[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.guess[data-done] button{cursor:default}'
               '.topbar{position:relative;font-family:var(--sans);'
               'font-size:14px;margin:18px 0 26px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}'
               '.topbar summary{cursor:pointer;color:var(--acc);font-weight:600;width:max-content}.topbar details,.topbar summary{margin:0;padding:0}.topbar summary,.topbar .acts{line-height:24px}.topbar .acts{position:absolute;right:0;top:-2px}'
@@ -3358,88 +3355,6 @@ def add_check_claim(doc, entry, sj=None):
     if 'id="check-claim"' in doc: return doc
     m = re.search(r'<details class="layer" id="materials">.*?<h2 class="vh">.*?</h2>', doc, re.S)
     return doc if not m else doc[:m.end()] + check_claim_block(entry, sj) + doc[m.end():]
-
-def next_question(slug=None):
-    """The next booked release with a reader question, other than the page's own study (on its release day a study is
-    live and still booked): {slug, title, date, question, guess} or None. The question only: a booked study's result
-    is never shown or hinted at before its page is live."""
-    return next((r for r in CHARTBOOK.releases(ROOT) if r.get('question') and r['slug'] != slug), None)
-
-MID_BOX_JS = ("<script>(function(){function gc(p){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:p,event:true})}catch(e){}}"
-              "document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-guess]');if(!b)return;"
-              "var w=b.closest('.guess');if(!w||w.getAttribute('data-done'))return;w.setAttribute('data-done','1');b.setAttribute('aria-pressed','true');"
-              "gc('guess-'+w.getAttribute('data-q')+'-'+b.getAttribute('data-guess'));var d=w.querySelector('.guess-done');if(d)d.hidden=false})})()</script>")
-
-def mid_box(slug):
-    """The sign-up box inside the article, after "What this means for you" (return, sign-up and trust audit, founder
-    approval Dec 20, 2026: 1 of 12 simulated newcomers reached the box at the end of the page, 8 to 10 of 12 reach it
-    here). It offers the next booked study's question, never its result; with none booked it repeats the email promise.
-    A question whose booking carries two `guess` answers gets two buttons (four-week trial) once site.json
-    newsletter.box_events is on: a tap is counted as a no-cookie event named after the question and the answer, and
-    nothing about the reader is stored. The switch stays off until the Privacy page says such taps are counted. No share
-    of other readers' guesses is shown. Sign-ups from this box are told apart by the form's utm_campaign, which ends in
-    #mid. English page only; the box at the end of the page stays for every language."""
-    nl = S.get('newsletter') or {}
-    if not nl.get('buttondown_username'): return ''
-    e = html.escape; q = next_question(slug)
-    if q:
-        when = f'{q["date"].strftime("%A")}, {CHARTBOOK.long_date(q["date"])}'
-        g = [str(x).strip() for x in (q.get('guess') or []) if str(x).strip()]
-        guess = ('' if len(g) != 2 or not nl.get('box_events') else
-                 f'<div class="guess" data-q="{e(q["slug"])}"><p class="guess-ask">Take a guess:</p>'
-                 + ''.join(f'<button type="button" data-guess="{k + 1}" aria-pressed="false">{e(t)}</button> ' for k, t in enumerate(g))
-                 + f'<p class="guess-done" role="status" hidden>Noted. The answer is out on {e(when)}.</p></div>')
-        body = (f'<h2>Next question</h2><p class="nq">{e(q["question"])}</p>{guess}'
-                f'<p>The answer is out on {e(when)}, with one chart and what it can\'t tell us. Get it by email:</p>')
-    else:
-        body = '<h2>Get the next finding</h2>'
-    # The form without its nested English-only markers (a nested pair would end this block early). The form's own last
-    # line carries the one email promise.
-    form = subscribe_form(f'/research/{slug}/#mid', 'sub-email-mid').replace('<!--en-only-->', '').replace('<!--/en-only-->', '')
-    return ('<!--en-only--><aside class="follow-box mid" aria-label="Get the next finding" data-audio="skip">' + body
-            + form + (MID_BOX_JS if 'data-guess' in body else '')
-            + '</aside><!--/en-only-->\n')
-
-MID_BOX_AFTER = re.compile(r'<h2\b(?:[^>]*\bid="s-what-this-means-for-you"[^>]*>|[^>]*>\s*What this means for you\s*</h2>)')
-MID_BOX_STOPS = ('<nav class="related"', '<nav class="connections"', '<nav class="where-next"', '<aside', '<!--en-only-->')
-
-def add_mid_box(doc, slug):
-    """Places the box where "What this means for you" ends: before the next figure or heading of the article, or, when
-    that section is the article's last, where the article ends. Never inside a block build.py added after the article
-    (related research, the end box, an English-only block) and never inside a fold-out layer. Once; a page without
-    that section keeps only the box at the end."""
-    if 'class="follow-box mid"' in doc: return doc
-    m = MID_BOX_AFTER.search(doc)
-    if not m: return doc
-    end = doc.find('<details class="layer"', m.end())
-    if end < 0: return doc
-    stop = min([i for i in (doc.find(k, m.end()) for k in MID_BOX_STOPS) if 0 <= i < end] or [end])
-    nxt = re.search(r'<(?:figure|h2)[ >]', doc[m.end():stop])
-    box = mid_box(slug)
-    if not box: return doc
-    i = m.end() + nxt.start() if nxt else stop
-    return doc[:i] + box + doc[i:]
-
-def mid_box_missing(doc):
-    """build.py --check: a study page that has the section but got no box (advisory)."""
-    return bool(MID_BOX_AFTER.search(doc)) and 'class="follow-box mid"' not in doc
-
-def next_question_warnings():
-    """build.py --check: a booked release with no reader question leaves the box inside every article without its
-    "Next question"; a `guess` that is not exactly two answers shows no buttons. Advisory."""
-    out = []
-    for k, r in enumerate(CHARTBOOK.releases(ROOT)):
-        if k == 0 and not r.get('question'):
-            out.append(f'next booked release {r["slug"]} has no reader question: the sign-up box inside each article falls back to '
-                       '"Get the next finding" (release_slot.py assign --question, or reader_question in its study.json)')
-        if r.get('guess') and len([x for x in r['guess'] if str(x).strip()]) != 2:
-            out.append(f'booked release {r["slug"]}: guess needs exactly two short answers; no buttons are shown')
-    if (S.get('newsletter') or {}).get('buttondown_username'):
-        for s in REG['studies']:
-            f = os.path.join(DIST, 'research', s['slug'], 'index.html')
-            if s.get('published') and kind_of(s) == 'study' and os.path.isfile(f) and mid_box_missing(open(f, encoding='utf-8').read()):
-                out.append(f'{s["slug"]}: has "What this means for you" but no sign-up box inside the article')
-    return out
 
 def disclosure():
     """The funding and interests sentence (site.json study_disclosure; founder, Dec 20, 2026: the sentence already live
@@ -4736,7 +4651,7 @@ def check():
         print(f'WARNING: newcomer comprehension could not be collected ({type(e).__name__}: {e})')
     for pth in comprehension_coverage.uncovered(ROOT):   # a public text source no collector reads cannot ship unread
         bad.append(f'{pth}: public text source not covered by the newcomer-comprehension gate (tools/comprehension_coverage.py)')
-    for w in guide_example_warnings() + next_question_warnings() + discovery_warnings(): print('WARNING: ' + w)
+    for w in guide_example_warnings() + discovery_warnings(): print('WARNING: ' + w)
     print('Check passed' if not bad else 'Check FAILED:\n  ' + '\n  '.join(bad))
     if S['pending']: print('Pending settings:\n  ' + '\n  '.join(S['pending']))
     return not bad

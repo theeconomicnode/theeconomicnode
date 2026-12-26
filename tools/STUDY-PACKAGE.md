@@ -73,7 +73,7 @@ Materials open without an account: build.py hosts every package file on the site
 
 ### What build.py adds to every study page (return, sign-up and trust audit, founder approval December 20, 2026)
 
-Do not write these by hand in a study's index.html, and do not put them in the signed package: build.py adds them to the English page at build time. A sign-up box where "What this means for you" ends with the next booked study's reader question, and "Who answers for this study" as the first block of "Research materials, code and data". The box needs the section heading "What this means for you" and a chart or heading after it. Rules and test results: `distribution/READING-ORDER.md`, "Coming back and signing up". Test: `python3 -m unittest tools/test_return_levers.py`.
+Do not write these by hand in a study's index.html, and do not put them in the signed package: build.py adds them to the English page at build time. "Who answers for this study" as the first block of "Research materials, code and data". The sign-up box inside the article was removed on December 26, 2026; the one box at the end of the page stays. Rules and test results: `distribution/READING-ORDER.md`, "Coming back and signing up". Test: `python3 -m unittest tools/test_return_levers.py`.
 
 ## Chart rhythm
 

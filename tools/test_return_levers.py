@@ -50,93 +50,11 @@ class WhoAnswers(unittest.TestCase):
         self.assertEqual(build.add_who_answers('<main><h1>x</h1></main>', ENTRY, {}), '<main><h1>x</h1></main>')
 
 
-class MidBox(unittest.TestCase):
-    def test_box_sits_where_the_section_ends_once(self):
-        with booked(NEXT), setting():
-            out = build.add_mid_box(PAGE, 'this-study')
-            i = out.index('class="follow-box mid"')
-            self.assertLess(out.index('<p>c</p>'), i); self.assertLess(i, out.index('<figure>'))
-            self.assertIn('Is a &lt; b?', out)
-            self.assertIn('Monday, January 4, 2027', out)
-            self.assertIn('value="/research/this-study/#mid"', out)
-            self.assertEqual(build.add_mid_box(out, 'this-study'), out)
-
-    def test_box_is_one_english_only_block(self):
-        with booked(NEXT), setting():
-            b = build.mid_box('this-study').strip()
-        self.assertEqual((b.count('<!--en-only-->'), b.count('<!--/en-only-->')), (1, 1))   # a nested pair would end the block early
-        self.assertTrue(b.startswith('<!--en-only-->') and b.endswith('<!--/en-only-->'))
-
-    def test_every_form_ends_with_the_one_email_promise(self):
-        with setting(email_promise='One promise only.'):
-            for box in (build.subscribe_form(), build.follow_box("x"), build.home_signup()):
-                self.assertEqual(box.count('One promise only. Unsubscribe in one click.'), 1)
-                self.assertNotIn('One email a week', box)
-
-    def test_uses_the_one_email_promise(self):
-        with booked(NEXT), setting(email_promise='One promise only.'):
-            b = build.mid_box('this-study')
-            self.assertIn('<p class="muted">One promise only. Unsubscribe in one click.', b)
-            self.assertNotIn('One email a week', b)
-
-    def test_guess_buttons_only_with_the_switch_and_two_answers(self):
-        with booked(NEXT), setting(box_events=False):
-            self.assertNotIn('data-guess', build.mid_box('this-study'))
-        with booked(NEXT), setting(box_events=True):
-            b = build.mid_box('this-study')
-            self.assertEqual(b.count('<button type="button" data-guess='), 2); self.assertIn('goatcounter', b)
-        with booked({**NEXT, 'guess': ['Yes', 'No', 'Maybe']}), setting(box_events=True):
-            self.assertNotIn('data-guess', build.mid_box('this-study'))
-
-    def test_never_offers_the_page_its_own_question_and_falls_back(self):
-        for rel in ((NEXT,), ()):
-            with booked(*rel), setting():
-                b = build.mid_box('next-study')
-                self.assertIn('Get the next finding</h2>', b); self.assertNotIn('Next question', b)
-
-    def test_checked_by_says_the_negative_only_while_true(self):
-        self.assertIn('No outside human expert has reviewed it', build.who_answers_block(ENTRY, {'reviews': [{'model': 'm'}]}))
-        b = build.who_answers_block(ENTRY, {'reviews': [{'human': True}]})
-        self.assertNotIn('No outside human expert', b); self.assertIn('AI review is not peer review', b)
-
-    def test_last_section_box_stays_in_the_article_and_out_of_other_blocks(self):
-        p = PAGE.replace('<figure><img src="x.png" alt=""></figure><h2 id="s-next">Next</h2></div>',
-                         '</div><!--en-only--><p>x</p><!--/en-only--><nav class="related"><h2>Related</h2></nav>')
-        with booked(NEXT), setting():
-            out = build.add_mid_box(p, 'this-study')
-        i = out.index('class="follow-box mid"')
-        self.assertLess(out.index('<p>c</p>'), i); self.assertLess(i, out.index('<p>x</p>'))
-        self.assertLess(out.index('</aside><!--/en-only-->'), out.index('<!--en-only--><p>x</p>'))   # not nested
-
-    def test_heading_without_the_id_still_gets_the_box(self):
-        p = PAGE.replace('<h2 id="s-what-this-means-for-you">', '<h2 class="x">')
-        with booked(NEXT), setting():
-            self.assertIn('class="follow-box mid"', build.add_mid_box(p, 'this-study'))
-            self.assertTrue(build.mid_box_missing(p)); self.assertFalse(build.mid_box_missing(build.add_mid_box(p, 'this-study')))
-
-    def test_own_release_day_page_offers_the_one_after(self):
-        later = {**NEXT, 'slug': 'later', 'question': 'And then?', 'guess': []}
-        with booked(NEXT, later), setting():
-            self.assertIn('And then?', build.mid_box('next-study'))
-
-    def test_page_without_the_section_keeps_only_the_end_box(self):
-        p = PAGE.replace('<h2 id="s-what-this-means-for-you">What this means for you</h2>', '<h2 id="s-other">Other</h2>')
-        with booked(NEXT), setting():
-            self.assertEqual(build.add_mid_box(p, 'this-study'), p)
-
-    def test_no_newsletter_no_box(self):
-        with booked(NEXT), mock.patch.dict(build.S, {'newsletter': {}}):
-            self.assertEqual(build.add_mid_box(PAGE, 'this-study'), PAGE)
-
-
-class Warnings(unittest.TestCase):
-    def test_next_booking_without_a_question_warns(self):
-        with booked({**NEXT, 'question': '', 'guess': []}):
-            self.assertEqual(len(build.next_question_warnings()), 1)
-        with booked(NEXT):
-            self.assertEqual(build.next_question_warnings(), [])
-        with booked({**NEXT, 'guess': ['Only one']}):
-            self.assertEqual(len(build.next_question_warnings()), 1)
+class MidBoxRemoved(unittest.TestCase):
+    def test_no_box_inside_the_article(self):
+        # founder, Dec 26, 2026: the sign-up box inside the article is gone; only the box at the end stays
+        self.assertFalse(hasattr(build, 'add_mid_box'))
+        self.assertFalse(hasattr(build, 'mid_box'))
 
 
 class Queue(unittest.TestCase):
