@@ -1,0 +1,207 @@
+{
+ "page": "/methods/",
+ "lang": "es",
+ "translation_sha256": "40a6754250779b485e5eb5261eeb62fc485fb950cf27fe9c402283d40958c25d",
+ "source_sha256": "0e351ae55769965570f3d2fdfbbdb4f284516a539fe5a783d5a3843e4ffa80bf",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-26",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 76768,
+ "tokens_in": 17853,
+ "tokens_out": 8886,
+ "cost_usd": 0.0623,
+ "usage": {
+  "prompt_tokens": 17853,
+  "completion_tokens": 8886,
+  "total_tokens": 26739,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6215,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation drops a publication commitment from the standalone description, overstates the independence of the AI reviewers, and obscures what Bitcoin timestamps and coin movements can establish.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "«Publicamos datos, código y correcciones» omits criticisms. «La IA intenta romperla» also replaces the AI reviewers with generic AI and leaves their role unclear in a standalone description.",
+   "fix": "Cómo ponemos a prueba los hallazgos sobre Bitcoin: dejamos cada prueba por escrito y la sellamos en el tiempo; revisores de IA intentan encontrarle fallas, y publicamos datos, código, críticas y correcciones."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "«Se registró una prueba de ese plan» can mean that a test of the plan was recorded. The English distinguishes the test from the timestamped evidence that the plan existed.",
+   "fix": "Cada estudio indica si, antes de la ejecución, también quedó registrada en el registro público de Bitcoin una constancia de que ese plan ya existía (un «sello de tiempo»)."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "«Revisores independientes» makes a stronger claim than «separate reviewers». «Romperla» and «romper cada estudio» also obscure that the reviewers are trying to find flaws.",
+   "fix": "<b>Otros intentan encontrar fallas en el estudio.</b> Otros revisores, que son modelos de IA y no personas, intentan encontrar fallas en cada estudio. Publicamos sus críticas y nuestras respuestas junto con el estudio."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "Both linked captions give only the Spanish wording. References to the project's own pages must retain the English title and add the Spanish translation in brackets.",
+   "fix": "¿Quiere un ejemplo? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests before looking at the results</a> [Por qué sellamos en el tiempo nuestras pruebas antes de ver los resultados]. ¿Quiere probarlo? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Check our results yourself, on your own computer</a> [Compruebe nuestros resultados usted mismo, en su propia computadora]."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 12,
+   "problem": "«Registrar en Bitcoin una prueba del plan» blurs the distinction between writing down the test and recording evidence that the plan existed.",
+   "fix": "<b>Escribir la prueba antes de ejecutarla</b> y dejar en Bitcoin constancia de la existencia del plan."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Someterla a desafío y reconstruirla» obscures that this stage calls for having the work challenged and rebuilt. «Intentan romperla» does not clearly describe the reviewers' search for flaws.",
+   "fix": "<b>Hacer que se ponga a prueba y se reconstruya.</b> Revisores de IA intentan encontrarle fallas; publicamos sus críticas y nuestras respuestas, y cada gráfico se reconstruye a partir de los datos publicados."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 19,
+   "problem": "«Como esperamos» can be read as «as we expect», whereas the English contrasts what Bitcoin's economy does with what the researchers would like it to do.",
+   "fix": "Preguntamos cómo se comporta la economía de Bitcoin, no si se comporta como quisiéramos."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 20,
+   "problem": "«Un patrón puede ser muy improbable por azar» does not clearly say what is unlikely: that chance accounts for the pattern, not simply that the pattern is rare.",
+   "fix": "Puede ser muy improbable que un patrón se deba al azar y, aun así, ese patrón puede ser demasiado pequeño para cambiar el panorama económico."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 22,
+   "problem": "In «cada página de estudio explica qué comprobaciones recibió y en qué se queda corta», the feminine «corta» makes the page, rather than the study, the thing that falls short of the current process.",
+   "fix": "La página de cada estudio explica qué comprobaciones se hicieron en ese estudio y en qué aspectos el estudio no cumple con el proceso actual."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 23,
+   "problem": "«Desafío» reads like a general challenge or task, rather than the named step of contesting the proposed research question. The glossary term is «impugnación».",
+   "fix": "<b>Impugnación.</b>"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 24,
+   "problem": "In «Que exista un trabajo parecido […] decide si ampliamos, actualizamos, profundizamos o nos diferenciamos de él», the existence of related work appears to determine the contribution. In English, the related work itself guides that decision.",
+   "fix": "Que exista un trabajo parecido no es motivo para descartar un estudio útil. Ese trabajo orienta la decisión de ampliarlo, actualizarlo, profundizar en él o distinguir nuestro estudio de él."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "«Existía en esa fecha» does not clearly preserve the cutoff in «existed by that date»: the timestamp verifies that the plan already existed by then.",
+   "fix": "Así, cualquiera puede verificar que el plan ya existía para esa fecha, antes de que se obtuvieran los resultados."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 26,
+   "problem": "«Comprobación fijada de antemano» does not use the fixed term for the result category that the disclosure distinguishes from confirmation on fresh data.",
+   "fix": "Entonces el resultado es una comprobación preespecificada sobre datos ya explorados, no una confirmación con datos nuevos."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 28,
+   "problem": "«Repetimos cada hallazgo» suggests that the finding is reproduced. The English says the analysis is rerun under alternative choices; the finding may hold, weaken or fail.",
+   "fix": "Volvemos a poner a prueba cada hallazgo con las demás opciones razonables que podríamos haber elegido: otro período, otra muestra, otra medición, otra forma de sumar los datos u otra forma de tratar los datos que faltan."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 30,
+   "problem": "«Desafío por revisores independientes» overstates the separation of the reviewers as independence and does not use the glossary term for a challenge to the research. The body specifies the actual separation: the model is from another developer.",
+   "fix": "<b>Impugnación por parte de otros revisores.</b>"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 31,
+   "problem": "«Cada crítica recibe respuesta: se corrige» reads as if the criticism itself is corrected, rather than the problem it identifies.",
+   "fix": "Respondemos a cada crítica: corregimos el problema que señala, rechazamos la crítica explicando por qué o incorporamos lo señalado como limitación."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "«Una persona que se mueve» and «personas que cambian de manos» obscure the limitation illustrated by transfers between one owner's wallets: coin movement does not establish a change of owner. The first use of «moneda» lacks the bitcoin-piece gloss, «se gastan» lacks the movement-not-payment gloss, and the translated title does not identify the pieces as «monedas de bitcoin».",
+   "fix": "<b>Que se mueva una moneda de bitcoin (una porción separada de bitcoin, de cualquier tamaño) no implica necesariamente un cambio de propietario.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [En la red Bitcoin, las monedas de bitcoin de mayor importe se mueven más rápido, pero la brecha se ha reducido] cuenta con qué frecuencia se gastan las monedas (es decir, se mueven, no necesariamente como parte de un pago). Una moneda también puede moverse entre las billeteras de un mismo propietario, así que el estudio informa sobre movimientos de monedas, no sobre cambios de propietario."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 43,
+   "problem": "«Registro público» omits the fixed term «registro contable» in the definition of what Bitcoin's ledger records. A public record need not be a ledger.",
+   "fix": "El registro contable público de Bitcoin anota <b>salidas</b>:"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 45,
+   "problem": "«Registro público de Bitcoin» does not name the ledger with the glossary term in the label definition that specifies where direct observations come from.",
+   "fix": "<b>Datos del nodo:</b> observados directamente en el registro contable público de Bitcoin o en su protocolo, como el momento en que llegó un bloque."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 47,
+   "problem": "«Fuera del registro» does not identify the ledger that defines what counts as external evidence.",
+   "fix": "<b>Conjunto de datos externo:</b> evidencia que no procede del registro contable de Bitcoin, como una serie de precios."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 51,
+   "problem": "«Un desafío a un resultado anterior» can read as trying to surpass the result, rather than disputing it as a type of research contribution.",
+   "fix": "una impugnación de un resultado anterior"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 59,
+   "problem": "«Una nueva literatura» can suggest that a whole new body of research is needed to trigger a version change. Individual relevant new work can also bear on the interpretation.",
+   "fix": "Un estudio recibe una <b>nueva versión</b> cuando cambia un hallazgo, una cifra publicada, un gráfico o la interpretación, o cuando hay nuevos trabajos que inciden en la interpretación."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 62,
+   "problem": "«Cuestionar nuestra investigación» reads as a generic invitation to question it rather than naming the linked process for submitting a research challenge. The glossary uses «impugnación» for that process.",
+   "fix": "y <a href=\"/challenge/\">presentar una impugnación a nuestra investigación</a> cuando algo parezca erróneo o incompleto."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 66,
+   "problem": "«Consulte cuestione nuestra investigación» joins two imperatives without identifying what the reader should consult, and it does not name the research challenge process.",
+   "fix": "Queremos saberlo. Consulte <a href=\"/challenge/\">cómo impugnar nuestra investigación</a>."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the English link captions in segment 8 are the exact titles displayed on the two linked methods pages; those pages were not supplied.",
+  "Whether «Qué añade a trabajos anteriores» in segment 51 exactly matches the heading used on the Spanish study pages; those headings were not supplied."
+ ],
+ "responses": {}
+}
