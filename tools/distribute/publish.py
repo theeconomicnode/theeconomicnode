@@ -206,11 +206,11 @@ def main(argv):
     ok &= publish_profile(state, dry, enabled)
 
     last_mirror = mirror_last_sent(state)
-    last_sent = platform_last_sent(state)
     # Deleted posts (distribution/retract.toml) are never sent again, not even to a mirror that was switched on later
     # (founder, Dec 16, 2026: delete and redo; the old text must never go out).
     import retract
     retracted = {e['id'] for e in retract.entries() if e.get('id')}
+    last_sent = platform_last_sent(state, skip=retracted)
     released = voice_released()
     for post in sorted(posts, key=lambda p: str(p.scheduled)):
         if post.id in retracted:
@@ -312,8 +312,8 @@ def main(argv):
                 continue
             if p in q.MIRRORS:
                 last_mirror[p] = now
-            else:
-                last_sent[p] = now      # also in a dry run, so it shows what one real run would send
+            elif dry:
+                last_sent[p] = now      # so a dry run shows what one real run would send
             if dry:
                 log(f'[{post.id}] {p}: would send {len(parts)} part(s)')
                 continue
@@ -321,7 +321,8 @@ def main(argv):
             try:
                 fetch_release_video(post)
                 sent = P.PUBLISHERS[p](post, parts)
-                state.put(post.id, p, {'status': 'posted', 'urls': [x['url'] for x in sent],
+                last_sent[p] = now      # only once something really went out: a failed send holds nothing back
+                state.put(post.id, p, {'status': 'posted', 'urls': [x['url'] for x in sent], 'sent_at': now.isoformat(timespec='seconds'),
                                        'ids': [x['id'] for x in sent], 'labels': post.labels,
                                        'scheduled': post.scheduled.isoformat(), 'kind': post.kind,
                                        **({'thumbnail': sent[0]['thumbnail']} if 'thumbnail' in sent[0] else {})})
@@ -334,7 +335,8 @@ def main(argv):
                     except Exception as e:      # the post stands; a pin that failed is retried by hand
                         log(f'::error title=Pin failed::[{post.id}] {p}: {type(e).__name__}: {e}')
             except P.Partial as e:
-                state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent],
+                last_sent[p] = now
+                state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent], 'sent_at': now.isoformat(timespec='seconds'),
                                        'ids': [x['id'] for x in e.sent], 'labels': post.labels,
                                        'scheduled': post.scheduled.isoformat(), 'kind': post.kind, 'error': e.error})
                 log(f'[{post.id}] {p}: PARTIAL, {len(e.sent)} of {len(parts)} parts out; not retried. {e.error}')
@@ -378,16 +380,19 @@ def mirror_last_sent(state):
     return last
 
 
-def platform_last_sent(state):
-    """{platform: time its latest post went out} for the platforms that are not mirrors, from the state records. The
-    'profile' record (bio and pin updates) is not a post and does not count."""
+def platform_last_sent(state, skip=()):
+    """{platform: time its latest post went out} for the platforms that are not mirrors, from the state records. Posts
+    in skip (deleted ones: their replacement must not wait for them) do not count."""
     last = {}
     root = os.path.join(state.root, 'posts')
     for pid in (os.listdir(root) if os.path.isdir(root) else []):
+        if pid in skip:
+            continue
         for p in q.PLATFORMS:
             rec = state.get(pid, p)
-            if rec and rec.get('status') in ('posted', 'partial') and rec.get('recorded_at'):
-                t = dt.datetime.fromisoformat(rec['recorded_at'])
+            when = rec and (rec.get('sent_at') or rec.get('recorded_at'))   # sent_at since Dec 26, 2026: a later pin does not move it
+            if rec and rec.get('status') in ('posted', 'partial') and when:
+                t = dt.datetime.fromisoformat(when)
                 if p not in last or t > last[p]:
                     last[p] = t
     return last

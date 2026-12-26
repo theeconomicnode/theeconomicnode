@@ -330,6 +330,21 @@ text = "t"
         self.run_publish(env)
         self.assertEqual(self.sent, [('second', 'bluesky')])
 
+    def test_a_failed_send_or_a_pin_holds_no_other_post_back(self):
+        due = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        write_post(self.queue, 'second', f'id = "second"\nkind = "announcement"\nscheduled = {due}\n'
+                   'platforms = ["bluesky"]\n[[parts]]\ntext = "Another plain post."\n')
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        self.run_publish(env, fail='bluesky')
+        second = json.load(open(os.path.join(self.state, 'posts', 'second', 'bluesky.json')))
+        self.assertEqual(second['status'], 'failed')                      # it was tried: the first failure did not start a gap
+        # A record rewritten later (a pin) keeps its sent_at, so it does not look freshly sent.
+        st = self.publish.State(self.state)
+        old = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).isoformat(timespec='seconds')
+        st.put('pinned', 'bluesky', {'status': 'posted', 'sent_at': old, 'pinned': True})
+        self.assertEqual(self.publish.platform_last_sent(st)['bluesky'].isoformat(timespec='seconds'), old)
+        self.assertNotIn('bluesky', self.publish.platform_last_sent(st, skip={'pinned'}))   # a deleted post does not count
+
     def test_youtube_and_email_need_switches(self):
         yt = {'YOUTUBE_CLIENT_ID': 'a', 'YOUTUBE_CLIENT_SECRET': 'b', 'YOUTUBE_REFRESH_TOKEN': 'c'}
         with mock.patch.dict(os.environ, yt, clear=True):
