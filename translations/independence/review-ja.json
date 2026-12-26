@@ -1,8 +1,8 @@
 {
  "page": "/independence/",
  "lang": "ja",
- "translation_sha256": "a9723b0bb5a15ba9752222c00138148be0faac1fd946215bec11fba3ba335f07",
- "source_sha256": "0309b5e67a371c2dcb78ea7ece71433598c328427617f297cefe9201e508e4b2",
+ "translation_sha256": "0618564b5d14ce9e401622fe67bc7baf56906e28b440ed9b2857df390d6dd1e5",
+ "source_sha256": "49c766e7487da103713357b8c454458635272562377b44e9de0cc0d8f9def45a",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -167,5 +167,46 @@
  "could_not_verify": [
   "Segment 16: The Japanese title of the linked page at /review/ was not supplied, so I could not verify whether [ご依頼について] matches its published title."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: meaning preserved; the description is already near the 110-character limit and the longer wording would break it",
+  "F2": "rejected: wording preference; the heading follows 'No sponsored conclusions' and the paragraph below states that sponsored work is allowed",
+  "F3": "rejected: the Japanese is as ambiguous as the English sentence it translates; no number, limit or claim changes",
+  "F4": "rejected: 知見を変える、遅らせる、拒否する covers 'change, delay or veto a finding'; wording preference",
+  "F5": "rejected: 書面の範囲に記録します mirrors 'record ... in the written scope'; wording preference",
+  "F6": "rejected: 当サイト独自の公開データの研究 reads as our own public-data study, as in the English; meaning preserved",
+  "F7": "rejected: English also says 'Advisory engagements are separate and private'; meaning preserved, wording preference",
+  "F8": "rejected: 契約の進め方 follows 'how an engagement works'; the link and gloss are unchanged; wording preference",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "rejected: the English also states 'so no sponsor can appear to have paid for a conclusion'; meaning preserved",
+  "F11": "rejected: 当サイトだけが管理 follows 'We alone control'; ownership and control are kept as in the English",
+  "F12": "rejected: the list of what sponsors do not get matches the English item by item; wording preference",
+  "F13": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F14": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F15": "rejected: the Japanese says the engagement, not the contract text, is disclosed; meaning preserved, wording preference",
+  "F16": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F17": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F18": "rejected: 'earlier, more detailed or privileged data' is translated item by item as in the English; wording preference",
+  "F19": "rejected: アドレス is used in the English-source sense (addresses); the sentence says unpublished addresses and the Bitcoin context is clear; wording preference"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "a9723b0bb5a15ba9752222c00138148be0faac1fd946215bec11fba3ba335f07",
+   "date": "2026-12-25",
+   "segments": 5,
+   "delta": [
+    17,
+    26,
+    27,
+    32,
+    33
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "de4bb5e201224f143f941b1c41544985be8e81da7a9ee18ce82aeeb8872821d0",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
 }

@@ -58,7 +58,7 @@ The read is noisy: near-identical wordings score 2 of 6 and 6 of 6, so write man
 4. **Levels** (`short_tabulate.level`): **pass** = 5 of 6 say it back and nobody misreads (titles, subtitles and other short titles
    may have one misread). **floor** (posts) = 4 of 6, no misread: it may go out once its feed test passes and the outside review has
    no criticals, with no approval card (founder, Dec 21, 2026, 19:45Z); it is flagged in the gate output. A question line on an
-   answer page has its own floor ("Question-line floor" below). **defendable** (captions, alts, posts; Dec 25, 2026) = fewer than 4 of 6 but no misread: flagged, never blocks ("Round cap" item 5). **borderline** (captions, alts, findings and other texts
+   answer page has its own floor ("Question-line floor" below). **defendable** (captions, alts, posts and the question-list cards; Dec 25, 2026) = fewer than 4 of 6 but no misread: flagged, never blocks ("Round cap" item 5). **borderline** (captions, alts, findings and other texts
    that are not titles) = 4 of 6 or one misread: flagged, never blocks. **fail** = 3 of 6 or fewer, or a misread beyond that,
    or any title below 5 of 6: blocks. Below the floor a post's slot stays empty.
 5. Each exact text is read once. A failed variant is never re-read; write a new one.
@@ -87,6 +87,10 @@ Why: the 41 texts of the first answer pages took three rounds because they were 
 **Plain wording the page backs beats the method's exact wording (founder, December 24, 2026, card "Pick the wording for the three #159 video descriptions": he kept "costs more to use").** The outside reviewer blocked "using one costs more than it holds" because the study measures the extra fee of adding a coin to a transaction. Its wording ("adding one to a transaction costs more than it holds") was said back by 2 of 6 newcomers, twice; the plain wording by 6 of 6. So, for posts, cards, Shorts and video descriptions: when (1) the plain wording says what the page's own finding, short answer or "In 30 seconds" line says, (2) the text names what it is (a model, an estimate, a count of coins), and (3) the exact wording fails the newcomer read where the plain one passes, keep the plain wording. Answer the finding in `review.json` ("rejected: plain wording backed by the page; exact wording read N of 6; NEWCOMER-WRITING.md") and do not send him a card. The exact definition stays on the page. The posts reviewer's brief says the same (`tools/distribute/brief-posts.md`, the "plain compression" bullet).
 
 **A founder's wording vote becomes a rule the same day (founder, December 24, 2026: "when i vote on things like this or give instructions it should get implemented into voice or not ask me future questions, you should be self improving").** When he picks a wording or settles a style point, the agent that asked writes the choice and its reason here (or in `distribution/VOICE.md` for voice, the reviewer's brief when the reviewer raised it) in the same pass, as an edit to the operative line, and adds a decision-log row. Later cases of the same kind are decided by that rule without asking. He is asked only for a new kind of choice, with options and a recommendation.
+
+## "record" or "blockchain" in titles (read test, December 26, 2026)
+
+Two feeds of six search-style titles, 24 simulated newcomers per wording (12 per feed), three texts each way: the home search title, the "what can't it tell us" note title and the "which questions can the public record answer" note title. "Record" was tapped 10 times and "blockchain" 6; the reader's expectation matched the page 17 times against 12 (of 36). "Blockchain" was named as the word they could not picture by 8 to 10 of 12 readers on each title and was pictured as "computer code" or "a chain of computers"; "record" was pictured as a ledger or history, with some "hospital records" and "price history" reads. Rule: keep "record" ("Bitcoin's record", "public record") in titles and search titles; use "blockchain" only where a text defines it in the same clause. No title needed to change. Raw reads: project files status/record-vs-blockchain-dec26/.
 
 ## Misread triggers (from 16,380 simulated reads, December 23, 2026)
 
@@ -123,3 +127,25 @@ Standing for every thread and writer of reader-facing text.
 1. **Run reads in parallel.** Start every reader batch of a job at once, one fresh session per batch (about 20 texts, 6 readers each) and one per grading batch; never run batches one after another. Writers draft all variants of all texts first, then launch every read in a single step. (Dec 23: 23 reader sessions plus 7 graders took about 5 minutes for 8 study bodies and 121 variants.)
 2. **Two fix rounds per text** (founder, December 23, 2026, 20:39Z: "allow 2 rounds always"; it was one). The numbers are in "Round cap and simplification rule" item 1 above, the one place they are set.
 3. **Review when written, not at the slot.** Every new or changed public text (study text, page, note, glossary entry, email, post, video, caption, card) gets its whole chain (precheck, newcomer read, outside review, chart check) in the same job that writes it, never later when its release slot nears. A text with an open step is not released.
+
+## Story toolbox (optional tips, founder approved Dec 25, 2026)
+
+For narrated videos, threads and posts. These are tips only: no check, gate, reader test or reviewer rule depends on them, and every line a tip produces must still pass the defendable test above (true, backed by the page).
+
+1. **Open on the finding or the change** (the 5-second moment), and **end on the strongest number**. No wind-down line after it.
+2. **In threads, join parts with "but" or "therefore"**, never "and then". Each post should follow from the one before it.
+3. **In narrated videos, raise the question early and answer it at the end** (an open loop).
+
+Not adopted: in medias res, story spine, story circle, hero's journey, customer-as-hero and kishotenketsu. They are built for personal or brand stories and push toward drama and overclaiming.
+
+## AI-sounding patterns (optional tips, founder asked for suggestions Dec 25, 2026)
+
+For every kind of public text. These are tips only, like the story toolbox: no check, gate, reader test or reviewer rule depends on them, `distribution/VOICE.md` is unchanged, and every line a tip produces must still be true and backed by the page. Source: a ten-card "signs your posts sound like AI" graphic the founder shared; we do not quote its statistics (one unverified source).
+
+1. **"Not just X, but Y" and "rather than merely".** Say what it is, then stop. Search a draft for "not just", "not simply", "not merely" and "rather than"; delete the first half of the sentence.
+2. **Empty feel-good adjectives** (dependable, practical, meaningful, powerful, robust). Swap each for the number, place or fact it stands for.
+3. **"This matters because".** Don't announce importance; show the consequence in the next sentence.
+4. **A last line that repeats the opening** on short posts. Stop when the point is made.
+5. **Removing em dashes alone does not remove the AI sound.** Fix the sentence shape, not the punctuation.
+
+Not adopted: first-person "I" openings, drafting from voice notes, named people and places, and restoring brackets or exclamation marks. We are an anonymous institution: we never invent anecdotes, never identify private people, and the house voice is already set.

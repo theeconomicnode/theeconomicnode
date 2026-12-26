@@ -1,8 +1,8 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "hi",
- "translation_sha256": "51b7723299b5ac36b4715791888ba0c3927a69f17f5c636e7e71631398721c52",
- "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
+ "translation_sha256": "3e01bc15a25657f84a5f921b11a7e12984e085cf6c25fe7b5afb7263e7312c32",
+ "source_sha256": "ee6b39639d0e5ca36a7857ea9b4f98d82561a3904551d9167d3cd6dd0925981c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -69,5 +69,33 @@
  "could_not_verify": [
   "Segment 2: The supplied English stops at “Far less for eu”. The full currency list in the Hindi description cannot be verified against that description’s English source, although the same list appears in segment 8."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: meaning preserved; the Hindi follows the English definition \"a coin is one piece of bitcoin waiting to be spent\"; wording preference; audit rule: never explain or complete",
+  "F5": "rejected: the bracketed title cannot repeat \"$50\": the number check requires the same digits as the English, which already has \"$50\" in the link text, so a second \"50\" fails; the existing Hindi gloss keeps the meaning of the title",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "51b7723299b5ac36b4715791888ba0c3927a69f17f5c636e7e71631398721c52",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    2,
+    8,
+    10
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "5812602552cb15af46dc866a4dfa6d6f00caf35e892bed1d4fd1197cc4833564",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

@@ -1,8 +1,8 @@
 {
  "page": "/contact/",
  "lang": "zh-Hans",
- "translation_sha256": "eaa2c66fe15eeebc4590908da10a465426f7267a646a503dad493574fd361436",
- "source_sha256": "f5cfb15cb92909243061f6e9d9db8aa81c4a5361cae3bf0f765e669bf9ee1d69",
+ "translation_sha256": "5804c89e38fc7b76fd6416a398f50dde584c7c56c51eb4c2a1cd54ab108da994",
+ "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -74,5 +74,38 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"the research is self-funded\" is rendered 研究由自己出资 and the next sentence says nobody has paid for a result",
+  "F3": "rejected: the heading \"What to write to us about\" is rendered 可以写信告诉我们的事, and the list below it names topics",
+  "F4": "rejected: \"Available for media discussions about Bitcoin, money, economics and findings\" is rendered 可就…接受媒体交流 with the same topics",
+  "F5": "rejected: \"brief your team\" is rendered 为你的团队做简报, the same offer, and the Work With Us link explains what is delivered",
+  "F6": "rejected: \"We publish aggregates only\" is rendered 我们只发表汇总结果 right after the sentence about identifying people, companies or addresses, so the limit is on detail, as in the English",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "eaa2c66fe15eeebc4590908da10a465426f7267a646a503dad493574fd361436",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    7
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "43a799174e45f35c78dcf418d709529e98881a346eca14340121c8207837715a",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    7
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "43a799174e45f35c78dcf418d709529e98881a346eca14340121c8207837715a",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
 }

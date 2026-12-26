@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "vi",
- "translation_sha256": "74f62a302c4188c2a62a742c61895fa3024d2077eb13e3337d4c499dafac5fc8",
- "source_sha256": "6a5879c769df84a4420d3dfbdb671588e2a169226f15482e96bd82d7d0433d3d",
+ "translation_sha256": "3630be41747eef67cf2a43b303c5601ea2c2d55f870c4004106f2375c8d70793",
+ "source_sha256": "8dedfde5e85d566c76707aff8c6c19eeeedafb4613d20384e75666ff8e151a7f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -76,5 +76,41 @@
  "could_not_verify": [
   "Segment 2: the English ends at “This cannot rule out is”, so the exact scope of the final limitation cannot be verified."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 'lợi dụng việc điều chỉnh độ khó' mirrors English 'game the difficulty adjustment'; wording preference.",
+  "F3": "rejected: repeat of F1.",
+  "F4": "rejected: the definition mirrors English 'a coin is one piece of bitcoin waiting to be spent'; wording preference.",
+  "F5": "rejected: 'được đóng dấu muộn hơn dự kiến khoảng 74 giây' mirrors English 'was stamped about 74 seconds later than expected'; 74 and 600 unchanged.",
+  "F6": "rejected: 'xem xét tất cả thợ đào cùng nhau' mirrors English 'looks at all miners together'; the next sentence states the limit.",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "74f62a302c4188c2a62a742c61895fa3024d2077eb13e3337d4c499dafac5fc8",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "8554ee68eb8426d1ee9772ca1dff693e5a55881621347b8cd757c303615eb908",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "90fea28c0632a33374c097cbc499a982961fad7a6210c4375a040308d1b15f4b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  }
+ ]
 }

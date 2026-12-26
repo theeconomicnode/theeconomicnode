@@ -1,8 +1,8 @@
 {
  "page": "/questions/multisig-by-coin-size/",
  "lang": "zh-Hans",
- "translation_sha256": "afbfb211cf9317a9f212a97621ed6434a07d9baefaf3d7a33b8cb6d2e941439f",
- "source_sha256": "c7c62af403d3c56149c9fb8c27f14ae64a7f132de9a9aa37725508f6892f2b95",
+ "translation_sha256": "31cecdae0f81afb020e68536ca1c6607a3add017d65b3b602e10dc2a7b9fa9e1",
+ "source_sha256": "ff58b22c3e43e52f9a1999fc69f8c2e40cc9acb9c3ce3c3ae098b4454d8c3838",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -125,5 +125,57 @@
  "could_not_verify": [
   "第 2 段英文在“This counts”处中断，无法核实该句如何结尾，也无法核实其后是否还有关于安全性的限制说明。"
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"Do bigger Bitcoin coins use multisig more often?\" is rendered 较大的比特币币更常使用多重签名吗 word for word, and the page defines coin in its body",
+  "F2": "rejected: \"over four times as often as tiny coins\" is rendered 频率是极小额币的四倍多; the English description is also cut off at source at \"This counts c\"",
+  "F3": "rejected: English source text itself is cut off at source: the meta description stops mid-word at 158 characters (\"This counts c\"), so the finding cannot be checked against it; the full claim is in the page body",
+  "F4": "rejected: the repeated question \"Do bigger Bitcoin coins use multisig more often?\" is rendered the same way as the title",
+  "F7": "rejected: \"coins of 0.1 to 1 bitcoin showed a lock naming several keys over four times as often as coins under 0.01 bitcoin\" is rendered with the same amounts and 四倍多",
+  "F8": "rejected: \"If a newer coin type hid one in every one-key spend, the 2023 to 2025 gap would reverse as a point estimate\" is rendered 每一笔单密钥花费 and 差距作为点估计会反转, keeping the conditional",
+  "F9": "rejected: the English heading \"What it does not establish\" is rendered 它没有确立什么 and the specific limits are listed right below it, so it does not say the study established nothing",
+  "F10": "rejected: \"A coin's size is not anyone's wealth\" is rendered 一枚币的大小不是任何人的财富, the same wording",
+  "F11": "rejected: \"services and wallets could explain the pattern\" is rendered 可能解释了这一规律, keeping the \"could\" hedge",
+  "F12": "rejected: \"a dated picture of how coins of different sizes were locked when spent\" is rendered 带有日期的图景, and \"by bitcoin size or by dollar value\" is rendered 按比特币大小，还是按美元价值",
+  "F13": "rejected: \"Do bigger Bitcoin coins have locks with more keys?\" is rendered 较大的比特币币的锁有更多密钥吗, the same question about the number of keys",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "afbfb211cf9317a9f212a97621ed6434a07d9baefaf3d7a33b8cb6d2e941439f",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "Reworded card text (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "b5fe47956652deb142363c0ea4b7cf0534de33bb4341cb2ade5ce1882af2a3f3",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    6
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "e5e3926247c52e57491f9b609e489e0948b0a1a4da2d5e73e136ab9ef1cfd87b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    6
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "e5e3926247c52e57491f9b609e489e0948b0a1a4da2d5e73e136ab9ef1cfd87b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

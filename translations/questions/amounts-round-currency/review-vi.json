@@ -1,8 +1,8 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "vi",
- "translation_sha256": "463ae38ff8ea719f34e77db26235b63fc9ace444265ef4b0ca8857f78b87dbcb",
- "source_sha256": "1ff7a1846678d3ab64455453a602158699bd601035af629e3fa0088b3e90488f",
+ "translation_sha256": "5966e65307034d31ee1401be87b9d373b297a7968ae6f99a32d0942624922d38",
+ "source_sha256": "ee6b39639d0e5ca36a7857ea9b4f98d82561a3904551d9167d3cd6dd0925981c",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -90,5 +90,35 @@
  "could_not_verify": [
   "Segment 2: The English ends mid-word at “Far less for eu”. Segment 8 supports the comparison for both the euro and the yen, but the supplied description does not establish which currencies its final sentence was meant to name."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 'có trông như được đặt theo đô la' mirrors English 'look set in dollars'; wording preference.",
+  "F3": "rejected: repeat of F1.",
+  "F4": "rejected: mirrors the English definition 'waiting to be spent', which carries no gloss; adding one is a presentation choice, not an error in a number, hedge, claim or meaning.",
+  "F5": "rejected: 'có nhiều hơn khoảng 2,7 khoản' with 'cứ 100 khoản' is the excess per 100 as in English; 'mức mà các khoản ngay trên và ngay dưới cho thấy' mirrors the baseline; numbers unchanged.",
+  "F6": "rejected: 'một ứng dụng có thể đã chọn đô la thay cho một người' mirrors English 'an app may have chosen the dollar rather than a person'.",
+  "F8": "rejected: the bracket is a short gloss of the English link text, which keeps the '$50' example.",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "463ae38ff8ea719f34e77db26235b63fc9ace444265ef4b0ca8857f78b87dbcb",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "2670417d31b0c9fdfa40066901b08b6c81206a5906cdacb8930dfe38aa8faa46",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  }
+ ]
 }

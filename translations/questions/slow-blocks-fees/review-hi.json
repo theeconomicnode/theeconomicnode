@@ -1,7 +1,7 @@
 {
  "page": "/questions/slow-blocks-fees/",
  "lang": "hi",
- "translation_sha256": "703d6d2e2a773191231018c97f3e7e9c974d13fa9bb43976c9c6b3b019676943",
+ "translation_sha256": "6346ce1095c328c293e696c6172cc07f7e81c5fcdccc2b597ea88c6d81c52d45",
  "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
  "round": 1,
  "reviewer": "openai",
@@ -81,5 +81,24 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: meaning preserved; \"ब्लॉक धीमे बनने\" renders the English \"when blocks are slow\", which is the page's published title and is explained as fewer blocks in the description; wording preference",
+  "F2": "rejected: meaning preserved; \"सामान्य शुल्क\" renders \"typical fee\" and the years 2016 and 2024 and the hedge \"could not settle why\" are unchanged",
+  "F3": "rejected: duplicate of F1 on the page heading; meaning preserved, same wording as the title",
+  "F4": "rejected: meaning preserved; the Hindi follows the English definition \"one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
+  "F5": "rejected: meaning preserved; \"रोज़ 10% कम ब्लॉक\" renders \"10% fewer blocks a day\" and \"about a third higher\" is unchanged; wording preference",
+  "F6": "rejected: meaning preserved; \"यह वह नहीं जो किसी उपयोगकर्ता ने चुकाया\" renders the English \"Not what a user paid\", which says the figure is a per-space fee and not a user's total",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "703d6d2e2a773191231018c97f3e7e9c974d13fa9bb43976c9c6b3b019676943",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    10
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

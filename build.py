@@ -254,9 +254,9 @@ def footer():
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
                                   '<!--/en-only--><li><a href="/releases/">', 1)
         if head == 'About':
-            # Work With Us (founder, Dec 22, 2026; label renamed Dec 23, the address stays /review/): footer link only, English-only so the footers of
+            # Work With Us (founder, Dec 22, 2026; label renamed Dec 23, the address moved to /work-with-us/ on Dec 26): footer link only, English-only so the footers of
             # translated pages, and their reviews, stay as they are.
-            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/review/">Work With Us</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
+            items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/work-with-us/">Work With Us</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
         if head == 'Follow' and EPISODES:
             items = items.replace('<li><a href="/feed.xml">', '<li><a href="/podcast/">Podcast</a></li><li><a href="/feed.xml">')
         if head == 'Follow' and social:
@@ -2506,12 +2506,13 @@ def data_page():
         csvs = sorted(f for f in os.listdir(os.path.join(ROOT, 'studies', slug, 'data')) if f.endswith('.csv'))
         if not csvs:
             continue
+        csvs = REUSE.plain_first(ROOT, slug, csvs)   # the example code opens csvs[0] with a plain reader: a file with no '#' note lines
         files, known = [], {}
         readme = os.path.join(ROOT, 'studies', slug, 'data', 'README.md')
         rtext = open(readme, encoding='utf-8').read() if os.path.isfile(readme) else ''
         for f in csvs:
             with open(os.path.join(ROOT, 'studies', slug, 'data', f), encoding='utf-8') as fh:
-                n = sum(1 for _ in fh) - 1
+                n = sum(1 for _ in fh) - 1 - REUSE.comment_lines(os.path.join(ROOT, 'studies', slug, 'data', f))   # data rows: not the header, not '#' notes
             cols = measured_variables(slug, [f'data/{f}'])
             # A companion file whose README section says "Same columns" reuses the first file's meanings (Dec 18, 2026 audit).
             for c in cols:
@@ -2735,6 +2736,14 @@ def _open_csv(path):
         return gzip.open(path, 'rt', encoding='utf-8')
     return open(path, encoding='utf-8')
 
+def _csv_header(path):
+    """Column names of a published CSV: its first line that is not a '#' note (a data file may carry notes above its header)."""
+    with _open_csv(path) as fh:
+        for line in fh:
+            if not line.startswith('#'):
+                return line.strip().split(',')
+    return []
+
 def iso_coverage(slug, csvs, period=''):
     """The data's own time span as an ISO 8601 interval ("2014-01-01/2025-12-31" or "2016/2026"), which Google Dataset
     Search reads as temporalCoverage. Taken from the published CSVs' date or year columns (day, date, year, y); when none
@@ -2774,7 +2783,7 @@ def measured_variables(slug, csvs):
             if cols.lower() == 'column' or set(cols) <= set('-: '): continue
             for c in re.split(r'\s*,\s*', cols.replace('`', '')): desc[c] = meaning.replace('`', '')
         path = os.path.join(ROOT, 'studies', slug, f)
-        header = _open_csv(path).readline().strip().split(',') if os.path.isfile(path) else []
+        header = _csv_header(path) if os.path.isfile(path) else []
         for c in header or list(desc):
             if c in seen: continue
             seen.add(c)
@@ -4334,12 +4343,15 @@ SEARCH_CRAWLERS = ('Googlebot', 'Bingbot')
 SEARCH_SKIP = ('/*.md$', '/*.json$', '/*.txt$', '/*.bib$', '/*.ris$', '/*.cff$', '/*.sig$', '/*.ots$', '/*SHA256SUMS$', '/feed.xml')
 SEARCH_KEEP = ('/llms.txt', '/llms-full.txt') + ((f'/{S["indexnow_key"]}.txt',) if S.get('indexnow_key') else ())  # Bing reads the IndexNow key
 
+# Content signals (contentsignals.org, IETF aipref draft): founder decision, December 25, 2026: all uses allowed.
+CONTENT_SIGNAL = 'Content-Signal: search=yes, ai-input=yes, ai-train=yes\n'
+
 def robots_txt():
     ai = [a for a in AI_CRAWLERS if a not in SEARCH_CRAWLERS]
-    return (''.join(f'User-agent: {a}\n' for a in ai) + 'Allow: /\n\n'
-            + ''.join(f'User-agent: {a}\n' for a in SEARCH_CRAWLERS) + ''.join(f'Disallow: {p}\n' for p in SEARCH_SKIP)
+    return (''.join(f'User-agent: {a}\n' for a in ai) + CONTENT_SIGNAL + 'Allow: /\n\n'
+            + ''.join(f'User-agent: {a}\n' for a in SEARCH_CRAWLERS) + CONTENT_SIGNAL + ''.join(f'Disallow: {p}\n' for p in SEARCH_SKIP)
             + ''.join(f'Allow: {p}\n' for p in SEARCH_KEEP) + 'Allow: /\n\n'
-            f'User-agent: *\nAllow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
+            f'User-agent: *\n{CONTENT_SIGNAL}Allow: /\n\nSitemap: {S["base_url"]}/sitemap.xml\n')
 
 def robots_blocks(path):
     """True when the search-crawler group of robots.txt keeps search engines off this path (Google's matching rules:
@@ -4590,6 +4602,8 @@ def robots_check():
         if not robots_blocks(p): bad.append(f'robots.txt lets search engines index the machine copy {p}')
     for p in ('/', '/research/x/', '/research/x/data/a.csv', '/charts/img/a.png') + SEARCH_KEEP:
         if robots_blocks(p): bad.append(f'robots.txt blocks search engines from {p}')
+    rt = open(os.path.join(DIST, 'robots.txt'), encoding='utf-8').read()
+    if rt.count(CONTENT_SIGNAL) != rt.count('\nAllow: /\n'): bad.append('robots.txt: every group needs the Content-Signal line')
     return bad
 
 def search_title_check():

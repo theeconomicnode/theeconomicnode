@@ -1,7 +1,7 @@
 {
  "page": "/questions/slow-blocks-fees/",
  "lang": "ko",
- "translation_sha256": "ad4b945769a24722f873b4c7decfc791bdcce46eda21381fe26c9886208b1ebb",
+ "translation_sha256": "a8cfaa46d45e2c8314c78722f13a8e514beb26d9928cf82870cde9e0bfc285da",
  "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
  "round": 1,
  "reviewer": "openai",
@@ -76,5 +76,23 @@
  "could_not_verify": [
   "Segment 13: The English does not make clear whether December 15, 2026 dates the cited study or the answer page. The cited study’s Korean title was not supplied for comparison with the bracketed translation."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"블록이 느릴 때\" renders the English title \"when blocks are slow\"; wording preference",
+  "F2": "rejected: the Korean description renders the English (\"fewer blocks (batches of transactions)\", \"typical fee per unit of space\") and the 110-character limit leaves no room for a longer gloss",
+  "F3": "rejected: duplicate of F1; the heading renders the English question",
+  "F4": "rejected: \"지출(다른 곳으로 옮겨짐)\" is the page's first-use gloss for the glossary term spent and renders \"waiting to be spent\"; wording preference",
+  "F6": "rejected: \"2025년과 2026년을 따로 점검했을 때\" renders \"In a separate check of 2025 and 2026\" and keeps \"영에 가깝고 불확실했습니다\"; meaning and hedge preserved",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ad4b945769a24722f873b4c7decfc791bdcce46eda21381fe26c9886208b1ebb",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

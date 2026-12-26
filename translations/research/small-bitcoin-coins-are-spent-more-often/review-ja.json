@@ -1,7 +1,7 @@
 {
  "page": "/research/small-bitcoin-coins-are-spent-more-often/",
  "lang": "ja",
- "translation_sha256": "912e89cd53dc901859c2c42a513a2159c5411af9924d3abc4321bfb1310022fe",
+ "translation_sha256": "c13fdd3caae4c5957f0afc8b64b9f287bb32ed2641864f2a0dabb8e8a8564a4b",
  "source_sha256": "3b7dea90d8f3262c28e6789a3f22c646ca0e1bd8ef87658e8f2dd1c7e8f7bbfd",
  "round": 1,
  "reviewer": "openai",
@@ -253,7 +253,39 @@
   "The supplied segments do not show a heading matching the chart title quoted in segment 234, so I could not verify the exact Japanese wording of the title it points to.",
   "The rendered charts were not supplied. I could not verify the visual placement of labels or whether the scale described in segments 270, 278, and 286 changes by a factor of ten at each gridline, as the Japanese says."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: meaning preserved; the description is length-limited and the fix adds an explanation that would break the 110-character limit",
+  "F2": "rejected: 大半 means the majority, matching English 'most of it'; meaning preserved, wording preference",
+  "F3": "rejected: wording preference; the title says the same as the English and the longer rewording risks the title limit",
+  "F4": "rejected: alt text mirrors the English (+0.18 a year per coin versus 2013–16); wording preference",
+  "F5": "rejected: repeat of F4 for the second copy of the same alt text; meaning preserved",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "rejected: title matches the English wording; reviewer's rewording is longer and a wording preference",
+  "F8": "rejected: figures and units match the English ('100 bitcoin'); adding BTC is a wording preference",
+  "F9": "rejected: repeat of F8 for the second copy of the same alt text",
+  "F10": "rejected: Japanese follows the English 'older coins alone would explain about half'; the dashed-line definition is stated right before it; wording preference",
+  "F11": "rejected: 'remainder of a transaction (called change)' is rendered as the English has it; meaning preserved",
+  "F12": "rejected: 完全な方法 mirrors 'The full method'; wording preference, no number or claim affected",
+  "F13": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F14": "rejected: 未使用トランザクション出力 is the standard term for 'unspent transaction output' and the glossary rendering; meaning preserved",
+  "F15": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F16": "rejected: the bracketed gloss cannot carry 2014–25 because the number check counts the digits twice (the English title in the link already has them); gloss stays 'この期間' and the study page carries the full title",
+  "F17": "rejected: the bracketed gloss cannot carry 2014–25 because the number check counts the digits twice (the English title in the link already has them); gloss stays 'この期間' and the study page carries the full title",
+  "F18": "rejected: meaning preserved; 'other ways of running it and the ranges' is translated as in the English, rewording is a preference",
+  "F19": "rejected: meaning preserved; the English also lists the recorded attributes per output, no number or claim changed",
+  "F20": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F21": "rejected: 裏付けます is within the range of 'support' in this context; wording preference",
+  "F22": "rejected: 日付の付け方 corresponds to the English 'dating' and the page elsewhere explains it as how coins were dated; wording preference",
+  "F23": "rejected: scope 'on Bitcoin' is carried by the surrounding sentence and the link name; meaning preserved",
+  "F24": "rejected: meaning preserved; the two questions follow the English wording and the earlier explanation in the same paragraph",
+  "F25": "rejected: heading follows the English; bitcoin is named in the surrounding text and the next sentence; wording preference",
+  "F26": "rejected: 使われる量 translates 'spending' as the English states; 18% and the 1% to 32% range are unchanged",
+  "F27": "rejected: the Japanese states the share of the fall in bitcoin spent exactly as the English alt text does; numbers 37% to 60% match",
+  "F28": "rejected: repeat of F27 for the second copy of the same alt text",
+  "F29": "rejected: comparison is carried by 'less than new bitcoin' in the English; reviewer's rewording is a preference and lengthens the title",
+  "F30": "rejected: title and chart note follow the English; the frequency comparison is explicit in 'spent more often'; wording preference",
+  "F31": "rejected: title follows the English 'Bitcoin made in earlier years was spent less often'; numbers 39% to 96% match; wording preference"
+ },
  "carried_over": [
   {
    "from_translation_sha256": "8abc7023eeb54d0459c999664b32defd3d922a9c53c02a073c2909d9fa7452d5",
@@ -264,6 +296,32 @@
     201
    ],
    "reason": "Added a sentence: the H3 bound also moves with the random draws"
+  },
+  {
+   "from_translation_sha256": "912e89cd53dc901859c2c42a513a2159c5411af9924d3abc4321bfb1310022fe",
+   "date": "2026-12-25",
+   "segments": 6,
+   "delta": [
+    45,
+    84,
+    98,
+    101,
+    105,
+    156
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "3aded7ad7eda74c1e858c53d14885a0e7906a31e34a9a325bafe836e9d50b636",
+   "date": "2026-12-25",
+   "segments": 4,
+   "delta": [
+    45,
+    84,
+    98,
+    156
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
   }
  ]
 }
