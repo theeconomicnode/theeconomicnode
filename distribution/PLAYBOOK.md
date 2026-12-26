@@ -361,6 +361,8 @@ Avatars, banners and post templates live in `static/brand/` and are made by `too
 - Posts expire 72 hours after their scheduled time by default, so a platform switched on late is not flooded with old posts. Only test posts may never expire.
 - Scheduled times are in UTC in the post file (`scheduled = 2027-01-14T15:00:00Z`).
 
+- **Steady stream on each platform (founder, December 26, 2026: "all posts on same platform should have steady stream not two separate posts same time").** Two different posts never reach the same platform less than 90 minutes apart (`publish.py` `PLATFORM_GAP_MINUTES`; the mirrors keep their own 2-hour gap). When two slots sit closer than that, or a late run finds several posts due, the earliest slot goes out and each later post waits for a later run. A thread's own parts still go out together, as one post. Do not move a reviewed post's `scheduled` time just to clear a gap (that changes the file and its review); the publisher spaces them. Book new slots at least 90 minutes from another post on the same platform where you can.
+
 ## 11. Replies and challenges
 
 The accounts don't argue and don't reply. When someone challenges a result, the right answer is the challenge page (theeconomicnode.com/challenge/), which leads to a public, recorded response, and the account bios point there. Replies are never automated. The founder may reply by hand if they choose; nothing expects them to.

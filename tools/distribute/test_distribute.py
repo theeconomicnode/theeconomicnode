@@ -299,8 +299,51 @@ text = "t"
         env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
         self.run_publish(env)
         self.assertNotIn(('vid', 'bluesky'), self.sent)
+        self.age('due', 'bluesky')          # outside the steady-stream gap after the text post
         self.run_publish({**env, 'VIDEO_ENABLED': 'true'})
         self.assertIn(('vid', 'bluesky'), self.sent)
+
+    def age(self, pid, platform, minutes=None):
+        """Moves a sent record back in time, as if it went out before the steady-stream gap."""
+        f = os.path.join(self.state, 'posts', pid, f'{platform}.json')
+        rec = json.load(open(f))
+        rec['recorded_at'] = rec['sent_at'] = (dt.datetime.now(dt.timezone.utc)
+                                               - dt.timedelta(minutes=minutes or self.publish.PLATFORM_GAP_MINUTES + 1)).isoformat()
+        json.dump(rec, open(f, 'w'))
+
+    def test_two_posts_never_reach_one_platform_together(self):
+        # Founder, Dec 26, 2026: a steady stream on each platform, never two separate posts at the same time. Two due
+        # posts (a late run catching up, or two slots close together): one goes now, the other waits out the gap.
+        due = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        write_post(self.queue, 'second', f'id = "second"\nkind = "announcement"\nscheduled = {due}\n'
+                   'platforms = ["bluesky", "nostr"]\n[[parts]]\ntext = "Another plain post."\n')
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        self.run_publish(env)
+        self.assertEqual(self.sent, [('due', 'bluesky')])                 # the earlier slot first, and only that one
+        self.sent.clear()
+        self.run_publish(env)
+        self.assertEqual(self.sent, [])                                   # still inside the gap
+        self.age('due', 'bluesky', minutes=self.publish.PLATFORM_GAP_MINUTES - 5)
+        self.run_publish(env)
+        self.assertEqual(self.sent, [])
+        self.age('due', 'bluesky')
+        self.run_publish(env)
+        self.assertEqual(self.sent, [('second', 'bluesky')])
+
+    def test_a_failed_send_or_a_pin_holds_no_other_post_back(self):
+        due = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        write_post(self.queue, 'second', f'id = "second"\nkind = "announcement"\nscheduled = {due}\n'
+                   'platforms = ["bluesky"]\n[[parts]]\ntext = "Another plain post."\n')
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        self.run_publish(env, fail='bluesky')
+        second = json.load(open(os.path.join(self.state, 'posts', 'second', 'bluesky.json')))
+        self.assertEqual(second['status'], 'failed')                      # it was tried: the first failure did not start a gap
+        # A record rewritten later (a pin) keeps its sent_at, so it does not look freshly sent.
+        st = self.publish.State(self.state)
+        old = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).isoformat(timespec='seconds')
+        st.put('pinned', 'bluesky', {'status': 'posted', 'sent_at': old, 'pinned': True})
+        self.assertEqual(self.publish.platform_last_sent(st)['bluesky'].isoformat(timespec='seconds'), old)
+        self.assertNotIn('bluesky', self.publish.platform_last_sent(st, skip={'pinned'}))   # a deleted post does not count
 
     def test_youtube_and_email_need_switches(self):
         yt = {'YOUTUBE_CLIENT_ID': 'a', 'YOUTUBE_CLIENT_SECRET': 'b', 'YOUTUBE_REFRESH_TOKEN': 'c'}

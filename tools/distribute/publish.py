@@ -15,6 +15,8 @@ Nothing is sent unless every one of these holds:
   4. Its scheduled time has passed and it has not expired (default 72 hours after the scheduled time), so switching
      on a platform later does not flood it with old posts. Mirrors (TikTok, Instagram, Threads, Facebook) are the
      exception: they catch up on older posts, oldest first, one at a time, MIRROR_GAP_HOURS apart.
+     On every other platform two different posts are never sent less than PLATFORM_GAP_MINUTES apart: the later one
+     waits for a later run (steady stream; founder, December 26, 2026).
   5. The platform's credentials are present (and for X, X_ENABLED is "true", since X charges per post).
   6. The state record (one file per post and platform, kept on the distribution-log branch) shows it was not sent.
 
@@ -34,6 +36,12 @@ MAX_ATTEMPTS = 3
 # new account from posting a backlog in one burst, each mirror gets at most one send per run and MIRROR_GAP_HOURS
 # between sends.
 MIRROR_GAP_HOURS = 2   # was 3 (founder, Dec 16); 2 since Dec 19 so three staggered posts a day (9:45, 12:30, 16:00 NY) all mirror on time
+# Steady stream (founder, December 26, 2026: "all posts on same platform should have steady stream not two separate
+# posts same time"). Two different posts never go to the same platform closer together than this, whether two slots sit
+# close together or a late run catches up on several due posts. The later one waits for a later run; a thread's own
+# parts still go out together, as one post. 90 minutes keeps the three daily slots (9:45 AM, 12:30 PM, 4 PM New York)
+# on time and moves only a post booked within 90 minutes of another.
+PLATFORM_GAP_MINUTES = 90
 BACKFILL_REASON = 'expired before the platform was switched on'
 PROFILE = os.path.join(q.ROOT, 'distribution', 'profile.toml')
 REWRITE_MAP = os.path.join('distribution', 'history-rewrite-map.tsv')
@@ -202,6 +210,7 @@ def main(argv):
     # (founder, Dec 16, 2026: delete and redo; the old text must never go out).
     import retract
     retracted = {e['id'] for e in retract.entries() if e.get('id')}
+    last_sent = platform_last_sent(state, skip=retracted)
     released = voice_released()
     for post in sorted(posts, key=lambda p: str(p.scheduled)):
         if post.id in retracted:
@@ -281,6 +290,12 @@ def main(argv):
                 if wait:
                     log(f'[{post.id}] {p}: spacing mirror posts; next one after {wait:%Y-%m-%d %H:%M} UTC')
                     continue
+            else:
+                wait = platform_wait(last_sent.get(p), now)
+                if wait:
+                    log(f'[{post.id}] {p}: steady stream, another post went out less than {PLATFORM_GAP_MINUTES} minutes ago; '
+                        f'this one goes after {wait:%Y-%m-%d %H:%M} UTC')
+                    continue
             parts = q.mirror_parts(post, p) if p in q.MIRRORS else post.parts(p)
             if p == 'nostr' and post.data.get('video'):
                 # Nostr has no video upload: the note links the YouTube upload, so it waits until that is out.
@@ -297,6 +312,8 @@ def main(argv):
                 continue
             if p in q.MIRRORS:
                 last_mirror[p] = now
+            elif dry:
+                last_sent[p] = now      # so a dry run shows what one real run would send
             if dry:
                 log(f'[{post.id}] {p}: would send {len(parts)} part(s)')
                 continue
@@ -304,7 +321,8 @@ def main(argv):
             try:
                 fetch_release_video(post)
                 sent = P.PUBLISHERS[p](post, parts)
-                state.put(post.id, p, {'status': 'posted', 'urls': [x['url'] for x in sent],
+                last_sent[p] = now      # only once something really went out: a failed send holds nothing back
+                state.put(post.id, p, {'status': 'posted', 'urls': [x['url'] for x in sent], 'sent_at': now.isoformat(timespec='seconds'),
                                        'ids': [x['id'] for x in sent], 'labels': post.labels,
                                        'scheduled': post.scheduled.isoformat(), 'kind': post.kind,
                                        **({'thumbnail': sent[0]['thumbnail']} if 'thumbnail' in sent[0] else {})})
@@ -317,7 +335,8 @@ def main(argv):
                     except Exception as e:      # the post stands; a pin that failed is retried by hand
                         log(f'::error title=Pin failed::[{post.id}] {p}: {type(e).__name__}: {e}')
             except P.Partial as e:
-                state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent],
+                last_sent[p] = now
+                state.put(post.id, p, {'status': 'partial', 'urls': [x['url'] for x in e.sent], 'sent_at': now.isoformat(timespec='seconds'),
                                        'ids': [x['id'] for x in e.sent], 'labels': post.labels,
                                        'scheduled': post.scheduled.isoformat(), 'kind': post.kind, 'error': e.error})
                 log(f'[{post.id}] {p}: PARTIAL, {len(e.sent)} of {len(parts)} parts out; not retried. {e.error}')
@@ -359,6 +378,32 @@ def mirror_last_sent(state):
                 if p not in last or t > last[p]:
                     last[p] = t
     return last
+
+
+def platform_last_sent(state, skip=()):
+    """{platform: time its latest post went out} for the platforms that are not mirrors, from the state records. Posts
+    in skip (deleted ones: their replacement must not wait for them) do not count."""
+    last = {}
+    root = os.path.join(state.root, 'posts')
+    for pid in (os.listdir(root) if os.path.isdir(root) else []):
+        if pid in skip:
+            continue
+        for p in q.PLATFORMS:
+            rec = state.get(pid, p)
+            when = rec and (rec.get('sent_at') or rec.get('recorded_at'))   # sent_at since Dec 26, 2026: a later pin does not move it
+            if rec and rec.get('status') in ('posted', 'partial') and when:
+                t = dt.datetime.fromisoformat(when)
+                if p not in last or t > last[p]:
+                    last[p] = t
+    return last
+
+
+def platform_wait(last, now):
+    """None when a platform may take another post now, else the time it may take the next one (PLATFORM_GAP_MINUTES)."""
+    if last is None:
+        return None
+    nxt = last + dt.timedelta(minutes=PLATFORM_GAP_MINUTES)
+    return nxt if nxt > now else None
 
 
 def mirror_wait(last, now):
