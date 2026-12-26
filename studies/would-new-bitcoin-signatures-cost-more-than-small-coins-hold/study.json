@@ -1,0 +1,419 @@
+{
+ "id": "159",
+ "slug": "would-new-bitcoin-signatures-cost-more-than-small-coins-hold",
+ "kind": "study",
+ "title": "Would new Bitcoin signatures cost more than tiny coins hold?",
+ "version": "1.0",
+ "date": "2026-12-26",
+ "reader_question": "Would new Bitcoin signatures make a small coin cost more to add to a transaction than it holds?",
+ "question": "If Bitcoin adopted each of six drafted quantum-resistant signature types, what share of the coins that existed on December 10, 2026, and of all bitcoin, would cost at least what they hold to add to a transaction, at fixed fee prices of 1, 5, 20 and 100 sats per unit of size, and what would the fee on a small recorded amount be as a share of it?",
+ "short_answer": "In a model, nearly half of Bitcoin's coins would cost as much in fees as they hold with the lightest new signature, up from about 1 in 10. They hold almost no bitcoin.",
+ "finding_sentence": "In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature, yet they hold almost no bitcoin.",
+ "does_not_show": "what anyone would do, who owns the coins, or how fees would react.",
+ "why_it_matters": "Bitcoin charges fees by the room a transaction takes up, not by the amount it holds.",
+ "for_you": "If you hold bitcoin, this study cannot tell you what your next transaction would cost: it holds the fee price fixed and prices one coin at a time, against what that coin holds. A signature adds weight to a transaction whatever the coin holds, so a bigger signature matters most for coins that hold little. This is a model, not a forecast, and not advice.",
+ "discovery": {
+  "number": "46 in 100",
+  "sentence": "In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature, yet they hold almost no bitcoin."
+ },
+ "quote_line": {
+  "finding": "In a model, nearly half of Bitcoin's coins would cost more to add to a transaction than they hold with the lightest new signature, yet they hold almost no bitcoin.",
+  "limit": "This is a model with a fixed fee price; it does not show what owners would do or how fees would change."
+ },
+ "surprise": {
+  "text": "About 1 in 10 coins already cost more to add to a transaction than they hold, counting each at its own current type. With the lightest new signature it would be nearly half.",
+  "chart": "coins.svg"
+ },
+ "counterargument": "A reader might object: \"Coins under 1,000 sats are not worth counting. Counting them makes the effect look large, and leaving them out makes it look like nothing.\"",
+ "finding_type": "supported (count, not value); two of four expectations set in advance not met",
+ "outcome": "Supported, with two of four expectations not met",
+ "unit": "Coins (unspent transaction outputs) by output type and value band, each priced at a fixed fee for one more input; recorded output amounts by shape and band",
+ "population": "Every unspent output at block 979,536 (December 10, 2026; 161,435,372 coins) and at block 980,538; recorded output amounts in the 52,560 blocks 926,977 to 979,536; a full count, not a sample",
+ "period": "2025-12-10 to 2026-12-10 (recorded amounts); coin set on 2026-12-10",
+ "claim_type": "descriptive",
+ "territory": "Economic constraints",
+ "provenance": {
+  "block_range": [
+   926977,
+   979536
+  ],
+  "block_range_note": "recorded amounts: the 52,560 blocks to snapshot A; coin sets: unspent outputs at block 979,536 (snapshot A) and block 980,538 (snapshot B)",
+  "scan_script": "code/utxo_hist.py",
+  "scan_script_sha256": "eae8728ccc40537e142ab5e93a2639a2496786d5f229e1f7877542d9537b6cca",
+  "test_code_sha256": "1c63fd7c13bd084e20e77f2068258794066cb1165cabf403c065f4fb92c7d64b",
+  "results_sha256": "8fed8aec241435eabda8433af11244e3f4cc65479855ae120c886f50a378cb18",
+  "run_utc": "2026-12-17T14:40Z",
+  "amended_results_sha256": "2dcd713ce75c972e1bee5b2a09eaaac86e3a7160535d43abf4f360b03c8252f9",
+  "amended_script_sha256": "3d19f26fba9c28b1c95f41ab2dce771bb1d97143dd7cfe5d2cc8aaf31b914e20",
+  "exact_counts_sha256": "c364a0b55d03d27ca1a986da47d48d7cc86035f2dd8b006e333cb692f4c8aa9d",
+  "price_input": "December 10, 2026 close, 46,866.6 US dollars (data/price-used.json)",
+  "node_data_note": "coin sets from Bitcoin Core dumptxoutset on our own node, reduced to aggregates; the dump was deleted after reduction",
+  "payments_script_sha256": "4864ed9bb479339d3b5bb607e7222fe48ff89583d7a04e8c6bb0317bbaea708b"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "f02a35075a219e3d2d58427f6f4097643da9a443faa24ad5e5924fe643bcfd21",
+  "manifest": "protocol/MANIFEST-2026-12-10b.txt",
+  "manifest_sha256": "2d6fe40c892845034650184bb96af3f29d3fc7fef98e58c91b5a7e56f8dc66a6",
+  "timestamped_utc": "2026-12-10T11:44Z"
+ },
+ "freshness_pending": {
+  "reason": "The coin set is the December 10, 2026 snapshot; a different day gives somewhat different shares.",
+  "needs": "A rerun on a later coin set, published as a separate dated update."
+ },
+ "limitations": [
+  "These six signature types are reference sizes, not a forecast of which one Bitcoin will use. A follow-up study looks at the designs now proposed for Bitcoin.",
+  "The model holds the fee price fixed and does not estimate how fees, or transaction sizes, would respond to bigger signatures.",
+  "A coin is not a person: many small coins can belong to one owner, and combining them was not modeled.",
+  "The signature sizes come from drafts and may change; the lightest case assumes a wallet keeps its signing state, and the draft defines no on-chain spend layout, so ours is an assumption.",
+  "The cost is the marginal input cost of one more input in a transaction, not the cost of spending a coin alone.",
+  "Inside each value band coins are placed evenly on a log scale; exact counts at the cutoffs were taken afterwards and move the headline from 44.77% to 44.96%.",
+  "The payment comparison uses recorded output amounts, which include change and are not verified payments, at one exchange rate.",
+  "Moving old coins into new signatures is a separate one-time cost that is not measured; signature aggregation is not modeled.",
+  "Evidence status: scenario arithmetic on a full count with no sampling interval; the independent rebuild shows the arithmetic is the same in two programs, not that the shared assumptions are right."
+ ],
+ "references": [
+  {
+   "citation": "Pont, Kearney, Moyler and Perez-Delgado (2024), Downtime Required for Bitcoin Quantum-Safety, arXiv 2410.16965",
+   "url": "https://arxiv.org/abs/2410.16965"
+  },
+  {
+   "citation": "Pérez-Solà, Delgado-Segura, Navarro-Arribas and Herrera-Joancomartí (2019), Another coin bites the dust: an analysis of dust in UTXO-based cryptocurrencies, Royal Society Open Science",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6366196/"
+  },
+  {
+   "citation": "Galaxy Research (December 2026), analysis of a post-quantum migration of Bitcoin (read through a press summary)",
+   "url": "https://pro.edgex.exchange/en-US/news/article/bitcoin-post-quantum-migration-galaxy-research"
+  },
+  {
+   "citation": "SHRINCS: A Compact Hash-Based Signature Scheme, BIP 363 draft, version 0.2.0 (read December 22, 2026)",
+   "url": "https://github.com/SHRINCS/shrincs-bip"
+  }
+ ],
+ "keywords": [
+  "quantum-resistant signatures",
+  "dust",
+  "transaction fees",
+  "small coins",
+  "unspent outputs"
+ ],
+ "charts": [
+  {
+   "file": "coins.svg",
+   "figure": "chart-coins",
+   "caption": "At a fixed fee price, this share of Bitcoin's coins would cost more in fees than they hold. The bars compare new signature types.",
+   "alt": "Bars for six new signature types, in a model at a fixed fee price: from 46% to 67% of coins would cost at least as much in fees as they hold. The coins hold very little bitcoin."
+  },
+  {
+   "file": "payments.svg",
+   "figure": "chart-payments",
+   "caption": "In a model with one fixed fee price, a standard Bitcoin transaction's fee as a share of a typical small amount, about $11, for seven signature types.",
+   "alt": "Bar chart of seven signature types. In a model, the fee on a typical small recorded amount is 3% with the current type, 23% with ML-DSA and 96% with the heaviest."
+  }
+ ],
+ "key_chart": {
+  "file": "coins.svg",
+  "figure": "chart-coins",
+  "caption": "At a fixed fee price, this share of Bitcoin's coins would cost more in fees than they hold. The bars compare new signature types.",
+  "alt": "Bars for six new signature types, in a model at a fixed fee price: from 46% to 67% of coins would cost at least as much in fees as they hold. The coins hold very little bitcoin."
+ },
+ "measures": [
+  "share-of-coins-costing-more-than-they-hold"
+ ],
+ "open_questions": [
+  {
+   "id": "pq-fee-response",
+   "text": "If transactions carried bigger signatures, how would fees and the way transactions are built respond?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "The study holds the fee price fixed and does not estimate a response."
+   }
+  },
+  {
+   "id": "pq-migration-cost",
+   "text": "What would moving old coins into new signatures cost, coin by coin, as a one-time cost?",
+   "origin": {
+    "type": "literature",
+    "ref": "Pont, Kearney, Moyler and Perez-Delgado (2024), Downtime Required for Bitcoin Quantum-Safety, arXiv 2410.16965",
+    "note": "Published work sizes migration time; this study maps only the later cost of spending."
+   }
+  }
+ ],
+ "what_it_adds": "In the sources we checked we found no such map; that is a statement about those sources, not a claim that none exists.",
+ "changelog": [
+  {
+   "date": "2026-12-26",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "outside methods review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-21",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-methods-openai-2026-12-21.md"
+  },
+  {
+   "reviewer": "outside editorial review (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-21",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-editorial-openai-2026-12-21.md"
+  }
+ ],
+ "prior_work": [
+  {
+   "citation": "Pérez-Solà, Delgado-Segura, Navarro-Arribas and Herrera-Joancomartí (2019), Another coin bites the dust: an analysis of dust in UTXO-based cryptocurrencies, Royal Society Open Science",
+   "status": "read",
+   "how": "full text (PMC), read December 11, 2026",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6366196/",
+   "relation": "method",
+   "data": "Bitcoin unspent outputs, snapshot of February 2018 (block 507,964, 60.2 million coins)",
+   "period": "to February 2018",
+   "finding": "Dust, where spending costs more than the coin, as a function of fee rate and input size; over half of coins were dust at about 116 sat/B; dust held about 0.01% of supply.",
+   "comparison": "We reuse the method at today's coin set and for bigger signatures; our \"dust\" is their unprofitable output, not Bitcoin Core's dust rule."
+  },
+  {
+   "citation": "Pont, Kearney, Moyler and Perez-Delgado (2024), Downtime Required for Bitcoin Quantum-Safety, arXiv 2410.16965",
+   "status": "read",
+   "how": "full text (arXiv HTML, version 1), read December 22, 2026",
+   "url": "https://arxiv.org/abs/2410.16965",
+   "relation": "context",
+   "data": "Bitcoin unspent outputs and block capacity, October 2024",
+   "period": "to October 2024",
+   "finding": "A lower bound of about 76 days of full blocks to move every coin to a quantum-safe type.",
+   "comparison": "Sizes migration time; does not split the cost of spending by coin size or fee rate."
+  },
+  {
+   "citation": "Galaxy Research (December 2026), analysis of a post-quantum migration of Bitcoin (read through a press summary)",
+   "status": "read",
+   "how": "primary is a thread on X that could not be fetched; its figures were read in four independent press reproductions, including the linked press summary, December 11, 2026",
+   "url": "https://pro.edgex.exchange/en-US/news/article/bitcoin-post-quantum-migration-galaxy-research",
+   "relation": "context",
+   "data": "Bitcoin outputs and block capacity",
+   "period": "to December 2026",
+   "finding": "About 159.6 million outputs; a full migration of 121 days of full blocks; input sizes of 3.5 times Taproot for SHRINCS, 7.7 for Falcon and 17 for ML-DSA.",
+   "comparison": "Our input sizes give close multiples (SHRINCS 3.4, Falcon 7.6, ML-DSA 17.0); it has no fee rates and no cost by coin size."
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-22",
+  "where": [
+   "first and second literature passes before the run (December 9 and 11, 2026)",
+   "full-text reading of the cited work before packaging (December 22, 2026)"
+  ],
+  "terms": [
+   "post-quantum signatures Bitcoin cost",
+   "dust UTXO fee rate input size",
+   "Bitcoin quantum migration time"
+  ],
+  "not_included": []
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "A second coin set 1,002 blocks later (block 980,538)",
+   "result": "holds",
+   "note": "Newly dust 44.67% against 44.77%; no cell outside the stated tolerance."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Input sizes counted literally (Amendment 1)",
+   "result": "holds",
+   "note": "Newly dust 44.76% against 44.77%; no share moves more than 0.03 percentage points."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Exact counts at the cutoffs instead of even placement inside bands",
+   "result": "holds",
+   "note": "Newly dust 44.96% of coins and 0.001831% of bitcoin; the count-against-value contrast is unchanged."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Own-type baseline instead of uniform Taproot",
+   "result": "holds",
+   "note": "Newly past the line 36.96% of coins and 0.001528% of bitcoin; total 45.93%."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Fee price of 20 sat/vB instead of 5",
+   "result": "weakens",
+   "note": "More coins already cross the line today, so the lightest signature newly adds about 3 in 100 instead of about 37 (uniform Taproot: 5%)."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Each earlier signature from the same key (growth of 16 or 17 bytes)",
+   "result": "weakens",
+   "note": "Two earlier signatures move the lightest scheme's threshold from 965 to about 1,005 to 1,008 sats; the result is for a first signature."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Stateless fallback signature instead of the first stateful signature",
+   "result": "weakens",
+   "note": "57.43% of coins newly past the line and 0.004942% of bitcoin; it does not estimate how often a fallback occurs."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Coins of 1,000 sats or more only",
+   "result": "weakens",
+   "note": "The lightest scheme newly crosses none; ML-DSA newly crosses about 17 in 100 of them."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Owners combining many small coins in one transaction",
+   "result": "not tested",
+   "note": "Would share the fixed part of a transaction and lower the per-coin cost; whether it would pay or happen is unknown."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Fees and transaction sizes responding to bigger signatures",
+   "result": "not tested",
+   "note": "Bigger spends compete for the same block space, which would likely raise fees and the costs shown."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Signature aggregation",
+   "result": "not tested",
+   "note": "Would cut the cost per input; not modeled."
+  },
+  {
+   "finding": "F2",
+   "alternative": "A literal $10 amount instead of the middle amount under $100",
+   "result": "holds",
+   "note": "Fee shares of 3.61%, 6.78% and 25.17% for Taproot, SHRINCS first signature and ML-DSA-44."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Recorded amounts that are change or not payments",
+   "result": "not tested",
+   "note": "Change is included because scan data cannot separate it; the share of verified payments is unknown."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "At 5 sat/vB, with the lightest new signature (SHRINCS, first signature, 193 virtual bytes) 45.93% of the 161,435,372 coins on December 10, 2026 would cost at least what they hold, 44.77% newly against uniform Taproot; they hold 0.001827% of all bitcoin (counted exactly: 44.96% and 0.001831%).",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P159 E1"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "At 5 sat/vB the fee of a standard transaction would be 3.34% of the middle recorded amount under $100 with a Taproot input, 6.27% with the lightest new signature and 23.27% with ML-DSA-44.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P159 E4"
+   }
+  }
+ ],
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "fees",
+   "signature size"
+  ],
+  "measurement": [
+   "share of coins costing more than they hold"
+  ]
+ },
+ "related": [],
+ "connections": [],
+ "depends_on": [],
+ "mentions": [
+  {
+   "name": "Pérez-Solà and co-authors (2019)",
+   "text": [
+    "Pérez-Solà and co-authors (2019)"
+   ],
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6366196/"
+  },
+  {
+   "name": "Pont and co-authors (2024)",
+   "text": [
+    "Pont and co-authors (2024)"
+   ],
+   "url": "https://arxiv.org/abs/2410.16965"
+  },
+  {
+   "name": "Galaxy Research",
+   "text": [
+    "Galaxy Research analysis",
+    "Galaxy Research migration analysis"
+   ],
+   "url": "https://pro.edgex.exchange/en-US/news/article/bitcoin-post-quantum-migration-galaxy-research"
+  },
+  {
+   "name": "Bitcoin Core",
+   "text": [
+    "Bitcoin Core"
+   ],
+   "url": "https://bitcoincore.org/"
+  },
+  {
+   "name": "Bitview",
+   "text": [
+    "Bitview"
+   ],
+   "url": "https://bitview.space/"
+  },
+  {
+   "name": "BIP 340",
+   "text": [
+    "BIP 340"
+   ],
+   "url": "https://bips.dev/340/"
+  },
+  {
+   "name": "FIPS 204",
+   "text": [
+    "FIPS 204"
+   ],
+   "url": "https://csrc.nist.gov/pubs/fips/204/final"
+  },
+  {
+   "name": "FIPS 205",
+   "text": [
+    "FIPS 205"
+   ],
+   "url": "https://csrc.nist.gov/pubs/fips/205/final"
+  },
+  {
+   "name": "Falcon",
+   "text": [
+    "Falcon encoding"
+   ],
+   "url": "https://falcon-sign.info/"
+  }
+ ],
+ "search_title": "Would new Bitcoin signatures cost more than tiny coins hold?",
+ "search_description": "In a model at a fixed fee price, nearly half of Bitcoin's coins would cost at least as much in fees as they hold, up from 1 in 10. They hold almost no bitcoin.",
+ "at_a_glance": {
+  "question": "If Bitcoin adopted each of six drafted quantum-resistant signature types, how many coins, and how much of all bitcoin, would cost at least what they hold to add to a transaction, at a fixed fee price?",
+  "data": "Bitcoin Core's unspent-output set at block 979,536 (December 10, 2026) and a second at block 980,538, reduced to counts and values by output type and value band; recorded output amounts in 52,560 blocks to December 10, 2026",
+  "sample": "All 161,435,372 coins at snapshot A (161,139,499 at snapshot B); 52,560 blocks of recorded output amounts; no sampling",
+  "measure": "Marginal input cost = fee rate × input virtual size, compared with each coin's value; dust when the cost is at least the value, costly at 10% or more; newly = under the scheme but not under uniform Taproot (derived: not under each coin's own type)",
+  "result": "Lightest scheme at 5 sat/vB: 45.93% of coins at or past the line, 44.77% newly against uniform Taproot (exactly 44.96%), holding 0.001827% of all bitcoin (0.001831% exact); no interval, because the whole coin set is counted and the shares are arithmetic on it",
+  "set_in_advance": "Four expectations and the scheme sizes, fee rates and rules, fingerprinted and timestamped on Bitcoin on December 10, 2026, before any coin-set or payment data for this study were opened; E1 selected the headline, E3 holds, E2 and E4 do not",
+  "verdicts": [
+   "E1, headline rule: selected \"count, not value\"",
+   "E2, ML-DSA at least 5 times the lightest scheme: does not hold (1.90 to 2.59)",
+   "E3, fallback at least as large as Falcon-512: holds",
+   "E4, 1% threshold separating the schemes: does not hold",
+   "Outcome: supported, with two of four expectations not met"
+  ],
+  "main_threat": "The model holds the fee price fixed and uses draft signature sizes and an assumed spend layout; the headline is for the first signature of a wallet that keeps its signing state, and the draft defines no on-chain spend path"
+ }
+}
