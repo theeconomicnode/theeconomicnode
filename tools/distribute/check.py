@@ -410,6 +410,22 @@ def comprehension_warn(post):
     return [f'cannot be released: {len(u)} text(s) have no passing newcomer reading yet'] if u else []
 
 
+# Founder, December 26, 2026 (decision card: "Add a short format label"): two videos of one study with the same title
+# looked like one video uploaded twice. From this date a video's title must differ from every other video's title on
+# each platform they share (package.py VIDEO_LABELS). Videos scheduled before the rule are left as they went out.
+VIDEO_TITLE_RULE_FROM = dt.datetime(2026, 12, 27, tzinfo=dt.timezone.utc)
+
+
+def same_video_title(post, posts):
+    v = post.data.get('video') or {}
+    if not v.get('title') or not isinstance(post.scheduled, dt.datetime) or post.scheduled < VIDEO_TITLE_RULE_FROM:
+        return []
+    twins = sorted(o.id for o in posts if o.id != post.id and (o.data.get('video') or {}).get('title') == v['title']
+                   and set(o.platforms) & set(post.platforms))
+    return ([f'video title "{v["title"][:60]}" is also the title of {twins[0]} on the same platform: give each video of a '
+             f'study its own format label (package.py VIDEO_LABELS; PLAYBOOK 12b)'] if twins else [])
+
+
 def main(argv):
     preview = '--preview' in argv
     posts, errors = q.load_all()
@@ -445,6 +461,7 @@ def main(argv):
             pass
         elif trips:
             W.append('old voice, cannot be released: its first part uses ' + ', '.join(repr(t) for t in trips))
+        E += same_video_title(post, posts)
         if post.id in ids:
             E.append('duplicate id')
         ids.add(post.id)
