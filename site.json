@@ -37,7 +37,7 @@
     "welcome_email": true,
     "email_promise": "We email once on Monday, and only in weeks when a new study is out. It is short.",
     "box_events": true,
-    "_box_events_note": "Counts taps on the guess buttons of the sign-up box inside a study article as no-cookie events (return, sign-up and trust audit, founder approval December 20, 2026: four-week trial). On since December 21, 2026, when the Privacy page began to say that such taps are counted (\"Guess buttons\"); keep the two in step. While off, no guess buttons are shown. Sign-ups by box position need no event: Buttondown's utm_campaign already ends in #mid for the box inside the article.",
+    "_box_events_note": "Counts taps on the guess buttons of the sign-up box inside a study article as no-cookie events (return, sign-up and trust audit, founder approval December 20, 2026: four-week trial). On since December 21, 2026, when the Privacy page began to say that such taps are counted (\"Guess buttons\"); keep the two in step. While off, no guess buttons are shown. The box inside the article was removed on December 26, 2026, so no guess buttons are shown on any page and this switch does nothing; sign-ups from the box while it existed carry utm_campaign ending in #mid.",
     "_email_promise_note": "What a subscriber is promised, in one sentence (founder approval Dec 20, 2026). The weekly email footer reads it (tools/distribute/digest.py EMAIL_PROMISE) and the welcome email must say the same (welcome.py check). Every sign-up form shows it as its last line (build.py email_promise).",
     "_welcome_email_note": "Send the founder-approved welcome email to new subscribers (tools/distribute/welcome.py; founder yes Dec 17, 2026). A file switch, because agents cannot set GitHub variables."
   },

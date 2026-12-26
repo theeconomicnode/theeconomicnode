@@ -51,7 +51,7 @@ def save(releases, path=None):
         if r.get('question'):
             out.append(f'question = "{_esc(r["question"])}"')
         g = [str(x).strip() for x in (r.get('guess') or []) if str(x).strip()]
-        if g:   # two short answers a reader can guess between (build.py mid_box); kept when the queue is rewritten
+        if g:   # two short answers a reader can guess between (no page shows guess buttons since Dec 26, 2026); kept when the queue is rewritten
             out.append('guess = [' + ', '.join(f'"{_esc(x)}"' for x in g) + ']')
     with open(path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
