@@ -1,59 +1,59 @@
 {
  "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-narrated",
- "post_sha256": "98143238de4a70736285b0200cece39c5a26d62674e4fd744aea4f22d9afb986",
+ "post_sha256": "fe8a1b51b8f8ccc6f04c157339687ff45cb5e4142ef5fd7a4d3db997c8effd11",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0126,
+ "cost_usd": 0.0159,
  "usage": {
-  "prompt_tokens": 28158,
-  "completion_tokens": 4435,
-  "total_tokens": 32593,
+  "prompt_tokens": 28160,
+  "completion_tokens": 7098,
+  "total_tokens": 35258,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3627,
+   "reasoning_tokens": 6401,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked by an overgeneralization in the YouTube description. The period reference and video title also need clarification.",
+ "verdict": "The finding is supported, but the video title, description and alt text need more context.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
+   "severity": "major",
+   "rule": 8,
    "where": "YouTube part 1",
-   "problem": "“A Bitcoin transaction hands part of the amount back to the sender” presents change as a feature of every transaction. The study says this often happens.",
-   "fix": "Change “hands” to “often hands.”"
+   "problem": "“In the years we tested” does not tell a reader when the finding applies.",
+   "fix": "Replace it with “in years tested since 2019.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "YouTube part 1",
-   "problem": "“In the years we tested” refers to a period the description does not identify.",
-   "fix": "Replace it with “across some years from 2019.”"
+   "where": "Video title",
+   "problem": "“Bitcoin's old format” does not tell a newcomer that the title is about addresses; the comparison period is also unnamed.",
+   "fix": "Use “Fewer Bitcoin transactions came from the original kind of address after 2019.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 8,
-   "where": "Video title",
-   "problem": "“Bitcoin's old format” does not tell a standalone reader what kind of format is meant.",
-   "fix": "Use “Bitcoin's old address style held on as transactions grew rarer.”"
+   "where": "Video alt",
+   "problem": "“The study's key chart” does not say what the chart shows or when.",
+   "fix": "Replace it with “a chart showing that, in years tested since 2019, about 19 in 20 Bitcoin transactions from the original kind of address sent change back to that kind, where we could tell the change apart.”"
   }
  ],
  "could_not_verify": [
-  "The actual narration, subtitles and chart presentation, including its source line, units, dates and caption, were not supplied."
+  "The video audio and visuals were not supplied, so the narration, subtitles and chart presentation cannot be checked."
  ],
  "responses": {}
 }
