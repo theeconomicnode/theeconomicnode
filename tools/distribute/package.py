@@ -53,6 +53,22 @@ RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower t
           'inconclusive': 'Inconclusive'}
 
 
+
+# One label per video format (founder, December 26, 2026, decision card "Add a short format label": two videos of one
+# study with the same title looked like the same video posted twice on YouTube and TikTok). The limits Short keeps its
+# own heading as its label. check.py same_video_title blocks two videos with one title on a platform.
+# A narrated video that reads only the top of the page (every one so far) must not say "full study".
+VIDEO_LABELS = {'finding': 'The finding', 'video': 'In charts', 'narrated': 'Full study, read aloud',
+                'narrated-top': 'Summary, read aloud'}
+
+
+def video_title(fmt, title, label=None):
+    """'<label>: <study title>', cut to YouTube's 100 characters by shortening the study title, never the label."""
+    label = label or VIDEO_LABELS[fmt]
+    room = 100 - len(label) - 2
+    return f'{label}: {title if len(title) <= room else title[:room - 3].rstrip() + "..."}'
+
+
 def shared(st):
     """The study's charts that may leave the page: all but those marked "page_only" (WRITING-STANDARD.md section 3b)."""
     return [c for c in st.get('charts', []) if not c.get('page_only')]
@@ -478,14 +494,14 @@ def narrated_video_text(M, ep, st, entry, url):
     page top (episode.json "video"); the podcast has the whole article."""
     v = ep.get('video') or {}
     top = v.get('cut') == 'top'
+    title = video_title('narrated-top' if top else 'narrated', entry['title'])
     chs = v.get('chapters', ep.get('chapters', [])) if v else ep.get('chapters', [])
     chap = '\n'.join(f'{M.clock(t)} {c}' for t, c in chs)
     # The chapters go last (Dec 22, 2026): they are navigation, and with them above the sign-off readers lost the limit.
     desc = (f'{narrated_lead(st)}\n\n{full_study(url)}\n\n{AI_VOICE}\n\n' + q.SIGNOFF
             + (f'\n\nChapters\n{chap}' if len(chs) >= 3 else ''))
-    # The title is the study's own (founder, Dec 16, 2026: no "(narrated summary)"); the AI voice is disclosed in the
-    # description and by YouTube's altered-or-synthetic label (containsSyntheticMedia).
-    title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
+    # The title is the study's own behind its format label (founder, Dec 26, 2026, replacing the Dec 16 "no label" rule);
+    # the AI voice is disclosed in the description and by YouTube's altered-or-synthetic label (containsSyntheticMedia).
     dur = M.clock(v.get('duration_s', ep['duration_s']))
     alt = (f'Narrated video, {dur} long. An AI-generated voice reads the top of the study "{entry["title"]}" (its finding, '
            'summary and what it means) over a title card, one card per section and the study\'s key chart, with subtitles of '
@@ -859,7 +875,7 @@ def main(argv):
             charts = [c for c in charts if c['caption'] in kept]
             slides = [x for x in slides if x['caption'] in kept]
     if slides and not a.no_video:
-        title = entry['title'] if len(entry['title']) <= 100 else entry['title'][:97] + '...'
+        title = video_title('video', entry['title'])
         alt = ('Narrated captioned video: an AI-generated voice reads the words on screen. Title card "' + entry['title'] +
                '" with the finding "' + summary + '", then ' + str(len(slides)) +
                ' charts from the study, each with its published caption: ' + ' '.join(c['alt'] for c in charts))[:1000]
@@ -942,9 +958,8 @@ def main(argv):
             os.replace(os.path.join(d, 'short.new.mp4'), os.path.join(d, 'short.mp4'))
             os.remove(os.path.join(d, 'short.new.json'))   # its content is in post.toml
             head = SH.ANGLES[angle]
-            # Dec 20, 2026 (social voice audit): the finding Short carries the study's own title (a plain question under the title rule), no label first
-            title = entry['title'] if angle == 'finding' else f'{head}: {entry["title"]}'
-            title = title if len(title) <= 100 else entry['title'][:100]
+            # Dec 26, 2026: every format carries its label, so two videos of one study never share a title (VIDEO_LABELS)
+            title = video_title('finding', entry['title']) if angle == 'finding' else video_title(None, entry['title'], head)
             alt = (f'Vertical narrated Short, {meta["duration_s"]:.0f} seconds. An AI-generated voice reads published sentences from the '
                    f'study "{entry["title"]}" ({head.lower()}), shown as subtitles' + (' over the study\'s key chart' if sc['chart'] else '')
                    + ', then an end card with the link.')[:1000]
