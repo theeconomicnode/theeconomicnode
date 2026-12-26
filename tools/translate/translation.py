@@ -200,7 +200,7 @@ KEEP_SLOT = re.compile(r'<div data-tr-keep="(\d+)"></div>')
 SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/glossary/',
               '/methods/', '/methods/measures/', '/methods/timestamps/', '/data/', '/independence/', '/challenge/',
               '/contact/', '/privacy/', '/terms/', '/licence/', '/media-kit/', '/support/', '/podcast/', '/ai/', '/verify/',
-              '/research/open-questions/', '/research/extraction/')
+              '/research/extraction/')
 
 def _question_pages():
     """/questions/ and one answer page per entry of questions.json (founder, Dec 23, 2026: every new page goes into the

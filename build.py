@@ -2079,8 +2079,6 @@ def register_body():
     if pub:
         # the list changes with every publication: its translations show it item by item (tools/translate/translation.py KEEP)
         out.append(TOPIC_FILTER_NOTE + '<!--tr-keep:list--><ul class="register">' + ''.join(register_item(s) for s in pub) + '</ul><!--/tr-keep-->' + TOPIC_FILTER_JS)
-        oq = open_questions_link(pub)  # the page links into the English studies' question lists: English page only
-        out.append(f'<!--en-only-->{oq}<!--/en-only-->' if oq else '')
     else:
         out.append('<div class="note"><b>No studies published yet.</b> The first studies are going through their checks. '
                    'Each will appear here with its type, result (confirmed, narrower, null or inconclusive), version and permanent identifier.</div>')
@@ -2426,12 +2424,14 @@ def chartbook_redirect():
         f'<meta name="robots" content="noindex"><link rel="canonical" href="{e}"><meta http-equiv="refresh" content="0; url={e}">'
         f'</head><body><p><a href="{e}">{e}</a></p></body></html>\n')
 
+# /research/open-questions/ was removed by the founder on December 26, 2026 (decision card; the Dec 19 order had been undone by a restore): same redirect.
 # /search/ was removed by the founder on December 19, 2026: the old address stays as a noindex redirect to the
 # research register so no link or bookmark breaks. Not in the sitemap, nothing links to it.
 # A chart page whose chart became page-only keeps its address the same way: the yearly interval chart of the
 # six-confirmations study was a shared chart in version 1.0 (December 21, 2026) and is page-only from version 1.1, where the
 # plain bar chart replaced it as the key chart; the kept copy of version 1.0 still links the old chart page.
 REMOVED_PAGES = {'search': '/research/',
+                 'research/open-questions': '/research/',
                  'charts/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-years': '/charts/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bars/'}
 
 def removed_page_redirects():
@@ -3817,11 +3817,6 @@ def build():
     pages += chartbook_pages()
     pages.append(releases_page())
     pages.append(data_page())
-    if open_questions_items([x for x in REG['studies'] if x.get('published')]):
-        pages.append(({'title': 'Questions our studies leave open', 'path': '/research/open-questions/', 'nav': 'research',
-                       'seo_title': f'Open questions in our Bitcoin research | {S["name"]}',
-                       'description': 'The questions each of our Bitcoin studies could not answer, by topic and status, and the later studies that take them up.'},
-                      open_questions_body()))
     pages.append(({'title': 'Bitcoin economics research index', 'path': '/research-index/', 'nav': 'research', 'ld_list': RINDEX.ld(S, ROOT),
                    'seo_title': f'Bitcoin economics research index | {S["name"]}',
                    'description': 'Papers and reports on Bitcoin economics with full credit to their authors, and plain notes on what each found and how solid its evidence is.'},
@@ -4010,7 +4005,6 @@ def build():
             f'- [Chartbook]({S["base_url"]}/charts/#chartbook): the key chart of every published study on one page and in a PDF, one dated edition a month at /chartbook/<YYYY-MM>/',
             f'- [Research program]({S["base_url"]}/releases/): published studies, approved studies booked for release with dates; calendar {S["base_url"]}/releases/calendar.ics, feed {S["base_url"]}/releases/feed.xml',
             f'- [Bitcoin economics research index]({S["base_url"]}/research-index/): outside papers and reports on Bitcoin economics with authors, title, year and link; plain notes (finding, method, data, how solid the evidence is) only for work read in full; JSON {S["base_url"]}/research-index.json',
-            f'- [Open questions]({S["base_url"]}/research/open-questions/): the questions each published study could not answer, and possible links between studies not yet tested, with the later study that takes each up',
             f'- [Reading paths]({S["base_url"]}/reading-paths/): reader questions, each with a short list of our studies that bear on it; an editorial reading order, not a chain of proven steps',
             f'- [TEN operational definitions]({S["base_url"]}/glossary/): plain-language definitions of our measures and key words, how we count them, their limits and a citation for each',
             f'- [Challenge our research]({S["base_url"]}/challenge/): how to submit an objection, replication or correction',
