@@ -3265,7 +3265,7 @@ def behind_line():
     2026: all 30 simulated experts found "who is responsible" only partly, and a study page linked none of these pages
     from its text). Links only, to pages every build makes
     (build.py --check follows them); never a personal name (BYLINE)."""
-    return ('<p class="spec behind">Who is behind this: <a href="#who-answers">who answers for this study</a> · '
+    return ('<p class="spec behind">Who is behind this: <a href="#who-answers">Who answers for this study</a> · '
             + ' · '.join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in BEHIND)
             + (f'. {html.escape(d)}' if (d := disclosure()) else '') + '</p>')
 
