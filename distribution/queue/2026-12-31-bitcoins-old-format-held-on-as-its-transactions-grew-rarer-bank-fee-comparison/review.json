@@ -1,0 +1,41 @@
+{
+ "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-bank-fee-comparison",
+ "post_sha256": "a624b88728ed12597a56371dafb8383df85c76449d65178558fb389b78be79c0",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0122,
+ "usage": {
+  "prompt_tokens": 29559,
+  "completion_tokens": 8774,
+  "total_tokens": 38333,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7241,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Warning: the fee comparison does not make clear what changed in the hypothetical.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“With a newer, cheaper kind of address” does not say that the coins spent were assumed to have been held at that address.",
+   "fix": "Replace that sentence with: “If the coins spent had been held at a newer, cheaper kind of address, it would have been about $6.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

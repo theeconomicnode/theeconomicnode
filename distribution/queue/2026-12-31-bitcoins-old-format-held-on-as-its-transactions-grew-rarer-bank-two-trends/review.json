@@ -1,0 +1,43 @@
+{
+ "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-bank-two-trends",
+ "post_sha256": "ed6d527f28118c56d8e4f8df8d6daf156161e77a6baa5d781772e723be239a6f",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0122,
+ "usage": {
+  "prompt_tokens": 29559,
+  "completion_tokens": 8774,
+  "total_tokens": 38333,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7241,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Warning: the comparisons are supported, but the post leaves Bitcoin transactions unexplained.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin transactions” is used without explaining what a transaction does.",
+   "fix": "Replace the post text with: “A Bitcoin transaction moves bitcoin. From 2019–20 to 2023–25, weekly transactions from the oldest kind of address fell to an eighth; those counted from a newer kind grew fourfold. We cannot tell if any switched.”"
+  }
+ ],
+ "could_not_verify": [
+  "The chart image itself was not supplied, so its source line, labels and caption cannot be checked."
+ ],
+ "responses": {}
+}
