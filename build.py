@@ -32,10 +32,10 @@ FONTS = ('/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/inter-latin-wg
 # explanation is never mistaken for an empirical finding. The research register lists both.
 CATS = {
     'study': ('Study', 'Original empirical findings, tested against a protocol fixed before the run.'),
-    'methods-note': ('Methods note', 'How the research is done: tools, procedures and their limits. Not findings.'),
+    'methods-note': ('Methods note', 'How the research is done: tools, procedures and their limits. It holds no findings.'),
     # Guides to reusing our research (founder, Dec 18, 2026): a third label. In page headers they stay "kind": "methods-note"
     # with "series": "use" (addresses, markup and checks unchanged); note_kind() turns that into 'guide' for every label.
-    'guide': ('Guide', 'How to use what we publish: cite, reuse, embed, reproduce. Not findings.'),
+    'guide': ('Guide', 'How to use what we publish: cite, reuse, embed, reproduce. It holds no findings.'),
 }
 
 def note_kind(meta):
