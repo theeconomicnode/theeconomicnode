@@ -119,7 +119,7 @@ def bar_chart(theme, title, sub, vals, note, desc, ids, bare=False):
         s.append(f'<rect x="{lx}" y="{ly - 10:.1f}" width="12" height="12" fill="{th[ck]}"/>')
         s.append(f'<text x="{lx + 18}" y="{ly:.1f}" {FONT} font-size="12" fill="{th["ink"]}">{lab}</text>')
     s.append(f'<line x1="{L}" x2="{L + 24}" y1="{ly + 20:.1f}" y2="{ly + 20:.1f}" stroke="{th["ink"]}" stroke-dasharray="5 4" stroke-width="1.2"/>')
-    s.append(f'<text x="{L + 30}" y="{ly + 24:.1f}" {FONT} font-size="12" fill="{th["ink"]}">10%: what every day would pay if all days paid the same</text>')
+    s.append(f'<text x="{L + 30}" y="{ly + 24:.1f}" {FONT} font-size="12" fill="{th["ink"]}">10%: what 1 in 10 days would pay if fees were spread evenly</text>')
     return '\n'.join(s) + '\n' + foot
 
 
