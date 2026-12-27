@@ -4631,6 +4631,19 @@ def check():
         msg = f'{rel}: "{hit}" crosses the evidence boundary; say {why}'
         if os.environ.get('TEN_STRICT_EVIDENCE') != '0': bad.append(msg)
         else: print('WARNING: ' + msg)
+    # Writing tells (founder, December 27, 2026; tools/writing_tells.py): filler, buzzwords, the "it's not X, it's Y" flip, vague
+    # closers. Warn-only; TEN_STRICT_WRITING_TELLS=1 turns the FAIL-level hits (the flip, a short banned list) into failures.
+    import writing_tells
+    try: wt = writing_tells.scan_all(DIST)
+    except Exception as e:
+        print(f'WARNING: writing-tell scan failed: {e}'); wt = {}
+    wt_fail = [(k, h) for k, hs in wt.items() for h in hs if h[0] == 'FAIL']
+    for k, (lvl, rule, ctx, why) in wt_fail:
+        m = f'{k}: writing tell [{rule}] "{ctx}": {why}'
+        if os.environ.get('TEN_STRICT_WRITING_TELLS') == '1': bad.append(m)
+        else: print('WARNING: ' + m)
+    print(f'Writing tells: {sum(len(hs) for hs in wt.values())} hits in {len(wt)} texts ({len(wt_fail)} FAIL-level); '
+          'list them with python3 tools/writing_tells.py --all')
     # Standalone ("cold reader") check of each study's reused texts (distribution/WRITING-STANDARD.md).
     import standalone_check
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'reader_sim'))

@@ -146,7 +146,7 @@ Also not adopted, from a ten-tip "elite storyteller" carousel the founder shared
 
 ## AI-sounding patterns (optional tips, founder asked for suggestions Dec 25, 2026)
 
-For every kind of public text. These are tips only, like the story toolbox: no check, gate, reader test or reviewer rule depends on them, `distribution/VOICE.md` is unchanged, and every line a tip produces must still be true and backed by the page. Source: a ten-card "signs your posts sound like AI" graphic the founder shared; we do not quote its statistics (one unverified source).
+For every kind of public text. These are tips only, like the story toolbox (the ones that can be matched by pattern are now checked, warn-only, by `tools/writing_tells.py`: see "Writing tells (checked)" below): no gate, reader test or reviewer rule depends on them, `distribution/VOICE.md` is unchanged, and every line a tip produces must still be true and backed by the page. Source: a ten-card "signs your posts sound like AI" graphic the founder shared; we do not quote its statistics (one unverified source).
 
 1. **"Not just X, but Y" and "rather than merely".** Say what it is, then stop. Search a draft for "not just", "not simply", "not merely" and "rather than"; delete the first half of the sentence.
 2. **Empty feel-good adjectives** (dependable, practical, meaningful, powerful, robust). Swap each for the number, place or fact it stands for.
@@ -155,6 +155,25 @@ For every kind of public text. These are tips only, like the story toolbox: no c
 5. **Removing em dashes alone does not remove the AI sound.** Fix the sentence shape, not the punctuation.
 
 Not adopted: first-person "I" openings, drafting from voice notes, named people and places, and restoring brackets or exclamation marks. We are an anonymous institution: we never invent anecdotes, never identify private people, and the house voice is already set.
+
+## Writing tells (checked, founder approved Dec 27, 2026)
+
+Source: two card series the founder shared (six cards by Jay Yang on filler, the flip, specifics and saying it aloud; a 19-card storytelling series). `tools/writing_tells.py` is a free script (no AI call, no reader round) run by `build.py --check` over the built English pages, study.json reused fields, queued posts, content banks and narration transcripts. Review records, protocols, old versions and translations are skipped. `python3 tools/writing_tells.py --text "..."` is the writer's pre-check; `--all` lists every hit; `--counts` gives one line per text. `distribution/VOICE.md` is unchanged (edits to it need the posts reviewer eval), and no reader test, gate or reviewer rule depends on this check.
+
+**Warn-only.** Every hit prints as a warning. FAIL-level hits (the flip and a short banned list) fail the build only with `TEN_STRICT_WRITING_TELLS=1`; nothing sets it yet. Published and translated pages are never edited for a hit without a cost estimate to the founder (an English edit restarts every translation review).
+
+| Idea | Already covered before | Added |
+|---|---|---|
+| Filler (just, really, truly, very, genuinely) | not checked | WARN `filler` (not "just under", "very large/calm" size classes) |
+| Buzzwords (delve, unlock, elevate, leverage, seamless) | not checked | FAIL: delve, seamless, "to leverage"; WARN: unlock, elevate, other leverage |
+| Setup phrases ("here's the thing", "the truth is") | not checked | FAIL for those two and close kin; WARN for "let's be honest", "the reality is" and similar |
+| The bare word "thing" | not checked | WARN `bare-thing` |
+| The flip, "It's not X, it's Y" and a full sentence plus a verbless "Not X." | tip only (item 1 above, "not just X, but Y"); PLAYBOOK rule 9 bans telegraphic fragments in posts, unchecked | FAIL `flip`; WARN `not-just` |
+| Be specific: vague claims | EVIDENCE-WORDS (evidence boundary) and standalone_check (scope) cover other cases; the tip on empty adjectives (item 2) is unchecked | WARN `vague`, WARN `adjective-for-number` (huge, enormous, bad... in a sentence with no digit) |
+| Summary closers and generic morals | story toolbox item 1 (no wind-down line), a tip | WARN `closer`; WARN `restating-closer` (last sentence of a paragraph repeats the one above it) |
+| Say it out loud: fragment stacks, trailing modifiers | not checked | WARN `fragment-stack` (3 or more verbless sentences in a row), WARN `trailing-modifier` (", with examples", ", and why") |
+
+Not added from the storytelling series: withholding the answer and curiosity gaps (they conflict with finding-first and the stand-alone title rule). Already covered there: open on the finding or change, end on the strongest number, "but" or "therefore" (story toolbox).
 
 ## Video and post packaging (optional tips, founder approved Dec 26, 2026)
 
