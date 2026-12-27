@@ -1,51 +1,43 @@
 {
  "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-bank-no-step-2020",
- "post_sha256": "a5de09eb9c98d5171b5522504f07317c9e25b182c4bee61be8db8332ae1e6a20",
+ "post_sha256": "c6623aaea561b1b714d8223e37e65967aae5afc86ba4d884539a6b0dfd9cb6fe",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-27",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0122,
+ "reviewed_with": 1,
+ "cost_usd": 0.0483,
  "usage": {
-  "prompt_tokens": 29559,
-  "completion_tokens": 8774,
-  "total_tokens": 38333,
+  "prompt_tokens": 26820,
+  "completion_tokens": 4300,
+  "total_tokens": 31120,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7241,
+   "reasoning_tokens": 4033,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Publication is blocked by the chart alt text's description of what the percentages measure.",
+ "verdict": "The post is defensible, but the Bluesky and Nostr versions could make the finding clearer to a newcomer.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 5,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“Of the leftover money ... only about 3% to 7% went to newer addresses” reads as a share of the money's value. The chart measures the share of identified change amounts, counted once per transaction.",
-   "fix": "Replace that clause with: “Of old-style Bitcoin transactions whose change we could tell apart, about 3% to 7% sent it to newer addresses.”"
-  },
-  {
-   "id": "F2",
    "severity": "major",
    "rule": 8,
    "where": "Bluesky and Nostr, part 1",
-   "problem": "“From the oldest kind, we saw no sudden move to newer ones” does not make clear that the comparison concerns where leftover change went.",
-   "fix": "Replace it with: “The share of old-style transactions sending leftover change to newer addresses did not jump.”"
+   "problem": "“Leftover money” does not explain what is left over, and “no sudden move to newer ones” does not say clearly that the finding concerns the share of change.",
+   "fix": "Replace the text before the link with: “In 2020 a Bitcoin program began sending change, like change from a banknote, to newer addresses. The share from old-style addresses going to newer ones did not jump. A slow shift could have been missed.”"
   }
  ],
  "could_not_verify": [
-  "The chart image itself was not supplied, so its source line, labels and caption cannot be checked."
+  "Whether the Bluesky and Nostr charts themselves retain their source, units, date range and caption; only their alt text was supplied."
  ],
  "responses": {}
 }
