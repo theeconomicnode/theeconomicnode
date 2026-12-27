@@ -59,7 +59,7 @@ ORDER_FILE = os.path.join('distribution', 'digest-order.txt')
 # What a subscriber is promised, in one sentence. The sign-up box and the welcome email say the same thing; once
 # site.json carries it (newsletter.email_promise) every one of them reads it from there.
 EMAIL_PROMISE = (json.load(open(os.path.join(q.ROOT, 'site.json'), encoding='utf-8')).get('newsletter') or {}).get(
-    'email_promise') or 'We email once on Monday, and only in weeks when a new study is out. It is short.'
+    'email_promise') or "One short email every Monday with that week's new Bitcoin research."
 # Result labels from study.json finding_type / outcome ("supported (gradient ...)", "Confirmed, narrower than first stated").
 RESULT_LABEL = re.compile(r'\bconfirmed, narrower|\b(?:not )?supported \(|\bnull result\b|\bpredictions held\b', re.I)
 # The study.json fields that go into the email, in order (founder, December 14, 2026). The release check tests the same.
@@ -286,10 +286,7 @@ def compose(items, today, next_q=None, email=False):
             L += [f'**Coming up:** {next_q}', '']
         L += [REPLY_LINE, ''] + SIGN_OFF + ['']
     L += ['---', '', f'{FOOTER_START}: {SITE}/reading-paths/. A word you do not know: {SITE}/glossary/.', '',
-          'Each study page has its data, its method and a ready-made citation. '
-          f'Everything we publish is listed in the research register: {SITE}/research/. '
-          f'Our key charts, one per study, in a monthly chartbook: {SITE}/charts/#chartbook. '
-          'Text and charts CC BY 4.0. Research, not financial advice.', '',
+          f'Everything we publish: {SITE}/research/. Text and charts CC BY 4.0. Research, not financial advice.', '',
           f'You get this because you subscribed at {SITE}/subscribe/. {EMAIL_PROMISE}']
     return subject, '\n'.join(L) + '\n'
 

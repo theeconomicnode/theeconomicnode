@@ -136,7 +136,13 @@ For narrated videos, threads and posts. These are tips only: no check, gate, rea
 2. **In threads, join parts with "but" or "therefore"**, never "and then". Each post should follow from the one before it.
 3. **In narrated videos, raise the question early and answer it at the end** (an open loop).
 
+4. **Keep one odd, true detail.** Pick the one specific fact from the data that a reader would repeat to a friend (a single number, date or comparison), and keep it in the text instead of a general statement.
+5. **Plan, then break it, only when the record shows it.** If the frozen protocol set a prediction or test in advance and the result differed, say what was set, then what happened, in that order. Take the wording from the protocol; never write "we expected" unless it is recorded there.
+6. **Open on the contrast, when the data holds it.** If the finding is a real reversal (one measure rose while another fell), start with the two facts side by side before any background.
+
 Not adopted: in medias res, story spine, story circle, hero's journey, customer-as-hero and kishotenketsu. They are built for personal or brand stories and push toward drama and overclaiming.
+
+Also not adopted, from a ten-tip "elite storyteller" carousel the founder shared on Dec 26 (its tips on starting near the end, "but/so", the odd detail, plan then break it, slowing down at the peak and opening on the opposite of the ending are covered above): lead with a personal story, show the danger early as a personal story, quote someone else's clever line, and tell the story behind what you sell. They need first-person anecdotes, named people or a founder story, which we never write or invent. Its recall and save figures are second-hand and unverified, so we do not quote them.
 
 ## AI-sounding patterns (optional tips, founder asked for suggestions Dec 25, 2026)
 
@@ -149,3 +155,15 @@ For every kind of public text. These are tips only, like the story toolbox: no c
 5. **Removing em dashes alone does not remove the AI sound.** Fix the sentence shape, not the punctuation.
 
 Not adopted: first-person "I" openings, drafting from voice notes, named people and places, and restoring brackets or exclamation marks. We are an anonymous institution: we never invent anecdotes, never identify private people, and the house voice is already set.
+
+## Video and post packaging (optional tips, founder approved Dec 26, 2026)
+
+For video titles, thumbnails, narrated videos, Shorts and post graphics. These are tips only, like the two sections above: no check, gate, reader test or reviewer rule depends on them, and every title or line a tip produces must still be true, backed by the page and no more conclusive than the finding. Source: four pages of notes on a popular video maker's methods that the founder shared.
+
+1. **Test every title on one question:** would a curious person, with no stake in Bitcoin, want to read or watch this? It is the two-reader test in one line.
+2. **Give the payoff in the first 5 to 10 seconds.** Say the finding at once, with no greeting, no "in this video" and no wasted words.
+3. **One subject per graphic, readable at a glance.** One number or one comparison; if it needs a second look to parse, simplify it. (The card rules in `tools/cards/README.md` still decide layout.)
+4. **Read retention after each upload.** Once YouTube shows where viewers drop off, cut or tighten that kind of passage in the next narration.
+5. **Take the critique and apply it.** A review or a reader comment that names a dull or unclear part is used in the next piece, not argued with.
+
+Not adopted: extreme titles and thumbnails (they push a claim past its evidence), dropping an idea because its thumbnail is weak (research value picks our studies, never packaging), and mystery or puzzle hooks (we lead with the answer).
