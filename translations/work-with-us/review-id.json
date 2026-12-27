@@ -1,0 +1,358 @@
+{
+ "page": "/work-with-us/",
+ "lang": "id",
+ "translation_sha256": "052b545ee784afee61ef6c0699c95a86205f79cc54d0f751f1ca7d5d5f95f6eb",
+ "source_sha256": "da7c5f25d93decf55ece9329b43fd438b4353f7218e770534b51fa2d97bc9085",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-27",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 75864,
+ "tokens_in": 17903,
+ "tokens_out": 10057,
+ "cost_usd": 0.0682,
+ "usage": {
+  "prompt_tokens": 17903,
+  "completion_tokens": 10057,
+  "total_tokens": 27960,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5852,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to restore the uncertainty about Bitcoin’s possible weak points, clarify what the example analysis measured, and state the publication and confidentiality terms without changing their scope.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “Pesan investigasi orisinal dari blockchain publik” makes the public blockchain sound like the source of the commissioned report rather than the source of its evidence.",
+   "fix": "Minta kami melakukan penyelidikan baru berdasarkan catatan di rantai blok (blockchain) publik."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“Di mana titik lemah dan risikonya” drops “may be” and presents the weak points and risks as established.",
+   "fix": "di mana mungkin terdapat titik lemah dan risiko"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Bukti on-chain” leaves the source of the evidence in unexplained English jargon at its first use in the body, instead of using the Indonesian glossary term.",
+   "fix": "bukti dari catatan di rantai blok (blockchain)"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Ukuran” can mean sizes or dimensions here. “Measures” refers to metrics the client already has.",
+   "fix": "Kami dapat menyelidiki pertanyaan dengan data, metrik, atau analisis yang sudah diterbitkan dan sudah Anda miliki, serta menjelaskan apa yang dapat didukung oleh bukti yang mendasarinya."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Aktivitas on-chain” leaves a key scope restriction in English jargon: the work concerns activity recorded on the blockchain.",
+   "fix": "Kami mempelajari aktivitas yang tercatat di rantai blok."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Pembelanjaan” suggests purchases or expenditure, whereas “spending” here refers to bitcoin moving, not necessarily to a payment.",
+   "fix": "seperti biaya, perpindahan bitcoin, pasokan, atau struktur pasar"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Bukti on-chain” leaves unexplained which records supply the evidence.",
+   "fix": "Kami menggunakan bukti dari catatan di rantai blok dan, bila disepakati dalam lingkup kerja, data lain."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Pengarahan riset” suggests giving instructions or direction on how to conduct research. The service explains research already published.",
+   "fix": "Sesi penjelasan riset"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Pengarahan” again labels the session as an instructional briefing rather than an explanation of existing findings.",
+   "fix": "Sesi penjelasan ini tidak memperkenalkan temuan baru."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Ukuran dan harga” reads like a heading about physical dimensions and prices. Here the sizes are service tiers with different scopes.",
+   "fix": "Paket dan harga"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Dihargai secara terpisah” says the work is valued or priced separately, but does not clearly say the client receives a separate quote.",
+   "fix": "Kami memberikan penawaran harga tersendiri untuk proyek yang lebih besar atau tidak lazim, serta untuk pekerjaan yang menggunakan data rahasia klien."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Sekumpulan ukuran yang dibatasi ketat” can be read as restrictions on sizes or values, not as a tightly bounded set of metrics.",
+   "fix": "sekumpulan metrik dengan cakupan yang dibatasi secara ketat"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Berapa bagian” can be read as asking how many pieces there are. The question asks for a proportion of the total amount of bitcoin, not a count of coins.",
+   "fix": "<span class=\"who\">Analis</span>“Berapa proporsi dari jumlah bitcoin secara keseluruhan yang sudah lebih dari lima tahun tidak berpindah, dan bagaimana proporsi itu berubah?”"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Koin Bitcoin yang lebih besar” has no first-use gloss and can suggest physically larger coins. “Memakai kunci multi-kunci” also fails to distinguish the locking arrangement from the keys involved.",
+   "fix": "<span class=\"who\">Perusahaan</span>“Apakah koin Bitcoin (bagian bitcoin yang tercatat secara terpisah) dengan jumlah bitcoin lebih besar lebih mungkin dikunci dengan skema yang melibatkan lebih dari satu kunci, dan bagaimana hubungan itu berubah?”"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Tiba lebih lambat” can mean that blocks arrived late relative to a schedule. The comparison is about longer intervals between blocks.",
+   "fix": "<span class=\"who\">Analis</span>“Ketika selang waktu antarblok Bitcoin (kumpulan pembayaran) lebih panjang, apakah biaya naik baik pada periode ramai maupun sepi?”"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Persiapan atau rekonstruksi data yang besar” can describe the size of the data instead of the amount of work needed to prepare or reconstruct it.",
+   "fix": "Pertanyaan yang memerlukan banyak pekerjaan untuk menyiapkan atau merekonstruksi data, beberapa tahap analisis yang saling terhubung, atau metode dan pengujian yang lebih rumit."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Menyepakati … hasil kerja” can suggest that the results themselves are agreed before work starts. The English says the deliverables are agreed.",
+   "fix": "Sebelum pekerjaan dimulai, kami menyepakati secara tertulis pendekatan analisis, pengujian, dan apa saja yang akan kami serahkan, serta mendokumentasikan pekerjaan terkait data."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 41,
+   "problem": "“Lebih sering sejajar” changes the comparison from how closely the amounts align with round values to how often they align.",
+   "fix": "<span class=\"who\">Peneliti</span>“Apakah jumlah dalam bitcoin lebih mendekati angka bulat jika dinyatakan dalam dolar daripada jika dinyatakan dalam mata uang lain?”"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Biaya akan cukup menutup pemangkasan berikutnya” reads as a future statement rather than a hypothetical comparison of past fees with the size of the next subsidy cut.",
+   "fix": "<span class=\"who\">Dana investasi</span>“Bitcoin memangkas subsidi blok (bitcoin baru) yang dibayarkan kepada penambang kira-kira setiap empat tahun. Jika biaya pada tiap tahun di masa lalu digunakan untuk menutup pengurangan subsidi sebesar pemangkasan berikutnya, pada berapa tahun jumlah biaya itu akan mencukupi?”"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Apa yang disampaikan sebuah investigasi” sounds like what the investigation says or finds. The heading introduces what the client receives.",
+   "fix": "Lihat apa yang Anda terima dari sebuah investigasi"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "“Kunci multi-kunci meningkat” does not say that the proportion of coins increased and can be read as a count of locks. “Memilikinya” also turns the recorded observation into a statement about which coins actually had such locks.",
+   "fix": "Jika dilihat menurut ukuran koin dalam bitcoin, proporsi koin yang menunjukkan skema penguncian dengan lebih dari satu kunci meningkat hingga ukuran koin sekitar 1 bitcoin, lalu mendatar. Pada 2020–22, skema itu teramati pada 23,7% koin berukuran 0,1 hingga 1 bitcoin, dibandingkan dengan 4,1% koin berukuran kurang dari 0,01 bitcoin. Jika dilihat menurut nilai dalam dolar, proporsi tertinggi terdapat pada kelompok $10.000–$100.000 (28,9% pada 2020–22)."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“Menyembunyikan sebagian kunci multisig” can mean that some individual keys are hidden. The limitation is that newer formats can conceal the multisig locking arrangement itself, so its use cannot reliably be counted from what is visible.",
+   "fix": "Selisih itu menyempit pada 2023–25, tetapi format koin yang lebih baru dapat membuat sebagian skema penguncian multisig tidak terlihat, sehingga perubahan ini tidak dapat ditafsirkan sebagai penurunan penggunaan multisig yang terukur."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 52,
+   "problem": "“Mengapa koin itu memiliki kunci tersebut” and “seberapa aman kunci itu” can refer to an individual key. The limitation concerns why a locking arrangement was used and how safe that arrangement is.",
+   "fix": "<strong>Yang tidak dapat ditunjukkan bukti ini.</strong> Siapa pemilik suatu koin, mengapa koin itu dikunci dengan cara tersebut, atau seberapa aman cara penguncian itu."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 54,
+   "problem": "“Apa yang kami turunkan” is an opaque calque. It does not clearly tell readers that the report distinguishes measurements made directly from results derived from the data.",
+   "fix": "Laporan menjelaskan apa yang kami ukur secara langsung, apa yang kami peroleh dari pengolahan data, dan dalam hal apa buktinya terbatas."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“Mandarin” narrows the named translation language from Chinese to a specific variety. The English names Chinese without that qualification.",
+   "fix": "bahasa Spanyol, Portugis, Tionghoa, Jepang, Korea, Turki, Vietnam, Hindi, Indonesia, atau Jerman"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“Versi yang berwenang” assigns authority to a document as if it were a person or office, without clearly stating which version governs.",
+   "fix": "Versi bahasa Inggris menjadi acuan resmi."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“Menyatakan secara publik bahwa Anda memesan atau mengutip karya tersebut” makes the exception depend on publicly saying that one cited the work. The English distinguishes publicly disclosing the commission from publicly citing the work itself.",
+   "fix": "Kami tidak dapat merahasiakan keterlibatan Anda jika Anda menyatakan secara publik bahwa Anda memesan karya tersebut atau jika Anda mengutipnya secara publik."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 64,
+   "problem": "“Data pribadi klien” suggests personal data, narrowing a confidentiality rule that also covers nonpersonal confidential client data. “Tetap bersifat pribadi” likewise does not clearly say that the report and findings are kept confidential.",
+   "fix": "<strong>Riset dengan data rahasia klien.</strong> Jika suatu investigasi bergantung secara substansial pada data rahasia yang diberikan klien, laporan dan temuannya tetap dirahasiakan."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 64,
+   "problem": "“Pekerjaan dengan data pribadi dilingkupi dan dihargai secara terpisah” repeats the personal-data error and does not clearly state that both the scope and price are set separately.",
+   "fix": "Untuk pekerjaan yang menggunakan data rahasia klien, lingkup kerja dan harga ditetapkan secara terpisah."
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 65,
+   "problem": "“Pengarahan riset” again suggests research instruction rather than a session explaining published findings.",
+   "fix": "Sesi penjelasan riset membahas temuan yang telah kami terbitkan, sehingga tidak ada publikasi baru dari sesi tersebut."
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Penasihat independen” names a person or role, not the independent advisory service offered under this heading.",
+   "fix": "Layanan konsultasi independen"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“Keterlibatan penasihat bersifat pribadi” makes the advisor’s involvement sound personal. The English says the client engagement is private and has a separately defined scope and its own terms.",
+   "fix": "Kerja sama konsultasi tidak terbuka untuk umum; lingkupnya ditetapkan secara terpisah dan diatur oleh ketentuannya sendiri. Kerja sama ini berbeda dari riset pesanan dan tidak mengubah temuan yang telah kami terbitkan."
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 68,
+   "problem": "“Opini jaminan” suggests a guarantee. “Assurance opinion” here names a professional opinion that this service does not provide.",
+   "fix": "Pekerjaan ini bukan audit, sertifikasi, opini asurans, atau pemeringkatan."
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“Setiap ukuran” does not identify the service tiers, and “apa yang bukan bagian dari pekerjaan ini” can suggest optional tasks left out of the scope rather than types of service this work does not constitute.",
+   "fix": "Rincian: lingkup kerja, isi tiap paket, dan jenis layanan yang tidak diberikan dalam pekerjaan ini"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 71,
+   "problem": "“Menyelesaikan sebuah pertanyaan” suggests completing a task. The heading is about evidence that cannot give a conclusive answer.",
+   "fix": "Ketika bukti tidak cukup untuk memberi jawaban pasti"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 73,
+   "problem": "“Pekerjaan dilingkupi” reads as the work being surrounded or covered, rather than describing how its scope is set.",
+   "fix": "Cara menetapkan lingkup kerja"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 74,
+   "problem": "“Aktivitas atau hubungan on-chain” obscures the agreed data scope, and “ukuran” can be read as dimensions rather than metrics.",
+   "fix": "Sebelum pekerjaan dimulai, kami menyepakati secara tertulis <strong>pertanyaan</strong>, aktivitas atau hubungan yang akan kami teliti berdasarkan catatan di rantai blok, <strong>periode</strong>, <strong>metrik</strong> dan metode, serta apa yang akan Anda terima."
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 75,
+   "problem": "“Menurut ukuran” does not make clear that the table compares what clients receive under each service tier.",
+   "fix": "Yang Anda terima dalam tiap paket"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 82,
+   "problem": "“Laporan yang diperluas” suggests an existing report that is expanded, and “dilingkupi” obscures how the scope of the longer report is set.",
+   "fix": "Laporan yang lebih panjang, dengan cakupan yang disesuaikan dengan pertanyaan dan pekerjaan analisis"
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 91,
+   "problem": "“Ditulis lebih dahulu” adds an advance-timing promise to the row heading for all tiers. The English heading says only that the method is documented; the specific commitment to fix it before analysis appears in segment 94.",
+   "fix": "Metode yang didokumentasikan secara tertulis"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 95,
+   "problem": "“Analisis on-chain” leaves the table’s analysis category in unexplained jargon rather than naming the records analyzed.",
+   "fix": "Analisis berdasarkan catatan di rantai blok"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 96,
+   "problem": "“Sekumpulan ukuran yang dibatasi ketat” can be read as a restriction on sizes or values. The limit is on the set of metrics used.",
+   "fix": "Satu pertanyaan yang dirumuskan, satu metode yang disebutkan, dan sekumpulan metrik dengan cakupan yang dibatasi secara ketat"
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 98,
+   "problem": "“Pekerjaan data yang besar” can be read as work with a large dataset. The English refers to the effort involved in the data work, not the volume of the data.",
+   "fix": "Pekerjaan intensif terkait data, analisis yang lebih mendalam, atau pengujian dalam beberapa tahap, sesuai lingkup kerja"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 103,
+   "problem": "“Yang bukan bagian dari pekerjaan ini” suggests excluded tasks. The section disclaims categories such as audit, certification, and assurance.",
+   "fix": "Jenis layanan yang tidak diberikan dalam pekerjaan ini"
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 104,
+   "problem": "“Jaminan” reads as a guarantee rather than the professional assurance service being disclaimed.",
+   "fix": "Pekerjaan ini bukan audit, sertifikasi, layanan asurans, atau pemeringkatan."
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 104,
+   "problem": "“Mengklaim menetapkan aktivitas” can mean claiming to set or authorize activity. The disclaimer is that the researchers do not claim to establish that off-chain activity occurred when the blockchain does not show it.",
+   "fix": "Kami tidak menandatangani opini untuk dijadikan pegangan pihak lain, dan kami tidak mengklaim dapat memastikan terjadinya aktivitas di luar rantai yang tidak ditunjukkan oleh catatan di rantai blok."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

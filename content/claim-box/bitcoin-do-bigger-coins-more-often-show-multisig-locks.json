@@ -1,0 +1,296 @@
+{
+ "slug": "bitcoin-do-bigger-coins-more-often-show-multisig-locks",
+ "version": "1.0",
+ "topic": "whether bigger bitcoin coins have locks with more keys",
+ "tested": "how often single coins spent on their own showed a lock naming several keys (a multisig lock), by coin size, in four periods from 2013 to December 17, 2025, plus the same check by dollar value",
+ "null_note": "",
+ "claims": [
+  {
+   "id": 1,
+   "cls": "tested",
+   "text": "Mid-sized bitcoin coins more often have a lock with several keys than tiny coins.",
+   "plain": "Plain answer: yes, for coins spent on their own in 2017 to 2025. The gap in the last period is uncertain, because a newer coin format can hide some several-key locks.",
+   "found": "Mid-sized coins (0.1 to 1 bitcoin) showed a lock naming several keys 21.0% of the time in 2017 to 2019, against 5.0% for tiny coins (under 0.01 bitcoin). That was about 4 times as often (likely range 3.4 to 5.0 times, which would hold the true value in 95 of 100 repeats of the test). In 2020 to 2022 it was 23.7% against 4.1%, about 6 times as often. In 2023 to 2025 it was 11.1% against 0.5%, about 24 times as often, but that result does not survive the what-if where every one-key Taproot spend hid a several-key lock.",
+   "label": "confirmatory",
+   "limit": "The counts are of coins, not people: a coin's size is not anyone's wealth. Taproot, a newer coin format, can make a several-key lock look like a one-key lock, so the true share may be higher. We read the lock's written pattern, not how many keys signed. Only coins spent in the period are counted, and services moving coins for many customers could shape the pattern.",
+   "keys": [
+    [
+     "mid",
+     "medium",
+     "tiny",
+     "small",
+     "little"
+    ],
+    [
+     "coin",
+     "bitcoin",
+     "amount"
+    ],
+    [
+     "lock",
+     "multisig",
+     "multi sig",
+     "key",
+     "signature"
+    ],
+    [
+     "more",
+     "often",
+     "common",
+     "than",
+     "rare",
+     "less"
+    ],
+    [
+     "lock",
+     "multisig",
+     "multi sig",
+     "key",
+     "signature"
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "cls": "tested",
+   "text": "The bigger the bitcoin coin, the more often its lock has several keys.",
+   "plain": "Plain answer: it depends on how coins are grouped. Grouped by size in bitcoin, we found no big rise above mid-sized coins. Grouped by dollar value, the share kept rising in 2020 to 2025.",
+   "found": "Grouped by size in bitcoin, coins above 1 bitcoin showed no rise of 50% or more over mid-sized coins in 2017 to 2019, 2020 to 2022 or 2023 to 2025. The 2013 to 2016 period was not settled. Grouped by each coin's dollar value on the day, the share kept rising up to coins worth $10,000 to $100,000. In 2020 to 2022 it was 16.7% at $1,000 to $10,000 and 28.9% at $10,000 to $100,000. In 2023 to 2025 it was 6.1% and 12.4%.",
+   "label": "confirmatory",
+   "limit": "The counts are of coins, not people. The answer differs by how coins are grouped, so we report both. The 100 bitcoin or more group has few spends and carries little weight. Wallet mechanics, such as change and merging coins, could produce a pattern across sizes.",
+   "keys": [
+    [
+     "bigger",
+     "larger",
+     "biggest",
+     "largest",
+     "big ",
+     "large",
+     "higher"
+    ],
+    [
+     "coin",
+     "bitcoin",
+     "amount",
+     "value",
+     "size"
+    ],
+    [
+     "lock",
+     "multisig",
+     "multi sig",
+     "key",
+     "signature"
+    ],
+    [
+     "more",
+     "often",
+     "rise",
+     "climb",
+     "keep",
+     "common",
+     "share"
+    ],
+    [
+     "lock",
+     "multisig",
+     "multi sig",
+     "key",
+     "signature"
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "cls": "tested",
+   "text": "Fewer bitcoin coins show a lock with several keys now than a few years ago.",
+   "plain": "Plain answer: fewer showed one in 2023 to 2025, but that is not a measured fall in use, because a newer coin format can hide some several-key locks.",
+   "found": "This is a description only, not a test set in advance. The share of coins spent on their own that showed a several-key lock fell at every size from 2017 to 2019 to 2023 to 2025. It fell most, in relative terms, for tiny coins, from 5.0% to 0.5%. For mid-sized coins it fell from 21.0% to 11.1%.",
+   "label": "descriptive",
+   "limit": "This is not a measured fall in several-key lock use. Taproot, a newer coin format, can hide the lock, and tiny coins went through it more often than bigger ones. The counts are of coins, not people, and the mix of spends may have changed.",
+   "keys": [
+    [
+     "fewer",
+     "less",
+     "fall",
+     "fell",
+     "declin",
+     "drop",
+     "decreas",
+     "lower"
+    ],
+    [
+     "coin",
+     "bitcoin",
+     "wallet",
+     "spend",
+     "spent"
+    ],
+    [
+     "lock",
+     "multisig",
+     "multi sig",
+     "key",
+     "signature"
+    ],
+    [
+     "since",
+     "years",
+     "ago",
+     "2017",
+     "2019",
+     "2023",
+     "2025",
+     "now",
+     "today",
+     "used to",
+     "before",
+     "then",
+     "earlier",
+     "recent"
+    ],
+    [
+     "fewer",
+     "less",
+     "fall",
+     "fell",
+     "declin",
+     "drop",
+     "decreas",
+     "lower"
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "cls": "partial",
+   "text": "Bigger bitcoin holders lock their coins more carefully.",
+   "scope": "coins spent on their own: coins of 0.1 to 1 bitcoin showed a lock naming several keys over four times as often as tiny coins in 2017 to 2025",
+   "gap": "holders, their wealth, or how carefully anyone locked their coins, because a coin is not a holding and its lock is not a measure of how safe it was",
+   "label": "interpretive",
+   "limit": "The record shows coins, not people. Services move coins for many customers, and some several-key locks are hidden, so the pattern could come from services or wallet software rather than from owners choosing stricter locks.",
+   "keys": [
+    [
+     "holder",
+     "owner",
+     "investor",
+     "whale",
+     "rich",
+     "wealth",
+     "people",
+     "person",
+     "user"
+    ],
+    [
+     "bigger",
+     "larger",
+     "big ",
+     "large",
+     "rich",
+     "whale",
+     "wealthy"
+    ],
+    [
+     "lock",
+     "secure",
+     "safe",
+     "protect",
+     "multisig",
+     "multi sig",
+     "key"
+    ],
+    [
+     "careful",
+     "strict",
+     "cautious",
+     "seriously",
+     "better",
+     "more"
+    ],
+    [
+     "coin",
+     "bitcoin",
+     "wallet",
+     "fund",
+     "saving",
+     "holding"
+    ],
+    [
+     "lock",
+     "secure",
+     "safe",
+     "protect",
+     "multisig",
+     "multi sig",
+     "key"
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "cls": "not",
+   "text": "Exchanges and other services explain why larger coins use several-key locks.",
+   "keys": [
+    [
+     "exchange",
+     "service",
+     "custod",
+     "compan",
+     "bank",
+     "platform"
+    ],
+    [
+     "explain",
+     "cause",
+     "reason",
+     "why",
+     "because",
+     "behind",
+     "responsible",
+     "produce"
+    ],
+    [
+     "multisig",
+     "multi sig",
+     "several key",
+     "lock"
+    ],
+    [
+     "big ",
+     "large",
+     "bigger",
+     "larger",
+     "coin",
+     "bitcoin",
+     "amount",
+     "size",
+     "high"
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "cls": "not",
+   "text": "Coins with several-key locks are safer from theft.",
+   "keys": [
+    [
+     "safe",
+     "secure",
+     "protect",
+     "theft",
+     "stolen",
+     "steal",
+     "hack",
+     "drain"
+    ],
+    [
+     "multisig",
+     "multi sig",
+     "several key",
+     "lock",
+     "key"
+    ]
+   ]
+  }
+ ]
+}
