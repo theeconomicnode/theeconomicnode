@@ -192,7 +192,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <h2>What this means for you</h2>
 <p>If you send bitcoin, this study cannot tell you what your next transaction will cost. It looks at how a whole year of fees was split, not at one transaction.</p>
 <p>Think of a courier that charges by the size of the parcel. A few pallets can bring in more money than thousands of letters. Bitcoin charges the same way: a fee is a price multiplied by the size of the transaction, and a few transactions are very large.</p>
-<p>The fees go to the miners who add transactions to the record, alongside newly created bitcoin. So this split shows which transactions that income came from in the past. It does not show what it will rest on next year.</p>
+<p>Transaction fees go to the miners who add transactions to Bitcoin's record, alongside newly created bitcoin. This study shows how those fees were split among transactions in the past. It does not measure miners' total income. It does not show what fee income will rest on next year.</p>
 
 <figure class="fig" id="chart-top-shares">
 <p class="ctitle">A tenth of Bitcoin transactions paid half or more of the fees each year</p>
@@ -480,7 +480,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <ul class="notes">
 <li><b>Partition mechanism (gate 4A, December 24):</b> counts only. The discovery share of eligible transactions is 0.9989% to 1.0012% in every year; none lost or counted twice; counts match the node's own count.</li>
 <li><b>Seen-data rehearsal:</b> the frozen script ran on the discovery rows twice, with all 130 records and no error; a synthetic simulation checked how often the C1 rule would raise a false alarm.</li>
-<li><b>Second code:</b> a second implementation written from the written definitions, with the code under test never opened, agreed on every check of five synthetic tables and, on the real discovery rows, on 294 of 294 checks within 2016 to 2025 (read literally, its pre-set rule gives 294 of 427 because 133 lines concern 2009 to 2015 and the frozen code does not produce them; both labels are kept, and the rescore was decided with the result in view). A separate, not blind, check agreed on 118 of 118.</li>
+<li><b>Second code:</b> a second implementation written from the written definitions, with the code under test never opened, agreed on every check of five synthetic tables. On the real discovery rows, read literally, its pre-set rule gives FAIL, 294 of 427 (133 lines concern 2009 to 2015 and the frozen code does not produce them). After the result was seen, the owner rescored on 2016 to 2025 only: 294 of 294. Both labels are kept; the second code does not count as independent confirmation. A separate, not blind, check agreed on 118 of 118.</li>
 <li><b>Held-out run:</b> once, December 26, exit status 0, 130 records, no errors.</li>
 <li><b>Outside AI methods review:</b> see the materials (AI review, not peer review).</li>
 </ul>
