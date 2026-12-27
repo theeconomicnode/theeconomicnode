@@ -1,0 +1,186 @@
+{
+ "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "lang": "vi",
+ "translation_sha256": "d9414f93a94bd5ee92e1fdcbd95657ec5512b0da35854288f2a7f72e6226e3a0",
+ "source_sha256": "f140161e451a74162a420023af60eecd0a9092f447fbb5a4baa2c3fe312099db",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 66883,
+ "tokens_in": 15756,
+ "tokens_out": 7583,
+ "cost_usd": 0.1073,
+ "usage": {
+  "prompt_tokens": 15756,
+  "completion_tokens": 7583,
+  "total_tokens": 23339,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5679,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to preserve the limits of the evidence, distinguish recorded times from actual clock changes, and make clear what the chart and test percentages refer to.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Thợ đào” does not explicitly identify Bitcoin’s miners, and “Họ đã làm vậy chưa?” asks whether they have done it yet rather than whether they did it.",
+   "fix": "Thợ đào Bitcoin có thể cùng làm chậm mạng lưới này. Họ đã làm vậy hay không?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Nhịp khối” and “chỉnh giờ khối” are opaque in a standalone description. “Hạ độ khó lần sau” can also sound like lowering difficulty from its current level, rather than lowering the level set by the next adjustment.",
+   "fix": "Từ năm 2009 đến năm 2026, không có bằng chứng cho thấy thợ đào Bitcoin làm chậm nhịp tạo khối hoặc dịch thời gian ghi trên khối để hạ mức độ khó mà lần điều chỉnh tiếp theo sẽ đặt ra;"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Chưa loại trừ được” says the effects have not yet been ruled out. The English states a limit of the evidence: they cannot be ruled out.",
+   "fix": "không thể loại trừ các tác động nhỏ hoặc đơn lẻ."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 85,
+   "problem": "“Sẽ có ý nghĩa” makes “would matter” sound like a prediction. The link refers to thresholds set in advance for what would count as meaningful.",
+   "fix": "<a href=\"/methods/notes/when-is-a-result-economically-meaningful/\">mức tác động tối thiểu để được coi là có ý nghĩa thực tiễn</a>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 121,
+   "problem": "“Thời gian trong phần đầu” does not clearly identify the recorded timestamp in the block header, and “chiều cao” leaves the formula’s input unnamed instead of using the glossary term for block height.",
+   "fix": "Use “dấu thời gian trong phần đầu khối” for “header time(s),” and write “Chu kỳ độ khó e = chiều cao khối ÷ 2.016”."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 121,
+   "problem": "“Không chia tỷ lệ” can be read as an instruction not to divide the ratio itself. “Unscaled” describes the comparison quantity used for the average.",
+   "fix": "D2 = S trừ đi giá trị trung bình của cùng đại lượng đó (không điều chỉnh theo tỷ lệ) trên các khối 1 đến h−2 của chu kỳ"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 121,
+   "problem": "“Không phải một thay đổi đồng hồ đo được” obscures the measurement limit: S is a proxy, not a direct measurement of how far a clock was shifted.",
+   "fix": "S là một đại lượng chỉ báo tính bằng giây, không phải số đo trực tiếp độ dịch của đồng hồ:"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 121,
+   "problem": "“Điều chúng tôi không kiểm tra” can refer to the calculation or the preceding statement as a whole. The English says specifically that the difficulty targets in the block headers were not checked.",
+   "fix": "Tỷ lệ được tính từ dấu thời gian trong phần đầu khối và quy tắc đồng thuận, chứ không lấy từ các mục tiêu độ khó trong phần đầu khối; chúng tôi không kiểm tra các mục tiêu đó."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 215,
+   "problem": "“Có thể có lợi” describes a possible benefit in general. The model specifically found that a sufficiently large miner could profit.",
+   "fix": "một thợ đào đủ lớn có thể thu lợi khi tắt máy trong một phần của mỗi chu kỳ để hạ độ khó kế tiếp"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 215,
+   "problem": "In “được đề xuất để bịt cuộc tấn công time-warp của đa số sức mạnh tính toán,” the purpose clause has an unclear subject, and computing power is made the attacker. The English refers to miners who control a majority of that power.",
+   "fix": "End the sentence after “chu kỳ trước” and continue: “Biện pháp này được đề xuất nhằm ngăn kiểu tấn công time-warp do các thợ đào nắm phần lớn sức mạnh tính toán thực hiện; chúng tôi không kiểm tra liệu biện pháp này có ngăn được kiểu tấn công đó hay không.”"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 226,
+   "problem": "“Theo quy tắc thông thường” adds a qualification about what rules the shift follows. “Ordinary” describes the one-block shift, which the proposed change would still allow.",
+   "fix": "Nếu thay đổi này được áp dụng, việc đơn thuần dịch dấu thời gian của một khối muộn thêm hai giờ vẫn sẽ được phép."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 226,
+   "problem": "“Cuộc tấn công time-warp bởi đa số sức mạnh tính toán” leaves computing power itself as the attacker. The limitation concerns an attack by miners who control most of that power.",
+   "fix": "Nghiên cứu này không kiểm tra liệu các thợ đào nắm phần lớn sức mạnh tính toán có thể thực hiện một cuộc tấn công time-warp hay không."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 228,
+   "problem": "“Ngưỡng có ý nghĩa” can read as a statistical significance threshold. The heading says both effects fell well short of being large enough to matter in practice.",
+   "fix": "Ở Bitcoin, mức chậm lại khi tạo khối và mức trễ của thời gian ghi trên khối đều thấp hơn nhiều so với mức được coi là có ý nghĩa thực tiễn"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 273,
+   "problem": "“Lần đặt lại” does not identify what changes, and “144 khối, đo bằng thời gian được ghi): thời gian chúng mất” obscures what a dot measures. It represents the elapsed time for 144 blocks, measured using recorded times, relative to the trend line.",
+   "fix": "<b>Không có sự chậm lại đến mức có ý nghĩa thực tiễn trước lần điều chỉnh độ khó.</b> Mỗi chấm biểu thị một ngày trong chu kỳ: thời gian để tạo 144 khối, tính theo các thời điểm ghi trên khối, so với đường xu hướng thẳng tính từ số liệu của cả mười bốn ngày"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 273,
+   "problem": "“Ngày cuối nối vào khối đầu tiên” does not clearly say that the measured interval for the last day extends to the first block of the next period.",
+   "fix": "Khoảng thời gian của ngày cuối kéo dài đến khối đầu tiên của chu kỳ kế tiếp."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 273,
+   "problem": "“Trừ cùng thước đo lấy ở giữa chu kỳ (+1,6%)” can attach +1,6% to the mid-period comparison. It is the final test result after subtracting that comparison from the last day’s deviation.",
+   "fix": "Trong phép kiểm tra, trước hết tính mức lệch của ngày cuối so với xu hướng của năm ngày liền trước, rồi trừ đi mức lệch tính theo cùng cách ở giữa chu kỳ. Kết quả sau khi trừ là +1,6%."
+  },
+  {
+   "id": "F9@r3",
+   "severity": "major",
+   "segment": 136,
+   "problem": "“Các pool riêng lẻ” leaves an English insider term unexplained in the finding. A reader seeing the finding on its own may not know that these are mining pools.",
+   "fix": "Chưa xác định được liệu hành vi của các nhóm khai thác riêng lẻ có bù trừ lẫn nhau, qua đó che khuất các tác động nhỏ hơn hoặc đơn lẻ, hay không."
+  }
+ ],
+ "could_not_verify": [
+  "Whether the first use of “chuỗi” on the page is glossed, since the preceding segments were not supplied.",
+  "Whether “block times” in segment 215 refers specifically to recorded timestamps or to intervals between blocks; the English does not specify."
+ ],
+ "responses": {
+  "F9@r3": "rejected: \"pool\" is used consistently on the page (and glossed at first use) and the English says \"pools\" too; a weaker nuance finding on round 3"
+ },
+ "scope_segments": [
+  1,
+  2,
+  39,
+  45,
+  46,
+  85,
+  121,
+  215,
+  226,
+  228,
+  268,
+  273
+ ],
+ "carried_over": [
+  {
+   "from_translation_sha256": "b0089bd5694019be1617984b7a78cb780487635c867e45ff04c9a66739cd6fc7",
+   "date": "2026-12-23",
+   "segments": 2,
+   "delta": [
+    27,
+    33
+   ],
+   "reason": "Chart alt text corrected: 1.4% is an average, not a limit on each period"
+  }
+ ]
+}

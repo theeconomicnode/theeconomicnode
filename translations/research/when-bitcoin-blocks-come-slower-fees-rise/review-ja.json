@@ -1,0 +1,166 @@
+{
+ "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
+ "lang": "ja",
+ "translation_sha256": "35849243bbe75bea970f552add1085a72d625f999dbc257e756dab6f43d4d667",
+ "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 58702,
+ "tokens_in": 13883,
+ "tokens_out": 8044,
+ "cost_usd": 0.1082,
+ "usage": {
+  "prompt_tokens": 13883,
+  "completion_tokens": 8044,
+  "total_tokens": 21927,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 10838,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6035,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title drops the comparison the study asks about, and the description can be read as saying that fees were highest in the cheapest space rather than that they changed the most there. The remaining fixes clarify the proposed mechanisms and what the reported estimates and chart labels refer to.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "「手数料は上がったのでしょうか？」 drops “when it did.” The standalone title asks whether fees rose at all, not whether they rose when Bitcoin ran slowly.",
+   "fix": "ビットコインの処理が遅いときがありました。そのとき、手数料は上がったのでしょうか？"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "「最も安いスペースで最大でした」 can say the fee rate was highest in the cheapest space; the English says the rate changed the most there. 「ブロックが遅い」 also drops the explanation that blocks are batches of transactions and does not clearly say that they arrived less often.",
+   "fix": "2016–2024年のビットコインでは、ブロック（トランザクションのまとまり）ができるペースが遅くなったとき、ブロック内のスペースの単位当たりの手数料は上がり、ペースが速くなったときは下がりました。上がり下がりの幅が最も大きかったのは、最も安いスペースでした。満杯のブロックや大手マイナーがこの関係に影響したかどうかは確定していません。"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "「一つの可能性」 marks the explanation as hypothetical, but 「スペースが足りないとき、…先にブロックに入れなくなる」 states the exclusion as what happens under scarcity. The English says the lowest offers may be left out first.",
+   "fix": "一つの可能性として、スペースが足りないときは、手数料の提示が最も低いトランザクションが先にブロックへの収録対象から外されるかもしれません。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 87,
+   "problem": "「出し惜しみ」 suggests reluctance to make space available. The English describes restricting the supply of space as a possible mechanism without attributing that attitude to miners.",
+   "fix": "「スペースの出し惜しみ」は「ブロックスペースの供給を抑えること」に、「マイナーやマイニングプールがスペースを出し惜しみすることでも」は「マイナーやマイニングプールがブロックスペースの供給を抑えた場合にも」に置き換えてください。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 194,
+   "problem": "「満杯度による傾きの差を基準の傾きに対する割合で示すと」 supplies a numerator and denominator that “fullness share” does not specify here. 「集中度による傾きの変化の割合」 likewise adds an interpretation of what the percentages measure that the English label does not state.",
+   "fix": "ブロックの埋まり具合に関する割合は -29% から -68%。集中度に関する結果は、下限・上限の両方を通じて +17% から +119%。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 198,
+   "problem": "「スペースを出し惜しみし得る」 gives the cited argument a connotation of reluctance or stinginess. Lehar and Parlour argue that miners can restrict the supply of space to raise fees.",
+   "fix": "マイナーはブロックスペースの供給を抑えることで手数料を引き上げられると論じています。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 235,
+   "problem": "「スペースが足りないとき、…先にブロックに入れなくなる」 presents exclusion as what happens under scarcity within the proposed explanation. The English says the lowest offers may be pushed out first.",
+   "fix": "一つの可能性として、スペースが足りないときは、手数料の提示が最も低いトランザクションが先にブロックへの収録対象から外されるかもしれません。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 235,
+   "problem": "「スペースを出し惜しみする市場」 adds a suggestion of reluctance. The English describes a hypothetical market in which miners restrict the supply of space, without saying why they do it.",
+   "fix": "マイナーがブロックスペースの供給を抑える市場でも、最も安いトランザクションが先に影響を受けることになります。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 245,
+   "problem": "「マイナーの大規模なグループ（下限）」 can be read as a lower bound on group size. The chart concerns how concentrated block production was among major miner groups under the lower-bound scenario.",
+   "fix": "大手マイナーグループへのブロック生成の集中（下限の想定）"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 246,
+   "problem": "「マイナーの大規模なグループ（上限）」 can be read as an upper bound on group size. The chart concerns how concentrated block production was among major miner groups under the upper-bound scenario.",
+   "fix": "大手マイナーグループへのブロック生成の集中（上限の想定）"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 251,
+   "problem": "「マイナーの大規模なグループ（下限）」 makes the bound sound like a bound on group size rather than on the concentration of block production.",
+   "fix": "大手マイナーグループへのブロック生成の集中（下限の想定）"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 252,
+   "problem": "「マイナーの大規模なグループ（上限）」 makes the bound sound like a bound on group size rather than on the concentration of block production.",
+   "fix": "大手マイナーグループへのブロック生成の集中（上限の想定）"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 261,
+   "problem": "「マイナーの大規模なグループ（下限）」 makes the bound sound like a bound on group size rather than on the concentration of block production.",
+   "fix": "大手マイナーグループへのブロック生成の集中（下限の想定）"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 263,
+   "problem": "「マイナーの大規模なグループ（上限）」 makes the bound sound like a bound on group size rather than on the concentration of block production.",
+   "fix": "大手マイナーグループへのブロック生成の集中（上限の想定）"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 276,
+   "problem": "「ブロックが一部空のまま」 can be read as some blocks being entirely empty. The proposed check concerns unused space within blocks while transactions are waiting.",
+   "fix": "処理を待つトランザクションがあるのに、ブロック内に空きが残ったままのときに手数料が上がるかどうか（この研究では検定していません）"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 66: Without the chart, “Up: the typical fee rate” does not establish whether the vertical scale shows the fee-rate level or its change from the preceding two weeks.",
+  "Segment 194: The supplied excerpts do not define the denominator of “fullness share” or the exact calculation behind the concentration percentages.",
+  "Segment 235: The Japanese methods heading corresponding to “Untested alternatives” was not supplied, so the exact cross-reference wording could not be verified."
+ ],
+ "responses": {},
+ "scope_segments": [
+  1,
+  2,
+  24,
+  49,
+  52,
+  66,
+  87,
+  194,
+  198,
+  235,
+  242,
+  245,
+  246,
+  248,
+  251,
+  252,
+  261,
+  263,
+  276
+ ]
+}

@@ -1,0 +1,92 @@
+# Manual only (workflow_dispatch, main branch only): never runs on push, pull request or schedule, so it cannot interfere
+# with mcp-server.yml (the Worker deploy and daily check). Order: raise the version in server.json and worker.js,
+# merge (mcp-server.yml redeploys the Worker), then dispatch this by hand.
+# Publishes tools/mcp/server.json to the official MCP Registry with GitHub OIDC (no secret stored anywhere).
+# Namespace io.github.theeconomicnode/* is proven by the repository owner (the organization) in the OIDC token.
+# The publish job runs in the GitHub Environment mcp-registry-publish, which requires the founder's approval.
+# Remote-only server: no npm/package step, no ownership marker.
+name: mcp-registry-publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Server version to publish (must be new; semver; must match server.json)"
+        required: true
+
+permissions:
+  id-token: write   # OIDC token for `mcp-publisher login github-oidc`
+  contents: read
+
+env:
+  MCP_PUBLISHER_VERSION: "v1.8.41"   # pin, with the v of the tag; bump deliberately (latest release seen Dec 23, 2026)
+
+concurrency:
+  group: mcp-registry-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Approval gate (founder, December 23, 2026): the job waits here until a required reviewer approves it in the
+    # Actions run. The environment and its reviewer are set in repository settings (tools/mcp/README.md).
+    environment: mcp-registry-publish
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check server.json version matches the input
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('tools/mcp/server.json'))['version'])")
+          test "$v" = "$INPUT_VERSION" || { echo "server.json version $v != input"; exit 1; }
+
+      - name: Validate against the schema named in server.json
+        run: |
+          pip install jsonschema
+          url=$(python3 -c "import json;print(json.load(open('tools/mcp/server.json'))['\$schema'])")
+          curl -fsSL "$url" -o /tmp/schema.json
+          python3 - <<'PY'
+          import json, jsonschema
+          s = json.load(open('/tmp/schema.json')); d = json.load(open('tools/mcp/server.json'))
+          jsonschema.validators.validator_for(s)(s).validate(d)
+          print("server.json valid")
+          PY
+
+      - name: Check the live remote answers and reports the same version
+        run: |
+          curl -fsS -X POST https://ten-research-mcp.theeconomicnode.workers.dev/mcp \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' -o /tmp/init.json
+          python3 - <<'PY'
+          import json
+          r = json.load(open('/tmp/init.json'))['result']['serverInfo']['version']
+          want = json.load(open('tools/mcp/server.json'))['version']
+          assert r == want, f"live server reports {r}, server.json says {want}: merge and deploy the Worker first"
+          print("live server version", r)
+          PY
+
+      # Install steps follow the registry's github-actions page (checked December 23, 2026): pinned release,
+      # archive mcp-publisher_<os>_<arch>.tar.gz plus its .sigstore.json bundle, verified with cosign against the
+      # registry's release.yml at that exact tag. cosign-installer SHA is the one that page uses (v4.1.2).
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Install mcp-publisher (pinned, signature-verified)
+        run: |
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          asset="mcp-publisher_linux_amd64.tar.gz"
+          curl --fail --location --silent --show-error --output "$asset" "$base/$asset"
+          curl --fail --location --silent --show-error --output "$asset.sigstore.json" "$base/$asset.sigstore.json"
+          cosign verify-blob "$asset" --bundle "$asset.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com"
+          tar xzf "$asset" mcp-publisher
+          rm "$asset" "$asset.sigstore.json"
+
+      - name: Log in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        working-directory: tools/mcp
+        run: ../../mcp-publisher publish

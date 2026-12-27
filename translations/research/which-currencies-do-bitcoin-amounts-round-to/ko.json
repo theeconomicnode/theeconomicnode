@@ -1,0 +1,2146 @@
+{
+ "lang": "ko",
+ "source": "/research/which-currencies-do-bitcoin-amounts-round-to/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Do Bitcoin amounts match round dollar figures, like $50?",
+   "tr": "비트코인 금액은 50달러 같은 딱 떨어지는 달러 금액과 일치할까요?"
+  },
+  {
+   "kind": "description",
+   "en": "Round amounts in about a billion Bitcoin transactions, 2020 to 2026, point mostly to the US dollar; no yen, pound or yuan pattern was detected.",
+   "tr": "2020~2026년 비트코인 네트워크에 기록된 약 십억 건의 트랜잭션을 보면, 딱 떨어지는 금액의 분포는 주로 미국 달러를 가리킵니다. 엔, 파운드, 위안에서는 패턴이 감지되지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 19, 2026</span>",
+   "tr": "<span class=\"badge b-study\">연구</span> <span class=\"muted\">버전 1.1 · 발행: 2026년 12월 19일</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Do Bitcoin amounts match round dollar figures, like $50?",
+   "tr": "비트코인 금액은 50달러 같은 딱 떨어지는 달러 금액과 일치할까요?"
+  },
+  {
+   "kind": "text",
+   "en": "Say a friend sends you \"$100 of bitcoin\". The record could then hold an awkward-looking number of bitcoin with a long tail of decimals. Only the dollar figure would be round.",
+   "tr": "친구가 여러분에게 \"100달러어치 비트코인\"을 보냈다고 해 보겠습니다. 그러면 기록에는 소수점 아래로 길게 이어지는, 어색해 보이는 비트코인 금액이 남을 수 있습니다. 딱 떨어지는 것은 달러 금액뿐일 것입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Now imagine millions of those. Added up, round figures in a currency, like $50 or €100, could make amounts pile up at those figures. One amount alone cannot tell us its currency. But the record is public, so anyone can count the pile-ups. We did. We counted for five: the dollar, the euro, the yen, the pound and the yuan.",
+   "tr": "이제 그런 경우가 수백만 건이라고 상상해 보십시오. 모두 더하면 50달러나 100유로처럼 한 통화에서 딱 떨어지는 금액 때문에 금액이 그 값들에 몰릴 수 있습니다. 금액 하나만으로는 그 통화를 알 수 없습니다. 하지만 기록은 공개되어 있으므로 누구나 몰림을 셀 수 있습니다. 우리는 세어 보았습니다. 다섯 가지 통화에 대해 세었습니다. 달러, 유로, 엔, 파운드, 위안입니다."
+  },
+  {
+   "kind": "text",
+   "en": "We found the dollar, clearly: out of every 100 amounts under $10,000, about 2.7 more sat on a round dollar figure, like $50, than the amounts just above and below it would give. That is a clue about the unit some amounts may have been set in, not about who uses Bitcoin or where they live.",
+   "tr": "달러는 분명하게 나타났습니다. 10,000달러 미만의 금액 100건당, 50달러처럼 딱 떨어지는 달러 금액에 놓인 것이 바로 위아래 금액에서 예상되는 것보다 약 2.7건 더 많았습니다. 이는 일부 금액이 어떤 단위로 정해졌을 수 있는지에 대한 단서이지, 누가 비트코인을 쓰는지나 어디에 사는지에 대한 것이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "The euro showed a small pile-up, in 2023 to November 2026.",
+   "tr": "유로는 2023년부터 2026년 11월까지 작은 몰림을 보였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The yen, the pound and the yuan? No pattern we could pick out, though a small one could be missed.",
+   "tr": "엔, 파운드, 위안은요? 우리가 가려낼 수 있는 패턴은 없었습니다. 다만 작은 패턴은 놓쳤을 수 있습니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "요약"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "한 문장으로 본 발견"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Under $10,000, Bitcoin amounts since 2020 land on round dollar figures more than on amounts beside them; round euro, yen, pound and yuan figures are far less common.</b>",
+   "tr": "<b>2020년 이후 10,000달러 미만의 비트코인 금액 중에서는 달러로 딱 떨어지는 값이 그와 가까운 다른 값보다 더 자주 나타났으며, 유로, 엔, 파운드, 위안으로 딱 떨어지는 값은 훨씬 드물었습니다.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "주요 발견"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30초 요약"
+  },
+  {
+   "kind": "text",
+   "en": "The amounts, not the people, showed it: bitcoin amounts clustered at round dollar figures like $50 since 2020.",
+   "tr": "보여 준 것은 사람이 아니라 금액입니다. 비트코인 금액은 2020년 이후 50달러처럼 딱 떨어지는 달러 금액에 몰렸습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Since 2023, round dollar figures turned up about 13 times as much as round euro figures in bitcoin amounts.",
+   "tr": "2023년 이후 비트코인 금액에서 딱 떨어지는 달러 금액은 딱 떨어지는 유로 금액보다 약 13배 많이 나타났습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Almost all the extra round dollar amounts are small ones, under $3,000. Very large amounts barely show them.",
+   "tr": "우연으로 예상되는 수를 넘는 딱 떨어지는 달러 금액의 초과분은 거의 모두 3,000달러 미만의 소액에서 나옵니다. 아주 큰 금액에서는 거의 나타나지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it doesn't show:</b> who chose the dollar, a person, an app or a payment service. The record shows amounts, not people or where anyone lives.",
+   "tr": "<b>보여 주지 않는 것:</b> 누가 달러를 택했는지, 사람인지 앱인지 결제 서비스인지입니다. 기록에서 알 수 있는 것은 금액이지, 사람이 누구인지 또는 어디에 사는지가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Below: the yen and the pound left no pattern we could detect, and the dollar's lead may partly reflect software, not only people.",
+   "tr": "아래: 엔과 파운드는 우리가 감지할 수 있는 패턴을 남기지 않았고, 달러가 앞선 것은 사람만이 아니라 소프트웨어도 일부 반영할 수 있습니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "이 연구의 구성"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study in three layers:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>이 연구는 세 층으로 되어 있습니다:</span><a href=\"#article\">1 · 본문</a><a href=\"#evidence\">2 · 방법과 전체 결과</a><a href=\"#materials\">3 · 연구 자료, 코드, 데이터</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "여러분에게 주는 의미"
+  },
+  {
+   "kind": "text",
+   "en": "Every Bitcoin amount is recorded in bitcoin. The record does not say whether someone first worked an amount out in dollars or another currency. So which unit people count in, a basic question about any money, has to be read from clues. Here is one: from 2020 to November 2026, most of the extra round amounts, across the dollar, euro, yen, pound and yuan, were round in dollars.",
+   "tr": "모든 비트코인 금액은 비트코인으로 기록됩니다. 기록에는 누군가가 그 금액을 먼저 달러나 다른 통화로 계산했는지가 나와 있지 않습니다. 그래서 사람들이 어떤 단위로 세는가라는, 어떤 화폐에든 기본이 되는 질문은 단서로 읽어야 합니다. 여기 하나가 있습니다. 2020년부터 2026년 11월까지, 달러, 유로, 엔, 파운드, 위안에서 딱 떨어지는 금액의 개수를 우연만으로 예상되는 개수와 비교하면, 초과분의 대부분은 달러로 딱 떨어지는 금액에서 나왔습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Careful with what you do with that, though. It is a clue that some amounts may have been set in dollars, by a person or by software. It does not say Bitcoin users are American, what anyone thinks in, or what goods were priced in. It does not even say a person chose the dollar: an app may have done it. It counts amounts, not people, so it does not say most people use dollars.",
+   "tr": "다만 이것을 어떻게 쓸지는 조심해야 합니다. 일부 금액이 사람이나 소프트웨어에 의해 달러로 정해졌을 수 있다는 단서입니다. 비트코인 이용자가 미국인이라거나, 누가 어떤 통화로 생각하는지, 어떤 통화로 상품에 가격이 매겨졌는지를 말해 주지 않습니다. 사람이 달러를 골랐다는 것조차 말해 주지 않습니다. 앱이 그랬을 수도 있습니다. 사람이 아니라 금액을 세므로 대부분의 사람이 달러를 쓴다는 뜻도 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Round dollar amounts, like $50, turn up far more than round euro ones",
+   "tr": "50달러처럼 달러로 딱 떨어지는 비트코인 금액은 유로로 딱 떨어지는 금액보다 훨씬 자주 나타났습니다"
+  },
+  {
+   "kind": "text",
+   "en": "More round amounts than luck would give, by currency, 2023 to Nov 2026",
+   "tr": "우연으로 기대되는 것보다 더 많은 딱 떨어지는 금액, 통화별, 2023년~2026년 십일월"
+  },
+  {
+   "kind": "attr",
+   "en": "Bar chart, 2023 to November 2026. Round dollar amounts ran 2.57 in every 100 above nearby amounts, euro 0.19, yuan 0.15 (too small to be sure), yen −0.01 and pound −0.09, meaning no extra at all. Bitcoin amounts under $10,000 only.",
+   "tr": "막대 차트, 2023년부터 2026년 11월까지. 딱 떨어지는 금액의 실제 개수에서 이웃한 금액으로 예상한 개수를 뺀 차이는 100개당 달러 2.57개, 유로 0.19개, 위안 0.15개(확신하기에는 너무 작음), 엔 −0.01개, 파운드 −0.09개이며, 엔과 파운드는 초과분이 전혀 없다는 뜻입니다. 10,000달러 미만의 비트코인 금액만 해당합니다."
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "미국 달러"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "attr",
+   "en": "Bar chart, 2023 to November 2026. Round dollar amounts ran 2.57 in every 100 above nearby amounts, euro 0.19, yuan 0.15 (too small to be sure), yen −0.01 and pound −0.09, meaning no extra at all. Bitcoin amounts under $10,000 only.",
+   "tr": "막대 차트, 2023년부터 2026년 11월까지. 딱 떨어지는 금액의 실제 개수에서 이웃한 금액으로 예상한 개수를 뺀 차이는 100개당 달러 2.57개, 유로 0.19개, 위안 0.15개(확신하기에는 너무 작음), 엔 −0.01개, 파운드 −0.09개이며, 엔과 파운드는 초과분이 전혀 없다는 뜻입니다. 10,000달러 미만의 비트코인 금액만 해당합니다."
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "미국 달러"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Look at the top bar.</b> Of every 100 amounts under $10,000, about 2.6 more than luck would give landed on a round dollar figure. The euro's 0.19 is small, but it beat all 16 exchange rates we invented as a check. The yuan's 0.15 did not: 3 of its 16 invented rates gave as much. Zero or below means no extra was found.",
+   "tr": "<b>맨 위 막대를 보십시오.</b> 10,000달러 미만의 금액 100건당 우연으로 예상되는 것보다 약 2.6건 더 많이 딱 떨어지는 달러 금액에 놓였습니다. 유로의 0.19는 작지만, 점검용으로 우리가 만들어 낸 환율 16개를 모두 넘어섰습니다. 위안의 0.15는 그렇지 못했습니다. 만들어 낸 환율 16개 중 3개가 같은 크기를 보였습니다. 영 이하는 추가분이 발견되지 않았다는 뜻입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Currency",
+   "tr": "통화"
+  },
+  {
+   "kind": "text",
+   "en": "2023 to Nov 2026",
+   "tr": "2023년~2026년 십일월"
+  },
+  {
+   "kind": "text",
+   "en": "2020 to Nov 2026 (pooled)",
+   "tr": "2020년~2026년 십일월(전체 기간 통합)"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "미국 달러"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "0.22% (includes 2020–22, not readable for the euro)",
+   "tr": "0.22%(2020–22년 포함, 유로는 해석할 수 없음)"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "text",
+   "en": "Prices: daily USD close (<a href=\"https://bitview.space\">Bitview</a>). Exchange rates: <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB reference rates</a>. Source: The Economic Node.",
+   "tr": "가격: 일일 USD 종가(<a href=\"https://bitview.space\">Bitview</a>). 환율: <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB 기준 환율</a>. 출처: The Economic Node."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "놀라운 점"
+  },
+  {
+   "kind": "text",
+   "en": "Neither the yen nor the pound left a detectable round-number pattern in Bitcoin amounts, in any period or size we tested, though they are the third and fourth most traded currencies in the world after the dollar and the euro (<a href=\"https://www.bis.org/statistics/rpfx25_fx.htm\">Bank for International Settlements, 2025</a>). The euro, second in that ranking, left only a small one, in 2023 to 2026.",
+   "tr": "엔과 파운드는 우리가 검정한 어떤 기간과 규모에서도 비트코인 금액에서 감지할 수 있는 딱 떨어지는 금액의 패턴을 남기지 않았습니다. 두 통화는 달러와 유로 다음으로 세계에서 세 번째, 네 번째로 많이 거래되는 통화인데도 그렇습니다(<a href=\"https://www.bis.org/statistics/rpfx25_fx.htm\">Bank for International Settlements, 2025</a>). 그 순위에서 두 번째인 유로는 2023년부터 2026년까지 작은 패턴만 남겼습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Trading volume (how much of a currency is bought and sold) and round Bitcoin amounts are different things, so this is background, not a test. It says only that ranking high in currency markets did not, in our checks, leave a matching trace in Bitcoin amounts.",
+   "tr": "매매량(한 통화가 얼마나 사고 팔리는지)과 딱 떨어지는 비트코인 금액은 서로 다른 것이므로, 이것은 검정이 아니라 배경입니다. 통화 시장에서 높은 순위에 있다는 것이 우리의 점검에서는 비트코인 금액에 상응하는 흔적을 남기지 않았다는 점만 말해 줍니다."
+  },
+  {
+   "kind": "text",
+   "en": "Round dollar amounts, like $50, were mostly small ones, under $3,000",
+   "tr": "50달러처럼 달러로 딱 떨어지는 비트코인 금액은 대부분 3,000달러 미만이었습니다"
+  },
+  {
+   "kind": "text",
+   "en": "More round dollar amounts than luck would give, by size of amount, 2020 to Nov 2026",
+   "tr": "우연으로 기대되는 것보다 더 많은 딱 떨어지는 달러 금액, 금액 규모별, 2020년~2026년 십일월"
+  },
+  {
+   "kind": "attr",
+   "en": "Bar chart of how many more round dollar Bitcoin amounts than luck would give, per 100 amounts of each size, 2020 to November 2026: under $3,000, 2.81; $3,000 to $10,000, 1.06; $10,000 to $30,000, 1.18; $30,000 or more, 0.04.",
+   "tr": "막대 차트, 2020년~2026년 11월. 비트코인 금액을 규모별로 나누어, 각 규모에서 금액 100개당 달러로 딱 떨어지는 금액이 우연만으로 예상되는 것보다 얼마나 더 많았는지를 보여 줍니다. 3,000달러 미만 2.81, 3,000~10,000달러 1.06, 10,000~30,000달러 1.18, 30,000달러 이상 0.04."
+  },
+  {
+   "kind": "text",
+   "en": "under $3,000",
+   "tr": "3,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "$3,000 to $10,000",
+   "tr": "3,000~10,000달러"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 to $30,000",
+   "tr": "10,000~30,000달러"
+  },
+  {
+   "kind": "text",
+   "en": "$30,000 or more",
+   "tr": "30,000달러 이상"
+  },
+  {
+   "kind": "attr",
+   "en": "Bar chart of how many more round dollar Bitcoin amounts than luck would give, per 100 amounts of each size, 2020 to November 2026: under $3,000, 2.81; $3,000 to $10,000, 1.06; $10,000 to $30,000, 1.18; $30,000 or more, 0.04.",
+   "tr": "막대 차트, 2020년~2026년 11월. 비트코인 금액을 규모별로 나누어, 각 규모에서 금액 100개당 달러로 딱 떨어지는 금액이 우연만으로 예상되는 것보다 얼마나 더 많았는지를 보여 줍니다. 3,000달러 미만 2.81, 3,000~10,000달러 1.06, 10,000~30,000달러 1.18, 30,000달러 이상 0.04."
+  },
+  {
+   "kind": "text",
+   "en": "under $3,000",
+   "tr": "3,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "$3,000 to $10,000",
+   "tr": "3,000~10,000달러"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 to $30,000",
+   "tr": "10,000~30,000달러"
+  },
+  {
+   "kind": "text",
+   "en": "$30,000 or more",
+   "tr": "30,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> the extra is largest for amounts under $3,000 and close to zero from $30,000 up. Of all the extra round dollar amounts, 97% are under $3,000. The 0.04 from $30,000 up is a share of the amounts in that size range, not a count of large round amounts.",
+   "tr": "<b>읽는 법:</b> 초과분은 3,000달러 미만의 금액에서 가장 크고 30,000달러 이상에서는 영에 가깝습니다. 딱 떨어지는 달러 금액의 초과분 전체 중 97%는 3,000달러 미만입니다. 30,000달러 이상의 0.04는 그 크기 구간 금액 중의 비율이지, 큰 딱 떨어지는 금액의 개수가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Size of the round amount",
+   "tr": "딱 떨어지는 금액의 규모"
+  },
+  {
+   "kind": "text",
+   "en": "Extra share on round dollar amounts",
+   "tr": "달러로 딱 떨어지는 금액의 비중에서 우연으로 예상한 비중을 뺀 값"
+  },
+  {
+   "kind": "text",
+   "en": "under $3,000",
+   "tr": "3,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "$3,000 to $10,000",
+   "tr": "3,000~10,000달러"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 to $30,000",
+   "tr": "10,000~30,000달러"
+  },
+  {
+   "kind": "text",
+   "en": "$30,000 or more",
+   "tr": "30,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node.",
+   "tr": "출처: The Economic Node."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "가장 강력한 반론"
+  },
+  {
+   "kind": "text",
+   "en": "The dollar's lead may partly reflect software rather than people. Many wallets (apps that hold and send bitcoin) and exchanges show balances in dollars by default, and payment services convert dollar invoices into bitcoin. So a round dollar amount may reflect the tool's default currency rather than the sender's.",
+   "tr": "달러가 앞선 것은 부분적으로 사람이 아니라 소프트웨어를 반영할 수 있습니다. 많은 지갑(비트코인을 담고 보내는 앱)과 거래소는 기본값으로 잔액을 달러로 보여 주고, 결제 서비스는 달러로 청구된 금액을 비트코인으로 환산합니다. 그래서 딱 떨어지는 달러 금액은 보내는 사람의 통화가 아니라 도구의 기본 통화를 반영할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The record alone doesn't show which wallet made an amount. So one question stays open: how much of the dollar's lead comes from the dollar's role in the world, and how much from software that defaults to dollars?",
+   "tr": "기록만으로는 어떤 지갑이 그 금액을 만들었는지 알 수 없습니다. 그래서 질문 하나가 열려 있습니다. 달러가 앞선 것 가운데 얼마가 세계에서 달러가 하는 역할에서 오고, 얼마가 달러를 기본값으로 쓰는 소프트웨어에서 오는 것일까요?"
+  },
+  {
+   "kind": "text",
+   "en": "How we counted, in short",
+   "tr": "어떻게 세었나(요약)"
+  },
+  {
+   "kind": "text",
+   "en": "Take $100. We converted every Bitcoin amount into dollars at that day's closing price and counted the ones within 1% of $100. Then we counted the ones a little further away, which shows how many chance alone would put near $100. The extra is what we report. We did the same for other round numbers. For the euro, yen, pound and yuan we first set aside amounts that were also round in dollars or in bitcoin, so they would not simply inherit the dollar's roundness.",
+   "tr": "100달러를 예로 들겠습니다. 우리는 모든 비트코인 금액을 그날의 종가로 달러로 환산한 뒤 100달러와의 차이가 그 기준 금액의 1% 이내인 금액을 세었습니다. 그다음 조금 더 먼 곳에 있는 금액을 세었는데, 이는 우연만으로 100달러 근처에 얼마나 놓이는지를 보여 줍니다. 우리가 보고하는 것은 그 초과분입니다. 다른 딱 떨어지는 숫자에도 같은 방법을 썼습니다. 유로, 엔, 파운드, 위안은 먼저 달러나 비트코인으로도 딱 떨어지는 금액을 제외하여, 달러의 딱 떨어짐을 그대로 물려받지 않도록 했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "An amount here is a sum of bitcoin a transaction creates and sends on, including <a href=\"/glossary/#change\">change</a> back to the sender. We ignore the tiniest ones (under 0.00001 bitcoin) and data-only entries. What \"round in dollars\" counts is defined in the <a href=\"/glossary/#round-in-dollars\">glossary</a>. The full method, and the extra checks for the euro, yen, pound and yuan, are in <a href=\"#how-we-counted\">Methods and full results</a>.",
+   "tr": "여기서 금액이란 트랜잭션이 만들어 이어서 보내는 개별 비트코인 양이며, 보낸 사람에게 돌아가는 <a href=\"/glossary/#change\">거스름돈</a>도 포함합니다. 가장 작은 것(0.00001 비트코인 미만)과 데이터만 담은 항목은 제외합니다. “달러로 딱 떨어진다”가 무엇을 센 것인지는 <a href=\"/glossary/#round-in-dollars\">용어집</a>에 정의되어 있습니다. 전체 방법과 유로, 엔, 파운드, 위안에 대한 추가 점검은 <a href=\"#how-we-counted\">방법과 전체 결과</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "우리가 알 수 없는 것"
+  },
+  {
+   "kind": "text",
+   "en": "Three limits matter most:",
+   "tr": "가장 중요한 한계는 세 가지입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Amounts, not payments or people.</b> Change returned to the sender counts, and so do transfers between someone's own wallets. Round dollar amounts are a clue to the unit an amount may have been set in, not proof. They don't show where the sender lives, what they think in, or whether a person or software chose the dollar.",
+   "tr": "<b>금액이지 지불이나 사람이 아닙니다.</b> 보낸 사람에게 돌아오는 거스름돈도 세며, 한 사람의 자기 지갑 사이 이체도 셉니다. 딱 떨어지는 달러 금액은 그 금액이 어떤 단위로 정해졌을 수 있는지에 대한 단서일 뿐, 증명이 아닙니다. 보낸 사람이 어디에 사는지, 어떤 통화로 생각하는지, 달러를 고른 것이 사람인지 소프트웨어인지는 보여 주지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Small patterns can hide.</b> \"No pattern detected\" for the yen, pound or yuan does not mean there is none.",
+   "tr": "<b>작은 패턴은 가려질 수 있습니다.</b> 엔, 파운드, 위안에 대해 \"패턴이 감지되지 않았다\"는 것이 패턴이 없다는 뜻은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Scope.</b> The test covers five currencies and amounts recorded in Bitcoin's public record only. Trading inside an exchange is not recorded there and leaves no trace here.",
+   "tr": "<b>범위.</b> 이 검정은 다섯 통화와 비트코인 공개 기록에 담긴 금액만 다룹니다. 거래소 안에서 이루어지는 거래는 그곳에 기록되지 않으므로 여기에 흔적을 남기지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The full list of limits is in <a href=\"#limits\">Methods and full results</a>.",
+   "tr": "한계의 전체 목록은 <a href=\"#limits\">방법과 전체 결과</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What comes next",
+   "tr": "다음 단계"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>다음 질문</b>(향후 연구 목록에 반영됩니다):"
+  },
+  {
+   "kind": "text",
+   "en": "Do round dollar amounts follow the dollar&#x27;s exchange-rate swings, for example growing when the dollar strengthens?",
+   "tr": "딱 떨어지는 달러 금액은 달러의 환율 변동을 따라갈까요? 예를 들어 달러가 강해질 때 늘어날까요?"
+  },
+  {
+   "kind": "text",
+   "en": "How much of the dollar signature comes from payment services that convert dollar invoices into bitcoin?",
+   "tr": "달러로 청구된 금액을 비트코인으로 환산하는 결제 서비스는 달러 신호 가운데 얼마를 차지할까요?"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "자주 묻는 질문"
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean most Bitcoin users are American?",
+   "tr": "대부분의 비트코인 사용자가 미국인이라는 뜻입니까?"
+  },
+  {
+   "kind": "text",
+   "en": "No. Round in dollars is only a clue to the unit an amount may have been set in. People everywhere use dollar-based apps and exchanges, and the record doesn't show where anyone lives.",
+   "tr": "아니요. 달러로 딱 떨어진다는 것은 그 금액이 어떤 단위로 정해졌을 수 있는지에 대한 단서일 뿐입니다. 어디에서나 사람들은 달러 기반 앱과 거래소를 쓰며, 기록은 누가 어디에 사는지 보여 주지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why only five currencies?",
+   "tr": "왜 다섯 통화만 다루었습니까?"
+  },
+  {
+   "kind": "text",
+   "en": "While exploring a 1-in-100 sample we looked at 37 currencies. Many apparent signals came from exchange rates sitting near a round multiple of the dollar, such as the Mexican peso near 20 or the Swiss franc near 1. So dollar-round amounts also looked round in them. After correcting for that, the euro still looked strongest. A stricter check while exploring later put its recent pattern within what chance would produce. For the main test we fixed in advance the four most traded currencies after the dollar, as ranked by the <a href=\"https://www.bis.org/statistics/rpfx25_fx.htm\">Bank for International Settlements</a>.",
+   "tr": "100분의 1 표본을 탐색하면서 우리는 37개 통화를 살펴보았습니다. 겉보기 신호의 상당수는 달러당 멕시코 페소가 20 부근, 스위스 프랑이 1 부근에 있는 것처럼, 환율이 달러의 딱 떨어지는 배수 부근에 있어서 생긴 것이었습니다. 그래서 달러로 딱 떨어지는 금액이 그 통화로도 딱 떨어져 보였습니다. 이를 보정한 뒤에도 유로가 가장 강해 보였습니다. 이후 탐색 단계에서 더 엄격하게 점검하자 유로의 최근 패턴은 우연으로 나올 수 있는 범위 안에 들어갔습니다. 본 검정에서는 <a href=\"https://www.bis.org/statistics/rpfx25_fx.htm\">국제결제은행</a>의 순위에 따라 달러 다음으로 많이 거래되는 네 통화를 미리 정해 두었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why is the yen missing?",
+   "tr": "왜 엔이 빠져 있습니까?"
+  },
+  {
+   "kind": "text",
+   "en": "We looked specifically. No yen pattern was detected in any period or size under our checks. In the four yen cells we tested (two periods, two size ranges), the top of the range we are 95% sure of is at most 0.09 in every 100 amounts. That is not an upper limit on yen use, because small or differently shaped patterns can be missed. Trading inside an exchange is not recorded in Bitcoin's public record and leaves no trace here. So this says nothing about how much bitcoin is bought with yen.",
+   "tr": "우리는 따로 찾아보았습니다. 우리의 점검에서는 어떤 기간과 규모에서도 엔 패턴이 감지되지 않았습니다. 엔에 대해 검정한 네 가지 조합(두 기간과 두 금액 범위)에서, 엔으로 딱 떨어지는 금액의 초과분에 대한 95% 구간의 상한은 금액 100개당 많아야 0.09개입니다. 이것은 엔 사용의 상한이 아닙니다. 작거나 모양이 다른 패턴은 놓칠 수 있기 때문입니다. 거래소 안의 거래는 비트코인 공개 기록에 담기지 않으므로 여기에 흔적을 남기지 않습니다. 그러므로 이 결과는 엔으로 얼마나 많은 비트코인을 사는지에 대해 아무것도 말해 주지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "이 수치는 바뀝니까?"
+  },
+  {
+   "kind": "text",
+   "en": "The test through November 30, 2026 is fixed. Any later rerun with newer data is reported separately as a dated update, and a changed verdict would be a new version, with this one kept.",
+   "tr": "2026년 11월 30일까지의 데이터를 대상으로 한 검정은 고정되어 있습니다. 이후에 더 새로운 데이터로 다시 실행하면 날짜를 붙인 갱신으로 따로 보고하며, 판정이 달라지면 이 버전은 그대로 두고 새 버전으로 냅니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Related research",
+   "tr": "관련 연구"
+  },
+  {
+   "kind": "text",
+   "en": "Related research",
+   "tr": "관련 연구"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Builds on:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>. Extends the dollar-versus-bitcoin rounding comparison of the first study to five national currencies; the dollar level repeats its measure with a refined estimator, as a consistency check.",
+   "tr": "<b>바탕이 된 연구:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있을까, 아니면 모두 달러일까?]. 첫 번째 연구에서 금액이 달러로 딱 떨어지는 경우와 비트코인으로 딱 떨어지는 경우를 비교한 것을 다섯 개 국가 통화로 넓혔습니다. 달러로 딱 떨어지는 금액의 초과분은 개선한 추정량으로 같은 측정을 반복한 것이며 일관성 점검입니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Possible connections",
+   "tr": "가능한 연결"
+  },
+  {
+   "kind": "text",
+   "en": "Possible connections (untested)",
+   "tr": "가능한 연결(검정하지 않음)"
+  },
+  {
+   "kind": "text",
+   "en": "Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.",
+   "tr": "이 결과와 우리의 이전 연구 사이의 연결 가운데 아직 어떤 연구도 검정하지 않은 것입니다. 각각은 발견이 아니라 질문이며, 향후 연구 목록에 반영됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "Are coins created at round dollar amounts spent sooner than coins at ragged amounts? <span class=\"muted\">With <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>.</span>",
+   "tr": "달러로 딱 떨어지는 금액으로 만들어진 코인(비트코인의 낱개 조각)은 달러로 딱 떨어지지 않는 금액으로 만들어진 코인보다 더 일찍 지출될까요(지출되다: 옮겨졌다는 뜻)? <span class=\"muted\">함께 볼 연구: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [영어 제목에 적힌 기간에는 큰 비트코인 코인이 더 자주 지출됐지만, 최근에는 그 차이가 줄었습니다].</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "다음에 볼 곳"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "다음에 볼 곳"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>연구 둘러보기.</b> <a href=\"/research/\">연구 등록부에서 다른 연구와 발견을 살펴보십시오.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "다음 발견 받아 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "다음 발견 받아 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. Or follow by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "새 연구를 이메일로 보내드립니다. 질문 하나, 한 문장의 답, 차트 하나입니다. 무료이며 가격 예측은 하지 않습니다. <a href=\"/feed.xml\">RSS</a> 및 <a href=\"/subscribe/\">우리의 다른 채널</a>로도 받아 볼 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/which-currencies-do-bitcoin-amounts-round-to/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">이메일 주소</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/which-currencies-do-bitcoin-amounts-round-to/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">구독하기</button>"
+  },
+  {
+   "kind": "text",
+   "en": "We email once on Monday, and only in weeks when a new study is out. It is short. Unsubscribe in one click. We never sell addresses.",
+   "tr": "월요일에 이메일을 한 통 보내며, 새 연구가 나오는 주에만 보냅니다. 내용은 짧습니다. 한 번의 클릭으로 구독을 해지할 수 있습니다. 주소를 판매하는 일은 절대 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">방법과 전체 결과</span><span class=\"ld\">연구 결과, 정의, 사전에 정한 검정, 전체 결과, 그리고 우리가 점검한 내용입니다. 전문가용이며, 위의 본문은 그것만으로 이해할 수 있습니다.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "방법과 전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "방법과 전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "In plain words: we counted how many Bitcoin amounts landed close to round dollar, euro, yen, pound and yuan figures, and took away how many chance alone would put there. Then we ran three tests that we wrote down before looking. As run, all three passed; two differences from the protocol's wording are recorded below, and the secondary results are descriptive. The rest of this part is the detail, for readers who want to check it.",
+   "tr": "쉽게 말해, 우리는 비트코인 금액이 딱 떨어지는 달러, 유로, 엔, 파운드, 위안 금액 가까이에 몇 개나 놓였는지 세고, 우연만으로 그 자리에 놓였을 개수를 뺐습니다. 그다음 보기 전에 미리 적어 둔 검정 세 가지를 실행했습니다. 실행한 대로 세 검정이 모두 통과했습니다. 프로토콜 문구와 다른 점이 두 가지 있으며 아래에 기록되어 있고, 보조 결과는 관찰된 양상을 설명하기 위한 것이며 확인 검정 결과가 아닙니다. 이 부분의 나머지는 직접 확인하려는 독자를 위한 세부 내용입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary",
+   "tr": "기술 요약"
+  },
+  {
+   "kind": "text",
+   "en": "Data: every transaction from block 610,000 to 979,414 outside our 1-in-100 discovery sample (1,005,929,363 transactions in the range; 10,059,755 sample transactions excluded; 995,869,608 read), outputs of at least 1,000 sats that are not OP_RETURN; UTC days 2020-01-01 to 2026-11-30 (2,526 days, 83 months); the block range runs a few days past November 30, 2026, and the analysis script drops those days. Conversion at the daily USD close (<a href=\"https://bitview.space\">Bitview</a>) and <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB reference rates</a> (last rate carried over weekends and holidays). Round amounts R = 1, 2, 2.5 or 5 times a power of ten (…, 10, 20, 25, 50, 100, …); near band ±1% of R and background bands 3–5% either side, both symmetric in log terms as implemented (for example R/1.05 to R/1.03 below); expected near count = background × usable width ratio, excluding the 1,000-sat floor and, for non-dollar currencies, zones within 5% of a round dollar amount (and multiples of 0.001 BTC are removed from their pool). Excess = Σ(near − expected) / eligible outputs; numerators are binned by the round amount's dollar value and denominators by each output's own dollar value (under $3k, $3k–10k, $10k–30k, $30k+), and every currency's denominator counts all eligible outputs. Three tests set in advance, one-sided, Holm at 5%, bootstrap resampling individual calendar months with replacement (10,000 draws; p adds one to numerator and denominator): H1 dollar excess under $10k = 2.72 percentage points (95% interval 2.57 to 2.88), H2 dollar minus the signed sum of euro, yen, pound and yuan = 2.48 percentage points (95% interval 2.27 to 2.68), H3 dollar under $3k minus $30k+ = 2.77 percentage points (95% interval 2.59 to 2.94); no draw at or below zero, so each p = 1/10,001. Outcome: confirmed. Secondary, descriptive (2,000 draws each): each currency by period (2020–22, 2023–26) and size against 16 matched-rate nulls, with a 0.1 percentage-point floor; the euro under $10k in 2023–26 meets it (0.19 points, 95% interval 0.12 to 0.27); no other cell does; the euro in 2020–22 is not interpreted because the method leaves a known artefact there.",
+   "tr": "데이터: 우리의 100분의 1 탐색 표본을 제외한 블록 610,000부터 979,414까지의 모든 트랜잭션(범위 안 트랜잭션 1,005,929,363건 가운데 표본 트랜잭션 10,059,755건을 제외하고 995,869,608건을 읽음). 대상은 1,000 sats(sat은 비트코인의 일억분의 일) 이상이며 OP_RETURN이 아닌 출력입니다. 기간은 UTC 기준 2020-01-01부터 2026-11-30까지(2,526일, 83개월)이며, 블록 범위는 2026년 11월 30일을 며칠 넘기지만 분석 스크립트는 그 날들을 제외합니다. 환산에는 일일 USD 종가(<a href=\"https://bitview.space\">Bitview</a>)와 <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB 기준 환율</a>을 사용했습니다(주말과 공휴일에는 마지막 환율을 이어 씀). 딱 떨어지는 금액 R = 십의 거듭제곱의 1, 2, 2.5 또는 5배(…, 10, 20, 25, 50, 100, …). 근접 구간은 R의 ±1%, 배경 구간은 양쪽 3–5%이며, 둘 다 구현된 대로 로그 기준으로 대칭입니다(예를 들어 아래쪽은 R/1.05부터 R/1.03). 기대 근접 수 = 배경 구간의 출력 개수 × 사용 가능한 폭의 비율이며, 1,000 sats 미만인 부분과, 달러 이외 통화의 경우 딱 떨어지는 달러 금액의 5% 이내 구역은 제외합니다(0.001 BTC의 배수도 그 모집단에서 제거합니다). 초과분 = Σ(근접 − 기대) / 대상 출력 수. 분자는 딱 떨어지는 금액의 달러 가치로, 분모는 각 출력 자신의 달러 가치로 구간에 나누며($3k 미만, $3k–10k, $10k–30k, $30k 이상), 모든 통화의 분모는 대상 출력 전체를 셉니다. 사전에 정한 세 가지 검정은 단측 검정이며, 유의수준 5%에서 홈(Holm) 보정을 적용했습니다. 부트스트랩은 개별 달력월을 복원추출합니다(10,000회 추출, p값은 분자와 분모에 하나를 더함). H1 $10k 미만의 달러 초과분 = 2.72퍼센트포인트(95% 구간 2.57~2.88), H2 달러 초과분에서 유로, 엔, 파운드, 위안의 초과분을 부호 있게 합한 값을 뺀 값 = 2.48퍼센트포인트(95% 구간 2.27~2.68), H3 $3k 미만의 달러 초과분에서 $30k 이상의 달러 초과분을 뺀 값 = 2.77퍼센트포인트(95% 구간 2.59~2.94). 영 이하인 추출은 없었으므로 각 p = 1/10,001입니다. 결과: 확인됨. 보조 분석(관찰된 양상을 설명하기 위한 결과이며, 각 2,000회 추출): 통화·기간(2020–22, 2023–26)·규모 조합별로, 환율을 맞춰 구성한 귀무 비교 기준 16개에서 얻은 값과 비교하며 0.1퍼센트포인트의 하한을 둡니다. 2023–26년 $10k 미만의 유로가 이를 충족합니다(0.19포인트, 95% 구간 0.12~0.27). 그 밖에 이 기준을 충족한 통화·기간·금액 구간 조합은 없습니다. 2020–22년의 유로는 방법 자체가 그 구간에 만들어 내는 효과가 알려져 있으므로 해석하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "연구 결과가 의미하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Confirmed: dollar-led, concentrated in small amounts.</b> All three tests set in advance passed, tested against a rule fixed before the confirmation data were examined. H2 compares the dollar with the signed sum of the other four (the pound's estimate is negative, which makes H2 easier to pass), so it is not four separate pairwise tests; the ordering of the five currencies is descriptive. H3 compares the smallest and largest size bins only, not a steady gradient.",
+   "tr": "<span class=\"label\">연구 결과</span> <b>확인됨: 달러가 앞서며, 소액에 집중되어 있음.</b> 사전에 정한 세 가지 검정이 모두 통과했으며, 확인 데이터를 살피기 전에 정한 규칙에 따라 검정했습니다. H2는 달러를 나머지 네 통화의 부호 있는 합과 비교합니다(파운드의 추정치는 음수이므로 H2는 통과하기가 더 쉬워집니다). 따라서 네 개의 개별 쌍별 검정이 아니며, 다섯 통화의 순위는 관찰된 추정치의 순서를 보여 줄 뿐입니다. H3는 가장 작은 규모 구간과 가장 큰 규모 구간만 비교하며, 일정한 기울기를 보는 것이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Our words: \"confirmed\" is the outcome class the protocol set before the run. \"Excess\" is the share of outputs at round amounts beyond what the neighboring amounts predict, in percentage points (\"points\"). A \"placebo\" is a invented exchange rate that moves like a real currency but whose round numbers mean nothing. \"Signature\" is a secondary cell that meets all three parts of the rule below. \"Territory\" is our own grouping of research areas.",
+   "tr": "우리의 용어: “확인됨”은 실행 전에 프로토콜이 정해 둔 결과 분류입니다. “초과분”은 이웃한 금액으로 예상되는 것을 넘어 딱 떨어지는 금액에 놓인 출력의 비중으로, 퍼센트포인트(“포인트”)로 나타냅니다. “플라시보”는 실제 통화처럼 움직이지만 딱 떨어지는 숫자에는 아무 의미가 없는 가상의 환율입니다. “신호”는 아래 규칙의 세 부분을 모두 충족하는 보조 구간입니다. “영역”은 우리 자신의 연구 분야 분류입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Human economic behavior · Study · 2020-01-01 to 2026-11-30 (2,526 days) · Blocks 610,000 to 979,414, discovery sample excluded",
+   "tr": "영역: 인간의 경제 행동 · 연구 · 2020-01-01부터 2026-11-30까지(2,526일) · 블록 610,000~979,414, 탐색 표본 제외"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rule:</b> confirmed if H1, H2 and H3 all pass (Holm, 5%); confirmed, narrower if H1 and H2 pass; partial if only H1 passes; not confirmed if H1 fails.",
+   "tr": "<b>규칙:</b> H1, H2, H3가 모두 통과하면(Holm 보정, 5%) 확인됨, H1과 H2가 통과하면 확인됨(더 좁은 범위), H1만 통과하면 부분적, H1이 통과하지 못하면 확인되지 않음."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Overlap with an earlier study:</b> the dollar level (H1) repeats, with a refined estimator and all outputs rather than simple transactions, a measure published in <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> on the same chain, so it is a consistency check, not new evidence. The two measures are not strictly comparable (a band with a baseline correction here, exact amounts there), and this study does not retest that comparison. New here: the comparison across currencies (H2), the size gradient (H3) and every non-dollar result.",
+   "tr": "<b>이전 연구와의 겹침:</b> 달러로 딱 떨어지는 금액의 초과분(H1)은 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있을까, 아니면 모두 달러일까?]에 발표된 측정을 같은 체인(비트코인 블록체인)에서 되풀이한 것입니다. 이번에는 개선한 추정량을 쓰고 단순 트랜잭션 대신 모든 출력을 대상으로 했으므로, 새로운 증거가 아니라 일관성 점검입니다. 두 측정은 엄밀히 비교할 수 없으며(여기서는 기준선을 보정한 구간을 쓰고, 거기서는 딱 떨어지는 금액과 정확히 일치하는 경우만 셌습니다), 이 연구는 그 비교를 다시 검정하지 않습니다. 여기서 새로운 것은 통화 간 비교(H2), 규모에 따른 변화(H3), 달러가 아닌 모든 결과입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Freshness:</b> the tests cover data through November 30, 2026, and that result is fixed. Dated update, December 14, 2026: the protocol's freshness rerun, same frozen code and rules with only the end date moved to December 13, 2026 (2,539 days), gives H1 2.72, H2 2.47 and H3 2.76 points; each moved by less than 0.4% of its value, well inside the protocol's quarter, and all three tests still pass.",
+   "tr": "<b>최신성:</b> 검정은 2026년 11월 30일까지의 데이터를 다루며 그 결과는 확정되어 있습니다. 날짜를 붙인 갱신, 2026년 12월 14일: 프로토콜의 최신성 재실행으로, 동결한 같은 코드와 규칙에서 종료일만 2026년 12월 13일(2,539일)로 옮겼을 때 H1 2.72, H2 2.47, H3 2.76포인트가 나왔습니다. 각각 값의 0.4% 미만으로 움직였고 이는 프로토콜의 사분의 일 기준 안에 충분히 들어오며, 세 검정 모두 여전히 통과합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "발견과 그 상태"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "각 주요 결론에는 영구 식별번호가 있어 인용하고 추적할 수 있습니다. 유형은 주장의 종류를 알려 줍니다. 관찰은 체인이 보여 주는 것을 세고, 분류는 사전에 정한 규칙으로 결과를 나누고, 추론은 통계적 점검으로 집계된 데이터 너머에 이르며, 해석은 패턴이 무엇을 뜻하는지 읽어 냅니다. 상태는 이후의 증거가 발견을 재현하거나 한정하거나 반박할 때만 바뀌며, 이 보고서는 다시 쓰지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>Under $10,000, 2020 to November 2026, the round-dollar excess was 2.72 percentage points of outputs (95% interval 2.57 to 2.88).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">발견 1</a> · 관찰 · <b>뒷받침됨</b></span><br>2020년부터 2026년 11월까지 10,000달러 미만에서, 달러로 딱 떨어지는 금액에 해당한 출력의 비중이 예상치보다 2.72퍼센트포인트 높았습니다(95% 구간 2.57~2.88)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>The dollar excess exceeded the signed sum of the euro, yen, pound and yuan excesses by 2.48 points (2.27 to 2.68); the euro was 0.22 (pooled, including the uninterpretable 2020–22), the yuan 0.06, the yen 0.00 and the pound −0.04.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">발견 2</a> · 관찰 · <b>뒷받침됨</b></span><br>달러 초과분은 유로, 엔, 파운드, 위안 초과분의 부호 있는 합보다 2.48포인트(2.27~2.68) 컸습니다. 유로는 0.22(해석할 수 없는 2020–22년을 포함해 전체 기간의 데이터를 통합한 추정치), 위안은 0.06, 엔은 0.00, 파운드는 −0.04였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F3\">Finding 3</a> · Observation · <b>Supported</b></span><br>The dollar excess was 2.81% for round amounts under $3,000 and 0.04% from $30,000 up (difference 2.77 points, 2.59 to 2.94); the two are rates within their size bins.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F3\">발견 3</a> · 관찰 · <b>뒷받침됨</b></span><br>달러 초과분은 3,000달러 미만의 딱 떨어지는 금액에서 2.81%, 30,000달러 이상에서 0.04%였습니다(차이 2.77포인트, 2.59~2.94). 둘은 각 규모 구간 안의 비율입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F5\">Finding 4</a> · Observation · <b>Supported</b></span><br>Descriptive: 97% of the dollar&#x27;s near-minus-expected count (55.4 of 57.1 million) is in the under-$3,000 bin; this is a share of the aggregate estimated excess, not a rate and not a count of identifiable outputs.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F5\">발견 4</a> · 관찰 · <b>뒷받침됨</b></span><br>관찰된 양상: 달러로 딱 떨어지는 기준 금액에 가까운 출력의 개수에서 기대 개수를 뺀 값은 전체 57.1백만 개이며, 그중 55.4백만 개(97%)가 3,000달러 미만 구간에 해당합니다. 이는 전체 추정 초과분에서 이 구간이 차지하는 몫이며, 구간 안의 비율이나 개별적으로 식별할 수 있는 출력의 개수가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 5</a> · Classification · <b>Supported</b></span><br>Research outcome: confirmed (H1, H2 and H3 pass, Holm 5%).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">발견 5</a> · 분류 · <b>뒷받침됨</b></span><br>연구 결과: 확인됨(H1, H2, H3 통과, Holm 보정 5%)."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F4\">Finding 6</a> · Observation · <b>Supported</b></span><br>Descriptive secondary: the euro under $10,000 in 2023–26 was 0.19 points (0.12 to 0.27), above all 16 placebo currencies and the 0.1-point floor; no yen, pound or yuan cell met the rule.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">발견 6</a> · 관찰 · <b>뒷받침됨</b></span><br>관찰된 양상을 설명하는 보조 결과: 2023–26년 10,000달러 미만의 유로는 0.19포인트(0.12~0.27)로, 비교용 가상 통화 16개에서 얻은 추정치를 모두 웃돌았고 0.1포인트 하한선도 넘었습니다. 엔, 파운드, 위안에서는 어느 기간·금액 구간 조합도 이 기준을 충족하지 못했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">Finding 7</a> · Interpretation · <b>Unresolved</b></span><br>Round dollar amounts are consistent with amounts set in dollars; whether that reflects people&#x27;s unit of account or the dollar defaults of wallets and payment services is not resolved.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">발견 7</a> · 해석 · <b>미해결</b></span><br>달러로 딱 떨어지는 금액이 나타난 것은 일부 금액이 달러로 정해졌다는 해석과 부합합니다. 그것이 사람들의 계산 단위를 반영하는지, 지갑과 결제 서비스의 달러 기본값을 반영하는지는 해결되지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "All six limits",
+   "tr": "여섯 가지 한계 전체"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Amounts, not payments or people.</b> Change returned to the sender counts, and so do transfers between someone's own wallets. Round dollar amounts are a clue to the unit an amount may have been set in, not proof. They don't show where the sender lives, what they think in, or whether a person or software chose the dollar.",
+   "tr": "<b>금액이지 지불이나 사람이 아닙니다.</b> 보낸 사람에게 돌아오는 거스름돈도 세며, 한 사람의 자기 지갑 사이 이체도 셉니다. 딱 떨어지는 달러 금액은 그 금액이 어떤 단위로 정해졌을 수 있는지에 대한 단서일 뿐, 증명이 아닙니다. 보낸 사람이 어디에 사는지, 어떤 통화로 생각하는지, 달러를 고른 것이 사람인지 소프트웨어인지는 보여 주지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How chance is estimated.</b> The method estimates chance from amounts just beside each round number. That assumes amounts are spread smoothly at that scale. If they are not, our count of the extra round amounts would be off.",
+   "tr": "<b>우연만으로 예상되는 개수를 추정하는 방법.</b> 이 방법은 딱 떨어지는 각 숫자에 가까운 다른 금액의 빈도를 바탕으로, 우연만으로 그 숫자에 가까이 놓일 금액이 몇 개일지 추정합니다. 이는 그 규모에서 금액이 매끄럽게 분포한다고 가정합니다. 그렇지 않다면 딱 떨어지는 금액의 초과분 집계가 실제와 어긋날 것입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Daily prices.</b> Converting at the day's closing price misses round amounts set at other times of day. Stale rates can move amounts into or out of the bands, so the error need not be equal across currencies.",
+   "tr": "<b>일일 가격.</b> 그날의 종가로 환산하면 하루 중 다른 시각에 정해진 딱 떨어지는 금액을 놓칩니다. 오래된 환율은 금액을 구간 안팎으로 옮길 수 있으므로 오차가 통화마다 같다고 할 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Setting the dollar aside.</b> For the other currencies, setting aside dollar-round amounts removes outputs from their counts but not from their denominators, so it can move their estimates either way, and the net direction is not established. The ranking compares these estimates; it is not a ranking of how much each currency is used. This matters most when a rate sits near a round ratio to the dollar, such as the euro near parity in 2022.",
+   "tr": "<b>다른 통화의 계산에서 달러로 딱 떨어지는 금액 빼기.</b> 다른 통화에서는 달러로 딱 떨어지는 금액을 제외하면 그 개수에서는 출력이 빠지지만 분모에서는 빠지지 않으므로 추정치가 높아질 수도 낮아질 수도 있으며, 전체적으로 어느 쪽으로 달라지는지는 확립되지 않았습니다. 순위는 이 추정치를 비교한 것이며 각 통화가 얼마나 쓰이는지의 순위가 아닙니다. 이는 환율이 달러와 딱 떨어지는 비율 근처에 있을 때, 예를 들어 2022년 유로와 달러의 가치가 거의 같았던 때에 가장 중요합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Small patterns can hide.</b> How small a pattern the method can catch differs by currency and period. While exploring, patterns smaller than about 0.2 to 0.3 in every 100 amounts could be missed. So \"no pattern detected\" for the yen, pound or yuan does not mean there is none.",
+   "tr": "<b>작은 패턴은 가려질 수 있습니다.</b> 이 방법으로 얼마나 작은 패턴까지 감지할 수 있는지는 통화와 기간에 따라 다릅니다. 탐색 단계에서는 금액 100개당 약 0.2~0.3개보다 작은 패턴은 놓칠 수 있었습니다. 따라서 엔, 파운드, 위안에 대해 \"패턴이 감지되지 않았다\"는 것이 패턴이 없다는 뜻은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Scope.</b> The test covers five currencies and amounts recorded in Bitcoin's public record only. Trading inside an exchange is not recorded there and leaves no trace here.",
+   "tr": "<b>범위.</b> 이 검정은 다섯 통화와 비트코인 공개 기록에 담긴 금액만 다룹니다. 거래소 안에서 이루어지는 거래는 그곳에 기록되지 않으므로 여기에 흔적을 남기지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "정의"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Output:</b> an amount created by a transaction, at least 1,000 sats, not a data (OP_RETURN) output. <b>Round amount:</b> 1, 2, 2.5 or 5 times a power of ten (…, 1, 2, 2.5, 5, 10, 20, …) in a currency, at the day's close and exchange rate. <b>Bands:</b> symmetric in log terms, as the frozen code implements the protocol's \"within 1%\" and \"3–5%\": near R/1.01 to 1.01R, background R/1.05 to R/1.03 and 1.03R to 1.05R, widths measured in log units. Literal percentage bands would move the outer edges by at most a quarter of a percent of R; a side-by-side recomputation needs per-output histograms that stay on our machine and was not run. <b>Excess:</b> outputs within 1% of a round amount minus the number expected from the bands 3–5% away (scaled by the usable widths), over all eligible outputs. <b>Size bins:</b> the numerator places each round amount by its dollar value; the denominator places each output by its own dollar value (a band can straddle a bin edge, so the two are close but not identical). Every currency's denominator counts all eligible outputs, including those set aside from its numerator. <b>Clean pool:</b> for non-dollar currencies, outputs within 5% of a round dollar amount and multiples of 0.001 BTC are set aside, and the bands are masked accordingly. <b>Matched-rate nulls:</b> each currency's own daily rate times 16 constants chosen so that no round number maps near another; they move exactly like the currency but carry no round-number meaning.",
+   "tr": "<b>출력:</b> 트랜잭션이 만들어 내는 금액으로, 1,000 sats 이상이며 데이터(OP_RETURN) 출력이 아닌 것. <b>딱 떨어지는 금액:</b> 어떤 통화로, 그날의 종가와 환율에서 십의 거듭제곱의 1, 2, 2.5, 5배(…, 1, 2, 2.5, 5, 10, 20, …)인 금액. <b>구간:</b> 동결한 코드가 프로토콜의 \"1% 이내\"와 \"3–5%\"를 구현하는 방식에 따라 로그 기준으로 대칭입니다. 근접은 R/1.01부터 1.01R, 배경은 R/1.05부터 R/1.03과 1.03R부터 1.05R이며 폭은 로그 단위로 잽니다. 문자 그대로의 퍼센트 구간을 쓰면 바깥쪽 경계가 움직이는 폭은 R의 사분의 일 퍼센트 이내입니다. 나란히 다시 계산하려면 우리 컴퓨터 안에만 있는 출력별 히스토그램이 필요하므로 실행하지 않았습니다. <b>초과분:</b> 딱 떨어지는 금액의 1% 이내에 있는 출력의 개수에서, 3–5% 떨어진 구간으로 예상되는 수(사용 가능한 폭으로 비례 조정)를 뺀 값을 대상 출력 전체로 나눈 것. <b>규모 구간:</b> 분자에서는 딱 떨어지는 기준 금액을 그 달러 가치에 해당하는 규모 구간에 넣고, 분모에서는 각 출력을 그 출력 자신의 달러 가치에 해당하는 규모 구간에 넣습니다(계산에 쓰는 구간이 규모 구간의 경계에 걸칠 수 있으므로 두 배정은 가깝지만 같지는 않습니다). 모든 통화의 분모는 그 통화의 분자에서 따로 뺀 출력을 포함해 대상 출력 전체를 셉니다. <b>깨끗한 모집단:</b> 달러 이외 통화에서는 딱 떨어지는 달러 금액의 5% 이내에 있는 출력과 0.001 BTC의 배수를 따로 빼고, 계산에 쓰는 구간에서도 그에 해당하는 부분을 제외합니다. <b>실제 환율의 움직임을 따르는 가상의 비교 환율:</b> 각 통화의 일일 환율에 16개의 상수를 각각 곱한 것으로, 어떤 딱 떨어지는 숫자도 다른 딱 떨어지는 숫자 근처로 옮겨지지 않도록 상수를 골랐습니다. 통화와 똑같이 움직이지만 딱 떨어지는 숫자의 의미는 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Data source and extraction",
+   "tr": "데이터 출처와 추출"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), blocks 610,000 to 979,414. No data vendor is used for chain data.",
+   "tr": "<b>출처:</b> 비트코인의 공개 블록체인이며, Bitcoin Core(버전 31.1)를 실행하는 풀 노드에서 블록 610,000부터 979,414까지 읽었습니다. 체인 데이터에는 데이터 판매업체를 쓰지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Extraction:</b> every transaction in that range outside the 1-in-100 discovery sample: 1,005,929,363 in the range, 10,059,755 set aside, 995,869,608 read. Each output of at least 1,000 sats that is not a data (OP_RETURN) output is converted at the day's rates and counted in the bands around each round amount.",
+   "tr": "<b>추출:</b> 100분의 1 탐색 표본을 제외한 그 범위의 모든 트랜잭션: 범위 안 1,005,929,363건, 제외 10,059,755건, 읽은 것 995,869,608건. 1,000 sats 이상이며 데이터(OP_RETURN) 출력이 아닌 각 출력을 그날의 비트코인 종가와 환율로 환산해 딱 떨어지는 금액 주변의 구간에서 셌습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Prices and exchange rates:</b> the daily BTC/USD close (<a href=\"https://bitview.space\">Bitview</a>) and the <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB euro reference rates</a>, with the last published rate carried over weekends and holidays. The SHA-256 of both files as used is in study.json.",
+   "tr": "<b>가격과 환율:</b> 일일 BTC/USD 종가(<a href=\"https://bitview.space\">Bitview</a>)와 <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB 유로 기준 환율</a>이며, 주말과 공휴일에는 마지막으로 발표된 환율을 이어 썼습니다. 사용한 두 파일의 SHA-256은 study.json에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is published:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">the daily aggregates</a>: per day, currency or placebo, and size bin, the near and expected counts and the number of eligible outputs. They rebuild every table, chart and test exactly with the published script.",
+   "tr": "<b>공개하는 것:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">일일 집계</a>입니다. 날짜, 통화 또는 플라시보, 규모 구간별로 근접 수와 기대 수, 대상 출력 수를 담았습니다. 공개된 스크립트로 모든 표, 차트, 검정을 그대로 다시 만들 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The collector</b> that reads the blockchain is published unchanged (<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#extraction\">p006_scan.py</a>, with <a href=\"/research/extraction/\">how to run it</a>; its SHA-256 is in the protocol manifest).",
+   "tr": "블록체인을 읽는 <b>수집기</b>는 변경 없이 공개합니다(<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#extraction\">p006_scan.py</a>, <a href=\"/research/extraction/\">실행 방법</a>; SHA-256은 프로토콜 매니페스트에 있음)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is not published:</b> the per-output histograms it wrote, and the price and rate files as used. So the analysis can be rebuilt from the package; the extraction can be rerun on a full node with your own copy of the price and rate files.",
+   "tr": "<b>공개하지 않는 것:</b> 수집기가 기록한 출력별 히스토그램, 그리고 사용한 가격 및 환율 파일. 따라서 분석은 패키지로 다시 만들 수 있고, 추출은 풀 노드에서 여러분이 가진 가격 및 환율 파일로 다시 실행할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why round amounts reveal a unit, and how we counted",
+   "tr": "딱 떨어지는 금액이 단위를 드러내는 이유와 세는 방법"
+  },
+  {
+   "kind": "text",
+   "en": "Money that people use as a unit of account leaves fingerprints. Shop prices, invoices, gifts and transfers cluster on round numbers in the unit the price was set in. Bitcoin has its own units, but some amounts may be chosen in a national currency and then converted at the moment of sending. Say a wallet lets someone send \"$100 of bitcoin\". The bitcoin amount would be whatever $100 buys that day, usually a ragged number of sats, and only the dollar side would be round (the study's daily closing price need not match the sender's rate). So we count round amounts in each currency, and how many more than luck would give. That gives a clue to which currencies some amounts may have been set in, without knowing who sent them. It is a clue, not a direct observation: a person, a wallet default or a payment service can each set the unit.",
+   "tr": "계산 단위로 쓰이는 돈은 지문을 남깁니다. 가게 가격, 청구서, 선물, 이체는 가격이 정해진 단위에서 딱 떨어지는 숫자에 몰립니다. 비트코인에는 자체 단위가 있지만, 일부 금액은 국가 통화로 정한 뒤 보내는 순간에 환산했을 수 있습니다. 예를 들어 어떤 지갑에서 이용자가 \"100달러어치 비트코인\"을 보낼 수 있다고 가정해 보겠습니다. 이 경우 비트코인 금액은 그날 100달러로 살 수 있는 만큼이 될 것이고, sats로는 대개 딱 떨어지지 않으며 달러로만 딱 떨어질 것입니다(연구의 일일 종가가 보내는 사람의 환율과 같을 필요는 없습니다). 그래서 우리는 통화별로 딱 떨어지는 금액을 세고, 우연으로 기대되는 것보다 얼마나 더 많은지 셉니다. 이는 누가 보냈는지 모르는 채로, 일부 금액이 어떤 통화로 정해졌을 수 있는지에 대한 단서를 줍니다. 직접 관찰한 것이 아니라 단서입니다. 사람, 지갑 기본값, 결제 서비스가 각각 단위를 정할 수 있기 때문입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How we counted.</b> Every Bitcoin transaction creates one or more amounts (technically \"<dfn>outputs</dfn>\"), including any change back to the sender. We converted every amount into five currencies at that day's closing price and exchange rate. Then we asked how many landed within 1% of a round number such as 20, 50, 100 or 250. Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there. The extra is what we report. For the dollar the extra is large in every year, from 1.9% to 3.2% of amounts under $10,000. For the other currencies we first set aside amounts that are round in dollars or in bitcoin, so a currency can't borrow the dollar's roundness. We then compared each with sixteen invented exchange rates. These move exactly like the real one but put its round numbers in different places. Of the cells we tested, only the euro under $10,000 in 2023 to 2026 beats all sixteen and the 0.1-point floor, and only a little.",
+   "tr": "<b>어떻게 세었나.</b> 비트코인 트랜잭션은 모두 하나 이상의 금액(기술적으로는 \"<dfn>출력</dfn>\")을 만들며, 보낸 사람에게 돌아가는 거스름돈도 포함합니다. 우리는 모든 금액을 그날의 종가와 환율로 다섯 통화로 환산했습니다. 그런 다음 20, 50, 100, 250 같은 딱 떨어지는 숫자와의 차이가 그 숫자의 1% 이내인 금액이 몇 개인지 살펴보았습니다. 딱 떨어지는 숫자에서 조금 더 먼 3%~5%에 놓인 금액은 우연만으로 그 자리에 얼마나 놓이는지를 보여 줍니다. 우리가 보고하는 것은 그 초과분입니다. 달러의 초과분은 매년 크며, 10,000달러 미만 금액의 1.9%에서 3.2%입니다. 다른 통화는 먼저 달러나 비트코인으로 딱 떨어지는 금액을 제외하여, 통화가 달러의 딱 떨어짐을 빌려 오지 못하게 했습니다. 그다음 각각을 가상의 환율 열여섯 개와 비교했습니다. 이들은 실제 환율과 똑같이 움직이지만 그 환율의 딱 떨어지는 숫자를 다른 자리에 놓습니다. 검정한 구간 가운데 2023~2026년 10,000달러 미만의 유로만 열여섯 개를 모두, 그리고 0.1포인트 하한선을 웃돌았으며, 그것도 조금뿐입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Our earlier study, <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, compared the dollar with bitcoin's own round units. This study asks the next question: among national currencies, which ones show up, and by how much?",
+   "tr": "우리의 이전 연구 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [비트코인으로 가격이 매겨진 것이 있을까, 아니면 모두 달러일까?]는 달러를 비트코인 자체의 딱 떨어지는 단위와 비교했습니다. 이 연구는 그다음 질문을 던집니다. 국가 통화 가운데 어느 것이 나타나며, 얼마나 나타날까요?"
+  },
+  {
+   "kind": "text",
+   "en": "What we tested, before looking",
+   "tr": "결과를 보기 전에 정해 둔 검정"
+  },
+  {
+   "kind": "text",
+   "en": "The three tests, the estimator, the nulls, the 0.1 percentage-point floor for a secondary \"signature\", the bootstrap and the decision rule were fixed and timestamped before the confirmation data were read. The analysis ran once on December 11, 2026. The euro in 2020–22 was declared in advance as not interpretable, because on synthetic data with no euro pricing the method leaves up to 0.18 percentage points there.",
+   "tr": "세 가지 검정, 추정량, 가상의 비교 환율, 보조 \"신호\"를 위한 0.1퍼센트포인트 하한, 부트스트랩, 판정 규칙은 확인 데이터를 읽기 전에 정해 타임스탬프를 찍었습니다. 분석은 2026년 12월 11일에 한 번 실행했습니다. 2020–22년의 유로는, 가격을 유로로 매긴 경우가 전혀 없는 합성 데이터에서도 이 방법은 그 구간에서 최대 0.18퍼센트포인트의 초과분을 만들어 내므로 해석할 수 없다고 미리 밝혀 두었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol clarifications, recorded after the run</b> (the timestamped protocol is not edited; these notes sit beside it in the materials):",
+   "tr": "<b>실행 뒤에 기록한 프로토콜 보충 설명</b>(타임스탬프를 찍은 프로토콜은 고치지 않으며, 이 설명은 자료 안에 그 옆에 둡니다):"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Weekends (a deviation from the protocol's wording):</b> the protocol's limits line says \"no weekend days\", but its rule for analysis days (all four exchange rates present in the frozen rate file) admitted every day, because that file carries the last published rate over weekends and holidays. The run as executed includes all 2,526 days. A weekdays-only check is below: all three tests still pass, with H1 at 2.54 points.",
+   "tr": "<b>주말(프로토콜 문구와의 차이):</b> 프로토콜의 한계 항목은 \"주말 제외\"라고 하지만, 분석일 규칙(네 환율이 모두 동결된 환율 파일에 있는 날)은 모든 날을 허용했습니다. 그 파일이 주말과 공휴일에 마지막으로 발표된 환율을 이어 쓰기 때문입니다. 실제로 실행한 분석은 2,526일 전체를 포함합니다. 평일만 쓴 점검은 아래에 있으며 세 검정 모두 여전히 통과하고 H1은 2.54포인트입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bootstrap (a wording correction):</b> the protocol calls it \"moving-block\"; what the frozen code does, and what the protocol's parenthesis describes, is resampling individual calendar months with replacement, 10,000 draws for H1 to H3 (seed 20261211), with one added to the numerator and denominator of the p-value. Secondary cells use 2,000 draws, a number the protocol does not specify. A check with blocks of consecutive months is below.",
+   "tr": "<b>부트스트랩(문구 정정):</b> 프로토콜은 이를 \"이동 블록\"이라 부르지만, 동결된 코드가 실제로 하는 일이자 프로토콜의 괄호 설명이 서술하는 것은 개별 달력월을 복원추출하는 것이며, H1~H3은 10,000회 추출(시드 20261211)하고 p값의 분자와 분모에 하나를 더합니다. 보조 구간은 프로토콜이 정하지 않은 2,000회 추출을 씁니다. 연속된 달의 블록을 쓴 점검은 아래에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Full results",
+   "tr": "전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "For a currency and a set of size bins, over the days tested:",
+   "tr": "통화 하나와 규모 구간의 한 묶음을 기준으로, 검정에 포함된 날짜 전체에 대해:"
+  },
+  {
+   "kind": "text",
+   "en": "Every row of this table uses all 2,526 days (83 calendar months). Intervals are 95% intervals from resampling the 83 months with replacement (10,000 draws). Multiple tests: the three tests were corrected together with the Holm method at 5%.",
+   "tr": "이 표의 모든 행은 2,526일(83개 달력월) 전체를 씁니다. 구간은 83개월을 복원추출(10,000회 추출)해 구한 95% 구간입니다. 다중 검정: 세 검정은 5% 홈(Holm) 방법으로 함께 보정했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Test (set in advance)",
+   "tr": "검정(사전 설정)"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate, points",
+   "tr": "추정치, 포인트"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "95% 구간"
+  },
+  {
+   "kind": "text",
+   "en": "One-sided p",
+   "tr": "단측 p"
+  },
+  {
+   "kind": "text",
+   "en": "Holm 5%",
+   "tr": "Holm 5%"
+  },
+  {
+   "kind": "text",
+   "en": "H1: dollar excess under $10,000, above zero",
+   "tr": "H1: 10,000달러 미만의 달러 초과분, 영 초과"
+  },
+  {
+   "kind": "text",
+   "en": "2.57 to 2.88",
+   "tr": "2.57~2.88"
+  },
+  {
+   "kind": "text",
+   "en": "pass",
+   "tr": "통과"
+  },
+  {
+   "kind": "text",
+   "en": "H2: dollar excess minus the sum of euro, yen, pound and yuan, under $10,000",
+   "tr": "H2: 10,000달러 미만에서 달러 초과분에서 유로, 엔, 파운드, 위안의 초과분을 합한 값을 뺀 차이"
+  },
+  {
+   "kind": "text",
+   "en": "2.27 to 2.68",
+   "tr": "2.27~2.68"
+  },
+  {
+   "kind": "text",
+   "en": "pass",
+   "tr": "통과"
+  },
+  {
+   "kind": "text",
+   "en": "H3: dollar excess under $3,000 minus dollar excess from $30,000 up",
+   "tr": "H3: 3,000달러 미만의 달러 초과분에서 30,000달러 이상의 달러 초과분을 뺀 값"
+  },
+  {
+   "kind": "text",
+   "en": "2.59 to 2.94",
+   "tr": "2.59~2.94"
+  },
+  {
+   "kind": "text",
+   "en": "pass",
+   "tr": "통과"
+  },
+  {
+   "kind": "text",
+   "en": "Each currency by period and size",
+   "tr": "통화별 기간과 규모"
+  },
+  {
+   "kind": "text",
+   "en": "Currency",
+   "tr": "통화"
+  },
+  {
+   "kind": "text",
+   "en": "Period",
+   "tr": "기간"
+  },
+  {
+   "kind": "text",
+   "en": "Size",
+   "tr": "규모"
+  },
+  {
+   "kind": "text",
+   "en": "Excess, points",
+   "tr": "초과분, 포인트"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "95% 구간"
+  },
+  {
+   "kind": "text",
+   "en": "Range of 16 placebos",
+   "tr": "가상의 비교 환율 16개로 구한 추정치의 범위"
+  },
+  {
+   "kind": "text",
+   "en": "Placebos as large",
+   "tr": "실제 환율을 적용한 추정치 이상의 값이 나온 가상 환율 수"
+  },
+  {
+   "kind": "text",
+   "en": "Reading",
+   "tr": "판독"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "10,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "0.168 to 0.371",
+   "tr": "0.168~0.371"
+  },
+  {
+   "kind": "text",
+   "en": "-0.070 to 0.058",
+   "tr": "-0.070~0.058"
+  },
+  {
+   "kind": "text",
+   "en": "0 of 16",
+   "tr": "16개 중 0개"
+  },
+  {
+   "kind": "text",
+   "en": "not read (known estimator artefact, protocol)",
+   "tr": "해석하지 않음(추정 방법 자체가 만들어 내는 것으로 알려진 효과 때문이며, 프로토콜에 명시됨)"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "0.022 to 0.151",
+   "tr": "0.022~0.151"
+  },
+  {
+   "kind": "text",
+   "en": "-0.031 to 0.014",
+   "tr": "-0.031~0.014"
+  },
+  {
+   "kind": "text",
+   "en": "0 of 16",
+   "tr": "16개 중 0개"
+  },
+  {
+   "kind": "text",
+   "en": "not read (known estimator artefact, protocol)",
+   "tr": "해석하지 않음(추정 방법 자체가 만들어 내는 것으로 알려진 효과 때문이며, 프로토콜에 명시됨)"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "10,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "0.115 to 0.272",
+   "tr": "0.115~0.272"
+  },
+  {
+   "kind": "text",
+   "en": "-0.115 to 0.060",
+   "tr": "-0.115~0.060"
+  },
+  {
+   "kind": "text",
+   "en": "0 of 16",
+   "tr": "16개 중 0개"
+  },
+  {
+   "kind": "text",
+   "en": "signature",
+   "tr": "신호"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "0.026 to 0.177",
+   "tr": "0.026~0.177"
+  },
+  {
+   "kind": "text",
+   "en": "-0.056 to 0.059",
+   "tr": "-0.056~0.059"
+  },
+  {
+   "kind": "text",
+   "en": "0 of 16",
+   "tr": "16개 중 0개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected (upper bound above floor)",
+   "tr": "감지되지 않음(상한이 하한선보다 높음)"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "10,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "-0.184 to 0.034",
+   "tr": "-0.184~0.034"
+  },
+  {
+   "kind": "text",
+   "en": "-0.176 to 0.151",
+   "tr": "-0.176~0.151"
+  },
+  {
+   "kind": "text",
+   "en": "12 of 16",
+   "tr": "16개 중 12개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "감지되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "-0.040 to 0.023",
+   "tr": "-0.040~0.023"
+  },
+  {
+   "kind": "text",
+   "en": "-0.062 to 0.041",
+   "tr": "-0.062~0.041"
+  },
+  {
+   "kind": "text",
+   "en": "7 of 16",
+   "tr": "16개 중 7개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "감지되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "10,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "0.053 to 0.264",
+   "tr": "0.053~0.264"
+  },
+  {
+   "kind": "text",
+   "en": "-0.262 to 0.394",
+   "tr": "-0.262~0.394"
+  },
+  {
+   "kind": "text",
+   "en": "3 of 16",
+   "tr": "16개 중 3개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected (upper bound above floor)",
+   "tr": "감지되지 않음(상한이 하한선보다 높음)"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "-0.048 to 0.037",
+   "tr": "-0.048~0.037"
+  },
+  {
+   "kind": "text",
+   "en": "-0.064 to 0.137",
+   "tr": "-0.064~0.137"
+  },
+  {
+   "kind": "text",
+   "en": "10 of 16",
+   "tr": "16개 중 10개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "감지되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "10,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "-0.029 to 0.078",
+   "tr": "-0.029~0.078"
+  },
+  {
+   "kind": "text",
+   "en": "-0.066 to 0.088",
+   "tr": "-0.066~0.088"
+  },
+  {
+   "kind": "text",
+   "en": "5 of 16",
+   "tr": "16개 중 5개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "감지되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "-0.046 to 0.012",
+   "tr": "-0.046~0.012"
+  },
+  {
+   "kind": "text",
+   "en": "-0.055 to 0.028",
+   "tr": "-0.055~0.028"
+  },
+  {
+   "kind": "text",
+   "en": "11 of 16",
+   "tr": "16개 중 11개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "감지되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "10,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "-0.101 to 0.094",
+   "tr": "-0.101~0.094"
+  },
+  {
+   "kind": "text",
+   "en": "-0.116 to 0.141",
+   "tr": "-0.116~0.141"
+  },
+  {
+   "kind": "text",
+   "en": "9 of 16",
+   "tr": "16개 중 9개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "감지되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "-0.036 to 0.083",
+   "tr": "-0.036~0.083"
+  },
+  {
+   "kind": "text",
+   "en": "-0.049 to 0.047",
+   "tr": "-0.049~0.047"
+  },
+  {
+   "kind": "text",
+   "en": "7 of 16",
+   "tr": "16개 중 7개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "감지되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "10,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "-0.016 to 0.115",
+   "tr": "-0.016~0.115"
+  },
+  {
+   "kind": "text",
+   "en": "-0.062 to 0.135",
+   "tr": "-0.062~0.135"
+  },
+  {
+   "kind": "text",
+   "en": "4 of 16",
+   "tr": "16개 중 4개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected (upper bound above floor)",
+   "tr": "감지되지 않음(상한이 하한선보다 높음)"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "-0.011 to 0.043",
+   "tr": "-0.011~0.043"
+  },
+  {
+   "kind": "text",
+   "en": "-0.048 to 0.028",
+   "tr": "-0.048~0.028"
+  },
+  {
+   "kind": "text",
+   "en": "6 of 16",
+   "tr": "16개 중 6개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "감지되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "10,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "-0.169 to -0.019",
+   "tr": "-0.169~-0.019"
+  },
+  {
+   "kind": "text",
+   "en": "-0.078 to 0.177",
+   "tr": "-0.078~0.177"
+  },
+  {
+   "kind": "text",
+   "en": "16 of 16",
+   "tr": "16개 중 16개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "감지되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "-0.073 to 0.017",
+   "tr": "-0.073~0.017"
+  },
+  {
+   "kind": "text",
+   "en": "-0.033 to 0.047",
+   "tr": "-0.033~0.047"
+  },
+  {
+   "kind": "text",
+   "en": "14 of 16",
+   "tr": "16개 중 14개"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "감지되지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "미국 달러"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "10,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "reference",
+   "tr": "기준"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "미국 달러"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "reference",
+   "tr": "기준"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "미국 달러"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "10,000달러 미만"
+  },
+  {
+   "kind": "text",
+   "en": "reference",
+   "tr": "기준"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "미국 달러"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000달러 이상"
+  },
+  {
+   "kind": "text",
+   "en": "reference",
+   "tr": "기준"
+  },
+  {
+   "kind": "text",
+   "en": "Each row of this table rests on 36 calendar months (2020–22) or 47 (2023–26, to November 30, 2026); intervals are 95% intervals from 2,000 draws of those months. No correction for multiple tests was made across these cells: they are descriptive.",
+   "tr": "이 표의 각 행은 36개 달력월(2020–22년) 또는 47개 달력월(2023–26년, 2026년 11월 30일까지)에 근거하며, 구간은 그 달들을 2,000회 추출해 구한 95% 구간입니다. 표의 통화·기간·규모 조합 전체에 대해 다중 검정 보정은 하지 않았습니다. 따라서 이 결과는 관찰된 양상을 설명하기 위한 것이며 확인 검정 결과가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How the \"Reading\" column is decided.</b> A cell is called a signature only if it meets three conditions: its interval lies above zero, its estimate is above all 16 placebos, and its estimate is at least the 0.1-point floor. An interval that excludes zero is therefore not enough on its own. Two rows show why. The yuan under $10,000 in 2023–26 is 0.154 points with an interval of 0.053 to 0.264, above zero, yet 3 of its 16 placebos are as large (placebo range −0.262 to 0.394), so it is read as \"none detected\". The pound under $10,000 in 2023–26 is −0.095 points with an interval of −0.169 to −0.019, wholly below zero, and all 16 placebos are larger: fewer round-pound amounts than the neighboring amounts predict. We do not interpret a negative excess. Both rows show that the month-resampling interval measures how steady a figure is across months, not whether the method is unbiased for that currency; the placebos are the check on that. \"Upper bound above floor\" marks cells where a pattern as large as the floor cannot be ruled out.",
+   "tr": "<b>\"판독\" 열은 어떻게 정해지는가.</b> 통화·기간·규모의 한 조합이 신호로 불리려면 세 조건을 충족해야 합니다. 그 조합의 추정 구간이 영보다 위에 있고, 추정치가 플라시보 16개를 모두 웃돌며, 추정치가 0.1포인트 하한선 이상이어야 합니다. 따라서 영을 제외하는 구간만으로는 충분하지 않습니다. 두 행이 이유를 보여 줍니다. 2023–26년 10,000달러 미만의 위안은 0.154포인트에 구간이 0.053~0.264로 영보다 위이지만, 플라시보 16개 중 3개가 위안 추정치 이상이므로(플라시보 범위 −0.262~0.394) \"감지되지 않음\"으로 읽습니다. 2023–26년 10,000달러 미만의 파운드는 −0.095포인트에 구간이 −0.169~−0.019로 전부 영 아래이며 플라시보 16개가 모두 더 큽니다. 이웃한 금액으로 예상되는 것보다 딱 떨어지는 파운드 금액이 적다는 뜻입니다. 우리는 음의 초과분을 해석하지 않습니다. 두 행은 월 단위 복원추출 구간이 수치가 달마다 얼마나 안정적인지를 재는 것이지, 방법이 그 통화에 대해 편향되지 않았는지를 재는 것이 아님을 보여 줍니다. 그것을 점검하는 것은 플라시보입니다. \"상한이 하한선 위\"는 하한선만큼 큰 패턴을 배제할 수 없는 구간을 가리킵니다."
+  },
+  {
+   "kind": "text",
+   "en": "What we checked after the run",
+   "tr": "실행 뒤에 점검한 것"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The euro in 2023–26:</b> it meets the signature rule under $10,000 (above zero, above all 16 nulls, at least the floor). While exploring on the 1% sample, a stricter version of the measure (counting only round points with a clear background) had put it inside the placebo range, so we had expected it might not hold. On the full data it does, at about a thirteenth of the dollar's level. It is a descriptive secondary, not a confirmatory test, and the stricter version was not rerun on the confirmation data.",
+   "tr": "<b>2023–26년의 유로:</b> 10,000달러 미만에서 신호 규칙을 충족합니다(영보다 높고, 가상의 비교 환율 16개에서 얻은 값을 모두 웃돌며, 하한선 이상). 1% 표본으로 탐색하던 때에는 더 엄격한 측정 방식(뚜렷한 배경이 있는 딱 떨어지는 지점만 세는 방식)을 적용했더니 유로의 추정치가 가상의 비교 환율에서 얻은 값의 범위 안에 들어갔으므로, 유로가 신호 규칙을 충족하지 못할 수도 있다고 예상했습니다. 전체 데이터에서는 그 규칙을 충족하며, 달러 초과분의 약 십삼분의 일입니다. 이는 관찰된 양상을 설명하는 보조 결과이지 확인 검정은 아니며, 더 엄격한 측정 방식은 확인 데이터에서 다시 실행하지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The euro from $10,000 up, 2023–26:</b> 0.099 points, above all nulls but just under the 0.1-point floor, so not called a signature.",
+   "tr": "<b>2023–26년, 10,000달러 이상의 유로:</b> 0.099포인트로 가상의 비교 환율에서 나온 값을 모두 웃돌지만 0.1포인트 하한선에 조금 못 미치므로 신호라고 부르지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The yuan, 2023–26, under $10,000:</b> 0.15 points; three of its 16 nulls are as large, so it is not distinguishable from placebos.",
+   "tr": "<b>2023–26년, 10,000달러 미만의 위안:</b> 0.15포인트이며 가상의 비교 환율 16개 중 세 개에서 그 이상의 값이 나왔으므로 플라시보와 구별되지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Dollar by period:</b> under $10,000, 2.96% in 2020–22 and 2.57% in 2023–26; from $10,000 up, 0.36% and 0.57%.",
+   "tr": "<b>기간별 달러:</b> 10,000달러 미만은 2020–22년 2.96%, 2023–26년 2.57%이고, 10,000달러 이상은 0.36%와 0.57%입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bitcoin-round amounts that happen to be round in dollars</b> (exploratory): we scored each day by how many of 20 common bitcoin amounts (such as 0.01 or 0.05 BTC) fell on round dollar amounts at that day's close (rule and day list in the materials). On the 95 days with a positive score the dollar excess under $10,000 was 3.94%. Leaving those days out, it is 2.68% instead of 2.7%, and from $30,000 up it is −0.07% (95% interval −0.17 to 0.03) instead of 0.04%. This is consistent with the small dollar excess in large amounts coming from bitcoin-round amounts, but removing whole days does not prove it: those days may differ in other ways, and an output-level test needs the unpublished histograms.",
+   "tr": "<b>우연히 달러로도 딱 떨어지는, 비트코인으로 딱 떨어지는 금액</b>(탐색적): 0.01 BTC나 0.05 BTC 같은 흔한 비트코인 금액 20개 가운데 몇 개가 그날의 종가에서 딱 떨어지는 달러 금액에 놓였는지로 날마다 점수를 매겼습니다(규칙과 날짜 목록은 자료에 있음). 점수가 양수인 95일에는 10,000달러 미만의 달러 초과분이 3.94%였습니다. 그 날들을 빼면 2.7% 대신 2.68%이고, 30,000달러 이상에서는 0.04% 대신 −0.07%입니다(95% 구간 −0.17~0.03). 이것은 큰 금액에서 나타나는 작은 달러 초과분이 비트코인으로 딱 떨어지는 금액에서 온다는 것과 부합하지만, 날 전체를 빼는 것만으로는 그것이 입증되지 않습니다. 그 날들은 다른 면에서도 다를 수 있고, 출력 단위의 검정에는 공개하지 않은 히스토그램이 필요합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Several secondary cells:</b> fourteen currency, period and size cells were read. Beating all 16 placebos is not by itself a significance test, because the placebos are not guaranteed to behave like the real currency. The euro under $10,000 in 2023–26 meets all three parts of the rule; the euro from $10,000 up in the same years beat its placebos but missed the floor, so it is not a signature and we do not count it as support.",
+   "tr": "<b>여러 보조 구간:</b> 통화, 기간, 규모의 조합 열네 개에 대해 결과를 해석했습니다. 플라시보 16개를 모두 웃도는 것만으로는 유의성 검정이 아닙니다. 플라시보가 실제 통화와 같게 움직인다는 보장이 없기 때문입니다. 2023–26년 10,000달러 미만의 유로는 규칙의 세 부분을 모두 충족합니다. 같은 해의 10,000달러 이상 유로는 플라시보를 웃돌았지만 하한선에 못 미쳤으므로 신호가 아니며, 뒷받침으로 세지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Weekends</b> (exploratory, see the deviation above): on weekdays only (1,804 days) H1 is 2.54 points, H2 2.31 points and H3 2.58 points; on days with a newly published rate (1,772) H1 is 2.53 points. All three tests pass either way; the dollar excess is somewhat higher at weekends.",
+   "tr": "<b>주말</b>(탐색적, 위의 차이 참조): 평일만 쓰면(1,804일) H1은 2.54포인트, H2는 2.31포인트, H3는 2.58포인트이고, 새로 발표된 환율이 있는 날(1,772일)에는 H1이 2.53포인트입니다. 어느 쪽이든 세 검정 모두 통과합니다. 달러 초과분은 주말에 다소 더 높습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Consecutive months</b> (exploratory): resampling blocks of 3 or 6 consecutive months widens the H1 interval to 2.47 to 3.01 points (6-month blocks); no draw reaches zero for any test.",
+   "tr": "<b>연속된 달</b>(탐색적): 연속된 3개월 또는 6개월 블록으로 복원추출하면 H1 구간이 2.47~3.01포인트(6개월 블록)로 넓어집니다. 어느 검정에서도 영에 이르는 추출은 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bin counts:</b> the dollar's near-minus-expected count is 55.4 million in the smallest bin against about 1.7 million in the other three together, so about 97% of that total count is in the smallest bin; the per-bin denominators are in the daily aggregates (n_all).",
+   "tr": "<b>구간별 개수:</b> 달러의 근접 수에서 기대 수를 뺀 값은 가장 작은 구간에서 55.4백만, 나머지 세 구간을 합쳐 약 1.7백만이므로 전체 개수의 약 97%가 가장 작은 구간에 있습니다. 구간별 분모는 일일 집계(n_all)에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reproduction:</b> the published daily aggregates rebuild every table, chart and test result exactly. That checks the analysis, not the extraction from the blockchain, which ran on our node with the published collector (p006_scan.py). Rerunning it with your own price and rate files is a new extraction, not an exact reproduction.",
+   "tr": "<b>재현:</b> 공개된 일일 집계로 모든 표, 차트, 검정 결과를 그대로 다시 만들 수 있습니다. 이는 분석을 확인하는 것이지 블록체인에서의 추출을 확인하는 것이 아니며, 추출은 공개된 수집기(p006_scan.py)로 우리 노드에서 실행했습니다. 여러분의 가격 및 환율 파일로 다시 실행하는 것은 새로운 추출이지 정확한 재현이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "The dollar pattern, year by year",
+   "tr": "연도별 달러 패턴"
+  },
+  {
+   "kind": "text",
+   "en": "Round dollar amounts, like $50, were common in Bitcoin each year",
+   "tr": "50달러처럼 딱 떨어지는 달러 금액은 해마다 비트코인에서 흔했습니다"
+  },
+  {
+   "kind": "text",
+   "en": "Amounts at round dollar figures against nearby amounts, by year, 2020 to 2026",
+   "tr": "연도별, 이웃한 금액과 비교한 딱 떨어지는 달러 금액, 2020년~2026년"
+  },
+  {
+   "kind": "attr",
+   "en": "A chart of Bitcoin amounts under $10,000 by year, 2020 to November 2026. The round dollar line sits clearly above zero every year, at 1.9 to 3.2 in every 100. The round euro line stays under 0.4, and its 2020 to 2022 points are too shaky to trust.",
+   "tr": "연도별 10,000달러 미만 비트코인 금액 차트, 2020년부터 2026년 11월까지. 달러로 딱 떨어지는 금액의 선은 해마다 영보다 분명히 위에 있으며, 예상보다 금액 100개당 1.9~3.2개 더 많습니다. 유로로 딱 떨어지는 금액의 선은 0.4개 미만에 머물며, 2020~2022년의 점은 믿기에는 너무 불안정합니다."
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "미국 달러"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "attr",
+   "en": "A chart of Bitcoin amounts under $10,000 by year, 2020 to November 2026. The round dollar line sits clearly above zero every year, at 1.9 to 3.2 in every 100. The round euro line stays under 0.4, and its 2020 to 2022 points are too shaky to trust.",
+   "tr": "연도별 10,000달러 미만 비트코인 금액 차트, 2020년부터 2026년 11월까지. 달러로 딱 떨어지는 금액의 선은 해마다 영보다 분명히 위에 있으며, 예상보다 금액 100개당 1.9~3.2개 더 많습니다. 유로로 딱 떨어지는 금액의 선은 0.4개 미만에 머물며, 2020~2022년의 점은 믿기에는 너무 불안정합니다."
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "미국 달러"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is one year. The dollar's figure ran between 1.9% and 3.2% in every year from 2020 to 2026, so it is not a one-year blip. Amounts here are under $10,000. The euro's 2023 to 2026 values stayed below half a percent; its hollow dots for 2020 to 2022 can't be read (the reason is in the table of each currency by period and size, above). 2026 runs to November 30.",
+   "tr": "<b>읽는 법:</b> 점 하나는 한 해입니다. 달러 수치는 2020년부터 2026년까지 매년 1.9%에서 3.2% 사이였으므로 한 해의 일시적 현상이 아닙니다. 여기서 금액은 10,000달러 미만입니다. 유로의 2023~2026년 값은 반 퍼센트 미만이었고, 속이 빈 2020~2022년 점은 해석할 수 없습니다(이유는 위의 통화별 기간과 규모 표에 있습니다). 2026년은 11월 30일까지입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "연도"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "미국 달러"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to Nov 30)",
+   "tr": "2026년(십일월 30일까지)"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node.",
+   "tr": "출처: The Economic Node."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "이전 연구에 더하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research (2020)</a> measured the decimal precision of bitcoin amounts in bitcoin units only. <a href=\"https://arxiv.org/abs/2107.05749\">Möser and Narayanan</a> used round bitcoin amounts as a clue to which output is change, again in bitcoin units. <a href=\"https://arxiv.org/abs/2403.00523\">Kappos and co-authors</a> used amounts round on a grid scaled to about a dollar as a clustering heuristic, without measuring how common dollar rounding is. A 2026 study of <a href=\"https://doi.org/10.1080/13504851.2026.2770819\">round-dollar amounts in stablecoin transfers</a> measured dollar rounding on a dollar token, with no other currencies. Away from blockchains, <a href=\"https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE\">Nershi (2025)</a> found trades on exchanges bunching just below 1,000-dollar, 1,000-euro and 100,000-yen screening thresholds, each in the exchange's own regulatory currency, so the currency was known from the venue. Our earlier study compared dollar and bitcoin rounding. We found no study that tests round amounts in several national currencies, at daily exchange rates, on Bitcoin outputs, with placebo currencies; our search was not exhaustive, so we do not claim to be first.",
+   "tr": "<a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research (2020)</a>는 비트코인 금액의 소수점 정밀도를 비트코인 단위로만 측정했습니다. <a href=\"https://arxiv.org/abs/2107.05749\">Möser와 Narayanan</a>은 딱 떨어지는 비트코인 금액을 어느 출력이 거스름돈인지 알려 주는 단서로 썼으며, 이것도 비트코인 단위였습니다. <a href=\"https://arxiv.org/abs/2403.00523\">Kappos 외</a>는 약 한 달러 크기로 맞춘 눈금에서 딱 떨어지는 금액을 군집화에 쓰는 경험칙으로 썼으나, 달러로 딱 떨어지는 금액이 얼마나 흔한지는 측정하지 않았습니다. 2026년의 <a href=\"https://doi.org/10.1080/13504851.2026.2770819\">스테이블코인 이체에서 딱 떨어지는 달러 금액</a>에 대한 연구는 달러 토큰에서 달러로 딱 떨어지는 금액이 얼마나 자주 나타나는지 측정했으며 다른 통화는 다루지 않았습니다. 블록체인 밖에서는 <a href=\"https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE\">Nershi (2025)</a>가 거래소 거래가 1,000달러, 1,000유로, 100,000엔 심사 기준 바로 아래에 몰린다는 것을 발견했는데, 각각 그 거래소에 적용되는 규정이 쓰는 통화였으므로 통화는 거래소를 보고 알 수 있었습니다. 우리의 이전 연구는 달러로 딱 떨어지는 금액과 비트코인으로 딱 떨어지는 금액을 비교했습니다. 일별 환율로, 비트코인 출력에서, 플라시보 통화를 두고 여러 국가 통화의 딱 떨어지는 금액을 검정한 연구는 찾지 못했습니다. 관련 문헌을 빠짐없이 조사한 것은 아니므로 이 연구가 최초라고 주장하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we reviewed, we found no test of round amounts in several national currencies, at daily exchange rates, on Bitcoin amounts, with invented comparison exchange rates; this study adds one for 2020 to 2026, separating each currency from dollar-round amounts.",
+   "tr": "검토한 연구에서는 일별 환율과 가상의 비교 환율을 사용해, 비트코인 금액이 여러 국가 통화로 딱 떨어지는지를 검정한 사례를 찾지 못했습니다. 이 연구는 달러로 딱 떨어지는 금액을 달러 이외의 각 통화에 대한 검정에서 분리해, 2020년부터 2026년까지의 비트코인 금액에 대해 그런 검정을 하나 추가합니다."
+  },
+  {
+   "kind": "text",
+   "en": "The other four currencies against invented exchange rates",
+   "tr": "나머지 네 통화와 가상의 환율 비교"
+  },
+  {
+   "kind": "text",
+   "en": "Round euro amounts stood out more than any of 16 made-up currencies we tried",
+   "tr": "비트코인 금액이 유로로 딱 떨어지는 패턴은 시험 삼아 만든 가상의 통화 16개 중 어느 경우보다 더 뚜렷했습니다"
+  },
+  {
+   "kind": "text",
+   "en": "More round amounts than luck would give, large dots for currencies, small dots for invented rates, 2023 to Nov 2026",
+   "tr": "우연으로 기대되는 것보다 더 많은 딱 떨어지는 금액, 큰 점은 통화, 작은 점은 가상의 환율, 2023년~2026년 십일월"
+  },
+  {
+   "kind": "attr",
+   "en": "A dot chart of Bitcoin amounts, 2023 to November 2026. Sixteen made-up currencies show what luck alone gives, at most 0.06 extra in every 100. Euro is far above that at 0.19. Yuan and yen are within what luck gives; pound is under it.",
+   "tr": "2023년부터 2026년 11월까지 비트코인 금액이 각 통화로 딱 떨어진 경우가 우연만으로 예상한 것보다 얼마나 많았는지 점으로 보여 주는 그래프입니다. 가상의 통화 열여섯 개는 우연만으로 얼마나 더 나올 수 있는지를 보여 줍니다. 비트코인 금액 100개당 많아야 0.06개 더 나왔습니다. 유로에서는 0.19개 더 나와 이보다 훨씬 많았습니다. 위안과 엔은 각각 우연으로 예상되는 범위 안에 있었고, 파운드는 그 범위보다 낮았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "attr",
+   "en": "A dot chart of Bitcoin amounts, 2023 to November 2026. Sixteen made-up currencies show what luck alone gives, at most 0.06 extra in every 100. Euro is far above that at 0.19. Yuan and yen are within what luck gives; pound is under it.",
+   "tr": "2023년부터 2026년 11월까지 비트코인 금액이 각 통화로 딱 떨어진 경우가 우연만으로 예상한 것보다 얼마나 많았는지 점으로 보여 주는 그래프입니다. 가상의 통화 열여섯 개는 우연만으로 얼마나 더 나올 수 있는지를 보여 줍니다. 비트코인 금액 100개당 많아야 0.06개 더 나왔습니다. 유로에서는 0.19개 더 나와 이보다 훨씬 많았습니다. 위안과 엔은 각각 우연으로 예상되는 범위 안에 있었고, 파운드는 그 범위보다 낮았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> an invented exchange rate moves exactly like the real one, but its round numbers mean nothing, so its dots show what such rates produce, not a calibrated level of chance. The euro's real figure, 0.19%, sits to the right of all 16 of its invented rates, by a small margin. The yuan's 0.15% is inside the spread of its invented rates (three of them are as large), the yen's -0.01% is inside its spread, and the pound's -0.09% is below all 16 of its rates.",
+   "tr": "<b>읽는 법:</b> 가상의 환율은 실제 환율과 똑같이 움직이지만 그 딱 떨어지는 숫자에는 의미가 없으므로, 점은 그런 환율이 만들어 내는 값을 보여 줄 뿐 보정된 우연의 수준이 아닙니다. 유로의 실제 수치 0.19%는 가상의 환율 16개 모두의 오른쪽에 있으며, 차이는 작습니다. 위안의 0.15%는 가상의 환율을 적용해 얻은 추정치 범위 안에 있고(가상의 환율 세 개에서 위안 수치 이상인 추정치가 나왔습니다), 엔의 -0.01%도 그 분포 안에 있으며, 파운드의 -0.09%는 16개 모두보다 아래입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Currency",
+   "tr": "통화"
+  },
+  {
+   "kind": "text",
+   "en": "Real",
+   "tr": "실제"
+  },
+  {
+   "kind": "text",
+   "en": "Invented rates, lowest to highest",
+   "tr": "가상의 환율로 구한 추정치, 최솟값부터 최댓값까지"
+  },
+  {
+   "kind": "text",
+   "en": "Invented rates as large as the real one",
+   "tr": "실제 환율을 적용한 추정치 이상의 값이 나온 가상 환율 수"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "유로"
+  },
+  {
+   "kind": "text",
+   "en": "-0.11% to 0.06%",
+   "tr": "-0.11%~0.06%"
+  },
+  {
+   "kind": "text",
+   "en": "0 of 16",
+   "tr": "16개 중 0개"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "중국 위안"
+  },
+  {
+   "kind": "text",
+   "en": "-0.26% to 0.39%",
+   "tr": "-0.26%~0.39%"
+  },
+  {
+   "kind": "text",
+   "en": "3 of 16",
+   "tr": "16개 중 3개"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "일본 엔"
+  },
+  {
+   "kind": "text",
+   "en": "-0.12% to 0.14%",
+   "tr": "-0.12%~0.14%"
+  },
+  {
+   "kind": "text",
+   "en": "9 of 16",
+   "tr": "16개 중 9개"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "영국 파운드"
+  },
+  {
+   "kind": "text",
+   "en": "-0.08% to 0.18%",
+   "tr": "-0.08%~0.18%"
+  },
+  {
+   "kind": "text",
+   "en": "16 of 16",
+   "tr": "16개 중 16개"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node.",
+   "tr": "출처: The Economic Node."
+  },
+  {
+   "kind": "text",
+   "en": "Chart notes in full",
+   "tr": "차트 설명 전문"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The dollar is far ahead of the other four.</b> 2.57% means that, for amounts under $10,000, about 2.6 in every 100 landed on a round dollar figure more than luck would put there. (The dollar's figure is 2.7% for 2020 to 2026 and 2.57% for these later years.) All five currencies are shown for 2023 to November 2026, the years in which each can be measured; in them the dollar's figure is about 13 times the euro's. The other currencies are measured after setting aside amounts that are round in dollars or bitcoin, which can move their figures up or down. The yuan's 0.15% is not a pattern we could pick out (3 of its 16 invented exchange rates gave as much); the euro's 0.19% is the only one that stands out against its invented exchange rates, and only a little. A value at or below zero means no extra was found. The table also gives the whole period, 2020 to 2026.",
+   "tr": "<b>달러는 나머지 네 통화를 크게 앞섭니다.</b> 2.57%는 10,000달러 미만 금액 100개당, 달러로 딱 떨어지는 금액이 우연으로 예상되는 수보다 약 2.6개 더 많았다는 뜻입니다. (달러 수치는 2020~2026년 전체로는 2.7%이고 이후의 이 기간에는 2.57%입니다.) 다섯 통화 모두 2023년부터 2026년 11월까지로 보여 주는데, 각 통화를 측정할 수 있는 해입니다. 이 기간 달러 수치는 유로의 약 13배입니다. 다른 통화는 달러나 비트코인으로 딱 떨어지는 금액을 제외하고 측정하므로 수치가 위아래로 움직일 수 있습니다. 위안의 0.15%에서는 패턴을 가려낼 수 없었습니다(가상의 환율 16개 중 3개에서 같은 크기 이상의 값이 나왔습니다). 유로의 0.19%는 가상의 환율과 견주어 눈에 띄는 유일한 값이며, 조금만 그렇습니다. 영 이하의 값은 초과분을 찾지 못했다는 뜻입니다. 표에는 2020~2026년 전체 기간도 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Round-dollar bitcoin amounts are mostly small ones.</b> Each bar is how many more amounts than luck would give were at round dollar figures in that size range, as a share of all the amounts we counted in it. The rate is highest under $3,000; between $3,000 and $10,000 it is 38% of that rate and between $10,000 and $30,000 42%; above $30,000 it is close to zero. Of the whole extra count, 97% is in the smallest range. The 0.04 from $30,000 up is a rate within that range, not a count of large round amounts.",
+   "tr": "<b>달러로 환산했을 때 딱 떨어지는 비트코인 금액은 대부분 소액입니다.</b> 각 막대는 그 규모 범위에서 우연으로 기대되는 것보다 더 많이 딱 떨어지는 달러 금액에 놓인 금액의 수를, 그 범위에서 우리가 센 모든 금액에 대한 비중으로 나타냅니다. 비율은 3,000달러 미만에서 가장 높고, 3,000달러에서 10,000달러 사이는 그 비율의 38%, 10,000달러에서 30,000달러 사이는 42%이며, 30,000달러를 넘으면 영에 가깝습니다. 전체 초과분 개수의 97%가 가장 작은 범위에 있습니다. 30,000달러 이상의 0.04는 그 범위 안의 비율이며, 큰 딱 떨어지는 금액의 개수가 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Round dollar amounts beat luck in every year.</b> Each dot is one year's share of amounts that were round beyond what luck would give. The dollar's ran between 1.9% and 3.2% in every year from 2020 to 2026, with a dip in 2024. These are amounts under $10,000. The euro's 2023 to 2026 values stayed below half a percent; its 2020 to 2022 values, drawn hollow, can't be read, because our method leaves a known artifact for the euro in those years. 2026 runs to November 30.",
+   "tr": "<b>딱 떨어지는 달러 금액은 해마다 우연으로 예상되는 것보다 많았습니다.</b> 점 하나는 한 해에 딱 떨어진 금액의 실제 비중에서 우연만으로 예상한 비중을 뺀 값입니다. 달러 수치는 2020년부터 2026년까지 매년 1.9%에서 3.2% 사이였으며 2024년에 한 번 내려갔습니다. 10,000달러 미만의 금액입니다. 유로의 2023~2026년 값은 반 퍼센트 미만이었고, 속이 빈 점으로 그린 2020~2022년 값은 우리 방법이 그 해의 유로에 알려진 인위적 결과를 남기므로 해석할 수 없습니다. 2026년은 11월 30일까지입니다."
+  },
+  {
+   "kind": "text",
+   "en": "What it means, in full",
+   "tr": "전체 의미"
+  },
+  {
+   "kind": "text",
+   "en": "Which money people count in is the unit-of-account question at the heart of monetary economics. Bitcoin's public record lets us look for clues to which national units some amounts may have been set in, without knowing anyone's identity. Bitcoin is used around the world. Yet when its amounts are round in a national currency, it is mostly the dollar, and mostly in small amounts. That fits some amounts being set in dollars, whether by the sender or by the software. The record can't tell which.",
+   "tr": "사람들이 어떤 돈으로 세는가는 화폐경제학의 핵심에 있는 계산 단위의 문제입니다. 비트코인의 공개 기록은 누구인지 모른 채로도 일부 금액이 어떤 국가 단위로 정해졌을 수 있는지에 대한 단서를 찾아보게 해 줍니다. 비트코인은 전 세계에서 쓰입니다. 그런데도 금액이 어떤 국가 통화로 딱 떨어질 때는 대부분 달러이며, 대부분 소액입니다. 이는 일부 금액을 보내는 사람이나 소프트웨어가 달러로 정했을 가능성과 부합합니다. 기록만으로는 어느 쪽인지 알 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Small amounts are not necessarily spending: they include change, withdrawals and transfers between someone's own wallets. The near absence of a dollar pattern above <span data-ten-own>$30,000</span> does not show what unit those amounts were set in. <a href=\"/research/does-anyone-price-in-bitcoin/\">Our earlier study</a> overlaps with this one on the dollar measure. It found large amounts leaning to bitcoin's own round units. The euro is the only other currency with a pattern of its own, and a small one.",
+   "tr": "소액이라고 해서 반드시 실제 지불에 쓰인 것은 아닙니다. 거스름돈, 출금, 자기 지갑 사이 이체도 포함됩니다. <span data-ten-own>30,000달러</span>를 초과하는 금액에서 달러 패턴이 거의 나타나지 않는다는 것이 그 금액이 어떤 단위로 정해졌는지를 보여 주지는 않습니다. <a href=\"/research/does-anyone-price-in-bitcoin/\">우리의 이전 연구</a>는 달러 측정에서 이 연구와 겹칩니다. 이전 연구는 큰 금액이 비트코인 자체의 딱 떨어지는 단위로 기운다는 것을 발견했습니다. 유로는 자기 패턴을 가진 유일한 다른 통화이며, 작은 패턴입니다."
+  },
+  {
+   "kind": "text",
+   "en": "The dollar's lead may partly reflect software rather than people. Many wallets (apps that hold and send bitcoin) and exchanges show balances in dollars by default, and payment services convert dollar invoices into bitcoin. So a round dollar amount may reflect the tool's default currency rather than the sender's. Large services can also produce many amounts of the same kind. Change, fee deductions, batching and exchange withdrawal rules can shift which amounts appear, in directions the data don't show. We did not separate such services out. Fee levels and the mix of transactions may also differ between wallet eras; we did not test that either.",
+   "tr": "달러가 앞선 것은 부분적으로 사람이 아니라 소프트웨어를 반영할 수 있습니다. 많은 지갑(비트코인을 담고 보내는 앱)과 거래소는 기본값으로 잔액을 달러로 보여 주고, 결제 서비스는 달러로 청구된 금액을 비트코인으로 환산합니다. 그래서 딱 떨어지는 달러 금액은 보내는 사람의 통화가 아니라 도구의 기본 통화를 반영할 수 있습니다. 큰 서비스가 같은 종류의 금액을 많이 만들어 낼 수도 있습니다. 거스름돈, 수수료 공제, 일괄 처리, 거래소 출금 규칙에 따라 어떤 금액이 나타나는지가 달라질 수 있지만, 어느 방향으로 달라지는지는 데이터로 알 수 없습니다. 우리는 그런 서비스를 따로 분리하지 않았습니다. 수수료 수준과 트랜잭션 구성도 사용되는 지갑이 달랐던 시기마다 다를 수 있으며, 이것도 검정하지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Telling these apart would take a comparison of amounts from wallets with different default currencies, and even then their users and services would differ along with the defaults. The record alone doesn't show which wallet made an amount. So one question stays open: how much of the dollar's lead comes from the dollar's role in the world, and how much from software that defaults to dollars.",
+   "tr": "이를 구분하려면 기본 통화가 서로 다른 지갑에서 나온 금액을 비교해야 합니다. 그렇게 비교하더라도 지갑마다 기본 통화뿐 아니라 이용자와 서비스도 다를 것입니다. 기록만으로는 어떤 지갑이 그 금액을 만들었는지 알 수 없습니다. 그래서 질문 하나가 열려 있습니다. 달러가 앞선 것 가운데 얼마가 세계에서 달러가 하는 역할에서 오고, 얼마가 달러를 기본값으로 쓰는 소프트웨어에서 오는지입니다."
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding",
+   "tr": "우리의 이해에서 달라진 것"
+  },
+  {
+   "kind": "text",
+   "en": "We expected the dollar to lead. The size of its lead went further than we thought: the dollar's excess was about 13 times the euro's in 2023 to 2026, and no yen, pound or yuan pattern was detected. While exploring a 1-in-100 sample, the euro first looked large. Much of that turned out to be a quirk of our method, which we corrected. A stricter version of the measure then put the recent euro within what chance would produce. On the 99% of the data outside the discovery sample, with the rule fixed before we looked, the euro in 2023 to 2026 does stand out from its invented rates, but only slightly. The stricter version was not rerun there.",
+   "tr": "우리는 달러가 앞설 것으로 예상했습니다. 그 격차의 크기는 생각보다 컸습니다. 2023~2026년 달러 초과분은 유로의 약 13배였고, 엔, 파운드, 위안의 패턴은 감지되지 않았습니다. 100분의 1 표본을 탐색할 때는 유로가 처음에 크게 보였습니다. 처음에 보인 유로 패턴의 상당 부분은 측정 방법 자체가 만들어 낸 인위적 왜곡으로 드러났고, 이를 바로잡았습니다. 이어 더 엄격한 측정 방식에서는 최근 유로가 우연으로 나올 수 있는 범위 안에 들어갔습니다. 전체 데이터에서 탐색 표본을 뺀 나머지 99%에 데이터를 살펴보기 전에 정한 규칙을 적용하니, 2023년부터 2026년까지의 유로 추정치는 유로와 비교하기 위해 만든 가상의 환율에서 얻은 값들의 범위를 웃돌았지만, 그 차이는 작았습니다. 더 엄격한 측정 방식은 거기서 다시 실행하지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, timestamped protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">연구 자료, 코드, 데이터</span><span class=\"ld\">데이터, 코드, 타임스탬프를 찍은 프로토콜, 모든 검토와 그에 대한 우리의 답변, 그리고 이 연구를 인용하는 방법입니다.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "연구 자료, 코드, 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "연구 자료, 코드, 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "Check this claim",
+   "tr": "이 주장 확인하기"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the plan",
+   "tr": "프로토콜의 비트코인 타임스탬프"
+  },
+  {
+   "kind": "text",
+   "en": "Plan fingerprint (SHA-256)",
+   "tr": "프로토콜 지문(SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The plan, in full",
+   "tr": "프로토콜 전문"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#protocol\">Protocol and proofs</a> · <a href=\"/methods/timestamps/\">Timestamp record</a>",
+   "tr": "<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#protocol\">프로토콜과 증명 파일</a> · <a href=\"/methods/timestamps/\">타임스탬프 기록</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data read from the blockchain on",
+   "tr": "블록체인에서 데이터를 읽은 날짜"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks read",
+   "tr": "읽은 블록"
+  },
+  {
+   "kind": "text",
+   "en": "The data and code",
+   "tr": "데이터와 코드"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">Data files</a> · <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">Code</a>",
+   "tr": "<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">데이터 파일</a> · <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">코드</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "버전"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "발행일"
+  },
+  {
+   "kind": "text",
+   "en": "Last revised",
+   "tr": "최근 수정"
+  },
+  {
+   "kind": "text",
+   "en": "Changes since publication",
+   "tr": "발행 이후 변경 사항"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"#revisions\">What changed</a>",
+   "tr": "<a href=\"#revisions\">바뀐 내용</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data and code",
+   "tr": "데이터와 코드"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">daily aggregates</a> of Bitcoin amounts, 2020 to November 2026: for each day, currency or invented rate, and size bin, the near and expected counts at round amounts and the number of eligible outputs. No transactions, amounts or addresses.",
+   "tr": "<b>데이터(CC0):</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">일일 집계</a>: 2020년부터 2026년 11월까지 비트코인 금액에 대해, 날짜, 통화 또는 가상의 환율, 규모 구간별로 딱 떨어지는 금액의 근접 구간에 실제로 들어온 출력의 개수, 그 구간의 기대 개수, 대상 출력 수를 제공합니다. 트랜잭션, 금액, 주소는 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">the frozen analysis script</a> (study006.py SHA-256 <code>2fec6e73…6aa7</code>), the rebuild script for every table and chart, and the exporter that wrote the daily aggregates and checked they reproduce the run (example paths replaced). The collector that reads the blockchain is published with our extraction code (below); its SHA-256 is in the protocol manifest.",
+   "tr": "<b>코드(MIT):</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">동결된 분석 스크립트</a>(study006.py SHA-256 <code>2fec6e73…6aa7</code>), 모든 표와 차트를 다시 만드는 스크립트, 일일 집계를 쓰고 그것이 실행을 재현하는지 점검한 내보내기 도구(예시 경로는 바꿈). 블록체인을 읽는 수집기는 우리의 추출 코드(아래)와 함께 공개하며, SHA-256은 프로토콜 매니페스트에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>To rerun it:</b> download the study's files, then <code>python3 -I code/rebuild.py out</code> (Python 3, standard library only). It runs the frozen analysis on the daily aggregates and redraws every table and chart.",
+   "tr": "<b>다시 실행하려면:</b> 연구 파일을 내려받은 뒤 <code>python3 -I code/rebuild.py out</code>을 실행하십시오(Python 3, 표준 라이브러리만 사용). 일일 집계에서 동결된 분석을 실행하고 모든 표와 차트를 다시 그립니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploratory checks:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#exploratory\">the post-run checks, with their script, the day list and results</a>; none can change the research outcome.",
+   "tr": "<b>탐색적 점검:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#exploratory\">실행 뒤의 점검과 그 스크립트, 날짜 목록, 결과</a>. 어느 것도 연구 결과를 바꿀 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What was set in advance",
+   "tr": "사전에 정한 것"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> P006 (SHA-256 <code>f6404f07…0d32</code>), frozen in the manifest of December 10, 2026 (SHA-256 <code>5b4e2a73…0cb3</code>), with its OpenTimestamps proof, in <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#protocol\">the protocol folder</a>. The proof is attested in Bitcoin block 979,624, about three hours before the single confirmation run.",
+   "tr": "<b>프로토콜:</b> P006(SHA-256 <code>f6404f07…0d32</code>)은 2026년 12월 10일의 매니페스트(SHA-256 <code>5b4e2a73…0cb3</code>)에 동결되었으며, OpenTimestamps 증명과 함께 <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#protocol\">프로토콜 폴더</a>에 있습니다. 이 증명의 타임스탬프는 비트코인 블록 979,624에서 확인되며, 그 시점은 단 한 번의 확인 실행 약 세 시간 전입니다."
+  },
+  {
+   "kind": "text",
+   "en": "How this was checked",
+   "tr": "어떻게 점검했나"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration on a 1-in-100 sample, with two outside AI review rounds and synthetic tests",
+   "tr": "100분의 1 표본 탐색, 외부 AI 검토 두 차례와 합성 데이터 검정"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026)",
+   "tr": "완료(2026년 12월 10일)"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol P006 frozen and timestamped on Bitcoin before the confirmation data were read",
+   "tr": "프로토콜 P006을 확인 데이터를 읽기 전에 동결하고 비트코인에 타임스탬프로 남김"
+  },
+  {
+   "kind": "text",
+   "en": "Done (Bitcoin block 979,624)",
+   "tr": "완료(비트코인 블록 979,624)"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation run on the 99% outside the discovery sample, once, as frozen (two wording clarifications recorded above)",
+   "tr": "탐색 표본 밖 99%에서 동결된 대로 한 번 실행한 확인(위에 기록한 문구 설명 두 가지)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026): confirmed",
+   "tr": "완료(2026년 12월 11일): 확인됨"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild of tables, charts and tests from the published daily aggregates (not of the extraction from the blockchain)",
+   "tr": "공개된 일일 집계로 표, 차트, 검정을 다시 만듦(블록체인에서의 추출은 제외)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026): exact",
+   "tr": "완료(2026년 12월 11일): 정확히 일치"
+  },
+  {
+   "kind": "text",
+   "en": "Technical-artefact review",
+   "tr": "기술 산출물 검토"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026)",
+   "tr": "완료(2026년 12월 11일)"
+  },
+  {
+   "kind": "text",
+   "en": "AI red team",
+   "tr": "AI 레드팀"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026)",
+   "tr": "완료(2026년 12월 11일)"
+  },
+  {
+   "kind": "text",
+   "en": "Prior work read and compared",
+   "tr": "선행 연구를 읽고 비교함"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026)",
+   "tr": "완료(2026년 12월 11일)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, methods and editorial (AI review, not peer review)",
+   "tr": "외부 AI 검토, 방법과 편집(AI 검토이며 동료 심사가 아님)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026): methods and editorial, round 1, every finding answered",
+   "tr": "완료(2026년 12월 11일): 방법과 편집, 1차, 모든 지적에 답변함"
+  },
+  {
+   "kind": "text",
+   "en": "Editor's approval to publish",
+   "tr": "발행에 대한 편집자 승인"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "완료(2026년 12월 14일)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>검토:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#reviews\">모든 검토를 수정 없이, 우리의 답변과 함께</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "사용한 측정"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "공통 정의이며, 이를 사용하는 모든 연구와 함께 우리의 <a href=\"/methods/measures/\">측정 페이지</a>에 나열되어 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#round-currency-net-masked\">Round in a currency, net of chance (mask-aware)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#round-currency-net-masked\">통화로 딱 떨어지는 비율(우연으로 예상되는 몫을 뺀 값, 마스크 반영)</a> <span class=\"muted\">(버전 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#round-amount-size-bin-usd\">Size bin of a round amount (dollars)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#round-amount-size-bin-usd\">딱 떨어지는 금액의 규모 구간(달러)</a> <span class=\"muted\">(버전 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "독립 사본"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "발행 시점에 이 페이지와 그 데이터, 코드는 독립된 공개 아카이브에 저장되므로, 이 사이트가 없어져도 계속 이용할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/which-currencies-do-bitcoin-amounts-round-to/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/which-currencies-do-bitcoin-amounts-round-to/\">이 페이지(Internet Archive)</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.1.zip\">데이터 다운로드(Internet Archive)</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">코드와 데이터 저장소(Software Heritage)</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "수정 기록"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "발행 뒤 이 연구에 이루어진 모든 변경을 이유, 그리고 결론에 영향을 주는지와 함께 적었습니다. 우리 연구 전체의 모든 정정은 <a href=\"/corrections/\">정정 페이지</a>에 나열되어 있습니다."
+  }
+ ]
+}

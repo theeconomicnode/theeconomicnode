@@ -47,7 +47,7 @@ def study_record(root, site, reg, s):
         'identifier': [x for x in (sj.get('doi') or s.get('doi'), sj.get('concept_doi')) if x],
         'license': 'https://creativecommons.org/licenses/by/4.0/',
         'question': sj.get('question'), 'shortAnswer': sj.get('short_answer') or s.get('summary'),
-        'findingSentence': sj.get('finding_sentence'), 'findingType': sj.get('finding_type') or s.get('finding_type'),
+        'feedSummary': sj.get('feed_summary'), 'findingSentence': sj.get('finding_sentence'), 'findingType': sj.get('finding_type') or s.get('finding_type'),
         'claimType': sj.get('claim_type'),
         'measure': {'unit': sj.get('unit'), 'population': sj.get('population'), 'period': sj.get('period')},
         'doesNotShow': sj.get('does_not_show') or (sj.get('limitations') or [None])[0],
@@ -111,7 +111,7 @@ def json_feed(root, site, reg, notes):
         rec = study_record(root, site, reg, s)
         kind = 'new-version' if str(rec.get('version', '1')).split('.')[0] not in ('', '1') or rec.get('supersedes') else 'new-publication'
         items.append({'id': f'{url}#v{rec.get("version", "")}', 'url': url, 'title': f'{rec["genre"]}: {s["title"]}',
-                      'summary': ' '.join(x for x in (rec.get('findingSentence') or rec.get('shortAnswer'),
+                      'summary': rec.get('feedSummary') or ' '.join(x for x in (rec.get('findingSentence') or rec.get('shortAnswer'),
                                                       "What it doesn't show: " + rec['doesNotShow'] if rec.get('doesNotShow') else None) if x),
                       'date_published': s['date'] + 'T00:00:00Z',
                       'date_modified': rec['dateModified'] + 'T00:00:00Z', 'tags': [rec['genre'], kind],
@@ -133,7 +133,7 @@ def json_feed(root, site, reg, notes):
                           'summary': f'Newer data run through the same code as the published study "{s["title"]}". The published result stays as it was unless a reviewed new version of the study says otherwise.', 'date_published': f'{d.get("data_through")}T00:00:00Z',
                           'tags': ['Reassessment'], '_economicnode': {'type': 'data-through', 'study': url}})
     for m in notes:
-        items.append({'id': b + m['path'], 'url': b + m['path'], 'title': f'Methods note: {m["title"]}', 'summary': m['description'],
+        items.append({'id': b + m['path'], 'url': b + m['path'], 'title': f'Methods note: {m["title"]}', 'summary': m.get('feed_summary') or m['description'],
                       'date_published': m['date'] + 'T00:00:00Z', 'tags': ['Methods note'],
                       '_economicnode': {'type': 'methods-note'}})
     for i, c in enumerate(reg.get('corrections', [])):
@@ -168,6 +168,8 @@ def data_api(root, site, reg, dist):
         files = _files(root, s['slug'], 'data', '.csv')
         if not files:
             continue
+        import reuse  # datapackage.json, README.md with examples, Parquet copies; reads past '#' note lines (tools/reuse.py)
+        files = reuse.plain_first(root, s['slug'], files)   # the first table is the default one: a file with no note lines
         sj = _sj(root, s['slug'])
         major = 'v' + (str(sj.get('version') or s.get('version') or '1').split('.')[0] or '1')
         rel = f'data/{s["slug"]}/{major}'
@@ -177,14 +179,12 @@ def data_api(root, site, reg, dist):
         for f in files:
             src = os.path.join(root, 'studies', s['slug'], 'data', f)
             shutil.copy(src, os.path.join(out, f))
-            with open(src, newline='', encoding='utf-8') as fh:
-                rows = list(csv.reader(fh))
+            rows = reuse.csv_rows(src)
             stem = os.path.splitext(f)[0]
             json.dump({'columns': rows[0] if rows else [], 'rows': rows[1:]}, open(os.path.join(out, stem + '.json'), 'w', encoding='utf-8'),
                       ensure_ascii=False, separators=(',', ':'))
             eps.append({'name': stem, 'csv': f'{b}/{rel}/{f}', 'json': f'{b}/{rel}/{stem}.json', 'rows': max(len(rows) - 1, 0)})
         rec = study_record(root, site, reg, s)
-        import reuse  # datapackage.json, README.md with examples, Parquet copies (tools/reuse.py)
         parquet, ex = reuse.data_package(root, site, s, sj, rel, out, files, rec.get('citation'))
         download = reuse.download_zip(root, site, s, sj, out, rel, rec.get('citation'), files)
         for ep in eps:

@@ -1,0 +1,63 @@
+{
+ "page": "/support/",
+ "lang": "id",
+ "translation_sha256": "ac6cc4f7a0f4e9aca2d2b9dc3566fddc3a21ff5dda0bdf0a5a9f2dc2fbbf0315",
+ "source_sha256": "b413b491acb3ab35c428a48d48bf05328b4e16fb179096abfa22ab220cb75282",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51903,
+ "tokens_in": 12531,
+ "tokens_out": 1855,
+ "cost_usd": 0.0218,
+ "usage": {
+  "prompt_tokens": 12531,
+  "completion_tokens": 1855,
+  "total_tokens": 14386,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1424,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The standalone description should explain Lightning without relying on the unexplained term “rantai,” and the payment instructions should clearly identify the Bitcoin blockchain and the Stripe-hosted checkout.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Lightning (jaringan di luar rantai)” introduces “rantai” without saying what it refers to or explaining that Lightning is a Bitcoin payment network. The gloss does not make sense on its own to a reader unfamiliar with Bitcoin.",
+   "fix": "Dukung riset independen tentang ekonomi Bitcoin lewat kartu, bitcoin, atau Lightning, jaringan pembayaran bitcoin yang tidak mencatat setiap pembayaran langsung di rantai blok (blockchain). Tanpa keanggotaan atau akses khusus."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Pembayaran aman di-host oleh Stripe” makes the payment itself sound like what Stripe hosts. The English says Stripe hosts the secure checkout, not merely that it handles the payment.",
+   "fix": "Stripe menyediakan halaman pembayaran yang aman dan mengirimkan tanda terima Anda. Kontribusi bulanan dapat dihentikan kapan saja."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Di rantai” does not identify the Bitcoin blockchain in the heading that distinguishes a direct Bitcoin transfer from a Lightning payment. The first use in the page body needs the glossary’s “rantai blok (blockchain).”",
+   "fix": "Bitcoin <span>— di rantai blok (blockchain)</span>"
+  }
+ ],
+ "could_not_verify": [
+  "Whether segment 2 is visible in the page body or used only as metadata. If it is metadata-only, segment 16 also needs a brief gloss at the first visible use of “Lightning.”"
+ ],
+ "responses": {
+  "F1": "rejected: the English says only 'Lightning'; the gloss is the house gloss for off-chain and adding a longer definition would break the description limit and add content beyond the English",
+  "F2": "rejected: 'Pembayaran aman di-host oleh Stripe' keeps 'secure checkout hosted by Stripe, which sends your receipt'; meaning preserved",
+  "F3": "rejected: heading 'di rantai' mirrors 'on-chain' and the glossary term is glossed at first use in the body; meaning preserved"
+ }
+}

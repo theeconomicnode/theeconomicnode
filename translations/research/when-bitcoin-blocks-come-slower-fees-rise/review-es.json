@@ -1,0 +1,55 @@
+{
+ "page": "/research/when-bitcoin-blocks-come-slower-fees-rise/",
+ "lang": "es",
+ "translation_sha256": "03bebb351196dcf5b9feead2f41f3eb11e8943aecd537c1c4684200f3ae68ec8",
+ "source_sha256": "57fd7f59b587e6440d7777fae1ed9a1bbbdc343ee12e2ddd572a86895e26ae2f",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 49024,
+ "tokens_in": 11332,
+ "tokens_out": 1546,
+ "cost_usd": 0.0381,
+ "usage": {
+  "prompt_tokens": 11332,
+  "completion_tokens": 1546,
+  "total_tokens": 12878,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1198,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description does not clearly identify what was measured or what it means for blocks to come more slowly, and it omits context that the English gives readers who see the description on its own.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Comisión por espacio» does not specify that fees were measured per unit of space. «Bloques más lentos» and «más rápidos» can suggest that blocks were processed at different speeds, rather than that they arrived farther apart or closer together.",
+   "fix": "Use «comisiones por unidad de espacio» and say that fees «subieron cuando los bloques tardaban más en llegar y bajaron cuando tardaban menos»."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description omits Bitcoin and the explanation that blocks are batches of transactions. «Más en el más barato» also leaves readers to infer that the largest fee changes were for the cheapest block space.",
+   "fix": "En el periodo 2016–2024, las comisiones de Bitcoin por unidad de espacio subieron cuando los lotes de transacciones (bloques) tardaban más en llegar y bajaron cuando tardaban menos. Las comisiones variaron más en el espacio de bloque más barato. No quedó zanjado si influyen los bloques llenos o los grandes mineros."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {},
+ "scope_segments": [
+  2,
+  158,
+  165
+ ]
+}

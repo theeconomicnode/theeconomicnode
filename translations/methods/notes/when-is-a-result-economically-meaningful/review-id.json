@@ -1,123 +1,151 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "id",
- "translation_sha256": "0ea45e7db1a83a14b946d6a0e5c70f01785ceda81a489a339c8a1c940340a355",
- "source_sha256": "e729fcea08e5004cbac2ec1893e4e31b22d21ea804903d92fe5e5af2fc5fc9ed",
- "round": 3,
+ "translation_sha256": "5cbeef033e3ca8620a3dad312bffbb8fb80ed9637999c2319d823efa1f12a32d",
+ "source_sha256": "51c7d3e2acdf9cbd46f000f98e3acc40919916f86d1bcbb650d95f033516c5a6",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 34107,
- "tokens_in": 8215,
- "tokens_out": 4499,
- "cost_usd": 0.0307,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 65264,
+ "tokens_in": 15427,
+ "tokens_out": 6689,
+ "cost_usd": 0.0977,
  "usage": {
-  "prompt_tokens": 8215,
-  "completion_tokens": 4499,
-  "total_tokens": 12714,
+  "prompt_tokens": 15427,
+  "completion_tokens": 6689,
+  "total_tokens": 22116,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3624,
+   "reasoning_tokens": 4967,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation needs to preserve what the tests compare and what their results support, and to state the code licence unambiguously.",
+ "verdict": "Only after the fixes below. The translation needs to preserve what the numerical comparisons refer to, distinguish limits on what is known from limits on the quantities themselves, and explain that coins being spent does not necessarily mean anyone was paid.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "segment": 2,
-   "problem": "“studi kami menetapkan” turns the description into a statement that the studies set these quantities, dropping the English promise to explain how they do so.",
-   "fix": "Mengapa hasil yang nyata secara statistik belum cukup: bagaimana studi kami menetapkan, sebelum melihat data, efek terkecil yang berarti dan apa yang dapat dideteksi oleh uji."
+   "problem": "After the colon, “studi kami menetapkan” says that the studies set these values, but drops the English description’s promise to explain how they do so.",
+   "fix": "Mengapa hasil yang nyata secara statistik belum cukup: bagaimana kami menetapkan efek terkecil yang berarti dan apa yang dapat dideteksi oleh uji dalam studi kami, sebelum melihat data."
   },
   {
    "id": "F2",
    "severity": "critical",
-   "segment": 5,
-   "problem": "“Itu hanya berarti” adds an exclusive claim about what statistical significance tells us. The English states what it tells us, then rules out one specific inference: that the difference is large enough to matter.",
-   "fix": "Hal itu menunjukkan bahwa data sulit diselaraskan dengan anggapan bahwa tidak ada perbedaan sama sekali."
+   "segment": 6,
+   "problem": "“Berubah setidaknya dua kali lipat” and “perubahan yang terukur sekitar delapan kali lipat” can be read as increases. The threshold concerns the factor of change in either direction, and the example later describes a narrowing.",
+   "fix": "Satu studi menetapkan sebelumnya bahwa kesenjangan harus menjadi setidaknya dua kali sebesar semula atau paling banyak separuhnya agar dianggap berarti. Faktor perubahan yang terukur sekitar delapan, sehingga hasilnya memenuhi ambang."
   },
   {
    "id": "F3",
-   "severity": "critical",
-   "segment": 17,
-   "problem": "“kesenjangan laju perputaran antarkelompok ukuran koin” identifies the factor-of-2 comparison specifically as a gap in turnover rates. The English says “the size gap” without naming that metric.",
-   "fix": "Uji periodenya menetapkan efek yang berarti sebesar <b>faktor 2</b> untuk kesenjangan antarkelompok ukuran koin dan untuk perubahan antarperiode."
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Selisih tipis itu dilaporkan sebagai tidak terpenuhi” makes the shortfall itself sound like the thing that was not met. It was the threshold that was not met.",
+   "fix": "Karena hasilnya sedikit di bawah ambang, studi itu melaporkan bahwa ambang tidak terpenuhi."
   },
   {
    "id": "F4",
    "severity": "critical",
-   "segment": 20,
-   "problem": "“tidak mendukung dugaan bahwa perputaran turun setidaknya separuh” restates the unsupported proposition without the condition that the very largest coins are removed. It can be read as a claim about an observed decline in turnover rather than the effect of removing those coins.",
-   "fix": "Efek itu besar dan mendekati ambang, tetapi ambangnya 50%, sehingga hasil uji dilaporkan tidak mendukung prediksi bahwa menyingkirkan koin-koin terbesar akan memangkas perputaran setidaknya separuh."
+   "segment": 9,
+   "problem": "“Itu hanya berarti” adds an exclusive claim. The English states what passing the test tells us and then identifies one specific thing it does not tell us; it does not say this is all the test can tell us.",
+   "fix": "Hal itu menunjukkan bahwa data sulit diselaraskan dengan anggapan bahwa tidak ada perbedaan sama sekali."
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 24,
-   "problem": "“rasio laju perputaran antarkelompok ukuran koin” identifies the ratios of roughly 8 to over 100 as turnover-rate ratios. The English shorthand “size ratios” does not specify that metric.",
-   "fix": "(rasio antarkelompok ukuran koin sekitar 8 hingga lebih dari 100)"
+   "segment": 9,
+   "problem": "“Efek terkecil yang akan berarti” can read as a prediction that an effect will matter, rather than as a criterion for what would count as meaningful.",
+   "fix": "efek terkecil yang cukup besar untuk dianggap berarti, dan efek terkecil yang dapat dideteksi oleh uji"
   },
   {
    "id": "F6",
-   "severity": "critical",
-   "segment": 24,
-   "problem": "“seandainya uji ini tidak menemukan efek yang berarti” narrows “a failure” to not finding an economically meaningful effect. The English does not specify that particular kind of failure here.",
-   "fix": "sehingga seandainya uji itu tidak berhasil, hasilnya akan memberikan informasi."
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Setiap koin di blockchain” omits the required first-use gloss for both “koin” and “rantai.” Without the coin gloss, a reader could take this as a count of whole bitcoins rather than of separate pieces of any size.",
+   "fix": "Ketika sebuah studi menghitung setiap koin (bagian bitcoin yang tercatat secara terpisah, berapa pun jumlah bitcoinnya) di rantai blok (blockchain), tidak ada populasi yang lebih luas yang menjadi sumber data itu"
   },
   {
    "id": "F7",
    "severity": "major",
-   "segment": 38,
-   "problem": "“kode dalam catatan MIT” can be read as “code in the MIT note.” The English identifies MIT as the licence for the code in this note.",
-   "fix": "Teks berlisensi <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>; kode dalam catatan ini berlisensi MIT. <a href=\"/licence/\">Rincian</a>"
+   "segment": 16,
+   "problem": "“Ukuran hasil yang diuji” can mean the magnitude of the observed result. The English says detection capability depends on which outcome the test examines, not on how large the observed result is.",
+   "fix": "Apa yang dapat ditunjukkan oleh desain ini untuk setiap hasil yang menjadi sasaran uji. Kemampuan deteksi bergantung pada desain dan pada hasil mana yang diuji"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Ukuran koin dan perputaran” leaves the heading open to a reading about ordinary coins. The glossary requires a heading that uses “koin” to identify it as bitcoin.",
+   "fix": "Contoh penerapan: ukuran dan perputaran koin bitcoin"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Bitcoin yang disimpan dalam koin … dibelanjakan” suggests that the bitcoin was deliberately stored and then spent as payment. The English describes bitcoin contained in coins and measures how quickly it moves. This is also the first use of “dibelanjakan,” and its required gloss is missing.",
+   "fix": "seberapa cepat bitcoin dalam koin berbagai ukuran dibelanjakan (dipindahkan, tidak selalu sebagai pembayaran), dan apakah lajunya berubah di antara tiga periode: 2014–19, 2020–22 dan 2023–25."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Menyingkirkan koin terbesar” can sound like physically removing the coins or taking them out of circulation. The test excludes them from the calculation.",
+   "fix": "Uji kedua menanyakan apakah perputaran koin 100+ BTC pada 2020–22 akan berkurang setidaknya separuh jika koin terbesar (yang berisi 10.000 BTC atau lebih saat dibuat) dikeluarkan dari perhitungan."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Efek yang akan berarti” can read as a future prediction. The reporting rule applies when the test cannot detect an effect large enough to matter, whether or not such an effect exists.",
+   "fix": "jika uji tidak dapat mendeteksi efek yang cukup besar untuk dianggap berarti"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“Rasio ukuran sekitar 8 hingga lebih dari 100” makes the numbers refer to ratios of the coin sizes themselves. In context, they refer to turnover ratios between coin-size groups.",
+   "fix": "rasio laju perputaran antarkelompok ukuran koin sekitar 8 hingga lebih dari 100"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Seandainya uji itu gagal” can mean the test failed to run or malfunctioned. The point is that failing to find an effect that met the threshold would have been informative.",
+   "fix": "sehingga jika uji itu tidak menemukan efek yang mencapai ambang, hasil tersebut tetap akan memberi informasi."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Persediaan koin terbesar dibatasi, tidak persis” suggests that the stock itself was restricted or capped. The limitation is that its exact size was not known; only bounds were available. “Belum terjawab oleh batas” also obscures that those bounds can leave the result unresolved.",
+   "fix": "Dalam studi yang sama, besarnya persediaan koin terbesar hanya diketahui dalam batas-batas tertentu, bukan secara pasti. Karena itu, hasil uji ditentukan berdasarkan batas-batas tersebut, dan protokol sejak awal mencantumkan “belum jelas berdasarkan batas yang ada” sebagai salah satu kemungkinan hasil. Jika hasilnya berada di antara batas-batas itu, hasil tersebut dilaporkan sebagai belum jelas, tanpa memaksakan putusan."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Kode dalam catatan MIT” can be read as code in a note from MIT. MIT is the license for the code in this note.",
+   "fix": "kode dalam catatan ini berlisensi MIT."
   }
  ],
  "could_not_verify": [
-  "The supplied excerpts do not establish whether “the size gap” in segment 17 and “size ratios” in segment 24 specifically refer to turnover rates or to another measure of how quickly coins are spent."
+  "Whether the bracketed Indonesian titles match the titles used on the linked study pages, which were not supplied."
  ],
  "responses": {
-  "F1": "rejected: round 3, description limit leaves no room to add 'bagaimana'; the body explains how the studies set the threshold.",
-  "F2": "rejected: round 3, 'Itu hanya berarti' states what significance tells us and the next sentence rules out the inference about size; the English contrast is preserved.",
-  "F3": "rejected: round 3, the factor-of-2 comparison in the cited study is between turnover rates by coin size, so naming the metric is accurate, not an added claim.",
-  "F4": "rejected: round 3, the sentence is about the test of removing the largest coins and its 47.2% bound, so it does not read as an observed decline; the figures are unchanged.",
-  "F5": "rejected: round 3, the size ratios (about 8 to over 100) in that study are turnover-rate ratios, so naming the metric is accurate; numbers unchanged.",
-  "F6": "rejected: round 3, 'a failure' in context means the test finding no effect that clears the threshold; the narrowing is the intended meaning.",
-  "F7": "rejected: round 3, 'kode dalam catatan MIT' is the standard footer wording and licence 'MIT' is clear next to 'Teks CC BY 4.0'."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "6fac75612b32448b6e57300635be8fa07b7c24ca0a18ed99aecb6e449937075c",
-   "date": "2026-12-21",
-   "segments": 9,
-   "delta": [
-    5,
-    6,
-    8,
-    17,
-    26,
-    27,
-    32,
-    38,
-    39
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "b4145115155fa27db1f9fb1a0f5d138e48cb3d22397a8f13a528e509e5cbe240",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
-  }
- ]
+  "F1": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F6": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected",
+  "F7": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F8": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected",
+  "F9": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected",
+  "F10": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F15": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)"
+ }
 }
