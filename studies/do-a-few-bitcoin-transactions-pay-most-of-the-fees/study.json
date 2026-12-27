@@ -1,0 +1,400 @@
+{
+ "id": "78",
+ "slug": "do-a-few-bitcoin-transactions-pay-most-of-the-fees",
+ "kind": "study",
+ "title": "Is most of Bitcoin's fee money paid by a few transactions?",
+ "version": "1.0",
+ "date": "2027-02-09",
+ "reader_question": "Is most of Bitcoin's fee money paid by a few transactions?",
+ "question": "In each year from 2016 to 2025, how much of Bitcoin's fee income was paid by the top 10%, 1% and 0.1% of transactions (ranked by fee, by size and by fee rate) and by the top 10% of days, and do the numbers seen in a 1-in-100 sample of transactions hold in the other 99 in 100?",
+ "short_answer": "In every year from 2016 to 2025, Bitcoin transactions in the highest-paying tenth paid about half or more of the fees. In some years, a few days paid a large share.",
+ "finding_sentence": "Each year from 2016 to 2025, the tenth of Bitcoin transactions that paid the most paid about half or more of the fees.",
+ "does_not_show": "why fees split this way or who is behind the transactions.",
+ "why_it_matters": "The fees go to the miners who add transactions to the record, alongside newly created bitcoin. So this split shows which transactions that income came from in the past.",
+ "for_you": "If you send bitcoin, this study cannot tell you what your next transaction will cost: it looks at how a whole year of fees was split, not at one transaction. A courier that charges by the size of the parcel gets a lot of its income from a few pallets. Bitcoin charges by size in the same way, and a few transactions are very large.",
+ "discovery": {
+  "number": "71 in 100",
+  "sentence": "Each year from 2016 to 2025, the tenth of Bitcoin transactions that paid the most paid about half or more of the fees."
+ },
+ "quote_line": {
+  "finding": "Each year from 2016 to 2025, the tenth of Bitcoin transactions that paid the most paid about half or more of the fees.",
+  "limit": "This checks the same years the pattern was found in, not a new period, and says nothing about who is behind the transactions or why."
+ },
+ "surprise": {
+  "text": "The 1 in 100 that paid the highest price for each unit of size paid only about a tenth of all fees.",
+  "chart": "size-and-price.svg"
+ },
+ "counterargument": "A reader might object: \"A fee is charged by size, so of course a few very large transactions pay most of it. This is just arithmetic.\"",
+ "finding_type": "confirmed (sampling validation on the same period; all scored claims passed)",
+ "outcome": "Confirmed, as a sampling validation",
+ "unit": "Transactions (non-coinbase) and calendar days, by fee, size and fee rate",
+ "population": "The 99-in-100 held-out part of every non-coinbase transaction of 2016 to December 17, 2025 (1,171,884,612 transactions); a full count of that part, not a sample",
+ "period": "2016-01-01 to 2025-12-17 (2025 has 351 days)",
+ "claim_type": "descriptive",
+ "territory": "Fees and block space",
+ "provenance": {
+  "block_range": [
+   0,
+   981301
+  ],
+  "block_range_note": "all blocks to height 981,301; analysed: non-coinbase transactions of calendar years 2016 to 2025 before 2025-12-18 UTC",
+  "scan_script": "code/tools/p078/heldout_claims.py",
+  "scan_script_sha256": "345f3690892efa7443c8a4ae1c4dc806331eed87be000c5fdc65f689400c5fd1",
+  "test_code_sha256": "5177c26d892a07436fd93228efa612c9813c303234a1d0efd7891722860938d3",
+  "results_sha256": "5084b3abc7952ec987eefb7cbca114006a30fe45101d902a309d0c24040aa2c6",
+  "run_utc": "2026-12-26T18:08Z",
+  "node_data_note": "a one-row-per-transaction table read from our own Bitcoin node; never published; only aggregates are published"
+ },
+ "protocol": {
+  "file": "protocol/protocol.md",
+  "sha256": "dc30f2fc85907a3f94799643c7ee5d0193bb5edc5b1145b6de42b25d0a716717",
+  "manifest": "protocol/MANIFEST-P078.txt",
+  "manifest_sha256": "020c9553241b28178a4e50794274316fbd0702dc23cbafc10d98ea02ea34ec58",
+  "timestamped_utc": "2026-12-26T15:32Z"
+ },
+ "limitations": [
+  "The test used other transactions from the same years as the ones we explored; it does not show the pattern holds in a new period.",
+  "Transactions are not people: batching, consolidation and one person making many transactions are not separated.",
+  "The study shows how fees were split, not why, and not what miners will earn next year.",
+  "The false-alarm rate of the top-share rule at real size was not demonstrated (200-draw simulation: 31.5% for the whole rule at 200,000 transactions a year; the 20-draw run at 1,000,000 is indicative only).",
+  "The partition diagnostic had never run on a real held-out table before this run; it passed.",
+  "The second-code check was by the same model family as the main code; the real-table rescore was decided after its result was seen.",
+  "Type-mix results cannot be computed for 25 of 45 pairs of years; day-persistence results depend on the drift removal and the shuffled version used."
+ ],
+ "references": [
+  {
+   "citation": "Brown, C., Chiu, J. and Koeppl, T. V. (2022). What Drives Bitcoin Fees? Using Segwit to Assess Bitcoin's Long-Run Sustainability. Bank of Canada Staff Working Paper 2022-2.",
+   "url": "https://www.bankofcanada.ca/wp-content/uploads/2022/01/swp2022-2.pdf"
+  },
+  {
+   "citation": "Wu, W., Neumueller, A. and Wang, C. / Cambridge Centre for Alternative Finance and Financial Innovation for Impact (2026). Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades.",
+   "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/"
+  },
+  {
+   "citation": "Owens, W. / Galaxy Research (2025). Where Did All the Fees Go? Analyzing Bitcoin's Onchain Activity and UTXO Set. 20 August 2025.",
+   "url": "https://www.galaxy.com/insights/research/bitcoin-onchain-fees-utxo"
+  },
+  {
+   "citation": "Aronoff, D., Praizner, K. and Sabouri, A. (2026). A Model and Estimation of the Bitcoin Transaction Fee. arXiv:2604.17183, submitted 19 April 2026.",
+   "url": "https://arxiv.org/abs/2604.17183"
+  }
+ ],
+ "keywords": [
+  "transaction fees",
+  "fee concentration",
+  "fee revenue",
+  "transaction size",
+  "fee rate",
+  "miners"
+ ],
+ "charts": [
+  {
+   "file": "top-shares.svg",
+   "figure": "chart-top-shares",
+   "caption": "From 2016 to 2025, the tenth of Bitcoin transactions that paid the most fees paid about half or more of each year's fees. This counts transactions, not people.",
+   "alt": "Line chart of Bitcoin transactions, 2016 to 2025. The share of each year's fees paid by the top tenth of transactions goes from 47% in 2016 to 76% in 2018, then stays between 58% and 71%."
+  },
+  {
+   "file": "size-and-price.svg",
+   "figure": "chart-size-and-price",
+   "caption": "In every year, Bitcoin transactions ranked by price per unit of size carried a much smaller share of fees than those ranked by total fee.",
+   "alt": "Line chart, Bitcoin, 2016 to 2025. Transactions that paid the most in total fees made up 22% to 40% of each year's fees. Transactions with the highest fee for their size made up 5% to 20%."
+  },
+  {
+   "file": "busy-days.svg",
+   "figure": "chart-busy-days",
+   "caption": "Bitcoin's fees were bunched on a few days in some years, and spread more evenly in calm years.",
+   "alt": "Bar chart, Bitcoin fees, 2016 to 2025. In 2018, 2023 and 2024 the tenth of days with the highest fees paid 45% to 63% of the year's fees. In 2016, 2017, 2022 and 2025 it paid 18% to 25%.",
+   "page_only": true,
+   "gaps": [
+    {
+     "label": "not tested"
+    }
+   ]
+  }
+ ],
+ "key_chart": {
+  "file": "top-shares.svg",
+  "figure": "chart-top-shares",
+  "caption": "From 2016 to 2025, the tenth of Bitcoin transactions that paid the most fees paid about half or more of each year's fees. This counts transactions, not people.",
+  "alt": "Line chart of Bitcoin transactions, 2016 to 2025. The share of each year's fees paid by the top tenth of transactions goes from 47% in 2016 to 76% in 2018, then stays between 58% and 71%."
+ },
+ "measures": [
+  "share-of-fees-paid-by-top-transactions"
+ ],
+ "open_questions": [
+  {
+   "id": "fc-new-period",
+   "text": "Does the same split of fees hold in the months after December 17, 2025, a period this study has not used?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "The test was a validation on the same period; the period from December 18, 2025 was kept untouched."
+   }
+  },
+  {
+   "id": "fc-which-kinds",
+   "text": "What kinds of transactions are the biggest fee payers in each era of Bitcoin?",
+   "origin": {
+    "type": "measurement_limit",
+    "note": "The type-mix output could be computed for only 20 of 45 pairs of years because the inscription type does not exist before 2021."
+   }
+  }
+ ],
+ "what_it_adds": "Among the sources checked and read in full, none reports what share of each year's fees was paid by the top 10%, 1% or 0.1% of transactions (by fee, size or fee rate) or by the top 10% of days, so those shares and the spike-year versus calm-year contrast are what #78 adds. This is a statement about the sources checked, not a claim that none exists, and one other source, an NBER paper, is listed as not included because its full text was not available.",
+ "changelog": [
+  {
+   "date": "2027-02-09",
+   "version": "1.0",
+   "type": "revision",
+   "text": "First published.",
+   "why": "First release.",
+   "affects_conclusion": false,
+   "affects": "Nothing earlier: first version."
+  }
+ ],
+ "reviews": [],
+ "prior_work": [
+  {
+   "citation": "Brown, C., Chiu, J. and Koeppl, T. V. (2022). What Drives Bitcoin Fees? Using Segwit to Assess Bitcoin's Long-Run Sustainability. Bank of Canada Staff Working Paper 2022-2.",
+   "status": "read",
+   "how": "full text, read 2026-12-27 via bankofcanada.ca PDF (text extracted)",
+   "url": "https://www.bankofcanada.ca/wp-content/uploads/2022/01/swp2022-2.pdf",
+   "relation": "context",
+   "comparison": "Their paper models daily average fee rates and fee revenue per block for 2016 to March 2021 and never splits the fee bill across transactions, sizes or days, so it does not test our shares.",
+   "data": "Daily Bitcoin data, 2016 to March 2021",
+   "period": "2016 to 2021",
+   "finding": "What drives fee rates and how much SegWit cut fee revenue; no split of fees across transactions."
+  },
+  {
+   "citation": "Wu, W., Neumueller, A. and Wang, C. / Cambridge Centre for Alternative Finance and Financial Innovation for Impact (2026). Funding Bitcoin's Future: Paying for Security as the Block Subsidy Fades.",
+   "status": "read",
+   "how": "full text, read 2026-12-27 via CCAF report PDF linked from the jbs.cam.ac.uk landing page (text extracted; Parts I to V and Appendix A read, endnotes skimmed)",
+   "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/",
+   "relation": "context",
+   "comparison": "They show fee income is small and volatile over time (0.67% of miner revenue, daily fee changes 11.7 times as volatile as price) but give no split of fees across transactions or days, so our shares are measured on a different question.",
+   "data": "Public Bitcoin fee and miner revenue data to October 2026",
+   "period": "to October 2026",
+   "finding": "Fees are a small, volatile part of miner revenue; no split across transactions or days."
+  },
+  {
+   "citation": "Owens, W. / Galaxy Research (2025). Where Did All the Fees Go? Analyzing Bitcoin's Onchain Activity and UTXO Set. 20 August 2025.",
+   "status": "read",
+   "how": "full text, read 2026-12-27 via galaxy.com article page (written text only; the two fee charts are images and their values are not in the text)",
+   "url": "https://www.galaxy.com/insights/research/bitcoin-onchain-fees-utxo",
+   "relation": "context",
+   "comparison": "It describes the 2024 to 2025 collapse in fee pressure through medians, fee-rate percentiles and counts of free blocks, and states no share of the fee bill carried by top transactions or top days.",
+   "data": "Fee percentiles and free-block counts, 2023 to August 2025",
+   "period": "2023 to 2025",
+   "finding": "Fee pressure fell sharply in 2024 and 2025; no share of fees by transaction group."
+  },
+  {
+   "citation": "Aronoff, D., Praizner, K. and Sabouri, A. (2026). A Model and Estimation of the Bitcoin Transaction Fee. arXiv:2604.17183, submitted 19 April 2026.",
+   "status": "read",
+   "how": "PDF text extracted, read 2026-12-27 via arxiv.org; abstract, introduction, data section, Section 6.1 and conclusion read; remaining model and appendix sections searched by keyword for fee-share statistics, none found",
+   "url": "https://arxiv.org/abs/2604.17183",
+   "relation": "context",
+   "comparison": "It explains how an individual transaction's fee is set using ten weeks of 2025 mempool data and does not measure what share of total fees the top transactions or top days pay.",
+   "data": "Mempool data, 11,110,277 transactions, August to October 2025",
+   "period": "August to October 2025",
+   "finding": "Fee rates are right-skewed with a long tail above 100 sat/vB; a model of one transaction's fee."
+  }
+ ],
+ "literature_search": {
+  "date": "2026-12-27",
+  "where": [
+   "WebSearch (standard and extended modes)",
+   "WebFetch of the four assigned URLs, arxiv.org abs and pdf 2604.17183, and the CCAF report PDF",
+   "NBER page returned HTTP 403 and was not worked around"
+  ],
+  "terms": [
+   "Schär Thürkauf Yermack \"Unruly by Design\" Fee Volatility and Strategic Attacks in Bitcoin Mining",
+   "bitcoin fee concentration Pareto top transactions share of fee revenue 2026",
+   "bitcoin fee revenue distribution by day clustering few days share of annual fees 2026 paper",
+   "bitcoin fee market inequality Gini coefficient transaction fees 2026",
+   "bitcoin transaction fees heavy-tailed fee per transaction large transactions pay most fees arXiv 2026",
+   "bitcoin \"fee revenue\" concentrated in few blocks OR \"top 1%\" transactions OR \"top 10%\" blocks 2026 study miner revenue fee spikes distribution",
+   "Bitcoin transaction fees \"share of total fees\" largest transactions OR \"fee bill\" OR \"fee revenue concentration\" 2026 working paper SSRN",
+   "Hinzen Bitcoin fees fee-rate priority transaction size congestion NYU Stern working paper"
+  ],
+  "not_included": [
+   {
+    "citation": "Schär, F., Thürkauf, D. and Yermack, D. (2026). Unruly by Design: Fee Volatility and Strategic Attacks in Bitcoin Mining. NBER Working Paper w35443. https://www.nber.org/papers/w35443",
+    "reason": "full text unavailable"
+   },
+   {
+    "citation": "Hinzen, F. Transaction Fees and Disappearing Micropayments on the Blockchain (NYU Stern doctoral fellow profile summary only). https://stern.nyu.edu/experience-stern/about/departments-centers-initiatives/centers-of-research/fubon-center-technology-business-and-innovation/people/doctoral-fellows/franz-hinzen",
+    "reason": "full text unavailable"
+   }
+  ]
+ },
+ "robustness": [
+  {
+   "finding": "F1",
+   "alternative": "Compare each year with the discovery sample's 95% interval instead of the fixed margin",
+   "result": "weakens",
+   "note": "The estimate is inside the interval in 17 of 20 cases; 2016 top 10% (interval is for the nominal cut, tie rule differs), and 2025 top 10% and top 1% (by 0.2 and 0.4 points) are outside. The pass rule uses the fixed margin."
+  },
+  {
+   "finding": "F1",
+   "alternative": "The 1-in-100 and 99-in-100 parts differ because the split rule is not a random draw",
+   "result": "holds",
+   "note": "The partition diagnostic passed all 12 checks in all ten years (discovery share 0.9989% to 1.0012%); a diagnostic, not proof of independence."
+  },
+  {
+   "finding": "F1",
+   "alternative": "A different code written from the same definitions",
+   "result": "holds",
+   "note": "294 of 294 checks within 2016 to 2025 after a post-result rescore (literal pre-set label: 294 of 427); same model family as the main code."
+  },
+  {
+   "finding": "F1",
+   "alternative": "Batching, consolidation and exchange activity change what one transaction is",
+   "result": "not tested",
+   "note": "Combining many payments into one large transaction raises the concentration measured per transaction."
+  },
+  {
+   "finding": "F1",
+   "alternative": "A different period (after December 17, 2025)",
+   "result": "not tested",
+   "note": "The test is on the same years; a new period could differ in either direction."
+  },
+  {
+   "finding": "F2",
+   "alternative": "Rank by weight instead of virtual size",
+   "result": "not tested",
+   "note": "Virtual size and weight differ only by a constant factor of 4 for the rank order of size, so a change is unlikely to matter for the ratio."
+  },
+  {
+   "finding": "F3",
+   "alternative": "Keep zero-fee transactions in the fee-rate ranking",
+   "result": "not tested",
+   "note": "They would add transactions at the bottom of the ranking and leave the top 1% by rate nearly unchanged; their yearly counts are published."
+  },
+  {
+   "finding": "F4",
+   "alternative": "Define days by block height instead of block time (UTC)",
+   "result": "not tested",
+   "note": "It would move some fees across day boundaries and could change which days are busiest by a small amount."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "kind": "observation",
+   "status": "supported",
+   "text": "In every year from 2016 to 2025 the top 10% of transactions by fee paid 47.1% to 76.0% of the year's fees and the top 1% paid 21.6% to 40.0% (held-out part, 99 in 100 transactions); every year was within the margin fixed in advance of its discovery value.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P078 C1"
+   }
+  },
+  {
+   "id": "F2",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The median size of the top 0.1% of transactions by fee was 59 to 205 times the median of all transactions in every year.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P078 C2a"
+   }
+  },
+  {
+   "id": "F3",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The top 1% of transactions by fee rate paid 5.1% to 19.8% of each year's fees, always below the 25% limit.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P078 C2b"
+   }
+  },
+  {
+   "id": "F4",
+   "kind": "observation",
+   "status": "supported",
+   "text": "The top 10% of days paid 63.1%, 47.3% and 44.8% of fees in the busy years 2018, 2023 and 2024 and 18.3% to 25.0% in the calm years 2016, 2017, 2022 and 2025, as named before the test.",
+   "basis": {
+    "evidence": "confirmatory",
+    "test": "P078 C4a"
+   }
+  }
+ ],
+ "themes": {
+  "question": "The economics of Bitcoin transactions",
+  "mechanism": [
+   "fees",
+   "block space"
+  ],
+  "measurement": [
+   "share of fees paid by the top transactions"
+  ]
+ },
+ "related": [
+  {
+   "study": "20",
+   "relation": "provides_context",
+   "note": "Both look at Bitcoin fees from the blockchain: that study links the typical fee to how often blocks arrive, this one splits a year of fees across transactions and days."
+  },
+  {
+   "study": "F113",
+   "relation": "provides_context",
+   "note": "That study splits fees by coin size; this one splits them by transaction, so the two give different cuts of the same fee income."
+  }
+ ],
+ "connections": [],
+ "depends_on": [],
+ "mentions": [
+  {
+   "name": "Brown, Chiu and Koeppl (2022)",
+   "text": [
+    "Brown, Chiu and Koeppl (2022)"
+   ],
+   "url": "https://www.bankofcanada.ca/wp-content/uploads/2022/01/swp2022-2.pdf"
+  },
+  {
+   "name": "Cambridge Centre for Alternative Finance (2026)",
+   "text": [
+    "Cambridge Centre for Alternative Finance (2026)"
+   ],
+   "url": "https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/"
+  },
+  {
+   "name": "Galaxy Research (2025)",
+   "text": [
+    "Galaxy Research (2025)"
+   ],
+   "url": "https://www.galaxy.com/insights/research/bitcoin-onchain-fees-utxo"
+  },
+  {
+   "name": "Aronoff, Praizner and Sabouri (2026)",
+   "text": [
+    "Aronoff, Praizner and Sabouri (2026)"
+   ],
+   "url": "https://arxiv.org/abs/2604.17183"
+  }
+ ],
+ "search_title": "Is most of Bitcoin's fee money paid by a few transactions?",
+ "search_description": "Each year from 2016 to 2025, the tenth of Bitcoin transactions that paid the most paid half or more of the fees. A few days paid a large share in some years.",
+ "at_a_glance": {
+  "question": "How much of Bitcoin's fee income was paid by the top transactions and the top days in each year from 2016 to 2025, and does a 1-in-100 sample's answer hold in the other 99 in 100?",
+  "data": "One row per non-coinbase transaction read from our own Bitcoin node, blocks to height 981,301, years 2016 to 2025 before 2025-12-18 UTC",
+  "sample": "The 99-in-100 held-out part: 1,171,884,612 transactions in the ten years; no sampling within it, so no interval on the held-out figures",
+  "measure": "Share of a year's fees paid by the top x% of transactions (ranked by fee, by fee rate, by size) and by the top 10% of days; five claims scored against fixed margins and discovery reference values",
+  "result": "No interval: this is a full count of the 99-in-100 held-out part, not a sample. Top 10% of transactions by fee paid 47.1% (2016) to 76.0% (2018) of each year's fees, top 1% 21.6% to 40.0%; all five scored claims passed (C1 10 of 10 years and the average gap, C2a and C2b 10 of 10, C4a 7 of 7)",
+  "set_in_advance": "Five claims with their margins, bias limits, reference values and the rule for tied transactions, fingerprinted and timestamped on Bitcoin on December 26, 2026, before any held-out transaction was read",
+  "verdicts": [
+   "C1 level of concentration: passed",
+   "C2a size tail: passed",
+   "C2b fee-rate tail: passed",
+   "C4a days: passed",
+   "C3, C4b, C5: descriptive, no pass or fail",
+   "Outcome: confirmed, as a sampling validation on the same period"
+  ],
+  "main_threat": "The test is on the same years as the exploration, not a new period; transactions are not people"
+ },
+ "freshness_pending": {
+  "reason": "The held-out run covers transactions to December 17, 2025 (block 981,301); the study is a validation on those years, not a live series.",
+  "needs": "A rerun on later blocks, published as a separate dated update."
+ },
+ "link_review": "Study 159 asks what new signatures would cost against what tiny coins hold; it does not use this fee split, so we add no link."
+}
