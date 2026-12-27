@@ -666,22 +666,35 @@ class DirectReview(unittest.TestCase):
 
 
 class TestSettleRule(unittest.TestCase):
-    """Dec 27, 2026: the nightly batch holds a page whose translation file changed in the last N hours."""
-    def test_settled(self):
-        import review as R, subprocess, time
-        saved = subprocess.run
-        class Out:
-            def __init__(s, o): s.stdout = o
-        try:
-            subprocess.run = lambda *a, **k: Out(str(int(time.time() - 3600)))        # changed 1 hour ago
-            self.assertFalse(R.settled('/p/', 'es', 20))
-            self.assertTrue(R.settled('/p/', 'es', 0))                                 # manual urgent submit
-            subprocess.run = lambda *a, **k: Out(str(int(time.time() - 21 * 3600)))   # unchanged 21 hours
-            self.assertTrue(R.settled('/p/', 'es', 20))
-            subprocess.run = lambda *a, **k: Out('')                                   # not in git
-            self.assertTrue(R.settled('/p/', 'es', 20))
-        finally:
-            subprocess.run = saved
+    """Dec 27, 2026: the nightly batch holds a page whose English changed in the last N hours (never longer than 72 h)."""
+    def setUp(self):
+        import review as R
+        self.R = R; self.now = 1_000_000_000; self.H = 3600
+        self.saved = R.english_change_times
+    def tearDown(self): self.R.english_change_times = self.saved
+    def at(self, *hours_ago): self.R.english_change_times = lambda p, l, limit=40: [self.now - h * self.H for h in hours_ago]
+    def test_rules(self):
+        S = lambda h: self.R.settled('/p/', 'es', h, now=self.now)
+        self.at(1); self.assertFalse(S(20))                  # edited an hour ago: held
+        self.assertTrue(S(0))                                # manual urgent submit
+        self.at(21); self.assertTrue(S(20))                  # quiet for 21 hours: sent
+        self.at(); self.assertTrue(S(20))                    # no history: sent
+        self.at(2, 20, 38, 56); self.assertFalse(S(20))      # chain of edits 58 hours long: still held
+        self.at(2, 20, 38, 56, 74); self.assertTrue(S(20))   # chain over 72 hours: sent, never starved
+        self.at(2, 60); self.assertFalse(S(20))              # old edit is a separate chain
+    def test_fix_only_commits_do_not_restart(self):
+        import subprocess, json
+        R = self.R
+        def doc(en): return json.dumps({'segments': [{'en': en, 'tr': 'x'}]})
+        blobs = {'c3': doc('A'), 'c2': doc('A'), 'c1': doc('B')}   # c3 only fixes the translation; English changed at c2
+        def fake(args, **k):
+            class O: pass
+            o = O(); o.returncode = 0
+            o.stdout = 'c3 300\nc2 200\nc1 100' if args[1] == 'log' else blobs[args[2].split(':')[0]]
+            return o
+        saved = subprocess.run; subprocess.run = fake
+        try: self.assertEqual(R.english_change_times('/p/', 'es'), [200, 100])
+        finally: subprocess.run = saved
 
 
 if __name__ == '__main__':
