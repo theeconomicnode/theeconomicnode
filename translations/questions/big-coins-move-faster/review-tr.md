@@ -1,0 +1,26 @@
+# Translation review: /tr/questions/big-coins-move-faster/
+
+Outside AI review, not peer review. Round 1 of at most 1. Reviewer gpt-6.2-sol (OpenAI), 2026-12-25; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `94e9eee92d565a32a29d5a478d221084d6e003fb0390b7fef21142808f1fa9c2`; 11807 tokens in, 3701 out; about $0.03.
+
+## Verdict
+
+Only after the fixes below. The description omits the comparison behind the 39-fold figure, and its final sentence cannot be verified until the complete English description is supplied.
+
+## Findings
+
+- **F1** (critical, segment 2): “100 veya daha büyük coin'lerdeki bitcoin yaklaşık 39 kat daha sık harcandı” omits the comparison with bitcoin in the smallest coins and does not say that 100 refers to the amount of bitcoin per coin.  
+  Proposed fix: On iki yıl boyunca, en az 100 bitcoin içeren coin'lerdeki (ayrı bitcoin parçalarındaki) bitcoin, en küçük coin'lerdeki bitcoine göre yaklaşık 39 kat daha sık harcandı (zincir üzerinde taşındı).
+- **F2** (critical, segment 2): “Fark daraldı” omits “lately,” so readers cannot tell that the gap shrank in the later part of the period.  
+  Proposed fix: Fark son dönemde daraldı.
+- **F3** (critical, segment 2): “Büyük coin'ler yine de daha hızlı hareket etti” states a complete finding, but the supplied English description ends at “Big coins still.” Segment 8 contains the same finding, but it does not establish how the description ends.  
+  Proposed fix: İngilizce açıklamanın devamı doğrulanana kadar “Büyük coin'ler yine de daha hızlı hareket etti.” cümlesini yayımlamayın.
+- **F4** (major, segment 6): “Harcanmayı bekleyen” is the first use of the spending term in the body and lacks the required gloss. Readers may take it to mean that the bitcoin was used for a payment rather than moved on the blockchain.  
+  Proposed fix: Coin, harcanmayı bekleyen ayrı bir bitcoin parçasıdır. Burada harcanmak, zincir üzerinde taşınmak demektir; bu, mutlaka ödeme yapıldığı anlamına gelmez.
+- **F5** (major, segment 12): “Büyük sahipler” does not clearly identify people who hold a large amount of bitcoin. That distinction matters because the sentence contrasts coin movements with spending by those people.  
+  Proposed fix: Büyük coin'lerin hareket etmesi, elinde çok miktarda bitcoin tutan kişilerin harcama yapmasıyla aynı şey değildir.
+- **F6** (critical, segment 13): The bracketed title “büyük bitcoin coin'leri daha çok harcandı, fark daraldı” omits both “In 2014–25” and “lately.” In context, “daha sık” also makes clear that the finding is about frequency, not the amount spent.  
+  Proposed fix: [2014–25 döneminde büyük bitcoin coin'leri daha sık harcandı, ancak fark son dönemde daraldı]
+
+## Could not verify
+
+- The end of the English description in segment 2 after “Big coins still.”

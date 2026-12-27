@@ -1,0 +1,85 @@
+{
+ "page": "/licence/",
+ "lang": "es",
+ "translation_sha256": "8c4fb9638955aa521b65d46db9ddd6190c3b1ee865d31cfeb43d219ea27cacbd",
+ "source_sha256": "95e1f0731ba2e04696ffb64a620c92bfd2fab9000b10dc739e673a2e3f9197ef",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51625,
+ "tokens_in": 12100,
+ "tokens_out": 2199,
+ "cost_usd": 0.0231,
+ "usage": {
+  "prompt_tokens": 12100,
+  "completion_tokens": 2199,
+  "total_tokens": 14299,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1536,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publicable como traducción identificada solo después de aplicar las correcciones de abajo. Los problemas principales afectan a cómo se explican el permiso para crear nuevos trabajos a partir de la investigación y las condiciones de atribución y redistribución.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "«Construir sobre ella» no expresa con claridad que se permite crear nuevos trabajos a partir de la investigación. «Requieren reconocimiento» tampoco deja claro que se debe indicar la autoría.",
+   "fix": "Nuestra investigación está pensada para reutilizarse. Puede copiarla, compartirla y usarla como base para nuevos trabajos sin costo, incluso para ganar dinero. Si reutiliza textos o gráficos, debe indicar su autoría; el código y los datos tienen menos reglas. Los detalles están abajo."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 9,
+   "problem": "«Creative Commons Reconocimiento 4.0 Internacional» sustituye el nombre completo de la licencia que identifica el original. El glosario exige conservar los nombres de las licencias en inglés.",
+   "fix": "<a href=\"https://creativecommons.org/licenses/by/4.0/\">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 10,
+   "problem": "«Cite a The Economic Node» reduce la atribución a una cita, que puede entenderse como una referencia bibliográfica y no como una indicación de quién creó el material reutilizado.",
+   "fix": "Atribuya el material a The Economic Node, incluya enlaces al estudio y a su licencia e indique si cambió algo."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 13,
+   "problem": "«En las copias sustanciales» puede leerse como una obligación de insertar el aviso dentro del código y no aclara que lo sustancial es la porción de código copiada. El original pide que el aviso acompañe a las copias.",
+   "fix": "Conserve el aviso de derechos de autor y de licencia junto con las copias que reproduzcan todo el código o una parte sustancial de él."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 17,
+   "problem": "«Cómo citarnos» presenta la sección como una guía de citación bibliográfica, aunque el original explica cómo atribuir a The Economic Node los textos y gráficos reutilizados.",
+   "fix": "Cómo atribuirnos el material"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 24,
+   "problem": "«Por qué abierto» deja sin referente claro el adjetivo «abierto». El encabezado introduce la explicación de por qué la investigación se publica de forma abierta.",
+   "fix": "Por qué nuestra investigación es abierta"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: meaning preserved; 'construir sobre ella' and 'requieren reconocimiento' follow the English 'build on it' and 'need credit'",
+  "F2": "rejected: official Spanish name of the licence is used with the code CC BY 4.0 kept; wording preference",
+  "F3": "rejected: meaning preserved; 'cite' is used for 'credit' site-wide; wording preference",
+  "F4": "rejected: meaning preserved; 'copias sustanciales' is the English 'substantial copies'",
+  "F5": "rejected: repeat of F3; same site-wide wording",
+  "F6": "rejected: meaning preserved; 'por qué abierto' is the English 'why open'; wording preference"
+ }
+}

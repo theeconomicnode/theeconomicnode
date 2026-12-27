@@ -1,0 +1,109 @@
+{
+ "page": "/terms/",
+ "lang": "zh-Hans",
+ "translation_sha256": "b74defd2a3a3c9a1aba5356df177116ca0a54acabe16f034219fec01be91bba5",
+ "source_sha256": "6668bf053e044a2f9770d0f7aabb3b827991d5d4dd0b3f8dabe0a7841bc88c08",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52380,
+ "tokens_in": 12227,
+ "tokens_out": 2711,
+ "cost_usd": 0.0258,
+ "usage": {
+  "prompt_tokens": 12227,
+  "completion_tokens": 2711,
+  "total_tokens": 14938,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1907,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The standalone title narrows the scope of the terms, and the attribution, branding and disclaimer wording needs to preserve the distinctions made in the English.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“网站使用条款” makes the standalone title sound as though the terms cover only the website. The English does not impose that restriction.",
+   "fix": "使用条款"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In a standalone description, “电子邮件更新” can read as changes to email rather than updates sent by email, and “YouTube 发布应用” does not clearly say that the app is for publishing to YouTube.",
+   "fix": "The Economic Node 的使用条款，适用于其网站、研究、通过电子邮件发送的动态，以及用于在 YouTube 上发布视频的应用。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“把比特币作为一个经济系统，发表独立研究” presents the two ideas side by side without clearly saying that Bitcoin as an economic system is the subject of the independent research.",
+   "fix": "The Economic Node 发布独立研究，探讨作为一种经济系统的比特币。"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“注明出处” does not explicitly require crediting The Economic Node, and “使用我们的数据” does not clearly preserve the permission to reuse the data without asking.",
+   "fix": "只要注明 The Economic Node 为来源，你就可以再利用我们的文本和图表；再利用我们的数据则无须征得我们的同意。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“如何注明我们的出处” sounds like citing the origin of the organization rather than crediting it as the source of the material.",
+   "fix": "我们的<a href=\"/licence/\">许可页面</a>说明了每种许可对你有什么要求，以及如何注明材料来自 The Economic Node。"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“我们的名称和设计未获授权” can be read as a blanket statement that no use is licensed. The English limits the statement to use as the reader’s own branding.",
+   "fix": "我们的名称和设计不授权用作你自己的品牌标识。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“由你自己负责” explicitly assigns responsibility. The English says that the decisions are the reader’s own, without expressly assigning responsibility in this sentence.",
+   "fix": "依据我们的研究作出的决定，由你自行定夺。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“电子邮件更新” can be read as updating email details rather than receiving news or updates by email.",
+   "fix": "邮件动态"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“地址如何处理” leaves the kind of address unclear in the privacy disclosure. In English, “addresses” refers to subscribers’ email addresses.",
+   "fix": "我们的<a href=\"/privacy/\">隐私政策</a>说明了我们如何处理电子邮件地址。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: breaks title limit: CJK titles must be 5 to 40 characters and the suggested 使用条款 is 4, while the English \"Terms of use\" stays covered by the description",
+  "F2": "rejected: \"email updates and YouTube publishing app\" is rendered 电子邮件更新和 YouTube 发布应用 in the same order with the same noun phrases",
+  "F3": "rejected: \"publishes independent research into Bitcoin as an economic system\" is rendered 把比特币作为一个经济系统，发表独立研究 and keeps Bitcoin as the subject of the research",
+  "F4": "rejected: \"reuse our text and charts if you credit us, and our data without asking\" is rendered 在注明出处的前提下 and 无需征求同意, keeping both permissions",
+  "F5": "rejected: \"how to credit us\" is rendered 如何注明我们的出处, the credit wording used on the licence page too; 出处 means source",
+  "F6": "rejected: \"our name and design are not licensed for use as your own branding\" is rendered ending in 不得用作你自己的品牌, so the statement is limited to branding, as in the English",
+  "F7": "rejected: \"Decisions you make using our research are your own\" is rendered 由你自己负责, which states the same point as the English",
+  "F8": "rejected: \"email updates\" is rendered 电子邮件更新, the same phrase as the English description, and means updates sent by email",
+  "F9": "rejected: \"how addresses are handled\" is rendered 地址如何处理 and the sentence links the privacy policy, which covers email addresses"
+ }
+}

@@ -629,6 +629,42 @@ def link_errors(page):
         errs.append(f'GitHub browse link {m.group(0)[6:80]}…: link the file on this site instead (/research/<slug>/materials/)')
     return errs[:5]
 
+def undeclared_link_warnings(meta):
+    """Earlier published studies in the same explorer theme that this study neither relates to nor connects to, so a genuine
+    link is not forgotten. Never links anything by itself (a link needs a typed, explained relation); the study page, the other
+    study's page, relations.json and the research map then show it both ways automatically."""
+    try:
+        et = json.load(open(os.path.join(ROOT, 'explorer-themes.json'), encoding='utf-8'))['studies']
+        reg = json.load(open(os.path.join(ROOT, 'studies.json'), encoding='utf-8'))['studies']
+    except (OSError, ValueError, KeyError):
+        return []
+    me = et.get(meta.get('slug'))
+    if not me: return []
+    if len((meta.get('link_review') or '').strip()) >= 20: return []   # the release thread decided and recorded why (founder, Dec 24, 2026)
+    declared = {str(r.get('study')) for r in (meta.get('related') or []) + (meta.get('connections') or []) if isinstance(r, dict)}
+    out = []
+    for x in reg:
+        if x.get('published') and x['slug'] != meta.get('slug') and et.get(x['slug']) == me and str(x['id']) not in declared and x['slug'] not in declared:
+            out.append(f'{x["id"]} ({x["title"][:60]}) shares the theme "{me}" but is not in related or connections: the release thread decides with its own judgement (never the founder): add a typed relation with a note, or an untested connection, or record in study.json "link_review" (one plain sentence, 20+ characters) why none fits')
+    return out[-5:]   # the five most recent: with hundreds of studies a longer list would only be noise
+
+
+def question_entry_warnings(meta):
+    """Question layer (/questions/): every published study gets its question page by itself. tools/questions.py makes an entry
+    from study.json (reader_question, short_answer, finding_sentence, does_not_show, for_you) unless questions.json has a
+    hand-written one. WARN only if that automatic entry cannot be made, or when it is the cautious default status."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import questions as Q
+    slug = meta.get('slug')
+    if slug in (Q.load(ROOT).get('studies') or {}): return []
+    e = Q.auto_entry(ROOT, slug)
+    if not e:
+        return ['no question page: the automatic entry needs study.json reader_question (a plain question naming Bitcoin, ending with ?), short_answer, finding_sentence, '
+                'does_not_show and for_you; fix those fields (or add a hand-written entry to questions.json)']
+    return [f'automatic question page /questions/{Q.slug_of(e["id"])}/ with status "{e["status"]}"' + ('' if meta.get('question_status') else
+            ' (the cautious default; set study.json "question_status" to answered, partly, null or record_cannot_say if the study supports another)')]
+
+
 def connection_errors(meta, reg=None):
     """Check 20: connections stated (an empty list means none). Entries starting 'WARN ' are warnings."""
     if 'connections' not in meta:
@@ -1126,6 +1162,10 @@ def main(d):
     if rw: out('WARN', 'related research: ' + '; '.join(rw))
     out('FAIL' if re_ else 'PASS', 'related research' + (': ' + '; '.join(re_[:6]) if re_ else
         f': themes stated, {len(meta.get("related") or [])} typed relation(s)' + (' (none genuinely relate)' if meta.get('related') == [] else '')))
+    qe = question_entry_warnings(meta)
+    out('WARN' if qe and qe[0].startswith('no question page') else 'PASS', 'question page' + (': ' + qe[0] if qe else ': hand-written entry in questions.json'))
+    ul = undeclared_link_warnings(meta)
+    if ul: out('WARN', 'study links: ' + '; '.join(ul))
     xe = explorer_theme_errors(meta)
     out('FAIL' if xe else 'PASS', 'explorer theme' + (': ' + '; '.join(xe) if xe else f': {json.load(open(os.path.join(ROOT, "explorer-themes.json")))["studies"][meta["slug"]]}'))
     ce = connection_errors(meta)

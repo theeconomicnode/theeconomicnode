@@ -35,6 +35,10 @@ on:
         description: 'Review synchronously now (about twice the price). Leave off unless the pull request must merge within the hour: the default sends a Batch and waits up to 90 minutes in this run for it'
         type: boolean
         default: false
+      window_days:
+        description: 'Review posts up to this many days ahead in this run only (8 to 60; default 8, the just-in-time window)'
+        type: string
+        default: '8'
 permissions:
   contents: write
   pull-requests: read
@@ -56,6 +60,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_TRANSLATION_KEY }}
           GH_TOKEN: ${{ github.token }}
           ONLY: ${{ inputs.branch }}
+          WINDOW_DAYS: ${{ inputs.window_days || '8' }}
           MODE: ${{ github.event_name == 'workflow_dispatch' && (inputs.urgent && 'sync' || 'batch') || (github.event.schedule == '41 * * * *' && 'collect' || 'batch') }}
         run: |
           git config user.name "github-actions[bot]"
@@ -79,7 +84,7 @@ jobs:
               if ! grep -q -- "'--window'" tools/distribute/review_posts.py || ! grep -q "def current_review" tools/distribute/postqueue.py; then
                 git checkout -q "origin/$base" -- tools/distribute/review_posts.py tools/distribute/postqueue.py && overlay=1
               fi
-              if python3 tools/distribute/review_posts.py --max 12 --window 8 --changed-since "origin/$base" $1; then :; else fail=1; fi
+              if python3 tools/distribute/review_posts.py --max 12 --window "${WINDOW_DAYS:-8}" --changed-since "origin/$base" $1; then :; else fail=1; fi
               if [ "$overlay" = 1 ]; then git checkout -q HEAD -- tools/distribute/review_posts.py tools/distribute/postqueue.py; fi
               git add distribution/queue
               if ! git diff --cached --quiet; then
@@ -99,7 +104,7 @@ jobs:
             if git fetch -q origin post-reviews; then git checkout -q FETCH_HEAD -- distribution/reviews 2>/dev/null || true; fi
             if [ "$2" = pending ] && [ ! -f distribution/reviews/_batch.json ]; then return 0; fi
             echo "::group::main"
-            if python3 tools/distribute/review_posts.py --max 40 --window 8 --out distribution/reviews $1; then :; else fail=1; fi
+            if python3 tools/distribute/review_posts.py --max 40 --window "${WINDOW_DAYS:-8}" --out distribution/reviews $1; then :; else fail=1; fi
             rv=$(mktemp -d)
             if git fetch -q origin post-reviews; then
               git worktree add -q --detach "$rv" FETCH_HEAD

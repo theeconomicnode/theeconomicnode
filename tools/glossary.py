@@ -80,12 +80,30 @@ def missing(root, reg_studies):
     return sorted(m for m, r in registry(root).items() if r.get('introduced_by') in pub and m not in have)
 
 
+def _auto(root, reg_studies):
+    """Automatic entry for a registry measure of a published study that has no hand-written one (founder, Dec 24, 2026:
+    a new study's measures reach the glossary the day it publishes, without holding the release). Made only from the
+    registry: term = measure name, plain = the definition's first sentence, how = the full definition."""
+    have = {x.get('measure') for x in load(root).get('entries', [])}
+    out = []
+    for mid in missing(root, reg_studies):
+        m, v = registry(root)[mid], registry(root)[mid]['versions'][-1]
+        d = (v.get('definition') or '').strip()
+        if not d:
+            continue
+        first = re.split(r'(?<=[.!?])\s+', d)[0]
+        out.append({'id': mid, 'term': re.sub(r'\s*\([A-Za-z]{1,3}\)\s*$', '', m.get('name') or mid), 'topic': 'reading', 'plain': first,
+                    'how': d, 'formula': v.get('formula') or '', 'limits': m.get('limitations') or '', 'measure': mid,
+                    'registry_version': v['version'], 'auto': True})
+    return out
+
+
 def entries(root, reg_studies):
     """Entries shown today, alphabetical, each with its source study (slug, title) and, for a measure, its registry
     version and date."""
     pub = {s['slug']: s for s in reg_studies if s.get('published')}
     reg, out = registry(root), []
-    for x in load(root).get('entries', []):
+    for x in load(root).get('entries', []) + _auto(root, reg_studies):
         x = dict(x)
         if x.get('measure'):
             m = reg.get(x['measure'])
