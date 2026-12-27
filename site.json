@@ -41,6 +41,12 @@
     "_email_promise_note": "What a subscriber is promised, in one sentence (founder approval Dec 20, 2026). The weekly email footer reads it (tools/distribute/digest.py EMAIL_PROMISE) and the welcome email must say the same (welcome.py check). Every sign-up form shows it as its last line (build.py email_promise).",
     "_welcome_email_note": "Send the founder-approved welcome email to new subscribers (tools/distribute/welcome.py; founder yes Dec 17, 2026). A file switch, because agents cannot set GitHub variables."
   },
+  "claim_box": {
+    "enabled": false,
+    "counts": false,
+    "studies": ["does-anyone-price-in-bitcoin", "small-bitcoin-coins-are-spent-more-often", "no-sign-of-miners-gaming-bitcoins-difficulty-clock"],
+    "_note": "The \"Check a claim about this study\" box (three-study trial, design of December 23, 2026; tools/claim_box.py, claims in content/claim-box/). OFF until the founder says yes. It runs in the reader's browser and sends nothing typed. `counts` is a second switch: it adds no-cookie counts of taps (open, pick id, result class, typed (never the text), helpful yes or no, tap on the written-check link) and stays false until the Privacy page says such taps are counted, like newsletter.box_events."
+  },
   "indexnow_key": "5d8373e48123d8018cdb095b31ff0a77",
   "podcast": {
     "_note": "Directory links shown on /podcast/ and /subscribe/ once the show is listed (distribution/SETUP.md section 13). The feed is /podcast/feed.xml.",
