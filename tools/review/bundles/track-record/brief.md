@@ -9,3 +9,6 @@ Judge, and cite entry numbers (order in scoreboard.json, counted from 1):
 4. Overclaim. Any sentence that implies forecasting skill, a hit rate, or proof beyond what a timestamp shows. The page deliberately gives counts, not a percentage.
 5. Wording for a general reader: only material comprehension problems, not style.
 Report findings as critical, major or minor, each with the quote and a suggested fix. Say "no criticals" explicitly if there are none.
+
+## Round 2 addendum (changes since round 1)
+Entry numbers are unchanged. Changed: entry 22's data tag (now "chosen after exploring a 1% sample; scored on the full history, including that sample") and its stamp claim (freeze block 980,710 and amendment block 980,959, read from the .ots proofs; not in freezes.csv); every "set first / before anyone looked / fully advance" phrase; the meaning of a Bitcoin stamp; decision bounds for entries 28, 31, 32; first-run and corrected-run results for 26-28; entry 19 label; a crosswalk of excluded tests per study; counts split by test kind. Please focus on: (a) is any new sentence wrong or overclaiming, (b) is the crosswalk accurate and does it hide any favourable selection, (c) is the three-way count split fair. Say "no criticals" explicitly if none.
