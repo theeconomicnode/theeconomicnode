@@ -1,14 +1,14 @@
 # Outside review of 2027-01-04-when-fees-rise-bitcoin-clean-ups-get-smaller-bank-block-space
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-25, about $0.02.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-27, about $0.01 (one call shared by 4 posts on the same source).
 
-Hold for revision. The wider-count figures in the image alt text are attributed to a narrower group than the study measured.
+Hold: the image alt text attributes the broad count to the narrower group. The post is also scheduled before the study’s first publication date.
 
 ## Findings
 
-- **F1** (major, rule 8, Bluesky, Nostr and X, part 1): “Transactions shaped like coin merges” and “the room used” leave a newcomer to infer what was combined and what used the room.  
-  Fix: Replace the finding sentence with: “Since 2015, transactions combining several coins into one took about a fifth of the space Bitcoin transactions used.”
-- **F2** (critical, rule 1, Bluesky and Nostr, part 1 image alt): “Transactions that combine several pieces of bitcoin into one” followed by “On our loosest count they took over a third to over a half” attributes the wider-count figures to that one-output group. The wider count also includes other activity.  
-  Fix: Replace the final sentence with: “A looser count, which includes other activity, gives over a third to over a half.”
-- **F3** (major, rule 5, Bluesky and Nostr, part 1 image alt): The alt text does not give the period covered by the chart.  
-  Fix: Begin: “Bar chart, 2015 to 2026:”
+- **F1** (critical, rule 1, Bluesky and Nostr, part 1 image alt): “On our loosest count they took over a third to over a half of the space” refers back to transactions combining pieces into one. The looser count also includes other activity.  
+  Fix: Replace that sentence with: “A looser count, which includes other activity, gives over a third to over a half of the space.”
+- **F2** (major, rule 8, Bluesky and Nostr, part 1 image alt): “Bar chart” does not give the period when the alt text travels on its own.  
+  Fix: Start the alt text: “Bar chart, since 2015:”
+- **F3** (major, rule 10, All platforms, scheduling): The post is scheduled for January 2, but the source says the study was first published on January 4.  
+  Fix: Schedule the post after the study is published on January 4.

@@ -1,14 +1,16 @@
 # Outside review of 2027-01-04-when-fees-rise-bitcoin-clean-ups-get-smaller-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.02 (one call shared by 3 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-27, about $0.01 (one call shared by 4 posts on the same source).
 
-Hold: each first part opens with a bare number. The second parts also need to identify the study subject on their own.
+The finding matches the source, but its limit is in a later part and that part opens with an outside reference. The post is scheduled before first publication.
 
 ## Findings
 
-- **F1** (critical, rule 8, Bluesky, Nostr and X, part 1): “10%” opens the post without saying what the number counts.  
+- **F1** (major, rule 2, All platforms, part 1): The text gives no limit in the finding part; “whether fees caused it” appears only in part 2 and the card.  
+  Fix: Add to part 1: “We can't see whether fees caused it.”
+- **F2** (major, rule 8, All platforms, part 2): “What it doesn't show” points outside the part when it appears on its own.  
+  Fix: Cut “What it doesn't show:”
+- **F3** (minor, rule 0, All platforms, part 1): The post opens with “10%” rather than an everyday comparison or an expectation and its turn.  
   Fix: Replace “10%” with: “Count the trucks at a toll booth, and you can miss that each one carries less.”
-- **F2** (minor, rule 0, Bluesky, Nostr and X, part 1): The first part gives no limit on what the finding shows.  
-  Fix: Add: “We can't see whether fees caused it.”
-- **F3** (major, rule 8, Bluesky, Nostr and X, part 2): “What it doesn't show” points to the preceding part, and the part does not name Bitcoin.  
-  Fix: Replace the text with: “Since 2020, fewer coins were combined at a time on Bitcoin's high-fee days. We can't see who combined them, why, or whether fees caused it.” Keep the link on Bluesky and Nostr.
+- **F4** (major, rule 10, All platforms, scheduling): The post is scheduled for December 30, but the source says the study was first published on January 4.  
+  Fix: Schedule the post after the study is published on January 4.

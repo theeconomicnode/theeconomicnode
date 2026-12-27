@@ -1,10 +1,10 @@
 # Outside review of 2027-01-04-when-fees-rise-bitcoin-clean-ups-get-smaller-narrated
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.02 (one call shared by 3 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-27, about $0.01 (one call shared by 4 posts on the same source).
 
-The description's finding and limit are supported. Its opening could better follow the social voice rules.
+The description and title match the source. The video is scheduled before the study’s stated first publication date.
 
 ## Findings
 
-- **F1** (minor, rule 0, YouTube, description): “When Bitcoin fees were high, were coins combined less often, or just fewer at a time?” opens with a research question rather than an everyday comparison or an expectation and its turn.  
-  Fix: Replace the opening with: “Count the trucks at a toll booth, and you can miss that each one carries less.”
+- **F1** (major, rule 10, YouTube, scheduling): The video is scheduled for December 30, but the source says the study was first published on January 4. The description calls it published text.  
+  Fix: Schedule the video after the study is published on January 4.

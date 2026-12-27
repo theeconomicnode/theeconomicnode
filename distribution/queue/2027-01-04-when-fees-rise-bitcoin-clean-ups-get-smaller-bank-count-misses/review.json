@@ -1,51 +1,59 @@
 {
  "post": "2027-01-04-when-fees-rise-bitcoin-clean-ups-get-smaller-bank-count-misses",
- "post_sha256": "79d50ddfe15a33c632decf343bb15d5ff09657d44d6dbcffcfd557b215bd9d5c",
+ "post_sha256": "0362c49ce081c46e4b19628ee3ddcaf6808c36b7b286995ac9477e3605e64c33",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-22",
+ "date": "2026-12-27",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "0aadb8ec86c6f88850eef4d7d80af9afb1775709858a6317a2fe4d8a88c6d222",
+ "source_sha256": "90fe6cfab5f306e1917b49efb9d44db7e9aae72bbd06309d8edc795d8f2953fe",
  "source_sent": true,
- "reviewed_with": 3,
- "cost_usd": 0.0204,
+ "reviewed_with": 4,
+ "cost_usd": 0.0068,
  "usage": {
-  "prompt_tokens": 28275,
-  "completion_tokens": 6577,
-  "total_tokens": 34852,
+  "prompt_tokens": 29030,
+  "completion_tokens": 5128,
+  "total_tokens": 34158,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9396,
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5628,
+   "reasoning_tokens": 3740,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold: the finding does not make clear that the decrease was per merge, on average. The post also needs a limit sentence.",
+ "verdict": "The comparison is supported, but it needs to make the average clear and include a short limit. It is scheduled before the study’s first publication date.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Yet they gathered about a tenth fewer coins” can be read as a decrease in the total number of coins, rather than the average number gathered per merge.",
-   "fix": "Change the sentence to: “Yet each merge gathered about a tenth fewer coins on average.”"
+   "where": "All platforms, part 1 and image alt",
+   "problem": "“They gathered about a tenth fewer coins” and “joined 10.2% fewer” do not say that the figures describe the average number gathered per merge.",
+   "fix": "In the post, say “gathered about a tenth fewer coins on average”; in the alt text, add “on average.”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post ends with the finding and has no sentence saying what it does not show.",
-   "fix": "Shorten the post to make room for: “We can't see whether fees caused it.” Keep the study link on Bluesky and Nostr."
+   "severity": "major",
+   "rule": 2,
+   "where": "All platforms, part 1",
+   "problem": "The post gives no limit on what the comparison shows.",
+   "fix": "Add: “We can't see whether fees caused it.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 10,
+   "where": "All platforms, scheduling",
+   "problem": "The post is scheduled for December 31, but the source says the study was first published on January 4.",
+   "fix": "Schedule the post after the study is published on January 4."
   }
  ],
  "could_not_verify": [
-  "The visible chart source, labels and caption on Bluesky and Nostr cannot be checked from the alt text alone."
+  "The chart image itself was not supplied, so its displayed source line, labels and date range cannot be checked."
  ],
  "responses": {}
 }
