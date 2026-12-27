@@ -278,7 +278,7 @@ SUB_SOURCE_JS = ("<script>(function(){var f=document.currentScript.previousEleme
                  "r=s.get('ref')||s.get('utm_source')||'';if(!r&&document.referrer){try{var h=new URL(document.referrer).hostname;"
                  "if(h!==location.hostname)r=h.replace(/^www\\./,'')}catch(e){}}if(r&&f)f.querySelector('[name=utm_source]').value=r.slice(0,60)})()</script>")
 
-EMAIL_PROMISE_DEFAULT = 'We email once on Monday, and only in weeks when a new study is out. It is short.'
+EMAIL_PROMISE_DEFAULT = "One short email every Monday with that week's new Bitcoin research."
 SIGNUP_LEAD = ('Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. '
                'Or follow by <a href="/feed.xml">RSS</a> and <a href="/subscribe/">our other channels</a>.')
 
@@ -739,10 +739,9 @@ def listen(path, duration=True):
     url = MEDIA.asset_url(ep, 'audio.mp3'); e = html.escape
     # Wrapped in the translation tool's marker (tools/translate): the audio is English, so translated pages and their
     # segment lists leave this line out.
-    return (f'<!--tr--><details class="listen"><summary>Listen · {minutes(ep["duration_s"]) + " · " if duration else ""}read by an AI voice</summary>'
+    return (f'<!--tr--><details class="listen"><summary>Listen{" · " + minutes(ep["duration_s"]) if duration else ""}</summary>'
             f'<audio controls preload="none" src="{e(url)}"><a href="{e(url)}">Download the audio (MP3)</a></audio>'
-            f'<p>An AI-generated voice reads this page\'s published text, without additions. '
-            f'<a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="/podcast/">Podcast</a></p></details><!--/tr-->\n')
+            f'<p><a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="/podcast/">Podcast</a></p></details><!--/tr-->\n')
 
 def podcast_links():
     pc = S.get('podcast') or {}
@@ -3266,7 +3265,7 @@ def behind_line():
     2026: all 30 simulated experts found "who is responsible" only partly, and a study page linked none of these pages
     from its text). Links only, to pages every build makes
     (build.py --check follows them); never a personal name (BYLINE)."""
-    return ('<p class="spec behind">Who is behind this: <a href="#who-answers">who answers for this study</a> · '
+    return ('<p class="spec behind">Who is behind this: <a href="#who-answers">Who answers for this study</a> · '
             + ' · '.join(f'<a href="{h}">{html.escape(t)}</a>' for h, t in BEHIND)
             + (f'. {html.escape(d)}' if (d := disclosure()) else '') + '</p>')
 
