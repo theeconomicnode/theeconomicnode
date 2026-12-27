@@ -1,7 +1,7 @@
 {
  "page": "/ai/",
  "lang": "de",
- "translation_sha256": "7b6124464fa841e7d569a75528424c3edd28aff71c0d104c5ed39cc562d7c556",
+ "translation_sha256": "4986ce8f050051a5168d894e5d2fd0342a1002aeee44173bab4690880d861366",
  "source_sha256": "92780d1dc3d27092bb2f641b63c57ece401e9f5a88025421681300d15badd64c",
  "round": 1,
  "reviewer": "openai",
@@ -76,5 +76,23 @@
  "could_not_verify": [
   "Segment 5: The supplied material does not show whether the study page displays “Ask your AI” or a localized German button label."
  ],
- "responses": {}
+ "responses": {
+  "F4": "rejected: meaning preserved; \"eigenen MCP-Server\" renders \"a custom MCP server\" and the address is pasted as the English says; wording preference",
+  "F5": "rejected: the quoted prompt is a prompt text that follows the English study name \"small-coins study\"; a gloss inside a copyable prompt is a wording preference",
+  "F6": "rejected: \"was er nicht zeigt, und seine Einschränkungen\" follows the English \"it\"/\"its\", which is ambiguous at source; meaning preserved",
+  "F1": "rejected: breaks the description limit (the German description would be 198 characters); the English scope \"Bitcoin economics research\" is stated in the page title and body",
+  "F2": "rejected: breaks the description limit (the German description would be 198 characters); citing with sources is covered in the body",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "7b6124464fa841e7d569a75528424c3edd28aff71c0d104c5ed39cc562d7c556",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    10
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

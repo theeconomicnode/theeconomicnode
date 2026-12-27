@@ -1,7 +1,7 @@
 {
  "page": "/challenge/",
  "lang": "ko",
- "translation_sha256": "5afa6bc85672ee5bb2840ce4bce1bc1986f4c5f9366e4617a9854b40cb8b73e8",
+ "translation_sha256": "9536ad6f77796148d6de8c0f9d9f46c17c585cbdb00d74ba5bfa4d0f90bee419",
  "source_sha256": "aa42ed31a7b0130e3ea58c06ebf68a763efd8cb6f9263769457cf84d5e1e2b00",
  "round": 1,
  "reviewer": "openai",
@@ -76,5 +76,23 @@
  "could_not_verify": [
   "16번의 “volume”이 제출 건수와 목소리의 크기 중 한쪽만을 뜻하는지는 원문만으로 확정할 수 없습니다."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"Economic Node의 연구에 제출\" mirrors the English \"submit ... to an Economic Node study\"; meaning preserved, wording preference",
+  "F3": "rejected: \"편지를 보내 주십시오\" is the standard Korean idiom for \"write to us\" and does not limit the medium; wording preference",
+  "F4": "rejected: \"우리가 설명을 놓쳤다고 생각하거나\" renders \"you think we missed an explanation\"; meaning preserved",
+  "F5": "rejected: \"공개 답변을 하고\" renders \"get a published response\"; meaning preserved, wording preference",
+  "F6": "rejected: \"양에는 답하지 않습니다\" renders \"not to volume\" right after the evidence-and-argument contrast; meaning preserved",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "5afa6bc85672ee5bb2840ce4bce1bc1986f4c5f9366e4617a9854b40cb8b73e8",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    5
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

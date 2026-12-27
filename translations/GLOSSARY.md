@@ -178,3 +178,6 @@ A hedge keeps exactly its English strength. "Would explain about half" is a calc
 - **Quotes and spacing.** zh, ja and ko text uses curly or corner quotes, never straight ones. Year ranges are written as the English writes them (2023–25). zh and ja: one rule per page for the space between digits or Latin letters and CJK characters (the page's existing style), and one spelling per word (おつり).
 - **Register.** Spanish addresses the reader as usted in headings and buttons too. Formal registers stay as in the Numbers section; a plain-polite test is planned (founder, Dec 20, 2026: keep formal for now).
 
+## Work With Us terms (Dec 26, 2026)
+
+"Focused analysis" (the $1,000 size of commissioned work, used on the answer pages' offer block and on Work With Us): es análisis enfocado, pt-BR análise focada, zh-Hans 聚焦分析, ja フォーカス分析, ko 집중 분석, tr odaklı analiz, vi phân tích tập trung, hi केंद्रित विश्लेषण, id analisis terfokus, de fokussierte Analyse.

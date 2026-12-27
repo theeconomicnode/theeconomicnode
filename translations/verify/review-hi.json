@@ -1,7 +1,7 @@
 {
  "page": "/verify/",
  "lang": "hi",
- "translation_sha256": "ad574631692abb8ebe9f9462e6d8b7749a41529393b5deeb8db28fd28592bcad",
+ "translation_sha256": "c98b4a33522a7ae0463a96194746e35e0713d5c1f6bc355fff8e3a06dc51cbbd",
  "source_sha256": "1c74e15cbc1e8e9678b629065ef4827da0711f4a9a13b74530877b7363ba69b5",
  "round": 1,
  "reviewer": "openai",
@@ -69,5 +69,22 @@
  "could_not_verify": [
   "The command introduced by “then run:” in segment 14 was not supplied, so its preservation in the Hindi version could not be checked."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: meaning preserved; the Hindi follows the English sentence (a list of every file with its fingerprint; a list that verifies); wording preference",
+  "F3": "rejected: meaning preserved; \"सीधी कुंजी\" renders \"bare key\" next to the file name signing-key.pub; wording preference",
+  "F4": "rejected: meaning preserved; the English says a copy signed before that date \"checks against the previous key\" and the Hindi says the same, with the retired_signers instruction following",
+  "F5": "rejected: meaning preserved; the English \"It should say\" is a command-output expectation and the Hindi keeps the quoted output unchanged; wording preference",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "ad574631692abb8ebe9f9462e6d8b7749a41529393b5deeb8db28fd28592bcad",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

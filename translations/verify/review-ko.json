@@ -1,7 +1,7 @@
 {
  "page": "/verify/",
  "lang": "ko",
- "translation_sha256": "e784bb1fe06ccf9dc6a88842dee32f63d8fd0cef73f634f92719eb5522b14aaa",
+ "translation_sha256": "c3c72959daf58279e32fc927c89aa3fbe2c94648ba22fa762c51347d7be09b65",
  "source_sha256": "1c74e15cbc1e8e9678b629065ef4827da0711f4a9a13b74530877b7363ba69b5",
  "round": 1,
  "reviewer": "openai",
@@ -62,5 +62,21 @@
  "could_not_verify": [
   "The standalone command lines introduced in segments 14 and 15 were not supplied, so their preservation and the reference to the command in segment 12 could not be checked."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"공개 서명 키로\" and the list \"데이터, 코드, 프로토콜 파일\" mirror the English description \"using our public signing key\" and \"data, code or protocol file\"; a longer rewrite would strain the 110-character limit",
+  "F2": "rejected: \"대부분의 독자는 필요하지 않습니다\" renders \"most readers will never need it\"; meaning preserved, wording preference",
+  "F4": "rejected: \"아래 확인이 읽는 형식의 키\" renders \"the key in the form the check below reads\"; wording preference",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "e784bb1fe06ccf9dc6a88842dee32f63d8fd0cef73f634f92719eb5522b14aaa",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    7
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/licence/",
  "lang": "ja",
- "translation_sha256": "7087dc7f6e0f59eaa06744426ff29a1d04b6bd38d6c6543b97cf67a2ca94c146",
+ "translation_sha256": "eb8a91d6329ce54f4543ef0c741fd34b68c3b11300345c17875830b9c03091e4",
  "source_sha256": "95e1f0731ba2e04696ffb64a620c92bfd2fab9000b10dc739e673a2e3f9197ef",
  "round": 1,
  "reviewer": "openai",
@@ -67,5 +67,22 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: meaning preserved; 再利用する方法 states what reuse the licenses allow in context, and the description is near the 110-character limit",
+  "F2": "rejected: 発展させる renders 'build on'; meaning preserved, no number or limit changed",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "rejected: 引用 is the ordinary Japanese for citing a source as well as quoting; the 'optional' hedge is kept",
+  "F5": "rejected: 推奨している covers 'endorse' in context; wording preference, meaning preserved"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "7087dc7f6e0f59eaa06744426ff29a1d04b6bd38d6c6543b97cf67a2ca94c146",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    13
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/research/",
  "lang": "ko",
- "translation_sha256": "4fc63d2e315c63517f248203f06938d271157c78f18bbad1c7c637ca99a128ae",
+ "translation_sha256": "ecb9e9b7bc2de02b427f1fe58f7d2e3d3a6f8f5e449cd06152b3a9fba8321e7f",
  "source_sha256": "1c4e7482411654ee617380adbf21bec2527deb9c4221255dfe9fa19cac0d5ab2",
  "round": 1,
  "reviewer": "openai",
@@ -95,5 +95,26 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"트랜잭션 비용\" is the glossary term and meaning matches \"transaction costs\"; the added gloss would break the 110-character description limit",
+  "F2": "rejected: \"어느 것도 다른 연구를 필요로 하지 않습니다\" renders \"none needs the others\" and meaning is preserved (wording preference)",
+  "F3": "rejected: \"아무것도 찾지 못했거나 기대보다 적게 나온 결과\" keeps the English sense (found nothing, or less than expected); meaning preserved, wording preference",
+  "F4": "rejected: \"현재 버전이 적혀 있으며\" renders \"carries its current version\"; meaning preserved, wording preference",
+  "F6": "rejected: \"검증 내용\" renders \"the tests\" in context, and the pass/fail rules follow in the same sentence; meaning preserved, wording preference",
+  "F7": "rejected: the Korean lists the aggregate data sets and the code that rebuilds every chart and table in the same order as the English; meaning preserved",
+  "F8": "rejected: the Korean keeps the English structure (notes are checked against public sources and approved); meaning preserved, wording preference",
+  "F9": "rejected: \"노트 자체에 있다고 밝힌 경우\" renders \"only where the note itself says so\"; meaning preserved, wording preference",
+  "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "4fc63d2e315c63517f248203f06938d271157c78f18bbad1c7c637ca99a128ae",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

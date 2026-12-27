@@ -647,7 +647,15 @@ def load_releases(path=None):
     if not os.path.isfile(path):
         return []
     with open(path, 'rb') as f:
-        return tomllib.load(f).get('release', [])
+        rel = tomllib.load(f).get('release', [])
+    # A study that is live (studies.json published) is released whatever the file says, so a missed
+    # `release_slot.py done` can never leave a stale "scheduled" entry that fails unrelated checks.
+    # `release_slot.py sync` writes the same fact back into the file.
+    live = published_slugs()
+    for r in rel:
+        if r.get('slug') in live and r.get('status', 'scheduled') == 'scheduled':
+            r['status'] = 'released'
+    return rel
 
 
 def reserved_days(releases=None, exclude_slugs=()):

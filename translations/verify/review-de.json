@@ -1,7 +1,7 @@
 {
  "page": "/verify/",
  "lang": "de",
- "translation_sha256": "c73a120ec422ce3e6e6a73e16f4f82b31d46a1b09b7e69203de9e27c34ad0f95",
+ "translation_sha256": "ec3a9926c5e927e1a773951c941a4d44c67b3045a19f8f527afbfcd4a4e67a09",
  "source_sha256": "1c74e15cbc1e8e9678b629065ef4827da0711f4a9a13b74530877b7363ba69b5",
  "round": 1,
  "reviewer": "openai",
@@ -62,5 +62,21 @@
  "could_not_verify": [
   "The command blocks introduced in segments 14 and 15 were not supplied, so their preservation could not be checked."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: meaning preserved; the description is at its length limit and the page body lists data, code and protocol files; wording preference",
+  "F3": "rejected: \"in einen Ordner zusammen mit allowed_signers\" follows the English \"into one folder with allowed_signers\"; meaning preserved",
+  "F4": "rejected: \"sollte OK anzeigen\" follows the English \"should show OK\"; meaning preserved",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "c73a120ec422ce3e6e6a73e16f4f82b31d46a1b09b7e69203de9e27c34ad0f95",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    7
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

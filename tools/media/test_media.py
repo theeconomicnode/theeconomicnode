@@ -155,6 +155,25 @@ class Subtitles(unittest.TestCase):
         self.assertEqual(len(M.chapters(marks[:2], 30)), 1)
 
 
+class ShortsLayout(unittest.TestCase):
+    def test_captions_sit_in_their_own_band_below_the_words_and_chart(self):
+        # Founder, Dec 26, 2026: a burned-in caption covered a chart's source line. Two caption lines (58 px type, an
+        # 18 px box edge) must fit between the content area and the caption's bottom edge.
+        import shorts
+        caption_top = shorts.H - shorts.CAPTION_MARGIN_V - (2 * 58 * 1.25 + 2 * 18)
+        self.assertLessEqual(shorts.CONTENT_BOTTOM, caption_top)
+        self.assertIn(f',{shorts.CAPTION_MARGIN_V},1', shorts.ass([(0, 1, 'x')]))
+
+    def test_the_chart_follows_the_words_and_stops_at_the_content_band(self):
+        import shorts
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'outputs')); open(os.path.join(d, 'outputs', 'c.svg'), 'w').write('<svg/>')
+            doc = shorts.frame({'title': 'T', 'slug': 's'}, d, {'chart': {'file': 'c.svg'}, 'lines': [('x', None)], 'heading': 'The finding'})
+        self.assertIn(f'bottom:{shorts.H - shorts.CONTENT_BOTTOM}px', doc)
+        self.assertIn('max-height:100%', doc)
+        self.assertNotIn('top:640px;width:1000px', doc)
+
+
 class Feed(unittest.TestCase):
     def test_feed_parses_and_discloses(self):
         sys.path.insert(0, os.path.join(N.ROOT))

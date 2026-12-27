@@ -30,7 +30,7 @@ ANSWER_ASK = 'answer_ask'
 # chart captions, chart alts and social/thread posts need ONE read of 6 with 0 misreads; the text must also be true and the page must back it
 # (manual steps, as for the Dec 23 tweet rule). Below the usual marks that is level 'defendable': flagged, never blocks. Titles and
 # finding sentences stay strict. Extends the Dec 23 'defendable' rule for posts to captions, alts and threads.
-DEFENDABLE_KINDS = {'chart_caption', 'chart_alt', 'post'}
+DEFENDABLE_KINDS = {'chart_caption', 'chart_alt', 'post', 'answer_part'}   # answer_part = the /questions/ list card, added Dec 25, 2026 (founder)
 
 
 LEVEL_RANK = {'pass': 0, 'floor': 1, 'defendable': 2, 'borderline': 3, 'fail': 4}

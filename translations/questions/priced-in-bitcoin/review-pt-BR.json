@@ -1,8 +1,8 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "pt-BR",
- "translation_sha256": "34382422971aa53ae12e1aab89fbe677bd2ae740bb91e326fdd0079bb0c2f174",
- "source_sha256": "8c6a9c90603f79245a825538abb20894d4068ea633e8d58a5fc17900b23da7ed",
+ "translation_sha256": "4c00defdbc54274563fc5d834fd94c1b3084c40cbfba0af6fc546f4029985f03",
+ "source_sha256": "f32f140dd95befc1db9d0c53de84e50c107780ed9a6028bd3d43afeda5fd9df7",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -69,5 +69,42 @@
  "could_not_verify": [
   "Segment 2: the supplied English description ends at “round fig,” so the exact end of the comparison and any qualification that follows cannot be verified."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: the description is 158 characters of the 160 allowed, so the comparison cannot be added without breaking the limit; the English description is itself cut off at source. The full comparison is in the translated body.",
+  "F2": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English first-use definition; wording preference.",
+  "F3": "rejected: \"grandes passos de bitcoin\" and \"passos pequenos\" mirror \"large bitcoin steps\" and \"small steps\"; years, $100 and the hedge are kept. Wording preference.",
+  "F4": "rejected: \"não é uma contagem limpa\" mirrors \"not a clean count\", right after \"construídos de forma diferente\" which gives the reason. Meaning preserved.",
+  "F5": "rejected: \"o teste dos grandes passos de bitcoin\" mirrors the English wording; 2025 and the conclusion that neither shows the pricing currency are kept."
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "34382422971aa53ae12e1aab89fbe677bd2ae740bb91e326fdd0079bb0c2f174",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "f63ab78a9605912274165cf31d0a4c0751cc24cf0ba7eb7c50812c615d22e262",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1216: complete-sentence description"
+  },
+  {
+   "from_translation_sha256": "b1bfa079ca8d184dd8ddc5e7cb6fabc1d5e6f2d0a4a62247160abc6bbc4ab8ba",
+   "date": "2026-12-26",
+   "segments": 3,
+   "delta": [
+    13,
+    14,
+    15
+   ],
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+  }
+ ]
 }

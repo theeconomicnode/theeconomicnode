@@ -1,8 +1,8 @@
 {
  "page": "/research/which-currencies-do-bitcoin-amounts-round-to/",
  "lang": "pt-BR",
- "translation_sha256": "ac94e25705c96d85258b30c5169ac0ae07e6f978d0183ec2b91da360bc45d348",
- "source_sha256": "06b2ce192c12418c9c92f3b5b38cd72266e107858d09d41c212abd467cf26d3b",
+ "translation_sha256": "7fa09a9ff20084a40fbfba19a1e2d177db21eefddd3aa54321b8f423e8ecd404",
+ "source_sha256": "78ade7d9327b18fe9efb700b5dd43b44c386e32a5e35e073594598bea28fe5b3",
  "round": 4,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -70,11 +70,28 @@
   "The supplied excerpts do not establish whether the 16 null results came from artificial exchange rates or whether the stricter measure estimated expected counts from neighboring amounts.",
   "The excerpts do not establish whether segment 106 is the page's first use of the terms it glosses."
  ],
- "responses": {},
+ "responses": {
+  "F1": "rejected: the title is near the 62 limit and the reviewer's longer wording would break it; \"US$ 50\" is kept in digits.",
+  "F4": "rejected: the study defines the 16 nulls as invented exchange rates (\"taxas de câmbio inventadas\" elsewhere in the page), so the phrase counts the same nulls as the English \"16 nulls\". Meaning preserved.",
+  "F5": "rejected: the parenthesis explains the \"clear background\" as the neighbouring amounts that give the expected count, which is how the page defines it; no number or claim changes.",
+  "F3": "rejected: the gloss refers to the linked study's period instead of repeating \"2014–25\" because the number check fails when the digits of the English title are written twice; the claim is unchanged.",
+  "F2": "fixed: text edited 2026-12-25 (the label now says round dollar amounts, as in the English); the edited segment goes to the next minimal-diff review"
+ },
  "scope_segments": [
   1,
   69,
   106,
   299
+ ],
+ "carried_over": [
+  {
+   "from_translation_sha256": "ac94e25705c96d85258b30c5169ac0ae07e6f978d0183ec2b91da360bc45d348",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    69
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/verify/",
  "lang": "vi",
- "translation_sha256": "576c32b2a19592699da40aca1edaf79e1e7febbc29aab74d2bbe1fba65ea8579",
+ "translation_sha256": "74ae8329bb3c5c401dc583d726fca4b5f2bad5a64c2b5418837dbc25c28b2cd5",
  "source_sha256": "1c74e15cbc1e8e9678b629065ef4827da0711f4a9a13b74530877b7363ba69b5",
  "round": 1,
  "reviewer": "openai",
@@ -118,5 +118,29 @@
  "could_not_verify": [
   "The command blocks introduced after segments 14 and 15 are not included, so their preservation could not be checked."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: wording preference; the title mirrors English 'Check a file came from us' and sits within the title limit.",
+  "F2": "rejected: 'dữ liệu, mã hoặc tệp giao thức' mirrors English 'data, code or protocol file'; meaning preserved.",
+  "F3": "rejected: repeat of F1.",
+  "F4": "rejected: 'với chữ ký của chúng tôi' mirrors English 'against our signature'; meaning preserved.",
+  "F5": "rejected: 'trang hiệu chỉnh' is the term used for the corrections page across the site; wording preference.",
+  "F6": "rejected: 'danh sách được xác minh' mirrors English 'a list that verifies'; the signature requirement is kept.",
+  "F7": "rejected: 'chữ ký bao gồm các tệp' mirrors English 'the signature covers the files'; wording preference.",
+  "F8": "rejected: 'khóa trần' mirrors English 'the bare key' and the sentence names signing-key.pub; wording preference.",
+  "F10": "rejected: 'nên hiện OK' already keeps English 'should show OK', an expected result and not a guarantee.",
+  "F11": "rejected: 'nếu vẫn thất bại' mirrors English 'if it still fails'; wording preference.",
+  "F12": "rejected: repeat of F5; 'trang hiệu chỉnh' is the site's term.",
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "576c32b2a19592699da40aca1edaf79e1e7febbc29aab74d2bbe1fba65ea8579",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    15
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

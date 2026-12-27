@@ -1,8 +1,8 @@
 {
  "page": "/questions/slow-blocks-fees/",
  "lang": "pt-BR",
- "translation_sha256": "cb3e49d3d205753e968459d32949891e0f1a77a66c17ce0b16137709721ffaae",
- "source_sha256": "582692f3d1de4b9e0911718127d6e368b074b272155d8df1fe9f3f0fd0b0d44c",
+ "translation_sha256": "8d63c023a3753973625b651063dd082b5dca98e4f69db39af47fc4f65b1cf43c",
+ "source_sha256": "8d90de8f1e0046ea633412969945cf1743a9f2cc359192084fedaef25c78b3f1",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -69,5 +69,33 @@
  "could_not_verify": [
   "Não foi possível verificar se o título em português entre colchetes no segmento 13 coincide com o título da versão traduzida do estudo citado, caso ela exista."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"os blocos estão lentos\" mirrors the study's own English title \"when blocks are slow\", which the page body defines as fewer blocks; the title is near the 62 limit.",
+  "F3": "rejected: repeat of F1 on the page heading.",
+  "F4": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English definition; wording preference.",
+  "F5": "rejected: \"não consegue excluir que alguns mineradores tenham retido espaço\" mirrors \"cannot rule out that some miners held back space\"; the hedge is kept and no intent is claimed.",
+  "F2": "fixed: text edited 2026-12-25 (\"não pudemos apurar por quê\" says the analysis could not settle why, as in the English \"We could not settle why\"); the edited segment goes to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "cb3e49d3d205753e968459d32949891e0f1a77a66c17ce0b16137709721ffaae",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "4d2b374e857efc1eb8f3b16f71e5787abc8d300e9671999561777cbb4a294dda",
+   "date": "2026-12-26",
+   "segments": 3,
+   "delta": [
+    13,
+    14,
+    15
+   ],
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+  }
+ ]
 }

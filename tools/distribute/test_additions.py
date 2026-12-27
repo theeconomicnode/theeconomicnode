@@ -120,6 +120,18 @@ class SlotTests(unittest.TestCase):
         self.assertTrue(any('d was due 2027-01-04' in e for e in E))
         self.assertFalse(any(' e ' in e for e in E))
 
+    def test_live_study_is_never_stale_scheduled(self):
+        import tempfile, os
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, 'releases.toml')
+            open(f, 'w').write('[[release]]\nslug = "live-one"\ntitle = "T"\ndate = 2026-12-26\nstatus = "scheduled"\n')
+            with mock.patch.object(q, 'published_slugs', return_value={'live-one'}):
+                self.assertEqual(q.load_releases(f)[0]['status'], 'released')
+                self.assertEqual(q.check_releases(q.load_releases(f), today=dt.date(2027, 1, 10)), [])
+            with mock.patch.object(q, 'published_slugs', return_value=set()):
+                self.assertTrue(q.check_releases(q.load_releases(f), today=dt.date(2027, 1, 10)))
+
     def test_launch_moves_follow_ups(self):
         import package
         with tempfile.TemporaryDirectory() as root:

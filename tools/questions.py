@@ -184,6 +184,9 @@ def errors(root, REG):
         if e.get('id') in ids:
             bad.append(f'questions.json: duplicate id {e.get("id")}')
         ids.add(e.get('id'))
+        d = ' '.join((e.get('description') or '').split())
+        if 'description' in e and not (70 <= len(d) <= 160 and d[-1] in '.!?'):
+            bad.append(f'questions.json: {slug} "description" must be one whole sentence of 70 to 160 characters ending in . ! or ? (now {len(d)})')
         bad += _editorial(root, slug, e)
     for slug, e in entries(root, REG).items():
         if e.get('auto'):
@@ -263,6 +266,19 @@ def _us_date(iso):
     return f'{d.strftime("%B")} {d.day}, {d.year}'
 
 
+# Offer block on every answer page (founder, Dec 26, 2026: "all pages should be same", translated like the rest of the site).
+OFFER_HEADING = 'Want this tested for a different period or a different cut of the data?'
+
+
+def offer_block():
+    return ('<aside class="qcta" style="margin:28px 0;padding:18px 20px;border:1px solid #d9d4c9;border-radius:10px;background:#faf8f3">'
+            f'<h2 style="margin-top:0">{_e(OFFER_HEADING)}</h2>'
+            '<p>We run one-question analyses on the public Bitcoin blockchain. A Focused analysis is one question and one stated method, delivered with a short method note, data and code.</p>'
+            '<p>A Focused analysis starts at $1,000 and typically takes 2 to 3 business days. The final scope and fee are agreed in writing. '
+            '<a href="/work-with-us/">See the sizes and example questions</a> or email <a href="mailto:research@theeconomicnode.com">research@theeconomicnode.com</a>.</p>'
+            '</aside>')
+
+
 def answer_body(S, root, REG, slug):
     data = load(root)
     e = entries(root, REG)[slug]
@@ -274,8 +290,25 @@ def answer_body(S, root, REG, slug):
             f'<h2>What the study found</h2><p>{_e(e["found"])}</p>'
             f'<h2>What it does not establish</h2><p>{_e(e["not_established"])}</p>'
             f'<h2>How to interpret this finding</h2><p>{_e(e["interpret"])}</p>'
+            f'{offer_block()}'
             f'<p class="qsrc">Written from the study <a href="{base}">{_e(j.get("title"))}</a>, {_e(_us_date(j.get("date")))}.</p>'
             f'<p><a class="btn" href="{base}">Read the full study</a></p></div>')
+
+
+def meta_description(card, lo=70, hi=160, description=None):
+    """Search description from a card: a hand-written `description` when the entry has one (70 to 160 characters, a
+    whole sentence; checked by errors()), else the whole card when it fits, else its first sentence when that is 70 to
+    160 characters, else the card cut at the last whole word (no ellipsis, no trailing punctuation mark but a full stop)."""
+    if description and description.strip():
+        return ' '.join(description.split())
+    card = ' '.join(card.split())
+    if len(card) <= hi:
+        return card
+    m = re.match(r'(.+?[.!?])(?:\s|$)', card)
+    if m and lo <= len(m.group(1)) <= hi:
+        return m.group(1)
+    cut = card[:hi + 1].rsplit(' ', 1)[0]
+    return cut.rstrip(' ,;:-\u2013\u2014(')
 
 
 def pages(S, root, REG):
@@ -294,7 +327,7 @@ def pages(S, root, REG):
         if not (s.get('published') and e):
             continue
         out.append(({'title': e['ask'], 'path': f'/questions/{slug_of(e["id"])}/', 'nav': 'start', 'noindex': noindex,
-                     'seo_title': (f'{e["ask"]} | {S["name"]}' if len(e['ask']) + len(S['name']) + 3 <= 62 else (e['ask'] if len(e['ask']) <= 62 else (e.get('seo_title') or e['ask'][:62]))), 'description': e['card'][:158]},
+                     'seo_title': (f'{e["ask"]} | {S["name"]}' if len(e['ask']) + len(S['name']) + 3 <= 62 else (e['ask'] if len(e['ask']) <= 62 else (e.get('seo_title') or e['ask'][:62]))), 'description': meta_description(e['card'], description=e.get('description'))},
                     answer_body(S, root, REG, s['slug'])))
     return out
 

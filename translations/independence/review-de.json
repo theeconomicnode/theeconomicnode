@@ -1,8 +1,8 @@
 {
  "page": "/independence/",
  "lang": "de",
- "translation_sha256": "fba2f126ab987c779e29cf820efdc493531c2ccab28a99320d1ad786a8091128",
- "source_sha256": "0309b5e67a371c2dcb78ea7ece71433598c328427617f297cefe9201e508e4b2",
+ "translation_sha256": "d17022f89763b4965e31781b6139d54f2d735583b5c31935386da374aa41e96a",
+ "source_sha256": "49c766e7487da103713357b8c454458635272562377b44e9de0cc0d8f9def45a",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -104,5 +104,36 @@
  "could_not_verify": [
   "Whether “Mit uns arbeiten” is the approved German title of the linked “Work With Us” page in segment 16; the destination page’s title was not supplied."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: \"gekauften\" matches the body sentence \"kann sich keine Schlussfolgerung kaufen\"; heading wording preference",
+  "F4": "rejected: \"Förderer\" renders \"underwriting\" as support; wording preference",
+  "F5": "rejected: meaning preserved; \"damit kein Sponsor den Anschein erwecken kann\" carries the English reason; wording preference",
+  "F6": "rejected: \"keine Durchsicht von Entwürfen\" follows the English \"no review of drafts\"; meaning preserved",
+  "F7": "rejected: \"keine frühen ... Befunde\" follows the English \"no early ... findings\"; meaning preserved",
+  "F9": "rejected: \"frühere ... Daten\" follows the English \"earlier ... data\"; meaning preserved",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "fba2f126ab987c779e29cf820efdc493531c2ccab28a99320d1ad786a8091128",
+   "date": "2026-12-25",
+   "segments": 4,
+   "delta": [
+    5,
+    14,
+    28,
+    37
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "e17c8a9ed038dd340e155949608cfa43960c947fda6fe1c0d3e6803de3040640",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
 }

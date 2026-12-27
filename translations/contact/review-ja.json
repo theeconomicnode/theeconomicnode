@@ -1,8 +1,8 @@
 {
  "page": "/contact/",
  "lang": "ja",
- "translation_sha256": "272b2560535b2e0c397cc673f15692472a72d6c8959119d63caf0b08b826817d",
- "source_sha256": "f5cfb15cb92909243061f6e9d9db8aa81c4a5361cae3bf0f765e669bf9ee1d69",
+ "translation_sha256": "31dd3ae3628ecb8abe8edd952b7c1b98365a12dbcc300e0331bb2de8c0b537f1",
+ "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -83,5 +83,31 @@
  "could_not_verify": [
   "Whether 「ご依頼について」 in segment 18 matches the Japanese title of the linked Work With Us page; that page was not supplied."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 有償の研究 and メディアからの取材 follow the English; the description is near the 110-character limit so the longer rewording would break it",
+  "F2": "rejected: 研究費用の支援 and 取材のご依頼 follow the English invitation to help pay for research and to reporters; meaning preserved",
+  "F3": "rejected: 公開するかどうかの判断 is the plain rendering of 'a decision to publish'; meaning preserved",
+  "F4": "rejected: 管理することはありません renders 'never control'; wording preference, no number or claim changed",
+  "F5": "rejected: repeat of F1 on the same heading text; meaning preserved",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "272b2560535b2e0c397cc673f15692472a72d6c8959119d63caf0b08b826817d",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    16,
+    20
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "a6defe2933f1992170de78ae63ad6036d6f5607d5a5c9736e4e7e4e9a0e39ba4",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
 }

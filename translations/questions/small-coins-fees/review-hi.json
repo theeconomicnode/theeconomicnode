@@ -1,8 +1,8 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "hi",
- "translation_sha256": "dc907eb1020d7e3b4ddd16bf4fcaa80c43a06d44836ae9d88a8c45a509520b01",
- "source_sha256": "604f92331608a009b861a05bbbde4e5268ae99c60f240d91e553aa071a90e2a3",
+ "translation_sha256": "5e6484e93e644b09112ca7196242d833322966b13801e19211c53db4bc5d08b5",
+ "source_sha256": "6da9214e66e3a3738ed005287edd090db47da086d510de21dd7faddadef5cc94",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -84,5 +84,45 @@
   "Segment 2: The English description ends mid-sentence at “That shows where”, and the Hindi omits that fragment. The rest of the English sentence is needed to translate and verify it.",
   "Segment 8: The supplied text does not resolve whether “five years tested in advance” means earlier testing or advance selection of the years to be tested. The proposed fix follows the literal wording."
  ],
- "responses": {}
+ "responses": {
+  "F2": "rejected: meaning preserved; the Hindi follows the English definition \"one piece of bitcoin waiting to be spent\"; audit rule: never explain or complete",
+  "F5": "rejected: meaning preserved; \"शुल्क कहाँ सौंपे गए\" renders the English \"where fees were assigned\", and the same sentence says it is not who bore them",
+  "F6": "rejected: meaning preserved; \"सिक्के के आकार के हिसाब से शुल्क कहाँ पड़ते हैं\" renders \"where fees fall by coin size\" and \"not as small holders paying more\" is kept",
+  "F7": "rejected: meaning preserved; the bracketed Hindi mirrors the English title of the cited study, and the study's body carries the share comparison",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "dc907eb1020d7e3b4ddd16bf4fcaa80c43a06d44836ae9d88a8c45a509520b01",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    2,
+    8
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "943a74fe90a3b0fc9f67fccc1f75c2f49fe369ceeffea4f3fae6fb3271c8bd0b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    2
+   ],
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+  },
+  {
+   "from_translation_sha256": "73631ec23036c1bc312ad4141abe1fe699253e11cefcdb120c4a8b1619fbbc29",
+   "date": "2026-12-26",
+   "segments": 3,
+   "delta": [
+    13,
+    14,
+    15
+   ],
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+  }
+ ]
 }

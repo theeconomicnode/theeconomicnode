@@ -1,8 +1,8 @@
 {
  "page": "/independence/",
  "lang": "zh-Hans",
- "translation_sha256": "180eee029adeacc438d6144f72c8ef176bbaa5f6a1dcf180824e851e96d95ccc",
- "source_sha256": "0309b5e67a371c2dcb78ea7ece71433598c328427617f297cefe9201e508e4b2",
+ "translation_sha256": "e467419e6c85ddb18a2aac21501823be893b65883f9bd4520afe4e25830d7066",
+ "source_sha256": "49c766e7487da103713357b8c454458635272562377b44e9de0cc0d8f9def45a",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -139,5 +139,51 @@
  "could_not_verify": [
   "Segment 16: The linked page was not supplied, so the specific referent of “sizes” could not be checked."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: \"nobody can pay for a result\" is the English wording and 没有人能为一个结果付费 matches it, and the next sentences say a funder may suggest a question but not choose the method or change a finding",
+  "F2": "rejected: the English says \"the client's private data\" and 客户的私有数据 renders it, with \"materially relies\" kept as 在实质上依赖",
+  "F3": "rejected: the heading \"No sponsored conclusions\" is rendered word for word as 没有受赞助的结论 and the text below says sponsors cannot shape conclusions",
+  "F4": "rejected: \"Private client data is the one reason a result stays private, and that is agreed before work begins\" matches 客户的私有数据是结果保持私密的唯一理由 with the agreed-before clause kept",
+  "F5": "rejected: \"private data from the client\" is rendered 客户的私有数据 and the condition \"materially relies\" is kept, so the no-publication rule is stated as in the English",
+  "F6": "rejected: \"the work is never presented as published research\" is rendered 绝不会被当作已发表的研究, a firm \"never\" commitment, and the English sentence is passive too",
+  "F8": "rejected: \"no early or confidential findings and no access to our private working material\" is rendered in the same order as 提前的或保密的发现 and 私有的工作材料",
+  "F9": "rejected: \"interests that could reasonably influence\" is rendered 可能合理地影响, keeping both \"could\" and \"reasonably\", so the disclosure threshold is the same",
+  "F10": "rejected: \"never presented as published research\" for advisory work is rendered 绝不会被当作已发表的研究, the same firm \"never\" wording as in the English",
+  "F11": "rejected: \"a client operating in an area a study covers\" is rendered 在某项研究所涉领域经营的客户 and the disclosure sits alongside that study as in the English",
+  "F12": "rejected: \"the client's private data stays private\" is rendered 客户的私有数据保持私密 with the same word for private as the English",
+  "F14": "rejected: \"earlier, more detailed or privileged data\" is rendered as 更早的、更详细的或享有特权的 with each adjective kept",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F13": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F15": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "180eee029adeacc438d6144f72c8ef176bbaa5f6a1dcf180824e851e96d95ccc",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    17,
+    31,
+    37
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "ac477ff97eb56bf9aa63c17e62e391be0cc95d8deb4854a5d93038bb2d332be7",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    17,
+    31,
+    37
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "ac477ff97eb56bf9aa63c17e62e391be0cc95d8deb4854a5d93038bb2d332be7",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/ai/",
  "lang": "pt-BR",
- "translation_sha256": "69ab611be7ee581fd3f45ba2bc2d4c2758a496dee82741e2983bd1002cf8379b",
+ "translation_sha256": "ec32af3f5195c39e2c717c307c18b926cbb9c2af037ad50876237c8663fb72c3",
  "source_sha256": "92780d1dc3d27092bb2f641b63c57ece401e9f5a88025421681300d15badd64c",
  "round": 1,
  "reviewer": "openai",
@@ -125,5 +125,30 @@
  "could_not_verify": [
   "O material não mostra o rótulo exibido no botão “Ask your AI” na interface em português nem os títulos oficiais das páginas internas vinculadas. A avaliação se baseou nos rótulos e nos textos de link fornecidos."
  ],
- "responses": {}
+ "responses": {
+  "F1": "rejected: meaning preserved; the page is about our research on Bitcoin and the description already names studies, findings and limits. Adding \"economia\" would push the description toward the 160 limit; wording preference.",
+  "F2": "rejected: \"buscar estudos e citar achados com os seus limites\" keeps both functions (search, quote with limits); the reviewer's longer wording is a preference and adds length to the description.",
+  "F3": "rejected: \"o que ele der\" mirrors the English \"what it gives you\"; the sentence before names the button, so the reference is clear. Wording preference.",
+  "F5": "rejected: \"achou\" is the glossary-consistent verb for what the studies found and still asks for findings, not an opinion; the quoted prompt is the same in meaning. Wording preference.",
+  "F6": "rejected: the English says \"small-coins study\" and the glossary renders it as moedas pequenas, which the study page defines; adding a gloss would change a quoted prompt. Meaning preserved.",
+  "F7": "rejected: \"citação em BibTeX\" is the usual Portuguese term for a BibTeX entry and the prompt names BibTeX; meaning preserved.",
+  "F8": "rejected: the section heading is directly under the paragraph about the connection, so \"ela\" refers to it; the English heading \"What it gives your assistant\" is equally open. Wording preference.",
+  "F9": "rejected: the parenthesis qualifies how each finding was tested, as in the English \"how it was tested (set in advance, or exploratory)\"; meaning and hedge preserved, the reviewer's version is only longer.",
+  "F10": "rejected: \"o que ele não mostra e os seus limites\" follows the English \"what it does not show, and its limits\" word for word; the limits are preserved. Wording preference.",
+  "F11": "rejected: \"Citações\" is the glossary term for the Cite this study formats and sits beside BibTeX, RIS and DOI, so it cannot be read as quoted excerpts. Meaning preserved.",
+  "F12": "rejected: the heading mirrors the English \"What it cannot do\" and follows the section on the connection; meaning preserved, wording preference.",
+  "F13": "rejected: the Portuguese keeps every claim of the English (shows only published content, changes nothing, stores nothing, can misread or overstate, check the study page, cite the study); \"ela\" follows the connection subject in the same section. Wording preference.",
+  "F4": "fixed: text edited 2026-12-25 (\"apenas um conector personalizado\" makes the limit of one explicit); the edited segment goes to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "69ab611be7ee581fd3f45ba2bc2d4c2758a496dee82741e2983bd1002cf8379b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    10
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }

@@ -1316,6 +1316,86 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
    "tr": "Usada en: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [En Bitcoin, las monedas pequeñas soportan muchas más comisiones que valor]"
+  },
+  {
+   "kind": "text",
+   "en": "Share of coins costing more to add than they hold",
+   "tr": "Proporción de monedas que cuestan más añadir de lo que contienen"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share-of-coins-costing-more-than-they-hold</code> · version 1, December 24, 2026 · share of coins",
+   "tr": "<code>share-of-coins-costing-more-than-they-hold</code> · versión 1, 24 de diciembre de 2026 · proporción de monedas"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "Para cada tipo de firma y tasa de comisión: la proporción de monedas cuyo valor es, como máximo, la comisión de añadir a una transacción una entrada de ese tipo (tasa de comisión por tamaño virtual de la entrada), contada a partir del conjunto de salidas no gastadas en un bloque, con cada moneda valorada a una única tasa de comisión fija; también la proporción de todo el bitcoin que esas monedas contienen, y la proporción que supera ese umbral por primera vez en comparación con valorar todas las monedas como Taproot o según su propio tipo actual."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)",
+   "tr": "<b>Fórmula:</b> proporción(esquema, tasa de comisión) = n.º de monedas con valor &lt;= tasa de comisión x tamaño virtual de la entrada / n.º de monedas en la instantánea (monedas dentro de un tramo de valor, repartidas de manera uniforme en escala logarítmica)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All coins (unspent outputs, zero-value ones included) at the snapshot block",
+   "tr": "<b>Denominador:</b> Todas las monedas (salidas no gastadas, incluidas las de valor cero) en el bloque de la instantánea"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> The unspent-output set at block 979,536 (December 10, 2026) and block 980,538; seven signature types; fee rates of 1, 5, 20 and 100 sats per unit of size.",
+   "tr": "<b>Cobertura:</b> El conjunto de salidas no gastadas en el bloque 979 536 (10 de diciembre de 2026) y en el bloque 980 538; siete tipos de firma; tasas de comisión de 1, 5, 20 y 100 sats por unidad de tamaño."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "<b>Limitaciones:</b> El coste marginal de una entrada más, no el de gastar una moneda sola; un único precio de comisión fijo; tamaños de firma provisionales y una disposición de gasto supuesta; una moneda no es un propietario."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>Sensibilidades conocidas:</b>"
+  },
+  {
+   "kind": "text",
+   "en": "input sizes counted literally (Amendment 1)",
+   "tr": "tamaños de entrada contados literalmente (Enmienda 1)"
+  },
+  {
+   "kind": "text",
+   "en": "a second coin set 1,002 blocks later",
+   "tr": "un segundo conjunto de monedas 1002 bloques después"
+  },
+  {
+   "kind": "text",
+   "en": "exact counts at the cutoffs",
+   "tr": "recuentos exactos en los umbrales"
+  },
+  {
+   "kind": "text",
+   "en": "own-type baseline",
+   "tr": "línea de base del propio tipo"
+  },
+  {
+   "kind": "text",
+   "en": "fee rate",
+   "tr": "tasa de comisión"
+  },
+  {
+   "kind": "text",
+   "en": "coins of 1,000 sats or more only",
+   "tr": "solo monedas de 1000 sats o más"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<b>Introducida por:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">¿Costarían las nuevas firmas de Bitcoin más de lo que contienen las monedas diminutas?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "Usada en: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">¿Costarían las nuevas firmas de Bitcoin más de lo que contienen las monedas diminutas?</a>"
   }
  ]
 }

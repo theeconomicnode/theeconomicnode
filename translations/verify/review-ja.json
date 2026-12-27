@@ -1,7 +1,7 @@
 {
  "page": "/verify/",
  "lang": "ja",
- "translation_sha256": "10044609ac9dae9d36f0aee076926a4d729a874687d1d5142ddbcc114be5b28f",
+ "translation_sha256": "ac33526bb722f954dc9613e869323221d0681e6d756939c2614d0213a6fd7c63",
  "source_sha256": "1c74e15cbc1e8e9678b629065ef4827da0711f4a9a13b74530877b7363ba69b5",
  "round": 1,
  "reviewer": "openai",
@@ -88,5 +88,26 @@
   }
  ],
  "could_not_verify": [],
- "responses": {}
+ "responses": {
+  "F1": "rejected: 当サイトのものか is the site-wide term for 'ours' and the title is at the 40-character limit; wording preference",
+  "F2": "rejected: 本当にThe Economic Nodeのものであり renders 'really came from The Economic Node' in context; meaning preserved",
+  "F3": "rejected: repeat of F1 on the same title",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "rejected: 検証が通る一覧 means a list whose signature verifies, as the English says; 当サイトのものです keeps 'came from us unchanged'; wording preference",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "rejected: それでも失敗する場合 follows 'if it still fails' in the same sentence as the new download; meaning preserved"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "10044609ac9dae9d36f0aee076926a4d729a874687d1d5142ddbcc114be5b28f",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    5,
+    12
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
 }
