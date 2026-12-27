@@ -25,7 +25,7 @@ REFUSE = (r"\b(?:will|won'?t|going to|gonna|should|shall|predict|forecast|invest
           r"\b(?:satoshi|nakamoto|saylor|musk|binance|coinbase|tesla|microstrategy|blackrock|bitmain|foundry|antpool|f2pool)\b")
 REFUSAL = ("We can't answer questions about prices, what will happen, or what someone should do, or claims about a named "
            "person or company. This study only reports what happened on Bitcoin's record.")
-FOOTER = ('This is not advice, an audit or a guarantee. It reports one study\'s findings and limits. '
+FOOTER = ('This is a guide to one study\'s evidence, not a fact-check, advice, an audit or a guarantee. It does not say whether a claim is true in the world. '
           'Want a person to check your own claim in writing? See <a href="/work-with-us/" data-ev="want-written-check">Work With Us</a>.')
 
 
@@ -133,7 +133,7 @@ def block(S, slug):
     return ('<!--en-only--><h3 id="claim-box-h">Check a claim about this study</h3>'
             f'<div id="claim-box" class="glance" data-audio="skip" data-counts="{1 if counts else 0}">'
             f'<p>You may have heard something about {e(d["topic"])}. Pick a sentence below or type your own. We will tell you what this study '
-            'found about it, and what it did not look at. We do not guess.</p>'
+            'found about it, and what it did not look at. We do not guess. The box only covers the claims listed for this study. It is not a way to check any claim about Bitcoin.</p>'
             f'<ul class="cb-picks">{picks}</ul>'
             '<div class="cb-row"><input type="text" aria-label="Type a claim to check" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false">'
             '<button type="button" class="cb-ask">Check it</button></div>'
