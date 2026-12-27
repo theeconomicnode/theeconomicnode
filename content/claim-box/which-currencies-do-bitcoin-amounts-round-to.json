@@ -1,0 +1,222 @@
+{
+ "slug": "which-currencies-do-bitcoin-amounts-round-to",
+ "version": "1.1",
+ "topic": "whether Bitcoin amounts line up with round dollar figures like $50",
+ "tested": "whether amounts recorded on Bitcoin's network landed on round figures in dollars, euros, yen, pounds or yuan more often than the amounts beside them, from January 2020 to November 2026",
+ "null_note": "",
+ "claims": [
+  {
+   "id": 1,
+   "cls": "tested",
+   "text": "Bitcoin amounts land on round dollar figures more often than on round euro, yen, pound or yuan figures.",
+   "found": "Under $10,000, from 2020 to November 2026, the dollar's excess was 2.48 percentage points larger than the euro, yen, pound and yuan excesses added together (likely range 2.27 to 2.68, which would hold the true value in 95 of 100 repeats of the test). Counted one at a time, the euro was 0.22 (this includes 2020 to 2022, which cannot be read for the euro), the yuan 0.06, the yen 0.00 and the pound -0.04 points. The excess is the share of amounts within 1% of a round figure, beyond the share expected from amounts just beside it.",
+   "label": "confirmatory",
+   "limit": "These are amounts, not people: a wallet or payment service may set the unit, and the chain cannot show who chose it. Only five currencies were tested, and the ranking compares estimates, not how much each currency is used.",
+   "keys": [
+    [
+     "round",
+     "tidy",
+     "whole",
+     "even"
+    ],
+    [
+     "dollar",
+     "usd",
+     "$",
+     "fiat"
+    ],
+    [
+     "euro",
+     "yen",
+     "pound",
+     "yuan",
+     "currenc",
+     "other",
+     "rmb",
+     "sterling"
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "cls": "tested",
+   "text": "Round dollar amounts show up on Bitcoin's record more often than chance alone would lead us to expect.",
+   "found": "Among amounts under $10,000 from 2020 to November 2026, about 2.7 in every 100 amounts were round dollar figures beyond what the amounts beside them predict (2.72 percentage points; likely range 2.57 to 2.88, which would hold the true value in 95 of 100 repeats of the test). The result held in every year, from 1.9 points in 2024 to 3.2 in 2022.",
+   "label": "confirmatory",
+   "limit": "Chance is estimated from amounts 3% to 5% away from each round figure, which assumes amounts are spread smoothly there. Conversion uses each day's closing exchange rate, so some amounts land outside the bands.",
+   "keys": [
+    [
+     "round",
+     "tidy",
+     "whole",
+     "even"
+    ],
+    [
+     "dollar",
+     "usd",
+     "$",
+     "fiat"
+    ],
+    [
+     "chance",
+     "random",
+     "expect",
+     "more often",
+     "common",
+     "excess",
+     "than normal",
+     "unusual",
+     "stand out"
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "cls": "tested",
+   "text": "The round-dollar pattern is found in small amounts, not large ones.",
+   "found": "The dollar excess was 2.81% for round amounts under $3,000 and 0.04% from $30,000 up, a gap of 2.77 percentage points (likely range 2.59 to 2.94, which would hold the true value in 95 of 100 repeats of the test). Looking back at the totals, which was not a test set in advance, 97% of the dollar excess was in amounts under $3,000.",
+   "label": "confirmatory",
+   "limit": "The 97% share is descriptive: it counts amounts in the aggregate, not separate users or decisions. Services, batching and change cannot be separated out, and the chain does not show who made the amounts.",
+   "keys": [
+    [
+     "round",
+     "tidy",
+     "pattern",
+     "dollar",
+     "usd",
+     "$"
+    ],
+    [
+     "small",
+     "large",
+     "big",
+     "size",
+     "cheap",
+     "low",
+     "less",
+     "bigger",
+     "larger",
+     "tiny",
+     "mostly",
+     "mainly",
+     "only",
+     "concentrat"
+    ],
+    [
+     "amount",
+     "payment",
+     "transaction",
+     "output",
+     "coin",
+     "bitcoin",
+     "btc"
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "cls": "partial",
+   "text": "Euro amounts leave a round-number mark on Bitcoin too.",
+   "scope": "euro amounts under $10,000 in 2023 to 2026, where the euro excess was 0.19 percentage points (likely range 0.12 to 0.27, which would hold the true value in 95 of 100 repeats of the test), above all 16 invented exchange rates used as a comparison",
+   "gap": "the euro in 2020 to 2022, which was not interpreted because the method leaves a known flaw there, and euro amounts from $10,000 up in 2023 to 2026, which fell just short of the 0.1-point floor we set in advance. No yen, pound or yuan result met the rule either",
+   "label": "descriptive",
+   "limit": "This was a descriptive secondary result, with no correction for looking at several groups, and it did not set the study's outcome. A stricter version tried on the discovery sample put the euro inside the comparison range, and it was not rerun on the main data.",
+   "keys": [
+    [
+     "euro",
+     "eur",
+     "europe"
+    ],
+    [
+     "round",
+     "tidy",
+     "whole",
+     "mark",
+     "pattern",
+     "signature",
+     "trace"
+    ],
+    [
+     "bitcoin",
+     "btc",
+     "amount",
+     "payment",
+     "transaction",
+     "too",
+     "also"
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "cls": "not",
+   "text": "Americans choose most of the round dollar amounts recorded on Bitcoin's network.",
+   "keys": [
+    [
+     "american",
+     "us ",
+     "u s ",
+     "united states",
+     "people",
+     "user",
+     "person",
+     "who",
+     "owner"
+    ],
+    [
+     "choos",
+     "choose",
+     "chose",
+     "pick",
+     "set",
+     "send",
+     "sent",
+     "make",
+     "made",
+     "behind"
+    ],
+    [
+     "round",
+     "dollar",
+     "usd",
+     "$",
+     "amount"
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "cls": "not",
+   "text": "More people use Bitcoin to pay for everyday purchases than they used to.",
+   "keys": [
+    [
+     "more",
+     "grow",
+     "rise",
+     "rising",
+     "increas",
+     "adopt"
+    ],
+    [
+     "people",
+     "user",
+     "everyone",
+     "merchant",
+     "shop",
+     "store",
+     "business"
+    ],
+    [
+     "pay",
+     "buy",
+     "purchase",
+     "spend",
+     "everyday",
+     "daily",
+     "shopping",
+     "use "
+    ]
+   ]
+  }
+ ]
+}
