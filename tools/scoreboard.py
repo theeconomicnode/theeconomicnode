@@ -104,7 +104,7 @@ def build():
     p.append('<h2>How to read this</h2><ul>')
     p.append('<li><b>What counts.</b> A frozen file is a copy we lock and date so it cannot be quietly changed. A line is here only if the expectation was written into a frozen file before the result was known, was specific enough to score, and came with a scoring rule fixed in advance. We do not turn measurement choices or checks into predictions after the fact.</li>')
     p.append('<li><b>Hits and misses look the same.</b> Every line has the same layout.</li>')
-    p.append('<li><b>Three things to look for under each heading.</b> (1) <em>Data we had not opened:</em> we wrote the expectation down before anyone looked at the data it was tested on. (2) <em>Data we had already explored:</em> we had looked at these data first, so the expectation was written after exploratory work and is a weaker test. (3) <em>Stamp after the run:</em> a Bitcoin stamp (a code of the file saved in the public Bitcoin record) proves the file existed by its date. Where the stamp came after the run, the date rests on our own record, and the heading says so.</li>')
+    p.append('<li><b>Three things to look for under each heading.</b> (1) <em>Data we had not opened:</em> we wrote the expectation down before anyone looked at the data it was tested on. (2) <em>Data we had already explored:</em> we had looked at these data first, so the expectation was written after exploratory work and is a weaker test. (3) <em>Stamp after the run:</em> a Bitcoin stamp (a fingerprint of the file, recorded in the public Bitcoin record; the file itself is not stored there) proves the file existed by its date. Where the stamp came after the run, the date rests on our own record, and the heading says so.</li>')
     p.append('<li><b>Not settled</b> means our rule was not met either way. We do not round it up or down.</li></ul>')
     p.append('<h2>The record</h2>')
     p.append('<p>Oldest first by the date each file was frozen. Under each heading, every line gives what we expected, the rule we set first, and what happened.</p>')
@@ -142,7 +142,7 @@ def build():
             p.append('<li><a href="/research/{}/">{}</a></li>'.format(x['study'], esc(x['title'])))
         p.append('</ul>')
     else:
-        p.append('<p>Every study starts with a look at a small sample of the data to see what is there. That look is exploration, not prediction, and nothing on this page comes from it. No published study so far is exploration only.</p>')
+        p.append('<p>Every study starts with a look at a small sample of the data to see what is there. That is exploration, not prediction. Some expectations on this page were written after exploratory work; those entries say so. No exploratory result is counted as a prediction. No published study so far is exploration only.</p>')
     p.append('<h2>Expectations registered ahead of the data</h2>')
     if d.get('forward'):
         p.append('<div class="tbl"><table class="tr-table"><thead><tr><th scope="col">Registered</th><th scope="col">What we expect</th><th scope="col">The rule we set first</th><th scope="col">Data first exist</th><th scope="col">Status</th></tr></thead><tbody>')
@@ -150,7 +150,7 @@ def build():
             p.append('<tr><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td></tr>'.format(esc(us_date(f['registered'])), esc(f['expected']), esc(f['rule']), esc(us_date(f['data_from'])), esc(f.get('status', 'Waiting for data'))))
         p.append('</tbody></table></div>')
     else:
-        p.append('<p>None yet. When we register one, we will freeze its wording and scoring rule, stamp the file on Bitcoin, and list it here as waiting for data. This happens before the data it concerns exist, so the stamp date shows it was not written after the fact. The wording is never changed. The result is added next to it when the data arrive.</p>')
+        p.append('<p>None yet. When we register one, we will freeze its wording and scoring rule, stamp the file on Bitcoin, and list it here as waiting for data. This happens before the data it concerns are examined. The frozen wording and scoring rule are kept unchanged, and the result is added when the test is run.</p>')
     p.append('<h2>If something changes later</h2>')
     p.append('<p>A correction to a study is listed on our <a href="/corrections/">corrections page</a>. If a correction or a later study changes how a result here should be read, we add a dated note beside the line and leave the line as it was. To check a date yourself, see <a href="/verify/">how to check a file came from us</a>. To challenge a result, use <a href="/challenge/">challenge our research</a>.</p>')
     return '\n'.join(p) + '\n'
