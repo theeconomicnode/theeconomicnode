@@ -24,7 +24,7 @@ T1 = ('A tenth of Bitcoin transactions paid half or more of the fees each year',
 T1_CAP = "From 2016 to 2025, the tenth of Bitcoin transactions that paid the most fees paid about half or more of each year's fees. This counts transactions, not people."
 T1_ALT = ("Line chart of Bitcoin transactions, 2016 to 2025. The share of each year's fees paid by the top tenth of transactions goes from 47% in 2016 to 76% in 2018, "
           "then stays between 58% and 71%.")
-T1_N = '99 of every 100 transactions each year; 2025 runs to December 17. This counts transactions, not people. ' + SRC
+T1_N = '99 of every 100 transactions each year; 2025 runs to December 17. ' + SRC
 T2 = ("Large transactions carried more of Bitcoin's fees than high-priced ones did",
       "Share of each year's fees paid by the top 1 in 100 transactions, ranked two ways")
 T2_CAP = "In every year, Bitcoin transactions ranked by price per unit of size carried a much smaller share of fees than those ranked by total fee."
