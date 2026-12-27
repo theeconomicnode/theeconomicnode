@@ -1,23 +1,25 @@
-# Daily audit, 2026-12-26
+# Daily audit, 2026-12-27
 
-**Result: 20 problem(s)** (run 2026-12-26T16:40Z)
+**Result: 22 problem(s)** (run 2026-12-27T11:02Z)
 
 ## Workflows failing on main: problem
-- Open escalation for 0 day(s): "Failing: Distribution: Zenodo deposits (DOIs)" (issue 1229, https://github.com/theeconomicnode/theeconomicnode/issues/1229)
+- Open escalation for 0 day(s): "Merge Zenodo DOIs from branch zenodo/doi-51978629525" (issue 1240, https://github.com/theeconomicnode/theeconomicnode/issues/1240)
 
-## Scheduled workflows: problem
-- "Distribution: Zenodo deposits (DOIs)": latest run on main ended "failure" (https://github.com/theeconomicnode/theeconomicnode/actions/runs/51950003440)
+## Scheduled workflows: ok
 
-## Posts and releases, next 7 days: problem
-- 2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-discovery: due Sat Dec 26 with no outside review of its current text (dispatch distribution-review.yml, or wait for the nightly run)
+## Posts and releases, next 7 days: ok
 
 ## Independent archive copies: problem
-- No Internet Archive copy yet: https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/
-- No Internet Archive copy yet: https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.4.zip
-- No Internet Archive copy yet: https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/
+- No Internet Archive copy yet: https://theeconomicnode.com/data/does-anyone-price-in-bitcoin/v1/does-anyone-price-in-bitcoin-v1.5.zip
+- No Internet Archive copy yet: https://theeconomicnode.com/data/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/v1/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-v1.3.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/v1/bitcoins-six-confirmation-bunching-shrank-to-a-seventh-v1.1.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.1.zip
+- No Internet Archive copy yet: https://theeconomicnode.com/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/
+- No Internet Archive copy yet: https://theeconomicnode.com/data/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/v1/bitcoin-do-small-coins-pay-more-than-their-share-of-fees-v1.0.zip
 - No Internet Archive copy yet: https://theeconomicnode.com/data/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/v1/would-new-bitcoin-signatures-cost-more-than-small-coins-hold-v1.0.zip
+- Could not reach the Internet Archive to check https://theeconomicnode.com/research/does-anyone-price-in-bitcoin/
+- Could not reach the Internet Archive to check https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/
+- Could not reach the Internet Archive to check https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.4.zip
 - Re-requested the "Archive published studies" workflow
 
 ## Weekly freshness coverage: problem
