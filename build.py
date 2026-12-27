@@ -739,10 +739,9 @@ def listen(path, duration=True):
     url = MEDIA.asset_url(ep, 'audio.mp3'); e = html.escape
     # Wrapped in the translation tool's marker (tools/translate): the audio is English, so translated pages and their
     # segment lists leave this line out.
-    return (f'<!--tr--><details class="listen"><summary>Listen · {minutes(ep["duration_s"]) + " · " if duration else ""}read by an AI voice</summary>'
+    return (f'<!--tr--><details class="listen"><summary>Listen{" · " + minutes(ep["duration_s"]) if duration else ""}</summary>'
             f'<audio controls preload="none" src="{e(url)}"><a href="{e(url)}">Download the audio (MP3)</a></audio>'
-            f'<p>An AI-generated voice reads this page\'s published text, without additions. '
-            f'<a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="/podcast/">Podcast</a></p></details><!--/tr-->\n')
+            f'<p><a href="/podcast/{ep["id"]}/transcript.txt">Transcript</a> · <a href="/podcast/">Podcast</a></p></details><!--/tr-->\n')
 
 def podcast_links():
     pc = S.get('podcast') or {}
