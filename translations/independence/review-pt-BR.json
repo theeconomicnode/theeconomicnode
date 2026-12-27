@@ -1,0 +1,136 @@
+{
+ "page": "/independence/",
+ "lang": "pt-BR",
+ "translation_sha256": "3e711e1f8161962f0748dba288cab9fe5465ecc3e95911b4b20385ed638ab1bb",
+ "source_sha256": "49c766e7487da103713357b8c454458635272562377b44e9de0cc0d8f9def45a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 60670,
+ "tokens_in": 13824,
+ "tokens_out": 3964,
+ "cost_usd": 0.0336,
+ "usage": {
+  "prompt_tokens": 13824,
+  "completion_tokens": 3964,
+  "total_tokens": 17788,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2880,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to clarify the rules on sponsor access, conflict disclosure and privacy, and correct wording that could mislead readers about commissioned work.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 10,
+   "problem": "In Brazilian Portuguese, “um briefing” commonly means the instructions a client gives at the start of a project. Here it is an example of research work the client pays The Economic Node to deliver.",
+   "fix": "como uma investigação, uma síntese informativa ou o teste de uma afirmação"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“os tamanhos, as amostras” does not tell readers what has different sizes or what the samples are examples of. On a research site, “amostras” can be mistaken for data samples.",
+   "fix": "Veja <a href=\"/review/\">Work With Us</a> [Trabalhe conosco] para conhecer os diferentes portes dos trabalhos, ver exemplos e entender como funciona a prestação do serviço."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“não têm [...] revisão de rascunhos” can mean sponsors are not provided with a review, rather than that they do not get to review drafts. “Achados antecipados” can also mean expected findings rather than findings shared ahead of publication.",
+   "fix": "Patrocinadores não têm poder de veto, não podem revisar rascunhos, não recebem achados com antecedência nem têm acesso a achados confidenciais ou ao nosso material de trabalho privado."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“financiamento já comprometido” can mean funding that is already at risk or already allocated. The rule applies to funding that has already been pledged.",
+   "fix": "O financiamento já prometido não pode ser retirado por causa de um achado."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“poderiam influenciar de forma razoável” makes reasonableness qualify how the interests would exert influence. The English asks whether it is reasonable to think the interests could exert influence at all; that is the threshold for disclosure.",
+   "fix": "Divulgamos conflitos relevantes: interesses que é razoável supor que possam influenciar um estudo específico, sua interpretação ou uma recomendação."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“os conflitos são combinados” implies that the parties agree to the conflicts themselves, rather than agreeing on the terms relating to conflicts before work starts.",
+   "fix": "Trabalhos de assessoria e consultoria são separados do programa público de pesquisa e nunca são apresentados como pesquisa publicada; antes de o trabalho começar, são acordados o escopo e as condições relativas à confidencialidade e aos conflitos de interesse."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“pelo mérito da pesquisa” places the merit in the research rather than in each proposed question as a question worth researching.",
+   "fix": "Os leitores podem sugerir perguntas; nós as escolhemos com base no mérito de cada uma como questão de pesquisa."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“dados antecipados” can be read as forecasts. The English rules out selling access to data ahead of its public release.",
+   "fix": "Nunca vendemos acesso antecipado a dados, nem dados mais detalhados ou privilegiados."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“pessoas físicas” covers all natural persons, including people acting in public roles, and does not preserve the distinction in “private individuals.” “Empresas privadas” can include publicly traded companies that are not state-owned, contradicting the next sentence. The distinction here is between privately held and publicly traded companies.",
+   "fix": "Nunca identificamos pessoas na condição de particulares, empresas de capital fechado nem endereços não publicados de ninguém."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“as posições publicadas das empresas” can mean the companies’ public stances or financial positions rather than their disclosed holdings. This obscures what the policy says is not linked to unpublished addresses.",
+   "fix": "e não vinculamos as informações publicadas sobre os ativos detidos pelas empresas a endereços não publicados."
+  }
+ ],
+ "could_not_verify": [
+  "The linked Work With Us page was not supplied, so the exact types of work sizes and samples referred to in segment 16 could not be verified."
+ ],
+ "responses": {
+  "F1": "rejected: \"briefing\" is common business usage in pt-BR and is used the same way in our other pages; the sentence lists examples of paid work, so the meaning is clear. Wording preference.",
+  "F2": "rejected: \"tamanhos, as amostras\" mirrors the English \"sizes, samples\" and the link goes to the Work With Us page, which shows the sample reports; no number or claim changes.",
+  "F3": "rejected: \"não têm veto, nem revisão de rascunhos\" is a list of things sponsors do not get, as in the English \"no veto, no review of drafts\"; \"achados antecipados\" means findings given early. Meaning preserved.",
+  "F4": "rejected: \"comprometido\" is the standard Portuguese for funding already committed (pledged); the rule that it cannot be withdrawn is kept. Wording preference.",
+  "F5": "rejected: \"poderiam influenciar de forma razoável\" keeps the English \"could reasonably influence\" with the same ordering and the same threshold; no hedge is lost.",
+  "F6": "rejected: \"o seu escopo, a confidencialidade e os conflitos são combinados antes de o trabalho começar\" follows the English \"their scope, confidentiality and conflicts are agreed before work begins\"; the timing and the agreement are kept.",
+  "F7": "rejected: \"mérito da pesquisa\" translates \"research merit\" directly; no claim about audience demand or method changes. Wording preference.",
+  "F8": "rejected: \"dados antecipados\" in the list \"antecipados, mais detalhados ou privilegiados\" follows the English \"earlier, more detailed or privileged\" and the sentence is about what we sell; meaning preserved.",
+  "F10": "rejected: \"posições\" is the usual finance term for holdings and sits next to \"divulgações públicas\" and \"endereços\", so it cannot be read as stances; meaning preserved.",
+  "F9": "fixed: text edited 2026-12-25 (\"empresas de capital fechado\", so the contrast with empresas de capital aberto in the next sentence holds); the edited segment goes to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "b92ce90098304133c03987efed539b25abf2888137f13081d135033f2e30d1b9",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    37
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "268d001e39c01a9ebda7f68743fa406f7991643719851db24d3fbee9a7069b27",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
+}

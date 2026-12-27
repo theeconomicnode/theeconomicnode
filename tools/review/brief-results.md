@@ -14,6 +14,7 @@ Check, in this order:
 7. Internal consistency: the headline, summary, charts, FAQ, methods section and protocol must give the same numbers, the same data range (dates and block heights) and the same definitions. Every claim in the headline or summary must be backed by a frozen test or a published table; flag any that is not.
 8. Comparability of measures: where two measures are compared (for example a share round in dollars, judged within a band around round values with a chance correction, against a share round in bitcoin, judged by exact amounts), check whether they are defined comparably, what any asymmetry does to the comparison and its direction, and whether the draft explains it.
 9. Limitations: anything material missing from the draft's limitations.
+10. Reusable texts and chart alt text: read every chart's alt text, card text, finding sentence, short answer, search title and description and reader question in study.json as its own sentence, and check each against the results tables (a figure in an alt text must be what the chart shows, not an average or a period it does not cover; the wording must not say more than the finding). Say so if study.json was not included, or if it holds no alt text.
 
 Output format:
 - A one-paragraph verdict: is the draft's headline supported by the evidence as presented (yes / only in narrower form / no)?

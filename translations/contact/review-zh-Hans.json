@@ -1,0 +1,111 @@
+{
+ "page": "/contact/",
+ "lang": "zh-Hans",
+ "translation_sha256": "5804c89e38fc7b76fd6416a398f50dde584c7c56c51eb4c2a1cd54ab108da994",
+ "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51635,
+ "tokens_in": 12085,
+ "tokens_out": 2301,
+ "cost_usd": 0.0236,
+ "usage": {
+  "prompt_tokens": 12085,
+  "completion_tokens": 2301,
+  "total_tokens": 14386,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1718,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to make clear who funds the research, what cannot be bought, and what level of data the project publishes. Several contact and service descriptions also risk being misread.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“研究由自己出资” leaves “自己” without a clear referent and can read as if the research itself pays. The English says the project funds its own research.",
+   "fix": "<b>目前由谁出资：</b>研究经费由我们自行承担。没有人为任何结果付过费。"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "“一项发表的决定” can mean a decision that was published, not a decision to publish. The heading “没有人能买到什么” also obscures that the list names specific things nobody can buy.",
+   "fix": "<b>任何人都买不到：</b>研究发现、标题或发表研究的决定。"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“可以写信告诉我们的事” frames the section as things readers can tell the project, rather than topics they can contact it about, including questions and requests.",
+   "fix": "可以就哪些话题联系我们"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“接受媒体交流” is not idiomatic and leaves it unclear whether the project is available to discuss these topics with the media or merely receives media inquiries.",
+   "fix": "我们可以与媒体交流，话题包括比特币、货币、经济学以及 The Economic Node 的研究发现。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“为你的团队做简报” can be read as preparing a briefing document for the team. The English offers to brief the team.",
+   "fix": "向你的团队介绍相关情况"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“只发表汇总结果” can mean that the project publishes only summaries of its findings. The English sets a limit on the level of detail published: only aggregates, not individual-level records.",
+   "fix": "识别或追踪个人、公司或地址。我们只发布经过汇总的数据。"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: \"the research is self-funded\" is rendered 研究由自己出资 and the next sentence says nobody has paid for a result",
+  "F3": "rejected: the heading \"What to write to us about\" is rendered 可以写信告诉我们的事, and the list below it names topics",
+  "F4": "rejected: \"Available for media discussions about Bitcoin, money, economics and findings\" is rendered 可就…接受媒体交流 with the same topics",
+  "F5": "rejected: \"brief your team\" is rendered 为你的团队做简报, the same offer, and the Work With Us link explains what is delivered",
+  "F6": "rejected: \"We publish aggregates only\" is rendered 我们只发表汇总结果 right after the sentence about identifying people, companies or addresses, so the limit is on detail, as in the English",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "eaa2c66fe15eeebc4590908da10a465426f7267a646a503dad493574fd361436",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    7
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "43a799174e45f35c78dcf418d709529e98881a346eca14340121c8207837715a",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    7
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "43a799174e45f35c78dcf418d709529e98881a346eca14340121c8207837715a",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
+}

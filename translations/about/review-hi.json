@@ -1,0 +1,162 @@
+{
+ "page": "/about/",
+ "lang": "hi",
+ "translation_sha256": "a86e7957afe81b2327b631ca9d383cfa887f4d6cc62671b5049d6da9ad1cc7eb",
+ "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 77461,
+ "tokens_in": 15661,
+ "tokens_out": 6539,
+ "cost_usd": 0.0967,
+ "usage": {
+  "prompt_tokens": 15661,
+  "completion_tokens": 6539,
+  "total_tokens": 22200,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5016,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation obscures when test plans are locked, what the timestamp dates and what readers can verify. It also blurs the separation between the AI systems that do the research and those that challenge it.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“हमारी बात पर भरोसा न करें” tells readers not to trust the project. “Don't take our word” tells them not to accept its claims on its word alone.",
+   "fix": "सिर्फ़ हमारे कहने पर यक़ीन न करें। तीन चीज़ें जो आप खुद देख सकते हैं"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“निष्कर्ष प्रमाण से तय होते हैं” can read as saying that conclusions are determined by proof, rather than by evidence.",
+   "fix": "इसके निष्कर्ष साक्ष्य के आधार पर तय होते हैं, किसी ग्राहक के हितों के आधार पर नहीं।"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“परीक्षण रन से पहले तय” can be read as referring to a “test run” without saying what was fixed. “लिखकर बंद कर दी जाती है” and “बंद की गई हर योजना” suggest closing or discontinuing the plans, not fixing them before the run so they cannot be changed for it.",
+   "fix": "Use “<b>विश्लेषण चलाने से पहले परीक्षण तय किए जाते हैं।</b> नतीजे की पुष्टि करने वाला विश्लेषण चलाने से पहले हर अध्ययन की परीक्षण योजना लिखकर उसे अंतिम रूप दिया जाता है, ताकि उस विश्लेषण के लिए उसमें फिर बदलाव न हो। फिर उसे अध्ययन के साथ प्रकाशित किया जाता है।” In the timestamp-record sentence, replace “हमारी बंद की गई हर योजना” with “हर वह योजना जिसे हमने इस तरह अंतिम रूप दिया है”."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“वह प्रमाण बताता है कि योजना कब की थी” says the proof dates the plan itself. The English does not say that the timestamp establishes when the plan was originally made.",
+   "fix": "जहाँ हम योजना का तारीख़-सहित प्रमाण Bitcoin के सार्वजनिक बहीखाते में भी दर्ज करते हैं (इसे टाइमस्टैम्प कहते हैं), वहाँ वह प्रमाण दिखाता है कि उसे कब दर्ज किया गया था।"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“किसी योजना को कैसे जाँचा जाए” directs the reader to verify a plan. In context, “one” most naturally refers to a timestamp or dated proof, not to the plan itself.",
+   "fix": "<a href=\"/methods/\">हमारे तरीके</a> बताते हैं कि ऐसे किसी टाइमस्टैम्प की जाँच कैसे की जाए।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“सुधार खुले में” is a literal rendering that can sound as though the corrections are made outdoors. The heading says that corrections are publicly visible.",
+   "fix": "<b>सुधार सार्वजनिक हैं।</b>"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“प्रमाण का मानक” can be read as a standard of proof. The English refers to the standard applied to evidence.",
+   "fix": "हमारा योगदान आर्थिक सवाल और साक्ष्य का मानक है।"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“बिना किसी के नियंत्रण के पैसे का तालमेल बिठाने दिया है” sounds as though people are reconciling or aligning money. The English says people can coordinate with each other in how they use money without anyone being in charge of the system.",
+   "fix": "2009 से Bitcoin ने दुनिया भर के लोगों को पैसे के इस्तेमाल में आपस में तालमेल बिठाने का तरीका दिया है, जिसमें कोई भी पूरी व्यवस्था का प्रभारी नहीं है। उसके बहीखाते में दर्ज हर लेनदेन सार्वजनिक है, उसकी तारीख़ दर्ज है और उसे हमारे अपने फुल नोड से जाँचा जा सकता है।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“लोगों या उनके कारणों” does not clearly distinguish people's reasons for acting from causes associated with those people. The English explicitly says that the record does not show people's own reasons.",
+   "fix": "रिकॉर्ड में सिक्के (बिटकॉइन के अलग-अलग हिस्से, चाहे उनमें बिटकॉइन की मात्रा कितनी भी हो), राशियाँ, शुल्क और लेनदेन का समय दिखता है। उससे न लोगों के बारे में पता चलता है, न यह कि उन्होंने लेनदेन क्यों किए।"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“अलग-अलग AI समीक्षकों” describes reviewers who are different from one another, rather than reviewers separate from the AI systems that do the work. “चुनौती दिए गए” is also ungrammatical and obscures what the reviewers challenge.",
+   "fix": "<b>जाँचे जा सकने वाले तरीके</b><span>नतीजे की पुष्टि करने वाला विश्लेषण चलाने से पहले परीक्षण तय किए जाते हैं। फिर शोध करने वाले AI सिस्टमों से अलग AI समीक्षक उन परीक्षणों पर सवाल उठाते हैं।</span>"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“प्रमाण का मानक कठोर बना रहे” can read as requiring a demanding standard of proof. The English calls for a demanding standard of evidence.",
+   "fix": "लेकिन तभी जब साक्ष्य का मानक कठोर बना रहे"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 47,
+   "problem": "“बंद की गई परीक्षण योजनाएँ आज चल रही हैं” makes it sound as though discontinued plans are running. The status disclosure says that plans fixed in advance are already in use.",
+   "fix": "फुल नोड और डेटा स्कैन अभी चल रहे हैं, और जिन परीक्षण योजनाओं को पहले से अंतिम रूप दिया गया है, वे अभी अमल में हैं।"
+  }
+ ],
+ "could_not_verify": [
+  "In segment 24, the English leaves the referents of “shows when” and “verify one” implicit. The fixes read these as the time the proof was recorded and verification of a timestamp, respectively; the linked methods text was not supplied to confirm those readings."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F6": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F8": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F9": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F2": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F3": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "3802cbb0dbf5657aa08e8025121c7dd8a230310a0bddccb229f0ea1c7f88532e",
+   "date": "2026-12-23",
+   "segments": 6,
+   "delta": [
+    20,
+    24,
+    31,
+    44,
+    46,
+    47
+   ],
+   "reason": "round-1 fixes: hedges, evidence wording, number references"
+  },
+  {
+   "from_translation_sha256": "0903b926aa5c7ce34a7cd7495a87ddf3547ff99c25181dc2ab5cbc3cb8775e75",
+   "date": "2026-12-24",
+   "segments": 3,
+   "delta": [
+    5,
+    24,
+    43
+   ],
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "page": "/_home/",
+ "lang": "tr",
+ "translation_sha256": "7c61df608de62ab7a4f456d0863eb37e5a85386488f53119a1bec704953c412f",
+ "source_sha256": "b12dbab1768da5bded421f144728cd27054b0a227dc2dff5f64427a26bb6caa1",
+ "round": 3,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 48063,
+ "tokens_in": 11090,
+ "tokens_out": 2041,
+ "cost_usd": 0.0426,
+ "usage": {
+  "prompt_tokens": 11090,
+  "completion_tokens": 2041,
+  "total_tokens": 13131,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1856,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fix below. Segment 4 makes a stronger claim than the English about how much of money’s activity is hard to observe.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 4,
+   "problem": "“Yaptığı şeylerin büyük kısmını” implies that most of what money does is hard to observe. “Much of what it does” says a substantial part is hard to observe without claiming it is the greater part.",
+   "fix": "Para genellikle bankalar ve merkez bankaları üzerinden dolaşır; paranın işleyişinin önemli bir bölümünü gözlemlemek zordur."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "fixed: segment 4 now says a significant part (önemli bir bölümü), not most"
+ },
+ "scope_segments": [
+  4
+ ]
+}

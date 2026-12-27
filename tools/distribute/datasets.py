@@ -162,7 +162,14 @@ def upload_kaggle(out, slug, env, first):
     e = {**os.environ, 'KAGGLE_API_TOKEN': env['KAGGLE_API_TOKEN']}
     cmd = (['kaggle', 'datasets', 'create', '-p', out, '--public', '-q', '-r', 'skip'] if first else
            ['kaggle', 'datasets', 'version', '-p', out, '-m', f'Update from {SITE}/research/{slug}/', '-q', '-r', 'skip'])
-    subprocess.run(cmd, check=True, env=e)
+    r = subprocess.run(cmd, env=e, capture_output=True, text=True)
+    sys.stdout.write(r.stdout); sys.stderr.write(r.stderr)
+    if r.returncode and first and 'already in use' in (r.stdout + r.stderr):
+        # An earlier run created the dataset but its record was not saved: add a version to it instead of failing every run.
+        cmd = ['kaggle', 'datasets', 'version', '-p', out, '-m', f'Update from {SITE}/research/{slug}/', '-q', '-r', 'skip']
+        subprocess.run(cmd, check=True, env=e)
+    elif r.returncode:
+        raise subprocess.CalledProcessError(r.returncode, cmd)
     return f'https://www.kaggle.com/datasets/{env["KAGGLE_USERNAME"]}/{mirror_slug(slug)}'
 
 

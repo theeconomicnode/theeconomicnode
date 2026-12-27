@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-discovery",
+ "post_sha256": "64349413243749cddcd3d7bd086290408a5907e6e32f223e864bbe7e803d5c1d",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-23",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7dbd6bc2bfae0bd8947a2640457223e1c9441258f68f3321e891e42eaf98bb84",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.0052,
+ "usage": {
+  "prompt_tokens": 26015,
+  "completion_tokens": 7331,
+  "total_tokens": 33346,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5923,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The figures are supported, but the opening and the separated limit need revision.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky, nostr and x, part 1",
+   "problem": "The opening “60 to 140 times” does not say what is being compared until the reader reaches the next sentence.",
+   "fix": "Cut the opening “60 to 140 times”; the next sentence gives the figure and its meaning."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky, nostr and x, parts 1–2",
+   "problem": "The limit is absent from part 1, while part 2 opens “What it doesn't show” without naming the finding it refers to.",
+   "fix": "Move the limit to part 1: “Coins are not owners, so this does not show who paid.” Keep the study link as the pointer on bluesky and nostr; cut part 2 on x."
+  }
+ ],
+ "could_not_verify": [
+  "The rendered card's appearance cannot be checked from its alt text alone."
+ ],
+ "responses": {}
+}

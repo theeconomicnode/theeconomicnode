@@ -1,0 +1,87 @@
+{
+ "page": "/support/",
+ "lang": "pt-BR",
+ "translation_sha256": "e8ac8762f5275906b04e2bc567a6f7965e6b1981aba71e8965109958b6525bc2",
+ "source_sha256": "b413b491acb3ab35c428a48d48bf05328b4e16fb179096abfa22ab220cb75282",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51988,
+ "tokens_in": 12510,
+ "tokens_out": 2035,
+ "cost_usd": 0.0227,
+ "usage": {
+  "prompt_tokens": 12510,
+  "completion_tokens": 2035,
+  "total_tokens": 14545,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1422,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation should state clearly that contributions do not confer membership, distinguish the card payment schedules from the card itself, and make the two Bitcoin payment options understandable in the page body.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Sem associação” can mean there is no affiliation or no association as an organization. The English says that contributing does not confer membership or special access.",
+   "fix": "Replace “Sem associação nem acesso especial.” with “Contribuir não dá direito a se tornar membro nem a ter acesso especial.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "In “Cartão — mensal ou único”, the masculine adjectives read as descriptions of the card. They refer to the frequency of the contribution, not to a type of card.",
+   "fix": "Cartão <span>— contribuição mensal ou única</span>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Pagamento seguro hospedado pela Stripe” says that Stripe hosts the payment itself. The English identifies the secure checkout as what Stripe hosts.",
+   "fix": "Página segura de pagamento hospedada pela Stripe, que envia o seu recibo. Uma contribuição mensal pode ser interrompida a qualquer momento."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“on-chain” is left untranslated and unexplained in the heading. It identifies which Bitcoin payment option this is, and the glossary specifies “na cadeia”.",
+   "fix": "Bitcoin <span>— na cadeia (blockchain)</span>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Lightning” is unexplained at its first use in the page body. The gloss in the separate description does not help readers who encounter the payment options directly on the page.",
+   "fix": "Bitcoin <span>— Lightning (rede para pagamentos rápidos em bitcoin)</span>"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Não há associação” can be read as saying that no association exists or that there is no affiliation. The English says that contributors are not given membership or special access.",
+   "fix": "Replace “Não há associação nem acesso especial.” with “As contribuições não dão direito a se tornar membro nem a ter acesso especial.”"
+  }
+ ],
+ "could_not_verify": [
+  "The exact currency charged for the card amounts in segments 8 and 10: the English uses only “$”, with no currency code or checkout details in the supplied material."
+ ],
+ "responses": {
+  "F1": "rejected: \"Sem associação nem acesso especial\" mirrors the English \"No membership or special access\" and sits in a description close to the 160 limit; the longer wording would break it.",
+  "F2": "rejected: \"Cartão — mensal ou único\" mirrors \"Card — monthly or one-time\"; the dash and the nearby text make clear it is about the contribution. Wording preference.",
+  "F3": "rejected: \"Pagamento seguro hospedado pela Stripe\" mirrors \"Secure checkout hosted by Stripe\"; the next sentence is about the monthly contribution and the claims are unchanged.",
+  "F4": "rejected: \"on-chain\" is kept in the label as in the English \"on-chain\" and other pages; wording preference, no claim affected.",
+  "F5": "rejected: \"Lightning\" is glossed in the description and in the page's payments text; the body line mirrors the English \"Pay instantly using a Lightning wallet\".",
+  "F6": "rejected: \"Não há associação nem acesso especial\" mirrors \"No membership or special access is provided\"; the sentence before is about supporting research, so the meaning is clear."
+ }
+}

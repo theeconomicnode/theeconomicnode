@@ -1,0 +1,102 @@
+{
+ "page": "/contact/",
+ "lang": "es",
+ "translation_sha256": "549c00e212c7b1c44f7416cf725d542056fdc4ab7fb892f0e46aaab623e195fe",
+ "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 51980,
+ "tokens_in": 12098,
+ "tokens_out": 2454,
+ "cost_usd": 0.0244,
+ "usage": {
+  "prompt_tokens": 12098,
+  "completion_tokens": 2454,
+  "total_tokens": 14552,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1886,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Solo después de aplicar las correcciones indicadas. La traducción debe conservar el alcance de las consultas de medios y de las propuestas de financiación, y dejar claras la vía para impugnar un hallazgo, la limitación sobre los datos que se publican y la opción de recibir estudios por correo electrónico.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "«Consultas de prensa» puede entenderse como una invitación limitada a la prensa escrita. «Media inquiries» abarca consultas de cualquier medio de comunicación.",
+   "fix": "consultas de medios de comunicación"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 12,
+   "problem": "«Utilice en su lugar impugnar nuestra investigación» no identifica con claridad qué debe utilizar el lector. El original remite a una vía distinta del contacto general para que se publique una respuesta a la objeción.",
+   "fix": "Si cree que un hallazgo es erróneo, use en su lugar la página para <a href=\"/challenge/\">impugnar nuestra investigación</a>, de modo que se publique una respuesta a su objeción."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Becas» puede leerse como ayudas concedidas a personas. «Grants» también abarca subvenciones para proyectos de investigación.",
+   "fix": "Propuestas de apoyo sin restricciones a la investigación, financiación institucional y subvenciones."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 15,
+   "problem": "«Consultas de prensa» puede dar a entender que la sección se dirige solo a la prensa escrita, mientras que «Media inquiries» incluye a otros medios.",
+   "fix": "Consultas de medios de comunicación"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 21,
+   "problem": "«Publicamos solo agregados» no deja claro para un lector general que se publican únicamente datos resumidos en conjunto, no datos individuales.",
+   "fix": "Solo publicamos datos agregados."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 23,
+   "problem": "«Por correo» puede referirse al correo postal, un canal que el original no ofrece. «By email» especifica el correo electrónico.",
+   "fix": "por correo electrónico o RSS"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: meaning preserved; 'consultas de prensa' is the English 'media inquiries'; wording preference",
+  "F2": "rejected: meaning preserved; challenge route is linked in the segment; wording preference",
+  "F4": "rejected: repeat of F1; meaning preserved",
+  "F5": "rejected: meaning preserved; 'agregados' is the English 'aggregates'",
+  "F6": "rejected: meaning preserved; 'correo' with RSS and the subscribe link reads as email; wording preference",
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "238ad62f3cca5c0958fac2e88f5464c7cb394d53c5c65a69d23ddfab8a77af79",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    14
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "36ebe82db5fde722e6740d15b24b6a7dccc8c1812746ba54ef981401ed1177fc",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
+}
