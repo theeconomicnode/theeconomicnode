@@ -520,12 +520,13 @@ class TestEnglishFreeze(unittest.TestCase):
         self.assertEqual(translate.frozen_pages([], {'x': [('/research/a/', 'es')]}), [])
 
 class TestEnglishWindow(unittest.TestCase):
-    """Dec 20, 2026 Monday window; lifted Dec 23, 2026 (WINDOW_DAY = None)."""
-    def test_open_any_day_since_dec_23(self):
+    """Dec 20, 2026 Monday window; lifted Dec 23, 2026; restored Dec 27, 2026 (WINDOW_DAY = 0)."""
+    def test_default_is_monday_only_since_dec_27(self):
         import datetime, zoneinfo, translate
         ny = zoneinfo.ZoneInfo('America/New_York')
+        self.assertEqual(translate.WINDOW_DAY, 0)
         self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 21, 9, tzinfo=ny)), (True, 'Monday'))
-        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (True, 'Tuesday'))
+        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (False, 'Tuesday'))
 
     def test_monday_only_when_configured(self):
         import datetime, zoneinfo, translate
