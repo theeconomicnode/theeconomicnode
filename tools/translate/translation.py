@@ -200,7 +200,11 @@ KEEP_SLOT = re.compile(r'<div data-tr-keep="(\d+)"></div>')
 SITE_PAGES = ('/research/', '/about/', '/subscribe/', '/reading-paths/', '/glossary/',
               '/methods/', '/methods/measures/', '/methods/timestamps/', '/data/', '/independence/', '/challenge/',
               '/contact/', '/privacy/', '/terms/', '/licence/', '/media-kit/', '/support/', '/podcast/', '/ai/', '/verify/',
-              '/research/open-questions/', '/research/extraction/')
+              '/research/extraction/',
+              # Work With Us and its three sample reports (founder, Dec 26, 2026: "we want all pages always translated").
+              # The footer link to it stays English-only (build.py footer): a new footer item would add a segment to every
+              # translated page; translated Contact and Independence link to it, and localize_links follows once it is live.
+              '/work-with-us/', '/work-with-us/sample-focused/', '/work-with-us/sample-standard/', '/work-with-us/sample-complex/')
 
 def _question_pages():
     """/questions/ and one answer page per entry of questions.json (founder, Dec 23, 2026: every new page goes into the

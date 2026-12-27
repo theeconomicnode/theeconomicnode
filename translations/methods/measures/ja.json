@@ -1316,6 +1316,86 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
    "tr": "使用している研究：<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>［ビットコインでは、少額のコインが価値よりはるかに多くの手数料を負担している］"
+  },
+  {
+   "kind": "text",
+   "en": "Share of coins costing more to add than they hold",
+   "tr": "加えるコストがコインの持つ価値を上回るコインの割合"
+  },
+  {
+   "kind": "text",
+   "en": "<code>share-of-coins-costing-more-than-they-hold</code> · version 1, December 24, 2026 · share of coins",
+   "tr": "<code>share-of-coins-costing-more-than-they-hold</code> · バージョン1、2026年12月24日 · コインの割合"
+  },
+  {
+   "kind": "text",
+   "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
+   "tr": "署名の種類と手数料率ごとに、その種類の入力を一つトランザクションに加える手数料（手数料率に入力の仮想サイズを掛けたもの）以下の価値しかないコインの割合です。あるブロックでの未使用出力の集合から数え、各コインは一つの固定手数料率で評価します。あわせて、それらのコインが持つビットコイン全体に対する割合と、すべてのコインをTaprootまたはそれぞれの現在の種類で評価した場合と比べて新たにその線を超えるコインの割合も示します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)",
+   "tr": "<b>計算式：</b> 割合(方式, 手数料率) = 価値 &lt;= 手数料率 x 入力の仮想サイズ となるコインの数 / スナップショット時点のコインの数（金額帯の中のコインは対数目盛で均等に配置）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> All coins (unspent outputs, zero-value ones included) at the snapshot block",
+   "tr": "<b>分母：</b> スナップショットのブロックにあるすべてのコイン（未使用出力。価値がゼロのものを含む）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> The unspent-output set at block 979,536 (December 10, 2026) and block 980,538; seven signature types; fee rates of 1, 5, 20 and 100 sats per unit of size.",
+   "tr": "<b>対象範囲：</b> ブロック979,536（2026年12月10日）とブロック980,538の未使用出力の集合。七つの署名の種類。手数料率はサイズ単位あたり1、5、20、100 sats。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
+   "tr": "<b>限界：</b> 入力を一つ増やす限界コストであり、コインを単独で使うコストではありません。手数料は一つの固定価格です。署名サイズは草案の値で、使用時の構成は仮定です。コインは所有者ではありません。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known sensitivities:</b>",
+   "tr": "<b>既知の感度：</b>"
+  },
+  {
+   "kind": "text",
+   "en": "input sizes counted literally (Amendment 1)",
+   "tr": "入力サイズを文字どおりに数える（修正1）"
+  },
+  {
+   "kind": "text",
+   "en": "a second coin set 1,002 blocks later",
+   "tr": "1,002ブロック後の二つ目のコイン集合"
+  },
+  {
+   "kind": "text",
+   "en": "exact counts at the cutoffs",
+   "tr": "しきい値での正確な件数"
+  },
+  {
+   "kind": "text",
+   "en": "own-type baseline",
+   "tr": "自身の種類での基準値"
+  },
+  {
+   "kind": "text",
+   "en": "fee rate",
+   "tr": "手数料率"
+  },
+  {
+   "kind": "text",
+   "en": "coins of 1,000 sats or more only",
+   "tr": "1,000 sats以上のコインのみ"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "<b>導入した研究：</b> <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>［新しいビットコインの署名は、小さなコインが持つ価値より高くつくのか？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
+   "tr": "使用している研究： <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>［新しいビットコインの署名は、小さなコインが持つ価値より高くつくのか？］"
   }
  ]
 }

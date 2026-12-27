@@ -1,51 +1,59 @@
 {
  "post": "2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-short-finding",
- "post_sha256": "655c3785ba6d0483d1e69418b1ad2304326b15038321857258afc1e2cec9ca9e",
+ "post_sha256": "f12359bef3a8c137d85645eabea9131feb7cd8969533114f9d55a919f1dd2965",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-23",
+ "date": "2026-12-26",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "7dbd6bc2bfae0bd8947a2640457223e1c9441258f68f3321e891e42eaf98bb84",
+ "source_sha256": "5a1059d441a59f1e13fe39e0ef726a58a5c13e6d4e543dd2bdeff89f2d7b1ee5",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0146,
+ "reviewed_with": 1,
+ "cost_usd": 0.0428,
  "usage": {
-  "prompt_tokens": 24814,
-  "completion_tokens": 6757,
-  "total_tokens": 31571,
+  "prompt_tokens": 22415,
+  "completion_tokens": 4076,
+  "total_tokens": 26491,
   "prompt_tokens_details": {
    "cached_tokens": 0,
-   "cache_write_tokens": 9478,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5584,
+   "reasoning_tokens": 3763,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding is supported. The title and description need clearer context for a newcomer.",
+ "verdict": "No critical finding. The title, chart alt text and explanation of fees need attention.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "youtube part 1",
-   "problem": "“Paid in fees” does not say what the fees are for.",
-   "fix": "Use “paid in fees for moving bitcoin.”"
+   "where": "YouTube video title",
+   "problem": "“Small coins carry far more fees than value” reads as a present-tense general rule and does not make clear that the comparison is between shares.",
+   "fix": "On Bitcoin in 2025, small coins carried a far bigger slice of fees than of value."
   },
   {
    "id": "F2",
    "severity": "major",
+   "rule": 5,
+   "where": "YouTube video alt",
+   "problem": "The alt text mentions the study’s “key chart” but does not describe what it compares or give its period.",
+   "fix": "Hold the post."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
    "rule": 8,
-   "where": "video title",
-   "problem": "“Small coins carry far more fees than value” does not clearly compare shares, and its present tense leaves the period unstated.",
-   "fix": "Use “In 2025, small bitcoin coins had a bigger share of fees than of bitcoin.”"
+   "where": "YouTube part 1",
+   "problem": "“Bitcoin paid in fees” does not explain what the fees are for.",
+   "fix": "Change to “bitcoin paid in fees for recording transactions.”"
   }
  ],
  "could_not_verify": [
-  "The exact narration, subtitles and chart as displayed are not provided, so their wording and visual source, units and dates cannot be checked."
+  "Whether the narration uses published sentences as stated, or whether the chart’s source, units and dates remain visible in the video; the video itself was not provided."
  ],
  "responses": {}
 }
