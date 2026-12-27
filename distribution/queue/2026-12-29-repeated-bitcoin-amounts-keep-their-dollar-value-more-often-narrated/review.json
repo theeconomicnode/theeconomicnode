@@ -1,53 +1,67 @@
 {
  "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-narrated",
- "post_sha256": "c68f7deb7aa9d8c9a99b290cc7df65081a35d7f6ee6d8088e1631848db4d3604",
+ "post_sha256": "e5b3d572bf6dffc5f47c45aee28eed1c60046557071cca77cdb8ba6a567cb99f",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-22",
+ "date": "2026-12-27",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "4d7df411932ad24ee3389fc0bec3a47034e6bad82bbf602c55162098a9e2eb8f",
+ "source_sha256": "49d85733d5626d9f01d41491644c5ebef19df26df2255258142b6caf8c71368d",
  "source_sent": true,
  "reviewed_with": 2,
- "cost_usd": 0.0141,
+ "cost_usd": 0.0138,
  "usage": {
-  "prompt_tokens": 27847,
-  "completion_tokens": 5696,
-  "total_tokens": 33543,
+  "prompt_tokens": 27950,
+  "completion_tokens": 5425,
+  "total_tokens": 33375,
   "prompt_tokens_details": {
-   "cached_tokens": 9396,
+   "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4805,
+   "reasoning_tokens": 4445,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Revise the Bitcoin-address wording for newcomers before publication. The description's finding and limitation otherwise match the page.",
+ "verdict": "The description’s finding is supported. Clarify the comparison periods and the unfamiliar term before publication.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
+   "severity": "major",
    "rule": 8,
-   "where": "YouTube part 1 and video title",
-   "problem": "“the same Bitcoin address” and “An address gets bitcoin twice” use a Bitcoin-specific term without explaining that it is a code bitcoin is sent to. A newcomer could read “address” as a physical location.",
-   "fix": "In the finding, say “amounts recorded for the same code bitcoin is sent to.” For the title, use: “Bitcoin sent twice to the same code: do the dollar values match?”"
+   "where": "YouTube part 1",
+   "problem": "“More often in recent years than early on” does not name the periods being compared.",
+   "fix": "Replace “in recent years than early on” with “in 2024–26 than in 2011–15.”"
   },
   {
    "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“An address” is unexplained Bitcoin terminology for the intended newcomer.",
+   "fix": "Replace “an address gets bitcoin twice” with “bitcoin is sent twice to the same code.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“An address gets bitcoin twice” leaves the Bitcoin meaning of “address” unexplained in the standalone title.",
+   "fix": "Bitcoin sent twice to the same code: do the dollar values match?"
+  },
+  {
+   "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "YouTube part 1",
-   "problem": "“When bitcoin's price swings, do repeated bitcoin amounts keep their dollar value or their bitcoin amount?” opens with a research question rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Open: “If you pay a bill set in another currency, the amount you send moves with the exchange rate while the bill stays put.”"
+   "problem": "“Say an address gets bitcoin twice” is an example, but not an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “A bill set in another currency can stay put when the exchange rate moves.”"
   }
  ],
  "could_not_verify": [
-  "Whether the narration is verbatim, uses Phonon, and matches the stated duration and chapters; the video is not supplied.",
-  "Whether the chart as shown in the video retains its source, units, date range and caption.",
-  "Whether the podcast contains the full study."
+  "The rendered video is not supplied, so the narration, subtitles, cards and chart presentation cannot be checked."
  ],
  "responses": {}
 }
