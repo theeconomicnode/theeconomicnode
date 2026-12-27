@@ -25,8 +25,8 @@
   "chart": "size-and-price.svg"
  },
  "counterargument": "A reader might object: \"A fee is charged by size, so of course a few very large transactions pay most of it. This is just arithmetic.\"",
- "finding_type": "confirmed (sampling validation on the same period; all scored claims passed)",
- "outcome": "Confirmed, as a sampling validation",
+ "finding_type": "sampling validation passed (same period; all scored claims passed)",
+ "outcome": "Sampling validation passed",
  "unit": "Transactions (non-coinbase) and calendar days, by fee, size and fee rate",
  "population": "The 99-in-100 held-out part of every non-coinbase transaction of 2016 to December 17, 2025 (1,171,884,612 transactions); a full count of that part, not a sample",
  "period": "2016-01-01 to 2025-12-17 (2025 has 351 days)",
@@ -133,7 +133,7 @@
   },
   {
    "id": "fc-which-kinds",
-   "text": "What kinds of transactions are the biggest fee payers in each era of Bitcoin?",
+   "text": "What kinds of transactions are the highest-fee transactions in each era of Bitcoin?",
    "origin": {
     "type": "measurement_limit",
     "note": "The type-mix output could be computed for only 20 of 45 pairs of years because the inscription type does not exist before 2021."
@@ -393,7 +393,7 @@
    "C2b fee-rate tail: passed",
    "C4a days: passed",
    "C3, C4b, C5: descriptive, no pass or fail",
-   "Outcome: confirmed, as a sampling validation on the same period"
+   "Outcome: sampling validation passed, on the same period"
   ],
   "main_threat": "The test is on the same years as the exploration, not a new period; transactions are not people"
  },
