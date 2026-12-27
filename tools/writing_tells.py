@@ -110,7 +110,7 @@ def check_text(text):
                 out.append(('FAIL', 'flip', (sents[i - 1][-40:] + ' ' + s).strip(),
                             'a full sentence then a verbless scrap that amends it: say what it is and stop'))
             # "It's not X." then "It's Y." as two sentences
-            if i and re.match(r"(?:It|This|That)(?:'s| is)\b", s) and re.match(r"(?:It|This|That)(?:\s+(?:isn't|is not|is no)|'s not|\s+is\s+not)\b", sents[i - 1]):
+            if i and re.match(r"(?:It|This|That)(?:'s|\s+is)\b(?!\s+not\b)", s) and re.match(r"(?:It|This|That)(?:\s+(?:isn't|is not|is no)|'s not|\s+is\s+not)\b", sents[i - 1]):
                 out.append(('FAIL', 'flip', (sents[i - 1][-50:] + ' ' + s[:40]).strip(), 'the "It\'s not X. It\'s Y." flip: say what it is and stop'))
         # a closing sentence that restates the one above it: cut it (the "explains what the sentence above already showed" test)
         if len(sents) >= 3 and restates(sents[-2], sents[-1]):

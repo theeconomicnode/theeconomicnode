@@ -20,6 +20,9 @@ class WritingTells(unittest.TestCase):
         self.assertIn('flip', rules("The study measured tools and procedures. Not findings.", 'FAIL'))
         self.assertEqual(len(wt.sentences("The U.S. Treasury sold bonds. Fig. 3 shows fees.")), 2)
 
+    def test_list_of_negations_is_fine(self):
+        self.assertFalse(rules("It is not an audit or a rating. It is not investment advice.", 'FAIL'))
+
     def test_plain_contrast_is_fine(self):
         self.assertFalse(rules("Fees rose, but not because of block size.", 'FAIL'))
         self.assertFalse(rules("Is the drop just older coins? Not settled.", 'FAIL'))
