@@ -189,6 +189,47 @@ def changed_since(ref):
         if name.endswith('.json') and name[:-5] in T.LANGS: out.add((d, name[:-5]))
     return out
 
+SETTLE_MAX_HOLD_H = 72   # a page is never held longer than this, however often its English keeps changing
+
+def english_change_times(path, lang, limit=40):
+    """Author times (newest first) of the commits that changed the English of this page's translation file: the segment
+    English text (source_sha), not fixes to the translation or review, rebases or amends. None if git cannot say."""
+    f = T.tfile(path, lang)
+    r = subprocess.run(['git', 'log', f'-{limit}', '--format=%H %at', '--', f], cwd=T.ROOT, capture_output=True, text=True)
+    if r.returncode: return None
+    commits = [l.split() for l in r.stdout.splitlines() if l.strip()]
+    rel = os.path.relpath(f, T.ROOT).replace(os.sep, '/')
+    shas = []
+    for h, _ in commits:
+        b = subprocess.run(['git', 'show', f'{h}:{rel}'], cwd=T.ROOT, capture_output=True, text=True)
+        try: shas.append(source_sha(json.loads(b.stdout)) if b.returncode == 0 else None)
+        except (ValueError, KeyError, TypeError): shas.append(None)
+    out = []
+    for i, (h, at) in enumerate(commits):
+        older = shas[i + 1] if i + 1 < len(shas) else None
+        if shas[i] != older: out.append(int(at))
+    return out
+
+def settled(path, lang, hours, now=None):
+    """True when the English of this page has been unchanged for `hours` hours, judged from the commit history of its
+    translation file by the time its English text last changed (founder rule, Dec 27, 2026, cost: the nightly batch sends
+    a page only once its English has settled, so a page edited three or four times in a day is reviewed once). Fixes to the
+    translation or review, rebases and amends do not restart the wait. A page whose English keeps changing is never held
+    longer than SETTLE_MAX_HOLD_H hours from the start of the chain of edits, so it cannot be skipped forever.
+    hours = 0 disables the rule (manual urgent submit). If git cannot say, the page is sent and a warning is printed."""
+    if hours <= 0: return True
+    times = english_change_times(path, lang)
+    if times is None:
+        print(f'Warning: git history unreadable for {T.tr_path(path, lang)}; settle rule skipped for it.'); return True
+    if not times: return True
+    now = time.time() if now is None else now
+    if now - times[0] >= hours * 3600: return True
+    start = times[0]                       # start of the chain of edits, each less than `hours` after the one before
+    for t in times[1:]:
+        if start - t >= hours * 3600: break
+        start = t
+    return now - start >= SETTLE_MAX_HOLD_H * 3600
+
 def pending(build_first=True):
     """Translations waiting for a review: [(path, doc, lang)]."""
     if build_first:
@@ -253,6 +294,11 @@ def submit(a, key):
         skip = [(p, l) for p, _, l in work if (os.path.relpath(os.path.dirname(T.tfile(p, l)), T.TDIR), l) not in mine]
         for p, l in skip: print(f'Left to its own pull request (unchanged here): {T.tr_path(p, l)}')
         work = [w for w in work if (w[0], w[2]) not in skip]
+    settle = getattr(a, 'settle_hours', 0) or 0
+    if not (0 <= settle < float('inf')): sys.exit('--settle-hours must be a finite number, 0 or more')
+    held = [(p, l) for p, _, l in work if not settled(p, l, settle)]
+    for p, l in held: print(f'Held for a later night (English changed in the last {settle:g} hours): {T.tr_path(p, l)}')
+    work = [w for w in work if (w[0], w[2]) not in held]
     for path, doc, lang in work:
         user, t = bundle(path, doc, lang)
         done = rounds_done(path, lang, t)
@@ -272,6 +318,8 @@ def submit(a, key):
     if getattr(a, 'changed_since', None):
         dwork = [w for w in dwork if (os.path.relpath(os.path.dirname(T.tfile(w[0], w[2])), T.TDIR), w[2]) in mine]
     for path, doc, lang, nums, done in dwork:
+        if not settled(path, lang, settle):
+            print(f'Held for a later night (English changed in the last {settle:g} hours): {T.tr_path(path, lang)} (minimal-diff review)'); continue
         if done >= MAX_ROUNDS and not a.extra_round:
             print(f'Not sent: {T.tr_path(path, lang)} has had {done} minimal-diff reviews (limit {MAX_ROUNDS}); decline the findings with reasons.'); continue
         user, t, rows = bundle_delta(path, doc, lang, nums)
@@ -387,6 +435,7 @@ def main():
     ap.add_argument('--changed-since', metavar='REF', help='submit only translations this branch changes against REF (CI: origin/main)')
     ap.add_argument('--full-round', action='store_true', help='send the whole page in round 2-3 instead of only its flagged and edited segments')
     ap.add_argument('--extra-round', action='store_true', help=f'allow one review beyond {MAX_ROUNDS} rounds (only for a critical fix)')
+    ap.add_argument('--settle-hours', type=float, default=0, help='send a page only when its English (translation file) has been unchanged this long; the nightly run uses 20, a manual urgent submit 0')
     ap.add_argument('--direct', action='store_true', help='send the requests now at full price instead of as a batch')
     ap.add_argument('--max-usd', type=float, help='with --direct: stop sending when the reviews written cost this much (default 60)')
     a = ap.parse_args()
