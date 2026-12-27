@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-thread",
+ "post_sha256": "cd9b9d865b73514f21a5e591399ea0d3865e7483ea9e92e5ae4c44caa767d052",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "e03b5c8e9cf8cec98ac55634e1424db6602ace2b10f43de159b16b287cbd0d41",
+ "source_sent": true,
+ "reviewed_with": 8,
+ "cost_usd": 0.0074,
+ "usage": {
+  "prompt_tokens": 29110,
+  "completion_tokens": 6035,
+  "total_tokens": 35145,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3531,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The thread’s findings and limits are supported. Part 2 needs newcomer context on its own.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Miners” and “transactions” are unexplained when this part is read alone.",
+   "fix": "Use: “From 2013 to 2025, the bitcoin moving for each bitcoin paid to miners, who add to Bitcoin’s public record, did not climb steadily. The 2020–24 period was above 2024–25, and that depends on very large transfers.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“Bitcoin’s miners” is unexplained when this part is read alone.",
+   "fix": "Use: “Bitcoin’s miners, who add to its public record”."
+  }
+ ],
+ "could_not_verify": [
+  "The chart image itself was not supplied, so its source line, labels and visual presentation cannot be checked from the alt text alone."
+ ],
+ "responses": {}
+}

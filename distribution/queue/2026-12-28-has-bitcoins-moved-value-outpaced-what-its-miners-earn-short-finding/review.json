@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-short-finding",
+ "post_sha256": "bb90651d42aeac8a376ba8465c69151f0fe9ad379fdf1def99867b49b36568de",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "e03b5c8e9cf8cec98ac55634e1424db6602ace2b10f43de159b16b287cbd0d41",
+ "source_sent": true,
+ "reviewed_with": 8,
+ "cost_usd": 0.0074,
+ "usage": {
+  "prompt_tokens": 29110,
+  "completion_tokens": 6035,
+  "total_tokens": 35145,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3531,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold for the unsupported present-day claim. The finding is supported for 2024–25, not for the posting date.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "YouTube description, part 1",
+   "problem": "“More bitcoin now moves” presents the 2024–25 result as current, although the data end on December 17, 2025.",
+   "fix": "Replace the opening with: “On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to Bitcoin’s miners, up from 38 in 2013–16.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“Has the bitcoin moved outgrown its record-keepers’ pay?” does not name the comparison period.",
+   "fix": "Use: “Has bitcoin moved outgrown the pay for recording transactions since 2013?”"
+  }
+ ],
+ "could_not_verify": [
+  "The full narration and chart image were not supplied, so their exact contents and the chart’s source line and labels cannot be checked."
+ ],
+ "responses": {}
+}
