@@ -119,7 +119,7 @@ def build():
     p = []
     p.append('<!--{"title":"Our track record","description":"The expectations we froze before testing, what happened, and whether the data had been explored first. Misses are listed like hits.","path":"/track-record/","nav":"methods","seo_title":"Our Bitcoin research track record | The Economic Node"}-->')
     p.append('<h1>Our track record</h1>')
-    p.append('<p class="lede">We record research expectations and scoring rules in frozen files. Where the data had already been explored, or a file was frozen or stamped after a run, we say so. This page lists the expectations we scored and what happened.</p>')
+    p.append('<p class="lede">We lock our predictions before we test them. This page lists each prediction, whether it held up, and whether we had peeked at the data first. Misses are listed like hits.</p>')
     p.append('<p class="tr-sum"><b>So far: {} expectations from {} studies. {} held up, {} did not hold, {} are not settled.</b></p>'.format(
         total, nstudies, n['held'], n['missed'], n['unsettled']))
     p.append('<p><b>Not every line is a test on data we had not examined.</b> Some expectations were written after we had already explored the same data, and some Bitcoin stamps came after the run. The heading above each group says which. The split below shows the counts by kind of test.</p>')
