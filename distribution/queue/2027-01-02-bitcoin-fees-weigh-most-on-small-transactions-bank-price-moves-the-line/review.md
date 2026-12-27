@@ -1,12 +1,12 @@
 # Outside review of 2027-01-02-bitcoin-fees-weigh-most-on-small-transactions-bank-price-moves-the-line
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-27, about $0.01 (one call shared by 6 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-27, about $0.03 (one call shared by 2 posts on the same source).
 
-Hold the text: the study identifies a possible price effect but does not establish how much it contributed to the disagreement.
+The price explanation is supported, but the post leaves the study’s comparison unclear. The chart alt text also needs dates.
 
 ## Findings
 
-- **F1** (critical, rule 3, Bluesky, Nostr and X, part 1): “That is one reason our dollar count and our bitcoin count of small ones disagreed” states the price effect as an established reason. The study says a price rise can move transactions between dollar groups, but cannot say how much of the split came from price.  
-  Fix: Use: “When bitcoin's price rises, an unchanged transaction can stop counting as small in dollars. After two fee surges, small transactions lost ground to large ones in dollars, but gained in bitcoin. The study cannot say how much came from price or fees.”
-- **F2** (major, rule 5, Bluesky and Nostr, part 1 image alt): “Two Bitcoin fee surges” does not identify the periods shown in the chart.  
-  Fix: Use: “Bar chart: a year after the 2020–21 and 2023–24 Bitcoin fee surges, small transactions were rarer next to large ones in dollars, but more common in bitcoin, compared with just before.”
+- **F1** (major, rule 8, Bluesky, Nostr and X, part 1): “Our dollar count and our bitcoin count of small ones” and “their gap” do not say what the study found: the counts moved in opposite directions relative to large transactions after two fee surges.  
+  Fix: A higher bitcoin price can lift an unchanged transaction out of the small dollar group. After two fee surges, small transactions lost ground to large ones in dollars but gained in bitcoin. We cannot say how much of the gap came from price.
+- **F2** (major, rule 8, Bluesky and Nostr, part 1 image alt text): “Each of two Bitcoin fee surges” does not identify when the surges occurred, and “a year later” leaves the comparison period unstated.  
+  Fix: Bar chart comparing small Bitcoin transactions with large ones a year after the 2020 and 2023 fee surges, against just before. Small transactions lost ground in dollars but gained in bitcoin. Source: The Economic Node.
