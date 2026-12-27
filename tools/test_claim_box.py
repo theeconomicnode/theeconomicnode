@@ -10,9 +10,9 @@ ON = {'claim_box': {'enabled': True, 'counts': False, 'studies': SLUGS}}
 
 
 class Box(unittest.TestCase):
-    def test_site_json_is_off_by_default(self):
+    def test_site_json_counts_stay_off_until_the_privacy_line(self):
         s = json.load(open(os.path.join(ROOT, 'site.json'), encoding='utf-8'))['claim_box']
-        self.assertIs(s['enabled'], False); self.assertIs(s['counts'], False)
+        self.assertIs(s['counts'], False)   # the box itself is on (founder, Dec 27); taps are counted only once the Privacy page says so
         self.assertEqual(sorted(s['studies']), SLUGS); self.assertEqual(len(SLUGS), 3)
 
     def test_off_changes_nothing(self):
