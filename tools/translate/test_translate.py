@@ -1,6 +1,6 @@
 """Tests for the translation tools (no network). Run: python3 -m unittest tools/translate/test_translate.py -v
 All pages and reviews here are synthetic test fixtures written to a temporary folder; none is a real review."""
-import json, os, re, sys, tempfile, unittest
+import json, os, re, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 
@@ -538,6 +538,26 @@ class TestEnglishWindow(unittest.TestCase):
             self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 20, 23, 30, tzinfo=ny)), (False, 'Sunday'))
             self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 21, 9, tzinfo=ny)), (True, 'Monday'))
         finally: translate.WINDOW_DAY = old
+
+class TestNewStudyReleaseSkipsWindow(unittest.TestCase):
+    """Dec 27, 2026: a release (new study) changes generated index pages on any day; the Monday window must not fail it."""
+    def run_git(self, cwd, *a): subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True)
+    def test_adds_new_study(self):
+        import translate
+        d = tempfile.mkdtemp(); self.run_git(d, 'init', '-q'); self.run_git(d, 'config', 'user.email', 'a@b.c'); self.run_git(d, 'config', 'user.name', 'a')
+        w = lambda p, t: (os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True), open(os.path.join(d, p), 'w').write(t))
+        w('studies.json', json.dumps({'studies': [{'slug': 'a', 'published': True}, {'slug': 'b', 'published': False}]}))
+        w('studies/a/index.html', 'x'); self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'base'); self.run_git(d, 'branch', 'base')
+        old = translate.T.ROOT; translate.T.ROOT = d
+        try:
+            self.run_git(d, 'checkout', '-qb', 'edit'); w('content/x.html', 'y'); self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'edit')
+            self.assertFalse(translate.adds_new_study('base'))                         # an English edit is not a release
+            self.run_git(d, 'checkout', '-q', 'base'); self.run_git(d, 'checkout', '-qb', 'rel1'); w('studies/c/index.html', 'z')
+            self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'rel'); self.assertTrue(translate.adds_new_study('base'))   # new study folder
+            self.run_git(d, 'checkout', '-q', 'base'); self.run_git(d, 'checkout', '-qb', 'rel2')
+            w('studies.json', json.dumps({'studies': [{'slug': 'a', 'published': True}, {'slug': 'b', 'published': True}]}))
+            self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'publish b'); self.assertTrue(translate.adds_new_study('base'))   # booked study goes live
+        finally: translate.T.ROOT = old
 
 class TestFlaggedScope(Base):
     """Dec 20, 2026: a round 2-3 review sends only the segments the last review flagged or that were edited since."""
