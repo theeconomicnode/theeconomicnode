@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="From 2016 to 2025, the tenth of Bitcoin transactions that paid the most fees paid 47% to 76% of each year&#x27;s fees. A few days paid a large share in some years.">
+<title>Is most of Bitcoin&#x27;s fee money paid by a few transactions?</title>
+<style>
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--soft:light-dark(#f6f5f2,#202020);--line:light-dark(#e3e1dc,#333);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#5f5f5f,#a8a8a8);--ink3:light-dark(#707070,#8d8d8d);--acc:light-dark(#1f5fae,#7fb2f0);--usd:light-dark(#257de0,#338ced);--btc:light-dark(#f47230,#e76624);
+--serif:"Source Serif 4","Iowan Old Style",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+/* type scale (desktop; mobile overrides below) */
+--t-h1:44px;--t-lede:21px;--t-h2:24px;--t-h3:17px;--t-body:17px;--t-small:15px;--t-label:12.5px}
+@media (max-width:600px){:root{--t-h1:32px;--t-lede:19px;--t-h2:21px;--t-body:16.5px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.65 var(--sans);overflow-x:clip;display:flex;flex-direction:column;min-height:100vh;-webkit-text-size-adjust:100%;font-feature-settings:"cv11"}
+.serif,h1,h2,.lede{font-family:var(--serif)}
+code,kbd,samp,.mono{font-family:var(--mono);font-size:.9em}
+a{color:var(--acc);text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--bg);color:var(--acc);padding:8px 14px;border:1px solid var(--line);border-radius:6px;z-index:10}
+.skip:focus{top:12px}
+.site{border-top:3px solid #f7931a;border-bottom:1px solid var(--line)}
+.site .in{max-width:880px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px}
+.brand{font:650 19px/1.2 var(--serif);color:light-dark(#4d4d4d,#c9c9c9);text-decoration:none;letter-spacing:-.005em}
+.brand span{color:#f7931a}
+.site nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:2px 0}
+.site nav a:hover,.site nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px}
+@media (max-width:600px){.site nav{margin-left:0;width:100%;justify-content:space-between;gap:12px}}
+main{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:var(--t-h1);font-weight:600;line-height:1.12;letter-spacing:-.012em;margin:4px 0 16px;text-wrap:balance}
+h2{font-size:var(--t-h2);font-weight:600;line-height:1.25;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:var(--t-h3);font-weight:600;line-height:1.35;margin:22px 0 4px}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink);margin:0 0 22px}
+p,ul,ol,dl{margin:0 0 14px}
+.note{background:var(--soft);border-radius:10px;padding:14px 18px;margin:20px 0;font-size:var(--t-small)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.btn{display:inline-block;font-size:15px;font-weight:550;padding:9px 18px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);text-decoration:none;border:1px solid var(--acc)}
+.btn.alt{background:none;color:var(--acc)}
+.btn:hover{text-decoration:underline}
+.status{border-left:3px solid var(--acc);background:var(--soft);padding:14px 20px;margin:0 0 8px;border-radius:0 10px 10px 0;font-size:var(--t-small)}
+.status p{margin:0}
+.status .head{font-weight:600;font-size:16px;margin:2px 0 4px}
+.label{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;font-size:var(--t-small);color:var(--ink2);line-height:1.5}
+ol.steps{padding-left:22px}ol.steps li{margin:7px 0}
+ul.includes li{margin:5px 0}
+ol.pillars{list-style:none;counter-reset:p;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 18px}
+ol.pillars li{counter-increment:p;border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:8px;padding:12px 14px;font-size:var(--t-small);line-height:1.5}
+ol.pillars li::before{content:counter(p,decimal-leading-zero);display:block;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;color:var(--ink3);margin-bottom:2px}
+ol.pillars b{display:block;margin-bottom:2px}ol.pillars span{color:var(--ink2)}
+ul.notes{padding-left:20px}ul.notes li{margin:8px 0}
+pre{font:14px/1.5 var(--mono);background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto}
+.email{font-size:20px;font-weight:550;margin:0 0 8px}
+dl.topics dt{font-weight:600;margin-top:16px}dl.topics dd{margin:2px 0 0}
+table{border-collapse:collapse;width:100%;font-size:var(--t-small)}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--ink3);font-size:14px;line-height:1.55;background:light-dark(#fbfaf8,#181818)}
+footer .in{max-width:880px;margin:0 auto;padding:36px 20px 40px;display:grid;grid-template-columns:1.3fr 2fr;gap:28px 40px}
+footer a{color:var(--ink2);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+footer p{margin:0}
+.fid .brand{font-size:17px}.fid p{margin-top:6px;max-width:30ch}
+.fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fcols .fh{font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.fcols ul{list-style:none;margin:0;padding:0}.fcols li{margin:4px 0}
+.fcols .social{margin-top:10px}
+.flegal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+footer .flegal a{color:var(--ink3);text-decoration:underline}
+@media (max-width:720px){footer .in{grid-template-columns:1fr}}
+@media (max-width:440px){.fcols{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.muted{color:var(--ink3)}
+form.subscribe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+form.subscribe label{width:100%;font-size:15px;color:var(--ink2)}
+form.subscribe input{flex:1 1 240px;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+form.subscribe button{font:inherit;padding:9px 18px;border:0;border-radius:8px;background:var(--acc);color:light-dark(#fff,#141414);cursor:pointer}
+/* Publication types (build.py CATS): one badge style each, used on the register, notes and pages. Restrained: no orange. */
+.badge{display:inline-block;font:600 11.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;vertical-align:.1em;white-space:nowrap}
+.b-study{background:var(--ink);color:var(--bg)}
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.b-methods-note{background:var(--soft);color:var(--ink2);border:1px solid var(--line);padding:3px 6px 2px}
+.kicker{margin:0 0 10px;font-size:var(--t-small)}.kicker .muted{margin:0 6px}
+dl.cats{display:grid;gap:8px;margin:0 0 8px;font-size:var(--t-small)}dl.cats div{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:baseline}
+dl.cats dt,dl.cats dd{margin:0}dl.cats dd{color:var(--ink2)}
+@media (max-width:440px){dl.cats div{grid-template-columns:1fr;gap:2px}}
+ul.pubs{list-style:none;padding:0}ul.pubs li{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}ul.pubs li:first-child{border-top:1px solid var(--line)}
+ul.pubs .muted{font-size:14px;margin-left:6px}a.pt{font:600 18px/1.35 var(--serif);text-decoration:none}a.pt:hover{text-decoration:underline}
+ul.pubs small,td small{color:var(--ink2);display:inline-block;line-height:1.5;margin-top:3px}
+/* Methods-note template (build.py note_page): type label under the lede, "About this note" block at the end. */
+.kind-note{border:1px solid var(--line);border-left:3px solid var(--ink3);background:var(--soft);border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 26px;font-size:var(--t-small)}
+.kind-note p{margin:0}
+.pubmeta{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.pubmeta h2{font-size:var(--t-h3);margin:18px 0 10px}
+.pubmeta dl{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;font-size:var(--t-small);margin:0}
+.pubmeta dt{color:var(--ink3);font-weight:600}.pubmeta dd{margin:0}
+@media (max-width:440px){.pubmeta dl{grid-template-columns:1fr}.pubmeta dd{margin-bottom:6px}}
+/* Homepage territories: five cards, three on the first row and two centred beneath (desktop); two per row with the
+   last centred (tablet); one per row (phone). */
+.grid.territories{grid-template-columns:repeat(6,1fr)}
+.territories .card{grid-column:span 2}
+.territories .card:nth-child(4){grid-column:2/span 2}
+@media (max-width:720px){.grid.territories{grid-template-columns:repeat(4,1fr)}
+  .territories .card:nth-child(4){grid-column:span 2}.territories .card:nth-child(5){grid-column:2/span 2}}
+@media (max-width:480px){.grid.territories{grid-template-columns:1fr}
+  .territories .card,.territories .card:nth-child(4),.territories .card:nth-child(5){grid-column:auto}}
+
+.layers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 30px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:var(--t-small)}
+.layers span{color:var(--ink3)}
+.layers a{text-decoration:none;font-weight:550}
+.layer-h{margin-top:64px;padding-top:14px;border-top:2px solid var(--ink)}
+.layer-h .label{display:block;margin-bottom:4px}
+.layer-h h2{margin-top:0}
+details.tech{margin:18px 0 6px;border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details.tech>summary{cursor:pointer;padding:12px 0;font-family:var(--sans);font-weight:600;font-size:var(--t-small)}
+details.tech>summary span{font-weight:400;color:var(--ink3);margin-left:6px}
+details.layer{margin-top:56px}
+details.layer>summary.layer-h{display:block;list-style:none;cursor:pointer;margin-top:0;font-family:var(--sans)}
+details.layer>summary::-webkit-details-marker{display:none}
+details.layer>summary .lt{display:block;font-size:1.35rem;font-weight:650;color:var(--ink);margin:2px 0 4px}
+details.layer>summary .lt::after{content:" +";color:var(--ink3);font-weight:400}
+details.layer[open]>summary .lt::after{content:" \2212"}
+details.layer>summary .ld{display:block;font-size:var(--t-small);color:var(--ink2);max-width:62ch;padding-bottom:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.outcome{font-family:var(--sans);font-size:var(--t-small);margin:14px 0 6px}
+.outcome .label{display:inline-block;margin-right:8px}
+.where-next{margin:48px 0 0;padding:18px 20px;background:var(--soft);border-radius:6px;font-family:var(--sans)}
+.where-next h2{font-size:1.1rem;margin:0 0 8px}
+.where-next ul{margin:0;padding-left:1.1em}
+.where-next li{margin:4px 0;font-size:var(--t-small)}
+.keys{background:var(--soft);border-radius:10px;padding:16px 20px;margin:22px 0}
+.keys h2{margin:0 0 8px;font:600 var(--t-label)/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.keys ul{margin:0;padding-left:20px}.keys li{margin:6px 0}
+figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12px;margin:28px 0}
+.ctitle{font:600 19px/1.3 var(--serif);margin:0 0 4px}
+.csub{font-size:var(--t-small);color:var(--ink2);margin:0 0 10px}
+.plot{position:relative;height:320px}.plot>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:560px){figure.fig{padding:14px 12px 10px;margin:22px -8px}.plot{height:380px}.bline{font-size:13px}.bline span{white-space:normal}}
+.read{font-size:var(--t-small);background:var(--soft);border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.src{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbtn{font:inherit;font-size:14px;min-height:38px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+.tbl{display:none;margin-top:10px}.tbl.on{display:block}
+.tbl td,.tbl th{text-align:right;font-variant-numeric:tabular-nums}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.bars{display:grid;gap:14px;margin:6px 0}
+.brow b{display:block;font-size:var(--t-small);margin-bottom:4px}
+.bline{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}
+.bline i{display:block;height:14px;border-radius:0 4px 4px 0}
+.bline span{white-space:nowrap;color:var(--ink2)}
+.qa{border-bottom:1px solid var(--line);padding:12px 0}.qa h3{margin:0}.qa p{margin:6px 0 0}
+.cite pre{white-space:pre-wrap}
+
+.b-research-note{border:1px solid var(--ink);color:var(--ink);padding:3px 6px 2px}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart .narrow{display:none}
+@media (max-width:520px){.chart .wide{display:none}.chart .narrow{display:block}}
+details.tbl-d{margin-top:10px}details.tbl-d summary{cursor:pointer;font-size:14px;display:inline-block;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><nav aria-label="Main"><a href="https://theeconomicnode.com/research/" aria-current="page">Research</a><a href="https://theeconomicnode.com/methods/">Methods</a><a href="https://theeconomicnode.com/about/">About</a><a href="https://theeconomicnode.com/contact/">Contact</a></nav></div></header>
+<main id="main"><p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.0 · February 9, 2027</span></p>
+<h1>Is most of Bitcoin&#x27;s fee money paid by a few transactions?</h1>
+<p class="muted">How Bitcoin's transaction fees were split among transactions and among days, each year from 2016 to 2025.</p>
+
+<div id="article">
+<p class="lede">Picture 100 Bitcoin transactions from 2024. Ten of them paid about 71% of all the fees that year. The other 90 shared the rest. Is that normal? We checked every year from 2016 to 2025, and the busiest days too. A fee is what a transaction pays to be added to Bitcoin's record.</p>
+
+<section class="keys" aria-label="Summary">
+<h2>The finding in one sentence</h2>
+<p><b>Each year from 2016 to 2025, the tenth of Bitcoin transactions that paid the most paid about half or more of the fees.</b></p>
+</section>
+
+<section class="keys" aria-label="Key findings">
+<h2>In 30 seconds</h2>
+<ul>
+<li><b>A few pay most:</b> in 2024, the highest-paying tenth of Bitcoin transactions paid about 71% of fees. Every year studied, half or more.</li>
+<li><b>Big, not pricey:</b> the transactions that paid the most were far bigger than usual. Those with the highest price per unit of size paid much less.</li>
+<li><b>A few big days:</b> in 2024, the tenth of days that paid the most fees paid almost half of that year's fees. In 2022, under a fifth.</li>
+<li><b>What it doesn't show:</b> why fees split this way or who is behind the transactions. It checks past years only, not a new period.</li>
+</ul>
+<p>Below: what this means for you, which transactions paid most, the busy days, the strongest counterargument, and what the study cannot tell.</p>
+</section>
+
+<nav class="layers" aria-label="Layers of this study"><span>This study of how Bitcoin's fees were split has three parts:</span> <a href="#article">1 · The article</a> <a href="#evidence">2 · Methods and full results</a> <a href="#materials">3 · Research materials, code and data</a></nav>
+
+<h2>What this means for you</h2>
+<p>If you send bitcoin, this study cannot tell you what your next transaction will cost. It looks at how a whole year of fees was split, not at one transaction.</p>
+<p>Think of a courier that charges by the size of the parcel. A few pallets can bring in more money than thousands of letters. Bitcoin charges the same way: a fee is a price multiplied by the size of the transaction, and a few transactions are very large.</p>
+<p>Transaction fees go to the miners who add transactions to Bitcoin's record, alongside newly created bitcoin. This study shows how those fees were split among transactions in the past. It does not measure miners' total income. It does not show what fee income will rest on next year.</p>
+
+<figure class="fig" id="chart-top-shares">
+<p class="ctitle">A tenth of Bitcoin transactions paid half or more of the fees each year</p>
+<p class="csub">Fees paid by the top tenth of transactions, as a share of each year&#x27;s fees, 2016 to 2025</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 296" width="600" height="296" role="img" aria-label="Line chart of Bitcoin transactions, 2016 to 2025. The share of each year's fees paid by the top tenth of transactions goes from 47% in 2016 to 76% in 2018, then stays between 58% and 71%.">
+<line x1="44" x2="504" y1="268.0" y2="268.0" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="38" y="272.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
+<line x1="44" x2="504" y1="218.0" y2="218.0" stroke="currentColor" stroke-opacity="0.2"/>
+<text x="38" y="222.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20%</text>
+<line x1="44" x2="504" y1="168.0" y2="168.0" stroke="currentColor" stroke-opacity="0.2"/>
+<text x="38" y="172.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">40%</text>
+<line x1="44" x2="504" y1="118.0" y2="118.0" stroke="currentColor" stroke-opacity="0.2"/>
+<text x="38" y="122.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">60%</text>
+<line x1="44" x2="504" y1="68.0" y2="68.0" stroke="currentColor" stroke-opacity="0.2"/>
+<text x="38" y="72.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">80%</text>
+<line x1="44" x2="504" y1="18.0" y2="18.0" stroke="currentColor" stroke-opacity="0.2"/>
+<text x="38" y="22.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">100%</text>
+<text x="44.0" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2016</text>
+<text x="95.1" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2017</text>
+<text x="146.2" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2018</text>
+<text x="197.3" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2019</text>
+<text x="248.4" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2020</text>
+<text x="299.6" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2021</text>
+<text x="350.7" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2022</text>
+<text x="401.8" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2023</text>
+<text x="452.9" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2024</text>
+<text x="504.0" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2025</text>
+<polyline points="44.0,150.2 95.1,136.6 146.2,77.9 197.3,121.0 248.4,122.4 299.6,106.9 350.7,106.4 401.8,109.4 452.9,91.5 504.0,104.9" fill="none" stroke="var(--c0, #c2571a)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="150.2" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="44.0" y="142.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">47</text>
+<circle cx="95.1" cy="136.6" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="95.1" y="128.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">53</text>
+<circle cx="146.2" cy="77.9" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="146.2" y="69.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">76</text>
+<circle cx="197.3" cy="121.0" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="197.3" y="113.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">59</text>
+<circle cx="248.4" cy="122.4" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="248.4" y="114.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">58</text>
+<circle cx="299.6" cy="106.9" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="299.6" y="98.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">64</text>
+<circle cx="350.7" cy="106.4" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="350.7" y="98.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">65</text>
+<circle cx="401.8" cy="109.4" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="401.8" y="101.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">63</text>
+<circle cx="452.9" cy="91.5" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="452.9" y="83.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">71</text>
+<circle cx="504.0" cy="104.9" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="504.0" y="96.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">65</text>
+<text x="512" y="108.9" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--c0, #c2571a)">top 10 in 100</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> From 2016 to 2025, the tenth of Bitcoin transactions that paid the most fees paid about half or more of each year&#x27;s fees. This counts transactions, not people. 99 of every 100 transactions each year; 2025 runs to December 17.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Year</th><th>Top 10 in 100 transactions: share of fees</th></tr></thead><tbody><tr><td>2016</td><td>47.1%</td></tr><tr><td>2017</td><td>52.6%</td></tr><tr><td>2018</td><td>76.0%</td></tr><tr><td>2019</td><td>58.8%</td></tr><tr><td>2020</td><td>58.2%</td></tr><tr><td>2021</td><td>64.4%</td></tr><tr><td>2022</td><td>64.6%</td></tr><tr><td>2023</td><td>63.4%</td></tr><tr><td>2024</td><td>70.6%</td></tr><tr><td>2025</td><td>65.2%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="#evidence">The Economic Node, study of how Bitcoin's fees were split</a>, held-out transactions 2016 to December 17, 2025. This counts transactions, not people.</p>
+</figure>
+
+<h2>The surprising part: the highest-fee transactions are big, not pricey</h2>
+<p>You might guess the transactions with the highest fees each pay a much higher price per unit of size. We did not measure each transaction's price, but ranking by price tells the story. The 1 in 100 that paid the highest price for each unit of size paid only a fifth of all fees or less. The 1 in 100 that paid the most in total paid about a third.</p>
+<p>The difference is size. A typical one of the 1 in 1,000 that paid the most took up about 60 to 200 times the room in a block of a typical transaction, depending on the year (about 60 times in 2024).</p>
+
+<figure class="fig" id="chart-size-and-price">
+<p class="ctitle">Large transactions carried more of Bitcoin&#x27;s fees than high-priced ones did</p>
+<p class="csub">Share of each year&#x27;s fees paid by the top 1 in 100 transactions, ranked two ways</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 296" width="600" height="296" role="img" aria-label="Line chart, Bitcoin, 2016 to 2025. Transactions that paid the most in total fees made up 22% to 40% of each year's fees. Transactions with the highest fee for their size made up 5% to 20%.">
+<line x1="44" x2="504" y1="268.0" y2="268.0" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="38" y="272.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
+<line x1="44" x2="504" y1="184.7" y2="184.7" stroke="currentColor" stroke-opacity="0.2"/>
+<text x="38" y="188.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20%</text>
+<line x1="44" x2="504" y1="101.3" y2="101.3" stroke="currentColor" stroke-opacity="0.2"/>
+<text x="38" y="105.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">40%</text>
+<line x1="44" x2="504" y1="18.0" y2="18.0" stroke="currentColor" stroke-opacity="0.2"/>
+<text x="38" y="22.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">60%</text>
+<text x="44.0" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2016</text>
+<text x="95.1" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2017</text>
+<text x="146.2" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2018</text>
+<text x="197.3" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2019</text>
+<text x="248.4" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2020</text>
+<text x="299.6" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2021</text>
+<text x="350.7" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2022</text>
+<text x="401.8" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2023</text>
+<text x="452.9" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2024</text>
+<text x="504.0" y="286.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2025</text>
+<polyline points="44.0,177.8 95.1,150.9 146.2,101.3 197.3,149.6 248.4,147.4 299.6,117.0 350.7,134.5 401.8,144.5 452.9,113.5 504.0,116.4" fill="none" stroke="var(--c0, #c2571a)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="177.8" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="44.0" y="169.8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">22</text>
+<circle cx="95.1" cy="150.9" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="95.1" y="142.9" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">28</text>
+<circle cx="146.2" cy="101.3" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="146.2" y="93.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">40</text>
+<circle cx="197.3" cy="149.6" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="197.3" y="141.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">28</text>
+<circle cx="248.4" cy="147.4" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="248.4" y="139.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">29</text>
+<circle cx="299.6" cy="117.0" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="299.6" y="109.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">36</text>
+<circle cx="350.7" cy="134.5" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="350.7" y="126.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">32</text>
+<circle cx="401.8" cy="144.5" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="401.8" y="136.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">30</text>
+<circle cx="452.9" cy="113.5" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="452.9" y="105.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">37</text>
+<circle cx="504.0" cy="116.4" r="3.2" fill="var(--c0, #c2571a)"/>
+<text x="504.0" y="108.4" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">36</text>
+<text x="512" y="112.4" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--c0, #c2571a)">most fees paid</text>
+<polyline points="44.0,237.1 95.1,241.2 146.2,216.6 197.3,235.2 248.4,246.1 299.6,246.7 350.7,229.2 401.8,223.6 452.9,185.5 504.0,197.6" fill="none" stroke="var(--c1, #2f6fb3)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="44.0" cy="237.1" r="3.2" fill="var(--c1, #2f6fb3)"/>
+<text x="44.0" y="229.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">7</text>
+<circle cx="95.1" cy="241.2" r="3.2" fill="var(--c1, #2f6fb3)"/>
+<text x="95.1" y="233.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">6</text>
+<circle cx="146.2" cy="216.6" r="3.2" fill="var(--c1, #2f6fb3)"/>
+<text x="146.2" y="208.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">12</text>
+<circle cx="197.3" cy="235.2" r="3.2" fill="var(--c1, #2f6fb3)"/>
+<text x="197.3" y="227.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">8</text>
+<circle cx="248.4" cy="246.1" r="3.2" fill="var(--c1, #2f6fb3)"/>
+<text x="248.4" y="238.1" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">5</text>
+<circle cx="299.6" cy="246.7" r="3.2" fill="var(--c1, #2f6fb3)"/>
+<text x="299.6" y="238.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">5</text>
+<circle cx="350.7" cy="229.2" r="3.2" fill="var(--c1, #2f6fb3)"/>
+<text x="350.7" y="221.2" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">9</text>
+<circle cx="401.8" cy="223.6" r="3.2" fill="var(--c1, #2f6fb3)"/>
+<text x="401.8" y="215.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">11</text>
+<circle cx="452.9" cy="185.5" r="3.2" fill="var(--c1, #2f6fb3)"/>
+<text x="452.9" y="177.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">20</text>
+<circle cx="504.0" cy="197.6" r="3.2" fill="var(--c1, #2f6fb3)"/>
+<text x="504.0" y="189.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="currentColor">17</text>
+<text x="512" y="211.6" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--c1, #2f6fb3)">highest price</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> In every year, Bitcoin transactions ranked by price per unit of size carried a much smaller share of fees than those ranked by total fee. 99 of every 100 transactions each year; 2025 runs to December 17. This counts transactions, not people.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Year</th><th>Top 1 in 100 by fee paid: share of fees</th><th>Top 1 in 100 by price per unit of size: share of fees</th></tr></thead><tbody><tr><td>2016</td><td>21.6%</td><td>7.4%</td></tr><tr><td>2017</td><td>28.1%</td><td>6.4%</td></tr><tr><td>2018</td><td>40.0%</td><td>12.3%</td></tr><tr><td>2019</td><td>28.4%</td><td>7.9%</td></tr><tr><td>2020</td><td>28.9%</td><td>5.2%</td></tr><tr><td>2021</td><td>36.2%</td><td>5.1%</td></tr><tr><td>2022</td><td>32.1%</td><td>9.3%</td></tr><tr><td>2023</td><td>29.6%</td><td>10.7%</td></tr><tr><td>2024</td><td>37.1%</td><td>19.8%</td></tr><tr><td>2025</td><td>36.4%</td><td>16.9%</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="#evidence">The Economic Node, study of how Bitcoin's fees were split</a>, held-out transactions 2016 to December 17, 2025. This counts transactions, not people.</p>
+</figure>
+
+<p>The days follow the same pattern. Take each year's tenth of days with the highest fees, about 37 days. In three busy years they paid almost half of the year's fees or more. In four calm years they paid about a fifth to a quarter. We named those busy and calm years before we ran the test.</p>
+
+<figure class="fig" id="chart-busy-days">
+<p class="ctitle">A few days brought in nearly half of Bitcoin&#x27;s fees in three years</p>
+<p class="csub">Share of each year&#x27;s fees that came on its highest-fee tenth of days, 2016 to 2025</p>
+<div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 348" width="600" height="348" role="img" aria-label="Bar chart, Bitcoin fees, 2016 to 2025. In 2018, 2023 and 2024 the tenth of days with the highest fees paid 45% to 63% of the year's fees. In 2016, 2017, 2022 and 2025 it paid 18% to 25%.">
+<line x1="44" x2="584" y1="274.0" y2="274.0" stroke="currentColor" stroke-opacity="0.5"/>
+<text x="38" y="278.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
+<line x1="44" x2="584" y1="239.7" y2="239.7" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="38" y="243.7" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10%</text>
+<line x1="44" x2="584" y1="205.4" y2="205.4" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="38" y="209.4" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">20%</text>
+<line x1="44" x2="584" y1="171.1" y2="171.1" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="38" y="175.1" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">30%</text>
+<line x1="44" x2="584" y1="136.9" y2="136.9" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="38" y="140.9" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">40%</text>
+<line x1="44" x2="584" y1="102.6" y2="102.6" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="38" y="106.6" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">50%</text>
+<line x1="44" x2="584" y1="68.3" y2="68.3" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="38" y="72.3" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">60%</text>
+<line x1="44" x2="584" y1="34.0" y2="34.0" stroke="currentColor" stroke-opacity="0.18"/>
+<text x="38" y="38.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">70%</text>
+<line x1="44" x2="584" y1="239.7" y2="239.7" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.2"/>
+<rect class="gap-band" x="206.0" y="34.0" width="162.0" height="240.0" fill="currentColor" fill-opacity="0.10"/>
+<text class="gap-label" x="287.0" y="48.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">not tested</text>
+<rect x="51.6" y="211.3" width="38.9" height="62.7" fill="var(--c1, #2f6fb3)"/>
+<text x="71.0" y="206.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">18%</text>
+<text x="71.0" y="290.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2016</text>
+<rect x="105.6" y="188.3" width="38.9" height="85.7" fill="var(--c1, #2f6fb3)"/>
+<text x="125.0" y="183.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">25%</text>
+<text x="125.0" y="290.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2017</text>
+<rect x="159.6" y="57.6" width="38.9" height="216.4" fill="var(--c0, #c2571a)"/>
+<text x="179.0" y="52.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">63%</text>
+<text x="179.0" y="290.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2018</text>
+<rect x="213.6" y="169.7" width="38.9" height="104.3" fill="var(--c2, #9aa3ad)"/>
+<text x="233.0" y="164.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">30%</text>
+<text x="233.0" y="290.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2019</text>
+<rect x="267.6" y="184.6" width="38.9" height="89.4" fill="var(--c2, #9aa3ad)"/>
+<text x="287.0" y="179.6" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">26%</text>
+<text x="287.0" y="290.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2020</text>
+<rect x="321.6" y="170.7" width="38.9" height="103.3" fill="var(--c2, #9aa3ad)"/>
+<text x="341.0" y="165.7" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">30%</text>
+<text x="341.0" y="290.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2021</text>
+<rect x="375.6" y="209.3" width="38.9" height="64.7" fill="var(--c1, #2f6fb3)"/>
+<text x="395.0" y="204.3" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">19%</text>
+<text x="395.0" y="290.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2022</text>
+<rect x="429.6" y="112.0" width="38.9" height="162.0" fill="var(--c0, #c2571a)"/>
+<text x="449.0" y="107.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">47%</text>
+<text x="449.0" y="290.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2023</text>
+<rect x="483.6" y="120.5" width="38.9" height="153.5" fill="var(--c0, #c2571a)"/>
+<text x="503.0" y="115.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">45%</text>
+<text x="503.0" y="290.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2024</text>
+<rect x="537.6" y="207.5" width="38.9" height="66.5" fill="var(--c1, #2f6fb3)"/>
+<text x="557.0" y="202.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="currentColor">19%</text>
+<text x="557.0" y="290.0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" fill="currentColor">2025</text>
+<rect x="44" y="300.0" width="12" height="12" fill="var(--c0, #c2571a)"/>
+<text x="62" y="310.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">busy years</text>
+<rect x="194" y="300.0" width="12" height="12" fill="var(--c1, #2f6fb3)"/>
+<text x="212" y="310.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">calm years</text>
+<rect x="344" y="300.0" width="12" height="12" fill="var(--c2, #9aa3ad)"/>
+<text x="362" y="310.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">not tested</text>
+<line x1="44" x2="68" y1="330.0" y2="330.0" stroke="currentColor" stroke-dasharray="5 4" stroke-width="1.2"/>
+<text x="74" y="334.0" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">10%: what 1 in 10 days would pay if fees were spread evenly</text>
+</svg>
+</div>
+<p class="read"><b>How to read this:</b> Bitcoin&#x27;s fees were bunched on a few days in some years, and spread more evenly in calm years. 99 of every 100 transactions each year; 2025 runs to December 17 (351 days). 2019 to 2021 were not tested.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Year</th><th>Busiest tenth of days: share of fees</th><th>Named in advance as</th></tr></thead><tbody><tr><td>2016</td><td>18.3%</td><td>calm</td></tr><tr><td>2017</td><td>25.0%</td><td>calm</td></tr><tr><td>2018</td><td>63.1%</td><td>burst</td></tr><tr><td>2019</td><td>30.4%</td><td>reported, not tested</td></tr><tr><td>2020</td><td>26.1%</td><td>reported, not tested</td></tr><tr><td>2021</td><td>30.1%</td><td>reported, not tested</td></tr><tr><td>2022</td><td>18.9%</td><td>calm</td></tr><tr><td>2023</td><td>47.3%</td><td>burst</td></tr><tr><td>2024</td><td>44.8%</td><td>burst</td></tr><tr><td>2025</td><td>19.4%</td><td>calm</td></tr></tbody></table></div></details>
+<p class="src">Source: <a href="#evidence">The Economic Node, study of how Bitcoin's fees were split</a>, held-out transactions 2016 to December 17, 2025. This counts transactions, not people.</p>
+</figure>
+
+<h2>The strongest counterargument: fees follow size, so this is no surprise</h2>
+<p>A reader might object: "A fee is charged by size, so of course a few very large transactions pay most of it. This is just arithmetic." That is partly right, and the study shows it: the highest-fee transactions are far bigger than typical transactions. What the arithmetic does not give is the amount. Across ten years, the top tenth paid about half or more of each year's fees (47% in 2016, the lowest year, and 65% in 2025), and the days with the highest fees paid a very uneven share. It also does not say why. The open question is whether the same split holds after December 17, 2025. We have not looked at that period.</p>
+
+<h2>How we measured, in short</h2>
+<p>Take 2024. We lined up every transaction by the fee it paid, biggest first, and added up the fees of the top 10 of every 100. We did that for every year, for 99 of every 100 transactions. The other 1 in 100 had been used first to look around. Before testing, we wrote down the rules a result had to meet. Every rule we tested was met. <a href="#how-we-measured">How we measured, in full</a>.</p>
+
+<h2>What we can't tell</h2>
+<ul>
+<li>The test used other transactions from the same years as the ones we explored. It shows the pattern is not a quirk of a small sample, not that it will hold in a new period. We also did not show how often our pass rule would raise a false alarm at the real size of the data: in a simulation it did so 31.5% of the time at 200,000 transactions a year, and 1 time in 20 at 1 million. Real years hold tens of millions, so the real rate is expected to be lower, but that is not shown.</li>
+<li>Transactions are not people. One person can send many, and one can serve many. We do not know who is behind them.</li>
+<li>The study shows how fees were split, not why, and not what miners will earn next year.</li>
+</ul>
+<p><a href="#limits">All limits</a>, including what our checks could not show.</p>
+
+<h2>What comes next</h2>
+<p>The next questions are whether the split holds in a period we have not touched, and what kinds of transactions the highest-fee ones are in each era. This study could not answer the second one for years before 2021.</p>
+<div class="next-q"><p><b>Next questions</b> (these feed <a href="/research/">our list of future studies</a>):</p>
+<!-- next-questions -->
+<ul><li>Does the same split of fees hold in the months after December 17, 2025, a period this study has not used?</li><li>What kinds of transactions are the highest-fee ones in each era of Bitcoin?</li></ul>
+<!-- /next-questions --></div>
+
+<h2>Questions</h2>
+<div class="qa"><h3>Do a few Bitcoin transactions pay most of the fees?</h3><p>Between 2016 and 2025, the 10 of every 100 transactions that paid the most fees paid about half or more of each year's fees, and 65% in 2025. The 1 in 100 that paid the most paid about a third. This counts transactions, not people, and says nothing about who is behind them.</p></div>
+<div class="qa"><h3>Do the highest-fee transactions pay a higher price, or are they just big?</h3><p>The study ranks transactions two ways and does not measure each transaction's price. In ten years of Bitcoin transactions, the 1 in 100 that paid the highest price for each unit of size paid only a fifth of all fees or less. The 1 in 1,000 that paid the most in total took up many times the size of a typical transaction. The study does not say why.</p></div>
+<div class="qa"><h3>Are Bitcoin's fees concentrated in a few busy days?</h3><p>In some years. In 2018, 2023 and 2024, the tenth of days with the highest fees paid almost half of the year's fees or more. In the four calm years they paid about a fifth to a quarter. If fees were spread evenly it would be about 10%. The study does not say what made those days busy.</p></div>
+</div>
+
+<!-- where-next -->
+<details class="layer" id="evidence">
+<summary class="layer-h"><span class="label">Layer 2</span><span class="lt">Methods and full results</span><span class="ld">The research outcome, definitions, the tests set in advance, the full results, what each check covered, and what is still open. For specialists; the article above stands on its own.</span></summary>
+<section aria-label="Methods and full results">
+<h3 id="technical-summary">Technical summary</h3>
+<p>A locked validation test (evidence class C: a sampling validation on the same period, not a new period). Protocol P078 fixed, before any held-out transaction was read, five scored claims on the concentration of fee revenue across transactions and days, with their margins, bias limits and reference values from the 1-in-100 discovery sample. The frozen analysis read the 99-in-100 held-out part of every non-coinbase transaction of 2016 to December 17, 2025 (1,171,884,612 transactions) once. A partition diagnostic ran first and did not stop the run. All scored claims passed: the top 10% of transactions by fee paid 47.1% (2016) to 76.0% (2018) of each year's fees, the top 1% paid 21.6% to 40.0%, the top 0.1% group's median size was 59 to 205 times the all-transaction median, the top 1% by fee rate paid 5.1% to 19.8%, and the top 10% of days paid 63.1%, 47.3% and 44.8% of fees in the named busy years 2018, 2023 and 2024 and 18.3% to 25.0% in the named calm years 2016, 2017, 2022 and 2025. Three further outputs are descriptive and carry no pass or fail.</p>
+
+<h3 id="outcome">What the research outcome means</h3>
+<p class="outcome"><span class="label">Research outcome</span> <b>Sampling validation passed.</b> Every claim scored pass or fail passed. The held-out values match the discovery values within the margins fixed in advance, in every year. The concentration observed in the discovery sample was present at a similar level in the remaining transactions from the same historical period. It is not a test on a new period, and it does not explain why fees are split this way.</p>
+<ul class="notes"><li><b>Territory:</b> Fees and block space. <b>Kind of claim:</b> descriptive, with pass or fail rules on five claims.</li>
+<li><b>Population:</b> every non-coinbase transaction in blocks to December 17, 2025 (cutoff 2025-12-18 UTC), calendar years 2016 to 2025 by block time, 99-in-100 held-out part (the transactions whose id fails the discovery rule below). 2025 has 351 days. A full count of the held-out part, not a sample, so the held-out figures carry no sampling interval.</li>
+<li><b>Order of events:</b> design written and accepted December 23; partition counts checked December 24; rehearsals and second-code checks December 24 to 26; protocol and code frozen and timestamped on Bitcoin on December 26, before any held-out transaction was read (confirmed in block 981,698); held-out run once on December 26; result read December 27.</li></ul>
+<h3 id="findings">Findings</h3>
+<ul class="notes">
+<li><b>F1.</b> In every year from 2016 to 2025 the top 10% of transactions by fee paid 47.1% to 76.0% of the year's fees (2024: 70.6%; 2025: 65.2%) and the top 1% paid 21.6% to 40.0%. Each year was within the margin fixed in advance of its discovery value.</li>
+<li><b>F2.</b> The top 0.1% group's median size was 59.1 (2023) to 205.1 (2025) times the median of all transactions that year, and within a factor of 2 of the discovery value in every year.</li>
+<li><b>F3.</b> The top 1% of transactions by fee rate paid 5.1% (2021) to 19.8% (2024) of the year's fees, always below the 25% limit.</li>
+<li><b>F4.</b> The top 10% of days paid 63.1%, 47.3% and 44.8% of fees in 2018, 2023 and 2024 and 18.3%, 25.0%, 18.9% and 19.4% in 2016, 2017, 2022 and 2025. In 2019, 2020 and 2021, not tested, the share was 30.4%, 26.1% and 30.1%.</li>
+</ul>
+<h3>Definitions</h3>
+<p>All measures use one definition each (the frozen design note, in the materials; plain-word terms are in the <a href="/glossary/">glossary</a>). <b>Transaction:</b> a non-coinbase transaction. <b>Fee:</b> the total fee in sats the transaction paid; zero-fee transactions stay in the fee totals. <b>Size:</b> virtual size, in virtual bytes. <b>Fee rate:</b> fee divided by virtual size, in sat per virtual byte; transactions with zero fee or zero size are excluded from the rate ranking and their yearly counts are published. <b>Share of fees:</b> the group's fees divided by all fees of the year, all transactions in the denominator. <b>Top x%:</b> the ceil(x% of N) transactions with the highest value of the ranking measure; every transaction tied at the boundary is included, and the realised group size is reported. <b>Top 10% of days:</b> the busiest days by the day's total fees, by block time in UTC. <b>Year:</b> the calendar year of block time. A "coin" is not used in this study; the unit is the transaction.</p>
+<p>The measure is set off here on its own line:</p>
+<p style="text-align:center"><i>share of fees of group G in year y</i> = (sum of fees of the transactions in G) / (sum of fees of all transactions in year y)</p>
+<h3 id="data-source">Data source and extraction</h3>
+<ul class="notes">
+<li><b>Source:</b> Bitcoin's public blockchain, read from a full node, reduced to a table with one row per transaction (block height and time, weight, number of inputs and outputs, fee, a few script-type counts and the discovery flag). The table never left our machine; only aggregates are published.</li>
+<li><b>Unit:</b> one transaction. Coinbase transactions (981,302 of them) are left out; zero-fee transactions are kept in the fee totals.</li>
+<li><b>Extraction:</b> the table was written by a frozen reader (its fingerprint is in the manifest in the materials) and the analysis by <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/code/tools/p078/heldout_claims.py">heldout_claims.py</a> with the pure functions in <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/code/explore/p078/analysis/claims.py">claims.py</a>. The table had 1,501,565,090 transaction rows over 712 parts; the held-out analysis keeps those of 2016 to 2025 before the cutoff.</li>
+<li><b>The discovery rule:</b> a transaction is in the 1-in-100 discovery sample when the last eight hexadecimal digits of its transaction id, read as a number, divide by 100 with no remainder; the other 99 in 100 are held out. The rule uses only the id, never the fee, size or time.</li>
+<li><b>A figure to check against:</b> the counts of eligible transactions by year match the node's own count for every year (<a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/data/counts_by_year.json">counts by year</a>).</li>
+<li><b>What is not published and why:</b> the transaction-level table, which holds transaction ids. This is a privacy choice. Every published file is an aggregate.</li>
+</ul>
+<h3 id="how-we-measured">What we counted</h3>
+<p>For each year, the held-out transactions were ranked by fee (or by fee rate, or by size where stated) and the share of that year's fees held by the top 10%, 1% or 0.1% was computed. For days, each day's total fee was computed from block times in UTC and the share held by the top 10% of days was computed. The discovery reference values were copied from the discovery results into a file before the run (<a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/data/reference.json">reference.json</a>), together with the rule each claim had to meet.</p>
+<p>Before any claim was scored, a partition diagnostic compared the 1-in-100 discovery part with the held-out part on 12 checks per year (count share between 0.95% and 1.05%, differences in median fee, size and fee rate, class shares, busy-day coverage). Any material discrepancy would have stopped the run with nothing scored. All 12 checks passed in all ten years, and the discovery share of transactions was between 0.9989% and 1.0012% in every year. A hash rule is deterministic, not an independent random draw, so this is a diagnostic and not proof of independence.</p>
+<h3>The test, fixed before it was run</h3>
+<p>Five claims were fixed in the frozen design (protocol P078, in the materials). They are scored separately: a pass on one never offsets a failure on another. The margins are a tolerance on one estimate, not a claim about meaningful differences between years.</p>
+<div class="tbl on txt"><table><thead><tr><th>Claim (set before the test)</th><th>Rule it had to meet</th><th>Held-out result</th><th>Result</th></tr></thead><tbody><tr><td><b>C1</b> top 10% of transactions, share of fees</td><td>Every year within 3 points of the discovery value; average gap under 1.0 point</td><td>from 47.1% to 76.0%; largest gap +0.66 points (2016); average gap +0.17 points</td><td>Passed, 10 of 10 years and the average</td></tr><tr><td><b>C1</b> top 1% of transactions, share of fees</td><td>Every year within 1.5 points; average gap under 0.5 point</td><td>from 21.6% to 40.0%; largest gap +1.04 points (2025); average gap +0.28 points</td><td>Passed, 10 of 10 years and the average</td></tr><tr><td><b>C2a</b> size of the top 0.1% group</td><td>Median size at least 30 times the all-transaction median and within a factor of 2 of the discovery value</td><td>59 times (2023) to 205 times (2025)</td><td>Passed, 10 of 10 years</td></tr><tr><td><b>C2b</b> top 1% by fee rate, share of fees</td><td>At most 25% and within 5 points of the discovery value</td><td>5.1% to 19.8%</td><td>Passed, 10 of 10 years</td></tr><tr><td><b>C4a</b> share of a year's fees on its top 10% of days</td><td>Busy years 2018, 2023, 2024: at least 40%. Calm years 2016, 2017, 2022, 2025: at most 30%</td><td>busy years 63.1%, 47.3%, 44.8%; calm years 18.3%, 25.0%, 18.9%, 19.4%</td><td>Passed, 7 of 7 years</td></tr></tbody></table></div>
+<h3>Full results</h3>
+<p>Every year of each scored claim, with the discovery reference value beside it (figures from the discovery sample are exploratory; the held-out values are the test).</p>
+<h4>Share of fees paid by the top 10% and top 1% of transactions</h4>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Year</th><th>Transactions in the held-out part</th><th>Top 10%: held-out share of fees</th><th>Top 10%: discovery value</th><th>Gap, points</th><th>Top 1%: held-out share</th><th>Top 1%: discovery value</th><th>Gap, points</th></tr></thead><tbody><tr><td>2016</td><td>81,745,210</td><td>47.13%</td><td>46.46%</td><td>+0.66</td><td>21.65%</td><td>20.88%</td><td>+0.77</td></tr><tr><td>2017</td><td>102,965,941</td><td>52.56%</td><td>52.45%</td><td>+0.11</td><td>28.10%</td><td>27.99%</td><td>+0.11</td></tr><tr><td>2018</td><td>80,527,208</td><td>76.04%</td><td>76.34%</td><td>-0.30</td><td>40.01%</td><td>40.74%</td><td>-0.73</td></tr><tr><td>2019</td><td>118,532,476</td><td>58.82%</td><td>59.00%</td><td>-0.18</td><td>28.42%</td><td>28.58%</td><td>-0.16</td></tr><tr><td>2020</td><td>111,375,762</td><td>58.25%</td><td>58.02%</td><td>+0.23</td><td>28.94%</td><td>28.61%</td><td>+0.33</td></tr><tr><td>2021</td><td>96,765,183</td><td>64.44%</td><td>64.18%</td><td>+0.27</td><td>36.23%</td><td>35.70%</td><td>+0.54</td></tr><tr><td>2022</td><td>92,122,682</td><td>64.63%</td><td>64.54%</td><td>+0.09</td><td>32.05%</td><td>31.77%</td><td>+0.28</td></tr><tr><td>2023</td><td>151,826,664</td><td>63.45%</td><td>63.22%</td><td>+0.23</td><td>29.64%</td><td>29.05%</td><td>+0.59</td></tr><tr><td>2024</td><td>190,273,327</td><td>70.60%</td><td>70.55%</td><td>+0.05</td><td>37.09%</td><td>37.02%</td><td>+0.07</td></tr><tr><td>2025</td><td>145,750,159</td><td>65.24%</td><td>64.68%</td><td>+0.56</td><td>36.38%</td><td>35.34%</td><td>+1.04</td></tr></tbody></table></div></details>
+<h4>Size and price</h4>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Year</th><th>Top 1% by fee: share of fees</th><th>Top 1% by fee rate: share of fees</th><th>Top 0.1% group: median size, virtual bytes</th><th>All transactions: median size</th><th>Size ratio</th><th>Discovery ratio</th></tr></thead><tbody><tr><td>2016</td><td>21.6%</td><td>7.4%</td><td>29,400</td><td>226</td><td>130.1</td><td>145.2</td></tr><tr><td>2017</td><td>28.1%</td><td>6.4%</td><td>25,374</td><td>226</td><td>112.3</td><td>110.1</td></tr><tr><td>2018</td><td>40.0%</td><td>12.3%</td><td>16,447</td><td>225</td><td>73.1</td><td>82.0</td></tr><tr><td>2019</td><td>28.4%</td><td>7.9%</td><td>15,512</td><td>225</td><td>68.9</td><td>68.2</td></tr><tr><td>2020</td><td>28.9%</td><td>5.2%</td><td>21,038</td><td>224</td><td>93.9</td><td>92.4</td></tr><tr><td>2021</td><td>36.2%</td><td>5.1%</td><td>30,248</td><td>207</td><td>146.1</td><td>139.1</td></tr><tr><td>2022</td><td>32.1%</td><td>9.3%</td><td>27,842</td><td>174</td><td>160.0</td><td>160.2</td></tr><tr><td>2023</td><td>29.6%</td><td>10.7%</td><td>8,927</td><td>151</td><td>59.1</td><td>61.0</td></tr><tr><td>2024</td><td>37.1%</td><td>19.8%</td><td>8,754</td><td>141</td><td>62.1</td><td>63.0</td></tr><tr><td>2025</td><td>36.4%</td><td>16.9%</td><td>31,578</td><td>154</td><td>205.1</td><td>220.2</td></tr></tbody></table></div></details>
+<h4>Busy days</h4>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Year</th><th>Group named in advance</th><th>Share of fees on the top 10% of days</th><th>Days used</th></tr></thead><tbody><tr><td>2016</td><td>calm</td><td>18.3%</td><td>366</td></tr><tr><td>2017</td><td>calm</td><td>25.0%</td><td>365</td></tr><tr><td>2018</td><td>burst</td><td>63.1%</td><td>365</td></tr><tr><td>2019</td><td>reported, not tested</td><td>30.4%</td><td>365</td></tr><tr><td>2020</td><td>reported, not tested</td><td>26.1%</td><td>366</td></tr><tr><td>2021</td><td>reported, not tested</td><td>30.1%</td><td>365</td></tr><tr><td>2022</td><td>calm</td><td>18.9%</td><td>365</td></tr><tr><td>2023</td><td>burst</td><td>47.3%</td><td>365</td></tr><tr><td>2024</td><td>burst</td><td>44.8%</td><td>366</td></tr><tr><td>2025</td><td>calm</td><td>19.4%</td><td>351</td></tr></tbody></table></div></details>
+<h3>Descriptive results</h3>
+<p>Three outputs carry no pass or fail and are not turned into one. <b>Persistence of busy days (C4b):</b> the share of top days whose next day is also a top day, in the raw data and after removing a 91-day drift. A shuffled-version column is kept in the downloadable results file, not here, because it is not on the same scale. The next-day share fell after the drift was removed in nine years and rose in 2020. Because the detrended and shuffled values are not on the same scale (the code removes a centred mean, not the median the design note names), we do not compare them and draw no conclusion about a burst process.</p>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl on"><table><thead><tr><th>Year</th><th>Next day also a top day, raw</th><th>After removing the slow drift</th><th>Longest run of top days (raw)</th></tr></thead><tbody><tr><td>2016</td><td>0.78</td><td>0.43</td><td>12</td></tr><tr><td>2017</td><td>0.77</td><td>0.69</td><td>20</td></tr><tr><td>2018</td><td>0.89</td><td>0.75</td><td>28</td></tr><tr><td>2019</td><td>0.75</td><td>0.58</td><td>12</td></tr><tr><td>2020</td><td>0.59</td><td>0.70</td><td>11</td></tr><tr><td>2021</td><td>0.67</td><td>0.64</td><td>10</td></tr><tr><td>2022</td><td>0.67</td><td>0.58</td><td>6</td></tr><tr><td>2023</td><td>0.83</td><td>0.72</td><td>13</td></tr><tr><td>2024</td><td>0.73</td><td>0.59</td><td>12</td></tr><tr><td>2025</td><td>0.46</td><td>0.29</td><td>5</td></tr></tbody></table></div></details>
+<p><b>Halvings (C5):</b> the change in the top-10% share from the year before to the year after each halving. Three episodes cannot establish a halving effect, mixed signs do not show there is none, and 2024 overlaps the inscription boom. The 2016 halving is outside the years studied.</p>
+<div class="tbl on"><table><thead><tr><th>Halving</th><th>Top-10% share, year before</th><th>Year after</th><th>Change, points</th></tr></thead><tbody><tr><td>2016</td><td>not computable by design</td><td></td><td></td></tr><tr><td>2020</td><td>59.5%</td><td>56.5%</td><td>-3.0</td></tr><tr><td>2024</td><td>61.0%</td><td>75.0%</td><td>+13.9</td></tr></tbody></table></div>
+<p><b>Changing mix of transaction types (C3):</b> how much of the change in the top-10% share between two years comes from a changing mix of seven transaction types, computed in both directions. The inscription type has no transactions in 2016 to 2020, so only 20 of the 45 pairs of years can be computed: the ten pairs within 2016 to 2020 and the ten within 2021 to 2025. The other 25 cannot be, and this study cannot say whether the type mix explains the rise in concentration after 2021. Where both directions can be computed they sometimes disagree widely: pairs that start in 2022 read about +31 to +33 points in one direction and about −1 to −3 in the other, so no single mix effect is reported for them. A 5-point line is a reading guide, not a pass rule.</p>
+<details class="tbl-d"><summary>Show the 20 computable pairs</summary><div class="tbl on"><table><thead><tr><th>Pair of years</th><th>Change in top-10% share (points)</th><th>Share of that change due to a changing mix of transaction types, one direction</th><th>The other direction</th></tr></thead><tbody><tr><td>2016 to 2017</td><td>+5.4</td><td>-1.3</td><td>-1.5</td></tr><tr><td>2016 to 2018</td><td>+28.9</td><td>-0.9</td><td>-0.4</td></tr><tr><td>2016 to 2019</td><td>+11.7</td><td>-2.5</td><td>-4.0</td></tr><tr><td>2016 to 2020</td><td>+11.1</td><td>+0.4</td><td>+0.0</td></tr><tr><td>2017 to 2018</td><td>+23.5</td><td>+1.1</td><td>+0.1</td></tr><tr><td>2017 to 2019</td><td>+6.3</td><td>-1.2</td><td>-3.3</td></tr><tr><td>2017 to 2020</td><td>+5.7</td><td>+3.7</td><td>+0.9</td></tr><tr><td>2018 to 2019</td><td>-17.2</td><td>-1.3</td><td>-2.8</td></tr><tr><td>2018 to 2020</td><td>-17.8</td><td>+1.2</td><td>+0.8</td></tr><tr><td>2019 to 2020</td><td>-0.6</td><td>+4.3</td><td>+2.6</td></tr><tr><td>2021 to 2022</td><td>+0.2</td><td>+0.3</td><td>+0.4</td></tr><tr><td>2021 to 2023</td><td>-1.0</td><td>+2.0</td><td>-2.7</td></tr><tr><td>2021 to 2024</td><td>+6.2</td><td>-4.5</td><td>-3.0</td></tr><tr><td>2021 to 2025</td><td>+0.8</td><td>-0.9</td><td>-0.4</td></tr><tr><td>2022 to 2023</td><td>-1.2</td><td>+33.0</td><td>-2.9</td></tr><tr><td>2022 to 2024</td><td>+6.0</td><td>+31.2</td><td>-3.2</td></tr><tr><td>2022 to 2025</td><td>+0.6</td><td>+32.0</td><td>-0.9</td></tr><tr><td>2023 to 2024</td><td>+7.2</td><td>-1.3</td><td>+1.1</td></tr><tr><td>2023 to 2025</td><td>+1.8</td><td>-0.3</td><td>-1.3</td></tr><tr><td>2024 to 2025</td><td>-5.4</td><td>-0.3</td><td>+1.8</td></tr></tbody></table></div></details>
+<h3>Checks</h3>
+<ul class="notes">
+<li><b>Partition mechanism (gate 4A, December 24):</b> counts only. The discovery share of eligible transactions is 0.9989% to 1.0012% in every year; none lost or counted twice; counts match the node's own count.</li>
+<li><b>Seen-data rehearsal:</b> the frozen script ran on the discovery rows twice, with all 130 records and no error; a synthetic simulation checked how often the C1 rule would raise a false alarm.</li>
+<li><b>Second code:</b> a second implementation written from the written definitions, with the code under test never opened, agreed on every check of five synthetic tables. On the real discovery rows, read literally, its pre-set rule gives FAIL, 294 of 427 (133 lines concern 2009 to 2015 and the frozen code does not produce them). After the result was seen, the owner rescored on 2016 to 2025 only: 294 of 294. Both labels are kept; the second code does not count as independent confirmation. A separate, not blind, check agreed on 118 of 118.</li>
+<li><b>Held-out run:</b> once, December 26, exit status 0, 130 records, no errors.</li>
+<li><b>Outside AI methods review:</b> see the materials (AI review, not peer review).</li>
+</ul>
+<h3>How sure are we?</h3>
+<p>Pass or fail was decided by the fixed margins, with no correction for multiple tests: the study runs no significance tests, reports every year of every claim and scores five claims separately. The 20 yearly top-10% and top-1% estimates sit inside the discovery sample's 95% intervals in 17 of 20 cases. The three outside are 2016 top 10% (the stored interval is for the share at the nominal cut, while the reference uses the tie rule, a 10,618-transaction tie block in the discovery sample), and 2025 top 10% and top 1% (by 0.2 and 0.4 points). The pass rule uses the reference and the fixed margin, not the interval. The top-1% gap is positive in 8 of 10 years, and its average (+0.28 points) is inside the 0.5-point limit; we do not explain it without a check. Threats that were not tested are listed in the table built from the study's robustness entries.</p>
+<h3 id="limits">What we can't tell</h3>
+<ul>
+<li>The test is on the same period. It shows that the discovery numbers hold on the other 99% of transactions of 2016 to December 17, 2025, not that they hold in a new period. No transaction from December 18, 2025 on was scored. The held-out transactions now count as explored data for any later question about this period.</li>
+<li>Transactions are not people. Batching, consolidation, exchange activity and one person making many transactions are not separated; the study says nothing about who pays or why.</li>
+<li>Fees are measured in sats as paid, not in dollars, and say nothing about the miners' total income, which also includes newly created bitcoin.</li>
+<li>The false-alarm rate of the whole top-share rule at real size was not demonstrated. A 200-draw simulation at 200,000 transactions a year gave 31.5% for the whole C1 rule; a 20-draw run at 1,000,000 a year gave 1 false alarm in 20 and is indicative only. Real years hold tens of millions of transactions, so the real rate is expected to be lower, not shown to be.</li>
+<li>The partition diagnostic had never run on a real held-out table before this run; this run was its first execution (it passed).</li>
+<li>The second-code check was written by the same model family as the main code (Claude Sonnet 5.5), not by a different family or a person, and the real-table rescore was decided after seeing its result.</li>
+<li>Descriptive outputs carry no pass or fail. The type-mix output cannot be computed for 25 of 45 pairs of years, and the day-persistence output depends on the drift removal and the shuffled version used.</li>
+<li>Fee ranking by virtual size and by fee rate treats a transaction's weight as recorded; fee-rate ranking drops transactions with zero fee or size (67,389 in 2016, 21,579 in 2017, 27,494 in 2025 and under 3,400 in each other year).</li>
+</ul>
+<h3 id="deviations">Where the run differed from the written plan</h3>
+<p>The outside review of this page and code found these points. None changes a scored result; each is a limit on how the descriptive tables should be read.</p>
+<ul>
+<li><b>Type mix (C3).</b> The design note expected 21 computable pairs of years and 24 excluded. The run computed 20 and excluded 25: the held-out data hold 22 transactions of the inscription shape in 2021 (none in the discovery sample), so 2021 moved into the later group. This is a deviation from the note, not a rule fixed before the run. The run also stored a one-direction estimate for the excluded pairs; this page does not show them. The type labels (batch, consolidation, inscription) are shapes read from input and output counts, not known purposes. The table shows differences in percentage points under a stated counterfactual, not a share of the change caused by type mix.</li>
+<li><b>Persistence (C4b).</b> The design note says a 91-day centred median was removed; the code removes a centred mean. The null model shuffles what is left and adds the trend back, so the detrended and null values are not on one scale. The only reading kept: the next-day share fell after detrending in nine years and rose in 2020. Nothing is claimed about how much persistence came from slow drift, or about a burst process.</li>
+<li><b>Halving comparison (C5).</b> The 2020 point change (&minus;3.0 points) lies outside its stored interval (&minus;2.9 to &minus;2.8 points) because the point estimate counts tied transactions in the group and the interval uses fractional cuts. Only two halvings have estimates, and the 365-day windows are cut at the halving block's UTC date, not calendar years.</li>
+<li><b>Scoring rules.</b> The C1 "average gap" is the absolute value of the mean signed gap, and limits are inclusive. C4a compares each named year with a fixed bound, not with a discovery value; 2019 to 2021 were not scored. There are four scored claims and five scored outcomes (C1 has two groups).</li>
+<li><b>Gates and loading.</b> The partition check on fee totals and busy days uses counts, not fees. The held-out reader loaded and counted rows after the cutoff before excluding them; none were scored. A row-by-row reconciliation against the node was not done; only annual counts and stored flags were checked.</li>
+<li><b>Second code.</b> Read literally, the real-table blind check is FAIL (294 of 427; the 133 failures are 2009 to 2015 lines the frozen code does not produce). After the result was seen, the owner accepted a rescore on 2016 to 2025 checks only: PASS (294 of 294). Both labels stand. The second code did not re-derive the intervals, the null model or the partition check.</li>
+<li><b>Rebuild.</b> The rebuild script reproduces the charts and result tables from the run records; it does not reproduce every reporting field (for example, interval and coverage columns), and it assumes the records report success.</li>
+<li><b>Untested explanations.</b> Wallet fee defaults, exchange and service batching, change-output conventions, congestion, and changes in transaction formats could each produce a similar split. None was separated here, and fiat-valued shares were not computed.</li>
+</ul>
+<h3 id="what-this-adds">What this adds to earlier work</h3>
+<p>Among the sources checked and read in full, none reports what share of each year's fees was paid by the top 10%, 1% or 0.1% of transactions (by fee, size or fee rate) or by the top 10% of days, so those shares and the spike-year versus calm-year contrast are what #78 adds. This is a statement about the sources checked, not a claim that none exists, and one other source, an NBER paper, is listed as not included because its full text was not available. Sources read in full and compared: <a href="https://www.bankofcanada.ca/wp-content/uploads/2022/01/swp2022-2.pdf">Brown, C., Chiu, J. and Koeppl, T. V. (2022)</a>; <a href="https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/funding-bitcoins-future-paying-for-security-as-the-block-subsidy-fades/">Wu, W., Neumueller, A. and Wang, C. / Cambridge Centre for Alternative Finance and Financial Innovation for Impact (2026)</a>; <a href="https://www.galaxy.com/insights/research/bitcoin-onchain-fees-utxo">Owens, W. / Galaxy Research (2025)</a>; <a href="https://arxiv.org/abs/2604.17183">Aronoff, D., Praizner, K. and Sabouri, A. (2026)</a>. Their paper models daily average fee rates and fee revenue per block for 2016 to March 2021 and never splits the fee bill across transactions, sizes or days, so it does not test our shares. They show fee income is small and volatile over time (0.67% of miner revenue, daily fee changes 11.7 times as volatile as price) but give no split of fees across transactions or days, so our shares are measured on a different question. It describes the 2024 to 2025 collapse in fee pressure through medians, fee-rate percentiles and counts of free blocks, and states no share of the fee bill carried by top transactions or top days. It explains how an individual transaction&#x27;s fee is set using ten weeks of 2025 mempool data and does not measure what share of total fees the top transactions or top days pay.</p>
+</section>
+</details>
+
+<details class="layer" id="materials">
+<summary class="layer-h"><span class="label">Layer 3</span><span class="lt">Research materials, code and data</span><span class="ld">The run output, code, timestamped protocol and every review with our responses, and how to cite this study.</span></summary>
+<section aria-label="Research materials, code and data">
+<h2 class="vh">Research materials, code and data</h2>
+<h3 id="data-and-code">Data and code</h3>
+<ul class="notes">
+<li><b>Data (CC0):</b> <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/data/claims_records.jsonl">claims_records.jsonl</a>, the 130 result records of the frozen run exactly as written, with <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/data/run-record.json">its run record</a>, <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/data/summary.json">summary</a> and the <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/data/diagnostic_4b.json">partition diagnostic</a>; the <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/data/reference.json">discovery reference values</a> and rules read by the run; <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/data/gate-4A.json">gate 4A</a> and <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/data/counts_by_year.json">counts by year</a>. Every file is an aggregate.</li>
+<li><b>Code (MIT):</b> the frozen analysis and its pure functions, byte for byte as fingerprinted in the <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/materials/#protocol">timestamped manifest</a> (<a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/code/tools/p078/heldout_claims.py">heldout_claims.py</a>, <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/code/explore/p078/analysis/claims.py">claims.py</a>), and <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/code/rebuild.py">rebuild.py</a>, which rebuilds every table and chart of this page.</li>
+<li><b>To rerun what needs no node:</b> download the study's files, then <code>python3 -I code/rebuild.py out</code> (Python 3, standard library only). The frozen analysis itself needs the transaction-level table, which is not published.</li>
+</ul>
+<!-- how-to-cite -->
+<h3 id="set-in-advance">What was set in advance</h3>
+<ul class="notes">
+<li><b>Protocol:</b> protocol P078 (the design, version 7, accepted December 23, 2026) and the 37 files of its manifest, including the analysis code, reference values and rehearsal evidence, in a <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/materials/#protocol">manifest timestamped on Bitcoin</a> (confirmed in block 981,698 on December 26, 2026). No held-out transaction was read before then. The held-out run was started only after the timestamp was confirmed. The frozen files are never edited; any change would be a new, dated amendment.</li>
+<li><b>Carried limitations:</b> the four limitations recorded with the freeze (false-alarm rate, first real execution of the partition diagnostic, same-model-family second code, post-result rescore) are printed in "What we can't tell" above and in the <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/protocol/freeze-record.md">freeze record</a>.</li>
+<li><b>Order of events, not a stopwatch:</b> exploration on the 1-in-100 discovery sample (December 20 to 23); design accepted; partition check; rehearsals and second-code checks; freeze and timestamp; held-out run; result read.</li>
+</ul>
+<h3 id="how-checked">How this was checked</h3>
+<table><tbody>
+<tr><td>Protocol and code frozen in a <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/materials/#protocol">manifest timestamped on Bitcoin</a></td><td>Done (December 26, 2026)</td></tr>
+<tr><td>Partition mechanism checked on counts only, before the freeze</td><td>Done (December 24, 2026): discovery share 0.9989% to 1.0012% in every year</td></tr>
+<tr><td>Second implementation from the written definitions</td><td>Done (December 24 to 26, 2026): 294 of 294 on 2016 to 2025 after a post-result rescore; the literal pre-set label (294 of 427) is kept</td></tr>
+<tr><td>Frozen analysis run once on the held-out transactions</td><td>Done (December 26, 2026): partition diagnostic passed, all scored claims passed</td></tr>
+<tr><td>Outside AI review, methods (AI review, not peer review)</td><td>Done (December 27, 2026): round 1 report and our responses are in the reviews below; no second round</td></tr>
+<tr><td>Prior work read and compared</td><td>Done (December 27, 2026): four sources compared (three read in full, one read in part: its written text only, not its charts); one other source is listed as not included because its full text was not available</td></tr>
+<tr><td>Editor's approval to publish</td><td>Given before release</td></tr>
+</tbody></table>
+<ul class="notes">
+<li><b>Reviews:</b> <a href="/research/do-a-few-bitcoin-transactions-pay-most-of-the-fees/materials/#reviews">every review, unedited, with our responses</a>.</li>
+</ul>
+</section>
+</details>
+</main>
+
+
+
+<footer><div class="in">
+<div class="fid"><a class="brand" href="https://theeconomicnode.com/">The Economic <span>Node</span></a><p>Independent research into Bitcoin as an economic system.</p></div>
+<nav class="fcols" aria-label="Site"><div><p class="fh">Research</p><ul><li><a href="https://theeconomicnode.com/research/">Research register</a></li><li><a href="https://theeconomicnode.com/methods/">Methods</a></li><li><a href="https://theeconomicnode.com/challenge/">Challenge our research</a></li></ul></div><div><p class="fh">About</p><ul><li><a href="https://theeconomicnode.com/about/">About</a></li><li><a href="https://theeconomicnode.com/independence/">Independence</a></li><li><a href="https://theeconomicnode.com/licence/">Licence</a></li><li><a href="https://theeconomicnode.com/privacy/">Privacy</a></li><li><a href="https://theeconomicnode.com/terms/">Terms</a></li></ul></div><div><p class="fh">Connect</p><ul><li><a href="https://theeconomicnode.com/contact/">Contact</a></li><li><a href="https://theeconomicnode.com/subscribe/">Subscribe</a></li><li><a href="https://theeconomicnode.com/feed.xml">RSS feed</a></li><li class="social"><a rel="me" href="https://bsky.app/profile/theeconomicnode.com">Bluesky</a> · <a rel="me" href="https://njump.me/npub163wv5gkddendmzynm7j8tv6rurh8nhxfj5xp0wdt0altem2dcakqtwcv7n">Nostr</a> · <a rel="me" href="https://x.com/theeconomicnode">X</a> · <a rel="me" href="https://www.youtube.com/@TheEconomicNode">YouTube</a></li></ul></div></nav>
+<div class="flegal"><p>Research, not financial advice. <a href="https://theeconomicnode.com/independence/">Independence policy</a></p>
+<p>© 2026 The Economic Node. Research text and charts: CC BY 4.0. Code: MIT. Datasets: CC0 1.0. <a href="https://theeconomicnode.com/licence/">Licence details</a></p></div>
+</div></footer>
+<script>
+/* Open a closed layer when a link or the address points inside it. */
+(function(){function op(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true}if(t)t.scrollIntoView()}addEventListener('hashchange',op);op()})();
+</script>
+</body>
+</html>

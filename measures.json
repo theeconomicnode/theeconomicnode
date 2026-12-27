@@ -565,6 +565,31 @@
     "coins of 1,000 sats or more only"
    ],
    "alternatives": []
+  },
+  {
+   "id": "share-of-fees-paid-by-top-transactions",
+   "name": "Share of a year's fees paid by the top transactions",
+   "unit": "share of fees",
+   "versions": [
+    {
+     "version": "1",
+     "date": "2026-12-23",
+     "definition": "For a calendar year: the fees paid by the transactions ranked highest by fee (or by fee rate, or by size), as a share of all fees paid by all non-coinbase transactions of that year. The top x% is the ceil(x% of N) highest values, with every transaction tied at the boundary included; also the same share for the busiest 10% of days by total fees.",
+     "sha256": "dc30f2fc85907a3f94799643c7ee5d0193bb5edc5b1145b6de42b25d0a716717",
+     "formula": "share(G, y) = sum of fees of transactions in G / sum of fees of all transactions in year y",
+     "denominator": "All non-coinbase transactions of the year, zero-fee ones included; fee-rate ranking excludes zero-fee and zero-size transactions",
+     "spec_sha256": "dc30f2fc85907a3f94799643c7ee5d0193bb5edc5b1145b6de42b25d0a716717"
+    }
+   ],
+   "introduced_by": "do-a-few-bitcoin-transactions-pay-most-of-the-fees",
+   "coverage": "Calendar years 2016 to 2025 (to December 17, 2025), the 99-in-100 held-out part of non-coinbase transactions.",
+   "limitations": "A transaction is not a person; one transaction can combine many; fees in sats, not dollars.",
+   "sensitivities": [
+    "the 1-in-100 discovery values",
+    "ranking by fee, by fee rate and by size",
+    "busy and calm years named in advance"
+   ],
+   "alternatives": []
   }
  ]
 }
