@@ -255,6 +255,8 @@ def footer():
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
                                   '<!--/en-only--><li><a href="/releases/">', 1)
         if head == 'About':
+            # Research track record (founder, Dec 27, 2026): quiet footer link beside Independence, English-only like Work With Us.
+            items = items.replace('<li><a href="/contact/">', '<!--en-only--><li><a href="/track-record/">Research track record</a></li><!--/en-only--><li><a href="/contact/">', 1)
             # Work With Us (founder, Dec 22, 2026; label renamed Dec 23, the address moved to /work-with-us/ on Dec 26): footer link only, English-only so the footers of
             # translated pages, and their reviews, stay as they are.
             items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/work-with-us/">Work With Us</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
@@ -2070,6 +2072,7 @@ def register_body():
     out = ['<h1>Research</h1>',
            '<p class="lede">We test what people say about Bitcoin\'s economy against its public record, and we credit the data and earlier work we use. Each study asks one plain question about money and answers it from that record. '
            'Pick whichever interests you; none needs the others. Newest first, and results that found nothing, or less than we expected, are listed too.</p>',
+           '<!--en-only--><p class="muted"><a href="/track-record/">See how our research expectations turned out.</a></p><!--/en-only-->',
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
            'the <a href="/glossary/">glossary</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',

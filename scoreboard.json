@@ -62,21 +62,21 @@
  "entries": [
   {
    "study": "does-anyone-price-in-bitcoin",
-   "expected": "Among small payments (under $100), amounts that are round in dollars would be more common than amounts that are round in bitcoin (a multiple of 10,000 sats), in 2025 and in 2026.",
+   "expected": "Among small payments (under $100), amounts that are round in dollars would be more common than amounts that are round in bitcoin (such as exactly 0.0001 bitcoin), in 2025 and in 2026.",
    "rule": "The dollar-round share is higher in both years.",
    "happened": "Dollars led in both years: 3.94% against 2.04% in 2025, and 2.38% against 0.94% in 2026 (partial year).",
    "result": "held"
   },
   {
    "study": "does-anyone-price-in-bitcoin",
-   "expected": "The same lead for dollars, when round bitcoin means a multiple of 1,000 sats.",
+   "expected": "The same lead for dollars, when round bitcoin means a multiple of 0.00001 bitcoin.",
    "rule": "The dollar-round share is higher in both years.",
    "happened": "Dollars did not lead: 3.94% against 5.61% in 2025, and 2.38% against 2.51% in 2026 (partial year).",
    "result": "missed"
   },
   {
    "study": "does-anyone-price-in-bitcoin",
-   "expected": "Small payments rounded to 1,000 sats would be less common in 2022–26 than in 2015–19.",
+   "expected": "Small payments rounded to 0.00001 bitcoin would be less common in 2022–26 than in 2015–19.",
    "rule": "A lower average share in the later period.",
    "happened": "6.71% against 21.46%.",
    "result": "held"
@@ -92,34 +92,34 @@
    "study": "which-currencies-do-bitcoin-amounts-round-to",
    "expected": "Amounts under $10,000 would show more round-dollar figures than chance alone predicts.",
    "rule": "The excess is above zero, one-sided, at the 5% level after correcting for three tests.",
-   "happened": "2.72 percentage points above chance (95% range 2.57 to 2.88). This test repeats part of our first pricing study, so it counts as a consistency check.",
+   "happened": "2.72 percentage points above chance (likely range 2.57 to 2.88). This test repeats part of our first pricing study, so it counts as a consistency check.",
    "result": "held"
   },
   {
    "study": "which-currencies-do-bitcoin-amounts-round-to",
    "expected": "The dollar's round-figure excess would be larger than the euro, yen, pound and yuan combined.",
    "rule": "Dollar excess minus the other four is above zero.",
-   "happened": "2.48 points ahead (95% range 2.27 to 2.68).",
+   "happened": "2.48 points ahead (likely range 2.27 to 2.68).",
    "result": "held"
   },
   {
    "study": "which-currencies-do-bitcoin-amounts-round-to",
    "expected": "The round-dollar habit would be stronger in amounts under $3,000 than in amounts over $30,000.",
    "rule": "Small-amount excess minus large-amount excess is above zero.",
-   "happened": "2.77 points higher in small amounts (95% range 2.59 to 2.94).",
+   "happened": "2.77 points higher in small amounts (likely range 2.59 to 2.94).",
    "result": "held"
   },
   {
    "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
    "expected": "Like banknotes, bigger coins would be spent less often than small ones.",
-   "rule": "A rank correlation between coin size and turnover of −0.8 or lower.",
-   "happened": "The opposite: the correlation was +1.00. Bigger coins were spent far more often.",
+   "rule": "A score of −0.8 or lower for how closely bigger size goes with more spending (−1 and +1 are perfect matches, 0 is none).",
+   "happened": "The opposite: the score was +1.00, a perfect match the other way. Bigger coins were spent far more often.",
    "result": "missed"
   },
   {
    "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
    "expected": "Bigger coins would be spent when they were older.",
-   "rule": "A rank correlation between coin size and age at spending of +0.8 or higher.",
+   "rule": "A score of +0.8 or higher for how closely bigger size goes with older age at spending.",
    "happened": "The opposite: −0.98. Bigger coins were spent after about a week, small ones after about three months.",
    "result": "missed"
   },
@@ -129,8 +129,8 @@
    "data": "explored",
    "freeze_note": "Frozen in our own record after we had seen the first result, with the Bitcoin stamp the next day, after the run. The 2026 test used data we had not explored.",
    "expected": "After that surprise: over 2014–2025, the biggest coins would be spent at least twice as often as the smallest.",
-   "rule": "The lower end of the 95% range is at least 2, and the rank correlation is at least 0.7.",
-   "happened": "39 times as often (27 to 56). Rank correlation 1.00.",
+   "rule": "The lower end of the likely range is at least 2, and the size-to-spending score is at least 0.7.",
+   "happened": "39 times as often (27 to 56). The size-to-spending score was 1.00, a perfect match.",
    "result": "held"
   },
   {
@@ -180,7 +180,7 @@
   {
    "study": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
    "expected": "In each year from 2015 to 2018, coins would be spent right after the usual six-confirmation wait more often than at neighboring ages.",
-   "rule": "The 95% range sits wholly above zero in all four years, under both ways of measuring.",
+   "rule": "The likely range sits wholly above zero in all four years, under both ways of measuring.",
    "happened": "It did in all four years.",
    "result": "held"
   },
@@ -194,7 +194,7 @@
   {
    "study": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
    "expected": "By 2022–25 the bunching would be less than a quarter of its 2015–18 size.",
-   "rule": "The upper end of the 95% range is below 0.25.",
+   "rule": "The upper end of the likely range is below 0.25.",
    "happened": "0.14 of its earlier size (0.11 to 0.17), about a seventh.",
    "result": "held"
   },
