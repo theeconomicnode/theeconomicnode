@@ -105,7 +105,17 @@ def build():
     p.append('<li><b>What counts.</b> A frozen file is a copy we lock and date so it cannot be quietly changed. A line is here only if the expectation was written into a frozen file before the result was known, was specific enough to score, and came with a scoring rule fixed in advance. We do not turn measurement choices or checks into predictions after the fact.</li>')
     p.append('<li><b>Hits and misses look the same.</b> Every line has the same layout.</li>')
     p.append('<li><b>Three things to look for under each heading.</b> (1) <em>Data we had not opened:</em> we wrote the expectation down before anyone looked at the data it was tested on. (2) <em>Data we had already explored:</em> we had looked at these data first, so the expectation was written after exploratory work and is a weaker test. (3) <em>Stamp after the run:</em> a Bitcoin stamp (a fingerprint of the file, recorded in the public Bitcoin record; the file itself is not stored there) proves the file existed by its date. Where the stamp came after the run, the date rests on our own record, and the heading says so.</li>')
+    p.append('<li><b>Likely range.</b> Every measured number is an estimate. Its likely range is the band of values the data leave plausible for that estimate. It is not the spread of individual cases. A narrow range means a firmer estimate.</li>')
     p.append('<li><b>Not settled</b> means our rule was not met either way. We do not round it up or down.</li></ul>')
+    p.append('<h2>Studies on this page</h2><ul>')
+    seen_i = set()
+    for r in rs:
+        if r['study'] in seen_i:
+            continue
+        seen_i.add(r['study'])
+        c = [x for x in rs if x['study'] == r['study']]
+        p.append('<li><a href="#{}">{}</a> ({} {})</li>'.format(r['study'], esc(r['title']), len(c), 'expectation' if len(c) == 1 else 'expectations'))
+    p.append('</ul>')
     p.append('<h2>The record</h2>')
     p.append('<p>Oldest first by the date each file was frozen. Under each heading, every line gives what we expected, the rule we set first, and what happened.</p>')
     groups = []
@@ -114,15 +124,18 @@ def build():
         if not groups or groups[-1][0] != k:
             groups.append((k, []))
         groups[-1][1].append(r)
+    used = set()
     for k, g in groups:
         r0 = g[0]
         data = 'Data we had already explored.' if r0['data'] == 'explored' else 'Data we had not opened.'
-        p.append('<h3><a href="/research/{}/">{}</a></h3>'.format(r0['study'], esc(r0['title'])))
+        aid = r0['study'] if r0['study'] not in used else r0['study'] + '-' + r0['frozen']
+        used.add(aid)
+        p.append('<h3 id="{}"><a href="/research/{}/">{}</a></h3>'.format(aid, r0['study'], esc(r0['title'])))
         p.append('<p><small>Frozen {}. {} {}</small></p>'.format(esc(us_date(r0['frozen'])), esc(r0['backing']), esc(data)))
         p.append('<ul class="tr-list">')
         for r in g:
             p.append('<li><p><b>{}.</b> <em>Expected:</em> {}</p><p><em>Our rule, set first:</em> {}</p><p><em>What happened:</em> {}</p></li>'.format(
-                RESULTS[r['result']], esc(r['expected']), esc(r['rule']), esc(r['happened'])))
+                esc(r.get('label') or RESULTS[r['result']]), esc(r['expected']), esc(r['rule']), esc(r['happened'])))
         p.append('</ul>')
     for ns in d.get('not_scored', []):
         t = [x['title'] for x in reg['studies'] if x['slug'] == ns['study']][0]

@@ -8,10 +8,23 @@
 <li><b>What counts.</b> A frozen file is a copy we lock and date so it cannot be quietly changed. A line is here only if the expectation was written into a frozen file before the result was known, was specific enough to score, and came with a scoring rule fixed in advance. We do not turn measurement choices or checks into predictions after the fact.</li>
 <li><b>Hits and misses look the same.</b> Every line has the same layout.</li>
 <li><b>Three things to look for under each heading.</b> (1) <em>Data we had not opened:</em> we wrote the expectation down before anyone looked at the data it was tested on. (2) <em>Data we had already explored:</em> we had looked at these data first, so the expectation was written after exploratory work and is a weaker test. (3) <em>Stamp after the run:</em> a Bitcoin stamp (a fingerprint of the file, recorded in the public Bitcoin record; the file itself is not stored there) proves the file existed by its date. Where the stamp came after the run, the date rests on our own record, and the heading says so.</li>
+<li><b>Likely range.</b> Every measured number is an estimate. Its likely range is the band of values the data leave plausible for that estimate. It is not the spread of individual cases. A narrow range means a firmer estimate.</li>
 <li><b>Not settled</b> means our rule was not met either way. We do not round it up or down.</li></ul>
+<h2>Studies on this page</h2><ul>
+<li><a href="#does-anyone-price-in-bitcoin">Is anything priced in bitcoin, or is it all dollars?</a> (4 expectations)</li>
+<li><a href="#big-bitcoin-coins-move-faster-but-the-gap-has-narrowed">In 2014–25, big coins were spent more, but less so lately</a> (6 expectations)</li>
+<li><a href="#would-new-bitcoin-signatures-cost-more-than-small-coins-hold">Would new Bitcoin signatures cost more than tiny coins hold?</a> (3 expectations)</li>
+<li><a href="#which-currencies-do-bitcoin-amounts-round-to">Do Bitcoin amounts match round dollar figures, like $50?</a> (3 expectations)</li>
+<li><a href="#small-bitcoin-coins-are-spent-more-often">Is bitcoin spent more or less than it used to be?</a> (3 expectations)</li>
+<li><a href="#when-bitcoin-blocks-come-slower-fees-rise">Bitcoin sometimes ran slow. Did its fees go up when it did?</a> (4 expectations)</li>
+<li><a href="#no-sign-of-miners-gaming-bitcoins-difficulty-clock">Bitcoin's miners could slow it down together. Did they?</a> (2 expectations)</li>
+<li><a href="#bitcoins-six-confirmation-bunching-shrank-to-a-seventh">After an hour, was bitcoin spent more often than usual?</a> (4 expectations)</li>
+<li><a href="#bitcoin-do-small-coins-pay-more-than-their-share-of-fees">On Bitcoin, small coins carry far more fees than value</a> (1 expectation)</li>
+<li><a href="#bitcoin-do-bigger-coins-more-often-show-multisig-locks">Do bigger Bitcoin coins have locks with more keys?</a> (2 expectations)</li>
+</ul>
 <h2>The record</h2>
 <p>Oldest first by the date each file was frozen. Under each heading, every line gives what we expected, the rule we set first, and what happened.</p>
-<h3><a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a></h3>
+<h3 id="does-anyone-price-in-bitcoin"><a href="/research/does-anyone-price-in-bitcoin/">Is anything priced in bitcoin, or is it all dollars?</a></h3>
 <p><small>Frozen Dec 9, 2026. Stamped on Bitcoin (block 979,441, Dec 9, 2026) before the run. Data we had already explored.</small></p>
 <ul class="tr-list">
 <li><p><b>Held up.</b> <em>Expected:</em> Among small payments (under $100), amounts that are round in dollars would be more common than amounts that are round in bitcoin (such as exactly 0.0001 bitcoin), in 2025 and in 2026.</p><p><em>Our rule, set first:</em> The dollar-round share is higher in both years.</p><p><em>What happened:</em> Dollars led in both years: 3.94% against 2.04% in 2025, and 2.38% against 0.94% in 2026 (partial year).</p></li>
@@ -19,46 +32,46 @@
 <li><p><b>Held up.</b> <em>Expected:</em> Small payments rounded to 0.00001 bitcoin would be less common in 2022–26 than in 2015–19.</p><p><em>Our rule, set first:</em> A lower average share in the later period.</p><p><em>What happened:</em> 6.71% against 21.46%.</p></li>
 <li><p><b>Held up.</b> <em>Expected:</em> Among large payments, round bitcoin amounts would be more common than round dollar amounts.</p><p><em>Our rule, set first:</em> The round-bitcoin share is higher in 2025 and 2026.</p><p><em>What happened:</em> 10.87% against 0.41% in 2025, and 9.92% against 0.82% in 2026 (partial year).</p></li>
 </ul>
-<h3><a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a></h3>
+<h3 id="big-bitcoin-coins-move-faster-but-the-gap-has-narrowed"><a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a></h3>
 <p><small>Frozen Dec 9, 2026. Stamped on Bitcoin (block 979,472, Dec 9, 2026) before the run. Data we had not opened.</small></p>
 <ul class="tr-list">
 <li><p><b>Did not hold.</b> <em>Expected:</em> Like banknotes, bigger coins would be spent less often than small ones.</p><p><em>Our rule, set first:</em> A score of −0.8 or lower for how closely bigger size goes with more spending (−1 and +1 are perfect matches, 0 is none).</p><p><em>What happened:</em> The opposite: the score was +1.00, a perfect match the other way. Bigger coins were spent far more often.</p></li>
 <li><p><b>Did not hold.</b> <em>Expected:</em> Bigger coins would be spent when they were older.</p><p><em>Our rule, set first:</em> A score of +0.8 or higher for how closely bigger size goes with older age at spending.</p><p><em>What happened:</em> The opposite: −0.98. Bigger coins were spent after about a week, small ones after about three months.</p></li>
 </ul>
-<h3><a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a></h3>
+<h3 id="would-new-bitcoin-signatures-cost-more-than-small-coins-hold"><a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a></h3>
 <p><small>Frozen Dec 9, 2026. Stamped on Bitcoin (block 979,539, Dec 10, 2026) before the run. Data we had not opened.</small></p>
 <ul class="tr-list">
 <li><p><b>Did not hold.</b> <em>Expected:</em> A heavier signature scheme (ML-DSA) would leave at least five times as many coins newly too small to spend as the lightest scheme, at every fee rate.</p><p><em>Our rule, set first:</em> A ratio of 5 or more at every fee rate tested.</p><p><em>What happened:</em> The ratios were 1.9 to 2.6. The scheme mattered, but far less than we expected.</p></li>
 <li><p><b>Held up.</b> <em>Expected:</em> The fallback mode of the lightest scheme would leave at least as many coins too small to spend as another scheme (Falcon-512), at every fee rate.</p><p><em>Our rule, set first:</em> The fallback share is at least as large at every fee rate.</p><p><em>What happened:</em> It was, at all four fee rates.</p></li>
 <li><p><b>Did not hold.</b> <em>Expected:</em> At 5 sat/vB, the median small payment (under $100) would lose at least 1% to fees under ML-DSA and under 1% under the lightest scheme.</p><p><em>Our rule, set first:</em> Both conditions at once.</p><p><em>What happened:</em> Both schemes were above 1%: 23.3% and 6.3%. The line did not separate them.</p></li>
 </ul>
-<h3><a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Do Bitcoin amounts match round dollar figures, like $50?</a></h3>
+<h3 id="which-currencies-do-bitcoin-amounts-round-to"><a href="/research/which-currencies-do-bitcoin-amounts-round-to/">Do Bitcoin amounts match round dollar figures, like $50?</a></h3>
 <p><small>Frozen Dec 10, 2026. Stamped on Bitcoin (block 979,624, Dec 11, 2026) before the run. Data we had not opened.</small></p>
 <ul class="tr-list">
 <li><p><b>Held up.</b> <em>Expected:</em> Amounts under $10,000 would show more round-dollar figures than chance alone predicts.</p><p><em>Our rule, set first:</em> The excess is above zero, one-sided, at the 5% level after correcting for three tests.</p><p><em>What happened:</em> 2.72 percentage points above chance (likely range 2.57 to 2.88). This test repeats part of our first pricing study, so it counts as a consistency check.</p></li>
 <li><p><b>Held up.</b> <em>Expected:</em> The dollar's round-figure excess would be larger than the euro, yen, pound and yuan combined.</p><p><em>Our rule, set first:</em> Dollar excess minus the other four is above zero.</p><p><em>What happened:</em> 2.48 points ahead (likely range 2.27 to 2.68).</p></li>
 <li><p><b>Held up.</b> <em>Expected:</em> The round-dollar habit would be stronger in amounts under $3,000 than in amounts over $30,000.</p><p><em>Our rule, set first:</em> Small-amount excess minus large-amount excess is above zero.</p><p><em>What happened:</em> 2.77 points higher in small amounts (likely range 2.59 to 2.94).</p></li>
 </ul>
-<h3><a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a></h3>
+<h3 id="big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-2026-12-12"><a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a></h3>
 <p><small>Frozen Dec 12, 2026. Our own record. The Bitcoin stamp (block 979,977, Dec 13, 2026) came after the run. Data we had already explored.</small></p>
 <ul class="tr-list">
 <li><p><b>Held up.</b> <em>Expected:</em> After that surprise: over 2014–2025, the biggest coins would be spent at least twice as often as the smallest.</p><p><em>Our rule, set first:</em> The lower end of the likely range is at least 2, and the size-to-spending score is at least 0.7.</p><p><em>What happened:</em> 39 times as often (27 to 56). The size-to-spending score was 1.00, a perfect match.</p></li>
 <li><p><b>Held up.</b> <em>Expected:</em> The size gap would differ by at least a factor of two between periods.</p><p><em>Our rule, set first:</em> The lower end of the range for the largest period gap is at least 2.</p><p><em>What happened:</em> The largest gap between periods was 8.3 times (5.9 to 11.3).</p></li>
 <li><p><b>Did not hold.</b> <em>Expected:</em> Removing the very largest coins (10,000 bitcoin or more) would cut the biggest size band's 2020–22 turnover by at least half.</p><p><em>Our rule, set first:</em> A cut of 50% or more even at the more cautious estimate.</p><p><em>What happened:</em> The cut was at most 47%. Not supported.</p></li>
 </ul>
-<h3><a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a></h3>
+<h3 id="big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-2026-12-12"><a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a></h3>
 <p><small>Frozen Dec 12, 2026. Our own record. The Bitcoin stamp (block 979,977, Dec 13, 2026) came after the run. Data we had not opened.</small></p>
 <ul class="tr-list">
 <li><p><b>Held up.</b> <em>Expected:</em> In 2026 (to December 8), the biggest coins' turnover would be at most half its 2020–22 level.</p><p><em>Our rule, set first:</em> A ratio of 0.5 or lower.</p><p><em>What happened:</em> 0.24: 18.0 a year against 74.4.</p></li>
 </ul>
-<h3><a href="/research/small-bitcoin-coins-are-spent-more-often/">Is bitcoin spent more or less than it used to be?</a></h3>
+<h3 id="small-bitcoin-coins-are-spent-more-often"><a href="/research/small-bitcoin-coins-are-spent-more-often/">Is bitcoin spent more or less than it used to be?</a></h3>
 <p><small>Frozen Dec 12, 2026. Our own record. The Bitcoin stamp (block 979,977, Dec 13, 2026) came after the run. Data we had already explored.</small></p>
 <ul class="tr-list">
 <li><p><b>Not settled.</b> <em>Expected:</em> Changes in how old coins are would explain at least half of the fall in how fast bitcoin was spent between 2016–17 and 2023–25.</p><p><em>Our rule, set first:</em> Supported if the lower end of the range is 0.5 or more. Not supported if the upper end is below 0.5.</p><p><em>What happened:</em> 0.54 (range 0.39 to 0.96). Neither bar was met. A first run on rougher dates had said supported; both are kept.</p></li>
 <li><p><b>Not settled.</b> <em>Expected:</em> With the age mix held fixed, spending speed would not have fallen materially.</p><p><em>Our rule, set first:</em> No material fall if the lower end of the ratio is 0.75 or more. A material fall if the upper end is below 0.75.</p><p><em>What happened:</em> Ratio 0.82 (range 0.68 to 0.99). Neither bar was met.</p></li>
 <li><p><b>Held up.</b> <em>Expected:</em> Small coins would be spent more often in 2023–25 than coins of the same age in 2013–16.</p><p><em>Our rule, set first:</em> An extra 0.05 spends a year per coin or more, and a larger excess for coins under 0.01 bitcoin than for bigger coins by 0.05 or more, both at the lower end of the range.</p><p><em>What happened:</em> Both passed, narrowly: +0.13 a year per coin (lower end +0.05) and +0.22 for the smallest coins. A stricter interval method put one bound at 0.042, below the bar.</p></li>
 </ul>
-<h3><a href="/research/when-bitcoin-blocks-come-slower-fees-rise/">Bitcoin sometimes ran slow. Did its fees go up when it did?</a></h3>
+<h3 id="when-bitcoin-blocks-come-slower-fees-rise"><a href="/research/when-bitcoin-blocks-come-slower-fees-rise/">Bitcoin sometimes ran slow. Did its fees go up when it did?</a></h3>
 <p><small>Frozen Dec 13, 2026. Our own record. The Bitcoin stamp (block 980,004, Dec 13, 2026) came after the run. Data we had already explored.</small></p>
 <ul class="tr-list">
 <li><p><b>Held up.</b> <em>Expected:</em> When fewer blocks are found per day, the typical fee rate would rise.</p><p><em>Our rule, set first:</em> Supported if the upper end of the range for the effect is below −0.5.</p><p><em>What happened:</em> Slope −2.89 (range −3.62 to −1.82).</p></li>
@@ -66,26 +79,26 @@
 <li><p><b>Not settled.</b> <em>Expected:</em> The effect would be stronger when blocks were fuller.</p><p><em>Our rule, set first:</em> Supported if the extra effect is at least a quarter of the main effect, at the upper end of the range.</p><p><em>What happened:</em> −49% but with a range from −144% to +14%. Not settled.</p></li>
 <li><p><b>Not settled.</b> <em>Expected:</em> The effect would be stronger when mining was more concentrated in a few hands.</p><p><em>Our rule, set first:</em> Five outcome classes fixed beforehand, judged on both bounds.</p><p><em>What happened:</em> The two measures disagreed. One range included zero. The other pointed the opposite way: a weaker effect with more concentration. Not settled.</p></li>
 </ul>
-<h3><a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin's miners could slow it down together. Did they?</a></h3>
+<h3 id="no-sign-of-miners-gaming-bitcoins-difficulty-clock"><a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin's miners could slow it down together. Did they?</a></h3>
 <p><small>Frozen Dec 14, 2026. Stamped on Bitcoin (block 980,194, Dec 14, 2026) before the run. Data we had not opened.</small></p>
 <ul class="tr-list">
 <li><p><b>Did not hold.</b> <em>Expected:</em> Look for miners slowing Bitcoin in the last day before each difficulty reset. The smallest effect we counted as meaningful was 5% slower than usual.</p><p><em>Our rule, set first:</em> Found if the estimate is at least 5% and its range stays above zero. Ruled out if the whole range is below 5%.</p><p><em>What happened:</em> 1.6% slower (range −0.7% to +3.9%). An effect of 5% or more was ruled out.</p></li>
 <li><p><b>Did not hold.</b> <em>Expected:</em> Look for miners pushing the last block's timestamp of each period forward. The smallest effect we counted as meaningful was 10 minutes.</p><p><em>Our rule, set first:</em> Found if the average shift is at least 600 seconds and its range stays above zero. Ruled out if the whole range is below 600.</p><p><em>What happened:</em> 74 seconds (range 18 to 132). A shift of 10 minutes or more was ruled out.</p></li>
 </ul>
-<h3><a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/">After an hour, was bitcoin spent more often than usual?</a></h3>
+<h3 id="bitcoins-six-confirmation-bunching-shrank-to-a-seventh"><a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/">After an hour, was bitcoin spent more often than usual?</a></h3>
 <p><small>Frozen Dec 14, 2026. Stamped on Bitcoin (block 980,169, Dec 14, 2026) before the run. Data we had not opened.</small></p>
 <ul class="tr-list">
 <li><p><b>Held up.</b> <em>Expected:</em> In each year from 2015 to 2018, coins would be spent right after the usual six-confirmation wait more often than at neighboring ages.</p><p><em>Our rule, set first:</em> The likely range sits wholly above zero in all four years, under both ways of measuring.</p><p><em>What happened:</em> It did in all four years.</p></li>
 <li><p><b>Did not hold.</b> <em>Expected:</em> By 2022 that bunching would no longer be clearly visible.</p><p><em>Our rule, set first:</em> The 2022 range sits within ±5 points of normal.</p><p><em>What happened:</em> It did not: 2022 was still wholly above +5. The bunching had faded by 2023.</p></li>
 <li><p><b>Held up.</b> <em>Expected:</em> By 2022–25 the bunching would be less than a quarter of its 2015–18 size.</p><p><em>Our rule, set first:</em> The upper end of the likely range is below 0.25.</p><p><em>What happened:</em> 0.14 of its earlier size (0.11 to 0.17), about a seventh.</p></li>
-<li><p><b>Held up.</b> <em>Expected:</em> The largest coins (1 bitcoin or more) would not show a stronger six-block effect than mid-size coins in 2015–18.</p><p><em>Our rule, set first:</em> Held unless the range sits wholly above zero.</p><p><em>What happened:</em> The largest coins showed a weaker effect, about 16 points lower. The rule did not test that direction, so it is noted, not scored.</p></li>
+<li><p><b>Held up under the rule set in advance. The result also showed a direction the rule did not test.</b> <em>Expected:</em> The largest coins (1 bitcoin or more) would not show a stronger six-block effect than mid-size coins in 2015–18.</p><p><em>Our rule, set first:</em> Held unless the range sits wholly above zero.</p><p><em>What happened:</em> The largest coins showed a weaker effect, about 16 points lower. The rule did not test that direction, so it is noted, not scored.</p></li>
 </ul>
-<h3><a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a></h3>
+<h3 id="bitcoin-do-small-coins-pay-more-than-their-share-of-fees"><a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a></h3>
 <p><small>Frozen Dec 17, 2026. Stamped on Bitcoin before the run (proof in the study files). Data we had not opened.</small></p>
 <ul class="tr-list">
 <li><p><b>Held up.</b> <em>Expected:</em> Coins under 0.01 bitcoin would pay at least three times more of the year's fees than their share of the bitcoin held.</p><p><em>Our rule, set first:</em> The ratio is 3 or more, with the lower estimate above 1.5, in at least four of five years (2018, 2020, 2022, 2024, 2025).</p><p><em>What happened:</em> It held in all five years. The ratio ran from about 63 to 140.</p></li>
 </ul>
-<h3><a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Do bigger Bitcoin coins have locks with more keys?</a></h3>
+<h3 id="bitcoin-do-bigger-coins-more-often-show-multisig-locks"><a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Do bigger Bitcoin coins have locks with more keys?</a></h3>
 <p><small>Frozen Dec 19, 2026. Stamped on Bitcoin (block 980,731, Dec 19, 2026) before the run. Data we had not opened.</small></p>
 <ul class="tr-list">
 <li><p><b>Held up.</b> <em>Expected:</em> Bigger coins would more often reveal multi-key locks, up to the 0.1 to 1 bitcoin size.</p><p><em>Our rule, set first:</em> In an era, the 0.1–1 bitcoin share is at least twice the smallest size's share, and the range supports it.</p><p><em>What happened:</em> It held in all three eras tested: 4.2 times (2017–19), 5.8 times (2020–22) and 24 times (2023–25).</p></li>
