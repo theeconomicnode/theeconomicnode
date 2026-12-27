@@ -1,0 +1,67 @@
+{
+ "post": "2027-01-02-bitcoin-fees-weigh-most-on-small-transactions-video",
+ "post_sha256": "3a73f13c726867ec9b63a0f5a638d721ad075d20f39b5a33540583d2ac3ae127",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "531a2ac9267971c8beb5fe94a9950fa78f6d561f8349e8c4d0daefa46538b977",
+ "source_sent": true,
+ "reviewed_with": 2,
+ "cost_usd": 0.0193,
+ "usage": {
+  "prompt_tokens": 48551,
+  "completion_tokens": 5753,
+  "total_tokens": 54304,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4592,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding matches the study. The standalone social texts and video need clearer context and, where absent, a limitation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and X, part 1; YouTube description; video",
+   "problem": "“Small Bitcoin transactions” uses an unexplained term for the intended newcomer.",
+   "fix": "Add: “A Bitcoin transaction records amounts on Bitcoin’s public record.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and X, part 1; video",
+   "problem": "The standalone finding gives no sentence on what the study cannot show. The YouTube description supplies that limit, but it is not in the described video.",
+   "fix": "Add: “Bitcoin’s record shows transactions, not people, so this study cannot say whether fees drove anyone away.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 5,
+   "where": "Video, second chart alt",
+   "problem": "“Two Bitcoin fee surges” does not identify the period shown by the chart.",
+   "fix": "Say: “the 2020 and 2023 Bitcoin fee surges.”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X, part 1; YouTube description",
+   "problem": "“From 2012 to 2025” leads directly with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with the study’s stamp comparison: “A stamp costs the same whatever is in the envelope.”"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the video’s chart images retain their source lines, date labels, units and published captions; only the video description and alt text were supplied."
+ ],
+ "responses": {}
+}
