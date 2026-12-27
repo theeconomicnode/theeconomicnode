@@ -32,7 +32,19 @@ KINDS = ('study',)
 UA = 'TheEconomicNode-zenodo/1.0 (+https://theeconomicnode.com)'
 
 
-def todo(root=ROOT, state=None):
+def _record_version(z, doi):
+    """The version Zenodo holds for a DOI, or None when it cannot be read (then nothing is deposited)."""
+    try:
+        md = z.call('GET', f'/api/records/{doi.rsplit(".", 1)[1]}').get('metadata') or {}
+    except RuntimeError:
+        return None
+    return str(md.get('version') or '').lstrip('v') or None
+
+
+def todo(root=ROOT, state=None, z=None):
+    """Studies to deposit: published and without a DOI, or (when z is given) whose DOI is that of an earlier version,
+    which needs a new version deposit. Until December 24, 2026 a version bump that left the earlier DOI in study.json
+    was never deposited: #9 v1.3 sat on the v1.2 record, so Zenodo, DataCite and the weekly check showed v1.2."""
     reg = json.load(open(os.path.join(root, 'studies.json'), encoding='utf-8'))
     out = []
     for s in reg['studies']:
@@ -42,10 +54,16 @@ def todo(root=ROOT, state=None):
         if not os.path.isfile(p):
             continue
         sj = json.load(open(p, encoding='utf-8'))
+        version = str(sj.get('version') or s.get('version') or '1.0')
+        rec = load(state, s['slug'], version) if state else {}
         if sj.get('doi'):
-            continue
-        rec = load(state, s['slug'], sj.get('version') or s.get('version') or '1.0') if state else {}
-        if rec.get('doi'):
+            # a recorded DOI for this version means it is deposited and only waits for its write-back pull request
+            if z is None or rec.get('doi') or not sj['doi'].startswith('10.5281/zenodo.'):
+                continue
+            held = _record_version(z, sj['doi'])
+            if held is None or held == version.lstrip('v'):
+                continue
+        elif rec.get('doi'):
             continue
         out.append((s, sj, rec))
     return out
@@ -58,6 +76,20 @@ def rec_path(state, slug, version):
 def load(state, slug, version):
     p = rec_path(state, slug, version)
     return json.load(open(p, encoding='utf-8')) if os.path.isfile(p) else {}
+
+
+def load_all(state, slug):
+    d = os.path.join(state, 'zenodo')
+    out = []
+    for n in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if n.startswith(slug + '-v') and n.endswith('.json'):
+            try:
+                r = json.load(open(os.path.join(d, n), encoding='utf-8'))
+                if r.get('slug') == slug:
+                    out.append(r)
+            except ValueError:
+                pass
+    return out
 
 
 def save(state, slug, version, rec):
@@ -140,7 +172,9 @@ class Zenodo:
     def call(self, method, url, body=None, raw=None):
         url = url if url.startswith('http') else self.base + url
         data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
-        h = {'Authorization': f'Bearer {self.token}', 'User-Agent': UA, 'Accept': 'application/json'}
+        h = {'User-Agent': UA, 'Accept': 'application/json'}
+        if self.token:  # a dry run without a token reads public records only
+            h['Authorization'] = f'Bearer {self.token}'
         if raw is not None:
             h['Content-Type'] = 'application/octet-stream'
         elif body is not None:
@@ -171,7 +205,7 @@ def draft_for(z, sj, rec):
 
 def deposit(root, state, z, dry=False, log=print):
     done = []
-    for s, sj, rec in todo(root, state):
+    for s, sj, rec in todo(root, state, z):
         slug, version = s['slug'], sj.get('version') or s.get('version') or '1.0'
         if dry:
             log(f'{slug} v{version}: would deposit ({"new version of " + sj["concept_doi"] if sj.get("concept_doi") else "new record"})')
@@ -261,6 +295,12 @@ def apply(root, state, log=print):
         rec = load(state, s['slug'], sj.get('version') or s.get('version') or '1.0')
         if not rec.get('doi') or sj.get('doi') == rec['doi']:
             continue
+        old = sj.get('doi')
+        if old and old != rec['doi'] and not any(isinstance(x, dict) and x.get('doi') == old for x in sj.get('supersedes') or []):
+            # a new version's DOI replaces the earlier one, which moves to "supersedes" (isNewVersionOf links)
+            prev = next((r.get('version') for r in (load_all(state, s['slug'])) if r.get('doi') == old), None)
+            if prev:
+                sj['supersedes'] = [{'version': str(prev), 'doi': old}] + list(sj.get('supersedes') or [])
         sj['doi'] = rec['doi']
         if rec.get('concept_doi'):
             sj['concept_doi'] = rec['concept_doi']

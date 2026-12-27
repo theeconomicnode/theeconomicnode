@@ -1,32 +1,43 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-software-or-people",
- "post_sha256": "89dd1379254f3fd77b7bf5bf10b114826b905cd24a6eb1d606776e04264ee76e",
+ "post_sha256": "e00840c7ee1f53b205e55056a0c5f62d62a8b1039f097193ec551afa9bc7e078",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
+ "source_sha256": "6d2c962a08ceb0e0f2b8b92b9f089ae1cb4e100b39419f5d23dbc9b8bf4cf0ac",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0352,
+ "reviewed_with": 3,
+ "cost_usd": 0.0187,
  "usage": {
-  "prompt_tokens": 29108,
-  "completion_tokens": 1211,
-  "total_tokens": 30319,
+  "prompt_tokens": 32648,
+  "completion_tokens": 4696,
+  "total_tokens": 37344,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1130,
+   "reasoning_tokens": 3724,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post is supported by the source and is suitable for publication.",
- "findings": [],
- "could_not_verify": [],
+ "verdict": "The post’s finding and limit are supported. The card’s figures need a comparison.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“the extra ones on a round figure” and “2.6 extra of every 100” do not say what the figures are compared with.",
+   "fix": "Change “the extra ones on a round figure” to “the extra ones near a round figure compared with nearby amounts.”"
+  }
+ ],
+ "could_not_verify": [
+  "The Bluesky and Nostr card images were not supplied, so their visible labels, source lines and layout cannot be checked against the alt text."
+ ],
  "responses": {}
 }

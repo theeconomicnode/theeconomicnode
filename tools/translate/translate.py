@@ -144,6 +144,7 @@ def main():
                 word = 'WAIT'; details = [held_note(path, lang)] + list(details)
             elif st == 'incomplete' and (path, lang) in stale:
                 word = 'WAIT'; details = ['English changed on this branch: the translation goes offline until the next translation pass'] + list(details)
+            if st in ('unreviewed', 'blocked') and lang in T.interim_langs(path): details = ['published as an INTERIM page (machine-translated, reviewed once; English is the official version; translations/interim.json)'] + list(details)
             print(f'{word} {T.tr_path(path, lang)}: {st}')
             for d in details[:8]: print('     ' + d)
             if len(details) > 8: print(f'     ... and {len(details) - 8} more')
@@ -189,7 +190,7 @@ def settle(path, note):
     T.record_settled(path, note.strip())
     print(f'{path} settled; `todo` lists it from now on.')
 
-ROUNDS_FACTOR = 1.45   # rounds 2-3 cost about 45% on top of round 1 (daily API audits, Dec 2026)
+ROUNDS_FACTOR = 1.0    # one review round only since Dec 23, 2026 (rounds 2-3 used to add about 45%; daily API audits, Dec 2026)
 
 def english_changes(base):
     """Builds the English site at base and at this branch. Returns (lost, kept, cost) or None when the base cannot be
@@ -258,15 +259,15 @@ def impact(base):
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as fh: fh.write('\n'.join(lines) + '\n')
 
-WINDOW_DAY = 0   # Monday, New York time (datetime.weekday())
+WINDOW_DAY = None   # Dec 23, 2026: the Monday-only window (0 = Monday, New York time) was lifted by the founder; None = any day
 
 def window_open(now=None):
-    """English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
+    """Lifted Dec 23, 2026 (founder): always open while WINDOW_DAY is None. Was: English edits to translated pages merge on one day a week (founder, Dec 20, 2026, to cut review cost: each restart
     of a page sends every language back to round 1; a full restart of all pages costs about $15-20). Open on Mondays,
     New York time, so the edits ride in that night's batch. Returns (open, day name)."""
     import datetime, zoneinfo
     now = now or datetime.datetime.now(zoneinfo.ZoneInfo('America/New_York'))
-    return now.weekday() == WINDOW_DAY, now.strftime('%A')
+    return WINDOW_DAY is None or now.weekday() == WINDOW_DAY, now.strftime('%A')
 
 def frozen_pages(lost, batches):
     """English-freeze rule (founder, Dec 19, 2026, to cut review cost). lost = [(page, [langs])] this branch takes offline;

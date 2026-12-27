@@ -11,7 +11,7 @@ import sys
 
 from mcp import Client
 
-EXPECTED = ['search_research', 'get_study', 'list_findings', 'get_measure', 'get_dataset', 'read_data', 'get_citation',
+EXPECTED = ['search_research', 'get_study', 'list_findings', 'list_questions', 'get_measure', 'get_dataset', 'read_data', 'get_citation',
             'search_research_index']
 SITE = 'https://theeconomicnode.com/'
 

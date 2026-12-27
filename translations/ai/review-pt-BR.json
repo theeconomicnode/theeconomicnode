@@ -1,0 +1,154 @@
+{
+ "page": "/ai/",
+ "lang": "pt-BR",
+ "translation_sha256": "ec32af3f5195c39e2c717c307c18b926cbb9c2af037ad50876237c8663fb72c3",
+ "source_sha256": "92780d1dc3d27092bb2f641b63c57ece401e9f5a88025421681300d15badd64c",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 55169,
+ "tokens_in": 13031,
+ "tokens_out": 3716,
+ "cost_usd": 0.0316,
+ "usage": {
+  "prompt_tokens": 13031,
+  "completion_tokens": 3716,
+  "total_tokens": 16747,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2239,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Publicável como tradução identificada somente após as correções abaixo. A descrição perde o foco econômico da pesquisa e uma das funções da conexão; o texto também precisa distinguir os testes dos achados e deixar claro que as garantias de privacidade se referem à conexão, não à ferramenta de IA.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Pesquisa sobre o Bitcoin” omite o recorte econômico de “Bitcoin economics research” na descrição que circula fora da página.",
+   "fix": "Substituir “à nossa pesquisa sobre o Bitcoin” por “à nossa pesquisa sobre a economia do Bitcoin”."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Citar achados com os seus limites” funde duas funções distintas do original: reproduzir os achados com suas limitações e fornecer a referência dos estudos.",
+   "fix": "Substituir “para buscar estudos e citar achados com os seus limites” por “para buscar estudos, reproduzir os achados com suas limitações e citar os estudos como fonte”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "Em “cole o que ele der”, o antecedente explícito mais próximo de “ele” é “estudo”. O original manda colar o conteúdo fornecido ao acionar o botão, não o conteúdo do estudo.",
+   "fix": "Abra qualquer estudo, toque em \"Ask your AI\" [Pergunte à sua IA] e cole no assistente que você já usa o texto que o botão fornecer."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Podem adicionar um conector personalizado” pode ser lido apenas como permissão para adicionar conectores desse tipo. O inglês explicita o limite de um por conta gratuita.",
+   "fix": "Contas gratuitas podem adicionar um único conector personalizado."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“O que o The Economic Node achou sobre as taxas” pode pedir uma opinião. “What has The Economic Node found” pede os achados da pesquisa.",
+   "fix": "\"Quais foram os achados do The Economic Node sobre as taxas do Bitcoin? Inclua o que cada estudo não mostra.\""
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Moedas pequenas de bitcoin” não explica, na primeira ocorrência de “moeda”, que se trata de porções separadas de bitcoin e que “pequenas” se refere à quantidade de bitcoin em cada porção.",
+   "fix": "\"Mostre-me as linhas de 2025 dos dados que embasam o estudo sobre moedas de bitcoin de pequeno valor (porções separadas que contêm pouco bitcoin).\""
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Uma citação em BibTeX do estudo” pode ser entendida como um trecho textual do estudo. O pedido é por uma referência bibliográfica.",
+   "fix": "Substituir “uma citação em BibTeX do estudo” por “uma referência bibliográfica em BibTeX para o estudo”."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“O que ela dá ao seu assistente” pode fazer o leitor tomar “ela” pela IA mencionada acima, quando a seção descreve o que a conexão fornece ao assistente.",
+   "fix": "O que a conexão fornece ao seu assistente"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "Em “cada achado individual com a forma como foi testado (definido de antemão ou exploratório)”, o masculino liga “definido” e “exploratório” a “achado”. O original distingue testes definidos de antemão de testes exploratórios; não diz que os achados foram definidos de antemão.",
+   "fix": "Substituir “cada achado individual com a forma como foi testado (definido de antemão ou exploratório)” por “cada achado individual e como foi testado (em um teste definido de antemão ou em um teste exploratório)”."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“O que ele não mostra e os seus limites” pode atribuir as ressalvas ao último achado mencionado. O original inclui, para cada estudo, o que o próprio estudo não mostra e quais são suas limitações.",
+   "fix": "Substituir “o que ele não mostra e os seus limites” por “o que o estudo não mostra e quais são suas limitações”."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 25,
+   "problem": "“Citações” pode designar trechos reproduzidos. Os formatos e o DOI dizem respeito a referências bibliográficas, não a trechos dos estudos.",
+   "fix": "<b>Referências bibliográficas</b>: texto simples, BibTeX e RIS, com o DOI."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“O que ela não pode fazer” não distingue a conexão da ferramenta de IA, embora a seção trate das limitações da conexão.",
+   "fix": "O que a conexão não pode fazer"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 28,
+   "problem": "“Ela só mostra” e “Não guarda nada do que você envia” podem ser lidos como garantias sobre a própria ferramenta de IA. No original, é a conexão que não armazena o que recebe. Além disso, “a página do estudo a que ela leva” não explicita que a verificação deve ser feita na página para a qual a ferramenta fornece um link.",
+   "fix": "A conexão só mostra o que já está publicado neste site e não altera nada. A conexão não armazena nada do que você envia a ela. Uma ferramenta de IA ainda pode interpretar mal ou exagerar um resultado. Por isso, confira qualquer afirmação importante na página do estudo para a qual a ferramenta fornece um link e cite o estudo, não o assistente."
+  }
+ ],
+ "could_not_verify": [
+  "O material não mostra o rótulo exibido no botão “Ask your AI” na interface em português nem os títulos oficiais das páginas internas vinculadas. A avaliação se baseou nos rótulos e nos textos de link fornecidos."
+ ],
+ "responses": {
+  "F1": "rejected: meaning preserved; the page is about our research on Bitcoin and the description already names studies, findings and limits. Adding \"economia\" would push the description toward the 160 limit; wording preference.",
+  "F2": "rejected: \"buscar estudos e citar achados com os seus limites\" keeps both functions (search, quote with limits); the reviewer's longer wording is a preference and adds length to the description.",
+  "F3": "rejected: \"o que ele der\" mirrors the English \"what it gives you\"; the sentence before names the button, so the reference is clear. Wording preference.",
+  "F5": "rejected: \"achou\" is the glossary-consistent verb for what the studies found and still asks for findings, not an opinion; the quoted prompt is the same in meaning. Wording preference.",
+  "F6": "rejected: the English says \"small-coins study\" and the glossary renders it as moedas pequenas, which the study page defines; adding a gloss would change a quoted prompt. Meaning preserved.",
+  "F7": "rejected: \"citação em BibTeX\" is the usual Portuguese term for a BibTeX entry and the prompt names BibTeX; meaning preserved.",
+  "F8": "rejected: the section heading is directly under the paragraph about the connection, so \"ela\" refers to it; the English heading \"What it gives your assistant\" is equally open. Wording preference.",
+  "F9": "rejected: the parenthesis qualifies how each finding was tested, as in the English \"how it was tested (set in advance, or exploratory)\"; meaning and hedge preserved, the reviewer's version is only longer.",
+  "F10": "rejected: \"o que ele não mostra e os seus limites\" follows the English \"what it does not show, and its limits\" word for word; the limits are preserved. Wording preference.",
+  "F11": "rejected: \"Citações\" is the glossary term for the Cite this study formats and sits beside BibTeX, RIS and DOI, so it cannot be read as quoted excerpts. Meaning preserved.",
+  "F12": "rejected: the heading mirrors the English \"What it cannot do\" and follows the section on the connection; meaning preserved, wording preference.",
+  "F13": "rejected: the Portuguese keeps every claim of the English (shows only published content, changes nothing, stores nothing, can misread or overstate, check the study page, cite the study); \"ela\" follows the connection subject in the same section. Wording preference.",
+  "F4": "fixed: text edited 2026-12-25 (\"apenas um conector personalizado\" makes the limit of one explicit); the edited segment goes to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "69ab611be7ee581fd3f45ba2bc2d4c2758a496dee82741e2983bd1002cf8379b",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    10
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

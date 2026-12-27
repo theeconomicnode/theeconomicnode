@@ -1,32 +1,51 @@
 {
  "post": "2026-12-17-no-sign-of-miners-gaming-bitcoins-difficulty-clock-discovery",
- "post_sha256": "c1d14d7eca75656d76446139f9dfcb5b1699983418fab64eea8133d8a3961310",
+ "post_sha256": "0884555ac0b548c32e33e80272b4adea35c9cb133aa6d1b5afe46edff5303727",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "98b88864148da7c104ac24dd5f54419457485b3d51d4d072b848bc3090108e23",
+ "source_sha256": "9966256fa568c3c37c840f6dfa80628c315ac7cf40a77e4ddbd1b42df454eaf4",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0443,
+ "cost_usd": 0.0488,
  "usage": {
-  "prompt_tokens": 25872,
-  "completion_tokens": 3684,
-  "total_tokens": 29556,
+  "prompt_tokens": 27375,
+  "completion_tokens": 4282,
+  "total_tokens": 31657,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3585,
+   "reasoning_tokens": 3886,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post is consistent with the source and may be published.",
- "findings": [],
- "could_not_verify": [],
+ "verdict": "The finding is supported, but the post should make clear that it concerns a network-wide average. The image descriptions also need a subject and date range.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“We found no sign that miners together slowed down enough to matter” omits that the result is an average across the network. The average can hide what individual groups did.",
+   "fix": "From 2009 to 2026, across Bitcoin’s network, we found no slowdown big enough to matter on average."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt text",
+   "problem": "“Day 14 was the slowest” does not say what was slower, and the description gives no date range.",
+   "fix": "Line chart: From 2009 to 2026, Bitcoin added batches of transactions 1.4% slower than usual on the last of 14 days, on average. The dashed 5% line is for scale."
+  }
+ ],
+ "could_not_verify": [
+  "The shared chart image itself was not supplied, so its source line, date range, labels and caption cannot be checked."
+ ],
  "responses": {}
 }

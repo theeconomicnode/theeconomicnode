@@ -1,0 +1,32 @@
+# Translation review: /tr/podcast/
+
+Outside AI review, not peer review. Round 1 of at most 1. Reviewer gpt-6.2-sol (OpenAI), 2026-12-25; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `39902c24a4352382015fec5343d15b1bf17ec9122a8aa01c3bfb6270a69a89b5`; 16447 tokens in, 5823 out; about $0.05.
+
+## Verdict
+
+Only after the fixes below. The Turkish episode titles must preserve the fee-share comparison, the dollar example, and the study period, and make clear that on-chain movement does not necessarily mean a payment.
+
+## Findings
+
+- **F1** (major, segment 2): “Belirtilmiş bir yapay zekâ sesiyle” suggests that a particular AI voice is specified, rather than that the use of an AI-generated voice is disclosed.  
+  Proposed fix: The Economic Node’un yayımlanmış çalışmalarının özgün metinlerini sesli olarak dinleyin. Kayıtların metin dökümleri sunulur ve kullanılan sesin yapay zekâ ile üretildiği açıkça belirtilir.
+- **F2** (major, segment 6): “Metinden konuşmaya modeli” is a literal calque that obscures what Phonon does in the narrator disclosure.  
+  Proposed fix: Replace “açık kaynaklı bir metinden konuşmaya modeli olan” with “yazılı metni seslendiren açık kaynaklı bir model olan”.
+- **F3** (critical, segment 12): “Değerlerinden çok daha fazla ücret taşır” reads as saying that the fees exceed the coins’ own value. The finding compares their share of total fees with their share of total value. This is also the first use of “coin'ler” on the page, without the required gloss.  
+  Proposed fix: [Bitcoin'de düşük tutarlı coin'lerin (ayrı bitcoin parçalarının) toplam ücretlerdeki payı, toplam değerdeki payından çok daha yüksek]
+- **F4** (major, segment 13): “Daha büyük Bitcoin coin'lerinin” does not make clear that size means the amount of bitcoin in a separate piece. “Kilitlerinde daha fazla anahtar var mı” also sounds as if the keys are inside the locks, rather than associated with them.  
+  Proposed fix: [Daha yüksek tutarlı Bitcoin coin'lerinin (ayrı bitcoin parçalarının) kilitlerine daha fazla anahtar mı bağlı?]
+- **F5** (major, segment 14): “Harcandı” is the first use of “spent” on the page. Without the required gloss, the standalone title can be read as asking about payments rather than movements recorded on the blockchain.  
+  Proposed fix: [Bir saat sonra bitcoin olağandan daha sık mı harcandı (yani blokzincir üzerinde aktarıldı)?]
+- **F6** (critical, segment 15): “Yuvarlak dolar rakamlarına denk geliyor mu?” omits the $50 example from the Turkish title. Keeping it in the English citation does not restore it to the translation.  
+  Proposed fix: [Bitcoin tutarlarının ABD doları karşılığı 50 dolar gibi yuvarlak rakamlara denk geliyor mu?]
+- **F7** (major, segment 17): “Bitcoin bazen yavaşladı” describes Bitcoin becoming slower. The English asks whether fees rose on occasions when Bitcoin was running slowly, not specifically when it slowed down.  
+  Proposed fix: [Bitcoin zaman zaman yavaş işledi. Böyle zamanlarda Bitcoin'deki ücretler arttı mı?]
+- **F8** (critical, segment 18): “Büyük bitcoin coin'leri daha çok harcandı, fark daraldı” omits both the 2014–25 study period and the qualification that the gap was smaller lately. Without a gloss for “harcandı”, the title can also be read as a claim about payments.  
+  Proposed fix: [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha çok harcandı (yani blokzincir üzerinde aktarıldı), ancak son dönemde bu fark daraldı]
+- **F9** (major, segment 19): Read on its own, “Bitcoin eskisine göre daha çok mu, daha az mı harcanıyor?” can be understood as a question about purchases. The title needs to make clear that “harcanıyor” means on-chain movement here.  
+  Proposed fix: [Bitcoin eskisine göre daha çok mu, daha az mı harcanıyor (yani blokzincir üzerinde aktarılıyor)?]
+
+## Could not verify
+
+- The English titles in segments 18 and 19 do not specify the exact measure behind “more” or “less”. The proposed fixes keep that comparison general.

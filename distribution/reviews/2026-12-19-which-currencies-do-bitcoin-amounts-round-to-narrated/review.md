@@ -2,15 +2,15 @@
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.03.
 
-Hold for revision. The opening and title can be read as ranking currency use, and one claim about most amounts is not supported by the supplied results.
+Hold publication. The title and opening suggest a ranking of currency use that the study did not establish. Some supporting and production claims also need checking.
 
 ## Findings
 
-- **F1** (critical, rule 2, YouTube part 1 opening and video title): “Which shows up most in Bitcoin? The dollar, by far” can be read as a ranking of currency use. The study compares round-number patterns in recorded amounts, not how much each currency is used.  
-  Fix: Use “Do Bitcoin amounts match round dollar figures, like $50?” for the title. In the opening, ask which currency leaves the strongest round-number pattern in Bitcoin amounts.
-- **F2** (critical, rule 1, YouTube part 1): “Most amounts did not land on a round dollar figure” is not established by the reported 2.7-in-100 extra. That figure is an estimated excess, not the total share of round-dollar amounts.  
-  Fix: Cut this sentence.
-- **F3** (minor, rule 0, YouTube part 1 opening): The opening is a question and answer rather than an everyday comparison or an expectation and its turn.  
-  Fix: Open with the page’s comparison: “Say a friend sends you ‘$100 of bitcoin’. Only the dollar figure would be round.”
-- **F4** (minor, rule 1, Video alt text): The alt text calls the study “Dollars, euros or yen: which shows up most in Bitcoin?” The published page now has a different title.  
-  Fix: Use the current study title, “Do Bitcoin amounts match round dollar figures, like $50?”, while keeping the alt text accurate to the video.
+- **F1** (critical, rule 2, YouTube part 1 and video title): “Dollars, euros or yen: which shows up most in Bitcoin? The dollar, by far” can be read as a ranking of currency use. The study compares round-number patterns in recorded Bitcoin amounts, not how much each currency is used.  
+  Fix: Change the title to “Do Bitcoin amounts match round dollar figures, like $50?” Open the description: “Say a friend sends you ‘$100 of bitcoin’. We found that Bitcoin amounts sat on a round dollar figure more often than the amounts beside them would predict.”
+- **F2** (major, rule 10, YouTube part 1): “By pure luck, a few would land on a round dollar figure” and “Most amounts did not land on a round dollar figure” state proportions that the supplied page does not report. The 2.7 figure is an estimated extra share, not the total share of round amounts.  
+  Fix: Cut both sentences.
+- **F3** (major, rule 10, Claim table): The support attributes “Mostly the US dollar. Under $10,000, about 2.7 in every 100 amounts…” to the page summary, but that quotation does not appear in the supplied current page. The underlying findings are generally supported elsewhere.  
+  Fix: Replace the attributed quotation with the current page’s “In 30 seconds” summary.
+- **F4** (minor, rule 0, Video alt text): The alt text names the study “Dollars, euros or yen: which shows up most in Bitcoin?” The current page has a different title; the changelog identifies this as its former headline.  
+  Fix: Use the current study title: “Do Bitcoin amounts match round dollar figures, like $50?”

@@ -1,41 +1,59 @@
 {
  "post": "2026-12-19-which-currencies-do-bitcoin-amounts-round-to-bank-not-american",
- "post_sha256": "ed8292ce466c5b06abd2644f85cc7eb0904cf6bc0ff456ccbc149c1e6e592dd7",
+ "post_sha256": "d20d9368146a838162bfc00c0ff456a7870483de766d71639728d1e0d8a4b1ec",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "dd61387151123e77c159d832a4c294e0a4d318f2bd8f5754739873db92ac856b",
+ "source_sha256": "6d2c962a08ceb0e0f2b8b92b9f089ae1cb4e100b39419f5d23dbc9b8bf4cf0ac",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0255,
+ "reviewed_with": 3,
+ "cost_usd": 0.0187,
  "usage": {
-  "prompt_tokens": 29836,
-  "completion_tokens": 4250,
-  "total_tokens": 34086,
+  "prompt_tokens": 32648,
+  "completion_tokens": 4696,
+  "total_tokens": 37344,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3912,
+   "reasoning_tokens": 3724,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and its limit are supported. The opening needs the house comparison or expectation-and-turn structure.",
+ "verdict": "The interpretation is supported, but the post does not say what the dollar pattern was. The card’s figures also need a comparison.",
  "findings": [
   {
    "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“showed a pattern around round dollar figures” does not say what the pattern was.",
+   "fix": "Replace it with “landed near round dollar figures more often than nearby amounts would predict.”"
+  },
+  {
+   "id": "F2",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“From 2020 to 2026” leads straight into the finding rather than an everyday comparison or an expectation and its turn.",
-   "fix": "A friend sends you “$100 of bitcoin”. The bitcoin amount can look less tidy. From 2020 to 2026, bitcoin amounts showed a pattern around round dollar figures. A clue some were set in dollars, not where anyone lives: the record shows amounts, not people."
+   "problem": "The opening does not use an everyday comparison or an expectation and its turn.",
+   "fix": "Open: “A bitcoin amount can look messy but be close to a round dollar figure. From 2020 to 2026, more Bitcoin amounts landed near round dollar figures than nearby amounts would predict.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“the extra ones on a round figure” and “2.6 extra of every 100” do not say what the figures are compared with.",
+   "fix": "Change “the extra ones on a round figure” to “the extra ones near a round figure compared with nearby amounts.”"
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The Bluesky and Nostr card images were not supplied, so their visible labels, source lines and layout cannot be checked against the alt text."
+ ],
  "responses": {}
 }
