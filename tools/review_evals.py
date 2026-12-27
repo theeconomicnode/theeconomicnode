@@ -416,7 +416,7 @@ def main(argv):
     ap.add_argument('--out', help='results folder (evals/reviewers/results in the research checkout)')
     ap.add_argument('--stamp', action='store_true', help='record the result in the candidate checkout\'s review_models.json (see stamp())')
     ap.add_argument('--stamp-required', action='store_true', help='exit 1 unless every job tested was recorded')
-    ap.add_argument('--max-usd', type=float, default=8.0)
+    ap.add_argument('--max-usd', type=float, default=3.0, help='stop sending when the run would cost more than this (founder, Dec 27, 2026: evals about $2 a month; was 8)')
     ap.add_argument('--wait-min', type=float, default=320)
     ap.add_argument('--resume', help='a pending-*.json written by an earlier run that timed out')
     ap.add_argument('--fresh-baseline', action='store_true', help='send the baseline arm even when earlier runs can stand in')
