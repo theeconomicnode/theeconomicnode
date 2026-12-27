@@ -175,6 +175,18 @@ Source: two card series the founder shared (six cards by Jay Yang on filler, the
 
 Not added from the storytelling series: withholding the answer and curiosity gaps (they conflict with finding-first and the stand-alone title rule). Already covered there: open on the finding or change, end on the strongest number, "but" or "therefore" (story toolbox).
 
+## Writing frameworks (optional tips, founder asked Dec 27, 2026)
+
+For studies' plain layers, posts, threads and narration. Tips only, like the sections above: no check, gate, reader test or reviewer rule depends on them, `distribution/VOICE.md` is unchanged, and every line a tip produces must be true and backed by the page. Source: ten "writing frameworks" cards the founder shared.
+
+1. **One spine.** Before drafting, write the one claim the whole piece serves (for a study, its finding sentence). Cut any paragraph, post or slide that does not carry it. It is the finding-first rule applied to the draft.
+2. **Specificity ladder.** When a sentence is general ("fees rose"), climb it: how much, when, compared with what ("fees were 36% higher in 2016 to 2024"). Stop at the number a reader could repeat. The writing-tells check flags the vague and adjective-only versions.
+3. **Bookend, only with new information.** A last line may return to the opening number or image if it adds something the reader did not have (the limit, the next question). A closing line that restates the sentence above it is flagged by the writing-tells check as `restating-closer`.
+
+Already covered above, so not repeated: before and after and the zoom from wide to narrow (open on the contrast, "Reading order" layers: finding, 30 seconds, then detail), open loop (story toolbox item 3, narration only).
+
+Not adopted: in medias res (invents a scene; already declined), problem-agitate-solve (the "agitate" step sells worry and breaks the no-hype and no-advice rules), rule of three (it pulls in a padded third item to fit the rhythm; list what the record shows, however many), and old way versus new way (it claims a replacement, which an association study cannot).
+
 ## Video and post packaging (optional tips, founder approved Dec 26, 2026)
 
 For video titles, thumbnails, narrated videos, Shorts and post graphics. These are tips only, like the two sections above: no check, gate, reader test or reviewer rule depends on them, and every title or line a tip produces must still be true, backed by the page and no more conclusive than the finding. Source: four pages of notes on a popular video maker's methods that the founder shared.
