@@ -26,7 +26,7 @@ REFUSE = (r"\b(?:will|won'?t|going to|gonna|should|shall|predict|forecast|invest
 REFUSAL = ("We can't answer questions about prices, what will happen, or what someone should do, or claims about a named "
            "person or company. This study only reports what happened on Bitcoin's record.")
 FOOTER = ('This is not advice, an audit or a guarantee. It reports one study\'s findings and limits. '
-          'Want a person to check your own claim in writing? See the <a href="/work-with-us/" data-ev="want-written-check">Work With Us</a>.')
+          'Want a person to check your own claim in writing? See <a href="/work-with-us/" data-ev="want-written-check">Work With Us</a>.')
 
 
 def settings(S):
