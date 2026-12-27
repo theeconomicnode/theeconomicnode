@@ -8,7 +8,7 @@ Here is one of our Monday emails, in short:
 
 {{SAMPLE}}
 
-That is the shape of it. One short email every Monday with that week's new studies. Every correction is listed on the site. We won't send daily news or price predictions.
+One short email every Monday with that week's new Bitcoin research. If we get something wrong, we post the fix on the site. We won't send daily news or price predictions.
 
 **New to our research? Start with a question.**
 
