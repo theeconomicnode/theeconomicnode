@@ -13,6 +13,13 @@ class WritingTells(unittest.TestCase):
         self.assertIn('flip', rules("It isn't about fees. It's about space.", 'FAIL'))
         self.assertIn('flip', rules("Fees rose across every size of coin in 2024. Not a cause.", 'FAIL'))
 
+    def test_contracted_and_false_positive_cases(self):
+        self.assertIn('flip', rules("It isn't a trend, it's a shift.", 'FAIL'))
+        self.assertFalse(rules("Prices fell 5% in March. Not all coins fell.", 'FAIL'))
+        self.assertFalse(rules("We reran the test. Instead we counted wallets.", 'FAIL'))
+        self.assertIn('flip', rules("The study measured tools and procedures. Not findings.", 'FAIL'))
+        self.assertEqual(len(wt.sentences("The U.S. Treasury sold bonds. Fig. 3 shows fees.")), 2)
+
     def test_plain_contrast_is_fine(self):
         self.assertFalse(rules("Fees rose, but not because of block size.", 'FAIL'))
         self.assertFalse(rules("Is the drop just older coins? Not settled.", 'FAIL'))

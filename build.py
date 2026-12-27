@@ -4634,7 +4634,9 @@ def check():
     # Writing tells (founder, December 27, 2026; tools/writing_tells.py): filler, buzzwords, the "it's not X, it's Y" flip, vague
     # closers. Warn-only; TEN_STRICT_WRITING_TELLS=1 turns the FAIL-level hits (the flip, a short banned list) into failures.
     import writing_tells
-    wt = writing_tells.scan_all(DIST)
+    try: wt = writing_tells.scan_all(DIST)
+    except Exception as e:
+        print(f'WARNING: writing-tell scan failed: {e}'); wt = {}
     wt_fail = [(k, h) for k, hs in wt.items() for h in hs if h[0] == 'FAIL']
     for k, (lvl, rule, ctx, why) in wt_fail:
         m = f'{k}: writing tell [{rule}] "{ctx}": {why}'

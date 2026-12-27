@@ -20,7 +20,7 @@ The check is free (no AI call) and covers only what earlier checks did not (the 
   python3 tools/writing_tells.py --all            print every hit
   python3 tools/writing_tells.py --counts         one line per text with its hit counts
   python3 tools/writing_tells.py --text "..."     check one text (a writer's pre-check)
-  python3 tools/writing_tells.py --strict         exit 1 on a FAIL-level hit (build.py sets this with TEN_STRICT_WRITING_TELLS=1)
+  python3 tools/writing_tells.py --strict         exit 1 on a FAIL-level hit (build.py does not call this flag: it reads TEN_STRICT_WRITING_TELLS=1 itself)
 
 WARN by default for everything. FAIL is reserved for patterns that are demonstrably the habit and almost never needed: the flip
 and a short banned list. Even FAIL only blocks when TEN_STRICT_WRITING_TELLS=1 (the default is warn-only, founder, December 27,
@@ -37,7 +37,7 @@ BANNED = (r"(?:delv(?:e|es|ed|ing)\b|seamless(?:ly)?\b|here's the (?:thing|kicke
 SENTENCE_RULES = [
     ('banned-word', 'FAIL', re.compile(r"\b" + BANNED, re.I),
      'buzzword or setup phrase from the short banned list: say the plain thing, or cut it'),
-    ('flip', 'FAIL', re.compile(r"\b(?:it|this|that|these|those|they)(?:'s|'re| is| are| isn't| aren't| wasn't| is not| are not| was not)\s+not\s+"
+    ('flip', 'FAIL', re.compile(r"\b(?:it|this|that|these|those|they)(?:'s not|'re not|\s+(?:isn't|aren't|wasn't|is not|are not|was not))\s+"
                                 r"(?:just |only |merely |simply |about |a |an |the )?[^.!?;:]{2,80}?\s*[,;:\u2014\u2013-]+\s*"
                                 r"(?:it|this|that|these|those|they)(?:'s|'re| is| are| was)\b", re.I),
      'the "it\'s not X, it\'s Y" flip: say what it is and stop'),
@@ -60,15 +60,16 @@ SENTENCE_RULES = [
                                   r"at the end of the day|\bin conclusion|the bottom line|the (?:key )?takeaway|the lesson (?:is|here)|food for thought|"
                                   r"time will tell|changes everything|stay tuned|stay curious)", re.I),
      'summary closer or generic moral: end on the strongest number or the finding'),
-    ('trailing-modifier', 'WARN', re.compile(r",\s+(?:with (?:examples|details|context|caveats|more)|and (?:why|how)(?! (?:we|they|it|the|a)\\b)|plus (?:examples|context)|and what (?:it means|comes next))\s*[.!?:]*\s*$", re.I),
+    ('trailing-modifier', 'WARN', re.compile(r",\s+(?:with (?:examples|details|context|caveats|more)|and (?:why|how)(?! (?:we|they|it|the|a)\b)|plus (?:examples|context)|and what (?:it means|comes next))\s*[.!?:]*\s*$", re.I),
      'a modifier trailing after a comma (", with examples", ", and why"): make it its own sentence or cut it'),
 ]
 # A short sentence that starts "Not ..." right after a full sentence is the scrap of the flip.
-SCRAP = re.compile(r"^(?:Not|Instead|Rather)\b(?! (?:financial|investment|legal|tax) advice)[^.!?]{0,40}[.!?]?$")
+SCRAP = re.compile(r"^Not\b(?! (?:financial|investment|legal|tax) advice|all\b|every\b|only\b|just\b|yet\b)[^.!?]{0,40}[.!?]?$")
+AUX = re.compile(r"\b(?:is|are|was|were|be|been|has|have|had|do|does|did|can|could|will|would|may|might|must|should|rose|fell|grew|ran|saw|got|went|came|left|held|paid|sent|spent|took|gave|made|kept|won|lost)\b", re.I)
 FRAGMENT_MAX_WORDS = 4
 FRAGMENT_RUN = 3
 VERBISH = re.compile(r"\b(?:is|are|was|were|be|been|has|have|had|do|does|did|can|could|will|would|may|might|must|should|"
-                     r"rose|fell|grew|ran|saw|got|went|came|left|held|paid|sent|spent|took|gave|made|kept|won|lost)\b|\w{3,}(?:ed|ing)\b", re.I)
+                     r"rose|fell|grew|ran|saw|got|went|came|left|held|paid|sent|spent|took|gave|made|kept|won|lost)\b|\w{3,}ed\b", re.I)
 
 SKIP = re.compile(r'(^|/)(reviews|protocol|v\d[^/]*|es|pt|pt-br|zh|ja|ko|tr|vi|hi|id|de|s|og|corrections|research-index)(/|$)')
 REUSED = ('title', 'search_title', 'finding_sentence', 'search_description', 'reader_question', 'summary', 'short_answer')
@@ -80,7 +81,8 @@ def norm(s):
 
 def sentences(line):
     line = re.sub(r'\s+', ' ', norm(line)).strip()
-    return [s.strip() for s in re.split(r'(?<=[.!?])\s+(?=[A-Z"\'(\d])', line) if s.strip()]
+    line = re.sub(r'\b(U\.S|U\.K|Fig|No|vs|e\.g|i\.e|etc|St|Mr|Dr|approx)\.(?=\s)', lambda m: m.group(1) + '\u2024', line)
+    return [s.strip().replace('\u2024', '.') for s in re.split(r'(?<=[.!?])\s+(?=[A-Z"\'(\d])', line) if s.strip()]
 
 
 STOP = set("the a an of to in on and or is are was were it its this that these those as for with by at from be been not no we our they their there than then so but if".split())
@@ -104,7 +106,7 @@ def check_text(text):
                 for m in rx.finditer(s):
                     out.append((level, rule, s[max(0, m.start() - 25):m.end() + 25].strip(), why))
             # flip, second half: a full sentence, then a short "Not ..." scrap
-            if i and len(s.split()) <= 7 and SCRAP.match(s) and len(sents[i - 1].split()) >= 5 and not sents[i - 1].endswith('?'):
+            if i and len(s.split()) <= 6 and SCRAP.match(s) and not AUX.search(s) and not any(re.search(r'(?:ed|ing)$', w.strip('.,;!?')) for w in s.split()[2:]) and len(sents[i - 1].split()) >= 5 and not sents[i - 1].endswith('?'):
                 out.append(('FAIL', 'flip', (sents[i - 1][-40:] + ' ' + s).strip(),
                             'a full sentence then a verbless scrap that amends it: say what it is and stop'))
             # "It's not X." then "It's Y." as two sentences
@@ -134,7 +136,8 @@ def page_lines(path):
     m = re.search(r'(?s)<main\b.*?</main>', t)
     t = m.group(0) if m else t
     t = re.sub(r'(?i)</?(?:p|div|li|h[1-6]|tr|td|th|section|article|figcaption|br|ul|ol|table|details|summary)\b[^>]*>', '\n', t)
-    return html.unescape(re.sub(r'<[^>]+>', ' ', t))
+    t = re.sub(r'<[^>]+>', '', t)
+    return re.sub(r'[ \t]+([.,;:!?])', r'\1', html.unescape(t))
 
 
 def scan_pages(dist):
@@ -170,7 +173,8 @@ def _toml_texts(path):
     try:
         import tomllib
         d = tomllib.load(open(path, 'rb'))
-    except Exception:
+    except Exception as e:
+        print(f'WARNING: writing_tells could not read {path}: {e}', file=sys.stderr)
         return []
     texts = []
     def walk(o):
