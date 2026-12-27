@@ -189,16 +189,46 @@ def changed_since(ref):
         if name.endswith('.json') and name[:-5] in T.LANGS: out.add((d, name[:-5]))
     return out
 
-def settled(path, lang, hours):
-    """True when the translation file of this page and language has not changed for `hours` hours (git commit time on the
-    checked-out branch). Every English edit to a translated page makes its translations change, so a young file means the
-    English is still moving. Founder rule, Dec 27, 2026 (cost): the nightly batch sends a page only once its English has
-    been unchanged for about a day, so a page edited three or four times in a day is reviewed once. hours = 0 disables it."""
+SETTLE_MAX_HOLD_H = 72   # a page is never held longer than this, however often its English keeps changing
+
+def english_change_times(path, lang, limit=40):
+    """Author times (newest first) of the commits that changed the English of this page's translation file: the segment
+    English text (source_sha), not fixes to the translation or review, rebases or amends. None if git cannot say."""
+    f = T.tfile(path, lang)
+    r = subprocess.run(['git', 'log', f'-{limit}', '--format=%H %at', '--', f], cwd=T.ROOT, capture_output=True, text=True)
+    if r.returncode: return None
+    commits = [l.split() for l in r.stdout.splitlines() if l.strip()]
+    rel = os.path.relpath(f, T.ROOT).replace(os.sep, '/')
+    shas = []
+    for h, _ in commits:
+        b = subprocess.run(['git', 'show', f'{h}:{rel}'], cwd=T.ROOT, capture_output=True, text=True)
+        try: shas.append(source_sha(json.loads(b.stdout)) if b.returncode == 0 else None)
+        except (ValueError, KeyError, TypeError): shas.append(None)
+    out = []
+    for i, (h, at) in enumerate(commits):
+        older = shas[i + 1] if i + 1 < len(shas) else None
+        if shas[i] != older: out.append(int(at))
+    return out
+
+def settled(path, lang, hours, now=None):
+    """True when the English of this page has been unchanged for `hours` hours, judged from the commit history of its
+    translation file by the time its English text last changed (founder rule, Dec 27, 2026, cost: the nightly batch sends
+    a page only once its English has settled, so a page edited three or four times in a day is reviewed once). Fixes to the
+    translation or review, rebases and amends do not restart the wait. A page whose English keeps changing is never held
+    longer than SETTLE_MAX_HOLD_H hours from the start of the chain of edits, so it cannot be skipped forever.
+    hours = 0 disables the rule (manual urgent submit). If git cannot say, the page is sent and a warning is printed."""
     if hours <= 0: return True
-    r = subprocess.run(['git', 'log', '-1', '--format=%ct', '--', T.tfile(path, lang)], cwd=T.ROOT, capture_output=True, text=True)
-    try: ts = int(r.stdout.strip())
-    except ValueError: return True        # not in git (local run): nothing to wait for
-    return time.time() - ts >= hours * 3600
+    times = english_change_times(path, lang)
+    if times is None:
+        print(f'Warning: git history unreadable for {T.tr_path(path, lang)}; settle rule skipped for it.'); return True
+    if not times: return True
+    now = time.time() if now is None else now
+    if now - times[0] >= hours * 3600: return True
+    start = times[0]                       # start of the chain of edits, each less than `hours` after the one before
+    for t in times[1:]:
+        if start - t >= hours * 3600: break
+        start = t
+    return now - start >= SETTLE_MAX_HOLD_H * 3600
 
 def pending(build_first=True):
     """Translations waiting for a review: [(path, doc, lang)]."""
@@ -265,6 +295,7 @@ def submit(a, key):
         for p, l in skip: print(f'Left to its own pull request (unchanged here): {T.tr_path(p, l)}')
         work = [w for w in work if (w[0], w[2]) not in skip]
     settle = getattr(a, 'settle_hours', 0) or 0
+    if not (0 <= settle < float('inf')): sys.exit('--settle-hours must be a finite number, 0 or more')
     held = [(p, l) for p, _, l in work if not settled(p, l, settle)]
     for p, l in held: print(f'Held for a later night (English changed in the last {settle:g} hours): {T.tr_path(p, l)}')
     work = [w for w in work if (w[0], w[2]) not in held]
