@@ -1,4 +1,4 @@
-# Outside review of 2026-12-28-when-fees-rise-bitcoin-clean-ups-get-smaller-thread
+# Outside review of 2027-01-04-when-fees-rise-bitcoin-clean-ups-get-smaller-thread
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-22, about $0.02.
 
