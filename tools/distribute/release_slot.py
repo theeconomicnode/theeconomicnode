@@ -51,7 +51,7 @@ def save(releases, path=None):
         if r.get('question'):
             out.append(f'question = "{_esc(r["question"])}"')
         g = [str(x).strip() for x in (r.get('guess') or []) if str(x).strip()]
-        if g:   # two short answers a reader can guess between (build.py mid_box); kept when the queue is rewritten
+        if g:   # two short answers a reader can guess between (no page shows guess buttons since Dec 26, 2026); kept when the queue is rewritten
             out.append('guess = [' + ', '.join(f'"{_esc(x)}"' for x in g) + ']')
     with open(path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(out) + '\n')
@@ -89,6 +89,19 @@ def done(slug, path=None):
     save(rel, path)
 
 
+def sync(path=None):
+    """Write status "released" for every entry whose study is live; returns the slugs changed."""
+    import tomllib
+    with open(path or q.RELEASES, 'rb') as f:
+        raw = tomllib.load(f).get('release', [])
+    was = {r['slug'] for r in raw if r.get('status', 'scheduled') == 'scheduled'}
+    rel = q.load_releases(path)          # already marks live studies as released
+    changed = [r['slug'] for r in rel if r['slug'] in was and r['status'] == 'released']
+    if changed:
+        save(rel, path)
+    return changed
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -96,7 +109,7 @@ def main(argv):
     a = sub.add_parser('assign'); a.add_argument('slug'); a.add_argument('--title', default=''); a.add_argument('--after')
     a.add_argument('--question', default='', help='one-line reader question for the public release calendar')
     d = sub.add_parser('done'); d.add_argument('slug')
-    sub.add_parser('list'); sub.add_parser('check')
+    sub.add_parser('list'); sub.add_parser('check'); sub.add_parser('sync')
     x = ap.parse_args(argv)
     after = dt.date.fromisoformat(x.after) if getattr(x, 'after', None) else None
     if x.cmd == 'next':
@@ -105,6 +118,8 @@ def main(argv):
         print(assign(x.slug, x.title, after, question=x.question))
     elif x.cmd == 'done':
         done(x.slug)
+    elif x.cmd == 'sync':
+        print('marked released: ' + (', '.join(sync()) or 'none'))
     elif x.cmd == 'list':
         for r in sorted(q.load_releases(), key=lambda r: _date(r['date'])):
             print(f'{_date(r["date"])} {_date(r["date"]):%a}  {r.get("status", "scheduled"):<9}  {r["slug"]}  {r.get("title", "")}')

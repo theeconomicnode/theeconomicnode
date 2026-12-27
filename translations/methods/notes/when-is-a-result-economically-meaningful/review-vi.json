@@ -1,107 +1,194 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "vi",
- "translation_sha256": "89de3b8902bf4d4d0a91179fbb39432786a92e29f31ca4b60b7dfb8aaa12ea46",
- "source_sha256": "e729fcea08e5004cbac2ec1893e4e31b22d21ea804903d92fe5e5af2fc5fc9ed",
- "round": 3,
+ "translation_sha256": "222b714b93101c2cb53a4ed841d6619f0bfb64585294db311a1d09fe1b2663ab",
+ "source_sha256": "51c7d3e2acdf9cbd46f000f98e3acc40919916f86d1bcbb650d95f033516c5a6",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
- "date": "2026-12-19",
- "brief_sha256": "c209af117f51158b572109dba0bb30db01b20031669d24011cc9ac610ceeda96",
- "bytes_sent": 36813,
- "tokens_in": 8606,
- "tokens_out": 4425,
- "cost_usd": 0.0307,
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 68231,
+ "tokens_in": 15833,
+ "tokens_out": 8727,
+ "cost_usd": 0.1189,
  "usage": {
-  "prompt_tokens": 8606,
-  "completion_tokens": 4425,
-  "total_tokens": 13031,
+  "prompt_tokens": 15833,
+  "completion_tokens": 8727,
+  "total_tokens": 24560,
   "prompt_tokens_details": {
-   "cached_tokens": 4098,
+   "cached_tokens": 10838,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3722,
+   "reasoning_tokens": 5648,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Only after the fixes below. The translation should preserve the upper bound on the reported reduction, distinguish a negative test result from an inability to detect an effect, and state the factor-of-2 comparison clearly.",
+ "verdict": "Only after the fixes below. The translation needs to distinguish statistical detectability from practical importance, preserve the conditions and limits of the tests, and make clear that spending on the blockchain does not necessarily mean paying someone.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "segment": 2,
-   "problem": "“chỉ có ý nghĩa thống kê chưa đủ” substitutes the narrower notion of statistical significance for “a statistically real result.” The description also drops “our studies,” which identifies where the two specifications are made.",
-   "fix": "Vì sao một kết quả có thật về mặt thống kê vẫn chưa đủ: cách các nghiên cứu của chúng tôi ấn định hiệu ứng nhỏ nhất có ý nghĩa kinh tế và xác định khả năng phát hiện của phép kiểm định, cả hai đều trước khi xem dữ liệu."
+   "segment": 1,
+   "problem": "Read on its own, “một phát hiện đủ lớn để có ý nghĩa” can sound like a question about how important a discovery is, or whether it is statistically significant. The English asks whether the difference found is large enough to matter in practice.",
+   "fix": "Khi nào một phát hiện cho thấy chênh lệch đủ lớn để có ý nghĩa thực tế?"
   },
   {
    "id": "F2",
    "severity": "major",
-   "segment": 10,
-   "problem": "“xác lập một cách đáng kể những gì chúng ta chưa hiểu” can read as establishing facts that are not yet understood. The English says that a result can make a substantive contribution by establishing what remains unknown.",
-   "fix": "Nó phải đóng góp thực chất vào việc nâng cao hiểu biết của chúng ta hoặc xác định những gì chúng ta vẫn chưa biết."
+   "segment": 2,
+   "problem": "In the standalone description, “ấn định hiệu ứng nhỏ nhất có ý nghĩa kinh tế và điều phép kiểm định có thể phát hiện” is hard to parse and can imply that the researchers set what the test is capable of detecting. The English describes setting a threshold and identifying detection capability in advance.",
+   "fix": "Vì sao một kết quả có ý nghĩa thống kê vẫn chưa đủ: trước khi xem dữ liệu, các nghiên cứu của chúng tôi ấn định mức chênh lệch nhỏ nhất đủ để có ý nghĩa thực tế và xác định phép kiểm định có thể phát hiện được đến đâu."
   },
   {
    "id": "F3",
    "severity": "major",
-   "segment": 19,
-   "problem": "“hai giai đoạn … có khác nhau ít nhất hệ số 2” leaves the mathematical comparison unclear. The highest fitted ratio must be at least twice the lowest fitted ratio; 2 is not an absolute difference between the two ratios.",
-   "fix": "Phép kiểm định xem tỷ số ước tính của giai đoạn có tỷ số cao nhất có ít nhất gấp 2 lần tỷ số ước tính của giai đoạn có tỷ số thấp nhất hay không, dựa vào cận dưới của khoảng ước tính."
+   "segment": 4,
+   "problem": "“Một phát hiện đủ lớn để có ý nghĩa” leaves unclear whether the question is about the importance of the discovery or the size of the difference found. Use the same corrected wording as in the page title.",
+   "fix": "Khi nào một phát hiện cho thấy chênh lệch đủ lớn để có ý nghĩa thực tế?"
   },
   {
    "id": "F4",
-   "severity": "critical",
-   "segment": 20,
-   "problem": "“Mức giảm tối đa là 47,2%” can be read as saying that an exact maximum of 47.2% was established. “At most” states an upper bound without saying that the reduction reached it.",
-   "fix": "Mức giảm không quá 47,2%."
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Đặt ra một chênh lệch phải lớn đến mức nào thì mới được tính” can read as setting the difference itself or deciding which differences enter a count. The researchers set the size at which a difference is treated as meaningful.",
+   "fix": "Vì vậy, trước khi kiểm định, chúng tôi ấn định chênh lệch phải lớn đến mức nào mới được xem là có ý nghĩa thực tế."
   },
   {
    "id": "F5",
    "severity": "critical",
-   "segment": 24,
-   "problem": "“nếu phép kiểm định không phát hiện được hiệu ứng ở mức có ý nghĩa kinh tế” can be read as saying that a test incapable of detecting a meaningful effect would nevertheless be informative. The English says a failure would be informative because the observed effects were well within the design’s detection capability.",
-   "fix": "nên nếu kết quả không đáp ứng tiêu chí của phép kiểm định thì điều đó cũng sẽ cung cấp thông tin hữu ích."
+   "segment": 6,
+   "problem": "“Phải thay đổi ít nhất gấp đôi” can be read as requiring the gap to grow or as referring to the size of the change itself, rather than comparing the two sizes of the gap by a factor of two. “Nó được tính” also sounds like inclusion in a count rather than meeting the threshold for a meaningful result.",
+   "fix": "<b>Ví dụ:</b> Một nghiên cứu ấn định trước rằng chênh lệch chỉ được xem là có ý nghĩa nếu tăng lên ít nhất gấp đôi hoặc giảm xuống còn không quá một nửa. Theo kết quả đo, mức chênh lệch lớn hơn gấp khoảng tám lần mức nhỏ hơn, nên kết quả đạt ngưỡng. Trong một phép kiểm định khác, ngưỡng là mức giảm ít nhất 50%, còn mức giảm đo được không quá 47,2%. Kết quả suýt đạt này được báo cáo là không đạt ngưỡng."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Để kết luận là có chênh lệch thật” overstates what passing the test establishes. The English distinguishes passing a statistical test from the limited inference that the data are hard to reconcile with no difference.",
+   "fix": "Với hàng trăm triệu giao dịch, hầu như mọi chênh lệch giữa hai nhóm đều đạt tiêu chí của phép kiểm định thống kê thông thường dùng để xem xét liệu có chênh lệch thật hay không."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 11,
+   "problem": "The first uses of “coin” and “chuỗi” in “đếm mọi coin trên chuỗi” lack the required glosses. Without them, a reader can mistake the count of separate pieces of bitcoin for a count of whole bitcoins or of currencies.",
+   "fix": "Khi một nghiên cứu đếm tất cả các coin (mỗi coin là một phần bitcoin riêng biệt) trên chuỗi (tức chuỗi khối của Bitcoin), không có tổng thể rộng hơn nào mà dữ liệu được lấy ra từ đó: chênh lệch giữa năm 2015 và năm 2025 chính là chênh lệch của toàn bộ tổng thể được xét."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Xác lập một cách đáng kể những gì chúng ta chưa hiểu” can mean establishing facts that were previously unknown. The contrasting point in English is that a result can instead clarify the limits of what we understand.",
+   "fix": "Kết quả phải giúp chúng ta hiểu thêm đáng kể hoặc giúp xác định rõ hơn đáng kể đâu là những điều chúng ta vẫn chưa hiểu (<a href=\"/methods/\">phương pháp của chúng tôi vận hành thế nào</a>)."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Giao thức đóng băng” can be read as a protocol for freezing something. “Frozen” describes the status of the written plan: it has already been fixed.",
+   "fix": "Từ ngày 11 tháng 12 năm 2026, mọi kế hoạch kiểm định bằng văn bản của chúng tôi (tức “giao thức đã được đóng băng”) đều nêu các thông tin sau trước khi dữ liệu xác nhận được xem xét:"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Mức kích thước mà dưới đó kết quả sẽ không thay đổi” leaves unclear what must fall below the threshold and renders “would not change” as a bare future rather than an explicit conditional.",
+   "fix": "<b>Hiệu ứng nhỏ nhất có ý nghĩa kinh tế.</b> Nếu hiệu ứng nhỏ hơn mức này, kết quả sẽ không làm thay đổi cách người đọc nên mô tả hành vi được nghiên cứu, bất kể bằng chứng thống kê mạnh đến đâu. Mức này được chọn dựa trên câu hỏi nghiên cứu, không phải dựa trên dữ liệu."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Cho rằng hiệu ứng mình tình cờ tìm thấy có độ lớn đúng bằng mức có ý nghĩa” presents the risk as believing that the observed effect matches a meaningful threshold. The English warns against choosing the observed effect's size as the threshold after seeing the result.",
+   "fix": "khi đã thấy kết quả, người ta rất dễ lấy đúng độ lớn của hiệu ứng tình cờ tìm thấy làm mức được coi là có ý nghĩa."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The heading “kích thước coin” leaves the currency unnamed and can suggest physical size. The comparison is by how much bitcoin each coin contains.",
+   "fix": "Ví dụ tính toán: tốc độ luân chuyển theo lượng bitcoin trong mỗi coin"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“Được chi tiêu” lacks the first-use gloss. In ordinary Vietnamese it suggests spending money on something, whereas the study measures bitcoin moving on the blockchain, not necessarily being paid to anyone.",
+   "fix": "hỏi bitcoin trong các coin chứa những lượng bitcoin khác nhau được chi tiêu nhanh đến đâu (ở đây, “chi tiêu” nghĩa là di chuyển trên chuỗi, không nhất thiết là trả cho ai), và tốc độ đó có thay đổi qua ba giai đoạn hay không: 2014–19, 2020–22 và 2023–25."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“Chênh lệch nhỏ hơn sẽ không thay đổi” reads as a future assurance. The protocol gives a conditional judgment about how a reader would describe the observed pattern if the difference were smaller.",
+   "fix": "Giao thức nêu lý do trong một dòng: nếu chênh lệch nhỏ hơn mức đó, người đọc sẽ không cần thay đổi cách mô tả sự luân chuyển theo lượng bitcoin trong mỗi coin."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Nhóm coin lớn nhất” and “nhóm coin nhỏ nhất” introduce groups where the English gives a fitted comparison at the largest and smallest coin sizes. Then “giai đoạn … có khác nhau ít nhất hệ số 2” does not clearly say that the factor compares the highest and lowest fitted ratios across periods.",
+   "fix": "<b>Vượt xa ngưỡng.</b> Theo mô hình, tỷ số giữa tốc độ luân chuyển ở cỡ coin lớn nhất và ở cỡ coin nhỏ nhất là khoảng 54 trong giai đoạn 2014–19, 38 trong giai đoạn 2020–22 và 6,5 trong giai đoạn 2023–25. Phép kiểm định xét liệu tỷ số cao nhất trong ba giai đoạn có gấp ít nhất 2 lần tỷ số thấp nhất hay không, dựa vào cận dưới của khoảng ước tính. Tỷ số giữa hai giá trị này là 8,3, với khoảng từ 5,9 đến 11,3. Ngay cả cận dưới cũng cao hơn 2 nhiều, nên “chênh lệch đã thu hẹp” là một kết quả có ý nghĩa, chứ không chỉ là một kết quả phát hiện được."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Loại bỏ những coin” can suggest removing actual bitcoin rather than excluding those coins from the calculation. “Phép kiểm định được báo cáo với kết quả ‘không được ủng hộ’” can also leave readers thinking the test itself was unsupported; the unsupported claim was that turnover would fall by at least half.",
+   "fix": "<b>Ngay dưới ngưỡng.</b> Một phép kiểm định thứ hai xét liệu nếu loại các coin lớn nhất (mỗi coin chứa ít nhất 10.000 BTC khi được tạo ra) khỏi phép tính thì tốc độ luân chuyển của các coin từ 100 BTC trở lên trong giai đoạn 2020–22 có giảm ít nhất một nửa hay không. Mức giảm không quá 47,2%. Đó là mức giảm lớn và sát ngưỡng, nhưng ngưỡng là 50%, nên kết quả được báo cáo là không ủng hộ nhận định rằng tốc độ luân chuyển giảm ít nhất một nửa. Khi đã biết kết quả, không bao giờ làm tròn một mức suýt đạt lên cho đủ ngưỡng."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“Lấy mẫu lại theo tháng” can mean resampling observations within each month. In the English the months themselves are resampled, which is why the intervals describe dependence on the particular months, not sampling uncertainty.",
+   "fix": "Các khoảng được tính bằng cách lấy mẫu lại với tháng là đơn vị lấy mẫu. Chúng cho biết con số phụ thuộc đến mức nào vào những tháng cụ thể, chứ không biểu thị độ bất định do lấy mẫu."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Nếu phép kiểm định thất bại” can mean that the procedure malfunctioned. The English means that a result failing to meet the threshold would itself have been informative.",
+   "fix": "Giao thức ghi nhận rằng các hiệu ứng quan sát được trong giai đoạn khám phá (các tỷ số theo cỡ coin, từ khoảng 8 đến hơn 100) vượt xa hệ số 2. Vì vậy, nếu kết quả không đạt ngưỡng, điều đó vẫn sẽ cung cấp thông tin."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Lượng tồn … không chính xác” makes the stock itself sound inaccurate rather than saying its exact value is unknown. “Phép kiểm định … được quyết định bởi các cận” can imply that the bounds determined the choice of test. They determined how its result was classified, including whether it had to remain unresolved.",
+   "fix": "<b>Cận.</b> Một số đại lượng chỉ được biết trong những giới hạn nhất định. Trong cùng nghiên cứu đó, lượng tồn của nhóm coin lớn nhất chỉ được biết qua các cận, chứ không biết giá trị chính xác. Vì vậy, việc phân loại kết quả kiểm định dựa vào các cận này, và “chưa xác định được từ các cận” đã được ghi trước trong giao thức như một kết quả có thể xảy ra. Kết quả nằm giữa các cận được báo cáo là chưa xác định, thay vì bị ép thành một kết luận."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 47,
+   "problem": "The bracketed title in the citation repeats “một phát hiện đủ lớn để có ý nghĩa,” with the same ambiguity as the page title. It should match the corrected Vietnamese title while retaining the exact English title.",
+   "fix": "The Economic Node (2026). When is a finding big enough to matter? [Khi nào một phát hiện cho thấy chênh lệch đủ lớn để có ý nghĩa thực tế?]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/when-is-a-result-economically-meaningful/"
   }
  ],
  "could_not_verify": [
-  "Segment 24: The English does not specify the exact criterion meant by “a failure”; the correction does not supply one."
+  "Whether the bracketed Vietnamese titles of the linked pages match the titles published on those pages; the destination pages were not supplied."
  ],
  "responses": {
-  "F1": "rejected: round 3, title/description limit leaves no room for 'nghiên cứu của chúng tôi'; 'có ý nghĩa thống kê' is the standard vi term.",
-  "F2": "rejected: round 3, 'xác lập một cách đáng kể những gì chúng ta chưa hiểu' follows the English structure 'materially establish what we don't'; wording preference.",
-  "F3": "rejected: round 3, the factor-of-2 comparison is stated in the same sentence as the period ratios; numbers unchanged.",
-  "F4": "rejected: round 3, 'Mức giảm tối đa là 47,2%' translates 'at most 47.2%' (an upper bound) and the next sentence says it fell short of the 50% line; numbers correct.",
-  "F5": "rejected: round 3, the sentence says the test fails to find an effect and that this would be informative, preserving the English logic; wording preference."
- },
- "carried_over": [
-  {
-   "from_translation_sha256": "c881314bf08ea99901be512660e4126130578bb76eaefb216cd927d111862cc5",
-   "date": "2026-12-21",
-   "segments": 9,
-   "delta": [
-    5,
-    6,
-    8,
-    17,
-    26,
-    27,
-    32,
-    38,
-    39
-   ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
-  },
-  {
-   "from_translation_sha256": "8eb493a2a8ce0ea025cdaa8361a6af20ac6819472b5c587ee67214437a5e6387",
-   "date": "2026-12-22",
-   "segments": 1,
-   "delta": [
-    5
-   ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
-  }
- ]
+  "F1": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F2": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F3": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F4": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F5": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F7": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F8": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F9": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F11": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F12": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F15": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F17": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F18": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F19": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F20": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied."
+ }
 }

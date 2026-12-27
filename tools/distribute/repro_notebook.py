@@ -53,6 +53,8 @@ def build(root, entry):
     url = f'{SITE}/research/{slug}/'
     major = 'v' + (str(sj.get('version') or entry.get('version') or '1').split('.')[0] or '1')
     csvs = sorted(f for f in os.listdir(os.path.join(root, 'studies', slug, 'data')) if f.endswith('.csv'))
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import reuse   # tools/reuse.py
+    csvs = reuse.plain_first(root, slug, csvs)   # the first cell reads csvs[0] with plain pandas: a file with no '#' note lines
     api = f'{SITE}/data/{slug}/{major}'
     head = [f'# Reproduce: {entry["title"]}', '',
             f'The data and frozen code behind the study [{entry["title"]}]({url}) by The Economic Node (version {sj.get("version")}). '

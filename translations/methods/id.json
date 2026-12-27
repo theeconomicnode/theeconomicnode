@@ -1,0 +1,336 @@
+{
+ "lang": "id",
+ "source": "/methods/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "How our methods work",
+   "tr": "Cara kerja metode kami"
+  },
+  {
+   "kind": "description",
+   "en": "How we test Bitcoin findings: we write each test down and timestamp it, AI reviewers try to break it, and we publish data, code, criticisms and corrections.",
+   "tr": "Cara kami menguji temuan Bitcoin: tiap pengujian ditulis dulu dan diberi cap waktu, AI mencoba mematahkannya, lalu kami terbitkan data, kode, dan koreksi."
+  },
+  {
+   "kind": "text",
+   "en": "How our methods work",
+   "tr": "Cara kerja metode kami"
+  },
+  {
+   "kind": "text",
+   "en": "How can anyone know our findings are right? Three ways: we write each test down first, we publish our data and code, and we publish every criticism.",
+   "tr": "Bagaimana orang bisa tahu temuan kami benar? Ada tiga cara: kami menulis setiap pengujian lebih dulu, kami menerbitkan data dan kode kami, dan kami menerbitkan setiap kritik."
+  },
+  {
+   "kind": "text",
+   "en": "<b>We decide the test before we look.</b> Before running a study we write down what we will measure and what result would prove us wrong. Each study says whether a proof of that plan was also recorded on Bitcoin's public record (a \"timestamp\") before the run.",
+   "tr": "<b>Kami menentukan pengujian sebelum melihat hasil.</b> Sebelum menjalankan sebuah studi, kami menuliskan apa yang akan diukur dan hasil apa yang akan membuktikan bahwa kami keliru. Setiap studi menyebutkan apakah bukti rencana itu juga sudah dicatat di catatan publik Bitcoin (sebuah “cap waktu”) sebelum studi dijalankan."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Others try to break it.</b> Separate reviewers, which are AI models and not people, try to break each study. We publish their criticisms and our answers with it.",
+   "tr": "<b>Pihak lain mencoba mematahkannya.</b> Peninjau terpisah, yaitu model AI dan bukan manusia, mencoba mematahkan setiap studi. Kami menerbitkan kritik mereka beserta jawaban kami bersama studinya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>You can check it yourself.</b> The summary data and the code behind every number are free to download, and every mistake we fix is listed in public.",
+   "tr": "<b>Anda bisa memeriksanya sendiri.</b> Data ringkasan dan kode di balik setiap angka dapat diunduh gratis, dan setiap kesalahan yang kami perbaiki dicantumkan secara terbuka."
+  },
+  {
+   "kind": "text",
+   "en": "Want one example? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests before looking at the results</a>. Want to try it? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Check our results yourself, on your own computer</a>.",
+   "tr": "Ingin satu contoh? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Mengapa kami memberi cap waktu pada pengujian sebelum melihat hasilnya</a>. Ingin mencobanya? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Periksa sendiri hasil kami di komputer Anda</a>."
+  },
+  {
+   "kind": "text",
+   "en": "The detail follows, for those who want it.",
+   "tr": "Rinciannya ada di bawah, bagi yang menginginkannya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The short version, in five stages.</b>",
+   "tr": "<b>Versi singkat, dalam lima tahap.</b>"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Choose a worthwhile question,</b> and try to argue it away first.",
+   "tr": "<b>Pilih pertanyaan yang layak,</b> dan coba bantah dulu pertanyaan itu."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Write the test down before running it,</b> and record a proof of the plan on Bitcoin.",
+   "tr": "<b>Tulis pengujian sebelum menjalankannya,</b> dan catat bukti rencananya di Bitcoin."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Run it as written,</b> then check the result against other reasonable choices.",
+   "tr": "<b>Jalankan seperti yang ditulis,</b> lalu cocokkan hasilnya dengan pilihan-pilihan wajar lainnya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Have it challenged and rebuilt.</b> AI reviewers try to break it, we publish their criticisms and our answers, and every chart is rebuilt from the released data.",
+   "tr": "<b>Biarkan ditantang dan dibangun ulang.</b> Peninjau AI mencoba mematahkannya, kami menerbitkan kritik mereka beserta jawaban kami, dan setiap grafik dibangun ulang dari data yang dirilis."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decide what the evidence supports.</b> A human editor approves publication, and we fix mistakes in the open.",
+   "tr": "<b>Tentukan apa yang didukung bukti.</b> Seorang editor manusia menyetujui penerbitan, dan kami memperbaiki kesalahan secara terbuka."
+  },
+  {
+   "kind": "attr",
+   "en": "On this page",
+   "tr": "Di halaman ini"
+  },
+  {
+   "kind": "text",
+   "en": "<b>On this page:</b> <a href=\"#aim\">What we aim for</a> · <a href=\"#path\">The process we use now</a> · <a href=\"#examples\">The rules in practice</a> · <a href=\"#measurements\">What our measurements are, and aren't</a> · <a href=\"#adds\">What a study claims to add</a> · <a href=\"#versions\">Versions and corrections</a> · <a href=\"#notes\">Guides and methods notes</a> · <a href=\"#disagree\">Disagree with something?</a>",
+   "tr": "<b>Di halaman ini:</b> <a href=\"#aim\">Apa yang kami tuju</a> · <a href=\"#path\">Proses yang kami pakai sekarang</a> · <a href=\"#examples\">Aturan dalam praktik</a> · <a href=\"#measurements\">Apa dan bukan apa pengukuran kami</a> · <a href=\"#adds\">Apa yang diklaim ditambahkan sebuah studi</a> · <a href=\"#versions\">Versi dan koreksi</a> · <a href=\"#notes\">Panduan dan catatan metode</a> · <a href=\"#disagree\">Tidak setuju dengan sesuatu?</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What we aim for",
+   "tr": "Apa yang kami tuju"
+  },
+  {
+   "kind": "text",
+   "en": "We ask how Bitcoin's economy behaves, not whether it behaves the way we hope. We set each question so that any answer would teach us something: a yes, a \"yes, but\", a no, or \"nothing there\".",
+   "tr": "Kami bertanya bagaimana ekonomi Bitcoin berperilaku, bukan apakah ia berperilaku seperti yang kami harapkan. Kami menyusun setiap pertanyaan agar jawaban apa pun mengajarkan sesuatu: ya, “ya, tetapi”, tidak, atau “tidak ada apa-apa”."
+  },
+  {
+   "kind": "text",
+   "en": "The conclusion we publish is the strongest one the evidence supports. It is no weaker, to look cautious, and no stronger, to look interesting. A result also has to be more than statistically convincing. A pattern can be very unlikely to be chance and still be too small to change the economic picture. For example, a tiny difference per transaction might stay negligible even across all the activity in the study. So we ask whether a result is reliable and whether it is big enough to matter, and it must clearly improve what we understand or clearly show what we still don't.",
+   "tr": "Kesimpulan yang kami terbitkan adalah yang terkuat yang didukung bukti. Tidak lebih lemah agar tampak berhati-hati, dan tidak lebih kuat agar tampak menarik. Hasil juga harus lebih dari sekadar meyakinkan secara statistik. Sebuah pola bisa sangat kecil kemungkinannya terjadi karena kebetulan, namun tetap terlalu kecil untuk mengubah gambaran ekonomi. Misalnya, selisih yang sangat kecil per transaksi bisa tetap dapat diabaikan meskipun dijumlahkan di seluruh aktivitas dalam studi. Jadi kami bertanya apakah suatu hasil dapat diandalkan dan apakah cukup besar untuk berarti, dan hasil itu harus jelas memperbaiki pemahaman kami atau jelas menunjukkan apa yang masih belum kami ketahui."
+  },
+  {
+   "kind": "text",
+   "en": "The process we use now",
+   "tr": "Proses yang kami pakai sekarang"
+  },
+  {
+   "kind": "text",
+   "en": "This is our current twelve-step process. Earlier studies may have been completed under earlier standards. Each study page explains which checks it received and where it falls short of the current process.",
+   "tr": "Ini adalah proses dua belas langkah kami saat ini. Studi yang lebih awal mungkin diselesaikan dengan standar yang lebih lama. Setiap halaman studi menjelaskan pemeriksaan apa saja yang telah dilaluinya dan di mana ia belum memenuhi proses saat ini."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge.</b> Before any work, we try to argue the question away. Is it wrong, uninteresting or already answered elsewhere?",
+   "tr": "<b>Tantangan.</b> Sebelum mengerjakan apa pun, kami mencoba membantah pertanyaannya. Apakah keliru, tidak menarik, atau sudah dijawab di tempat lain?"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Prior research check.</b> We search for work that asks the same question, studies the same behavior, uses a similar measurement or tests the same explanation. We record what we searched and when. Similar work is not a reason to drop a useful study. It decides whether we extend, update, deepen or differ from it. A search record is not proof that nothing comparable exists.",
+   "tr": "<b>Pemeriksaan riset sebelumnya.</b> Kami mencari karya yang mengajukan pertanyaan yang sama, mempelajari perilaku yang sama, memakai pengukuran yang mirip, atau menguji penjelasan yang sama. Kami mencatat apa yang kami cari dan kapan. Karya yang mirip bukan alasan untuk meninggalkan studi yang berguna. Karya itu menentukan apakah kami memperluas, memperbarui, memperdalam, atau berbeda darinya. Catatan pencarian bukan bukti bahwa tidak ada karya yang sebanding."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploration.</b> Early results are hints, never findings. Before we lock the plan, we search the earlier work again with those hints in mind.",
+   "tr": "<b>Eksplorasi.</b> Hasil awal hanyalah petunjuk, bukan temuan. Sebelum mengunci rencana, kami mencari lagi karya terdahulu dengan petunjuk itu dalam benak."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lock the plan (a \"frozen protocol\").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically (a change too small to matter to anyone doesn't count as a finding), and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".\n<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed by that date, before the results. It does not show that the plan was a good one, that the data were accurate or that the conclusion is true. Where the stamp was made only after the run, the study says so.\n<br>Two disclosures: plans locked before December 11, 2026 did not state the two effect sizes in advance. Where a plan lacks them, the study states them afterwards and says so. And if the data for the run had already been explored, the study says that too. Its result is then a check fixed in advance on data we had already seen, not a confirmation on fresh data.",
+   "tr": "<b>Mengunci rencana (sebuah “protokol yang dibekukan”).</b> Kami menuliskan pengujian, definisi, dan aturan lulus/gagal sebelum pelaksanaan konfirmasi. Kami juga menuliskan dua ukuran: efek terkecil yang berarti secara ekonomi (perubahan yang terlalu kecil untuk berarti bagi siapa pun tidak dihitung sebagai temuan), dan efek terkecil yang dapat dideteksi pengujian kami. Jika pengujian tidak dapat mendeteksi efek yang berarti, hasil nihil dilaporkan sebagai “tidak dapat dipastikan”, tidak pernah sebagai “tidak ada efek”.\n<br>Standar kami adalah mencatat sidik jari rencana di Bitcoin, memakai alat gratis bernama OpenTimestamps, sebelum pelaksanaan. Siapa pun kemudian dapat memverifikasi bahwa rencana itu sudah ada pada tanggal tersebut, sebelum hasilnya. Ini tidak menunjukkan bahwa rencananya bagus, datanya akurat, atau kesimpulannya benar. Jika capnya baru dibuat setelah pelaksanaan, studi menyebutkannya.\n<br>Dua keterbukaan: rencana yang dikunci sebelum 11 Desember 2026 tidak menyatakan kedua ukuran efek itu sebelumnya. Jika sebuah rencana tidak memilikinya, studi menyatakannya setelahnya dan menyebutkan hal itu. Dan jika data untuk pelaksanaan sudah dieksplorasi sebelumnya, studi juga menyebutkannya. Hasilnya kemudian adalah pemeriksaan yang ditetapkan lebih dulu pada data yang sudah pernah kami lihat, bukan konfirmasi pada data baru."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Confirmation.</b> The tests run exactly as written. No thresholds, groups or years are swapped after the fact.",
+   "tr": "<b>Konfirmasi.</b> Pengujian dijalankan persis seperti yang ditulis. Tidak ada ambang, kelompok, atau tahun yang diganti setelahnya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What survives.</b> We rerun each finding under the other reasonable choices we could have made: a different time window, sample, measurement, way of adding up the data, or way of handling missing data. The study says whether the finding holds, weakens or fails under each, even when that weakens the headline. This applies from our study on block supply and fees onward. Earlier studies add it at their next version.",
+   "tr": "<b>Apa yang bertahan.</b> Kami menjalankan ulang setiap temuan dengan pilihan wajar lain yang bisa kami ambil: jendela waktu, sampel, pengukuran, cara menjumlahkan data, atau cara menangani data yang hilang yang berbeda. Studi menyebutkan apakah temuan itu bertahan, melemah, atau gagal pada masing-masing, bahkan ketika itu melemahkan judulnya. Ini berlaku mulai studi kami tentang pasokan blok dan biaya. Studi yang lebih awal menambahkannya pada versi berikutnya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Technical review</b> of the code, data and definitions.",
+   "tr": "<b>Peninjauan teknis</b> atas kode, data, dan definisi."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Challenge by separate reviewers.</b> Each study is reviewed by an AI model from a separate developer, which checks the data, code and reasoning of the version we publish. Each study lists the reviews it received. No outside human expert has reviewed one of our studies yet. This is not peer review, and we don't call it that. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work. AI reviews are tough checks of the reasoning, code and wording. They are not replication, which means someone else rebuilding the result from the data.",
+   "tr": "<b>Tantangan oleh peninjau terpisah.</b> Setiap studi ditinjau oleh model AI dari pengembang lain, yang memeriksa data, kode, dan penalaran versi yang kami terbitkan. Setiap studi mencantumkan tinjauan yang diterimanya. Belum ada pakar manusia dari luar yang meninjau salah satu studi kami. Ini bukan tinjauan sejawat, dan kami tidak menyebutnya demikian. Siapa pun dapat mengunduh <a href=\"/data/\">data</a> dan kode serta memeriksa atau mengulang pekerjaan kami. Tinjauan AI adalah pemeriksaan yang ketat atas penalaran, kode, dan kata-kata. Itu bukan replikasi, yaitu orang lain membangun ulang hasilnya dari data."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Responses.</b> Every criticism is answered: fixed, rejected with reasons, or added as a limitation. The reviews and our responses are published with the study.",
+   "tr": "<b>Tanggapan.</b> Setiap kritik dijawab: diperbaiki, ditolak disertai alasan, atau ditambahkan sebagai keterbatasan. Tinjauan dan tanggapan kami diterbitkan bersama studinya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reproducibility check.</b> Before publication, we rebuild every chart and table from the released data.",
+   "tr": "<b>Pemeriksaan reproduksibilitas.</b> Sebelum terbit, kami membangun ulang setiap grafik dan tabel dari data yang dirilis."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Contribution check.</b> We compare the results in full with the earlier work, and cut our statement of what the study adds down to what the results and sources support.",
+   "tr": "<b>Pemeriksaan kontribusi.</b> Kami membandingkan hasil secara penuh dengan karya terdahulu, dan memangkas pernyataan kami tentang apa yang ditambahkan studi hingga sebatas yang didukung hasil dan sumber."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Decision.</b> A human editor approves publication, judging three things separately: is the result reliable, is it large enough to matter economically, and does it change what is known? Passing one never implies passing the others. \"Not informative enough to publish\" is a legitimate outcome.",
+   "tr": "<b>Keputusan.</b> Seorang editor manusia menyetujui penerbitan, dengan menilai tiga hal secara terpisah: apakah hasilnya dapat diandalkan, apakah cukup besar untuk berarti secara ekonomi, dan apakah mengubah apa yang sudah diketahui. Lulus satu tidak berarti lulus yang lain. “Kurang informatif untuk diterbitkan” adalah hasil yang sah."
+  },
+  {
+   "kind": "text",
+   "en": "Each study carries labels from its locked plan, such as \"supported\", \"unresolved\", \"ruled out\" or its research outcome. What each label means, with the study that first used it, is in the <a href=\"/glossary/#supported-unresolved\">glossary</a>.",
+   "tr": "Setiap studi membawa label dari rencana yang dikunci, seperti “didukung”, “belum terjawab”, “disingkirkan”, atau hasil risetnya. Arti setiap label, beserta studi yang pertama memakainya, ada di <a href=\"/glossary/#supported-unresolved\">glosarium</a>."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What our AI review is, and isn't.</b> An AI model from a separate developer challenges our data, code and reasoning. No outside human expert has reviewed one of our studies yet. AI review is not peer review, and it is not independent replication by another researcher. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work.",
+   "tr": "<b>Apa dan bukan apa tinjauan AI kami.</b> Model AI dari pengembang lain menantang data, kode, dan penalaran kami. Belum ada pakar manusia dari luar yang meninjau salah satu studi kami. Tinjauan AI bukan tinjauan sejawat, dan bukan replikasi independen oleh peneliti lain. Siapa pun dapat mengunduh <a href=\"/data/\">data</a> dan kode serta memeriksa atau mengulang pekerjaan kami."
+  },
+  {
+   "kind": "text",
+   "en": "The rules in practice",
+   "tr": "Aturan dalam praktik"
+  },
+  {
+   "kind": "text",
+   "en": "These rules change what we are allowed to conclude. Three of our published studies show how.",
+   "tr": "Aturan ini mengubah apa yang boleh kami simpulkan. Tiga studi kami yang sudah terbit menunjukkan caranya."
+  },
+  {
+   "kind": "text",
+   "en": "<b>An amount is not necessarily a payment.</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> looks at whether small amounts recorded on Bitcoin's network are round in dollars or in bitcoin. A round-dollar amount is a clue, not proof that a shop set that price, and it could have other explanations. The study says it can't tell savings, payments or moves between accounts apart.",
+   "tr": "<b>Sebuah jumlah belum tentu sebuah pembayaran.</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Adakah yang dihargai dalam bitcoin, atau semuanya dalam dolar?] melihat apakah jumlah kecil yang tercatat di jaringan Bitcoin berupa angka bulat dalam dolar atau dalam bitcoin. Jumlah bulat dalam dolar adalah petunjuk, bukan bukti bahwa sebuah toko menetapkan harga itu, dan bisa punya penjelasan lain. Studi itu menyatakan tidak dapat membedakan tabungan, pembayaran, atau perpindahan antarakun."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A moving coin is not necessarily a moving person.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> counts how often coins are spent. A coin can also move between one owner's own wallets, so the study reports coin movement, not people changing hands.",
+   "tr": "<b>Koin yang bergerak belum tentu orang yang bergerak.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Di Bitcoin, koin besar bergerak lebih cepat, tetapi kesenjangannya menyempit] menghitung seberapa sering koin dibelanjakan (dipindahkan). Sebuah koin juga bisa berpindah antardompet milik satu pemilik, jadi studi itu melaporkan pergerakan koin, bukan orang yang berganti tangan."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A pattern is not a cause.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> reports that the two moved together from 2016 to 2024. It says it cannot rule out every other influence, so it describes a historical association, not a reason people paid more.",
+   "tr": "<b>Pola bukan sebab.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> [Saat blok bitcoin melambat, biaya naik] melaporkan bahwa keduanya bergerak bersama dari 2016 hingga 2024. Studi itu menyatakan tidak dapat menyingkirkan semua pengaruh lain, jadi ia menggambarkan hubungan historis, bukan alasan orang membayar lebih."
+  },
+  {
+   "kind": "text",
+   "en": "What our measurements are, and aren't",
+   "tr": "Apa dan bukan apa pengukuran kami"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin's public ledger records <b>outputs</b>: amounts recorded on Bitcoin's network, each locked by a condition (a script), at a moment in time. An output is not a payment, a person or a purchase. Each study says what it counts, what that can and can't show, and whether a finding is descriptive (what happened), predictive (what tends to come next) or causal (what makes it happen).",
+   "tr": "Buku besar publik Bitcoin mencatat <b>output</b>: jumlah yang tercatat di jaringan Bitcoin, masing-masing dikunci oleh suatu syarat (sebuah script), pada suatu saat. Output bukan pembayaran, bukan orang, dan bukan pembelian. Setiap studi menyebutkan apa yang dihitungnya, apa yang dapat dan tidak dapat ditunjukkannya, dan apakah suatu temuan bersifat deskriptif (apa yang terjadi), prediktif (apa yang cenderung terjadi berikutnya), atau kausal (apa yang membuatnya terjadi)."
+  },
+  {
+   "kind": "text",
+   "en": "Each study also says what every material claim rests on, using one of three labels:",
+   "tr": "Setiap studi juga menyebutkan atas dasar apa setiap klaim penting bertumpu, memakai satu dari tiga label:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Node data:</b> observed directly on Bitcoin's public ledger or in its protocol, such as when a block arrived.",
+   "tr": "<b>Data node:</b> diamati langsung di buku besar publik Bitcoin atau dalam protokolnya, seperti kapan sebuah blok tiba."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Proxy:</b> an indirect measure used to infer an economic behavior, such as treating round-dollar amounts as a sign of pricing in dollars.",
+   "tr": "<b>Proksi:</b> ukuran tidak langsung yang dipakai untuk menyimpulkan perilaku ekonomi, seperti menganggap jumlah bulat dalam dolar sebagai tanda penetapan harga dalam dolar."
+  },
+  {
+   "kind": "text",
+   "en": "<b>External dataset:</b> evidence from outside the ledger, such as a price series.",
+   "tr": "<b>Kumpulan data eksternal:</b> bukti dari luar buku besar, seperti deret harga."
+  },
+  {
+   "kind": "text",
+   "en": "The labels sit in each study's methods section, and the article never presents a proxy or outside result as something observed directly.",
+   "tr": "Label itu ada di bagian metode setiap studi, dan artikel tidak pernah menyajikan proksi atau hasil eksternal sebagai sesuatu yang diamati langsung."
+  },
+  {
+   "kind": "text",
+   "en": "We use outside data only when it clearly advances a question about Bitcoin's economy, never to replace Bitcoin as the subject, and only where its license allows. Each study names its source and license, what was done to the data and which claims rely on it. Public companies may be named from their own public disclosures. We never identify private individuals or private companies, and never link anyone to an address they haven't published themselves.",
+   "tr": "Kami memakai data eksternal hanya bila jelas memajukan pertanyaan tentang ekonomi Bitcoin, tidak pernah untuk menggantikan Bitcoin sebagai pokok bahasan, dan hanya bila lisensinya mengizinkan. Setiap studi menyebutkan sumber dan lisensinya, apa yang dilakukan pada data, dan klaim mana yang bergantung padanya. Perusahaan publik boleh disebut berdasarkan pengungkapan publik mereka sendiri. Kami tidak pernah mengidentifikasi individu pribadi atau perusahaan swasta, dan tidak pernah mengaitkan siapa pun dengan alamat yang tidak ia terbitkan sendiri."
+  },
+  {
+   "kind": "text",
+   "en": "What a study claims to add",
+   "tr": "Apa yang diklaim ditambahkan sebuah studi"
+  },
+  {
+   "kind": "text",
+   "en": "We don't claim to be first unless the literature review supports it, and we don't present known patterns as new discoveries. Each study credits and links the closest related work. In its methods section, under \"What this adds to earlier work\", it says what it contributes: updated evidence, a different measurement, a new comparison, an economic interpretation or a challenge to an earlier result. A careful update of an older finding can be as useful as a new one.",
+   "tr": "Kami tidak mengaku yang pertama kecuali tinjauan pustaka mendukungnya, dan kami tidak menyajikan pola yang sudah dikenal sebagai penemuan baru. Setiap studi mengakui dan menautkan karya terkait yang paling dekat. Di bagian metodenya, di bawah “Apa tambahannya pada karya terdahulu”, studi menyebutkan kontribusinya: bukti yang diperbarui, pengukuran yang berbeda, perbandingan baru, tafsir ekonomi, atau tantangan terhadap hasil sebelumnya. Pembaruan yang cermat atas temuan lama bisa sama bergunanya dengan temuan baru."
+  },
+  {
+   "kind": "text",
+   "en": "Our literature standard has four parts:",
+   "tr": "Standar pustaka kami terdiri dari empat bagian:"
+  },
+  {
+   "kind": "text",
+   "en": "We search academic and working-paper literature as well as industry research, and read the closest sources in full.",
+   "tr": "Kami mencari literatur akademik dan makalah kerja serta riset industri, dan membaca sumber-sumber terdekat secara utuh."
+  },
+  {
+   "kind": "text",
+   "en": "Each study compares every source it relies on with its own data, period, method and findings.",
+   "tr": "Setiap studi membandingkan setiap sumber yang dijadikan sandaran dengan data, periode, metode, dan temuannya sendiri."
+  },
+  {
+   "kind": "text",
+   "en": "Each study publishes how it searched (where, with which terms and when), and lists relevant work it found but could not obtain in full.",
+   "tr": "Setiap studi menerbitkan cara pencariannya (di mana, dengan istilah apa, dan kapan), dan mendaftar karya relevan yang ditemukan tetapi tidak dapat diperoleh secara utuh."
+  },
+  {
+   "kind": "text",
+   "en": "We cite only what we have read and assessed. A paper we could not read is never cited or relied on, not even through its abstract, and is not treated as irrelevant either.",
+   "tr": "Kami hanya mengutip apa yang telah kami baca dan nilai. Makalah yang tidak dapat kami baca tidak pernah dikutip atau dijadikan sandaran, bahkan melalui abstraknya, dan tidak pula dianggap tidak relevan."
+  },
+  {
+   "kind": "text",
+   "en": "A study's list of sources is the work it engaged with, not a complete review of the field.",
+   "tr": "Daftar sumber sebuah studi adalah karya yang ia kaji, bukan tinjauan lengkap atas bidangnya."
+  },
+  {
+   "kind": "text",
+   "en": "Versions and corrections",
+   "tr": "Versi dan koreksi"
+  },
+  {
+   "kind": "text",
+   "en": "Each study has a version number and a stable web address. A study gets a <b>new version</b> whenever a finding, a published number, a chart or the interpretation changes, or when new literature bears on the interpretation. Changes to wording, presentation or links keep the version number. They are logged with their date, and the study page shows the latest as \"Last revised\".",
+   "tr": "Setiap studi memiliki nomor versi dan alamat web yang stabil. Sebuah studi mendapat <b>versi baru</b> setiap kali temuan, angka yang diterbitkan, grafik, atau tafsirannya berubah, atau ketika literatur baru memengaruhi tafsirannya. Perubahan kata-kata, tampilan, atau tautan mempertahankan nomor versi. Perubahan itu dicatat beserta tanggalnya, dan halaman studi menampilkan yang terbaru sebagai “Terakhir direvisi”."
+  },
+  {
+   "kind": "text",
+   "en": "When a study gets a new version, the previous version stays online, unchanged, at its own address (<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>), marked as superseded and linked to the current one. Every change is listed with its date, what changed and why, on the study's revision log and on the <a href=\"/corrections/\">corrections page</a>. Each published study also has permanent identifiers (DOIs) from its <a href=\"https://zenodo.org/\">Zenodo</a> deposit, an open archive for research. They appear on its page and in its citation files.",
+   "tr": "Saat sebuah studi mendapat versi baru, versi sebelumnya tetap daring, tidak berubah, di alamatnya sendiri (<code>/research/&lt;study&gt;/v&lt;version&gt;/</code>), ditandai sebagai digantikan dan ditautkan ke versi saat ini. Setiap perubahan dicantumkan beserta tanggal, apa yang berubah, dan alasannya, pada log revisi studi dan di <a href=\"/corrections/\">halaman koreksi</a>. Setiap studi yang terbit juga memiliki pengenal permanen (DOI) dari deposit <a href=\"https://zenodo.org/\">Zenodo</a>-nya, arsip terbuka untuk riset. Pengenal itu tampil di halamannya dan di berkas kutipannya."
+  },
+  {
+   "kind": "text",
+   "en": "Guides and methods notes",
+   "tr": "Panduan dan catatan metode"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes explain how we work: our tools, procedures and their limits. Guides show how to use what we publish. Neither is a research finding. If you want to take part, the two easiest ways are to <a href=\"/methods/notes/asking-an-ai-about-a-study/\">chat with an AI about any study</a> and to <a href=\"/challenge/\">challenge our research</a> when something looks wrong or incomplete. All of them are also listed in the <a href=\"/research/#methods-notes\">research register</a>.",
+   "tr": "Catatan metode menjelaskan cara kerja kami: alat, prosedur, dan batasannya. Panduan menunjukkan cara memakai apa yang kami terbitkan. Keduanya bukan temuan riset. Jika Anda ingin ikut serta, dua cara termudah adalah <a href=\"/methods/notes/asking-an-ai-about-a-study/\">mengobrol dengan AI tentang studi mana pun</a> dan <a href=\"/challenge/\">menyanggah riset kami</a> saat ada yang tampak keliru atau belum lengkap. Semuanya juga tercantum di <a href=\"/research/#methods-notes\">daftar riset</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Guides",
+   "tr": "Panduan"
+  },
+  {
+   "kind": "text",
+   "en": "Methods notes",
+   "tr": "Catatan metode"
+  },
+  {
+   "kind": "text",
+   "en": "Disagree with something?",
+   "tr": "Tidak setuju dengan sesuatu?"
+  },
+  {
+   "kind": "text",
+   "en": "We want to hear it. See <a href=\"/challenge/\">challenge our research</a>.",
+   "tr": "Kami ingin mendengarnya. Lihat <a href=\"/challenge/\">sanggah riset kami</a>."
+  }
+ ]
+}

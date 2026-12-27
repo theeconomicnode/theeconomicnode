@@ -33,4 +33,4 @@ Before you submit, also ask: Do the derived texts (chart titles, captions, alt t
 - `tools/evidence_words.py` holds the phrasings that crossed the line on the site. `build.py --check` reports them on every
   built English page and chart (warnings; `TEN_STRICT_EVIDENCE=1` makes them failures). Add a pattern when a new one is found.
 - Posts get the same list through `postqueue.CAUTION` in `tools/distribute/check.py`.
-- The editorial reviewer of study pages (`tools/review/brief-editorial.md`) checks every derived text against the finding.
+- The outside methods review of study pages (`tools/review/brief-results.md`) checks every derived text against the finding (the separate editorial review was dropped on December 23, 2026).

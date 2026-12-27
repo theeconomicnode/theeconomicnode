@@ -1,44 +1,51 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated",
- "post_sha256": "62257add6774a42b863565005ca3565f4a818f7871079f5b5d9351ea7901d8ab",
+ "post_sha256": "75c1cca8b1cf8315276a422b1afde76b670e64ccab275f8621c3182080b03a63",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "b2ae9bd63b2df205cc4cef012072c87cc35aec58af2e6f4272d76069fc5c5698",
+ "source_sha256": "392f8834d55e45ee98b2a6f1bd22b67df1bd8062b53fc13d81eb239717216c46",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0195,
+ "reviewed_with": 3,
+ "cost_usd": 0.0076,
  "usage": {
-  "prompt_tokens": 25105,
-  "completion_tokens": 2790,
-  "total_tokens": 27895,
+  "prompt_tokens": 27505,
+  "completion_tokens": 6641,
+  "total_tokens": 34146,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9396,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 2522,
+   "reasoning_tokens": 5433,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The description reflects the study’s finding and limits. One repeated qualification can be shortened.",
+ "verdict": "The description's finding and caveat are supported. The title leaves the starting point of the hour unclear.",
  "findings": [
   {
    "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“After an hour, was bitcoin spent more often than usual?” does not say an hour after what.",
+   "fix": "Use: “Was bitcoin spent unusually often about an hour after arriving?”"
+  },
+  {
+   "id": "F2",
    "severity": "minor",
    "rule": 0,
-   "where": "YouTube part 1",
-   "problem": "“Bitcoin’s record cannot show whether anyone did: it shows coins, not people” repeats the following paragraph’s limit.",
-   "fix": "Replace that sentence with “No rule of Bitcoin ever required it.” Start the next sentence “In 2015–18 coins about an hour old were spent unusually often.”"
+   "where": "YouTube description, opening",
+   "problem": "The description opens with the question “After an hour, was bitcoin spent more often than usual?” rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with the study's warehouse comparison: “Picture parcels leaving a warehouse.” Then give the finding."
   }
  ],
  "could_not_verify": [
-  "The video and transcript were not supplied, so the narration’s exact wording, voice model, runtime, chapter timings and subtitles cannot be checked.",
-  "The chart shown in the video cannot be checked for its source, units, date range and caption."
+  "The video itself was not supplied, so the narration, timing, subtitles and displayed chart cannot be checked."
  ],
  "responses": {}
 }

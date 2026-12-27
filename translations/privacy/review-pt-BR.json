@@ -1,0 +1,128 @@
+{
+ "page": "/privacy/",
+ "lang": "pt-BR",
+ "translation_sha256": "709eedfa5997776229487f791a59fbd1fa82ab95c7b18d9c629743c1e5d3a266",
+ "source_sha256": "08dbfb6b9d7bb183bfe51417ebe4312aeda989046506ecff3f97dc8d41795023",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 61257,
+ "tokens_in": 14168,
+ "tokens_out": 3286,
+ "cost_usd": 0.0306,
+ "usage": {
+  "prompt_tokens": 14168,
+  "completion_tokens": 3286,
+  "total_tokens": 17454,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2153,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "A tradução só deve ser publicada como tradução identificada depois das correções abaixo. A descrição atribui o aplicativo ao YouTube, e alguns trechos deixam ambíguos o uso de dados pessoais e o alcance das garantias de privacidade.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Na descrição, «o app do YouTube» dá a entender que o aplicativo pertence ao YouTube. O original diz que é um aplicativo do The Economic Node usado para publicar no YouTube. Além disso, «correspondentes», sem o contexto da página, pode ser entendido como uma equipe de jornalistas, não como as pessoas que escrevem ao projeto.",
+   "fix": "O que o The Economic Node coleta sobre leitores, assinantes e pessoas que nos escrevem (muito pouco), quem processa esses dados e como nosso app de publicação no YouTube usa dados do Google."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 7,
+   "problem": "«O site não define cookies» pode ser entendido como uma afirmação sobre a configuração dos cookies, não como a garantia de que o site não grava cookies no navegador.",
+   "fix": "Você não precisa de uma conta, e o site não grava cookies no seu navegador."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "«Nenhum cookie é definido» não comunica claramente que tocar em uma resposta não grava nenhum cookie no navegador.",
+   "fix": "Nenhum cookie é gravado no seu navegador, o palpite não é vinculado ao seu endereço de e-mail caso você assine, e vemos apenas os totais."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 10,
+   "problem": "Em «no seu próprio armazenamento local, não em um cookie, e nunca enviado a nós», não fica claro o que nunca é enviado. A garantia do original se refere à informação sobre o idioma.",
+   "fix": "Se você lê uma das nossas páginas traduzidas, o navegador guarda a informação sobre o idioma no próprio armazenamento local, sem usar um cookie nem nos enviar essa informação. Assim, os links para páginas que traduzimos abrem nesse idioma."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "«Um dos que traduzimos» não indica se o idioma do navegador é um idioma de origem ou de destino. O original condiciona o aviso à existência de traduções para esse idioma entre as oferecidas pelo projeto.",
+   "fix": "Se traduzimos para o idioma do seu navegador, uma página em inglês pode mostrar um breve aviso oferecendo a nossa tradução revisada ou, quando não houver uma tradução revisada, uma tradução automática do Google."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Usamos apenas para enviar» deixa implícito o que é usado. Pode ser entendido como uma restrição ao uso da Buttondown, mas a frase do original limita o uso do endereço de e-mail.",
+   "fix": "Usamos seu endereço de e-mail apenas para enviar um e-mail por semana, nas semanas em que há uma nova publicação."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 16,
+   "problem": "«Lightning (pagamentos rápidos em bitcoin)» apresenta Lightning como um nome genérico para pagamentos rápidos, e não como a rede pela qual o pagamento pode ser enviado.",
+   "fix": "Um pagamento em bitcoin ou pela rede Lightning (usada para pagamentos rápidos em bitcoin) vai da sua própria carteira para o endereço mostrado na página de pagamento."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 16,
+   "problem": "«Nenhuma associação […] acompanha uma contribuição» não deixa claro que contribuir não torna ninguém membro do projeto. «Associação» pode ser entendida como uma organização ou um vínculo genérico.",
+   "fix": "Nunca publicamos quem nos apoia, e contribuir não torna você membro do projeto nem dá acesso especial."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "«Empresas privadas» pode incluir empresas de capital aberto que não são estatais. Isso altera o alcance da garantia de não identificação e a sobrepõe à exceção da mesma frase. O contraste no original é entre empresas de capital fechado e de capital aberto.",
+   "fix": "Nunca identificamos pessoas físicas, empresas de capital fechado nem endereços não publicados de ninguém; empresas de capital aberto podem ser nomeadas a partir das suas próprias divulgações públicas."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 24,
+   "problem": "«Não faz login de visitantes» pode ser lido como uma afirmação de que o app não entra em contas em nome dos visitantes. O original diz que o aplicativo não oferece login para visitantes.",
+   "fix": "O app não oferece login para visitantes e não coleta, armazena nem compartilha dados sobre nenhum usuário do YouTube ou do Google."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "rejected: \"app do YouTube\" is how the page names it and the description is limited to 160 characters; the longer wording would break the limit. \"Correspondentes\" is the page's own term for people who write to us.",
+  "F2": "rejected: the quoted phrase \"O site não define cookies\" is not in the current text; the visit-counts paragraph says GoatCounter \"não usa cookies\", exactly as the English \"uses no cookies\". Claim preserved.",
+  "F3": "rejected: \"nenhum cookie é definido\" follows the English \"No cookie is set\" and the claim that tapping stores no cookie is kept. Wording preference.",
+  "F4": "rejected: the parenthesis is attached to \"lembra esse idioma\", so \"nunca enviado a nós\" refers to that information; the English has the same structure.",
+  "F5": "rejected: \"um dos que traduzimos\" says the browser language is one of the languages we translate into, as in the English \"one we translate into\"; meaning preserved.",
+  "F6": "rejected: \"Usamos apenas para enviar\" refers to the e-mail address named in the previous sentence and keeps the limit to one e-mail a week; wording preference.",
+  "F7": "rejected: \"Lightning (pagamentos rápidos em bitcoin)\" glosses the term at first use, as the glossary asks; the claim about where the payment goes is preserved.",
+  "F8": "rejected: \"nenhuma associação nem acesso especial acompanha uma contribuição\" is the English \"no membership or special access comes with a contribution\"; meaning preserved.",
+  "F10": "rejected: \"não faz login de visitantes\" follows the English \"doesn't sign in visitors\"; the next clause (no data about any user) makes it clear that it is about visitors' sign-in. Wording preference.",
+  "F9": "fixed: text edited 2026-12-25 (\"empresas de capital fechado\", so the contrast with empresas de capital aberto in the same sentence holds); the edited segment goes to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "a8e44fe68ed04fb52a765a724a882de29093ce8cf96b1877f11d778df604d3c5",
+   "date": "2026-12-25",
+   "segments": 1,
+   "delta": [
+    20
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  }
+ ]
+}

@@ -299,8 +299,51 @@ text = "t"
         env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
         self.run_publish(env)
         self.assertNotIn(('vid', 'bluesky'), self.sent)
+        self.age('due', 'bluesky')          # outside the steady-stream gap after the text post
         self.run_publish({**env, 'VIDEO_ENABLED': 'true'})
         self.assertIn(('vid', 'bluesky'), self.sent)
+
+    def age(self, pid, platform, minutes=None):
+        """Moves a sent record back in time, as if it went out before the steady-stream gap."""
+        f = os.path.join(self.state, 'posts', pid, f'{platform}.json')
+        rec = json.load(open(f))
+        rec['recorded_at'] = rec['sent_at'] = (dt.datetime.now(dt.timezone.utc)
+                                               - dt.timedelta(minutes=minutes or self.publish.PLATFORM_GAP_MINUTES + 1)).isoformat()
+        json.dump(rec, open(f, 'w'))
+
+    def test_two_posts_never_reach_one_platform_together(self):
+        # Founder, Dec 26, 2026: a steady stream on each platform, never two separate posts at the same time. Two due
+        # posts (a late run catching up, or two slots close together): one goes now, the other waits out the gap.
+        due = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        write_post(self.queue, 'second', f'id = "second"\nkind = "announcement"\nscheduled = {due}\n'
+                   'platforms = ["bluesky", "nostr"]\n[[parts]]\ntext = "Another plain post."\n')
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        self.run_publish(env)
+        self.assertEqual(self.sent, [('due', 'bluesky')])                 # the earlier slot first, and only that one
+        self.sent.clear()
+        self.run_publish(env)
+        self.assertEqual(self.sent, [])                                   # still inside the gap
+        self.age('due', 'bluesky', minutes=self.publish.PLATFORM_GAP_MINUTES - 5)
+        self.run_publish(env)
+        self.assertEqual(self.sent, [])
+        self.age('due', 'bluesky')
+        self.run_publish(env)
+        self.assertEqual(self.sent, [('second', 'bluesky')])
+
+    def test_a_failed_send_or_a_pin_holds_no_other_post_back(self):
+        due = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        write_post(self.queue, 'second', f'id = "second"\nkind = "announcement"\nscheduled = {due}\n'
+                   'platforms = ["bluesky"]\n[[parts]]\ntext = "Another plain post."\n')
+        env = {'BLUESKY_HANDLE': 'h', 'BLUESKY_APP_PASSWORD': 'p'}
+        self.run_publish(env, fail='bluesky')
+        second = json.load(open(os.path.join(self.state, 'posts', 'second', 'bluesky.json')))
+        self.assertEqual(second['status'], 'failed')                      # it was tried: the first failure did not start a gap
+        # A record rewritten later (a pin) keeps its sent_at, so it does not look freshly sent.
+        st = self.publish.State(self.state)
+        old = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).isoformat(timespec='seconds')
+        st.put('pinned', 'bluesky', {'status': 'posted', 'sent_at': old, 'pinned': True})
+        self.assertEqual(self.publish.platform_last_sent(st)['bluesky'].isoformat(timespec='seconds'), old)
+        self.assertNotIn('bluesky', self.publish.platform_last_sent(st, skip={'pinned'}))   # a deleted post does not count
 
     def test_youtube_and_email_need_switches(self):
         yt = {'YOUTUBE_CLIENT_ID': 'a', 'YOUTUBE_CLIENT_SECRET': 'b', 'YOUTUBE_REFRESH_TOKEN': 'c'}
@@ -320,7 +363,7 @@ text = "t"
         self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
         # Mirrors catch up on older posts, oldest first, one send per mirror per run (founder, Dec 14, 2026).
         self.assertIn(('old', 'threads'), self.sent)
-        self.assertIn(('old', 'facebook'), self.sent)
+        self.assertNotIn(('old', 'facebook'), self.sent)                  # Facebook is gone: never a target
         self.assertNotIn(('due', 'threads'), self.sent)                   # spaced: MIRROR_GAP_HOURS after the last one
         self.assertNotIn(('old', 'instagram'), self.sent)                 # no image: Instagram is not a target
         self.assertNotIn(('old', 'tiktok'), self.sent)                    # not a video
@@ -328,14 +371,13 @@ text = "t"
         self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
         self.assertEqual([s for s in self.sent if s[1] in q.MIRRORS], [])  # still inside the gap
         for pid in ('old',):
-            for m in ('threads', 'facebook'):
+            for m in ('threads',):
                 f = os.path.join(self.state, 'posts', pid, f'{m}.json')
                 rec = json.load(open(f))
                 rec['recorded_at'] = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=__import__("publish").MIRROR_GAP_HOURS + 1)).isoformat()
                 json.dump(rec, open(f, 'w'))
         self.run_publish({**env, 'BUFFER_API_KEY': 'k', 'THREADS_ENABLED': 'true', 'FACEBOOK_ENABLED': 'true'})
         self.assertIn(('due', 'threads'), self.sent)
-        self.assertIn(('due', 'facebook'), self.sent)
 
     def test_mirror_targets_and_parts(self):
         now = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)
@@ -352,7 +394,7 @@ alt = "Vertical narrated Short of a published chart with subtitles of published 
 text = "A published sentence. https://theeconomicnode.com/research/x/"
 ''', [('short.mp4', b'0' * 100)])
         post = q.Post(os.path.join(d, 'post.toml'), q.tomllib.load(open(os.path.join(d, 'post.toml'), 'rb')))
-        self.assertEqual(q.mirror_platforms(post), ['tiktok', 'instagram', 'facebook'])
+        self.assertEqual(q.mirror_platforms(post), ['tiktok', 'instagram'])
         text = q.mirror_parts(post, 'tiktok')[0]['text']
         self.assertIn(q.AI_VOICE_NOTE, text)
         self.assertTrue(text.endswith('\n\n#Bitcoin'))                         # one #Bitcoin (founder, Dec 15, 2026)
@@ -366,6 +408,32 @@ text = "A published sentence. https://theeconomicnode.com/research/x/"
         self.assertEqual(q.mirror_platforms(post), [])
         post.kind = 'test'
         self.assertEqual(q.mirror_platforms(post), [])
+
+
+class VideoTitleTests(unittest.TestCase):
+    # Founder, Dec 26, 2026: two videos of one study with the same title looked like one video posted twice.
+    def post(self, pid, title, platforms, when):
+        return type('P', (), {'id': pid, 'data': {'video': {'title': title}}, 'platforms': platforms, 'scheduled': when})()
+
+    def test_two_videos_may_not_share_a_title_on_a_platform(self):
+        import check
+        new = check.VIDEO_TITLE_RULE_FROM + dt.timedelta(days=1); old = check.VIDEO_TITLE_RULE_FROM - dt.timedelta(days=3)
+        a = self.post('a', 'T', ['youtube'], new); b = self.post('b', 'T', ['youtube', 'x'], old)
+        c = self.post('c', 'T', ['bluesky'], new); d = self.post('d', 'The finding: T', ['youtube'], new)
+        self.assertTrue(check.same_video_title(a, [a, b, c, d]))           # same title as a sent video on YouTube
+        self.assertEqual(check.same_video_title(b, [a, b, c, d]), [])      # went out before the rule: left alone
+        self.assertEqual(check.same_video_title(c, [a, b, c, d]), [])      # no shared platform
+        self.assertEqual(check.same_video_title(d, [a, b, c, d]), [])
+        e = self.post('e', 'T', ['youtube'], dt.datetime(2027, 1, 5))    # a date with no time zone is reported elsewhere, never a crash
+        self.assertEqual(check.same_video_title(e, [a, e]), [])
+
+    def test_each_format_has_its_own_label_and_fits_youtube(self):
+        import package
+        titles = {package.video_title(f, 'A study title') for f in package.VIDEO_LABELS}
+        titles.add(package.video_title(None, 'A study title', 'What this study does not establish'))
+        self.assertEqual(len(titles), 5)
+        long = package.video_title('narrated', 'word ' * 40)
+        self.assertLessEqual(len(long), 100); self.assertTrue(long.startswith('Full study, read aloud: '))
 
 
 class VideoEmailCheckTests(unittest.TestCase):
@@ -389,7 +457,13 @@ class VideoEmailCheckTests(unittest.TestCase):
         self.assertEqual(self.errors(ok, [('v.mp4', b'0')]), [])
         self.assertTrue(any('not found' in e for e in self.errors(ok)))
         nostr = ok.replace('["bluesky", "youtube"]', '["bluesky", "nostr"]')
-        self.assertTrue(any('video posts go only' in e for e in self.errors(nostr, [('v.mp4', b'0')])))
+        self.assertTrue(any('links the YouTube upload' in e for e in self.errors(nostr, [('v.mp4', b'0')])))
+        both = ok.replace('["bluesky", "youtube"]', '["bluesky", "youtube", "nostr"]')
+        self.assertEqual(self.errors(both, [('v.mp4', b'0')]), [])
+        sib = nostr.replace('title = "T"', 'title = "T"\nyoutube_from = "no-such-post"')
+        self.assertTrue(any('names no queued post' in e for e in self.errors(sib, [('v.mp4', b'0')])))
+        email = ok.replace('["bluesky", "youtube"]', '["youtube", "email"]')
+        self.assertTrue(any('video posts go only' in e for e in self.errors(email, [('v.mp4', b'0')])))
         noalt = ok.replace('alt = "Captioned video of two published charts with captions."', 'alt = "short"')
         self.assertTrue(any('video.alt' in e for e in self.errors(noalt, [('v.mp4', b'0')])))
 
