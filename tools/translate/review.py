@@ -189,6 +189,17 @@ def changed_since(ref):
         if name.endswith('.json') and name[:-5] in T.LANGS: out.add((d, name[:-5]))
     return out
 
+def settled(path, lang, hours):
+    """True when the translation file of this page and language has not changed for `hours` hours (git commit time on the
+    checked-out branch). Every English edit to a translated page makes its translations change, so a young file means the
+    English is still moving. Founder rule, Dec 27, 2026 (cost): the nightly batch sends a page only once its English has
+    been unchanged for about a day, so a page edited three or four times in a day is reviewed once. hours = 0 disables it."""
+    if hours <= 0: return True
+    r = subprocess.run(['git', 'log', '-1', '--format=%ct', '--', T.tfile(path, lang)], cwd=T.ROOT, capture_output=True, text=True)
+    try: ts = int(r.stdout.strip())
+    except ValueError: return True        # not in git (local run): nothing to wait for
+    return time.time() - ts >= hours * 3600
+
 def pending(build_first=True):
     """Translations waiting for a review: [(path, doc, lang)]."""
     if build_first:
@@ -253,6 +264,10 @@ def submit(a, key):
         skip = [(p, l) for p, _, l in work if (os.path.relpath(os.path.dirname(T.tfile(p, l)), T.TDIR), l) not in mine]
         for p, l in skip: print(f'Left to its own pull request (unchanged here): {T.tr_path(p, l)}')
         work = [w for w in work if (w[0], w[2]) not in skip]
+    settle = getattr(a, 'settle_hours', 0) or 0
+    held = [(p, l) for p, _, l in work if not settled(p, l, settle)]
+    for p, l in held: print(f'Held for a later night (English changed in the last {settle:g} hours): {T.tr_path(p, l)}')
+    work = [w for w in work if (w[0], w[2]) not in held]
     for path, doc, lang in work:
         user, t = bundle(path, doc, lang)
         done = rounds_done(path, lang, t)
@@ -272,6 +287,8 @@ def submit(a, key):
     if getattr(a, 'changed_since', None):
         dwork = [w for w in dwork if (os.path.relpath(os.path.dirname(T.tfile(w[0], w[2])), T.TDIR), w[2]) in mine]
     for path, doc, lang, nums, done in dwork:
+        if not settled(path, lang, settle):
+            print(f'Held for a later night (English changed in the last {settle:g} hours): {T.tr_path(path, lang)} (minimal-diff review)'); continue
         if done >= MAX_ROUNDS and not a.extra_round:
             print(f'Not sent: {T.tr_path(path, lang)} has had {done} minimal-diff reviews (limit {MAX_ROUNDS}); decline the findings with reasons.'); continue
         user, t, rows = bundle_delta(path, doc, lang, nums)
@@ -387,6 +404,7 @@ def main():
     ap.add_argument('--changed-since', metavar='REF', help='submit only translations this branch changes against REF (CI: origin/main)')
     ap.add_argument('--full-round', action='store_true', help='send the whole page in round 2-3 instead of only its flagged and edited segments')
     ap.add_argument('--extra-round', action='store_true', help=f'allow one review beyond {MAX_ROUNDS} rounds (only for a critical fix)')
+    ap.add_argument('--settle-hours', type=float, default=0, help='send a page only when its English (translation file) has been unchanged this long; the nightly run uses 20, a manual urgent submit 0')
     ap.add_argument('--direct', action='store_true', help='send the requests now at full price instead of as a batch')
     ap.add_argument('--max-usd', type=float, help='with --direct: stop sending when the reviews written cost this much (default 60)')
     a = ap.parse_args()

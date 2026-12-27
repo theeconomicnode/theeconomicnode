@@ -665,5 +665,24 @@ class DirectReview(unittest.TestCase):
         self.assertIn('DIRECT_STOPPED: OpenAI spend or rate limit', out.getvalue())
 
 
+class TestSettleRule(unittest.TestCase):
+    """Dec 27, 2026: the nightly batch holds a page whose translation file changed in the last N hours."""
+    def test_settled(self):
+        import review as R, subprocess, time
+        saved = subprocess.run
+        class Out:
+            def __init__(s, o): s.stdout = o
+        try:
+            subprocess.run = lambda *a, **k: Out(str(int(time.time() - 3600)))        # changed 1 hour ago
+            self.assertFalse(R.settled('/p/', 'es', 20))
+            self.assertTrue(R.settled('/p/', 'es', 0))                                 # manual urgent submit
+            subprocess.run = lambda *a, **k: Out(str(int(time.time() - 21 * 3600)))   # unchanged 21 hours
+            self.assertTrue(R.settled('/p/', 'es', 20))
+            subprocess.run = lambda *a, **k: Out('')                                   # not in git
+            self.assertTrue(R.settled('/p/', 'es', 20))
+        finally:
+            subprocess.run = saved
+
+
 if __name__ == '__main__':
     unittest.main()
