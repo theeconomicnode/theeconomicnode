@@ -752,7 +752,7 @@ def podcast_links():
 def podcast_follow():
     if not EPISODES: return ''
     items = ''.join(f'<li><a href="{html.escape(u)}">{t}</a></li>' for t, u in podcast_links())
-    return ('<h2>As a podcast</h2><p>Each study, read aloud by an AI-generated voice from its published text. '
+    return ('<h2>As a podcast</h2><p>Each study, read aloud from its published text. '
             f'<a href="/podcast/">About the podcast</a>.</p><ul>{items}</ul>')
 
 def podcast_body():
@@ -3364,7 +3364,7 @@ def disclosure():
 
 GLANCE_FIELDS = (('question', 'Question'), ('data', 'Data'), ('sample', 'Sample'), ('measure', 'Measure'), ('result', 'Result'),
                  ('set_in_advance', 'Set in advance'), ('verdicts', 'Verdicts'), ('main_threat', 'Main threat'))
-GLANCE_CHECKED = 'A rerun from the published data and AI review (not peer review). Anyone can challenge a finding, and the response is published.'
+GLANCE_CHECKED = 'A rerun from the published data and outside review. Anyone can challenge a finding, and the response is published.'
 
 def glance_block(entry, sj=None):
     """"Study at a glance", the card that opens "Methods and full results" (expert-reader audit, founder approval Dec 20,
