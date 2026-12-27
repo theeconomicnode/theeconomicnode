@@ -1,14 +1,12 @@
 # Outside review of 2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-bitcoin-side
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-25, about $0.03.
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-27, about $0.01 (one call shared by 2 posts on the same source).
 
-Revise before publication. The Bluesky and Nostr versions leave a Bitcoin term unexplained.
+Hold the X version for a population correction. The Bluesky and Nostr versions need a short limit sentence.
 
 ## Findings
 
-- **F1** (critical, rule 8, Bluesky part 1; Nostr part 1): “Bitcoin address” is not explained for a newcomer.  
-  Fix: Use “Bitcoin address (the code bitcoin is sent to)” and move the link to a pointer-only second part if needed.
-- **F2** (minor, rule 0, Bluesky part 1; Nostr part 1): The post gives no sentence about what the finding does not show.  
-  Fix: Add: “An amount can stay the same because nothing changed it.” Move the link to a pointer-only second part if needed.
-- **F3** (minor, rule 0, Bluesky part 1; Nostr part 1; X part 1): The openings set up the measurement but do not offer an everyday comparison or an expectation and its turn.  
-  Fix: Open with “A bill can stay the same while the amount sent changes.” Shorten the remaining text and move the study link to a pointer-only second part where needed.
+- **F1** (critical, rule 2, X part 1): “A Bitcoin address ... gets bitcoin twice” presents the figures as applying to addresses receiving bitcoin twice generally. The study covers often-reused addresses, not all such pairs.  
+  Fix: Use: “An often-reused Bitcoin address, the code bitcoin is sent to, gets bitcoin twice with a big price swing in between. About 45 in 100 second amounts matched the first in 2011–15, and about 20 in 2024–26. Some matched because nothing changed them.”
+- **F2** (major, rule 2, Bluesky and Nostr part 1): The post gives the bitcoin-amount finding without a sentence on what it does not show. An unchanged amount can reflect a setting that was not changed.  
+  Fix: Shorten the finding and add: “An amount can stay the same simply because nothing changed it.” Keep the study link.
