@@ -59,5 +59,16 @@ class Box(unittest.TestCase):
     def test_null_study_carries_its_reading_note(self):
         self.assertIn('does not show that nobody tried', C.load('no-sign-of-miners-gaming-bitcoins-difficulty-clock')['null_note'])
 
+    def test_box_sits_in_the_open_article_and_odd_typed_claims_get_the_plain_answer(self):
+        doc = '<h2 id="s-what-we-can-t-tell">x</h2><p>t</p><h2 id="s-what-comes-next">n</h2>' + DOC
+        out = C.add(doc, ON, SLUGS[0])
+        self.assertLess(out.index('id="claim-box"'), out.index('id="s-what-comes-next"'))
+        self.assertLess(out.index('id="s-what-we-can-t-tell"'), out.index('id="claim-box"'))
+        d = C.load('small-bitcoin-coins-are-spent-more-often')['claims']
+        self.assertIsNone(C.match('people are hodling bitcoin more than ever', d))      # half the word groups: not on our list
+        self.assertEqual(C.match('small coins are spent more now', d)['id'], 1)
+        m = C.load('no-sign-of-miners-gaming-bitcoins-difficulty-clock')['claims']
+        self.assertTrue(all(c.get('plain') for c in m if c['cls'] == 'tested'))
+
 
 if __name__ == '__main__': unittest.main()

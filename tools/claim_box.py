@@ -18,6 +18,7 @@ CLASSES = ('tested', 'partial', 'not')
 LABELS = {'confirmatory': 'tested against a rule written down before the test was run',
           'exploratory': 'found while looking, not tested against a rule set in advance',
           'interpretive': "our reading of what the results mean"}
+SHARE = 0.67   # a typed sentence must also hit this share of a claim's word groups, or it gets the plain "not on our list" answer
 MIN_HITS = 2   # a typed sentence needs at least two of a claim's word groups to be matched to it
 REFUSE = (r"\b(?:will|won'?t|going to|gonna|should|shall|predict|forecast|invest|investing|advice|worth)\b|\$|"
           r"\bprice (?:of|target|prediction)\b|\bprice\b[^.?]*\b(?:next|tomorrow|soon|tonight|later|20\d\d)\b|\bgo (?:up|down)\b|\b(?:buy|sell)\s+(?:bitcoin|btc|now|the dip)\b|"
@@ -69,7 +70,7 @@ def match(text, claims):
     for c in claims:
         n = sum(1 for g in c['keys'] if any((' ' + w) in t for w in g))
         sc = n + n / len(c['keys']) / 10
-        if n >= MIN_HITS and sc > hits: best, hits = c, sc
+        if n >= MIN_HITS and n / len(c['keys']) >= SHARE and sc > hits: best, hits = c, sc
     return best
 
 
@@ -89,7 +90,7 @@ gc('result-'+cls);rate.hidden=false;rate.querySelector('.cb-thanks').hidden=true
 rate.querySelectorAll('button').forEach(function(b){b.disabled=false});out.setAttribute('tabindex','-1');out.focus()}
 function lab(c){return 'Kind of evidence: '+D.labels[c.label]+'.'}
 function answer(c,typed){var head=typed?(c.cls==='not'?'The closest claim we have on file: \u201c'+c.text+'\u201d.':'The closest thing this study looked at: \u201c'+c.text+'\u201d.'):'\u201c'+c.text+'\u201d';var P=[];
-if(c.cls==='tested'){P.push(head+(typed?'':' This study looked at that.')+' '+c.found);P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
+if(c.cls==='tested'){P.push(head+(typed?'':' This study looked at that.'));if(c.plain)P.push(c.plain);P.push(c.found);P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
 else if(c.cls==='partial'){P.push(head+' This study covers part of that. It looked at '+c.scope+'. It did not look at '+c.gap+', so it says nothing about that part.');P.push(lab(c)+' Main limit: '+c.limit);if(D.null_note)P.push(D.null_note)}
 else{P.push(head+' This study did not test that, so it cannot say. What it did test: '+D.tested+'.')}
 return P}
@@ -99,9 +100,9 @@ var RF=new RegExp(D.refuse,'i');
 function ask(){open1();var t=inp.value.replace(/\s+/g,' ').trim();if(!t)return;gc('typed');
 if(RF.test(t)){show('refused',[D.refusal]);return}
 var s=' '+t.toLowerCase().replace(/[^a-z0-9% ]+/g,' ')+' ',best=null,hits=0;
-D.claims.forEach(function(c){var n=0;c.keys.forEach(function(g){if(g.some(function(w){return s.indexOf(' '+w)>=0}))n++});var sc=n+n/c.keys.length/10;if(n>=D.min&&sc>hits){best=c;hits=sc}});
-if(best){show(best.cls==='not'?'not-tested':best.cls,answer(best,true),best.cls==='not'?null:D.link)}
-else show('not-tested',['This study did not test that, so it cannot say. What it did test: '+D.tested+'.'])}
+D.claims.forEach(function(c){var n=0;c.keys.forEach(function(g){if(g.some(function(w){return s.indexOf(' '+w)>=0}))n++});var sc=n+n/c.keys.length/10;if(n>=D.min&&n/c.keys.length>=D.share&&sc>hits){best=c;hits=sc}});
+if(best&&best.cls!=='not'){show(best.cls,answer(best,true),D.link)}
+else show('not-tested',['That is not one of the claims we have on file for this study, so we cannot say what it found about it. What it did test: '+D.tested+'.'])}
 R.querySelector('.cb-ask').addEventListener('click',ask);inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ask()}});
 inp.addEventListener('focus',open1);
 rate.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(rated)return;rated=true;gc('helpful-'+b.getAttribute('data-rate'));
@@ -124,9 +125,9 @@ def block(S, slug):
     d = load(slug)
     if not d: return ''
     e = html.escape
-    claims = [{k: c[k] for k in ('id', 'cls', 'text', 'found', 'scope', 'gap', 'label', 'limit', 'keys') if k in c} for c in d['claims']]
+    claims = [{k: c[k] for k in ('id', 'cls', 'text', 'plain', 'found', 'scope', 'gap', 'label', 'limit', 'keys') if k in c} for c in d['claims']]
     payload = {'slug': slug, 'topic': d['topic'], 'tested': d['tested'], 'null_note': d.get('null_note', ''), 'claims': claims,
-               'labels': LABELS, 'min': MIN_HITS, 'refuse': REFUSE, 'refusal': REFUSAL, 'link': '#limits'}
+               'labels': LABELS, 'min': MIN_HITS, 'share': SHARE, 'refuse': REFUSE, 'refusal': REFUSAL, 'link': '#limits'}
     data = json.dumps(payload, ensure_ascii=False).replace('</', '<\\/')
     picks = ''.join(f'<li><button type="button" data-pick="{i}">{e(c["text"])}</button></li>' for i, c in enumerate(d['claims']))
     return ('<!--en-only--><h3 id="claim-box-h">Check a claim about this study</h3>'
@@ -145,9 +146,12 @@ def block(S, slug):
 
 
 def add(doc, S, slug):
-    """Puts the box after "Check this claim" (the provenance panel) in the materials layer. Once."""
+    """Puts the box in the open article, before "What comes next" (else after "Check this claim" in the materials layer). Once."""
     if 'id="claim-box"' in doc: return doc
     b = block(S, slug)
     if not b: return doc
+    # In the open article, just before "What comes next", so a reader sees it without opening a fold-out.
+    m = re.search(r'<h2 id="s-what-comes-next">', doc)
+    if m: return doc[:m.start()] + b + doc[m.start():]
     m = re.search(r'<h3 id="check-claim">.*?</dl></div>', doc, re.S)
     return doc if not m else doc[:m.end()] + b + doc[m.end():]
