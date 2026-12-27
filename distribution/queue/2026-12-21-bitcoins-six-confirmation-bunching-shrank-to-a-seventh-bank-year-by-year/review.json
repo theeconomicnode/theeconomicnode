@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-year-by-year",
+ "post_sha256": "47e0f1e75419774b4ef16dd69227618d545204ab86a62d23b4bb45eaf10f6680",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "5cf14c2b889240af46c7ed99d81a867ef0752e5c5cc5c9be7fc8cf04305a0e0a",
+ "source_sent": true,
+ "reviewed_with": 3,
+ "cost_usd": 0.0184,
+ "usage": {
+  "prompt_tokens": 26499,
+  "completion_tokens": 5751,
+  "total_tokens": 32250,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4630,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No critical findings. Name the later comparison period and clarify the chart alt text.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky and nostr part 1",
+   "problem": "“Later it had mostly gone” does not name the later comparison period.",
+   "fix": "Replace that phrase with “by 2025 only a small part of that bump was left.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "x part 1",
+   "problem": "“A few years later” does not name the later comparison period.",
+   "fix": "Replace “had mostly gone a few years later” with “by 2025 only a small part was left.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "bluesky and nostr part 1 image alt",
+   "problem": "“The monthly line shows this rise fading from 2015” does not give the chart’s end year or explain what the spending is compared with.",
+   "fix": "Hold the post."
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "bluesky, nostr and x part 1",
+   "problem": "The posts open with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with “Picture parcels leaving a warehouse,” and shorten the following sentences to fit."
+  }
+ ],
+ "could_not_verify": [
+  "Only alt text was supplied for the bluesky and nostr chart; its visible source, labels, dates and caption cannot be checked."
+ ],
+ "responses": {}
+}
