@@ -1,0 +1,75 @@
+{
+ "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-video",
+ "post_sha256": "7ff9183f8f47f1195e785ea0c35b1c83c05cf6f119a36769e82c3ffe18d65185",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-27",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "fcfecb4b0a159040955db4f7aba376a538848a40869cfcb785d1ecd44d8fddee",
+ "source_sent": true,
+ "reviewed_with": 4,
+ "cost_usd": 0.0144,
+ "usage": {
+  "prompt_tokens": 30045,
+  "completion_tokens": 5548,
+  "total_tokens": 35593,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4053,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The stated finding is supported. The social posts need a limit, and the supplied video alt text cuts off during the third chart.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and X, part 1",
+   "problem": "“Repeated amounts to the same Bitcoin address” reports the finding without saying what it does not show.",
+   "fix": "Add: “Keeping a dollar value does not show that anyone thinks in dollars.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and X, part 1; YouTube description and video title",
+   "problem": "“Bitcoin address” and “an address gets bitcoin twice” leave the term unexplained.",
+   "fix": "In the posts and description, use “a Bitcoin address, the code that bitcoin is sent to.” For the title, use “When bitcoin's price swings, do repeated bitcoin amounts keep their dollar value?”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube description",
+   "problem": "“More often in recent years than early on” leaves the comparison periods unnamed.",
+   "fix": "Replace it with “more often in 2024–26 than in 2011–15.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video alt",
+   "problem": "The third chart description cuts off at “after the price d”.",
+   "fix": "Complete it: “In 2024–26, after the price doubled or halved, more second amounts matched neither way than after smaller swings.”"
+  },
+  {
+   "id": "F5",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky and X, part 1",
+   "problem": "The post opens with “Repeated amounts” rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “Take an amount worth $100. Before the next one, bitcoin's price rises 30%.”"
+  }
+ ],
+ "could_not_verify": [
+  "The actual narration, subtitles, chart captions and chart source lines; the video itself was not supplied."
+ ],
+ "responses": {}
+}

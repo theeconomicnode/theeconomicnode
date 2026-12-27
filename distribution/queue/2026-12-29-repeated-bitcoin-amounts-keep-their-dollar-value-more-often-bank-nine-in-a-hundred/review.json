@@ -1,6 +1,6 @@
 {
  "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-nine-in-a-hundred",
- "post_sha256": "1a19872d5895d54155ad72c4240bc4f74fcd5f20d634ffb50d632e840de484a9",
+ "post_sha256": "52b2252e4d5f32e5c1517b6e38243fbf7115716719c0247c3f103bf96e218573",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-27",
@@ -8,44 +8,44 @@
  "source_sha256": "fcfecb4b0a159040955db4f7aba376a538848a40869cfcb785d1ecd44d8fddee",
  "source_sent": true,
  "reviewed_with": 4,
- "cost_usd": 0.0075,
+ "cost_usd": 0.0144,
  "usage": {
-  "prompt_tokens": 29416,
-  "completion_tokens": 6186,
-  "total_tokens": 35602,
+  "prompt_tokens": 30045,
+  "completion_tokens": 5548,
+  "total_tokens": 35593,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5120,
+   "reasoning_tokens": 4053,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The X version assigns the pooled result to one address and needs correction before publication. The other versions need to explain address.",
+ "verdict": "The figure and limit are supported. The opening and chart alt text need plainer wording.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 1,
-   "where": "X, part 1",
-   "problem": "“100 pairs of amounts received by one often-reused Bitcoin address” presents the pooled result as though all 100 pairs came from a single address. The study reports pairs from many addresses.",
-   "fix": "Replace the first sentence with “Picture 100 pairs, each pair two amounts received by an often-reused Bitcoin address (a receiving code), with a big price swing between them.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“An address” is not explained for a reader unfamiliar with Bitcoin.",
+   "fix": "Use “a Bitcoin address, the code that bitcoin is sent to” at first mention."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky and Nostr, part 1",
-   "problem": "“An address used again and again” does not explain what a Bitcoin address is.",
-   "fix": "Replace “an address used again and again” with “a Bitcoin address (a code bitcoin is sent to) used again and again.”"
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“Per 100 pairs, more than luck alone would give” relies on a comparison a newcomer must work out.",
+   "fix": "Replace the numerical and dashed-line sentences with: “Repeated amounts to one Bitcoin address kept their dollar value through big price swings more often over time, from 2011–15 to 2024–26.”"
   }
  ],
  "could_not_verify": [
-  "The images themselves are not supplied, so their visible source lines and chart labels cannot be checked."
+  "Whether the chart image itself retains its source and labels; only its alt text was supplied."
  ],
  "responses": {}
 }
