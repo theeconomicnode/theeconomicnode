@@ -1,0 +1,202 @@
+{
+ "page": "/questions/",
+ "lang": "id",
+ "translation_sha256": "5ccbc6a2acf9a1efe322784d0508610b9b1c5f28e01a7a96ccaae18eb7be72ba",
+ "source_sha256": "32ccbc7690468288cc8e46a2613d4032c3e742daf1d34dbee7ba61a2a0cc60eb",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 58828,
+ "tokens_in": 14131,
+ "tokens_out": 7277,
+ "cost_usd": 0.0505,
+ "usage": {
+  "prompt_tokens": 14131,
+  "completion_tokens": 7277,
+  "total_tokens": 21408,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5115,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Several passages change or obscure what the studies measured, what the comparisons mean, or what the evidence cannot establish. Some standalone questions also need clearer wording to avoid a misleading reading.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Apa yang tidak ditetapkannya” refers to what the study did not stipulate or decide, not what its evidence does not establish. The translation also leaves implicit that the restriction applies to each answer.",
+   "fix": "Pertanyaan sederhana tentang Bitcoin sebagai uang. Setiap pertanyaan dijawab hanya berdasarkan pengujian yang telah kami publikasikan, dengan menjelaskan temuan studi dan apa yang tidak dapat disimpulkan dari studi itu."
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“Apa yang tidak ditetapkannya” makes a limit on the evidence sound like something the study did not stipulate.",
+   "fix": "Setiap jawaban menjelaskan temuan studi, apa yang tidak dapat disimpulkan dari studi itu, dan cara menafsirkan hasilnya."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Dihargai” can mean valued rather than priced. “Kelipatan besar bitcoin” can suggest large multiples of one whole bitcoin, and “tetapi tidak dalam kelipatan kecil” can be read as saying round figures did not occur at small steps. It is the dollar-side advantage that did not hold in that comparison.",
+   "fix": "Rantai blok tidak dapat menunjukkan mata uang yang digunakan untuk menetapkan harga. Hanya ada petunjuk yang lemah: di antara jumlah di bawah $100 pada 2025, angka bulat dalam dolar AS lebih sering muncul daripada jumlah yang merupakan kelipatan dari satuan bitcoin yang besar. Namun, angka bulat dalam dolar AS tidak lebih sering muncul jika dibandingkan dengan kelipatan dari satuan bitcoin yang kecil."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The first use of “dibelanjakan” is unglossed. On its own, the question can be read as asking whether people make fewer purchases, rather than whether bitcoin is moved less.",
+   "fix": "<a href=\"/questions/bitcoin-spent-less/\">Apakah bitcoin kini lebih sedikit dibelanjakan (dipindahkan di rantai, tidak selalu untuk pembayaran) daripada dulu?</a>"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“Koin berukuran 100 atau lebih” does not say that the threshold is 100 bitcoin per coin. “39 kali lebih sering” also leaves room for an additive reading instead of the stated ratio of about 39 to 1.",
+   "fix": "Selama dua belas tahun, bitcoin dalam koin yang masing-masing memuat 100 bitcoin atau lebih dibelanjakan dengan frekuensi sekitar 39 kali lipat dibandingkan dengan bitcoin dalam koin terkecil. Selisihnya menyempit belakangan ini. Koin besar tetap berpindah lebih cepat."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Ketika blok lambat” does not tell a standalone reader what is slow. The question is about blocks arriving more slowly, not about the speed of processing inside a block.",
+   "fix": "<a href=\"/questions/slow-blocks-fees/\">Apakah biaya Bitcoin naik ketika blok muncul lebih lambat?</a>"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Biaya umum” can mean general costs or overhead rather than the typical fee. “Per satuan ruang” should identify block space as the denominator.",
+   "fix": "Dari 2016 sampai 2024, ketika Bitcoin menghasilkan lebih sedikit blok (kumpulan transaksi), biaya yang lazim per satuan ruang di dalam blok lebih tinggi. Kami tidak dapat memastikan alasannya."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“Menyingkirkan perlambatan yang terpisah-pisah atau satu penambang” sounds like removing fragmented slowdowns or removing a miner. The limitation is that the result cannot exclude isolated instances of slowing or the possibility of a miner acting alone.",
+   "fix": "Hasil ini tidak menutup kemungkinan adanya perlambatan pada kejadian tertentu atau adanya satu penambang yang bertindak sendiri."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "In “setelah tiba daripada tepat sebelum atau sesudahnya,” “sebelum atau sesudahnya” can attach to the coins' arrival. The comparison is with times just before or after the one-hour mark, not just before or after arrival.",
+   "fix": "Rantai blok tidak dapat menunjukkan apakah ada yang menunggu. Pada 2015 sampai 2018, lebih banyak koin dibelanjakan sekitar satu jam (enam sampai tujuh blok) setelah tercatat di rantai daripada sedikit sebelum atau sesudah patokan satu jam itu. Pola itu kemudian sebagian besar menghilang. Yang dihitung adalah koin, bukan orang."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 32,
+   "problem": "Read on its own, “jumlah Bitcoin” can mean the total supply of bitcoin. The question concerns individual amounts and whether they look as though they were set in dollars.",
+   "fix": "<a href=\"/questions/amounts-round-currency/\">Apakah jumlah-jumlah bitcoin tampak ditetapkan dalam dolar AS?</a>"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Sekitar 2,7 lebih banyak dari setiap 100 ... daripada yang akan diberikan jumlah di sekitarnya” obscures the benchmark and can read as a raw rate. The finding is an excess of about 2.7 per 100 over the count expected from nearby values. “Jauh lebih sedikit” must refer to a smaller excess, not simply fewer round figures.",
+   "fix": "Dari 2020 sampai November 2026, untuk setiap 100 jumlah bitcoin yang nilainya di bawah $10.000, ada sekitar 2,7 lebih banyak yang bernilai bulat dalam dolar AS daripada yang diperkirakan berdasarkan jumlah dengan nilai yang berdekatan. Selisihnya jauh lebih kecil untuk euro, yen, pound, atau yuan. Ini bukan peringkat penggunaan mata uang."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Memakai multisig” leaves the standalone question dependent on an unexplained English technical term and frames the coins as users rather than describing how they are locked.",
+   "fix": "<a href=\"/questions/multisig-by-coin-size/\">Apakah koin Bitcoin yang lebih besar lebih sering dikunci dengan beberapa kunci sekaligus (multisig)?</a>"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Lebih dari empat kali lebih sering” can be read as an additive increase rather than a frequency ratio greater than four. “Menyembunyikan hal ini” leaves unclear that what may be hidden is the use of multiple keys, and “tidak menunjukkan keamanan” can sound like a finding of insecurity rather than a limit on what was measured.",
+   "fix": "Dari 2017 sampai 2025, proporsi koin berukuran menengah yang dikunci dengan beberapa kunci sekaligus lebih dari empat kali lipat proporsi pada koin yang sangat kecil. Pada jenis koin yang lebih baru, penggunaan beberapa kunci sekaligus bisa tidak terlihat. Yang dihitung adalah koin, bukan orang. Data ini tidak menunjukkan seberapa aman penguncian itu."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 41,
+   "problem": "“Dikaitkan” suggests an association rather than an allocation in the study's calculation. “Koin itu berisi kurang dari setengah persen” also leaves it unclear that the share refers to all the coins below the threshold taken together.",
+   "fix": "Dalam perhitungan untuk 2025, sekitar 57% biaya Bitcoin dialokasikan ke koin yang masing-masing memuat kurang dari 0,01 bitcoin, meskipun koin-koin tersebut secara keseluruhan memuat kurang dari setengah persen dari seluruh bitcoin pada tahun itu. Ini menunjukkan ke koin mana biaya dialokasikan, bukan siapa yang membayarnya."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Dompet Bitcoin lama berpindah” can be read as the wallet itself moving or changing owners. The question is about bitcoin moving from an old wallet.",
+   "fix": "<span>Ketika bitcoin dari dompet lama dipindahkan, apakah itu berarti ada yang menjualnya?</span><span class=\"qst qst-in-progress\">Uji sedang berjalan</span>"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 48,
+   "problem": "The standalone question leaves “halving” unexplained, so a general Indonesian reader cannot tell what is halved. “Biaya membayar keamanan” also obscures the question of whether fees can fund network security.",
+   "fix": "<span>Dapatkah biaya transaksi mendanai keamanan jaringan Bitcoin setelah jumlah bitcoin baru yang diterima penambang per blok berkurang separuh (halving)?</span><span class=\"qst qst-planned\">Direncanakan</span>"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F3": "rejected: 'dihargai' is the normal finance wording for 'priced' and the two figures and 'tahun 2025' follow the English; meaning preserved",
+  "F5": "rejected: 'koin berukuran 100 bitcoin atau lebih' and '39 kali lebih sering' keep the number and the ratio of the English; wording preference",
+  "F6": "rejected: 'ketika blok lambat' mirrors 'when blocks are slow' and the study's published title; wording preference",
+  "F9": "rejected: 'tepat sebelum atau sesudahnya' mirrors the English 'just before or after' with the same reading; number of blocks and years unchanged",
+  "F10": "rejected: 'jumlah Bitcoin' is the glossary term for amounts and matches the study title; wording preference",
+  "F11": "rejected: figures 2,7 per 100, $10.000 and the dates match the English and the sentence mirrors it; wording preference",
+  "F12": "rejected: 'multisig' is kept as the term used in the study title; wording preference",
+  "F13": "rejected: 'lebih dari empat kali lebih sering' keeps the English ratio and 'tidak menunjukkan keamanan' mirrors 'does not show safety'; meaning preserved",
+  "F16": "rejected: 'halving' mirrors the English term, which is explained in the study itself; wording preference",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F14": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F15": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "9cc6ec366f2dae1c930174a0a8648aa7bc428a5348c21751f72c0b00c7dbf04d",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    17,
+    37
+   ],
+   "reason": "Reworded big-coins and multisig cards (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "7b902224d211417d414824df3bf22eed53d1f2cbff19319eb61f82dd69bd43d0",
+   "date": "2026-12-25",
+   "segments": 7,
+   "delta": [
+    2,
+    5,
+    12,
+    21,
+    25,
+    41,
+    47
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "8175807186f1da87209f0c53051537be8be8afb671708702038b4b4a97e78cbb",
+   "date": "2026-12-26",
+   "segments": 2,
+   "delta": [
+    51,
+    52
+   ],
+   "reason": "two new We do not study this entries (Fed rates, price targets)"
+  }
+ ]
+}

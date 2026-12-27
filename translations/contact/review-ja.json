@@ -1,0 +1,113 @@
+{
+ "page": "/contact/",
+ "lang": "ja",
+ "translation_sha256": "31dd3ae3628ecb8abe8edd952b7c1b98365a12dbcc300e0331bb2de8c0b537f1",
+ "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 52172,
+ "tokens_in": 12222,
+ "tokens_out": 3024,
+ "cost_usd": 0.0273,
+ "usage": {
+  "prompt_tokens": 12222,
+  "completion_tokens": 3024,
+  "total_tokens": 15246,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2226,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation narrows who can contact The Economic Node and what it declines to comment on, and it changes the scope of two editorial-independence commitments.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In this standalone description, 「有償の研究」 can suggest research that readers pay to access rather than paid research work they can commission. 「メディアからの取材」 narrows media inquiries to requests for coverage or interviews.",
+   "fix": "公開済みの研究やそのデータに関するご連絡、有償での研究のご依頼、研究資金に関するご相談、メディアからのお問い合わせは、The Economic Nodeへお寄せください。"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「研究費用の支援」 does not say whether the reader wants to offer or seek funding. 「取材のご依頼」 also replaces the invitation to reporters with an invitation limited to reporting requests.",
+   "fix": "研究について質問がある方、ビットコインに関する問いに私たちと一緒に取り組みたい方、研究費の面で支援したい方、または記者の方は、私たちにご連絡ください。"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "「公開するかどうかの判断」 covers both decisions to publish and decisions not to publish. The English names only a decision to publish in this list.",
+   "fix": "<b>誰にも買えないもの：</b>知見、見出し、公開するという決定です。"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "「管理することはありません」 reads as saying funders do not administer these matters. The English rules out funder control over the method, findings and publication decision.",
+   "fix": "資金提供者は問いを提案できますが、研究の方法や知見、研究を公開するかどうかを決める権限は一切ありません。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 15,
+   "problem": "「メディアからの取材」 limits the heading to reporting or interview requests, while “Media inquiries” also covers other inquiries from the media.",
+   "fix": "メディアからのお問い合わせ"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 16,
+   "problem": "「経済」 names the economy rather than economics as a subject of discussion.",
+   "fix": "ビットコイン、お金、経済学、The Economic Nodeの研究で得られた知見について、メディアの方との対話に応じます。"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "「価格の見通し」 excludes price forecasts, but leaves room for other opinions about prices. The English excludes price views generally.",
+   "fix": "投資助言、価格に関する見解、売買シグナル。"
+  }
+ ],
+ "could_not_verify": [
+  "Whether 「ご依頼について」 in segment 18 matches the Japanese title of the linked Work With Us page; that page was not supplied."
+ ],
+ "responses": {
+  "F1": "rejected: 有償の研究 and メディアからの取材 follow the English; the description is near the 110-character limit so the longer rewording would break it",
+  "F2": "rejected: 研究費用の支援 and 取材のご依頼 follow the English invitation to help pay for research and to reporters; meaning preserved",
+  "F3": "rejected: 公開するかどうかの判断 is the plain rendering of 'a decision to publish'; meaning preserved",
+  "F4": "rejected: 管理することはありません renders 'never control'; wording preference, no number or claim changed",
+  "F5": "rejected: repeat of F1 on the same heading text; meaning preserved",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "272b2560535b2e0c397cc673f15692472a72d6c8959119d63caf0b08b826817d",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    16,
+    20
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "a6defe2933f1992170de78ae63ad6036d6f5607d5a5c9736e4e7e4e9a0e39ba4",
+   "date": "2026-12-26",
+   "segments": 1,
+   "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ]
+}

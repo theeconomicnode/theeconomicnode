@@ -6,7 +6,7 @@ theeconomicnode/research. This check fails if a tracked file looks like it belon
 machine details, personal contact details, secrets or links into the private repository.
 
 What must always be saved in the private research repository, never here:
-  - prices, the pricing and services guide, monetisation plans, client or enquiry records;
+  - prices, the pricing and services guide, monetisation plans, client or inquiry records;
   - the idea intake, Research ROI rankings, challenge notes, dossiers, gate files and unpublished study plans or drafts
     (a study's package arrives here only in the pull request that publishes it, after the founder's "approve");
   - plain-language explainers and briefs written for the founder;
@@ -23,11 +23,11 @@ import sys
 # Directories and file names that only belong in the private research repository. Code under tools/ and .github/
 # may carry these words in its own name (for example tools/discovery/, which writes only to the private repo).
 PRIVATE_DIRS = re.compile(
-    r'(^|/)(gates|challenge-notes|dossiers?|ranking|intake|idea-intake|follows|outreach|enquiries|clients|business|'
+    r'(^|/)(gates|challenge-notes|dossiers?|ranking|intake|idea-intake|follows|outreach|enquiries|inquiries|clients|business|'
     r'monetisation|monetization|pricing|explainers?|briefs?|ledger)/', re.I)
 PRIVATE_NAMES = re.compile(
     r'(explainer|plain-brief|idea-intake|RANKING|monetis|monetiz|pricing|price-list|services-guide|rate-card|'
-    r'enquir|client-|challenge-note|dossier|outreach-list|podcast-list|pipeline-plan)[^/]*$', re.I)
+    r'enquir|inquir|client-|challenge-note|dossier|outreach-list|podcast-list|pipeline-plan)[^/]*$', re.I)
 CODE_DIRS = re.compile(r'^(tools|\.github)/')
 
 CONTENT = [

@@ -1,0 +1,638 @@
+{
+ "page": "/media-kit/",
+ "lang": "tr",
+ "translation_sha256": "a65948c59c9d6b019a77f1706267a896c928f71740f2b1ed14b3cb58ebfc066e",
+ "source_sha256": "57d4e45de645316cd418f565db178324ce0c03f59571cfae81568475038aaf8e",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 133062,
+ "tokens_in": 36604,
+ "tokens_out": 17290,
+ "cost_usd": 0.1231,
+ "usage": {
+  "prompt_tokens": 36604,
+  "completion_tokens": 17290,
+  "total_tokens": 53894,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7450,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Several passages obscure what was counted or compared, make recorded coin movements sound like purchases, or weaken disclosures about what the studies can show. The Turkish study titles, chart text and media-use instructions also need the specific corrections listed here.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Atıf ve alıntı yöntemi” confuses giving credit and citing the research with quoting it. “Basın iletişimi” does not clearly identify the media contact.",
+   "fix": "Gazeteciler ve yazarlar için: Bitcoin ekonomisine ilişkin temel bulgularımız ve bunları yorumlarken dikkate alınması gereken koşullar ve sınırlılıklar, ücretsiz kullanılabilen grafikler, bizi nasıl kaynak göstereceğiniz ve çalışmalarımıza nasıl atıf yapacağınız, ayrıca medya için iletişim bilgileri."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Her bulgu ... çalışmasına bağlanır” can mean that the finding is associated with the study, rather than that it provides a link readers can follow to see the full method, data and limitations.",
+   "fix": "Buradaki her şey yayımlanmış çalışmalarımızdan alınmıştır. Her bulgunun yanında ilgili çalışmaya bir bağlantı bulunur. Çalışmada yöntemin tamamı, veriler ve sınırlılıklar yer alır."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Değerlerinden çok daha fazla ücret taşır” reads as if the fees exceed the value of the coins themselves, rather than comparing the coins’ share of fees with their share of all bitcoin. The first use of “coin” also lacks the required gloss.",
+   "fix": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [Bitcoin’de küçük coin’lere (ayrı bitcoin parçalarına) düşen ücret payı, bu coin’lerin toplam bitcoin miktarındaki payından çok daha yüksek]"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Sınanan beş yılda, 2018–25” leaves the relationship between the five sampled years and the wider range unclear. “İçerdiği bitcoin payı” does not clearly name the denominator of the comparison.",
+   "fix": "Bitcoin’de 2018–25 aralığında incelenen beş yılda, 0,01 bitcoin’in altındaki coin’lere atfedilen ücret payı, bu coin’lerin toplam bitcoin miktarındaki payının yaklaşık 60 ila 140 katıydı."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Sınanan beş yılda, 2018–25” leaves the sampling period unclear, and “içerdiği bitcoin payı” does not say that the share is relative to all bitcoin.",
+   "fix": "<b>Bulgu.</b> Bitcoin’de 2018–25 aralığında incelenen beş yılda, 0,01 bitcoin’in altındaki coin’lere atfedilen ücret payı, bu coin’lerin toplam bitcoin miktarındaki payının yaklaşık 60 ila 140 katıydı."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“Ücretleri kimin yüklendiğini” is ungrammatical and does not clearly convey the limitation about who bore the fees, as distinct from which coins the fees were assigned to.",
+   "fix": "<b>Neyi göstermediği.</b> Bu bulgu, küçük coin’lerin kime ait olduğunu ya da ücretlerin yükünün kime düştüğünü göstermez."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“Coin’ler sahip değildir” does not state what ownership distinction the caption makes. “Ücretlerin ... taşıdı” also leaves unclear that the fee share is attributed to the coins, not borne by them as owners.",
+   "fix": "Bitcoin’de, 2015’ten 20 Aralık 2026’ya kadar her yıl, 0,01 bitcoin’in altındaki coin’lerde toplam bitcoin miktarının yüzde yarımından daha azı bulunuyordu. Buna karşın toplam ücretlerin yaklaşık %12 ila %57’si bu coin’lere atfedildi. Coin’ler, bitcoin sahibi kişi ya da kuruluşlar değildir."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“Coin’ler sahip değildir” leaves the ownership limitation unclear, and “ücretlerin ... taşıdı” does not clearly express fee attribution.",
+   "fix": "Bitcoin’de, 2015’ten 20 Aralık 2026’ya kadar her yıl, 0,01 bitcoin’in altındaki coin’lerde toplam bitcoin miktarının yüzde yarımından daha azı bulunuyordu. Buna karşın toplam ücretlerin yaklaşık %12 ila %57’si bu coin’lere atfedildi. Coin’ler, bitcoin sahibi kişi ya da kuruluşlar değildir."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“Daha büyük coin’ler ... alır” makes the coins sound like recipients of the fee. The chart describes how fees are allocated in the calculation. “Coin’ler sahip değildir” does not clearly distinguish coins from owners.",
+   "fix": "2015’ten 20 Aralık 2026’ya kadar her yıl için grafik, 0,01 bitcoin’in altındaki coin’lere atfedilen Bitcoin ücretlerinin toplam ücretler içindeki payını ve bu coin’lerin toplam bitcoin miktarındaki payını gösterir. Hesaplamada her ücretin daha büyük bir bölümü daha büyük coin’lere atfedilir. Coin’ler, bitcoin sahibi kişi ya da kuruluşlar değildir."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 23,
+   "problem": "“Daha büyük coin’ler ... alır” makes an accounting allocation sound like receipt of fees. “Coin’ler sahip değildir” leaves the ownership limitation unclear.",
+   "fix": "2015’ten 20 Aralık 2026’ya kadar her yıl için grafik, 0,01 bitcoin’in altındaki coin’lere atfedilen Bitcoin ücretlerinin toplam ücretler içindeki payını ve bu coin’lerin toplam bitcoin miktarındaki payını gösterir. Hesaplamada her ücretin daha büyük bir bölümü daha büyük coin’lere atfedilir. Coin’ler, bitcoin sahibi kişi ya da kuruluşlar değildir."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "The first use of “harcanan” lacks the required gloss, so “tek başına harcanan” can be read as purchases rather than recorded movements. “Bazıları gizli olabilir” leaves it unclear whether the qualification concerns the coins, the keys or the locks.",
+   "fix": "Bitcoin’de 2017–25 döneminde, tek başına harcanan (yani hareket ettirilen; bu, mutlaka bir ödeme yapıldığı anlamına gelmez) orta büyüklükteki coin’lerde, birden çok anahtarın belirtildiği bir kilide, çok küçük coin’lerdekine kıyasla dört katı aşan bir sıklıkta rastlandı. Bu kilitlerin bazıları gizli olabilir."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "“Birden çok anahtarı adlandıran bir kilidi ... gösterdi; bazıları gizli olabilir” makes the recorded feature hard to identify and leaves the qualification without a clear referent.",
+   "fix": "<b>Bulgu.</b> Bitcoin’de 2017–25 döneminde, tek başına harcanan orta büyüklükteki coin’lerde, birden çok anahtarın belirtildiği bir kilide, çok küçük coin’lerdekine kıyasla dört katı aşan bir sıklıkta rastlandı. Bu kilitlerin bazıları gizli olabilir."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "In “kilit gösteren ufacık coin’ler %5,0 ... ve orta boy coin’ler %21,0 ...”, the condition is attached to the tiny coins, so the second set can be read as percentages of all mid-sized coins rather than the prevalence of the same lock feature within that group.",
+   "fix": "Üç dönemin her biri için iki çubuk var. Birden çok anahtarın belirtildiği bir kilidin görülme oranı çok küçük coin’lerde sırasıyla %5,0, %4,1 ve %0,5; orta büyüklükteki coin’lerde %21,0, %23,7 ve %11,1. Son dönemde bazı kilitler gizlidir."
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "“Coin’lerin beklenenden fazlası” can read as a share of the coins, not a count above expectation. “Bu artış” can then be read as an increase over time rather than the excess at the one-hour mark.",
+   "fix": "2015’te başlayan dört yıllık dönemde, Bitcoin’de geldikten yaklaşık bir saat sonra harcanan coin’lerin sayısı beklenenden yüksekti. 2025’e gelindiğinde bu fazlalığın yalnızca küçük bir kısmı kalmıştı."
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“Coin’lerin beklenenden fazlası” obscures that the comparison is between counts. “Bu artış” obscures that what shrank was the excess above the expected count.",
+   "fix": "<b>Bulgu.</b> 2015’te başlayan dört yıllık dönemde, Bitcoin’de geldikten yaklaşık bir saat sonra harcanan coin’lerin sayısı beklenenden yüksekti. 2025’e gelindiğinde bu fazlalığın yalnızca küçük bir kısmı kalmıştı."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“Şimdi daha az beklediğini” can mean waiting less often rather than waiting for a shorter time. The translation also leaves the scope of “ever” implicit.",
+   "fix": "<b>Neyi göstermediği.</b> Bitcoin’in kaydı kişileri değil, coin’leri gösterir. Bu yüzden bu bulgu, herhangi birinin herhangi bir zamanda bir saat beklediğini ya da şimdi daha kısa süre beklediğini gösteremez."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 53,
+   "problem": "“Hemen öncesine ya da sonrasına göre” does not clearly identify what comes immediately before and after. The comparison is with the counts just before or after the one-hour mark, not with the time of arrival.",
+   "fix": "2015’ten 2025’e kadar her yıl için bir çubuk var. Uzun çubuklar, Bitcoin’de gelişlerinin üzerinden bir saat geçtiğinde harcanan coin’lerin sayısının, bir saatin dolmasından hemen önce veya hemen sonra harcananların sayısından çok daha yüksek olduğunu gösterir. İlk dört çubuk uzundur. Son üçü çok kısadır; yani fark büyük ölçüde ortadan kalkmıştı."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“Bitcoin harcamaları ... yükselirdi” reads as an increase in expenditure or value spent. The chart describes the extra coin movements at the one-hour mark, and it is that excess that is mostly lower after November 2018.",
+   "fix": "Eskiden Bitcoin’de coin’ler geldikten bir saat sonra harcanan coin’lerin sayısında bir artış görülürdü. Aylık çizgi, bir saat noktasındaki bu fazlalığın 2015’ten itibaren azalarak neredeyse yok olduğunu gösterir. Fazlalık, kesik çizgiyle işaretlenen Kasım 2018’den sonra çoğunlukla daha düşüktür."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Altı ila yedi blok yaşındaki” is an opaque calque in a standalone caption. “Fazladan harcanması” can be read as extra expenditure, and “en iyi uyan tek adımlı düşüş” does not clearly present November 2018 as the best fit to the data.",
+   "fix": "2015’ten 2026’ya kadar Bitcoin’de, oluşturulmalarının üzerinden altı ila yedi blok geçtiğinde harcanan coin’lerin sayısındaki fazlalık aylık verilerde giderek azaldı. Tek bir düşüş noktası varsayıldığında, verilere en iyi uyan tarih Kasım 2018’di."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 63,
+   "problem": "The Turkish title drops “like $50,” the concrete example that explains what a round dollar figure means.",
+   "fix": "<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [Bitcoin tutarları 50 dolar gibi yuvarlak dolar değerlerine denk geliyor mu?]"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 65,
+   "problem": "“Doları açıkça bulduk” sounds like a literal discovery, and “tutarların vereceğinden yaklaşık 2,7 tanesi daha fazla” does not make clear that 2.7 per 100 is the excess above the count expected from nearby amounts.",
+   "fix": "Dolar için sonuç açıktı: 10.000 doların altındaki her 100 Bitcoin tutarında, 50 dolar gibi yuvarlak bir dolar değerine denk gelenlerin sayısı, o değerin hemen üstündeki ve altındaki tutarların görülme sıklığına bakarak beklenenden yaklaşık 2,7 daha fazlaydı."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Yanlarındaki tutarlardan” sounds like amounts listed beside one another rather than values numerically just above and below the round figure.",
+   "fix": "<b>Bulgu.</b> 2020’den beri 10.000 doların altındaki Bitcoin tutarları, yuvarlak dolar değerlerine, bu değerlerin hemen üstündeki ve altındaki değerlere kıyasla daha sık denk geliyor. Yuvarlak euro, yen, sterlin ve yuan değerlerine çok daha seyrek rastlanıyor."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 69,
+   "problem": "“Yakın tutarların her 100’de 2,57 üstüne çıktı” can make the 100 refer to nearby amounts alone or make 2.57 sound like a difference in monetary value. It is a difference in frequency per 100 Bitcoin amounts.",
+   "fix": "Çubuk grafik, 2023’ten Kasım 2026’ya. Yakın değerlerle karşılaştırıldığında, her 100 tutar başına yuvarlak değerlere denk gelme farkı dolarda 2,57, euroda 0,19, yuanda 0,15 (emin olmak için fazla küçük bir fark), yende −0,01 ve sterlinde −0,09’du. Yani yen ve sterlinde hiç fazlalık yoktu. Yalnızca 10.000 doların altındaki Bitcoin tutarları dahil edildi."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“Doların fazladan yuvarlak tutarları” is opaque in a standalone caption; it does not clearly describe an excess count of Bitcoin amounts that match round values in the respective currencies.",
+   "fix": "2023’ten beri Bitcoin’de yuvarlak dolar değerlerine denk gelen tutarların sayısındaki fazlalık, euro için ölçülen fazlalığın yaklaşık 13 katıydı. Yen ve sterlinde yuvarlak değerlere denk gelen tutarların sayısında hiç fazlalık yoktu."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 72,
+   "problem": "“Her büyüklükteki 100 tutar” can be read as 100 amounts of each exact size. “Yuvarlak dolar Bitcoin tutarı” is also unclear about which amounts are measured and which currency they are round in.",
+   "fix": "Çubuk grafik, 2020’den Kasım 2026’ya kadar her tutar aralığında, her 100 Bitcoin tutarından kaçının tesadüfen beklenenden fazla olarak yuvarlak bir dolar değerine denk geldiğini gösteriyor: 3.000 doların altında 2,81; 3.000 ile 10.000 dolar arasında 1,06; 10.000 ile 30.000 dolar arasında 1,18; 30.000 dolar ve üzerinde 0,04."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 75,
+   "problem": "“Güvenilemeyecek kadar oynaktır” suggests that the euro values fluctuate, rather than that the estimates for those years are too uncertain to rely on.",
+   "fix": "Yuvarlak euro değerlerini gösteren çizgi 0,4’ün altında kalır; 2020 ile 2022 arasındaki noktalar güvenilemeyecek kadar belirsizdir."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "“Tutarları ... daha çok yöneldi” suggests a shift toward round dollar figures, or choices by the people behind the amounts. The result is a frequency comparison with nearby values in each year.",
+   "fix": "2020’den beri her yıl, 10.000 doların altındaki Bitcoin tutarları yuvarlak dolar değerlerine, bu değerlerin hemen üstündeki ve altındaki değerlere kıyasla daha sık denk geldi. Yuvarlak euro değerlerinde bu fark çok daha küçüktü."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 79,
+   "problem": "“Tutarlar ... para biriminin hepsinin üzerinde seyretti” reads as though monetary amounts exceeded the currencies themselves, or as a trend over time. The comparison is between results of the same test. The first use of “zincir” also needs its gloss.",
+   "fix": "Bitcoin zincirinde (Bitcoin işlemlerinin herkese açık kaydında), yuvarlak euro değerlerine denk gelen tutarlarda görülen fazlalık, aynı testin uygulandığı 16 yapay para biriminin her birindeki fazlalıktan daha büyüktü. Yuvarlak yuan, yen ve sterlin değerlerinde bu sonuç görülmedi."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Dönem ortasından aynı karşılaştırma çıkarıldıktan sonra” makes the middle of the period sound like the quantity being subtracted from. The comparison made at mid-period is what gets subtracted from the last-day comparison.",
+   "fix": "Teşvik ortaktır ve iki haftada bir tekrarlanır. Buna rağmen, Aralık 2009’dan bu yana ölçütleri karşılayan 470 dönemde, dönem ortasında yapılan aynı karşılaştırma son gün için yapılan karşılaştırmadan çıkarıldığında, sıfırlamadan önceki son güne ait değer verilerin her iki yarısında da ortalamada kendi eğiliminden %2’den fazla sapmadı (birinde −%0,8, diğerinde +%1,6)."
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 89,
+   "problem": "“Blok zamanları” can mean the timestamps written on blocks, collapsing the distinction between when blocks arrived and the times recorded on them.",
+   "fix": "<b>Bulgu.</b> Bitcoin’in iki haftalık 235 döneminde, ağ genelindeki ortalama, ne blokların geliş zamanlarında ne de bloklara yazılan zamanlarda önem taşıyacak büyüklükte bir örüntü gösterdi."
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 90,
+   "problem": "“Bir madenciyi ya da madenci grubunu dışlayamaz” sounds like excluding a miner or group from the analysis, rather than ruling out the possibility that they acted independently.",
+   "fix": "<b>Neyi göstermediği.</b> Bu bulgu, tek bir madencinin ya da bir madenci grubunun kendi başına hareket etmiş olabileceğini dışlamaz. Önceden önemli sayılacağını belirlediğimiz büyüklükten daha küçük etkileri de dışlamaz."
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 95,
+   "problem": "“Blok ... geç tarihlendi” can mean the block was dated or recorded late, rather than that the time written on the block was later. “600 saniyedeki” can also be read as referring to a point in time rather than the threshold on the chart.",
+   "fix": "Çubuk grafik. Her iki haftalık dönemi kapatan bloğun üzerine, 2012’ye kadar ortalama 35 saniye, 2013–2017’de 73 saniye, 2018–2021’de 32 saniye ve 2022–2026’da 131 saniye daha ileri bir zaman yazılmıştı. 600 saniye düzeyindeki kesik çizgi, önemli sayılacak farkı gösterir. Bütün çubuklar bu çizginin çok altındadır."
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 96,
+   "problem": "“32 ila 131 saniye geç tarihlendi” can be read as a delay in dating or recording the block. The seconds refer to how far ahead the written time was.",
+   "fix": "Her çubuk bir yıl grubunu gösterir. Blok, bir ödeme grubudur. Her iki haftalık dönemi kapatan bloğun üzerine ortalama 32 ila 131 saniye daha ileri bir zaman yazılmıştı. Bu fark önem taşıyacak kadar büyük değildi."
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 104,
+   "problem": "“Ücret oranı” does not identify the rate as a fee per unit of block space and can be mistaken for a percentage fee. The 36% refers to the change in that per-unit rate, not in the total fee.",
+   "fix": "2016’dan 2024’e kadar, bloklar %10 daha yavaş geldiğinde, birim blok alanı başına tipik (medyan) ücret yaklaşık %36 daha yüksekti; aralık %21 ile %46 arasındaydı."
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 105,
+   "problem": "“Daha yavaş bloklar” can suggest that individual blocks were processed more slowly. The comparison concerns how often blocks arrived.",
+   "fix": "<b>Bulgu.</b> 2016’dan 2024’e kadar, blokların daha seyrek geldiği zamanlarda ücretler daha yüksekti; en büyük artış en düşük ücretlerde görüldü."
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 106,
+   "problem": "“Alan geri tutmadığını” is a literal calque that obscures the limitation about miners withholding some block space.",
+   "fix": "<b>Neyi göstermediği.</b> Blok alanının bir kısmını bilerek boş bırakan hiçbir madenci olmadığını gösteremeyiz. Bir grup bunu yaptıysa, bu durum toplam değerlere yansımamış olabilir."
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 114,
+   "problem": "“İki haftalık dönemlerin bunun hayli üstünde ve hayli altında seyrettiğini” makes the periods themselves the comparison. The line shows daily block counts in those periods relative to the daily target.",
+   "fix": "Bitcoin’in kuralları günde düzenli olarak 144 blok (işlem grubu) üretilmesini hedefler. Çizgi, gözlemlenen iki haftalık dönemlerde günlük blok sayısının bu hedefin hayli üstüne de hayli altına da indiğini gösterir."
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 115,
+   "problem": "“Gerçek iki haftalık dönemler bunun hayli üstüne ve altına kaydı” can be read as variation in the length of the periods, not in the daily block count.",
+   "fix": "Bitcoin’in kuralları günde düzenli olarak 144 işlem grubu (blok) üretilmesini hedefler, ancak gözlemlenen iki haftalık dönemlerde günlük blok sayısı bu hedefin hayli üstüne çıktı veya hayli altına indi."
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 121,
+   "problem": "The Turkish title omits “In 2014–25,” and “daha çok harcandı” can mean a larger amount was spent rather than that the coins were spent more often.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25’te büyük bitcoin coin’leri daha sık harcandı, ancak son dönemde sıklık farkı daraldı]"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 123,
+   "problem": "“Tüm sekiz büyüklükten tek bir çizgi geçirerek, ... bitcoin ... harcandı” attaches the act of drawing the line to the bitcoin and obscures that the comparison is estimated using all eight size groups.",
+   "fix": "Sekiz büyüklük grubunun tamamına tek bir çizgi uydurularak yapılan tahmine göre, coin’lerin içerdiği bitcoin miktarı başına harcanma sıklığı, en büyük coin’lerde en küçüklerdekine kıyasla 2014–19’da yaklaşık 54 kat, 2020–22’de 38 kat ve 2023–25’te 6,5 kattı."
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 130,
+   "problem": "“Elde bulunan bitcoin başına” can suggest bitcoin personally held by an owner. The denominator is the bitcoin contained in the coins of the relevant size. “Ve şimdiye dek 2026” also makes the partial-year row hard to identify.",
+   "fix": "Isı haritasında 2014’ten 2025’e kadar her yıl için bir satır, 2026’nın o ana kadarki bölümü için bir satır ve her coin büyüklüğü için bir sütun var. Daha koyu renk, coin’lerin içerdiği bitcoin miktarı başına daha sık harcanmayı gösterir. En büyük coin’ler (100 veya daha fazla bitcoin içerenler) çoğu yıl en koyu renkteydi ve 2022’de 106,8 katla zirveye ulaştı."
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 131,
+   "problem": "“Orta boy coin’ler daha az” can mean that fewer coins, or less bitcoin, were spent. The comparison is about frequency.",
+   "fix": "Bitcoin’de 100 veya daha fazla bitcoin içeren coin’ler çoğu yıl en sık harcanan gruptu. 2022’den sonra orta büyüklükteki coin’ler daha seyrek, en küçük coin’ler ise daha sık harcandı."
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 133,
+   "problem": "“Büyük ve küçük coin’ler ... birbirine çok daha yakın” does not identify what converged. It was their spending frequencies, not their sizes.",
+   "fix": "Nokta grafiği, sekiz coin büyüklüğü grubunun her birinde coin’lerin üç dönemde yılda kaç kez harcandığını gösterir. 2023–25’te büyük ve küçük coin’lerin harcanma sıklıkları birbirine çok daha yakındı."
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 134,
+   "problem": "“Coin, henüz harcanmamış bitcoin’dir” reads as a definition in terms of bitcoin in aggregate. This standalone definition needs to distinguish one countable piece from the total amount.",
+   "fix": "Coin, henüz harcanmamış ayrı bir bitcoin parçasıdır."
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 136,
+   "problem": "“Elde bulunan bitcoin başına” makes the denominator sound like someone’s holdings, and “her coin büyüklüğünün ... harcandığını” makes the size itself what was spent.",
+   "fix": "Eğim grafiği, üç dönemde her coin büyüklüğü grubunda, coin’lerin içerdiği bitcoin miktarı başına yıllık harcanma sıklığını gösterir. 100 veya daha fazla bitcoin içeren coin’ler: 43,7, 74,4, 16,8. En küçük coin’ler: 0,66, 0,65, 1,95. Çizgiler 2023–25’te birbirine yaklaşır."
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 139,
+   "problem": "“Büyük coin’lerin tüm harcamaları” makes the coins sound like actors making expenditures. The chart divides recorded movements of the large-coin group by coin size.",
+   "fix": "Üç sütun dönemleri karşılaştırır. 2020–22’de büyük coin grubunda kaydedilen hareketin yarısından fazlası en büyük coin’lere aitti. Diğer iki dönemde bu pay çok daha düşüktü. Bunlar coin’lerdir, kişiler değil."
+  },
+  {
+   "id": "F47",
+   "severity": "critical",
+   "segment": 140,
+   "problem": "“En büyük coin’ler ... harcamalarının yarısından fazlasıydı” equates coins with expenditures rather than attributing a share of recorded movement to them. The standalone definition also fails to identify a coin as a separate piece.",
+   "fix": "Coin, henüz harcanmamış ayrı bir bitcoin parçasıdır. 2020–22’de büyük coin grubunda kaydedilen hareketin yarısından fazlası en büyük coin’lere aitti. Bu coin’ler oluşturulmalarından sonra bir gün dolmadan harcandı. Sayılanlar coin’lerdir, kişiler değil."
+  },
+  {
+   "id": "F48",
+   "severity": "critical",
+   "segment": 142,
+   "problem": "“2026’nın 8 Aralık’a kadarı 18,0’dır” can be read as a raw total for the partial year, rather than an annual frequency calculated from the data through December 8.",
+   "fix": "Grafik, eşit bitcoin miktarlarını karşılaştırarak, Bitcoin’in en büyük coin’lerinin (100 veya daha fazla bitcoin içerenlerin) her yıl ne sıklıkla harcandığını gösterir. 2026’da 8 Aralık’a kadar olan verilerden hesaplanan yıllık sıklık 18,0’dır; 2023–25 için hesaplanan 16,8’e yakındır. 2026 verilerini çalışmamızın sonuna kadar ayrı tuttuk."
+  },
+  {
+   "id": "F49",
+   "severity": "major",
+   "segment": 143,
+   "problem": "“2026’ya en son bakıldığında, Aralık başına kadar” conflates the order of analysis with the data cutoff. “Son üç yıla yakın” also leaves unclear that the comparison is between annual frequencies.",
+   "fix": "En son incelenen 2026 verileri Aralık başına kadar olan dönemi kapsıyor. Bu verilere göre, en büyük coin’lerin yıllık harcanma sıklığı yaklaşık 18’di; önceki üç yılın sıklığına yakındı."
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 152,
+   "problem": "“Bir fazladan harcama” can be read as an extra purchase instead of one additional recorded movement. “1.000 sat” changes the fixed unit label “sats” and omits the required first-use gloss.",
+   "fix": "Küçük coin’ler daha sık harcanıyor: 2023–25’te 1.000 sats ile 0,01 BTC’nin altı arasındaki coin’ler, 2013–16’da aynı yaşta olan coin’lerden daha sık harcandı. Bu, her beş ya da altı coin için yılda yaklaşık bir ek hareket demektir (coin başına yılda +0,18; aralık +0,10 ile +0,28). Bir satoshi, bir bitcoin’in yüz milyonda biridir."
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 157,
+   "problem": "“Daha çok harcanıyor” can be read as a greater amount of bitcoin being spent. This comparison holds coin age constant and concerns how often the coins are spent.",
+   "fix": "Aynı yaştaki coin’leri ele alın, örneğin dört yaşındakileri. Bunlardan bir bitcoin’in yüzde birinden azını içerenler, 2013–16’da dört yaşında olan coin’lere göre şimdi daha sık harcanıyor."
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 159,
+   "problem": "“Coin’lerdeki tüm bitcoin payı” obscures the denominator. The percentages refer to the share of all bitcoin contained in coins unspent for four years or longer.",
+   "fix": "Katmanlı bant grafiği, 2012’den 2026’ya. Toplam bitcoin miktarının dört yıl ya da daha uzun süredir harcanmamış coin’lerde bulunan payı 2016’da %21 iken 2025’te %39’a yükseldi. Bunlar coin’lerdir, kişiler değil."
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 163,
+   "problem": "“Her yıl son zamanlarda ... daha düşüktür” can be read as saying the share has declined each successive year. The comparison is between recent annual shares and the 2016–17 period.",
+   "fix": "Son yıllarda, bir yıl içinde harcanan bitcoin’in toplam bitcoin miktarındaki payı 2016–17 dönemindekinden daha düşüktür. Coin’lerin daha uzun süre harcanmadan kalması bu farkı kısmen açıklar. Sayılanlar coin’lerdir."
+  },
+  {
+   "id": "F54",
+   "severity": "critical",
+   "segment": 165,
+   "problem": "“Bir yılda harcanan değerin payı” can mean a breakdown of all value already spent. The rates are the fractions of value in the respective age groups that were spent within a year.",
+   "fix": "Üç dönemi karşılaştıran çizgi grafik, coin’leri ne kadar süredir harcanmadıklarına göre gruplandırır ve her gruptaki toplam değerin bir yıl içinde harcanan payını gösterir."
+  },
+  {
+   "id": "F55",
+   "severity": "major",
+   "segment": 166,
+   "problem": "“Boşta bırakılmış” suggests a decision to leave the coins idle, whereas the observable condition is simply that they had not moved.",
+   "fix": "Dört ila sekiz yıldır harcanmamış coin’lerde bulunan bitcoin’in başlangıçta yaklaşık %2’si, en son dönemde ise %22’si bir yıl içinde harcandı."
+  },
+  {
+   "id": "F56",
+   "severity": "critical",
+   "segment": 174,
+   "problem": "“1.000 sat’a yuvarlanan” implies that someone rounded the amounts to 1,000, rather than that the recorded amounts were already round at that increment. It also changes the fixed label “sats.”",
+   "fix": "Öncekinden daha az: 1.000 sats’ın tam katlarına denk gelen tutarların yıllık payı 2015–19’da ortalama %21,5, 2022–26’da ise ortalama %6,7’ydi."
+  },
+  {
+   "id": "F57",
+   "severity": "major",
+   "segment": 175,
+   "problem": "“Coin’ler ... bitcoin cinsinden de aynı sıklıkta yuvarlaktı” assigns roundness to the coins, rather than to their amounts, and can be read as a statement about physical shape.",
+   "fix": "<b>Bulgu.</b> 2025’te küçük coin’lerin (100 doların altındakilerin) tutarları sık sık tam dolar değerlerine denk geldi. Bu tutarlar bitcoin cinsinden de aynı sıklıkta yuvarlak değerlere denk geldi."
+  },
+  {
+   "id": "F58",
+   "severity": "major",
+   "segment": 179,
+   "problem": "“Düzgün dolar değerleri”, “kaba bitcoin adımları” and “ince adımlar” are literal calques that do not tell a standalone reader which amounts were more common or what the two bitcoin intervals mean.",
+   "fix": "Son tam yıl olan 2025’te, tam dolar değerlerine denk gelen tutarlar, bitcoin cinsinden geniş aralıkların katlarına denk gelenlerden daha sık, dar aralıkların katlarına denk gelenlerden ise daha seyrek görüldü. Başlıktaki yıllık ortalamalar, dar aralıkların katlarına denk gelen tutarlar içindir."
+  },
+  {
+   "id": "F59",
+   "severity": "critical",
+   "segment": 181,
+   "problem": "“On dolarlık bitcoin adımlarında ... bir dolarlık adımlarda” leaves the 5.6% series looking like another dollar series. Both step sizes are bitcoin increments with the stated dollar equivalents.",
+   "fix": "2025 için, tutar büyüklüğüne göre çubuk grafik. 100 doların altında, tam dolar değerlerine denk gelenlerin payı %3,9; on dolara karşılık gelen bitcoin miktarının tam katlarına denk gelenlerin payı %2,0; bir dolara karşılık gelen bitcoin miktarının tam katlarına denk gelenlerin payı %5,6. Aynı sırayla, 100 ile 10.000 dolar arasında: %3,0, %5,8, %8,4. 10.000 doların üzerinde: %0,4, %10,9, %12,2."
+  },
+  {
+   "id": "F60",
+   "severity": "major",
+   "segment": 184,
+   "problem": "“On dolarlık bitcoin adımları” does not make clear that the second series tests for multiples of a bitcoin increment equivalent to ten dollars, rather than multiples of ten dollars themselves.",
+   "fix": "2025’te 100 doların altındaki tutarları, bitcoin fiyatının o gün ne kadar değiştiğine göre gösteren çubuk grafik. En sakin günlerde (%2’nin altında), tam dolar değerlerine denk gelenlerin payı %5,5; on dolara karşılık gelen bitcoin miktarının tam katlarına denk gelenlerin payı %1,9. Aynı sırayla, %2 ile %4 arasında: %4,1 ve %2,1; %4 ile %8 arasında: %2,0 ve %2,1; %8’in üzerinde: %1,2 ve %2,8."
+  },
+  {
+   "id": "F61",
+   "severity": "major",
+   "segment": 187,
+   "problem": "“Düzgün dolar değerlerinin kaba bitcoin adımlarına göre önde olması” obscures what the bars measure per 100 small coins. “İnce bitcoin adımları ... doları geçti” likewise does not name the frequencies being compared.",
+   "fix": "2018’den 2026’ya kadar yıllık çubuklar (2026 kısmi): Her 100 küçük bitcoin coin’i için, tam dolar değerlerine denk gelen tutarların sayısı ile geniş bitcoin aralıklarının katlarına denk gelen tutarların sayısı arasındaki fark. Tam dolar değerleri 2021, 2022, 2025 ve 2026’da daha sık görüldü. 2025’te tüm günler birlikte değerlendirildiğinde, dar bitcoin aralıklarının katlarına denk gelen tutarlar tam dolar değerlerine denk gelenlerden daha sık görüldü."
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 188,
+   "problem": "“İnce bitcoin adımları” and “kaba bitcoin adımları” do not explain the comparison, while literal “dolar fiyat etiketleri” can suggest the study observed posted prices rather than amounts matching round dollar values.",
+   "fix": "Son tam yıl olan 2025’te, tüm günler birlikte değerlendirildiğinde, dar bitcoin aralıklarının katlarına denk gelen tutarlar tam dolar değerlerine denk gelenlerden daha sık görüldü. Tam dolar değerlerine denk gelen tutarlar ise hem tüm günler birlikte değerlendirildiğinde hem de yalnızca sakin günlere bakıldığında geniş bitcoin aralıklarının katlarına denk gelenlerden daha sık görüldü."
+  },
+  {
+   "id": "F63",
+   "severity": "major",
+   "segment": 195,
+   "problem": "“Atıf ve çalışmaya bağlantı çizilmiş bir görsel” does not clearly tell a reuser that the source credit and link are built into the downloaded image.",
+   "fix": "“İndir (atıf dahil)” seçeneği, kaynak bilgisinin ve çalışma bağlantısının üzerine işlendiği bir görsel sunar; “Gömme kodu” seçeneği ise kullanıma hazır bir HTML kod parçası verir."
+  },
+  {
+   "id": "F64",
+   "severity": "major",
+   "segment": 197,
+   "problem": "“Alıntı yapılır” means quoting, not citing. The heading should distinguish giving source credit, linking to the work, and citing it.",
+   "fix": "Bizi kaynak gösterme, bağlantı verme ve çalışmalarımıza atıf yapma"
+  },
+  {
+   "id": "F65",
+   "severity": "critical",
+   "segment": 200,
+   "problem": "“Çalışmamızı kullanımınızı onayladığımızı” is malformed and obscures the disclosure that reuse must not be presented as endorsed by The Economic Node.",
+   "fix": "Lütfen çalışmamızı kullanma biçiminizi desteklediğimiz izlenimini vermeyin."
+  },
+  {
+   "id": "F66",
+   "severity": "critical",
+   "segment": 204,
+   "problem": "“Proje kendi kaynaklarıyla yürütülür” describes how the project operates but does not expressly disclose how it is funded.",
+   "fix": "Proje kendi kendini finanse eder ve editoryal olarak bağımsızdır."
+  },
+  {
+   "id": "F67",
+   "severity": "major",
+   "segment": 205,
+   "problem": "“Herkese açık Bitcoin kaydından, toplulaştırılmış olarak çalışır” leaves unclear that the data are examined in aggregate and that those data are what is compared across periods.",
+   "fix": "Herkese açık Bitcoin kaydındaki verileri toplulaştırılmış olarak inceler ve Bitcoin tarihinin farklı dönemleri arasında karşılaştırırız."
+  },
+  {
+   "id": "F68",
+   "severity": "major",
+   "segment": 206,
+   "problem": "“Okumayı değiştiren sınırlar” sounds like limits affecting the act of reading. The disclosure refers to limitations that change how the finding should be interpreted.",
+   "fix": "Her çalışma sade bir soruyla ve tek cümlelik bir bulguyla başlar. Bulgunun nasıl yorumlanacağını etkileyen sınırlılıklar da belirtilir."
+  },
+  {
+   "id": "F69",
+   "severity": "critical",
+   "segment": 207,
+   "problem": "“Çalıştırmadan önceki bir Bitcoin zaman damgası” does not clearly identify what had not yet been run. The timing disclosure is that the relevant plans were timestamped before their respective tests were run.",
+   "fix": "<a href=\"/methods/timestamps/\">Planlarımızın tarihli kaydı</a>, hangi planlara ilgili test yapılmadan önce Bitcoin’de zaman damgası da eklendiğini gösterir."
+  }
+ ],
+ "could_not_verify": [
+  "The charts and linked study pages were not supplied. I could not verify whether “jumps by ten” in segment 165 means tenfold steps or steps of ten units; the Turkish chooses the tenfold interpretation.",
+  "The linked Turkish pages and rendered interface were not supplied, so I could not verify that quoted headings and button labels match their destinations exactly."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; \"atıf ve alıntı yöntemi\" and \"basın iletişimi\" render the English description and the page itself says how to credit, cite and contact",
+  "F2": "rejected: wording preference; \"çalışmasına bağlanır\" renders \"links to its study\" and the link text on each card is the follow-up",
+  "F3": "rejected: meaning preserved; the bracketed gloss renders the English title wording as it is and the finding line below states the shares and the 60 to 140 times figure",
+  "F4": "rejected: meaning preserved; \"sınanan beş yılda, 2018–25\" and \"içerdiği bitcoin payı\" mirror the English \"five tested years, 2018–25\" and \"share of bitcoin held\" with the figures unchanged",
+  "F5": "rejected: meaning preserved; \"sınanan beş yılda, 2018–25\" and \"içerdiği bitcoin payı\" mirror the English \"five tested years, 2018–25\" and \"share of bitcoin held\" with the figures unchanged",
+  "F6": "rejected: wording preference; \"ücretleri kimin yüklendiği\" renders \"who bore the fees\" and the limitation is stated as in the English",
+  "F7": "rejected: meaning preserved; \"Coin'ler sahip değildir\" and \"ücretlerin payını taşıdı / her ücretin daha büyük bir bölümünü alır\" mirror the English \"Coins are not owners\", \"carried\" and \"take a bigger part of each fee\", with every figure unchanged",
+  "F8": "rejected: meaning preserved; \"Coin'ler sahip değildir\" and \"ücretlerin payını taşıdı / her ücretin daha büyük bir bölümünü alır\" mirror the English \"Coins are not owners\", \"carried\" and \"take a bigger part of each fee\", with every figure unchanged",
+  "F9": "rejected: meaning preserved; \"Coin'ler sahip değildir\" and \"ücretlerin payını taşıdı / her ücretin daha büyük bir bölümünü alır\" mirror the English \"Coins are not owners\", \"carried\" and \"take a bigger part of each fee\", with every figure unchanged",
+  "F10": "rejected: meaning preserved; \"Coin'ler sahip değildir\" and \"ücretlerin payını taşıdı / her ücretin daha büyük bir bölümünü alır\" mirror the English \"Coins are not owners\", \"carried\" and \"take a bigger part of each fee\", with every figure unchanged",
+  "F11": "rejected: wording preference; \"tek başına harcanan\" renders \"spent alone\" and the hedge \"bazıları gizli olabilir\" is kept as in the English",
+  "F12": "rejected: wording preference; \"tek başına harcanan\" renders \"spent alone\" and the hedge \"bazıları gizli olabilir\" is kept as in the English",
+  "F13": "rejected: meaning preserved; the percentages (5,0, 4,1, 0,5 and 21,0, 23,7, 11,1) match the English and say which coins show a lock naming several keys",
+  "F14": "rejected: meaning preserved; \"beklenenden fazlası\" renders \"more than expected\" and \"bu artış\" renders \"that bump\" as in the English, and the years are unchanged",
+  "F15": "rejected: meaning preserved; \"beklenenden fazlası\" renders \"more than expected\" and \"bu artış\" renders \"that bump\" as in the English, and the years are unchanged",
+  "F16": "rejected: meaning preserved; the Turkish keeps the English limit that the finding cannot show anyone waited an hour, or waits less now",
+  "F17": "rejected: meaning preserved; the comparison \"hemen öncesine ya da sonrasına göre\" mirrors the English \"just before or after\"",
+  "F18": "rejected: wording preference; the caption mirrors the English (the rise fades, mostly lower after November 2018) and the dates are unchanged",
+  "F19": "rejected: wording preference; the caption mirrors the English (the rise fades, mostly lower after November 2018) and the dates are unchanged",
+  "F21": "rejected: meaning preserved; \"Doları açıkça bulduk\" mirrors the English \"We found the dollar, clearly\" and the 2,7 per 100 figure is unchanged",
+  "F22": "rejected: wording preference; \"yanlarındaki tutarlar\" renders \"amounts beside them\" as in the English",
+  "F23": "rejected: meaning preserved; \"her 100'de 2,57 üstüne çıktı\" mirrors the English \"2.57 in every 100 above nearby amounts\"",
+  "F24": "rejected: wording preference; the caption mirrors the English \"the dollar's extra round amounts\" with the 13 times figure unchanged",
+  "F25": "rejected: meaning preserved; the Turkish keeps the English reading, per 100 amounts of each size, and every figure matches",
+  "F26": "rejected: meaning preserved; \"güvenilemeyecek kadar oynaktır\" renders \"too shaky to trust\" about the 2020 to 2022 points",
+  "F27": "rejected: meaning preserved; \"daha çok yöneldi\" renders \"favored\" and the comparison with nearby amounts is stated at the start of the sentence",
+  "F28": "rejected: meaning preserved; \"16 uydurma para biriminin hepsinin üzerinde seyretti\" mirrors the English \"ran above all 16 pretend currencies given the same test\"",
+  "F29": "rejected: meaning preserved; the sentence mirrors the English (470 periods, within 2% of trend, −0,8% and +1,6%) and every figure is unchanged",
+  "F30": "rejected: wording preference; \"blok zamanları\" and \"daha yavaş bloklar\" render the English \"block times\" and \"slower blocks\" as they are used on the study page",
+  "F35": "rejected: wording preference; \"blok zamanları\" and \"daha yavaş bloklar\" render the English \"block times\" and \"slower blocks\" as they are used on the study page",
+  "F31": "rejected: meaning preserved; \"dışlayamaz\" renders the English \"cannot rule out\" for one miner or group acting alone",
+  "F32": "rejected: meaning preserved; \"geç tarihlendi\" renders the English \"dated late\" and the seconds (35, 73, 32, 131 and 600) are unchanged",
+  "F33": "rejected: meaning preserved; \"geç tarihlendi\" renders the English \"dated late\" and the seconds (35, 73, 32, 131 and 600) are unchanged",
+  "F34": "rejected: wording preference; \"ücret oranı\" renders \"fee rate\" and the 36% and the 21% to 46% range are unchanged",
+  "F36": "rejected: meaning preserved; the sentence mirrors the English limit that the totals might not show a group holding space back",
+  "F37": "rejected: wording preference; the caption mirrors the English, 144 blocks a day against real two-week periods above and below it",
+  "F38": "rejected: wording preference; the caption mirrors the English, 144 blocks a day against real two-week periods above and below it",
+  "F40": "rejected: meaning preserved; the sentence mirrors the English (54, 38 and 6,5 times, all eight sizes) with the numbers unchanged",
+  "F41": "rejected: wording preference; \"elde bulunan bitcoin başına\" renders \"per bitcoin held\" as in the English and the figures are unchanged",
+  "F45": "rejected: wording preference; \"elde bulunan bitcoin başına\" renders \"per bitcoin held\" as in the English and the figures are unchanged",
+  "F42": "rejected: meaning preserved; \"daha az\" in \"orta boy coin'ler daha az\" renders the English \"spent less often\" in the same sentence and the years are unchanged",
+  "F43": "rejected: meaning preserved; the caption says big and small coins were spent at closer rates, as the English does",
+  "F44": "rejected: wording preference; \"Coin, henüz harcanmamış bitcoin'dir\" mirrors the English definition \"A coin is bitcoin not yet spent\" and the page glosses coins as separate pieces elsewhere",
+  "F47": "rejected: wording preference; \"Coin, henüz harcanmamış bitcoin'dir\" mirrors the English definition \"A coin is bitcoin not yet spent\" and the page glosses coins as separate pieces elsewhere",
+  "F46": "rejected: meaning preserved; \"büyük coin'lerin harcamaları\" mirrors the English \"spending by big coins\" and the figures (over half, 2020–22) are unchanged",
+  "F48": "rejected: meaning preserved; \"18,0\" with 16,8 for 2023–25 mirrors the English annual rates and says 2026 is to 8 December",
+  "F49": "rejected: meaning preserved; the sentence mirrors the English \"Looking at 2026 last, up to early December\" and keeps \"yılda yaklaşık 18 kez\"",
+  "F50": "rejected: wording preference; \"sat\" is the unit written as in the English and glossary-neutral, and \"bir fazladan harcama\" renders \"one extra spend\" with +0,18 and the range unchanged",
+  "F56": "rejected: wording preference; \"sat\" is the unit written as in the English and glossary-neutral, and \"bir fazladan harcama\" renders \"one extra spend\" with +0,18 and the range unchanged",
+  "F51": "rejected: meaning preserved; \"daha çok harcanıyor\" renders \"spent more\" in the English and the sentence holds coin age fixed",
+  "F52": "rejected: wording preference; the sentence mirrors the English \"the share of all bitcoin in coins not spent for four years or more\" and 21% and 39% are unchanged",
+  "F53": "rejected: meaning preserved; the sentence mirrors the English comparison of recent years with 2016–17",
+  "F54": "rejected: wording preference; \"adımlar\" renders the English \"steps\" and the percentages (5,6, 2,0, 3,9 and the others) match the English",
+  "F59": "rejected: wording preference; \"adımlar\" renders the English \"steps\" and the percentages (5,6, 2,0, 3,9 and the others) match the English",
+  "F60": "rejected: wording preference; \"adımlar\" renders the English \"steps\" and the percentages (5,6, 2,0, 3,9 and the others) match the English",
+  "F61": "rejected: wording preference; \"adımlar\" renders the English \"steps\" and the percentages (5,6, 2,0, 3,9 and the others) match the English",
+  "F62": "rejected: wording preference; \"adımlar\" renders the English \"steps\" and the percentages (5,6, 2,0, 3,9 and the others) match the English",
+  "F55": "rejected: wording preference; \"boşta bırakılmış\" renders the English \"left idle\" and the numbers (2% and 22%) are unchanged",
+  "F57": "rejected: wording preference; \"bitcoin cinsinden de aynı sıklıkta yuvarlaktı\" mirrors the English sentence about small coins (under $100) with the year 2025 unchanged",
+  "F58": "rejected: wording preference; \"düzgün dolar değerleri\", \"kaba\" and \"ince\" render the English \"tidy dollar values\", \"coarse\" and \"fine\" with no number changed",
+  "F63": "rejected: wording preference; the sentence tells reusers that the image carries the credit and the link, as the English does",
+  "F64": "rejected: wording preference; the heading renders the English one and the credit line below shows what to write",
+  "F66": "rejected: meaning preserved; \"kendi kaynaklarıyla yürütülür\" renders \"self-funded\" and the next clause says the project is editorially independent",
+  "F67": "rejected: wording preference; the sentence mirrors the English (public record, in aggregate, compared across periods)",
+  "F68": "rejected: wording preference; \"okumayı değiştiren sınırlar\" renders \"the limits that change its reading\" as in the English",
+  "F69": "rejected: wording preference; the sentence mirrors the English (plans with a Bitcoin timestamp from before the run)",
+  "F20": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F39": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F65": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "7762802068926d37855d4be308c8004bba260de6b177033bc455638bd6cf32c1",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    63,
+    121,
+    200
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "9be4f568495d3c9b14d4386849749933303142eed1482fd4a5aa1bdd9a8a9108",
+   "date": "2026-12-25",
+   "segments": 3,
+   "delta": [
+    63,
+    121,
+    200
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "89470c5e0382478994e8a4ed15d6656b0a9432f4af1cd8aca51afbbfaf033c72",
+   "date": "2026-12-26",
+   "segments": 14,
+   "delta": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    28
+   ],
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  }
+ ]
+}

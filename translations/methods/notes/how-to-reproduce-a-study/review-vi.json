@@ -1,0 +1,55 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "vi",
+ "translation_sha256": "a512dd6c06477df735fe399ac6be936d8d03ed35fe8599bad3f64240b721ac48",
+ "source_sha256": "9578c9ee4de568df784f629349dba0fe7c3c2a4b3ef41a25bb9a2a3134976a39",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 67891,
+ "tokens_in": 15754,
+ "tokens_out": 3972,
+ "cost_usd": 0.0712,
+ "usage": {
+  "prompt_tokens": 15754,
+  "completion_tokens": 3972,
+  "total_tokens": 19726,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3551,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. Two passages in the verification instructions can be misread: one blurs which files are reported as missing from the rebuild, and the other makes a single fingerprint value sound like a series of numbers.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 22,
+   "problem": "In “mà bản dựng lại không tạo ra được báo là,” readers can initially attach “được” to “tạo ra được” rather than to “được báo.” The sentence also uses “bản dựng lại,” which can mean the rebuilt copy, for the process that produces the files. Make the two reporting conditions explicit.",
+   "fix": "Nếu quá trình dựng lại không tạo ra một tệp kết quả đã công bố, tệp đó được báo là \"Only in published\"; nếu quá trình này tạo ra một tệp mà chúng tôi không công bố, tệp đó được báo là \"Only in rebuilt\"; mọi khác biệt về nội dung tệp được báo là \"Files … differ\"."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Dãy số dài” can be read as a series of separate numbers or a string made up only of digits. The instruction points to one SHA-256 fingerprint value on the first line.",
+   "fix": "Chuỗi ký tự dài ở dòng đầu tiên là dấu vân tay SHA-256 của bảng dữ liệu theo ngày."
+  }
+ ],
+ "could_not_verify": [
+  "The official titles of the linked notes about asking an AI and timestamping protocols are not supplied, so I could not verify whether their descriptive link labels are formal titles subject to the bilingual citation rule."
+ ],
+ "responses": {
+  "F1": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied.",
+  "F2": "rejected: wording preference; the translation keeps the English meaning, strength and numbers, and the fix would add or restructure text, so it is not applied."
+ }
+}

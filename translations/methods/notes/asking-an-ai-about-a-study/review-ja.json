@@ -1,0 +1,126 @@
+{
+ "page": "/methods/notes/asking-an-ai-about-a-study/",
+ "lang": "ja",
+ "translation_sha256": "c42b909dbe86bd187fbe087b238c9992ecc708302a27878ab18157bf36c3d106",
+ "source_sha256": "283f28b3680380b058685b54325a5e9d8e7af14e05611a1bc7e73650c08c22c3",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 72978,
+ "tokens_in": 17666,
+ "tokens_out": 6280,
+ "cost_usd": 0.0981,
+ "usage": {
+  "prompt_tokens": 17666,
+  "completion_tokens": 6280,
+  "total_tokens": 23946,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4911,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The title loses the reference to one study, two passages weaken what the English says about how closely the AI follows the study, and several technical and publication labels need clarification.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "「私たちの研究」 can mean the project’s research as a whole, rather than one of its studies. As a standalone title, 「説明してもらえますか？」 can also read as a request rather than a question about what is possible.",
+   "fix": "私たちの研究の一つを、AI に説明してもらうことはできますか？"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "「私たちの研究」 does not specify one of the project’s studies, and 「説明してもらえますか？」 can read as a request.",
+   "fix": "私たちの研究の一つを、AI に説明してもらうことはできますか？"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "「研究が見いだした内容から離れにくくなります」 says the answer is less likely to stray. The English says the answer stays close to what the study found.",
+   "fix": "アシスタントは、各研究とともに公開している短い説明資料に基づいて答えるので、回答は研究で分かったことに沿ったものになります。"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「研究ではなく」 makes the broader statement that this is not research. The English classifies the page more specifically: it is not one of the project's studies.",
+   "fix": "このページは私たちの研究の一つではなく、新しい知見も報告していません。"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "「会話が私たちの実際の知見に沿うよう」 gives the purpose of the briefing. The English states a result: the briefing keeps the conversation true to what the authors actually found.",
+   "fix": "各研究にはアシスタント向けの短い説明資料が付いているので、会話は私たちが実際に見いだしたことに沿って進みます。"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 19,
+   "problem": "「別の出力サイズ」 omits the required first-use form 「出力（アウトプット）」. 「出力サイズ」 can also sound like a measure of file size or data size rather than the size of a Bitcoin transaction output.",
+   "fix": "研究が検証していないこと、たとえば別の年、大きさの異なる出力（アウトプット）、別の数え方などを調べてもらいましょう。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 27,
+   "problem": "「検証付き」 can read as saying the finding has been verified. “With its test” tells the reader that the specific test used for the finding is given alongside it.",
+   "fix": "「知見 1［確認的；観察；裏付けあり；使用したテストを併記］」"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "「特定のサービスが稼働し続けているかどうか」 says the method does not depend on one particular service staying up. The English says it does not depend on any service staying online.",
+   "fix": "モデルがウェブを閲覧できることも、サービスがオンラインで稼働し続けることも前提としません。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 49,
+   "problem": "「ビットコインの切りのよさ」 makes it sound as if Bitcoin itself is round. The link refers to a study of whether bitcoin amounts are round numbers.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/#finding-F1\">ビットコインの金額が切りのよい数になるかを調べた研究の知見 1</a>"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 61,
+   "problem": "「研究の使い方を示すガイド」 describes general use and loses the publication label’s specific focus on reusing the project’s research.",
+   "fix": "<span class=\"badge b-guide\">ガイド</span> 私たちの研究を再利用するためのガイドであり、実証的な知見ではありません"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 73,
+   "problem": "The translated title in the citation repeats 「私たちの研究」 without specifying one study. It should match the corrected page title.",
+   "fix": "The Economic Node (2026). Can you ask an AI to explain one of our studies? [私たちの研究の一つを、AI に説明してもらうことはできますか？]. ガイド. https://theeconomicnode.com/methods/notes/asking-an-ai-about-a-study/"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 19 does not specify whether “output size” means the bitcoin amount or the encoded size of the output. The proposed wording leaves that distinction open.",
+  "The example answer referenced in segments 51–52 was not supplied, so the references to its first and second sentences could not be checked against the example.",
+  "The live Japanese interface was not supplied, so the bracketed translations of the bar and button labels could not be checked against the labels readers see."
+ ],
+ "responses": {
+  "F1": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. This is title or description wording; it reads as the English does and a longer rewrite would risk the 40/110 character limits.",
+  "F2": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. This is title or description wording; it reads as the English does and a longer rewrite would risk the 40/110 character limits.",
+  "F4": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Wording preference; the translation keeps the English meaning, numbers and hedges.",
+  "F6": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Style or gloss request; the page already explains the term in the surrounding text and no number or claim changes.",
+  "F7": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Wording preference; the translation keeps the English meaning, numbers and hedges.",
+  "F9": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Wording preference; the translation keeps the English meaning, numbers and hedges.",
+  "F10": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Wording preference; the translation keeps the English meaning, numbers and hedges.",
+  "F11": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Wording preference; the translation keeps the English meaning, numbers and hedges."
+ }
+}

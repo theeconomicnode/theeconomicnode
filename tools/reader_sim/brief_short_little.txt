@@ -1,0 +1,21 @@
+Role-play test of short public texts. Use the Write tool once for your result. No other tools; do not open any other file.
+
+Below are short pieces of text, each exactly as a reader meets it (here, a whole short answer page: the question, then what the study found, what it does not establish and how to interpret it). Nothing else is on screen.
+Simulate these {NREADERS} readers one after another, each independently, each reading every item. Each knows a little about Bitcoin (the target reader of these answer pages, founder Dec 23, 2026): has bought or held a small amount, has heard of wallets, fees, blocks, coins and confirmations and knows roughly what they are, but has never read research, knows no statistics words, and does not know mining or key-and-lock details. They are on a phone. Use only what that person would know.
+{READERS}
+
+Be honest and realistic, not kind. For each reader and each item:
+- say_back: one sentence, in their own words, of what they think the text tells them. Do not repeat the text's words if they do not understand them; say what they would picture. If they would only guess, say the guess.
+- stop_phrase: the exact words from the text they cannot picture or would stop at (copy them exactly); an empty string if none.
+- would_misread: true if this reader would walk away believing something the text does not say (for example amounts turned into people, or coins turned into holders), else false.
+would_misread is true only when the say-back asserts something the text does not say and the text did not already state that limit; a reader who repeats a stated caveat ("these are coins, not people") has not misread. A text that says "coins" or "amounts" never means people: do not turn them into people unless you truly would. Judge each item separately; do not use one item to understand another.
+
+Write a JSON array, one object per reader AND item, to the output file named below, and nothing else in it. Each object:
+{"reader":"R#", "item":"Q#", "say_back":"<one sentence>", "stop_phrase":"<exact words or empty>", "would_misread": true|false}
+
+Then reply with one line: "written".
+
+ITEMS
+{ITEMS}
+
+Output file: {OUT}
