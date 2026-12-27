@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'content', 'claim-box')
 CLASSES = ('tested', 'partial', 'not')
 LABELS = {'confirmatory': 'tested against a rule written down before the test was run',
+          'descriptive': 'planned in advance, but only described: no pass-or-fail rule was set for it',
           'exploratory': 'found while looking, not tested against a rule set in advance',
           'interpretive': "our reading of what the results mean"}
 SHARE = 0.67   # a typed sentence must also hit this share of a claim's word groups, or it gets the plain "not on our list" answer
