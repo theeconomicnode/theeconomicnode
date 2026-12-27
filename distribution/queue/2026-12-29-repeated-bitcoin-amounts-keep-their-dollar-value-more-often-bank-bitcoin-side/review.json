@@ -1,51 +1,43 @@
 {
  "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-bitcoin-side",
- "post_sha256": "f19a872e19dc409bf4f9ee7a85fe3376cd118e3ae8a6b7dee26b8b0a173d893a",
+ "post_sha256": "d19d57fdb5e21dcfb31f706138e9472c9e7501d713d7b0094c1b81d3408a4c00",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-27",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "fcfecb4b0a159040955db4f7aba376a538848a40869cfcb785d1ecd44d8fddee",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0107,
+ "reviewed_with": 4,
+ "cost_usd": 0.0075,
  "usage": {
-  "prompt_tokens": 29104,
-  "completion_tokens": 6996,
-  "total_tokens": 36100,
+  "prompt_tokens": 29416,
+  "completion_tokens": 6186,
+  "total_tokens": 35602,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9583,
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 6015,
+   "reasoning_tokens": 5120,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Hold the X version for a population correction. The Bluesky and Nostr versions need a short limit sentence.",
+ "verdict": "The figures are supported. The Bluesky and Nostr versions need a limit sentence.",
  "findings": [
   {
    "id": "F1",
-   "severity": "critical",
-   "rule": 2,
-   "where": "X part 1",
-   "problem": "“A Bitcoin address ... gets bitcoin twice” presents the figures as applying to addresses receiving bitcoin twice generally. The study covers often-reused addresses, not all such pairs.",
-   "fix": "Use: “An often-reused Bitcoin address, the code bitcoin is sent to, gets bitcoin twice with a big price swing in between. About 45 in 100 second amounts matched the first in 2011–15, and about 20 in 2024–26. Some matched because nothing changed them.”"
-  },
-  {
-   "id": "F2",
    "severity": "major",
    "rule": 2,
-   "where": "Bluesky and Nostr part 1",
-   "problem": "The post gives the bitcoin-amount finding without a sentence on what it does not show. An unchanged amount can reflect a setting that was not changed.",
-   "fix": "Shorten the finding and add: “An amount can stay the same simply because nothing changed it.” Keep the study link."
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "The posts give the matching figures without saying that an amount can stay unchanged because nothing changed it.",
+   "fix": "Add “Some amounts stayed the same because nothing changed them.”"
   }
  ],
  "could_not_verify": [
-  "The chart images themselves were not supplied, so their source lines, labels and captions cannot be checked."
+  "The images themselves are not supplied, so their visible source lines and chart labels cannot be checked."
  ],
  "responses": {}
 }

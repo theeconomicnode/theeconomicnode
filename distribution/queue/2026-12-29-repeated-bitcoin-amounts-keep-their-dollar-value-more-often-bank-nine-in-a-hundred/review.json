@@ -1,51 +1,51 @@
 {
  "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-nine-in-a-hundred",
- "post_sha256": "fcb0f333d4a03d6b01fb45b1283e4620a0be22bbf872c0e789a5caff53a31838",
+ "post_sha256": "1a19872d5895d54155ad72c4240bc4f74fcd5f20d634ffb50d632e840de484a9",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-23",
+ "date": "2026-12-27",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "4d7df411932ad24ee3389fc0bec3a47034e6bad82bbf602c55162098a9e2eb8f",
+ "source_sha256": "fcfecb4b0a159040955db4f7aba376a538848a40869cfcb785d1ecd44d8fddee",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0281,
+ "reviewed_with": 4,
+ "cost_usd": 0.0075,
  "usage": {
-  "prompt_tokens": 27303,
-  "completion_tokens": 5770,
-  "total_tokens": 33073,
+  "prompt_tokens": 29416,
+  "completion_tokens": 6186,
+  "total_tokens": 35602,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9396,
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5376,
+   "reasoning_tokens": 5120,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures and principal limitation are supported. Minor voice changes would make the openings easier for newcomers.",
+ "verdict": "The X version assigns the pooled result to one address and needs correction before publication. The other versions need to explain address.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The openings move straight to the Bitcoin finding or example, rather than opening with an everyday comparison or an expectation and its turn.",
-   "fix": "Open with “A bill can stay put as exchange rates move,” then give the 9-in-100 finding and the existing limit. Cut the first sentence on Bluesky and Nostr and the 2011–15 comparison on X to make room."
+   "severity": "critical",
+   "rule": 1,
+   "where": "X, part 1",
+   "problem": "“100 pairs of amounts received by one often-reused Bitcoin address” presents the pooled result as though all 100 pairs came from a single address. The study reports pairs from many addresses.",
+   "fix": "Replace the first sentence with “Picture 100 pairs, each pair two amounts received by an often-reused Bitcoin address (a receiving code), with a big price swing between them.”"
   },
   {
    "id": "F2",
-   "severity": "minor",
-   "rule": 0,
-   "where": "X, part 1",
-   "problem": "“An address gets bitcoin twice” does not make clear that the address is a receiving code.",
-   "fix": "Replace it with “Bitcoin is sent twice to the same receiving code, with a big price swing in between.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“An address used again and again” does not explain what a Bitcoin address is.",
+   "fix": "Replace “an address used again and again” with “a Bitcoin address (a code bitcoin is sent to) used again and again.”"
   }
  ],
  "could_not_verify": [
-  "Whether the Bluesky and Nostr chart images retain their source line, labels, units and caption; only their alt text was supplied."
+  "The images themselves are not supplied, so their visible source lines and chart labels cannot be checked."
  ],
  "responses": {}
 }
