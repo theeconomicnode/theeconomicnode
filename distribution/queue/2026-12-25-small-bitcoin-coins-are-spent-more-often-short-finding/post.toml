@@ -1,9 +1,9 @@
 # Written by hand from tools/media/shorts.py output for studies/small-bitcoin-coins-are-spent-more-often/ (published); lines chosen in distribution/media/small-bitcoin-coins-are-spent-more-often.toml.
-# Sent only when VIDEO_ENABLED and YOUTUBE_ENABLED are true. YouTube directly; TikTok and Instagram as mirrors.
+# Sent only when VIDEO_ENABLED and YOUTUBE_ENABLED are true. YouTube, Bluesky and X directly; Nostr as a note that links the YouTube upload; TikTok and Instagram as mirrors.
 id = "2026-12-25-small-bitcoin-coins-are-spent-more-often-short-finding"
 kind = "video"
 scheduled = 2026-12-25T15:00:00Z
-platforms = ["youtube"]
+platforms = ["bluesky", "x", "youtube", "nostr"]
 source = "https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"
 
 [labels]
@@ -38,6 +38,17 @@ claim = """Spent means moved, not necessarily paid, and a person moving their ow
 support = """published page: 'Spent means moved, not necessarily paid, and a person moving their own coins counts too.'"""
 
 [[parts]]
+text = """"Nobody spends bitcoin any more" is a common claim. The record shows something milder: bitcoin that already existed was moved less often in 2023–25 than in 2016–17, but it kept moving. A move is not always a payment. Sending it to yourself counts too."""
+
+[[parts]]
+text = """This post comes from a study by The Economic Node. You can read all of it for free, with its data and what it can't show, here:
+
+https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"""
+
+[[variants.x.parts]]
+text = """"Nobody spends bitcoin any more" is a common claim. The record shows something milder: bitcoin that already existed was moved less often in 2023–25 than in 2016–17, but it kept moving. A move is not always a payment. Sending it to yourself counts too."""
+
+[[variants.youtube.parts]]
 text = """You have probably seen the claim in some form: nobody spends bitcoin any more, it just sits there. With Bitcoin you can check part of it, because every spend of a coin is on a public record, though a spend is not always a payment. So we looked. Spending from the bitcoin that already existed did slow, but it did not stop. Spent means moved, not necessarily paid, and a person moving their own coins counts too.
 
 Read the full study, free: https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/

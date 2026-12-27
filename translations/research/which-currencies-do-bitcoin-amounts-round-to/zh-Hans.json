@@ -1,0 +1,2146 @@
+{
+ "lang": "zh-Hans",
+ "source": "/research/which-currencies-do-bitcoin-amounts-round-to/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Do Bitcoin amounts match round dollar figures, like $50?",
+   "tr": "比特币金额换算成美元后，是否与 50 美元这样的整额相符？"
+  },
+  {
+   "kind": "description",
+   "en": "Round amounts in about a billion Bitcoin transactions, 2020 to 2026, point mostly to the US dollar; no yen, pound or yuan pattern was detected.",
+   "tr": "在 2020 年至 2026 年约十亿笔比特币交易中，金额换算后呈整额的规律主要指向美元；未检测到日元、英镑或人民币的整额规律。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 1.1 · Published December 19, 2026</span>",
+   "tr": "<span class=\"badge b-study\">研究</span> <span class=\"muted\">版本 1.1 · 发布于2026年12月19日</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Do Bitcoin amounts match round dollar figures, like $50?",
+   "tr": "比特币金额换算成美元后，是否与 50 美元这样的整额相符？"
+  },
+  {
+   "kind": "text",
+   "en": "Say a friend sends you \"$100 of bitcoin\". The record could then hold an awkward-looking number of bitcoin with a long tail of decimals. Only the dollar figure would be round.",
+   "tr": "假设有朋友给你发送“100 美元的比特币”。记录里可能出现一个看起来别扭的比特币数额，小数点后拖着一长串数字。只有美元数额才会是整的。"
+  },
+  {
+   "kind": "text",
+   "en": "Now imagine millions of those. Added up, round figures in a currency, like $50 or €100, could make amounts pile up at those figures. One amount alone cannot tell us its currency. But the record is public, so anyone can count the pile-ups. We did. We counted for five: the dollar, the euro, the yen, the pound and the yuan.",
+   "tr": "现在设想有数百万笔这样的情况。合在一起，某种货币的整额，比如 50 美元或 100 欧元，可能使金额集中在这些整额上。单独一个金额无法告诉我们它的货币。但记录是公开的，所以任何人都可以统计这种集中。我们统计了。我们统计了五种货币：美元、欧元、日元、英镑和人民币。"
+  },
+  {
+   "kind": "text",
+   "en": "We found the dollar, clearly: out of every 100 amounts under $10,000, about 2.7 more sat on a round dollar figure, like $50, than the amounts just above and below it would give. That is a clue about the unit some amounts may have been set in, not about who uses Bitcoin or where they live.",
+   "tr": "我们明确发现了美元：在每 100 个低于 10,000 美元的金额中，落在美元整额（如 50 美元）上的，比紧邻其上下的金额所给出的约多 2.7 个。这只是关于部分金额可能以何种单位设定的线索，不涉及谁在使用比特币或他们住在哪里。"
+  },
+  {
+   "kind": "text",
+   "en": "The euro showed a small pile-up, in 2023 to November 2026.",
+   "tr": "欧元显示出小幅集中，时间为 2023 年至 2026 年 11 月。"
+  },
+  {
+   "kind": "text",
+   "en": "The yen, the pound and the yuan? No pattern we could pick out, though a small one could be missed.",
+   "tr": "日元、英镑和人民币呢？我们没有辨认出任何规律，不过较小的规律可能被漏掉。"
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "摘要"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "一句话概括发现"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Under $10,000, Bitcoin amounts since 2020 land on round dollar figures more than on amounts beside them; round euro, yen, pound and yuan figures are far less common.</b>",
+   "tr": "<b>低于 10,000 美元的比特币金额，自 2020 年起，落在美元整额上的笔数多于落在紧邻这些整额的数值上的笔数；欧元、日元、英镑和人民币的整额则少见得多。</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "主要发现"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30 秒读懂"
+  },
+  {
+   "kind": "text",
+   "en": "The amounts, not the people, showed it: bitcoin amounts clustered at round dollar figures like $50 since 2020.",
+   "tr": "显示出这一点的是金额，而不是人：自 2020 年起，比特币金额集中在 50 美元这样的美元整额上。"
+  },
+  {
+   "kind": "text",
+   "en": "Since 2023, round dollar figures turned up about 13 times as much as round euro figures in bitcoin amounts.",
+   "tr": "自 2023 年起，比特币金额中出现美元整额的次数约为欧元整额的 13 倍。"
+  },
+  {
+   "kind": "text",
+   "en": "Almost all the extra round dollar amounts are small ones, under $3,000. Very large amounts barely show them.",
+   "tr": "多出来的美元整额金额几乎都是小额，低于 3,000 美元。很大的金额几乎看不到这种情形。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it doesn't show:</b> who chose the dollar, a person, an app or a payment service. The record shows amounts, not people or where anyone lives.",
+   "tr": "<b>它没有显示的内容：</b>谁选择了美元，是个人、应用还是支付服务。记录显示的是金额，而不是人，也不是任何人住在哪里。"
+  },
+  {
+   "kind": "text",
+   "en": "Below: the yen and the pound left no pattern we could detect, and the dollar's lead may partly reflect software, not only people.",
+   "tr": "下文：日元和英镑没有留下我们能检测到的规律，美元的领先可能部分反映的是软件，而不只是人。"
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "本研究的层次"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study in three layers:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>本研究分为三个层次：</span><a href=\"#article\">1 · 文章</a><a href=\"#evidence\">2 · 方法与完整结果</a><a href=\"#materials\">3 · 研究材料、代码和数据</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "这对你意味着什么"
+  },
+  {
+   "kind": "text",
+   "en": "Every Bitcoin amount is recorded in bitcoin. The record does not say whether someone first worked an amount out in dollars or another currency. So which unit people count in, a basic question about any money, has to be read from clues. Here is one: from 2020 to November 2026, most of the extra round amounts, across the dollar, euro, yen, pound and yuan, were round in dollars.",
+   "tr": "每一笔比特币金额都以比特币记录。记录没有说明某人是否先以美元或其他货币算出这个金额。所以，人们用哪种货币单位来计算金额，这个关于任何货币的基本问题，只能从线索中读出。这里有一条线索：2020 年至 2026 年 11 月，在美元、欧元、日元、英镑和人民币中，多出来的整额金额大多是按美元计为整额的。"
+  },
+  {
+   "kind": "text",
+   "en": "Careful with what you do with that, though. It is a clue that some amounts may have been set in dollars, by a person or by software. It does not say Bitcoin users are American, what anyone thinks in, or what goods were priced in. It does not even say a person chose the dollar: an app may have done it. It counts amounts, not people, so it does not say most people use dollars.",
+   "tr": "不过，对此要谨慎使用。它只是一条线索，表明有些金额可能是以美元设定的，由某个人或某个软件设定。它并不说明比特币用户是美国人，也不说明任何人以什么货币思考，或商品以什么货币标价。它甚至不说明是某个人选择了美元：也可能是某个应用做的。它统计的是金额，不是人，所以并不说明大多数人使用美元。"
+  },
+  {
+   "kind": "text",
+   "en": "Round dollar amounts, like $50, turn up far more than round euro ones",
+   "tr": "比特币金额换算后，50 美元这样的美元整额比欧元整额常见得多"
+  },
+  {
+   "kind": "text",
+   "en": "More round amounts than luck would give, by currency, 2023 to Nov 2026",
+   "tr": "按货币比较：比特币金额换算后呈整额的笔数，比单凭偶然会出现的笔数多多少（2023 年至 2026 年 十一月）"
+  },
+  {
+   "kind": "attr",
+   "en": "Bar chart, 2023 to November 2026. Round dollar amounts ran 2.57 in every 100 above nearby amounts, euro 0.19, yuan 0.15 (too small to be sure), yen −0.01 and pound −0.09, meaning no extra at all. Bitcoin amounts under $10,000 only.",
+   "tr": "条形图，2023 年至 2026 年 11 月。以邻近金额估算预期笔数，每 100 笔金额中，美元整额的笔数比预期多 2.57 笔，欧元 0.19，人民币 0.15（太小，无法确定），日元 −0.01，英镑 −0.09，两者都完全没有多出。仅限低于 10,000 美元的比特币金额。"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "美元"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "attr",
+   "en": "Bar chart, 2023 to November 2026. Round dollar amounts ran 2.57 in every 100 above nearby amounts, euro 0.19, yuan 0.15 (too small to be sure), yen −0.01 and pound −0.09, meaning no extra at all. Bitcoin amounts under $10,000 only.",
+   "tr": "条形图，2023 年至 2026 年 11 月。以邻近金额估算预期笔数，每 100 笔金额中，美元整额的笔数比预期多 2.57 笔，欧元 0.19，人民币 0.15（太小，无法确定），日元 −0.01，英镑 −0.09，两者都完全没有多出。仅限低于 10,000 美元的比特币金额。"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "美元"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Look at the top bar.</b> Of every 100 amounts under $10,000, about 2.6 more than luck would give landed on a round dollar figure. The euro's 0.19 is small, but it beat all 16 exchange rates we invented as a check. The yuan's 0.15 did not: 3 of its 16 invented rates gave as much. Zero or below means no extra was found.",
+   "tr": "<b>看最上面的柱子。</b>在每 100 个低于 10,000 美元的金额中，比偶然预期多约 2.6 个落在美元整额上。欧元的 0.19 很小，但它超过了我们作为对照而虚构的全部 16 个汇率。人民币的 0.15 则没有：它的 16 个虚构汇率中有 3 个给出了同样大的结果。零或更低表示没有发现多出来的部分。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "Currency",
+   "tr": "货币"
+  },
+  {
+   "kind": "text",
+   "en": "2023 to Nov 2026",
+   "tr": "2023 年至 2026 年 十一月"
+  },
+  {
+   "kind": "text",
+   "en": "2020 to Nov 2026 (pooled)",
+   "tr": "2020 年至 2026 年 十一月（合并）"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "美元"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "0.22% (includes 2020–22, not readable for the euro)",
+   "tr": "0.22%（含 2020–22 年，这些年份的欧元数字无法解读）"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "text",
+   "en": "Prices: daily USD close (<a href=\"https://bitview.space\">Bitview</a>). Exchange rates: <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB reference rates</a>. Source: The Economic Node.",
+   "tr": "价格：每日美元收盘价（<a href=\"https://bitview.space\">Bitview</a>）。汇率：<a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">欧洲央行参考汇率</a>。来源：The Economic Node。"
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "令人意外之处"
+  },
+  {
+   "kind": "text",
+   "en": "Neither the yen nor the pound left a detectable round-number pattern in Bitcoin amounts, in any period or size we tested, though they are the third and fourth most traded currencies in the world after the dollar and the euro (<a href=\"https://www.bis.org/statistics/rpfx25_fx.htm\">Bank for International Settlements, 2025</a>). The euro, second in that ranking, left only a small one, in 2023 to 2026.",
+   "tr": "日元和英镑在比特币金额中都没有留下可检测的整额规律，无论在我们检验的哪个时期、哪个金额范围，尽管按全球外汇交易量排名，日元和英镑分别位列第三和第四，仅次于美元和欧元（<a href=\"https://www.bis.org/statistics/rpfx25_fx.htm\">国际清算银行，2025</a>）。排名第二的欧元只留下了一个幅度较小的规律，出现在 2023 年至 2026 年。"
+  },
+  {
+   "kind": "text",
+   "en": "Trading volume (how much of a currency is bought and sold) and round Bitcoin amounts are different things, so this is background, not a test. It says only that ranking high in currency markets did not, in our checks, leave a matching trace in Bitcoin amounts.",
+   "tr": "交易量（某种货币被买卖的数量）与比特币整额是两回事，所以这只是背景，不是检验。它只是说明，在货币市场中排名靠前，在我们的检验中并没有在比特币金额里留下相应的痕迹。"
+  },
+  {
+   "kind": "text",
+   "en": "Round dollar amounts, like $50, were mostly small ones, under $3,000",
+   "tr": "换算成美元后是 50 美元这类整额的比特币金额，多为小额，低于 3,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "More round dollar amounts than luck would give, by size of amount, 2020 to Nov 2026",
+   "tr": "按金额大小比较：比特币金额换算成美元后呈整额的笔数，比单凭偶然会出现的笔数多多少（2020 年至 2026 年 十一月）"
+  },
+  {
+   "kind": "attr",
+   "en": "Bar chart of how many more round dollar Bitcoin amounts than luck would give, per 100 amounts of each size, 2020 to November 2026: under $3,000, 2.81; $3,000 to $10,000, 1.06; $10,000 to $30,000, 1.18; $30,000 or more, 0.04.",
+   "tr": "条形图，2020 年至 2026 年 11 月。按各档比特币金额中的每 100 笔计算，落在美元整额上的笔数比单凭偶然会出现的笔数多出：低于 3,000 美元，2.81 笔；3,000 至 10,000 美元，1.06 笔；10,000 至 30,000 美元，1.18 笔；30,000 美元及以上，0.04 笔。"
+  },
+  {
+   "kind": "text",
+   "en": "under $3,000",
+   "tr": "低于 3,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "$3,000 to $10,000",
+   "tr": "3,000 至 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 to $30,000",
+   "tr": "10,000 至 30,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "$30,000 or more",
+   "tr": "30,000 美元及以上"
+  },
+  {
+   "kind": "attr",
+   "en": "Bar chart of how many more round dollar Bitcoin amounts than luck would give, per 100 amounts of each size, 2020 to November 2026: under $3,000, 2.81; $3,000 to $10,000, 1.06; $10,000 to $30,000, 1.18; $30,000 or more, 0.04.",
+   "tr": "条形图，2020 年至 2026 年 11 月。按各档比特币金额中的每 100 笔计算，落在美元整额上的笔数比单凭偶然会出现的笔数多出：低于 3,000 美元，2.81 笔；3,000 至 10,000 美元，1.06 笔；10,000 至 30,000 美元，1.18 笔；30,000 美元及以上，0.04 笔。"
+  },
+  {
+   "kind": "text",
+   "en": "under $3,000",
+   "tr": "低于 3,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "$3,000 to $10,000",
+   "tr": "3,000 至 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 to $30,000",
+   "tr": "10,000 至 30,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "$30,000 or more",
+   "tr": "30,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> the extra is largest for amounts under $3,000 and close to zero from $30,000 up. Of all the extra round dollar amounts, 97% are under $3,000. The 0.04 from $30,000 up is a share of the amounts in that size range, not a count of large round amounts.",
+   "tr": "<b>如何解读：</b>多出来的部分在低于 3,000 美元的金额中最大，从 30,000 美元起接近于零。在所有多出来的美元整额金额中，97% 低于 3,000 美元。从 30,000 美元起的 0.04 是该大小区间内金额的一个比例，不是大额整额金额的计数。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "Size of the round amount",
+   "tr": "整额金额的大小"
+  },
+  {
+   "kind": "text",
+   "en": "Extra share on round dollar amounts",
+   "tr": "美元整额上的额外占比"
+  },
+  {
+   "kind": "text",
+   "en": "under $3,000",
+   "tr": "低于 3,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "$3,000 to $10,000",
+   "tr": "3,000 至 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 to $30,000",
+   "tr": "10,000 至 30,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "$30,000 or more",
+   "tr": "30,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node.",
+   "tr": "来源：The Economic Node。"
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "最有力的反方论点"
+  },
+  {
+   "kind": "text",
+   "en": "The dollar's lead may partly reflect software rather than people. Many wallets (apps that hold and send bitcoin) and exchanges show balances in dollars by default, and payment services convert dollar invoices into bitcoin. So a round dollar amount may reflect the tool's default currency rather than the sender's.",
+   "tr": "美元的领先可能部分反映的是软件，而不是人。许多钱包（用来存放和发送比特币的应用）和交易所默认以美元显示余额，支付服务也会把美元账单换算成比特币。所以，一笔按美元计为整额的金额，可能反映的是工具默认采用的货币单位，而不是发送者惯用的货币单位。"
+  },
+  {
+   "kind": "text",
+   "en": "The record alone doesn't show which wallet made an amount. So one question stays open: how much of the dollar's lead comes from the dollar's role in the world, and how much from software that defaults to dollars?",
+   "tr": "仅凭记录无法看出某笔金额出自哪个钱包。所以有一个问题仍然悬而未决：美元的领先中，有多少来自美元在世界上的地位，有多少来自默认使用美元的软件？"
+  },
+  {
+   "kind": "text",
+   "en": "How we counted, in short",
+   "tr": "我们如何计数，简述"
+  },
+  {
+   "kind": "text",
+   "en": "Take $100. We converted every Bitcoin amount into dollars at that day's closing price and counted the ones within 1% of $100. Then we counted the ones a little further away, which shows how many chance alone would put near $100. The extra is what we report. We did the same for other round numbers. For the euro, yen, pound and yuan we first set aside amounts that were also round in dollars or in bitcoin, so they would not simply inherit the dollar's roundness.",
+   "tr": "以 100 美元为例。我们按当天收盘价把每笔比特币金额换算成美元，统计与 100 美元相差不超过 1% 的金额。然后再统计稍远一点的金额，这显示出仅凭偶然会有多少落在 100 美元附近。多出来的部分就是我们报告的结果。对其他整额，我们做了同样的处理。对欧元、日元、英镑和人民币，我们先剔除了同时也是美元整额或比特币整额的金额，以免美元的整额规律直接反映在这些货币的结果里。"
+  },
+  {
+   "kind": "text",
+   "en": "An amount here is a sum of bitcoin a transaction creates and sends on, including <a href=\"/glossary/#change\">change</a> back to the sender. We ignore the tiniest ones (under 0.00001 bitcoin) and data-only entries. What \"round in dollars\" counts is defined in the <a href=\"/glossary/#round-in-dollars\">glossary</a>. The full method, and the extra checks for the euro, yen, pound and yuan, are in <a href=\"#how-we-counted\">Methods and full results</a>.",
+   "tr": "这里的一笔金额，是一笔交易创建并转出的比特币数额，包括退回给发送者的<a href=\"/glossary/#change\">找零</a>。我们忽略最小的金额（低于 0.00001 比特币）和纯数据条目。“按美元计为整额”具体怎么计，在<a href=\"/glossary/#round-in-dollars\">术语表</a>中有定义。完整方法，以及对欧元、日元、英镑和人民币的额外检查，见<a href=\"#how-we-counted\">方法与完整结果</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "我们无法判断的事情"
+  },
+  {
+   "kind": "text",
+   "en": "Three limits matter most:",
+   "tr": "最重要的有三点局限："
+  },
+  {
+   "kind": "text",
+   "en": "<b>Amounts, not payments or people.</b> Change returned to the sender counts, and so do transfers between someone's own wallets. Round dollar amounts are a clue to the unit an amount may have been set in, not proof. They don't show where the sender lives, what they think in, or whether a person or software chose the dollar.",
+   "tr": "<b>是金额，不是支付，也不是人。</b>退回给发送者的找零也计入，某人自己钱包之间的转账也计入。美元整额只是一条线索，说明一笔金额可能是以什么单位设定的，并不是证明。它们没有显示发送者住在哪里、以哪种货币思考，也没有显示是某个人还是某个软件选择了美元。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Small patterns can hide.</b> \"No pattern detected\" for the yen, pound or yuan does not mean there is none.",
+   "tr": "<b>较小的规律可能被漏掉。</b>日元、英镑或人民币“未检测到规律”，并不意味着不存在规律。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Scope.</b> The test covers five currencies and amounts recorded in Bitcoin's public record only. Trading inside an exchange is not recorded there and leaves no trace here.",
+   "tr": "<b>范围。</b>这项检验只涵盖五种货币，以及记录在比特币公开记录中的金额。交易所内部的交易不记录在其中，在这里不留痕迹。"
+  },
+  {
+   "kind": "text",
+   "en": "The full list of limits is in <a href=\"#limits\">Methods and full results</a>.",
+   "tr": "完整的局限清单见<a href=\"#limits\">方法与完整结果</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "What comes next",
+   "tr": "接下来做什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>下一步的问题</b>（这些问题为拟定我们未来研究的清单提供参考）："
+  },
+  {
+   "kind": "text",
+   "en": "Do round dollar amounts follow the dollar&#x27;s exchange-rate swings, for example growing when the dollar strengthens?",
+   "tr": "按美元计为整额的金额，是否随美元汇率的涨跌而变化，例如在美元走强时增多？"
+  },
+  {
+   "kind": "text",
+   "en": "How much of the dollar signature comes from payment services that convert dollar invoices into bitcoin?",
+   "tr": "美元的这一特征，有多少来自把美元账单换算成比特币的支付服务？"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "问答"
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean most Bitcoin users are American?",
+   "tr": "这是否意味着大多数比特币用户是美国人？"
+  },
+  {
+   "kind": "text",
+   "en": "No. Round in dollars is only a clue to the unit an amount may have been set in. People everywhere use dollar-based apps and exchanges, and the record doesn't show where anyone lives.",
+   "tr": "不是。美元整额只是一条线索，说明一笔金额可能是以什么单位设定的。各地的人都使用以美元为基础的应用和交易所，而记录并不显示任何人住在哪里。"
+  },
+  {
+   "kind": "text",
+   "en": "Why only five currencies?",
+   "tr": "为什么只看五种货币？"
+  },
+  {
+   "kind": "text",
+   "en": "While exploring a 1-in-100 sample we looked at 37 currencies. Many apparent signals came from exchange rates sitting near a round multiple of the dollar, such as the Mexican peso near 20 or the Swiss franc near 1. So dollar-round amounts also looked round in them. After correcting for that, the euro still looked strongest. A stricter check while exploring later put its recent pattern within what chance would produce. For the main test we fixed in advance the four most traded currencies after the dollar, as ranked by the <a href=\"https://www.bis.org/statistics/rpfx25_fx.htm\">Bank for International Settlements</a>.",
+   "tr": "在探索一个 1/100 的样本时，我们看了 37 种货币。许多看似信号的现象，来自每美元可兑换的外币金额接近整额，例如每美元约合 20 墨西哥比索或 1 瑞士法郎。于是按美元计为整额的金额，在这些货币里看起来也是整额。校正这一点之后，欧元看起来仍然最强。后来在探索阶段进行的一项更严格的检验显示，欧元近期的模式落在偶然波动会产生的范围内。对于主要检验，我们事先固定了美元之外交易量最大的四种货币，排名依据是<a href=\"https://www.bis.org/statistics/rpfx25_fx.htm\">国际清算银行</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "Why is the yen missing?",
+   "tr": "为什么没有日元？"
+  },
+  {
+   "kind": "text",
+   "en": "We looked specifically. No yen pattern was detected in any period or size under our checks. In the four yen cells we tested (two periods, two size ranges), the top of the range we are 95% sure of is at most 0.09 in every 100 amounts. That is not an upper limit on yen use, because small or differently shaped patterns can be missed. Trading inside an exchange is not recorded in Bitcoin's public record and leaves no trace here. So this says nothing about how much bitcoin is bought with yen.",
+   "tr": "我们专门查过。在我们的检查中，任何时期、任何金额范围都没有检测到日元规律。我们检验了四种组合（两个时期、两个金额范围）。在每种组合中，按每 100 笔金额计算，日元整额超出预期的笔数，其 95% 区间上限均不超过 0.09 笔。这不是对日元使用量的上限，因为较小或形状不同的规律可能被漏掉。交易所内部的交易不记录在比特币的公开记录中，在这里不留痕迹。所以，这对有多少比特币是用日元买的，没有任何说明。"
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "这些数字会变吗？"
+  },
+  {
+   "kind": "text",
+   "en": "The test through November 30, 2026 is fixed. Any later rerun with newer data is reported separately as a dated update, and a changed verdict would be a new version, with this one kept.",
+   "tr": "截至2026年11月30日的这次检验已经固定。以后用更新数据重新运行，会作为带日期的更新另行报告；如果结论改变，将作为新版本发布，本版本予以保留。"
+  },
+  {
+   "kind": "attr",
+   "en": "Related research",
+   "tr": "相关研究"
+  },
+  {
+   "kind": "text",
+   "en": "Related research",
+   "tr": "相关研究"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Builds on:</b> <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>. Extends the dollar-versus-bitcoin rounding comparison of the first study to five national currencies; the dollar level repeats its measure with a refined estimator, as a consistency check.",
+   "tr": "<b>本研究基于：</b><a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]。本研究将第一项研究对美元整额和比特币整额的比较扩展到五种国家货币，并用改进后的估计方法重新测量美元整额的额外占比，以检验结果是否一致。"
+  },
+  {
+   "kind": "attr",
+   "en": "Possible connections",
+   "tr": "可能的关联"
+  },
+  {
+   "kind": "text",
+   "en": "Possible connections (untested)",
+   "tr": "可能的关联（尚未检验）"
+  },
+  {
+   "kind": "text",
+   "en": "Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.",
+   "tr": "这一结果与我们早期研究之间，尚无研究检验过的联系。每一条都是问题，而不是发现；这些问题为拟定我们未来研究的清单提供参考。"
+  },
+  {
+   "kind": "text",
+   "en": "Are coins created at round dollar amounts spent sooner than coins at ragged amounts? <span class=\"muted\">With <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>.</span>",
+   "tr": "生成时按美元计为整额的币（币是一份单独的比特币），从生成到被花费（即在比特币区块链上被转移，不一定是支付）的时间，是否比生成时按美元计并非整额的币更短？ <span class=\"muted\">相关研究：<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [二〇一四至二〇二五年间，比特币中的大额币更常被花费，但近来差距有所缩小]。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "接下来读什么"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "接下来读什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>浏览研究。</b><a href=\"/research/\">在研究登记册中浏览其他研究和发现。</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "获取下一项发现"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "获取下一项发现"
+  },
+  {
+   "kind": "text",
+   "en": "Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. Or follow by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "每项新研究通过电子邮件发送：一个问题、一句话的回答和一张图表。免费，绝不做价格预测。也可以通过 <a href=\"/feed.xml\">RSS</a> 和<a href=\"/subscribe/\">我们的其他渠道</a>关注。"
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/which-currencies-do-bitcoin-amounts-round-to/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">电子邮件地址</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/which-currencies-do-bitcoin-amounts-round-to/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">订阅</button>"
+  },
+  {
+   "kind": "text",
+   "en": "We email once on Monday, and only in weeks when a new study is out. It is short. Unsubscribe in one click. We never sell addresses.",
+   "tr": "我们只在有新研究发布的那一周的周一发送一封邮件。邮件很短。一键即可退订。我们绝不出售邮箱地址。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the tests set in advance, the full results, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">方法与完整结果</span><span class=\"ld\">研究结果、定义、事先确定的检验、完整结果，以及我们做过的核查。面向专业读者；上面的文章可以独立阅读。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "方法与完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "方法与完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "In plain words: we counted how many Bitcoin amounts landed close to round dollar, euro, yen, pound and yuan figures, and took away how many chance alone would put there. Then we ran three tests that we wrote down before looking. As run, all three passed; two differences from the protocol's wording are recorded below, and the secondary results are descriptive. The rest of this part is the detail, for readers who want to check it.",
+   "tr": "简单说：我们统计了有多少比特币金额落在接近美元、欧元、日元、英镑和人民币整额的位置，并减去仅凭偶然会落在那里的数量。然后我们做了三项在查看之前就写下的检验。按实际运行的结果，三项全部通过；与方案措辞有两处不同，记录在下文，次要结果是描述性的。这一部分的其余内容是细节，供想核对的读者阅读。"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary",
+   "tr": "技术摘要"
+  },
+  {
+   "kind": "text",
+   "en": "Data: every transaction from block 610,000 to 979,414 outside our 1-in-100 discovery sample (1,005,929,363 transactions in the range; 10,059,755 sample transactions excluded; 995,869,608 read), outputs of at least 1,000 sats that are not OP_RETURN; UTC days 2020-01-01 to 2026-11-30 (2,526 days, 83 months); the block range runs a few days past November 30, 2026, and the analysis script drops those days. Conversion at the daily USD close (<a href=\"https://bitview.space\">Bitview</a>) and <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB reference rates</a> (last rate carried over weekends and holidays). Round amounts R = 1, 2, 2.5 or 5 times a power of ten (…, 10, 20, 25, 50, 100, …); near band ±1% of R and background bands 3–5% either side, both symmetric in log terms as implemented (for example R/1.05 to R/1.03 below); expected near count = background × usable width ratio, excluding the 1,000-sat floor and, for non-dollar currencies, zones within 5% of a round dollar amount (and multiples of 0.001 BTC are removed from their pool). Excess = Σ(near − expected) / eligible outputs; numerators are binned by the round amount's dollar value and denominators by each output's own dollar value (under $3k, $3k–10k, $10k–30k, $30k+), and every currency's denominator counts all eligible outputs. Three tests set in advance, one-sided, Holm at 5%, bootstrap resampling individual calendar months with replacement (10,000 draws; p adds one to numerator and denominator): H1 dollar excess under $10k = 2.72 percentage points (95% interval 2.57 to 2.88), H2 dollar minus the signed sum of euro, yen, pound and yuan = 2.48 percentage points (95% interval 2.27 to 2.68), H3 dollar under $3k minus $30k+ = 2.77 percentage points (95% interval 2.59 to 2.94); no draw at or below zero, so each p = 1/10,001. Outcome: confirmed. Secondary, descriptive (2,000 draws each): each currency by period (2020–22, 2023–26) and size against 16 matched-rate nulls, with a 0.1 percentage-point floor; the euro under $10k in 2023–26 meets it (0.19 points, 95% interval 0.12 to 0.27); no other cell does; the euro in 2020–22 is not interpreted because the method leaves a known artefact there.",
+   "tr": "数据：区块 610,000 至 979,414 中、不在我们 1/100 探索样本内的每一笔交易（该范围内有 1,005,929,363 笔交易；排除了 10,059,755 笔样本交易；读取了 995,869,608 笔），仅取至少 1,000 sats（sat 是比特币的一亿分之一）且不是 OP_RETURN 的输出；UTC 日期 2020-01-01 至 2026-11-30（2,526 天，83 个月）；区块范围比2026年11月30日多出几天，分析脚本会舍去这些天。按每日美元收盘价（<a href=\"https://bitview.space\">Bitview</a>）和<a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">欧洲央行参考汇率</a>换算（周末和节假日沿用最近一次汇率）。整额 R = 十的幂的 1、2、2.5 或 5 倍（……、10、20、25、50、100、……）；近区间为 R 的 ±1%，背景区间为两侧各 3–5%，二者按实现方式在对数意义上对称（例如下方为 R/1.05 至 R/1.03）；预期的近区间计数 = 背景计数 × 可用宽度比，计算可用宽度时不计低于 1,000 sats 的部分，对非美元货币还不计距美元整额 5% 以内的区域（0.001 BTC 的整数倍也从其池中剔除）。额外占比 = Σ(近区间计数 − 预期计数) / 符合条件的输出数量；分子按整额金额的美元价值分档，分母按每个输出自身的美元价值分档（低于 3k 美元、3k–10k 美元、10k–30k 美元、30k 美元及以上），每种货币的分母都计入所有符合条件的输出。事先确定的三项检验，单侧，Holm 5%，以单个日历月为单位做有放回重抽样的自助法（bootstrap，10,000 次抽样；p 值的分子和分母各加一）：H1 美元额外占比（低于 10k 美元）= 2.72 个百分点（95% 区间 2.57 至 2.88），H2 美元的额外占比减去欧元、日元、英镑和人民币各自额外占比的带符号之和 = 2.48 个百分点（95% 区间 2.27 至 2.68），H3 低于 3k 美元档的美元额外占比减去 30k 美元及以上档的美元额外占比 = 2.77 个百分点（95% 区间 2.59 至 2.94）；三项检验均没有任何一次重抽样所得的统计量小于或等于零，所以每个 p = 1/10,001。结果：已确认。次要结果，描述性（各 2,000 次抽样）：每种货币按时期（2020–22、2023–26）和金额档，对照 16 个匹配汇率的零基准，设 0.1 个百分点的下限；2023–26 年低于 10k 美元的欧元符合判定规则（0.19 个百分点，95% 区间 0.12 至 0.27）；其他单元格均不符合；2020–22 年的欧元不作解读，因为该方法在那里留有已知伪影。"
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "研究结果的含义"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Confirmed: dollar-led, concentrated in small amounts.</b> All three tests set in advance passed, tested against a rule fixed before the confirmation data were examined. H2 compares the dollar with the signed sum of the other four (the pound's estimate is negative, which makes H2 easier to pass), so it is not four separate pairwise tests; the ordering of the five currencies is descriptive. H3 compares the smallest and largest size bins only, not a steady gradient.",
+   "tr": "<span class=\"label\">研究结果</span> <b>已确认：美元领先，集中在小额金额。</b>事先确定的三项检验全部通过，所依据的规则在查看确认数据之前就已固定。H2 比较的是美元的额外占比与其他四种货币的额外占比按正负号相加所得的总和（英镑的估计值为负，这使 H2 更容易通过），所以它不是四项独立的两两检验；五种货币的排序是描述性的。H3 只比较最小和最大两个金额档，并不检验额外占比是否随金额大小逐步变化。"
+  },
+  {
+   "kind": "text",
+   "en": "Our words: \"confirmed\" is the outcome class the protocol set before the run. \"Excess\" is the share of outputs at round amounts beyond what the neighboring amounts predict, in percentage points (\"points\"). A \"placebo\" is a invented exchange rate that moves like a real currency but whose round numbers mean nothing. \"Signature\" is a secondary cell that meets all three parts of the rule below. \"Territory\" is our own grouping of research areas.",
+   "tr": "我们的用词：“已确认”是方案在运行之前设定的结果类别。“额外占比”是整额金额处的输出占比超出相邻金额所预期部分的量，以百分点（“点”）计。“安慰剂”是一个虚构的汇率，它像真实货币一样波动，但按它换算得出的整额没有任何意义。“特征”是满足下述规则全部三部分的次要单元格。“领域”是我们自己对研究方向的分组。"
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Human economic behavior · Study · 2020-01-01 to 2026-11-30 (2,526 days) · Blocks 610,000 to 979,414, discovery sample excluded",
+   "tr": "领域：人类经济行为 · 研究 · 2020-01-01 至 2026-11-30（2,526 天）· 区块 610,000 至 979,414，不含探索样本"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Rule:</b> confirmed if H1, H2 and H3 all pass (Holm, 5%); confirmed, narrower if H1 and H2 pass; partial if only H1 passes; not confirmed if H1 fails.",
+   "tr": "<b>规则：</b>H1、H2 和 H3 全部通过（Holm，5%）为已确认；H1 和 H2 通过为已确认，范围更窄；只有 H1 通过为部分确认；H1 未通过为未确认。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Overlap with an earlier study:</b> the dollar level (H1) repeats, with a refined estimator and all outputs rather than simple transactions, a measure published in <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> on the same chain, so it is a consistency check, not new evidence. The two measures are not strictly comparable (a band with a baseline correction here, exact amounts there), and this study does not retest that comparison. New here: the comparison across currencies (H2), the size gradient (H3) and every non-dollar result.",
+   "tr": "<b>与早期研究的重叠：</b>美元整额的额外占比（H1）重复了一项测量，用的是改进后的估计方法和全部输出，而不是简单的交易，该测量发表于 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？] 中；两项测量都基于同一条区块链，所以这是一致性检验，不是新的证据。两项测量不能严格比较（这里是带基线校正的区间，那里是精确金额），本研究不重新检验这一比较。本研究的新内容：跨货币的比较（H2）、金额大小的梯度（H3）以及所有非美元的结果。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Freshness:</b> the tests cover data through November 30, 2026, and that result is fixed. Dated update, December 14, 2026: the protocol's freshness rerun, same frozen code and rules with only the end date moved to December 13, 2026 (2,539 days), gives H1 2.72, H2 2.47 and H3 2.76 points; each moved by less than 0.4% of its value, well inside the protocol's quarter, and all three tests still pass.",
+   "tr": "<b>时效：</b>这些检验涵盖截至2026年11月30日的数据，该结果已固定。带日期的更新，2026年12月14日：方案的时效重跑，使用相同的冻结代码和规则，只把结束日期移到2026年12月13日（2,539 天），得到 H1 2.72、H2 2.47 和 H3 2.76 个百分点；每项的变动都不到其数值的 0.4%，远在方案允许的四分之一之内，三项检验仍然全部通过。"
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "发现及其状态"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "每项主要结论都有一个永久编号，便于引用和追踪。类型说明它属于哪种论断：观察统计链上显示的情况，分类按事先确定的规则对结果归类，推断借助统计检验得出超出直接计数所能说明范围的结论，解读则说明这一模式意味着什么。只有当后来的证据重现、限定或反驳某项发现时，状态才会改变；本报告永不改写。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>Under $10,000, 2020 to November 2026, the round-dollar excess was 2.72 percentage points of outputs (95% interval 2.57 to 2.88).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">发现 1</a> · 观察 · <b>得到支持</b></span><br>2020 年至 2026 年 11 月，低于 10,000 美元的输出中，按美元计为整额的输出占比比预期高 2.72 个百分点（95% 区间 2.57 至 2.88）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>The dollar excess exceeded the signed sum of the euro, yen, pound and yuan excesses by 2.48 points (2.27 to 2.68); the euro was 0.22 (pooled, including the uninterpretable 2020–22), the yuan 0.06, the yen 0.00 and the pound −0.04.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">发现 2</a> · 观察 · <b>得到支持</b></span><br>美元的额外占比比欧元、日元、英镑和人民币额外占比的带符号之和高出 2.48 个百分点（2.27 至 2.68）；欧元为 0.22（合并，含无法解读的 2020–22 年），人民币 0.06，日元 0.00，英镑 −0.04。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F3\">Finding 3</a> · Observation · <b>Supported</b></span><br>The dollar excess was 2.81% for round amounts under $3,000 and 0.04% from $30,000 up (difference 2.77 points, 2.59 to 2.94); the two are rates within their size bins.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F3\">发现 3</a> · 观察 · <b>得到支持</b></span><br>美元整额的额外占比，在低于 3,000 美元的金额档内为 2.81%，在 30,000 美元及以上的金额档内为 0.04%（差 2.77 个百分点，2.59 至 2.94）；两个比率均以各自金额档内统计的全部金额为分母。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F5\">Finding 4</a> · Observation · <b>Supported</b></span><br>Descriptive: 97% of the dollar&#x27;s near-minus-expected count (55.4 of 57.1 million) is in the under-$3,000 bin; this is a share of the aggregate estimated excess, not a rate and not a count of identifiable outputs.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F5\">发现 4</a> · 观察 · <b>得到支持</b></span><br>描述性：美元的“近区间减预期”计数（57.1 百万中的 55.4 百万）的 97% 在低于 3,000 美元的档；这是估计的整体额外部分的占比，不是比率，也不是可识别输出的计数。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 5</a> · Classification · <b>Supported</b></span><br>Research outcome: confirmed (H1, H2 and H3 pass, Holm 5%).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">发现 5</a> · 分类 · <b>得到支持</b></span><br>研究结果：已确认（H1、H2 和 H3 通过，Holm 5%）。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F4\">Finding 6</a> · Observation · <b>Supported</b></span><br>Descriptive secondary: the euro under $10,000 in 2023–26 was 0.19 points (0.12 to 0.27), above all 16 placebo currencies and the 0.1-point floor; no yen, pound or yuan cell met the rule.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F4\">发现 6</a> · 观察 · <b>得到支持</b></span><br>描述性次要结果：2023–26 年，在低于 10,000 美元的比特币金额中，欧元整额的额外占比为 0.19 个百分点（0.12 至 0.27），高于用作对照的全部 16 种货币各自的估计值，也高于 0.1 个百分点的下限；日元、英镑和人民币均无任何分组符合该规则。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">Finding 7</a> · Interpretation · <b>Unresolved</b></span><br>Round dollar amounts are consistent with amounts set in dollars; whether that reflects people&#x27;s unit of account or the dollar defaults of wallets and payment services is not resolved.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">发现 7</a> · 解读 · <b>无定论</b></span><br>美元整额这一现象与部分金额以美元设定的解释相符；这反映的是人们使用的记账单位，还是钱包和支付服务默认使用美元，目前还没有确定。"
+  },
+  {
+   "kind": "text",
+   "en": "All six limits",
+   "tr": "全部六项局限"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Amounts, not payments or people.</b> Change returned to the sender counts, and so do transfers between someone's own wallets. Round dollar amounts are a clue to the unit an amount may have been set in, not proof. They don't show where the sender lives, what they think in, or whether a person or software chose the dollar.",
+   "tr": "<b>是金额，不是支付，也不是人。</b>退回给发送者的找零也计入，某人自己钱包之间的转账也计入。美元整额只是一条线索，说明一笔金额可能是以什么单位设定的，并不是证明。它们没有显示发送者住在哪里、以哪种货币思考，也没有显示是某个人还是某个软件选择了美元。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How chance is estimated.</b> The method estimates chance from amounts just beside each round number. That assumes amounts are spread smoothly at that scale. If they are not, our count of the extra round amounts would be off.",
+   "tr": "<b>如何估计偶然。</b>该方法根据紧邻每个整额的金额，估算仅凭偶然会有多少笔落在该整额附近。这假定金额在这一尺度上分布平滑。如果不是这样，我们对多出来的整额金额的计数就会有偏差。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Daily prices.</b> Converting at the day's closing price misses round amounts set at other times of day. Stale rates can move amounts into or out of the bands, so the error need not be equal across currencies.",
+   "tr": "<b>每日价格。</b>按当天收盘价换算，会漏掉在一天中其他时间设定的整额金额。过时的汇率可能使金额移入或移出区间，所以各货币的误差不一定相等。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Setting the dollar aside.</b> For the other currencies, setting aside dollar-round amounts removes outputs from their counts but not from their denominators, so it can move their estimates either way, and the net direction is not established. The ranking compares these estimates; it is not a ranking of how much each currency is used. This matters most when a rate sits near a round ratio to the dollar, such as the euro near parity in 2022.",
+   "tr": "<b>把美元放在一边。</b>对其他货币，剔除美元整额的金额，会从它们的计数中去掉输出，但不会从分母中去掉，所以可能使它们的估计值向任一方向移动，净方向尚未确定。排名比较的是这些估计值；它不是各货币使用量大小的排名。当某种货币与美元的兑换比例接近一个简单比值时，这一点尤为重要，例如欧元在 2022 年与美元接近平价时。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Small patterns can hide.</b> How small a pattern the method can catch differs by currency and period. While exploring, patterns smaller than about 0.2 to 0.3 in every 100 amounts could be missed. So \"no pattern detected\" for the yen, pound or yuan does not mean there is none.",
+   "tr": "<b>较小的规律可能被漏掉。</b>该方法能捕捉到多小的规律，因货币和时期而异。在探索期间，如果每 100 笔金额中落在整额附近的笔数比预期多不到约 0.2 至 0.3 笔，这样的规律可能被漏掉。所以，日元、英镑或人民币“未检测到规律”，并不意味着不存在规律。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Scope.</b> The test covers five currencies and amounts recorded in Bitcoin's public record only. Trading inside an exchange is not recorded there and leaves no trace here.",
+   "tr": "<b>范围。</b>这项检验只涵盖五种货币，以及记录在比特币公开记录中的金额。交易所内部的交易不记录在其中，在这里不留痕迹。"
+  },
+  {
+   "kind": "text",
+   "en": "Definitions",
+   "tr": "定义"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Output:</b> an amount created by a transaction, at least 1,000 sats, not a data (OP_RETURN) output. <b>Round amount:</b> 1, 2, 2.5 or 5 times a power of ten (…, 1, 2, 2.5, 5, 10, 20, …) in a currency, at the day's close and exchange rate. <b>Bands:</b> symmetric in log terms, as the frozen code implements the protocol's \"within 1%\" and \"3–5%\": near R/1.01 to 1.01R, background R/1.05 to R/1.03 and 1.03R to 1.05R, widths measured in log units. Literal percentage bands would move the outer edges by at most a quarter of a percent of R; a side-by-side recomputation needs per-output histograms that stay on our machine and was not run. <b>Excess:</b> outputs within 1% of a round amount minus the number expected from the bands 3–5% away (scaled by the usable widths), over all eligible outputs. <b>Size bins:</b> the numerator places each round amount by its dollar value; the denominator places each output by its own dollar value (a band can straddle a bin edge, so the two are close but not identical). Every currency's denominator counts all eligible outputs, including those set aside from its numerator. <b>Clean pool:</b> for non-dollar currencies, outputs within 5% of a round dollar amount and multiples of 0.001 BTC are set aside, and the bands are masked accordingly. <b>Matched-rate nulls:</b> each currency's own daily rate times 16 constants chosen so that no round number maps near another; they move exactly like the currency but carry no round-number meaning.",
+   "tr": "<b>输出：</b>由一笔交易生成的金额，至少 1,000 sats，不是数据（OP_RETURN）输出。<b>整额：</b>某种货币中十的幂的 1、2、2.5 或 5 倍（……、1、2、2.5、5、10、20、……），按当天的收盘价和汇率计算。<b>区间：</b>在对数意义上对称，这是冻结代码对方案中“相差 1% 以内”和“3–5%”的实现方式：近区间为 R/1.01 至 1.01R，背景区间为 R/1.05 至 R/1.03 以及 1.03R 至 1.05R，宽度按对数单位度量。若采用字面意义的百分比区间，外侧边缘最多移动 R 的百分之一的四分之一；并排重算需要用到保留在我们机器上的逐输出直方图；我们没有进行这项重算。<b>额外占比：</b>与整额相差 1% 以内的输出数量，减去由相距 3–5% 的区间预期的输出数量（按可用宽度缩放），再除以所有符合条件的输出数量。<b>金额档：</b>分子按每个整额的美元价值归档；分母按每个输出自身的美元价值归档（一个区间可能跨越档的边缘，所以两者接近但不完全相同）。每种货币的分母都计入所有符合条件的输出，包括在其分子中被剔除的输出。<b>干净池：</b>对非美元货币，排除与美元整额相差不超过 5% 的输出，以及金额为 0.001 BTC 整数倍的输出，并相应屏蔽区间中的相关部分。<b>匹配汇率的零基准：</b>每种货币自己的每日汇率乘以 16 个常数，这些常数的选取使任何整额都不会映射到另一个整额附近；它们的波动与该货币完全相同，但按它们换算得出的整额没有实际意义。"
+  },
+  {
+   "kind": "text",
+   "en": "Data source and extraction",
+   "tr": "数据来源与提取"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), blocks 610,000 to 979,414. No data vendor is used for chain data.",
+   "tr": "<b>来源：</b>比特币的公开区块链，由运行 Bitcoin Core（版本 31.1）的全节点读取，区块 610,000 至 979,414。链上数据不使用任何数据供应商。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Extraction:</b> every transaction in that range outside the 1-in-100 discovery sample: 1,005,929,363 in the range, 10,059,755 set aside, 995,869,608 read. Each output of at least 1,000 sats that is not a data (OP_RETURN) output is converted at the day's rates and counted in the bands around each round amount.",
+   "tr": "<b>提取：</b>该范围内不在 1/100 探索样本中的每一笔交易：范围内共 1,005,929,363 笔，排除 10,059,755 笔，读取 995,869,608 笔。每个至少 1,000 sats 且不是数据（OP_RETURN）输出的输出，按当天的汇率换算，并按换算结果实际落入的整额附近区间计数。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Prices and exchange rates:</b> the daily BTC/USD close (<a href=\"https://bitview.space\">Bitview</a>) and the <a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">ECB euro reference rates</a>, with the last published rate carried over weekends and holidays. The SHA-256 of both files as used is in study.json.",
+   "tr": "<b>价格和汇率：</b>每日 BTC/USD 收盘价（<a href=\"https://bitview.space\">Bitview</a>）和<a href=\"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html\">欧洲央行欧元参考汇率</a>，周末和节假日沿用最近一次公布的汇率。所用两个文件的 SHA-256 在 study.json 中。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is published:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">the daily aggregates</a>: per day, currency or placebo, and size bin, the near and expected counts and the number of eligible outputs. They rebuild every table, chart and test exactly with the published script.",
+   "tr": "<b>公布的内容：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">每日汇总数据</a>：按日期、货币或安慰剂和金额档，列出近区间和预期的计数，以及符合条件的输出数量。有了这些数据和公布的脚本，就能完全重建每张表、每张图和每项检验。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The collector</b> that reads the blockchain is published unchanged (<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#extraction\">p006_scan.py</a>, with <a href=\"/research/extraction/\">how to run it</a>; its SHA-256 is in the protocol manifest).",
+   "tr": "读取区块链的<b>采集程序</b>原样公布（<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#extraction\">p006_scan.py</a>，另见<a href=\"/research/extraction/\">如何运行</a>；其 SHA-256 在方案清单中）。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is not published:</b> the per-output histograms it wrote, and the price and rate files as used. So the analysis can be rebuilt from the package; the extraction can be rerun on a full node with your own copy of the price and rate files.",
+   "tr": "<b>未公布的内容：</b>采集程序生成的、按单个输出统计的直方图，以及所用的价格和汇率文件。所以，分析可以由研究包重建；提取过程则可以在全节点上重新运行，前提是您有这些价格和汇率文件的副本。"
+  },
+  {
+   "kind": "text",
+   "en": "Why round amounts reveal a unit, and how we counted",
+   "tr": "为什么整额能显示单位，以及我们如何计数"
+  },
+  {
+   "kind": "text",
+   "en": "Money that people use as a unit of account leaves fingerprints. Shop prices, invoices, gifts and transfers cluster on round numbers in the unit the price was set in. Bitcoin has its own units, but some amounts may be chosen in a national currency and then converted at the moment of sending. Say a wallet lets someone send \"$100 of bitcoin\". The bitcoin amount would be whatever $100 buys that day, usually a ragged number of sats, and only the dollar side would be round (the study's daily closing price need not match the sender's rate). So we count round amounts in each currency, and how many more than luck would give. That gives a clue to which currencies some amounts may have been set in, without knowing who sent them. It is a clue, not a direct observation: a person, a wallet default or a payment service can each set the unit.",
+   "tr": "人们用作记账单位的货币会留下指纹。商店价格、账单、礼物和转账，会集中在以定价所用单位计的整额上。比特币有自己的单位，但有些金额可能先以国家货币选定，再在发送的时刻换算。比如某个钱包让人发送“100 美元的比特币”。那么比特币金额会是 100 美元当天所能买到的数量，通常是一个不呈整额的 sats 数，只有美元这一侧会是整的（本研究采用的每日收盘价与发送者所用的汇率不一定相同）。所以我们统计每种货币中的整额金额，以及比偶然预期多出多少。这给出一条线索，说明一些金额可能是以哪些货币设定的，而无需知道是谁发送的。这是线索，不是直接观察：个人、钱包的默认设置或支付服务，都可以设定这一单位。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How we counted.</b> Every Bitcoin transaction creates one or more amounts (technically \"<dfn>outputs</dfn>\"), including any change back to the sender. We converted every amount into five currencies at that day's closing price and exchange rate. Then we asked how many landed within 1% of a round number such as 20, 50, 100 or 250. Amounts landing a little further away, 3% to 5% from the round number, show how many chance alone would put there. The extra is what we report. For the dollar the extra is large in every year, from 1.9% to 3.2% of amounts under $10,000. For the other currencies we first set aside amounts that are round in dollars or in bitcoin, so a currency can't borrow the dollar's roundness. We then compared each with sixteen invented exchange rates. These move exactly like the real one but put its round numbers in different places. Of the cells we tested, only the euro under $10,000 in 2023 to 2026 beats all sixteen and the 0.1-point floor, and only a little.",
+   "tr": "<b>我们如何计数。</b>每笔比特币交易都会创建一个或多个金额（技术上称为“<dfn>输出</dfn>”），包括退回给发送者的找零。我们按当天的收盘价和汇率，把每个金额换算成五种货币。然后我们看有多少落在与 20、50、100 或 250 这样的整额相差不超过 1% 的位置。落在稍远处、与整额相差 3% 至 5% 的金额，显示仅凭偶然会有多少落在整额附近。多出来的部分就是我们报告的结果。美元的多出部分每一年都很大，在低于 10,000 美元的金额中占 1.9% 至 3.2%。对其他货币，我们先剔除按美元或按比特币计为整额的金额，这样一种货币就不能借用美元的整额性。然后，我们把每种货币按真实汇率得出的额外占比，与按十六个虚构汇率得出的结果作比较。这些汇率的波动与真实汇率完全一样，但换算后，整额会出现在不同的位置。在我们检验的单元格中，只有 2023 年至 2026 年、低于 10,000 美元这一档的欧元结果，超过了全部十六个对照结果和 0.1 个百分点的下限，而且只略微超过。"
+  },
+  {
+   "kind": "text",
+   "en": "Our earlier study, <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, compared the dollar with bitcoin's own round units. This study asks the next question: among national currencies, which ones show up, and by how much?",
+   "tr": "我们早先的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？] 比较了按美元计为整额与按比特币计为整额的情况。本研究提出下一个问题：在各国家货币中，哪些呈现整额规律，幅度有多大？"
+  },
+  {
+   "kind": "text",
+   "en": "What we tested, before looking",
+   "tr": "查看数据之前，我们定下了什么"
+  },
+  {
+   "kind": "text",
+   "en": "The three tests, the estimator, the nulls, the 0.1 percentage-point floor for a secondary \"signature\", the bootstrap and the decision rule were fixed and timestamped before the confirmation data were read. The analysis ran once on December 11, 2026. The euro in 2020–22 was declared in advance as not interpretable, because on synthetic data with no euro pricing the method leaves up to 0.18 percentage points there.",
+   "tr": "三项检验、估计方法、零基准、次要“特征”的 0.1 个百分点下限、自助法和决策规则，都在读取确认数据之前固定并加盖了时间戳。分析只运行了一次，时间是2026年12月11日。2020–22 年的欧元事先被声明为无法解读，因为在没有欧元定价的合成数据上，该方法在那里最多会留下 0.18 个百分点。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol clarifications, recorded after the run</b> (the timestamped protocol is not edited; these notes sit beside it in the materials):",
+   "tr": "<b>运行之后记录的方案说明</b>（带时间戳的方案不作编辑；这些说明放在材料中，与它并列）："
+  },
+  {
+   "kind": "text",
+   "en": "<b>Weekends (a deviation from the protocol's wording):</b> the protocol's limits line says \"no weekend days\", but its rule for analysis days (all four exchange rates present in the frozen rate file) admitted every day, because that file carries the last published rate over weekends and holidays. The run as executed includes all 2,526 days. A weekdays-only check is below: all three tests still pass, with H1 at 2.54 points.",
+   "tr": "<b>周末（与方案文字不一致之处）：</b>方案的局限一行写着“不含周末日”，但它对分析日的规则是：冻结的汇率文件中，只要当天的四种汇率齐全，就纳入该日，结果接纳了每一天，因为该文件在周末和节假日沿用最近一次公布的汇率。实际执行的运行包含全部 2,526 天。下文有一项仅用周一至周五数据的检验：三项检验仍然全部通过，H1 为 2.54 个百分点。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bootstrap (a wording correction):</b> the protocol calls it \"moving-block\"; what the frozen code does, and what the protocol's parenthesis describes, is resampling individual calendar months with replacement, 10,000 draws for H1 to H3 (seed 20261211), with one added to the numerator and denominator of the p-value. Secondary cells use 2,000 draws, a number the protocol does not specify. A check with blocks of consecutive months is below.",
+   "tr": "<b>自助法（文字更正）：</b>方案称之为“移动区块”；冻结代码实际所做的，也是方案括号里所描述的，是以单个日历月为单位有放回地重抽样，H1 至 H3 为 10,000 次抽样（种子 20261211），p 值的分子和分母各加一。次要单元格使用 2,000 次抽样，这个数字方案没有规定。下文有一项使用连续月份区块的检验。"
+  },
+  {
+   "kind": "text",
+   "en": "Full results",
+   "tr": "完整结果"
+  },
+  {
+   "kind": "text",
+   "en": "For a currency and a set of size bins, over the days tested:",
+   "tr": "针对某种货币和一组金额档，在所检验的日期范围内："
+  },
+  {
+   "kind": "text",
+   "en": "Every row of this table uses all 2,526 days (83 calendar months). Intervals are 95% intervals from resampling the 83 months with replacement (10,000 draws). Multiple tests: the three tests were corrected together with the Holm method at 5%.",
+   "tr": "此表每一行都使用全部 2,526 天（83 个日历月）。区间是对这 83 个月有放回重抽样得到的 95% 区间（10,000 次抽样）。多重检验：三项检验用 Holm 方法在 5% 水平上一并校正。"
+  },
+  {
+   "kind": "text",
+   "en": "Test (set in advance)",
+   "tr": "检验（事先确定）"
+  },
+  {
+   "kind": "text",
+   "en": "Estimate, points",
+   "tr": "估计值，百分点"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "95% 区间"
+  },
+  {
+   "kind": "text",
+   "en": "One-sided p",
+   "tr": "单侧 p 值"
+  },
+  {
+   "kind": "text",
+   "en": "Holm 5%",
+   "tr": "Holm 5%"
+  },
+  {
+   "kind": "text",
+   "en": "H1: dollar excess under $10,000, above zero",
+   "tr": "H1：低于 10,000 美元的美元额外占比，高于零"
+  },
+  {
+   "kind": "text",
+   "en": "2.57 to 2.88",
+   "tr": "2.57 至 2.88"
+  },
+  {
+   "kind": "text",
+   "en": "pass",
+   "tr": "通过"
+  },
+  {
+   "kind": "text",
+   "en": "H2: dollar excess minus the sum of euro, yen, pound and yuan, under $10,000",
+   "tr": "H2：低于 10,000 美元时，美元额外占比减去欧元、日元、英镑和人民币的额外占比之和"
+  },
+  {
+   "kind": "text",
+   "en": "2.27 to 2.68",
+   "tr": "2.27 至 2.68"
+  },
+  {
+   "kind": "text",
+   "en": "pass",
+   "tr": "通过"
+  },
+  {
+   "kind": "text",
+   "en": "H3: dollar excess under $3,000 minus dollar excess from $30,000 up",
+   "tr": "H3：低于 3,000 美元的美元额外占比，减去 30,000 美元及以上的美元额外占比"
+  },
+  {
+   "kind": "text",
+   "en": "2.59 to 2.94",
+   "tr": "2.59 至 2.94"
+  },
+  {
+   "kind": "text",
+   "en": "pass",
+   "tr": "通过"
+  },
+  {
+   "kind": "text",
+   "en": "Each currency by period and size",
+   "tr": "各货币按时期和金额档"
+  },
+  {
+   "kind": "text",
+   "en": "Currency",
+   "tr": "货币"
+  },
+  {
+   "kind": "text",
+   "en": "Period",
+   "tr": "时期"
+  },
+  {
+   "kind": "text",
+   "en": "Size",
+   "tr": "金额档"
+  },
+  {
+   "kind": "text",
+   "en": "Excess, points",
+   "tr": "额外占比，百分点"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval",
+   "tr": "95% 区间"
+  },
+  {
+   "kind": "text",
+   "en": "Range of 16 placebos",
+   "tr": "16 个安慰剂的范围"
+  },
+  {
+   "kind": "text",
+   "en": "Placebos as large",
+   "tr": "达到或超过实际估计值的安慰剂数"
+  },
+  {
+   "kind": "text",
+   "en": "Reading",
+   "tr": "判读"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "低于 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "0.168 to 0.371",
+   "tr": "0.168 至 0.371"
+  },
+  {
+   "kind": "text",
+   "en": "-0.070 to 0.058",
+   "tr": "-0.070 至 0.058"
+  },
+  {
+   "kind": "text",
+   "en": "0 of 16",
+   "tr": "16 个中有 0 个"
+  },
+  {
+   "kind": "text",
+   "en": "not read (known estimator artefact, protocol)",
+   "tr": "不作解读（估计方法造成的已知伪象，见方案）"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "0.022 to 0.151",
+   "tr": "0.022 至 0.151"
+  },
+  {
+   "kind": "text",
+   "en": "-0.031 to 0.014",
+   "tr": "-0.031 至 0.014"
+  },
+  {
+   "kind": "text",
+   "en": "0 of 16",
+   "tr": "16 个中有 0 个"
+  },
+  {
+   "kind": "text",
+   "en": "not read (known estimator artefact, protocol)",
+   "tr": "不作解读（估计方法造成的已知伪象，见方案）"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "低于 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "0.115 to 0.272",
+   "tr": "0.115 至 0.272"
+  },
+  {
+   "kind": "text",
+   "en": "-0.115 to 0.060",
+   "tr": "-0.115 至 0.060"
+  },
+  {
+   "kind": "text",
+   "en": "0 of 16",
+   "tr": "16 个中有 0 个"
+  },
+  {
+   "kind": "text",
+   "en": "signature",
+   "tr": "特征"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "0.026 to 0.177",
+   "tr": "0.026 至 0.177"
+  },
+  {
+   "kind": "text",
+   "en": "-0.056 to 0.059",
+   "tr": "-0.056 至 0.059"
+  },
+  {
+   "kind": "text",
+   "en": "0 of 16",
+   "tr": "16 个中有 0 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected (upper bound above floor)",
+   "tr": "未检测到（上界高于下限）"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "低于 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "-0.184 to 0.034",
+   "tr": "-0.184 至 0.034"
+  },
+  {
+   "kind": "text",
+   "en": "-0.176 to 0.151",
+   "tr": "-0.176 至 0.151"
+  },
+  {
+   "kind": "text",
+   "en": "12 of 16",
+   "tr": "16 个中有 12 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "未检测到"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "-0.040 to 0.023",
+   "tr": "-0.040 至 0.023"
+  },
+  {
+   "kind": "text",
+   "en": "-0.062 to 0.041",
+   "tr": "-0.062 至 0.041"
+  },
+  {
+   "kind": "text",
+   "en": "7 of 16",
+   "tr": "16 个中有 7 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "未检测到"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "低于 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "0.053 to 0.264",
+   "tr": "0.053 至 0.264"
+  },
+  {
+   "kind": "text",
+   "en": "-0.262 to 0.394",
+   "tr": "-0.262 至 0.394"
+  },
+  {
+   "kind": "text",
+   "en": "3 of 16",
+   "tr": "16 个中有 3 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected (upper bound above floor)",
+   "tr": "未检测到（上界高于下限）"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "-0.048 to 0.037",
+   "tr": "-0.048 至 0.037"
+  },
+  {
+   "kind": "text",
+   "en": "-0.064 to 0.137",
+   "tr": "-0.064 至 0.137"
+  },
+  {
+   "kind": "text",
+   "en": "10 of 16",
+   "tr": "16 个中有 10 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "未检测到"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "低于 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "-0.029 to 0.078",
+   "tr": "-0.029 至 0.078"
+  },
+  {
+   "kind": "text",
+   "en": "-0.066 to 0.088",
+   "tr": "-0.066 至 0.088"
+  },
+  {
+   "kind": "text",
+   "en": "5 of 16",
+   "tr": "16 个中有 5 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "未检测到"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "-0.046 to 0.012",
+   "tr": "-0.046 至 0.012"
+  },
+  {
+   "kind": "text",
+   "en": "-0.055 to 0.028",
+   "tr": "-0.055 至 0.028"
+  },
+  {
+   "kind": "text",
+   "en": "11 of 16",
+   "tr": "16 个中有 11 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "未检测到"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "低于 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "-0.101 to 0.094",
+   "tr": "-0.101 至 0.094"
+  },
+  {
+   "kind": "text",
+   "en": "-0.116 to 0.141",
+   "tr": "-0.116 至 0.141"
+  },
+  {
+   "kind": "text",
+   "en": "9 of 16",
+   "tr": "16 个中有 9 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "未检测到"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "-0.036 to 0.083",
+   "tr": "-0.036 至 0.083"
+  },
+  {
+   "kind": "text",
+   "en": "-0.049 to 0.047",
+   "tr": "-0.049 至 0.047"
+  },
+  {
+   "kind": "text",
+   "en": "7 of 16",
+   "tr": "16 个中有 7 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "未检测到"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "低于 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "-0.016 to 0.115",
+   "tr": "-0.016 至 0.115"
+  },
+  {
+   "kind": "text",
+   "en": "-0.062 to 0.135",
+   "tr": "-0.062 至 0.135"
+  },
+  {
+   "kind": "text",
+   "en": "4 of 16",
+   "tr": "16 个中有 4 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected (upper bound above floor)",
+   "tr": "未检测到（上界高于下限）"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "-0.011 to 0.043",
+   "tr": "-0.011 至 0.043"
+  },
+  {
+   "kind": "text",
+   "en": "-0.048 to 0.028",
+   "tr": "-0.048 至 0.028"
+  },
+  {
+   "kind": "text",
+   "en": "6 of 16",
+   "tr": "16 个中有 6 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "未检测到"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "低于 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "-0.169 to -0.019",
+   "tr": "-0.169 至 -0.019"
+  },
+  {
+   "kind": "text",
+   "en": "-0.078 to 0.177",
+   "tr": "-0.078 至 0.177"
+  },
+  {
+   "kind": "text",
+   "en": "16 of 16",
+   "tr": "16 个中有 16 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "未检测到"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "-0.073 to 0.017",
+   "tr": "-0.073 至 0.017"
+  },
+  {
+   "kind": "text",
+   "en": "-0.033 to 0.047",
+   "tr": "-0.033 至 0.047"
+  },
+  {
+   "kind": "text",
+   "en": "14 of 16",
+   "tr": "16 个中有 14 个"
+  },
+  {
+   "kind": "text",
+   "en": "none detected",
+   "tr": "未检测到"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "美元"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "低于 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "reference",
+   "tr": "参照"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "美元"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "reference",
+   "tr": "参照"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "美元"
+  },
+  {
+   "kind": "text",
+   "en": "under $10,000",
+   "tr": "低于 10,000 美元"
+  },
+  {
+   "kind": "text",
+   "en": "reference",
+   "tr": "参照"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "美元"
+  },
+  {
+   "kind": "text",
+   "en": "$10,000 and up",
+   "tr": "10,000 美元及以上"
+  },
+  {
+   "kind": "text",
+   "en": "reference",
+   "tr": "参照"
+  },
+  {
+   "kind": "text",
+   "en": "Each row of this table rests on 36 calendar months (2020–22) or 47 (2023–26, to November 30, 2026); intervals are 95% intervals from 2,000 draws of those months. No correction for multiple tests was made across these cells: they are descriptive.",
+   "tr": "此表每一行基于 36 个日历月（2020–22 年）或 47 个日历月（2023–26 年，截至2026年11月30日）；区间是对这些月份做 2,000 次抽样得到的 95% 区间。这些单元格之间没有做多重检验校正：它们是描述性的。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How the \"Reading\" column is decided.</b> A cell is called a signature only if it meets three conditions: its interval lies above zero, its estimate is above all 16 placebos, and its estimate is at least the 0.1-point floor. An interval that excludes zero is therefore not enough on its own. Two rows show why. The yuan under $10,000 in 2023–26 is 0.154 points with an interval of 0.053 to 0.264, above zero, yet 3 of its 16 placebos are as large (placebo range −0.262 to 0.394), so it is read as \"none detected\". The pound under $10,000 in 2023–26 is −0.095 points with an interval of −0.169 to −0.019, wholly below zero, and all 16 placebos are larger: fewer round-pound amounts than the neighboring amounts predict. We do not interpret a negative excess. Both rows show that the month-resampling interval measures how steady a figure is across months, not whether the method is unbiased for that currency; the placebos are the check on that. \"Upper bound above floor\" marks cells where a pattern as large as the floor cannot be ruled out.",
+   "tr": "<b>“判读”列是怎样确定的。</b>只有同时满足三个条件，才把一个单元格称为特征：它的区间在零之上，它的估计值高于用全部 16 个安慰剂汇率分别得出的估计值，并且它的估计值至少达到 0.1 个百分点的下限。所以，区间不含零本身并不够。两行可以说明原因。2023–26 年低于 10,000 美元的人民币为 0.154 个百分点，区间为 0.053 至 0.264，在零之上，但它的 16 个安慰剂结果中有 3 个达到或超过该估计值（安慰剂范围 −0.262 至 0.394），所以被判读为“未检测到”。2023–26 年低于 10,000 美元的英镑为 −0.095 个百分点，区间为 −0.169 至 −0.019，完全在零以下，而且 用全部 16 个安慰剂汇率得出的估计值都更大：英镑整额金额比相邻金额所预期的更少。我们不解读负的额外占比。两行都表明，按月份重抽样得到的区间衡量的是一个数字在各月之间有多稳定，而不是该方法对该货币是否无偏；对此的检查是安慰剂。“上界高于下限”标记的是这样的单元格：不能排除存在与下限一样大的规律。"
+  },
+  {
+   "kind": "text",
+   "en": "What we checked after the run",
+   "tr": "运行后我们检查了什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The euro in 2023–26:</b> it meets the signature rule under $10,000 (above zero, above all 16 nulls, at least the floor). While exploring on the 1% sample, a stricter version of the measure (counting only round points with a clear background) had put it inside the placebo range, so we had expected it might not hold. On the full data it does, at about a thirteenth of the dollar's level. It is a descriptive secondary, not a confirmatory test, and the stricter version was not rerun on the confirmation data.",
+   "tr": "<b>2023–26 年的欧元：</b>在低于 10,000 美元的比特币金额中，按欧元计为整额的金额，其额外占比符合特征规则（高于零、高于全部 16 项对照估计值，且至少达到下限）。在 1% 样本上探索时，该指标的一个更严格的版本（只计算背景清晰的整额位置）得出的欧元估计值落在对照估计值的范围内，所以我们原先预期欧元可能无法满足该规则。在完整数据中，欧元满足了该规则，其整额金额的额外占比约为美元相应数值的十三分之一。这是描述性的次要结果，不是确认性检验；更严格的版本没有在确认数据上重新运行。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The euro from $10,000 up, 2023–26:</b> 0.099 points, above all nulls but just under the 0.1-point floor, so not called a signature.",
+   "tr": "<b>2023–26 年、比特币金额在 10,000 美元及以上时的欧元结果：</b>欧元整额的额外占比为 0.099 个百分点，高于全部对照估计值，但略低于 0.1 个百分点的下限，所以不称为特征。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The yuan, 2023–26, under $10,000:</b> 0.15 points; three of its 16 nulls are as large, so it is not distinguishable from placebos.",
+   "tr": "<b>人民币，2023–26 年，低于 10,000 美元的比特币金额：</b>额外占比为 0.15 个百分点；它的 16 个零基准估计值中有三个达到或超过该值，因此无法将这一结果与对照结果区分开。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Dollar by period:</b> under $10,000, 2.96% in 2020–22 and 2.57% in 2023–26; from $10,000 up, 0.36% and 0.57%.",
+   "tr": "<b>按时期看美元：</b>低于 10,000 美元，2020–22 年为 2.96%，2023–26 年为 2.57%；10,000 美元及以上，分别为 0.36% 和 0.57%。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bitcoin-round amounts that happen to be round in dollars</b> (exploratory): we scored each day by how many of 20 common bitcoin amounts (such as 0.01 or 0.05 BTC) fell on round dollar amounts at that day's close (rule and day list in the materials). On the 95 days with a positive score the dollar excess under $10,000 was 3.94%. Leaving those days out, it is 2.68% instead of 2.7%, and from $30,000 up it is −0.07% (95% interval −0.17 to 0.03) instead of 0.04%. This is consistent with the small dollar excess in large amounts coming from bitcoin-round amounts, but removing whole days does not prove it: those days may differ in other ways, and an output-level test needs the unpublished histograms.",
+   "tr": "<b>碰巧也按美元计为整额的比特币整额金额</b>（探索性）：我们对每一天打分，看 20 个常见的比特币金额（例如 0.01 或 0.05 BTC）中，有多少个在当天收盘价下落在美元整额上（规则和日期清单在材料中）。在得分为正的 95 天里，低于 10,000 美元的美元额外占比为 3.94%。去掉这些天后，它是 2.68%，而不是 2.7%；30,000 美元及以上则是 −0.07%（95% 区间 −0.17 至 0.03），而不是 0.04%。这与“大额金额中较小的美元额外占比来自按比特币计为整额的金额”相符，但去掉整天的数据并不能证明这一点：这些天可能在其他方面也有所不同，而在输出层面做检验需要未公布的直方图。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Several secondary cells:</b> fourteen currency, period and size cells were read. Beating all 16 placebos is not by itself a significance test, because the placebos are not guaranteed to behave like the real currency. The euro under $10,000 in 2023–26 meets all three parts of the rule; the euro from $10,000 up in the same years beat its placebos but missed the floor, so it is not a signature and we do not count it as support.",
+   "tr": "<b>若干次要单元格：</b>共对十四个由货币、时期和金额档组合而成的单元格作了判读。估计值高于全部 16 个安慰剂汇率得出的结果，本身并不构成显著性检验，因为安慰剂不一定与真实货币表现一致。2023–26 年低于 10,000 美元的欧元满足规则的全部三个部分；同一时期，在 10,000 美元及以上的比特币金额中，欧元的估计值高于其安慰剂汇率得出的结果，但没有达到下限，所以它不是特征，我们也不把它算作支持。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Weekends</b> (exploratory, see the deviation above): on weekdays only (1,804 days) H1 is 2.54 points, H2 2.31 points and H3 2.58 points; on days with a newly published rate (1,772) H1 is 2.53 points. All three tests pass either way; the dollar excess is somewhat higher at weekends.",
+   "tr": "<b>周末</b>（探索性，见上文的不一致之处）：仅看周一至周五（1,804 天），H1 为 2.54 个百分点，H2 为 2.31 个百分点，H3 为 2.58 个百分点；在有新公布汇率的日子（1,772 天），H1 为 2.53 个百分点。两种情况下三项检验都通过；美元的额外占比在周末略高。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Consecutive months</b> (exploratory): resampling blocks of 3 or 6 consecutive months widens the H1 interval to 2.47 to 3.01 points (6-month blocks); no draw reaches zero for any test.",
+   "tr": "<b>连续月份</b>（探索性）：对 3 个或 6 个连续月份的区块重抽样，会把 H1 的区间扩大到 2.47 至 3.01 个百分点（6 个月区块）；任何一项检验都没有抽样达到零。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bin counts:</b> the dollar's near-minus-expected count is 55.4 million in the smallest bin against about 1.7 million in the other three together, so about 97% of that total count is in the smallest bin; the per-bin denominators are in the daily aggregates (n_all).",
+   "tr": "<b>档的计数：</b>美元的“近区间减预期”计数在最小档为 55.4 百万，其余三档合计约 1.7 百万，所以该总计数的约 97% 在最小档；各档的分母在每日汇总数据（n_all）中。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reproduction:</b> the published daily aggregates rebuild every table, chart and test result exactly. That checks the analysis, not the extraction from the blockchain, which ran on our node with the published collector (p006_scan.py). Rerunning it with your own price and rate files is a new extraction, not an exact reproduction.",
+   "tr": "<b>重现：</b>已公布的每日汇总数据可以精确重建每一张表、每一张图和每一项检验结果。这检查的是分析，而不是从区块链的提取；提取是在我们的节点上用已公布的采集程序（p006_scan.py）运行的。用你自己的价格和汇率文件重新运行，是一次新的提取，而不是精确重现。"
+  },
+  {
+   "kind": "text",
+   "en": "The dollar pattern, year by year",
+   "tr": "美元的规律，逐年"
+  },
+  {
+   "kind": "text",
+   "en": "Round dollar amounts, like $50, were common in Bitcoin each year",
+   "tr": "比特币金额换算成美元后，每年都常见 50 美元这样的美元整额"
+  },
+  {
+   "kind": "text",
+   "en": "Amounts at round dollar figures against nearby amounts, by year, 2020 to 2026",
+   "tr": "按年分列，落在美元整额上与落在邻近数值上的比特币金额笔数对比，2020 年至 2026 年"
+  },
+  {
+   "kind": "attr",
+   "en": "A chart of Bitcoin amounts under $10,000 by year, 2020 to November 2026. The round dollar line sits clearly above zero every year, at 1.9 to 3.2 in every 100. The round euro line stays under 0.4, and its 2020 to 2022 points are too shaky to trust.",
+   "tr": "图表按年显示 2020 年至 2026 年 11 月期间低于 10,000 美元的比特币金额。代表美元整额的线每年都明显高于零：每 100 个这样的金额中，按美元计为整额的比偶然预期多 1.9 至 3.2 个。欧元整额按同样方式计算，每一百个金额中超出偶然预期的个数始终低于 0.4；2020 年至 2022 年的欧元估计值太不稳定，不能采信。"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "美元"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "attr",
+   "en": "A chart of Bitcoin amounts under $10,000 by year, 2020 to November 2026. The round dollar line sits clearly above zero every year, at 1.9 to 3.2 in every 100. The round euro line stays under 0.4, and its 2020 to 2022 points are too shaky to trust.",
+   "tr": "图表按年显示 2020 年至 2026 年 11 月期间低于 10,000 美元的比特币金额。代表美元整额的线每年都明显高于零：每 100 个这样的金额中，按美元计为整额的比偶然预期多 1.9 至 3.2 个。欧元整额按同样方式计算，每一百个金额中超出偶然预期的个数始终低于 0.4；2020 年至 2022 年的欧元估计值太不稳定，不能采信。"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "美元"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each dot is one year. The dollar's figure ran between 1.9% and 3.2% in every year from 2020 to 2026, so it is not a one-year blip. Amounts here are under $10,000. The euro's 2023 to 2026 values stayed below half a percent; its hollow dots for 2020 to 2022 can't be read (the reason is in the table of each currency by period and size, above). 2026 runs to November 30.",
+   "tr": "<b>如何阅读：</b>每个点是一年。美元的数字在 2020 年至 2026 年的每一年都在 1.9% 至 3.2% 之间，所以不是某一年的偶然起伏。这里的金额都低于 10,000 美元。欧元 2023 年至 2026 年的值保持在百分之零点五以下；它 2020 年至 2022 年的空心点无法解读（原因见上方“各货币按时期和金额档”的表）。2026 年截至 11 月 30 日。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "年份"
+  },
+  {
+   "kind": "text",
+   "en": "US dollar",
+   "tr": "美元"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to Nov 30)",
+   "tr": "2026 年（截至 十一月 30 日）"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node.",
+   "tr": "来源：The Economic Node。"
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "对已有研究的补充"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research (2020)</a> measured the decimal precision of bitcoin amounts in bitcoin units only. <a href=\"https://arxiv.org/abs/2107.05749\">Möser and Narayanan</a> used round bitcoin amounts as a clue to which output is change, again in bitcoin units. <a href=\"https://arxiv.org/abs/2403.00523\">Kappos and co-authors</a> used amounts round on a grid scaled to about a dollar as a clustering heuristic, without measuring how common dollar rounding is. A 2026 study of <a href=\"https://doi.org/10.1080/13504851.2026.2770819\">round-dollar amounts in stablecoin transfers</a> measured dollar rounding on a dollar token, with no other currencies. Away from blockchains, <a href=\"https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE\">Nershi (2025)</a> found trades on exchanges bunching just below 1,000-dollar, 1,000-euro and 100,000-yen screening thresholds, each in the exchange's own regulatory currency, so the currency was known from the venue. Our earlier study compared dollar and bitcoin rounding. We found no study that tests round amounts in several national currencies, at daily exchange rates, on Bitcoin outputs, with placebo currencies; our search was not exhaustive, so we do not claim to be first.",
+   "tr": "<a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research (2020)</a> 只在比特币单位上衡量了比特币金额的小数精度。<a href=\"https://arxiv.org/abs/2107.05749\">Möser 和 Narayanan</a> 把以比特币为单位时呈整额的金额用作判断哪个输出是找零的线索，同样是以比特币为单位。<a href=\"https://arxiv.org/abs/2403.00523\">Kappos 及其合作者</a> 把落在以约一美元为间距的网格上的金额用作聚类的启发式方法，但没有衡量美元整额有多常见。2026 年一项关于<a href=\"https://doi.org/10.1080/13504851.2026.2770819\">稳定币转账中美元整额金额</a>的研究，在一种美元代币上衡量了美元整额，没有涉及其他货币。在区块链之外，<a href=\"https://www.cambridge.org/core/journals/political-science-research-and-methods/article/how-strong-are-international-standards-in-practice-evidence-from-cryptocurrency-transactions/451D0F9F954B11D94B1B82ED826C2DFE\">Nershi (2025)</a> 发现交易所的交易集中在略低于 1,000 美元、1,000 欧元和 100,000 日元的审查门槛之处，每一个都以该交易所自己的监管货币计，所以货币可由交易场所得知。我们早先的研究比较了美元与比特币的整额。我们没有找到任何研究，在比特币输出上，以每日汇率，用安慰剂货币，检验多种国家货币中的整额金额；我们的检索并不穷尽，所以不声称是第一个。"
+  },
+  {
+   "kind": "text",
+   "en": "Among the work we reviewed, we found no test of round amounts in several national currencies, at daily exchange rates, on Bitcoin amounts, with invented comparison exchange rates; this study adds one for 2020 to 2026, separating each currency from dollar-round amounts.",
+   "tr": "在我们查阅的研究中，没有发现这样的检验：在比特币金额上，以每日汇率，用虚构的对照汇率，检验多种国家货币中的整额金额；本研究补上了 2020 年至 2026 年的这一项；在统计其他货币的整额笔数时，先排除按美元计为整额的金额。"
+  },
+  {
+   "kind": "text",
+   "en": "The other four currencies against invented exchange rates",
+   "tr": "另外四种货币与虚构汇率的比较"
+  },
+  {
+   "kind": "text",
+   "en": "Round euro amounts stood out more than any of 16 made-up currencies we tried",
+   "tr": "比特币金额换算成欧元后呈现的整额规律，比用 16 种虚构汇率中的任何一种换算时都更明显"
+  },
+  {
+   "kind": "text",
+   "en": "More round amounts than luck would give, large dots for currencies, small dots for invented rates, 2023 to Nov 2026",
+   "tr": "比特币金额换算后呈整额的笔数，比单凭偶然会出现的笔数多多少：大点表示真实货币的结果，小点表示虚构汇率的结果（2023 年至 2026 年 十一月）"
+  },
+  {
+   "kind": "attr",
+   "en": "A dot chart of Bitcoin amounts, 2023 to November 2026. Sixteen made-up currencies show what luck alone gives, at most 0.06 extra in every 100. Euro is far above that at 0.19. Yuan and yen are within what luck gives; pound is under it.",
+   "tr": "点图，比特币金额，2023 年至 2026 年 11 月。十六种虚构货币显示仅凭偶然会得到的结果，每 100 笔中最多多出 0.06 笔。欧元为 0.19，远高于此。人民币和日元在偶然所能给出的范围之内；英镑在其之下。"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "attr",
+   "en": "A dot chart of Bitcoin amounts, 2023 to November 2026. Sixteen made-up currencies show what luck alone gives, at most 0.06 extra in every 100. Euro is far above that at 0.19. Yuan and yen are within what luck gives; pound is under it.",
+   "tr": "点图，比特币金额，2023 年至 2026 年 11 月。十六种虚构货币显示仅凭偶然会得到的结果，每 100 笔中最多多出 0.06 笔。欧元为 0.19，远高于此。人民币和日元在偶然所能给出的范围之内；英镑在其之下。"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> an invented exchange rate moves exactly like the real one, but its round numbers mean nothing, so its dots show what such rates produce, not a calibrated level of chance. The euro's real figure, 0.19%, sits to the right of all 16 of its invented rates, by a small margin. The yuan's 0.15% is inside the spread of its invented rates (three of them are as large), the yen's -0.01% is inside its spread, and the pound's -0.09% is below all 16 of its rates.",
+   "tr": "<b>如何阅读：</b>虚构汇率的波动与真实汇率完全一样，但按它换算得出的整额没有意义，所以它的点显示的是这类汇率所产生的结果，而不是经过校准的偶然水平。欧元的真实数字 0.19%，高于用其 16 个虚构汇率得出的所有结果，幅度很小。人民币的 0.15% 落在用其虚构汇率得出的结果范围内（其中有三个结果达到或超过该值），日元的 -0.01% 也落在其对照结果范围内，英镑的 -0.09% 低于用其全部 16 个虚构汇率得出的结果。"
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "显示数字"
+  },
+  {
+   "kind": "text",
+   "en": "Currency",
+   "tr": "货币"
+  },
+  {
+   "kind": "text",
+   "en": "Real",
+   "tr": "按实际汇率得出的估计值"
+  },
+  {
+   "kind": "text",
+   "en": "Invented rates, lowest to highest",
+   "tr": "用虚构汇率得出的结果，从最低到最高"
+  },
+  {
+   "kind": "text",
+   "en": "Invented rates as large as the real one",
+   "tr": "达到或超过实际估计值的虚构汇率结果数"
+  },
+  {
+   "kind": "text",
+   "en": "Euro",
+   "tr": "欧元"
+  },
+  {
+   "kind": "text",
+   "en": "-0.11% to 0.06%",
+   "tr": "-0.11% 至 0.06%"
+  },
+  {
+   "kind": "text",
+   "en": "0 of 16",
+   "tr": "16 个中有 0 个"
+  },
+  {
+   "kind": "text",
+   "en": "Chinese yuan",
+   "tr": "人民币"
+  },
+  {
+   "kind": "text",
+   "en": "-0.26% to 0.39%",
+   "tr": "-0.26% 至 0.39%"
+  },
+  {
+   "kind": "text",
+   "en": "3 of 16",
+   "tr": "16 个中有 3 个"
+  },
+  {
+   "kind": "text",
+   "en": "Japanese yen",
+   "tr": "日元"
+  },
+  {
+   "kind": "text",
+   "en": "-0.12% to 0.14%",
+   "tr": "-0.12% 至 0.14%"
+  },
+  {
+   "kind": "text",
+   "en": "9 of 16",
+   "tr": "16 个中有 9 个"
+  },
+  {
+   "kind": "text",
+   "en": "British pound",
+   "tr": "英镑"
+  },
+  {
+   "kind": "text",
+   "en": "-0.08% to 0.18%",
+   "tr": "-0.08% 至 0.18%"
+  },
+  {
+   "kind": "text",
+   "en": "16 of 16",
+   "tr": "16 个中有 16 个"
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node.",
+   "tr": "来源：The Economic Node。"
+  },
+  {
+   "kind": "text",
+   "en": "Chart notes in full",
+   "tr": "图表说明（完整版）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>The dollar is far ahead of the other four.</b> 2.57% means that, for amounts under $10,000, about 2.6 in every 100 landed on a round dollar figure more than luck would put there. (The dollar's figure is 2.7% for 2020 to 2026 and 2.57% for these later years.) All five currencies are shown for 2023 to November 2026, the years in which each can be measured; in them the dollar's figure is about 13 times the euro's. The other currencies are measured after setting aside amounts that are round in dollars or bitcoin, which can move their figures up or down. The yuan's 0.15% is not a pattern we could pick out (3 of its 16 invented exchange rates gave as much); the euro's 0.19% is the only one that stands out against its invented exchange rates, and only a little. A value at or below zero means no extra was found. The table also gives the whole period, 2020 to 2026.",
+   "tr": "<b>美元远远领先于其他四种。</b>2.57% 的意思是：在每 100 笔低于 10,000 美元的金额中，落在美元整额上的笔数比单凭偶然会出现的笔数约多 2.6 笔。（美元的数字在 2020 年至 2026 年为 2.7%，在这些较晚的年份为 2.57%。）这里列出了五种货币在 2023 年至 2026 年 11 月的结果；在这段时期内，五种货币的整额现象都可以衡量。在这段时期内，美元的额外占比约为欧元的 13 倍。其他货币是在剔除美元整额或比特币整额的金额之后衡量的，这可能使它们的数字上升或下降。人民币的 0.15% 不是我们能辨认出的规律（用其 16 个虚构汇率得出的结果中，有 3 个达到或超过该值）；欧元的 0.19% 是唯一在虚构汇率面前突出的，而且只是略为突出。等于或低于零的值表示没有发现多出来的部分。表中还给出了 2020 年至 2026 年的整个时期。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Round-dollar bitcoin amounts are mostly small ones.</b> Each bar is how many more amounts than luck would give were at round dollar figures in that size range, as a share of all the amounts we counted in it. The rate is highest under $3,000; between $3,000 and $10,000 it is 38% of that rate and between $10,000 and $30,000 42%; above $30,000 it is close to zero. Of the whole extra count, 97% is in the smallest range. The 0.04 from $30,000 up is a rate within that range, not a count of large round amounts.",
+   "tr": "<b>美元整额的比特币金额多为小额。</b>每根条表示：在该金额档内，落在美元整额上的笔数比偶然预期多出多少，再除以该档内统计的全部金额笔数。该比率在低于 3,000 美元的金额档内最高；3,000 至 10,000 美元档和 10,000 至 30,000 美元档的比率，分别是最低金额档比率的 38% 和 42%；超过 30,000 美元时则接近零。把各档比偶然预期多出的金额个数加总，其中 97% 来自最低金额档。30,000 美元及以上一档的 0.04 是以该档内统计的全部金额为分母算出的比率，不是大额整额金额的个数。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Round dollar amounts beat luck in every year.</b> Each dot is one year's share of amounts that were round beyond what luck would give. The dollar's ran between 1.9% and 3.2% in every year from 2020 to 2026, with a dip in 2024. These are amounts under $10,000. The euro's 2023 to 2026 values stayed below half a percent; its 2020 to 2022 values, drawn hollow, can't be read, because our method leaves a known artifact for the euro in those years. 2026 runs to November 30.",
+   "tr": "<b>美元整额每年都多于偶然预期。</b>每个点是某一年中超出偶然预期的整额金额的占比。美元的数字在 2020 年至 2026 年的每一年都在 1.9% 至 3.2% 之间，2024 年有一次回落。这些是低于 10,000 美元的金额。欧元 2023 年至 2026 年的值保持在百分之零点五以下；它 2020 至 2022 年的值以空心点绘出，不能解读，因为所用方法在这些年份的欧元结果中会留下已知的伪象。2026 年截至 11 月 30 日。"
+  },
+  {
+   "kind": "text",
+   "en": "What it means, in full",
+   "tr": "这意味着什么（完整版）"
+  },
+  {
+   "kind": "text",
+   "en": "Which money people count in is the unit-of-account question at the heart of monetary economics. Bitcoin's public record lets us look for clues to which national units some amounts may have been set in, without knowing anyone's identity. Bitcoin is used around the world. Yet when its amounts are round in a national currency, it is mostly the dollar, and mostly in small amounts. That fits some amounts being set in dollars, whether by the sender or by the software. The record can't tell which.",
+   "tr": "人们用哪种货币来表示金额，是货币经济学核心的记账单位问题。比特币的公开记录让我们可以寻找线索，看一些金额可能是以哪些国家货币的单位设定的，而无需知道任何人的身份。比特币在世界各地都有人使用。然而，当它的金额按某种国家货币计为整额时，多半是美元，而且多半是小额。这与一些金额以美元设定相符，无论是发送者设定的，还是软件设定的。记录无法分辨是哪一种。"
+  },
+  {
+   "kind": "text",
+   "en": "Small amounts are not necessarily spending: they include change, withdrawals and transfers between someone's own wallets. The near absence of a dollar pattern above <span data-ten-own>$30,000</span> does not show what unit those amounts were set in. <a href=\"/research/does-anyone-price-in-bitcoin/\">Our earlier study</a> overlaps with this one on the dollar measure. It found large amounts leaning to bitcoin's own round units. The euro is the only other currency with a pattern of its own, and a small one.",
+   "tr": "小额金额不一定对应实际支出，其中还包括找零、提款和某人自己钱包之间的转账。在超过 <span data-ten-own>30,000 美元</span> 的金额中，几乎没有美元规律，这并不说明这些金额是以什么单位设定的。<a href=\"/research/does-anyone-price-in-bitcoin/\">我们早先的研究</a>在美元测量上与本研究有重叠。它发现大额金额更常在以比特币为单位时呈整额。欧元是唯一另有自身规律的货币，而且幅度较小。"
+  },
+  {
+   "kind": "text",
+   "en": "The dollar's lead may partly reflect software rather than people. Many wallets (apps that hold and send bitcoin) and exchanges show balances in dollars by default, and payment services convert dollar invoices into bitcoin. So a round dollar amount may reflect the tool's default currency rather than the sender's. Large services can also produce many amounts of the same kind. Change, fee deductions, batching and exchange withdrawal rules can shift which amounts appear, in directions the data don't show. We did not separate such services out. Fee levels and the mix of transactions may also differ between wallet eras; we did not test that either.",
+   "tr": "美元的领先可能部分反映的是软件，而不是人。许多钱包（用来存放和发送比特币的应用）和交易所默认以美元显示余额，支付服务也会把美元账单换算成比特币。所以，一笔按美元计为整额的金额，可能反映的是工具默认采用的货币单位，而不是发送者惯用的货币单位。大型服务也可能产生大量同类金额。找零、手续费扣除、批量处理和交易所的提款规则，可能改变出现哪些金额，其方向数据并未显示。我们没有把这类服务分离出来。在钱包演变的不同阶段，手续费水平和交易构成也可能不同；这一点我们也没有检验。"
+  },
+  {
+   "kind": "text",
+   "en": "Telling these apart would take a comparison of amounts from wallets with different default currencies, and even then their users and services would differ along with the defaults. The record alone doesn't show which wallet made an amount. So one question stays open: how much of the dollar's lead comes from the dollar's role in the world, and how much from software that defaults to dollars.",
+   "tr": "要区分这些，需要比较来自默认货币不同的钱包的金额，而即使如此，它们的用户和服务也会随默认设置一起不同。仅凭记录无法看出某笔金额出自哪个钱包。所以有一个问题仍然悬而未决：美元的领先中，有多少来自美元在世界上的地位，有多少来自默认使用美元的软件。"
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding",
+   "tr": "我们的认识有何改变"
+  },
+  {
+   "kind": "text",
+   "en": "We expected the dollar to lead. The size of its lead went further than we thought: the dollar's excess was about 13 times the euro's in 2023 to 2026, and no yen, pound or yuan pattern was detected. While exploring a 1-in-100 sample, the euro first looked large. Much of that turned out to be a quirk of our method, which we corrected. A stricter version of the measure then put the recent euro within what chance would produce. On the 99% of the data outside the discovery sample, with the rule fixed before we looked, the euro in 2023 to 2026 does stand out from its invented rates, but only slightly. The stricter version was not rerun there.",
+   "tr": "我们预期美元会领先。美元领先的幅度比我们预期的更大：2023 年至 2026 年美元的额外占比约为欧元的 13 倍，而日元、英镑和人民币都没有检测到规律。在探索 1/100 样本时，欧元整额的额外占比起初看起来很大。后来发现，表面信号有很大一部分是由我们的方法造成的，我们已校正了这一点。随后，用该指标的一个更严格版本计算时，欧元近期的整额结果落在偶然可能产生的范围内。在探索样本之外的 99% 数据上，按查看数据前就已固定的规则衡量，2023 年至 2026 年的欧元整额结果确实比用虚构汇率得出的结果更突出，但只是略为突出。更严格的版本没有在那里重新运行。"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, timestamped protocol and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">研究材料、代码和数据</span><span class=\"ld\">数据、代码、加盖时间戳的方案、每项审查及我们的回应，以及如何引用本研究。</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "研究材料、代码和数据"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "研究材料、代码和数据"
+  },
+  {
+   "kind": "text",
+   "en": "Check this claim",
+   "tr": "核查这一结论"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the plan",
+   "tr": "方案在比特币上的时间戳"
+  },
+  {
+   "kind": "text",
+   "en": "Plan fingerprint (SHA-256)",
+   "tr": "方案指纹（SHA-256）"
+  },
+  {
+   "kind": "text",
+   "en": "The plan, in full",
+   "tr": "完整方案"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#protocol\">Protocol and proofs</a> · <a href=\"/methods/timestamps/\">Timestamp record</a>",
+   "tr": "<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#protocol\">方案和证明</a> · <a href=\"/methods/timestamps/\">时间戳记录</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data read from the blockchain on",
+   "tr": "数据读取自区块链的日期"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks read",
+   "tr": "读取的区块"
+  },
+  {
+   "kind": "text",
+   "en": "The data and code",
+   "tr": "数据与代码"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">Data files</a> · <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">Code</a>",
+   "tr": "<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">数据文件</a> · <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">代码</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "版本"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "发布日期"
+  },
+  {
+   "kind": "text",
+   "en": "Last revised",
+   "tr": "最近修订"
+  },
+  {
+   "kind": "text",
+   "en": "Changes since publication",
+   "tr": "发布后的更改"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"#revisions\">What changed</a>",
+   "tr": "<a href=\"#revisions\">更改了什么</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data and code",
+   "tr": "数据和代码"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">daily aggregates</a> of Bitcoin amounts, 2020 to November 2026: for each day, currency or invented rate, and size bin, the near and expected counts at round amounts and the number of eligible outputs. No transactions, amounts or addresses.",
+   "tr": "<b>数据（CC0）：</b>2020 年至 2026 年 11 月比特币金额的<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#data\">每日汇总数据</a>：每天、每种货币或虚构汇率、每个金额档，整额金额处的近区间和预期计数，以及符合条件的输出数量。不含任何交易、金额或地址。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">the frozen analysis script</a> (study006.py SHA-256 <code>2fec6e73…6aa7</code>), the rebuild script for every table and chart, and the exporter that wrote the daily aggregates and checked they reproduce the run (example paths replaced). The collector that reads the blockchain is published with our extraction code (below); its SHA-256 is in the protocol manifest.",
+   "tr": "<b>代码（MIT）：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#code\">冻结的分析脚本</a>（study006.py SHA-256 <code>2fec6e73…6aa7</code>）、重建每张表和每张图的脚本，以及写出每日汇总数据并检查其能重现该次运行的导出程序（示例路径已替换）。读取区块链的采集程序随我们的提取代码一起公布（见下文）；其 SHA-256 在方案清单中。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>To rerun it:</b> download the study's files, then <code>python3 -I code/rebuild.py out</code> (Python 3, standard library only). It runs the frozen analysis on the daily aggregates and redraws every table and chart.",
+   "tr": "<b>重新运行：</b>下载本研究的文件，然后运行 <code>python3 -I code/rebuild.py out</code>（Python 3，仅用标准库）。它会在每日汇总数据上运行冻结的分析，并重新绘制每张表和每张图。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Exploratory checks:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#exploratory\">the post-run checks, with their script, the day list and results</a>; none can change the research outcome.",
+   "tr": "<b>探索性检验：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#exploratory\">运行后的检验，附脚本、日期清单和结果</a>；这些检验都不能改变研究结果。"
+  },
+  {
+   "kind": "text",
+   "en": "What was set in advance",
+   "tr": "事先确定了什么"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> P006 (SHA-256 <code>f6404f07…0d32</code>), frozen in the manifest of December 10, 2026 (SHA-256 <code>5b4e2a73…0cb3</code>), with its OpenTimestamps proof, in <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#protocol\">the protocol folder</a>. The proof is attested in Bitcoin block 979,624, about three hours before the single confirmation run.",
+   "tr": "<b>方案：</b>P006（SHA-256 <code>f6404f07…0d32</code>），冻结在2026年12月10日的清单中（SHA-256 <code>5b4e2a73…0cb3</code>），附 OpenTimestamps 证明，位于<a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#protocol\">方案文件夹</a>中。该证明以比特币区块 979,624 为时间戳凭据，比唯一一次确认运行早约三小时。"
+  },
+  {
+   "kind": "text",
+   "en": "How this was checked",
+   "tr": "核查方式"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration on a 1-in-100 sample, with two outside AI review rounds and synthetic tests",
+   "tr": "在 1/100 样本上探索，经过两轮外部 AI 审查和合成测试"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 10, 2026)",
+   "tr": "已完成（2026年12月10日）"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol P006 frozen and timestamped on Bitcoin before the confirmation data were read",
+   "tr": "方案 P006 在读取确认数据之前已冻结，并在比特币上加盖时间戳"
+  },
+  {
+   "kind": "text",
+   "en": "Done (Bitcoin block 979,624)",
+   "tr": "已完成（比特币区块 979,624）"
+  },
+  {
+   "kind": "text",
+   "en": "Confirmation run on the 99% outside the discovery sample, once, as frozen (two wording clarifications recorded above)",
+   "tr": "在探索样本之外的 99% 数据上运行确认，只运行一次，按冻结时的原样（两处措辞澄清记录在上文）"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026): confirmed",
+   "tr": "已完成（2026年12月11日）：已确认"
+  },
+  {
+   "kind": "text",
+   "en": "Rebuild of tables, charts and tests from the published daily aggregates (not of the extraction from the blockchain)",
+   "tr": "根据公布的每日汇总数据重建表、图和检验（不包括从区块链的提取）"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026): exact",
+   "tr": "已完成（2026年12月11日）：完全一致"
+  },
+  {
+   "kind": "text",
+   "en": "Technical-artefact review",
+   "tr": "技术材料审查"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026)",
+   "tr": "已完成（2026年12月11日）"
+  },
+  {
+   "kind": "text",
+   "en": "AI red team",
+   "tr": "AI 红队"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026)",
+   "tr": "已完成（2026年12月11日）"
+  },
+  {
+   "kind": "text",
+   "en": "Prior work read and compared",
+   "tr": "已阅读并比较已有研究"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026)",
+   "tr": "已完成（2026年12月11日）"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review, methods and editorial (AI review, not peer review)",
+   "tr": "外部 AI 审查，方法与编辑（AI 审查，不是同行评审）"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11, 2026): methods and editorial, round 1, every finding answered",
+   "tr": "已完成（2026年12月11日）：方法与编辑，第 1 轮，每条审查意见均已回应"
+  },
+  {
+   "kind": "text",
+   "en": "Editor's approval to publish",
+   "tr": "编辑批准发布"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 14, 2026)",
+   "tr": "已完成（2026年12月14日）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>审查：</b><a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/materials/#reviews\">每一项审查，均未经编辑，并附有我们的回应</a>。"
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "使用的指标"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "共享定义，在我们的<a href=\"/methods/measures/\">指标页面</a>上与使用它们的每项研究一同列出。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#round-currency-net-masked\">Round in a currency, net of chance (mask-aware)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#round-currency-net-masked\">按某种货币计为整额，扣除偶然因素（考虑屏蔽）</a> <span class=\"muted\">（版本 1）</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#round-amount-size-bin-usd\">Size bin of a round amount (dollars)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#round-amount-size-bin-usd\">整额金额的金额档（美元）</a> <span class=\"muted\">（版本 1）</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "独立副本"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "发布时，页面、数据和代码会保存到独立的公共存档中，即使本站不可用，它们也仍可获取。"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/which-currencies-do-bitcoin-amounts-round-to/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/which-currencies-do-bitcoin-amounts-round-to/\">本页，存于 Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.1.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/which-currencies-do-bitcoin-amounts-round-to/v1/which-currencies-do-bitcoin-amounts-round-to-v1.1.zip\">数据下载，存于 Internet Archive</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">代码和数据仓库，存于 Software Heritage</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "修订记录"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "本研究发布后的每一处改动，附原因及是否影响结论。我们所有研究的更正都列在<a href=\"/corrections/\">更正页面</a>上。"
+  }
+ ]
+}

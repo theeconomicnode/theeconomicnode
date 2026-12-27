@@ -1,0 +1,193 @@
+{
+ "page": "/questions/",
+ "lang": "de",
+ "translation_sha256": "7f53ef7742330c5705d791ff54b21283ae41a8456bedad612872a749c3271b07",
+ "source_sha256": "32ccbc7690468288cc8e46a2613d4032c3e742daf1d34dbee7ba61a2a0cc60eb",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-25",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 58603,
+ "tokens_in": 14020,
+ "tokens_out": 8074,
+ "cost_usd": 0.0544,
+ "usage": {
+  "prompt_tokens": 14020,
+  "completion_tokens": 8074,
+  "total_tokens": 22094,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6272,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The German translation leaves some measurements and limitations open to misreading, and several questions do not preserve the English meaning clearly enough to stand on their own.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Preisen Menschen … in BTC oder Dollar?” can read as “Do people praise …?” rather than asking which unit they use to set prices.",
+   "fix": "<a href=\"/questions/priced-in-bitcoin/\">Setzen Menschen, die Bitcoin nutzen, ihre Preise in BTC oder in Dollar fest?</a>"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 12,
+   "problem": "At its first use on the page, “ausgegeben” has no gloss. On its own, the question reads as being about purchases rather than bitcoin moving on the blockchain.",
+   "fix": "<a href=\"/questions/bitcoin-spent-less/\">Wird Bitcoin weniger ausgegeben (auf der Blockchain weiterbewegt, nicht unbedingt als Zahlung) als früher?</a>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Kleine Coins” is the first use of “Coins” on the page but does not explain that these are separate pieces of bitcoin, not currencies or whole bitcoin units. “Des gesamten vorhandenen Bitcoin” also leaves the denominator unclear: it is the total amount of bitcoin in existence, not a count of coins.",
+   "fix": "Kleine Coins (einzelne Stücke von Bitcoin) wurden zuletzt etwas häufiger ausgegeben als gleich alte kleine Coins in den Jahren 2013 bis 2016. Pro Jahr wurde jedoch ein kleinerer Anteil der insgesamt vorhandenen Bitcoin-Menge ausgegeben als 2016 bis 2017."
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 17,
+   "problem": "“Coins ab 100” does not say that 100 is the amount of bitcoin in each qualifying coin. “Über zwölf Jahre” can also be read as “more than twelve years,” rather than a period of twelve years.",
+   "fix": "Über einen Zeitraum von zwölf Jahren wurde Bitcoin in Coins mit mindestens 100 BTC etwa 39-mal so oft ausgegeben wie Bitcoin in den kleinsten Coins. Der Abstand ist zuletzt kleiner geworden. Große Coins bewegten sich weiterhin schneller."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Je Platzeinheit” does not identify the space being measured: the fee is per unit of space taken up in a Bitcoin block, not per transaction or per block.",
+   "fix": "Von 2016 bis 2024 war die typische Gebühr pro Einheit des belegten Platzes im Block höher, wenn Bitcoin weniger Blöcke (Bündel von Transaktionen) erzeugte. Warum, konnten wir nicht klären."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“Über 235 Perioden fanden wir im Durchschnitt keine Verlangsamung” leaves it unclear whether 235 is the exact count and makes “im Durchschnitt” sound as though it qualifies how often the researchers found a slowdown. The finding concerns the average size of the slowdown across exactly 235 periods.",
+   "fix": "Bei der Auswertung von 235 solchen Zeiträumen fanden wir keine Verlangsamung, die im Durchschnitt groß genug gewesen wäre, um ins Gewicht zu fallen."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Das ließ meist nach” says that the pattern usually weakened. The English says that the pattern largely faded, which is about the extent of the change, not how often it occurred.",
+   "fix": "Diese Häufung ging später weitgehend zurück."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“2,7 von je 100 mehr runde Dollarbeträge” obscures that 2.7 is the excess count per 100 amounts, not the total count of round-dollar amounts. “Nahe gelegene Beträge” also fails to make clear that the comparison is with values numerically close to the round dollar amounts.",
+   "fix": "Von 2020 bis November 2026 gab es bei Bitcoin-Beträgen unter 10.000 US-Dollar je 100 Beträge etwa 2,7 runde Dollarbeträge mehr, als anhand der Häufigkeit von Beträgen knapp unter oder über den runden Dollarwerten zu erwarten gewesen wären. Bei Euro, Yen, Pfund und Yuan war dieser Unterschied deutlich kleiner. Das ist keine Rangfolge der Nutzung."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 36,
+   "problem": "“Nutzen größere Bitcoin-Coins häufiger Multisig?” leaves the key term unexplained in a standalone question and makes the coins sound like users rather than the things subject to a multiple-key requirement.",
+   "fix": "<a href=\"/questions/multisig-by-coin-size/\">Sind bei größeren Bitcoin-Coins häufiger mehrere Schlüssel nötig, um sie freizugeben?</a>"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Es zeigt keine Sicherheit” can be read as a negative result about security. The English says the measurement does not tell the reader how secure the coins are.",
+   "fix": "Daraus lässt sich nicht ablesen, wie sicher die Coins sind."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“Des gesamten Bitcoin” does not clearly name the total bitcoin supply as the denominator. “Wo Gebühren zugeordnet wurden” also obscures the distinction between the coins to which fees were assigned and the people who paid them.",
+   "fix": "2025 wurden Coins unter 0,01 Bitcoin etwa 57 % der Bitcoin-Gebühren zugeordnet, obwohl diese Coins in jenem Jahr weniger als ein halbes Prozent der insgesamt vorhandenen Bitcoin-Menge ausmachten. Das zeigt, welchen Coins die Gebühren zugeordnet wurden, nicht, wer sie zahlte."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“Der günstigste Zeitpunkt” can mean the most convenient or opportune time. The English asks specifically when sending bitcoin costs the least.",
+   "fix": "<span>Wann kostet es am wenigsten, Bitcoin zu senden?</span><span class=\"qst qst-in-progress\">Test läuft</span>"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Wenn sich ein altes Bitcoin-Wallet bewegt” sounds as if the wallet itself moves. The question is about whether moving bitcoin out of an old wallet indicates a sale.",
+   "fix": "<span>Bedeutet ein Transfer aus einem alten Bitcoin-Wallet, dass jemand verkauft?</span><span class=\"qst qst-in-progress\">Test läuft</span>"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“Nach dem Halving” leaves a standalone German question dependent on an untranslated Bitcoin term without saying what is halved.",
+   "fix": "<span>Können Gebühren nach der Halbierung der Menge an neu ausgegebenem Bitcoin pro Block die Sicherheit von Bitcoin finanzieren?</span><span class=\"qst qst-planned\">Geplant</span>"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Steigt der Bitcoin-Preis, und …” can ask about a current price rise and joins the two questions with “and.” The English asks about a future rise and uses “or.”",
+   "fix": "<span>Wird der Bitcoin-Preis steigen, oder ist Bitcoin eine gute Geldanlage?</span><span class=\"qst qst-out-of-scope\">Das untersuchen wir nicht</span>"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F2": "rejected: the question text follows the English \"spent\"; the gloss for \"ausgegeben\" sits on the answer page; wording preference",
+  "F3": "rejected: meaning preserved; the question page glosses coin; \"des gesamten vorhandenen Bitcoin\" follows the English \"all existing bitcoin\"",
+  "F5": "rejected: \"je Platzeinheit\" follows the English \"per unit of space\"; meaning preserved",
+  "F8": "rejected: the sentence follows the English \"about 2.7 more in every 100 were round dollar figures than nearby amounts would give\"; numbers unchanged; meaning preserved",
+  "F9": "rejected: \"Nutzen ... Multisig\" follows the English \"use multisig\"; the glossary keeps Multisig; wording preference",
+  "F11": "rejected: \"des gesamten Bitcoin\" follows the English \"all bitcoin\"; \"wo Gebühren zugeordnet wurden\" keeps the English \"where fees were assigned\"; meaning preserved",
+  "F12": "rejected: \"der günstigste Zeitpunkt\" is the plain German for \"the cheapest time\"; meaning preserved",
+  "F13": "rejected: \"wenn sich ein altes Bitcoin-Wallet bewegt\" follows the English \"when an old Bitcoin wallet moves\"; meaning preserved",
+  "F14": "rejected: \"nach dem Halving\" keeps the English \"after the halving\"; Halving is explained on the linked pages; wording preference",
+  "F1": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F15": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "6f891bce132abc9c9a890409c32631316a24e370a32a620b7d1fe1538b2ec8e7",
+   "date": "2026-12-25",
+   "segments": 2,
+   "delta": [
+    17,
+    37
+   ],
+   "reason": "Reworded big-coins and multisig cards (PR 1194)"
+  },
+  {
+   "from_translation_sha256": "5a4a8226e5d848c7234b098e33c750a545065439c37f89839e27781bc8fc1e79",
+   "date": "2026-12-25",
+   "segments": 6,
+   "delta": [
+    8,
+    17,
+    25,
+    29,
+    37,
+    50
+   ],
+   "reason": "fix review findings (number/hedge/claim)"
+  },
+  {
+   "from_translation_sha256": "3f919d61136f3145a93ca2752f913a9ba44693bbf0463e4ddc277e3cd02a63cf",
+   "date": "2026-12-26",
+   "segments": 2,
+   "delta": [
+    51,
+    52
+   ],
+   "reason": "two new We do not study this entries (Fed rates, price targets)"
+  }
+ ]
+}

@@ -1,41 +1,51 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-bank-people-stopped-waiting",
- "post_sha256": "71cf34d66926722c2f1972e34169713b1ed40468ceeed657a2d96669e35ce254",
+ "post_sha256": "55c3a6dfb00a5034844e85bbe1b1905e997fcc139b1f31cb9eeaa522723c325e",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-23",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
+ "source_sha256": "5ad8d09b110559d76054d3b9de81caec543e5bd43fac149a9e0cd6288ab114cc",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0419,
+ "reviewed_with": 2,
+ "cost_usd": 0.0266,
  "usage": {
-  "prompt_tokens": 25018,
-  "completion_tokens": 3381,
-  "total_tokens": 28399,
+  "prompt_tokens": 26198,
+  "completion_tokens": 5410,
+  "total_tokens": 31608,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
+   "cached_tokens": 9478,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3146,
+   "reasoning_tokens": 4683,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The finding and caveat match the study. The opening misses the required comparison or expectation and turn.",
+ "verdict": "The finding and its people-versus-coins limit are supported. The comparison needs dates, and the card uses a measure the house rules exclude from a first part.",
  "findings": [
   {
    "id": "F1",
-   "severity": "minor",
-   "rule": 0,
-   "where": "Bluesky part 1; Nostr part 1; X part 1",
-   "problem": "The post opens directly with the finding, “Bitcoin that had just arrived used to be moved again about an hour later unusually often,” rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Picture parcels leaving a warehouse: a pattern in their shipping dates fades. Bitcoin that had just arrived used to be moved again about an hour later unusually often. That has faded. Bitcoin’s record cannot show that anyone stopped waiting an hour."
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“used to be moved again” and “That has faded” do not name the periods being compared.",
+   "fix": "Replace the post text with: “In 2015, bitcoin was moved again about an hour after arriving unusually often. By 2025, that pattern had mostly faded. Bitcoin’s record shows bitcoin moving, not people or their reasons.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 image alt",
+   "problem": "“how many extra for every 100 expected” uses the excluded per-100-expected formulation.",
+   "fix": "Replace the chart with a picture card: “In 2015–18, coins about an hour old were spent unusually often. By 2022–25, the pattern had mostly faded. Coins, not people.” Keep the study source."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The rendered card’s labels, scale and source line cannot be checked from the alt text alone."
+ ],
  "responses": {}
 }

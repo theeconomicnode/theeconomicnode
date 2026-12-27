@@ -1,0 +1,145 @@
+{
+ "page": "/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/",
+ "lang": "de",
+ "translation_sha256": "d4c8345e8ef17a5f76f46651d2da5d4cf1d6121d1e26687de06c1c40a6f851ed",
+ "source_sha256": "f140161e451a74162a420023af60eecd0a9092f447fbb5a4baa2c3fe312099db",
+ "round": 4,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 64044,
+ "tokens_in": 15211,
+ "tokens_out": 6622,
+ "cost_usd": 0.0966,
+ "usage": {
+  "prompt_tokens": 15211,
+  "completion_tokens": 6622,
+  "total_tokens": 21833,
+  "prompt_tokens_details": {
+   "cached_tokens": 10691,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5329,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The description drops a limitation and no longer identifies Bitcoin or the difficulty reset on its own. Several passages also need to distinguish more clearly between what was measured, what was compared and what was not checked.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Miner” omits Bitcoin, and “die nächste Anpassung zu erleichtern” can mean making an unspecified adjustment easier to carry out, rather than aiming for a lower difficulty at the next reset. The description must make sense on its own.",
+   "fix": "Kein Beleg dafür, dass Bitcoin-Miner von 2009 bis 2026 die Blockfolge verlangsamten oder Zeitstempel verschoben, um bei der nächsten Anpassung eine niedrigere Schwierigkeit für die Erzeugung neuer Blöcke zu erreichen"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Kleine Effekte bleiben möglich” drops “or isolated,” which is a separate limitation: an effect need not be small to occur only in isolated cases.",
+   "fix": "Kleine oder nur vereinzelt auftretende Effekte lassen sich nicht ausschließen."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 72,
+   "problem": "“Wird an … gemessen, nicht auf die wahre Zeit” breaks the grammatical contrast and obscures that actual clock time was not the comparison reference.",
+   "fix": "„Später als erwartet“ wird anhand zeitlich benachbarter aufgezeichneter Zeitangaben bestimmt, nicht anhand der tatsächlichen Uhrzeit."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 95,
+   "problem": "“Unterscheiden sich einzelne Mining-Pools … darin” makes this a question about whether pools differ from one another. The English asks whether individual pools show timing differences around the reset that the network-wide average masks, without specifying a between-pool comparison.",
+   "fix": "Gibt es bei einzelnen Mining-Pools rund um die zweiwöchentliche Schwierigkeitsanpassung Abweichungen beim zeitlichen Ablauf der Blockerzeugung oder bei den gesetzten Zeitstempeln, die im Mittel für das gesamte Netzwerk nicht sichtbar sind?"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 121,
+   "problem": "In “Schwierigkeitszeiträume e = Höhe ÷ 2.016,” the bare “Höhe” can be read as the difficulty level. The input is the block height.",
+   "fix": "Schwierigkeitszeiträume e = Blockhöhe ÷ 2.016"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 121,
+   "problem": "“Näherungswert” can present S as an approximate estimate of the actual clock shift. The English calls it a proxy: an indirect measure whose response to a clock shift is not necessarily one-to-one.",
+   "fix": "S ist ein indirektes Maß in Sekunden, keine Messung einer tatsächlichen Verschiebung der Uhrzeit"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 121,
+   "problem": "In “Zielwerten der Schwierigkeit in den Block-Headern …, die wir nicht geprüft haben,” the relative clause can attach to “Block-Headern.” The unchecked items were the encoded target values, not the headers whose timestamps the study used.",
+   "fix": "Das Verhältnis wird anhand der Zeitstempel in den Block-Headern und der Konsensregel berechnet. Es wird nicht den Zielwerten in den Block-Headern entnommen; diese Zielwerte haben wir nicht geprüft."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 228,
+   "problem": "“Die Blöcke folgten langsamer aufeinander und ihre Zeitstempel lagen später als erwartet” can read on its own as a blanket statement about the blocks and their timestamps. The English headline compares the sizes of two measured departures with what would matter.",
+   "fix": "Bei Bitcoin blieben die Verlangsamung der Blockfolge und die Abweichung hin zu späteren Zeitstempeln jeweils weit unter der Schwelle für einen bedeutsamen Unterschied."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 273,
+   "problem": "After “die Dauer des letzten Tages mit dem Trend … verglichen,” the word “davon” does not say whether the mid-period deviation is subtracted from the duration, the trend or the difference between them. It must be subtracted from the last-day deviation.",
+   "fix": "Im Test wird zunächst die Abweichung der Dauer des letzten Tages vom Trend der fünf Tage davor bestimmt. Von dieser Abweichung wird die auf dieselbe Weise ermittelte Abweichung aus der Mitte des Zeitraums abgezogen. Das Testergebnis beträgt +1,6 %."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 284,
+   "problem": "“Einzelfall” can suggest an isolated exception, rather than one case examined. “Sagt nichts über andere Märkte aus” also loses the explicit distinction between examining one case and having evidence about other markets.",
+   "fix": "Das ist ein einzelner untersuchter Fall, kein Beleg für Aussagen über andere Märkte."
+  },
+  {
+   "id": "F1@r1@r2@r3",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Gemeinsam bremsen” leaves the object unstated. In the standalone title, it is unclear whether the miners would slow their own operations or slow Bitcoin down.",
+   "fix": "Bitcoins Miner könnten gemeinsam das Bitcoin-Netzwerk verlangsamen. Haben sie das getan?"
+  }
+ ],
+ "could_not_verify": [
+  "Segment 274: “the earlier half” does not explicitly identify what makes that half earlier. The interleaved split in segment 121 supports a reading based on the order of analysis, not a simple chronological split, but the English does not explicitly say “the half explored first.”"
+ ],
+ "responses": {
+  "F1@r1@r2@r3": "rejected: the English title has the same open object (\"slow it down together\"), and the fix would exceed the 62-character title limit."
+ },
+ "scope_segments": [
+  2,
+  25,
+  72,
+  95,
+  101,
+  121,
+  152,
+  208,
+  226,
+  228,
+  273,
+  274,
+  283,
+  284
+ ],
+ "carried_over": [
+  {
+   "from_translation_sha256": "d79ff1b2c33c040a410f9a52dfc3404d8404f27ba527b060e50f7437539d1915",
+   "date": "2026-12-23",
+   "segments": 2,
+   "delta": [
+    27,
+    33
+   ],
+   "reason": "Chart alt text corrected: 1.4% is an average, not a limit on each period"
+  }
+ ]
+}

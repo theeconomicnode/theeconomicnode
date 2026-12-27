@@ -1,53 +1,51 @@
 {
  "post": "2026-12-21-bitcoins-six-confirmation-bunching-shrank-to-a-seventh-narrated",
- "post_sha256": "7609bb4566fe1066e804019fd0a8253c4197d77faa940c01710666815cc6ce12",
+ "post_sha256": "74fc5ec280e2e89fdbdee917299db16efeb5dcca72cf619516b5822bd67d31c8",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-21",
+ "date": "2026-12-24",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "c45b23cc7955052f76e7d26e28279af7be9e5a1230f15fb5b6006de4c869e1d4",
+ "source_sha256": "66836a913fb9afd71c057fca81ce749740431f001b34038ebf174c21d7fe0c2c",
  "source_sent": true,
  "reviewed_with": 1,
- "cost_usd": 0.0437,
+ "cost_usd": 0.0337,
  "usage": {
-  "prompt_tokens": 25165,
-  "completion_tokens": 3702,
-  "total_tokens": 28867,
+  "prompt_tokens": 24862,
+  "completion_tokens": 1776,
+  "total_tokens": 26638,
   "prompt_tokens_details": {
-   "cached_tokens": 8999,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3310,
+   "reasoning_tokens": 1450,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The research summary preserves the finding and its main limits. The video alt text should describe the chart, and the description repeats a caveat.",
+ "verdict": "The description’s finding and caveat match the study. The title needs context, and the opening does not use the requested comparison or expectation.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 5,
-   "where": "YouTube video alt text",
-   "problem": "The alt text mentions “the study's key chart” but does not say what the chart shows or give its period.",
-   "fix": "Add: “Bar chart by year, 2015 to 2025: how much more often coins on Bitcoin were spent at about an hour old than nearby ages predict.”"
+   "rule": 8,
+   "where": "YouTube video title",
+   "problem": "“After an hour” does not say what starts the hour, so the question does not fully stand alone.",
+   "fix": "Were Bitcoin coins spent more often about an hour after arriving than just before or after?"
   },
   {
    "id": "F2",
    "severity": "minor",
    "rule": 0,
    "where": "YouTube part 1",
-   "problem": "“Bitcoin's record cannot show whether anyone did: it shows coins, not people” repeats the following limit paragraph.",
-   "fix": "Change the sentence to: “No rule of Bitcoin ever required it.”"
+   "problem": "“From 2015 to 2018” opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Add before the finding: “Picture parcels leaving a warehouse. For years, more leave three days after they arrive than after two days or four.”"
   }
  ],
  "could_not_verify": [
-  "Whether the video contains the stated narration, subtitles, chapters and chart, or retains the chart’s source, units, date range and caption; the video was not supplied.",
-  "Whether Phonon is an open-source text-to-speech model or a human editor approved every word of the narration.",
-  "Whether the full study is available in the podcast."
+  "Whether the video shows the key chart with its source, units, period and caption, and whether the narration uses only the study’s words; the video itself was not provided."
  ],
  "responses": {}
 }

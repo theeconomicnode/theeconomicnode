@@ -1,0 +1,148 @@
+{
+ "page": "/methods/notes/how-to-reproduce-a-study/",
+ "lang": "hi",
+ "translation_sha256": "83f6a78aa48690b55515af8981976642c5dc37bbb0e5fed631a7cc35e14e8234",
+ "source_sha256": "9578c9ee4de568df784f629349dba0fe7c3c2a4b3ef41a25bb9a2a3134976a39",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 76245,
+ "tokens_in": 15884,
+ "tokens_out": 4873,
+ "cost_usd": 0.0805,
+ "usage": {
+  "prompt_tokens": 15884,
+  "completion_tokens": 4873,
+  "total_tokens": 20757,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3703,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to preserve the exact-match claim, keep the weekly detection claim conditional, and correct several references and instructions before publication as a labelled translation.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“हमारी प्रतियों जैसी ही” can mean that the copies look alike. The English says the script checks whether the copies are identical.",
+   "fix": "फिर वह आपके कंप्यूटर पर बारहों को दोबारा बनाती है और बताती है कि आपकी प्रतियाँ हमारी प्रतियों से हूबहू मेल खाती हैं या नहीं।"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“bitcoin में आँका जाता है” asks whether something is valued in bitcoin, not whether its price is set in bitcoin.",
+   "fix": "Replace the bracketed title translation with “[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]”."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“bitcoin में आँका जाता है” changes the cited study's question from what currency prices are set in to what currency is used to assess value.",
+   "fix": "Replace the bracketed title translation with “[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“फ़ाइलों से जुड़ा है” says the page is associated with the files, rather than telling readers that the page provides links they can follow.",
+   "fix": "हर अध्ययन की सामग्री वाले पेज पर उसके कोड, डेटा और प्रकाशित नतीजों की फ़ाइलों के लिंक दिए गए हैं"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 10,
+   "problem": "The quoted section name “हम वही जाँच चलाते हैं” does not match the actual heading in segment 28.",
+   "fix": "Use “हम भी वही जाँच चलाते हैं” as the quoted section name."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“नीचे के चरणों में अपना साथ देने” offers vague assistance and drops the instruction that the AI assistant can guide the reader through the steps.",
+   "fix": "आप किसी AI सहायक से नीचे दिए गए चरण एक-एक करके समझाने को कह सकते हैं"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“स्वतंत्र पुनरावृत्ति का विवरण” narrows what the page explains how to submit to a description. In the English, “one” refers to the independent replication itself.",
+   "fix": "हमारा <a href=\"/challenge/\">आपत्ति पेज</a> बताता है कि अपनी स्वतंत्र पुनरावृत्ति हमें कैसे भेजें।"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“यह प्रमाण कि प्रोटोकॉल कब तय हुआ था” presents the material as proof of when the protocol was fixed. The English calls it evidence.",
+   "fix": "यह स्क्रिप्ट जिस प्रोटोकॉल को लागू करती है, वह और उसे तय किए जाने के समय का साक्ष्य उसी सामग्री में हैं"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“पकड़ में आ जाएगा” turns “would be caught” into a future assurance. The English states what would happen if a published chart stopped rebuilding.",
+   "fix": "इसलिए अगर कोई प्रकाशित चार्ट दोबारा बनना बंद हो जाता, तो एक सप्ताह के भीतर इसका पता चल जाता।"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“इसे आगे पढ़ें” can tell readers to continue reading the current text, rather than to read the linked study next.",
+   "fix": "<b>इसके बाद यह पढ़ें:</b>"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“bitcoin में आँका जाता है” describes assessing value in bitcoin rather than setting prices in bitcoin.",
+   "fix": "Replace the bracketed title translation with “[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]”."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“हर प्रकाशन के साथ” can mean that this guide is listed again whenever something is published. The English says it is listed alongside all the other publications.",
+   "fix": "बाकी सभी प्रकाशनों के साथ <a href=\"/research/#methods-notes\">शोध रजिस्टर</a> में सूचीबद्ध"
+  }
+ ],
+ "could_not_verify": [
+  "Whether the Hindi titles in square brackets match the titles used on the linked Hindi pages; those pages were not supplied."
+ ],
+ "responses": {
+  "F2": "rejected: the bracketed Hindi title is the same translation as the study's own published Hindi title, which is kept identical across pages; changing it here would make the pages disagree.",
+  "F3": "rejected: the bracketed Hindi title is the same translation as the study's own published Hindi title, which is kept identical across pages; changing it here would make the pages disagree.",
+  "F4": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F5": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F6": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F7": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F10": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F11": "rejected: the bracketed Hindi title is the same translation as the study's own published Hindi title, which is kept identical across pages; changing it here would make the pages disagree.",
+  "F12": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F1": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F8": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review"
+ },
+ "carried_over": [
+  {
+   "from_translation_sha256": "95a2dc47df4452f6948666a28b52275a9b530f369377294a7aea20ca0c13735b",
+   "date": "2026-12-23",
+   "segments": 3,
+   "delta": [
+    6,
+    26,
+    29
+   ],
+   "reason": "round-1 fixes: hedges, evidence wording, number references"
+  }
+ ]
+}

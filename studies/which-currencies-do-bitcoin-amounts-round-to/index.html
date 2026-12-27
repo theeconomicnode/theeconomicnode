@@ -168,9 +168,9 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p class="kicker"><span class="badge b-study">Study</span> <span class="muted">Version 1.1 · December 19, 2026</span></p>
 <h1>Do Bitcoin amounts match round dollar figures, like $50?</h1>
 <p class="lede">Say a friend sends you "$100 of bitcoin". The record could then hold an awkward-looking number of bitcoin with a long tail of decimals. Only the dollar figure would be round.</p>
-<p>Now imagine millions of those. Added up, round figures in a currency, like $50 or €100, could leave a small mark in the record, a bit like a fingerprint. One amount alone cannot tell us its currency. But the record is public, so anyone can go looking for the mark. We did. We looked for five: the dollar, the euro, the yen, the pound and the yuan.</p>
-<p>We found the dollar, clearly: about 2.7 in every 100 amounts under $10,000 sat on a round dollar figure more often than the amounts beside them would predict. That is a clue about the unit some amounts may have been set in, not about who uses Bitcoin or where they live.</p>
-<p>The euro left a small mark, in 2023 to November 2026.</p>
+<p>Now imagine millions of those. Added up, round figures in a currency, like $50 or €100, could make amounts pile up at those figures. One amount alone cannot tell us its currency. But the record is public, so anyone can count the pile-ups. We did. We counted for five: the dollar, the euro, the yen, the pound and the yuan.</p>
+<p>We found the dollar, clearly: out of every 100 amounts under $10,000, about 2.7 more sat on a round dollar figure, like $50, than the amounts just above and below it would give. That is a clue about the unit some amounts may have been set in, not about who uses Bitcoin or where they live.</p>
+<p>The euro showed a small pile-up, in 2023 to November 2026.</p>
 <p>The yen, the pound and the yuan? No pattern we could pick out, though a small one could be missed.</p>
 
 <div id="article">
@@ -182,8 +182,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li>Since 2020, Bitcoin had a bump at round dollar amounts like $50: more than the amounts just beside them. This shows amounts, not who chose them.</li>
-<li>Since 2023, there were about 13 times as many extra round dollar amounts as extra round euro ones. The yen, pound and yuan showed little or none.</li>
+<li>The amounts, not the people, showed it: bitcoin amounts clustered at round dollar figures like $50 since 2020.</li>
+<li>Since 2023, round dollar figures turned up about 13 times as much as round euro figures in bitcoin amounts.</li>
 <li>Almost all the extra round dollar amounts are small ones, under $3,000. Very large amounts barely show them.</li>
 <li><b>What it doesn't show:</b> who chose the dollar, a person, an app or a payment service. The record shows amounts, not people or where anyone lives.</li>
 </ul>
@@ -195,7 +195,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <h2>What this means for you</h2>
 <p>Every Bitcoin amount is recorded in bitcoin. The record does not say whether someone first worked an amount out in dollars or another currency. So which unit people count in, a basic question about any money, has to be read from clues. Here is one: from 2020 to November 2026, most of the extra round amounts, across the dollar, euro, yen, pound and yuan, were round in dollars.</p>
-<p>Careful with what you do with that, though. It is a clue that some amounts may have been set in dollars, by a person or by software. It does not say Bitcoin users are American, what anyone thinks in, or what goods were priced in. It does not even say a person chose the dollar: an app may have done it.</p>
+<p>Careful with what you do with that, though. It is a clue that some amounts may have been set in dollars, by a person or by software. It does not say Bitcoin users are American, what anyone thinks in, or what goods were priced in. It does not even say a person chose the dollar: an app may have done it. It counts amounts, not people, so it does not say most people use dollars.</p>
 
 <figure class="fig" id="chart-currencies">
 <p class="ctitle">Round dollar amounts, like $50, turn up far more than round euro ones</p>
@@ -231,14 +231,14 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="22.0" y="289.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">-0.09%</text>
 </svg>
 </div>
-<p class="read"><b>Look at the top bar.</b> Of every 100 amounts under $10,000, about 2.6 more than luck would give landed on a round dollar figure. The euro's 0.19 stands out a little against invented exchange rates. The yuan's 0.15 does not: 3 of its 16 gave as much. Zero or below means no extra was found.</p>
+<p class="read"><b>Look at the top bar.</b> Of every 100 amounts under $10,000, about 2.6 more than luck would give landed on a round dollar figure. The euro's 0.19 is small, but it beat all 16 exchange rates we invented as a check. The yuan's 0.15 did not: 3 of its 16 invented rates gave as much. Zero or below means no extra was found.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Currency</th><th scope="col">2023 to Nov 2026</th><th scope="col">2020 to Nov 2026 (pooled)</th></tr></thead><tbody><tr><th scope="row">US dollar</th><td>2.57%</td><td>2.72%</td></tr><tr><th scope="row">Euro</th><td>0.19%</td><td>0.22% (includes 2020–22, not readable for the euro)</td></tr><tr><th scope="row">Chinese yuan</th><td>0.15%</td><td>0.06%</td></tr><tr><th scope="row">Japanese yen</th><td>-0.01%</td><td>0.00%</td></tr><tr><th scope="row">British pound</th><td>-0.09%</td><td>-0.04%</td></tr></tbody></table></div></details>
 <p class="src">Prices: daily USD close (<a href="https://bitview.space">Bitview</a>). Exchange rates: <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">ECB reference rates</a>. Source: The Economic Node.</p>
 </figure>
 
 <h2>The surprising part</h2>
 <p>Neither the yen nor the pound left a detectable round-number pattern in Bitcoin amounts, in any period or size we tested, though they are the third and fourth most traded currencies in the world after the dollar and the euro (<a href="https://www.bis.org/statistics/rpfx25_fx.htm">Bank for International Settlements, 2025</a>). The euro, second in that ranking, left only a small one, in 2023 to 2026.</p>
-<p>Trading volume and rounding in Bitcoin amounts measure different things, so this is context, not a test. It says only that ranking high in currency markets did not, in our checks, leave a matching trace in Bitcoin amounts.</p>
+<p>Trading volume (how much of a currency is bought and sold) and round Bitcoin amounts are different things, so this is background, not a test. It says only that ranking high in currency markets did not, in our checks, leave a matching trace in Bitcoin amounts.</p>
 
 <figure class="fig" id="chart-sizes">
 <p class="ctitle">Round dollar amounts, like $50, were mostly small ones, under $3,000</p>
@@ -272,7 +272,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="26.1" y="227.5" font-family="Inter, system-ui, sans-serif" font-size="17" fill="currentColor">0.04%</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> the extra round-dollar share is largest under $3,000 and close to zero from $30,000 up. Of the whole extra count, 97% falls under $3,000. The 0.04 from $30,000 up is a rate within that size range, not a count of large round amounts.</p>
+<p class="read"><b>How to read this:</b> the extra is largest for amounts under $3,000 and close to zero from $30,000 up. Of all the extra round dollar amounts, 97% are under $3,000. The 0.04 from $30,000 up is a share of the amounts in that size range, not a count of large round amounts.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th scope="col">Size of the round amount</th><th scope="col">Extra share on round dollar amounts</th></tr></thead><tbody><tr><th scope="row">under $3,000</th><td>2.81%</td></tr><tr><th scope="row">$3,000 to $10,000</th><td>1.06%</td></tr><tr><th scope="row">$10,000 to $30,000</th><td>1.18%</td></tr><tr><th scope="row">$30,000 or more</th><td>0.04%</td></tr></tbody></table></div></details>
 <p class="src">Source: The Economic Node.</p>
 </figure>

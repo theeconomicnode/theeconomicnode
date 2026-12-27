@@ -1,0 +1,1851 @@
+{
+ "lang": "ko",
+ "source": "/research/small-bitcoin-coins-are-spent-more-often/",
+ "segments": [
+  {
+   "kind": "title",
+   "en": "Is bitcoin spent more or less than it used to be?",
+   "tr": "비트코인은 예전보다 더 지출됩니까, 덜 지출됩니까? (지출=옮겨짐)"
+  },
+  {
+   "kind": "description",
+   "en": "Lately, small coins were spent more than equally old coins were in 2013–16. Less bitcoin was spent; how much age explains is not settled.",
+   "tr": "최근 작은 코인(비트코인이 적게 담긴 조각)은 2013–16년의 같은 나이 코인보다 더 자주 지출되었습니다(옮겨졌다는 뜻). 지출된 비트코인 양은 줄었고, 나이로 설명되는 몫은 확정되지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"badge b-study\">Study</span> <span class=\"muted\">Version 2.4 · Published December 13, 2026</span>",
+   "tr": "<span class=\"badge b-study\">연구</span> <span class=\"muted\">버전 2.4 · 발행: 2026년 12월 13일</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Is bitcoin spent more or less than it used to be?",
+   "tr": "비트코인은 예전보다 더 많이 지출됩니까, 덜 지출됩니까? (여기서 지출은 옮겨졌다는 뜻입니다.)"
+  },
+  {
+   "kind": "text",
+   "en": "You have probably seen the claim in some form: nobody spends bitcoin any more, it just sits there. With Bitcoin you can check part of it, because every spend of a coin is on a public record, though a spend is not always a payment.",
+   "tr": "이런 주장을 어떤 형태로든 보셨을 것입니다. 이제 아무도 비트코인을 쓰지 않고, 그냥 가만히 놓여 있다는 말입니다. 비트코인에서는 이 주장의 일부를 직접 확인해 볼 수 있습니다. 모든 코인(비트코인의 따로 떨어진 조각)이 지출될 때, 즉 옮겨질 때마다 공개 기록에 남아 있기 때문입니다. 다만 지출이 늘 지불은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "So we looked. Spending from the bitcoin that already existed did slow, but it did not stop. And small coins were spent more often.",
+   "tr": "그래서 직접 살펴보았습니다. 이미 존재하던 비트코인에서 지출되는 비율은 실제로 낮아졌지만, 지출이 멈추지는 않았습니다. 그리고 작은 코인은 더 자주 지출되었습니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Summary",
+   "tr": "요약"
+  },
+  {
+   "kind": "text",
+   "en": "The finding in one sentence",
+   "tr": "한 문장으로 본 발견"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lately, small Bitcoin coins are spent more often than coins of the same age were in 2013–16, even though less bitcoin is spent overall; the reason is unsettled.</b>",
+   "tr": "<b>최근 작은 코인(비트코인이 적게 담긴 개별 조각)은 2013–16년에 같은 나이였던 코인보다 더 자주 지출됩니다. 여기서 지출은 옮겨졌다는 뜻입니다. 반면 전체적으로 지출되는 비트코인 양은 예전보다 적고, 그 이유는 확정되지 않았습니다.</b>"
+  },
+  {
+   "kind": "attr",
+   "en": "Key findings",
+   "tr": "주요 발견"
+  },
+  {
+   "kind": "text",
+   "en": "In 30 seconds",
+   "tr": "30초 요약"
+  },
+  {
+   "kind": "text",
+   "en": "Lately, small Bitcoin coins are spent more than coins of the same age were in 2013–16, though less bitcoin is spent overall; the reason is unsettled.",
+   "tr": "최근 작은 코인(비트코인이 적게 담긴 개별 조각)은 2013–16년에 같은 나이였던 코인보다 더 자주 지출됩니다. 여기서 지출은 옮겨졌다는 뜻입니다. 반면 전체적으로 지출되는 비트코인 양은 예전보다 적고, 그 이유는 확정되지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Spending in a year used to match nearly all the bitcoin there was (2016–17); lately it matches about two thirds of it.",
+   "tr": "한 해 동안 지출된 비트코인 양은 예전에는 당시 존재하던 비트코인의 거의 전부에 해당했습니다(2016–17년). 최근에는 연간 지출량이 존재하는 비트코인의 약 삼분의 이에 해당합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Is the drop in spending just coins getting older? Perhaps about half of it. That is a hint, not proof.",
+   "tr": "지출이 줄어든 것은 단지 코인이 오래되었기 때문일까요? 감소분의 약 절반은 그렇게 설명할 수 있을지도 모릅니다. 이는 단서일 뿐, 입증은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "The small-coin result is thin: it only just cleared our check for ruling out luck.",
+   "tr": "작은 코인의 결과는 근거가 얇습니다. 우연일 가능성을 배제하기 위한 우리의 점검을 근소하게 통과했을 뿐입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What it doesn't show:</b> who moved the coins, or why. Spent means moved, <a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">not necessarily paid</a>, and a person moving their own coins counts too.",
+   "tr": "<b>보여 주지 않는 것:</b> 누가, 왜 코인을 옮겼는지입니다. 지출은 옮겨졌다는 뜻이며, <a href=\"/methods/notes/when-a-transaction-is-not-a-payment/\">반드시 지불되었다는 뜻은 아니고</a>, 한 사람이 자기 코인을 옮긴 것도 포함됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "Below: how both can be true, and what else could explain the small-coin result.",
+   "tr": "아래: 둘이 어떻게 모두 사실일 수 있는지, 그리고 작은 코인의 결과를 달리 설명할 수 있는 것이 무엇인지 살펴봅니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Layers of this study",
+   "tr": "이 연구의 구성"
+  },
+  {
+   "kind": "text",
+   "en": "<span>This study has three parts:</span><a href=\"#article\">1 · The article</a><a href=\"#evidence\">2 · Methods and full results</a><a href=\"#materials\">3 · Research materials, code and data</a>",
+   "tr": "<span>이 연구는 세 부분으로 되어 있습니다:</span><a href=\"#article\">1 · 본문</a><a href=\"#evidence\">2 · 방법과 전체 결과</a><a href=\"#materials\">3 · 연구 자료, 코드, 데이터</a>"
+  },
+  {
+   "kind": "text",
+   "en": "What this means for you",
+   "tr": "여러분에게 주는 의미"
+  },
+  {
+   "kind": "text",
+   "en": "When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any holder does.",
+   "tr": "비트코인이 그 어느 때보다 덜 움직인다는 글을 읽으면, 코인이 그저 오래된 것은 아닌지 물어보십시오. 이미 존재하는 비트코인의 경우 그것은 이야기의 일부이지만, 대부분이라고 확정된 것은 아닙니다. 어떤 보유자가 무엇을 하는지에 대해서는 아무것도 말해 주지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Think of your own money. The cash in your wallet moves all the time. Savings you have not touched in years do not. If more of your money became old savings, it would slow down as a whole, even if you spent your wallet cash exactly as before. Bitcoin's public record shows when every coin was created, so this can be checked. (It counts coins, not people: a coin moved between your own wallets starts again at age zero.)",
+   "tr": "여러분 자신의 돈을 떠올려 보십시오. 지갑 속 현금은 계속 움직입니다. 몇 년째 건드리지 않은 저축은 움직이지 않습니다. 여러분의 돈 중 오래된 저축이 더 많아진다면, 지갑 속 현금을 예전과 똑같이 쓰더라도 돈 전체가 움직이는 속도는 느려질 것입니다. 비트코인의 공개 기록에는 모든 코인이 언제 만들어졌는지가 나와 있으므로, 이를 확인할 수 있습니다. (이것은 사람이 아니라 코인을 세는 것입니다. 한 사람의 자기 지갑 사이에서 옮겨진 코인은 나이가 다시 영에서 시작합니다.)"
+  },
+  {
+   "kind": "text",
+   "en": "Two-year-old small coins are spent more now than in 2013–16",
+   "tr": "생성된 지 두 해 된 작은 코인(비트코인이 적게 담긴 조각)은 2013–16년에 같은 나이였던 코인보다 지금 더 자주 지출됩니다"
+  },
+  {
+   "kind": "text",
+   "en": "By coin size, how much more often coins are spent than back in 2013–16",
+   "tr": "코인에 담긴 비트코인 양에 따라, 코인이 2013–16년보다 얼마나 더 자주 지출되었는지"
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, 2014 to 2026, of how many more times a year each coin was spent than coins of the same age in 2013–16, by coin size. Coins under 0.01 bitcoin are above zero from 2018, at about +0.18 a year per coin in 2023–25; larger coins stay near or below zero.",
+   "tr": "2014년부터 2026년까지의 꺾은선 그래프입니다. 코인에 담긴 비트코인 양에 따라, 2013–16년의 같은 나이 코인보다 코인당 한 해에 몇 번 더 지출되었는지 보여 줍니다. 0.01 비트코인 미만의 코인은 2018년부터 차이가 영보다 컸고, 2023–25년에는 코인당 연 약 +0.18회였습니다. 더 큰 코인의 차이는 영에 가깝거나 영보다 낮은 수준에 머물렀습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Under 0.01 BTC",
+   "tr": "0.01 BTC 미만"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–1 BTC",
+   "tr": "0.01–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1 BTC or more",
+   "tr": "1 BTC 이상"
+  },
+  {
+   "kind": "text",
+   "en": "Above zero: coins of that size and age spent more often than in 2013–16. Hollow: 2026.",
+   "tr": "영보다 위: 그 크기와 나이의 코인이 2013–16년보다 더 자주 지출됨. 속이 빈 점: 2026년."
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, 2014 to 2026, of how many more times a year each coin was spent than coins of the same age in 2013–16, by coin size. Coins under 0.01 bitcoin are above zero from 2018, at about +0.18 a year per coin in 2023–25; larger coins stay near or below zero.",
+   "tr": "2014년부터 2026년까지의 꺾은선 그래프입니다. 코인에 담긴 비트코인 양에 따라, 2013–16년의 같은 나이 코인보다 코인당 한 해에 몇 번 더 지출되었는지 보여 줍니다. 0.01 비트코인 미만의 코인은 2018년부터 차이가 영보다 컸고, 2023–25년에는 코인당 연 약 +0.18회였습니다. 더 큰 코인의 차이는 영에 가깝거나 영보다 낮은 수준에 머물렀습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Under 0.01 BTC",
+   "tr": "0.01 BTC 미만"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–1 BTC",
+   "tr": "0.01–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1 BTC or more",
+   "tr": "1 BTC 이상"
+  },
+  {
+   "kind": "text",
+   "en": "Above zero: spent more often than in 2013–16.",
+   "tr": "영보다 위: 2013–16년보다 더 자주 지출됨."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each line is one coin size. Above zero, coins of that size were spent more often than coins of the same age in 2013–16. The small-coin line is above zero in every year from 2018 on (+0.21 a year per coin in 2025). Hollow dots: 2026 to December 11, a partial year.",
+   "tr": "<b>읽는 방법:</b> 각 선은 코인 크기 구간 하나를 나타냅니다. 영보다 위는 그 크기의 코인이 2013–16년의 같은 나이 코인보다 더 자주 지출되었다는 뜻입니다. 작은 코인의 선은 2018년부터 모든 해에 영보다 위입니다(2025년에는 코인당 한 해 +0.21회). 속이 빈 점: 2026년 12월 11일까지로, 한 해가 다 차지 않은 기간입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "연도"
+  },
+  {
+   "kind": "text",
+   "en": "Under 0.01 BTC",
+   "tr": "0.01 BTC 미만"
+  },
+  {
+   "kind": "text",
+   "en": "0.01–1 BTC",
+   "tr": "0.01–1 BTC"
+  },
+  {
+   "kind": "text",
+   "en": "1 BTC or more",
+   "tr": "1 BTC 이상"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to December 11)",
+   "tr": "2026년(12월 11일까지)"
+  },
+  {
+   "kind": "text",
+   "en": "Spends per coin each year, actual minus what coins of the same age did in 2013–16.",
+   "tr": "코인 하나당 연간 지출 횟수. 실제 값에서 2013–16년의 같은 나이 코인이 보인 값을 뺀 것."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Existing coins only; coins, not people.",
+   "tr": "출처: The Economic Node. 기존 코인만 포함. 사람이 아니라 코인."
+  },
+  {
+   "kind": "text",
+   "en": "The surprising part",
+   "tr": "뜻밖의 부분"
+  },
+  {
+   "kind": "text",
+   "en": "Counted coin by coin, existing coins were spent less often than they used to be: about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25. That sounds like a plain slowdown. But the coins also got older, and older coins move less.",
+   "tr": "코인을 하나씩 세면, 기존 코인은 예전보다 덜 자주 지출되었습니다. 코인 100개당 한 해 지출은 2016–17년에 약 60회, 2023–25년에 약 47회였습니다. 단순한 둔화처럼 들립니다. 하지만 코인도 더 오래되었고, 오래된 코인은 덜 움직입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025. Yet against coins of the same age in 2013–16, small coins were spent more often in 2023–25, not less.",
+   "tr": "사 년 이상 된 코인이 기존 코인에 담긴 비트코인에서 차지하는 비중은 2016년 약 21%, 2025년 39%였습니다. 그러나 2013–16년의 같은 나이 코인과 비교하면, 작은 코인은 2023–25년에 덜 지출된 것이 아니라 더 자주 지출되었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin made in earlier years was spent less often lately than in 2016–17",
+   "tr": "이전 해에 만들어진 비트코인 중 한 해에 지출된 비중은 2016–17년보다 최근에 낮았습니다"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin spent in a year for every bitcoin that already existed, 2012–26, with two comparisons.",
+   "tr": "이미 존재하던 비트코인 양 대비 한 해에 지출된 비트코인 양, 2012–26년. 두 가지 비교 포함."
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, 2012 to 2026, falling. Out of every 100 bitcoin in existence, nearly 100 were spent in a year in 2016–17, and about 67 in 2023–25. Older coins explain part. Coins only.",
+   "tr": "2012년부터 2026년까지 내려가는 꺾은선 그래프입니다. 존재하는 비트코인 100 BTC당 한 해 지출량은 2016–17년에 거의 100 BTC, 2023–25년에 약 67 BTC였습니다. 더 오래된 코인이 그 일부를 설명합니다. 사람이 아니라 코인만 해당합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Actual",
+   "tr": "실제"
+  },
+  {
+   "kind": "text",
+   "en": "Ages only",
+   "tr": "나이 구성 변화만 반영"
+  },
+  {
+   "kind": "text",
+   "en": "Ages as in 2013–16",
+   "tr": "2013–16년의 나이 구성"
+  },
+  {
+   "kind": "text",
+   "en": "Hollow dots: 2026 to December 11, a part year. Shaded: the years the test compared.",
+   "tr": "속이 빈 점: 2026년 12월 11일까지로, 한 해가 다 차지 않은 기간. 음영: 검정에서 비교한 해."
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, 2012 to 2026, falling. Out of every 100 bitcoin in existence, nearly 100 were spent in a year in 2016–17, and about 67 in 2023–25. Older coins explain part. Coins only.",
+   "tr": "2012년부터 2026년까지 내려가는 꺾은선 그래프입니다. 존재하는 비트코인 100 BTC당 한 해 지출량은 2016–17년에 거의 100 BTC, 2023–25년에 약 67 BTC였습니다. 더 오래된 코인이 그 일부를 설명합니다. 사람이 아니라 코인만 해당합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Actual",
+   "tr": "실제"
+  },
+  {
+   "kind": "text",
+   "en": "Ages only",
+   "tr": "나이 구성 변화만 반영"
+  },
+  {
+   "kind": "text",
+   "en": "Ages as in 2013–16",
+   "tr": "2013–16년의 나이 구성"
+  },
+  {
+   "kind": "text",
+   "en": "Hollow: 2026, a part year. Shaded: years compared.",
+   "tr": "속이 빈 점: 2026년, 한 해가 다 차지 않은 기간. 음영: 비교한 해."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> the orange line is what happened. The dashed grey line is what older coins alone would have produced, if coins of each age had been spent as often as in 2013–16. Older coins alone would explain about half of the fall, though it could be anywhere from two fifths to nearly all. The pale grey line is a second comparison, explained in \"Methods and full results\".",
+   "tr": "<b>읽는 방법:</b> 주황색 선은 실제로 일어난 일입니다. 회색 파선은 각 나이의 코인이 2013–16년과 같은 빈도로 지출되었다면 더 오래된 코인만으로 나타났을 값입니다. 더 오래된 코인만으로는 하락의 약 절반이 설명될 것이지만, 그 몫은 오분의 이에서 거의 전부까지 걸칠 수 있습니다. 연한 회색 선은 두 번째 비교이며, \"방법과 전체 결과\"에서 설명합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "연도"
+  },
+  {
+   "kind": "text",
+   "en": "Actual",
+   "tr": "실제"
+  },
+  {
+   "kind": "text",
+   "en": "Aging alone",
+   "tr": "나이 구성 변화만 반영"
+  },
+  {
+   "kind": "text",
+   "en": "Ages held fixed",
+   "tr": "나이 구성 고정"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to December 11)",
+   "tr": "2026년(12월 11일까지)"
+  },
+  {
+   "kind": "text",
+   "en": "Value spent per year from existing coins, divided by their value.",
+   "tr": "기존 코인에서 한 해 동안 지출된 비트코인 양을 그 코인들에 담겨 있던 비트코인 양으로 나눈 값."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Existing coins only; coins, not people.",
+   "tr": "출처: The Economic Node. 기존 코인만 포함. 사람이 아니라 코인."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument",
+   "tr": "가장 강력한 반론"
+  },
+  {
+   "kind": "text",
+   "en": "Other things could produce the same results. The small-coin result could come from what kinds of small coins are being created, rather than from coins like them being spent faster. Changes in how wallets return the remainder of a transaction (called change) are one example. Coins that carry data are another.",
+   "tr": "다른 요인도 같은 결과를 낼 수 있습니다. 작은 코인의 결과는 같은 종류의 코인이 더 빨리 지출되어서가 아니라, 어떤 종류의 작은 코인이 만들어지고 있는지에서 나왔을 수 있습니다. 지갑이 트랜잭션의 남은 금액을 돌려주는 방식(그 금액을 거스름돈이라고 합니다)의 변화가 그 한 예입니다. 데이터를 담은 코인이 또 다른 예입니다."
+  },
+  {
+   "kind": "text",
+   "en": "For the slowdown, lost coins grow older without anyone choosing it, and comparing with 2013–16 builds in the habits of that period. Telling these apart would take a look at which kinds of transactions spend small coins, and a later period not used here. So the open question is who moved the coins, and why.",
+   "tr": "둔화의 경우, 분실된 코인은 누구의 선택과도 무관하게 계속 오래되며, 2013–16년을 기준으로 비교하면 그 시기의 지출 양상이 기준에 반영됩니다. 이 요인들을 구분하려면 어떤 종류의 트랜잭션에서 작은 코인이 지출되는지 살펴보고, 이 연구에서 사용하지 않은 이후 기간도 분석해야 합니다. 따라서 누가 코인을 옮겼고 왜 옮겼는지는 여전히 답이 나오지 않은 질문입니다."
+  },
+  {
+   "kind": "text",
+   "en": "How we measured, in short",
+   "tr": "측정 방법 요약"
+  },
+  {
+   "kind": "text",
+   "en": "Take every <a href=\"/glossary/#coin\">coin</a> that exists at the start of a three-month period, and count how many are spent in those three months. We do the same by amount of bitcoin. We cover every coin of 0.00001 bitcoin or more since Bitcoin began.",
+   "tr": "석 달 기간이 시작되는 시점에 존재하는 모든 <a href=\"/glossary/#coin\">코인</a>을 가져와, 그중 그 석 달 동안 지출된 것이 몇 개인지 셉니다. 비트코인의 양으로도 같은 계산을 합니다. 비트코인이 시작된 이후 0.00001 비트코인 이상인 모든 코인을 대상으로 합니다."
+  },
+  {
+   "kind": "text",
+   "en": "New coins tend to be spent quickly; old coins rarely move. So we compare coins of the same age across the years: coins two to four years old in 2023–25 against coins that old in 2013–16. That keeps a change in how often coins are spent apart from coins simply getting older.",
+   "tr": "새 코인은 빨리 지출되는 경향이 있고, 오래된 코인은 거의 움직이지 않습니다. 그래서 여러 해에 걸쳐 같은 나이의 코인끼리 비교합니다. 즉 2023–25년에 이 년에서 사 년 된 코인을 2013–16년에 그 나이였던 코인과 비교하는 것입니다. 이렇게 하면 코인이 지출되는 빈도의 변화를, 코인 전체의 나이 구성이 더 오래된 쪽으로 바뀌는 것과 분리할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The full method is in <a href=\"#how-we-measured\">Methods and full results</a>.",
+   "tr": "전체 방법은 <a href=\"#how-we-measured\">방법과 전체 결과</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What we can't tell",
+   "tr": "알 수 없는 것"
+  },
+  {
+   "kind": "text",
+   "en": "Three limits matter most:",
+   "tr": "가장 중요한 한계는 세 가지입니다:"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coins, not people.</b> Moving coins is not the same as paying someone. Moves between one owner's own wallets, change and the gathering of coins together all count.",
+   "tr": "<b>사람이 아니라 코인입니다.</b> 코인을 옮기는 것은 누군가에게 지불하는 것과 같지 않습니다. 한 소유자의 지갑 사이의 이동, 거스름돈, 코인 통합(여러 코인을 하나로 합치는 것)이 모두 포함됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A coin's age is not a holding period.</b> A coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held.",
+   "tr": "<b>코인의 나이는 보유 기간이 아닙니다.</b> 한 소유자의 지갑 사이에서 옮겨진 코인은 나이가 다시 영부터 시작하며, 체인(비트코인의 공개 기록)은 누군가가 얼마나 오래 보유했는지 보여 주지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A narrow pass, and not a blind test.</b> The small-coin result passed the test we set, but narrowly, and it is not firmly established. We chose the bar after seeing rough estimates, so this was not a blind prediction.",
+   "tr": "<b>근소한 통과이며, 블라인드 시험이 아닙니다.</b> 작은 코인의 결과는 우리가 정한 시험을 통과했지만 근소한 차이였고, 확고하게 확립된 것은 아닙니다. 기준은 대략적인 추정치를 본 뒤에 정했으므로, 이는 블라인드 예측이 아니었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The full list of limits is in <a href=\"#limits\">Methods and full results</a>.",
+   "tr": "한계의 전체 목록은 <a href=\"#limits\">방법과 전체 결과</a>에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What comes next",
+   "tr": "다음 과제"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Next questions</b> (these feed our list of future studies):",
+   "tr": "<b>다음 질문</b>(향후 연구 목록에 반영됩니다):"
+  },
+  {
+   "kind": "text",
+   "en": "What kinds of transactions spend small coins more often than before, and do fee conditions change when they move?",
+   "tr": "어떤 종류의 트랜잭션이 예전보다 더 자주 작은 코인을 지출하며, 작은 코인이 움직일 때 수수료 상황은 달라집니까?"
+  },
+  {
+   "kind": "text",
+   "en": "Did spending shift within a coin&#x27;s first year, from its first weeks to its later months?",
+   "tr": "코인이 생성된 뒤 첫 일 년 안에서, 지출 시점이 생성 직후 몇 주에서 그보다 뒤의 몇 달로 옮겨 갔습니까?"
+  },
+  {
+   "kind": "text",
+   "en": "Tested on the first half of 2027, which nobody has seen yet, do older coins explain at least half of the slowdown?",
+   "tr": "아직 아무도 보지 않은 2027년 상반기 데이터로 검정하면, 코인의 노화가 둔화의 적어도 절반을 설명하는가?"
+  },
+  {
+   "kind": "text",
+   "en": "Questions",
+   "tr": "자주 묻는 질문"
+  },
+  {
+   "kind": "text",
+   "en": "What is a coin here?",
+   "tr": "여기서 코인이란?"
+  },
+  {
+   "kind": "text",
+   "en": "A separate piece of bitcoin: an amount created by one transaction and used up whole by a later one (technically, an unspent transaction output). A wallet balance is usually several coins. A coin can be spent only once, so \"spent more often\" means that more of the coins of that size and age were spent in a year.",
+   "tr": "비트코인의 따로 떨어진 조각입니다. 하나의 트랜잭션으로 만들어지고 나중의 트랜잭션에서 통째로 사용되는 금액입니다(기술적으로는 미사용 트랜잭션 출력). 지갑 잔액은 보통 여러 개의 코인으로 이루어져 있습니다. 코인은 한 번만 지출될 수 있으므로, \"더 자주 지출된다\"는 것은 그 크기와 나이의 코인 중 한 해에 지출된 비율이 더 높다는 뜻입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Is this the same as the <dfn>velocity</dfn> figures (how fast bitcoin changes hands) I see elsewhere?",
+   "tr": "다른 곳에서 보이는 <dfn>유통 속도</dfn>(비트코인의 주인이 얼마나 자주 바뀌는지) 수치와 같은 것인가요?"
+  },
+  {
+   "kind": "text",
+   "en": "No. The <a href=\"https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/\">CryptoSlate</a> figure divides all bitcoin moved by all bitcoin in existence. Ours follows only the coins that exist at the start of each three-month period and leaves out coins created during it.",
+   "tr": "아닙니다. <a href=\"https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/\">CryptoSlate</a>의 수치는 움직인 모든 비트코인을 존재하는 모든 비트코인으로 나눕니다. 우리의 수치는 석 달 기간마다 시작 시점에 존재하는 코인만 따라가며, 그 기간 중에 만들어진 코인은 뺍니다."
+  },
+  {
+   "kind": "text",
+   "en": "Does this mean people aren't holding bitcoin longer?",
+   "tr": "이는 사람들이 비트코인을 더 오래 보유하지 않는다는 뜻인가요?"
+  },
+  {
+   "kind": "text",
+   "en": "It doesn't say anything about people. For the coins that already exist, it could not settle how much of the slowdown comes from older coins and how much from coins of each age being spent less.",
+   "tr": "사람에 대해서는 아무것도 말하지 않습니다. 이미 존재하는 코인에 대해, 둔화 중 얼마가 코인의 노화에서 오고 얼마가 나이별 코인의 지출 감소에서 오는지 정할 수 없었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why did the result change before publication?",
+   "tr": "왜 발행 전에 결과가 바뀌었나요?"
+  },
+  {
+   "kind": "text",
+   "en": "The first run placed coins' creation only to within about a week. That let some coins created just after a three-month period began count as if they existed at its start. Counting exactly which coins existed at each start lowered the share explained by older coins from about three quarters to about half and made it unresolved. Both runs are published.",
+   "tr": "첫 번째 실행은 코인이 만들어진 시점을 약 일주일 범위로만 잡았기 때문에, 석 달 기간이 시작된 직후에 만들어진 일부 코인이 기간 시작 시점에 존재했던 것처럼 집계되었습니다. 각 시작 시점에 어떤 코인이 존재했는지 정확히 세자, 코인 전체의 나이 구성이 더 오래된 쪽으로 바뀐 것으로 설명되는 비중이 약 사분의 삼에서 약 절반으로 낮아졌고, 결과도 미해결로 바뀌었습니다. 두 실행 모두 공개되어 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Do you identify anyone?",
+   "tr": "누군가를 식별하나요?"
+  },
+  {
+   "kind": "text",
+   "en": "No. We publish only totals for each three-month period, coin age group and size group. No address, transaction or holder is identified.",
+   "tr": "아니요. 석 달 기간, 코인 나이 집단, 크기 집단별 합계만 공개합니다. 어떤 주소, 트랜잭션, 보유자도 식별하지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Will these numbers change?",
+   "tr": "이 수치는 바뀌는가?"
+  },
+  {
+   "kind": "text",
+   "en": "The tests, the bars they had to clear and the periods compared were fixed before the first run and have not changed. How coins were dated and when the run happened did differ from the plan, and the correction record says how. Any later revision would be published as a new, dated version, with this one kept.",
+   "tr": "검정, 검정이 넘어야 하는 기준, 비교한 기간은 첫 실행 전에 고정되었고 바뀌지 않았습니다. 코인의 생성 시점을 정하는 방식과 실행 시점은 계획과 달랐으며, 정정 기록에는 각각 계획과 어떻게 달랐는지가 나와 있습니다. 나중에 수정이 있다면 날짜를 붙인 새 버전으로 발행하고, 이 버전도 남겨 둡니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Related research",
+   "tr": "관련 연구"
+  },
+  {
+   "kind": "text",
+   "en": "Related research",
+   "tr": "관련 연구"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Provides context:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>. That study measures how much each coin size moves; this study separates the age of the existing coins from spending at each age, and finds small coins spent more often at the same age.",
+   "tr": "<b>맥락을 제공합니다:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [큰 코인이 더 많이 지출되었지만 최근에는 그 차이가 줄었습니다]. 그 연구는 코인 크기별로 얼마나 많이 움직이는지를 측정합니다. 이 연구는 기존 코인의 나이와 나이별 지출을 분리하여, 같은 나이에서 작은 코인이 더 자주 지출된다는 것을 발견합니다."
+  },
+  {
+   "kind": "attr",
+   "en": "Possible connections",
+   "tr": "가능한 연결"
+  },
+  {
+   "kind": "text",
+   "en": "Possible connections (untested)",
+   "tr": "가능한 연결(미검증)"
+  },
+  {
+   "kind": "text",
+   "en": "Links between this result and our earlier studies that no study has tested yet. Each is a question, not a finding; they feed our list of future studies.",
+   "tr": "이 결과와 우리의 이전 연구 사이에서 아직 어떤 연구도 검증하지 않은 연결입니다. 각각은 발견이 아니라 질문이며, 앞으로의 연구 목록에 반영됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "Is the rise in how much the smallest coin sizes move after 2022 the same change as small coins being spent more often than their age predicts? <span class=\"muted\">With <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a>.</span>",
+   "tr": "2022년이 지난 뒤 가장 작은 쪽의 여러 크기 구간에서 코인이 움직이는 정도가 늘어난 것은, 작은 코인이 나이로 예측되는 것보다 더 자주 지출되는 것과 같은 변화일까요? <span class=\"muted\">관련 연구: <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [큰 코인이 더 많이 지출되었지만 최근에는 그 차이가 줄었습니다].</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Where to go next",
+   "tr": "다음에 볼 곳"
+  },
+  {
+   "kind": "text",
+   "en": "Where to go next",
+   "tr": "다음에 볼 곳"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Explore the research.</b> <a href=\"/research/\">Browse other studies and findings in the research register.</a>",
+   "tr": "<b>연구 둘러보기.</b> <a href=\"/research/\">연구 등록부에서 다른 연구와 발견을 살펴보십시오.</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Get the next finding",
+   "tr": "다음 발견 받아 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Get the next finding",
+   "tr": "다음 발견 받아 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Each new study by email: one question, a one-sentence answer and one chart. Free, and never a price prediction. Or follow by <a href=\"/feed.xml\">RSS</a> and <a href=\"/subscribe/\">our other channels</a>.",
+   "tr": "새 연구를 이메일로 받아 보십시오. 질문 하나, 한 문장의 답, 그래프 하나입니다. 무료이며, 가격 예측은 하지 않습니다. <a href=\"/feed.xml\">RSS</a>나 <a href=\"/subscribe/\">우리의 다른 채널</a>로 구독할 수도 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<label for=\"sub-email-study\">Email address</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/small-bitcoin-coins-are-spent-more-often/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">Subscribe</button>",
+   "tr": "<label for=\"sub-email-study\">이메일 주소</label> <input type=\"email\" name=\"email\" id=\"sub-email-study\" required autocomplete=\"email\"> <input type=\"hidden\" name=\"utm_medium\" value=\"site\"><input type=\"hidden\" name=\"utm_campaign\" value=\"/research/small-bitcoin-coins-are-spent-more-often/\"><input type=\"hidden\" name=\"utm_source\" value=\"\"><button type=\"submit\">구독하기</button>"
+  },
+  {
+   "kind": "text",
+   "en": "We email once on Monday, and only in weeks when a new study is out. It is short. Unsubscribe in one click. We never sell addresses.",
+   "tr": "월요일에 이메일을 한 통 보내며, 새 연구가 나오는 주에만 보냅니다. 내용은 짧습니다. 한 번의 클릭으로 구독을 해지할 수 있습니다. 주소를 판매하는 일은 절대 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Methods and full results</span><span class=\"ld\">The research outcome, definitions, the test set before the run, the correction, every specification, and what we checked. For specialists; the article above stands on its own.</span>",
+   "tr": "<span class=\"lt\">방법과 전체 결과</span><span class=\"ld\">연구 결과, 정의, 실행 전에 정한 검정, 수정, 모든 설정, 그리고 우리가 확인한 것. 전문가용이며, 위 본문은 이 부분을 읽지 않아도 이해할 수 있습니다.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Methods and full results",
+   "tr": "방법과 전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "Methods and full results",
+   "tr": "방법과 전체 결과"
+  },
+  {
+   "kind": "text",
+   "en": "Technical summary <span>methods and principal results</span>",
+   "tr": "기술 요약 <span>방법과 주요 결과</span>"
+  },
+  {
+   "kind": "text",
+   "en": "From a full-chain cohort scan (blocks 0 to 979,718) with every 1,000-block creation bin split at each calendar-quarter start (so that outputs created after a quarter start are left out of its starting stock; what this was checked against, and what was not, is under \"Validation limits\"), quarterly spending velocity of the existing stock is computed by age band: 4 × value spent during the quarter from outputs existing at its start ÷ that value. Spending from outputs created after the quarter start is outside the measure. With base-period (2013–16) hazards H and age mix, each quarter's velocity A is compared with an ageing-only prediction M (this quarter's age mix × H) and a fixed-mix velocity F (base mix × this quarter's hazards); R = A − M is a residual relative to the reference hazards, not a measure of behavior (reference-based direct standardization, after <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa</a>). Version 2.1: the frozen loader never deducted spends made in 2009, so every published stock from 2010 includes 352,633 BTC already spent and exceeds scheduled issuance; a loader-corrected companion deducting them gives H1 0.542 (0.389–0.955), H2 0.815 (0.673–0.986), H3(a) +0.128 (0.052–0.213), no verdict changed; the frozen output is kept as published. Protocol P016c (frozen December 12, 2026) compared 2016–17 with 2023–25 for outputs of 1,000 sats or more. Its first run used the bin-start proxy; an outside review (finding 11) showed the proxy put post-quarter-start outputs into the starting stock, and the exact files replaced it. The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. Corrected: H1 share 0.54 (95% quarter-block bootstrap 0.39–0.96; bar lower bound ≥ 0.5), unresolved, ≥ 0.5 in 12/27 specifications (v1: 0.74, 0.63–0.88, supported). H2: F late ÷ early 0.82 (0.68–0.99; bar 0.75), unresolved (v1 0.85, supported); against 2020–22 0.97. H3: count residual 2023–25 +0.13 (+0.05 to +0.21); outputs under 0.01 BTC +0.18, gap to the larger of the other sizes +0.22 (+0.14 to +0.33), supported (both conditions pass), narrowly: condition (a)'s lower bound clears 0.05 by 0.002 and falls to 0.042 (unresolved) with four-quarter bootstrap blocks. Intervals describe dependence on particular quarters, not population sampling.",
+   "tr": "체인 전체 코호트 스캔(블록 0~979,718)에서, 생성 시점 기준 1,000블록 구간 각각을 역년 분기의 시작 지점마다 나누고(분기 시작 후 만들어진 출력이 그 분기의 시작 스톡에 들어가지 않도록 하기 위함. 이를 무엇과 대조했고 무엇과는 대조하지 않았는지는 \"검증의 한계\"에 있음), 기존 스톡의 분기별 지출 속도를 나이대별로 계산합니다: 4 × 분기 시작 시점에 존재한 출력에서 분기 중 지출된 가치 ÷ 그 출력들의 분기 시작 시점 가치. 분기 시작 후 만들어진 출력에서 나온 지출은 이 지표에 포함되지 않습니다. 기준 기간(2013–16년)의 해저드 H와 나이 구성을 사용해, 각 분기의 속도 A를 코인의 나이 구성 변화만 반영한 예측 M(이번 분기의 나이 구성 × H) 및 구성 고정 속도 F(기준 구성 × 이번 분기의 해저드)와 비교합니다. R = A − M은 기준 해저드에 대한 잔차이며 행동의 척도가 아닙니다(기준에 근거한 직접 표준화, <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa</a>를 따름). 버전 2.1: 동결된 로더가 2009년에 이루어진 지출을 한 번도 빼지 않았으므로, 2010년부터 각 기간에 대해 공개한 스톡 합계에는 이미 지출된 352,633 BTC가 포함되어 있었고, 각 시점까지 발행 일정에 따라 발행되었어야 할 누적량을 넘었습니다. 이를 뺀 로더 수정판 보완 결과는 H1 0.542(0.389–0.955), H2 0.815(0.673–0.986), H3(a) +0.128(0.052–0.213)이며, 어떤 판정도 바뀌지 않았습니다. 동결된 출력 결과는 발행된 그대로 둡니다. 프로토콜 P016c(2026년 12월 12일 동결)는 1,000 sats(sat은 비트코인의 일억분의 일) 이상의 출력에 대해 2016–17년과 2023–25년을 비교했습니다. 첫 번째 실행은 구간 시작점 근사를 사용했습니다. 외부 검토의 11번 지적 사항에서 이 근사가 분기 시작 후의 출력을 시작 스톡에 넣는다는 것이 드러났고, 정확한 파일이 이를 대체했습니다. 같은 동결 코드를 수정된 분기 시작 데이터로 다시 실행했습니다. 이는 입력 데이터의 수정이었지, 프로토콜, 가설, 기준값, 검정 기간의 변경이 아니었습니다. 수정 후: H1 비중 0.54(분기 블록 부트스트랩 95% 구간 0.39–0.96. 기준은 하한 ≥ 0.5), 미해결, 27가지 설정 중 12가지에서 ≥ 0.5(v1: 0.74, 0.63–0.88, 뒷받침됨). H2: F 후기 ÷ 초기 0.82(0.68–0.99. 기준 0.75), 미해결(v1 0.85, 뒷받침됨). 2020–22년 대비로는 0.97. H3: 2023–25년 개수 기준 지출 속도의 잔차 +0.13(+0.05~+0.21). 0.01 BTC 미만 출력의 잔차는 +0.18이고, 다른 두 크기 등급의 잔차 중 높은 쪽과의 차이는 +0.22(+0.14~+0.33)입니다. 두 조건을 모두 통과해 H3은 뒷받침되지만, 근소하게 통과했습니다. 조건 (a)의 하한은 0.05를 0.002 넘을 뿐이며, 분기 네 개를 한 블록으로 묶어 부트스트랩하면 하한이 0.042로 떨어져 판정은 미해결이 됩니다. 구간은 특정 분기에 대한 의존성을 나타내며, 모집단 표본추출을 나타내지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What the research outcome means",
+   "tr": "연구 결과의 의미"
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"label\">Research outcome</span> <b>Mixed: the count result is narrowly supported under the pre-specified rule (outputs under 0.01 BTC are spent more often than 2013–16 rates by age predict; larger outputs were not distinguishable from zero); both value results are unresolved (aging accounts for about half of the fall in value velocity, with an interval from well below to well above half; fixed-mix velocity about 18% lower, interval spanning the 25% threshold).</b> One frozen test (P016c), not blind; its first run on a bin-start proxy is superseded by a correction record on exact quarter-start data, both published. Class: pre-specified check on previously explored data, not a held-out confirmation. The thresholds were set after exploratory estimates of about 0.7, 0.85 and +0.18 had been seen (the protocol's own disclosure), against bars of 0.5, 0.75 and +0.05. So H3 passing shows the estimate stayed above a bar chosen with those estimates in view; the bar was not independent of them. The protocol was frozen by a commit in our internal record before the run; its Bitcoin timestamp was made on December 13, 2026, after the run.",
+   "tr": "<span class=\"label\">연구 결과</span> <b>혼합: 개수 기준 결과는 사전에 정한 규칙에 따라 근소하게 뒷받침됨(0.01 BTC 미만의 출력은 2013–16년의 나이별 지출률이 예측하는 것보다 더 자주 지출되었으나, 더 큰 출력에서는 실제 지출 빈도와 예측 빈도의 차이를 영과 구분할 수 없었음). 가치 기준의 두 결과는 모두 미해결(코인의 나이 구성이 더 오래된 쪽으로 바뀐 것이 가치 기준 회전율 하락의 약 절반을 설명하지만, 구간은 절반보다 한참 아래부터 한참 위까지 걸쳐 있음. 구성을 고정했을 때의 가치 기준 회전율는 약 18% 낮지만, 구간이 25% 기준값을 가로지름).</b> 동결된 검정은 하나(P016c)이며 블라인드가 아닙니다. 구간 시작점을 대리값으로 사용한 첫 번째 실행은 정확한 분기 시작 데이터에 근거한 수정 기록으로 대체되었으며, 둘 다 공개되어 있습니다. 분류: 사전 지정 점검(이미 탐색한 데이터에 대한)이며, 따로 남겨 둔 데이터로 하는 확인은 아닙니다. 기준값은 약 0.7, 0.85, +0.18이라는 탐색적 추정치를 본 뒤에 정했으며(프로토콜 스스로 밝힘), 기준은 0.5, 0.75, +0.05였습니다. 따라서 H3이 통과했다는 것은 그 추정치를 염두에 두고 정한 기준보다 추정치가 높게 유지되었다는 뜻입니다. 그 기준은 탐색적 추정치와 독립적이지 않았습니다. 프로토콜은 실행 전에 우리 내부 기록의 커밋으로 동결했고, 비트코인 타임스탬프는 실행 후인 2026년 12월 13일에 찍었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Our words: \"supported\", \"unresolved\" and \"not supported\" are the outcome classes the protocol set before the run. A \"bar\" is the value an estimate's interval had to clear. \"Aging alone\" is what the 2013–16 spending rates by age would predict for a later mix of ages; \"fixed mix\" is the reverse, later rates at the 2013–16 mix of ages; the \"residual\" is actual minus aging alone. \"Territory\" is our own grouping of research areas.",
+   "tr": "우리의 용어: \"뒷받침됨\", \"미해결\", \"뒷받침되지 않음\"은 프로토콜이 실행 전에 정한 결과 등급입니다. \"기준\"(bar)은 추정치의 구간이 넘어야 하는 값입니다. \"나이 구성만 반영\"은 2013–16년의 나이별 지출률로 이후의 나이 구성에 대해 예측한 값이고, \"구성 고정\"은 그 반대로 이후의 지출률을 2013–16년의 나이 구성에 적용한 값이며, \"잔차\"는 실제 값에서 나이 구성만 반영한 값을 뺀 것입니다. \"영역\"(Territory)은 우리가 연구 분야를 묶은 분류입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Multiple tests: one protocol with three hypotheses (the third has two conditions). Each was judged against its own bar. No correction for multiple tests was made, and each interval is a 95% interval on its own. The 27 specifications are point estimates, not 27 tests.",
+   "tr": "다중 검정: 가설 세 개(세 번째는 조건이 두 개)를 담은 프로토콜 하나입니다. 각각 자체 기준으로 판단했습니다. 다중 검정에 대한 보정은 하지 않았으며, 각 구간은 그 자체로 95% 구간입니다. 27가지 설정은 점 추정치이며, 27개의 검정이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "Territory: Monetary structure · Study · Every output of 1,000 sats or more, blocks 0 to 979,718 (December 11, 2026); quarterly 2012–2026; test windows 2013–16 (base), 2016–17, 2023–25 · Data from our own full node",
+   "tr": "영역: 화폐 구조 · 연구 · 1,000 sats 이상의 모든 출력, 블록 0부터 979,718까지(2026년 12월 11일). 분기별 2012–2026년. 검정 기간 2013–16년(기준), 2016–17년, 2023–25년 · 자체 풀 노드의 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read the intervals:</b> circular moving-block bootstrap of quarters (blocks of 2), 2,000 resamples, percentile intervals. The primary code also draws the 2020–22 window inside the same seeded loop (outside review finding 3); a check drawing only the three specified windows changed the v1 intervals by less than 0.01. The early window yields only four two-quarter blocks per draw, and the base and early windows share 2016. These intervals show dependence on particular quarters; the data are every output. H3 depends on the block length: condition (a)'s lower bound is 0.063 with one-quarter blocks, 0.052 with the frozen two-quarter blocks and 0.042 with four-quarter blocks, which would read unresolved; condition (b)'s lower bound stays between 0.135 and 0.140. The frozen rule (two-quarter blocks) governs the verdict, so H3 is supported, narrowly; it is not robust to this choice. It also moves with the random draws: a second implementation of the frozen rule, using different random draws, put condition (a)'s lower bound between about 0.045 and 0.052.",
+   "tr": "<b>구간 읽는 법:</b> 분기 단위 순환 이동 블록 부트스트랩(블록 길이 2), 2,000회 재표본추출, 백분위수 구간. 주 코드는 난수 시드를 설정한 동일한 반복문 안에서 2020–22년 기간도 추출합니다(외부 검토의 3번 지적 사항). 지정한 세 기간만 추출하는 점검에서는 v1 구간의 변화가 0.01 미만이었습니다. 초기 기간은 추출마다 두 분기를 묶은 블록을 네 개밖에 내지 못하며, 기준 기간과 초기 기간은 2016년을 공유합니다. 이 구간들은 특정 분기에 대한 의존성을 보여 주며, 데이터는 모든 출력입니다. H3은 블록 길이에 좌우됩니다. 조건 (a)의 하한은 블록당 한 분기일 때 0.063, 동결된 규칙인 블록당 두 분기일 때 0.052, 블록당 네 분기일 때 0.042이며, 마지막 경우는 미해결로 읽힙니다. 조건 (b)의 하한은 0.135와 0.140 사이에 머뭅니다. 판정은 동결된 규칙(두 분기 블록)을 따르므로 H3은 근소하게 뒷받침되며, 이 선택에 대해 견고하지 않습니다.이 값은 난수 추출에 따라서도 달라집니다. 동결된 규칙을 다시 구현해 다른 난수로 추출했을 때 조건 (a)의 하한은 약 0.045에서 0.052 사이였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Validation limits:</b> the scan's terminal balances were compared with a UTXO snapshot at block 979,718, by creation bin, size and coinbase flag. That comparison cannot test which quarter an output was assigned to, skips blank snapshot cells (about 3.6 million BTC of the scan total is not compared), and 2,776 keys differ (the scan's <code>validation_ok</code> field counts differences; it is not a pass). Quarter boundaries were found from block header times, which are not always in height order, and missing previous outputs are skipped rather than counted. The stock totals were not checked against issuance at each quarter start; that check, made after publication, found the 2009 loader error. A node-level reconciliation of quarter boundaries, previous outputs and the full snapshot is still outstanding; if it changes anything material, a new version follows.",
+   "tr": "<b>검증의 한계:</b> 스캔의 최종 잔액을 블록 979,718 시점의 UTXO 스냅숏과 생성 구간, 크기, 코인베이스 여부(블록 보상을 지급하는 트랜잭션에서 생성된 출력인지 여부)별로 비교했습니다. 이 비교로는 출력이 어느 분기에 배정되었는지 검증할 수 없고, 스냅숏의 빈 칸은 건너뛰며(스캔 총량 중 약 3.6백만 BTC는 비교되지 않음), 2,776개 비교 키에서 잔액이 일치하지 않습니다(스캔의 <code>validation_ok</code> 필드는 차이를 세는 것이지 통과를 뜻하지 않음). 분기 경계는 블록 헤더 시각으로 정했는데, 이는 항상 높이 순서를 따르지는 않습니다. 또한 누락된 이전 출력은 세지 않고 건너뜁니다. 미사용 출력에 담긴 비트코인의 총량은 각 분기 시작 시점까지의 누적 발행량과 대조하지 않았습니다. 연구가 공개된 뒤 실시한 그 대조에서 2009년 데이터의 로더 오류가 발견되었습니다. 분기 경계, 이전 출력, 전체 스냅숏에 대한 노드 수준의 대조는 아직 끝나지 않았습니다. 그로 인해 중요한 점이 바뀌면 새 버전을 냅니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not blind:</b> the primary yearly series had been tabulated while exploring, and the thresholds were set after that. The alternative specifications and the intervals were new to the run, not new historical data. 2026 is descriptive.",
+   "tr": "<b>주요 수치를 미리 본 검정:</b> 주요 연간 계열은 탐색 중에 집계했고, 기준값은 그 뒤에 정했습니다. 이번 실행에서 새로 적용한 것은 대안 설정과 구간 추정입니다. 탐색 때 보지 않은 별도의 과거 데이터를 사용한 것은 아닙니다. 2026년 수치는 현황 설명에만 사용합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Grid:</b> the minimum size barely matters, so the 27 specifications are effectively nine; they are point estimates, not interval tests, and not independent replications.",
+   "tr": "<b>설정 격자:</b> 최소 크기는 거의 영향을 주지 않으므로, 27가지 설정은 사실상 아홉 가지입니다. 이들은 점추정이며, 구간 검정도 독립적인 재현도 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Output movement, not economic transfers;</b> UTXO age, not holding time; existing stock only.",
+   "tr": "<b>경제적 이전이 아니라 출력의 이동.</b> 보유 기간이 아니라 UTXO의 나이. 기존 스톡만 포함."
+  },
+  {
+   "kind": "text",
+   "en": "Findings and their status",
+   "tr": "발견과 그 상태"
+  },
+  {
+   "kind": "text",
+   "en": "Each main conclusion has a permanent id, so it can be cited and tracked. The type says what kind of claim it is: an observation counts what the chain shows, a classification sorts results by rules set in advance, an inference reaches beyond the counted data with a statistical check, and an interpretation reads what the pattern means. The status changes only when later evidence replicates, qualifies or contradicts a finding; this report is never rewritten.",
+   "tr": "주요 결론마다 영구 ID가 있어 인용하고 추적할 수 있습니다. 유형은 어떤 종류의 주장인지를 나타냅니다. 관찰은 체인이 보여 주는 것을 세고, 분류는 미리 정한 규칙으로 결과를 나누며, 추론은 통계적 점검을 바탕으로 집계된 데이터의 범위를 넘어 결론을 내리고, 해석은 패턴이 무엇을 의미하는지 읽습니다. 상태는 이후의 증거가 발견을 재현하거나, 한정하거나, 반박할 때만 바뀝니다. 이 보고서는 결코 다시 쓰지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F1\">Finding 1</a> · Observation · <b>Supported</b></span><br>In 2023–25, outputs under 0.01 BTC were spent +0.18 times a year more often than outputs of the same ages were in 2013–16 (+0.10 to +0.28); the gap to the larger of the two other size classes was +0.22 (+0.14 to +0.33).",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F1\">발견 1</a> · 관찰 · <b>뒷받침됨</b></span><br>2023–25년에 0.01 BTC 미만의 출력은 2013–16년의 같은 나이 출력보다 연 +0.18회 더 자주 지출되었습니다(+0.10~+0.28). 다른 두 크기 등급의 잔차 중 높은 쪽과의 차이는 +0.22(+0.14~+0.33)였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-F2\">Finding 2</a> · Observation · <b>Supported</b></span><br>Value-weighted spending velocity of the existing stock averaged about 0.99 a year in 2016–17 and 0.63 in 2023–25; outputs four or more years old held 21% of its value in 2016 and 39% in 2025.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-F2\">발견 2</a> · 관찰 · <b>뒷받침됨</b></span><br>기존 스톡의 가치 가중 지출 속도는 2016–17년 평균 연 약 0.99, 2023–25년 0.63이었습니다. 사 년 이상 된 출력은 그 가치의 21%를 2016년에, 39%를 2025년에 차지했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N1\">Finding 3</a> · Classification · <b>Unresolved</b></span><br>Aging alone predicts 0.54 (0.39–0.96) of the 2016–17 to 2023–25 fall in value velocity; the bar (lower bound at least 0.5) is not met and not contradicted; at or above half in 12 of 27 specifications.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N1\">발견 3</a> · 분류 · <b>미해결</b></span><br>코인의 나이 구성 변화만 반영하면, 2016–17년에서 2023–25년 사이 가치 기준 지출 속도 하락분의 0.54(0.39–0.96)가 설명될 것으로 예측됩니다. 기준(하한 최소 0.5)은 충족되지도 반박되지도 않았습니다. 27가지 설정 중 12가지에서 절반 이상입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-N2\">Finding 4</a> · Classification · <b>Unresolved</b></span><br>At the 2013–16 age mix, value velocity in 2023–25 is 0.82 (0.68–0.99) of its 2016–17 level; neither &quot;no material fall&quot; (at least 0.75) nor &quot;material fall&quot; is established.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-N2\">발견 4</a> · 분류 · <b>미해결</b></span><br>2013–16년의 코인 나이 구성을 적용하면, 2023–25년의 가치 기준 지출 속도는 2016–17년 수준의 0.82(0.68–0.99)입니다. \"의미 있는 하락 없음\"(최소 0.75)도 \"의미 있는 하락\"도 확립되지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"fmeta\"><a href=\"#finding-I1\">Finding 5</a> · Interpretation · <b>Supported</b></span><br>Dating outputs at the start of their 1,000-block bin instead of exactly at quarter starts moved the aging share from 0.74 (supported) to 0.54 (unresolved): the economic reading of the value result depends on this measurement choice.",
+   "tr": "<span class=\"fmeta\"><a href=\"#finding-I1\">발견 5</a> · 해석 · <b>뒷받침됨</b></span><br>출력의 생성 시점을 1,000블록 구간의 시작점으로 근사했을 때는 노화로 설명되는 비중이 0.74(뒷받침됨)였고, 각 분기 시작 시점에 실제로 존재한 출력을 정확히 집계했을 때는 0.54(미해결)였습니다. 비트코인 양을 기준으로 한 결과의 경제적 해석은 이 측정 방식의 선택에 달려 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "What the blockchain can't tell us",
+   "tr": "블록체인이 알려 줄 수 없는 것"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coins, not people.</b> It covers coins that already exist, not all bitcoin movement. Moving coins is not the same as paying someone: moves between one owner's own wallets, change and the gathering of coins together all count. Work that traces coins to exchanges suggests most movement on the chain is of this kind: <a href=\"https://www.nber.org/papers/w29396\">Makarov and Schoar</a> (2021) estimated that about 90% of Bitcoin's on-chain volume is not tied to economically meaningful transactions.",
+   "tr": "<b>코인이지 사람이 아닙니다.</b> 이미 존재하는 코인을 다루며, 비트코인의 움직임 전체를 다루지는 않습니다. 코인을 옮기는 것은 누군가에게 지불하는 것과 같지 않습니다. 한 소유자의 지갑 사이 이동, 트랜잭션에서 돌려받는 거스름돈, 코인을 한데 모으는 일도 모두 셉니다. 코인을 거래소까지 추적한 연구는 체인에서 일어나는 이동의 대부분이 이런 종류임을 시사합니다. <a href=\"https://www.nber.org/papers/w29396\">Makarov 와 Schoar</a>(2021)는 비트코인 온체인 이동량의 약 90%가 경제적으로 의미 있는 트랜잭션과 연결되어 있지 않다고 추정했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>A coin's age is not a holding period.</b> A coin moved between one owner's own wallets starts again at age zero, and the chain does not show how long anyone held.",
+   "tr": "<b>코인의 나이는 보유 기간이 아닙니다.</b> 한 소유자의 지갑 사이에서 옮겨진 코인은 나이가 다시 영부터 시작하며, 체인은 누군가가 얼마나 오래 보유했는지 보여 주지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Lost coins.</b> Lost coins stay in the count and look like very old coins that are never spent; we cannot pick them out.",
+   "tr": "<b>잃어버린 코인.</b> 잃어버린 코인은 집계에 남아, 결코 지출되지 않는 아주 오래된 코인처럼 보입니다. 우리는 이를 가려낼 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out.</b> Coins under 1,000 sats are left out, and payments on second layers such as the Lightning Network do not appear.",
+   "tr": "<b>제외된 것.</b> 1,000 sats 미만의 코인은 제외하며, 비트코인 체인 밖에서 지불을 처리하는 세컨드 레이어(예: 라이트닝 네트워크(Lightning Network))의 지불은 나타나지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Not a blind test.</b> We had looked at the main yearly figures while exploring, before we set the tests. What was new in the final run were the other ways of running it and the ranges. Figures for 2026 run to December 11 and describe a partial year.",
+   "tr": "<b>주요 수치를 미리 본 상태의 검정입니다.</b> 검정을 정하기 전 탐색 단계에서 주요 연간 수치를 이미 보았습니다. 최종 실행에서 새로웠던 것은 다른 실행 방법들과 범위였습니다. 2026년 수치는 12월 11일까지이며 한 해의 일부를 기술합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Definitions and rules",
+   "tr": "정의와 규칙"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Output (\"coin\"):</b> a transaction output of 1,000 sats or more, from its creation to the transaction that spends it.",
+   "tr": "<b>출력(\"코인\"):</b> 1,000 sats 이상의 트랜잭션 출력으로, 생성부터 그것을 지출하는 트랜잭션까지."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Age:</b> measured at each quarter start from the start of the output's creation sub-bin (a 1,000-block bin, split at quarter starts), in years of 365.25 days.",
+   "tr": "<b>나이:</b> 각 분기 시작 시점에, 출력의 생성 하위 구간(분기 시작 지점에서 나눈 1,000블록 구간)의 시작점부터 잰 햇수. 한 해는 365.25일."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reference parameters:</b> base hazards and mix pool stock and spends across the base quarters. A band holding under 0.5% of base stock borrows the next younger band's hazard (8+ years in the primary base). A band with no stock in a quarter gets a zero hazard in that quarter.",
+   "tr": "<b>기준 매개변수:</b> 기준 해저드와 구성은 기준 분기들의 스톡과 지출을 합산해 계산합니다. 기준 스톡에서 차지하는 비중이 0.5% 미만인 나이대는 바로 한 단계 어린 나이대의 해저드를 빌립니다. 주된 기준에서 여기에 해당하는 것은 8+년 나이대입니다. 어떤 분기에 스톡이 없는 나이대에는 그 분기의 해저드를 영으로 둡니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Last quarter:</b> the frozen test scales it by the time of the last 1,000-block bin (December 6, 2026), although its spends run to December 11; the charts and the 2026 row above use December 11 (version 2.1). 2026 is descriptive.",
+   "tr": "<b>마지막 분기:</b> 동결된 검정은 지출을 12월 11일까지 세면서도, 마지막 1,000블록 구간의 시각(2026년 12월 6일)을 노출 기간의 끝으로 삼아 비율을 연율로 환산합니다. 그래프와 위의 2026년 행은 12월 11일을 사용합니다(버전 2.1). 2026년은 서술용입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Size classes (H3):</b> under 0.01 BTC; 0.01 to under 1 BTC; 1 BTC or more, by the output's own value.",
+   "tr": "<b>크기 등급(H3):</b> 0.01 BTC 미만. 0.01 BTC 이상 1 BTC 미만. 1 BTC 이상. 출력 자체의 가치 기준."
+  },
+  {
+   "kind": "text",
+   "en": "Data source and extraction",
+   "tr": "데이터 출처와 추출"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Source:</b> Bitcoin's public blockchain, read from a full node running Bitcoin Core (version 31.1), every block from 0 to 979,718 (December 11, 2026). No price or other outside data enter the study.",
+   "tr": "<b>출처:</b> 비트코인의 공개 블록체인이며, Bitcoin Core(버전 31.1)를 실행하는 풀 노드에서 블록 0부터 979,718(2026년 12월 11일)까지 전부 읽었습니다. 가격이나 그 밖의 외부 데이터는 이 연구에 들어가지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Extraction:</b> one pass over every transaction. Each output is recorded by the 1,000-block bin it was created in, split exactly at each calendar-quarter start, by its size and by the quarter it was spent in. The stock at each quarter start and the spending during the quarter follow from those records.",
+   "tr": "<b>추출:</b> 모든 트랜잭션을 한 번 훑었습니다. 각 출력은 생성된 1,000블록 구간(역년 분기 시작마다 정확히 나눈 것), 크기, 지출된 분기별로 기록했습니다. 각 분기 시작 시점의 스톡과 분기 중 지출은 이 기록에서 나옵니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is left out:</b> outputs under 1,000 sats (included in a sensitivity check), and spending from outputs created after the quarter start, which is outside the measure by design.",
+   "tr": "<b>제외한 것:</b> 1,000 sats 미만의 출력(민감도 점검에는 포함), 그리고 분기 시작 후 만들어진 출력에서 나온 지출입니다. 후자는 설계상 이 지표 밖에 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is published:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">quarter-level totals by age class and size group</a>, which reproduce every result exactly with the published script; the loader-corrected companion; and the first run's totals and output.",
+   "tr": "<b>공개한 것:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">나이 등급과 크기 집단별 분기 합계</a>로, 공개된 스크립트로 모든 결과를 정확히 재현합니다. 그리고 로더 오류를 바로잡아 다시 산출한 별도 자료, 첫 번째 실행의 합계와 출력 결과입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>The scan script</b> is published unchanged (<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#extraction\">cohort_scan_q.py</a>, with <a href=\"/research/extraction/\">how to run it</a>; its SHA-256 is in study.json).",
+   "tr": "<b>스캔 스크립트</b>는 바꾸지 않고 공개했습니다(<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#extraction\">cohort_scan_q.py</a>, <a href=\"/research/extraction/\">실행 방법</a>. SHA-256은 study.json에 있습니다)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>What is not published:</b> the bin-level tables (some cells describe a single output) and the validation files. So the test can be rebuilt from the package, and the extraction can be rerun on a full node, but the bin-level tables it wrote are not in the package.",
+   "tr": "<b>공개하지 않은 것:</b> 구간 수준 표(일부 칸이 출력 하나만 나타냅니다)와 검증 파일입니다. 따라서 패키지만으로 검정을 다시 구성할 수 있고 풀 노드에서 추출을 다시 실행할 수도 있지만, 그 과정에서 만들어진 구간 수준 표는 패키지에 들어 있지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Known gaps in the extraction</b> are listed under \"Validation limits\" above; the node-level reconciliation is still outstanding.",
+   "tr": "<b>추출의 알려진 공백</b>은 위의 \"검증의 한계\"에 정리되어 있으며, 노드 수준 대조는 아직 끝나지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The test, fixed before it was run",
+   "tr": "실행 전에 정해 둔 검정"
+  },
+  {
+   "kind": "text",
+   "en": "In the research files this is protocol P016c.",
+   "tr": "연구 파일에서는 이것이 프로토콜 P016c입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Hypothesis (fixed before the run)",
+   "tr": "가설(실행 전에 고정)"
+  },
+  {
+   "kind": "text",
+   "en": "Exact quarter starts (this version)",
+   "tr": "정확한 분기 시작(이 버전)"
+  },
+  {
+   "kind": "text",
+   "en": "First run (bin-start proxy)",
+   "tr": "첫 번째 실행(구간 시작점 근사)"
+  },
+  {
+   "kind": "text",
+   "en": "H1: share of the 2016–17 → 2023–25 fall in value velocity predicted by aging alone. Supported if lower 95% bound ≥ 0.5; not supported if upper bound &lt; 0.5; otherwise unresolved. Robust if point ≥ 0.5 in at least 18 of 27 specifications",
+   "tr": "H1: 2016–17년 → 2023–25년 가치 기준 지출 속도 하락분 중 코인의 나이 구성 변화만으로 예측되는 비중. 95% 하한이 ≥ 0.5이면 뒷받침됨, 상한이 &lt; 0.5이면 뒷받침되지 않음, 그 밖에는 미해결. 27가지 설정 중 최소 18가지에서 점추정이 ≥ 0.5이면 견고함"
+  },
+  {
+   "kind": "text",
+   "en": "0.54 (0.39–0.96); 12/27; <b>unresolved</b>, not robust",
+   "tr": "0.54(0.39–0.96). 12/27. <b>미해결</b>, 견고하지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "0.74 (0.63–0.88); 24/27; supported",
+   "tr": "0.74(0.63–0.88). 24/27. 뒷받침됨"
+  },
+  {
+   "kind": "text",
+   "en": "H2: fixed-mix value velocity, 2023–25 ÷ 2016–17. \"No material fall\" if lower bound ≥ 0.75; \"material fall\" if upper bound &lt; 0.75; otherwise unresolved",
+   "tr": "H2: 코인의 나이 구성을 고정했을 때의 가치 기준 지출 속도, 2023–25년 값 ÷ 2016–17년 값. 하한이 ≥ 0.75이면 \"의미 있는 하락 없음\", 상한이 &lt; 0.75이면 \"의미 있는 하락\", 그 밖에는 미해결"
+  },
+  {
+   "kind": "text",
+   "en": "0.82 (0.68–0.99); 27/27 (points only); <b>unresolved</b>",
+   "tr": "0.82(0.68–0.99). 27/27(점추정만). <b>미해결</b>"
+  },
+  {
+   "kind": "text",
+   "en": "0.85 (0.79–0.92); supported",
+   "tr": "0.85(0.79–0.92). 뒷받침됨"
+  },
+  {
+   "kind": "text",
+   "en": "H3: (a) count residual 2023–25 ≥ 0.05; (b) residual of outputs &lt; 0.01 BTC exceeds the larger of the 0.01–1 BTC and 1+ BTC residuals by ≥ 0.05. Supported if both lower bounds ≥ 0.05; not supported if either upper bound &lt; 0.05; otherwise unresolved",
+   "tr": "H3: (a) 2023–25년 개수 기준 지출 속도의 잔차 ≥ 0.05. (b) &lt; 0.01 BTC 출력의 잔차가 0.01–1 BTC와 1+ BTC 잔차 중 큰 쪽보다 ≥ 0.05 큼. 두 하한이 모두 ≥ 0.05이면 뒷받침됨, 어느 한 상한이라도 &lt; 0.05이면 뒷받침되지 않음, 그 밖에는 미해결"
+  },
+  {
+   "kind": "text",
+   "en": "(a) +0.13 (+0.05 to +0.21) pass; (b) +0.22 (+0.14 to +0.33) pass; <b>supported</b>",
+   "tr": "(a) +0.13(+0.05~+0.21) 통과. (b) +0.22(+0.14~+0.33) 통과. <b>뒷받침됨</b>"
+  },
+  {
+   "kind": "text",
+   "en": "(a) +0.14; (b) +0.29; supported",
+   "tr": "(a) +0.14. (b) +0.29. 뒷받침됨"
+  },
+  {
+   "kind": "text",
+   "en": "For a quarter, with age bands a, stock s<sub>a</sub> at the quarter start, its share w<sub>a</sub> of all stock, and the annualised spending rate h<sub>a</sub> = 4 × spent<sub>a</sub> ÷ s<sub>a</sub>:",
+   "tr": "분기 하나에 대해, 나이대를 a, 분기 시작 시점의 스톡을 s<sub>a</sub>, 전체 스톡에서 차지하는 그 몫을 w<sub>a</sub>, 연율 지출률을 h<sub>a</sub> = 4 × spent<sub>a</sub> ÷ s<sub>a</sub>라고 하면:"
+  },
+  {
+   "kind": "text",
+   "en": "Window figures are averages over quarters: 16 quarters in the base period 2013–16, 8 in 2016–17 and 12 in 2023–25. The data are every output of 1,000 sats or more, not a sample; the intervals come from resampling those quarters in blocks of two (2,000 resamples) and say how much a figure depends on particular quarters. With only 8 quarters in the early window, each resample of it draws four blocks.",
+   "tr": "기간별 수치는 분기들의 평균입니다. 기준 기간 2013–16년은 16개 분기, 2016–17년은 8개 분기, 2023–25년은 12개 분기입니다. 데이터는 표본이 아니라 1,000 sats 이상의 모든 출력입니다. 구간은 그 분기들을 두 개씩 묶은 블록 단위로 재표집(2,000회)해서 구하며, 수치가 특정 분기에 얼마나 좌우되는지를 보여 줍니다. 초기 기간은 분기가 8개뿐이므로, 재표집 한 번마다 블록 네 개를 뽑습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Value velocity by window (exact quarter starts)",
+   "tr": "기간별 가치 기준 회전율(정확한 분기 시작 시점 기준)"
+  },
+  {
+   "kind": "text",
+   "en": "Window",
+   "tr": "기간"
+  },
+  {
+   "kind": "text",
+   "en": "Actual",
+   "tr": "실제"
+  },
+  {
+   "kind": "text",
+   "en": "Aging alone",
+   "tr": "나이 구성 변화만 반영"
+  },
+  {
+   "kind": "text",
+   "en": "Fixed 2013–16 age mix",
+   "tr": "2013–16년 나이 구성으로 고정"
+  },
+  {
+   "kind": "text",
+   "en": "Residual",
+   "tr": "잔차"
+  },
+  {
+   "kind": "text",
+   "en": "2020–22 (reported)",
+   "tr": "2020–22년(수치 보고됨)"
+  },
+  {
+   "kind": "text",
+   "en": "2026 to December 11 (descriptive)",
+   "tr": "2026년 12월 11일까지(서술용)"
+  },
+  {
+   "kind": "text",
+   "en": "The 2026 row is corrected in version 2.1: the last quarter's spends run to block 979,718 (December 11), and its exposure now ends at December 11, 01:44 UTC, the time of the latest earlier block we could verify; block 979,718 came later that day, so the last quarter's rate may be up to about 1% too high. The frozen output, which ended exposure on December 6, gave 0.66, 0.63, 0.92 and +0.04; the test windows end in 2025 and are not affected. Window figures are averages of annualised quarterly rates, not one stock followed through a year. Under the first run's proxy the same windows read 1.85 and 1.06: the proxy roughly doubled the level by counting fast-cycling outputs created just after each quarter start.",
+   "tr": "2026년 행은 버전 2.1에서 수정했습니다. 마지막 분기의 지출은 블록 979,718(12월 11일)까지이며, 그 노출 기간은 이제 확인할 수 있었던 이전 블록 중 가장 늦은 블록의 시각인 12월 11일 01:44 UTC에 끝납니다. 블록 979,718은 그날 더 늦게 나왔으므로, 마지막 분기의 비율은 최대 약 1% 높게 나왔을 수 있습니다. 노출 기간을 12월 6일에 끝냈던 동결된 출력 결과는 0.66, 0.63, 0.92, +0.04였습니다. 검정 기간은 2025년에 끝나므로 영향을 받지 않습니다. 기간별 수치는 연율로 환산한 분기 비율의 평균이며, 하나의 스톡을 한 해 동안 추적한 것이 아닙니다. 첫 번째 실행의 근사로는 같은 기간의 값이 1.85와 1.06이었습니다. 이 근사는 각 분기 시작 직후에 만들어진 회전이 빠른 출력을 세는 바람에 수준을 대략 두 배로 만들었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Correction history",
+   "tr": "수정 이력"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Versions:</b> this page is version 2.4: version 2, built on the exact quarter-start data, with the corrections listed below (2.1), the literature added in 2.2 and the \"What survives the alternatives\" table added in 2.3. Version 1 was the preview built on the first run (bin-start proxy); it was never published, and its text and output are kept in the materials. The protocol, P016c, is one version, frozen on December 12, 2026, and unchanged: the correction changed the data, not the test.",
+   "tr": "<b>버전:</b> 이 페이지는 버전 2.4입니다. 정확한 분기 시작 데이터로 만든 버전 2에 아래에 적은 수정(2.1), 2.2에서 추가한 문헌, 2.3에서 추가한 \"대안에도 살아남는 것\" 표를 반영한 버전입니다. 버전 1은 첫 번째 실행(구간 시작점 근사)으로 만든 미리 보기였으며, 발행된 적이 없고 그 본문과 출력 결과는 자료에 보관되어 있습니다. 프로토콜 P016c의 버전은 하나뿐이며, 2026년 12월 12일에 동결된 뒤 바뀌지 않았습니다. 수정이 바꾼 것은 데이터이지 검정이 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "December 12, 2026: P016c frozen and run once on the bin-start proxy: H1, H2, H3 supported. Output kept unchanged (materials, data/v1-proxy).",
+   "tr": "2026년 12월 12일: P016c 동결 후 구간 시작점 근사로 한 번 실행: H1, H2, H3 뒷받침됨. 출력 결과는 바꾸지 않고 보관(자료, data/v1-proxy)."
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026: outside review study-16-v1-r1 (17 findings; finding 11: quarter-start membership). A pre-check dropping the straddling bin moved H1 to 0.52. We chose an exact rescan; every bin was split at each quarter start (validation identical to the original scan). The same frozen code was rerun on the corrected quarter-start data. This was a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows. Result: H1 and H2 unresolved, H3 supported. A labeled variant also deducting 2009 spends changed nothing material (H1 0.54, H2 0.81).",
+   "tr": "2026년 12월 13일: 외부 검토 study-16-v1-r1(지적 사항 17건. 11번 지적: 분기 시작 시점의 스톡에 어떤 출력이 포함되는지). 분기 시작 경계에 걸친 구간을 제외한 사전 점검에서는 H1이 0.52로 바뀌었습니다. 우리는 정확한 재스캔을 택했고, 모든 구간을 각 분기 시작 시점에서 나누었습니다(검증은 원래 스캔과 동일). 같은 동결 코드를 수정된 분기 시작 데이터로 다시 실행했습니다. 이는 입력 데이터의 수정이며, 프로토콜, 가설, 기준값, 검정 기간의 변경이 아닙니다. 결과: H1과 H2는 미해결, H3는 뒷받침됨. 별도로 표시한 변형 분석에서 2009년 지출도 차감했을 때에도 중요한 변화는 없었습니다(H1 0.54, H2 0.81)."
+  },
+  {
+   "kind": "text",
+   "en": "December 13, 2026, version 2.1: an outside AI methods review and a separate red-team check of the corrected data, scan code and rerun both found that the frozen loader never deducted spends made in 2009, so every published stock from 2010 includes 352,633 BTC (2,887 outputs) already spent and exceeds scheduled issuance. The frozen output is kept unchanged; a loader-corrected companion (data and output) is published beside it: H1 0.542, H2 0.815, H3(a) +0.128 (lower bound 0.0522), no verdict changed. The reviews also showed that H3 passes narrowly and depends on the bootstrap block length, that the snapshot check does not establish quarter membership, and that the last quarter's exposure ended three days before its spends. All are disclosed above; the 2026 descriptive figures and charts now end on December 11. Protocol, hypotheses, thresholds and test windows unchanged.",
+   "tr": "2026년 12월 13일, 버전 2.1: 수정된 데이터, 스캔 코드, 재실행을 대상으로 한 연구 방법에 대한 외부 AI 검토와 별도의 레드팀 점검이 둘 다 동결된 로더가 2009년에 이루어진 지출을 한 번도 빼지 않았다는 것을 발견했습니다. 그래서 2010년부터 각 기간에 대해 공개한 스톡 합계에는 이미 지출된 352,633 BTC(출력 2,887개)가 포함되어 있었고, 각 시점까지 발행 일정에 따라 발행되었어야 할 누적량을 넘었습니다. 동결된 출력 결과는 바꾸지 않고 두며, 로더 수정판 보완 결과(데이터와 출력 결과)를 그 옆에 공개합니다: H1 0.542, H2 0.815, H3(a) +0.128(하한 0.0522)이며, 어떤 판정도 바뀌지 않았습니다. 검토에서는 또한 H3이 근소하게 통과하고 부트스트랩 블록 길이에 좌우된다는 점, 스냅숏 점검으로는 어떤 출력이 어느 분기의 스톡에 속하는지 확정할 수 없다는 점, 마지막 분기의 노출 기간 끝이 지출 집계 기한보다 사흘 이르다는 점도 드러났습니다. 모두 위에 밝혀 두었습니다. 2026년의 서술용 수치와 그래프는 이제 12월 11일에 끝납니다. 프로토콜, 가설, 기준값, 검정 기간은 바뀌지 않았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Why the numbers changed before publication",
+   "tr": "발행 전에 숫자가 바뀐 이유"
+  },
+  {
+   "kind": "text",
+   "en": "Our first run placed each coin's creation only roughly, to within about a week. Some coins created just after a three-month period began were counted as if they already existed at its start, along with their quick spending. That made the slowdown look bigger and more clearly due to older coins: about three quarters. When we counted exactly which coins existed at the start of each period, the share fell to about half, and the result became unresolved. The small-coin finding held. The test itself and the code that runs it did not change; only the input data did. We publish both runs; the details are in \"Methods and full results\" below. How carefully coins are counted changed the economic reading, which is why we report it here rather than in a footnote.",
+   "tr": "첫 번째 실행에서는 각 코인이 만들어진 시점을 대략적으로, 약 일주일 정도의 정밀도로만 잡았습니다. 석 달 기간이 시작된 직후에 만들어진 일부 코인이 기간 시작 시점에 이미 존재했던 것처럼 시작 스톡에 집계되었고, 그 빠른 지출도 함께 들어갔습니다. 그래서 둔화가 더 크게, 그리고 더 뚜렷하게 코인의 노화 때문인 것처럼 보였습니다. 노화로 설명되는 것처럼 보인 비중이 약 사분의 삼이었습니다. 각 기간 시작 시점에 어떤 코인이 존재했는지 정확히 세자, 그 비중은 약 절반으로 떨어졌고 결과는 미해결이 되었습니다. 작은 코인에 관한 발견은 유지되었습니다. 검정 자체와 이를 실행하는 코드는 바뀌지 않았고, 바뀐 것은 입력 데이터뿐입니다. 두 실행을 모두 공개합니다. 자세한 내용은 아래 \"방법과 전체 결과\"에 있습니다. 코인을 얼마나 꼼꼼하게 세느냐가 경제적 해석을 바꾸었기 때문에, 각주가 아니라 여기서 알립니다."
+  },
+  {
+   "kind": "text",
+   "en": "After publication, two checks of the corrected data found a second error. Coins already spent in 2009 had never been taken out of the starting totals. So every total from 2010 on included 352,633 bitcoin that had already been spent, which put those totals above the bitcoin issued by then. Taking them out moves the share explained by older coins from 0.539 to 0.542, and the value spent in a year moves from 0.99 to 1.01 in 2016–17 and from 0.63 to 0.64 in 2023–25. No verdict changes. The original run stays as published, and the corrected totals are published beside it. We also found that the figures for 2026 had counted spending to December 11 but divided it by a period ending December 6; they are corrected below.",
+   "tr": "발행 후, 수정된 데이터에 대한 두 차례 점검에서 두 번째 오류가 발견되었습니다. 2009년에 이미 지출된 코인을 기초 합계에서 한 번도 빼지 않아, 2010년부터 모든 기초 합계에 이미 지출된 352,633 비트코인이 포함되었고, 그 결과 각 합계가 해당 시점까지 발행된 비트코인을 넘었습니다. 이를 빼면 코인의 나이 구성 변화로 설명되는 비중은 0.539에서 0.542로 바뀝니다. 기존 비트코인 양 대비 한 해에 지출된 비트코인 양의 비율은 2016–17년에 0.99에서 1.01로, 2023–25년에 0.63에서 0.64로 바뀝니다. 어떤 판정도 바뀌지 않습니다. 원래 실행은 발행된 그대로 두고, 수정된 합계를 그 옆에 공개합니다. 또한 2026년 수치가 12월 11일까지의 지출을 세면서도 12월 6일에 끝나는 기간으로 나누었다는 것도 발견했습니다. 아래에서 바로잡았습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Sensitivity: 27 specifications",
+   "tr": "민감도: 27가지 설정"
+  },
+  {
+   "kind": "text",
+   "en": "Age bands {first quarter separate (primary: under 3 months, 3–12 months, 1–2, 2–4, 4–8, 8+ years); alternative (under 6 months, 6–12 months, 1–3, 3–5, 5–8, 8+ years); one under-one-year band (under 1, 1–2, 2–4, 4–8, 8+ years)} × minimum size {1,000 sats; 10,000 sats; all outputs} × base period {2013–16; 2012–15; 2014–17}. H1 share: 53%–60%, 47%–51%, 37%–43%. H2 ratio: 0.81–0.82, 0.78–0.79, 0.76–0.77. With 2015–17 as the early window, the H1 share is 72%: the early window also matters.",
+   "tr": "나이대 {생성 후 석 달 미만인 코인을 별도 구간으로 분리(주된 방식: 3개월 미만, 3–12개월, 1–2, 2–4, 4–8, 8+년). 대안(6개월 미만, 6–12개월, 1–3, 3–5, 5–8, 8+년). 일 년 미만을 한 나이대로(1 미만, 1–2, 2–4, 4–8, 8+년)} × 최소 크기 {1,000 sats. 10,000 sats. 모든 출력} × 기준 기간 {2013–16. 2012–15. 2014–17}. H1 비중: 53%–60%, 47%–51%, 37%–43%. H2 비율: 0.81–0.82, 0.78–0.79, 0.76–0.77. 초기 기간을 2015–17년으로 하면 H1 비중은 72%입니다. 초기 기간 선택도 중요합니다."
+  },
+  {
+   "kind": "text",
+   "en": "What this adds to earlier work",
+   "tr": "기존 연구에 더하는 것"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/\">Glassnode's 2024 analysis</a> estimated how the chance of a coin being spent falls with its age. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8989952/\">Liu, Zhang and Zhao (2022)</a> built cohort tables of Bitcoin outputs and a velocity definition, and <a href=\"https://www.unchained.com/blog/geology-of-lost-coins\">Unchained's \"geology\" of coin ages</a> tracked the stock's aging. <a href=\"https://arxiv.org/abs/2607.03124\">Open Bitcoin Metrics</a> publishes spent value by age band. <b>Economics of on-chain activity.</b> <a href=\"https://www.nber.org/papers/w29396\">Makarov and Schoar</a> (2021) linked Bitcoin's chain to exchanges and other intermediaries: about 90% of on-chain volume is not tied to economically meaningful transactions, about 75% of the real volume is linked to exchanges or similar intermediaries, and at the end of 2020 intermediaries held about 5.5 million BTC against about 8.5 million held by individuals. They did not decompose velocity by coin age. Their results support two cautions on this page: spending velocity is coin movement, not economic transfer, and coin age is not how long anyone held bitcoin, since much of the stock sits with intermediaries whose internal moves reset or preserve age for reasons unrelated to saving. Among the work we read, none applies reference-based age standardization to the long-run fall in velocity of eligible quarter-start outputs; the method is <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa's (1955)</a>. What this study adds is that application, its sensitivity to age grouping and dating, and the separate count result.",
+   "tr": "<a href=\"https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/\">Glassnode의 2024년 분석</a>은 코인이 지출될 확률이 나이에 따라 어떻게 떨어지는지 추정했습니다. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC8989952/\">Liu, Zhang, Zhao(2022)</a>는 비트코인 출력의 코호트 표와 유통 속도 정의를 만들었고, <a href=\"https://www.unchained.com/blog/geology-of-lost-coins\">Unchained의 코인 나이 \"지질학\"</a>은 스톡의 노화를 추적했습니다. <a href=\"https://arxiv.org/abs/2607.03124\">Open Bitcoin Metrics</a>는 나이대별 지출 가치를 공개합니다. <b>온체인 활동의 경제학.</b> <a href=\"https://www.nber.org/papers/w29396\">Makarov와 Schoar</a>(2021)는 비트코인 체인 위의 활동을 거래소 및 기타 중개 기관과 연결해 분석했습니다. 체인 위에서 움직인 양의 약 90%는 경제적으로 의미 있는 트랜잭션과 연결되어 있지 않고, 경제적으로 의미 있는 양의 약 75%는 거래소나 비슷한 중개 기관과 연결되어 있으며, 2020년 말 중개 기관은 약 5.5백만 BTC를, 개인은 약 8.5백만 BTC를 보유했습니다. 이들은 유통 속도를 코인 나이별로 분해하지 않았습니다. 이들의 결과는 이 페이지의 두 가지 주의 사항을 뒷받침합니다. 지출 속도는 경제적 이전이 아니라 코인의 이동이라는 것, 그리고 코인의 나이는 누군가가 비트코인을 보유한 기간이 아니라는 것입니다. 스톡의 상당 부분은 중개 기관에 있고, 그 내부 이동은 저축과 무관한 이유로 나이를 초기화하거나 유지하기 때문입니다. 우리가 읽은 연구 가운데, 분기 시작 시점의 대상 출력에 대한 유통 속도의 장기 하락에 기준에 근거한 나이 표준화를 적용한 연구는 없었습니다. 방법은 <a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa(1955)</a>의 것입니다. 이 연구가 더하는 것은 그 적용, 나이 묶음과 날짜 부여 방식에 대한 민감도, 그리고 출력 개수를 기준으로 별도 분석한 결과입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/\">Glassnode</a> measured how the chance of a coin being spent falls as it gets older. <a href=\"https://www.unchained.com/blog/geology-of-lost-coins\">Unchained</a> described how coins on Bitcoin have aged over time. This study compares coins of the same age across Bitcoin's history. It finds that how much of the slowdown comes from older coins cannot yet be pinned down (about half, with a wide range). It shows that small coins are spent more often than coins of the same age used to be. It also documents how much counting coins exactly changes the answer.",
+   "tr": "<a href=\"https://research.glassnode.com/time-is-money-how-coin-age-shapes-bitcoins-spending-patterns/\">Glassnode</a>는 코인이 오래될수록 지출될 가능성이 어떻게 낮아지는지를 측정했습니다. <a href=\"https://www.unchained.com/blog/geology-of-lost-coins\">Unchained</a>는 비트코인의 코인이 시간이 지나면서 어떻게 오래되어 왔는지를 설명했습니다. 이 연구는 비트코인 역사 전체에 걸쳐 같은 나이의 코인을 비교합니다. 둔화 중 얼마가 더 오래된 코인에서 오는지는 아직 정할 수 없다는 점(약 절반, 넓은 범위)을 발견합니다. 작은 코인이 예전의 같은 나이 코인보다 더 자주 지출된다는 점을 보여 줍니다. 또한 코인을 정확하게 세는 것이 답을 얼마나 바꾸는지를 기록합니다."
+  },
+  {
+   "kind": "text",
+   "en": "Less spending, or older coins?",
+   "tr": "지출이 줄었을까, 코인이 오래되었을까?"
+  },
+  {
+   "kind": "text",
+   "en": "You may have read that bitcoin is changing hands less and less. <a href=\"https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/\">CryptoSlate's 2024 report</a>, for example, said bitcoin's \"velocity\", a measure of how often money moves, had hit a 12-year low. It read that as people holding on to their bitcoin. That is not the measure we test here. It divides all bitcoin moved in a year by all bitcoin in existence, and this study does not check that figure. We ask a narrower question about the bitcoin that already exists.",
+   "tr": "비트코인의 주인이 바뀌는 일이 점점 줄고 있다는 글을 읽은 적이 있을지 모릅니다. 예를 들어 <a href=\"https://cryptoslate.com/bitcoin-velocity-hits-12-year-low-as-institutional-demand-drives-up-price/\">CryptoSlate의 2024년 보도</a>는 돈이 얼마나 자주 움직이는지를 재는 비트코인의 \"유통 속도\"가 12년 만의 최저치를 기록했다고 전하며, 이를 사람들이 비트코인을 계속 쥐고 있다는 뜻으로 해석했습니다. 그것은 여기서 검정하는 지표가 아닙니다. 그 지표는 한 해 동안 움직인 모든 비트코인을 존재하는 모든 비트코인으로 나눈 것이고, 이 연구는 그 수치를 확인하지 않습니다. 우리는 이미 존재하는 비트코인에 대해 더 좁은 질문을 던집니다."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin is not held as one balance but as separate pieces, which we call <b>coins</b>. Each coin is created by one transaction and used up whole by a later one. (Technically, a coin is an \"unspent transaction output\".) New coins tend to be spent quickly; old coins rarely move. So when less bitcoin moves, it helps to keep two questions apart. First: are coins of a given age spent more or less often than before? Second: has the stock of coins got older? Older coins are spent less, so the second can slow things down even if the answer to the first is &quot;no change&quot;. To tell the two apart, we compare coins of the same age across the years, using a standard method from population statistics, which separates a change in the mix of a group from a change in how its members behave (<a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa, 1955</a>).",
+   "tr": "비트코인은 하나의 잔액이 아니라 따로 떨어진 조각으로 보유되며, 우리는 이를 <b>코인</b>이라고 부릅니다. 각 코인은 하나의 트랜잭션으로 만들어지고 나중의 트랜잭션에서 통째로 사용되어 기존 코인으로는 더 이상 남지 않습니다. (기술적으로 코인은 \"미사용 트랜잭션 출력\"입니다.) 새 코인은 빨리 지출되는 경향이 있고, 오래된 코인은 거의 움직이지 않습니다. 그래서 움직이는 비트코인이 줄어들 때는 두 질문을 분리해 두면 도움이 됩니다. 첫째, 코인의 나이가 같을 때 예전보다 더 자주 지출됩니까, 덜 자주 지출됩니까? 둘째, 코인 전체의 나이 구성이 더 오래된 쪽으로 바뀌었는가? 오래된 코인은 덜 지출되므로, 첫째 질문의 답이 \"변화 없음\"이어도 둘째 때문에 움직임이 느려질 수 있습니다. 둘을 구분하기 위해, 인구통계학의 표준 방법을 사용해 여러 해에 걸쳐 같은 나이의 코인끼리 비교합니다. 이 방법은 집단 구성의 변화와 그 구성원의 행동 변화를 분리해 줍니다(<a href=\"https://doi.org/10.1080/01621459.1955.10501299\">Kitagawa, 1955</a>)."
+  },
+  {
+   "kind": "text",
+   "en": "What we measure is simple: <b>how often existing coins are spent</b>. At the start of each three-month period (each quarter), we take every coin that exists. We then count how much of its bitcoin is spent during those three months, and turn that into a yearly rate. For example, if bitcoin worth a tenth of those coins is spent during the quarter, the yearly rate is 0.4. At that pace, bitcoin worth 40% of them would be spent in a year. The rate counts how much bitcoin is spent; each coin is still spent only once. We cover every coin of 1,000 sats or more (a sat is a hundred-millionth of a bitcoin) since Bitcoin began. Coins created during the quarter are left out, so this is about the bitcoin already there, not all bitcoin movement. Moves between one owner's own wallets count as spending.",
+   "tr": "우리가 측정하는 것은 단순합니다. <b>기존 코인이 얼마나 자주 지출되는가</b>입니다. 석 달 기간(분기)이 시작될 때마다 그 시점에 존재하는 모든 코인을 잡고, 그 석 달 동안 그 비트코인 중 얼마가 지출되는지 센 다음, 이를 연간 비율로 환산합니다. 예를 들어 분기 시작 시점의 코인에 담긴 비트코인 총량 중 십분의 일이 그 분기에 지출되면, 연간 비율은 0.4입니다. 그 속도라면 한 해에 그 총량의 40%에 해당하는 비트코인이 지출되는 셈입니다. 이 비율은 얼마만큼의 비트코인이 지출되는지를 세며, 각 코인은 여전히 한 번만 지출됩니다. 비트코인이 시작된 이래 1,000 sats 이상의 모든 코인을 다룹니다(sat은 비트코인의 일억분의 일입니다). 분기 중에 만들어진 코인은 빼므로, 이것은 비트코인의 움직임 전체가 아니라 이미 존재하던 비트코인에 관한 것입니다. 한 소유자의 지갑 사이 이동도 지출로 셉니다."
+  },
+  {
+   "kind": "text",
+   "en": "Small coins are spent more often than before",
+   "tr": "작은 비트코인 코인은 예전보다 더 자주 지출된다"
+  },
+  {
+   "kind": "text",
+   "en": "Counting coins one by one, whatever their size, existing coins are spent less often than they used to be. There were about 60 spends a year for every 100 coins in 2016–17, and about 47 in 2023–25 (count rates 0.60 and 0.47, the averages of the yearly \"count_all\" series in outputs/yearly.csv). But that is partly because coins got older. Compared with coins of the same age in 2013–16, small coins are now spent more often, not less.",
+   "tr": "크기와 상관없이 코인을 하나씩 세면, 기존 코인은 예전보다 덜 자주 지출됩니다. 코인 100개당 한 해 지출은 2016–17년에 약 60회, 2023–25년에 약 47회였습니다(개수 기준 비율 0.60과 0.47이며, outputs/yearly.csv의 해별 \"count_all\" 계열의 평균입니다). 하지만 이는 부분적으로 코인이 더 오래되었기 때문입니다. 2013–16년의 같은 나이 코인과 비교하면, 작은 코인은 이제 덜 지출되는 것이 아니라 더 자주 지출됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "In 2023–25, coins under 0.01 BTC were spent more often than coins of the same age were in 2013–16. That is about one extra spend a year for every five or six coins (+0.18 a year per coin, with a range of +0.10 to +0.28; the estimate changes depending on which quarters are included in the comparison). Coins of 0.01 to under 1 BTC (-0.04, range -0.13 to +0.04) and coins of 1 BTC or more (-0.07, range -0.16 to +0.03) show no change we can tell apart from zero.",
+   "tr": "2023–25년에 0.01 BTC 미만의 코인은 2013–16년의 같은 나이 코인보다 더 자주 지출되었습니다. 코인 대여섯 개마다 해마다 지출이 한 번쯤 더 있었던 셈입니다(코인 하나당 연 +0.18, 범위 +0.10~+0.28. 추정치는 비교에 어떤 분기를 포함하느냐에 따라 달라집니다). 0.01 BTC 이상 1 BTC 미만의 코인(-0.04, 범위 -0.13~+0.04)과 1 BTC 이상의 코인(-0.07, 범위 -0.16~+0.03)에서는 영과 구별할 수 있는 변화가 보이지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "The difference between small coins and the other sizes passed the bar we set before the final run (small coins +0.22 a year ahead of the larger of the other two, range +0.14 to +0.33). We chose that bar after we had seen rough estimates, so this was not a blind prediction. The test also required coins of all sizes together, counted one by one, to be spent at least 0.05 a year more often than their ages alone would predict. That condition passed only just: the low end of its range was 0.052. Had we worked out the range from runs of four quarters instead of two, the low end would have been 0.042, and the result would have been unsettled. A second run with different random draws put that low end between about 0.045 and 0.052. So the small-coin result passed the test we set, but narrowly, and it is not firmly established. This shows that small coins behave differently. It does not show why. Wallets might be gathering small coins together more often. Fees might make them cheaper or dearer to move at different times. Or different kinds of small coins might be created now. These data cannot tell these apart.",
+   "tr": "작은 코인과 다른 크기의 코인 사이의 차이는 최종 실행 전에 정한 기준을 넘었습니다(작은 코인의 경우 같은 나이의 기준 코인과 비교한 지출 빈도 차이가 나머지 두 크기 구간 중 그 차이가 더 큰 쪽보다 코인당 연 +0.22회 컸으며, 범위는 +0.14~+0.33이었습니다). 이 기준은 대략적인 추정치를 본 뒤에 정했으므로, 추정치를 보지 않은 상태에서 세운 예측은 아니었습니다. 검정은 또한 모든 크기의 코인을 합쳐 하나씩 셌을 때, 나이만으로 예측되는 것보다 적어도 연 0.05번 더 자주 지출될 것을 요구했습니다. 이 조건은 겨우 통과했습니다. 그 범위의 하한은 0.052였습니다. 범위를 계산할 때 연속된 두 분기씩이 아니라 네 분기씩 묶었다면 하한은 0.042였을 것이고, 결과는 미해결이 되었을 것입니다. 다른 난수로 다시 실행했을 때 그 하한은 약 0.045에서 0.052 사이였습니다.따라서 작은 코인의 결과는 우리가 정한 검정을 통과했지만 근소한 차이였고, 확고하게 확립된 것은 아닙니다. 이는 작은 코인의 지출 양상이 다르다는 것을 보여 줍니다. 왜 그런지는 보여 주지 않습니다. 지갑에서 여러 작은 코인을 한데 합치는 일이 더 잦아졌을 수도 있고, 수수료 때문에 시기에 따라 옮기는 비용이 싸지거나 비싸질 수도 있고, 요즘에는 다른 종류의 작은 코인이 만들어지고 있을 수도 있습니다. 이 데이터로는 이들을 구분할 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Less bitcoin moves, and the coins got older",
+   "tr": "움직이는 비트코인은 줄었고, 기존 코인의 나이 구성은 더 오래된 쪽으로 바뀌었다"
+  },
+  {
+   "kind": "text",
+   "en": "Measured by amount of bitcoin, the bitcoin spent each year from coins that already existed was worth about as much as all of those coins together in 2016–17 (0.99 times). In 2023–25 it was about two thirds (0.63 times). Over the same years the coins got older: coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025.",
+   "tr": "비트코인 양으로 재면, 이미 존재하던 코인에서 해마다 지출된 양은 그 코인들에 담긴 전체 비트코인 양과 비교해 2016–17년에는 거의 같았고(0.99배), 2023–25년에는 약 삼분의 이였습니다(0.63배). 같은 기간에 기존 코인의 나이 구성도 더 오래된 쪽으로 바뀌었습니다. 사 년 이상 된 코인이 기존 코인의 비트코인에서 차지하는 비중은 2016년 약 21%, 2025년 39%였습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Coins unspent for four years or more now hold more bitcoin",
+   "tr": "사 년 이상 지출되지 않은 코인이 이제 비트코인에서 더 큰 비중을 차지합니다"
+  },
+  {
+   "kind": "text",
+   "en": "Share of existing bitcoin, grouped by how long each coin had not been spent, 2012 to 2026.",
+   "tr": "존재하는 비트코인 중, 각 코인이 지출되지 않은 채 보낸 기간별 비중, 2012년부터 2026년까지."
+  },
+  {
+   "kind": "attr",
+   "en": "Chart of layered bands, 2012 to 2026. The share of all bitcoin in coins not spent for four years or more rose from 21% in 2016 to 39% in 2025. These are coins, not people.",
+   "tr": "2012년부터 2026년까지 층층이 쌓인 띠 그래프입니다. 전체 비트코인 중 사 년 이상 지출되지 않은 코인에 담긴 비트코인의 비중은 2016년 21%에서 2025년 39%로 올랐습니다. 사람이 아니라 코인에 대한 수치입니다."
+  },
+  {
+   "kind": "text",
+   "en": "8+ years 25%",
+   "tr": "8년+ 25%"
+  },
+  {
+   "kind": "text",
+   "en": "4–8 years 14%",
+   "tr": "4–8년 14%"
+  },
+  {
+   "kind": "text",
+   "en": "2–4 years 11%",
+   "tr": "2–4년 11%"
+  },
+  {
+   "kind": "text",
+   "en": "1–2 years 12%",
+   "tr": "1–2년 12%"
+  },
+  {
+   "kind": "text",
+   "en": "3–12 months 23%",
+   "tr": "3–12개월 23%"
+  },
+  {
+   "kind": "text",
+   "en": "under 3 months 15%",
+   "tr": "3개월 미만 15%"
+  },
+  {
+   "kind": "text",
+   "en": "Coins 4+ years old: 21% of value in 2016, 39% in 2025. Labels: 2026.",
+   "tr": "4년 이상 된 코인: 2016년 기존 코인에 담긴 비트코인의 21%, 2025년 39%. 라벨: 2026년."
+  },
+  {
+   "kind": "attr",
+   "en": "Chart of layered bands, 2012 to 2026. The share of all bitcoin in coins not spent for four years or more rose from 21% in 2016 to 39% in 2025. These are coins, not people.",
+   "tr": "2012년부터 2026년까지 층층이 쌓인 띠 그래프입니다. 전체 비트코인 중 사 년 이상 지출되지 않은 코인에 담긴 비트코인의 비중은 2016년 21%에서 2025년 39%로 올랐습니다. 사람이 아니라 코인에 대한 수치입니다."
+  },
+  {
+   "kind": "text",
+   "en": "8+y 25%",
+   "tr": "8년+ 25%"
+  },
+  {
+   "kind": "text",
+   "en": "4–8y 14%",
+   "tr": "4–8년 14%"
+  },
+  {
+   "kind": "text",
+   "en": "2–4y 11%",
+   "tr": "2–4년 11%"
+  },
+  {
+   "kind": "text",
+   "en": "1–2y 12%",
+   "tr": "1–2년 12%"
+  },
+  {
+   "kind": "text",
+   "en": "3–12m 23%",
+   "tr": "3–12개월 23%"
+  },
+  {
+   "kind": "text",
+   "en": "under 3m 15%",
+   "tr": "3개월 미만 15%"
+  },
+  {
+   "kind": "text",
+   "en": "4+ years old: 21% (2016), 39% (2025).",
+   "tr": "4년 이상: 21%(2016), 39%(2025)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each layer is one age group, from coins under three months old at the bottom to coins eight or more years old at the top. The top layers, the oldest coins, grow over time. 2026 is to December 11, a partial year.",
+   "tr": "<b>읽는 방법:</b> 각 층은 나이 집단 하나이며, 아래쪽의 석 달 미만 코인부터 위쪽의 팔 년 이상 된 코인까지입니다. 맨 위의 층들, 즉 가장 오래된 코인의 층은 시간이 지날수록 두꺼워집니다. 2026년은 12월 11일까지이며, 한 해가 다 차지 않은 기간입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Year",
+   "tr": "연도"
+  },
+  {
+   "kind": "text",
+   "en": "under 3 months",
+   "tr": "3개월 미만"
+  },
+  {
+   "kind": "text",
+   "en": "3–12 months",
+   "tr": "3–12개월"
+  },
+  {
+   "kind": "text",
+   "en": "1–2 years",
+   "tr": "1–2년"
+  },
+  {
+   "kind": "text",
+   "en": "2–4 years",
+   "tr": "2–4년"
+  },
+  {
+   "kind": "text",
+   "en": "4–8 years",
+   "tr": "4–8년"
+  },
+  {
+   "kind": "text",
+   "en": "8+ years",
+   "tr": "8년+"
+  },
+  {
+   "kind": "text",
+   "en": "2026 (to December 11)",
+   "tr": "2026년(12월 11일까지)"
+  },
+  {
+   "kind": "text",
+   "en": "Share of the value of existing bitcoin held in coins of each age.",
+   "tr": "기존 비트코인 양 중 나이별 코인에 담긴 양이 차지하는 비중."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Existing coins only; coins, not people.",
+   "tr": "출처: The Economic Node. 기존 코인만 포함. 사람이 아니라 코인."
+  },
+  {
+   "kind": "text",
+   "en": "To see how much of this is just older coins, we made two comparisons. <b>First, aging alone</b> (the second question, about older coins): suppose coins of each age had kept being spent exactly as often as in 2013–16, and only their ages had changed. Then the yearly rate would have fallen from 0.79 to 0.60, about 54% of the fall that actually happened. <b>Second, the same ages</b> (the first question, about coins of a given age): suppose the mix of coin ages had stayed as it was in 2013–16, and only how often coins of each age were spent had changed. That shows whether coins of the same age are spent less than before. The chart \"Older coins explain part of the slowdown\", in the article, shows both.",
+   "tr": "이 중 얼마가 단지 오래된 코인 때문인지 알아보기 위해 두 가지 비교를 했습니다. <b>첫째, 나이 구성 변화만 반영</b>(둘째 질문, 오래된 코인에 관한 것): 각 나이의 코인이 2013–16년과 똑같은 빈도로 계속 지출되고 코인 전체의 나이 구성만 달라졌다고 가정합니다. 그러면 연율은 0.79에서 0.60으로 떨어졌을 것이며, 이는 실제로 일어난 하락의 약 54%입니다. <b>둘째, 같은 나이</b>(첫째 질문, 같은 나이의 코인에 관한 것): 코인의 나이 구성이 2013–16년 그대로이고 각 나이의 코인이 지출되는 빈도만 바뀌었다고 가정합니다. 이는 같은 나이의 코인이 예전보다 덜 지출되는지를 보여 줍니다. 본문의 \"오래된 코인이 둔화의 일부를 설명한다\" 차트가 둘 다 보여 줍니다."
+  },
+  {
+   "kind": "text",
+   "en": "How much is just older coins? Not settled",
+   "tr": "얼마가 단지 코인이 오래된 탓일까? 결론 나지 않음"
+  },
+  {
+   "kind": "text",
+   "en": "We set two tests before running them. First: do older coins explain at least half of the slowdown? Our best estimate is 54%, just over half. But the estimate changes depending on which quarters are included in the comparison: it could be anywhere from 39% to 96%. That range reaches well below half, so the answer is <b>unresolved</b>. It also depends on how coins are grouped by age: it came out at half or more in 12 of 27 ways of running the test.",
+   "tr": "실행 전에 두 가지 검정을 정했습니다. 첫째: 오래된 코인이 둔화의 적어도 절반을 설명하는가? 최선의 추정치는 54%로, 절반을 조금 넘습니다. 하지만 추정치는 비교에 어떤 분기를 포함하느냐에 따라 달라져, 39%에서 96% 사이 어디든 될 수 있습니다. 이 범위는 절반보다 한참 아래까지 내려가므로 답은 <b>미해결</b>입니다. 또한 코인을 나이별로 어떻게 묶느냐에 따라서도 달라집니다. 검정을 실행하는 27가지 방법 중 12가지에서 절반 이상이 나왔습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Second: if the mix of coin ages had stayed as it was in 2013–16, would spending still have fallen a lot? It would have been about 18% lower than in 2016–17, with a range from 1% to 32% lower. Before the final run, but after seeing rough estimates, we had decided that a fall of 25% or more would matter. The range runs from more than that to almost nothing, so this too is <b>unresolved</b>.",
+   "tr": "둘째: 코인의 나이 구성이 2013–16년 그대로였다면, 지출은 그래도 크게 줄었을까? 2016–17년보다 약 18% 낮았을 것이고, 범위는 1% 낮음부터 32% 낮음까지입니다. 최종 실행 전, 그러나 대략적인 추정치를 본 뒤에, 우리는 25% 이상의 하락을 의미 있는 하락으로 보기로 정했습니다. 범위가 그보다 큰 값부터 거의 영까지 걸쳐 있으므로, 이것 역시 <b>미해결</b>입니다."
+  },
+  {
+   "kind": "text",
+   "en": "The results are consistent with both explanations: the coins have got older, and coins of the same age are being spent less often. But the evidence does not tell us how much each explains.",
+   "tr": "결과는 두 가지 설명, 즉 코인이 오래되었다는 설명과 같은 나이의 코인도 덜 자주 지출되고 있다는 설명 모두와 부합합니다. 하지만 각각이 얼마만큼을 설명하는지는 증거로 알 수 없습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Coins getting older may explain 37% to 60% of falling spending",
+   "tr": "비트코인 코인의 나이 구성이 더 오래된 쪽으로 바뀐 것이 지출된 비트코인 양 감소의 37%에서 60%를 설명할 수 있습니다"
+  },
+  {
+   "kind": "text",
+   "en": "Share of the fall that coin ageing could explain, in 27 groupings",
+   "tr": "코인의 나이 구성이 더 오래된 쪽으로 바뀐 것으로 설명할 수 있는 비트코인 지출 감소분의 비중: 코인을 나이별로 묶는 27가지 방식"
+  },
+  {
+   "kind": "attr",
+   "en": "Dot chart with one dot for each of 27 ways of sorting coins by age. Every dot lands between 37% and 60%, the share of the fall in bitcoin spent that coins sitting longer could explain.",
+   "tr": "코인을 나이별로 묶는 27가지 방식을 각각 점 하나로 나타낸 그래프입니다. 모든 점은 37%와 60% 사이에 있습니다. 이는 지출된 비트코인 양의 감소분 중 코인의 나이 구성이 더 오래된 쪽으로 바뀐 것으로 설명할 수 있는 비중입니다."
+  },
+  {
+   "kind": "text",
+   "en": "half",
+   "tr": "절반"
+  },
+  {
+   "kind": "text",
+   "en": "First 3 months separate",
+   "tr": "생성 후 3개월 미만 별도"
+  },
+  {
+   "kind": "text",
+   "en": "First 6 months separate",
+   "tr": "생성 후 6개월 미만 별도"
+  },
+  {
+   "kind": "text",
+   "en": "Under 1 year combined",
+   "tr": "1년 미만 통합"
+  },
+  {
+   "kind": "text",
+   "en": "Dots: three starting periods. Shaded: 95% interval, main grouping.",
+   "tr": "점: 비교의 출발점으로 삼은 세 기간. 음영: 주된 나이 묶음 방식의 95% 구간."
+  },
+  {
+   "kind": "attr",
+   "en": "Dot chart with one dot for each of 27 ways of sorting coins by age. Every dot lands between 37% and 60%, the share of the fall in bitcoin spent that coins sitting longer could explain.",
+   "tr": "코인을 나이별로 묶는 27가지 방식을 각각 점 하나로 나타낸 그래프입니다. 모든 점은 37%와 60% 사이에 있습니다. 이는 지출된 비트코인 양의 감소분 중 코인의 나이 구성이 더 오래된 쪽으로 바뀐 것으로 설명할 수 있는 비중입니다."
+  },
+  {
+   "kind": "text",
+   "en": "half",
+   "tr": "절반"
+  },
+  {
+   "kind": "text",
+   "en": "First 3 months separate",
+   "tr": "생성 후 3개월 미만 별도"
+  },
+  {
+   "kind": "text",
+   "en": "First 6 months separate",
+   "tr": "생성 후 6개월 미만 별도"
+  },
+  {
+   "kind": "text",
+   "en": "Under 1 year combined",
+   "tr": "1년 미만 통합"
+  },
+  {
+   "kind": "text",
+   "en": "Dots: three starting periods. Shaded: 95% interval, main grouping.",
+   "tr": "점: 비교의 출발점으로 삼은 세 기간. 음영: 주된 나이 묶음 방식의 95% 구간."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each row is one way of grouping coins by age; each dot is one run (three different starting periods and three minimum coin sizes, which barely differ). The shaded band is the range for our main way of grouping coins by age, depending on which quarters are included in the comparison. The dashed line is the bar we set before the final run, after seeing rough estimates: half.",
+   "tr": "<b>읽는 법:</b> 각 줄은 코인을 나이별로 묶는 방법 하나이고, 각 점은 실행 한 번입니다(서로 다른 기준 기간 세 가지와 최소 코인 크기 세 가지의 조합. 최소 크기를 바꿔도 결과는 거의 달라지지 않습니다). 음영 띠는 주된 나이 묶음 방식에서의 범위로, 비교에 어떤 분기를 포함하느냐에 따라 정해집니다. 점선은 대략적인 추정치를 본 뒤, 최종 실행 전에 정한 기준인 절반입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "How coins are grouped by age",
+   "tr": "코인을 나이별로 묶는 방법"
+  },
+  {
+   "kind": "text",
+   "en": "Lowest share explained by aging alone",
+   "tr": "노화만으로 설명되는 최소 비중"
+  },
+  {
+   "kind": "text",
+   "en": "Highest",
+   "tr": "최대"
+  },
+  {
+   "kind": "text",
+   "en": "Variants run",
+   "tr": "실행한 변형"
+  },
+  {
+   "kind": "text",
+   "en": "First 3 months separate",
+   "tr": "처음 3개월을 별도 구간으로"
+  },
+  {
+   "kind": "text",
+   "en": "First 6 months separate",
+   "tr": "처음 6개월을 별도 구간으로"
+  },
+  {
+   "kind": "text",
+   "en": "Under 1 year combined",
+   "tr": "1년 미만을 하나로"
+  },
+  {
+   "kind": "text",
+   "en": "95% interval for the main definition: 39% to 96%.",
+   "tr": "주된 정의의 95% 구간: 39%~96%."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Existing coins only; coins, not people.",
+   "tr": "출처: The Economic Node. 기존 코인만 포함. 사람이 아니라 코인."
+  },
+  {
+   "kind": "text",
+   "en": "Grouping matters most for young coins. With coins under three months old as their own group, older coins explain 53% to 60% of the slowdown. With the first six months together, it is 47% to 51%. With all coins under a year together, it is 37% to 43%.",
+   "tr": "묶는 방식은 어린 코인에서 가장 큰 차이를 냅니다. 석 달 미만의 코인을 독립된 집단으로 두면 코인의 노화가 둔화의 53%에서 60%를 설명하고, 생성 후 여섯 달 미만인 코인을 한 집단으로 묶으면 47%에서 51%, 일 년 미만의 코인을 모두 합치면 37%에서 43%를 설명합니다."
+  },
+  {
+   "kind": "text",
+   "en": "These ranges are not the same as the uncertainty of the main estimate. They show how the estimate moves when the test is set up differently. The uncertainty of the main estimate (54%) comes from which quarters are included in the comparison, and it is much wider: 39% to 96%.",
+   "tr": "이 범위들은 주된 추정치의 불확실성과 같은 것이 아닙니다. 검정을 다르게 설정했을 때 추정치가 어떻게 움직이는지를 보여 줍니다. 주된 추정치(54%)의 불확실성은 비교에 어떤 분기를 포함하느냐에서 오며, 훨씬 넓습니다. 39%에서 96%까지입니다."
+  },
+  {
+   "kind": "text",
+   "en": "Old coins are spent more than they were",
+   "tr": "오래된 코인에 담긴 비트코인 중 해마다 지출된 비중이 예전보다 커졌다"
+  },
+  {
+   "kind": "text",
+   "en": "One more pattern, which is a description and not part of the tests: older coins are spent more than they used to be. Coins four to eight years old had about 2% of their bitcoin spent per year over 2013–16 and about 22% over 2022–25 (these periods differ slightly from the ones tested).",
+   "tr": "패턴이 하나 더 있는데, 이는 서술적 관찰일 뿐 검정의 일부가 아닙니다. 오래된 코인은 예전보다 더 많이 지출됩니다. 사 년에서 팔 년 된 코인은 2013–16년에 그 코인들에 담긴 비트코인의 약 2%가 해마다 지출되었고, 2022–25년에는 약 22%였습니다(이 기간들은 검정한 기간과 조금 다릅니다)."
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin unspent for years is spent more than before, but less than new bitcoin",
+   "tr": "몇 년째 지출되지 않은 비트코인은 한 해에 지출되는 비중이 예전보다 높지만, 새 비트코인보다는 낮습니다"
+  },
+  {
+   "kind": "text",
+   "en": "Share of bitcoin spent in a year, for coins that had waited four to eight years",
+   "tr": "사 년에서 팔 년 지출되지 않았던 코인에 담긴 비트코인 중 한 해에 지출된 비중"
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, three periods, of the share of value spent in a year, by how long coins had gone unspent, on a scale that jumps by ten at each gridline. Coins unspent for four to eight years: about 2% a year in 2013–16 and 22% in 2022–25.",
+   "tr": "세 기간에 걸쳐, 코인이 지출되지 않은 채 보낸 기간별로, 그 코인에 담긴 비트코인 중 한 해에 지출된 비중을 보여 주는 꺾은선 그래프입니다. 눈금선이 한 칸 올라갈 때마다 값은 열 배가 됩니다. 사 년에서 팔 년 지출되지 않은 코인: 2013–16년에 한 해 약 2%, 2022–25년에 22%."
+  },
+  {
+   "kind": "text",
+   "en": "under 3 months",
+   "tr": "3개월 미만"
+  },
+  {
+   "kind": "text",
+   "en": "3–12 months",
+   "tr": "3–12개월"
+  },
+  {
+   "kind": "text",
+   "en": "1–2 years",
+   "tr": "1–2년"
+  },
+  {
+   "kind": "text",
+   "en": "2–4 years",
+   "tr": "2–4년"
+  },
+  {
+   "kind": "text",
+   "en": "4–8 years",
+   "tr": "4–8년"
+  },
+  {
+   "kind": "text",
+   "en": "8+ years",
+   "tr": "8+년"
+  },
+  {
+   "kind": "text",
+   "en": "Coins 4–8 years old: 2% of their value spent a year in 2013–16, 22% in 2022–25.",
+   "tr": "4–8년 된 코인: 2013–16년에는 담긴 비트코인의 2%가 해마다 지출, 2022–25년에는 22%."
+  },
+  {
+   "kind": "attr",
+   "en": "Line chart, three periods, of the share of value spent in a year, by how long coins had gone unspent, on a scale that jumps by ten at each gridline. Coins unspent for four to eight years: about 2% a year in 2013–16 and 22% in 2022–25.",
+   "tr": "세 기간에 걸쳐, 코인이 지출되지 않은 채 보낸 기간별로, 그 코인에 담긴 비트코인 중 한 해에 지출된 비중을 보여 주는 꺾은선 그래프입니다. 눈금선이 한 칸 올라갈 때마다 값은 열 배가 됩니다. 사 년에서 팔 년 지출되지 않은 코인: 2013–16년에 한 해 약 2%, 2022–25년에 22%."
+  },
+  {
+   "kind": "text",
+   "en": "under 3m",
+   "tr": "3개월 미만"
+  },
+  {
+   "kind": "text",
+   "en": "3–12m",
+   "tr": "3–12개월"
+  },
+  {
+   "kind": "text",
+   "en": "1–2y",
+   "tr": "1–2년"
+  },
+  {
+   "kind": "text",
+   "en": "2–4y",
+   "tr": "2–4년"
+  },
+  {
+   "kind": "text",
+   "en": "4–8y",
+   "tr": "4–8년"
+  },
+  {
+   "kind": "text",
+   "en": "8+y",
+   "tr": "8년+"
+  },
+  {
+   "kind": "text",
+   "en": "4–8 years old: 2% a year (2013–16), 22% (2022–25).",
+   "tr": "4–8년: 연 2%(2013–16), 22%(2022–25)."
+  },
+  {
+   "kind": "text",
+   "en": "<b>How to read this:</b> each line is one period; the strongest orange is the latest. Left to right, coins get older; lower means spent less. The scale jumps by ten at each gridline so that rare and common spending fit on one chart. In 2013–16 almost no coin was yet eight years old. A description only; not part of the tests.",
+   "tr": "<b>읽는 방법:</b> 각 선은 한 기간이며, 가장 진한 주황색이 가장 최근입니다. 왼쪽에서 오른쪽으로 갈수록 코인이 오래되며, 낮을수록 덜 지출되었다는 뜻입니다. 눈금은 격자선마다 열 배씩 뛰므로, 드문 지출과 흔한 지출이 한 그래프에 들어갑니다. 2013–16년에는 아직 팔 년 된 코인이 거의 없었습니다. 서술일 뿐이며 검정에 포함되지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "Show the numbers",
+   "tr": "수치 보기"
+  },
+  {
+   "kind": "text",
+   "en": "Age of the coin",
+   "tr": "코인의 나이"
+  },
+  {
+   "kind": "text",
+   "en": "under 3 months",
+   "tr": "3개월 미만"
+  },
+  {
+   "kind": "text",
+   "en": "3–12 months",
+   "tr": "3–12개월"
+  },
+  {
+   "kind": "text",
+   "en": "1–2 years",
+   "tr": "1–2년"
+  },
+  {
+   "kind": "text",
+   "en": "2–4 years",
+   "tr": "2–4년"
+  },
+  {
+   "kind": "text",
+   "en": "4–8 years",
+   "tr": "4–8년"
+  },
+  {
+   "kind": "text",
+   "en": "8+ years",
+   "tr": "8+년"
+  },
+  {
+   "kind": "text",
+   "en": "none yet",
+   "tr": "아직 없음"
+  },
+  {
+   "kind": "text",
+   "en": "Value spent per year, divided by the value held, for coins of each age.",
+   "tr": "각 나이의 코인에 대해, 한 해 동안 지출된 비트코인 양을 그 코인들에 담겨 있던 비트코인 양으로 나눈 값."
+  },
+  {
+   "kind": "text",
+   "en": "Source: The Economic Node. Existing coins only; coins, not people.",
+   "tr": "출처: The Economic Node. 기존 코인만 포함. 사람이 아니라 코인."
+  },
+  {
+   "kind": "text",
+   "en": "Chart notes in full",
+   "tr": "차트 설명 전문"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Two-year-old small coins are spent more now than in 2013–16.</b> each line is one coin size. Above zero, coins of that size were spent more often than coins of the same age in 2013–16; below zero, less often. The small-coin line is not above zero in every year (2017 is slightly below). It is below zero in 2014, 2015 and 2017, and above zero in every year from 2018 on (+0.21 in 2025). Hollow dots: 2026 to December 11, a partial year.",
+   "tr": "<b>생성된 지 두 해 된 작은 코인(비트코인이 적게 담긴 조각)은 2013–16년에 같은 나이였던 코인보다 지금 더 자주 지출됩니다.</b> 각 선은 코인에 담긴 비트코인 양을 기준으로 나눈 구간 하나를 나타냅니다. 영보다 위는 그 크기의 코인이 2013–16년의 같은 나이 코인보다 더 자주 지출되었다는 뜻이고, 영보다 아래는 덜 자주 지출되었다는 뜻입니다. 작은 코인의 선이 모든 해에 영보다 위인 것은 아닙니다(2017년은 약간 아래). 2014, 2015, 2017년에는 영보다 아래이고, 2018년부터는 모든 해에 영보다 위입니다(2025년은 +0.21). 속이 빈 점: 2026년 12월 11일까지로, 한 해가 다 차지 않은 기간입니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Bitcoin made in earlier years was spent less often lately than in 2016–17.</b> Older coins alone would explain about half of the fall (range 39% to 96%). The orange line is what happened. The dashed grey line is the first comparison, aging alone: what older coins would have produced if coins of each age had been spent as often as in 2013–16. The pale grey line is the second comparison, the same ages: the 2013–16 mix of coin ages kept, with spending at each age allowed to change. Shaded: the two periods we compared. Hollow dots: 2026 to December 11, a partial year.",
+   "tr": "<b>이전 해에 만들어진 비트코인 중 한 해에 지출된 비중은 2016–17년보다 최근에 낮았습니다.</b> 각 나이의 지출 빈도가 기준 기간과 같았다면, 더 오래된 코인만으로 하락의 약 절반이 설명될 것입니다(범위 39%에서 96%). 주황색 선은 실제로 일어난 일입니다. 회색 파선은 첫 번째 비교인 나이 구성만 반영한 결과로, 각 나이의 코인이 2013–16년과 같은 빈도로 지출되었다면 더 오래된 코인만으로 나타났을 값입니다. 연한 회색 선은 두 번째 비교입니다. 2013–16년의 코인 나이 구성을 그대로 두고 각 나이에서의 지출은 달라질 수 있게 둔 경우를 보여 줍니다. 음영: 비교한 두 기간. 속이 빈 점: 2026년 12월 11일까지로, 한 해가 다 차지 않은 기간입니다."
+  },
+  {
+   "kind": "text",
+   "en": "The strongest counterargument, in full",
+   "tr": "가장 강한 반론, 전문"
+  },
+  {
+   "kind": "text",
+   "en": "The plain reading is that small coins are spent more often than coins of the same age used to be. For the amount of bitcoin moving, the results are consistent with both older coins and less spending at each age, in proportions the evidence does not settle.",
+   "tr": "단순하게 읽으면, 작은 코인은 예전의 같은 나이 코인보다 더 자주 지출됩니다. 움직이는 비트코인의 양에 대해서는, 결과가 코인의 노화와 나이별 지출 감소 양쪽 모두와 부합하며, 그 비율은 증거로 정해지지 않습니다."
+  },
+  {
+   "kind": "text",
+   "en": "But other things could produce the same results. The small-coin result could come from what kinds of small coins are being created (for example, changes in how wallets return change, or coins that carry data) rather than from coins like them being spent faster. For the slowdown, lost coins grow older without anyone choosing it. A large custodian moving its own coins makes old coins look young. And comparing with 2013–16 builds in the habits of that period.",
+   "tr": "그러나 다른 요인도 같은 결과를 낳을 수 있습니다. 작은 코인의 결과는 비슷한 코인이 더 빨리 지출되어서라기보다, 어떤 종류의 작은 코인이 새로 만들어지고 있는지에 따라 나왔을 수 있습니다(예를 들어 지갑이 거스름돈을 돌려주는 방식의 변화나, 데이터를 담은 코인). 둔화와 관련해서는, 분실된 코인이 생성된 뒤 경과한 시간은 누구의 선택과도 무관하게 늘어납니다. 대형 수탁 기관이 자기 코인을 옮기면 기록상 오래된 코인이 생성된 지 얼마 안 된 것처럼 보입니다. 또한 2013–16년을 기준으로 비교하면 그 시기의 지출 양상이 기준에 반영됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "Telling these apart would take a look at which kinds of transactions spend small coins and at fee conditions, and a later period that was not used here. So the open question is who moved the coins, and why.",
+   "tr": "이들을 구분하려면 어떤 종류의 트랜잭션에서 작은 코인이 지출되는지와 수수료 상황을 살펴봐야 하고, 여기서 사용하지 않은 이후 기간도 필요합니다. 따라서 누가 코인을 옮겼고 왜 옮겼는지는 여전히 답이 나오지 않은 질문입니다."
+  },
+  {
+   "kind": "text",
+   "en": "What it means",
+   "tr": "무엇을 의미하나"
+  },
+  {
+   "kind": "text",
+   "en": "When less bitcoin moves, it is often read as people saving or holding more. For the coins that already exist, part of the slowdown is simply what happens when coins get older. How large that part is could not be settled: about half, with wide uncertainty. Any claim about holding habits from how often bitcoin moves needs to account for older coins first. And for one part of the system the pattern went the other way. Small coins are spent more often than coins of the same age used to be, though moving a coin need not mean paying anyone.",
+   "tr": "움직이는 비트코인이 줄면, 사람들이 더 많이 저축하거나 보유한다는 뜻으로 읽히곤 합니다. 이미 존재하는 코인의 경우, 둔화의 일부는 그저 코인이 오래되면서 나타나는 변화입니다. 그 몫은 약 절반으로 추정되지만, 불확실성 범위가 넓어 얼마인지는 확정할 수 없었습니다. 비트코인이 움직이는 빈도로 보유 습관을 주장하려면 먼저 코인의 노화를 고려해야 합니다. 그리고 시스템의 한 부분에서는 패턴이 반대 방향이었습니다. 작은 코인은 예전의 같은 나이 코인보다 더 자주 지출됩니다. 다만 코인을 옮기는 것이 반드시 누군가에게 지불한다는 뜻은 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "When you read that bitcoin is moving less than ever, ask whether the coins simply got older. For the bitcoin that already exists, that is part of the story, but not settled as most of it. It says nothing about what any particular holder does, and it isn't a view on bitcoin as an investment.",
+   "tr": "비트코인이 그 어느 때보다 덜 움직인다는 글을 읽으면, 코인이 그저 오래된 것은 아닌지 물어보십시오. 이미 존재하는 비트코인의 경우 그것은 이야기의 일부이지만, 대부분이라고 확정된 것은 아닙니다. 특정 보유자가 무엇을 하는지에 대해서는 아무것도 말하지 않으며, 투자로서의 비트코인에 대한 견해도 아닙니다."
+  },
+  {
+   "kind": "text",
+   "en": "The wider point, for any money, is to be careful about what a slowdown in its movement means. Here, part of the slowdown in spending from existing coins comes simply from the coins getting older. How large that part is isn't settled. Bitcoin's ledger records when every coin was created, which lets us ask separately whether coins of a given age are spent less often and whether the coins got older. Ordinary money keeps no such record. A coin being spent is not always money changing hands: moves between one owner's own wallets count too.",
+   "tr": "어떤 돈에든 해당하는 더 넓은 요점은, 그 움직임이 둔화되었다는 사실이 무엇을 뜻하는지 신중해야 한다는 것입니다. 여기서는 기존 코인의 지출 둔화 중 일부가 단지 코인이 오래되어 생긴 것입니다. 그 몫이 얼마나 큰지는 확정되지 않았습니다. 비트코인의 원장에는 모든 코인이 언제 만들어졌는지가 기록되어 있어서, 같은 나이의 코인이 예전보다 덜 자주 지출되는지와 코인 전체의 나이 구성이 더 오래된 쪽으로 바뀌었는지를 따로 살펴볼 수 있습니다. 일반적인 돈에는 그런 기록이 없습니다. 코인이 지출되었다고 해서 늘 돈의 주인이 바뀐 것은 아닙니다. 한 소유자의 지갑 사이의 이동도 포함됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "What changed in our understanding",
+   "tr": "우리의 이해에서 달라진 점"
+  },
+  {
+   "kind": "text",
+   "en": "We started by asking whether bitcoin moving less shows holders sitting on their coins. A first run said the slowdown was mostly older coins; counting exactly which coins existed at each start reduced that to an unresolved half. The small-coin result held through the correction.",
+   "tr": "우리는 비트코인이 덜 움직이는 것이 보유자들이 코인을 움직이지 않고 그대로 들고 있음을 보여 주는지 묻는 데서 출발했습니다. 첫 번째 실행은 둔화가 대부분 코인의 노화 때문이라고 했지만, 각 시작 시점에 어떤 코인이 존재했는지 정확히 세자 노화로 설명되는 비중은 약 절반으로 줄었고 판정은 미해결이 되었습니다. 작은 코인의 결과는 수정 후에도 유지되었습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<span class=\"lt\">Research materials, code and data</span><span class=\"ld\">The data, code, the frozen protocol, the correction record and every review with our responses, and how to cite this study.</span>",
+   "tr": "<span class=\"lt\">연구 자료, 코드, 데이터</span><span class=\"ld\">데이터, 코드, 동결된 프로토콜, 수정 기록, 모든 검토와 우리의 답변, 그리고 이 연구를 인용하는 방법.</span>"
+  },
+  {
+   "kind": "attr",
+   "en": "Research materials, code and data",
+   "tr": "연구 자료, 코드, 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "Research materials, code and data",
+   "tr": "연구 자료, 코드, 데이터"
+  },
+  {
+   "kind": "text",
+   "en": "Check this claim",
+   "tr": "이 주장 확인하기"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the plan",
+   "tr": "계획의 비트코인 타임스탬프"
+  },
+  {
+   "kind": "text",
+   "en": "Plan frozen (our own record)",
+   "tr": "계획 동결(우리 자체 기록)"
+  },
+  {
+   "kind": "text",
+   "en": "Plan fingerprint (SHA-256)",
+   "tr": "계획 지문(SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The plan, in full",
+   "tr": "계획 전문"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#protocol\">Protocol and proofs</a> · <a href=\"/methods/timestamps/\">Timestamp record</a>",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#protocol\">프로토콜과 증명</a> · <a href=\"/methods/timestamps/\">타임스탬프 기록</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data read from the blockchain on",
+   "tr": "블록체인에서 데이터를 읽은 날짜"
+  },
+  {
+   "kind": "text",
+   "en": "Blocks read",
+   "tr": "읽은 블록"
+  },
+  {
+   "kind": "text",
+   "en": "Data fingerprint (SHA-256)",
+   "tr": "데이터 지문(SHA-256)"
+  },
+  {
+   "kind": "text",
+   "en": "The data and code",
+   "tr": "데이터와 코드"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">Data files</a> · <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#code\">Code</a>",
+   "tr": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">데이터 파일</a> · <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#code\">코드</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Version",
+   "tr": "버전"
+  },
+  {
+   "kind": "text",
+   "en": "Published",
+   "tr": "발행일"
+  },
+  {
+   "kind": "text",
+   "en": "Last revised",
+   "tr": "마지막 수정일"
+  },
+  {
+   "kind": "text",
+   "en": "Changes since publication",
+   "tr": "발행 후 변경 사항"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"#revisions\">What changed</a>",
+   "tr": "<a href=\"#revisions\">변경 내용</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Data and code",
+   "tr": "데이터와 코드"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Data (CC0):</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">quarter-level totals by age class and size group</a> (from the exact quarter-start scan; they reproduce every result exactly; the bin-level tables are not published because some cells describe a single output), the corrected output, a loader-corrected companion (spends made in 2009 deducted; version 2.1) with its output, the first run's totals and output kept unchanged, and the yearly series behind every chart.",
+   "tr": "<b>데이터(CC0):</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#data\">나이 등급과 크기 집단별 분기 합계</a>(정확한 분기 시작 스캔에서 나온 것으로, 모든 결과를 정확히 재현함. 구간 수준 표는 일부 칸이 출력 하나만 나타내므로 공개하지 않음), 수정된 출력 결과, 로더 수정판 보완 데이터(2009년 지출을 뺀 것. 버전 2.1)와 그 출력 결과, 바꾸지 않고 보관한 첫 번째 실행의 합계와 출력 결과, 그리고 모든 그래프의 바탕이 된 연간 계열."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Code (MIT):</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#code\">the frozen test script, the loader for the published totals, the chart script and a rebuild script</a> that reruns the test and checks it reproduces the published output.",
+   "tr": "<b>코드(MIT):</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#code\">동결된 검정 스크립트, 공개된 합계를 읽는 로더, 그래프 스크립트, 그리고 재구성 스크립트</a>. 재구성 스크립트는 검정을 다시 실행하고 공개된 출력 결과가 재현되는지 확인합니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>To rerun it:</b> download the study's files, then <code>python3 code/rebuild.py out</code> (Python 3, standard library only). It runs the frozen test on the published totals, on the loader-corrected companion and on the first run's data, and checks each against its published output.",
+   "tr": "<b>다시 실행하려면:</b> 이 연구의 파일을 내려받은 다음 <code>python3 code/rebuild.py out</code>을 실행합니다(Python 3, 표준 라이브러리만 사용). 공개된 합계, 로더 수정판 보완 데이터, 첫 번째 실행의 데이터에 대해 동결된 검정을 실행하고, 각 실행 결과를 그에 해당하는 공개된 출력 결과와 대조합니다."
+  },
+  {
+   "kind": "text",
+   "en": "What was set in advance",
+   "tr": "사전에 정한 것"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Protocol:</b> P016c with its manifest in <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#protocol\">the protocol folder</a>. It was frozen by a commit in our internal record before the run; outsiders cannot check that date. Its Bitcoin timestamp was made on December 13, 2026, after the run, so the timestamp does not prove the order. The bars were set after exploratory estimates had been seen.",
+   "tr": "<b>프로토콜:</b> P016c와 그 매니페스트는 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#protocol\">프로토콜 폴더</a>에 있습니다. 실행 전에 우리 내부 기록의 커밋으로 동결되었으며, 외부에서는 그 날짜를 확인할 수 없습니다. 비트코인 타임스탬프는 실행 후인 2026년 12월 13일에 만들어졌으므로, 이 타임스탬프가 순서를 증명하지는 않습니다. 기준은 탐색적 추정치를 본 뒤에 정했습니다."
+  },
+  {
+   "kind": "text",
+   "en": "How this was checked",
+   "tr": "어떻게 점검했는가"
+  },
+  {
+   "kind": "text",
+   "en": "Full-chain cohort scan (blocks 0–979,718) checked against a UTXO snapshot at its last block (terminal balances only; see Validation limits)",
+   "tr": "체인 전체 코호트 스캔(블록 0–979,718)을 마지막 블록 시점의 UTXO 스냅숏과 대조(최종 잔액만. \"검증의 한계\" 참조)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "완료(2026년 12월 12일)"
+  },
+  {
+   "kind": "text",
+   "en": "Exploration (1% sample, then the full chain; count against value; retention)",
+   "tr": "탐색(1% 표본, 이어서 전체 체인. 개수 대 가치. 잔존율)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 11–12, 2026)",
+   "tr": "완료(2026년 12월 11–12일)"
+  },
+  {
+   "kind": "text",
+   "en": "Prior research checks: stage A at opening, stage B on the result, final contribution check",
+   "tr": "선행 연구 점검: 착수 시 A 단계, 결과에 대한 B 단계, 최종 기여 점검"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026)",
+   "tr": "완료(2026년 12월 12일)"
+  },
+  {
+   "kind": "text",
+   "en": "Protocol approved with two clarifications, frozen by commit before running (internal record; outsiders cannot check its date); run once on the bin-start proxy, output kept unchanged",
+   "tr": "프로토콜 승인(두 가지를 명확히 함), 실행 전 커밋으로 동결(내부 기록이며, 외부에서는 그 날짜를 확인할 수 없음). 구간 시작점 근사로 한 번 실행, 출력 결과는 바꾸지 않고 보관"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 12, 2026): H1, H2, H3 supported",
+   "tr": "완료(2026년 12월 12일): H1, H2, H3 뒷받침됨"
+  },
+  {
+   "kind": "text",
+   "en": "Bitcoin timestamp of the protocol's manifest, made after the run",
+   "tr": "프로토콜 매니페스트의 비트코인 타임스탬프, 실행 후에 만듦"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "완료(2026년 12월 13일)"
+  },
+  {
+   "kind": "text",
+   "en": "Outside AI review of this study, round 1 (AI review, not peer review)",
+   "tr": "이 연구에 대한 외부 AI 검토 1회차(AI 검토이며, 동료 심사가 아님)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): \"only in narrower form\", 17 findings; responses published",
+   "tr": "완료(2026년 12월 13일): \"더 좁은 범위로만\", 검토 지적 사항 17건. 답변 공개"
+  },
+  {
+   "kind": "text",
+   "en": "Exact quarter-start rescan; the same frozen code rerun on the corrected data (a correction to the input data, not a change to the protocol, hypotheses, thresholds or test windows)",
+   "tr": "정확한 분기 시작 재스캔. 같은 동결 코드를 수정된 데이터로 다시 실행(입력 데이터의 수정이며, 프로토콜, 가설, 기준값, 검정 기간의 변경이 아님)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): H1, H2 unresolved; H3 supported",
+   "tr": "완료(2026년 12월 13일): H1, H2 미해결. H3 뒷받침됨"
+  },
+  {
+   "kind": "text",
+   "en": "Methods review of version 2's corrected data, scan code and rerun: an outside AI review (OpenAI) and a separate red-team check (a Claude agent not involved in the study)",
+   "tr": "버전 2의 수정된 데이터, 스캔 코드, 재실행에 대한 방법 검토: 외부 AI 검토(OpenAI)와 별도의 레드팀 점검(이 연구에 참여하지 않은 Claude 에이전트)"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026): both found the 2009 loader error; 9 and 6 findings; responses published; corrected in version 2.1",
+   "tr": "완료(2026년 12월 13일): 두 검토 모두 2009년 지출분을 차감하지 않은 로더 오류를 발견. 검토 지적 사항은 각각 9건과 6건. 답변 공개. 버전 2.1에서 수정"
+  },
+  {
+   "kind": "text",
+   "en": "Node-level reconciliation: quarter boundaries, previous outputs, full snapshot",
+   "tr": "노드 수준 대조: 분기 경계, 이전 출력, 전체 스냅숏"
+  },
+  {
+   "kind": "text",
+   "en": "Not done. If it changes anything material, a new version follows",
+   "tr": "미완료. 중요한 점이 바뀌면 새 버전을 냅니다"
+  },
+  {
+   "kind": "text",
+   "en": "Editor's approval to publish",
+   "tr": "편집자의 발행 승인"
+  },
+  {
+   "kind": "text",
+   "en": "Done (December 13, 2026)",
+   "tr": "완료(2026년 12월 13일)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Reviews:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#reviews\">every review, unedited, with our responses</a>.",
+   "tr": "<b>검토:</b> <a href=\"/research/small-bitcoin-coins-are-spent-more-often/materials/#reviews\">모든 검토를 편집 없이, 우리의 답변과 함께</a>."
+  },
+  {
+   "kind": "text",
+   "en": "Measures used",
+   "tr": "사용한 지표"
+  },
+  {
+   "kind": "text",
+   "en": "Shared definitions, listed with every study that uses them on our <a href=\"/methods/measures/\">measures page</a>.",
+   "tr": "공유 정의이며, 이를 사용하는 모든 연구와 함께 <a href=\"/methods/measures/\">지표 페이지</a>에 실려 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#value-velocity-existing-stock\">Value spending velocity of the existing stock</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#value-velocity-existing-stock\">기존 스톡의 가치 기준 지출 속도</a> <span class=\"muted\">(버전 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#count-velocity-existing-stock\">Count spending velocity of the existing stock</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#count-velocity-existing-stock\">기존 스톡의 개수 기준 지출 속도</a> <span class=\"muted\">(버전 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/methods/measures/#age-standardised-velocity\">Age-standardized spending velocity (aging-only and fixed-mix)</a> <span class=\"muted\">(version 1)</span>",
+   "tr": "<a href=\"/methods/measures/#age-standardised-velocity\">나이 표준화 지출 속도(노화만, 구성 고정)</a> <span class=\"muted\">(버전 1)</span>"
+  },
+  {
+   "kind": "text",
+   "en": "Independent copies",
+   "tr": "독립 사본"
+  },
+  {
+   "kind": "text",
+   "en": "At publication, the page, its data and its code are saved to independent public archives, so they stay available even if this site does not.",
+   "tr": "발행 시점에 페이지, 데이터, 코드를 독립된 공개 아카이브에 저장하므로, 이 사이트를 쓸 수 없게 되더라도 계속 이용할 수 있습니다."
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/\">This page, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/\">이 페이지(Internet Archive)</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.4.zip\">The data download, on the Internet Archive</a>",
+   "tr": "<a href=\"https://web.archive.org/web/https://theeconomicnode.com/data/small-bitcoin-coins-are-spent-more-often/v2/small-bitcoin-coins-are-spent-more-often-v2.4.zip\">데이터 다운로드(Internet Archive)</a>"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">The code and data repository, on Software Heritage</a>",
+   "tr": "<a href=\"https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/theeconomicnode/theeconomicnode\">코드와 데이터 저장소(Software Heritage)</a>"
+  },
+  {
+   "kind": "text",
+   "en": "Revision log",
+   "tr": "수정 기록"
+  },
+  {
+   "kind": "text",
+   "en": "Every change to this study after publication, with the reason and whether it affects the conclusion. All corrections across our research are listed on the <a href=\"/corrections/\">corrections page</a>.",
+   "tr": "발행 후 이 연구에 가한 모든 변경을 그 이유, 결론에 영향을 주는지와 함께 기록합니다. 우리 연구 전체의 정정은 <a href=\"/corrections/\">정정 페이지</a>에 있습니다."
+  }
+ ]
+}

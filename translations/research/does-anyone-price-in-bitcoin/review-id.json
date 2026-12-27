@@ -1,0 +1,514 @@
+{
+ "page": "/research/does-anyone-price-in-bitcoin/",
+ "lang": "id",
+ "translation_sha256": "89fad1f0e384adc39df6040d2bac207e1d4b5e130877fddefe0ad574fd7cb96f",
+ "source_sha256": "37015b831c7c7a797779548a2ec8e5bceb42e1df41d0075772aeb48e364f2c1a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-23",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 186113,
+ "tokens_in": 48545,
+ "tokens_out": 14572,
+ "cost_usd": 0.2428,
+ "usage": {
+  "prompt_tokens": 48545,
+  "completion_tokens": 14572,
+  "total_tokens": 63117,
+  "prompt_tokens_details": {
+   "cached_tokens": 10838,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6154,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation introduces proof claims where the English reports whether predictions held, blurs the distinction between bitcoin multiples and dollar amounts, and obscures several denominators and limits. Some titles and chart labels would also mislead readers when reused on their own.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Dihargai” can mean valued or appreciated, and “semuanya dolar” reads as though everything is dollars. The question is about the unit in which prices are set.",
+   "fix": "Adakah harga yang ditetapkan dalam bitcoin, atau semuanya ditetapkan dalam dolar?"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 3,
+   "problem": "“Versi 1,5” treats the version identifier 1.5 as a decimal number.",
+   "fix": "<span class=\"badge b-study\">Studi</span> <span class=\"muted\">Versi 1.5 · Terbit 10 Desember 2026</span>"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Dihargai dalam bitcoin, atau semuanya dolar” does not clearly ask whether prices are set in bitcoin or dollars.",
+   "fix": "Adakah harga yang ditetapkan dalam bitcoin, atau semuanya ditetapkan dalam dolar?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Koin kecil” lacks the required first-use gloss and, on its own, could mean small physical coins. “Dolar bulat” also does not clearly convey whole dollars.",
+   "fix": "<b>Pada 2025, koin bitcoin bernilai kurang dari $100—yakni potongan bitcoin yang tercatat tersendiri—sering bernilai dalam dolar tanpa pecahan, tetapi sama seringnya bernilai bulat dalam bitcoin.</b>"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 11,
+   "problem": "“Nilai dolar yang rapi” and “langkah bitcoin yang kasar/halus” do not tell a standalone reader what is being compared. “Itu mengalahkan” leaves the compared measures implicit.",
+   "fix": "Pada 2025, koin bitcoin bernilai kurang dari $100 sering bernilai bulat dalam dolar. Itu lebih sering terjadi daripada nilainya merupakan kelipatan satuan bitcoin yang lebih besar, tetapi sama seringnya jika yang dipakai adalah kelipatan satuan bitcoin yang lebih kecil."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Nilai dolar yang rapi” and “langkah bitcoin yang kasar/halus” obscure that this compares frequencies under two different bitcoin multiples.",
+   "fix": "Di antara koin bitcoin bernilai kecil tahun lalu, nilai bulat dalam dolar muncul sekitar dua kali sesering nilai yang merupakan kelipatan satuan bitcoin yang lebih besar. Jika kelipatan satuan bitcoin yang lebih kecil dipakai, hasilnya tidak kalah sering daripada nilai bulat dalam dolar."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Kelipatan sepuluh dolar” and “kelipatan satu dolar” make the bitcoin criteria sound like multiples in dollars. The 5.6% is a share of the small recorded amounts, not a share of bitcoin value.",
+   "fix": "Pada 2025, nilai bulat dalam dolar lebih sering muncul daripada nilai yang merupakan kelipatan satuan bitcoin yang bernilai sekitar $10. Namun, 5,6% dari jumlah bernilai kecil merupakan kelipatan satuan bitcoin yang bernilai sekitar $1, dan porsi yang bulat dalam dolar tidak melampaui angka itu."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Koin besar” and “langkah bitcoin yang kasar ... yang halus” leave the size criterion and the two bitcoin comparisons unclear in a standalone finding.",
+   "fix": "Pada koin bitcoin bernilai besar, hasilnya berkebalikan. Pada 2025, koin bitcoin bernilai kurang dari $100 lebih sering bernilai bulat dalam dolar daripada merupakan kelipatan satuan bitcoin yang lebih besar, tetapi tidak lebih sering jika yang dipakai adalah kelipatan satuan bitcoin yang lebih kecil."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Langkah bitcoin yang halus setara dengannya” does not make clear what matched what. The match is between frequencies, not between the units themselves.",
+   "fix": "Petunjuk, bukan bukti. Pada 2025, koin bitcoin bernilai kurang dari $100 lebih sering bernilai bulat dalam dolar daripada merupakan kelipatan satuan bitcoin yang lebih besar. Dengan satuan bitcoin yang lebih kecil, kedua porsi itu sama."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Harus dibuat” implies someone actively rounds the amount. The English is about the study's criterion for classifying an amount already recorded.",
+   "fix": "Di bawah ini: mengapa jawabannya bergantung pada seberapa ketat kriteria untuk menyebut suatu jumlah bulat dalam bitcoin, dan apa yang tidak dapat kita ketahui dari nilai bulat seperti $50."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Rantai (chain)” glosses a new term with English rather than identifying it as the blockchain, which is what the first-use glossary requires.",
+   "fix": "Studi ini menelusuri satu petunjuk tentang hal itu dalam catatan publik Bitcoin, yaitu rantai blok (blockchain)."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "“Pada langkah satu dolar” can be read as a dollar-rounding criterion, not a bitcoin multiple worth roughly a dollar. “Ini bukan harga yang ditetapkan toko mana pun” can also be read as ruling out those prices in shops, rather than saying the study cannot observe them.",
+   "fix": "Jika Anda mendengar bahwa tidak ada yang menggunakan bitcoin sebagai satuan untuk menyatakan nilai, pembulatan juga tidak dapat memastikan hal itu: dengan kelipatan satuan bitcoin yang bernilai sekitar satu dolar, jumlah yang bulat dalam bitcoin tetap lebih banyak daripada yang bulat dalam dolar. Yang terlihat bukan harga yang dikenakan toko."
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“Jumlah bitcoin yang bulat turun” sounds like the amount or count of bitcoin fell. The percentages refer to the share of small recorded amounts that were round in bitcoin.",
+   "fix": "Porsi jumlah kecil yang bulat dalam bitcoin turun dari 21,5% menjadi 6,7%"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Koin kecil yang sesuai dengan langkah bitcoin halus” leaves the chart's counting rule and subject unclear when the subtitle is reused.",
+   "fix": "Porsi tahunan koin bitcoin bernilai kecil yang nilainya merupakan kelipatan 0,00001 bitcoin, beserta rata-rata untuk tahun-tahun awal dan tahun-tahun terakhir"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Bulat pada 0,00001 bitcoin” and “Bulat pada 0,0001 bitcoin” can be read as single amounts or amounts rounded to those values. The plotted percentages are shares of amounts that are exact multiples.",
+   "fix": "Grafik garis dengan skala logaritmik. Porsi jumlah yang merupakan kelipatan tepat 0,00001 bitcoin turun dari 37% pada 2014 menjadi 2,5% pada 2026. Porsi untuk kelipatan tepat 0,0001 bitcoin turun dari 31% menjadi 0,9%. Porsi yang bulat dalam dolar berada di antara 1,7% dan 5,1%, tanpa tren yang jelas. Garis dolar melampaui garis 0,0001 bitcoin pada 2021–22, berada di bawahnya pada 2023–24, lalu kembali di atasnya pada 2025 dan 2026."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“Jumlah bitcoin yang bulat pada sekitar $10 ... dan sekitar $1” describes amounts near those two dollar values rather than multiples of two bitcoin units.",
+   "fix": "<b>Cara membaca:</b> kedua garis oranye menunjukkan porsi jumlah yang merupakan kelipatan satuan bitcoin yang bernilai sekitar $10 (garis utuh) atau sekitar $1 (garis putus-putus). Keduanya berakhir jauh di bawah titik awalnya. Pada 2025, garis biru, yaitu porsi yang bulat dalam dolar (3,9%), berada di atas garis oranye utuh (2,0%) dan di bawah garis oranye putus-putus (5,6%). Angka 21,5% dan 6,7% adalah rata-rata porsi tahunan pada garis putus-putus. Data 2026 belum mencakup setahun penuh."
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Seberapa bulat jumlah itu harus dibuat” implies that an amount is actively rounded to make it pass. The researchers classify existing amounts.",
+   "fix": "Apakah dolar atau bitcoin yang \"menang\" bergantung pada pilihan yang tampak teknis: seberapa ketat kriteria untuk menyebut suatu jumlah bulat dalam bitcoin."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 30,
+   "problem": "“Menghilang” overstates a falling share as disappearance. “Dolar naik 2,3 poin, bitcoin turun 0,7” can also sound like a change in currency values instead of shares.",
+   "fix": "Kejutan kedua: dalam jangka panjang, sebagian besar perubahan selisih itu secara aritmetis berasal dari turunnya porsi yang bulat dalam bitcoin. Antara 2015–19 dan 2022–26 (rata-rata porsi tahunan), porsi pada uji dengan satuan bitcoin yang lebih besar turun sekitar 13 poin persentase, sedangkan porsi yang bulat dalam dolar naik kurang dari 1 poin persentase. Perubahan terakhir, dari 2024 ke 2025, melibatkan keduanya: porsi dolar naik 2,3 poin persentase dan porsi bitcoin turun 0,7 poin persentase, sehingga kenaikan porsi dolar menyumbang sekitar tiga perempat perubahan itu. Angka-angka ini menggambarkan perubahannya, tetapi tidak menjelaskan mengapa kedua porsi itu berubah."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Langkah bitcoin sepuluh dolar” does not distinguish a bitcoin multiple worth about ten dollars from a multiple of ten dollars.",
+   "fix": "Dari jumlah bernilai besar, 10,9% merupakan kelipatan satuan bitcoin senilai sekitar sepuluh dolar, dan 0,4% bulat dalam dolar"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "“Langkah satu dolar sebesar 12,2%” attaches the percentage to the step itself and does not identify the step as a bitcoin unit.",
+   "fix": "Porsi yang bulat dalam dolar atau dalam bitcoin pada 2025 menurut besar nilainya; untuk jumlah bernilai besar, 12,2% merupakan kelipatan satuan bitcoin senilai sekitar satu dolar"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Bulat pada 0,0001 bitcoin” can mean rounded to a single value, and “jumlah di bawah langkahnya” does not explain why a small amount cannot pass.",
+   "fix": "<b>Cara membaca:</b> pada setiap kelompok nilai, bandingkan batang biru (bulat dalam dolar) dengan batang oranye (kelipatan 0,0001 bitcoin, sekitar $10; batang yang lebih muda menunjukkan kelipatan 0,00001 bitcoin). Dolar unggul hanya untuk jumlah di bawah $100 dan hanya terhadap batang oranye yang lebih tua. Sebagian pola ini mungkin berasal dari cara kerja uji bitcoin: jumlah yang lebih kecil daripada satu kelipatan tidak dapat lolos, dan uji itu tidak sama ketatnya untuk semua kelompok nilai."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 40,
+   "problem": "“Transaksi ... bukan satu jumlah” compares a transaction with an amount, obscuring the exclusion of transactions with one output made from three or more inputs.",
+   "fix": "Transaksi sederhana memiliki satu atau dua jumlah keluaran, dengan pengecualian transaksi yang menghasilkan satu jumlah dari tiga input atau lebih."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 44,
+   "problem": "“Yang akan menurunkan” leaves the consequence in an unqualified future, and “menurunkan pembulatan” does not identify the measured share. The English gives a conditional consequence of a possible past shift.",
+   "fix": "Orang yang menyatakan nilai dalam satuan kecil bitcoin mungkin telah mengalihkan pembayaran kecil mereka ke sana ketika biaya naik. Jika itu terjadi, porsi jumlah yang bulat dalam bitcoin di rantai akan lebih rendah."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“Dompet dengan input dolar” can mean a wallet that receives dollars rather than a wallet that lets users enter a value in dollars.",
+   "fix": "<b>Membeli bitcoin atau membayar harga?</b> Jumlah bulat $50 bisa berasal dari pembelian bitcoin senilai $50 atau dari penggunaan dompet yang memungkinkan nilai dimasukkan dalam dolar, bukan dari harga $50."
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "“Tetap dalam dolar atau dalam bitcoin” can ask whether the currency stays the same. The English asks in which currency the payment amount stays fixed.",
+   "fix": "Apakah nilai pembayaran berulang tetap sama jika dinyatakan dalam dolar atau dalam bitcoin?"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 53,
+   "problem": "“Tidak dapat memastikannya” substitutes inability to confirm for inability to answer the question. “Output sederhana yang kecil” assigns simplicity to the output instead of the transaction, and “bulat pada” obscures the exact-multiple rule.",
+   "fix": "Ukuran ini saja tidak dapat menjawab pertanyaan itu. Pada 2025, 2,0% output kecil dalam transaksi sederhana merupakan kelipatan tepat 0,0001 bitcoin, dibandingkan dengan 3,9% yang bulat dalam dolar. Jika kelipatan 0,00001 bitcoin juga dihitung, porsinya mencapai 5,6%, turun dari rata-rata tahunan sekitar 21% pada 2015–19. Pembulatan menunjukkan bagaimana jumlah ditulis, bukan maksud orang atau satuan yang digunakan untuk menetapkan harga."
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“Output sederhana yang besar” makes the output rather than the transaction simple. “Bukti adanya penetapan harga ke arah mana pun” does not say which two pricing claims the study declines to infer.",
+   "fix": "Sekitar 11% output besar dalam transaksi sederhana bernilai kelipatan tepat 0,0001 bitcoin, seperti 0,25 atau 1,5 bitcoin, dibandingkan dengan 0,4% yang bulat dalam dolar. [...] Karena itu, kami tidak menafsirkannya sebagai bukti bahwa harga ditetapkan dalam dolar ataupun dalam bitcoin."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“Setiap perubahan akan diterbitkan” uses a plain future after the answer “Tidak.” The English states what would happen if there were a change.",
+   "fix": "Jika ada perubahan, kami akan menerbitkannya sebagai versi baru bertanggal dan tetap menyimpan versi asli."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 66,
+   "problem": "“Dikembangkan oleh” suggests a developer or author, not a later study that builds on this one. The bracketed translation also omits “like $50.”",
+   "fix": "<b>Studi yang bertumpu pada studi ini:</b> <a href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50?</a> [Apakah jumlah Bitcoin cocok dengan angka bulat dalam dolar, seperti $50?]."
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 79,
+   "problem": "The first uses of “sats” and “coinbase” lack their required glosses. “Dasar kebetulan” does not identify what is subtracted, “ukuran dolar” obscures that outputs are grouped by dollar value, and “output pemindaian kedua” can be mistaken for transaction outputs rather than scan results.",
+   "fix": "Pada penyebutan pertama, gunakan “1.000 sats atau lebih (satu sat adalah seperseratus juta bitcoin)” dan “output dari transaksi coinbase, yaitu transaksi yang memberikan imbalan penambangan”. Ganti “setelah dikurangi dasar kebetulan dari pita yang berjarak 3–5%” dengan “setelah dikurangi porsi yang diperkirakan muncul secara kebetulan, berdasarkan pita yang berjarak 3–5% dari angka bulat”; “ukuran dolar” dengan “besar nilainya dalam dolar”; dan “sebelum output pemindaian kedua dibuka” dengan “sebelum hasil pemindaian kedua dibuka”."
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 81,
+   "problem": "“Prediksi terbukti” says the predictions were proved. “Predictions held” reports agreement with the check in narrower form, not proof.",
+   "fix": "<b>Hasilnya sesuai dengan prediksi dalam cakupan yang lebih sempit: pemeriksaan yang ditetapkan sebelumnya pada data yang sudah dieksplorasi.</b>"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 88,
+   "problem": "“Tidak terbukti” means not proved. The prediction did not hold: the finer bitcoin measure actually led.",
+   "fix": "<b>Tidak sesuai dengan dugaan:</b> dolar tidak unggul pada tingkat 1.000 sats. Pembulatan bitcoin tetap unggul pada tingkat itu."
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 89,
+   "problem": "“Prediksi ... tidak terbukti” turns a failed prediction into a lack of proof.",
+   "fix": "Tabel hasil protokol memberikan label itu ketika peralihan keunggulan utama dan penurunan sesuai dengan dugaan, tetapi hasil uji dengan kelipatan bitcoin yang lebih kecil tidak sesuai dengan dugaan."
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 95,
+   "problem": "“Output sederhana kecil yang bulat pada 1.000 sats” obscures both the population and the criterion: small outputs in simple transactions, with values that are multiples of 1,000 sats.",
+   "fix": "Rata-rata porsi tahunan output kecil dalam transaksi sederhana yang nilainya merupakan kelipatan tepat 1.000 sats adalah 21,5% pada 2015–19 dan 6,7% pada 2022–26 (data 2026 belum mencakup setahun penuh)."
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 98,
+   "problem": "“Pada semua hari” can read as a lead on every individual day, and “2023–24 terlalu dekat” makes the years, rather than the two shares in those years, sound too close.",
+   "fix": "Dalam rentang tahun yang diamati, keunggulan dolar yang bertahan bermula pada 2025, baik jika semua hari digabung maupun jika hanya hari tenang yang dihitung (menurut aturan penentuan tahun yang kami terapkan). Pada hari tenang, dolar juga unggul pada 2020–22; pada 2023–24, selisih kedua porsi terlalu kecil untuk menentukan mana yang unggul."
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 99,
+   "problem": "“Prediksi terbukti sesuai” adds a proof claim to the description of the protocol outcome.",
+   "fix": "Hasil riset: hasilnya sesuai dengan prediksi dalam cakupan yang lebih sempit (kelas protokol \"terkonfirmasi, lebih sempit\"; pemeriksaan yang ditetapkan sebelumnya pada data yang sudah dieksplorasi)."
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 100,
+   "problem": "“Langkah bitcoin sepuluh dolar” and “langkah satu dolar” obscure that both comparison thresholds are bitcoin multiples, not dollar multiples.",
+   "fix": "Pada 2025, output kecil di rantai lebih sering bulat dalam dolar daripada merupakan kelipatan satuan bitcoin senilai sekitar sepuluh dolar. Jika satuan bitcoin yang dipakai bernilai sekitar satu dolar, bitcoin yang unggul."
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 101,
+   "problem": "“Perpindahan oleh kustodian, bursa, dan perbendaharaan” turns categories of fund movements into a list of actors, including “perbendaharaan” as though it were an identified actor.",
+   "fix": "Perpindahan dana terkait kustodi, bursa, atau pengelolaan perbendaharaan mungkin menjadi sumber pembulatan bitcoin pada output besar, di antara kemungkinan lainnya. Tidak satu pun sumber itu diidentifikasi di sini, dan pola ini bukan bukti penetapan harga."
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 104,
+   "problem": "“Yang akan menurunkan pembulatan bitcoin di rantai” reads as a future consequence rather than a conditional effect on the measured share.",
+   "fix": "Orang yang menyatakan nilai dalam sats mungkin telah mengalihkan pembayaran kecil mereka ke sana ketika biaya naik. Jika itu terjadi, porsi jumlah yang bulat dalam bitcoin di rantai akan lebih rendah. Ini hipotesis, bukan temuan."
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "“Menanggalkan keunggulan” means taking the lead away, not assigning a start date. “2023–24 terlalu dekat” does not convey that the shares in those years were too close to call.",
+   "fix": "Pada hari tenang, dolar juga unggul pada 2020–22; pada 2023–24, selisih kedua porsi terlalu kecil untuk menentukan mana yang unggul. Karena itu, aturan yang kami tetapkan sebelumnya menempatkan awal keunggulan yang bertahan pada 2025."
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 108,
+   "problem": "“Setiap output di atas tingkat 2022” can refer to the value of individual outputs. The assumption applies to output counts in excess of the 2022 count.",
+   "fix": "Jika semua output tambahan di atas jumlah output pada 2022 dianggap tidak bulat dalam bitcoin, penurunan itu tetap terlihat: 21,5% pada 2015–19 dibandingkan dengan 8,7% pada 2022–26."
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 137,
+   "problem": "“Keunggulan jumlah 1.000 sats” can be read as referring to amounts of exactly 1,000 sats, not all exact multiples. “0,03 poin” leaves the unit of the difference implicit.",
+   "fix": "Koreksi untuk sats berdasarkan asumsi peluang seragam dalam protokol (kurangi 0,01% pada tingkat 10.000 sats dan 0,1% pada tingkat 1.000 sats) tidak membalik hasil apa pun, tetapi memperkecil keunggulan porsi kelipatan 1.000 sats atas porsi yang bulat dalam dolar pada 2026 menjadi 0,03 poin persentase. Kami tidak menganggap selisih sebesar itu bermakna secara praktis."
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 140,
+   "problem": "“Satu bitcoin terdiri dari seratus juta sats” gives the reciprocal definition. The fixed glossary sentence requires defining one sat as a fraction of a bitcoin.",
+   "fix": "Jumlah bitcoin dihitung dalam <dfn>sats</dfn>: satu sat adalah seperseratus juta bitcoin."
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 152,
+   "problem": "“Cap waktu menunjukkan” weakens the explicit “timestamps prove” claim about when the documents existed. “Output pemindaian kedua” can be mistaken for transaction outputs.",
+   "fix": "Ganti “sebelum output pemindaian kedua dibuka” dengan “sebelum hasil pemindaian kedua dibuka”, dan “Cap waktu menunjukkan kapan dokumen protokol sudah ada” dengan “Cap waktu membuktikan kapan dokumen protokol sudah ada”. Pertahankan batasan pada kalimat berikutnya tentang kapan hasil pertama kali dilihat."
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 174,
+   "problem": "“Dan dari 2016” leaves it unclear whether 2016 is a separate start-date check or part of the date exclusion.",
+   "fix": "Hasil T5 tetap berlaku ketika Juli–September 2015 dikeluarkan (yang dikeluarkan adalah rentang tanggal, bukan output yang diidentifikasi sebagai spam) dan juga ketika perbandingan dimulai pada 2016."
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 182,
+   "problem": "“Dihitung pada 10.000 sats atau lebih” can describe an inclusion cutoff on output values rather than the unit used in the rounding test. “Perhitungan kasar” suggests an approximation rather than a calculation on the coarser grid.",
+   "fix": "Ganti “pembulatan bitcoin dihitung pada 10.000 sats atau lebih” dengan “pembulatan bitcoin dinilai menggunakan kelipatan satuan 10.000 sats atau satuan yang lebih besar”, dan “Perhitungan kasar dan perhitungan tambahan lain” dengan “Perhitungan dengan kelipatan bitcoin yang lebih besar dan perhitungan tambahan lain”."
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 185,
+   "problem": "“Output baris demi baris” and “protokol, kode, dan output” can be read as reviews of individual transaction outputs. The English refers to the analysis artefacts. “Letaknya tidak diketahui” also obscures that the classification of CoinJoin outputs is unknown.",
+   "fix": "Tinjauan artefak teknis memeriksa keluaran analisis baris demi baris, lalu tim merah AI (red team) yang terpisah meninjau draf halaman dengan membandingkannya dengan protokol, kode, dan keluaran analisis. [...] Output CoinJoin adalah hipotesis lain; tidak diketahui bagaimana output itu tersebar dalam kategori pengukuran."
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 188,
+   "problem": "“Berapa banyak lebih dari setiap 100” can be read as more than 100 rather than a difference per 100. “Langkah bitcoin kasar” leaves the benchmark unexplained.",
+   "fix": "Selisih per 100 koin bitcoin bernilai kecil antara yang bernilai bulat dalam dolar dan yang nilainya merupakan kelipatan satuan bitcoin yang lebih besar, dari tahun ke tahun"
+  },
+  {
+   "id": "F49",
+   "severity": "critical",
+   "segment": 191,
+   "problem": "“Batang kedua ... hanya menghitung hari tenang” sounds as though the bar counts days, not the difference in output shares restricted to those days. The chart cross-reference also needs to match the corrected title.",
+   "fix": "Batang kedua pada setiap tahun menunjukkan selisih porsi dengan hanya menyertakan output pada hari tenang. Pada hari tenang, dolar unggul pada 2020–22; pada 2023–24, hasilnya tidak konklusif karena selisihnya terlalu kecil untuk menentukan mana yang unggul. [...] Sebelum 2018, keunggulan bitcoin jauh lebih besar: lihat grafik \"Porsi jumlah kecil yang bulat dalam bitcoin turun dari 21,5% menjadi 6,7%\" di artikel."
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 244,
+   "problem": "“Pilihan itu ditetapkan dan dicatat” omits that the choice was committed in the code before the run, a material distinction because it was not in the frozen amendment.",
+   "fix": "Pilihan itu sudah dimasukkan ke versi kode yang disimpan dan dicatat sebelum pengujian, tetapi tidak tercantum dalam teks yang dibekukan."
+  },
+  {
+   "id": "F51",
+   "severity": "critical",
+   "segment": 266,
+   "problem": "“Jumlah bitcoin yang bulat menghilang” says the amounts disappeared. The English attributes most of the long-run arithmetic change to a declining frequency.",
+   "fix": "Secara aritmetis, sebagian besar perubahan jangka panjang berasal dari turunnya porsi jumlah yang bulat dalam bitcoin, pola yang sebelumnya sudah dilihat <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX</a> dari sisi bitcoin."
+  },
+  {
+   "id": "F52",
+   "severity": "critical",
+   "segment": 269,
+   "problem": "“Membayarkan satu atau dua jumlah” makes simple transactions sound like identified payments. This describes the number of amounts produced, not what those amounts represent. “Jumlah bitcoin yang bulat memudar” also obscures that the decline is in a share.",
+   "fix": "Gunakan <b>Porsi yang bulat dalam bitcoin menurun:</b> untuk pembuka, dan “Di sini, jumlah kecil berarti jumlah di bawah $100 dalam transaksi sederhana, yaitu transaksi yang menghasilkan satu atau dua jumlah keluaran.” untuk definisi sampel."
+  },
+  {
+   "id": "F53",
+   "severity": "critical",
+   "segment": 275,
+   "problem": "“Dua pemeriksaan dapat membedakannya” changes “would tell these apart” to a statement of capability; the English gives the conditional result of carrying out the checks.",
+   "fix": "Jika kedua pemeriksaan itu dilakukan, hasilnya akan membedakan kedua mekanisme tersebut."
+  },
+  {
+   "id": "F54",
+   "severity": "critical",
+   "segment": 277,
+   "problem": "“Jumlah kecil yang bulat dalam dolar: 5,5% ...” can sound like the heading quantifies amounts already classed as round. The percentages are shares of all small amounts in the respective day groups.",
+   "fix": "Porsi jumlah kecil yang bulat dalam dolar: 5,5% pada hari tenang dan 1,2% pada hari paling bergejolak"
+  },
+  {
+   "id": "F55",
+   "severity": "critical",
+   "segment": 281,
+   "problem": "“Hingga 0,0001 bitcoin” means up to that amount. The bar measures exact multiples of that unit.",
+   "fix": "<i style=\"width:19.2%;background:var(--btc)\"></i><span>Kelipatan tepat 0,0001 bitcoin: 1,9%</span>"
+  },
+  {
+   "id": "F56",
+   "severity": "critical",
+   "segment": 284,
+   "problem": "“Hingga 0,0001 bitcoin” labels an upper bound instead of an exact-multiple criterion.",
+   "fix": "<i style=\"width:21.5%;background:var(--btc)\"></i><span>Kelipatan tepat 0,0001 bitcoin: 2,1%</span>"
+  },
+  {
+   "id": "F57",
+   "severity": "critical",
+   "segment": 287,
+   "problem": "“Hingga 0,0001 bitcoin” labels an upper bound instead of an exact-multiple criterion.",
+   "fix": "<i style=\"width:21.8%;background:var(--btc)\"></i><span>Kelipatan tepat 0,0001 bitcoin: 2,1%</span>"
+  },
+  {
+   "id": "F58",
+   "severity": "critical",
+   "segment": 290,
+   "problem": "“Hingga 0,0001 bitcoin” labels an upper bound instead of an exact-multiple criterion.",
+   "fix": "<i style=\"width:28.6%;background:var(--btc)\"></i><span>Kelipatan tepat 0,0001 bitcoin: 2,8%</span>"
+  },
+  {
+   "id": "F59",
+   "severity": "major",
+   "segment": 291,
+   "problem": "“Setelah dikurangi kebetulan” does not say what was subtracted. “Jumlah dolar yang terlewat” makes it sound like dollar amounts were discarded, rather than that some dollar-round amounts were not detected as such.",
+   "fix": "Batang biru menunjukkan porsi yang bulat dalam dolar setelah dikurangi porsi yang diperkirakan tampak bulat secara kebetulan; batang oranye menunjukkan porsi yang merupakan kelipatan tepat 10.000 sats. Batang biru menyusut ketika rentang harga harian melebar. Pola itu sejalan dengan kemungkinan bahwa sebagian jumlah yang bulat dalam dolar tidak terdeteksi ketika harga bergejolak, tetapi pemeriksaan ini tidak dapat membedakan efek itu dari perbedaan komposisi aktivitas: batang oranye juga sedikit membesar."
+  },
+  {
+   "id": "F60",
+   "severity": "critical",
+   "segment": 296,
+   "problem": "“Jumlah bitcoin yang bulat turun” again makes a fall in the share of small amounts sound like a fall in the count or quantity of bitcoin.",
+   "fix": "<b>Porsi jumlah kecil yang bulat dalam bitcoin turun dari 21,5% menjadi 6,7%</b>"
+  },
+  {
+   "id": "F61",
+   "severity": "critical",
+   "segment": 298,
+   "problem": "“Langkah bitcoin sepuluh dolar” obscures that 10.9% measures exact multiples of a bitcoin unit worth about ten dollars, not multiples of ten dollars.",
+   "fix": "<b>Dari jumlah bernilai besar, 10,9% merupakan kelipatan satuan bitcoin senilai sekitar sepuluh dolar, dan 0,4% bulat dalam dolar</b>"
+  },
+  {
+   "id": "F62",
+   "severity": "major",
+   "segment": 299,
+   "problem": "“Bulat pada 10.000 sats” can describe a single value rather than multiples. The quoted heading “Dapatkah kedua ukuran dibandingkan?” also differs from the heading it links to in segment 132.",
+   "fix": "Gunakan “Batang oranye tua menunjukkan kelipatan tepat 10.000 sats” dan tautan <a href=\"#comparability\">Bisakah kedua ukuran dibandingkan?</a>."
+  },
+  {
+   "id": "F63",
+   "severity": "major",
+   "segment": 301,
+   "problem": "“Menghargai barang” can mean appreciating goods. “Mata uang yang dipikirkan seseorang” means a currency someone thinks about, not the currency they use as their frame of reference for value.",
+   "fix": "Ganti “baru kemudian untuk menghargai barang” dengan “baru kemudian sebagai satuan untuk menetapkan harga barang”, dan “mata uang yang dipikirkan seseorang” dengan “mata uang yang digunakan seseorang sebagai acuan nilai”."
+  },
+  {
+   "id": "F64",
+   "severity": "critical",
+   "segment": 303,
+   "problem": "“Harus dibuat” implies deliberate rounding, “menghilang” overstates the decline as disappearance, and “dolar naik ... bitcoin turun” can be read as price movements rather than percentage-point changes in shares.",
+   "fix": "Gunakan “seberapa ketat kriteria untuk menyebut suatu jumlah bulat dalam bitcoin”. Untuk perbandingan jangka panjang, gunakan “sebagian besar perubahan selisih itu secara aritmetis berasal dari penurunan porsi yang bulat dalam bitcoin”. Untuk angka perubahan, gunakan “porsi dolar naik kurang dari 1 poin persentase” dan “porsi dolar naik 2,3 poin persentase, sedangkan porsi bitcoin turun 0,7 poin persentase”."
+  },
+  {
+   "id": "F65",
+   "severity": "critical",
+   "segment": 304,
+   "problem": "“Ini bukan harga yang ditetapkan toko mana pun” can claim no shop sets those prices. The study shows recorded amounts, not what shops actually charge.",
+   "fix": "Yang dapat kami tunjukkan adalah bagaimana jumlah ditulis di rantai. Catatan itu tidak menunjukkan harga yang dikenakan toko."
+  },
+  {
+   "id": "F66",
+   "severity": "major",
+   "segment": 308,
+   "problem": "“Berasal dari ukuran itu sendiri” can refer to the size of the outputs, the immediately preceding subject, rather than to the test's measurement rule.",
+   "fix": "Output besar jauh lebih sering bulat dalam bitcoin daripada dalam dolar, tetapi belum jelas seberapa besar pola itu berasal dari cara pengukurannya sendiri."
+  },
+  {
+   "id": "F67",
+   "severity": "critical",
+   "segment": 336,
+   "problem": "“Keduanya dibuktikan di Bitcoin” can imply the protocol and amendment themselves were proved. The English says the documents were attested, not that their contents were validated.",
+   "fix": "Keberadaan kedua dokumen itu dicatat melalui cap waktu pada Bitcoin (blok 979.441 dan 979.463) sehari sebelum uji dijalankan."
+  },
+  {
+   "id": "F68",
+   "severity": "critical",
+   "segment": 344,
+   "problem": "“Prediksi terbukti sesuai” adds proof to the protocol's narrower result.",
+   "fix": "Selesai (10 Desember 2026): hasilnya sesuai dengan prediksi dalam cakupan yang lebih sempit (kelas protokol \"terkonfirmasi, lebih sempit\")."
+  }
+ ],
+ "could_not_verify": [
+  "The official Indonesian titles or labels on linked pages not supplied in the segments, including the related study's translated title and the labels on the measures page."
+ ],
+ "responses": {}
+}
