@@ -56,8 +56,8 @@ SENTENCE_RULES = [
      'vague claim: replace it with a number, a date or a name'),
     ('adjective-for-number', 'WARN', re.compile(r"\b(?:huge|enormous|gigantic|massive|bad|terrible|awful|amazing|incredible)\b", re.I),
      'a size or quality adjective where a number is available: give the number'),
-    ('closer', 'WARN', re.compile(r"(?:that's the (?:whole|entire|full) (?:playbook|story|point|game|picture|thing)|and that's (?:it|the whole|all)\b|"
-                                  r"at the end of the day|in conclusion|the bottom line|the (?:key )?takeaway|the lesson (?:is|here)|food for thought|"
+    ('closer', 'WARN', re.compile(r"\b(?:that's the (?:whole|entire|full) (?:playbook|story|point|game|picture|thing)|and that's (?:it|the whole|all)\b|"
+                                  r"at the end of the day|\bin conclusion|the bottom line|the (?:key )?takeaway|the lesson (?:is|here)|food for thought|"
                                   r"time will tell|changes everything|stay tuned|stay curious)", re.I),
      'summary closer or generic moral: end on the strongest number or the finding'),
     ('trailing-modifier', 'WARN', re.compile(r",\s+(?:with (?:examples|details|context|caveats|more)|and (?:why|how)(?! (?:we|they|it|the|a)\\b)|plus (?:examples|context)|and what (?:it means|comes next))\s*[.!?:]*\s*$", re.I),
