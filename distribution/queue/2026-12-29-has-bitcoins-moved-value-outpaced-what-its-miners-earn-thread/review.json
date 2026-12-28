@@ -1,59 +1,59 @@
 {
  "post": "2026-12-29-has-bitcoins-moved-value-outpaced-what-its-miners-earn-thread",
- "post_sha256": "a63160d3a2b44667152bc7f9ff21e29ca371275fd6df6e79675b350a856dd28b",
+ "post_sha256": "6c7e7baddf40e4e74a68559be3d126914e030970e16c5d2fb4a0fecd90ec85c9",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "673257d6efaefa8cbf9ea59ab96c5d390159aa816ad62ac3af79471cf40e358f",
+ "source_sha256": "80b79db55fbdfb4bc5f9aa587376a3a066d1908c98bfb94a886e27ed91fb31db",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0255,
+ "reviewed_with": 4,
+ "cost_usd": 0.0072,
  "usage": {
-  "prompt_tokens": 24863,
-  "completion_tokens": 5213,
-  "total_tokens": 30076,
+  "prompt_tokens": 26352,
+  "completion_tokens": 6283,
+  "total_tokens": 32635,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9583,
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4729,
+   "reasoning_tokens": 4723,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures and substantive claims are supported. The thread parts need more context to stand alone for newcomers.",
+ "verdict": "The thread's findings and figures are supported. The first part's comparison and the second part's reference to miners could be clearer on their own.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Miners” and “transactions” are not explained in this part.",
-   "fix": "Replace “miners” with “Bitcoin's record-keepers” and “very large transactions” with “very large bitcoin moves”."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“On a typical day it was about 38 to 1” leaves “it” to stand for a comparison that has not been named as a figure.",
+   "fix": "Replace the sentence with: “On a typical day in 2013–16, about 38 bitcoin moved for each bitcoin paid to miners; in 2024–25, about 200.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“The figure” does not say how the two totals are compared. The part also gives no dated study finding and leaves “miners” unexplained.",
-   "fix": "Use: “From 2013 to 2025, the bitcoin moving for each bitcoin paid to Bitcoin's record-keepers did not climb steadily. The figure compares two recorded totals: it is not a measure of economic activity or of how hard Bitcoin is to attack.”"
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“Miners” is not explained in this standalone part.",
+   "fix": "Introduce them as “miners, who add transactions to Bitcoin's public record.”"
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
-   "where": "Bluesky, Nostr and X, all parts",
-   "problem": "The parts open with the study comparison rather than an everyday comparison or an expectation and its turn.",
-   "fix": "Use the page's delivery-company comparison as the opening, then give each part's finding and limit."
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Compare two daily totals” opens with the measurement rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “Think of a delivery company comparing its wage bill with the value of the parcels it carries.”"
   }
  ],
  "could_not_verify": [
-  "For Bluesky and Nostr, the shared chart's visible source line, labels and caption cannot be checked from the supplied alt text alone."
+  "The chart images were not supplied, so their displayed source lines, labels and captions cannot be checked."
  ],
  "responses": {}
 }

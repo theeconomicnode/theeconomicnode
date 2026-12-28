@@ -1,39 +1,55 @@
 {
  "post": "2026-12-29-has-bitcoins-moved-value-outpaced-what-its-miners-earn-bank-halvings-no-steps",
- "post_sha256": "551d7d0cc938956b8886be47b1ea9ef26f36f96e9fc7645184e18b45b84e1b87",
+ "post_sha256": "2f312ae0aad610670d6f21ce99a9d2ea00b2bf951b42f9bda9bf04d720d27658",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "e03b5c8e9cf8cec98ac55634e1424db6602ace2b10f43de159b16b287cbd0d41",
+ "source_sha256": "80b79db55fbdfb4bc5f9aa587376a3a066d1908c98bfb94a886e27ed91fb31db",
  "source_sent": true,
- "reviewed_with": 8,
- "cost_usd": 0.0074,
+ "reviewed_with": 4,
+ "cost_usd": 0.0072,
  "usage": {
-  "prompt_tokens": 29110,
-  "completion_tokens": 6035,
-  "total_tokens": 35145,
+  "prompt_tokens": 26352,
+  "completion_tokens": 6283,
+  "total_tokens": 32635,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3531,
+   "reasoning_tokens": 4723,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The comparison and its causal limit are supported. Explain miners for a newcomer.",
+ "verdict": "The reported pattern is supported. The comparison with the half-year before each cut should be explicit, and miners need an introduction.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "The opening question, “Does more bitcoin move …?”, requires the reader to reach the answer before knowing the finding. “It did in the half-year after” also leaves the comparison period unstated.",
+   "fix": "Replace the question and answer with: “In the half-year after the 2016, 2020 and 2024 cuts, more bitcoin moved for each bitcoin paid to miners than in the half-year before. Only the 2020 rise was unusually large.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "X, part 1",
+   "problem": "“Rose in each half-year after” does not name the half-year before each cut as the comparison period.",
+   "fix": "Replace it with: “The typical day's figure was higher in the half-year after each cut than in the half-year before.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Miners” is not explained.",
-   "fix": "Use: “miners, who add to Bitcoin’s public record”."
+   "problem": "“Miners” is not explained for a newcomer.",
+   "fix": "Introduce them as “miners, who add transactions to Bitcoin's public record.”"
   }
  ],
  "could_not_verify": [],

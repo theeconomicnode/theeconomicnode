@@ -1,38 +1,38 @@
 {
  "post": "2026-12-29-has-bitcoins-moved-value-outpaced-what-its-miners-earn-bank-few-large-carry-most",
- "post_sha256": "ebafee877a93b8927b0f1f0d18f3b35e075b94efe9f3eed79a518d422eae4a9b",
+ "post_sha256": "688c98a3f2ecd86461bb18115d57b34558a90952472203bd8e5c8e49de511917",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "e03b5c8e9cf8cec98ac55634e1424db6602ace2b10f43de159b16b287cbd0d41",
+ "source_sha256": "80b79db55fbdfb4bc5f9aa587376a3a066d1908c98bfb94a886e27ed91fb31db",
  "source_sent": true,
- "reviewed_with": 8,
- "cost_usd": 0.0074,
+ "reviewed_with": 4,
+ "cost_usd": 0.0072,
  "usage": {
-  "prompt_tokens": 29110,
-  "completion_tokens": 6035,
-  "total_tokens": 35145,
+  "prompt_tokens": 26352,
+  "completion_tokens": 6283,
+  "total_tokens": 32635,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3531,
+   "reasoning_tokens": 4723,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figures are supported. Add a limit and explain the unfamiliar terms.",
+ "verdict": "The figures are supported, but the post needs a limit and a clearer explanation for newcomers.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 2,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post gives no limit on what the recorded value represents. “Transactions carried 92% of the value” does not establish that these were payments.",
+   "problem": "The post gives the concentration finding without saying what it does not show. Readers could take the large transactions to be large payments.",
    "fix": "Add: “This does not show that these were large payments.”"
   },
   {
@@ -40,15 +40,15 @@
    "severity": "major",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Transactions” and “miner pay” are not explained for a newcomer.",
-   "fix": "Add: “Transactions record amounts; miners add them to Bitcoin’s public record.”"
+   "problem": "“Miner pay” assumes the reader knows who miners are.",
+   "fix": "Use “miners, who add transactions to Bitcoin's public record” when introducing miners."
   },
   {
    "id": "F3",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The post opens directly with figures rather than an everyday comparison or an expectation and its turn.",
+   "problem": "“On Bitcoin” opens directly with the finding rather than an everyday comparison or an expectation and its turn.",
    "fix": "Open with: “A few very valuable parcels can swing a comparison.”"
   }
  ],
