@@ -887,5 +887,26 @@ class TestSettleRule(unittest.TestCase):
         finally: subprocess.run = saved
 
 
+class StaleOnBase(unittest.TestCase):
+    """Dec 28, 2026: translations that went out of date on main must not turn every other pull request red."""
+    def test_touched_files(self):
+        import subprocess, tempfile
+        import translate as X
+        saved = X.T.ROOT
+        with tempfile.TemporaryDirectory() as d:
+            def git(*a): subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *a], cwd=d, check=True, capture_output=True)
+            def put(name, text):
+                os.makedirs(os.path.join(d, 'translations', 'p'), exist_ok=True)
+                with open(os.path.join(d, 'translations', 'p', name), 'w') as f: f.write(text)
+            git('init', '-q', '-b', 'main'); put('es.json', 'a'); put('de.json', 'a'); git('add', '-A'); git('commit', '-qm', '1')
+            git('checkout', '-qb', 'work'); put('es.json', 'b'); git('commit', '-qam', '2')
+            git('checkout', '-q', 'main'); put('de.json', 'c'); git('commit', '-qam', '3'); git('checkout', '-q', 'work')
+            X.T.ROOT = d
+            try:
+                self.assertEqual(X.touched_files('main'), {'translations/p/es.json'})   # main's own later edit is not ours
+                self.assertIsNone(X.touched_files('no-such-ref'))                       # git cannot say: nothing is excused
+            finally: X.T.ROOT = saved
+
+
 if __name__ == '__main__':
     unittest.main()
