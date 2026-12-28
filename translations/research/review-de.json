@@ -50,6 +50,54 @@
    "segment": 21,
    "problem": "“mit dem Nachweis, wann sie festgelegt wurden” presents the date as established, even when the only evidence is the authors’ internal record. The English says what evidence is available, not that it proves the date.",
    "fix": "<b>Die Methode und ihr eingefrorenes Protokoll.</b> Die Tests und die Regeln dafür, wann ein Test als bestanden oder nicht bestanden gilt, dazu ein Beleg dafür, wann sie festgelegt wurden: falls vorhanden, ein vor der Durchführung der Analyse erstellter Bitcoin-Zeitstempel, andernfalls unsere interne Aufzeichnung. Die Studie gibt an, welcher Beleg vorliegt."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“ihrer öffentlichen Aufzeichnung” can refer to the people or to the economy just mentioned. The English refers to Bitcoin’s public record.",
+   "fix": "anhand der öffentlich einsehbaren Aufzeichnungen des Bitcoin-Netzwerks",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“nennen die Daten und früheren Arbeiten” says they are mentioned, not that they are credited as sources.",
+   "fix": "und weisen die Daten und früheren Arbeiten, die wir verwenden, als Quellen aus.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Es enthält keine Befunde” has no clear antecedent. The English says that the methods note contains no findings, not that the research yields none.",
+   "fix": "Die Methodennotiz enthält keine Befunde.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Es enthält keine Befunde” can be read as referring to “was wir veröffentlichen” generally. The English refers only to the guide.",
+   "fix": "Der Leitfaden enthält keine Befunde.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“falls vorhanden … wo wir einen haben” makes a single availability condition read like two conditions, and “welches von beiden” leaves implicit that the study identifies which evidence it uses.",
+   "fix": "<b>Die Methode und ihr eingefrorenes Protokoll.</b> Die Tests und die Regeln dafür, wann sie als bestanden oder nicht bestanden gelten, mit einem Beleg dafür, wann sie festgelegt wurden: Wenn uns ein vor der Durchführung der Analyse erstellter Bitcoin-Zeitstempel vorliegt, dient dieser als Beleg, andernfalls unsere interne Aufzeichnung. Die Studie gibt an, welcher Beleg verwendet wurde.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“vor oder nach dem Lauf kam” does not tell a general reader what “Lauf” refers to. The comparison is with the same analysis described as “Durchführung der Analyse” in segments 8 and 21.",
+   "fix": "ob der Bitcoin-Zeitstempel vor oder nach der Durchführung der Analyse gesetzt wurde.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -66,7 +114,8 @@
    "delta": [
     29
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ae743ac9467385cd095825214646eee10038ce49836c28ebb15338ffe66bf865",
@@ -76,7 +125,65 @@
     10,
     12
    ],
-   "reason": "Not findings reworded to It holds no findings (writing-tells fix)"
+   "reason": "Not findings reworded to It holds no findings (writing-tells fix)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "cb1e7ef8ffba",
+  "56795de3d3da",
+  "b2684c5cd71c",
+  "42f6fa6cabf4",
+  "ac587c382437",
+  "78e1f767cc31",
+  "f3277f9f3eaa",
+  "417ace406d12",
+  "1836e998e15c",
+  "c19148c8ed69",
+  "5e9b78a7aa91",
+  "b1c7250fd4b5",
+  "67adfee28421",
+  "cf09e6d471e5",
+  "deda9e7e5236",
+  "80281e96262a",
+  "07b97b0a7fee",
+  "42a76ce8d71c",
+  "f4afe404309e",
+  "903e5dac9f93",
+  "9be029ddd459",
+  "83a8cac7f0e9",
+  "d04fdaee6453",
+  "b21e301398b3",
+  "6792ef0a77cf",
+  "611fbf33af08",
+  "b4f59ece9d0f",
+  "6ebeb213d1f0",
+  "8f97f56572b0"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    10,
+    12,
+    19,
+    21,
+    29
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12244,
+   "tokens_out": 1670,
+   "cost_usd": 0.0206,
+   "verdict": "Only after the fixes below. The German leaves several references unclear, including whose public record is used, which publications contain no findings, and what event the protocol timestamp is compared with.",
+   "findings": [
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+   ]
   }
  ]
 }
