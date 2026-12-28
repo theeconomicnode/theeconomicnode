@@ -1,4 +1,4 @@
-# Outside review of 2027-01-02-bitcoin-fees-weigh-most-on-small-transactions-bank-what-changed
+# Outside review of 2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-bank-what-changed
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-27, about $0.01 (one call shared by 6 posts on the same source).
 

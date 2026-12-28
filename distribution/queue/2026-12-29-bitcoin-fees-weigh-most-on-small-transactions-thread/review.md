@@ -1,4 +1,4 @@
-# Outside review of 2027-01-02-bitcoin-fees-weigh-most-on-small-transactions-thread
+# Outside review of 2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-thread
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.02 (one call shared by 2 posts on the same source).
 
