@@ -71,6 +71,46 @@
    "segment": 13,
    "problem": "In the translated study title, “hay tất cả đều là đô la?” asks literally whether everything is dollars, not whether everything is priced in dollars.",
    "fix": "[Có thứ gì được định giá bằng bitcoin không, hay mọi thứ đều được định giá bằng đô la?]"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “thứ gì được định giá bằng gì” leaves both the thing and the means of pricing unclear. The English says the blockchain cannot identify the currency used to set a price. “Các khoản” also leaves it unclear that the hint comes from recorded monetary amounts, not necessarily payments.",
+   "fix": "Chuỗi khối (blockchain) Bitcoin không cho biết loại tiền nào được dùng để định giá bất kỳ thứ gì; các số tiền dưới 100 đô la Mỹ ghi trên chuỗi trong năm 2025 chỉ cho một dấu hiệu mờ nhạt.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra điều này” asks whether readers want to do the testing themselves. “Want this tested” asks whether they want the testing done.",
+   "fix": "Replace “Bạn có muốn kiểm tra điều này cho một giai đoạn khác” with “Bạn có muốn vấn đề này được kiểm tra bằng dữ liệu của một giai đoạn khác”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Một cách cắt dữ liệu khác” is a literal rendering that can suggest cutting or truncating the data rather than looking at a different selection of it.",
+   "fix": "Replace “hoặc với một cách cắt dữ liệu khác” with “hoặc bằng dữ liệu được chọn theo tiêu chí khác”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi” says the analyses answer one question. The English defines their scope as one question per analysis without promising a definitive answer.",
+   "fix": "Chúng tôi dùng dữ liệu từ chuỗi khối (blockchain) công khai của Bitcoin để thực hiện các phân tích, mỗi phân tích tập trung vào một câu hỏi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Xem các quy mô” leaves readers to guess what comes in different sizes. The link points to choices about the scope of commissioned analyses.",
+   "fix": "<a href=\"/work-with-us/\">Xem các lựa chọn về phạm vi phân tích và các câu hỏi mẫu</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -92,7 +132,8 @@
    "delta": [
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "0b3f0c9e542571ba379eedc4bcf1f35db0bda69d7bac6768d6cf20b8d6e29a96",
@@ -101,7 +142,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "72eafc2b575aea786102dd9e6131b22ab0904a91478d7c8e5b6c9d8d7b5f9d3c",
@@ -110,7 +152,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "83e73c0222887d84f9ed085c1eef8f051d631b0f3e7a08cae06f9127c1bb9236",
@@ -121,7 +164,51 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "9bed3c535b20",
+  "18771c01f60e",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "452439c7b056",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "562982de641b",
+  "4ef529c93f7d",
+  "8df8f3edc4c3",
+  "645a29a2ee0b",
+  "8d9e8737b53f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "dc7d7be3fa41",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12158,
+   "tokens_out": 2853,
+   "cost_usd": 0.0264,
+   "verdict": "Only after the fixes below. The description should name currency as the unknown, and the offer should distinguish what readers can request from what the analysis promises to deliver.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

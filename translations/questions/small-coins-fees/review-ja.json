@@ -85,6 +85,62 @@
    "segment": 13,
    "problem": "「[和訳]」 is a placeholder, not the required bracketed Japanese translation of the cited study title.",
    "fix": "この記事は、2026年12月24日付の研究 <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [ビットコインでは、少額のコインに割り当てられた手数料の割合が、それらのコインがビットコイン全体に占めた割合を大きく上回りました] に基づいています。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「そのトランザクションが使ったコイン」 reads as coins used by the transaction in an unspecified way. The method allocates fees only across the coins spent in that transaction.",
+   "fix": "各手数料を、そのトランザクションで使われたコインに、それぞれのコインの金額に比例して配分しました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "「確立できない」 says the study cannot establish these points. The English says only that it does not establish them.",
+   "fix": "この研究で確立されていないこと",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "「手数料がどこにかかるか」 suggests where fees are actually charged. The result shows where fees were allocated by coin value, not who incurred them.",
+   "fix": "これは、コインの金額別に手数料がどのように割り当てられたかを示すものとして読んでください。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 12,
+   "problem": "「コインが残っている間」 does not say what the coins are left over from. The comparison is between fees counted when coins are spent and the amount of bitcoin counted while coins remain unspent.",
+   "fix": "手数料はコインが使われた時点で、ビットコインの量はコインが使われずに残っている間に集計しています。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「確かめたいですか」 can sound like an invitation for readers to check the result themselves. The English asks whether they would like the same question tested on a different period or cut of the data.",
+   "fix": "別の期間や、データの別の切り口での検証をご希望ですか。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「公開ブロックチェーンについて」 makes the blockchain sound like the topic rather than the data source. 「方法メモ」 also replaces the glossary term for the methods note included in the deliverables.",
+   "fix": "ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。「フォーカス分析」では、一つの問いを明示した一つの方法で分析し、短い方法ノート、データ、コードを添えてお届けします。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "「価値よりはるかに多くの手数料を負担している」 says the coins bear fees and reads as a comparison of fee amounts with coin value. The study compares the share of fees assigned to small coins with their share of all bitcoin.",
+   "fix": "この回答は、2026年12月24日付の研究 <a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [ビットコインでは、少額のコインに割り当てられた手数料の割合が、ビットコイン全体に占めるこれらのコインの割合をはるかに上回りました] に基づいています。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -111,7 +167,8 @@
     12,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "af847d47e6acdbf597f06a6003401eb16a929e79d0c57974a76ab95ea8b50632",
@@ -120,7 +177,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "70e49a6289a21c77d434ab716f25bb13bd375c7502935906c3ea80f4ff76dfe8",
@@ -131,7 +189,56 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "461b23592b41",
+  "e94a773fb48e",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "3578d06692dc",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "a82db905ef49",
+  "4ef529c93f7d",
+  "309e8770eaff",
+  "645a29a2ee0b",
+  "83516693ddf7",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "6d0dd6299f08",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12616,
+   "tokens_out": 4044,
+   "cost_usd": 0.0328,
+   "verdict": "Only after the fixes below. The translation needs to distinguish fees assigned to coins from fees actually charged or borne, preserve what the study did not establish, and describe the commissioned analysis and its deliverables accurately.",
+   "findings": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+   ]
   }
  ]
 }

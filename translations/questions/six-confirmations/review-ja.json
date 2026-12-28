@@ -85,6 +85,70 @@
    "segment": 13,
    "problem": "「[和訳]」 is a placeholder, not the required Japanese translation of the cited study title.",
    "fix": "2026年12月21日付の研究 <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [ビットコインは一時間後に通常よりも頻繁に使われましたか。] に基づいています。"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, 「使われたビットコインのコイン」 leaves the counting unit unclear and can sound as though the study counted coins used for purchases. It counted separate pieces of bitcoin that moved on the blockchain.",
+   "fix": "2015年から2018年には、ビットコインのコイン（ビットコインの個々の断片）のうち、届いてから約一時間後（六〜七ブロック後）に使われた（ブロックチェーン上で移動した）ものは、その直前や直後に使われたものより数が多く、その傾向はおおむね薄れました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「その直前や直後より多くなっていました」 can suggest that the count had risen over time. The English compares counts at different intervals after arrival within the same study period.",
+   "fix": "2015年から2018年には、届いてから約一時間後（六〜七ブロック後）に使われたコインの数は、その直前や直後に使われたコインの数を上回っていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「ほとんど薄れていました」 can imply that the excess had nearly disappeared. “Mostly faded” says it had diminished for the most part, without that stronger implication.",
+   "fix": "2022年から2025年には、約一時間後に使われたコインがその前後より多いという傾向は、おおむね薄れていました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "「確立できない」 says the study cannot establish something. The English says what this study does not establish, without claiming that it could not.",
+   "fix": "この研究で明らかになっていないこと",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「確かめたいですか」 reads as asking whether readers want to check for themselves. “Want this tested” asks whether they want the same question tested for them.",
+   "fix": "別の期間や、データの別の切り口でも、同じ問いの検証をご希望ですか？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「公開ブロックチェーンについて」 presents the blockchain as the subject of every analysis. The English identifies the public Bitcoin blockchain as the data source for the analyses.",
+   "fix": "ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「方法メモ」 suggests an informal memo rather than the methods note supplied with the analysis. The glossary term is 「方法ノート」.",
+   "fix": "短い方法ノート、データ、コードを添えてお届けします。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 16,
+   "problem": "「研究…から書いています」 reads as an ongoing act of writing rather than a source credit for the finished page.",
+   "fix": "このページは、研究 <a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a> [一時間後、ビットコインは通常より頻繁に使われたのでしょうか]（2026年12月21日）に基づいて作成しました。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -111,7 +175,8 @@
     9,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "8341fe2551cf4224a104385dbb9a3e3460e667f903c19d6d4869f206a7e6ad4d",
@@ -120,7 +185,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "cc3ad0b1642093cecd30eb2c1e0f9abcdd887a4c5629e5cafc10b518cc2f881c",
@@ -129,7 +195,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e805a194842b584119476305c580f36a3220f5a14d002b1540c3352f1511c72b",
@@ -140,7 +207,56 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "a5dbaeee794a",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "9442d6fd3d44",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12416,
+   "tokens_out": 3533,
+   "cost_usd": 0.0301,
+   "verdict": "Only after the fixes below. The standalone description needs to make clear what was counted, and the answer needs to preserve the timing comparison and the limits of the evidence.",
+   "findings": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ]
   }
  ]
 }

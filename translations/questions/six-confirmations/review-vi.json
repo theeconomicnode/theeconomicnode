@@ -78,6 +78,62 @@
    "segment": 12,
    "problem": "“Một khoản thanh toán được coi là cuối cùng” can mean the last payment in a series. The English refers to when a payment is treated as final.",
    "fix": "Không có quy tắc nào của Bitcoin quy định khi nào một khoản thanh toán được coi là đã hoàn tất dứt điểm: mỗi dịch vụ tự chọn thời gian chờ."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Sau khoảng một giờ” omits “after arriving,” so the description no longer says when the hour starts or what “ngay trước hoặc sau” is relative to. “Phần lớn đã mờ đi” also fails to name what faded: the excess in the number of coins, not the coins themselves.",
+   "fix": "Trong giai đoạn 2015–2018, số coin (mẩu bitcoin riêng lẻ) được chi tiêu (tức là được di chuyển, không nhất thiết để thanh toán) vào khoảng một giờ (sáu đến bảy khối) sau khi được ghi nhận trên chuỗi khối Bitcoin cao hơn so với ngay trước hoặc ngay sau mốc đó. Về sau, phần lớn mức chênh lệch này đã không còn.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “coin bitcoin được chi tiêu” leaves “coin” unexplained and can make readers think the study counted purchases rather than pieces of bitcoin moved on the blockchain.",
+   "fix": "Use “coin (mẩu bitcoin riêng lẻ) được chi tiêu (tức là được di chuyển, không nhất thiết để thanh toán)”, as in the full correction above.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Đến 2022 đến 2025” does not clearly identify 2022–2025 as the later period. “Mức tăng đó” also reads as an increase over time rather than the excess at about one hour compared with nearby times.",
+   "fix": "Đến giai đoạn 2022–2025, phần lớn mức chênh lệch đó đã không còn.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra điều này” asks whether the reader wants to run the test, rather than whether they want it tested. “Cách cắt dữ liệu” is a literal rendering that does not clearly convey a different way of selecting or grouping the data.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc với cách chọn hay phân nhóm dữ liệu khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi trên chuỗi khối” suggests that each analysis delivers an answer and can attach “trên chuỗi khối” to the question. The English specifies one question per analysis and identifies the public Bitcoin blockchain as the data source.",
+   "fix": "Chúng tôi thực hiện các phân tích dựa trên dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích xem xét một câu hỏi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Kèm một ghi chú ngắn về phương pháp, dữ liệu và mã” can mean a single note about all three. The English promises three separate deliverables: a short methods note, the data, and the code.",
+   "fix": "Phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ. Khi bàn giao bản phân tích, chúng tôi gửi kèm một ghi chú phương pháp ngắn, đồng thời cung cấp dữ liệu và mã.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Xem các quy mô” leaves the reader guessing what is sized. In this offer, “the sizes” refers to the available analysis packages.",
+   "fix": "<a href=\"/work-with-us/\">Xem các gói phân tích và câu hỏi mẫu</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -101,7 +157,8 @@
     2,
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4c1583146234350a9ca36db3af1145825c328004b718582b43bac46b6af2196c",
@@ -110,7 +167,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "f02b4a4f8b0afc131fa86b5be320c61105568dd4e374e5187415028029cf87c1",
@@ -119,7 +177,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6a54d8f2db048e10a9980e5bc25856b16adaf2a4ebfa71592a950f11ca2ff7ca",
@@ -130,7 +189,53 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "a5dbaeee794a",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "9442d6fd3d44",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12250,
+   "tokens_out": 3748,
+   "cost_usd": 0.031,
+   "verdict": "Only after the fixes below. The description loses the starting point for the one-hour comparison, the body obscures the later period, and the offer changes who would do the testing and leaves the deliverables ambiguous.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }

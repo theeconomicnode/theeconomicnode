@@ -85,6 +85,14 @@
    "segment": 55,
    "problem": "“우리 연구를 어떻게 인용하나요?” replaces the publication’s exact English title in a ready-to-copy citation. The glossary requires the English title followed by the Korean translation in square brackets.",
    "fix": "The Economic Node (2026). How do you quote or cite one of our studies? [우리 연구 중 한 편의 문구를 그대로 옮기거나 그 연구를 출처로 밝히려면 어떻게 해야 합니까?]. 안내서. https://theeconomicnode.com/methods/notes/how-to-cite-our-research/"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“예전 인용이 조용히 새 숫자를 가리키는” is a literal rendering that obscures the point. After the sentence lists the numbers in the citation key, “새 숫자” can be read as new digits in that key rather than updated figures in the study. “조용히” means that the change would go unnoticed, not that it would be quiet.",
+   "fix": "이후 버전에는 다른 키가 부여되므로, 이전 버전을 가리키던 인용이 아무 표시 없이 새 버전의 수치를 가리키는 일은 없습니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -107,7 +115,83 @@
    "delta": [
     19
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "c4cd15bb50b0",
+  "722cea16bfdb",
+  "fa1f75b2845f",
+  "108c1c3ccb6d",
+  "ef8a2ded60f8",
+  "15d361ad6679",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "8f04ccd9099d",
+  "fb7316dd4cc1",
+  "d2adabcb272d",
+  "60bc954442ef",
+  "39ff4687f593",
+  "46a19a4be7c2",
+  "5e5bf5598749",
+  "9b9c84b01e8c",
+  "c96af0901174",
+  "c9fb0dc19043",
+  "a0c23898d28b",
+  "945b74bca577",
+  "d161a6de96e4",
+  "e9cbbb64abbc",
+  "990ed0c7bcfd",
+  "0bdc981088de",
+  "9a0ad84bcc41",
+  "491d3cf1fb82",
+  "82f4fdd89f34",
+  "c2892501dd86",
+  "23badadf8148",
+  "51bd8ba73392",
+  "ca5d49606815",
+  "40423beae830",
+  "e07bd06d1b5e",
+  "1859db9270c0",
+  "ebec085515c3",
+  "4b3f327afd57",
+  "c934c4ac5198",
+  "9c9aba95c567",
+  "019e1f3a1e51",
+  "12ad58fa9d1b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "271636c12797"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    19,
+    25,
+    35
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13210,
+   "tokens_out": 1718,
+   "cost_usd": 0.0218,
+   "verdict": "Only after the fix below. Segment 19 should make clear that a citation to an older version will not silently point to the newer version’s data.",
+   "findings": [
+    "F9"
+   ]
   }
  ]
 }

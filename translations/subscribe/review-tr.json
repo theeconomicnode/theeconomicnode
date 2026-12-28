@@ -29,7 +29,32 @@
   }
  },
  "verdict": "Yes. The Turkish translation is faithful enough to publish as a labelled translation. No critical or major issues were found.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 4,
+   "problem": "In “Parayı Bitcoin üzerinden anlamak, her seferinde bir bulgu,” the detached phrase “her seferinde bir bulgu” does not clearly convey that each finding is one step toward understanding money.",
+   "fix": "Bitcoin üzerinden parayı anlamak: her bulguyla bir adım daha.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“E-postayı ve paylaşımları yalnızca İngilizce gönderiyoruz” says that both emails and posts are sent, losing the distinction between sending emails and publishing posts.",
+   "fix": "E-postalarımızı yalnızca İngilizce gönderiyor, paylaşımlarımızı da yalnızca İngilizce yayımlıyoruz.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Yayımlanmış metninden yapay zekâ tarafından üretilmiş bir sesle” can make the published text sound like the source used to generate the voice. In English, it is the text that the AI-generated voice reads aloud.",
+   "fix": "Her çalışmanın yayımlanmış metni, yapay zekânın ürettiği bir sesle okunur. <a href=\"/podcast/\">Podcast hakkında</a>.",
+   "delta_review": "2026-12-28"
+  }
+ ],
  "could_not_verify": [],
  "responses": {},
  "carried_over": [
@@ -42,7 +67,8 @@
     4,
     17
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "777313467ea80c38ae9e1e0e5d0bc65142a8a49d52bcddb9d8f72cc55dc3be24",
@@ -51,7 +77,53 @@
    "delta": [
     7
    ],
-   "reason": "Email promise line reworded (founder pick Dec 27)"
+   "reason": "Email promise line reworded (founder pick Dec 27)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "91b8f82c6601",
+  "2c32176905e2",
+  "cea162f76947",
+  "1304970af072",
+  "bfc1e9f926c2",
+  "d4ef87dd09f8",
+  "c09bb044d72d",
+  "9d4cfe44e528",
+  "f25a18e0e194",
+  "ccad47e12ef5",
+  "cf7214a1a178",
+  "a2e77ea9fee3",
+  "836671f57c80",
+  "5393c1fb40d9",
+  "8a98c29f4758",
+  "467cbf0ad67c",
+  "8a746cea5cbf",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "0045492f219c",
+  "8d774a5574a5"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    4,
+    7,
+    17
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11801,
+   "tokens_out": 1011,
+   "cost_usd": 0.0169,
+   "verdict": "Publish as a labelled translation only after the fixes below. The revisions clarify the role of each finding, distinguish emailing from posting, and make clear that the published study text is what the AI-generated voice reads.",
+   "findings": [
+    "F1",
+    "F2",
+    "F3"
+   ]
   }
  ]
 }

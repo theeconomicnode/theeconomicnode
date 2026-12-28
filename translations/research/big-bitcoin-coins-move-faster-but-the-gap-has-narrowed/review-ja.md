@@ -34,3 +34,14 @@ Only after the fixes below. The title drops the timing of the narrowing, and sev
 - Whether the required first-use glosses and the first-use form 出力（アウトプット） are present on the full page.
 - Whether segment 35 is reused on its own or appears only as a label alongside the analysis.
 - Whether the 54% share of b8 spending in segment 103 is explicitly defined elsewhere as a share by bitcoin amount rather than by count. The translation specifies amount, which the turnover context suggests but the English phrase itself does not state.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 98 should explicitly promise one email each Monday without implying that it summarizes the research.
+
+- **F10** (major, segment 98): 「毎週月曜日に」「短いメールをお送りします」 preserves the day but omits the explicit promise of one email each Monday.  
+  Proposed fix: Replace 「短いメールをお送りします」 with 「短いメールを1通お送りします」.
+- **F11** (major, segment 98): 「研究をまとめた」 implies that the email summarizes the research. The English says only that it comes with that week’s new research.  
+  Proposed fix: Replace 「その週の新しいビットコイン研究をまとめた」 with 「その週の新しいビットコイン研究を紹介する」.

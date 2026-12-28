@@ -71,6 +71,22 @@
    "segment": 53,
    "problem": "The recommended citation replaces “Can you use our charts on your website or in slides?” with the Turkish title. The glossary requires the exact English title followed by the translation in square brackets.",
    "fix": "The Economic Node (2026). Can you use our charts on your website or in slides? [Grafiklerimizi sitenizde veya slaytlarda kullanabilir misiniz?]. Rehber. https://theeconomicnode.com/methods/notes/embedding-our-charts/"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "In “üç kaynak satırı altta eksiksiz yer alır ve altı inç genişliğinde basıldığında,” the shared subject makes “altı inç genişliğinde” read as the width of the credit lines. The image is printed six inches wide; the text on those lines is then about the size of ordinary body text.",
+   "fix": "Split the sentence after “yer alır” and replace the remainder with: “Görsel altı inç genişliğinde basıldığında bu satırlardaki yazı yaklaşık olarak normal gövde metniyle aynı boyutta olur.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Üç kaynak satırı” can be read as three separate source references. The English means the three lines of a single attribution, which includes the licence. Elsewhere on the page, “credit” is rendered as “kaynak belirtimi.”",
+   "fix": "Replace “üç kaynak satırı altta eksiksiz yer alır” with “kaynak belirtiminin üç satırı da altta eksiksiz yer alır.”",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -94,7 +110,80 @@
    "delta": [
     29
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "b5318fe57b96",
+  "91ad3fa5b716",
+  "fa1f75b2845f",
+  "6fe81478b561",
+  "e1bae48f0d9e",
+  "2b358f8aa541",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "02c8c7240adf",
+  "d5e746d92baa",
+  "02074cd95d61",
+  "b93030f02208",
+  "b26aa6bd1480",
+  "e5fea29f2c68",
+  "6a1937503112",
+  "bbd289af23d2",
+  "b922e7e78302",
+  "cbf863b559ee",
+  "41571807b52d",
+  "62a4c728b5d4",
+  "c17ff06bcdac",
+  "315c013d70c4",
+  "b433e3beceaf",
+  "f573f5b01802",
+  "12f4df467f02",
+  "db0868883bdb",
+  "756d9648db3f",
+  "83405b1abb12",
+  "6ea2ba5097a0",
+  "9c9885124c44",
+  "716f9387180b",
+  "f707587dd741",
+  "dd1f6755b342",
+  "514e32129b66",
+  "c159770b1368",
+  "9c9aba95c567",
+  "0822d79d8185",
+  "c991de33e11b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "e9c3f080b3b4"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    29
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12579,
+   "tokens_out": 923,
+   "cost_usd": 0.0172,
+   "verdict": "Only after the fixes below. Segment 29 should make clear that six inches is the printed width of the image and that the three lines are part of the chart’s attribution, not three separate source references.",
+   "findings": [
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

@@ -92,6 +92,30 @@
    "segment": 12,
    "problem": "“Bitcoin büyüklüğüne” does not clearly identify the grouping variable. The comparison is between grouping each coin by the amount of bitcoin it contains and grouping it by its dollar value.",
    "fix": "Örüntü, coin'lerin içerdikleri bitcoin miktarına göre mi yoksa dolar değerlerine göre mi gruplandığına bağlıdır."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Dört kattan fazla görüldü” can be read as a comparison of raw counts. “Over four times as often” compares how frequently the lock appeared within each coin-size group.",
+   "fix": "2017'den 2025'e kadar, orta tutarlı bitcoin coin'lerinde (ayrı bitcoin parçalarında) birden çok anahtarın belirtildiği bir kilide rastlanma oranı, çok düşük tutarlı coin'lerdeki oranın dört katından fazlaydı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Birden çok anahtarı adlandıran kilit” suggests that the lock gives names to the keys. The English says the lock specifies which keys they are, not that it assigns them names.",
+   "fix": "birden çok anahtarın belirtildiği bir kilit",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Boyutlara” reads as physical dimensions and does not tell the reader that the link leads to analysis options with different scopes.",
+   "fix": "<a href=\"/work-with-us/\">Analiz kapsamı seçeneklerini ve örnek soruları inceleyin</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -116,7 +140,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6a557bdeec125b2c1f40e27fbd6ad21abf46fccf77b0a2d10e5c50ec8867152b",
@@ -125,7 +150,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "eed709486718781f94b8c843568ef39f0c60fe459e485bdb52cf07615e780564",
@@ -136,7 +162,48 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "f931be86381d",
+  "e0aa2f540ef5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "da3f3feddbef",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "6a660c689980",
+  "4ef529c93f7d",
+  "5b04be5d4196",
+  "645a29a2ee0b",
+  "4244e162a9fd",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "660151f8ff1a",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12267,
+   "tokens_out": 2404,
+   "cost_usd": 0.0243,
+   "verdict": "Only after the fixes below. The standalone description should make clear that the fourfold comparison is between rates, and the link should refer to analysis options rather than physical sizes.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

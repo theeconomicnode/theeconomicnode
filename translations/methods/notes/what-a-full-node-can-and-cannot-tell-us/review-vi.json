@@ -64,6 +64,110 @@
    "segment": 35,
    "problem": "“Chiếc máy chạy quy trình đó” makes the machine specifically the one running data extraction. The English “the machine it runs on” could instead refer to the machine running the full node.",
    "fix": "If “it” refers to the full node, use “và không bao giờ mô tả máy tính chạy nút đó.” If it refers to the extraction process, keep the current wording."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Nó không cho thấy gì?” asks what the data does not show, and can even be read as saying it shows nothing. The title asks what the data cannot show.",
+   "fix": "Dữ liệu của chúng tôi đến từ đâu, và dữ liệu này không thể cho thấy điều gì?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Nó không cho thấy gì?” drops the distinction between what the data does not show and what it cannot show.",
+   "fix": "Dữ liệu của chúng tôi đến từ đâu, và dữ liệu này không thể cho thấy điều gì?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“Lượng coin tồn tại,” “lượng coin dựng lại,” and “nó đạt 99,9996%” blur two different quantities: the reconstruction produces a set of individual coins, but the percentage compares the total amount of bitcoin in that set with the amount issued. It is not a percentage of the number of coins.",
+   "fix": "Replace “Rõ nhất là lượng coin tồn tại” with “Ví dụ rõ nhất là tập hợp các coin chưa chi tiêu”. Replace the sentence beginning “Trước khi chạy bất kỳ kiểm định nào” with “Trước khi tiến hành bất kỳ kiểm định nào, nghiên cứu đã đối chiếu tổng lượng bitcoin trong tập hợp dựng lại với lượng bitcoin do giao thức phát hành. Tại khối 979.414, tổng lượng bitcoin trong tập hợp đó bằng 99,9996% lượng bitcoin đã phát hành.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Đầu ra đã được chi tiêu” can be read as outputs used to pay someone, making the reconstructed set sound as if it excludes only payments. The supplied text does not show the required gloss that spending means movement, not necessarily payment.",
+   "fix": "If the gloss is not already present, add “(tức đã được di chuyển, không nhất thiết là để trả cho ai)” at the first use of “chi tiêu” on the page. In this segment, the gloss would follow “đầu ra đã được chi tiêu”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Các coin lớn” can mean major cryptocurrencies. The cited title means individual coins that contain larger amounts of bitcoin.",
+   "fix": "[Trên mạng Bitcoin, các coin chứa nhiều bitcoin hơn di chuyển nhanh hơn, nhưng chênh lệch đã thu hẹp]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Việc ai đó đã nắm giữ bitcoin trong bao lâu thì không giống như vậy” can be read as saying that holding duration is not known with the same precision. The English makes a different point: the age of a coin and the time a person held bitcoin are not the same measure.",
+   "fix": "Tuổi của coin không phải là thời gian một người đã nắm giữ bitcoin: coin có thể được chuyển giữa các ví của cùng một người, khiến tuổi của coin được tính lại từ đầu mà không có ai bán bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 27,
+   "problem": "“Node không thể trả lời” frames the limitation as what the software can answer, rather than what researchers can learn from its data. “Chuỗi không có giá” can also mean the chain itself has no price, rather than that it records no prices.",
+   "fix": "Có những câu hỏi hoàn toàn không thể trả lời chỉ dựa vào dữ liệu từ nút này. Chuỗi không ghi dữ liệu về giá: để biết một số tiền khi quy đổi sang đô la có phải là số tròn hay không,",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Sự sụt giảm của các khoản thanh toán nhỏ” can suggest that the amounts of small payments fell. The comparison is that fewer small payments appear on the chain, not that the payments are smaller.",
+   "fix": "Khi các khoản thanh toán nhỏ chuyển ra ngoài chuỗi, nhìn vào dữ liệu trên chuỗi sẽ thấy như thể số khoản thanh toán nhỏ đã giảm.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Nhóm kích thước theo đô la” obscures that the grouping is by monetary value, not transaction size. The row is defined by the combination of all three grouping variables.",
+   "fix": "có một hàng cho mỗi tổ hợp gồm ngày tính theo UTC, dạng giao dịch và nhóm theo giá trị tính bằng đô la",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Full node riêng” switches from the established “nút đầy đủ” to an unexplained English term in the statement about who can reproduce the data.",
+   "fix": "Bất kỳ ai có nút đầy đủ riêng đều có thể dựng lại cùng các số liệu tổng hợp đó từ cùng các khối",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Các coin lớn” can mean major cryptocurrencies when the reading recommendation is seen on its own. The subject is individual coins containing larger amounts of bitcoin.",
+   "fix": "[Trên mạng Bitcoin, các coin chứa nhiều bitcoin hơn di chuyển nhanh hơn, nhưng chênh lệch đã thu hẹp]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Mọi lượng bitcoin chưa chi tiêu” can be read as the total amount of unspent bitcoin. The English says the study reconstructed each individual unspent amount.",
+   "fix": "Nghiên cứu này đã dựng lại từng khoản bitcoin chưa chi tiêu từ bản ghi công khai của Bitcoin và nêu rõ những điều không thể biết được từ bản ghi này.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 53,
+   "problem": "The bracketed title repeats “nó không cho thấy gì?”, which does not convey what the data cannot show. The translated title in the citation should match the corrected page title.",
+   "fix": "The Economic Node (2026). Where does our data come from, and what can&#x27;t it show? [Dữ liệu của chúng tôi đến từ đâu, và dữ liệu này không thể cho thấy điều gì?]. Ghi chú phương pháp. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -97,7 +201,8 @@
     45,
     53
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e9f1f6d15d8e43d83326ccf7470719dbcae8344e6c1289c5b85a6b73af38b92e",
@@ -106,7 +211,105 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "b334f6221aec",
+  "b995b0fd1213",
+  "a00f4622c98c",
+  "295b865a9677",
+  "55dfddbe397e",
+  "a055c7d4d1be",
+  "f992e606b7b9",
+  "737fde34e565",
+  "a6afe4102eba",
+  "cbd816566a37",
+  "c20f8f65516e",
+  "7888c3d63dfd",
+  "e7c0e4ad79c1",
+  "89710c9be493",
+  "34e9c5531c24",
+  "4801374b40ed",
+  "aabc199f9b40",
+  "5fd106c010ac",
+  "1860761ea5d7",
+  "a1b8fc17a7b6",
+  "834ad39e4f7a",
+  "73f259cd0102",
+  "35b2654f2ac0",
+  "8f593f7f317a",
+  "5d4e8e223696",
+  "10532d10da89",
+  "7fa46894f6e1",
+  "7cea29ba5779",
+  "8f0a64e47a00",
+  "7332544a0cc3",
+  "b7eea17e20ff",
+  "4d7a78c6cbd5",
+  "a6fe82d23758",
+  "e46a65ed39fd",
+  "4d04e47407ae",
+  "9c9aba95c567",
+  "23616aa9b055",
+  "8e3e42c4b882",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "83c2e19c0665"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    16,
+    23,
+    24,
+    27,
+    30,
+    35,
+    38,
+    44,
+    45,
+    53
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14536,
+   "tokens_out": 5498,
+   "cost_usd": 0.042,
+   "verdict": "Only after the fixes below. The translation needs to preserve what the record cannot reveal, distinguish a set of coins from the amount of bitcoin it contains, and make clear what the reported percentages and comparisons refer to.",
+   "findings": [
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18"
+   ]
   }
  ]
 }

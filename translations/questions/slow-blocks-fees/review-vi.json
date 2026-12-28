@@ -92,6 +92,46 @@
    "segment": 12,
    "problem": "“Một mô hình” and “mô hình trước đó” identify the 2016–2024 observation as a model. What the later check does not show to have disappeared is the earlier observed association.",
    "fix": "Mối liên hệ này được quan sát trong giai đoạn từ 2016 đến 2024; đó không phải là dự báo về mức phí tiếp theo của bạn. Trong một phép kiểm tra riêng cho 2025 và 2026, phí ở mức rất thấp và mức thay đổi gần bằng không và không chắc chắn. Điều đó không cho thấy mối liên hệ trước đó đã biến mất."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Đó không phải là mức người dùng đã trả” can be read as saying the reported fees were not actually paid. The limitation is about what was measured: the fee per unit of space, not the total fee a user paid.",
+   "fix": "Nghiên cứu đo phí trên mỗi đơn vị không gian, không phải tổng mức phí mà một người dùng đã trả.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra điều này” asks whether the reader wants to do the check, rather than whether they want it done. “Một cách cắt dữ liệu khác” can also suggest trimming the data rather than examining a different slice or grouping.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc theo một cách phân chia dữ liệu khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi trên chuỗi khối” says the analyses answer a question and can make “trên chuỗi khối” modify the question itself. The English specifies the scope of each analysis and where the analysis is conducted, not that it will yield an answer.",
+   "fix": "Chúng tôi thực hiện các phân tích dựa trên dữ liệu từ chuỗi khối (blockchain) công khai của Bitcoin, mỗi phân tích tập trung vào một câu hỏi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Kèm một ghi chú ngắn về phương pháp, dữ liệu và mã” can mean a single note about the method, data and code. The data and code are separate deliverables, and the note should use the glossary term “ghi chú phương pháp”.",
+   "fix": "Phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ. Khi bàn giao kết quả, chúng tôi gửi kèm một ghi chú phương pháp ngắn, cùng với dữ liệu và mã.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Xem các quy mô” leaves readers guessing what the sizes refer to. The link points to the available scopes of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Xem các lựa chọn về quy mô phân tích và các câu hỏi mẫu</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -114,7 +154,8 @@
    "delta": [
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "99252dcb0efb0b93c87a9009cb197e042f7e2e6ef5f30fe543aab409562ebc5a",
@@ -125,7 +166,50 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "a54fb39bba4c",
+  "edd4859411c9",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "cdbdf4210484",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "d749f655fd3a",
+  "4ef529c93f7d",
+  "83d1606214ed",
+  "645a29a2ee0b",
+  "2c354c04f62f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "65b48cfa83d9",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12276,
+   "tokens_out": 2201,
+   "cost_usd": 0.0233,
+   "verdict": "Only after the fixes below. The translation needs to distinguish the measured fee rate from what a user paid and make clear who performs the commissioned analysis, what it covers, and what is delivered.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }

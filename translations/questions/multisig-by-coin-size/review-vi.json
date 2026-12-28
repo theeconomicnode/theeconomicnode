@@ -106,6 +106,70 @@
    "segment": 13,
    "problem": "In the bracketed title, “có khóa với nhiều khóa hơn” can read as a lock with more locks, rather than a locking condition that names more keys.",
    "fix": "[Coin bitcoin cỡ lớn hơn có điều kiện khóa chỉ định nhiều khóa hơn không?]"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “có khóa nêu tên nhiều khóa” uses the same unqualified word for the lock and the signing keys. “Có” also drops the distinction between a lock being observed and a coin having one.",
+   "fix": "Từ năm 2017 đến năm 2025, trong số các phần bitcoin riêng lẻ (coin), tỷ lệ ghi nhận cơ chế khóa liệt kê nhiều khóa dùng để ký ở nhóm chứa lượng bitcoin vừa phải cao gấp hơn bốn lần tỷ lệ ở nhóm chứa lượng bitcoin rất nhỏ.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Được chi tiêu riêng lẻ” does not make clear that no other coin was spent in the same transaction. “Có khóa chỉ định nhiều khóa” also blurs the distinction between the lock observed in the data and the signing keys it lists.",
+   "fix": "Trong số các coin được chi tiêu mà không kèm coin nào khác trong cùng giao dịch, tỷ lệ ghi nhận cơ chế khóa liệt kê nhiều khóa dùng để ký ở nhóm từ 0,1 đến 1 bitcoin cao gấp hơn bốn lần tỷ lệ ở nhóm dưới 0,01 bitcoin trong giai đoạn từ năm 2017 đến năm 2025.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Chủ sở hữu” means owners and implies ownership where the English says holders. The glossary term is “người nắm giữ”.",
+   "fix": "Điều đó mô tả các coin, chứ không mô tả những người nắm giữ cẩn thận.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Đã che một khóa” reads as hiding one signing key, whereas “one” is best read in context as a lock listing several keys. “Đảo ngược như một ước lượng điểm” also fails to say that it is the point estimate of the gap that would change sign.",
+   "fix": "Nếu ở một loại coin mới hơn, mọi lần chi tiêu chỉ để lộ một khóa ký đều ẩn một cơ chế khóa liệt kê nhiều khóa dùng để ký, thì ước lượng điểm của chênh lệch trong giai đoạn từ năm 2023 đến năm 2025 sẽ đổi dấu.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra” sounds like an invitation for the reader to run the test rather than have it run. “Cách cắt dữ liệu” is a literal rendering that does not clearly convey selecting or grouping the data differently.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc theo một cách chọn hay phân nhóm dữ liệu khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Phân tích chỉ trả lời một câu hỏi” can read as a promise that the analysis will answer the question. “One-question analyses” specifies the scope, not whether the question can be resolved.",
+   "fix": "Chúng tôi thực hiện các phân tích trên chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi. Phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ, kèm một ghi chú phương pháp ngắn, dữ liệu và mã.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Xem các quy mô” leaves readers guessing what is being sized. In this offer, “sizes” means the available analysis packages.",
+   "fix": "<a href=\"/work-with-us/\">Xem các gói phân tích và câu hỏi mẫu</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 16,
+   "problem": "In the bracketed study title, “khóa chỉ định nhiều khóa hơn” can read as one lock specifying other locks rather than a locking mechanism listing more signing keys.",
+   "fix": "[Các coin bitcoin lớn hơn có cơ chế khóa liệt kê nhiều khóa dùng để ký hơn không?]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -132,7 +196,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "52346207cc7c2d4904ecbac811ca586340d4c3a094cfc44b9e6c3a2c2ae81048",
@@ -143,7 +208,8 @@
     8,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "732c6b4a7a23402d7c3ad92d49ff7e4402bfc695b60ac77f2b139c0ce4a46f2c",
@@ -152,7 +218,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "f1f47e5925d8b3c46879b86f3daff82bc811c022d588aa609b361271bd9404f9",
@@ -163,7 +230,55 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "f931be86381d",
+  "e0aa2f540ef5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "da3f3feddbef",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "6a660c689980",
+  "4ef529c93f7d",
+  "5b04be5d4196",
+  "645a29a2ee0b",
+  "4244e162a9fd",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "660151f8ff1a",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12378,
+   "tokens_out": 5380,
+   "cost_usd": 0.0393,
+   "verdict": "Only after the fixes below. The translation needs to distinguish the locks visible in the data from the signing keys they list, and preserve both the assumption and the point-estimate qualification in the 2023–2025 comparison.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19"
+   ]
   }
  ]
 }

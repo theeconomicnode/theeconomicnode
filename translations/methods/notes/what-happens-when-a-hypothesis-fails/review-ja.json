@@ -29,7 +29,64 @@
   }
  },
  "verdict": "Yes. The Japanese translation is faithful enough to publish as a labelled translation. No critical or major discrepancies were found.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 6,
+   "problem": "「金額の大きなビットコイン」「金額の小さなビットコイン」 can read as bitcoin with a higher or lower monetary value. The comparison is between larger and smaller quantities of bitcoin.",
+   "fix": "少額のビットコインよりも、多額のビットコインのほうが頻繁に使われて（移動して）いました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「研究ではなく」 makes the broader statement that this is not research. The English says more specifically that the page is not one of the project's studies.",
+   "fix": "私たちの研究の一つではなく、新しい知見も報告していません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 18,
+   "problem": "In the cited title, 「大きなコイン」 can suggest physically larger coins rather than coins containing a larger amount of bitcoin.",
+   "fix": "Replace only the bracketed translation with 「[ビットコインでは、金額の大きいコインのほうが速く動きますが、その差は縮まりました]」.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 18,
+   "problem": "In 「最初にルールを凍結した検定」, 「最初に」 modifies the freezing of the rules. The English identifies the study's first test with frozen rules, not the test whose rules were frozen first.",
+   "fix": "この研究でルールを凍結した最初の検定では、ビットコインでも同じ傾向が見られると予測しました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "「ドルの切りのよさが上回ります」 sounds like a comparison of how round the amounts are, and 「ビットコインがなお上回ります」 does not say what is more frequent. The finding compares the frequency of dollar-round and bitcoin-round amounts under two different definitions of bitcoin roundness.",
+   "fix": "2025年の少額の出力（アウトプット）では、ドルで切りのよい金額のほうが、10,000 sats（sat はビットコインの一億分の一）の整数倍に当たる金額よりも多く見られます。一方、ビットコインで切りのよい金額を、より細かい基準である 1,000 sats の倍数で数えると、ビットコインで切りのよい金額のほうが依然として多く見られます。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 34,
+   "problem": "In the cited title, 「大きなコイン」 can suggest physically larger coins rather than coins containing a larger amount of bitcoin.",
+   "fix": "Replace only the bracketed translation with 「[ビットコインでは、金額の大きいコインのほうが速く動きますが、その差は縮まりました]」.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 34,
+   "problem": "「最初の予測が逆の結果になった」 makes the prediction sound as though it turned into a result. The observed result went in the opposite direction from the prediction.",
+   "fix": "最初の予測とは逆の結果が出た研究です。",
+   "delta_review": "2026-12-28"
+  }
+ ],
  "could_not_verify": [],
  "responses": {},
  "carried_over": [
@@ -49,7 +106,8 @@
     41,
     49
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "2641357299dc214f2de8a3299d9311e05814b8ef1f109fdcfd31508dd9d3ecc0",
@@ -58,7 +116,91 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d5232f77bb1f",
+  "898fbd513fec",
+  "a00f4622c98c",
+  "45194e6f810b",
+  "2a3d2881e685",
+  "cbc543844782",
+  "f992e606b7b9",
+  "737fde34e565",
+  "3d3d640df04a",
+  "5dd63e714fa5",
+  "fa9d816c7a39",
+  "897426747fa7",
+  "72db42e220ef",
+  "980f97b931c6",
+  "0707c9b1bcef",
+  "17de448d15bb",
+  "1f1b2623e685",
+  "46a5cf9192f6",
+  "82f15b3665e0",
+  "88d7d8ca63c1",
+  "7a374f5ad406",
+  "f3d9f54f5271",
+  "3dedf80824ba",
+  "2bb864db0a4a",
+  "12c7f51a2a80",
+  "f74df71283d5",
+  "df56b9980b5c",
+  "815ebf929421",
+  "b86b86b55149",
+  "55968c2ab54f",
+  "9b861aad11b7",
+  "9c9aba95c567",
+  "707d4ec57238",
+  "82cc429a3492",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "9792c7d6a47d"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    18,
+    22,
+    34,
+    40,
+    41,
+    49
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14202,
+   "tokens_out": 4766,
+   "cost_usd": 0.038,
+   "verdict": "Only after the fixes below. The translation needs to distinguish how often round amounts occurred from how round they were, and to make clear that the study results—not the prediction itself—went in the opposite direction.",
+   "findings": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ]
   }
  ]
 }

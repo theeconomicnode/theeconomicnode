@@ -71,6 +71,30 @@
    "segment": 12,
    "problem": "“달러 검증은 큰 비트코인 단위 검증보다 앞섰지만” sounds like a ranking of the tests themselves and leaves the measured comparison unclear. The comparison is between frequencies of round amounts, with different spacings on the bitcoin side.",
    "fix": "2025년 검사에서는 달러로 딱 떨어지는 금액이 비트코인 기준으로 큰 간격의 배수에 해당하는 금액보다 더 흔했지만, 비트코인 기준으로 간격을 작게 잡았을 때는 그렇지 않았습니다. 따라서 어느 검사도 무엇의 가격이 어떤 통화로 매겨졌는지 보여 주지 않습니다."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“데이터를 다르게 나눈 방식으로도 확인해 보고” makes the alternative sound like a different way of dividing the data, rather than testing the same question on a different subset. Use “검증” for testing, as elsewhere on the page.",
+   "fix": "기간을 달리하거나 다른 기준으로 고른 데이터를 사용해 같은 질문을 검증해 보고 싶으신가요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“비트코인의 공개 블록체인에 대해” makes the blockchain the subject of the analyses. The English identifies it as the source of the data.",
+   "fix": "비트코인의 공개 블록체인 데이터를 바탕으로 질문 하나를 다루는 분석을 해 드립니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“짧은 방법 설명” could mean an explanation given to the client. The English lists a short methods note as a deliverable alongside the data and code, and the glossary calls it “방법론 노트”.",
+   "fix": "짧은 방법론 노트, 데이터, 코드를 함께 드립니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -92,7 +116,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "cf9d0011e30b431515edcd6cd261be04680aac62d2e291cf754f99e9b6580a7e",
@@ -101,7 +126,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ef2f8489f6551b4b26ccc2ebbf4c343ab6acd5ad67f3cc41f88eab4215149014",
@@ -112,7 +138,48 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "9bed3c535b20",
+  "18771c01f60e",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "452439c7b056",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "562982de641b",
+  "4ef529c93f7d",
+  "8df8f3edc4c3",
+  "645a29a2ee0b",
+  "8d9e8737b53f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "dc7d7be3fa41",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12003,
+   "tokens_out": 1715,
+   "cost_usd": 0.0206,
+   "verdict": "Only after the fixes below. The offer should distinguish testing the same question on a different slice of the data from changing how the data are divided, and make clear that the analysis uses the public Bitcoin blockchain rather than being about it.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9"
+   ]
   }
  ]
 }

@@ -43,6 +43,22 @@
    "segment": 35,
    "problem": "“Các đầu ra (output) có số tiền tròn khi tính bằng bitcoin ngày càng ít đi” says that the number of qualifying outputs fell. The English says “bitcoin-round amounts falling” without specifying whether the chart measures a count, a share, or another statistic.",
    "fix": "Biểu đồ chính của nghiên cứu cho thấy xu hướng giảm đối với các số tiền tròn khi tính bằng bitcoin"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Chữ thường” normally means lowercase letters. The English compares the credit lines’ type size with ordinary body text, not with lowercase letters. Six inches is the width of the printed image.",
+   "fix": "Kết quả là một hình ảnh 1.200 × 1.638 điểm ảnh của biểu đồ chính của nghiên cứu đó, với ba dòng ghi nguồn đầy đủ ở phía dưới; khi in ảnh ở chiều rộng sáu inch, ba dòng này có cỡ chữ xấp xỉ cỡ chữ của phần nội dung chính. Mở tệp SVG trong trình duyệt rồi in, hoặc xuất tệp từ <a href=\"https://inkscape.org/\">Inkscape</a>, cũng được.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Các số tiền tròn khi tính bằng bitcoin đang giảm” reads as though the amounts themselves are getting smaller. The chart finding is that amounts that are round in bitcoin became less common.",
+   "fix": "Biểu đồ chính của nghiên cứu cho thấy các số tiền tròn khi tính bằng bitcoin xuất hiện ít thường xuyên hơn trong giai đoạn được thể hiện, nhưng \"không kết quả nào ở đây cho thấy hàng hóa hay dịch vụ được định giá bằng đô la, hay bằng bitcoin.\"",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -60,7 +76,81 @@
    "delta": [
     29
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "b5318fe57b96",
+  "91ad3fa5b716",
+  "fa1f75b2845f",
+  "6fe81478b561",
+  "e1bae48f0d9e",
+  "2b358f8aa541",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "02c8c7240adf",
+  "d5e746d92baa",
+  "02074cd95d61",
+  "b93030f02208",
+  "b26aa6bd1480",
+  "e5fea29f2c68",
+  "6a1937503112",
+  "bbd289af23d2",
+  "b922e7e78302",
+  "cbf863b559ee",
+  "41571807b52d",
+  "62a4c728b5d4",
+  "c17ff06bcdac",
+  "315c013d70c4",
+  "b433e3beceaf",
+  "f573f5b01802",
+  "12f4df467f02",
+  "db0868883bdb",
+  "756d9648db3f",
+  "83405b1abb12",
+  "6ea2ba5097a0",
+  "9c9885124c44",
+  "716f9387180b",
+  "f707587dd741",
+  "dd1f6755b342",
+  "514e32129b66",
+  "c159770b1368",
+  "9c9aba95c567",
+  "0822d79d8185",
+  "c991de33e11b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "e9c3f080b3b4"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    29,
+    35
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12561,
+   "tokens_out": 862,
+   "cost_usd": 0.0169,
+   "verdict": "Only after the fixes below. The translation changes what the chart shows and makes the print-size comparison misleading.",
+   "findings": [
+    "F3",
+    "F4"
+   ]
   }
  ]
 }

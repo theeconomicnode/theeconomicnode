@@ -22,3 +22,18 @@ Only after the fixes below. The description and main finding must distinguish th
 ## Could not verify
 
 - The English description in segment 2 ends at “than just before o”. Its exact continuation and whether any further text follows cannot be verified from the supplied description; segment 8 supplies the complete comparison used in the proposed fix.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to make clear that the finding concerns a count of coins, that the comparison is with the times immediately before and after, and that the difference—not the coins—mostly disappeared.
+
+- **F6** (critical, segment 2): “Daha çok harcandı” can mean that a greater amount of bitcoin was spent, rather than that more individual coins were spent. “Öncesine veya sonrasına göre” also drops “just” from both sides of the comparison.  
+  Proposed fix: 2015–2018 döneminde, geldikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan bitcoin coin'leri, hemen önce ya da hemen sonra harcananlardan sayıca fazlaydı
+- **F7** (critical, segment 2): “Çoğu silindi” reads as “most of them were erased,” with the coins as the apparent referent. The English says that the difference in coin counts largely faded.  
+  Proposed fix: ; bu fark büyük ölçüde azaldı.
+- **F8** (major, segment 2): In the standalone description, “bitcoin coin'leri” does not explain that these are separate pieces of bitcoin, “geldikten” leaves their point of arrival unstated, and “harcandı” can be read as a purchase rather than movement on the blockchain.  
+  Proposed fix: In the corrected first clause, replace “geldikten” with “blokzincirde kayda geçtikten” and “harcanan bitcoin coin'leri” with “harcanan (yani blokzincirde aktarılan) bitcoin coin'leri (ayrı bitcoin parçaları)”.
+- **F9** (major, segment 15): “Boyutlara” is a literal rendering of “sizes” that does not clearly refer to analysis offerings with different scopes.  
+  Proposed fix: <a href="/work-with-us/">Farklı kapsamlardaki analizleri ve örnek soruları inceleyin</a>

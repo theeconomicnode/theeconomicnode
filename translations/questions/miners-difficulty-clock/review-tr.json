@@ -85,6 +85,22 @@
    "segment": 13,
    "problem": "“Yavaşlatabilirdi” can suggest an unrealized past possibility. The English states what miners could do together and leaves whether they did it open.",
    "fix": "[Bitcoin madencileri ağı birlikte yavaşlatabilir. Yavaşlattılar mı?]"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“235 dönemde ortalamada önemli olacak bir yavaşlama” leaves it unclear whether the result is an average across all 235 periods and what slowed down. The English reports no slowdown in finding blocks large enough to matter when averaged across those periods.",
+   "fix": "Bitcoin, blokların bulunma zorluğunu iki haftada bir ayarlar. 235 dönemin ortalamasına baktığımızda, blokların bulunmasında önem taşıyacak büyüklükte bir yavaşlama saptamadık.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Boyutlara” suggests physical dimensions and does not tell readers that the link lists options for the scope of a commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Analiz kapsamı seçeneklerine ve örnek sorulara bakın</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -108,7 +124,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "20a355709a8a77e361bee0ad60a60419e36d389fa9eaef6c498e7d09f6c4228a",
@@ -117,7 +134,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6690b3f0cb08e03942abd300f5fb886d024372949ba0bbd03da2709ab9bee4c6",
@@ -128,7 +146,47 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d43a2d60f30c",
+  "8c9b8dc86f65",
+  "07674c4c87b2",
+  "1fb6a6a6adeb",
+  "819d490d5c13",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "325f48c9ebc5",
+  "4ef529c93f7d",
+  "7d14eb7cded7",
+  "645a29a2ee0b",
+  "4371d10b3226",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "33852dea9fa0",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11856,
+   "tokens_out": 1184,
+   "cost_usd": 0.0178,
+   "verdict": "Only after the fixes below. The description should make clear what slowed down and how the 235 periods were combined, and the offer link should refer to analysis options rather than physical dimensions.",
+   "findings": [
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

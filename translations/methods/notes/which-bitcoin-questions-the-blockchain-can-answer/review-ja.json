@@ -29,7 +29,72 @@
   }
  },
  "verdict": "Yes. No critical or major discrepancies block publication as a labelled Japanese translation.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「研究ではなく」 says the page is not research at all. The English makes the narrower disclosure that it is not one of The Economic Node’s studies.",
+   "fix": "<b>このページについて：</b>私たちのやり方を説明するページです。私たちの研究の一つではなく、新しい知見も報告しません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 30,
+   "problem": "The translated study title, 「以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか」, can suggest that the study measures a change in the amount of bitcoin spent. The next clause makes clear that it measures how often coins are spent.",
+   "fix": "Replace the bracketed translation with 「[ビットコインが使われる頻度は、以前より高くなったのでしょうか、それとも低くなったのでしょうか]」.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 30,
+   "problem": "「人については何も述べないと明記しています」 reads as a decision not to discuss people. In context, the English states a limit on what the measurement can tell us about people.",
+   "fix": "この測定からは人について何も言えないと明記しています。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 35,
+   "problem": "In 「金額の大きさに応じて変わる、ビットコインで切りのよい金額の検定」, the first modifier can attach to 「切りのよい金額」. The English says it is the test that scales with the size of the amount.",
+   "fix": "ビットコインで切りのよい金額を調べるために、金額の大きさに応じた検定を行うには、その研究の抽出データに含まれていないデータが必要です。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 38,
+   "problem": "「穏やかな日の確認」 can mean checking which days were calm. The English refers to a check that examines days with small price movements.",
+   "fix": "価格変動の小さい日に着目した確認では、取引所の日ごとの高値と安値を使っています。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 42,
+   "problem": "「切りのよいドル額で設定された支払い」 loses the distinction between a payment entered as a round dollar amount and one whose amount was merely set or happened to be round. The example concerns an entered amount that the method can miss.",
+   "fix": "切りのよいドル額で入力された支払いを見逃すことがあります。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "「ビットコインで切りのよい割合」 makes it sound as though the proportion itself is round in bitcoin. The result is that the share of outputs with round bitcoin amounts also rose.",
+   "fix": "価格変動の大きい日には、出力のうち、ビットコインで切りのよい金額のものの割合も上がったからです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 55,
+   "problem": "The translated study title, 「以前より多く使われているのでしょうか、それとも少なくなっているのでしょうか」, can be read as a question about the amount of bitcoin spent, rather than how often it is spent.",
+   "fix": "Replace the bracketed translation with 「[ビットコインが使われる頻度は、以前より高くなったのでしょうか、それとも低くなったのでしょうか]」.",
+   "delta_review": "2026-12-28"
+  }
+ ],
  "could_not_verify": [],
  "responses": {},
  "carried_over": [
@@ -52,7 +117,115 @@
     62,
     70
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "9498ebdea4db",
+  "391335840e51",
+  "f9deee1bc853",
+  "aad178491d51",
+  "1b459dfcf9e9",
+  "710e567f0b59",
+  "f992e606b7b9",
+  "737fde34e565",
+  "b7281ae455cd",
+  "43dc40cf6c90",
+  "476eda6bdf24",
+  "64fd4080430b",
+  "3c879af8df80",
+  "89cfbc832316",
+  "5f785430a7ae",
+  "1582cd16d69e",
+  "48084588c9eb",
+  "d0e8c3bcdf55",
+  "4b9c8c82bdbe",
+  "7fc2c491d092",
+  "ea5eda12b8be",
+  "2e764afeaaab",
+  "7185a5e1b61a",
+  "485f1b080193",
+  "c523ae55b76b",
+  "50e8c88b19a2",
+  "cdb1584ebd0f",
+  "5c557c18f2ba",
+  "e73a8846200b",
+  "e4492ae9baac",
+  "254c73fa3c9b",
+  "d24b14c786d8",
+  "0df53500c4fe",
+  "68525401aa88",
+  "1ee3bd849e9d",
+  "f38e0d1fef03",
+  "475f67c1b233",
+  "9920225c0bc3",
+  "52272a424948",
+  "e04b2fde3ea3",
+  "421a6dacc4b2",
+  "c4a37689d0d2",
+  "0152bcd4211c",
+  "d2b7e64d61ef",
+  "52697aae2506",
+  "2a7f045ee212",
+  "323e3cad9405",
+  "f3691bbd9042",
+  "df521b5c661a",
+  "8254608e636c",
+  "9931f8094b1c",
+  "3ea649461011",
+  "9c9aba95c567",
+  "ad494fa72dac",
+  "0f8a580c9f2d",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "16a7ae0d6ac3",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "714f66d4158c"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    30,
+    35,
+    38,
+    42,
+    55,
+    61,
+    62,
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15421,
+   "tokens_out": 4463,
+   "cost_usd": 0.0377,
+   "verdict": "Only after the fixes below. The translation needs to preserve the scope of the note’s disclosure, distinguish spending frequency from the amount spent, and state the measurement limits and comparisons more precisely.",
+   "findings": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

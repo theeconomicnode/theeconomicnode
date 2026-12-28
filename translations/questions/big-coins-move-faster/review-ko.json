@@ -92,6 +92,54 @@
    "segment": 13,
    "problem": "The cited study title, “In 2014–25, big coins were spent more, but less so lately”, is left in English only. A citation to the project’s own page must also give the Korean title in square brackets.",
    "fix": "2026년 12월 14일자 연구 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25년에 금액이 큰 비트코인 코인은 더 자주 지출됐지만, 최근에는 그 차이가 더 작았습니다]를 바탕으로 작성했습니다."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“100 비트코인 이상 코인의 비트코인은 가장 작은 코인보다” compares bitcoin in the larger coins with the smallest coins themselves. The English compares bitcoin in the two groups.",
+   "fix": "Replace “100 비트코인 이상 코인의 비트코인은 가장 작은 코인보다 약 39배 더 자주” with “100 비트코인 이상인 코인에 담긴 비트코인은 가장 작은 코인에 담긴 비트코인보다 약 39배 자주”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, the description leaves “코인” and “지출되었습니다” unexplained. A reader could take them to mean whole bitcoins and payments rather than separate pieces of bitcoin and movements.",
+   "fix": "Add “(비트코인의 개별 조각)” after the first “코인” and end with “지출되었습니다(다른 곳으로 옮겨졌다는 뜻입니다).”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“데이터를 다르게 나눈 방식으로도 확인해 보고 싶으신가요?” can read as asking whether the reader wants to try a different way of dividing the data. The offer is to test the same pattern using a different period or a different selection of the data.",
+   "fix": "다른 기간의 데이터나 다른 기준으로 나눈 데이터로 이 패턴을 검증해 드릴까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“비트코인의 공개 블록체인에 대해” makes the blockchain the subject of each analysis. The English says the analyses use the public blockchain to answer individual questions.",
+   "fix": "비트코인의 공개 블록체인 데이터를 사용해 질문 하나를 다루는 분석을 해 드립니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“짧은 방법 설명” promises a generic explanation rather than the named deliverable, a short methods note. The glossary term is “방법론 노트”.",
+   "fix": "짧은 방법론 노트, 데이터, 코드를 함께 드립니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“비용” can refer to overall costs. The English specifies the service fee that the parties agree in writing, for which the glossary uses “수수료”.",
+   "fix": "최종 범위와 수수료는 서면으로 합의합니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -116,7 +164,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "23d1fd400fb6d3829fbbc2ed5fd071740d9a6681595a62ee19a628f1916b67b7",
@@ -125,7 +174,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "856dfae766a907014e55a1130a561d5dd32acc44bbc500dad5310b38aa8618e4",
@@ -136,7 +186,51 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "44e33a190102",
+  "61a3407bf872",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "32117a3da997",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "0301748d946d",
+  "4ef529c93f7d",
+  "5b202f0e1f86",
+  "645a29a2ee0b",
+  "7f1047c462e9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "f93d82af9e6d",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12123,
+   "tokens_out": 2324,
+   "cost_usd": 0.0237,
+   "verdict": "Only after the fixes below. The description must compare the frequency with which bitcoin was moved in both coin groups, and the service offer must accurately describe what is tested, what is delivered, and what fee is agreed.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+   ]
   }
  ]
 }

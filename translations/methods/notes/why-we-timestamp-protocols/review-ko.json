@@ -29,7 +29,72 @@
   }
  },
  "verdict": "Yes. The Korean translation is faithful enough to publish as a labelled translation. No critical or major discrepancies were found in the supplied segments.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “검정을 미리 고정” uses unexplained statistical jargon where “fix our tests” means deciding in advance what to test and how.",
+   "fix": "우리는 왜 결과를 보기 전에 무엇을 어떻게 검증할지 정해 둘까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "The repeated opening question, “검정을 미리 고정하는 이유,” has the same unexplained jargon as the title. Use the same plain wording in both places.",
+   "fix": "우리는 왜 결과를 보기 전에 무엇을 어떻게 검증할지 정해 둘까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 5,
+   "problem": "“그 증명” can point back to “규칙을 바꾸지 않았음,” making the public record sound like direct proof that the rules did not change. “A proof of it” refers to the written plan.",
+   "fix": "먼저 계획을 적어 두고 그 계획에 대한 증명을 비트코인의 공개 기록에 저장합니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“어느 쪽도 통제하지 않는 사람” can mean a person who controls neither side. The analogy requires the reverse: neither side controls the person stamping the date.",
+   "fix": "어느 쪽의 통제도 받지 않는 사람이 날짜 도장을 찍어 주는",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“비트코인으로 확인할 수 있습니다” says readers can check using Bitcoin but does not say what to check against. The English says readers can verify the published materials against Bitcoin’s record.",
+   "fix": "누구나 이 자료를 비트코인의 공개 기록과 대조해 확인할 수 있습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 39,
+   "problem": "Without the required first-use gloss, “지출될까” in the cited title can be read as spending on purchases. Here “spent” means moved, not necessarily paid to anyone.",
+   "fix": "If this is the first use on the page, add after the sentence citing the study: “제목에서 ‘지출’은 비트코인이 옮겨졌다는 뜻이며, 반드시 지불이 이루어졌다는 뜻은 아닙니다.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 45,
+   "problem": "“계획과 그 계획이 언제 존재했는지에 대한 증명을 함께 발표한 첫 번째 연구” can mean that the plan and proof were published together, without saying that the study itself was published alongside them.",
+   "fix": "이 연구는 계획과 그 계획이 언제 존재했는지에 대한 증명과 함께 발표된 첫 번째 연구입니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 60,
+   "problem": "The bracketed Korean self-citation repeats “검정을 미리 고정” and would no longer match the page title once segment 1 is corrected.",
+   "fix": "[우리는 왜 결과를 보기 전에 무엇을 어떻게 검증할지 정해 둘까요?]",
+   "delta_review": "2026-12-28"
+  }
+ ],
  "could_not_verify": [
   "The two OpenTimestamps commands referred to in segments 24–25 were not included in the supplied material, so their preservation could not be checked."
  ],
@@ -53,7 +118,8 @@
     52,
     60
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c3ef0a526da0d4627a0263dc108ee919bf185920ba186ffe0892bae36e6c0d44",
@@ -62,7 +128,8 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a47b45e33026de04b101f13b8196d6b412c4607e8a3a61c0d9df8a579155289f",
@@ -71,7 +138,8 @@
    "delta": [
     42
    ],
-   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style"
+   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "663742c9579ed83bcbed9d2e1a0b0f243f90bc89eb3834f4b7b61fb4871ae523",
@@ -81,7 +149,108 @@
     19,
     39
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "be8785269ebf",
+  "004a077b6ffa",
+  "fd7db65cc124",
+  "6236212e44e8",
+  "9f968bbbf334",
+  "119752785f6d",
+  "f992e606b7b9",
+  "737fde34e565",
+  "0a523f2e06fd",
+  "42478e94bacd",
+  "f11645df876c",
+  "6000a646cb43",
+  "28f3bee47bd1",
+  "14cf5fc856d4",
+  "31cd90404b38",
+  "bdcea1a4d5bc",
+  "4a2d9b69c5fc",
+  "45b98a588b99",
+  "7729ccec0bb8",
+  "9662a15da36c",
+  "401abade85d0",
+  "7bed0854f762",
+  "73ff84bec392",
+  "b64ca0121ef8",
+  "cd43af502a0c",
+  "b677ddcd028a",
+  "3d84c8fdd5c7",
+  "e4641644ed1d",
+  "e1b0b69d0152",
+  "8ebea4ca7613",
+  "414d9cdf8c40",
+  "6305b1f82820",
+  "6a1875167af4",
+  "de7064357bda",
+  "fdb929e97c2b",
+  "58a141a4ac28",
+  "ebcdfe143bb0",
+  "057f58c22818",
+  "7a5a7055fdbd",
+  "a5ec830f6203",
+  "2faf2a148d37",
+  "61c724f95b28",
+  "8f9b7b8e4156",
+  "7602fb126217",
+  "9b78c9888a6e",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "9c795a1d4574",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "ee94d562e7af"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    12,
+    19,
+    24,
+    38,
+    39,
+    42,
+    45,
+    51,
+    52,
+    55,
+    60
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14905,
+   "tokens_out": 4116,
+   "cost_usd": 0.0355,
+   "verdict": "Only after the fixes below. The translation needs to make the title clear to general readers and preserve what the timestamp evidence shows, how readers can check it, and what was published alongside the first study.",
+   "findings": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

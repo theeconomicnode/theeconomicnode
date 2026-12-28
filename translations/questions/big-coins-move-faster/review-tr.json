@@ -71,6 +71,46 @@
    "segment": 13,
    "problem": "The bracketed title “büyük bitcoin coin'leri daha çok harcandı, fark daraldı” omits both “In 2014–25” and “lately.” In context, “daha sık” also makes clear that the finding is about frequency, not the amount spent.",
    "fix": "[2014–25 döneminde büyük bitcoin coin'leri daha sık harcandı, ancak fark son dönemde daraldı]"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “coin'lerdeki bitcoin … harcandı” leaves “coin” unexplained and can make “harcandı” sound like a payment. The comparison is between how often bitcoin in the two size groups moved, whether or not a payment occurred.",
+   "fix": "On iki yıl boyunca, en az 100 bitcoin içeren coin'lerdeki (ayrı bitcoin parçalarındaki) bitcoin, en küçük coin'lerdeki bitcoine göre yaklaşık 39 kat daha sık harcandı (yani ödeme olsun olmasın blokzincirde taşındı).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Boyutlara” reads as physical dimensions rather than the available scopes of commissioned analyses.",
+   "fix": "<a href=\"/work-with-us/\">Analiz kapsamı seçeneklerine ve örnek sorulara bakın</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Çalışmadan yazıldı” can be read as “written without studying,” rather than saying that the answer is based on the cited study.",
+   "fix": "Bu yanıt şu çalışmaya dayanıyor:",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "“On iki yıl boyunca” gives only a duration and drops the specific years “2014–25” from the translated study title.",
+   "fix": "Replace “On iki yıl boyunca” with “2014–25 döneminde” in the bracketed title.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Daha çok harcandı” can be read as saying that a greater amount of bitcoin was spent, whereas the study title refers to more frequent spending.",
+   "fix": "Replace “daha çok harcandı” with “daha sık harcandı” in the bracketed title.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -92,7 +132,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "63ef92b9b49382ccf62e1b74ac89038b6715267d1d099276f8552c4f5ae72fdc",
@@ -102,7 +143,8 @@
     2,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4a86ae577663929940a312dca8fd20c7b85a5a8ebef5a453f1413b975bae9fba",
@@ -112,7 +154,8 @@
     2,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "25465fadae78e1020cc998af67c9a808cc75f935023989cd75defa90b43ec9f7",
@@ -121,7 +164,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d7c4db8c691a33530a88f0dce8536134796a377fdf8344e5fb546f20d999c8c1",
@@ -132,7 +176,51 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "44e33a190102",
+  "61a3407bf872",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "32117a3da997",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "0301748d946d",
+  "4ef529c93f7d",
+  "5b202f0e1f86",
+  "645a29a2ee0b",
+  "7f1047c462e9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "f93d82af9e6d",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12217,
+   "tokens_out": 2003,
+   "cost_usd": 0.0222,
+   "verdict": "Publish as a labelled translation only after the fixes below.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

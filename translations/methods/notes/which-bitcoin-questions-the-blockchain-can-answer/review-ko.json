@@ -43,6 +43,86 @@
    "segment": 43,
    "problem": "“한계는 논증될 수도 있고 입증될 수도 있습니다” blurs the distinction between arguing that a limit exists and demonstrating it. In Korean, “논증” can itself mean establishing something by proof.",
    "fix": "한계가 있다고 근거를 들어 주장할 수도 있고, 그 한계가 실제로 있음을 입증할 수도 있습니다. 우리는 두 경우를 구분합니다."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“비트코인의 어떤 질문” reads as questions belonging to Bitcoin rather than questions about Bitcoin. This makes the standalone title harder to understand.",
+   "fix": "비트코인에 관해 공개 기록으로 답할 수 있는 질문은 무엇일까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“비트코인의 어떤 질문” misstates the relationship: Bitcoin is the subject of the questions, not their owner.",
+   "fix": "비트코인에 관해 공개 기록으로 답할 수 있는 질문은 무엇일까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“어떤 수수료가 지불되었는지” suggests that the record shows what kind of fee was paid. The English refers to the amount paid.",
+   "fix": "비트코인의 공개 기록은 비트코인이 얼마나 옮겨졌는지, 수수료로 얼마가 지불되었는지를 보여 줍니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 6,
+   "problem": "Immediately after the example about spending, “비트코인을 쓰는 사람” can read as people who spend bitcoin. The second question is about people who use Bitcoin, not just those who spend it.",
+   "fix": "“비트코인을 이용하는 사람은 몇 명인가요?”라는 질문에는 답할 수 없습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“우리의 연구가 아니며” can read as a disclaimer of authorship. The English distinguishes this explanatory page from the project's studies.",
+   "fix": "<b>이 페이지에 대해:</b> 이 페이지는 우리가 일하는 방식을 설명합니다. 저희의 연구 중 하나에 해당하는 글은 아니며, 새로운 발견을 보고하지 않습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“더 많이 지출될까, 더 적게 지출될까?” suggests a comparison of the amount of bitcoin spent. The surrounding sentence makes clear that the study compares spending frequency.",
+   "fix": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [비트코인은 예전보다 더 자주 지출될까요, 덜 자주 지출될까요?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“가격 변동이 작은 날을 기준으로 한 점검” can imply that low-volatility days serve as a benchmark. The English identifies them as the focus of the check, without assigning them that role.",
+   "fix": "가격 변동이 작은 날을 살펴보는 점검에는 한 거래소의 일별 고가와 저가를 사용합니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“가장 평온한 날” does not clearly identify what was calm. The percentages compare days with the least and greatest price volatility, not days with quieter or busier Bitcoin activity.",
+   "fix": "2025년에 가격 변동이 가장 작은 날에는 소액 출력의 5.5%가 달러 기준으로 딱 떨어졌고(우연히 일치할 것으로 예상되는 비중을 뺀 값), 가격 변동이 가장 큰 날에는 1.2%였습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“더 많이 지출될까, 더 적게 지출될까?” makes the recommended study sound as though it compares amounts spent, although the next sentence says it measures how often bitcoin is spent.",
+   "fix": "<a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [비트코인은 예전보다 더 자주 지출될까요, 덜 자주 지출될까요?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 70,
+   "problem": "The bracketed title repeats “비트코인의 어떤 질문,” which reads as questions belonging to Bitcoin. It should match the corrected page title.",
+   "fix": "The Economic Node (2026). Which Bitcoin questions can the public record answer? [비트코인에 관해 공개 기록으로 답할 수 있는 질문은 무엇일까요?]. 방법론 노트. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -72,7 +152,117 @@
     62,
     70
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "9498ebdea4db",
+  "391335840e51",
+  "f9deee1bc853",
+  "aad178491d51",
+  "1b459dfcf9e9",
+  "710e567f0b59",
+  "f992e606b7b9",
+  "737fde34e565",
+  "b7281ae455cd",
+  "43dc40cf6c90",
+  "476eda6bdf24",
+  "64fd4080430b",
+  "3c879af8df80",
+  "89cfbc832316",
+  "5f785430a7ae",
+  "1582cd16d69e",
+  "48084588c9eb",
+  "d0e8c3bcdf55",
+  "4b9c8c82bdbe",
+  "7fc2c491d092",
+  "ea5eda12b8be",
+  "2e764afeaaab",
+  "7185a5e1b61a",
+  "485f1b080193",
+  "c523ae55b76b",
+  "50e8c88b19a2",
+  "cdb1584ebd0f",
+  "5c557c18f2ba",
+  "e73a8846200b",
+  "e4492ae9baac",
+  "254c73fa3c9b",
+  "d24b14c786d8",
+  "0df53500c4fe",
+  "68525401aa88",
+  "1ee3bd849e9d",
+  "f38e0d1fef03",
+  "475f67c1b233",
+  "9920225c0bc3",
+  "52272a424948",
+  "e04b2fde3ea3",
+  "421a6dacc4b2",
+  "c4a37689d0d2",
+  "0152bcd4211c",
+  "d2b7e64d61ef",
+  "52697aae2506",
+  "2a7f045ee212",
+  "323e3cad9405",
+  "f3691bbd9042",
+  "df521b5c661a",
+  "8254608e636c",
+  "9931f8094b1c",
+  "3ea649461011",
+  "9c9aba95c567",
+  "ad494fa72dac",
+  "0f8a580c9f2d",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "16a7ae0d6ac3",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "714f66d4158c"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    30,
+    35,
+    38,
+    42,
+    55,
+    61,
+    62,
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15069,
+   "tokens_out": 5138,
+   "cost_usd": 0.0408,
+   "verdict": "Only after the fixes below. The headings should clearly identify Bitcoin as the subject of the questions, and the cited study title should convey how often bitcoin was spent, not how much. The remaining fixes clarify what the public record and the price checks measure.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

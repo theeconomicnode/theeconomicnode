@@ -27,3 +27,22 @@ Only after the fixes below. Restore and check the missing end of the English des
 
 - The missing end of the English description in segment 2, including whether it specifies a comparison or qualification.
 - The official Korean title used on the linked study page; that page’s translation was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The standalone description needs to identify Bitcoin and explain what spending means here. The comparison periods and the wording of the commissioned-analysis offer also need clarification.
+
+- **F8** (major, segment 2): On its own, “작은 코인” does not identify Bitcoin, and “지출되었습니다” can sound like money was paid to someone. The description cannot rely on the definitions in the page body.  
+  Proposed fix: Use “작은 코인(비트코인의 개별 조각)” at first mention and “지출되었습니다(옮겨졌다는 뜻입니다)” for “were spent.”
+- **F9** (major, segment 2): “2013년부터 2016년까지의 같은 나이의 작은 코인” can read as coins that date from 2013 to 2016. Those years are the earlier period in which spending frequency was measured.  
+  Proposed fix: 나이가 같은 작은 코인(비트코인의 개별 조각)끼리 비교하면, 최근에는 2013년부터 2016년까지보다 조금 더 자주 지출되었습니다(옮겨졌다는 뜻입니다).
+- **F10** (major, segment 8): “2013년부터 2016년까지의 같은 나이의 작은 코인” attaches the years to the coins rather than clearly comparing how often same-age small coins were spent during the two periods.  
+  Proposed fix: Replace the first clause through “지출되었으며” with “나이가 같은 작은 코인끼리 비교하면, 2023년부터 2025년까지는 2013년부터 2016년까지보다 조금 더 자주 지출되었으며”.
+- **F11** (major, segment 13): “확인해 보고 싶으신가요?” can sound like an invitation for readers to check for themselves. The English asks whether they want the test done for them. “데이터를 다르게 나눈 방식” also puts the emphasis on the way of dividing the data rather than on the resulting selection of data.  
+  Proposed fix: 다른 기간을 대상으로 하거나 다른 기준으로 나눈 데이터를 사용해 다시 확인해 드릴까요?
+- **F12** (major, segment 14): “비트코인의 공개 블록체인에 대해” makes the blockchain itself the topic of the analyses. In the English, the public blockchain is the data source for answering each question.  
+  Proposed fix: 비트코인의 공개 블록체인 데이터를 사용해 질문 하나를 다루는 분석을 해 드립니다.
+- **F13** (major, segment 14): “짧은 방법 설명” promises a brief explanation rather than naming the methods note as a deliverable alongside the data and code.  
+  Proposed fix: 짧은 방법론 노트, 데이터, 코드를 함께 드립니다.

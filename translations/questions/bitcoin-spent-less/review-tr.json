@@ -71,6 +71,22 @@
    "segment": 12,
    "problem": "“Yaşın çoğunu açıklayıp açıklamadığı netleşmedi” leaves “çoğunu” without a clear referent. The unresolved question is whether coin age explains most of the decline.",
    "fix": "Coin'lerin yaşının düşüşün büyük bölümünü açıklayıp açıklamadığı netleşmedi."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Küçük coin'ler” does not identify bitcoin in the standalone description, and “aynı yaştakilerden” leaves readers to infer that the earlier comparison group also consists of small bitcoin coins. Without a gloss, “harcandı” can be read as payment rather than movement on the blockchain.",
+   "fix": "Küçük tutarlı bitcoin coin'leri (ayrı bitcoin parçaları) son dönemde, 2013–2016'da aynı yaşta olan küçük coin'lere göre biraz daha sık harcandı (yani blokzincirde taşındı).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Boyutlara” reads as physical dimensions rather than options for the scope of commissioned analyses.",
+   "fix": "<a href=\"/work-with-us/\">Analiz kapsamı seçeneklerine ve örnek sorulara bakın</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -92,7 +108,8 @@
    "delta": [
     2
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "115a59244c8135bc357e5bba9882bc168781eb244b67c8b0cd246c9d8fa30a94",
@@ -101,7 +118,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "5a33126e3cd71f1b1c4869b637a7cd6adf53a61da1d85317b6bdc0016396a882",
@@ -112,7 +130,47 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "bf6156c19bac",
+  "6ec0dbd0a7f5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "e18198192c06",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "031958b3fb9e",
+  "4ef529c93f7d",
+  "c14845bdecd7",
+  "645a29a2ee0b",
+  "858012ae45c9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "0c299fd0b1f8",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12187,
+   "tokens_out": 1680,
+   "cost_usd": 0.0206,
+   "verdict": "Only after the fixes below. The standalone description needs to name bitcoin and clarify what was counted, and the offer link needs to identify the service options it leads to.",
+   "findings": [
+    "F7",
+    "F8"
+   ]
   }
  ]
 }
