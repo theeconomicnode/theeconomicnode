@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "42 entries",
-   "tr": "42 madde"
+   "en": "43 entries",
+   "tr": "43 madde"
   },
   {
    "kind": "text",
@@ -896,6 +896,76 @@
    "kind": "text",
    "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Difficulty period and difficulty clock. In TEN operational definitions. https://theeconomicnode.com/glossary/#difficulty-period\" hidden>Copy citation</button>",
    "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Difficulty period and difficulty clock. In TEN operational definitions. https://theeconomicnode.com/glossary/#difficulty-period\" hidden>Atıf bilgisini kopyala</button>"
+  },
+  {
+   "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "tr": "Fiyat dalgalanmaları boyunca dolar değerini ve bitcoin miktarını koruyan tekrarlanan tutarlardaki fazlalık<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "Bağlantı: Fiyat dalgalanmaları boyunca dolar değerini ve bitcoin miktarını koruyan tekrarlanan tutarlardaki fazlalık"
+  },
+  {
+   "kind": "text",
+   "en": "Reading results · Registry <a href=\"/methods/measures/#recurring-amount-dollar-excess\">version 1</a>, December 28, 2026",
+   "tr": "Sonuçları okumak · Kayıt <a href=\"/methods/measures/#recurring-amount-dollar-excess\">sürüm 1</a>, 28 Aralık 2026"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2).",
+   "tr": "Aynı alıcı betiğe yinelenen seriler (kayan bir kurala göre aralarında en az yedi gün bulunan, 1.000 sats üzerinde, sayılan 4 ila 500 çıktı; fiyat sakinken sats tutarları neredeyse hiç değişmeyenler: fiyat değişimi %5'in altında olan en az iki çiftte medyan mutlak logaritmik değişim en fazla 0,02) için, aralarında günlük kapanış BTC/USD fiyatının %20 veya daha fazla yükseldiği ya da %16,67 veya daha fazla düştüğü ardışık sayılan çıktı çiftleri alınır (|Δlog p| ≥ log 1,2)."
+  },
+  {
+   "kind": "text",
+   "en": "How we measure it",
+   "tr": "Nasıl ölçüyoruz"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "Aynı alıcı betiğe yinelenen seriler (kayan bir kurala göre aralarında en az yedi gün bulunan, 1.000 sats üzerinde, sayılan 4 ila 500 çıktı; fiyat sakinken sats tutarları neredeyse hiç değişmeyenler: fiyat değişimi %5'in altında olan en az iki çiftte medyan mutlak logaritmik değişim en fazla 0,02) için, aralarında günlük kapanış BTC/USD fiyatının %20 veya daha fazla yükseldiği ya da %16,67 veya daha fazla düştüğü ardışık sayılan çıktı çiftleri alınır (|Δlog p| ≥ log 1,2). Bitcoin tarafı: bu çiftlerden sats tutarı %0,5 içinde kalanların payı; dolar tarafı: geri kalanlardan USD değeri %2 içinde kalanların payı. Her paydan, fiyat değişimleri aynı takvim yılı, seri yaşı, aralık ve dalgalanma grubundaki tabakanın çiftleri arasında karıştırıldığında elde edilen aynı payın ortalaması çıkarılır (bu büyüklükteki tüm dalgalanmalar tek bir gruptadır; bu, şans düzeyidir; 100 permütasyon). Sonuç, dalgalanma çiftlerinin yüzde puanı olarak verilir."
+  },
+  {
+   "kind": "text",
+   "en": "Formula",
+   "tr": "Formül"
+  },
+  {
+   "kind": "text",
+   "en": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "tr": "<code class=\"f\">pay(|ΔUSD| ≤ %2) − perm_ort pay(|ΔUSD| ≤ %2); pay(|Δsats| ≤ %0,5) − perm_ort pay(|Δsats| ≤ %0,5), |Δlog fiyat| ≥ log 1,2 olan çiftler üzerinden (önce sats aralığı kontrol edilir)</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Limits",
+   "tr": "Sınırlılıklar"
+  },
+  {
+   "kind": "text",
+   "en": "Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "Alıcı betikler kişi değildir: bir betik bir borsaya, bir hizmete ya da otomatik bir sisteme ait olabilir. Dolar değerinin korunması dolarla düşünüldüğünü göstermez; bitcoin tarafı, hiçbir şeyin değiştirmediği tutarları da içerir."
+  },
+  {
+   "kind": "text",
+   "en": "First used in",
+   "tr": "İlk kullanıldığı yer"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Bir adres iki kez bitcoin alıyor: dolar değerleri aynı mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Cite this definition",
+   "tr": "Bu tanıma atıf yap"
+  },
+  {
+   "kind": "text",
+   "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Copy citation</button>",
+   "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Atıf bilgisini kopyala</button>"
   },
   {
    "kind": "text",
@@ -2140,7 +2210,7 @@
   {
    "kind": "text",
    "en": "Spends, not decisions. It depends on the baseline: a second baseline sits 3 to 4 points lower in 2022 to 2025. One large automated spender can create bunching, and coin value is not payment value.",
-   "tr": "Ölçülen, harcanma olaylarıdır; harcama kararları değil. Sonuç, beklenen harcanma sayısının nasıl hesaplandığına bağlıdır: ikinci bir referans hesabı 2022–2025 döneminde 3 ila 4 yüzde puan daha düşük bir değer verir. Tek bir büyük ölçekli otomatik harcama sistemi yoğunlaşma yaratabilir. Bir coin'in değeri, ödeme tutarı demek değildir."
+   "tr": "Ölçülen, harcanma olaylarıdır; harcama kararları değil. Sonuç, beklenen harcanma sayısının nasıl hesaplandığına bağlıdır: ikinci bir referans hesabı 2022–2025 döneminde 3 ila 4 yüzde puan daha düşük bir değer verir. Büyük ölçekte otomatik harcama yapan tek bir aktör yoğunlaşma yaratabilir. Bir coin'in değeri, ödeme tutarı demek değildir."
   },
   {
    "kind": "text",

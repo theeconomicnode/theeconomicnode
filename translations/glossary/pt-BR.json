@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "42 entries",
-   "tr": "42 verbetes"
+   "en": "43 entries",
+   "tr": "43 verbetes"
   },
   {
    "kind": "text",
@@ -899,6 +899,76 @@
   },
   {
    "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "tr": "Excesso de valores repetidos que mantêm o valor em dólares ou a quantidade em bitcoin após oscilações de preço<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "Link para Excesso de valores repetidos que mantêm o valor em dólares ou a quantidade em bitcoin após oscilações de preço"
+  },
+  {
+   "kind": "text",
+   "en": "Reading results · Registry <a href=\"/methods/measures/#recurring-amount-dollar-excess\">version 1</a>, December 28, 2026",
+   "tr": "Leitura de resultados · Registro <a href=\"/methods/measures/#recurring-amount-dollar-excess\">versão 1</a>, 28 de dezembro de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2).",
+   "tr": "Para séries recorrentes de um mesmo script de recebimento (4 a 500 saídas contadas acima de 1.000 sats, com pelo menos sete dias entre elas segundo uma regra móvel, cujos valores em sats quase não mudam quando o preço está calmo: variação logarítmica absoluta mediana de no máximo 0,02 em pelo menos dois pares com variação de preço abaixo de 5%), tomam-se os pares de saídas contadas consecutivas entre as quais o preço de fechamento diário BTC/USD subiu 20% ou mais ou caiu 16,67% ou mais (|Δlog p| ≥ log 1,2)."
+  },
+  {
+   "kind": "text",
+   "en": "How we measure it",
+   "tr": "Como medimos"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "Para séries recorrentes de um mesmo script de recebimento (4 a 500 saídas contadas acima de 1.000 sats, com pelo menos sete dias entre elas segundo uma regra móvel, cujos valores em sats quase não mudam quando o preço está calmo: variação logarítmica absoluta mediana de no máximo 0,02 em pelo menos dois pares com variação de preço abaixo de 5%), tomam-se os pares de saídas contadas consecutivas entre as quais o preço de fechamento diário BTC/USD subiu 20% ou mais ou caiu 16,67% ou mais (|Δlog p| ≥ log 1,2). Lado do bitcoin: a proporção desses pares cujo valor em sats ficou dentro de 0,5%; lado do dólar: do restante, a proporção cujo valor em USD ficou dentro de 2%. De cada proporção subtrai-se a média da mesma proporção quando as variações de preço são embaralhadas entre pares do mesmo estrato de ano-calendário, idade da série, intervalo e faixa de oscilação (todas as oscilações desse tamanho ficam em uma única faixa; é o nível do acaso; 100 permutações), em pontos percentuais dos pares de oscilação."
+  },
+  {
+   "kind": "text",
+   "en": "Formula",
+   "tr": "Fórmula"
+  },
+  {
+   "kind": "text",
+   "en": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "tr": "<code class=\"f\">proporção(|ΔUSD| ≤ 2%) − média_perm proporção(|ΔUSD| ≤ 2%); proporção(|Δsats| ≤ 0,5%) − média_perm proporção(|Δsats| ≤ 0,5%), sobre pares com |Δlog preço| ≥ log 1,2 (a margem em sats é verificada primeiro)</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Limits",
+   "tr": "Limitações"
+  },
+  {
+   "kind": "text",
+   "en": "Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "Scripts de recebimento não são pessoas: um script pode pertencer a uma corretora, a um serviço ou a um sistema automático. Manter um valor em dólares não mostra que se pensa em dólares, e o lado do bitcoin inclui valores que nada alterou."
+  },
+  {
+   "kind": "text",
+   "en": "First used in",
+   "tr": "Usado pela primeira vez em"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Um endereço recebe bitcoin duas vezes: os valores em dólares coincidem?]"
+  },
+  {
+   "kind": "text",
+   "en": "Cite this definition",
+   "tr": "Citar esta definição"
+  },
+  {
+   "kind": "text",
+   "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Copy citation</button>",
+   "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Copiar citação</button>"
+  },
+  {
+   "kind": "text",
    "en": "F",
    "tr": "F"
   },
@@ -965,7 +1035,7 @@
   {
    "kind": "text",
    "en": "Fee share to held share, by coin size<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>",
-   "tr": "Razão entre a parcela das taxas e a parcela do total de bitcoin, por faixa de valor das moedas de bitcoin<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
+   "tr": "Razão entre a parcela das taxas e a parcela do total de bitcoin mantido em moedas, por faixa de valor das moedas de bitcoin<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
@@ -1605,7 +1675,7 @@
   {
    "kind": "text",
    "en": "It reads the written lock, not how many keys signed. Taproot can hide multisig spends, most in 2023 to 2025. A coin is not a holding, and only spent coins are seen.",
-   "tr": "A medida lê a regra de gasto registrada, não quantas chaves assinaram. O Taproot pode ocultar gastos multisig, sobretudo de 2023 a 2025. Uma moeda de bitcoin não equivale ao total de bitcoin de um detentor, e só se veem as moedas gastas."
+   "tr": "A medida lê a regra de gasto registrada, não quantas chaves assinaram. O Taproot pode ocultar gastos multisig, sobretudo de 2023 a 2025. Uma moeda de bitcoin não é o mesmo que uma posição em bitcoin, e só se veem as moedas gastas."
   },
   {
    "kind": "text",

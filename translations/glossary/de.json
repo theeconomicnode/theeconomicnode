@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "42 entries",
-   "tr": "42 Einträge"
+   "en": "43 entries",
+   "tr": "43 Einträge"
   },
   {
    "kind": "text",
@@ -899,6 +899,76 @@
   },
   {
    "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "tr": "Überschuss wiederholter Beträge, die über Preisschwankungen hinweg ihren Dollarwert oder ihren Betrag in Bitcoin behalten<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "Link zu Überschuss wiederholter Beträge, die über Preisschwankungen hinweg ihren Dollarwert oder ihren Betrag in Bitcoin behalten"
+  },
+  {
+   "kind": "text",
+   "en": "Reading results · Registry <a href=\"/methods/measures/#recurring-amount-dollar-excess\">version 1</a>, December 28, 2026",
+   "tr": "Ergebnisse lesen · Register <a href=\"/methods/measures/#recurring-amount-dollar-excess\">Version 1</a>, 28. Dezember 2026"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2).",
+   "tr": "Für wiederkehrende Reihen an dasselbe Empfangsskript (4 bis 500 gezählte Outputs über 1.000 sats, nach einer gleitenden Regel mindestens sieben Tage auseinander, deren Sats-Beträge sich bei ruhigem Preis kaum bewegen: mediane absolute logarithmische Änderung von höchstens 0,02 über mindestens zwei Paare mit einer Preisänderung unter 5 %) werden die Paare aufeinanderfolgender gezählter Outputs genommen, zwischen denen der BTC/USD-Tagesschlusskurs um 20 % oder mehr stieg oder um 16,67 % oder mehr fiel (|Δlog p| ≥ log 1,2)."
+  },
+  {
+   "kind": "text",
+   "en": "How we measure it",
+   "tr": "So messen wir es"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "Für wiederkehrende Reihen an dasselbe Empfangsskript (4 bis 500 gezählte Outputs über 1.000 sats, nach einer gleitenden Regel mindestens sieben Tage auseinander, deren Sats-Beträge sich bei ruhigem Preis kaum bewegen: mediane absolute logarithmische Änderung von höchstens 0,02 über mindestens zwei Paare mit einer Preisänderung unter 5 %) werden die Paare aufeinanderfolgender gezählter Outputs genommen, zwischen denen der BTC/USD-Tagesschlusskurs um 20 % oder mehr stieg oder um 16,67 % oder mehr fiel (|Δlog p| ≥ log 1,2). Bitcoin-Seite: der Anteil dieser Paare, deren Sats-Betrag innerhalb von 0,5 % blieb; Dollar-Seite: vom Rest der Anteil, dessen USD-Wert innerhalb von 2 % blieb. Von jedem Anteil wird der Mittelwert desselben Anteils abgezogen, der sich ergibt, wenn die Preisänderungen unter Paaren derselben Schicht aus Kalenderjahr, Alter der Reihe, Abstand und Schwankungsklasse gemischt werden (alle Schwankungen dieser Größe liegen in einer Klasse; das ist das Zufallsniveau; 100 Permutationen), in Prozentpunkten der Schwankungspaare."
+  },
+  {
+   "kind": "text",
+   "en": "Formula",
+   "tr": "Formel"
+  },
+  {
+   "kind": "text",
+   "en": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "tr": "<code class=\"f\">Anteil(|ΔUSD| ≤ 2 %) − Perm.-Mittel Anteil(|ΔUSD| ≤ 2 %); Anteil(|Δsats| ≤ 0,5 %) − Perm.-Mittel Anteil(|Δsats| ≤ 0,5 %), über Paare mit |Δlog Preis| ≥ log 1,2 (die Sats-Spanne wird zuerst geprüft)</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Limits",
+   "tr": "Einschränkungen"
+  },
+  {
+   "kind": "text",
+   "en": "Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "Empfangsskripte sind keine Menschen: Ein Skript kann einer Börse, einem Dienst oder einem automatischen System gehören. Ein erhaltener Dollarwert zeigt kein Denken in Dollar, und die Bitcoin-Seite enthält Beträge, die durch nichts verändert wurden."
+  },
+  {
+   "kind": "text",
+   "en": "First used in",
+   "tr": "Erstmals verwendet in"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Eine Adresse erhält zweimal Bitcoin: Stimmen die Dollarwerte überein?]"
+  },
+  {
+   "kind": "text",
+   "en": "Cite this definition",
+   "tr": "Diese Definition zitieren"
+  },
+  {
+   "kind": "text",
+   "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Copy citation</button>",
+   "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Zitierangabe kopieren</button>"
+  },
+  {
+   "kind": "text",
    "en": "F",
    "tr": "F"
   },
@@ -1560,12 +1630,12 @@
   {
    "kind": "text",
    "en": "Revealed multisig share, by coin size<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>",
-   "tr": "Anteil der Bitcoin-Coins mit offengelegter Sperrregel für mehrere Schlüssel (Multisig), nach Coin-Wert<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
+   "tr": "Anteil einzeln ausgegebener Bitcoin-Coins mit offengelegter Sperrregel für mehrere Schlüssel (Multisig), nach Coin-Wert<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Revealed multisig share, by coin size",
-   "tr": "Link zum Anteil der Bitcoin-Coins mit offengelegter Sperrregel für mehrere Schlüssel (Multisig), nach Coin-Wert"
+   "tr": "Link zum Anteil einzeln ausgegebener Bitcoin-Coins mit offengelegter Sperrregel für mehrere Schlüssel (Multisig), nach Coin-Wert"
   },
   {
    "kind": "text",
@@ -1585,7 +1655,7 @@
   {
    "kind": "text",
    "en": "For each period and size band: the share of single-coin spends whose revealed lock is classified as multisig (2-of-2, 2-of-3 or another m-of-n pattern) by the study&#x27;s frozen classifier. Bands by the coin&#x27;s value in bitcoin: under 0.01, 0.01 to 0.1, 0.1 to 1, 1 to 10, 10 to 100, and 100 or more. Each spend counts once.",
-   "tr": "Für jeden Zeitraum und jede Größenklasse: Unter den Vorgängen, bei denen genau ein Coin ausgegeben wurde, der Anteil der Vorgänge, bei denen der eingefrorene Klassifikator der Studie die offengelegte Sperrregel als Multisig einstuft (2-von-2, 2-von-3 oder ein anderes m-von-n-Muster). Die Größenklassen richten sich nach dem Wert des Coins in Bitcoin: unter 0,01, 0,01 bis 0,1, 0,1 bis 1, 1 bis 10, 10 bis 100 und 100 oder mehr. Jeder solche Vorgang zählt einmal."
+   "tr": "Für jeden Zeitraum und jede Größenklasse: Unter den Vorgängen, bei denen genau ein Coin ausgegeben wurde, der Anteil der Vorgänge, bei denen der eingefrorene Klassifikator der Studie die offengelegte Sperrregel als Multisig einstuft (2-von-2, 2-von-3 oder ein anderes m-von-n-Muster). Die Größenklassen richten sich nach dem Wert des Coins in Bitcoin: unter 0,01, 0,01 bis 0,1, 0,1 bis 1, 1 bis 10, 10 bis 100 und 100 oder mehr. Jeder Vorgang, bei dem genau ein Coin ausgegeben wurde, zählt einmal."
   },
   {
    "kind": "text",
@@ -1675,7 +1745,7 @@
   {
    "kind": "text",
    "en": "Coins, not payments. A net excess over chance, not a count of coins we identified. Setting aside dollar look-alikes removes part of each currency&#x27;s window, which the chance estimate corrects for.",
-   "tr": "Es geht um Coins, nicht um Zahlungen. Angegeben wird der Überschuss gegenüber der allein durch Zufall erwarteten Anzahl, nicht die Zahl einzeln identifizierter Coins. Werden Coins mit einem Wert nahe an einem runden Dollarbetrag beiseitegelassen, fällt ein Teil des betrachteten Wertebereichs der jeweiligen Währung weg. Die Schätzung der durch Zufall erwarteten Anzahl berücksichtigt das."
+   "tr": "Es geht um Coins, nicht um Zahlungen. Angegeben wird der Überschuss gegenüber der allein durch Zufall erwarteten Anzahl, nicht die Zahl einzeln identifizierter Coins. Werden Coins mit einem Wert nahe an einem runden Dollarbetrag beiseitegelassen, fällt ein Teil des betrachteten Wertebereichs der jeweiligen Währung weg. Die Schätzung der durch Zufall erwarteten Anzahl wird entsprechend angepasst."
   },
   {
    "kind": "text",

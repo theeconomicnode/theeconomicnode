@@ -1396,6 +1396,51 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
    "tr": "使用している研究： <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>［新しいビットコインの署名は、小さなコインが持つ価値より高くつくのか？］"
+  },
+  {
+   "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "価格変動をまたいで、繰り返しの金額がドルの価値を保つ超過分とビットコインの量を保つ超過分"
+  },
+  {
+   "kind": "text",
+   "en": "<code>recurring-amount-dollar-excess</code> · version 1, December 28, 2026 · percentage points of move pairs (per 100 swings)",
+   "tr": "<code>recurring-amount-dollar-excess</code> · バージョン1、2026年12月28日 · 変動ペアに占める割合のパーセントポイント（変動100回あたり）"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "同じ受取スクリプトが繰り返し受け取る系列（1,000 satsを超えるカウント対象の出力が4から500個で、移動規則により少なくとも七日ずつ離れ、価格が落ち着いているときにsatsの金額がほとんど動かないもの。具体的には、価格変化が5%未満のペア二つ以上で、絶対対数変化の中央値が0.02以下）について、連続するカウント対象の出力のうち、その間に日次終値のBTC/USD価格が20%以上上がったか16.67%以上下がったペアを取り出します（|Δlog p| ≥ log 1.2）。ビットコイン側は、これらのペアのうちsatsの金額が0.5%以内に収まった割合です。ドル側は、残りのペアのうち米ドルでの価値が2%以内に収まった割合です。それぞれの割合から、暦年、系列の年齢、間隔、変動の区分が同じ層のペアの間で価格変化を入れ替えたときの同じ割合の平均を引きます（この大きさの変動はすべて一つの区分に入ります。これが偶然の水準で、並べ替えは100回です）。変動ペアに占める割合のパーセントポイントで表します。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)",
+   "tr": "<b>計算式：</b>割合(|ΔUSD| ≤ 2%) − 並べ替え平均 割合(|ΔUSD| ≤ 2%)、割合(|Δsats| ≤ 0.5%) − 並べ替え平均 割合(|Δsats| ≤ 0.5%)。対象は |Δlog 価格| ≥ log 1.2 のペア（satsの範囲を先に確認）"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> move pairs of consecutive counted outputs in recurring series with a daily-close price rise of 20% or more or fall of 16.67% or more",
+   "tr": "<b>分母：</b>繰り返しの系列で連続するカウント対象の出力からなる変動ペアのうち、日次終値が20%以上上がったか16.67%以上下がったもの"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Held-out half of receiving scripts (odd first byte of the script&#x27;s SHA-256), blocks 1 to 980,300 (2011 to December 15, 2026), in four periods: 2011–15, 2016–20, 2021–23, 2024–26.",
+   "tr": "<b>対象範囲：</b>受取スクリプトのうち取り分けておいた半分（スクリプトのSHA-256の先頭バイトが奇数のもの）、ブロック1から980,300（2011年から2026年12月15日）、四つの期間：2011〜15年、2016〜20年、2021〜23年、2024〜26年。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "<b>限界：</b>受取スクリプトは人ではありません。スクリプトは取引所やサービス、自動システムのものであることもあります。ドルでの価値が保たれていても、ドルで考えていることを示すものではなく、ビットコイン側には、何の変更も加えられなかった金額が含まれます。"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<b>導入した研究：</b><a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>［一つのアドレスが二度ビットコインを受け取るとき、ドルでの価値は一致するのか？］"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "使用している研究：<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>［一つのアドレスが二度ビットコインを受け取るとき、ドルでの価値は一致するのか？］"
   }
  ]
 }

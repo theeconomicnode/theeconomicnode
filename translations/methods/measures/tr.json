@@ -1396,6 +1396,51 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
    "tr": "Kullanıldığı yer: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Yeni Bitcoin imzaları kullanılsa, maliyeti çok küçük bitcoin coin'lerinin içerdiği tutarı aşar mıydı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "Fiyat dalgalanmaları boyunca dolar değerini ve bitcoin miktarını koruyan tekrarlanan tutarlardaki fazlalık"
+  },
+  {
+   "kind": "text",
+   "en": "<code>recurring-amount-dollar-excess</code> · version 1, December 28, 2026 · percentage points of move pairs (per 100 swings)",
+   "tr": "<code>recurring-amount-dollar-excess</code> · sürüm 1, 28 Aralık 2026 · dalgalanma çiftlerinin yüzde puanı (her 100 dalgalanmada)"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "Aynı alıcı betiğe yinelenen seriler (kayan bir kurala göre aralarında en az yedi gün bulunan, 1.000 sats üzerinde, sayılan 4 ila 500 çıktı; fiyat sakinken sats tutarları neredeyse hiç değişmeyenler: fiyat değişimi %5'in altında olan en az iki çiftte medyan mutlak logaritmik değişim en fazla 0,02) için, aralarında günlük kapanış BTC/USD fiyatının %20 veya daha fazla yükseldiği ya da %16,67 veya daha fazla düştüğü ardışık sayılan çıktı çiftleri alınır (|Δlog p| ≥ log 1,2). Bitcoin tarafı: bu çiftlerden sats tutarı %0,5 içinde kalanların payı; dolar tarafı: geri kalanlardan USD değeri %2 içinde kalanların payı. Her paydan, fiyat değişimleri aynı takvim yılı, seri yaşı, aralık ve dalgalanma grubundaki tabakanın çiftleri arasında karıştırıldığında elde edilen aynı payın ortalaması çıkarılır (bu büyüklükteki tüm dalgalanmalar tek bir gruptadır; bu, şans düzeyidir; 100 permütasyon). Sonuç, dalgalanma çiftlerinin yüzde puanı olarak verilir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)",
+   "tr": "<b>Formül:</b> pay(|ΔUSD| ≤ %2) − perm_ort pay(|ΔUSD| ≤ %2); pay(|Δsats| ≤ %0,5) − perm_ort pay(|Δsats| ≤ %0,5), |Δlog fiyat| ≥ log 1,2 olan çiftler üzerinden (önce sats aralığı kontrol edilir)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> move pairs of consecutive counted outputs in recurring series with a daily-close price rise of 20% or more or fall of 16.67% or more",
+   "tr": "<b>Payda:</b> yinelenen serilerde, günlük kapanış fiyatının %20 veya daha fazla yükseldiği ya da %16,67 veya daha fazla düştüğü ardışık sayılan çıktılardan oluşan dalgalanma çiftleri"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Held-out half of receiving scripts (odd first byte of the script&#x27;s SHA-256), blocks 1 to 980,300 (2011 to December 15, 2026), in four periods: 2011–15, 2016–20, 2021–23, 2024–26.",
+   "tr": "<b>Kapsam:</b> Alıcı betiklerin ayrılmış yarısı (betiğin SHA-256 özetinin ilk baytı tek sayı), 1 ile 980.300 arası bloklar (2011'den 15 Aralık 2026'ya), dört dönem: 2011–15, 2016–20, 2021–23, 2024–26."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "<b>Sınırlılıklar:</b> Alıcı betikler kişi değildir: bir betik bir borsaya, bir hizmete ya da otomatik bir sisteme ait olabilir. Dolar değerinin korunması dolarla düşünüldüğünü göstermez; bitcoin tarafı, hiçbir şeyin değiştirmediği tutarları da içerir."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<b>Tanıtan:</b> <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Bir adres iki kez bitcoin alıyor: dolar değerleri aynı mı?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "Kullanıldığı yer: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Bir adres iki kez bitcoin alıyor: dolar değerleri aynı mı?]"
   }
  ]
 }

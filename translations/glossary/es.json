@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "42 entries",
-   "tr": "42 entradas"
+   "en": "43 entries",
+   "tr": "43 entradas"
   },
   {
    "kind": "text",
@@ -899,6 +899,76 @@
   },
   {
    "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "tr": "Exceso de importes repetidos que conservan su valor en dólares o su cantidad en bitcoin tras cambios de precio<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "Enlace a Exceso de importes repetidos que conservan su valor en dólares o su cantidad en bitcoin tras cambios de precio"
+  },
+  {
+   "kind": "text",
+   "en": "Reading results · Registry <a href=\"/methods/measures/#recurring-amount-dollar-excess\">version 1</a>, December 28, 2026",
+   "tr": "Lectura de resultados · Registro <a href=\"/methods/measures/#recurring-amount-dollar-excess\">versión 1</a>, 28 de diciembre de 2026"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2).",
+   "tr": "Para las series recurrentes a un mismo script receptor (de 4 a 500 salidas contadas de más de 1000 sats, separadas por al menos siete días según una regla móvil, cuyos importes en sats apenas cambian cuando el precio está tranquilo: cambio logarítmico absoluto mediano de 0.02 como máximo en al menos dos pares con un cambio de precio inferior al 5 %), se toman los pares de salidas contadas consecutivas entre las que el precio de cierre diario BTC/USD subió un 20 % o más o bajó un 16.67 % o más (|Δlog p| ≥ log 1.2)."
+  },
+  {
+   "kind": "text",
+   "en": "How we measure it",
+   "tr": "Cómo lo medimos"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "Para las series recurrentes a un mismo script receptor (de 4 a 500 salidas contadas de más de 1000 sats, separadas por al menos siete días según una regla móvil, cuyos importes en sats apenas cambian cuando el precio está tranquilo: cambio logarítmico absoluto mediano de 0.02 como máximo en al menos dos pares con un cambio de precio inferior al 5 %), se toman los pares de salidas contadas consecutivas entre las que el precio de cierre diario BTC/USD subió un 20 % o más o bajó un 16.67 % o más (|Δlog p| ≥ log 1.2). Lado del bitcoin: la proporción de esos pares cuyo importe en sats se mantuvo dentro del 0.5 %; lado del dólar: del resto, la proporción cuyo valor en USD se mantuvo dentro del 2 %. A cada proporción se le resta la media de esa misma proporción cuando los cambios de precio se barajan entre pares del mismo estrato de año natural, antigüedad de la serie, separación y grupo de tamaño del cambio (todos los cambios de este tamaño comparten un solo grupo; es el nivel del azar; 100 permutaciones), en puntos porcentuales de los pares de cambio."
+  },
+  {
+   "kind": "text",
+   "en": "Formula",
+   "tr": "Fórmula"
+  },
+  {
+   "kind": "text",
+   "en": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "tr": "<code class=\"f\">proporción(|ΔUSD| ≤ 2 %) − media_perm proporción(|ΔUSD| ≤ 2 %); proporción(|Δsats| ≤ 0.5 %) − media_perm proporción(|Δsats| ≤ 0.5 %), sobre los pares con |Δlog precio| ≥ log 1.2 (primero se comprueba el margen en sats)</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Limits",
+   "tr": "Limitaciones"
+  },
+  {
+   "kind": "text",
+   "en": "Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "Los scripts receptores no son personas: un script puede pertenecer a un exchange, a un servicio o a un sistema automático. Conservar un valor en dólares no muestra que se piense en dólares, y el lado del bitcoin incluye importes que nada cambió."
+  },
+  {
+   "kind": "text",
+   "en": "First used in",
+   "tr": "Usado por primera vez en"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Una dirección recibe bitcoin dos veces: ¿coinciden los valores en dólares?]"
+  },
+  {
+   "kind": "text",
+   "en": "Cite this definition",
+   "tr": "Citar esta definición"
+  },
+  {
+   "kind": "text",
+   "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Copy citation</button>",
+   "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Copiar cita</button>"
+  },
+  {
+   "kind": "text",
    "en": "F",
    "tr": "F"
   },
@@ -1010,7 +1080,7 @@
   {
    "kind": "text",
    "en": "A coin is not an owner and a fee belongs to a transaction. The fee side counts spending and the holding side counts sitting, so the ratio is not a fee bill per person.",
-   "tr": "Una moneda no es un dueño y cada comisión corresponde a una transacción. La parte de las comisiones se basa en las monedas que se gastan y la de la tenencia, en el valor de las monedas que siguen sin gastarse. Por eso, el cociente no representa una factura de comisiones por persona."
+   "tr": "Una moneda no es un dueño y cada comisión corresponde a una transacción. La parte de las comisiones se basa en las comisiones atribuidas a las monedas al gastarse y la de la tenencia, en el valor de las monedas que siguen sin gastarse. Por eso, el cociente no representa una factura de comisiones por persona."
   },
   {
    "kind": "text",
@@ -1980,7 +2050,7 @@
   {
    "kind": "text",
    "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
-   "tr": "Para cada tipo de firma y tasa de comisión: la proporción de monedas cuyo valor no supera la comisión por añadir a una transacción una entrada de ese tipo (la tasa de comisión multiplicada por el tamaño virtual de la entrada). Se calcula a partir del conjunto de salidas no gastadas en un bloque, usando una sola tasa de comisión fija para calcular el costo de añadir cada moneda. También se calcula qué proporción de todo el bitcoin contienen esas monedas y qué proporción de monedas cumple el criterio con el tipo evaluado, pero no en el escenario de comparación en el que se calcula el costo de todas como Taproot o el de cada una según su tipo actual."
+   "tr": "Para cada tipo de firma y tasa de comisión: la proporción de monedas cuyo valor no supera la comisión por añadir a una transacción una entrada de ese tipo (la tasa de comisión multiplicada por el tamaño virtual de la entrada). Se calcula a partir del conjunto completo de salidas no gastadas tal como estaba en un bloque concreto, usando una sola tasa de comisión fija para calcular el costo de añadir cada moneda. También se calcula qué proporción de todo el bitcoin contienen esas monedas y qué proporción de monedas cumple el criterio con el tipo evaluado, pero no en el escenario de comparación en el que se calcula el costo de todas como Taproot o el de cada una según su tipo actual."
   },
   {
    "kind": "text",
@@ -1990,7 +2060,7 @@
   {
    "kind": "text",
    "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
-   "tr": "Para cada tipo de firma y tasa de comisión: la proporción de monedas cuyo valor no supera la comisión por añadir a una transacción una entrada de ese tipo (la tasa de comisión multiplicada por el tamaño virtual de la entrada). Se calcula a partir del conjunto de salidas no gastadas en un bloque, usando una sola tasa de comisión fija para calcular el costo de añadir cada moneda. También se calcula qué proporción de todo el bitcoin contienen esas monedas y qué proporción de monedas cumple el criterio con el tipo evaluado, pero no en el escenario de comparación en el que se calcula el costo de todas como Taproot o el de cada una según su tipo actual."
+   "tr": "Para cada tipo de firma y tasa de comisión: la proporción de monedas cuyo valor no supera la comisión por añadir a una transacción una entrada de ese tipo (la tasa de comisión multiplicada por el tamaño virtual de la entrada). Se calcula a partir del conjunto completo de salidas no gastadas tal como estaba en un bloque concreto, usando una sola tasa de comisión fija para calcular el costo de añadir cada moneda. También se calcula qué proporción de todo el bitcoin contienen esas monedas y qué proporción de monedas cumple el criterio con el tipo evaluado, pero no en el escenario de comparación en el que se calcula el costo de todas como Taproot o el de cada una según su tipo actual."
   },
   {
    "kind": "text",
@@ -2140,7 +2210,7 @@
   {
    "kind": "text",
    "en": "Spends, not decisions. It depends on the baseline: a second baseline sits 3 to 4 points lower in 2022 to 2025. One large automated spender can create bunching, and coin value is not payment value.",
-   "tr": "Se cuentan monedas gastadas, no decisiones. El resultado depende de la referencia utilizada: con una segunda referencia, el resultado es de 3 a 4 puntos porcentuales menor en el periodo de 2022 a 2025. Un solo actor que gaste muchas monedas de forma automatizada puede generar esa concentración, y el valor de una moneda no es el valor de un pago."
+   "tr": "Se cuentan monedas gastadas, no decisiones. El resultado depende de la referencia utilizada: de 2022 a 2025, una segunda referencia se sitúa de 3 a 4 puntos porcentuales por debajo de la primera. Un solo actor que gaste muchas monedas de forma automatizada puede generar esa concentración, y el valor de una moneda no es el valor de un pago."
   },
   {
    "kind": "text",

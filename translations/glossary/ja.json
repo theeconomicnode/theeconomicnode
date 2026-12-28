@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "42 entries",
-   "tr": "42 項目"
+   "en": "43 entries",
+   "tr": "43項目"
   },
   {
    "kind": "text",
@@ -896,6 +896,76 @@
    "kind": "text",
    "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Difficulty period and difficulty clock. In TEN operational definitions. https://theeconomicnode.com/glossary/#difficulty-period\" hidden>Copy citation</button>",
    "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Difficulty period and difficulty clock. In TEN operational definitions. https://theeconomicnode.com/glossary/#difficulty-period\" hidden>引用をコピー</button>"
+  },
+  {
+   "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "tr": "価格変動をまたいで、繰り返しの金額がドルの価値を保つ超過分とビットコインの量を保つ超過分<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "価格変動をまたいで、繰り返しの金額がドルの価値を保つ超過分とビットコインの量を保つ超過分へのリンク"
+  },
+  {
+   "kind": "text",
+   "en": "Reading results · Registry <a href=\"/methods/measures/#recurring-amount-dollar-excess\">version 1</a>, December 28, 2026",
+   "tr": "結果の読み方 · 登録簿 <a href=\"/methods/measures/#recurring-amount-dollar-excess\">バージョン1</a>、2026年12月28日"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2).",
+   "tr": "同じ受取スクリプトが繰り返し受け取る系列（1,000 satsを超えるカウント対象の出力が4から500個で、移動規則により少なくとも七日ずつ離れ、価格が落ち着いているときにsatsの金額がほとんど動かないもの。具体的には、価格変化が5%未満のペア二つ以上で、絶対対数変化の中央値が0.02以下）について、連続するカウント対象の出力のうち、その間に日次終値のBTC/USD価格が20%以上上がったか16.67%以上下がったペアを取り出します（|Δlog p| ≥ log 1.2）。"
+  },
+  {
+   "kind": "text",
+   "en": "How we measure it",
+   "tr": "測定方法"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "同じ受取スクリプトが繰り返し受け取る系列（1,000 satsを超えるカウント対象の出力が4から500個で、移動規則により少なくとも七日ずつ離れ、価格が落ち着いているときにsatsの金額がほとんど動かないもの。具体的には、価格変化が5%未満のペア二つ以上で、絶対対数変化の中央値が0.02以下）について、連続するカウント対象の出力のうち、その間に日次終値のBTC/USD価格が20%以上上がったか16.67%以上下がったペアを取り出します（|Δlog p| ≥ log 1.2）。ビットコイン側は、これらのペアのうちsatsの金額が0.5%以内に収まった割合です。ドル側は、残りのペアのうち米ドルでの価値が2%以内に収まった割合です。それぞれの割合から、暦年、系列の年齢、間隔、変動の区分が同じ層のペアの間で価格変化を入れ替えたときの同じ割合の平均を引きます（この大きさの変動はすべて一つの区分に入ります。これが偶然の水準で、並べ替えは100回です）。変動ペアに占める割合のパーセントポイントで表します。"
+  },
+  {
+   "kind": "text",
+   "en": "Formula",
+   "tr": "式"
+  },
+  {
+   "kind": "text",
+   "en": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "tr": "<code class=\"f\">割合(|ΔUSD| ≤ 2%) − 並べ替え平均 割合(|ΔUSD| ≤ 2%)、割合(|Δsats| ≤ 0.5%) − 並べ替え平均 割合(|Δsats| ≤ 0.5%)。対象は |Δlog 価格| ≥ log 1.2 のペア（satsの範囲を先に確認）</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Limits",
+   "tr": "限界"
+  },
+  {
+   "kind": "text",
+   "en": "Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "受取スクリプトは人ではありません。スクリプトは取引所やサービス、自動システムのものであることもあります。ドルでの価値が保たれていても、ドルで考えていることを示すものではなく、ビットコイン側には、何の変更も加えられなかった金額が含まれます。"
+  },
+  {
+   "kind": "text",
+   "en": "First used in",
+   "tr": "最初に使った研究"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>［一つのアドレスが二度ビットコインを受け取るとき、ドルでの価値は一致するのか？］"
+  },
+  {
+   "kind": "text",
+   "en": "Cite this definition",
+   "tr": "この定義を引用する"
+  },
+  {
+   "kind": "text",
+   "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Copy citation</button>",
+   "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>引用をコピー</button>"
   },
   {
    "kind": "text",

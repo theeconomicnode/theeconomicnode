@@ -183,7 +183,10 @@ def changed_scope(path, lang, t):
         elif before and len(late) == 1:   # the strings of that one unreviewed edit are known by number
             read = [C.key(s) for i, s in enumerate(before['segments'], 1) if i not in late[0]['delta']]
         else: return None, 'the reviewed text is not in git'
-    return C.scope(t['segments'], read, before and before['segments'])
+    # answers to findings that were merged without `translate.py delta` are not a new round either: the last text with the
+    # reviewed English, not the recorded one, shows which translations were edited after the English changed
+    last = old_translation(path, lang, r['source_sha256'], source_sha) or before
+    return C.scope(t['segments'], read, last and last['segments'])
 
 def never_read(path, lang, t, r):
     """Numbers of the strings whose English no review has read, on a page whose record was moved by hand before its

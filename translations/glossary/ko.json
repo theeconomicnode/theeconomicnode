@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "42 entries",
-   "tr": "항목 42개"
+   "en": "43 entries",
+   "tr": "43개 항목"
   },
   {
    "kind": "text",
@@ -899,6 +899,76 @@
   },
   {
    "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "tr": "가격 변동을 거치며 반복 금액이 달러 가치를 유지한 초과분과 비트코인 수량을 유지한 초과분<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "링크: 가격 변동을 거치며 반복 금액이 달러 가치를 유지한 초과분과 비트코인 수량을 유지한 초과분"
+  },
+  {
+   "kind": "text",
+   "en": "Reading results · Registry <a href=\"/methods/measures/#recurring-amount-dollar-excess\">version 1</a>, December 28, 2026",
+   "tr": "결과 읽기 · 등록부 <a href=\"/methods/measures/#recurring-amount-dollar-excess\">버전 1</a>, 2026년 12월 28일"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2).",
+   "tr": "같은 수신 스크립트가 되풀이해 받은 계열(1,000 sats를 넘는 집계된 출력 4~500개가 이동 규칙에 따라 적어도 이레씩 떨어져 있고, 가격이 잔잔할 때 sats 금액이 거의 움직이지 않는 계열: 가격 변화가 5% 미만인 쌍 둘 이상에서 절대 로그 변화의 중앙값이 0.02 이하)에서, 연이은 두 집계 출력 사이에 일별 종가 기준 BTC/USD 가격이 20% 이상 오르거나 16.67% 이상 내린 쌍을 고릅니다(|Δlog p| ≥ log 1.2)."
+  },
+  {
+   "kind": "text",
+   "en": "How we measure it",
+   "tr": "측정 방법"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "같은 수신 스크립트가 되풀이해 받은 계열(1,000 sats를 넘는 집계된 출력 4~500개가 이동 규칙에 따라 적어도 이레씩 떨어져 있고, 가격이 잔잔할 때 sats 금액이 거의 움직이지 않는 계열: 가격 변화가 5% 미만인 쌍 둘 이상에서 절대 로그 변화의 중앙값이 0.02 이하)에서, 연이은 두 집계 출력 사이에 일별 종가 기준 BTC/USD 가격이 20% 이상 오르거나 16.67% 이상 내린 쌍을 고릅니다(|Δlog p| ≥ log 1.2). 비트코인 쪽은 이런 쌍 가운데 sats 금액이 0.5% 이내로 유지된 비율이고, 달러 쪽은 나머지 쌍 가운데 달러 가치가 2% 이내로 유지된 비율입니다. 각 비율에서, 달력 연도·계열 나이·간격·변동 구간이 같은 층의 쌍끼리 가격 변화를 무작위로 섞었을 때 나오는 같은 비율의 평균을 뺍니다(이 크기의 변동은 모두 한 구간에 들어갑니다. 이것이 우연 수준이며 순열은 100회입니다). 변동 쌍에 대한 퍼센트포인트로 나타냅니다."
+  },
+  {
+   "kind": "text",
+   "en": "Formula",
+   "tr": "공식"
+  },
+  {
+   "kind": "text",
+   "en": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "tr": "<code class=\"f\">비율(|ΔUSD| ≤ 2%) − 순열 평균 비율(|ΔUSD| ≤ 2%); 비율(|Δsats| ≤ 0.5%) − 순열 평균 비율(|Δsats| ≤ 0.5%), |Δlog 가격| ≥ log 1.2인 쌍 대상(sats 범위를 먼저 확인)</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Limits",
+   "tr": "한계"
+  },
+  {
+   "kind": "text",
+   "en": "Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "수신 스크립트는 사람이 아닙니다. 스크립트는 거래소, 서비스 또는 자동 시스템의 것일 수 있습니다. 달러 가치가 유지되었다고 해서 달러로 생각한다는 뜻은 아니며, 비트코인 쪽에는 아무것도 바꾸지 않은 금액이 포함됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "First used in",
+   "tr": "처음 사용한 곳"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [한 주소가 비트코인을 두 번 받을 때, 달러 가치는 일치할까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "Cite this definition",
+   "tr": "이 정의 인용하기"
+  },
+  {
+   "kind": "text",
+   "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Copy citation</button>",
+   "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>인용 복사</button>"
+  },
+  {
+   "kind": "text",
    "en": "F",
    "tr": "F"
   },
@@ -965,12 +1035,12 @@
   {
    "kind": "text",
    "en": "Fee share to held share, by coin size<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>",
-   "tr": "비트코인 코인 금액대별: 전체 비트코인 양에서 차지하는 비중 대비 수수료 비중<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
+   "tr": "비트코인 코인 금액대별: 보유된 전체 비트코인 양에서 차지하는 비중 대비 수수료 비중<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Fee share to held share, by coin size",
-   "tr": "링크: 비트코인 코인 금액대별: 전체 비트코인 양에서 차지하는 비중 대비 수수료 비중"
+   "tr": "링크: 비트코인 코인 금액대별: 보유된 전체 비트코인 양에서 차지하는 비중 대비 수수료 비중"
   },
   {
    "kind": "text",
@@ -1585,7 +1655,7 @@
   {
    "kind": "text",
    "en": "For each period and size band: the share of single-coin spends whose revealed lock is classified as multisig (2-of-2, 2-of-3 or another m-of-n pattern) by the study&#x27;s frozen classifier. Bands by the coin&#x27;s value in bitcoin: under 0.01, 0.01 to 0.1, 0.1 to 1, 1 to 10, 10 to 100, and 100 or more. Each spend counts once.",
-   "tr": "각 기간과 코인 금액 구간에서, 코인이 단독으로 지출된 건 가운데 드러난 잠금 조건이 연구에서 동결한 분류기에 따라 다중서명(2-of-2, 2-of-3 또는 그 밖의 m-of-n 방식)으로 분류된 비율입니다. 구간은 코인의 비트코인 가치를 기준으로 0.01 미만, 0.01 이상 0.1 미만, 0.1 이상 1 미만, 1 이상 10 미만, 10 이상 100 미만, 100 이상입니다. 각 지출은 한 번만 셉니다."
+   "tr": "각 기간과 코인 금액 구간에서, 코인이 단독으로 지출된 건 가운데 드러난 잠금 조건이 연구에서 동결한 분류기에 따라 다중서명(2-of-2, 2-of-3 또는 그 밖의 m-of-n 방식)으로 분류된 비율입니다. 구간은 코인에 들어 있는 비트코인 양을 기준으로 0.01 미만, 0.01 이상 0.1 미만, 0.1 이상 1 미만, 1 이상 10 미만, 10 이상 100 미만, 100 이상입니다. 각 지출은 한 번만 셉니다."
   },
   {
    "kind": "text",
@@ -2140,7 +2210,7 @@
   {
    "kind": "text",
    "en": "Spends, not decisions. It depends on the baseline: a second baseline sits 3 to 4 points lower in 2022 to 2025. One large automated spender can create bunching, and coin value is not payment value.",
-   "tr": "지출을 센 것이며, 사람의 결정을 센 것이 아닙니다. 기준선에 따라 추정값이 달라집니다. 다른 기준선을 적용하면 2022년부터 2025년까지의 추정값은 3–4퍼센트포인트 낮습니다. 대규모 자동 지출 주체 하나만으로도 쏠림이 생길 수 있으며, 코인의 가치는 지불 금액이 아닙니다."
+   "tr": "지출을 센 것이며, 사람의 결정을 센 것이 아닙니다. 기준선에 따라 추정값이 달라집니다. 2022년부터 2025년까지 두 번째 기준선은 첫 번째 기준선보다 3–4퍼센트포인트 낮습니다. 대규모 자동 지출 주체 하나만으로도 쏠림이 생길 수 있으며, 코인의 가치는 지불 금액이 아닙니다."
   },
   {
    "kind": "text",

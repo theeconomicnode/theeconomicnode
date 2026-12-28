@@ -54,8 +54,8 @@
   },
   {
    "kind": "text",
-   "en": "42 entries",
-   "tr": "42 mục"
+   "en": "43 entries",
+   "tr": "43 mục"
   },
   {
    "kind": "text",
@@ -899,6 +899,76 @@
   },
   {
    "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>",
+   "tr": "Phần vượt của các số tiền lặp lại giữ giá trị đô la và giữ lượng bitcoin qua biến động giá<a class=\"perm\" href=\"#recurring-amount-dollar-excess\" aria-label=\"Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings\">#</a>"
+  },
+  {
+   "kind": "attr",
+   "en": "Link to Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "Liên kết đến Phần vượt của các số tiền lặp lại giữ giá trị đô la và giữ lượng bitcoin qua biến động giá"
+  },
+  {
+   "kind": "text",
+   "en": "Reading results · Registry <a href=\"/methods/measures/#recurring-amount-dollar-excess\">version 1</a>, December 28, 2026",
+   "tr": "Đọc kết quả · Sổ đăng ký <a href=\"/methods/measures/#recurring-amount-dollar-excess\">phiên bản 1</a>, ngày 28 tháng 12 năm 2026"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2).",
+   "tr": "Với các chuỗi lặp lại tới cùng một script nhận (4 đến 500 đầu ra được tính trên 1.000 sats, cách nhau ít nhất bảy ngày theo quy tắc trượt, có số sats hầu như không đổi khi giá yên ổn: trung vị của thay đổi logarit tuyệt đối tối đa 0,02 trên ít nhất hai cặp có thay đổi giá dưới 5%), lấy các cặp đầu ra được tính liên tiếp mà giữa chúng giá đóng cửa hằng ngày BTC/USD tăng 20% trở lên hoặc giảm 16,67% trở lên (|Δlog p| ≥ log 1,2)."
+  },
+  {
+   "kind": "text",
+   "en": "How we measure it",
+   "tr": "Cách chúng tôi đo"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "Với các chuỗi lặp lại tới cùng một script nhận (4 đến 500 đầu ra được tính trên 1.000 sats, cách nhau ít nhất bảy ngày theo quy tắc trượt, có số sats hầu như không đổi khi giá yên ổn: trung vị của thay đổi logarit tuyệt đối tối đa 0,02 trên ít nhất hai cặp có thay đổi giá dưới 5%), lấy các cặp đầu ra được tính liên tiếp mà giữa chúng giá đóng cửa hằng ngày BTC/USD tăng 20% trở lên hoặc giảm 16,67% trở lên (|Δlog p| ≥ log 1,2). Phía bitcoin: tỷ lệ các cặp như vậy có số sats giữ trong khoảng 0,5%; phía đô la: trong các cặp còn lại, tỷ lệ có giá trị USD giữ trong khoảng 2%. Mỗi tỷ lệ được trừ đi trung bình của chính tỷ lệ đó khi các thay đổi giá được xáo trộn giữa các cặp trong cùng một tầng về năm dương lịch, tuổi chuỗi, khoảng cách và nhóm biến động (mọi biến động cỡ này thuộc chung một nhóm; đây là mức ngẫu nhiên; 100 hoán vị), tính bằng điểm phần trăm trên số cặp biến động."
+  },
+  {
+   "kind": "text",
+   "en": "Formula",
+   "tr": "Công thức"
+  },
+  {
+   "kind": "text",
+   "en": "<code class=\"f\">share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)</code>",
+   "tr": "<code class=\"f\">tỷ lệ(|ΔUSD| ≤ 2%) − tb_hoán_vị tỷ lệ(|ΔUSD| ≤ 2%); tỷ lệ(|Δsats| ≤ 0,5%) − tb_hoán_vị tỷ lệ(|Δsats| ≤ 0,5%), trên các cặp có |Δlog giá| ≥ log 1,2 (khoảng sats được kiểm tra trước)</code>"
+  },
+  {
+   "kind": "text",
+   "en": "Limits",
+   "tr": "Giới hạn"
+  },
+  {
+   "kind": "text",
+   "en": "Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "Script nhận không phải là người: một script có thể thuộc về một sàn giao dịch, một dịch vụ hoặc một hệ thống tự động. Giữ nguyên giá trị đô la không cho thấy ai đó suy nghĩ bằng đô la, và phía bitcoin bao gồm cả những số tiền không có gì làm thay đổi."
+  },
+  {
+   "kind": "text",
+   "en": "First used in",
+   "tr": "Dùng lần đầu trong"
+  },
+  {
+   "kind": "text",
+   "en": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [Một địa chỉ nhận bitcoin hai lần: giá trị theo đô la có khớp nhau không?]"
+  },
+  {
+   "kind": "text",
+   "en": "Cite this definition",
+   "tr": "Trích dẫn định nghĩa này"
+  },
+  {
+   "kind": "text",
+   "en": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Copy citation</button>",
+   "tr": "<button type=\"button\" data-copy=\"The Economic Node. (2026). Dollar-kept and bitcoin-kept excess of repeated amounts through price swings. In TEN operational definitions. https://theeconomicnode.com/glossary/#recurring-amount-dollar-excess\" hidden>Sao chép trích dẫn</button>"
+  },
+  {
+   "kind": "text",
    "en": "F",
    "tr": "F"
   },
@@ -1605,7 +1675,7 @@
   {
    "kind": "text",
    "en": "It reads the written lock, not how many keys signed. Taproot can hide multisig spends, most in 2023 to 2025. A coin is not a holding, and only spent coins are seen.",
-   "tr": "Phép đo đọc điều kiện khóa được ghi lại, chứ không đếm số khóa dùng để ký. Taproot có thể che các lần chi tiêu multisig, nhiều nhất trong giai đoạn 2023 đến 2025. Một coin không đại diện cho lượng bitcoin mà một người nắm giữ, và phép đo chỉ quan sát được các coin đã được chi tiêu."
+   "tr": "Phép đo đọc điều kiện khóa được ghi lại, chứ không đếm số khóa dùng để ký. Taproot có thể che các lần chi tiêu multisig, phần lớn là trong giai đoạn 2023 đến 2025. Một coin không đại diện cho lượng bitcoin mà một người nắm giữ, và phép đo chỉ quan sát được các coin đã được chi tiêu."
   },
   {
    "kind": "text",
