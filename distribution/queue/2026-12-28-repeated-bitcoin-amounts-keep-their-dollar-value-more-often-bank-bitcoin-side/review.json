@@ -1,0 +1,59 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-bitcoin-side",
+ "post_sha256": "442149e968cd68011bdf8fdb8093b8662651ba8e480aeced34d0402a862e98f8",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.0062,
+ "usage": {
+  "prompt_tokens": 30950,
+  "completion_tokens": 6275,
+  "total_tokens": 37225,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4608,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The figures are supported. The Bluesky and Nostr versions need a meaningful limit, and the X version can state its limit more clearly.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "“After a big price swing, did an often-reused address get the same bitcoin amount again?” requires the reader to continue to find the answer.",
+   "fix": "Replace the question and answer with: “After a big price swing between two amounts to one address, the second was the same number of bitcoin as the first about 45 times in 100 in 2011–15, and about 20 in 2024–26.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 1",
+   "problem": "The figures have no limit explaining that an unchanged amount need not have been set in bitcoin.",
+   "fix": "Add: “An amount can stay the same because of a fixed setting nobody touched.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "X, part 1",
+   "problem": "“Some matched only because nothing changed them” does not explain how an amount could remain unchanged.",
+   "fix": "Replace it with: “A fixed setting can keep an amount unchanged.”"
+  }
+ ],
+ "could_not_verify": [
+  "The chart images were not supplied, so their source lines, labels and captions cannot be checked."
+ ],
+ "responses": {}
+}
