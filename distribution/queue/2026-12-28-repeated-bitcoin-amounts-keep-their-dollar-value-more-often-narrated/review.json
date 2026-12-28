@@ -1,0 +1,67 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-narrated",
+ "post_sha256": "cc71be0e29a2235cbcaa45458eb1d990e4bb203053f21c55eb80b219d2a42fe2",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "c88e81032107753a41c4affb3dc1c526ccd56c55628a35f5ba5373f83719d413",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0228,
+ "usage": {
+  "prompt_tokens": 27735,
+  "completion_tokens": 3561,
+  "total_tokens": 31296,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3071,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The finding and its limit are supported. The description and title need clearer language for a newcomer.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“an address gets bitcoin twice” uses “address” without explaining what it means in Bitcoin.",
+   "fix": "Replace the opening sentence with: “Say bitcoin is sent twice to the same code, with a big price swing in between.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“more often in recent years than early on” leaves the comparison period unclear.",
+   "fix": "Replace “early on” with “in Bitcoin’s early years.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“An address gets bitcoin twice” uses “address” without explaining what it means in Bitcoin.",
+   "fix": "Use: “Summary, read aloud: Bitcoin is sent twice to the same code: do the dollar values match?”"
+  },
+  {
+   "id": "F4",
+   "severity": "minor",
+   "rule": 0,
+   "where": "YouTube part 1",
+   "problem": "“Say an address gets bitcoin twice” opens with the study setup rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Before the setup, add: “If you pay a bill set in another currency, the amount you send moves with the exchange rate while the bill stays put.”"
+  }
+ ],
+ "could_not_verify": [
+  "The video, its narration, subtitles and displayed chart were not supplied. The chart’s source, units, date range and caption cannot be checked independently."
+ ],
+ "responses": {}
+}

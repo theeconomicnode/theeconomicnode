@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-big-swings",
+ "post_sha256": "7cbceec19c5daa52063d005141db66c9c2da7ba918de4e2f06d39c92a00d2251",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "315eabf116d09b389fca42935bde87fdc180ca7381eb5b5ff31c018030ce85c3",
+ "source_sent": true,
+ "reviewed_with": 6,
+ "cost_usd": 0.0048,
+ "usage": {
+  "prompt_tokens": 32140,
+  "completion_tokens": 4980,
+  "total_tokens": 37120,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3072,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The comparison matches the study, but the posts need a limit sentence. The image alt text also leaves one comparison unclear.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The posts give the comparison without saying what the record cannot show. “You might expect the reverse” on X is not a limit.",
+   "fix": "Add: “The record shows amounts and dates, not who sent them or why.” On X, replace “You might expect the reverse” with that sentence."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr part 1 image alt",
+   "problem": "“After the price halved, about 24 more” does not name the comparison for falls. The preceding comparison is with a price rise.",
+   "fix": "Say: “After the price halved, about 24 more than after a smaller fall, from only 62 pairs.”"
+  }
+ ],
+ "could_not_verify": [
+  "The supplied alt text does not show whether the chart image itself retains its source line, labels and caption."
+ ],
+ "responses": {}
+}
