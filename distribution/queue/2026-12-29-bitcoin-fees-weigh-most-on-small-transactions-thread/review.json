@@ -1,67 +1,75 @@
 {
  "post": "2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-thread",
- "post_sha256": "cdac3057d865cfb0820cd2dd3c283fd362667b618eaae4d3d21d6e876b2c7a63",
+ "post_sha256": "0009e1cfda2498978a83fb700e3554ede210770dd2c5deb9ff0f600d5606372e",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "f10b29dbc1f5db6e2f0cf751a50cdf94b9d8f4e85e59bdf5567a9cc2fa60647b",
+ "source_sha256": "6fd73ff38c996af527137f2c783b8696baea1ec13d434d76f4a32dac2459ce9e",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.0175,
+ "reviewed_with": 4,
+ "cost_usd": 0.0097,
  "usage": {
-  "prompt_tokens": 48247,
-  "completion_tokens": 4386,
-  "total_tokens": 52633,
+  "prompt_tokens": 49896,
+  "completion_tokens": 5496,
+  "total_tokens": 55392,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3699,
+   "reasoning_tokens": 3833,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The reported figures and comparisons are supported. The thread has standalone and context warnings, but no finding blocks publication.",
+ "verdict": "The reported figures and the opposing comparisons are supported. The thread parts need their own limits and clearer context.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
-   "rule": 8,
-   "where": "bluesky, nostr and x part 1",
-   "problem": "“They pay for room” does not say where that room is, leaving the comparison unclear to a newcomer.",
-   "fix": "Replace “room” with “room on Bitcoin's public record.”"
+   "rule": 2,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The finding has no limit in the part where it appears; the people-versus-transactions qualification is in part 3.",
+   "fix": "Add: “This counts transactions, so it cannot say whether fees drove anyone away.”"
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
-   "where": "bluesky, nostr and x part 1",
-   "problem": "The finding has no limit sentence in the part that carries it; “whether fees drove anyone away” appears only in part 3.",
-   "fix": "Add: “The record shows transactions, not people.”"
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin fees ... pay for room” does not say where that room is, and “transactions” is unexplained.",
+   "fix": "Replace that sentence with: “A Bitcoin transaction records amounts. Its fee pays for room on Bitcoin's public record, not value.”"
   },
   {
    "id": "F3",
    "severity": "major",
    "rule": 8,
-   "where": "bluesky, nostr and x part 2",
-   "problem": "“A year after two surges, they had lost ground” does not name the earlier comparison period.",
-   "fix": "Add “compared with just before” after “large ones.”"
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“After fees surge, do small Bitcoin transactions become rarer?” asks a general question, while the answer describes two unnamed past surges. The part has no limit on what caused the change.",
+   "fix": "Use: “A year after Bitcoin fees jumped in 2020 and 2023, small transactions lost ground to large ones if sized in dollars, but gained if sized in bitcoin. The study cannot say what caused the change.”"
   },
   {
    "id": "F4",
-   "severity": "minor",
-   "rule": 0,
-   "where": "bluesky, nostr and x part 3",
-   "problem": "“What our study of Bitcoin fees can't say” gives a limitation but no finding; this is not a pointer-only part.",
-   "fix": "Add: “In 2021, three in four Bitcoin transactions under $100 paid one percent or more in fees.”"
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 3",
+   "problem": "“What our study of Bitcoin fees can't say” gives a limit without the finding it qualifies.",
+   "fix": "Move the limit into the finding part. On Bluesky and Nostr, use only “The study, with its data and limits:” and the link as a pointer; remove the separate X part."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 5,
+   "where": "Bluesky and Nostr, part 2 image alt",
+   "problem": "“Two Bitcoin fee surges” does not identify the comparison periods in the standalone chart description.",
+   "fix": "Identify them as the 2020 and 2023 Bitcoin fee surges."
   }
  ],
  "could_not_verify": [
-  "The chart images were not provided, so their visible source lines, units, dates and captions cannot be checked."
+  "The chart images themselves are not supplied, so their source lines, labels and captions cannot be checked."
  ],
  "responses": {}
 }

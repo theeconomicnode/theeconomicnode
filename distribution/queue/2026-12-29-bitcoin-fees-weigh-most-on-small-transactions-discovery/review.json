@@ -1,51 +1,65 @@
 {
  "post": "2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-discovery",
- "post_sha256": "700a07f7c4b1276d3523fec51d31198a9898bb981c2b04366332dc967e12048b",
+ "post_sha256": "d0125956fe61020feef643a6595639975a482e6fcbc991bf16029e38bfc5ef22",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "531a2ac9267971c8beb5fe94a9950fa78f6d561f8349e8c4d0daefa46538b977",
+ "source_sha256": "6fd73ff38c996af527137f2c783b8696baea1ec13d434d76f4a32dac2459ce9e",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.014,
+ "reviewed_with": 4,
+ "cost_usd": 0.0097,
  "usage": {
-  "prompt_tokens": 49711,
-  "completion_tokens": 6905,
-  "total_tokens": 56616,
+  "prompt_tokens": 49896,
+  "completion_tokens": 5496,
+  "total_tokens": 55392,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4978,
+   "reasoning_tokens": 3833,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figure is supported. Put the limit with the finding rather than in a separate thread part.",
+ "verdict": "The figure is supported. The separate caveat needs to stand alone, and the X finding needs a limit.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, parts 1 and 2",
-   "problem": "Part 1 has no limit sentence, while part 2 refers to “this study” without identifying its finding. Part 2 is a caveat, not a link-only pointer.",
-   "fix": "Add to part 1: “Bitcoin's record shows transactions, not people, so this study cannot say whether fees drove anyone away.” Make part 2 only a study pointer and link; cut X part 2."
+   "where": "Bluesky, Nostr and X, part 2",
+   "problem": "“What it doesn't show” and “this study” point to a finding the reader may not have seen.",
+   "fix": "Move the caveat into part 1. On Bluesky and Nostr, make part 2 only “The study, with its data and limits:” and the link; on X, remove part 2."
   },
   {
    "id": "F2",
+   "severity": "major",
+   "rule": 2,
+   "where": "X, part 1",
+   "problem": "The finding appears without a limit; the qualification is in a separate part.",
+   "fix": "Add: “This counts transactions, so it cannot say whether fees drove anyone away.”"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "“Bitcoin transactions” and “fees” are not explained for a newcomer.",
+   "fix": "Add in plain words: “A Bitcoin transaction records amounts. Its fee pays for room on Bitcoin's public record.”"
+  },
+  {
+   "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
    "problem": "“Three in four” opens without an everyday comparison or an expectation and its turn.",
-   "fix": "Open with: “Think of a stamp. For the same weight, it costs the same.”"
+   "fix": "Open with the study's comparison: “Think of a stamp.”"
   }
  ],
- "could_not_verify": [
-  "Whether the visible discovery cards match the supplied alt text."
- ],
+ "could_not_verify": [],
  "responses": {}
 }
