@@ -28,3 +28,18 @@ Only after the fixes below. The Hindi can be published as a labelled translation
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Hindi should make clear that readers can raise objections to the research, that every submission is read, and that the response depends on evidence and argument rather than how often or how forcefully a point is made.
+
+- **F9** (major, segment 12): “हमें चुनौती देने” can read as a personal challenge to the team. Here, “challenge us” means raising an objection to the research, for which the glossary uses “आपत्ति”.  
+  Proposed fix: <b>हमारे शोध पर आपत्ति उठाने के लिए आपका अकादमिक जगत से होना ज़रूरी नहीं है।</b>
+- **F10** (major, segment 15): “हर प्रस्तुति” suggests every presentation, not everything submitted through the listed channels. The assurance applies to all submissions, including corrections and replication results.  
+  Proposed fix: हमें भेजी गई हर सामग्री पढ़ी जाती है।
+- **F11** (major, segment 15): “ठोस चुनौतियों” can sound like forceful or already well-supported challenges. “Substantive challenges” are objections that raise a substantive point about the research; they need not turn out to be correct.  
+  Proposed fix: शोध के किसी ठोस मुद्दे पर उठाई गई आपत्तियों के जवाब प्रकाशित किए जाते हैं।
+- **F12** (major, segment 16): “संदेशों की संख्या का नहीं” limits “not to volume” to the number of messages. The English leaves “volume” open to both repetition and forcefulness.  
+  Proposed fix: हम साक्ष्य और तर्क के आधार पर जवाब देते हैं, न कि इस आधार पर कि कोई बात कितनी बार या कितने ज़ोर से कही गई है।

@@ -50,3 +50,14 @@ Only after the fixes below. The Japanese changes several policy commitments, inc
 ## Could not verify
 
 - Segment 16: The Japanese title of the linked page at /review/ was not supplied, so I could not verify whether [ご依頼について] matches its published title.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 26, 27, 32, 33] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation needs to preserve the threshold for disclosing conflicts of interest and the full scope of the commitment not to let audience demand influence the research.
+
+- **F20** (critical, segment 26): 「合理的に影響しうる」 can read as 'could influence in a reasonable way.' The English sets a disclosure threshold: there must be reasonable grounds to think the interest could have an influence.  
+  Proposed fix: これは、特定の研究、その解釈、または推奨に影響を及ぼす可能性があると合理的に考えられる利害のことです。
+- **F21** (major, segment 32): 「読者が何を求めているか」 narrows 'audience demand' to demand from readers. The English applies the independence rule to the whole audience and refers specifically to readers only when saying who can suggest questions.  
+  Proposed fix: 受け手が何を求めていても、方法、判定、結論が変わることはありません。読者は問いを提案できます。問いは、研究としての価値で選びます。

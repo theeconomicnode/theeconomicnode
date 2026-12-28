@@ -1,8 +1,8 @@
 {
  "page": "/about/",
  "lang": "id",
- "translation_sha256": "66e24ed57e94d71cacdcc1e8261f5eeed32f497bd2425132e9d203862b3d1d1a",
- "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "translation_sha256": "08d45c148bf2bd09745c733931b6757d9617d4e364227fcad9020192822a66ff",
+ "source_sha256": "8de959d26bbec019889fd5f8846d75e492453dbfec608ed284a1de7bdff2d915",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -64,6 +64,30 @@
    "segment": 31,
    "problem": "“Analitik konvensional atas data blockchain” can mean analytics about the blockchain. “On-chain analytics” specifically refers to analytics using data recorded on the chain, and the glossary specifies “di rantai.”",
    "fix": "<b>Bukan analitik konvensional atas data yang tercatat di rantai.</b>"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Bukti itu menunjukkan kapan rencana tersebut ada” can be read as saying that the proof dates the plan itself. The timestamp shows when the proof of the plan was recorded, not when the plan first existed.",
+   "fix": "bukti itu menunjukkan kapan bukti atas rencana tersebut dicatat di buku besar",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Menguji apa yang dikatakan orang tentang ekonomi Bitcoin terhadap catatan publiknya” obscures the role of the public record: it is the evidence used to test what people say, not the object being tested.",
+   "fix": "Kami menggunakan catatan publik Bitcoin untuk menguji apa yang dikatakan orang tentang ekonominya, dan kami mencantumkan sumber data serta karya terdahulu yang kami gunakan.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Sistem AI independen dari pengembang yang berbeda” can mean that the systems are independent of a different developer. The English says that the independent review systems come from a separate developer.",
+   "fix": "sistem AI independen yang berasal dari pengembang lain meninjau pekerjaan itu",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -75,7 +99,10 @@
   "F2": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
   "F3": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
   "F4": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
-  "F5": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected"
+  "F5": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected",
+  "F6": "fixed: segment 24: the timestamp now says when the proof of the plan was recorded on the ledger, not when the plan existed",
+  "F7": "rejected: segment 37: the Indonesian \"menguji apa yang dikatakan orang tentang ekonomi Bitcoin terhadap catatan publiknya\" follows the English \"test what people say about Bitcoin's economy against its public record\" clause for clause; the public record is the benchmark in both, and the reading the reviewer worries about is not the natural one. Rewording would be a style preference.",
+  "F8": "fixed: segment 44: now says the independent review systems come from another developer, as the English does"
  },
  "carried_over": [
   {
@@ -87,7 +114,93 @@
     24,
     43
    ],
-   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "66e24ed57e94d71cacdcc1e8261f5eeed32f497bd2425132e9d203862b3d1d1a",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "d46af6a33684",
+  "cadbf03cb981",
+  "fe37bcec10be",
+  "7ae8a997a273",
+  "d36c3393bda0",
+  "63a2b121d9b1",
+  "f6e5565d1190",
+  "6da7d90e81f9",
+  "ad079e521a97",
+  "6af2aad4c7cb",
+  "a9b06f626e81",
+  "25122e088ce8",
+  "fb039ba84aa3",
+  "3a800f2fea8c",
+  "7325a8246031",
+  "424eff35a9ae",
+  "aeb789d4213f",
+  "79da971720a1",
+  "8db76a1181d5",
+  "3a28e42597d3",
+  "c311b1e10e5a",
+  "4b05b436f4d5",
+  "f2baa8320a5d",
+  "e17741f792b3",
+  "335a2b2e2832",
+  "8328ef46c3cc",
+  "a5a89917ddf1",
+  "0dd44a1b0399",
+  "3352bce85216",
+  "cf27f2279efb",
+  "bd3de78e811c",
+  "abfc6b2cedff",
+  "815d3e5a6422",
+  "cd6a28303a84",
+  "196238583398",
+  "9d58c93d6374",
+  "5b81ccf0af59",
+  "36c225cf7190",
+  "0da561ed3d95",
+  "77eb6f2fc41d",
+  "e7d3b5083151",
+  "0e4c5864ac1f",
+  "a8953da53f12",
+  "761d595cc59f",
+  "ff28d71a9959",
+  "7e272ce79294",
+  "7c17a858ac6c",
+  "141c837f1b3a"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12897,
+   "tokens_out": 1363,
+   "cost_usd": 0.0197,
+   "verdict": "Only after the fixes below. The translation needs to clarify what the timestamp establishes, how the public record is used to test claims, and who provides the independent AI systems.",
+   "findings": [
+    "F6",
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

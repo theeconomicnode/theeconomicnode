@@ -181,3 +181,5 @@ A hedge keeps exactly its English strength. "Would explain about half" is a calc
 ## Work With Us terms (Dec 26, 2026)
 
 "Focused analysis" (the $1,000 size of commissioned work, used on the answer pages' offer block and on Work With Us): es análisis enfocado, pt-BR análise focada, zh-Hans 聚焦分析, ja フォーカス分析, ko 집중 분석, tr odaklı analiz, vi phân tích tập trung, hi केंद्रित विश्लेषण, id analisis terfokus, de fokussierte Analyse.
+
+"Work with us" / "Work With Us" (the label of our commissioned-research page, in the footer link, Independence, Contact and the Work With Us page itself; pt-BR decision Dec 28, 2026): pt-BR "Contrate nossa pesquisa", never "Trabalhe conosco". Brazilian readers read "Trabalhe conosco" as a job ad (the standard recruiting label); the page offers our research for hire, so the label says so. Other pt-BR sentences that mean engaging our research use "contratar nossa pesquisa", not "trabalhar conosco". The English label does not change.

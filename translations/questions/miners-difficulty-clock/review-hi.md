@@ -29,3 +29,41 @@ Only after the fixes below and after the complete English description is supplie
 
 - Segment 2: the scope of the final limitation, because the English description ends mid-sentence.
 - Segment 8: how the tested half was constituted; the supplied English does not specify whether the split was by period count.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 10, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to distinguish a slowdown from general slowness, make clear that the 74-second finding concerns the time recorded on the blocks, and preserve the scope of the study’s limitation about miners acting independently.
+
+- **F9** (major, segment 2): In the standalone description, “धीमापन” describes general slowness rather than a slowdown in how quickly blocks were found.  
+  Proposed fix: Bitcoin हर दो हफ़्ते में ब्लॉक खोजने की कठिनाई समायोजित करता है। 235 अवधियों में हमें औसतन ब्लॉक मिलने की रफ़्तार में मायने रखने लायक कमी नहीं दिखी।
+- **F10** (major, segment 8): “मायने रखने लायक धीमापन” describes a level of slowness rather than a decrease in the rate at which blocks were found.  
+  Proposed fix: 235 अवधियों में पूरे नेटवर्क का औसत देखने पर ब्लॉक मिलने की रफ़्तार में मायने रखने लायक कमी नहीं दिखी।
+- **F11** (critical, segment 8): “74 सेकंड देर से स्टैम्प हुआ” can mean that the act of stamping happened late. The finding concerns the time recorded on the block, not when the stamp was applied.  
+  Proposed fix: डेटा के जाँचे गए आधे हिस्से में, हर अवधि के आख़िरी ब्लॉक पर लगा टाइमस्टैम्प अपेक्षित समय से लगभग 74 सेकंड बाद का था। यह उस 600 सेकंड की सीमा से काफ़ी कम था जिसे हमने मायने रखने वाली देरी के लिए तय किया था।
+- **F12** (critical, segment 8): “घड़ी की गड़बड़ी” can mean a clock malfunction. The limitation is that the result does not measure how far the clock time was off, whether or not the clock malfunctioned.  
+  Proposed fix: यह इस बात का माप नहीं है कि घड़ी का समय सही समय से कितना अलग था।
+- **F13** (critical, segment 10): “किसी अकेले माइनर या समूह की कार्रवाई” can attach “अकेले” to the miner alone, making the limitation sound as though it covers any group action. In English, “acting alone” applies to either one miner or one group.  
+  Proposed fix: अध्ययन इस संभावना को खारिज नहीं कर सकता कि किसी एक माइनर या किसी एक समूह ने बाकी माइनरों से स्वतंत्र रूप से कार्रवाई की हो, या कि असर पहले से तय सीमा से छोटा रहा हो।
+- **F14** (major, segment 13): “डेटा को किसी और तरह बाँटकर” narrows “a different cut of the data” to a different way of dividing the data. The English also covers selecting a different subset.  
+  Proposed fix: क्या आप चाहेंगे कि इसे किसी दूसरी अवधि के लिए या किसी और तरीके से चुने गए डेटा पर परखा जाए?
+- **F15** (major, segment 14): “पद्धति पर एक छोटा नोट” describes a generic note instead of using the fixed name “पद्धति नोट” for the methods document included in the deliverables.  
+  Proposed fix: और उसके साथ एक छोटा पद्धति नोट, डेटा और कोड दिया जाता है।
+- **F16** (major, segment 15): “आकार और उदाहरण प्रश्न” does not tell readers that “sizes” refers to the different levels of analysis they can commission; “आकार” on its own can suggest physical size.  
+  Proposed fix: <a href="/work-with-us/">विश्लेषण के अलग-अलग स्तर और प्रश्नों के उदाहरण देखें</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 10, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Hindi should distinguish the time recorded on a block from when it was stamped, preserve the limitation about clock error, remove the repeated fragment, and make clear that the final scope and fee are agreed in writing.
+
+- **F17** (critical, segment 8): “लगभग 74 सेकंड देर से स्टैम्प हुआ” reads as a delay in the act of stamping the block, rather than a difference between the recorded and expected times. It also drops the glossary term “टाइमस्टैम्प”.  
+  Proposed fix: डेटा के जाँचे गए आधे हिस्से में, हर अवधि के आख़िरी ब्लॉक पर दर्ज टाइमस्टैम्प अपेक्षित समय से औसतन लगभग 74 सेकंड आगे था।
+- **F18** (critical, segment 8): “घड़ी की गड़बड़ी” suggests a clock malfunction. The limitation is that the study does not measure how far the clock time was off.  
+  Proposed fix: इससे यह नहीं मापा जाता कि घड़ी का समय सही समय से कितना अलग था।
+- **F19** (major, segment 10): The standalone repetition “खारिज नहीं कर सकता।” has no object and obscures which possibilities the study cannot rule out. There is no second statement in the English.  
+  Proposed fix: Delete the standalone “खारिज नहीं कर सकता।” after “छोटा रहा हो।”
+- **F20** (major, segment 15): “लिखित में तय किए जाते हैं” says the final scope and fee are set in writing but does not say that both parties agree to them.  
+  Proposed fix: अंतिम दायरा और शुल्क लिखित सहमति से तय होते हैं।

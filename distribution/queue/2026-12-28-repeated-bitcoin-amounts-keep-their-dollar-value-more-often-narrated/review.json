@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-narrated",
+ "post_sha256": "56016d8a291fe4a2ba207a856dee5208b5adceba504d762ec07c5d2aaf3e97f3",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
+ "source_sent": true,
+ "reviewed_with": 8,
+ "cost_usd": 0.0048,
+ "usage": {
+  "prompt_tokens": 33536,
+  "completion_tokens": 8649,
+  "total_tokens": 42185,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6089,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The description is supported, but its comparison and the title need more context for a newcomer.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“An address gets bitcoin twice” leaves address unexplained, and “in recent years than early on” does not name the comparison periods.",
+   "fix": "Say “Bitcoin is sent twice to the same code, with a big price swing in between. Both amounts were worth about the same in dollars more often in 2024–26 than in 2011–15.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Video title",
+   "problem": "“An address gets bitcoin twice” relies on the reader knowing what an address is.",
+   "fix": "Say “Two amounts sent to the same Bitcoin code: do their dollar values match?”"
+  }
+ ],
+ "could_not_verify": [
+  "The audio, subtitles and visible chart source line were not supplied."
+ ],
+ "responses": {}
+}

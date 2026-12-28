@@ -27,3 +27,29 @@ Only after the fixes below. The translation weakens the question about manipulat
 
 - Segment 2: What the result cannot rule out; the English sentence is truncated.
 - Segment 13: Whether December 17, 2026 dates the cited study or the answer; the English does not explicitly attach the date to either.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 2, 5, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The offer needs to distinguish a different selection of data from a different testing method, identify the blockchain as the data source, and name the deliverables and fee precisely.
+
+- **F8** (major, segment 13): “데이터를 다르게 나눈 방식으로도 확인해 보고 싶으신가요?” makes the alternative sound like a different method of dividing the data. The English offers to run the same test on a different period or a different selection of data.  
+  Proposed fix: 다른 기간을 대상으로 하거나 데이터를 다른 기준으로 골라 같은 검증을 진행해 드릴까요?
+- **F9** (major, segment 14): “비트코인의 공개 블록체인에 대해” makes the blockchain the topic of the analysis rather than its data source.  
+  Proposed fix: 비트코인의 공개 블록체인 데이터를 바탕으로 질문 하나를 다루는 분석을 해 드립니다.
+- **F10** (major, segment 14): “짧은 방법 설명” promises a brief explanation rather than identifying the methods note as a deliverable. The glossary term is “방법론 노트”.  
+  Proposed fix: 짧은 방법론 노트, 데이터, 코드를 함께 드립니다.
+- **F11** (major, segment 15): “최종 범위와 비용” can refer to project costs generally. The English specifies the fee charged for the analysis, for which the glossary uses “수수료”.  
+  Proposed fix: 최종 범위와 분석 수수료는 서면으로 합의합니다.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 8 needs to distinguish the periods tested from data that were verified, and the time recorded on the last block from the time when the timestamp was applied.
+
+- **F12** (major, segment 8): “검증한 절반” can read as “the half that was verified.” The English identifies the half of the periods used in the test; it does not say that those data were verified.  
+  Proposed fix: Replace “검증한 절반에서” with “전체 기간 중 검사에 사용한 절반에서는”.
+- **F13** (critical, segment 8): “예상보다 약 74초 늦게 타임스탬프가 찍혔습니다” reads as saying that the act of timestamping happened late. The 74 seconds refer to how much later than expected the recorded time was, on average.  
+  Proposed fix: Replace the full sentence with “전체 기간 중 검사에 사용한 절반에서는 각 기간의 마지막 블록에 기록된 시각(타임스탬프)이 예상보다 평균 약 74초 늦었습니다.” This also incorporates the sample wording fix.

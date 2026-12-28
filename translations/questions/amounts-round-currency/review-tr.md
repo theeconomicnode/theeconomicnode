@@ -24,3 +24,14 @@ Only after the fixes below. The Turkish needs to restore the comparison behind t
 ## Could not verify
 
 - The full currency comparison in segment 2: the supplied English ends mid-word at “Far less for eu”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description obscures the study’s main numerical comparison, and the link text should make clear that it points to analysis options of different scopes.
+
+- **F7** (critical, segment 2): “Her 100 tutardan yaklaşık 2,7’si” reads as the total number of round dollar amounts per 100, not the excess over the number expected from nearby amounts. “Fazla yuvarlak” can also be read as describing how round the amounts were.  
+  Proposed fix: 2020'den Kasım 2026'ya kadar, 10.000 doların altındaki her 100 tutarda, yakın değerlerdeki tutarlara bakılarak beklenenden yaklaşık 2,7 daha fazla yuvarlak dolar tutarı vardı.
+- **F8** (major, segment 15): “Boyutlara” suggests physical dimensions and does not tell readers that the link lists commissioned analyses of different scopes.  
+  Proposed fix: <a href="/work-with-us/">Farklı kapsamlardaki analiz seçeneklerini ve örnek soruları inceleyin</a>

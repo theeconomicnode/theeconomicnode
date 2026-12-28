@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "tr",
- "translation_sha256": "3153af35cfb26b4f6546691e91d5f2fc2facab5c31d14cf952981caaca035903",
- "source_sha256": "2b80fd4c9229f88527517a4318b85967f5a16a74bdcbf18359e181f7ced95cf1",
+ "translation_sha256": "5e812ab23127f9509519677a69dfcd74f16bdda12e4fbe8d71e1c8563f89c562",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -134,6 +134,254 @@
    "segment": 56,
    "problem": "“Madenciliğin ne kadar zor olduğunu ... sıfırlayan” suggests that mining difficulty is set to zero. The rule sets the difficulty anew.",
    "fix": "<b>Bu yolda yer almasının nedeni:</b> Madencilik zorluğunu iki haftada bir yeniden ayarlayan kuralı esnetmek için madencilerin birlikte hareket edip etmediğini sınar."
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Belirliyor mu?” asks whether rewards and rules determine what happens. “Shape” asks whether they influence it.",
+   "fix": "Ödüller ve kurallar Bitcoin'de olup bitenleri şekillendiriyor mu?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Bir adım büyüklüğünde” and “daha ince bir adımda” do not tell a standalone reader that the step is the spacing between amounts counted as round.",
+   "fix": "2025'te, ardışık yuvarlak değerler arasında kullanılan aralıklardan birinde dolar cinsinden yuvarlak tutarlar bitcoin cinsinden yuvarlak tutarlardan daha sık görüldü; daha dar aralık kullanıldığında ise daha seyrek görüldü.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Küçük coin'lere göre” flattens the comparison group from “tiny” to “small.” The sentence also compares the lock itself with coins, rather than comparing how often the same kind of lock appeared in the two groups.",
+   "fix": "Bitcoin'de 2017–25 arasında, tek başına harcanan orta tutarlı coin'lerde birden fazla anahtar belirten kilitler, yine tek başına harcanan çok küçük tutarlı coin'lerdekine göre dört katı aşkın sıklıkta görüldü; bazıları gizli kalmış olabilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 34,
+   "problem": "In “daha sık birden fazla anahtar belirten bir kilit,” “daha sık” can modify how often the lock names keys. The question is how often bigger coins have that kind of lock.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Şu soruyu sınar: Birden fazla anahtar belirten kilitler, daha büyük Bitcoin coin'lerinde daha mı sık görülür?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Boyutu” can be read as data size rather than the bitcoin amount. “Kilidi, ne kadar güvenli olduğunun” also leaves it unclear whether the passage is about the safety of the coin or of the lock.",
+   "fix": "<b>Neyi göstermediği:</b> Bir coin'in içerdiği bitcoin miktarı kimsenin servetini göstermez; coin'in kilidi de o coin'in ne kadar güvende olduğunun ölçüsü değildir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Yanlarındaki tutarlar” does not clearly identify nearby values on either side of the round amounts. “Fazlalık” then leaves that same comparison implicit for the other currencies.",
+   "fix": "2020 ile Kasım 2026 arasında, 10.000 ABD dolarının altındaki bitcoin tutarları, yuvarlak dolar değerlerine, bu değerlerin hemen altındaki ve üstündeki tutarlara kıyasla daha sık denk geldi; yuvarlak avro, yen, sterlin ve yuan değerlerinde ise yakındaki tutarlara göre görülen fazlalık çok daha azdı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Ucuz uçta” is a literal rendering that does not clearly identify the lowest fee rates as the group with the largest percentage rise.",
+   "fix": "en büyük yüzdesel artışın en düşük ücret oranlarında görüldüğünü",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“Alanı geri tutmak” obscures the limitation: the study cannot show that no miner withheld block space, and the totals might not reveal withholding by one group.",
+   "fix": "<b>Neyi göstermediği:</b> Hiçbir madencinin blok alanının bir kısmını kullanıma sunmaktan kaçınmadığını gösteremeyiz. Bir grup böyle davranmış olsaydı, bu durum bu toplamlara yansımayabilirdi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“Bu yükseliş” suggests an increase over time. “That bump” is the excess over the expected number of coins spent at about the one-hour mark.",
+   "fix": "2015'te başlayan dört yıllık dönemde, Bitcoin'de kayda geçmelerinden yaklaşık bir saat sonra harcanan coin'lerin sayısı beklenenden fazlaydı; 2025'e gelindiğinde bu fazlalığın yalnızca küçük bir kısmı kalmıştı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 58,
+   "problem": "“Kimsenin ... beklediğini” leaves the scope of the negation unclear: the study cannot show that anyone ever waited an hour. “Daha az beklediğini” can also mean waiting less often, rather than waiting for less time.",
+   "fix": "<b>Neyi göstermediği:</b> Bitcoin'in kaydı insanları değil coin'leri gösterir; bu nedenle bu bulgu, herhangi birinin geçmişte bir saat beklemiş olduğunu ya da şimdi daha kısa süre beklediğini gösteremez.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "“Değerlerine kıyasla çok daha fazla ücret taşıyor” can be read as saying that fees exceed the coins' value. The finding compares the share of fees assigned to small coins with their share of the total bitcoin amount.",
+   "fix": "[Bitcoin'de küçük coin'lere düşen ücret payı, bu coin'lerin toplam bitcoin miktarındaki payından çok daha büyük]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“Bu coin'lerin bitcoin içinde bulunduğu pay” does not identify the denominator of the 60-to-140 comparison: the share of the total amount of bitcoin held, not a share of the number of coins.",
+   "fix": "Bitcoin'de, 2018–25 aralığında incelenen beş yılda, her biri 0,01 bitcoin'den az içeren coin'lere atanan ücretlerin toplam ücretler içindeki payı, bu coin'lerin elde tutulan toplam bitcoin miktarındaki payının yaklaşık 60 ila 140 katıydı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 61,
+   "problem": "“Paylarından fazla ücret” leaves the benchmark unclear. The question is whether the coins' share of fees exceeds their share of the bitcoin amount, not whether their fees exceed their value.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Şu soruyu sınar: Bitcoin'de, tutarı 0,01 bitcoin'in altında olan coin'lere düşen ücret payı, bu coin'lerin toplam bitcoin miktarındaki payından daha mı yüksek?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 63,
+   "problem": "The link replaces the required English study title instead of keeping it and appending the Turkish title in brackets. “Mal olur mu?” also leaves the hypothetical use of the new signatures unstated.",
+   "fix": "<span class=\"badge b-study\">Çalışma</span> <span class=\"muted\">26 Aralık 2026</span>\n<a class=\"pt\" href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Yeni Bitcoin imzaları kullanılsaydı, bunların maliyeti çok küçük coin'lerin içerdiği bitcoin miktarını aşar mıydı?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 64,
+   "problem": "“Yol açar” turns the model's conditional “would make” into a statement of what happens. “Sabit ücret fiyatı” also obscures the model's fixed unit price for fees.",
+   "fix": "Ücretler için tek bir sabit birim fiyat varsayan modelde, en az yer kaplayan yeni imza kullanılsaydı, Bitcoin'deki coin'lerin neredeyse yarısı için ücret, ilgili coin'in içerdiği bitcoin miktarını aşardı; söz konusu coin'lerin hepsi çok küçük tutarlı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 65,
+   "problem": "“Daha pahalı hale getirir mi?” frames the research question as a general effect rather than asking what would happen if the new signatures were used.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Şu soruyu sınar: Yeni Bitcoin imzaları kullanılsaydı, küçük bir coin'i bir işleme eklemenin maliyeti, coin'in içerdiği bitcoin miktarını aşar mıydı?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“Belirliyor mu?” asks whether rewards and rules determine what happens. “Shape” asks whether they influence it.",
+   "fix": "Ödüller ve kurallar Bitcoin'de olup bitenleri şekillendiriyor mu?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 73,
+   "problem": "“Tek başına hareket eden ... etkisini dışlayamaz” says the study cannot rule out an effect from a lone miner or group, taking the action itself for granted. The English says it cannot rule out that a miner or group acted alone at all.",
+   "fix": "<b>Neyi göstermediği:</b> Bir madencinin ya da bir madenci grubunun tek başına hareket etmiş olma olasılığını dışlayamaz. Önceden önemli sayacağımıza karar verdiğimiz büyüklükten daha küçük etkileri de dışlayamaz.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“Bir grup böyle davranmış olsaydı” reads as a past counterfactual. The English leaves open whether a group actually held back block space and says the totals might not reveal it if one did.",
+   "fix": "Bir grup böyle davrandıysa, bu durum bu toplamlara yansımamış olabilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Bitcoin, geldikten bir saat sonra” leaves it unclear what arrived and where. It can read as the arrival of Bitcoin itself rather than the point at which individual coins appeared in Bitcoin’s record.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Şu soruyu sınar: Bitcoin'de coin'lerin kayda geçtikten bir saat sonra harcanması alışılmadık ölçüde sık mıydı ve bu durum sürdü mü?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“Elde tutulan toplam bitcoin miktarı” can suggest that the denominator is bitcoin people chose to keep. The comparison is between the share of fees assigned to these coins and the share of the total bitcoin amount contained in them.",
+   "fix": "Bitcoin'de 2018–25 aralığında incelenen beş yılda, her biri 0,01 bitcoin'den az içeren coin'lere atanan ücretlerin toplam ücretler içindeki payı, bu coin'lerde bulunan bitcoin miktarının toplam bitcoin miktarı içindeki payının yaklaşık 60 ila 140 katıydı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F37",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Bir adım büyüklüğünde” and “daha ince bir adımda” do not make clear that the step is the interval between successive round amounts. The distinction matters because the comparison reverses at the smaller interval.",
+   "fix": "2025'te, yuvarlak tutarlar arasındaki aralık için bir ölçü kullanıldığında dolar cinsinden yuvarlak tutarlar bitcoin cinsinden yuvarlak tutarlardan daha sık görüldü; daha küçük bir aralık kullanıldığında ise daha seyrek görüldü.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“On iki yıl boyunca” gives the duration but omits the exact period, 2014–25. “Daha çok harcandı” can also be read as a greater amount spent rather than more frequent spending, and “büyük coin'ler” does not identify Bitcoin in the translated title.",
+   "fix": "Replace the bracketed title with [2014–25'te büyük Bitcoin coin'leri daha sık harcandı, ancak son dönemde fark azaldı].",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Daha eski hâle gelip gelmediğini” can suggest that the coins became outdated or were from an earlier period. The question is whether the coins simply became older.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Mevcut bitcoin'in genel olarak ne sıklıkla harcandığını inceler ve coin'lerin yaşının artması dışında bir değişiklik olup olmadığını sorar.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 41,
+   "problem": "The translated title spells out “elli dolar,” although the glossary requires the source's digit-written example to remain in digits in the translation itself, not just in the English link text.",
+   "fix": "Replace the bracketed title with [Bitcoin tutarları, 50 dolar gibi yuvarlak dolar tutarlarına denk geliyor mu?].",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Yanlarındaki tutarlar” does not clearly identify numerically nearby amounts, and “fazlalık çok daha azdı” leaves unclear that the excess is in how often round figures occurred, not in their monetary value.",
+   "fix": "2020'den Kasım 2026'ya kadar, 10.000 doların altındaki Bitcoin tutarları, yuvarlak dolar tutarlarına bunların hemen altındaki veya üstündeki tutarlara kıyasla daha sık denk geldi; euro, yen, sterlin ve yuanda ise yuvarlak tutarlar lehine olan bu sıklık farkı çok daha küçüktü.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Ucuz uçta” does not tell a Turkish reader which part of the fee-rate range saw the largest percentage rise. “Ücret oranı” on its own can also be read as a percentage of the transaction amount rather than a fee per unit of block space.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> 2016'dan 2024'e kadar, blokların bir önceki döneme göre daha seyrek geldiği iki haftalık dönemlerde blok alanı birimi başına ücretlerin daha yüksek olma eğiliminde olduğunu ve yüzde olarak en büyük artışın düşük ücret oranlarında görüldüğünü gösterir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“Böyle davranmış olsaydı” can imply that no group actually did this, whereas the English leaves that possibility open. “Blok alanının bir kısmını kullanıma sunmaktan kaçınmak” also narrows the wording to withholding part of the space rather than leaving block space unused.",
+   "fix": "<b>Neyi göstermediği:</b> Blok alanını bilerek tam kullanmayan madenci olmadığını gösteremeyiz. Bir grup bunu yaptıysa, bu durum toplam rakamlara yansımamış olabilir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Bitcoin, geldikten bir saat sonra” leaves the starting event unclear in Turkish. Segment 56 identifies it as the bitcoin being recorded. “Alışılmadık sıklıkta” is also less explicit than the English that spending was unusually frequent.",
+   "fix": "<b>Bu yolda yer almasının nedeni:</b> Şu soruyu sınar: Bitcoin, kayda geçmesinden bir saat sonra normalden daha sık mı harcanıyordu ve bu durum sürdü mü?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“Mal olur mu?” reads as a general or forward-looking cost question rather than explicitly preserving the hypothetical “Would.” The link also replaces the English title instead of retaining it and adding the Turkish title in brackets, as required for citations to the project's own pages.",
+   "fix": "<span class=\"badge b-study\">Çalışma</span> <span class=\"muted\">26 Aralık 2026</span>\n<a class=\"pt\" href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Yeni Bitcoin imzaları kullanılsaydı, maliyetleri çok küçük coin'lerin içerdiği bitcoin miktarını aşar mıydı?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F46",
+   "severity": "critical",
+   "segment": 66,
+   "problem": "“Kimin ne yapacağını” suggests that the study cannot identify who would take which action. The English limitation is that the model cannot show what anyone would do under the hypothetical at all.",
+   "fix": "<b>Neyi göstermediği:</b> Yeni imzalar kullanılsaydı herhangi birinin ne yapacağını, coin'lerin kime ait olduğunu ya da ücretlerin bu durumda nasıl değişeceğini.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -155,7 +403,38 @@
   "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F13": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F13": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F16": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F17": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F18": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F19": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F20": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F21": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F22": "rejected: checked against the English; the suggested text could not be used as written (it would drop or repeat part of the sentence), so the current wording stays (one review round, founder Dec 23, 2026)",
+  "F23": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F24": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F25": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F26": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F27": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F28": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F29": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F30": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F31": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F32": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F33": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F34": "fixed: segment 51 now says \"Bir grup böyle davrandıysa, bu durum bu toplamlara yansımamış olabilir\", which leaves open whether a group did hold space back, as the English does, instead of the past counterfactual \"olsaydı\"",
+  "F43": "fixed in part: segment 51 no longer implies that no group did this (\"davrandıysa ... yansımamış olabilir\"). Not changed: \"blok alanının bir kısmını kullanıma sunmaktan kaçınmadığını\" stays, because \"hold space back\" means withholding block space and the reviewer's \"bilerek tam kullanmayan\" would add an intent the English does not state",
+  "F35": "fixed: segment 57 now says \"kayda geçtikten bir saat sonra\" (an hour after it was recorded), so the starting event is the bitcoin being recorded and not the arrival of Bitcoin itself; the question form and \"alışılmadık sıklıkta\" are kept",
+  "F44": "fixed: same change as F35 in segment 57 (\"kayda geçtikten bir saat sonra\"); \"alışılmadık sıklıkta\" is kept because it is the literal \"unusually often\", where the suggested \"normalden daha sık\" weakens it",
+  "F36": "fixed: segment 60 now compares the share of fees with the share of total bitcoin contained in those coins (\"bu coin'lerde bulunan bitcoin miktarının toplam bitcoin içindeki payı\"), dropping \"elde tutulan\", which glossary bars for coins; 2018–25, 0,01 and 60 to 140 are unchanged",
+  "F37": "fixed: segment 21 now says that when multiples of a larger bitcoin unit count as round, round dollar amounts were more common, and when multiples of a smaller unit count, less common, so the step is explicit; same wording as the media kit page",
+  "F38": "fixed in part: the bracketed title in segment 24 now says \"Büyük bitcoin coin'leri daha sık harcandı\" (names bitcoin, spent more often, no \"On iki yıl boyunca\"). Not done: adding \"2014–25\" to the bracket, because the number check counts digits exactly and the English title in the link already carries the period, so repeating it fails the page",
+  "F39": "rejected: segment 30 \"coin'lerin yalnızca daha eski hâle gelip gelmediğini\" renders \"whether coins simply got older\"; the suggested \"yaşının artması dışında bir değişiklik olup olmadığını\" reverses the question, and the glossary bars ageing words for coins, so the plain \"daha eski\" stays",
+  "F40": "rejected: segment 41 writes the example as \"elli dolar\" on purpose: the English title in the link already carries \"$50\", and the number check counts digits exactly, so a second \"50\" in the bracket makes the page fail; the Turkish words say the same amount",
+  "F41": "fixed: segment 42 now says \"hemen altındaki ve üstündeki tutarlara göre\" for the nearby amounts and that the excess is in how often round figures occurred (\"yuvarlak rakamlara denk gelme sıklığındaki fazlalık\"); 10.000 $, 2020 and November 2026 are unchanged",
+  "F42": "fixed in part: segment 50 now says fee rates per unit of block space (\"blok alanı birimi başına ücret oranları\") and explains \"ucuz uç\" as the lowest fee rates (\"en düşük ücret oranlarında\"); I kept \"daha yavaş\" for slower blocks, since the English says \"more slowly\" and the suggested \"seyrek\" is not what was measured",
+  "F45": "fixed: segment 63 now keeps the English page title in the link and adds a bracketed Turkish title in the conditional (\"kullanılsa ... aşar mıydı\") naming bitcoin coins and what they contain, as the glossary requires for our own pages",
+  "F46": "fixed: segment 66 now carries the hypothetical (\"yeni imzalar kullanılsaydı herhangi birinin ne yapacağını\"), so it says what the model cannot show about anyone's actions; I kept the heading \"Göstermedikleri:\", the label the lint rules prescribe for this section"
  },
  "carried_over": [
   {
@@ -167,33 +446,32 @@
     15,
     63
    ],
-   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "58a5fe240d034f79b7047b1a17a63dc1932d22f287f264b46615ec573bb24692",
    "date": "2026-12-25",
    "segments": 5,
    "delta": [
-    21,
     24,
     30,
-    41,
-    66
+    41
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "78171b2d5110998113e50c7cf8c4ff342f0cf2494abf47d8935718e8284c1628",
    "date": "2026-12-25",
    "segments": 5,
    "delta": [
-    21,
     24,
     30,
-    41,
-    66
+    41
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ab7bd375f1b3619b63232a9d9b51d158dffd160d95568ffc2cc9c4c43c05f970",
@@ -205,7 +483,8 @@
     65,
     66
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "2bbc8f2f1d0453fbe6e0aee932a562400fde9131e4a0ad1827589c81e868eed4",
@@ -214,7 +493,8 @@
    "delta": [
     85
    ],
-   "reason": "Email promise line reworded (founder pick Dec 27)"
+   "reason": "Email promise line reworded (founder pick Dec 27)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "45cfc7a656f796d437bf98bb7d9a10fc68c5085a4c1e4e58752c559481be1afe",
@@ -224,7 +504,289 @@
     42,
     85
    ],
-   "reason": "English corrected in version 1.2 of the study (December 28, 2026 wording correction); only the changed sentences were translated again"
+   "reason": "English corrected in version 1.2 of the study (December 28, 2026 wording correction); only the changed sentences were translated again",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "3153af35cfb26b4f6546691e91d5f2fc2facab5c31d14cf952981caaca035903",
+   "date": "2026-12-28",
+   "segments": 28,
+   "delta": [
+    12,
+    15,
+    21,
+    29,
+    32,
+    33,
+    34,
+    35,
+    42,
+    44,
+    49,
+    50,
+    51,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73,
+    85
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "6420fedf277130e5b3fba54f7c02aa6860460ce00a1a7b6ef5dbf2f5f9859ec9",
+   "date": "2026-12-28",
+   "segments": 12,
+   "delta": [
+    33,
+    34,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    65,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "7aa465b9743c",
+  "40c258d4e22c",
+  "716ec6f9e7b8",
+  "975001484c01",
+  "0bd4b4adc945",
+  "1de1622ac27f",
+  "0491e029e695",
+  "cd1644a0f023",
+  "64d4924ee118",
+  "49c40770f27e",
+  "cda0c4c5abc1",
+  "2f5a8482b779",
+  "1d4e1b6a63da",
+  "8fafee2c2be2",
+  "5b9f25130396",
+  "b0fb931952e7",
+  "81a44adc054b",
+  "2967a2266b0f",
+  "3281113efb04",
+  "5da500b8d63c",
+  "bb330c352891",
+  "a4d6f00b27df",
+  "98fd44568de8",
+  "ad6945fa4389",
+  "4cd7174362bd",
+  "2445e8a47e82",
+  "5cc5aac64d26",
+  "425db2945bdb",
+  "56edf8c34b43",
+  "1c79cb7c9750",
+  "7746f90ccd77",
+  "7acbf2463b94",
+  "a56e1c048216",
+  "dd0a8ba35c2b",
+  "624f9b87db95",
+  "255dcbc97b05",
+  "917145d57be9",
+  "5da500b8d63c",
+  "fcba9b5b204c",
+  "1f4f104a5827",
+  "f9cb045f241e",
+  "e078f4209ede",
+  "e907765a369f",
+  "366ec397651f",
+  "6a7488b461fc",
+  "b4d63be1cad9",
+  "38181b182761",
+  "2af843d6c17d",
+  "cfe270bf9fe4",
+  "16d268515c5f",
+  "a6791fb3168c",
+  "425db2945bdb",
+  "f9d4a00146b2",
+  "1f4f104a5827",
+  "304088ee12e8",
+  "f2519042f53e",
+  "6d9e88d9d4f7",
+  "63dd68f866fa",
+  "bb472e99b2ce",
+  "2e1ea762d6c2",
+  "b5906d40bda2",
+  "33eb0f295e20",
+  "f4dc4b9f1479",
+  "1c8fecfd4f26",
+  "026fa0b322eb",
+  "30a1282e9f4c",
+  "e3c5b26d78d8",
+  "c8ecf280dd76",
+  "1ad26c9d439c",
+  "8f0d79bc5ce8",
+  "826b8584fdf2",
+  "181b12e5e751",
+  "867084179361",
+  "2af843d6c17d",
+  "839c844cff88",
+  "bdc88d022982",
+  "83fa40dbfbb2",
+  "bde280b9d4a5",
+  "b1d864361e89",
+  "abe472d6a168",
+  "966387c71ce3",
+  "fa628db4ce39",
+  "1e0dd9223a17",
+  "7e9bde49d44b",
+  "c09bb044d72d",
+  "46e265a7b8a8"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    15,
+    21,
+    29,
+    32,
+    33,
+    34,
+    35,
+    42,
+    44,
+    49,
+    50,
+    51,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15089,
+   "tokens_out": 7127,
+   "cost_usd": 0.0507,
+   "verdict": "Only after the fixes below. The translation needs to preserve the model’s conditional result, distinguish fee shares from fee amounts, and state the study comparisons and limitations clearly.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    33,
+    34,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    65,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13894,
+   "tokens_out": 4112,
+   "cost_usd": 0.0345,
+   "verdict": "Only after the fixes below. The translation makes an open possibility about miners sound counterfactual, leaves the starting point of the one-hour comparison unclear, and risks misidentifying the bitcoin used as the denominator in the fee comparison.",
+   "findings": [
+    "F34",
+    "F35",
+    "F36"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    21,
+    24,
+    29,
+    30,
+    33,
+    34,
+    41,
+    42,
+    49,
+    50,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    70,
+    73,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15050,
+   "tokens_out": 7506,
+   "cost_usd": 0.0526,
+   "verdict": "Only after the fixes below. The translation needs to restore the exact period in one study title, preserve the hypothetical nature of two claims, and make several comparisons and limitations clear in Turkish.",
+   "findings": [
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41",
+    "F42",
+    "F43",
+    "F44",
+    "F45",
+    "F46"
+   ]
   }
  ]
 }

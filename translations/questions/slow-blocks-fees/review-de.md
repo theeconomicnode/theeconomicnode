@@ -26,3 +26,20 @@ Only after the fixes below. The German needs to distinguish how often new blocks
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation should clarify how the blockchain data are used and preserve the terms of the offer, including what the quoted turnaround counts.
+
+- **F8** (major, segment 13): “Datenschnitt” is opaque and can suggest a snapshot taken at a particular time rather than a different selection or grouping of the data.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl oder Gruppierung der Daten prüfen lassen?
+- **F9** (major, segment 14): “auf der öffentlichen Bitcoin-Blockchain durchführen” can suggest that the analyses are executed on the blockchain rather than performed using its public data.  
+  Proposed fix: Wir führen Analysen zu jeweils einer Frage anhand von Daten aus der öffentlichen Bitcoin-Blockchain durch.
+- **F10** (critical, segment 15): “Werktage” ordinarily includes Saturdays in German, whereas “business days” ordinarily excludes them. This changes which days count toward the quoted turnaround.  
+  Proposed fix: Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Geschäftstage.
+- **F11** (major, segment 15): In “Umfang und endgültige Gebühr”, only the fee is explicitly final. The English says that the final scope is agreed in writing too.  
+  Proposed fix: Der endgültige Umfang und die endgültige Gebühr werden schriftlich vereinbart.
+- **F12** (major, segment 15): “Größen” does not tell readers that the link shows the different scopes of analysis on offer.  
+  Proposed fix: <a href="/work-with-us/">Analyseumfänge und Beispielfragen ansehen</a>

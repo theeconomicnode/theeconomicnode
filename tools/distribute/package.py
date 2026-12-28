@@ -12,7 +12,7 @@ PLAYBOOK.md section 0).
 
 It writes, under distribution/queue/:
   <date>-<slug>-thread   the launch thread in "the finding" format (observation, evidence with the key chart,
-                         interpretation, caveat, source) for Bluesky, Nostr and X (X without the link), and the Nostr
+                         interpretation, caveat, source) for Bluesky, Nostr and X (X carries the link in the last part of the launch thread only), and the Nostr
                          long-form summary. Subscribers get the study in the weekly digest email (digest.py)
   <date>-<slug>-<angle>  follow-ups in the other editorial formats (PLAYBOOK.md section 7a): surprise (when study.json
                          has one), method, limits, next-question (when study.json has one). One standalone post each on
@@ -756,6 +756,10 @@ def main(argv):
                 img = img_lines(t[1])
             rows.append((b_, x_, img))
         L += claim_lines(claims(st, entry, ed, kc))
+    # Founder, Dec 28, 2026: the launch thread (and only it) carries the article link on X, in its last part (about $0.20
+    # a post with a link against $0.015 without; four a week is about $3.50 a month).
+    if rows and url not in rows[-1][1]:
+        rows[-1] = (rows[-1][0], fit(rows[-1][1].rstrip() + '\n\n' + url, 'x'), rows[-1][2])
     for b_, _, img in rows:
         L += ['', '[[parts]]', f'text = {toml_str(b_)}'] + (img or [])
     for _, x_, img in rows:

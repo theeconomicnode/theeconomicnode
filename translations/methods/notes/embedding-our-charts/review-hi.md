@@ -33,3 +33,16 @@ Only after the fixes below. The Hindi drops an approximation, shifts what the ch
 
 - The exact measure behind “bitcoin-round amounts falling” in segment 35: the supplied text does not identify whether the chart plots a count, a share, or another measure.
 - Whether the Hindi caveat quoted in segment 35 matches the wording on the linked study’s Hindi page, which was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [29, 35] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation should make clear that the credit lines are part of the image, that the chart does not show the amounts themselves getting smaller, and that the study should be cited as the data source.
+
+- **F11** (major, segment 29): “जिसके नीचे तीनों श्रेय पंक्तियाँ पूरी दिखती हैं” can mean that the credit lines appear separately below the image. All three lines are included in full at the bottom of the image itself.  
+  Proposed fix: जिसमें सबसे नीचे तीनों श्रेय पंक्तियाँ पूरी दिखाई देती हैं
+- **F12** (critical, segment 35): “बिटकॉइन में गोल राशियों को गिरते दिखाता है” reads as though the amounts themselves got smaller. The chart shows that amounts that are round in bitcoin became less common.  
+  Proposed fix: अध्ययन का मुख्य चार्ट दिखाता है कि बिटकॉइन में गोल संख्याओं वाली राशियाँ पहले की तुलना में कम देखने को मिलीं
+- **F13** (major, segment 35): “अध्ययन का श्रेय दें” reads as an instruction to give someone credit for the study. The instruction is to identify the study as the source of the data.  
+  Proposed fix: डेटा के स्रोत के रूप में अध्ययन का हवाला दें

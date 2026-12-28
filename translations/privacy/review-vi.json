@@ -85,6 +85,22 @@
    "segment": 24,
    "problem": "“Không đăng nhập cho khách truy cập” can mean that the app does not log in on visitors’ behalf, leaving open whether visitors can sign in through it. The English says the app does not sign visitors in.",
    "fix": "Ứng dụng không có chức năng đăng nhập dành cho khách truy cập và không thu thập, lưu trữ hay chia sẻ dữ liệu về bất kỳ người dùng YouTube hay Google nào."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 20,
+   "problem": "“Cá nhân riêng tư” can suggest people who are personally discreet, rather than private individuals. “Công ty tư nhân” can mean private-sector companies, a category that can include public companies. Both phrases obscure the scope of the non-identification promise and its exception.",
+   "fix": "Chúng tôi không bao giờ xác định danh tính của những cá nhân không phải là người của công chúng hay của các công ty không đại chúng, cũng không xác định địa chỉ chưa được công bố của bất kỳ ai; các công ty đại chúng có thể được nêu tên dựa trên thông tin do chính họ công bố công khai.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“Nó không cho khách truy cập đăng nhập” says the app does not let visitors sign in. The English says the app does not sign visitors in, not that it prevents them from doing so.",
+   "fix": "Ứng dụng không thực hiện việc đăng nhập cho khách truy cập và không thu thập, lưu trữ hay chia sẻ dữ liệu về bất kỳ người dùng YouTube hay Google nào.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -98,7 +114,9 @@
   "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: segment 20 same clarification: non-public individuals and companies, set against the named exception for public companies.",
+  "F10": "fixed: segment 24 now says the app does not sign visitors in, not that it blocks them."
  },
  "carried_over": [
   {
@@ -110,7 +128,57 @@
     20,
     24
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "4b6dd8a580cc",
+  "aee31dc2039c",
+  "d3f9c617d83f",
+  "bc5148bbbf5b",
+  "64977f79135c",
+  "96fd25a94a72",
+  "4ba810ce09fa",
+  "3b11a0415213",
+  "187840250b79",
+  "35542b30d3a4",
+  "aab7eca10789",
+  "b63f92298f79",
+  "9ae3c0a323bd",
+  "d08bd1d1584d",
+  "68b8e79556c0",
+  "d0f4509fca27",
+  "930113b97778",
+  "f74b5050b65f",
+  "5b98e95b15f7",
+  "44b4076d82bd",
+  "6c295b394f22",
+  "ef82464c80ee",
+  "fcc4219d1913",
+  "e2342a45faca",
+  "c26a6ee14fd7",
+  "b42adb608fd7",
+  "82da56d7853d",
+  "ef10d12e26d1"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    8,
+    20,
+    24
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12800,
+   "tokens_out": 1698,
+   "cost_usd": 0.0213,
+   "verdict": "Only after the fixes below. The translation needs to preserve whom the research privacy policy covers and distinguish the app not signing visitors in from the app preventing them from signing in.",
+   "findings": [
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

@@ -26,3 +26,25 @@ Only after the fixes below. The translation narrows who can contact The Economic
 ## Could not verify
 
 - Whether 「ご依頼について」 in segment 18 matches the Japanese title of the linked Work With Us page; that page was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 should preserve the distinction between using a claim or metric and relying on it, and the link to the commissioned-research page should include its Japanese label.
+
+- **F8** (major, segment 18): 「ご利用中の主張や指標が成り立つかどうか」 reduces “a claim or measure you rely on” to something currently in use. It also makes the test sound like a check of whether the metric itself holds true, rather than whether it is sound.  
+  Proposed fix: 根拠としている主張や指標が妥当かどうかの検証
+- **F9** (major, segment 18): The link label “Work With Us” omits the Japanese title required for references to the site's own pages and does not match the Japanese label 「ご依頼」 used in the preceding heading.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [ご依頼]</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [16, 18, 20] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 needs to distinguish claims and measures the reader relies on from ones they merely use, and to identify the linked page in Japanese. Segments 16 and 20 have no critical or major issues.
+
+- **F10** (major, segment 18): 「ご利用中の主張や指標が成り立つかどうか」 loses the sense of reliance in “a claim or measure you rely on.” Also, 「指標が成り立つ」 can suggest checking whether the metric can be defined or calculated, rather than whether it stands up to scrutiny.  
+  Proposed fix: 判断のよりどころにしている主張や指標が妥当かどうかの検証
+- **F11** (major, segment 18): The English-only link label “Work With Us” does not identify the commissioned-research page clearly for Japanese readers or connect it to the reviewed heading 「ご依頼」. The glossary requires the English page title followed by its Japanese rendering in brackets.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [ご依頼]</a>

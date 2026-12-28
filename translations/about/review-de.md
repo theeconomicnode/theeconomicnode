@@ -26,3 +26,16 @@ Only after the fixes below. The translation needs to distinguish AI reviewers fr
 ## Could not verify
 
 - Segment 18: “an early-stage investor in Bitcoin and technology companies” can refer to early investments in Bitcoin itself and in technology companies, or to early-stage investments in Bitcoin companies and technology companies. “Bitcoin- und Technologieunternehmen” commits to the second reading; the supplied text does not settle which was intended.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The German should make clear that the test plan is locked against changes, that the public record is Bitcoin’s, and that the project credits its sources rather than merely listing what it uses.
+
+- **F8** (major, segment 24): “gesperrt” can mean that access to the test plan is blocked. The English says the plan is locked against changes before the run.  
+  Proposed fix: Replace “schriftlich festgehalten und gesperrt” with “schriftlich festgehalten und gegen Änderungen gesperrt”.
+- **F9** (major, segment 37): “ihrer öffentlichen Aufzeichnung” points grammatically to “die Wirtschaft” or “Menschen”, not to Bitcoin. The English says the claims are checked against Bitcoin’s public record.  
+  Proposed fix: Wir prüfen anhand der öffentlichen Bitcoin-Aufzeichnung, was Menschen über die Wirtschaft von Bitcoin sagen
+- **F10** (major, segment 37): “nennen die Daten und früheren Arbeiten, die wir verwenden” says the project names the material it uses but does not clearly convey that it credits the sources.  
+  Proposed fix: und geben an, woher die verwendeten Daten stammen und auf welche früheren Arbeiten wir uns stützen.

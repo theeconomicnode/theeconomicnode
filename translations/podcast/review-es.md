@@ -24,3 +24,14 @@ Only after the fixes below. The Spanish needs to preserve the fee-share comparis
 ## Could not verify
 
 - The supplied titles do not specify the exact spending measure behind “were spent more” in segment 18 or “spent more or less” in segment 19.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Both podcast entries need Spanish titles that faithfully reproduce the linked English titles.
+
+- **F7** (critical, segment 12): The link replaces the required English title, “Would new Bitcoin signatures cost more than tiny coins hold?”, with Spanish. The bracketed text, “En Bitcoin, las monedas pequeñas cargan con muchas más comisiones que valor”, belongs to a different study and turns a conditional question into an assertion about fees.  
+  Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [¿Costarían las nuevas firmas de Bitcoin más que el valor contenido en las monedas de bitcoin muy pequeñas?]
+- **F8** (critical, segment 16): The Spanish title, “¿Coinciden los importes de Bitcoin con cifras redondas en dólares?”, omits the example “like $50”. The number appears in the retained English title but not in its translation.  
+  Proposed fix: [¿Coinciden los importes de Bitcoin con cifras redondas en dólares, como $50?]

@@ -20,3 +20,18 @@ Publicable como traducción identificada como tal solo después de aplicar las c
 ## Could not verify
 
 - Segmento 18: el texto no permite confirmar si «Bitcoin and technology companies» se refiere a empresas de dos sectores o si «Bitcoin» designa una inversión directa separada.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation should make clear what the project does not sell, that the test plan is locked before the run, that the project credits its sources, and that the AI disclosure does not imply multiple human approvers.
+
+- **F5** (major, segment 5): In «no una empresa que vende bitcoin ni un producto de trading», «ni un producto de trading» can read as a second description of what the project is not, rather than as a second thing the company would sell.  
+  Proposed fix: Es un pequeño proyecto de investigación independiente, no una empresa que venda bitcoin o que venda un producto para operar en los mercados.
+- **F6** (critical, segment 24): «Se escribe y se fija» says the plan is written and set, but does not make clear that it is locked against changes before the run that confirms the result.  
+  Proposed fix: El plan de pruebas de cada estudio se pone por escrito y queda cerrado a modificaciones antes de la ejecución que confirma el resultado, y luego se publica con el estudio.
+- **F7** (major, segment 37): «Reconocemos los datos y los trabajos previos» can mean merely acknowledging them; the English says the project gives credit for the data and prior work it uses.  
+  Proposed fix: y damos crédito a las fuentes de los datos y a los trabajos previos que usamos.
+- **F8** (major, segment 44): «Aprobada por personas» can imply that several people approve the work. «Human-approved» contrasts human approval with AI direction without implying multiple approvers; the text identifies the founder as the person who approves each publication.  
+  Proposed fix: <b>Dirigida por IA, con aprobación humana</b><span>Los sistemas de IA participan en cada paso de cada estudio, junto con el fundador, que elige las preguntas y aprueba cada publicación; sistemas de IA independientes, de otro desarrollador, revisan el trabajo.</span>

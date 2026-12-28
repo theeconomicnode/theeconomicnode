@@ -56,3 +56,16 @@ Only after the fixes below. The translation needs to preserve the policy’s dis
 ## Could not verify
 
 - The linked Work With Us page was not supplied, so the precise meaning of “sizes” in segment 16 (for example, scope or engagement tiers) could not be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 12, 26, 27] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The summary needs to distinguish paying for research from buying a result and state explicitly that the project is currently self-funded. The immediate-publication rule must also cover public citations, not just quotations.
+
+- **F23** (major, segment 5): “Kimse bir sonuç için ödeme yapamaz” can read as a ban on paying for research that delivers a result. The policy allows paid research but does not let anyone buy a result.  
+  Proposed fix: <b>Kısaca:</b> Kimse bir sonucu satın alamaz.
+- **F24** (major, segment 5): “Kendi kaynaklarıyla yürütülüyor” describes how the project is run, without explicitly disclosing that it is currently self-funded.  
+  Proposed fix: Proje şu anda kendi kaynaklarıyla finanse ediliyor ve kurucusunun elinde bitcoin var; bunu açıkça söylüyoruz.
+- **F25** (critical, segment 12): “Alıntılar” means “quotes,” which narrows the immediate-publication trigger. The English also covers a public citation that does not quote the result.  
+  Proposed fix: Müşteri bu süre dolmadan sonuca kamuya açık biçimde atıfta bulunur ya da sonucu kamuya açık biçimde kullanırsa, sonucu hemen yayımlarız.

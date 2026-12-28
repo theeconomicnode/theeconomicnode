@@ -30,3 +30,14 @@ Only after the fixes below. The translation needs to distinguish completed testi
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [4, 8, 10, 12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 4 narrows the description of which results are listed, and segment 8 repeats the description of the findings without the protocol requirement in its first sentence.
+
+- **F10** (major, segment 4): 「期待より小さかった結果」 makes “found less than we expected” sound specifically like a smaller measured result. The English leaves open what fell short of expectations.  
+  Proposed fix: 新しい順に並べ、何も見つからなかった場合や、予想したほどには見つからなかった場合の結果も載せています。
+- **F11** (major, segment 8): 「独自の実証的な知見。」 presents the findings without qualification before the next sentence describes them again. The English gives a single description: the original empirical findings were tested against a protocol fixed before the run.  
+  Proposed fix: 実行前に固定したプロトコルに照らして検証した、独自の実証的な知見です。

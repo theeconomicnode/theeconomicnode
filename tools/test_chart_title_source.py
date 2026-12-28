@@ -23,6 +23,16 @@ class Titles(unittest.TestCase):
         self.assertEqual([l for l, _ in cts.check_study(study('Small amounts were round in dollars', 'Small payments were round in dollars'))], ['FAIL'])
         self.assertEqual([l for l, _ in cts.check_study(study('Small amounts were round in dollars', 'Small payments were round in dollars', '2026-12-10'))], ['WARN'])
 
+    def test_unreadable_spec_is_reported(self):
+        d = study('A', 'A')
+        open(os.path.join(d, 'code', 'standalone.py'), 'w').write("SPEC = dict(a=('A', 'B'))\n")
+        self.assertEqual([l for l, _ in cts.check_study(d)], ['FAIL'])
+
+    def test_annotated_spec_is_read(self):
+        d = study('A', 'B')
+        open(os.path.join(d, 'code', 'standalone.py'), 'w').write("SPEC: dict = {'a.svg': ('A', 'Share of coins, 2025, Bitcoin')}\n")
+        self.assertEqual([l for l, _ in cts.check_study(d)], ['FAIL'])
+
 
 if __name__ == '__main__':
     unittest.main()

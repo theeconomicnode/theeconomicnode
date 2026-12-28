@@ -44,3 +44,14 @@ Only after the fixes below. The translation drops the distinction between quotin
 ## Could not verify
 
 - Whether the linked study already has an approved Turkish title and whether the Turkish interface localizes the “Cite this study” label; neither was supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [19, 23] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 19 confuses an existing citation with the source itself, and segment 23 shifts the emphasis from identifying the exact table used to finding it precisely.
+
+- **F17** (major, segment 19): “Eski bir kaynak” means an old source, but “an old reference” here means an existing citation. The point is that the citation will not silently redirect to new numbers.  
+  Proposed fix: Böylece sonraki bir sürüm farklı bir anahtar alır ve eski bir atıf, okur fark etmeden yeni sayılara yönlendirmez.
+- **F18** (major, segment 23): In “kullandığınız tabloyu tam olarak bulabilmesinin,” “tam olarak” modifies the act of finding. The English specifies which table readers can find: the very one used in the analysis.  
+  Proposed fix: Yine de atıf yapmanızı istiyoruz; çünkü okurlarınızın sizinle aynı tabloya ulaşabilmesinin tek yolu budur.

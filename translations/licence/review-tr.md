@@ -24,3 +24,14 @@ Only after the fixes below. The translation narrows one reuse permission, missta
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13, 19, 20] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Turkish needs to preserve where the license notice must be kept and the full scope of the non-endorsement instruction.
+
+- **F7** (major, segment 13): “Kopyalarında … koruyun” reads as requiring the notice to be kept inside the copies. The English says to keep it with the copies, not necessarily inside them.  
+  Proposed fix: Telif hakkı ve lisans bildirimini, kodun kayda değer bir bölümünü içeren kopyalarla birlikte bulundurun.
+- **F8** (critical, segment 20): “Çalışmamızı nasıl kullandığınızı onayladığımızı” narrows the non-endorsement instruction to approval of how the work is used. The English also prohibits implying endorsement of the use itself.  
+  Proposed fix: Lütfen sizi ya da çalışmamızı kullanmanızı desteklediğimiz izlenimini vermeyin.

@@ -109,7 +109,7 @@ def context(new, nums, glossary):
 def apply(r, new, nums, before, today):
     """Move a review record to the new text once its changed strings have been reviewed. Findings on kept strings get their
     new numbers; a finding on a string whose English was replaced, or whose translation was edited, is answered, because the
-    new text has just been reviewed; an older minimal-diff entry is closed when all its strings were. Returns True when the
+    new text has just been reviewed or is the answer to that finding; an older minimal-diff entry is closed when all its strings were. Returns True when the
     finding numbers are right for the new text."""
     nk = [key(s) for s in new]
     ok = [key(s) for s in before]
@@ -129,7 +129,9 @@ def apply(r, new, nums, before, today):
             except (TypeError, ValueError): continue
             if not 0 < n <= len(ok): continue
             answer = (f'fixed: the English of this string was replaced; its new translation was reviewed {today}' if n not in to else
-                      f'fixed: the translation was edited; the new text was reviewed {today}' if to[n] in nums and _tr(before[n - 1]) != _tr(new[to[n] - 1]) else '')
+                      '' if _tr(before[n - 1]) == _tr(new[to[n] - 1]) else
+                      f'fixed: the translation was edited; the new text was reviewed {today}' if to[n] in nums else
+                      'fixed: the translation was edited after this finding (one review round per English version)')
             if n in to: f['segment'] = to[n]
             if answer and not re.match(r'(rejected|limitation|fixed):\s*\S', resp.get(f.get('id'), '')): resp[f['id']] = answer
     for e in r.get('carried_over') or []:

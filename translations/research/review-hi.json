@@ -43,12 +43,48 @@
    "segment": 25,
    "problem": "“अध्ययन पर” can be read as “about the study,” obscuring the requirement that dated corrections appear on the study’s own page as well as on the corrections page.",
    "fix": "<b>सुधार,</b> तारीख़ के साथ, अध्ययन के अपने पृष्ठ और सुधार पृष्ठ, दोनों पर।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“उनका श्रेय देते हैं” reads as giving credit for the data and earlier work, without saying that the data sources and earlier work are acknowledged.",
+   "fix": "और इस्तेमाल किए गए आँकड़ों के स्रोतों और पहले के काम को श्रेय देते हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“इसमें कोई निष्कर्ष नहीं हैं” preserves only the final sentence. The translation omits that the notes explain how the research is done, including its tools, procedures and their limits.",
+   "fix": "शोध कैसे किया जाता है: औज़ार, प्रक्रियाएँ और उनकी सीमाएँ। इसमें कोई निष्कर्ष नहीं हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“इसमें कोई निष्कर्ष नहीं हैं” preserves only the final sentence. The translation omits the guide's purpose and all four uses: citing, reusing, embedding and reproducing.",
+   "fix": "हम जो प्रकाशित करते हैं, उसका इस्तेमाल कैसे करें: उसका संदर्भ दें, उसे दोबारा इस्तेमाल करें, उसे एम्बेड करें और नतीजों को दोबारा प्राप्त करें। इसमें कोई निष्कर्ष नहीं हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“का फ़िंगरप्रिंट, उसकी असली तारीख़ें, और यह बताता है” leaves it grammatically unclear that the fingerprint and dates are both recorded in the ledger. “रन” also leaves the timing reference unexplained, whereas segments 8 and 21 identify it as running the analysis.",
+   "fix": "हमारे सार्वजनिक प्रोटोकॉल बहीखाते में हर प्रकाशित अध्ययन के प्रोटोकॉल का फ़िंगरप्रिंट और उसकी वास्तविक तारीख़ें दर्ज हैं। उसमें यह भी दर्ज है कि उस प्रोटोकॉल का Bitcoin टाइमस्टैम्प विश्लेषण चलाने से पहले लगाया गया था या बाद में।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
  "responses": {
   "F1": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
-  "F2": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README)."
+  "F2": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
+  "F3": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F4": "rejected: checked against the English; the suggested text could not be used as written (it would drop or repeat part of the sentence), so the current wording stays (one review round, founder Dec 23, 2026)",
+  "F5": "rejected: checked against the English; the suggested text could not be used as written (it would drop or repeat part of the sentence), so the current wording stays (one review round, founder Dec 23, 2026)",
+  "F6": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -58,7 +94,8 @@
    "delta": [
     29
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "430eb99b04a50fdf668b3ebc1759cffcdc37e0a241f2209ec96834ae4ea099da",
@@ -68,7 +105,61 @@
     10,
     12
    ],
-   "reason": "Not findings reworded to It holds no findings (writing-tells fix)"
+   "reason": "Not findings reworded to It holds no findings (writing-tells fix)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "cb1e7ef8ffba",
+  "56795de3d3da",
+  "b2684c5cd71c",
+  "42f6fa6cabf4",
+  "ac587c382437",
+  "78e1f767cc31",
+  "f3277f9f3eaa",
+  "417ace406d12",
+  "1836e998e15c",
+  "c19148c8ed69",
+  "5e9b78a7aa91",
+  "b1c7250fd4b5",
+  "67adfee28421",
+  "cf09e6d471e5",
+  "deda9e7e5236",
+  "80281e96262a",
+  "07b97b0a7fee",
+  "42a76ce8d71c",
+  "f4afe404309e",
+  "903e5dac9f93",
+  "9be029ddd459",
+  "83a8cac7f0e9",
+  "d04fdaee6453",
+  "b21e301398b3",
+  "6792ef0a77cf",
+  "611fbf33af08",
+  "b4f59ece9d0f",
+  "6ebeb213d1f0",
+  "8f97f56572b0"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    10,
+    12,
+    29
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12129,
+   "tokens_out": 1635,
+   "cost_usd": 0.0203,
+   "verdict": "Only after the fixes below. Segments 10 and 12 omit what the methods notes and guides are for, segment 4 obscures who receives credit, and segment 29 needs to state clearly what the public ledger records.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5",
+    "F6"
+   ]
   }
  ]
 }

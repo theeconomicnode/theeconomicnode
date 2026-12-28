@@ -32,3 +32,16 @@ Publicável como tradução identificada somente após as correções abaixo. Fa
 ## Could not verify
 
 - A correspondência dos títulos citados nesta página com os títulos exibidos nas páginas de destino, que não foram fornecidas.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 12 appends a finding from a different study, and segment 16 lacks the required Portuguese title.
+
+- **F11** (critical, segment 12): The bracketed text «No Bitcoin, as moedas pequenas carregam muito mais taxas do que valor» states a finding from a different study. The English asks a conditional question about whether new signatures would cost more than the value in very small bitcoin coins. Replace the bracketed text with a translation of that question, using «moedas de bitcoin de valor muito baixo» so that «tiny» clearly refers to value, not physical size.  
+  Proposed fix: [Novas assinaturas do Bitcoin custariam mais do que valem as moedas de bitcoin de valor muito baixo?]
+- **F12** (major, segment 12): The linked text «As novas assinaturas do Bitcoin custariam mais do que as moedas minúsculas contêm?» replaces the study’s exact English title. For links to TEN’s own studies, keep the English title inside the link and put the Portuguese translation in square brackets after it.  
+  Proposed fix: Would new Bitcoin signatures cost more than tiny coins hold?
+- **F13** (major, segment 16): The linked title «Do Bitcoin amounts match round dollar figures, like $50?» correctly stays in English, but the Portuguese translation is missing. Insert it in square brackets immediately after the title link and before the audio element.  
+  Proposed fix: [Quantias em bitcoin correspondem a valores redondos em dólares, como US$ 50?]

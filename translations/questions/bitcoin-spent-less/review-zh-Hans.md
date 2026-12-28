@@ -31,3 +31,20 @@ Only after the fixes below. The title and repeated heading narrow the question t
 
 - Segment 2: The English description ends at “was”; its full predicate and any comparison or qualification that follows are unavailable.
 - Segment 8: The English does not specify whether “a narrow result” refers to the scope of the finding or to a small margin.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 2, 5, 6, 8, 12, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The title and opening question can be read as asking about purchases, the standalone description does not identify Bitcoin, and the offer changes what period would be tested and what the analysis promises to deliver.
+
+- **F10** (major, segment 1): In the standalone title, “被花费得比以前少了” can be read as less use of Bitcoin to pay for things. Here “spent” means transferred on the blockchain, whether or not a payment occurred.  
+  Proposed fix: 如今比特币的花费（指在区块链上转移，不一定是支付）比以前少了吗？
+- **F11** (major, segment 2): The standalone description never names Bitcoin. “小额币” and “币龄” leave a general reader guessing what is being counted and what “same age” means, while “被花费” can be mistaken for payment.  
+  Proposed fix: 在比特币区块链上，近来小额币（一份份金额较小的比特币）被花费（即被转移，不一定是支付）的频率，比 2013 年至 2016 年存在时间同样长的小额币略高。
+- **F12** (major, segment 5): The opening question repeats “被花费得比以前少了”, leading readers to frame the question in terms of payments before they reach the definition.  
+  Proposed fix: 如今比特币的花费（指在区块链上转移，不一定是支付）比以前少了吗？
+- **F13** (major, segment 13): “在另一个时期……来检验” can mean conducting the test at a different time. The English asks about testing the question using data from a different period.  
+  Proposed fix: 想用另一个时期的数据来检验这个问题，或换一种方式划分数据再检验吗？
+- **F14** (major, segment 14): “只回答一个问题” describes the service as delivering an answer. “One-question analyses” limits each analysis to one question without saying it will resolve that question.  
+  Proposed fix: 我们利用比特币公开区块链上的数据开展分析，每次只研究一个问题。每项“聚焦分析”针对一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。

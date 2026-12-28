@@ -37,3 +37,37 @@ Only after the fixes below. The Japanese needs to distinguish gaming the adjustm
 
 - Segment 2: what the description was intended to say the study cannot rule out, because the English is truncated.
 - Segment 13: whether the cited study already has an approved Japanese title. The proposed wording reads “it” as the pace at which Bitcoin blocks were added, based on the supplied page.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description needs to make clear what was averaged, and the cited title must preserve the distinction between a possibility and an established ability.
+
+- **F13** (critical, segment 2): 「平均して影響が出るほどの減速」 can read as a slowdown large enough to cause an effect on average. The English averages the slowdown itself and says no slowdown large enough to matter was found. In the standalone description, 「235の期間」 and 「減速」 also leave the periods and the thing slowing down implicit.  
+  Proposed fix: この調整で区切られた235の期間を調べたところ、平均で見ると、ブロックの生成に無視できないほどの遅れは見つかりませんでした。
+- **F14** (major, segment 13): 「確かめたいですか？」 asks whether the reader wants to check it themselves. The English asks whether they want the question tested, introducing the analysis service.  
+  Proposed fix: この問いについて、別の期間やデータの別の切り口での検証をご希望ですか？
+- **F15** (major, segment 14): 「公開ブロックチェーンについて」 makes the blockchain the topic of the analyses. The English identifies the public Bitcoin blockchain as the data source.  
+  Proposed fix: ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。
+- **F16** (major, segment 14): 「短い方法メモ」 labels the deliverable as a memo rather than using the fixed term 「方法ノート」 for a methods note.  
+  Proposed fix: 短い方法ノート
+- **F17** (critical, segment 16): 「遅らせることができました」 presents the miners’ ability to slow block production as established. The English title raises it as a possibility and then asks whether they acted on it.  
+  Proposed fix: [ビットコインのマイナーは、協力すればブロックの生成を遅らせられるかもしれません。実際にそうしたのでしょうか]
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to distinguish a slowdown in block production from a later time shown on a block’s timestamp, and state the study’s threshold without implying that downstream effects were measured.
+
+- **F18** (major, segment 2): 「ブロックの生成に無視できないほどの遅れ」 can read as individual blocks being late relative to an expected time. The standalone description is about whether blocks were being found more slowly on average.  
+  Proposed fix: この調整で区切られた235の期間を調べたところ、平均で見ると、ブロックが見つかるペースに無視できないほどの低下は見られませんでした。
+- **F19** (critical, segment 8): 「影響が出るほど」 and 「影響があるとみなす基準」 make the threshold sound like the point at which a slowdown would cause an effect. The English says the researchers set 600 seconds as the size of a difference they would consider meaningful.  
+  Proposed fix: Replace 「235の期間を通じて、ネットワーク全体の平均には、影響が出るほどの減速は見られませんでした。」 with 「235の期間についてネットワーク全体で平均すると、無視できないほどの減速は見られませんでした。」 Replace 「これは影響があるとみなす基準として定めた600秒を大きく下回っています。」 with 「これは、無視できない差の基準として私たちが定めた600秒を大きく下回っています。」
+- **F20** (critical, segment 8): 「ブロックの時刻は、平均して予想より約74秒遅く記録されていました」 can mean that the act of recording happened about 74 seconds late. The number refers to the time shown on the block’s timestamp.  
+  Proposed fix: 検証した半分のデータでは、各期間の最後のブロックに付けられたタイムスタンプ（記録上の時刻）は、平均して予想より約74秒遅い時刻を示していました。
+- **F21** (major, segment 13): 「データの別の分け方」 suggests repartitioning the data. “A different cut of the data” also allows looking at a different subset without changing how the data are divided.  
+  Proposed fix: この点について、別の期間やデータの別の切り口での検証をご希望ですか。
+- **F22** (major, segment 16): 「（2026年12月17日）から書いています」 obscures the source attribution and can make the date look like the date writing began. The date belongs to the cited study.  
+  Proposed fix: この記事は、2026年12月17日付の研究 <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [ビットコインのマイナーは、協力すればブロックの生成を遅らせられるかもしれません。実際にそうしたのでしょうか] に基づいています。

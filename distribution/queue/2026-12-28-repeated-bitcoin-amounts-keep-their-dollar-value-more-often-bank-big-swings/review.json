@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-28-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-big-swings",
+ "post_sha256": "6f472c0ca9ca40230b6e736e9b7bee4e45aa6ca9f299d832d185e615c1cb3956",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-28",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "af86f543174b76a5d7c8e483153fc8218c84a280d7020ecbd749f3fa08435140",
+ "source_sent": true,
+ "reviewed_with": 5,
+ "cost_usd": 0.0062,
+ "usage": {
+  "prompt_tokens": 30950,
+  "completion_tokens": 6275,
+  "total_tokens": 37225,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4608,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "The comparison is supported, but the posts need a limit and the image alt text needs a clearer comparison.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 10,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The posts give the comparison after the price “doubled or halved” without a limit. Only 62 pairs followed a halving or greater fall, which matters to interpreting that half of the comparison.",
+   "fix": "Shorten the opening if needed and add: “Only 62 pairs followed a halving.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "“After the price halved, about 24 more” does not name the comparison. The preceding sentence names a 20–30% rise, but the 24 is relative to smaller falls.",
+   "fix": "Replace that sentence with: “After the price halved, about 24 more than after smaller falls, from only 62 pairs.”"
+  }
+ ],
+ "could_not_verify": [
+  "The chart images were not supplied, so their source lines, labels and captions cannot be checked."
+ ],
+ "responses": {}
+}

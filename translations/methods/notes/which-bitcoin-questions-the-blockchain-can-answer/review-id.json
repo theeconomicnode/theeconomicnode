@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/",
  "lang": "id",
- "translation_sha256": "05f9518952f94da9690a0ba85bb641e792cd4456f2a0188bed767a5dc75c27f4",
+ "translation_sha256": "1ae39bba8aeb54fe662cbbd6a9f7d4c95178b5475b48e28fbfc5906cea927b0b",
  "source_sha256": "af58626d4045b25464f12b1e0f79be68cfd89541764faa958e8bb494631b3924",
  "round": 3,
  "reviewer": "openai",
@@ -43,12 +43,120 @@
    "segment": 28,
    "problem": "“suatu ukuran chain” can be read as the size of the blockchain. “A chain measure” means a measure derived from blockchain data.",
    "fix": "Sebagian batasan ini mudah terlewat karena suatu pengukuran berdasarkan data blockchain tampak dapat menjawab pertanyaan terkait."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“Sebuah ukuran di chain” can read as a size recorded on the blockchain rather than a measure derived from it. “Menjawabnya” also appears to refer to “batasan,” rather than to the questions the measure seems to answer.",
+   "fix": "Sebagian keterbatasan ini mudah terlewat karena suatu pengukuran berdasarkan data di rantai tampak seolah dapat menjawab pertanyaan yang bersangkutan. In the last sentence, replace “dan chain tidak menyediakan cara untuk memilahnya” with “dan catatan di rantai tidak memungkinkan kita membedakan keduanya”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Seluruh chain” leaves an unexplained English term where the Indonesian glossary requires “rantai.”",
+   "fix": "lalu membangun ulang seluruh rantai",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 35,
+   "problem": "In the cited title, “dihargai” can suggest valuation rather than the currency in which a price is set, and “dolar AS” specifies a country the English title does not name.",
+   "fix": "[Apakah ada yang diberi harga dalam bitcoin, atau semuanya dalam dolar?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "In “pengujian jumlah bitcoin yang bulat, yang skalanya mengikuti besar jumlah,” it is unclear what scales. The English says the test is adapted to the size of the amount, not that the amounts themselves or the scale of the study change.",
+   "fix": "uji untuk menilai apakah suatu jumlah bitcoin tergolong bulat, dengan cara yang disesuaikan dengan besarnya jumlah yang diuji, memerlukan data yang tidak tersedia dalam ekstrak studi itu",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Chain” leaves the record unnamed in Indonesian, and “dolar AS” expands the source’s unqualified “dollars.”",
+   "fix": "Rantai tidak memuat harga. Setiap pertanyaan tentang dolar memerlukan rangkaian data harga dari luar rantai.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Menilai setiap output pada harga penutupan” does not clearly say that the closing price is used to calculate each output’s value. “Pemeriksaan hari tenangnya” also leaves unclear that “calm” refers to small price movements.",
+   "fix": "Studi tentang jumlah bulat menanyakan apakah jumlahnya bulat jika dinyatakan dalam dolar. Untuk itu, studi ini menghitung nilai setiap output menggunakan harga penutupan harian dari sumber di luar rantai. Pemeriksaan terkait hari dengan pergerakan harga kecil menggunakan harga tertinggi dan terendah setiap hari dari sebuah bursa. Kedua jenis data harga itu ditandai di halaman studi sebagai data dari luar rantai, dan keterbatasan masing-masing dijelaskan.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "The opening sentence, “Sometimes the answer is in the data, but the measuring tool is too blunt,” is missing. It distinguishes a limit of the measuring tool from a limit of the data.",
+   "fix": "Add before the link: “Kadang-kadang jawabannya ada di dalam data, tetapi alat ukurnya kurang teliti.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 42,
+   "problem": "The cited title uses “dihargai,” which can suggest valuation rather than price-setting. Both the title and “jumlah dolar AS” add “AS” where the English says only “dollars.” “Harga banyak bergerak” can also suggest frequent movement rather than a large change within the day.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Apakah ada yang diberi harga dalam bitcoin, atau semuanya dalam dolar?] memasangkan setiap output dengan harga penutupan hari itu, sehingga pembayaran yang diketik sebagai jumlah bulat dalam dolar dapat luput dari deteksi jika perubahan harga dalam hari itu besar.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Setelah dikurangi kebetulan” does not say what was subtracted. The 5.5% and 1.2% figures are shares of small outputs after subtracting the share expected to be round by chance.",
+   "fix": "Setelah dikurangi proporsi yang diperkirakan muncul secara kebetulan, proporsi output kecil dengan jumlah bulat dalam dolar adalah 5,5% pada hari-hari dengan pergerakan harga paling kecil pada 2025 dan 1,2% pada hari-hari dengan pergerakan harga paling besar.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Deteksi yang terlewat” does not identify what went undetected, and “porsi yang bulat dalam bitcoin” leaves unclear that the share is of outputs, not of the amount of bitcoin.",
+   "fix": "Sebagian selisih itu muncul karena ada jumlah bulat dalam dolar yang luput dari deteksi, dan sebagian lagi mencerminkan perbedaan aktivitas, karena proporsi output dengan jumlah bulat dalam bitcoin juga naik pada hari-hari dengan pergerakan harga besar.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Harga per jam, atau per blok, bisa saja” leaves unstated what finer price data could do: allow the two sources of the gap to be fully separated.",
+   "fix": "Dengan data harga harian, kedua penyebab itu tidak dapat dipisahkan sepenuhnya; data harga per jam atau per blok bisa saja memungkinkan pemisahan itu.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Studi itu tidak dapat berbicara tentang orang” reads as a restriction on what the study can discuss, rather than a limit on what its findings can say about people.",
+   "fix": "Studi itu mengukur seberapa sering bitcoin dibelanjakan dan menyatakan dengan jelas bahwa hasilnya tidak dapat digunakan untuk menarik kesimpulan tentang orang.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
  "responses": {
   "F1": "rejected: round 3, 'klaim apa pun' follows the on-chain framing of the sentence and the description limit leaves no room; the body states the on-chain scope.",
-  "F2": "rejected: round 3, 'ukuran chain' is the glossary usage for a measure derived from the chain; the next sentence (usia koin saat dibelanjakan) shows it is a measure, not the chain's size."
+  "F2": "rejected: round 3, 'ukuran chain' is the glossary usage for a measure derived from the chain; the next sentence (usia koin saat dibelanjakan) shows it is a measure, not the chain's size.",
+  "F3": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F4": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -70,7 +178,132 @@
     62,
     70
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "05f9518952f94da9690a0ba85bb641e792cd4456f2a0188bed767a5dc75c27f4",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    35,
+    38,
+    42,
+    55
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "9498ebdea4db",
+  "391335840e51",
+  "f9deee1bc853",
+  "aad178491d51",
+  "1b459dfcf9e9",
+  "710e567f0b59",
+  "f992e606b7b9",
+  "737fde34e565",
+  "b7281ae455cd",
+  "43dc40cf6c90",
+  "476eda6bdf24",
+  "64fd4080430b",
+  "3c879af8df80",
+  "89cfbc832316",
+  "5f785430a7ae",
+  "1582cd16d69e",
+  "48084588c9eb",
+  "d0e8c3bcdf55",
+  "4b9c8c82bdbe",
+  "7fc2c491d092",
+  "ea5eda12b8be",
+  "2e764afeaaab",
+  "7185a5e1b61a",
+  "485f1b080193",
+  "c523ae55b76b",
+  "50e8c88b19a2",
+  "cdb1584ebd0f",
+  "5c557c18f2ba",
+  "e73a8846200b",
+  "e4492ae9baac",
+  "254c73fa3c9b",
+  "d24b14c786d8",
+  "0df53500c4fe",
+  "68525401aa88",
+  "1ee3bd849e9d",
+  "f38e0d1fef03",
+  "475f67c1b233",
+  "9920225c0bc3",
+  "52272a424948",
+  "e04b2fde3ea3",
+  "421a6dacc4b2",
+  "c4a37689d0d2",
+  "0152bcd4211c",
+  "d2b7e64d61ef",
+  "52697aae2506",
+  "2a7f045ee212",
+  "323e3cad9405",
+  "f3691bbd9042",
+  "df521b5c661a",
+  "8254608e636c",
+  "9931f8094b1c",
+  "3ea649461011",
+  "9c9aba95c567",
+  "ad494fa72dac",
+  "0f8a580c9f2d",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "16a7ae0d6ac3",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "714f66d4158c"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    30,
+    35,
+    38,
+    42,
+    55,
+    61,
+    62,
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14225,
+   "tokens_out": 5966,
+   "cost_usd": 0.0441,
+   "verdict": "Only after the fixes below. Segment 42 omits the distinction between what the data contain and what the measuring tool can detect, and its wording obscures how the reported percentages were adjusted for chance. The other fixes restore the intended test, currency wording, and limits of the evidence.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }

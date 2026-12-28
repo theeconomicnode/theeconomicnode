@@ -349,8 +349,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Coverage:</b> UTC days with a Kraken XBTUSD daily bar (from 2013-09); earlier days are not classified.",
-   "tr": "<b>범위:</b> Kraken XBTUSD 일봉이 있는 UTC 날짜(2013-09부터). 그 이전 날짜는 분류하지 않습니다."
+   "en": "<b>Coverage:</b> UTC days with a Kraken XBTUSD daily bar (October 6, 2013 to December 8, 2026); other days are not classified.",
+   "tr": "<b>범위:</b> Kraken XBTUSD 일봉이 있는 UTC 날짜(2013년 10월 6일부터 2026년 12월 8일까지). 그 밖의 날짜는 분류하지 않습니다."
   },
   {
    "kind": "text",
@@ -939,8 +939,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
-   "tr": "<b>범위:</b> 난이도 기간 16부터 485까지(블록 32,256부터 979,776까지, 2009년 12월 30일부터 2026년 12월 12일까지). 짝수 기간은 확인용, 홀수 기간은 탐색용."
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); even periods confirmatory, odd exploratory.",
+   "tr": "<b>범위:</b> 난이도 기간 16부터 485까지(블록 32,256부터 979,775까지, 2009년 12월 30일부터 2026년 12월 12일까지. 블록 979,776이 마지막 기간을 마감함). 짝수 기간은 확인용, 홀수 기간은 탐색용."
   },
   {
    "kind": "text",
@@ -979,8 +979,8 @@
   },
   {
    "kind": "text",
-   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
-   "tr": "<b>범위:</b> 난이도 기간 16부터 485까지(블록 32,256부터 979,776까지, 2009년 12월 30일부터 2026년 12월 12일까지). 짝수 기간은 확인용, 홀수 기간은 탐색용."
+   "en": "<b>Coverage:</b> Difficulty periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); even periods confirmatory, odd exploratory.",
+   "tr": "<b>범위:</b> 난이도 기간 16부터 485까지(블록 32,256부터 979,775까지, 2009년 12월 30일부터 2026년 12월 12일까지. 블록 979,776이 마지막 기간을 마감함). 짝수 기간은 확인용, 홀수 기간은 탐색용."
   },
   {
    "kind": "text",
@@ -1004,8 +1004,8 @@
   },
   {
    "kind": "text",
-   "en": "<code>six-confirmation-bunching</code> · version 1, December 29, 2026 · percentage points",
-   "tr": "<code>six-confirmation-bunching</code> · 버전 1, 2026년 12월 29일 · 퍼센트포인트"
+   "en": "<code>six-confirmation-bunching</code> · version 1, December 21, 2026 · percentage points",
+   "tr": "<code>six-confirmation-bunching</code> · 버전 1, 2026년 12월 21일 · 퍼센트포인트"
   },
   {
    "kind": "text",
@@ -1169,8 +1169,8 @@
   },
   {
    "kind": "text",
-   "en": "<code>revealed-multisig-share-by-coin-size</code> · version 1, December 29, 2026 · share of spends",
-   "tr": "<code>revealed-multisig-share-by-coin-size</code> · 버전 1, 2026년 12월 29일 · 지출 중 비율"
+   "en": "<code>revealed-multisig-share-by-coin-size</code> · version 1, December 22, 2026 · share of spends",
+   "tr": "<code>revealed-multisig-share-by-coin-size</code> · 버전 1, 2026년 12월 22일 · 지출 중 비율"
   },
   {
    "kind": "text",
@@ -1396,6 +1396,51 @@
    "kind": "text",
    "en": "Used in: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
    "tr": "사용한 연구: <a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [새 비트코인 서명은 작은 코인이 가진 가치보다 더 비쌀까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "Dollar-kept and bitcoin-kept excess of repeated amounts through price swings",
+   "tr": "가격 변동을 거치며 반복 금액이 달러 가치를 유지한 초과분과 비트코인 수량을 유지한 초과분"
+  },
+  {
+   "kind": "text",
+   "en": "<code>recurring-amount-dollar-excess</code> · version 1, December 28, 2026 · percentage points of move pairs (per 100 swings)",
+   "tr": "<code>recurring-amount-dollar-excess</code> · 버전 1, 2026년 12월 28일 · 변동 쌍에 대한 퍼센트포인트(변동 100회당)"
+  },
+  {
+   "kind": "text",
+   "en": "For recurring receiving-script series (4 to 500 counted outputs above 1,000 sats, at least seven days apart by a rolling rule, whose sats amounts barely move when the price is calm: median absolute log change at most 0.02 over at least two pairs with a price change under 5%), take consecutive pairs of counted outputs whose daily-close BTC/USD price rose by 20% or more or fell by 16.67% or more between them (|Δlog p| ≥ log 1.2). Bitcoin side: the share of such pairs whose sats amount stayed within 0.5%; dollar side: of the rest, the share whose USD value stayed within 2%. Each share minus the mean of the same share when the price changes are shuffled among pairs in the same stratum of calendar year, series age, gap and move bucket (all moves of this size share one bucket; the chance level; 100 permutations), in percentage points of move pairs.",
+   "tr": "같은 수신 스크립트가 되풀이해 받은 계열(1,000 sats를 넘는 집계된 출력 4~500개가 이동 규칙에 따라 적어도 이레씩 떨어져 있고, 가격이 잔잔할 때 sats 금액이 거의 움직이지 않는 계열: 가격 변화가 5% 미만인 쌍 둘 이상에서 절대 로그 변화의 중앙값이 0.02 이하)에서, 연이은 두 집계 출력 사이에 일별 종가 기준 BTC/USD 가격이 20% 이상 오르거나 16.67% 이상 내린 쌍을 고릅니다(|Δlog p| ≥ log 1.2). 비트코인 쪽은 이런 쌍 가운데 sats 금액이 0.5% 이내로 유지된 비율이고, 달러 쪽은 나머지 쌍 가운데 달러 가치가 2% 이내로 유지된 비율입니다. 각 비율에서, 달력 연도·계열 나이·간격·변동 구간이 같은 층의 쌍끼리 가격 변화를 무작위로 섞었을 때 나오는 같은 비율의 평균을 뺍니다(이 크기의 변동은 모두 한 구간에 들어갑니다. 이것이 우연 수준이며 순열은 100회입니다). 변동 쌍에 대한 퍼센트포인트로 나타냅니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Formula:</b> share(|ΔUSD| ≤ 2%) − mean_perm share(|ΔUSD| ≤ 2%); share(|Δsats| ≤ 0.5%) − mean_perm share(|Δsats| ≤ 0.5%), over pairs with |Δlog price| ≥ log 1.2 (sats band checked first)",
+   "tr": "<b>공식:</b> 비율(|ΔUSD| ≤ 2%) − 순열 평균 비율(|ΔUSD| ≤ 2%); 비율(|Δsats| ≤ 0.5%) − 순열 평균 비율(|Δsats| ≤ 0.5%), |Δlog 가격| ≥ log 1.2인 쌍 대상(sats 범위를 먼저 확인)"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Denominator:</b> move pairs of consecutive counted outputs in recurring series with a daily-close price rise of 20% or more or fall of 16.67% or more",
+   "tr": "<b>분모:</b> 반복 계열에서 연이은 두 집계 출력으로 이루어진 변동 쌍 가운데 일별 종가가 20% 이상 오르거나 16.67% 이상 내린 쌍"
+  },
+  {
+   "kind": "text",
+   "en": "<b>Coverage:</b> Held-out half of receiving scripts (odd first byte of the script&#x27;s SHA-256), blocks 1 to 980,300 (2011 to December 15, 2026), in four periods: 2011–15, 2016–20, 2021–23, 2024–26.",
+   "tr": "<b>범위:</b> 수신 스크립트 중 따로 남겨 둔 절반(스크립트 SHA-256의 첫 바이트가 홀수), 블록 1부터 980,300까지(2011년부터 2026년 12월 15일까지), 네 기간: 2011~15년, 2016~20년, 2021~23년, 2024~26년."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Limitations:</b> Receiving scripts are not people: a script can belong to an exchange, a service or an automatic system. Keeping a dollar value does not show dollar thinking, and the bitcoin side includes amounts nothing changed.",
+   "tr": "<b>한계:</b> 수신 스크립트는 사람이 아닙니다. 스크립트는 거래소, 서비스 또는 자동 시스템의 것일 수 있습니다. 달러 가치가 유지되었다고 해서 달러로 생각한다는 뜻은 아니며, 비트코인 쪽에는 아무것도 바꾸지 않은 금액이 포함됩니다."
+  },
+  {
+   "kind": "text",
+   "en": "<b>Introduced by:</b> <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "<b>도입한 연구:</b> <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [한 주소가 비트코인을 두 번 받을 때, 달러 가치는 일치할까요?]"
+  },
+  {
+   "kind": "text",
+   "en": "Used in: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a>",
+   "tr": "사용한 연구: <a href=\"/research/repeated-bitcoin-amounts-keep-their-dollar-value-more-often/\">An address gets bitcoin twice: do the dollar values match?</a> [한 주소가 비트코인을 두 번 받을 때, 달러 가치는 일치할까요?]"
   }
  ]
 }

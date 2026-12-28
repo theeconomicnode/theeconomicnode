@@ -26,3 +26,18 @@ Only after the fixes below. The translation needs to distinguish slower block pr
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publish as a labelled translation only after the fixes below.
+
+- **F8** (major, segment 13): “Se pruebe esto” can sound like trying something out rather than checking the reported pattern, and “otro recorte de los datos” can suggest cutting data out rather than examining a different selection.  
+  Proposed fix: ¿Quiere que se compruebe si este patrón se observa en otro periodo o con otra selección de los datos?
+- **F9** (major, segment 14): “Sobre la cadena de bloques pública de Bitcoin” presents the blockchain as the subject of the analyses rather than as their data source.  
+  Proposed fix: Hacemos análisis de una sola pregunta con datos de la cadena de bloques pública de Bitcoin.
+- **F10** (major, segment 14): “Con una nota breve del método, los datos y el código” does not explicitly say that these materials are delivered with the analysis, and “nota breve del método” misses the fixed term “nota metodológica”.  
+  Proposed fix: Un análisis enfocado aborda una sola pregunta con un único método que se indica explícitamente. Se entrega con una nota metodológica breve, los datos y el código.
+- **F11** (major, segment 15): “Vea los tamaños” does not tell readers what varies in size. Here “sizes” refers to the different scopes of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Consulte las opciones de alcance y los ejemplos de preguntas</a>
