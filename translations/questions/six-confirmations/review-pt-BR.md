@@ -28,3 +28,39 @@ Only after the fixes below. The description weakens the study’s main limitatio
 ## Could not verify
 
 - Segment 2’s English description is cut off after “than just before o”. Segment 8 supplies the full comparison, but the exact continuation of the description cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description loses the approximation around one hour and overstates how much the pattern faded. The service copy also needs to clarify what the analyses use, what clients receive, and what the link leads to.
+
+- **F9** (critical, segment 2): “uma hora” drops “about,” making the timing sound exact.  
+  Proposed fix: cerca de uma hora (seis a sete blocos)
+- **F10** (critical, segment 2): “quase tudo sumiu” says almost all of something vanished, which is stronger than “mostly faded” and leaves unclear that what faded was the difference in coin counts.  
+  Proposed fix: ; essa diferença depois diminuiu em grande parte.
+- **F11** (major, segment 2): In the standalone description, “foram gastas” can be read as purchases. The count is of coins moved on the blockchain, not necessarily used in payments.  
+  Proposed fix: foram gastas (ou seja, movimentadas na blockchain, não necessariamente em pagamentos)
+- **F12** (major, segment 14): “sobre a blockchain pública do Bitcoin” makes the blockchain the subject of the analyses; the English says the analyses use the public blockchain.  
+  Proposed fix: Fazemos análises de uma única pergunta com dados da blockchain pública do Bitcoin.
+- **F13** (major, segment 14): “uma nota curta sobre o método, os dados e o código” can read as a note about all three. The English lists the methods note, data, and code as separate deliverables.  
+  Proposed fix: Uma análise focada trata de uma única pergunta, segue um único método explicitado e é entregue com uma breve nota metodológica, além dos dados e do código.
+- **F14** (major, segment 15): “os tamanhos” does not tell readers that the link shows the available scopes of commissioned analyses; it reads like a reference to physical sizes.  
+  Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description turns an approximate interval into an exact one and overstates how much of the difference disappeared. The wording also needs to distinguish coins moved on the blockchain from payments and a decline in the measured difference from coins disappearing.
+
+- **F15** (critical, segment 2): “Uma hora” drops “about” and makes the interval sound exact.  
+  Proposed fix: cerca de uma hora (seis a sete blocos)
+- **F16** (critical, segment 2): “Quase todo o extra sumiu” overstates “most” as “almost all” and can sound as though the coins themselves disappeared.  
+  Proposed fix: Anos depois, a maior parte dessa diferença na contagem havia desaparecido.
+- **F17** (major, segment 2): In the standalone description, “moedas de bitcoin foram gastas” omits the first-use glosses. A reader could take this to mean whole bitcoins used to make purchases rather than separate pieces of bitcoin moved on the blockchain.  
+  Proposed fix: mais moedas de bitcoin (porções separadas de bitcoin, de qualquer tamanho) foram gastas (isto é, movidas na blockchain, não necessariamente em pagamentos)
+- **F18** (major, segment 8): “Desse extra havia desaparecido” does not make clear that what mostly disappeared was the difference in the number of coins spent, not the coins themselves.  
+  Proposed fix: Já no período de 2022 a 2025, a maior parte dessa diferença na contagem havia desaparecido.
+- **F19** (major, segment 15): “Opções de escopo” can be read as choices about what an analysis will cover, rather than the sizes of commissioned analyses on offer. The English distinguishes those sizes from the final scope agreed in writing.  
+  Proposed fix: <a href="/work-with-us/">Veja os portes de análise e exemplos de perguntas</a>

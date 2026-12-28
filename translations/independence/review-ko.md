@@ -46,3 +46,16 @@ Only after the fixes below. The Korean changes or obscures several policy safegu
 ## Could not verify
 
 - Segment 16: The linked page was not supplied, so the specific engagement sizes referred to by “sizes” could not be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [16, 17, 28, 34, 37] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Korean blurs who the sponsorship section is about, what is agreed before advisory work begins, and what the project promises not to disclose.
+
+- **F18** (major, segment 17): “후원과 연구비 지원” reads as two forms of financial support. “Sponsors” refers to the people or organizations providing support, not to sponsorship itself.  
+  Proposed fix: 후원자와 연구비 지원
+- **F19** (major, segment 28): “이해상충은 작업을 시작하기 전에 합의합니다” can read as saying the parties agree to the conflicts themselves, rather than agreeing on matters relating to conflicts of interest before work begins.  
+  Proposed fix: 작업을 시작하기 전에 업무 범위, 비밀 유지 조건, 이해상충 관련 사항을 합의합니다.
+- **F20** (critical, segment 37): “누구의 비공개 주소도 식별하지 않습니다” frames the promise as not identifying addresses designated private. In context, the English promises not to publicly identify anyone’s previously unpublished addresses, just as it promises not to identify private individuals or private companies.  
+  Proposed fix: 개인의 신원이나 비상장 기업의 이름은 어떤 경우에도 밝히지 않으며, 누구의 주소든 이전에 공개된 적이 없다면 밝히지 않습니다.

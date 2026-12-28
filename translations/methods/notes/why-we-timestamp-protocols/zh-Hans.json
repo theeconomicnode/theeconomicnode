@@ -5,7 +5,7 @@
   {
    "kind": "title",
    "en": "Why do we fix our tests before we see the results?",
-   "tr": "为什么我们要在看到结果之前确定检验？"
+   "tr": "为什么我们要在看到结果之前就定好怎么检验？"
   },
   {
    "kind": "description",
@@ -95,7 +95,7 @@
   {
    "kind": "text",
    "en": "Anything seen while exploring is treated as a candidate observation, not a finding. The confirming run happens once, under the written protocol. Ideally it uses data nobody has examined. In our first studies it used data we had already explored, which makes it a pre-specified check rather than a held-out confirmation. Some later studies used data held out of the exploring. Each study says which kind of data it used.",
-   "tr": "探索过程中看到的任何现象都被视为候选观察，而不是发现。用于确认结果的检验按书面方案执行，且只执行一轮。理想情况下，这一轮检验使用此前无人查看过的数据。在我们最初的研究中，它使用的是我们已经探索过的数据，因此它是预先设定的检验，而不是使用留出数据的确认。后来的一些研究使用了未用于探索的留出数据。每项研究都会说明它使用的是哪一种数据。"
+   "tr": "探索过程中看到的任何现象都被视为候选观察，而不是发现。确认检验按书面方案执行，且只执行一次。理想情况下，这次检验使用此前无人查看过的数据。在我们最初的研究中，它使用的是我们已经探索过的数据，因此它是预先设定的检验，而不是使用留出数据的确认。后来的一些研究使用了未用于探索的留出数据。每项研究都会说明它使用的是哪一种数据。"
   },
   {
    "kind": "text",
@@ -120,7 +120,7 @@
   {
    "kind": "text",
    "en": "<b>Proof.</b> A small proof file (<code>.ots</code>) records the path from our hash to that transaction. Once the transaction is in a block, the proof file is updated with the path to that block, and the proof is complete.",
-   "tr": "<b>证明。</b>一个体积较小的证明文件（<code>.ots</code>）记录了从我们的哈希到那笔交易的路径。交易一旦进入区块，证明文件就会更新为通往该区块的路径，证明也就完整了。"
+   "tr": "<b>证明。</b>一个体积较小的证明文件（<code>.ots</code>）记录了从我们的哈希到那笔交易的路径。交易一旦进入区块，就会把通往该区块的路径补充到证明文件中，证明也就完整了。"
   },
   {
    "kind": "text",
@@ -190,12 +190,12 @@
   {
    "kind": "text",
    "en": "<b>Now open to checking:</b> every published study includes its protocol, the proof file and a statement of whether the protocol was followed exactly, listing any deviation, so anyone can check them against Bitcoin. The first, <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, was published on December 10, 2026 with its confirmation protocol, its amendment and both proof files. See <a href=\"/methods/\">how our methods work</a> for the full path every study takes.",
-   "tr": "<b>现已可供核查：</b>每项已发表的研究都附有其方案、证明文件，以及一份关于方案是否被严格遵循、列出任何偏差的说明，任何人都可以对照比特币进行核查。第一项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]于2026年12月10日发表，附有确认方案、修订及两份证明文件。每项研究的完整流程见<a href=\"/methods/\">我们的方法如何运作</a>。"
+   "tr": "<b>现已可供核查：</b>每项已发表的研究都附有方案、证明文件和一份说明。说明会交代方案是否得到严格遵循，并列出所有偏差（如有），以便任何人对照比特币账本核查这些材料。第一项研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]于2026年12月10日发表，附有确认方案、修订及两份证明文件。每项研究的完整流程见<a href=\"/methods/\">我们的方法如何运作</a>。"
   },
   {
    "kind": "text",
    "en": "<b>Update, December 13, 2026:</b> our second study, <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a>, did not meet this standard. Its protocol was frozen by a dated commit in our internal record ten seconds before the run, but the timestamp could not be made at that moment, so its Bitcoin timestamp was made after the run. That proof shows only that the protocol existed by that later date. Several other protocols frozen since December 10 were also timestamped only after their run. On December 13 we added every protocol we had frozen by then to our public protocol ledger, with its real dates and whether its timestamp came before or after the run; no date was changed. From that day, new protocols are timestamped automatically, and a run cannot start until the protocol's timestamp is confirmed in a Bitcoin block. Each study states which kind of evidence it has.",
-   "tr": "<b>2026年12月13日更新：</b>我们的第二项研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [比特币的花费比以前更多还是更少？]没有达到这一标准。在该轮检验开始前十秒，我们通过内部记录中一次注明日期的提交冻结了该方案。但当时无法加盖时间戳，因此该方案是在该轮检验结束后才在比特币上加盖时间戳的。这份证明只能说明，该方案最迟在那个较晚的日期就已存在。自12月10日以来冻结的其他几份方案，同样是在执行检验之后才加盖时间戳。12月13日，我们把截至当时冻结过的每一份方案都列入了公开的方案账本，写明其真实日期，以及时间戳是在执行检验之前还是之后加盖的；没有更改任何日期。从那天起，新方案会自动加盖时间戳，而且在方案的时间戳于比特币区块中得到确认之前，不能开始执行检验。每项研究都会说明自己具有哪种证据。"
+   "tr": "<b>2026年12月13日更新：</b>我们的第二项研究 <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be?</a> [比特币的花费（即在比特币账本上转移，不一定是支付）比以前多了，还是少了？]没有达到这一标准。在该轮检验开始前十秒，我们通过内部记录中一次注明日期的提交冻结了该方案。但当时无法加盖时间戳，因此该方案是在该轮检验结束后才在比特币上加盖时间戳的。这份证明只能说明，该方案最迟在那个较晚的日期就已存在。自12月10日以来冻结的其他几份方案，同样是在执行检验之后才加盖时间戳。12月13日，我们把截至当时冻结过的每一份方案都列入了公开的方案账本，写明其真实日期，以及时间戳是在执行检验之前还是之后加盖的；没有更改任何日期。从那天起，新方案会自动加盖时间戳，而且在方案的时间戳于比特币区块中得到确认之前，不能开始执行检验。每项研究都会说明自己具有哪种证据。"
   },
   {
    "kind": "text",
@@ -300,7 +300,7 @@
   {
    "kind": "text",
    "en": "The Economic Node (2026). Why do we fix our tests before we see the results?. Methods note. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/",
-   "tr": "The Economic Node (2026). 为什么我们要在看到结果之前确定检验？. 方法说明. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+   "tr": "The Economic Node (2026). Why do we fix our tests before we see the results? [为什么我们要在看到结果之前就定好怎么检验？]. 方法说明. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
   }
  ]
 }

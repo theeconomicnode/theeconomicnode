@@ -50,3 +50,28 @@ Only after the fixes below. The Hindi needs to preserve the hypothetical nature 
 ## Could not verify
 
 - The supplied segments do not show whether “why we timestamp our tests” in segment 17 is the linked page’s formal title or descriptive link text.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 15, 19, 21, 22, 26] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The Hindi needs to distinguish the movement of bitcoin from payment, preserve the conditional definition of a meaningful effect, and make clear what the reported ratios, bounds, and test outcomes refer to.
+
+- **F20** (major, segment 6): In ‘उस मामूली चूक को "पूरी नहीं हुई" के रूप में दर्ज किया गया’, ‘पूरी नहीं हुई’ appears to refer to the near miss itself. It was the 50% criterion that was not met.  
+  Proposed fix: नतीजा कसौटी से थोड़ा नीचे रहा, इसलिए दर्ज किया गया कि कसौटी पूरी नहीं हुई।
+- **F21** (major, segment 9): The construction ‘डेटा का "कोई अंतर नहीं" से मेल बिठाना’ makes the data sound like the agent doing the reconciling and leaves the no-difference assumption as a fragment. The point is that the observed data are hard to reconcile with the assumption that the two groups do not differ.  
+  Proposed fix: इससे बस इतना पता चलता है कि डेटा को इस मान्यता से मिलाना कठिन है कि दोनों समूहों के बीच कोई अंतर नहीं है।
+- **F22** (critical, segment 15): ‘नहीं बदलता’ states the consequence as a plain assertion. The English defines the threshold by what would not change if the effect were below it, regardless of statistical strength.  
+  Proposed fix: <b>आर्थिक रूप से सार्थक सबसे छोटा प्रभाव।</b> अगर प्रभाव इससे छोटा होता, तो परिणाम से यह नहीं बदलता कि पाठक को व्यवहार का वर्णन कैसे करना चाहिए, चाहे परिणाम सांख्यिकीय रूप से कितना भी मज़बूत हो। इसे शोध-प्रश्न के आधार पर चुना जाता है, डेटा के आधार पर नहीं।
+- **F23** (major, segment 19): The bracketed title renders ‘move faster’ as ‘ज़्यादा तेज़ी से खर्च होते हैं’. Without a gloss, this can read as spending on purchases; the English title says that the coins move faster.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bitcoin पर बड़े सिक्के ज़्यादा तेज़ी से आगे भेजे जाते हैं, पर अंतर घटा है]
+- **F24** (major, segment 19): In ‘अलग-अलग आकार के सिक्कों में मौजूद bitcoin कितनी तेज़ी से खर्च होता है’, neither ‘सिक्कों’ nor ‘खर्च होता है’ is explained. A Hindi reader can take these to mean whole bitcoins and payments, rather than separate pieces of bitcoin of any size and movement on the chain.  
+  Proposed fix: पूछता है कि अलग-अलग आकार के सिक्कों (यानी बिटकॉइन के अलग-अलग टुकड़ों) में मौजूद बिटकॉइन कितनी तेज़ी से खर्च होता है (यानी चेन पर आगे भेजा जाता है, ज़रूरी नहीं कि भुगतान के तौर पर), और क्या यह दर इन तीन अवधियों के बीच बदली: 2014–19, 2020–22 और 2023–25।
+- **F25** (critical, segment 21): ‘सबसे बड़े और सबसे छोटे आकार वाले सिक्कों के बीच का फ़िट किया गया अनुपात’ can be read as the ratio of the coin sizes themselves. The values 54, 38 and 6.5 refer to the fitted ratio of spending rates for those size groups.  
+  Proposed fix: सबसे बड़े और सबसे छोटे आकार वाले सिक्कों के खर्च होने की दरों का मॉडल से निकाला गया अनुपात 2014–19 में लगभग 54, 2020–22 में 38 और 2023–25 में 6.5 था।
+- **F26** (major, segment 21): ‘अंतराल के निचले सिरे पर परखा गया’ does not clearly say that the lower endpoint was used to judge whether the twofold criterion was met.  
+  Proposed fix: परीक्षण ने पूछा कि क्या सबसे ऊँचे और सबसे कम अनुपात वाली अवधियों के बीच कम से कम 2 गुना का अंतर था। इसका फ़ैसला अंतराल के निचले सिरे के आधार पर किया गया।
+- **F27** (critical, segment 22): ‘टर्नओवर अधिकतम 47.2% घटा’ drops the link to excluding the very largest coins. It can read as an observed fall in turnover over time, rather than the reduction obtained when those coins were excluded.  
+  Proposed fix: उन सबसे बड़े सिक्कों को हटाने पर टर्नओवर में अधिकतम 47.2% की कमी आई।
+- **F28** (major, segment 26): ‘महीनों की पुनर्प्रतिचयन’ obscures that months are the units being resampled, and ‘नमूना लेने से पैदा हुई अनिश्चितता नहीं’ leaves the key limitation dangling. The intervals describe sensitivity to particular months, not sampling uncertainty.  
+  Proposed fix: इसके अंतराल महीनों का पुनर्प्रतिचयन (resampling) करके निकाले जाते हैं। वे बताते हैं कि कोई आँकड़ा खास महीनों पर कितना निर्भर है; वे नमूना लेने से पैदा हुई अनिश्चितता नहीं बताते।

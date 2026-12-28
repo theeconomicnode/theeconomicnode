@@ -46,3 +46,34 @@ Only after the fixes below. The Indonesian version changes the scope of several 
 ## Could not verify
 
 - The linked Work With Us page was not supplied, so the exact options referred to by “sizes” and any existing Indonesian rendering of that page title could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 7, 8, 13, 15, 16, 21, 27, 28, 32, 34] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to distinguish paying for research from buying an outcome and state more precisely when work stays private and what sponsors and clients can review.
+
+- **F18** (critical, segment 5): “Tidak seorang pun dapat membayar untuk sebuah hasil” reads as a ban on paying for work that produces a result, rather than a ban on buying a desired outcome. The distinction matters because the same paragraph allows paid research.  
+  Proposed fix: <b>Singkatnya:</b> tidak seorang pun dapat membayar untuk mendapatkan hasil yang diinginkannya.
+- **F19** (critical, segment 5): “Secara material bergantung” can be read as financial or physical dependence rather than reliance on the data for a substantive part of the work. “Hasilnya tetap dirahasiakan” also narrows the privacy rule to the result, whereas “it” refers to the paid work.  
+  Proposed fix: Jika pekerjaan itu mengandalkan data nonpublik dari klien untuk bagian yang penting, pekerjaan tersebut tetap dirahasiakan.
+- **F20** (major, segment 7): “Membiayai sebuah penyelidikan” can suggest funding an inquiry into wrongdoing. Here the offer is to fund research into a question.  
+  Proposed fix: Pendana atau klien boleh mengusulkan pertanyaan atau mendanai penelitian.
+- **F21** (critical, segment 13): “Sebuah penyelidikan secara material bergantung” can suggest a formal inquiry and financial or physical dependence. The condition is that the research relies on the client's private data for a substantive part of the work.  
+  Proposed fix: Jika suatu penelitian mengandalkan data nonpublik dari klien untuk bagian yang penting, hasilnya tetap dirahasiakan: hasil itu sama sekali tidak diterbitkan, dan pekerjaan tersebut tidak pernah disajikan sebagai riset yang diterbitkan.
+- **F22** (major, segment 15): “Penugasan konsultasi” translates “advisory engagements” as consulting engagements. Segment 28 distinguishes advisory work from consulting, so this exception should retain the advisory label.  
+  Proposed fix: Penugasan jasa penasihat bersifat terpisah dan dirahasiakan; aturan ini tidak berlaku untuk penugasan tersebut (lihat Konflik kepentingan di bawah).
+- **F23** (major, segment 16): “Ukuran” does not tell readers that the link describes the available scales of commissioned work, and “cara kerja sebuah penugasan” obscures that the link explains how an engagement proceeds.  
+  Proposed fix: Lihat <a href="/work-with-us/">Work With Us</a> [Bekerja sama dengan kami] untuk pilihan skala pekerjaan, contoh pekerjaan, dan penjelasan tentang bagaimana penugasan berlangsung.
+- **F24** (major, segment 21): “Tidak meninjau draf” says sponsors do not review drafts, but does not say they are denied the opportunity to do so. The English states a safeguard, not merely what sponsors do.  
+  Proposed fix: Sponsor tidak diberi kesempatan untuk meninjau draf.
+- **F25** (critical, segment 27): In the dollar comparison, “bukan konflik” drops “material,” making the stronger claim that holding dollars is not a conflict at all. “Pada dirinya sendiri” also obscures that the claim is about ownership alone.  
+  Proposed fix: Kepemilikan bitcoin saja tidak menimbulkan konflik yang material bagi riset tentang Bitcoin. Hal yang sama berlaku bagi kepemilikan dolar dalam riset tentang dolar.
+- **F26** (major, segment 28): “Konfliknya disepakati” can read as agreement to the conflicts themselves rather than agreement on how conflicts of interest will be handled before work starts.  
+  Proposed fix: Ruang lingkup penugasan, ketentuan kerahasiaan, dan penanganan konflik kepentingan disepakati sebelum pekerjaan dimulai.
+- **F27** (major, segment 28): “Diungkapkan di samping studi itu” can suggest a separate disclosure in addition to the study. The English says the disclosure accompanies the study that covers the client's field.  
+  Proposed fix: Jika klien beroperasi di bidang yang dicakup suatu studi, penugasan dengan klien tersebut diungkapkan bersama studi itu.
+- **F28** (critical, segment 28): “Hasil yang diterbitkan menyatakan bahwa itu dibayar” makes “itu” point to the result, suggesting that the outcome was bought. The disclosure is that the work was paid, as segment 11 says explicitly.  
+  Proposed fix: Hasil yang diterbitkan menyatakan bahwa pekerjaan tersebut berbayar dan mencantumkan tanggal penyerahannya.
+- **F29** (major, segment 32): “Permintaan audiens” can be read as direct requests, narrowing the rule about what the audience wants. “Berdasarkan nilai riset” also leaves unclear that the selection is based on the research merit of each proposed question.  
+  Proposed fix: Apa yang diinginkan audiens tidak pernah mengubah metode, putusan, atau kesimpulan. Pembaca dapat mengusulkan pertanyaan; kami memilihnya berdasarkan nilai masing-masing pertanyaan untuk riset.

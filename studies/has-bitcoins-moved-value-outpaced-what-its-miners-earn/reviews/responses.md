@@ -78,9 +78,9 @@ finding (human editor Dec 19 23:27Z).
 8. Bootstrap, 0.3% audit, scaled-sample estimate and forward-check cut-off moved out of layer 1; takeaways kept; dollar
    figures introduced with why, and marked as not a split of the ratio or a price finding; "huge" removed.
 9. Chart: standalone title, subtitle (halving explained), caption naming Bitcoin, measure, period and both series; alt
-   text rewritten with values; "transfers" replaced by "transactions of 10,000+ bitcoin" in legend, table and note.
+   text rewritten with values; the word transfers was replaced in the legend, table and note by a plain description of the largest transactions (10,000 bitcoin or more).
 10. What it means: leads with the economic implication (the issuance schedule alone does not tell how pay and moved
-    value changed relative to each other); one developed security explanation; "What this means for you" no longer
+    value changed relative to each other); one developed security explanation; the what-this-means-for-you section no longer
     repeats it (now says it describes the past and does not forecast fees or pay).
 11. FAQ questions name the ratio and dates; last answer separates archived results from later updates; F17 link
     described as how many blocks pass before newly recorded coins move again.
@@ -115,3 +115,14 @@ pkg/code/rebuild.py.
    rebuild outputs identical to the shared builder). The zero-value check's two tables are in data/. Release metadata
    (study.json with search_title, CITATION.cff, index.html, SHA256SUMS, signature, booking) is written in the release
    pull request after approval and checked by release_check.
+
+## Outside methods review of the reworded texts, Dec 28, 2026 (diff only; `outside-methods-openai-2026-12-28-finding-wording.md`)
+
+The reviewer saw only the changed text fields, not the full package. It confirmed 200.3 ÷ 37.7 = 5.31, so "about five times" is accurate, and found no claim about people, payments, activity or security.
+
+1. Major, `feed_summary` (comparison basis and baseline unnamed). PARTLY ACCEPTED. The feed summary now reads "Compared with what miners (the record-keepers) were paid, about five times as much bitcoin was recorded as moving in 2024–25 as early on." Naming 2013–16 as the baseline was tried and read worse for a newcomer (3 of 6, against 4 of 6 without it), and the typical-day (median) basis and the 2013–16 baseline are stated in the short answer and the at-a-glance box. The cap on read rounds was reached, so the best reading text stays.
+2. Minor, `feed_data_summary`. PARTLY ACCEPTED, same reason: three rewordings read 3 of 6; the version at 4 of 6 stays.
+3. Minor, `finding_sentence`. DECLINED. The sentence reads 5 of 6 for newcomers; the median basis and the 2013–16 baseline are stated in the short answer and at-a-glance box.
+4. Minor, `discovery.sentence`. DECLINED for the same reason (the sentence is the page's finding sentence word for word, as the package check requires).
+5. Major, unchanged title, reader question and study question (framing could suggest moved value itself pulled ahead; era medians do not show a step at a halving). DECLINED for the title and questions, which were not part of this change and passed the Dec 19 and Dec 20 reviews. The page already says the ratio can rise when miners are paid less ("why it matters", "What it doesn't show") and reports the halving test (only 2020 is above the 90th percentile of 110 placebo dates).
+6. Major, unchanged study question and short answer ("change set aside" as heuristic; exclusion as sensitivity check). The Dec 19 review (finding 9) already led to defining the largest output as a stand-in for change, not payments; the 2020–24 exclusion is reported as a check with its 10,000 bitcoin cutoff. The wording of the study question is left as reviewed.

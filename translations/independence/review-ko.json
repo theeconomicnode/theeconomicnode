@@ -148,6 +148,30 @@
    "segment": 37,
    "problem": "“민간 기업” means private-sector companies, including many listed companies. “Private companies” here contrasts with “public companies” and means privately held or unlisted companies. The Korean therefore puts some companies in both the never-identify category and the may-name category.",
    "fix": "개인이나 비상장 기업을 식별하지 않으며, 공개되지 않은 주소는 누구의 것이든 식별하지 않습니다."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“후원과 연구비 지원” reads as two forms of financial support. “Sponsors” refers to the people or organizations providing support, not to sponsorship itself.",
+   "fix": "후원자와 연구비 지원",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“이해상충은 작업을 시작하기 전에 합의합니다” can read as saying the parties agree to the conflicts themselves, rather than agreeing on matters relating to conflicts of interest before work begins.",
+   "fix": "작업을 시작하기 전에 업무 범위, 비밀 유지 조건, 이해상충 관련 사항을 합의합니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“누구의 비공개 주소도 식별하지 않습니다” frames the promise as not identifying addresses designated private. In context, the English promises not to publicly identify anyone’s previously unpublished addresses, just as it promises not to identify private individuals or private companies.",
+   "fix": "개인의 신원이나 비상장 기업의 이름은 어떤 경우에도 밝히지 않으며, 누구의 주소든 이전에 공개된 적이 없다면 밝히지 않습니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -170,7 +194,10 @@
   "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F15": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F17": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F17": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F18": "fixed: segment 17 heading now 후원자와 연구비 지원, so sponsors are the supporters and not the act of sponsoring",
+  "F19": "fixed: segment 28 now says that scope, confidentiality terms and matters relating to conflicts of interest are agreed before work begins",
+  "F20": "fixed: segment 37 now promises not to reveal the identity of individuals or unlisted companies, nor any address not previously published; kept 비상장 as in the site-wide term and did not adopt the suggested sentence order"
  },
  "carried_over": [
   {
@@ -184,13 +211,75 @@
     34,
     37
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "03cef7d817d45798c30325ed512c652e4c5f894c274cd092515615c37778d79c",
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ],
+ "read_segments": [
+  "47650c3e06b1",
+  "a9f8524f8569",
+  "3b43d47ccc27",
+  "8d1973c6d542",
+  "5b5c6ffa45c2",
+  "d0f6b5c71c4d",
+  "ec5762e0beb3",
+  "9abea20f0741",
+  "6637fdb36f5e",
+  "8b05c607ec63",
+  "4f3b9e04ddb2",
+  "684af710f53d",
+  "624557b99673",
+  "0930920f6ec0",
+  "51737e891689",
+  "db048b7bab8c",
+  "97c7c900f61b",
+  "0374f68e338d",
+  "f0430764eeee",
+  "03ec2a8dd635",
+  "4e08cfc6baaa",
+  "e3d2b57a8c82",
+  "821fda86f4d6",
+  "fa9d7abbda42",
+  "17fe3588f226",
+  "95453835fee0",
+  "e84b6582a082",
+  "26cf05db19ca",
+  "c63426ac3c5d",
+  "e736722738b8",
+  "73b0c53a7a9d",
+  "f16712097b85",
+  "4491da97f41b",
+  "b7f9738e4c9d",
+  "490dac91c005",
+  "d3f9c617d83f",
+  "205911799a65"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    16,
+    17,
+    28,
+    34,
+    37
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13162,
+   "tokens_out": 2960,
+   "cost_usd": 0.028,
+   "verdict": "Only after the fixes below. The Korean blurs who the sponsorship section is about, what is agreed before advisory work begins, and what the project promises not to disclose.",
+   "findings": [
+    "F18",
+    "F19",
+    "F20"
+   ]
   }
  ]
 }

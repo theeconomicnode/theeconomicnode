@@ -8,15 +8,15 @@
  "reader_question": "Has the amount of bitcoin moving kept up with what miners are paid, or pulled ahead?",
  "question": "From 2013 to December 17, 2025, how did the typical daily ratio of value moved on Bitcoin (change set aside) to the reward paid to miners differ across the four periods between halvings, did it step up at each halving, and how concentrated was the moved value?",
  "short_answer": "On a typical day in 2024–25, about 200 bitcoin were recorded as moving on Bitcoin for each bitcoin paid to miners, 5.3 times the 2013–16 level of about 38. The rise was not steady: 2020–24 was higher still, about 363, and that high rested on transactions of 10,000 bitcoin or more. The figure compares two recorded totals: it is not a measure of economic activity or of how hard Bitcoin is to attack.",
- "feed_summary": "More bitcoin changes hands now for each bitcoin paid to the record-keepers (the miners): about 5 times as much as early on. It doesn't show Bitcoin is busier or harder to attack.",
- "feed_data_summary": "Free spreadsheets behind our study of how much bitcoin changes hands compared with what Bitcoin pays the computers that keep its record. No sign-up needed.",
- "finding_sentence": "More bitcoin now moves for each bitcoin paid to miners, who add transactions to the record: about 5 times as much as early on.",
+ "feed_summary": "Compared with what miners (the record-keepers) were paid, about five times as much bitcoin was recorded as moving in 2024–25 as early on. It doesn't show Bitcoin is busier or harder to attack.",
+ "feed_data_summary": "Free spreadsheets behind our study of daily bitcoin amounts on the record compared with what miners were paid, the computers that keep that record. No sign-up needed.",
+ "finding_sentence": "More bitcoin was recorded as moving for each bitcoin paid to miners, who add transactions to the record, in 2024–25: about five times as much as early on.",
  "does_not_show": "A figure 5.3 times as high does not mean 5.3 times the economic activity, and it doesn't measure how hard Bitcoin is to attack.",
  "why_it_matters": "Miners' pay from new bitcoin shrinks on a fixed schedule. That schedule alone doesn't say how miners' pay compares with the bitcoin that moves.",
  "for_you": "If you hold or use bitcoin, here is one dated fact about the network you rely on. It describes the past; it does not forecast fees or what miners will be paid. On a typical day in 2024–25, about 200 bitcoin were recorded as moving for each bitcoin paid to miners. In 2013–16 it was about 38.",
  "discovery": {
   "number": "Moved vs paid: about 5×",
-  "sentence": "More bitcoin now moves for each bitcoin paid to miners, who add transactions to the record: about 5 times as much as early on."
+  "sentence": "More bitcoin was recorded as moving for each bitcoin paid to miners, who add transactions to the record, in 2024–25: about five times as much as early on."
  },
  "quote_line": {
   "finding": "On a typical day in 2024–25, about 200 bitcoin were recorded as moving on Bitcoin for each bitcoin paid to miners, 5.3 times the 2013–16 figure of about 38; 2020–24 was higher still.",
@@ -189,6 +189,15 @@
    "brief_sha256": null,
    "cost_usd": null,
    "file": "reviews/fact-check-page-wording-2026-12-22.md"
+  },
+  {
+   "reviewer": "outside methods review of the reworded texts, diff only (OpenAI)",
+   "model": "gpt-6.2-sol",
+   "date": "2027-01-02",
+   "brief_sha256": null,
+   "cost_usd": null,
+   "file": "reviews/outside-methods-openai-2026-12-28-finding-wording.md",
+   "finding_sha256": "eac74cbc404ddb540a9408ecdb56bed942f812d443e223a48a550861ca80252f"
   }
  ],
  "prior_work": [
@@ -436,5 +445,19 @@
   }
  ],
  "search_title": "How much bitcoin moves for each bitcoin miners are paid?",
- "search_description": "On a typical day in 2024–25, about 200 bitcoin moved on Bitcoin for each bitcoin paid to miners, up from about 38 in 2013–16. Not a steady climb."
+ "search_description": "On a typical day in 2024–25, about 200 bitcoin moved on Bitcoin for each bitcoin paid to miners, up from about 38 in 2013–16. Not a steady climb.",
+ "preset_tests": [
+  {
+   "id": "size",
+   "met": true
+  },
+  {
+   "id": "uncertainty",
+   "met": true
+  },
+  {
+   "id": "steady steps",
+   "met": false
+  }
+ ]
 }

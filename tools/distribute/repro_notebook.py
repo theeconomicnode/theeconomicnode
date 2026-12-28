@@ -24,13 +24,26 @@ REPO = 'theeconomicnode/theeconomicnode'
 COLAB_PILOT = {'does-anyone-price-in-bitcoin'}   # founder decision, December 10, 2026: Colab link as a pilot on #1
 
 
+def repo_data_file(root, slug):
+    """A published table to open in the notebook when the study has no plain CSV on the data API (the confirmation-run
+    studies keep gzipped CSVs, or a CSV in a subfolder; a study with JSON only still has no notebook): the first gzipped CSV or CSV in data/, else the first CSV in outputs/. None if none."""
+    d = os.path.join(root, 'studies', slug)
+    for folder in ('data', 'outputs'):
+        found = []
+        for dp, _, files in os.walk(os.path.join(d, folder)):
+            found += [os.path.relpath(os.path.join(dp, f), d) for f in files if f.endswith(('.csv', '.csv.gz'))]
+        if found:
+            return sorted(found, key=lambda f: (f.count('/'), f))[0]
+    return None
+
+
 def published(root=ROOT):
     reg = json.load(open(os.path.join(root, 'studies.json'), encoding='utf-8'))
     out = []
     for s in reg['studies']:
         d = os.path.join(root, 'studies', s['slug'])
         if s.get('published') and os.path.isfile(os.path.join(d, 'code', 'rebuild.py')) and os.path.isdir(os.path.join(d, 'data')) \
-                and any(f.endswith('.csv') for f in os.listdir(os.path.join(d, 'data'))):
+                and (any(f.endswith('.csv') for f in os.listdir(os.path.join(d, 'data'))) or repo_data_file(root, s['slug'])):
             out.append(s)
     return out
 
@@ -55,6 +68,8 @@ def build(root, entry):
     csvs = sorted(f for f in os.listdir(os.path.join(root, 'studies', slug, 'data')) if f.endswith('.csv'))
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import reuse   # tools/reuse.py
     csvs = reuse.plain_first(root, slug, csvs)   # the first cell reads csvs[0] with plain pandas: a file with no '#' note lines
+    raw = f'https://raw.githubusercontent.com/{REPO}/main/studies/{slug}/'
+    fallback = None if csvs else repo_data_file(root, slug)   # no plain CSV on the data API: read the repository copy instead
     api = f'{SITE}/data/{slug}/{major}'
     head = [f'# Reproduce: {entry["title"]}', '',
             f'The data and frozen code behind the study [{entry["title"]}]({url}) by The Economic Node (version {sj.get("version")}). '
@@ -68,15 +83,21 @@ def build(root, entry):
         head += ['', f'**What this does not show:** {sj["does_not_show"]}']
     head += ['', 'Data CC0 1.0, code MIT, text CC BY 4.0. The study page has the methods and every limitation.']
     cells = [_md(*head),
-             _md('## 1. Load the published data', '', f'From our static data API ({api}/), the same file as on the study page.'),
-             _code('import pandas as pd', f'df = pd.read_csv("{api}/{csvs[0]}")', 'print(df.shape)', 'df.head()'),
-             _md('## 2. What each column means', '', 'From the study\'s machine-readable data description (datapackage.json).'),
-             _code('import json, urllib.request',
-                   f'pkg = json.load(urllib.request.urlopen("{api}/datapackage.json"))',
-                   'for res in pkg["resources"]:',
-                   '    print(res["name"])',
-                   '    for f in res["schema"]["fields"]:',
-                   '        print(f"  {f[\'name\']} ({f[\'type\']}): {f.get(\'description\', \'\')}")'),
+             *([_md('## 1. Load the published data', '', f'From our static data API ({api}/), the same file as on the study page.'),
+                _code('import pandas as pd', f'df = pd.read_csv("{api}/{csvs[0]}")', 'print(df.shape)', 'df.head()'),
+                _md('## 2. What each column means', '', 'From the study\'s machine-readable data description (datapackage.json).'),
+                _code('import json, urllib.request',
+                      f'pkg = json.load(urllib.request.urlopen("{api}/datapackage.json"))',
+                      'for res in pkg["resources"]:',
+                      '    print(res["name"])',
+                      '    for f in res["schema"]["fields"]:',
+                      '        print(f"  {f[\'name\']} ({f[\'type\']}): {f.get(\'description\', \'\')}")')] if csvs else
+               [_md('## 1. Load the published data', '', 'This study\'s tables are published in its repository folder (the same files as in the study '
+                    f'download), not on the data API. Lines starting with `#` are notes, so the reader skips them.'),
+                _code('import pandas as pd', f'df = pd.read_csv("{raw}{fallback}", comment="#")', 'print(df.shape)', 'df.head()'),
+                *([_md('## 2. What each column means', '', 'The data folder\'s README describes every file and column.'),
+                   _code('import urllib.request', f'print(urllib.request.urlopen("{raw}data/README.md").read().decode())')]
+                  if os.path.isfile(os.path.join(root, 'studies', slug, 'data', 'README.md')) else [])]),
              _md('## 3. Rerun the study\'s own code', '',
                  'Fetches the study folder (data, frozen test script and rebuild script) from the public repository and runs '
                  '`code/rebuild.py`, which writes the published tables and charts. The results should match the study page.'),

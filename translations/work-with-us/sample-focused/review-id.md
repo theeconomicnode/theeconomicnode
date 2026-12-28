@@ -1,0 +1,80 @@
+# Translation review: /id/work-with-us/sample-focused/
+
+Outside AI review, not peer review. Round 1 of at most 1. Reviewer gpt-6.2-sol (OpenAI), 2026-12-28; brief sha256 `e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637`; translation sha256 `12cefee5eda05898de44320376dcb2e19ef23d63ddde69070dfe405e07382ac4`; 16029 tokens in, 10954 out; about $0.07.
+
+## Verdict
+
+Only after the fixes below. The current translation reverses the direction of the clock allowance, blurs the distinction between slower mining and later recorded times, and weakens several disclosures about the evidence and how it was tested.
+
+## Findings
+
+- **F1** (major, segment 1): In the standalone title, “penyesuaian kesulitan” gives no clear indication of what difficulty is being adjusted and loses the sense of a reset.  
+  Proposed fix: Contoh analisis terfokus: penambang dan penyesuaian ulang tingkat kesulitan penambangan
+- **F2** (major, segment 2): “Buktinya studi kami” omits that the study has been published. “Seberapa banyak” does not clearly ask how large the slowdown is.  
+  Proposed fix: Contoh laporan analisis terfokus: seorang klien bertanya apakah penambang melambat sebelum penyesuaian ulang tingkat kesulitan penambangan, dan seberapa besar perlambatannya. Bukti yang digunakan berasal dari studi yang telah kami terbitkan sendiri.
+- **F3** (major, segment 4): “Pertanyaan riset yang dipesan” sounds as though the client ordered a question rather than commissioned research to answer one.  
+  Proposed fix: Analisis terfokus · Contoh laporan · Contoh pertanyaan yang diteliti atas permintaan klien
+- **F4** (major, segment 5): “Memesan sebuah pertanyaan riset” misstates what the client commissions. The link's “ukuran” can also be read as physical dimensions rather than the sizes of research engagements on offer.  
+  Proposed fix: Contoh laporan analisis terfokus dari The Economic Node. Laporan ini memperlihatkan apa yang diterima klien ketika menugaskan kami untuk meneliti suatu pertanyaan. Klien dan penugasannya fiktif; studi yang mendasari laporan ini dan temuannya nyata. <a href="/work-with-us/">Lihat pilihan skala penugasan dan cara pelaksanaannya</a>.
+- **F5** (major, segment 6): “Pertanyaan yang dipesan klien” says the client ordered the question itself.  
+  Proposed fix: Pertanyaan yang diminta klien untuk diteliti
+- **F6** (major, segment 7): “Seberapa banyak” leaves the quantity unclear; the English asks how much slower mining becomes, not how many miners do it or how often.  
+  Proposed fix: Apakah mereka melakukannya, dan jika ya, seberapa besar perlambatannya?
+- **F7** (major, segment 9): “Klien ilustratif” is an opaque calque in a byline that is meant to disclose that the client is part of the example.  
+  Proposed fix: Disusun oleh The Economic Node untuk klien fiktif dalam contoh ini · Tanggal laporan 24 Desember 2026
+- **F8** (major, segment 10): “Ekstrak data dan sumbernya” narrows the promised sources to the sources of the extracts, whereas the English lists the data extracts and the sources as separate deliverables.  
+  Proposed fix: Laporan untuk klien diserahkan bersama kode, ekstrak data, dan sumber yang digunakan, serta opsi panggilan selama 30 menit.
+- **F9** (critical, segment 13): In “cukup besar untuk berarti secara rata-rata,” the position of “secara rata-rata” makes it qualify what matters rather than the scope of the finding. The finding is about the average slowdown.  
+  Proposed fix: <strong>Secara rata-rata, tidak ada perlambatan yang cukup besar untuk dianggap penting.</strong>
+- **F10** (critical, segment 14): “Waktu tercatat yang lebih lambat” blurs the difference between a slower mining pace and recorded times shifted later. These are two separate results.  
+  Proposed fix: Secara rata-rata di seluruh jaringan, kami tidak menemukan tanda perlambatan ataupun pergeseran waktu yang tercatat dalam blok ke waktu yang lebih akhir yang mencapai ambang yang dianggap penting. Ini tidak menunjukkan bahwa tidak pernah ada penambang atau kelompok yang melakukannya.
+- **F11** (major, segment 17): “Kode yang dibekukan pada waktu blok” can read as if the code was frozen at those times, rather than rerun using the published times. “Waktu blok” also leaves the input unclear: it was the recorded times, not the time it took to produce each block.  
+  Proposed fix: Dengan menggunakan waktu yang tercatat pada blok, pertanyaan ini dapat dijawab untuk jaringan secara keseluruhan. Catatan waktu itu tidak dapat menunjukkan apa yang dilakukan penambang atau kelompok tertentu. Ketika kode yang telah dibekukan dijalankan ulang dengan memakai waktu tercatat pada blok yang telah dipublikasikan, berkas hasilnya sama persis dengan berkas hasil yang diterbitkan, byte demi byte; rantai blok (blockchain) tidak dibaca secara independen untuk laporan ini.
+- **F12** (critical, segment 18): “Hari terakhir rata-rata berjalan” obscures that 1.6% measures mining pace. “Bertanggal 74 detik lebih lambat” presents the other result as a date or speed rather than a later recorded time. “Kami menetapkan” also loses the prior timing of the thresholds.  
+  Proposed fix: Singkatnya: pertanyaannya adalah apakah penambang melambat bersama-sama tepat sebelum penyesuaian ulang tingkat kesulitan yang dilakukan setiap dua minggu. Insentifnya ada, karena laju penambangan yang lebih lambat selama suatu periode membuat penambangan lebih mudah bagi setiap penambang. Dalam 235 periode yang kami uji, laju penambangan pada hari terakhir rata-rata 1,6% lebih lambat daripada pada lima hari sebelumnya, setelah hasil perbandingan itu dikurangi dengan hasil perbandingan yang sama di tengah periode. Untuk blok terakhir tiap periode, waktu yang tercatat bergeser 74 detik lebih akhir daripada perkiraan berdasarkan selang waktu ke blok sebelum dan sesudahnya, setelah selisih itu dikurangi dengan rata-rata selisih yang dihitung dengan cara yang sama untuk blok-blok lain dalam periode tersebut. Sebelumnya kami telah menetapkan 5% dan 600 detik sebagai ambang efek terkecil yang dianggap penting.
+- **F13** (critical, segment 19): In the alt text, “74 detik lebih lambat” reads as another slowdown rather than a shift to a later recorded time. “Laju hari terakhir” also fails to name what is moving more slowly when the text is read on its own.  
+  Proposed fix: Dua hasil dibandingkan dengan ambang efek yang ditetapkan sebelumnya. Laju penambangan pada hari terakhir: 1,6% lebih lambat, dengan interval −0,7% sampai +3,9%, dibandingkan dengan ambang 5%. Waktu yang tercatat pada blok terakhir: 74 detik lebih akhir, dengan interval 18 sampai 132 detik, dibandingkan dengan ambang 600 detik.
+- **F14** (major, segment 20): “Laju hari terakhir” sounds like the pace of the day itself. The chart label needs to name the pace being compared.  
+  Proposed fix: Laju penambangan pada hari terakhir dibandingkan dengan laju pada lima hari sebelumnya
+- **F15** (major, segment 23): “Waktu tercatat blok terakhir, pergeseran” leaves “pergeseran” dangling, so the chart label does not clearly say that it measures a shift rather than the recorded time itself.  
+  Proposed fix: Pergeseran waktu yang tercatat pada blok terakhir
+- **F16** (critical, segment 24): “74 detik lebih lambat” describes slowness where the value gives a shift to a later recorded time.  
+  Proposed fix: 74 detik lebih akhir (interval 18 sampai 132 detik)
+- **F17** (critical, segment 31): “Waktu tercatat yang lebih lambat” confuses clock time with pace. “Membuat penyesuaian ulang ... lebih mudah” also suggests that the reset procedure would become easier, rather than that the reset would make subsequent mining easier.  
+  Proposed fix: <strong>Pertanyaan.</strong> Apakah blok menjelang akhir setiap periode dua minggu menunjukkan perlambatan laju penambangan atau pergeseran waktu tercatat ke waktu yang lebih akhir yang, jika terjadi, akan membuat penambangan lebih mudah setelah penyesuaian ulang tingkat kesulitan berikutnya? Jika ada, seberapa besar perlambatan atau pergeseran waktunya? Yang diuji adalah rata-rata seluruh jaringan, bukan perilaku penambang tertentu.
+- **F18** (major, segment 33): “Setiap rentang dua minggu yang berselang-seling” does not clearly say that the sampling skips one eligible period between selected periods.  
+  Proposed fix: <strong>Periode.</strong> Desember 2009 sampai akhir November 2026, dengan mengambil satu periode dua minggu, melewati periode berikutnya, dan seterusnya (235 dari 470 periode yang memenuhi syarat).
+- **F19** (major, segment 34): “Dikurangi perbandingan yang sama” does not clearly identify what is subtracted from what. “Selang menuju blok terakhir dan selang keluar darinya” obscures the endpoints of the two time gaps used in the calculation.  
+  Proposed fix: <strong>Ukuran.</strong> Perbandingan laju penambangan pada hari terakhir (satu hari dihitung sebagai 144 blok) dengan tren laju pada lima hari sebelumnya, setelah hasil perbandingan itu dikurangi dengan hasil perbandingan yang sama di tengah periode; serta pergeseran waktu yang tercatat pada blok terakhir, dalam detik, berdasarkan selang antarblok. Pergeseran itu dihitung sebagai separuh selisih antara selang waktu dari blok sebelumnya ke blok terakhir dan selang waktu dari blok terakhir ke blok berikutnya, lalu dikurangi dengan rata-rata besaran yang sama untuk blok-blok lain dalam periode tersebut.
+- **F20** (critical, segment 36): In “efek terkecil yang akan berarti sebelum data yang diuji dijalankan,” the timing clause can attach to when the effects would matter. The English says that the tests and thresholds were fixed before the tests were run on the data.  
+  Proposed fix: <strong>Membaca protokol yang dibekukan</strong>, yang menetapkan pengujian dan ambang efek terkecil yang dianggap penting sebelum pengujian dijalankan pada data tersebut: laju penambangan 5% lebih lambat pada hari terakhir, atau pergeseran 600 detik pada waktu yang tercatat pada blok terakhir.
+- **F21** (critical, segment 37): “Dua-duanya kolom yang dipakai pengujian” says both columns were used but drops “only,” which rules out the use of any other columns.  
+  Proposed fix: <strong>Memeriksa paket data.</strong> Paket ini memuat tinggi blok dan waktu yang tercatat pada header blok, yang dibaca dari node kami sendiri. Hanya dua kolom itu yang digunakan dalam pengujian.
+- **F22** (major, segment 40): “Memeriksa kata-kata ... terhadap angkanya” reads like a literal check of individual words. The check was whether the wording of the published result matched the numbers.  
+  Proposed fix: <strong>Memeriksa rumusan</strong> hasil yang diterbitkan dengan mencocokkannya dengan angka-angkanya.
+- **F23** (critical, segment 42): “Hari terakhir berjalan 1,6% lebih lambat” makes the day itself the thing that slows. “Dikurangi perbandingan yang sama” leaves it unclear that the middle-of-period comparison is subtracted from the last-day comparison.  
+  Proposed fix: <strong>Tidak ada perlambatan yang cukup besar untuk dianggap penting.</strong> Laju penambangan pada hari terakhir 1,6% lebih lambat daripada pada lima hari sebelumnya, setelah hasil perbandingan itu dikurangi dengan hasil perbandingan yang sama di tengah periode. Intervalnya dari −0,7% sampai +3,9%. Angka 5% yang kami tetapkan sebelumnya berada di luar interval itu.
+- **F24** (critical, segment 43): “Dorongan pada waktu tercatat” does not clearly identify a measurable time shift, and “bertanggal ... lebih lambat” obscures that 74 seconds is the average shift to a later recorded time, not a slowdown.  
+  Proposed fix: <strong>Tidak ada pergeseran waktu tercatat yang cukup besar untuk dianggap penting.</strong> Berdasarkan selang waktu ke blok sebelum dan sesudahnya, waktu yang tercatat pada blok terakhir suatu periode rata-rata 74 detik lebih akhir daripada yang diperkirakan, setelah selisih itu dikurangi dengan rata-rata selisih yang dihitung dengan cara yang sama untuk blok-blok lain dalam periode tersebut. Intervalnya dari 18 sampai 132 detik. Angka 600 detik yang kami tetapkan berada jauh di luar interval itu.
+- **F25** (major, segment 44): “Menurut tahun” implies a separate result for each year, while the table shows results for groups of years.  
+  Proposed fix: Pergeseran waktu yang tercatat pada blok terakhir setiap periode, menurut kelompok tahun (detik)
+- **F26** (critical, segment 53): “Kami tidak menguji kelompok itu sendiri” can mean the authors did not perform the test themselves. The limitation is that the group of years was not tested separately.  
+  Proposed fix: Kami tidak menguji kelompok tahun itu secara terpisah, sehingga angka tersebut tidak memiliki interval dan bukan temuan.
+- **F27** (critical, segment 54): “Condong lebih lambat 74 detik” casts the result as slowness and obscures the contrast between later recorded times in one half and earlier recorded times in the other. Bare “pool” also leaves the alternative explanation unclear.  
+  Proposed fix: <strong>Pergeseran kecil itu bukan temuan tentang niat.</strong> Pada separuh data yang diuji, waktu tercatat cenderung lebih akhir, dengan selisih 74 detik; pada separuh lainnya, waktu tercatat cenderung lebih awal. Perangkat lunak penambangan atau praktik yang lazim di pool penambangan pada akhir suatu periode bisa saja menghasilkan pergeseran kecil tanpa ada yang mengubah setelan jam.
+- **F28** (major, segment 57): “Kedua pengujian menghasilkan ‘disingkirkan’” leaves it unclear whether the tests, the results, or the threshold-sized effects were discarded. The English rules out effects of the pre-set sizes, not all effects.  
+  Proposed fix: Kedua pengujian memberikan hasil “dikesampingkan” untuk efek sebesar ambang yang ditetapkan: efeknya lebih kecil daripada ambang yang kami anggap penting.
+- **F29** (critical, segment 62): “Dua jam lebih awal” reverses the direction: a block can be dated up to about two hours ahead of the network clock, not behind it.  
+  Proposed fix: Waktu yang tepat. Waktu suatu blok dapat diatur hingga sekitar dua jam lebih maju daripada waktu pada jam jaringan, dan kesalahan pada awal dan akhir satu hari belum tentu saling meniadakan.
+- **F30** (critical, segment 63): “Yang akan mengujinya lebih lanjut” reads as a statement about what will be done. The heading introduces a possible follow-up test, not a plan or commitment.  
+  Proposed fix: 7. Pengujian lanjutan yang bisa dilakukan
+- **F31** (major, segment 64): “Ditetapkan sebelumnya” can read as if this follow-up test has already been specified. “Pola di tingkat pool tetap memerlukan” also fails to mark that the caution would apply if the proposed test found such a pattern.  
+  Proposed fix: Salah satu caranya adalah menetapkan terlebih dahulu pengujian yang mengikuti masing-masing pool penambangan selama periode-periode yang sama. Pengujian itu memerlukan data tentang pool mana yang menambang setiap blok, yang tidak digunakan dalam laporan ini. Satu pool bukan satu penambang, jadi jika ditemukan pola di tingkat pool, pola itu tetap perlu ditafsirkan dengan hati-hati.
+- **F32** (major, segment 68): “Memalsukan tanggal blok” narrows “misdate blocks” to falsifying calendar dates. The limitation concerns incorrect recorded block times, which need not change the calendar date.  
+  Proposed fix: Laporan ini tidak menguji skenario serangan yang diusulkan, yaitu penambang yang menguasai sebagian besar daya komputasi mencatat waktu yang keliru pada blok. Laporan ini juga tidak menguji apakah, jika diterapkan, perubahan aturan yang diusulkan akan menghentikan serangan tersebut.
+- **F33** (major, segment 69): “Apa yang harus diinvestasikan” refers to what assets or money to commit, not what to invest in. It changes the scope of the disclaimer.  
+  Proposed fix: Laporan ini bukan audit, sertifikasi, pemeringkatan, atau saran mengenai pilihan investasi. Laporan ini tidak menjanjikan bahwa sesuatu aman atau benar.
+
+## Could not verify
+
+- Segment 32: “its frozen protocol, code and data” does not unambiguously say whether “frozen” also modifies “data.” The Indonesian wording can be read as applying it to all three.

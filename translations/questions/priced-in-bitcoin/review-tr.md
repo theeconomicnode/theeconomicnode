@@ -26,3 +26,14 @@ Only after the fixes below. The search description must be checked against the c
 ## Could not verify
 
 - Segment 2's English description ends mid-word at “than round fig”. The exact comparison group and any qualification after it cannot be verified from the supplied text.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publish as a labelled translation only after the fixes below. The standalone description should make clear that the limitation concerns the currency in which prices are set, and the offer link should name the analysis options rather than refer to unspecified sizes.
+
+- **F8** (major, segment 2): In the standalone description, “neyle fiyatlandırıldığını” leaves it unclear whether the question is about how a price is set or which currency it is expressed in. The English means the latter.  
+  Proposed fix: Blokzincir, herhangi bir şeyin hangi para birimi cinsinden fiyatlandırıldığını söyleyemez; yalnızca 2025'te 100 doların altındaki tutarlardan zayıf bir ipucu verir.
+- **F9** (major, segment 15): “Boyutlara” reads as a reference to physical dimensions and does not tell Turkish readers that the link lists analyses offered at different scopes.  
+  Proposed fix: <a href="/work-with-us/">Farklı kapsamlardaki analiz seçeneklerine ve örnek sorulara bakın</a>

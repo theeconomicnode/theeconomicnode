@@ -14,3 +14,12 @@ Only after the fix below. The German version should preserve the English source�
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 4, 7, 17] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The podcast description should make clear that the AI-generated voice reads the published text itself.
+
+- **F2** (major, segment 17): “Nach ihrem veröffentlichten Text” can suggest a narration based on the published text rather than a reading of the text itself.  
+  Proposed fix: Eine KI-generierte Stimme liest den veröffentlichten Wortlaut jeder Studie vor. <a href="/podcast/">Über den Podcast</a>.

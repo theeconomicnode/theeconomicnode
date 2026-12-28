@@ -26,3 +26,18 @@ Only after the fixes below. The description misstates what was compared, and the
 ## Could not verify
 
 - Segment 2: The English description ends mid-phrase at “round fig”. Segment 8 supports the proposed comparison with round figures at large bitcoin steps, but the exact missing wording and any further qualification cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 9, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description and limitations heading need to preserve the distinction between a weak hint and a conclusion the data cannot support. Two phrases in the offer also misstate what readers can request or compare.
+
+- **F8** (critical, segment 2): “Tidak dapat menunjukkan mata uang harga” obscures the main limitation: the blockchain cannot reveal which currency was used to set a price. For a standalone description, name Bitcoin and tie the weak hint to the amounts recorded on its blockchain.  
+  Proposed fix: Rantai blok (blockchain) Bitcoin tidak dapat menunjukkan dalam mata uang apa harga ditetapkan; jumlah di bawah 100 dolar AS yang tercatat pada rantai blok itu pada 2025 hanya memberi petunjuk lemah.
+- **F9** (critical, segment 9): “Apa yang tidak ditunjukkan” means what is not shown. The English heading is about what the evidence does not establish, even if it provides a hint.  
+  Proposed fix: Apa yang tidak dapat disimpulkan dari hasil ini
+- **F10** (major, segment 13): “Pemotongan data” suggests truncating or deleting data rather than testing a different slice of it.  
+  Proposed fix: Ingin hal ini diuji untuk periode lain atau menggunakan bagian data yang berbeda?
+- **F11** (major, segment 15): “Lihat ukuran” reads as an instruction to view physical dimensions. “Sizes” refers to the available scopes of commissioned analyses.  
+  Proposed fix: <a href="/work-with-us/">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>

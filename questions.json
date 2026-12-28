@@ -39,8 +39,8 @@
       "id": "q-big-coins-move-faster",
       "ask": "Do big Bitcoin coins move faster than small ones?",
       "status": "answered",
-      "card": "Over twelve years, bitcoin in coins of 100 bitcoin or more was spent about 39 times as often as bitcoin in the smallest coins. The gap shrank lately. These larger coins still moved faster. This counts coins, not people.",
-      "found": "A coin here is one piece of bitcoin waiting to be spent. Over twelve years, big coins (100 bitcoin or more) were spent about 39 times as often as the smallest coins, for the same amount of bitcoin. The gap was much smaller lately. Big coins still moved faster.",
+      "card": "Over twelve years, coins of 100 bitcoin or more were spent about 39 times as often as the smallest tested, for equal amounts. By 2023–25 the gap had shrunk a lot. This counts coins, not people.",
+      "found": "A coin here is one piece of bitcoin waiting to be spent. Over twelve years, big coins (100 bitcoin or more) were spent about 39 times as often as the smallest coins tested, for the same amount of bitcoin. The gap was much smaller in 2023–25. Big coins still moved faster.",
       "not_established": "This is about coins, not people: moves between one owner's own wallets count, and the blockchain does not show who holds what. The study does not say why the gap narrowed.",
       "interpret": "Big coins moving is not the same as big holders spending. And a pattern from one period may not hold in the next."
     },
@@ -63,7 +63,7 @@
       "status": "null",
       "card": "Bitcoin adjusts how hard blocks are to find every two weeks. Across 235 periods we found no slowdown big enough to matter, on average. This cannot rule out isolated slowdowns or one miner acting alone.",
       "description": "Bitcoin adjusts how hard blocks are to find every two weeks. Across 235 periods we found no slowdown big enough to matter, on average.",
-      "found": "Bitcoin adjusts how hard blocks are to find every two weeks. Across 235 periods, the network-wide average showed no slowdown big enough to matter. In the tested half, each period's last block was stamped about 74 seconds later than expected, well under the 600 seconds we set as mattering. That is not a measure of clock error.",
+      "found": "Bitcoin adjusts how hard blocks are to find every two weeks. Across 235 periods, the network-wide average showed no slowdown big enough to matter. On average, in the tested half, a period's last block was stamped about 74 seconds later than expected. That is well under the 600 seconds we set as mattering. This does not measure clock error.",
       "not_established": "The study cannot rule out one miner or group acting alone, or effects smaller than the size we set in advance. One stretch, 2018 to 2021, ran above the bar in one half of the data and was not tested on its own.",
       "interpret": "This looks at all miners together. One miner or a group could still have changed things, and these data cannot show what any group did.",
       "number_notes": {
@@ -75,9 +75,9 @@
       "id": "q-six-confirmations",
       "ask": "Do people wait for six confirmations on Bitcoin?",
       "status": "record_cannot_say",
-      "card": "The blockchain cannot show whether anyone waited. In 2015 to 2018, more coins were spent about an hour (six to seven blocks) after arriving than just before or after, and that mostly faded. This counts coins, not people.",
-      "description": "In 2015 to 2018, more coins were spent about an hour (six to seven blocks) after arriving than just before or after, and that mostly faded.",
-      "found": "The blockchain cannot show whether anyone waited. From 2015 to 2018, more coins were spent about an hour (six to seven blocks) after they arrived than just before or just after. By 2022 to 2025 that bump had mostly faded. This counts coins, not people.",
+      "card": "The blockchain cannot show whether anyone waited. In 2015 to 2018, more coins were spent about an hour (six to seven blocks) after arriving than just before or after. Later, most of that was gone. This counts coins, not people.",
+      "description": "In 2015 to 2018, more coins were spent about an hour (six to seven blocks) after arriving than just before or after. Years later, most of that extra was gone.",
+      "found": "The blockchain cannot show whether anyone waited. From 2015 to 2018, more coins were spent about an hour (six to seven blocks) after they arrived than just before or just after. By 2022 to 2025, most of that extra was gone. This counts coins, not people.",
       "not_established": "The blockchain counts coins, not people. So it cannot show how long anyone waited, then or now. It does not say whether six confirmations are enough. Waiting inside exchanges and other services is invisible on the blockchain.",
       "interpret": "This is about reading the blockchain, not about how long to wait. No rule on Bitcoin says when a payment counts as final: each service picks its own wait."
     },
@@ -97,7 +97,7 @@
       "id": "q-multisig-by-coin-size",
       "ask": "Do bigger Bitcoin coins use multisig more often?",
       "status": "partly",
-      "card": "From 2017 to 2025, mid-sized coins showed a lock naming several keys over four times as often as tiny coins. A newer kind of coin can hide this. This counts coins, not people. It does not show safety.",
+      "card": "From 2017 to 2025, mid-sized coins spent alone showed a lock naming several keys over four times as often as tiny ones. A newer kind of coin can hide this. This counts coins, not people. It does not show safety.",
       "found": "Among coins spent on their own, coins of 0.1 to 1 bitcoin showed a lock naming several keys over four times as often as coins under 0.01 bitcoin, in 2017 to 2025. That describes coins, not careful holders. If a newer coin type hid one in every one-key spend, the 2023 to 2025 gap would reverse as a point estimate.",
       "not_established": "A coin's size is not anyone's wealth, and its lock is not a measure of how safe it was. A lock can name several keys and still need only one to sign. Coins are not people: services and wallets could explain the pattern.",
       "interpret": "Do not read this as big holders being more careful. It is a dated picture of how coins of different sizes were locked when spent. The pattern depends on how coins are grouped: by bitcoin size or by dollar value.",
@@ -125,11 +125,11 @@
       "ask": "Would a quantum upgrade make small Bitcoin coins too costly to spend?",
       "seo_title": "Would a quantum upgrade make tiny Bitcoin coins costly to use?",
       "status": "answered",
-      "card": "A signature is the proof that you may spend a coin. Bigger ones are being drafted. In a model, the lightest would make nearly half of Bitcoin's coins cost more in fees than they hold. They hold almost no bitcoin.",
+      "card": "A signature proves you may spend a coin. Bigger ones are being drafted. In a model with a fixed fee price, the lightest makes nearly half of Bitcoin's coins, all tiny, cost more in fees than they hold.",
       "description": "In a fixed-fee model, the lightest quantum-safe signature tested makes nearly half of Bitcoin coins cost more to spend than they hold. They hold little bitcoin.",
-      "found": "A signature proves a payment is allowed. The model used sizes from drafted designs built to resist quantum computers, which are bigger than today's. It priced one more coin in a transaction at a fixed fee price. With the smallest design, nearly half of all coins would cost at least what they hold. Today about 1 in 10 do.",
+      "found": "A signature proves a payment is allowed. We priced one more coin in a transaction at a fixed fee price. With the smallest drafted design built to resist quantum computers, nearly half of coins would cost at least what they hold. Without it, about 1 in 10 would. At a much lower price, about 1 in 100 would either way.",
       "not_established": "This is a model, not a forecast. It does not say which signature Bitcoin would use, since the sizes come from drafts that may change. It holds the fee price fixed and does not show how fees would react. A coin is not a person: one owner can have many small coins. It does not say what anyone would do.",
-      "interpret": "Read this as which coins would be too costly to spend if signatures grew, not as a loss for anyone. These coins hold almost no bitcoin, but how many people they affect is unknown. It is arithmetic on one day's coins, not advice."
+      "interpret": "Read this as which coins would be too costly to spend at one fee price if signatures grew, not as anyone's loss. They hold almost no bitcoin, but how many people they affect is unknown. It is arithmetic on one day's coins, not advice."
     }
   },
   "not_answered_yet": [

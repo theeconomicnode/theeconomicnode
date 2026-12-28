@@ -520,7 +520,9 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
                 thread = [p for p in posts if p.id.endswith('thread')][0]
                 self.assertNotIn('email', thread.platforms)    # the weekly digest emails subscribers instead
-                self.assertNotIn('https://', ''.join(x['text'] for x in thread.parts('x')))
+                xp = [x['text'] for x in thread.parts('x')]       # founder, Dec 28, 2026: the link only in the last part
+                self.assertNotIn('https://', ''.join(xp[:-1])); self.assertEqual(sum('https://' in t for t in xp), 1)
+                self.assertIn('https://', xp[-1])
                 # Package manifest (founder, Dec 19, 2026): every expected asset, skipped ones with the reason
                 import check as C, tomllib
                 man = tomllib.load(open(os.path.join(root, 'queue', '2027-01-14-s-thread', 'package.toml'), 'rb'))
@@ -820,3 +822,24 @@ class MediaDataTests(unittest.TestCase):
     def test_without_a_media_file_study_json_is_read(self):
         st = {'slug': 'no-such-study-media', 'video': {'slides': []}}
         self.assertIs(q.with_media(st), st)
+
+
+def test_launch_early_only_for_launch_posts_in_window_with_live_page(monkeypatch=None):
+    import datetime as dt, publish
+    class P:
+        def __init__(s, slot, hrs, src='https://x.test/a/'):
+            s.labels = {'slot': slot} if slot else {}
+            s.scheduled = NOW + dt.timedelta(hours=hrs)
+            s.data = {'source': src}
+    NOW = dt.datetime(2026, 12, 28, 13, 40, tzinfo=dt.timezone.utc)
+    orig = publish.page_live
+    try:
+        publish.page_live = lambda url: True
+        assert publish.launch_early(P('launch', 1), NOW)            # page live, inside the window
+        assert not publish.launch_early(P('launch', 5), NOW)        # too early
+        assert not publish.launch_early(P('follow-up', 1), NOW)     # only launch threads
+        assert not publish.launch_early(P('launch', -1), NOW)       # already due, normal path
+        publish.page_live = lambda url: False
+        assert not publish.launch_early(P('launch', 1), NOW)        # page not live yet
+    finally:
+        publish.page_live = orig

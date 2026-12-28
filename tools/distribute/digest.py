@@ -52,7 +52,9 @@ MAX_SENTENCE_WORDS = 35
 # cost a simulated subscriber most sat in a long why_it_matters or does_not_show). Advisory until release check 27 uses it.
 MAX_SUPPORT_WORDS = 25
 SUPPORT_FIELDS = ('why_it_matters', 'does_not_show')
-MAX_SUBJECT_QUESTION = 70      # a longer reader question gives way to the study's title in the subject line
+MAX_SUBJECT = 60               # subject line limit: inboxes show about 30 to 40 characters, so the lead reader question comes
+#                                first and the whole subject stays short (founder, Dec 28, 2026). A longer question gives way to the
+#                                study's title; "plus N more findings" is not in the subject (the email body lists every study).
 ONE_LEAD = 'One new study this week from The Economic Node.'
 FOOTER_START = 'New here? Start with a question'    # reader_text() cuts the email footer here
 ORDER_FILE = os.path.join('distribution', 'digest-order.txt')
@@ -165,14 +167,11 @@ def appeal_order(items, root=None):
 
 
 def subject_line(items):
+    """The lead study's reader question when it is plain and at most MAX_SUBJECT characters, else its title. The subject
+    is checked like the body: plain words (plain_errors) and the playbook's hard rules (check_text) in main()."""
     lead = items[0]
     qn = (lead.get('question') or '').strip()
-    head = qn if qn and len(qn) <= MAX_SUBJECT_QUESTION and not plain_errors(qn) else lead['title']
-    if len(items) == 1:
-        return head
-    more = len(items) - 1
-    tail = f'{more} more finding' + ('s' if more > 1 else '')
-    return f'{head} Plus {tail}' if head.endswith(('?', '.', '!')) else f'{head}, plus {tail}'
+    return qn if qn and len(qn) <= MAX_SUBJECT and not plain_errors(qn) else lead['title']
 
 
 def _words(s):
@@ -368,6 +367,9 @@ def main(argv, approval=None, send=None, today=None):
         return 0 if ok else 1
     subject, body = compose(items, today, next_q=next_question({i['slug'] for i in items}), email=True)
     errs = check_text(subject + body) + [f'not plain: {e}' for e in plain_errors(reader_text(body))]
+    errs += [f'subject not plain: {e}' for e in plain_errors(subject)]
+    if len(subject) > MAX_SUBJECT:
+        print(f'Note: subject is {len(subject)} characters (limit {MAX_SUBJECT} is advisory): inboxes cut it off.')
     if errs:
         print('Refused, wording rules:\n  ' + '\n  '.join(errs))
         return 1

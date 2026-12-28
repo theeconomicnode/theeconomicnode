@@ -22,3 +22,12 @@ Only after the fixes below. The Japanese needs to state more precisely what reus
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The Japanese should state that the existing notices must stay with substantial copies of the code.
+
+- **F6** (major, segment 13): 「複製する場合は、…表示を付けてください」 tells readers to add notices when making a copy. The English tells them to retain the existing copyright and license notices with substantial copies.  
+  Proposed fix: コードの相当な部分を含む複製には、元の著作権表示とライセンス表示を残してください。

@@ -26,3 +26,29 @@ Only after the fixes below. The translation obscures two disclosures about resea
 ## Could not verify
 
 - Whether “Bizimle Çalışın” in segment 18 matches the Turkish title of the linked page; the destination page was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 needs to state clearly what the research would test and identify the linked page by its Turkish label.
+
+- **F8** (major, segment 18): “Güvendiğiniz bir iddianın ya da ölçütün ayakta kalıp kalmadığını” shifts practical reliance to trust and makes the test sound like a question of whether the claim or measure survives, rather than whether it withstands scrutiny.  
+  Proposed fix: esas aldığınız bir iddianın ya da ölçütün sağlam olup olmadığını sınayabilir
+- **F9** (major, segment 18): The link text “Work With Us” gives only the English page title. A Turkish reader cannot match it to the reviewed label “Bizimle çalışın”; the glossary requires the Turkish title in brackets when naming one of the site's pages.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Bizimle çalışın]</a> sayfasında
+
+## Minimal-diff review, 2026-12-28
+
+Segments [14, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 14 needs to clarify which kinds of funding proposals are invited and preserve the full restriction on funder control. Segment 18 needs clearer wording for testing a claim or measure and the Turkish title alongside the English page name.
+
+- **F10** (major, segment 14): In “Kısıtsız araştırma desteği, kurumsal finansman ve hibe önerileri,” “önerileri” can read as applying only to grants, although the English invites proposals for all three kinds of support. “Kurumsal finansman” can also be read as corporate finance rather than funding from institutions.  
+  Proposed fix: Kullanımına kısıtlama getirilmeyen araştırma desteği, kurumlardan sağlanan finansman ve hibeler için öneriler.
+- **F11** (critical, segment 14): “Asla belirleyemezler” says funders cannot determine the method, findings or publication decision. The English rules out funder control, not just the power to make the final determination.  
+  Proposed fix: Fon sağlayanlar bir soru önerebilir; ancak yöntem, bulgular veya bir çalışmanın yayımlanıp yayımlanmayacağı hiçbir zaman fon sağlayanların kontrolünde değildir.
+- **F12** (major, segment 18): “Güvendiğiniz bir iddianın ya da ölçütün ayakta kalıp kalmadığını” substitutes trust for reliance and uses a literal metaphor that obscures what is being tested: whether the claim or measure is valid under scrutiny.  
+  Proposed fix: esas aldığınız bir iddianın ya da ölçütün geçerliliğini sınayabilir
+- **F13** (major, segment 18): The link says only “Work With Us,” omitting the required bracketed Turkish title and making the page name inconsistent with the nearby heading “Bizimle çalışın.”  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Bizimle çalışın]</a>

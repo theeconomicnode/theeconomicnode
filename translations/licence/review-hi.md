@@ -24,3 +24,14 @@ Only after the fixes below. The Hindi needs to state the attribution and notice 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [10, 13, 22, 25] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Hindi wording can make the notice requirement seem narrower than it is, and the instructions for challenging the research need the glossary term and a clear link sentence.
+
+- **F7** (major, segment 13): “कोड का बड़ा हिस्सा” suggests that the notice is required only when a large fraction of the code is copied. “Substantial” does not set that size threshold.  
+  Proposed fix: जिन प्रतियों में कोड का पर्याप्त हिस्सा शामिल हो, उनके साथ कॉपीराइट और लाइसेंस का नोटिस रखें।
+- **F8** (major, segment 25): “उन्हें चुनौती दे सकें” and “हमारे शोध को चुनौती” use “चुनौती” instead of the fixed term “आपत्ति” for raising objections to the research. The ending “हमारी … और … कैसे दें, देखें” also makes the two directions hard to parse.  
+  Proposed fix: निष्कर्ष तभी उपयोगी हैं जब दूसरे उनकी जाँच कर सकें, उन्हें दोबारा इस्तेमाल कर सकें और उन पर आपत्ति जता सकें। हमारी <a href="/independence/">स्वतंत्रता नीति</a> देखें और जानें कि <a href="/challenge/">हमारे शोध पर आपत्ति</a> कैसे जताएँ।

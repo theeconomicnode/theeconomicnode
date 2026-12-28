@@ -1,7 +1,7 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "vi",
- "translation_sha256": "deb899e6d370813c81b4376482c17202d2b28582da09d12807bf5cc4aeb14763",
+ "translation_sha256": "90058e3d91e68a461aba9bfcb275f0cba36813cef015f6a4077f0ccf5edf2989",
  "source_sha256": "c55907a8c7db8b5afcf7db44c26062c0ff0b31837346834fd1dfd24fa9f4999c",
  "round": 1,
  "reviewer": "openai",
@@ -85,6 +85,38 @@
    "segment": 13,
    "problem": "The bracketed Vietnamese study title omits “like $50?” The example remains in the English link text but is missing for readers relying on the translation.",
    "fix": "[Số tiền bằng bitcoin có khớp với các mốc tròn tính bằng đô la, chẳng hạn 50 đô la, không?]"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“So với mức các khoản lân cận cho ra” makes the comparison sound like a count directly observed among neighboring records. The English compares the observed count of round dollar amounts with the count that would be expected from values just above and below the round figures. “Số tròn đô la” also obscures what is being counted in the standalone description.",
+   "fix": "Từ năm 2020 đến tháng 11 năm 2026, trong các khoản Bitcoin dưới 10.000 đô la, cứ 100 khoản thì số khoản có số tiền tròn theo đô la nhiều hơn khoảng 2,7 khoản so với mức ước tính từ các khoản có giá trị ngay trên và ngay dưới các mốc tròn đó.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra điều này” asks whether the reader wants to do the testing, rather than whether they want it done for them. “Một cách cắt dữ liệu khác” is an opaque calque that does not clearly convey a differently defined group of data.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra điều này với dữ liệu từ một giai đoạn khác hoặc với một nhóm dữ liệu được xác định theo cách khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi trên chuỗi khối” can suggest that the question is answered on the blockchain. The English identifies the public Bitcoin blockchain as the data source and limits each analysis to one question. The deliverables should also clearly list the short methods note, data, and code separately.",
+   "fix": "Chúng tôi dùng dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai để phân tích từng câu hỏi riêng. Mỗi gói phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ. Khi bàn giao kết quả, chúng tôi gửi kèm một ghi chú phương pháp ngắn, dữ liệu và mã.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Xem các quy mô” is an opaque rendering of “See the sizes”: it does not tell Vietnamese readers that the link shows the available sizes of commissioned analyses.",
+   "fix": "<a href=\"/work-with-us/\">Xem các lựa chọn về quy mô phân tích và các câu hỏi mẫu</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -98,7 +130,11 @@
   "F6": "rejected: 'một ứng dụng có thể đã chọn đô la thay cho một người' mirrors English 'an app may have chosen the dollar rather than a person'.",
   "F8": "rejected: the bracket is a short gloss of the English link text, which keeps the '$50' example.",
   "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -109,7 +145,8 @@
     2,
     12
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "2670417d31b0c9fdfa40066901b08b6c81206a5906cdacb8930dfe38aa8faa46",
@@ -118,7 +155,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "5966e65307034d31ee1401be87b9d373b297a7968ae6f99a32d0942624922d38",
@@ -129,7 +167,63 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "deb899e6d370813c81b4376482c17202d2b28582da09d12807bf5cc4aeb14763",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "41b77455a0fa",
+  "182736f06392",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "45654448e10c",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "277a1fd70b98",
+  "4ef529c93f7d",
+  "607ffc3a7361",
+  "645a29a2ee0b",
+  "f4c0664921d5",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "09f448fcdb80",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    12,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12332,
+   "tokens_out": 1819,
+   "cost_usd": 0.0214,
+   "verdict": "Only after the fixes below. The search description needs to make the comparison clear on its own, and the offer copy needs to clarify who does the testing, what the analysis covers, and what the link leads to.",
+   "findings": [
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

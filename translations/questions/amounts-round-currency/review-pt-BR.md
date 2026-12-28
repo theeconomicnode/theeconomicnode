@@ -22,3 +22,18 @@ Only after the fixes below. The description’s closing comparison must be recov
 ## Could not verify
 
 - Segment 2: the exact wording and currencies in the closing comparison cannot be verified because the English ends at “Far less for eu”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to make the comparison clear, and the service offer needs to distinguish the data source, the materials delivered, and the available scopes of work.
+
+- **F6** (major, segment 2): “Do que os valores próximos dariam” leaves the benchmark unclear in Portuguese. Nearby amounts are used to estimate how many round dollar figures would be expected; they are not themselves the comparison count.  
+  Proposed fix: De 2020 a novembro de 2026, entre os valores abaixo de US$ 10.000, houve cerca de 2,7 valores redondos em dólares a mais a cada 100 do que se esperaria com base nos valores logo acima e logo abaixo.
+- **F7** (major, segment 14): “Análises de uma única pergunta sobre a blockchain pública do Bitcoin” makes the blockchain sound like the required topic of the question rather than the source of the data used to answer it.  
+  Proposed fix: Usamos dados da blockchain pública do Bitcoin para analisar uma pergunta por vez.
+- **F8** (major, segment 14): “Uma nota curta sobre o método, os dados e o código” reads as one note covering all three topics. The English says the short methods note, the data and the code are separate deliverables.  
+  Proposed fix: Uma análise focada aborda uma única pergunta com um único método explicitado. A entrega inclui uma breve nota metodológica, além dos dados e do código.
+- **F9** (major, segment 15): “Veja os tamanhos” does not tell readers what comes in different sizes. The link refers to the available scopes of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>

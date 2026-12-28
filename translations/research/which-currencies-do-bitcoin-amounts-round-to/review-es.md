@@ -24,3 +24,32 @@ La traducción puede publicarse como tal solo después de aplicar las correccion
 ## Could not verify
 
 - Con estos extractos no se puede verificar si las glosas de primera aparición figuran donde corresponde en la página completa ni si la traducción entre corchetes coincide con el título publicado de la página enlazada.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 6, 7, 8, 12, 15, 16, 24, 25, 27, 33, 39, 53, 66, 114, 310, 311, 312, 315, 334, 339, 368] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The description omits the comparison with the other four currencies, and several passages need to state more clearly what was counted or compared.
+
+- **F6** (critical, segment 2): «Sobre todo en cifras redondas en dólares» omits the explicit finding that the concentration at round dollar figures was far greater than at round figures in euros, yen, pounds or yuan.  
+  Proposed fix: De 2020 a noviembre de 2026, los importes de Bitcoin de menos de 10 000 dólares se concentraron mucho más en cifras redondas en dólares que en cifras redondas en euros, yenes, libras o yuanes.
+- **F7** (major, segment 2): In «No se sabe quién las fijó», «las» points to the round figures. The English leaves open who made the choice of currency, not who set the round figures themselves.  
+  Proposed fix: No se sabe quién eligió la unidad.
+- **F8** (major, segment 6): «Sumadas, las cifras redondas» makes it sound as though the round figures themselves are added together. The English asks the reader to consider millions of cases together.  
+  Proposed fix: Al considerar juntos todos esos casos, las cifras redondas en una divisa, como 50 dólares o 100 euros, podrían hacer que los importes se concentraran en esas cifras.
+- **F9** (major, segment 12): «Cayeron en cifras redondas en dólares más que en los importes vecinos» obscures that the comparison is between counts at round and nearby figures. «Atrajeron un exceso mucho menor» then leaves the standalone finding unclear about what the excess measures.  
+  Proposed fix: <b>De 2020 a noviembre de 2026, entre los importes de Bitcoin de menos de 10 000 dólares, hubo más coincidencias con cifras redondas en dólares que con cifras cercanas; esa diferencia fue mucho menor para las cifras redondas en euros, yenes, libras y yuanes.</b>
+- **F10** (major, segment 39): «Superó los 16 tipos de cambio» reads as a comparison with the exchange rates themselves, and «dieron tanto» does not clearly identify what the invented rates produced. The comparison is between the observed excess and the excess calculated using each invented rate.  
+  Proposed fix: El 0.19 del euro es pequeño, pero superó el resultado obtenido con cada uno de los 16 tipos de cambio que inventamos como control. El 0.15 del yuan no superó todos los resultados de su control: 3 de sus 16 tipos de cambio inventados dieron un resultado igual o superior.
+- **F11** (critical, segment 53): «Esto es contexto, no una prueba» can be read as saying the comparison is not proof. The English states a methodological limitation: this comparison was not a test.  
+  Proposed fix: Así que la comparación solo sirve de contexto, no como comprobación.
+- **F12** (critical, segment 66): «El exceso es mayor» can mean only that the excess is greater than in the range mentioned next. The English identifies the under-$3,000 range as the one with the largest excess.  
+  Proposed fix: <b>Cómo leer esto:</b> el exceso alcanza su valor máximo entre los importes de menos de 3000 dólares y está cerca de cero a partir de los 30 000 dólares.
+- **F13** (critical, segment 312): «Importes de Bitcoin de menos de 10 000 dólares por año» can be read as an annual $10,000 limit. In the English, the limit applies to each amount; the chart groups the results by year.  
+  Proposed fix: Gráfico por año de los importes de Bitcoin de menos de 10 000 dólares, de 2020 a noviembre de 2026.
+- **F14** (critical, segment 315): «Importes de Bitcoin de menos de 10 000 dólares por año» can be read as an annual $10,000 limit. In the English, the limit applies to each amount; the chart groups the results by year.  
+  Proposed fix: Gráfico por año de los importes de Bitcoin de menos de 10 000 dólares, de 2020 a noviembre de 2026.
+- **F15** (major, segment 334): «Superó a sus 16 tipos inventados» compares the observed excess with the rates themselves rather than with the results obtained using them. «No superaron a los suyos» can also imply that the yuan and yen did not beat any of their controls, rather than that they did not beat them all.  
+  Proposed fix: El exceso del euro, de 0.19 por cada 100 importes, superó el resultado obtenido con cada uno de sus 16 tipos de cambio inventados. Ni el resultado del yuan ni el del yen superaron todos los resultados de sus respectivos controles, y el de la libra quedó por debajo de los de su control.
+- **F16** (major, segment 339): «Superó a sus 16 tipos inventados» compares the observed excess with the rates themselves rather than with the results obtained using them. «No superaron a los suyos» can also imply that the yuan and yen did not beat any of their controls, rather than that they did not beat them all.  
+  Proposed fix: El exceso del euro, de 0.19 por cada 100 importes, superó el resultado obtenido con cada uno de sus 16 tipos de cambio inventados. Ni el resultado del yuan ni el del yen superaron todos los resultados de sus respectivos controles, y el de la libra quedó por debajo de los de su control.

@@ -47,3 +47,18 @@ Publish only after the fixes below. The translation changes the scope of the tit
 
 - The example answer referred to in segments 51–52 and the Python script introduced in segment 50 were not included, so their reproduction could not be checked.
 - The study pages themselves were not supplied, so the button labels and linked titles could not be checked against what readers see on those pages.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 4, 19, 31, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The title and its repetition should ask whether readers can request an explanation, not whether they can get one. The description of the method should make clear that portability means compatibility across assistants, and the citation must retain the English title.
+
+- **F18** (major, segment 1): “Açıklatabilir misiniz?” asks whether readers can get an AI to explain the study. The English asks whether they can ask an AI for an explanation, without implying that the request succeeds.  
+  Proposed fix: Bir yapay zekâdan, çalışmalarımızdan birini açıklamasını isteyebilir misiniz?
+- **F19** (major, segment 4): “Açıklatabilir misiniz?” repeats the title’s shift from asking for an explanation to getting one.  
+  Proposed fix: Bir yapay zekâdan, çalışmalarımızdan birini açıklamasını isteyebilir misiniz?
+- **F20** (major, segment 31): “En taşınabilir yol” is a literal rendering that does not convey what makes the method portable: it can be used across different assistants.  
+  Proposed fix: Farklı asistanlarla kullanmaya en elverişli yöntem her asistanla çalışır. Buna, ücretsiz araçlarla yerel olarak çalıştırılan açık ağırlıklı modeller de dahildir; bu modellerin birçoğu web'de gezinemez:
+- **F21** (major, segment 73): The citation replaces the exact English title with “Yapay zekâya çalışmalarımızdan birini açıklatabilir misiniz?”. The glossary requires the English title followed by its translation in square brackets.  
+  Proposed fix: The Economic Node (2026). Can you ask an AI to explain one of our studies? [Bir yapay zekâdan, çalışmalarımızdan birini açıklamasını isteyebilir misiniz?]. Rehber. https://theeconomicnode.com/methods/notes/asking-an-ai-about-a-study/
