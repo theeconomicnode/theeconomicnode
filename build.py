@@ -4640,6 +4640,13 @@ def check():
     for h in vocabulary_check.scan_studies(ROOT):
         if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_VOCABULARY') != '0': bad.append('study vocabulary: ' + vocabulary_check.fmt(h))
         else: print('WARNING: study vocabulary: ' + vocabulary_check.fmt(h))
+    # Headline texts against the study's own record (founder, December 28, 2026; tools/claim_check.py): figures, tie phrases, review stamp.
+    import claim_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in claim_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: claim check: {msg}'
+            if lvl == 'FAIL' and os.environ.get('TEN_STRICT_CLAIMS') != '0': bad.append(m)
+            else: print('WARNING: ' + m)
     # Writing tells (founder, December 27, 2026; tools/writing_tells.py): filler, buzzwords, the "it's not X, it's Y" flip, vague
     # closers. Warn-only; TEN_STRICT_WRITING_TELLS=1 turns the FAIL-level hits (the flip, a short banned list) into failures.
     import writing_tells
