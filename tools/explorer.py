@@ -2,12 +2,11 @@
 """
 explorer.py: "Explore the research", the interactive map of how our studies connect (page /research/explore/).
 
-Founder decisions, December 17, 2026: the design is the drill-down network (version 3 with his refinements; preview
-previews/scale-2026-12-17/network-drilldown-scale-v5.html): an overview of the big questions, then the themes of one
-question, then the studies of one theme and their links. It launches automatically at 20 published studies (founder, December 17, 2026, 19:07Z and 19:17Z: "post this page
-automatically at 20 studies"): build.py makes the page, and links it from the research register, once LAUNCH_AT studies
-are published, or for a local preview with TEN_EXPLORER_PREVIEW=1 (then marked noindex). Solid lines are called
-"Links stated in published studies", never "tested links".
+Design (founder, December 28, 2026, "Lets go with A"): one ring with every study as a dot, grouped by theme. While the
+names fit (FIT in explorer.js) they stand beside the dots; with more studies the ring shows dots and theme names, and a
+theme opens into a named view. It replaces the drill-down of December 17, 2026. Launched on the founder's go of
+December 28, 2026 ("Right after #22 is live"), with 12 published studies: build.py makes the page, and links it from the
+research register, while LAUNCH_APPROVED is True and at least LAUNCH_AT studies are published, or for a local preview with TEN_EXPLORER_PREVIEW=1 (then marked noindex). Links are never called "tested".
 
 What the map may show (founder, December 17, 2026: "make sure every tested link has a traceable basis in a published
 study, and that possible connections are genuinely proposed research relationships rather than merely thematic
@@ -45,7 +44,8 @@ def registry(root):
     return {t['name']: t['question'] for t in r.get('themes', [])}, dict(r.get('studies') or {})
 
 
-LAUNCH_AT = 20
+LAUNCH_AT = 12            # founder, December 28, 2026: launch right after study 22, the twelfth (it was 20)
+LAUNCH_APPROVED = False   # founder's go, December 28, 2026, is for the day study 22 is live: set to True then
 EXTRA_LABELS = {'answers_question': 'Takes up its question', 'uses_measure': 'Uses its measure',
                 'uses_dataset': 'Uses its dataset', 'uses_finding': 'Uses its finding'}
 e = html.escape
@@ -57,24 +57,25 @@ def _study(root, slug):
 
 
 def live(n_published):
-    """Whether build.py makes the page: at LAUNCH_AT published studies, or for a local preview."""
-    return n_published >= LAUNCH_AT or os.environ.get('TEN_EXPLORER_PREVIEW') == '1'
+    """Whether build.py makes the page: once the founder has approved the launch and LAUNCH_AT is reached, or for a
+    local preview."""
+    return (LAUNCH_APPROVED and n_published >= LAUNCH_AT) or os.environ.get('TEN_EXPLORER_PREVIEW') == '1'
 
 
 CARD_TITLE = 'Explore how our research connects'
-CARD_TEXT = ('See how published studies relate to one another, which links have been established, '
-             'and which questions remain open.')
+CARD_TEXT = ('See which of our published studies link to each other, why, and which questions between them we have '
+             'not tested yet.')
 
 
 def card(n_published):
     """The one shared "Explore how our research connects" card for /reading-paths/ and the /research/ register
     (founder, December 17, 2026): an alternative way in, not a destination of its own, so it is in neither header nor
-    nav. Empty until the page exists (same gate as the page, live()), so no link ever points at a missing page. The
-    wording is translated with the page that carries it."""
+    nav. Empty until the page exists (same gate as the page, live()), so no link ever points at a missing page. English pages only (the
+    map is in English)."""
     if not live(n_published):
         return ''
-    return (f'<aside class="xcard" aria-labelledby="xcard-h"><h2 id="xcard-h">{e(CARD_TITLE)}</h2><p>{e(CARD_TEXT)}</p>'
-            '<p style="margin-bottom:0"><a class="xgo" href="/research/explore/">Open the explorer</a></p></aside>')
+    return (f'<!--en-only--><aside class="xcard" aria-labelledby="xcard-h"><h2 id="xcard-h">{e(CARD_TITLE)}</h2><p>{e(CARD_TEXT)}</p>'
+            '<p style="margin-bottom:0"><a class="xgo" href="/research/explore/">Open the map</a></p></aside><!--/en-only-->')
 
 
 def data(root, S, graph):
@@ -162,23 +163,24 @@ def body(root, S, graph):
     with open(SCRIPT, encoding='utf-8') as f:
         js = f.read()
     blob = json.dumps(d, ensure_ascii=False).replace('</', '<\\/')
-    n, k = len(d['studies']), sum(1 for x in d['links'] if x['kind'] == 'stated')
+    k = sum(1 for x in d['links'] if x['kind'] == 'stated')
     o = len(d['links']) - k
+    dots = ''.join(f'<li><span class="dot d{i}"></span>{e(q)}</li>' for i, q in enumerate(d['themes'])
+                   if any(s['theme'] == q for s in d['studies']))
     return f'''<div class="rx">
 <p class="kicker-top muted small"><a href="/research/">Research</a> / Explore the research</p>
 <h1>How our studies connect</h1>
-<p class="lede">Start with the big questions. Tap one to see its themes, then tap a theme to see its studies and how they link.</p>
-<p class="muted small">{n} published studies. A solid line is a link a published study states, with its reason. A dotted line is a possible connection a study raises as an untested question, not a finding. Studies on the same topic are grouped, not linked.</p>
-<div class="bar" hidden>
- <div class="find"><input type="search" id="q" placeholder="Find a study" aria-label="Find a study" autocomplete="off"><ul id="hits" role="listbox" hidden></ul></div>
+<p class="lede">This is a map of our Bitcoin studies. Every dot is one study. Tap a dot to see what the study found and which other studies it connects to.</p>
+<div class="bar" hidden><ul class="key">{dots}</ul>
+ <div class="find"><input type="search" id="q" placeholder="Find a study" aria-label="Find a study" autocomplete="off"><ul id="hits" hidden></ul></div>
 </div>
 <div class="wrap" hidden>
- <div><div class="stage"><nav class="bc" aria-label="Where you are" id="bc"></nav><svg id="g" role="img" aria-label="Map of our research at the current level"></svg>
-  <ul class="key gk"><li><span class="ln"></span>Link stated in a published study (solid)</li><li><span class="ln dash"></span>Possible connection, untested (dotted)</li><li><span class="thick"></span>Thicker = more links</li></ul></div><div id="quick" class="quick" hidden aria-live="polite"></div></div>
- <aside id="side"><div id="panel" aria-live="polite"></div><div id="out"></div><h2 class="lh" id="lh"></h2><ul class="items" id="items"></ul><button class="moreb" id="moreb" hidden></button></aside>
+ <div class="stage"><nav class="bc" aria-label="Where you are" id="bc"></nav><svg id="g" role="group" aria-label="Map of our studies and their links"></svg><div class="tip" id="tip" hidden></div>
+  <ul class="key gk"><li><span class="ln"></span>One study explains the link</li><li><span class="ln dash"></span>A question we have not tested</li></ul></div>
+ <aside><div id="panel" aria-live="polite"></div></aside>
 </div>
 <div id="rx-static">{_static(d)}</div>
-<p class="muted small">The links come from each study's own record and are also published as data in <a href="/research/relations.json">relations.json</a>. {k} stated link{"" if k == 1 else "s"} and {o} possible connection{"" if o == 1 else "s"} so far.</p>
+<p class="muted small">Same color band: same topic. Solid line: one study explains how it connects to the other. Dotted line: a question about the two studies that we have not tested, not a finding. All links are also published as data in <a href="/research/relations.json">relations.json</a>: {k} explained link{"" if k == 1 else "s"} and {o} untested question{"" if o == 1 else "s"} so far.</p>
 </div>
 <script>{{const DATA={blob};
 document.querySelector('.rx .bar').hidden=false;document.querySelector('.rx .wrap').hidden=false;document.getElementById('rx-static').hidden=true;

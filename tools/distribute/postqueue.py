@@ -356,8 +356,10 @@ def check_post(post, published=None):
         E.append('expires_after_hours must be a whole number of hours (0 = never)')
     elif post.expires_after_hours == 0 and post.kind != 'test':
         E.append('only test posts may never expire')
+    # x_reply_to: tweet id of an already sent X post; the post's first X part is sent as a reply to it (a link follow-up
+    # under a launch thread that went out without the article link, founder Dec 28, 2026).
     unknown = set(d) - {'id', 'kind', 'scheduled', 'platforms', 'source', 'expires_after_hours', 'parts', 'variants',
-                        'allow_hex', 'claims', 'labels', 'article', 'video', 'pin'}
+                        'allow_hex', 'claims', 'labels', 'article', 'video', 'pin', 'x_reply_to'}
     if unknown:
         E.append(f'unknown fields: {", ".join(sorted(unknown))}')
     labels = d.get('labels', {})
@@ -915,7 +917,7 @@ def short_links(text, platform):
         code = shortlink.code(mm.group(1))
         if not code:
             return m.group(0)
-        short = SITE.split('://', 1)[1] + '/s/' + code
+        short = SITE.split('://', 1)[1] + '/' + code   # no "/s/" since Dec 28, 2026; both still redirect
         return short + (' (link in bio)' if platform == 'instagram' else '')
     return URL_RE.sub(sub, text)
 AI_VOICE_NOTE = 'Narrated by an AI-generated voice from the published text.'

@@ -1,0 +1,23 @@
+# Builds the whole site with every page check on each pull request, so a change that would stop the site from deploying
+# is seen before it reaches main (on December 28, 2026 six merges in a row landed while the deploy was failing).
+name: Site build check
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyarrow
+      - run: python3 build.py --check

@@ -438,6 +438,26 @@ class VideoTitleTests(unittest.TestCase):
         self.assertLessEqual(len(long), 100); self.assertTrue(long.startswith('Full study, read aloud: '))
 
 
+class NoTextOnlyTests(unittest.TestCase):
+    # Founder, Dec 28, 2026: "no text only". Every post carries a graphic in its first part on every platform.
+    def post(self, parts, when, kind='study', video=None, platforms=('bluesky', 'x')):
+        return type('P', (), {'id': 'p', 'kind': kind, 'data': {'video': video} if video else {}, 'platforms': list(platforms),
+                              'scheduled': when, 'parts': lambda self, pl: parts.get(pl, parts.get('*', []))})()
+
+    def test_a_scheduled_post_needs_a_graphic_on_every_platform(self):
+        import check
+        new = check.NO_TEXT_ONLY_FROM + dt.timedelta(days=1); old = check.NO_TEXT_ONLY_FROM - dt.timedelta(days=3)
+        pic, bare, link = {'text': 'a', 'images': [{'file': 'c.png'}]}, {'text': 'a'}, {'text': 'link'}
+        self.assertEqual(check.text_only(self.post({'*': [pic, link]}, new)), [])            # link-only second part is fine
+        e = check.text_only(self.post({'bluesky': [pic], 'x': [bare]}, new))
+        self.assertTrue(e and 'x' in e[0] and 'bluesky' not in e[0].split(':')[0])            # the platform without it is named
+        self.assertTrue(check.text_only(self.post({'*': [bare, pic]}, new)))                  # the picture belongs in the first part
+        self.assertEqual(check.text_only(self.post({'*': [bare]}, old)), [])                  # sent before the rule: left alone
+        self.assertEqual(check.text_only(self.post({'*': [bare]}, new, video={'file': 'v.mp4'})), [])   # a video is its graphic
+        self.assertEqual(check.text_only(self.post({'*': [bare]}, new, kind='test')), [])
+        self.assertEqual(check.text_only(self.post({'*': [bare]}, dt.datetime(2027, 1, 5))), [])   # no time zone: reported elsewhere
+
+
 class VideoEmailCheckTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

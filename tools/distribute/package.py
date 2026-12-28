@@ -349,7 +349,9 @@ def discovery_card(st, entry, url, ed, d, out_dir):
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
     import card as C
     spec = {'number': d['number'], 'sentence': d['sentence'], 'caveat': caveat(st, ed), 'title': entry['title'],
-            'version': st.get('version'), 'url': url}
+            'version': st.get('version'), 'url': url, 'shape': 'link'}
+    if st.get('card_question') and st.get('card_takeaway'):   # variant D (founder Dec 28, 2026); either missing = the standard 1200x630 card
+        spec['hook'], spec['takeaway'] = st['card_question'], st['card_takeaway']
     doc, size, alt = C.discovery_card(spec)
     os.makedirs(out_dir, exist_ok=True)
     C.render(doc, size, os.path.join(out_dir, 'discovery.png'))
@@ -365,7 +367,7 @@ def short_url(study_dir):
     import shortlink
     code = shortlink.code(os.path.basename(os.path.normpath(study_dir)))
     if not code: sys.exit(f'{study_dir}: no short address yet (the study is not in studies.json); a card would print /s/None. Register it first.')
-    return SITE_HOST + f'/s/{code}'
+    return SITE_HOST + f'/{code}'   # no "/s/" since Dec 28, 2026
 
 
 def link_strip(study_dir):
@@ -794,13 +796,15 @@ def main(argv):
         try:
             card = discovery_card(st, entry, url, ed, disc, os.path.join(a.study_dir, 'cards'))   # published with the study
         except (SystemExit, ImportError, OSError) as e:
-            print(f'discovery card not rendered ({e}); the post goes out as text')
+            print(f'discovery card not rendered ({e}); check.py will refuse the post until it has a picture (no text-only posts)')
         for i, x in enumerate(dparts):
             L += ['', '[[parts]]', f'text = {toml_str(x)}']
             if i == 0 and card:
                 L += ['[[parts.images]]', 'file = "discovery.png"', f'alt = {toml_str(card)}', f'url = "{url}cards/discovery.png"']
-        for x in xd:
+        for i, x in enumerate(xd):
             L += ['', '[[variants.x.parts]]', f'text = {toml_str(x)}']
+            if i == 0 and card:   # no text-only posts (founder, December 28, 2026): X carries the card too
+                L += ['[[variants.x.parts.images]]', 'file = "discovery.png"', f'alt = {toml_str(card)}', f'url = "{url}cards/discovery.png"']
         made.append(write(a.queue, pid, L))
         if card:
             shutil.copy(os.path.join(a.study_dir, 'cards', 'discovery.png'), os.path.join(made[-1], 'discovery.png'))
