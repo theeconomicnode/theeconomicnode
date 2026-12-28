@@ -137,9 +137,9 @@ def line_svg(title, sub, rows, W=600, desc='', theme='file', scale=1.0, bare=Fal
 
 GREY = '#9aa3ad'   # tools/chart_palette.py GREY: years shown for context, not compared
 BARS_T = ('By 2025, Bitcoin spending hardly rose at the one-hour mark, unlike in 2015',
-          'Coins spent about an hour (6 confirmations) after arriving, above the number expected from neighbouring ages, by year')
-BARS_READ = ('How to read: +25 means about a quarter more coins spent at that age than expected from neighbouring ages. '
-             'Bars: percentage points. Orange: the years compared.')
+          'How much coin spending stood out about an hour after arriving, compared with a little sooner or later, by year')
+BARS_READ = ('How to read: taller bars mean spending stood out more about an hour after coins arrived. '
+             'At 0, it stood out no more than a little sooner or later. Bars: percentage points. Orange: the years compared.')
 BARS_NOTE = 'Bitcoin, 2015 to 2025. This counts coins, not people or waits. Source: theeconomicnode.com'
 
 
@@ -206,7 +206,7 @@ def bar_rows(r):
 
 def bars_desc(rows):
     e = [v for y, v, c in rows if c and y <= 2018]; l = [v for y, v, c in rows if c and y >= 2022]
-    return ('Coins spent at about one hour old, in percentage points above the number expected from neighbouring ages, by year: '
+    return ('How far spending of coins at about one hour old stood above the number expected, minus the same figure for other nearby ages, in percentage points, by year: '
             + '; '.join(f'{y} {v:+.1f}' for y, v, _ in rows) + f'. Average of the yearly values 2015 to 2018 {sum(e) / len(e):+.1f}; 2022 to 2025 {sum(l) / len(l):+.1f}.')
 
 
@@ -219,7 +219,7 @@ def page_svg(name, W, cls):
     return bars_svg(*BARS_T, bar_rows(r), W=W, theme='page', scale=1.0 if W >= 500 else 1.15, bare=True).replace('<svg ', f'<svg class="{cls}" ', 1)
 
 
-YEARS_T = ('Six-block bunching shrank to a seventh', 'Extra coin spends at six to seven blocks old, points above neighbouring ages, by year')
+YEARS_T = ('Six-block bunching shrank to a seventh', 'Extra coin spends at six to seven blocks old, points above neighboring ages, by year')
 MONTHLY_T = ('The monthly measure fell over several years', 'The same excess month by month, January 2015 to November 2026')
 BANDS_T = ('Largest coins: less six-block bunching', 'Six-block excess, 1 BTC+ coins minus 100,000 to 10 million sat coins, 2015 to 2018')
 
@@ -273,7 +273,7 @@ def main(out):
     open(os.path.join(out, 'bars.svg'), 'w', encoding='utf-8').write(bars_svg(*BARS_T, br, desc=bars_desc(br)))
     mr = month_rows(r)
     open(os.path.join(out, 'monthly.svg'), 'w', encoding='utf-8').write(line_svg(*MONTHLY_T, mr, mark=r['timing']['break_month'], S=0,
-        desc=f"Monthly excess, deciding baseline, from {mr[0][1]:+.1f} in {mr[0][0]} to {mr[-1][1]:+.1f} in {mr[-1][0]}; best single break {r['timing']['break_month']}."))
+        desc=f"Monthly excess, deciding baseline, from {mr[0][1]:+.1f} in {mr[0][0]} to {mr[-1][1]:+.1f} in {mr[-1][0]}; best split into two levels at {r['timing']['break_month']}."))
     bp = band_panels(r)
     open(os.path.join(out, 'bands.svg'), 'w', encoding='utf-8').write(interval_svg(*BANDS_T, bp, vmin=-20, vmax=5, unit='', note='2015 to 2018 pooled. Line: 95% interval. ' + SRC,
         desc='; '.join(f'{lab} {txt}' for lab, _, _, _, txt, _ in bp[0][3]) + '.'))
