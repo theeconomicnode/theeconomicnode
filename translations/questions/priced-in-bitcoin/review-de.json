@@ -57,6 +57,54 @@
    "segment": 6,
    "problem": "“das darauf wartet, ausgegeben zu werden” describes the Coin as waiting and leaves “ausgegeben” unexplained. A reader could take it to mean that the Coin has yet to be used for a payment, rather than that it has yet to move on the blockchain.",
    "fix": "Ein Coin ist ein einzelnes Stück Bitcoin, das noch nicht ausgegeben wurde. „Ausgegeben“ heißt hier: auf der Blockchain bewegt, nicht unbedingt als Zahlung."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “sie gibt nur einen schwachen Hinweis aus Beträgen” is a calque that makes it sound as though the blockchain itself issues the hint. The recorded amounts are the source of the weak indication.",
+   "fix": "Aus der Blockchain lässt sich nicht ablesen, in welcher Währung Preise festgelegt werden. Aus den 2025 auf der Blockchain erfassten Beträgen unter 100 $ ergibt sich nur ein schwacher Hinweis darauf.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Datenschnitt” is unclear in a reader-facing offer and can be read as a data snapshot rather than a different selection from the data.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand eines anderen Ausschnitts der Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Analysen … auf der öffentlichen Bitcoin-Blockchain” can imply that the analyses are performed on-chain, rather than that they use data from the public blockchain.",
+   "fix": "Wir untersuchen jeweils eine Frage anhand von Daten aus der öffentlichen Bitcoin-Blockchain.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“2 bis 3 Werktage” can include Saturdays in German usage. It does not reliably preserve the time unit “business days.”",
+   "fix": "2 bis 3 Geschäftstage",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 15,
+   "problem": "In “Umfang und endgültige Gebühr,” only the fee is described as final. The English says that both the final scope and the final fee are agreed in writing.",
+   "fix": "Der endgültige Umfang und die endgültige Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Größen” does not tell readers that the link leads to the available tiers of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Angebotsstufen und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -77,7 +125,8 @@
     1,
     5
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "98b0c4c0a279cb02bdaa76f02342be88f1792a7e58473e282423a25e2fcdd80b",
@@ -86,7 +135,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d6bc7befd4268b325089e3fda349eee16c5e854720807b408036195eb854090d",
@@ -95,7 +145,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a69fbfc24fa748acf4d3b94955b75d34bdce0c4f3464a68f2281c7389e755392",
@@ -106,7 +157,53 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "9bed3c535b20",
+  "18771c01f60e",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "452439c7b056",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "562982de641b",
+  "4ef529c93f7d",
+  "8df8f3edc4c3",
+  "645a29a2ee0b",
+  "8d9e8737b53f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "dc7d7be3fa41",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    2,
+    5,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12057,
+   "tokens_out": 1879,
+   "cost_usd": 0.0215,
+   "verdict": "Only after the fixes below. The description needs to make clear where the weak evidence comes from, and the offer needs to distinguish analysis of blockchain data from work performed on the blockchain and state its terms precisely.",
+   "findings": [
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

@@ -78,6 +78,54 @@
    "segment": 12,
    "problem": "“हर सेवा अपना इंतज़ार खुद चुनती है” does not clearly say that each service sets the waiting time before it counts a payment as final.",
    "fix": "हर सेवा खुद तय करती है कि भुगतान को अंतिम मानने से पहले कितना इंतज़ार किया जाए।"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 2,
+   "problem": "On its own, “बिटकॉइन सिक्के खर्च हुए” can read as whole bitcoins being used for purchases. The finding counts separate pieces of bitcoin moved on the blockchain, not payments. “यह ज़्यादातर फीका पड़ गया” also leaves unclear what faded: the higher count around the one-hour mark.",
+   "fix": "2015 से 2018 के दौरान, बिटकॉइन के सिक्कों (बिटकॉइन के अलग-अलग टुकड़ों) के आने के लगभग एक घंटे बाद, यानी छह से सात ब्लॉक जुड़ने के बाद, ठीक उससे पहले या ठीक बाद की तुलना में ज़्यादा सिक्के खर्च हुए (यानी चेन पर आगे भेजे गए, ज़रूरी नहीं कि भुगतान के तौर पर)। बाद में यह बढ़त ज़्यादातर मिट गई।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“2022 से 2025 तक” can make 2025 sound like the deadline by which the increase faded, rather than identifying 2022 to 2025 as the later period in which the increase had already mostly faded.",
+   "fix": "2022 से 2025 की अवधि में सिक्कों की गिनती में दिखी यह बढ़त ज़्यादातर मिट चुकी थी।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“ज़्यादा सिक्के खर्च हुए” can be read as more coins being used for payments. The count is of coins moved on the blockchain, regardless of whether the moves were payments. “यह सिक्कों को गिनता है” then leaves the subject of the count unclear.",
+   "fix": "Replace “ज़्यादा सिक्के खर्च हुए” with “ज़्यादा सिक्के खर्च हुए (यानी चेन पर आगे भेजे गए, ज़रूरी नहीं कि भुगतान के तौर पर)” and the final sentence with “इस तुलना में सिक्के गिने गए हैं, लोग नहीं।”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“डेटा को किसी और तरह बाँटकर” specifies dividing the data differently. A “different cut” can be a different selection of the data without repartitioning it.",
+   "fix": "क्या आप इसे किसी दूसरी अवधि के लिए या डेटा के किसी दूसरे हिस्से पर परखवाना चाहेंगे?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“ब्लॉकचेन पर … विश्लेषण करते हैं” can imply that the analytical work is performed on the blockchain itself. The public Bitcoin blockchain is the data source.",
+   "fix": "हम सार्वजनिक Bitcoin ब्लॉकचेन के डेटा का विश्लेषण करते हैं, हर विश्लेषण में एक ही प्रश्न पर।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“आकार” reads as physical size and does not tell the reader that the link lists commissioned analyses of different scopes.",
+   "fix": "<a href=\"/work-with-us/\">विश्लेषण के अलग-अलग दायरे और प्रश्नों के उदाहरण देखें</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -101,7 +149,8 @@
     2,
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a8eda1199feea7368abf34f177576732054d38ffdbb809a9c73c85c27534d1b6",
@@ -110,7 +159,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "cc4f9a312b954932af9fa3a5c00241a70d756d065e1cd2fab18ecc175abac543",
@@ -119,7 +169,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ba48ab9cc2f54ba41133cbdda13017c41db496301cc3cdd87c137a1d62dd2f8a",
@@ -130,7 +181,52 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "a5dbaeee794a",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "9442d6fd3d44",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12262,
+   "tokens_out": 3018,
+   "cost_usd": 0.0274,
+   "verdict": "Only after the fixes below. The standalone description needs to make clear what was counted and what faded, and the body needs to identify 2022 to 2025 as the later observation period. The offer copy also needs to distinguish a different selection of data from repartitioning the data, and analysis of blockchain data from work performed on the blockchain.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

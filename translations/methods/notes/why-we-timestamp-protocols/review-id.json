@@ -106,6 +106,22 @@
    "segment": 60,
    "problem": "The recommended citation replaces “Why do we fix our tests before we see the results?” with its Indonesian translation, leaving out the original title.",
    "fix": "The Economic Node (2026). Why do we fix our tests before we see the results? [Mengapa kami menetapkan uji sebelum melihat hasilnya?]. Catatan metode. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Pengujian konfirmasi” and “pengujian” can refer to an individual test rather than the full confirmation run. The timestamp disclosure and the new rule both refer to the full run, called “putaran konfirmasi” elsewhere on the page.",
+   "fix": "Use “sepuluh detik sebelum putaran konfirmasi dimulai”, “setelah putaran itu selesai”, “setelah putaran masing-masing selesai”, “apakah cap waktunya dibuat sebelum atau sesudah putaran”, and “putaran konfirmasi tidak dapat dimulai” in the five respective places.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Buku besar protokol publik kami” can be read as a ledger of public protocols without saying that the ledger itself is publicly accessible.",
+   "fix": "Replace “buku besar protokol publik kami” with “buku besar protokol kami yang terbuka untuk umum”.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -132,7 +148,8 @@
    "delta": [
     42
    ],
-   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style"
+   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "09f91859593b56800bfc8098521d4b4b53e06a54458292b23f441687731c1291",
@@ -142,7 +159,90 @@
     19,
     39
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "be8785269ebf",
+  "004a077b6ffa",
+  "fd7db65cc124",
+  "6236212e44e8",
+  "9f968bbbf334",
+  "119752785f6d",
+  "f992e606b7b9",
+  "737fde34e565",
+  "0a523f2e06fd",
+  "42478e94bacd",
+  "f11645df876c",
+  "6000a646cb43",
+  "28f3bee47bd1",
+  "14cf5fc856d4",
+  "31cd90404b38",
+  "bdcea1a4d5bc",
+  "4a2d9b69c5fc",
+  "45b98a588b99",
+  "7729ccec0bb8",
+  "9662a15da36c",
+  "401abade85d0",
+  "7bed0854f762",
+  "73ff84bec392",
+  "b64ca0121ef8",
+  "cd43af502a0c",
+  "b677ddcd028a",
+  "3d84c8fdd5c7",
+  "e4641644ed1d",
+  "e1b0b69d0152",
+  "8ebea4ca7613",
+  "414d9cdf8c40",
+  "6305b1f82820",
+  "6a1875167af4",
+  "de7064357bda",
+  "fdb929e97c2b",
+  "58a141a4ac28",
+  "ebcdfe143bb0",
+  "057f58c22818",
+  "7a5a7055fdbd",
+  "a5ec830f6203",
+  "2faf2a148d37",
+  "61c724f95b28",
+  "8f9b7b8e4156",
+  "7602fb126217",
+  "9b78c9888a6e",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "9c795a1d4574",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "ee94d562e7af"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    19,
+    35,
+    39,
+    42
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13227,
+   "tokens_out": 1470,
+   "cost_usd": 0.0206,
+   "verdict": "Only after the fixes below. Segment 39 should make clear that the timestamp dates are relative to the full confirmation run and that the protocol ledger itself is public.",
+   "findings": [
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

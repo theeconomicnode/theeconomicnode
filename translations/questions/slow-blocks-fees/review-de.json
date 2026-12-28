@@ -78,6 +78,46 @@
    "segment": 12,
    "problem": "„In einer gesonderten Prüfung von 2025 und 2026“ can be read as dating the check itself. The years identify the data examined.",
    "fix": "Bei einer gesonderten Prüfung der Daten für 2025 und 2026"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Datenschnitt” is opaque and can suggest a snapshot taken at a particular time rather than a different selection or grouping of the data.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl oder Gruppierung der Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“auf der öffentlichen Bitcoin-Blockchain durchführen” can suggest that the analyses are executed on the blockchain rather than performed using its public data.",
+   "fix": "Wir führen Analysen zu jeweils einer Frage anhand von Daten aus der öffentlichen Bitcoin-Blockchain durch.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“Werktage” ordinarily includes Saturdays in German, whereas “business days” ordinarily excludes them. This changes which days count toward the quoted turnaround.",
+   "fix": "Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Geschäftstage.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "In “Umfang und endgültige Gebühr”, only the fee is explicitly final. The English says that the final scope is agreed in writing too.",
+   "fix": "Der endgültige Umfang und die endgültige Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Größen” does not tell readers that the link shows the different scopes of analysis on offer.",
+   "fix": "<a href=\"/work-with-us/\">Analyseumfänge und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -100,7 +140,49 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "a54fb39bba4c",
+  "edd4859411c9",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "cdbdf4210484",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "d749f655fd3a",
+  "4ef529c93f7d",
+  "83d1606214ed",
+  "645a29a2ee0b",
+  "2c354c04f62f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "65b48cfa83d9",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11953,
+   "tokens_out": 1468,
+   "cost_usd": 0.0193,
+   "verdict": "Only after the fixes below. The translation should clarify how the blockchain data are used and preserve the terms of the offer, including what the quoted turnaround counts.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

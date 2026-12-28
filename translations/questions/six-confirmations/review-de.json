@@ -64,6 +64,62 @@
    "segment": 8,
    "problem": "„diese Spitze“ suggests a sharp peak. „That bump“ refers to the higher count around one hour compared with the counts just before and after, without specifying a sharp peak.",
    "fix": "2022 bis 2025 war diese Häufung um die Ein-Stunden-Marke größtenteils verschwunden."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“nach einer Stunde” omits both “about” and “after arriving,” making the interval sound exact and leaving its starting point unstated.",
+   "fix": "2015 bis 2018 wurden etwa eine Stunde (sechs bis sieben Blöcke) nach ihrem Eintreffen mehr Bitcoin-Coins ausgegeben als kurz davor oder kurz danach",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“das verblasste größtenteils” does not clearly tell a standalone reader what faded: the concentration of coins spent around the one-hour mark.",
+   "fix": "Diese Häufung ging später größtenteils zurück.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“mit einem anderen Datenschnitt” can be read as using a snapshot from a different date, rather than examining a different slice of the data. The English distinguishes this option from changing the period.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand eines anderen Ausschnitts der Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“auf der öffentlichen Bitcoin-Blockchain durch” can imply that the analyses are executed on the blockchain, rather than using its public records as data.",
+   "fix": "Wir untersuchen jeweils eine Frage anhand von Daten aus der öffentlichen Bitcoin-Blockchain.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“2 bis 3 Werktage” can include Saturdays in German, whereas “2 to 3 business days” ordinarily excludes them. This changes how readers may count the stated turnaround.",
+   "fix": "2 bis 3 Arbeitstage",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Umfang und endgültige Gebühr” applies “endgültig” only to the fee, omitting that the scope agreed in writing is also final.",
+   "fix": "Der endgültige Leistungsumfang und die endgültige Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Größen” on its own does not tell German readers what varies in size: the scope of the analysis offered.",
+   "fix": "<a href=\"/work-with-us/\">Leistungsumfänge und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -84,7 +140,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "702378425e92cfdbae6ef803186d0384fc1e2f4114891c5471380e0e44682e6e",
@@ -93,7 +150,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "b53c1a1a4c844f832343c2d3351935031891da33f92e95831583ef8e40b7e60d",
@@ -104,7 +162,52 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "a5dbaeee794a",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "9442d6fd3d44",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12123,
+   "tokens_out": 2429,
+   "cost_usd": 0.0243,
+   "verdict": "Publish as a labelled translation only after the fixes below. The description loses both the starting point and the approximation for the one-hour interval, and the service copy changes what is agreed in writing and how the turnaround is counted.",
+   "findings": [
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

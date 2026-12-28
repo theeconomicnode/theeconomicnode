@@ -99,6 +99,118 @@
    "segment": 43,
    "problem": "“इसका एक चालू आंतरिक रिकॉर्ड” does not clearly convey a record that is continually updated, and the preceding list can be read as recording only each limit’s type and status, not the limit itself.",
    "fix": "हम एक आंतरिक रिकॉर्ड रखते हैं और उसे अद्यतन करते रहते हैं। उसमें हम हर उस सीमा को दर्ज करते हैं जो हमारे सामने आती है, साथ ही उसका प्रकार और यह भी कि उसे प्रदर्शित किया गया है या सिर्फ़ उसके होने का अंदेशा है। कोई भी नया अध्ययन डिज़ाइन करने से पहले हम यह रिकॉर्ड पढ़ते हैं।"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“कितना बिटकॉइन चला” can be read as how much bitcoin was in circulation, while “किसने भेजा, क्यों भेजा” narrows the question from movement to sending. The English uses the broader concept of movement throughout.",
+   "fix": "Bitcoin के सार्वजनिक रिकॉर्ड से पता चलता है कि बिटकॉइन की कितनी मात्रा स्थानांतरित हुई और कितना शुल्क चुकाया गया। इससे यह पता नहीं चलता कि बिटकॉइन किसने, क्यों या किस देश से स्थानांतरित किया, क्योंकि यह जानकारी कभी दर्ज ही नहीं की गई।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“सिक्कों” here and the forms of “सिक्का” in segments 30 and 35 follow the glossary, but the reviewed context calls the same unit “कॉइन”. Readers could take the two labels to mean different units or read “कॉइन” as a whole bitcoin rather than a separate piece of any size.",
+   "fix": "Keep the first-use wording “सिक्कों (बिटकॉइन के अलग-अलग टुकड़ों)” here and use “सिक्का / सिक्के / सिक्कों” consistently for that unit throughout the page.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 6,
+   "problem": "The first-use gloss “यानी चेन पर आगे भेजा जाता है” does not say that the movement need not be a payment, which is the distinction this example depends on. It also introduces “चेन” without saying that it is Bitcoin’s public record.",
+   "fix": "Replace the parenthetical with “(यानी Bitcoin की चेन—उसके सार्वजनिक लेनदेन रिकॉर्ड—पर आगे भेजा जाता है; ज़रूरी नहीं कि भुगतान हो)”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 30,
+   "problem": "In “जैसे वह उनका जवाब देता हो”, the nearest referent of “उनका” is “सीमाएँ”, making it sound as if the measure answers the limitations themselves. The point is that an on-chain measure can appear to answer a question that it cannot answer.",
+   "fix": "इनमें से कुछ सीमाएँ आसानी से नज़र से छूट जाती हैं, क्योंकि चेन से निकला कोई माप देखने में ऐसा लग सकता है मानो उससे ऐसे सवालों का जवाब मिल जाता हो।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 30,
+   "problem": "“कभी खर्च न हुए सिक्कों” describes coins that have not been spent so far. The English comparison is to very old coins that are never spent.",
+   "fix": "खोए हुए सिक्के गिनती में बने रहते हैं और ठीक उन बहुत पुराने सिक्कों जैसे दिखते हैं जो कभी खर्च नहीं होते। चेन से उन्हें अलग पहचानने का कोई तरीका नहीं है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“हर तिमाही की शुरुआत में … पूरी चेन दोबारा बनाई” can place the reconstruction at the start of every quarter, rather than identifying which coins existed at each quarter’s start. “चेन दोबारा बनाई” can also sound as if the researchers built a new blockchain.",
+   "fix": "ऊपर के छोटे सिक्कों वाले अध्ययन ने 1% के नमूने से खोजबीन की, फिर रिकॉर्ड से पूरी चेन का पुनर्निर्माण किया ताकि हर तिमाही की शुरुआत में मौजूद 1,000 sats (एक sat बिटकॉइन का सौ मिलियनवाँ हिस्सा है) या उससे अधिक की राशि वाले हर सिक्के को मापा जा सके।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 35,
+   "problem": "In the cited title, “bitcoin में आँका जाता है” can mean that a value is estimated or converted into bitcoin. The question is whether prices are set in bitcoin.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या हर चीज़ की कीमत डॉलर में तय होती है?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“राशि के आकार के साथ बदलने वाले, bitcoin में राउंड राशियों के परीक्षण” obscures what scales with the amount. It is the test that changes with the size of the amount, not the round amounts themselves.",
+   "fix": "बिटकॉइन में राउंड राशियों की ऐसी जाँच के लिए, जिसका पैमाना राशि के आकार के साथ बदलता है, ऐसा डेटा चाहिए जो अध्ययन के लिए निकाले गए डेटा में नहीं है। इसलिए बाद में किए जाने वाले किसी स्कैन तक सवाल के उस हिस्से की जाँच बाकी है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“शांत-दिन वाली जाँच” does not say what was calm and could be read as a check on days with little Bitcoin activity. The daily highs and lows are used to check for low price volatility.",
+   "fix": "और कीमत में कम उतार-चढ़ाव वाले दिनों की जाँच के लिए वह किसी एक्सचेंज से हर दिन का उच्चतम और निम्नतम भाव लेता है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 42,
+   "problem": "In the cited title, “bitcoin में आँका जाता है” suggests valuing something in bitcoin, not setting its price in bitcoin.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या हर चीज़ की कीमत डॉलर में तय होती है?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“मापने का औज़ार बहुत मोटा” reads as physical thickness rather than insufficient precision. “भुगतान छूट सकता है” can then sound as if the payment is missing from the record, rather than that the method misses its round dollar amount.",
+   "fix": "Use “कभी-कभी जवाब डेटा में होता है, लेकिन जाँच का तरीका उतना सटीक नहीं होता।” After the cited title, use “हर आउटपुट को उस दिन के समापन भाव से जोड़ता है। इसलिए दिन के भीतर कीमत में बड़ा उतार-चढ़ाव हो, तो जाँच यह पहचानने से चूक सकती है कि भुगतान की राशि डॉलर में राउंड संख्या के तौर पर टाइप की गई थी।”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“छोटे आउटपुट का 5.5%” can be read as a percentage of output value rather than a percentage of the number of small outputs. “संयोग घटाने के बाद” also leaves unclear that the adjustment subtracts the share expected to be round by chance. The days are grouped by price volatility, not by activity.",
+   "fix": "2025 में कीमत के सबसे कम उतार-चढ़ाव वाले दिनों में, छोटे आउटपुटों में से 5.5% की राशि डॉलर में राउंड थी (संयोग से राउंड होने की अपेक्षित हिस्सेदारी घटाने के बाद); कीमत के सबसे अधिक उतार-चढ़ाव वाले दिनों में यह हिस्सा 1.2% था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“bitcoin में राउंड हिस्सा भी बढ़ा” does not identify the share that rose. The English refers to the share of outputs whose amounts were round in bitcoin, not to a portion of a bitcoin amount.",
+   "fix": "इस अंतर का एक हिस्सा राउंड डॉलर राशियों की पहचान न हो पाने से जुड़ा था और एक हिस्सा गतिविधि में फ़र्क से, क्योंकि कीमत में अधिक उतार-चढ़ाव वाले दिनों में उन आउटपुटों का अनुपात भी बढ़ा जिनकी राशि बिटकॉइन में राउंड थी।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“हर घंटे या हर ब्लॉक के भाव अलग कर सकते हैं” omits what could be separated and can be read as saying that the prices themselves can be separated. The English says that finer price data could separate the two effects.",
+   "fix": "दैनिक भावों से इन दोनों के असर को पूरी तरह अलग नहीं किया जा सकता। अगर हर घंटे या हर ब्लॉक के भाव उपलब्ध हों, तो दोनों के असर को पूरी तरह अलग किया जा सकता है।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -134,7 +246,121 @@
     62,
     70
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "9498ebdea4db",
+  "391335840e51",
+  "f9deee1bc853",
+  "aad178491d51",
+  "1b459dfcf9e9",
+  "710e567f0b59",
+  "f992e606b7b9",
+  "737fde34e565",
+  "b7281ae455cd",
+  "43dc40cf6c90",
+  "476eda6bdf24",
+  "64fd4080430b",
+  "3c879af8df80",
+  "89cfbc832316",
+  "5f785430a7ae",
+  "1582cd16d69e",
+  "48084588c9eb",
+  "d0e8c3bcdf55",
+  "4b9c8c82bdbe",
+  "7fc2c491d092",
+  "ea5eda12b8be",
+  "2e764afeaaab",
+  "7185a5e1b61a",
+  "485f1b080193",
+  "c523ae55b76b",
+  "50e8c88b19a2",
+  "cdb1584ebd0f",
+  "5c557c18f2ba",
+  "e73a8846200b",
+  "e4492ae9baac",
+  "254c73fa3c9b",
+  "d24b14c786d8",
+  "0df53500c4fe",
+  "68525401aa88",
+  "1ee3bd849e9d",
+  "f38e0d1fef03",
+  "475f67c1b233",
+  "9920225c0bc3",
+  "52272a424948",
+  "e04b2fde3ea3",
+  "421a6dacc4b2",
+  "c4a37689d0d2",
+  "0152bcd4211c",
+  "d2b7e64d61ef",
+  "52697aae2506",
+  "2a7f045ee212",
+  "323e3cad9405",
+  "f3691bbd9042",
+  "df521b5c661a",
+  "8254608e636c",
+  "9931f8094b1c",
+  "3ea649461011",
+  "9c9aba95c567",
+  "ad494fa72dac",
+  "0f8a580c9f2d",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "16a7ae0d6ac3",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "714f66d4158c"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    30,
+    35,
+    38,
+    42,
+    55,
+    61,
+    62,
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14534,
+   "tokens_out": 8403,
+   "cost_usd": 0.0565,
+   "verdict": "Only after the fixes below. The translation needs to distinguish movement from payment, preserve what the percentages count, and clarify what the record and the price data can and cannot show.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24"
+   ]
   }
  ]
 }

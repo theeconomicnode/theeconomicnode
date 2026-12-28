@@ -92,6 +92,46 @@
    "segment": 13,
    "problem": "The citation drops the required exact English title. Its replacement, «lebih sering atau jarang», also restricts «more or less» to frequency and makes «less» sound like «rarely» rather than a comparison with the past.",
    "fix": "Ditulis berdasarkan studi <a href=\"/research/small-bitcoin-coins-are-spent-more-often/\">Is bitcoin spent more or less than it used to be? [Apakah bitcoin kini lebih banyak atau lebih sedikit dibelanjakan daripada dulu?]</a>, 13 Desember 2026."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Kini dibelanjakan” frames the finding as current behavior, whereas “were spent … lately” reports what happened in a recent period.",
+   "fix": "Delete “kini” and open the sentence with “Pada periode terbaru yang diteliti,”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, “koin kecil” does not identify Bitcoin or make clear that size refers to the amount in each coin. “Dibelanjakan” without a gloss can also be read as purchases rather than movements.",
+   "fix": "Pada periode terbaru yang diteliti, koin bitcoin bernominal kecil dibelanjakan (dipindahkan) sedikit lebih sering daripada koin bitcoin bernominal kecil yang seusia pada 2013 sampai 2016.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditunjukkan” means “What it does not show.” The English heading is about what the evidence does not establish, not what it fails to show at all.",
+   "fix": "Apa yang tidak dapat disimpulkan dari studi ini",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pemotongan data” suggests truncating the data rather than examining a different subset of it.",
+   "fix": "Ingin hal ini diuji untuk periode lain atau pada bagian data yang berbeda?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Lihat ukuran” does not tell the reader that “sizes” refers to the available scopes of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -116,7 +156,8 @@
    "delta": [
     9
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "095403f5742fe03b3344bbe4aee47cbd4a4fd779cb7a2121d36858b3d4e7903f",
@@ -125,7 +166,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c2c4c3ddf277fd8acbe1e316cb268f2119717206ce5110dd758f1c336a07a66c",
@@ -136,7 +178,51 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "bf6156c19bac",
+  "6ec0dbd0a7f5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "e18198192c06",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "031958b3fb9e",
+  "4ef529c93f7d",
+  "c14845bdecd7",
+  "645a29a2ee0b",
+  "858012ae45c9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "0c299fd0b1f8",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    9,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12161,
+   "tokens_out": 2170,
+   "cost_usd": 0.023,
+   "verdict": "Only after the fixes below. The description needs to distinguish the recent study period from the present and make clear what was counted. The limitation heading and two commissioning phrases also need correction.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }

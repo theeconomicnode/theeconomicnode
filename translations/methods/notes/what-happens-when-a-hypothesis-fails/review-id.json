@@ -50,6 +50,70 @@
    "segment": 23,
    "problem": "\"Menyingkirkan koin terbesar\" can be read as removing the entire largest size group. \"Removing the very largest coins\" refers to the extreme upper end, while the turnover being measured is that of the 100+ BTC group.",
    "fix": "Replace \"menyingkirkan koin terbesar\" with \"mengeluarkan koin-koin di ujung paling atas rentang ukuran\"."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Apa yang dianggap benar, salah, atau belum jelas” blurs the distinction between a judgment already made and criteria written before the test for how its result will be judged.",
+   "fix": "Sebelum setiap pengujian, kami menuliskan apa yang kami perkirakan serta kriteria untuk menilai apakah hasil pengujian menunjukkan bahwa prediksi kami benar, salah, atau belum dapat dinilai.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Satu studi mengharapkan bitcoin berperilaku” can read as saying the researchers hoped Bitcoin would behave that way, rather than that they expected it to.",
+   "fix": "<b>Contoh:</b> dalam salah satu studi, kami menduga bitcoin akan mengikuti pola yang sama seperti uang tunai: uang kertas pecahan kecil sering berpindah tangan, sedangkan uang kertas pecahan besar tersimpan di laci.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Di Bitcoin, koin besar” and “koin berukuran lebih kecil” do not make clear that size means the amount of bitcoin in each separate piece. The supplied text also has no gloss at this first visible use of “koin”.",
+   "fix": "Use <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Di jaringan Bitcoin, koin yang memuat lebih banyak bitcoin berpindah lebih cepat, tetapi selisihnya telah menyempit]. If this is the first prose use of “koin” on the page, use: “Dalam pengujian pertama yang dibekukan, studi itu memprediksi pola yang sama untuk bitcoin: koin—bagian bitcoin yang terpisah—yang memuat lebih sedikit bitcoin akan lebih sering dibelanjakan daripada koin yang memuat lebih banyak bitcoin.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Apakah ada yang dihargai dalam bitcoin” can be read as asking what is valued or appreciated, rather than whether prices are set in bitcoin.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Apakah ada harga yang ditetapkan dalam bitcoin, atau semuanya dalam dolar?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Pembulatan dolar unggul” sounds like a comparison of rounding actions, and “bitcoin tetap unggul” can read as a claim about the currency itself. The finding compares how often recorded amounts were round in each unit, with a smaller interval in the second comparison—not “ukuran bitcoin yang lebih halus”.",
+   "fix": "Di antara output bernilai kecil pada 2025, jumlah yang bulat dalam dolar AS lebih sering dijumpai daripada jumlah yang tepat merupakan kelipatan 10.000 sats (satu sat adalah seperseratus juta dari satu bitcoin). Jika tolok ukur kebulatan dalam bitcoin memakai interval yang lebih kecil, yaitu kelipatan 1.000 sats, jumlah yang bulat dalam bitcoin tetap lebih sering dijumpai daripada jumlah yang bulat dalam dolar AS.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 22,
+   "problem": "“Seperseratus juta bitcoin” can be parsed as one hundredth of a million bitcoin. The definition is a fraction of one bitcoin.",
+   "fix": "satu sat adalah seperseratus juta dari satu bitcoin",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 34,
+   "problem": "In the reusable reading suggestion, “Di Bitcoin, koin besar” does not identify what makes the coins large. The title should make clear that each contains a larger amount of bitcoin.",
+   "fix": "<a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Di jaringan Bitcoin, koin yang memuat lebih banyak bitcoin berpindah lebih cepat, tetapi selisihnya telah menyempit]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“Prediksi pertamanya ternyata berlawanan arah” makes the prediction itself sound as though it went in the opposite direction. It was the test result that went against the prediction.",
+   "fix": "Dalam studi itu, hasil pengujian atas prediksi pertama justru berlawanan dengan prediksi tersebut.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -75,7 +139,8 @@
     41,
     49
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6efc207a34836ea7de9acfc14ba2c3501afb60b5a802c48dfa46bf9012dac701",
@@ -84,7 +149,92 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d5232f77bb1f",
+  "898fbd513fec",
+  "a00f4622c98c",
+  "45194e6f810b",
+  "2a3d2881e685",
+  "cbc543844782",
+  "f992e606b7b9",
+  "737fde34e565",
+  "3d3d640df04a",
+  "5dd63e714fa5",
+  "fa9d816c7a39",
+  "897426747fa7",
+  "72db42e220ef",
+  "980f97b931c6",
+  "0707c9b1bcef",
+  "17de448d15bb",
+  "1f1b2623e685",
+  "46a5cf9192f6",
+  "82f15b3665e0",
+  "88d7d8ca63c1",
+  "7a374f5ad406",
+  "f3d9f54f5271",
+  "3dedf80824ba",
+  "2bb864db0a4a",
+  "12c7f51a2a80",
+  "f74df71283d5",
+  "df56b9980b5c",
+  "815ebf929421",
+  "b86b86b55149",
+  "55968c2ab54f",
+  "9b861aad11b7",
+  "9c9aba95c567",
+  "707d4ec57238",
+  "82cc429a3492",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "9792c7d6a47d"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    18,
+    22,
+    34,
+    40,
+    41,
+    49
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13495,
+   "tokens_out": 3961,
+   "cost_usd": 0.0333,
+   "verdict": "The Indonesian translation is faithful enough to publish as a labelled translation only after the fixes below. The main changes are to make the pre-test decision criteria explicit, state what the rounding comparisons measured, and distinguish the failed prediction from the result that contradicted it.",
+   "findings": [
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

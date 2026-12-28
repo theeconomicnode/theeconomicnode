@@ -106,6 +106,54 @@
    "segment": 40,
    "problem": "In the bracketed title, “आँका जाता है” asks whether something is valued or assessed in bitcoin, not whether its price is set in bitcoin.",
    "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“शिक्षाविद” commonly means an education specialist. “Academic” here refers more broadly to someone in academia, regardless of field.",
+   "fix": "<b>इसके लिए आपका अकादमिक जगत से जुड़ा होना ज़रूरी नहीं है।</b>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“उसे साक्ष्य तक वापस खोज सकते हैं” is a literal calque that obscures what the citation does: it lets readers reach the evidence behind the finding.",
+   "fix": "अगर आप किसी लेख, रिपोर्ट, प्रस्तुति या पोस्ट में कोई निष्कर्ष इस्तेमाल करते हैं, तो उद्धरण की मदद से पाठक उस निष्कर्ष के पीछे के साक्ष्य तक पहुँच सकते हैं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“तो उसी जगह से <b>RIS</b> फ़ाइल डाउनलोड करें” omits “instead,” leaving it unclear whether downloading the file replaces the preceding copy-and-paste steps or comes after them.",
+   "fix": "Zotero, Mendeley या EndNote इस्तेमाल करते हैं? तो उद्धरण कॉपी करके चिपकाने के बजाय उसी जगह से <b>RIS</b> फ़ाइल डाउनलोड करें।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“बिना किसी पूर्व पुष्टि-डिज़ाइन के देखा या खंगाला गया था” obscures the defining distinction: the finding was noticed or investigated without a plan for confirming it having been set beforehand.",
+   "fix": "कोई <b>अन्वेषणात्मक</b> निष्कर्ष ऐसा निष्कर्ष है जिस पर ध्यान गया या जिसकी पड़ताल की गई, लेकिन जिसकी पुष्टि के लिए पहले से कोई योजना तय नहीं थी।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“एक सावधान अध्ययन” is a literal calque: the English refers to a study conducted carefully, not to the study itself exercising caution.",
+   "fix": "किसी व्याख्या को ऐसे उद्धृत करना मानो वह जाँचा हुआ परिणाम हो, सावधानी से किए गए किसी अध्ययन को ग़लत ढंग से उद्धृत करने का सबसे आम तरीका है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“राशियों के डॉलर में गोल होने की दर” can sound like a rate at which amounts become round in dollars. The study counts observed amounts that are round in dollars and compares how often they occur with amounts at each sat increment.",
+   "fix": "अध्ययन में पाया गया कि छोटे आउटपुट में डॉलर के हिसाब से गोल राशियाँ उन राशियों से ज़्यादा बार मिलीं जो 10,000 sat के गुणज थीं, लेकिन उन राशियों से ज़्यादा बार नहीं मिलीं जो 1,000 sat के गुणज थीं।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -135,7 +183,8 @@
     26,
     35
    ],
-   "reason": "round-1 fixes: hedges, evidence wording, number references"
+   "reason": "round-1 fixes: hedges, evidence wording, number references",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c7dbc32648454ef8abb29a3560ac72b9e8eb58c10fec04157f3b4dc2b48b84b9",
@@ -144,7 +193,89 @@
    "delta": [
     19
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "c4cd15bb50b0",
+  "722cea16bfdb",
+  "fa1f75b2845f",
+  "108c1c3ccb6d",
+  "ef8a2ded60f8",
+  "15d361ad6679",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "8f04ccd9099d",
+  "fb7316dd4cc1",
+  "d2adabcb272d",
+  "60bc954442ef",
+  "39ff4687f593",
+  "46a19a4be7c2",
+  "5e5bf5598749",
+  "9b9c84b01e8c",
+  "c96af0901174",
+  "c9fb0dc19043",
+  "a0c23898d28b",
+  "945b74bca577",
+  "d161a6de96e4",
+  "e9cbbb64abbc",
+  "990ed0c7bcfd",
+  "0bdc981088de",
+  "9a0ad84bcc41",
+  "491d3cf1fb82",
+  "82f4fdd89f34",
+  "c2892501dd86",
+  "23badadf8148",
+  "51bd8ba73392",
+  "ca5d49606815",
+  "40423beae830",
+  "e07bd06d1b5e",
+  "1859db9270c0",
+  "ebec085515c3",
+  "4b3f327afd57",
+  "c934c4ac5198",
+  "9c9aba95c567",
+  "019e1f3a1e51",
+  "12ad58fa9d1b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "271636c12797"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    10,
+    19,
+    26,
+    35
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13342,
+   "tokens_out": 2612,
+   "cost_usd": 0.0264,
+   "verdict": "Only after the fixes below. The Hindi needs to make clear who can cite the research, that the RIS download replaces the copy-and-paste steps, and that the study counted amounts that were already round rather than amounts that someone rounded.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
+   ]
   }
  ]
 }

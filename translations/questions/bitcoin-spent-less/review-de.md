@@ -22,3 +22,22 @@ Die deutsche Fassung ist erst nach den folgenden Korrekturen und dem Abgleich mi
 ## Could not verify
 
 - Segment 2: Die englische Beschreibung bricht nach „was“ ab. Der genaue Wortlaut und etwaige weitere Angaben im zweiten Satz lassen sich daher nicht prüfen.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description can be read as referring to coin issuance, and the offer text needs clearer wording for the analysis options and turnaround.
+
+- **F6** (major, segment 2): In the standalone description, „Bitcoin-Coins wurden … ausgegeben“ can mean that coins were issued. The English refers to existing coins being moved, not necessarily used for payments.  
+  Proposed fix: Kleine Bitcoin-Coins wurden in jüngerer Zeit etwas häufiger ausgegeben (auf der Blockchain bewegt) als gleich alte kleine Coins im Zeitraum von 2013 bis 2016.
+- **F7** (major, segment 13): „Mit einem anderen Datenschnitt“ can suggest using a snapshot from another date rather than selecting a different portion of the data. The English offers this as an alternative to changing the period.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder mit einer anderen Auswahl der Daten prüfen lassen?
+- **F8** (major, segment 14): „Auf der öffentlichen Bitcoin-Blockchain“ can make it sound as though the analyses are executed on-chain rather than carried out using public blockchain data.  
+  Proposed fix: Wir führen anhand von Daten aus der öffentlichen Bitcoin-Blockchain Analysen zu jeweils einer Frage durch.
+- **F9** (critical, segment 15): „2 bis 3 Werktage“ can include Saturdays in German, changing which days count toward the stated turnaround of 2 to 3 business days.  
+  Proposed fix: Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Geschäftstage.
+- **F10** (major, segment 15): „Umfang und endgültige Gebühr“ applies „endgültig“ only to the fee, whereas the English says that the final scope is also agreed in writing.  
+  Proposed fix: Der endgültige Leistungsumfang und die endgültige Gebühr werden schriftlich vereinbart.
+- **F11** (major, segment 15): „Größen“ does not tell German readers that the link shows the available scopes of commissioned work.  
+  Proposed fix: <a href="/work-with-us/">Verfügbare Leistungsumfänge und Beispielfragen ansehen</a>

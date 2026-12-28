@@ -35,3 +35,30 @@ Only after the fixes below. The translation needs to distinguish fees allocated 
 
 - Segment 2: The English description ends at “That shows where”, so the intended final sentence cannot be verified.
 - Segment 8: The English does not specify what “in advance” is relative to. It does not say that the five years were selected in advance.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 10, 12, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to make clear that the study allocated shares of transaction fees to coins for the analysis; it did not identify who paid or bore those fees.
+
+- **F12** (critical, segment 2): In the standalone description, “koin di bawah 0,01 bitcoin dialokasikan sekitar 57% biaya Bitcoin” makes the coins sound like what was allocated. The study allocated a share of fees to coins, and the cutoff applies to the value of each coin.  
+  Proposed fix: Pada 2025, sekitar 57% dari biaya Bitcoin dialokasikan ke koin yang masing-masing bernilai kurang dari 0,01 bitcoin, meskipun koin-koin tersebut memuat kurang dari setengah persen dari seluruh bitcoin pada tahun itu.
+- **F13** (major, segment 8): “Pada tiap dari lima tahun yang diuji sebelumnya” reads as a reference to five previously tested years. It does not clearly convey that the testing was done in advance or that the fee split was calculated for each year.  
+  Proposed fix: Untuk masing-masing dari lima tahun yang diuji terlebih dahulu, setiap biaya dibagi di antara koin yang dibelanjakan dalam transaksi terkait, secara proporsional menurut nilai masing-masing koin.
+- **F14** (critical, segment 8): “Koin di bawah 0,01 bitcoin dialokasikan sekitar 16% biaya” puts the coins in the grammatical role of what was allocated. The percentages are shares of fees allocated to those coins, not shares of the coins themselves.  
+  Proposed fix: Sekitar 16% dari biaya pada 2018 dan sekitar 57% pada 2025 dialokasikan ke koin yang masing-masing bernilai kurang dari 0,01 bitcoin.
+- **F15** (critical, segment 9): “Apa yang tidak ditunjukkan” means “What it does not show.” The English sets a higher evidentiary bar: the study may show something relevant without establishing a conclusion.  
+  Proposed fix: Apa yang tidak dapat dipastikan dari studi ini
+- **F16** (major, segment 10): “Pemegang besar” leaves unclear what makes the holders large, and “uang siapa yang membayar suatu biaya” is a literal construction that obscures the question of whose funds were used to pay any given fee.  
+  Proposed fix: Bursa, layanan pembayaran, dan pemegang bitcoin dalam jumlah besar juga membelanjakan koin bernilai kurang dari 0,01 bitcoin, sehingga studi ini tidak dapat menentukan uang siapa yang digunakan untuk membayar biaya mana pun.
+- **F17** (major, segment 10): “Sebuah biaya milik sebuah transaksi” sounds like a statement of ownership. The point is that the fee is associated with the transaction as a whole; the split assigns it to coins for the analysis.  
+  Proposed fix: Biaya melekat pada transaksi, sehingga membaginya menurut nilai koin menunjukkan ke koin mana biaya dialokasikan, bukan siapa yang menanggungnya.
+- **F18** (major, segment 12): “Ke mana biaya jatuh menurut ukuran koin” is an opaque literal rendering that does not plainly convey allocation by coin value. “Bukan sebagai pemegang kecil yang membayar lebih” also fails to express that the result should not be read as a conclusion about people who hold small amounts of bitcoin.  
+  Proposed fix: Bacalah hasil ini sebagai gambaran tentang bagaimana biaya dialokasikan menurut nilai koin, bukan sebagai kesimpulan bahwa pemegang bitcoin dalam jumlah kecil membayar lebih.
+- **F19** (major, segment 13): “Pemotongan data” suggests cutting or truncating the data rather than selecting or grouping it differently for the analysis.  
+  Proposed fix: Ingin hal ini diuji untuk periode lain atau dengan cara lain untuk memilah data?
+- **F20** (major, segment 14): “Melakukan analisis satu pertanyaan pada blockchain Bitcoin” can sound as if the analysis itself is performed on-chain. The English describes analyses that use the public Bitcoin blockchain as their data source, with one question per analysis.  
+  Proposed fix: Setiap analisis kami membahas satu pertanyaan dengan menggunakan data dari blockchain publik Bitcoin.
+- **F21** (major, segment 15): “Lihat ukuran” does not tell readers that the link lists options for the scope of commissioned analyses; “ukuran” can be read as a physical size.  
+  Proposed fix: <a href="/work-with-us/">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>

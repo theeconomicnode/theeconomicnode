@@ -29,7 +29,24 @@
   }
  },
  "verdict": "Yes. The Hindi translation is faithful enough to publish as a labelled translation. No critical or major issues were found.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“नए अध्ययन जाँच पास करने के बाद” can read as a single generic check. The English makes release conditional on each study passing its own checks.",
+   "fix": "हर नया अध्ययन अपनी सभी जाँचों में सफल होने के बाद ही तय दिनों पर जारी किया जाता है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "In “हम भेजते और पोस्ट केवल अंग्रेज़ी में करते हैं”, the placement of “केवल अंग्रेज़ी में” can make the restriction sound as though it applies only to posting. The English applies it to both sending and posting.",
+   "fix": "हम जो भी भेजते या पोस्ट करते हैं, वह केवल अंग्रेज़ी में होता है।",
+   "delta_review": "2026-12-28"
+  }
+ ],
  "could_not_verify": [],
  "responses": {},
  "carried_over": [
@@ -42,7 +59,8 @@
     4,
     17
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "aaac3a38ab3e863eda29ea18707b1e7626888302ce42f79f8d3141cf4ef4581b",
@@ -51,7 +69,52 @@
    "delta": [
     7
    ],
-   "reason": "Email promise line reworded (founder pick Dec 27)"
+   "reason": "Email promise line reworded (founder pick Dec 27)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "91b8f82c6601",
+  "2c32176905e2",
+  "cea162f76947",
+  "1304970af072",
+  "bfc1e9f926c2",
+  "d4ef87dd09f8",
+  "c09bb044d72d",
+  "9d4cfe44e528",
+  "f25a18e0e194",
+  "ccad47e12ef5",
+  "cf7214a1a178",
+  "a2e77ea9fee3",
+  "836671f57c80",
+  "5393c1fb40d9",
+  "8a98c29f4758",
+  "467cbf0ad67c",
+  "8a746cea5cbf",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "0045492f219c",
+  "8d774a5574a5"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    4,
+    7,
+    17
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11785,
+   "tokens_out": 1505,
+   "cost_usd": 0.0193,
+   "verdict": "Only after the fixes below. The Hindi should make clear that each study must pass its own checks before release and that the English-only policy applies both to what is sent and to what is posted.",
+   "findings": [
+    "F1",
+    "F2"
+   ]
   }
  ]
 }

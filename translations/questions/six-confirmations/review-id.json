@@ -71,6 +71,70 @@
    "segment": 10,
    "problem": "“Studi ini tidak menyatakan” changes the subject from the blockchain to the study. The English describes a limit of the blockchain record, not simply a question the study leaves unanswered.",
    "fix": "Rantai blok tidak menunjukkan apakah enam konfirmasi cukup."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Sejam” drops “about,” turning an approximate interval into an exact one.",
+   "fix": "sekitar satu jam (enam sampai tujuh blok) setelah tiba",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Daripada sebelum atau sesudahnya” omits “just” on both sides. The comparison is with immediately earlier and later times, not with earlier and later times generally.",
+   "fix": "daripada tepat sebelum atau tepat sesudah waktu itu",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Sebagian besar memudar” leaves the subject unstated. In isolation, readers could take it to mean that most of the coins disappeared, rather than that the increase in the number spent at that time mostly faded.",
+   "fix": "Lonjakan itu kemudian sebagian besar menghilang.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “koin bitcoin dibelanjakan” can be read as whole bitcoins used for purchases. The text counts separate pieces of bitcoin that moved, not necessarily payments.",
+   "fix": "koin bitcoin (potongan bitcoin) dibelanjakan (dipindahkan)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditunjukkan” can mean what is not presented. “What it does not establish” introduces conclusions the evidence does not support.",
+   "fix": "Apa yang tidak dapat disimpulkan dari analisis ini",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pemotongan data” suggests truncating or removing data. “A different cut of the data” asks about testing a different slice of the data.",
+   "fix": "Ingin hal ini diuji untuk periode lain atau pada bagian data yang berbeda?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Blockchain Bitcoin” switches away from the page’s “rantai blok” without making clear that both refer to the same record.",
+   "fix": "Kami menggunakan rantai blok (blockchain) publik Bitcoin untuk melakukan analisis yang masing-masing berfokus pada satu pertanyaan.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Lihat ukuran” leaves readers guessing what is being sized. The link refers to the available scales of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Lihat pilihan skala analisis dan contoh pertanyaan</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -93,7 +157,8 @@
     9,
     10
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "3eb6fb7c02214e7d000a3b5b162b51c9bdcd2427cd797e96f809b7c6fffd0c26",
@@ -102,7 +167,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c6757e6c2c1deb11cbede3246f8b082f672820924459e7a1b842b4f3e23dd801",
@@ -111,7 +177,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e3ef5eeafca9f6773547feece9e8f0b1e944f18b2e01fd05f13c3c240813a843",
@@ -122,7 +189,55 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "a5dbaeee794a",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "9442d6fd3d44",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    9,
+    10,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12173,
+   "tokens_out": 3209,
+   "cost_usd": 0.0282,
+   "verdict": "Only after the fixes below. The search description changes the timing and comparison and leaves unclear what faded. The other fixes clarify the limit on what can be concluded and the wording of the commissioned-analysis offer.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }
