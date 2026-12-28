@@ -1,12 +1,16 @@
 # Outside review of 2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-discovery
 
-Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-23, about $0.01 (one call shared by 5 posts on the same source).
+Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.01 (one call shared by 2 posts on the same source).
 
-The figures are supported, but the opening and the separated limit need revision.
+The finding and figures match the study. The opening and thread structure need work for a newcomer.
 
 ## Findings
 
-- **F1** (major, rule 8, bluesky, nostr and x, part 1): The opening “60 to 140 times” does not say what is being compared until the reader reaches the next sentence.  
-  Fix: Cut the opening “60 to 140 times”; the next sentence gives the figure and its meaning.
-- **F2** (major, rule 8, bluesky, nostr and x, parts 1–2): The limit is absent from part 1, while part 2 opens “What it doesn't show” without naming the finding it refers to.  
-  Fix: Move the limit to part 1: “Coins are not owners, so this does not show who paid.” Keep the study link as the pointer on bluesky and nostr; cut part 2 on x.
+- **F1** (major, rule 8, Bluesky, Nostr and X, part 1): The opening “60 to 140 times” requires the reader to continue before knowing what is being compared.  
+  Fix: Replace the opening with “A small slice of value, a big slice of fees.”
+- **F2** (major, rule 8, Bluesky, Nostr and X, part 1; Bluesky and Nostr card alt text): “Fees” is not explained for a newcomer.  
+  Fix: Explain fees as charges for recording transactions.
+- **F3** (major, rule 8, Bluesky, Nostr and X, part 2; X, part 1): “What it doesn't show” refers to a finding outside part 2. On X, the limit also appears only in that later part.  
+  Fix: Move “What it doesn't show: who owns the small coins, or who bore the fees” into part 1. Leave only the study link in part 2 on Bluesky and Nostr; cut part 2 on X.
+- **F4** (minor, rule 0, Bluesky, Nostr and X, part 1): “Five tested years, 2018–25,” “0.01 bitcoin,” and “60 to 140 times” put more numbers in the finding than the social format calls for.  
+  Fix: Use one year's finding: “In 2025, small coins held a small slice of bitcoin but carried more than half the fees.” Update the card to match.
