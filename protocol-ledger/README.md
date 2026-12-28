@@ -10,11 +10,11 @@ A public, append-only list of research protocols we froze, each with a Bitcoin t
 | `bitcoin_block` | the earliest Bitcoin block that attests the hash |
 | `block_time_utc` | that block's timestamp: the independent date. The file existed, unchanged, no later than this |
 
-## Coverage (December 24, 2026)
+## Coverage
 
-On December 13, 2026 we added the nine proofs that had attested since December 9, with their real submission and block times. On December 24, 2026 we added seven more proofs, attested between December 13 and December 19, for the studies published since then. The ledger now lists 19 proofs.
+The ledger starts with the proofs attested since December 9, 2026. Proofs for each study are added when it is published.
 
-`freezes.csv` lists the protocol freeze behind every published study, and every freeze we made up to December 13, 2026, including ones not yet run. Freezes made after that date for studies not yet published are added when their study is published. For each it gives our internal freeze time (a git commit, our own claim), the first run time, the stamp's submission and Bitcoin block times, and whether the Bitcoin timestamp came before or after the run. Of 19 freezes, 9 were timestamped on Bitcoin before their run, 1 while its data were still being collected, 7 after their run, 1 has not run, and for 1 the start of data collection was not recorded. A freeze timestamped after its run rests only on our internal record. No date in either file has been changed to look earlier.
+`freezes.csv` lists the protocol freeze behind every published study, and every freeze we made up to December 13, 2026, including ones not yet run. Freezes made after that date for studies not yet published are added when their study is published. For each it gives our internal freeze time (a git commit, our own claim), the first run time, the stamp's submission and Bitcoin block times, and whether the Bitcoin timestamp came before, during or after the run. The [timestamp record](https://theeconomicnode.com/methods/timestamps/) counts them from this file. A freeze timestamped after its run rests only on our internal record. No date in either file has been changed to look earlier.
 
 From December 13, new protocols are stamped automatically when they are committed, and a run may start only once the protocol's proof is attested in a Bitcoin block mined before the run.
 
