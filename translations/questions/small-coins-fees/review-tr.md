@@ -37,3 +37,14 @@ Only after the fixes below. The translation needs to preserve how the study allo
 
 - Segment 2: The English description ends mid-sentence at “That shows where”. The missing continuation cannot be checked or translated from the supplied text.
 - Segment 8: “Tested in advance” does not say what the testing preceded or whether the authors meant that the years or checks were specified in advance. The proposed wording preserves the explicit reference to testing without adding a claim about prior selection.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description needs to explain what the counted coins are, and the offer link needs to name the options it leads to.
+
+- **F13** (major, segment 2): The standalone description leaves “coin'lere” unexplained. A Turkish reader could take “coin” to mean a type of cryptocurrency rather than a separate piece of bitcoin. The 0,01 bitcoin threshold applies to each piece.  
+  Proposed fix: 2025'te Bitcoin ücretlerinin yaklaşık %57'si, her biri 0,01 bitcoin'den küçük olan coin'lere (ayrı bitcoin parçalarına) atfedildi. Oysa o yıl toplam bitcoin miktarının yüzde birinin yarısından azı bu coin'lerde bulunuyordu.
+- **F14** (major, segment 15): “Boyutlara” suggests physical dimensions rather than the available levels of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Kapsam seçeneklerine ve örnek sorulara bakın</a>

@@ -129,3 +129,80 @@ Only after the fixes below. The search description drops the unit of the main fi
 
 - The linked methods note’s exact published English and Indonesian titles are not supplied, so I could not verify whether the link text in segments 95 and 151 is a descriptive phrase or a title citation subject to the glossary’s bracketed-title rule.
 - The rendered charts are not supplied. I could review the wording of their text segments, but not how the labels and captions read together in the published embeds.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 10, 13, 14, 15, 17, 21, 23, 24, 26, 27, 28, 31, 32, 33, 35, 38, 40, 44, 48, 53, 68, 79, 87, 117, 118, 119, 120, 121, 122, 123, 124, 125, 133, 143, 166, 174, 214, 230, 232, 239, 241, 243, 249, 250, 251, 257, 278, 283, 284] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The changed segments include errors in what was counted, what the fee comparison means, whose actions are being discussed, and how clearly the study could answer its follow-up questions.
+
+- **F59** (major, segment 2): In this standalone description, “kelompok besar” does not say these are mining groups, “blok lebih lambat” does not clearly say blocks arrived less often, and “naik terbesar dalam %” obscures the percentage comparison.  
+  Proposed fix: Pada 2016–2024, biaya Bitcoin cenderung lebih tinggi ketika blok datang lebih lambat, dan biaya rendah naik paling besar secara persentase. Belum jelas apakah blok penuh atau kelompok penambang besar berperan.
+- **F60** (critical, segment 3): “Versi 1,2” treats the release identifier “1.2” as a localizable decimal number.  
+  Proposed fix: <span class="badge b-study">Studi</span> <span class="muted">Versi 1.2 · Terbit 15 Desember 2026</span>
+- **F61** (major, segment 14): “Biaya di ujung murah” and “di ujung mahal 16%” obscure which fees the two estimates describe and leave the second percentage without an explicit comparison.  
+  Proposed fix: <b>Secara persentase, biaya rendah naik paling besar.</b> Ketika jumlah blok per hari sepersepuluh lebih sedikit, tarif di sisi biaya rendah sekitar 79% lebih tinggi, sedangkan tarif di sisi biaya tinggi 16% lebih tinggi.
+- **F62** (critical, segment 15): “Lebih banyak blok berasal” can mean an increase in the absolute count rather than in the share from a few large mining groups. “Kami tidak dapat memastikannya” frames the limitation as inability to confirm, rather than inability to say whether either pattern held.  
+  Proposed fix: Apakah kenaikan biaya lebih besar ketika blok (kumpulan transaksi) lebih penuh? Atau ketika porsi blok yang dihasilkan oleh beberapa kelompok penambang besar lebih tinggi? Dari data ini, tidak dapat kami katakan apakah kenaikannya lebih besar dalam salah satu keadaan tersebut.
+- **F63** (major, segment 17): “Ujung yang murah mungkin bergerak paling besar” does not make clear that the rates at the low-fee end may have changed most in percentage terms.  
+  Proposed fix: Di bawah ini: mengapa tarif di sisi biaya rendah mungkin berubah paling besar secara persentase, dan apa yang tidak dapat diketahui dari data.
+- **F64** (major, segment 21): “Dalam persen ujung yang murah bergerak paling besar” leaves the reader to guess what moved; the comparison is between changes in fee rates.  
+  Proposed fix: dan secara persentase, perubahan terbesar terjadi pada tarif di sisi biaya rendah.
+- **F65** (major, segment 23): “Biaya tengah Bitcoin” reads like an undefined middle-tier charge rather than the typical fee, and the placement of “10% lebih sedikit” makes the chart title harder to read as a comparison of daily batch counts.  
+  Proposed fix: Biaya Bitcoin yang lazim sekitar 36% lebih tinggi saat jumlah kumpulan transaksi per hari 10% lebih sedikit
+- **F66** (major, segment 26): “Ujung murah (batas 10%)” does not name the measured fee and can make the 10% mark sound like a cap.  
+  Proposed fix: Tarif rendah (titik 10%)
+- **F67** (major, segment 28): “Ujung mahal (batas 90%)” does not name the measured fee and can make the 90% mark sound like a cap.  
+  Proposed fix: Tarif tinggi (titik 90%)
+- **F68** (major, segment 31): “Ujung murah (batas 10%)” does not name the measured fee and can make the 10% mark sound like a cap.  
+  Proposed fix: Tarif rendah (titik 10%)
+- **F69** (major, segment 33): “Ujung mahal (batas 90%)” does not name the measured fee and can make the 90% mark sound like a cap.  
+  Proposed fix: Tarif tinggi (titik 90%)
+- **F70** (major, segment 35): “Sepersepuluh ruang blok yang termurah dan yang termahal” can be read as one tenth rather than two distinct tenths. “Rentang yang masih dibiarkan terbuka oleh data” is a literal rendering that obscures what the thin lines show.  
+  Proposed fix: <b>Cara membaca:</b> pada periode dua minggu dengan jumlah blok per hari 10% lebih sedikit daripada periode sebelumnya, tarif biaya yang lazim sekitar 36% lebih tinggi. Tarif di sisi biaya rendah sekitar 79% lebih tinggi, sedangkan tarif di sisi biaya tinggi sekitar 16% lebih tinggi. Kedua tarif itu adalah batas: yang satu menandai sepersepuluh ruang blok dengan tarif terendah, yang lain sepersepuluh dengan tarif tertinggi. Angka-angka ini adalah estimasi hasil pencocokan model setelah memperhitungkan perubahan harga. Garis tipis menunjukkan rentang nilai yang masih dimungkinkan oleh data (95%).
+- **F71** (major, segment 40): “Ujung murah (batas 10%)” does not name the measured fee and can make the 10% mark sound like a cap.  
+  Proposed fix: Tarif rendah (titik 10%)
+- **F72** (major, segment 44): “Ujung mahal (batas 90%)” does not name the measured fee and can make the 90% mark sound like a cap.  
+  Proposed fix: Tarif tinggi (titik 90%)
+- **F73** (major, segment 48): “Pasar biaya bukanlah satu harga” does not clearly say that fees vary. “Ujung murah naik paling besar dalam uang” obscures the distinction between percentage and monetary increases, and “nilai yang lazim di seluruh blok” does not clearly say that the typical value is taken across the individual blocks’ cutoffs.  
+  Proposed fix: Tidak ada satu harga saja di pasar biaya. Sebagian transaksi menawar dengan biaya rendah per satuan ruang; yang lain menawar dengan biaya tinggi. Secara persentase, tarif di sisi biaya rendah berubah jauh lebih besar: sekitar 79% lebih tinggi saat jumlah blok per hari 10% lebih sedikit, dibandingkan sekitar 16% di sisi biaya tinggi. Persentase yang besar dari biaya rendah masih bisa berarti kenaikan dalam jumlah uang yang kecil. Jadi, hasil ini tidak berarti bahwa kenaikan dalam jumlah uang paling besar terjadi di sisi biaya rendah. Untuk sisi biaya rendah, kami mengambil nilai yang lazim di antara batas tarif masing-masing blok. Batas itu menandai sepersepuluh ruang blok dengan tarif terendah; ini adalah batas, bukan rata-rata.
+- **F74** (major, segment 53): “Periode yang lebih lambat” makes the periods themselves sound slower instead of telling a reader of the alt text that dots farther right represent fewer blocks per day.  
+  Proposed fix: Titik yang lebih ke kanan menunjukkan periode dengan jumlah blok per hari yang lebih sedikit.
+- **F75** (major, segment 68): “Periode yang lebih lambat” makes the periods themselves sound slower instead of telling a reader of the alt text that dots farther right represent fewer blocks per day.  
+  Proposed fix: Titik yang lebih ke kanan menunjukkan periode dengan jumlah blok per hari yang lebih sedikit.
+- **F76** (major, segment 87): “Pemilihan siapa yang masuk” suggests that people are selected, rather than transactions for inclusion in a block. “Memukul transaksi termurah” obscures the proposed effect on the transactions paying the lowest fees.  
+  Proposed fix: Salah satu penafsirannya adalah kelangkaan biasa: ketika blok langka, tarif biaya naik, dengan kenaikan persentase terbesar di sisi biaya rendah. Pengajuan tawaran biaya, pemilihan transaksi untuk dimasukkan ke blok, dan penahanan ruang blok semuanya mungkin menjadi mekanisme; tidak satu pun teramati. Namun, hal lain bisa menghasilkan hasil yang sama. Jika penambang atau pool penambangan menahan ruang blok, biaya juga bisa naik, dan transaksi dengan biaya terendah bisa terdampak lebih dahulu. Faktor yang memengaruhi penambangan dan permintaan secara bersamaan, seperti lonjakan aktivitas saat harga berfluktuasi, juga bisa mengaitkan keduanya.
+- **F77** (major, segment 119): “Dikembangkan oleh” can be read as an authorship credit, not as a later study building on this one. “Penambang Bitcoin bisa melambat bersama” says the miners could slow down themselves; the title asks whether they slowed Bitcoin down together.  
+  Proposed fix: <b>Dijadikan pijakan dalam:</b> <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [Penambang Bitcoin bisa bersama-sama memperlambat Bitcoin. Apakah mereka melakukannya?].
+- **F78** (critical, segment 120): “Menanggung biaya jauh lebih banyak daripada nilainya” says the fees exceed the coins’ own value. The linked study compares small coins’ share of fees with their share of value.  
+  Proposed fix: <b>Memberi konteks bagi:</b> <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a> [Porsi biaya yang terkait dengan koin bitcoin bernilai kecil jauh lebih besar daripada porsinya terhadap nilai total].
+- **F79** (major, segment 123): “Tautan” suggests hyperlinks, and “studi-studi kami sebelumnya yang belum diuji” makes it sound as though the earlier studies, rather than the proposed connections, have not been tested.  
+  Proposed fix: Belum ada studi yang menguji kemungkinan hubungan antara hasil ini dan studi-studi kami sebelumnya. Masing-masing masih berupa pertanyaan, bukan temuan, dan menjadi bahan untuk daftar studi mendatang kami.
+- **F80** (critical, segment 124): The Indonesian title omits the cited finding’s period, “In 2014–25,” and uses a bare “Koin besar” where the glossary requires bitcoin in a title. In the question, “bergerak” can also be read as price movement rather than the coins changing location.  
+  Proposed fix: Pada 2023–25, ketika tarif biaya mendekati tingkat terendahnya, apakah koin bitcoin bernilai paling kecil lebih sering berpindah daripada saat biaya lebih tinggi? <span class="muted">Terkait dengan <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [Pada 2014–25, koin bitcoin bernilai besar lebih sering dibelanjakan, tetapi belakangan selisihnya mengecil].</span>
+- **F81** (critical, segment 125): “Koin di bawah 0,01 BTC” substitutes coins for transaction outputs, changing the unit in the proposed test.  
+  Proposed fix: Setelah usia output diperhitungkan, apakah output dengan nilai di bawah 0,01 BTC lebih sering dibelanjakan pada periode dua minggu ketika tarif biaya paling rendah?
+- **F82** (critical, segment 174): “Imbal hasil harga yang hilang” can be read as a lost return rather than missing data. “Persentil biaya nol” can mean the zeroth percentile rather than a fee-rate value of zero at a percentile. Both are exclusion criteria.  
+  Proposed fix: pasangan periode yang data imbal hasil harganya tidak tersedia atau yang nilai tarif biaya pada persentil yang digunakan adalah nol.
+- **F83** (major, segment 230): “Periode dua minggu yang nyata … berjalan jauh di atas dan jauh di bawahnya” makes the periods, rather than their observed daily block counts, the things above or below the target.  
+  Proposed fix: Aturan Bitcoin menargetkan laju tetap 144 blok (kumpulan transaksi) per hari. Garis menunjukkan bahwa, dalam periode-periode dua minggu dari 2016 sampai 2024, jumlah blok per hari ada yang jauh di atas dan ada yang jauh di bawah target itu.
+- **F84** (major, segment 232): “Periode dua minggu yang nyata … berjalan jauh di atas dan jauh di bawahnya” makes the periods, rather than their observed daily block counts, the things above or below the target.  
+  Proposed fix: Aturan Bitcoin menargetkan laju tetap 144 blok (kumpulan transaksi) per hari. Garis menunjukkan bahwa, dalam periode-periode dua minggu dari 2016 sampai 2024, jumlah blok per hari ada yang jauh di atas dan ada yang jauh di bawah target itu.
+- **F85** (major, segment 241): “Ujung murah bergerak paling besar” does not name what changed and is opaque as a heading on its own.  
+  Proposed fix: Perubahan persentase terbesar terjadi pada tarif di sisi biaya rendah
+- **F86** (major, segment 243): “Ujung murah bergerak jauh lebih besar” does not clearly identify the fee rates as the quantities being compared.  
+  Proposed fix: Secara persentase, tarif di sisi biaya rendah berubah jauh lebih besar.
+- **F87** (critical, segment 249): “Tidak jelas naik lebih besar” leaves the scope of the uncertainty unclear and can read as a negative result. The title says it was unclear whether fees rose more.  
+  Proposed fix: Tidak jelas apakah kenaikan biaya Bitcoin lebih besar ketika blok lebih penuh atau kelompok penambang lebih besar
+- **F88** (major, segment 250): “Periode lambat” does not tell a reader of the chart subtitle what was slow.  
+  Proposed fix: Perbedaan antara kenaikan biaya saat blok datang lebih lambat dan kenaikan yang lazim, dalam persen, 2016–2024
+- **F89** (critical, segment 251): “Menghasilkan lebih banyak blok” suggests an absolute count, not the share of blocks produced by a few large mining groups. “Biaya tidak jelas naik lebih besar” also obscures that the comparison was unresolved.  
+  Proposed fix: Titik dan rentang nilai yang masih dimungkinkan oleh data, 2016 sampai 2024: ketika blok Bitcoin datang lebih lambat, tidak jelas apakah kenaikan biaya lebih besar ketika blok (kumpulan transaksi) lebih penuh atau ketika porsi blok yang dihasilkan oleh beberapa kelompok penambang besar lebih tinggi.
+- **F90** (critical, segment 257): “Menghasilkan lebih banyak blok” suggests an absolute count, not the share of blocks produced by a few large mining groups. “Biaya tidak jelas naik lebih besar” also obscures that the comparison was unresolved.  
+  Proposed fix: Titik dan rentang nilai yang masih dimungkinkan oleh data, 2016 sampai 2024: ketika blok Bitcoin datang lebih lambat, tidak jelas apakah kenaikan biaya lebih besar ketika blok (kumpulan transaksi) lebih penuh atau ketika porsi blok yang dihasilkan oleh beberapa kelompok penambang besar lebih tinggi.
+- **F91** (major, segment 278): “Batas dasar bersifat mengikat” can sound like a formally binding rule. The limitation is that neither count shows that a fee floor actually constrained the observed rates.  
+  Proposed fix: Tidak satu pun dari kedua hitungan itu menunjukkan bahwa batas bawah tarif benar-benar membatasi tarif yang teramati. Ini juga tidak menunjukkan bahwa biaya tidak dapat merespons atau bahwa batas bawah tarif menyebabkan respons yang nyaris nol.
+- **F92** (major, segment 283): “Pemilihan siapa yang masuk” suggests that people are selected, rather than transactions for inclusion in a block.  
+  Proposed fix: Salah satu penafsirannya adalah kelangkaan biasa: ketika blok langka, tarif biaya naik, dengan kenaikan persentase terbesar di sisi biaya rendah. Pengajuan tawaran biaya, pemilihan transaksi untuk dimasukkan ke blok, dan penahanan ruang blok semuanya mungkin menjadi mekanisme; tidak satu pun teramati.
+- **F93** (major, segment 284): “Memukul transaksi termurah” obscures the proposed effect and does not clearly identify the transactions by their fees.  
+  Proposed fix: Jika penambang atau pool penambangan menahan ruang blok, biaya juga bisa naik, dan transaksi dengan biaya terendah bisa terdampak lebih dahulu.

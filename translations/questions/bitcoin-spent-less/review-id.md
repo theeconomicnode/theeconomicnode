@@ -30,3 +30,20 @@ Only after the fixes below. The standalone title and description need to disting
 ## Could not verify
 
 - Segment 2: the English description ends after «was». The predicate and any comparison or qualification that follows cannot be checked from the supplied text.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 9, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description needs to distinguish the recent study period from the present and make clear what was counted. The limitation heading and two commissioning phrases also need correction.
+
+- **F10** (critical, segment 2): “Kini dibelanjakan” frames the finding as current behavior, whereas “were spent … lately” reports what happened in a recent period.  
+  Proposed fix: Delete “kini” and open the sentence with “Pada periode terbaru yang diteliti,”.
+- **F11** (major, segment 2): Read on its own, “koin kecil” does not identify Bitcoin or make clear that size refers to the amount in each coin. “Dibelanjakan” without a gloss can also be read as purchases rather than movements.  
+  Proposed fix: Pada periode terbaru yang diteliti, koin bitcoin bernominal kecil dibelanjakan (dipindahkan) sedikit lebih sering daripada koin bitcoin bernominal kecil yang seusia pada 2013 sampai 2016.
+- **F12** (critical, segment 9): “Apa yang tidak ditunjukkan” means “What it does not show.” The English heading is about what the evidence does not establish, not what it fails to show at all.  
+  Proposed fix: Apa yang tidak dapat disimpulkan dari studi ini
+- **F13** (major, segment 13): “Pemotongan data” suggests truncating the data rather than examining a different subset of it.  
+  Proposed fix: Ingin hal ini diuji untuk periode lain atau pada bagian data yang berbeda?
+- **F14** (major, segment 15): “Lihat ukuran” does not tell the reader that “sizes” refers to the available scopes of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>

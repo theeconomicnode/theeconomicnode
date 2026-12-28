@@ -23,3 +23,28 @@ A tradução só deve ser publicada após as correções abaixo. A descrição n
 
 - No segmento 273, a posição de “(+1.4%)” no inglês permite duas leituras: o desvio do último dia em relação à reta, como diz a tradução, ou o quanto esse dia elevou a reta. Sem o gráfico, não pude confirmar a qual dos dois o número se refere.
 - Com os trechos fornecidos, não foi possível verificar se as explicações de “cadeia” e “moeda” aparecem na primeira ocorrência de cada termo na página.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 101, 104, 105, 106, 118, 124] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The chart descriptions need to make clear what was 1.4% slower, and the methods text needs to preserve the scope of the measurement, the limits of the data split, and the meaning of the result labels.
+
+- **F5** (major, segment 27): In this standalone description, “os blocos desaceleraram” and “o dia 14 foi 1,4% mais lento” leave it unclear that the 1.4% refers to the time between blocks. “Uma ideia de tamanho” can also be read as referring to the size of the blocks rather than the scale of the slowdown.  
+  Proposed fix: Os blocos do Bitcoin (lotes de pagamentos) demoraram um pouco mais a chegar no fim de cada período de duas semanas: em média, no dia 14, o intervalo entre blocos foi 1,4% maior que o normal e o maior dos 14 dias. A linha tracejada serve apenas como referência de escala.
+- **F6** (major, segment 33): In this standalone description, “os blocos desaceleraram” and “o dia 14 foi 1,4% mais lento” leave it unclear that the 1.4% refers to the time between blocks. “Uma ideia de tamanho” can also be read as referring to the size of the blocks rather than the scale of the slowdown.  
+  Proposed fix: Os blocos do Bitcoin (lotes de pagamentos) demoraram um pouco mais a chegar no fim de cada período de duas semanas: em média, no dia 14, o intervalo entre blocos foi 1,4% maior que o normal e o maior dos 14 dias. A linha tracejada serve apenas como referência de escala.
+- **F7** (critical, segment 101): “Temporização média de toda a rede (intervalos entre blocos e horários registrados neles)” adds a specific account of which quantities were averaged. The English says only “the network-wide average timing” here; “temporização” can also suggest a timing mechanism rather than observed times.  
+  Proposed fix: Nos períodos testados, medimos os tempos médios dos blocos na rede como um todo e não encontramos nenhum deslocamento médio de magnitude relevante.
+- **F8** (major, segment 106): “Lentidão” describes a state, whereas “slowing” is a change in how quickly blocks arrived. “Redefinição” does not clearly refer to the difficulty adjustment already called “ajuste” on this page, and “carimbo de data e hora” departs from the fixed term “carimbo de tempo”.  
+  Proposed fix: aqui testados para verificar se houve, no ajuste da dificuldade, desaceleração na chegada dos blocos e deslocamentos nos carimbos de tempo.
+- **F9** (critical, segment 124): “Os dados dos períodos pares não foram fisicamente mantidos à parte” can be read as a statement about where the files were kept. The limitation is that access to those data was not physically restricted, even though no even-period result was computed before the freeze.  
+  Proposed fix: nenhum resultado dos períodos pares foi calculado antes do congelamento, mas não houve restrição física de acesso aos dados desses períodos.
+- **F10** (major, segment 124): “144 intervalos de bloco” does not clearly identify what each window counts: 144 intervals between successive blocks, not intervals within blocks.  
+  Proposed fix: H1: por período, 14 janelas de 144 intervalos entre blocos;
+- **F11** (major, segment 124): In “alvos de dificuldade nos cabeçalhos dos blocos, que não verificamos”, “que” can attach to the blocks or their headers. The limitation is specifically that the difficulty targets were not checked.  
+  Proposed fix: A razão é calculada a partir dos horários dos cabeçalhos e da regra de consenso, e não obtida pela leitura dos alvos de dificuldade nos cabeçalhos dos blocos. Não verificamos esses alvos.
+- **F12** (major, segment 124): “Bootstrap de percentis entre períodos” leaves the resampling unit unclear. The periods themselves were resampled; this was not a bootstrap of differences between periods.  
+  Proposed fix: As estimativas são médias calculadas sobre os períodos; os intervalos de 95% foram obtidos pelo método percentil do bootstrap, reamostrando os períodos (10.000 reamostragens, semente 19).
+- **F13** (critical, segment 124): “Efeito de magnitude relevante descartado” turns the result label “ruled out” into a broader claim about meaningful effects. The English gives a classification for each test against its stated threshold, and applies that classification only conditionally to the exploration results.  
+  Proposed fix: Resultados (confirmação): H1 D1 = 0,0155 (intervalo de 95% −0,0074 a 0,0386), 1,6% mais lento, classificação: “descartado”; H2 D2 = 74 s (18 a 132 s), classificação: “descartado”. Exploração: H1 −0,0080, H2 −48 s; ambos receberiam a classificação “descartado”.

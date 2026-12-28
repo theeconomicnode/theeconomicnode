@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "zh-Hans",
- "translation_sha256": "9541c92496150fdbcdc29182d1ff8245535f253bb32dca9d04c513848980e1cd",
- "source_sha256": "d56a0c8256bdd685a1f26c4c0827147f7ecabf999756dcaa8f5495a598bf74fd",
+ "translation_sha256": "ec2ca89fed96b385167b7560108aad7e6d22927194540d6f03a82c5d12ef7f5c",
+ "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -106,6 +106,30 @@
    "segment": 20,
    "problem": "“Is anything priced in bitcoin, or is it all dollars?” is left entirely in English, with no bracketed Chinese translation of the distinction between pricing in bitcoin and pricing in US dollars.",
    "fix": "Is anything priced in bitcoin, or is it all dollars? [有没有东西以比特币定价，还是都以美元定价？]"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "The bracketed text beginning “在比特币上，分摊给小额币” states the fee-share finding from segment 13. The English here asks whether using new Bitcoin signatures would cost more than the value contained in tiny coins; it does not state a finding.",
+   "fix": "Replace only the bracketed text with [如果采用新的比特币签名，费用会超过小额币（币指一份单独的比特币）所含比特币的价值吗？]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The link text “新的比特币签名，会比小额币本身的价值更贵吗？” replaces the exact English title required for links to the project’s own studies.",
+   "fix": "Replace only the text inside the existing study link with: Would new Bitcoin signatures cost more than tiny coins hold?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“美元整额” can be read as any amount with no cents, rather than a round figure like $50. The bracketed translation also spells out “五十” instead of retaining the source digits as required.",
+   "fix": "Replace only the bracketed text with [比特币金额折合成美元后，会不会正好是 50 美元这样尾数整齐的金额？]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -122,7 +146,10 @@
   "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F14": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -130,11 +157,9 @@
    "date": "2026-12-25",
    "segments": 9,
    "delta": [
-    12,
     13,
     14,
     15,
-    16,
     17,
     18,
     19,
@@ -147,11 +172,9 @@
    "date": "2026-12-25",
    "segments": 9,
    "delta": [
-    12,
     13,
     14,
     15,
-    16,
     17,
     18,
     19,
@@ -164,11 +187,75 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    12,
     13,
     14
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  },
+  {
+   "from_translation_sha256": "9541c92496150fdbcdc29182d1ff8245535f253bb32dca9d04c513848980e1cd",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    12,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "09678caea0c5ed7aa2574da60328215a376e6ac3fb38613a29cf7d7b531ebb66",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    12
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "f3f610fc6cfb",
+  "71b59e3a7808",
+  "e0f2eab22a7e",
+  "c2968ba44874",
+  "e2828688cfe0",
+  "7c521ac899b7",
+  "dcf3132c777e",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "4abadb74e68d",
+  "c7f8d7d0ccee",
+  "683bfa03a5d3",
+  "1a6bf22d6871",
+  "7bc425abef94",
+  "2f39c1f66688",
+  "f095375268d8",
+  "34e230aa84a1",
+  "6570dd491d42",
+  "09348170bdc0",
+  "fa55dd53956c",
+  "ca75518d3f1b"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13382,
+   "tokens_out": 1703,
+   "cost_usd": 0.0219,
+   "verdict": "Only after the fixes below. Segment 12 substitutes a different study’s finding for the translated title, and segment 16 needs to distinguish round dollar figures from merely whole-dollar amounts.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }

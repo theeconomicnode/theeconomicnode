@@ -5,7 +5,7 @@
   {
    "kind": "title",
    "en": "Where does our data come from, and what can&#x27;t it show?",
-   "tr": "Dari mana data kami berasal, dan apa yang tak ditunjukkannya?"
+   "tr": "Dari mana data kami, dan apa yang tak bisa ditunjukkannya?"
   },
   {
    "kind": "description",
@@ -20,7 +20,7 @@
   {
    "kind": "text",
    "en": "Where does our data come from, and what can't it show?",
-   "tr": "Dari mana data kami berasal, dan apa yang tak ditunjukkannya?"
+   "tr": "Dari mana data kami berasal, dan apa yang tidak dapat ditunjukkan oleh data itu?"
   },
   {
    "kind": "text",
@@ -30,7 +30,7 @@
   {
    "kind": "text",
    "en": "<b>For example:</b> the record shows that an amount of bitcoin moved on a certain day, and what fee was paid for it. It does not show whether that was a purchase, a gift, or someone moving their own bitcoin from one wallet to another.",
-   "tr": "<b>Contoh:</b> catatan itu menunjukkan bahwa sejumlah bitcoin berpindah pada hari tertentu, dan berapa biaya yang dibayar untuknya. Catatan itu tidak menunjukkan apakah itu pembelian, hadiah, atau seseorang yang memindahkan bitcoin miliknya sendiri dari satu dompet ke dompet lain."
+   "tr": "<b>Contoh:</b> catatan itu menunjukkan bahwa sejumlah bitcoin berpindah pada hari tertentu, dan berapa biaya yang dibayar untuknya. Catatan itu tidak menunjukkan apakah perpindahan itu merupakan pembelian, pemberian, atau pemindahan bitcoin oleh seseorang dari satu dompet miliknya ke dompet miliknya yang lain."
   },
   {
    "kind": "attr",
@@ -80,7 +80,7 @@
   {
    "kind": "text",
    "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
-   "tr": "Dari sini, sebagian besaran dapat dibangun ulang secara persis. Yang paling jelas adalah persediaan koin: setiap output yang pernah dibuat, dikurangi setiap output yang pernah dibelanjakan, menghasilkan seluruh kumpulan koin yang belum dibelanjakan pada blok mana pun, lengkap dengan usia dan ukuran masing-masing. Studi kami <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Di Bitcoin, koin besar berpindah lebih cepat, tetapi kesenjangannya menyempit] melakukan persis hal ini. Sebelum pengujian apa pun dijalankan, studi itu memeriksa bahwa persediaan hasil bangun ulang cocok dengan bitcoin yang diterbitkan protokol, dan pada blok 979.414 hasilnya mencapai 99,9996% dari bitcoin yang diterbitkan. Pemeriksaan seperti ini hanya mungkin karena catatannya lengkap."
+   "tr": "Dari sini, sebagian besaran dapat dibangun ulang secara persis. Yang paling jelas adalah persediaan koin: setiap output yang pernah dibuat, dikurangi setiap output yang pernah dibelanjakan (dipindahkan, tidak harus sebagai pembayaran), menghasilkan seluruh kumpulan koin yang belum dibelanjakan pada blok mana pun, lengkap dengan usia dan ukuran masing-masing. Studi kami <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Di Bitcoin, koin besar berpindah lebih cepat, tetapi kesenjangannya menyempit] melakukan persis hal ini. Sebelum pengujian apa pun dijalankan, studi itu memeriksa bahwa persediaan hasil bangun ulang cocok dengan bitcoin yang diterbitkan protokol, dan pada blok 979.414 hasilnya mencapai 99,9996% dari bitcoin yang diterbitkan. Pemeriksaan seperti ini hanya mungkin karena catatannya lengkap."
   },
   {
    "kind": "text",
@@ -120,7 +120,7 @@
   {
    "kind": "text",
    "en": "<b>Holding.</b> The age of a coin when it is spent is known exactly in blocks. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
-   "tr": "<b>Kepemilikan.</b> Usia sebuah koin saat dibelanjakan diketahui secara persis dalam satuan blok. Berapa lama seseorang memegang bitcoin tidak sama dengan itu: sebuah koin dapat dipindahkan antar-dompet milik sendiri sehingga usianya diatur ulang, tanpa ada yang menjual."
+   "tr": "<b>Lama bitcoin dipegang.</b> Usia sebuah koin saat dibelanjakan diketahui secara persis dalam satuan blok. Berapa lama seseorang memegang bitcoin tidak sama dengan itu: sebuah koin dapat dipindahkan antar-dompet milik sendiri sehingga usianya diatur ulang, tanpa ada yang menjual."
   },
   {
    "kind": "text",
@@ -135,7 +135,7 @@
   {
    "kind": "text",
    "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "Beberapa pertanyaan sama sekali tidak dapat dijawab dari node. Rantai tidak memuat harga: untuk mengetahui apakah sebuah jumlah bulat dalam dolar AS, studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Apakah ada yang dihargai dalam bitcoin, atau semuanya dalam dolar?] menilai setiap output pada harga penutupan harian dari sumber luar. Harga itu adalah <b>dataset eksternal</b>, dan studi itu menyatakannya, termasuk keterbatasan yang dibawanya: harga penutupan harian melewatkan sebagian jumlah yang bulat dalam dolar pada hari-hari ketika harga banyak bergerak."
+   "tr": "Beberapa pertanyaan sama sekali tidak dapat dijawab dari node. Rantai tidak memuat harga: untuk mengetahui apakah nilai suatu jumlah dalam dolar merupakan angka bulat, studi kami <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Apakah ada yang dihargai dalam bitcoin, atau semuanya dalam dolar?] menghitung nilai setiap output dalam dolar dengan menggunakan harga penutupan harian dari sumber luar.] menilai setiap output pada harga penutupan harian dari sumber luar. Harga itu adalah <b>dataset eksternal</b>, dan studi itu menyatakannya serta menjelaskan keterbatasannya: pada hari-hari ketika harga berubah banyak, penggunaan harga penutupan harian membuat sebagian jumlah yang sebenarnya bernilai bulat dalam dolar tidak teridentifikasi sebagai angka bulat."
   },
   {
    "kind": "text",
@@ -175,7 +175,7 @@
   {
    "kind": "text",
    "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "Rilis data kami hanya berupa agregat: hitungan dan jumlah per hari, kelas ukuran, atau bentuk transaksi. Rilis itu tidak memuat alamat, pengenal transaksi, maupun jumlah individual. Tabel harian dari <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Apakah ada yang dihargai dalam bitcoin, atau semuanya dalam dolar?], misalnya, memiliki satu baris per hari UTC, bentuk transaksi, dan kelas ukuran dolar, dan <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>-nya menjelaskan setiap kolom. Siapa pun yang memiliki full node sendiri dapat membangun ulang agregat yang sama dari blok yang sama, itulah sebabnya kami mencantumkan rentang blok, bukan hanya tanggal."
+   "tr": "Rilis data kami hanya berisi agregat: hasil penghitungan dan hasil penjumlahan menurut hari, kelas ukuran, atau bentuk transaksi. Rilis itu tidak memuat alamat, pengenal transaksi, maupun jumlah individual. Tabel harian dari <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Apakah ada yang dihargai dalam bitcoin, atau semuanya dalam dolar?], misalnya, memiliki satu baris untuk setiap kombinasi hari UTC, bentuk transaksi, dan kelas nilai dalam dolar, dan <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a>-nya menjelaskan setiap kolom. Siapa pun yang memiliki full node sendiri dapat membangun ulang agregat yang sama dari blok yang sama, itulah sebabnya kami mencantumkan rentang blok, bukan hanya tanggal."
   },
   {
    "kind": "text",
@@ -265,7 +265,7 @@
   {
    "kind": "text",
    "en": "The Economic Node (2026). Where does our data come from, and what can&#x27;t it show?. Methods note. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
-   "tr": "The Economic Node (2026). Where does our data come from, and what can&#x27;t it show?. [Dari mana data kami berasal, dan apa yang tak ditunjukkannya?]. Catatan metode. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
+   "tr": "The Economic Node (2026). Where does our data come from, and what can&#x27;t it show?. [Dari mana data kami berasal, dan apa yang tidak dapat ditunjukkan oleh data itu?]. Catatan metode. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/"
   }
  ]
 }

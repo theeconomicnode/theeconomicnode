@@ -29,3 +29,44 @@ Only after the fixes below. The Vietnamese needs to distinguish the excess count
 
 - Whether glossary terms are glossed at their first occurrence on the full page, because only follow-up segments were supplied.
 - Whether “Cách đọc”, “không phát hiện” and “Cận trên cao hơn ngưỡng sàn” match the labels displayed in the referenced table.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 6, 7, 8, 12, 15, 16, 24, 25, 27, 33, 39, 53, 66, 114, 310, 311, 312, 315, 334, 339, 368] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The Vietnamese needs to distinguish the number of round amounts from the excess above the comparison level, and the results from the exchange rates used to calculate them.
+
+- **F8** (major, segment 2): The standalone description says “dồn vào mốc đô la tròn nhiều hơn hẳn euro, yên, bảng Anh hay nhân dân tệ,” comparing round dollar figures with currencies rather than with round figures in those currencies.  
+  Proposed fix: Từ năm 2020 đến tháng 11 năm 2026, các khoản Bitcoin dưới 10.000 đô la tập trung ở các mốc đô la tròn nhiều hơn hẳn so với các mốc tròn theo euro, yên, bảng Anh hay nhân dân tệ. Không rõ ai chọn.
+- **F9** (major, segment 6): “Cộng lại, những mốc tròn…” reads as if the round figures are being added together. The English is about a pattern that could emerge when millions of amounts are considered together.  
+  Proposed fix: Khi xét chung hàng triệu khoản như vậy, các mốc tròn theo một loại tiền tệ, như 50 đô la hay 100 euro, có thể khiến các khoản tập trung ở đúng những mốc đó.
+- **F10** (major, segment 6): “Nó thuộc loại tiền tệ nào” asks which currency the recorded amount belongs to. The question is which currency may have been used to set that Bitcoin amount.  
+  Proposed fix: Chỉ nhìn một khoản riêng lẻ thì không thể biết khoản đó được ấn định theo đồng tiền nào.
+- **F11** (major, segment 6): “Đếm những chỗ dồn lại” reads as counting the locations of the clusters, not counting the amounts that cluster at round figures.  
+  Proposed fix: Nhưng bản ghi là công khai, nên ai cũng có thể đếm xem có bao nhiêu khoản tập trung ở các mốc tròn.
+- **F12** (critical, segment 7): “Có khoảng 2,7 số nằm đúng ở mốc đô la tròn …, nhiều hơn mức suy ra” can make 2.7 sound like the total number of matches per 100. It is the number above the level inferred from nearby amounts.  
+  Proposed fix: Chúng tôi thấy đô la nổi bật rõ rệt: cứ 100 khoản dưới 10.000 đô la, số khoản khớp mốc đô la tròn, như 50 đô la, cao hơn khoảng 2,7 khoản so với mức suy ra từ số khoản ở các giá trị ngay trên và ngay dưới mốc đó.
+- **F13** (major, segment 7): “Đơn vị mà một số số tiền có thể đã được đặt ra” does not clearly say that the unit may have been used to set the amounts; “đặt ra” can instead suggest that the amounts were proposed.  
+  Proposed fix: Đây là manh mối về đơn vị tiền tệ có thể đã được dùng để ấn định một số khoản, chứ không cho biết ai dùng Bitcoin hay họ sống ở đâu.
+- **F14** (major, segment 12): “Rơi vào các mốc đô la tròn nhiều hơn các giá trị ngay lân cận” leaves the comparison between occurrences and numerical values, rather than between how often amounts matched the round figures and how often they matched nearby values.  
+  Proposed fix: <b>Từ năm 2020 đến tháng 11 năm 2026, các khoản Bitcoin dưới 10.000 đô la khớp với các mốc đô la tròn thường xuyên hơn so với các giá trị ngay lân cận; mức vượt tương ứng ở các mốc tròn theo euro, yên, bảng Anh và nhân dân tệ thấp hơn nhiều.</b>
+- **F15** (critical, segment 16): “Phần dồn vào … lớn gấp khoảng 13 lần” can be read as a ratio of all amounts at round dollar and euro figures. The ratio is between the excesses over the levels inferred from nearby values.  
+  Proposed fix: Trong các khoản Bitcoin dưới 10.000 đô la từ năm 2023 đến tháng 11 năm 2026, mức vượt so với số khoản dự kiến từ các giá trị lân cận ở các mốc đô la tròn lớn gấp khoảng 13 lần mức vượt tương ứng ở các mốc euro tròn.
+- **F16** (major, segment 24): “Nó đếm số tiền” can mean tallying how much money there is. The limitation is that the analysis counts individual amounts, not people.  
+  Proposed fix: Nghiên cứu đếm số khoản, chứ không đếm số người, nên không cho biết đa số mọi người có dùng đô la hay không.
+- **F17** (critical, segment 39): “Có khoảng 2,6 số nằm ở mốc đô la tròn nhiều hơn mức ngẫu nhiên” can make 2.6 sound like the total number at round dollar figures per 100, rather than the number above what chance would give.  
+  Proposed fix: Cứ 100 khoản dưới 10.000 đô la, số khoản khớp mốc đô la tròn cao hơn khoảng 2,6 khoản so với mức dự kiến nếu chỉ do ngẫu nhiên.
+- **F18** (critical, segment 39): “Mức 0,19 của euro … vượt cả 16 tỷ giá” compares the measured excess directly with exchange rates. It exceeded the results obtained using those rates.  
+  Proposed fix: Mức 0,19 của euro tuy nhỏ nhưng cao hơn tất cả các kết quả tính theo 16 tỷ giá mà chúng tôi giả lập để kiểm tra. Mức 0,15 của nhân dân tệ thì không: 3 trong 16 tỷ giá giả lập tương ứng cho kết quả bằng hoặc cao hơn.
+- **F19** (major, segment 53): “Các số tiền Bitcoin tròn” reads as amounts that are round in Bitcoin units. The comparison here concerns Bitcoin amounts that match round figures in the national currencies being examined.  
+  Proposed fix: Khối lượng giao dịch (lượng một loại tiền được mua và bán) và các khoản Bitcoin có giá trị tròn khi quy đổi sang đồng tiền đang xét là hai thứ khác nhau, nên đây là thông tin nền, không phải một phép kiểm tra.
+- **F20** (critical, segment 66): “Các số tiền đô la tròn dôi ra” makes the 97% sound like a share of excess dollar-denominated money. It is a share of the excess count of Bitcoin amounts matching round dollar figures. The 0.04 likewise refers to a share of the count within its size range.  
+  Proposed fix: <b>Cách đọc:</b> mức vượt cao nhất ở nhóm dưới 3.000 đô la và gần bằng không ở nhóm từ 30.000 đô la trở lên. Trong số các khoản Bitcoin khớp mốc đô la tròn vượt mức dự kiến, 97% là các khoản dưới 3.000 đô la. Mức 0,04 ở nhóm từ 30.000 đô la trở lên là tỷ lệ tính trên số khoản trong nhóm đó, không phải số đếm các khoản lớn khớp mốc tròn.
+- **F21** (major, segment 310): In the standalone chart title, “các số tiền tròn theo đô la … xuất hiện trong Bitcoin” sounds as though dollar amounts appear inside Bitcoin. The chart counts Bitcoin amounts that match round dollar figures.  
+  Proposed fix: Năm nào số khoản Bitcoin khớp mốc đô la tròn, như 50 đô la, cũng cao hơn dự kiến
+- **F22** (critical, segment 334): “Cao hơn cả 16 tỷ giá,” “không vượt được các tỷ giá,” and “thấp hơn các tỷ giá” compare the measured excesses with the exchange rates themselves, not with the results obtained using them.  
+  Proposed fix: Để kiểm tra, mỗi đồng tiền được thử lại với 16 tỷ giá giả lập. Mức vượt của euro, 0,19 khoản trên mỗi 100 khoản, cao hơn kết quả thu được với từng tỷ giá trong số 16 tỷ giá giả lập của euro. Kết quả của nhân dân tệ và yên không vượt được toàn bộ các kết quả giả lập tương ứng, còn kết quả của bảng Anh thấp hơn các kết quả giả lập tương ứng.
+- **F23** (critical, segment 339): “Cao hơn cả 16 tỷ giá,” “không vượt được các tỷ giá,” and “thấp hơn các tỷ giá” compare the measured excesses with the exchange rates themselves, not with the results obtained using them.  
+  Proposed fix: Để kiểm tra, mỗi đồng tiền được thử lại với 16 tỷ giá giả lập. Mức vượt của euro, 0,19 khoản trên mỗi 100 khoản, cao hơn kết quả thu được với từng tỷ giá trong số 16 tỷ giá giả lập của euro. Kết quả của nhân dân tệ và yên không vượt được toàn bộ các kết quả giả lập tương ứng, còn kết quả của bảng Anh thấp hơn các kết quả giả lập tương ứng.
+- **F24** (major, segment 368): “Những đơn vị quốc gia” can mean national organizations or administrative units. Here “national units” means national currencies that may have been used to set the amounts.  
+  Proposed fix: Bản ghi công khai của Bitcoin cho phép chúng tôi tìm manh mối về những đồng tiền quốc gia có thể đã được dùng để ấn định một số khoản, mà không cần biết danh tính của ai.

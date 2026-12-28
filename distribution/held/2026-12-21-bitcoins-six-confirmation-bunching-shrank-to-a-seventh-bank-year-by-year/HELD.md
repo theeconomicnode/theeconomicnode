@@ -1,0 +1,3 @@
+# Held Dec 28, 2026 (triage audit of published studies)
+The post's picture is the study's monthly chart, and a label drawn inside that chart says "biggest single step down: Nov 2018". That is not what the study's code finds: November 2018 is where a split into two levels fits best, and it was the fourth-largest monthly fall. The image's alt text also says the rise faded "until almost nothing is left", which is one of two readings on the page. Not sent.
+Fix needed: the chart is part of the signed study package, so the label changes only with a corrected version of the study. After that, redraw the card, rewrite the alt text from the new caption, then re-read and re-review. The scheduled time was not edited.

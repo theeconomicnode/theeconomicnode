@@ -257,3 +257,11 @@ Only after the fixes below. The Turkish sometimes changes what was measured, con
 
 - Segment 456: the supplied text does not identify what “its batch” refers to, so I could not verify whether “grubuyla” names the intended group.
 - The complete linked Turkish pages and rendered charts were not supplied. I could check the supplied link labels, headings and alt text, but not their rendering or their exact match to headings on other pages.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 98 is faithful enough to publish as a labelled translation.
+
+None.

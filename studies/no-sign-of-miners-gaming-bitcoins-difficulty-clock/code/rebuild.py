@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild every published table and chart of the study "Bitcoin miners show no sign of gaming the difficulty clock".
+"""Rebuild every published table and chart of the study "Bitcoin's miners could slow it down together. Did they?".
 
     python3 -I code/rebuild.py [<output folder>]          default: outputs/
 
@@ -8,8 +8,8 @@
    periods), disclosed before the run.
 2. Writes the tables: tests.csv (the two tests set in advance, both halves), eras.csv (descriptive era means),
    phase.csv (the average 14-day profile) and periods.csv (every confirmation period's values).
-3. Draws thresholds.svg (key chart: each estimate as a share of the smallest meaningful effect), phase.svg (the
-   two-week profile) and eras.svg (the timestamp measure by era against the 600-second bar). page_svg() draws the page
+3. Draws thresholds.svg (each estimate as a share of the smallest meaningful effect), phase.svg (key chart:
+   the two-week profile) and eras.svg (the timestamp measure by era against the 600-second bar). page_svg() draws the page
    versions from the same functions.
 Standard library only; no network, no randomness, fixed number formatting.
 """
@@ -24,21 +24,6 @@ THEMES = {'file': dict(bg='#ffffff', ink='#1f2328', muted='#59636e', c0='#c2571a
           'page': dict(bg='', ink='currentColor', muted='currentColor', c0='var(--btc, #c2571a)', c1='var(--ink3, #59636e)', grid='currentColor')}
 FONT = 'font-family="Inter, system-ui, sans-serif"'
 SRC = 'Source: The Economic Node.'
-
-CLASSES = (('simple1', 'One coin in, one or two out'), ('simple', 'Two coins in, one or two out'),
-           ('multi_in', 'Three or more in, two out'), ('consolidation', 'Three or more in, one out'),
-           ('batch', 'Ten or more out'), ('other', 'Other shapes'))
-TEST_LABEL = {'H1': 'Quiet days vs fee-spike days, all transactions (spread-scaled test)',
-              'H2_calm': 'Older vs newer address type, quiet days, one-coin sends',
-              'H2_rising': 'Older vs newer address type, rising-fee days, one-coin sends',
-              'H2_diff': 'Quiet-day minus rising-day address-type ratio',
-              'H3': 'Share of quiet-day excess in round-sat or whole-rate fees',
-              'H4': 'Share of quiet-day excess in the 20 frozen repeated fee pairs'}
-OUTCOME = {'H1': 'H1', 'H2_calm': 'H2', 'H2_rising': 'H2', 'H2_diff': 'H2', 'H3': 'H3', 'H4': 'H4'}
-
-
-def load(path=DATA):
-    return json.load(open(path, encoding='utf-8'))
 
 
 def head(s, W, H, title, desc, th, bare, ids):

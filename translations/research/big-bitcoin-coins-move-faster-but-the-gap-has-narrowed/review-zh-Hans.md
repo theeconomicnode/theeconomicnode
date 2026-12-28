@@ -34,3 +34,11 @@ Only after the fixes below. The translation needs to preserve the distinction be
 ## Could not verify
 
 - Whether the required first-use glosses for “coinbase”, “币”, “花费” and “链” appear in the omitted parts of the page, or whether segment 137 is the first use of “coinbase”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 98 can be published as part of the labelled translation without changes.
+
+None.

@@ -30,3 +30,22 @@ Only after the fixes below. The translation changes what was counted, what quali
 ## Could not verify
 
 - Segment 2: The English description is truncated after “Far less for eu”; the complete comparison and any subsequent disclosure could not be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 8, 12, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to make clear that the study counts amounts, not transactions or payments, explain what the observed counts are compared with, and preserve the distinction between what the study suggests and what it does not claim.
+
+- **F10** (critical, segment 2): “每 100 笔约多 2.7 笔” reads as a count of transactions or payments, but the English counts amounts. In this standalone description, “比附近金额所能给出的” also fails to say clearly that nearby amounts are used to estimate the expected count.  
+  Proposed fix: 2020 年至 2026 年 11 月，在低于 10,000 美元的金额中，每 100 个金额里，按美元计为整额的比根据相近金额的出现次数估算的多约 2.7 个。
+- **F11** (critical, segment 8): “每 100 笔约多 2.7 笔” makes the unit sound like transactions or payments rather than amounts, and “比上下相邻金额所能给出的” obscures that the comparison is with a count estimated from amounts just above and below.  
+  Proposed fix: 2020 年至 2026 年 11 月，在低于 10,000 美元的比特币金额中，每 100 个金额里，按美元计为整额的（例如 50 美元）比根据略高和略低的金额的出现次数估算的多约 2.7 个。
+- **F12** (critical, segment 8): “欧元、日元、英镑和人民币则少得多” can mean that there were far fewer amounts in those currencies. The English says the excess over the expected count was far smaller, not that the total count was smaller.  
+  Proposed fix: 按欧元、日元、英镑或人民币计，整额金额多出的幅度都小得多。
+- **F13** (critical, segment 12): “提示其中一些可能是以美元定的” adds a second hedge inside the inference. The English says the excess suggests that some amounts were set in dollars, not that it suggests they may have been.  
+  Proposed fix: 按美元计为整额的金额偏多，这提示有些金额是由人或软件以美元设定的。
+- **F14** (critical, segment 12): “所以不能说大多数人使用美元” shifts from what this study does not claim to a broader statement about what can be said. The English limits the statement to the study.  
+  Proposed fix: 研究无法确定具体是哪些金额，因此并没有说大多数人使用美元。
+- **F15** (major, segment 13): “在另一个时期” can mean carrying out the test at another time. The English asks about testing the same question using data from another period.  
+  Proposed fix: 想用另一个时段的数据，或换一种划分数据的方式来检验这个问题吗？
