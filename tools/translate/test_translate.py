@@ -356,6 +356,124 @@ class TestMinimalDiffReview(Base):
         self.assertEqual(T.status('/research/t/', PAGE, 'es')[0], 'blocked')
         self.assertEqual(r.get('round'), None)    # not a new round
 
+class TestChangedStringsOnly(Base):
+    """Founder, Dec 28, 2026: when the English of a reviewed page changes, only the changed strings are reviewed again; the
+    record moves to the new text only when that review is back; an edit that is not a clean set of changes sends the page."""
+    def setUp(self):
+        super().setUp()
+        import changed, copy, review
+        self.C, self.R, self.copy = changed, review, copy
+        self.old = self.fill('es', ES)
+        self.git = [self.old]
+        orig = review.old_translation
+        review.old_translation = lambda path, lang, want, by=T.tr_hash: next((x for x in self.git if by(x) == want), None)
+        self.addCleanup(lambda: setattr(review, 'old_translation', orig))
+
+    def segs(self, *en): return [{'kind': 'text', 'en': e, 'tr': 'T ' + e} for e in en]
+    def scope(self, old, new): return self.C.scope(new, [self.C.key(s) for s in old], old)
+    def review(self, findings=(), **kw):
+        self.save({'translation_sha256': T.tr_hash(self.old), 'source_sha256': T.source_sha(self.old), 'round': 1, 'findings': list(findings), 'responses': {}, **kw})
+    def change(self, n, en, tr):
+        t = self.copy.deepcopy(self.old); t['segments'][n - 1].update(en=en, tr=tr)
+        with open(T.tfile('/research/t/', 'es'), 'w', encoding='utf-8') as fh: json.dump(t, fh, ensure_ascii=False)
+        return t
+    def answer(self, findings=()):
+        return {'choices': [{'message': {'content': json.dumps({'verdict': 'ok', 'findings': list(findings)})}}], 'usage': {'prompt_tokens': 10, 'completion_tokens': 5}}
+
+    def test_only_the_changed_string_goes(self):
+        self.review(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t), ([5], None))
+
+    def test_unchanged_english_and_new_pages_are_not_partial(self):
+        self.assertIsNone(self.R.changed_scope('/research/t/', 'es', self.old)[0])          # never reviewed
+        self.review(); self.assertIsNone(self.R.changed_scope('/research/t/', 'es', self.old)[0])
+
+    def test_the_record_moves_only_when_the_review_is_back(self):
+        self.review([{'id': 'F1', 'severity': 'major', 'segment': 5, 'problem': 'p'}, {'id': 'F2', 'severity': 'minor', 'segment': 6}])
+        page = PAGE.replace('First item', 'A new first item'); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'unreviewed')
+        self.R.write_delta_review('/research/t/', 'es', t, self.answer(), 1, [5], english=True)
+        r = T.load(T.rfile('/research/t/', 'es'))
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'ready')     # F1 was about the replaced string
+        self.assertTrue(r['responses']['F1'].startswith('fixed: '))
+        self.assertEqual(self.R.rounds_done('/research/t/', 'es', t), 1)       # the one round of this English
+        self.assertEqual(r['read_segments'], [self.C.key(s) for s in t['segments']])
+        self.assertEqual(T.delta_pending(r), ([], 1))
+
+    def test_a_new_finding_blocks_and_kept_findings_are_renumbered(self):
+        self.review([{'id': 'F1', 'severity': 'major', 'segment': 6, 'problem': 'p'}])
+        t = self.copy.deepcopy(self.old); t['segments'].insert(3, {'kind': 'text', 'en': 'An added paragraph.', 'tr': 'Un párrafo nuevo.'})
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t), ([4], None))
+        self.R.write_delta_review('/research/t/', 'es', t, self.answer([{'severity': 'major', 'segment': 4, 'problem': 'q'}]), 1, [4], english=True)
+        r = T.load(T.rfile('/research/t/', 'es'))
+        self.assertEqual([(f['id'], f['segment']) for f in r['findings']], [('F1', 7), ('F2', 4)])
+        self.assertEqual(r['responses'], {})
+
+    def test_english_merged_without_its_review_is_caught_up(self):
+        """An older minimal-diff entry whose review never came: its strings are sent with the next change."""
+        t1 = self.change(6, 'Another nested item', 'Otro elemento anidado')
+        self.review(); T.record_delta('/research/t/', 'es', [6], 'merged unreviewed'); self.git.append(t1)
+        t2 = self.copy.deepcopy(t1); t2['segments'][4].update(en='A new first item', tr='Un primer elemento nuevo')
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t2)[0], [5, 6])
+        self.git.remove(self.old)                                             # the reviewed file is gone (squash merge)
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t2)[0], [5, 6])
+        self.R.write_delta_review('/research/t/', 'es', t2, self.answer(), 1, [5, 6], english=True)
+        self.assertEqual(T.delta_pending(T.load(T.rfile('/research/t/', 'es')))[0], [])
+
+    def test_reviewed_text_lost_sends_the_whole_page(self):
+        self.review(); self.git.clear(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
+        self.assertIsNone(self.R.changed_scope('/research/t/', 'es', t)[0])
+        self.review(read_segments=[self.C.key(s) for s in self.old['segments']])       # the record itself knows what was read
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t)[0], [5])
+
+    def test_translation_edited_with_the_change_goes_too(self):
+        self.review(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo'); t['segments'][8]['tr'] = 'Una gráfica'
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t)[0], [5, 9])
+
+    def test_repeated_words_move_together(self):
+        old = self.segs('Small coins move more', 'Other text here', 'Chart: Large coins move less often now', 'x one', 'x two', 'x three', 'x four')
+        new = self.copy.deepcopy(old); new[0]['en'] = 'Large coins move less often'
+        self.assertEqual(self.scope(old, new)[0], [1, 3])
+
+    def test_moved_split_and_merged_strings_send_the_whole_page(self):
+        a = 'The first long sentence speaks about blocks and fees.'; b = 'A second long sentence speaks about coins and ages.'
+        rest = [f'Filler sentence number {w} stays as it is.' for w in ('one', 'two', 'three', 'four', 'five')]
+        self.assertIn('moved', self.scope(self.segs(a, *rest, b), self.segs(b, *rest, a))[1])
+        self.assertIn('split', self.scope(self.segs(a + ' ' + b, *rest), self.segs(a, b, *rest))[1])
+        self.assertIn('split', self.scope(self.segs(a, b, *rest), self.segs(a + ' ' + b, *rest))[1])
+        self.assertEqual(self.scope(self.segs(a, *rest), self.segs(a, b, *rest))[0], [2])          # an added paragraph is clean
+        self.assertEqual(self.scope(self.segs(a, b, *rest), self.segs(a, rest[0], *rest[1:])), (None, 'no changed string found'))   # only a removal
+
+    def test_most_of_the_page_goes_whole(self):
+        old = self.segs('a one', 'b two', 'c three'); new = self.segs('d one', 'e two', 'c three')
+        self.assertIn('2 of 3', self.scope(old, new)[1])
+
+    def test_spelling_edits_are_not_changes(self):
+        old = self.segs('We analyse behaviour', 'b two', 'c three'); new = self.copy.deepcopy(old)
+        new[0]['en'] = 'We analyze behavior'; new[1]['en'] = 'b four'
+        self.assertEqual(self.scope(old, new)[0], [2])
+
+    def test_context_shows_same_terms_and_is_not_for_review(self):
+        g = '| English | Español |\n|---|---|\n| transaction fee | comisión |\n| output (x) | salida |\n'
+        new = self.segs('A', 'The transaction fee rose', 'B', 'C', 'D', 'E', 'Every transaction fee counts', 'An output')
+        self.assertEqual(self.C.context(new, [2], g), [1, 3, 7])
+        user = self.R.bundle_delta('/research/t/', PAGE, 'es', [4], context=[5])[0]
+        self.assertLess(user.index('[4] (text)'), user.index('DO NOT REVIEW')); self.assertLess(user.index('DO NOT REVIEW'), user.index('[5] (text)'))
+
+    def test_submit_and_collect_a_partial_review(self):
+        self.review(); page = PAGE.replace('First item', 'A new first item'); self.change(5, 'A new first item', 'Un primer elemento nuevo')
+        review, sent = TestReviewCostRules.stub(self, {'custom_id': 'r0', 'response': {'status_code': 200, 'body': self.answer()}})
+        review.pending = lambda build_first=True: [('/research/t/', page, 'es')]
+        class A: dry_run = False; extra_round = False; changed_since = None
+        review.submit(A, 'k')
+        item = T.load(review.STATE)['items'][0]
+        self.assertEqual((item['delta'], item['english']), ([5], True))
+        user = json.loads(sent['body'].split(b'\r\n\r\n', 2)[2].split(b'\r\n--')[0])['body']['messages'][1]['content']
+        self.assertIn('Un primer elemento nuevo', user); self.assertNotIn('Página de prueba sobre salidas', user.split('CONTEXT')[0])
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'unreviewed')      # sent is not reviewed
+        review.collect(A, 'k')
+        self.assertEqual(T.status('/research/t/', page, 'es')[0], 'ready')
+
 class TestFixedFindingsClose(Base):
     """Founder, Dec 20, 2026: a `fixed:` response closes a finding only after the minimal-diff review has come back."""
     def test_fixed_counts_only_after_the_delta_review(self):

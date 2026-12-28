@@ -382,6 +382,7 @@ def load(f):
     if not os.path.isfile(f): return None
     with open(f, encoding='utf-8') as fh: return json.load(fh)
 
+def source_sha(t): return sha(json.dumps([s['en'] for s in t['segments']], ensure_ascii=False))
 def tr_hash(t): return sha(json.dumps(t['segments'], ensure_ascii=False, sort_keys=True))
 
 # ---------- trivial English edits (founder, Dec 17, 2026, to cut cost) ----------
@@ -411,6 +412,12 @@ def trivial_key(en):
     for a, b in _UK_US:
         s = re.sub(a, b, s, flags=re.I)
     return s
+
+def english_key(s):
+    """Short fingerprint of a segment's English, the same after a trivial edit (trivial_key). A review record keeps these
+    for every string the reviewer has read (`read_segments`), so a later English edit can send only the new strings
+    (changed.py) even when the reviewed file itself is not in git (a squash merge drops it)."""
+    return sha(s.get('kind', 'text') + '\0' + trivial_key(s['en']))[:12]
 
 def carry_tr(old_en, new_en, tr):
     """The translation of old_en, valid for new_en when the English change is trivial (trivial_key): the same text with
@@ -528,15 +535,18 @@ def close_fixed(path, lang, today=None):
     return ids
 
 def record_delta(path, lang, segments, reason, today=None):
-    """Minimal-diff review (founder, Dec 20, 2026). Claude translated only the changed sentences of an already reviewed
-    page: the review's hashes move to the current text, and the move is recorded under carried_over with `delta`, the
+    """Minimal-diff review (founder, Dec 20, 2026) of translation edits on unchanged English, such as answers to findings.
+    Changed English does not need it and must not use it: review.py finds and sends the changed strings by itself and moves
+    the record only when their review is back (changed.py). Here the review's hashes move to the current text, and the move is recorded under carried_over with `delta`, the
     1-based numbers of the changed segments. review.py sends just those segments in the next batch and then stamps
     `delta_reviewed`; the rest of the page keeps its existing review. Returns False if there is no review to move."""
     t = load(tfile(path, lang)); r = load(rfile(path, lang))
     if not (t and r) or not segments: return False
+    same = r.get('source_sha256') == source_sha(t)   # same English: finding numbers still fit
     r.setdefault('carried_over', []).append({'from_translation_sha256': r['translation_sha256'],
                                              'date': today or __import__('datetime').date.today().isoformat(),
-                                             'segments': len(segments), 'delta': sorted(set(segments)), 'reason': reason})
+                                             'segments': len(segments), 'delta': sorted(set(segments)), 'reason': reason,
+                                             **({'numbers_kept': True} if same else {})})
     r['translation_sha256'] = tr_hash(t)
     r['source_sha256'] = sha(json.dumps([x['en'] for x in t['segments']], ensure_ascii=False))
     with open(rfile(path, lang), 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
