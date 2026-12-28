@@ -46,3 +46,58 @@ Only after the fixes below. The title drops the comparison the study asks about,
 - Segment 66: Without the chart, “Up: the typical fee rate” does not establish whether the vertical scale shows the fee-rate level or its change from the preceding two weeks.
 - Segment 194: The supplied excerpts do not define the denominator of “fullness share” or the exact calculation behind the concentration percentages.
 - Segment 235: The Japanese methods heading corresponding to “Untested alternatives” was not supplied, so the exact cross-reference wording could not be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 10, 13, 14, 15, 17, 21, 23, 24, 26, 27, 28, 31, 32, 33, 35, 38, 40, 44, 48, 53, 68, 79, 87, 117, 118, 119, 120, 121, 122, 123, 124, 125, 133, 143, 166, 174, 214, 230, 232, 239, 241, 243, 249, 250, 251, 257, 278, 283, 284] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The translation sometimes turns a comparison of fee levels into a claim about fees rising, and several passages misidentify what was measured, compared, or counted.
+
+- **F16** (critical, segment 2): 「手数料が高くなる傾向」 describes fees tending to rise rather than tending to be higher. 「影響は確定していません」 leaves open what the influence was, rather than whether either factor mattered at all. The standalone description also leaves 「ブロックが遅い」 and 「大手プール」 unexplained.  
+  Proposed fix: 2016–2024年のビットコインでは、トランザクションのまとまりであるブロックの生成ペースが遅かったとき、手数料は高い傾向があり、もともと低い手数料の上昇率が最も大きくなりました。ブロックが満杯だったことや、マイナーの大規模なグループが関係していたかどうかは確定していません。
+- **F17** (critical, segment 10): 「手数料が高くなる傾向」 describes a tendency for fees to rise. The English reports that fees tended to be higher in the periods studied.  
+  Proposed fix: <b>2016年から2024年まで、ビットコインがトランザクションのまとまりを追加するペースが遅かったときには、手数料は高い傾向があり、上昇率が最も大きかったのは低い手数料でした。</b>
+- **F18** (critical, segment 13): 「手数料は高くなる傾向がありました」 describes fees tending to rise in those periods, rather than fees tending to be higher in those periods.  
+  Proposed fix: 2016年から2024年まで、一日あたりに生成されたブロック（トランザクションのまとまり）の数が直前の期間より少なかった二週間の期間では、ビットコインの手数料は高い傾向がありました。
+- **F19** (critical, segment 15): 「より多くのブロックが少数の大きなマイナーのグループから出ていた」 can mean a larger absolute block count and groups of individually large miners. The question concerns a larger share of blocks from a few groups that were themselves large.  
+  Proposed fix: ブロック（トランザクションのまとまり）の空きが少なかったとき、手数料はさらに大きく上がったのでしょうか。それとも、少数の大規模なマイナー集団が生成したブロックの割合が高かったときに、そうなったのでしょうか。どちらについても、手数料がさらに大きく上がったかどうかは言えませんでした。
+- **F20** (critical, segment 21): 「手数料率が高くなる傾向」 turns the historical comparison of fee-rate levels into a tendency for fee rates to rise.  
+  Proposed fix: 調べた2016–2024年には、直前の期間よりブロックの生成ペースが遅かった期間では、手数料率は高い傾向があり、パーセントで見ると変動が最も大きかったのは安い側でした。
+- **F21** (major, segment 23): 「ビットコインの中央の手数料」 does not tell a standalone reader that this is the typical fee in the middle of the fee range. 「まとまりが10%少なかった」 should explicitly refer to the number of batches.  
+  Proposed fix: 一日あたりのトランザクションのまとまりの数が10%少なかったとき、ビットコインの典型的な手数料は約36%高い水準でした
+- **F22** (major, segment 48): 「スペース単位あたりの対価」 does not identify the amount as the fee offered for block space and can be read as the value exchanged in the transaction.  
+  Proposed fix: ブロック内のスペース1単位あたりに提示される手数料が低いトランザクションもあれば、高いトランザクションもあります。
+- **F23** (critical, segment 53): 「二週間の期間124のうち、78で」 obscures that 124 and 78 are counts of periods. 「単位あたりの領域に対する一般的な手数料」 garbles the measured unit: the typical fee per unit of space.  
+  Proposed fix: 2016年から2024年までに、ビットコインが一日あたりに生成したブロック（トランザクションのまとまり）の数が少なかった二週間の期間は124あり、そのうち78の期間で、ブロック内のスペース単位あたりの典型的な手数料が上がりました。右にある点ほど、ブロックの生成ペースが遅かった期間を表します。
+- **F24** (critical, segment 68): 「二週間の期間124のうち、78で」 obscures that 124 and 78 are counts of periods. 「単位あたりの領域に対する一般的な手数料」 garbles the measured unit: the typical fee per unit of space.  
+  Proposed fix: 2016年から2024年までに、ビットコインが一日あたりに生成したブロック（トランザクションのまとまり）の数が少なかった二週間の期間は124あり、そのうち78の期間で、ブロック内のスペース単位あたりの典型的な手数料が上がりました。右にある点ほど、ブロックの生成ペースが遅かった期間を表します。
+- **F25** (critical, segment 120): 「価値よりはるかに多くの手数料を負担している」 reads as an absolute comparison between fees and coin value rather than a comparison of their shares. 「負担している」 also makes the coins the fee payers.  
+  Proposed fix: ［ビットコインでは、少額のコインに対応する手数料が全体の手数料に占める割合は、少額のコインの金額が全体の金額に占める割合をはるかに上回ります］
+- **F26** (critical, segment 124): 「この期間」 replaces the cited title’s 2014–25 with a reference that points to 2023–25 in the preceding question. 「大きなコインほど多く」 also suggests a progressively larger amount rather than a comparison of how often large and smaller coins were used.  
+  Proposed fix: [2014–25年には、大きなコインの方が頻繁に使われましたが、最近はその差が縮まりました]
+- **F27** (critical, segment 125): 「0.01 BTC未満のコイン」 changes the unit of analysis from transaction outputs to coins, and 「コインの年齢」 applies the age adjustment to the wrong unit.  
+  Proposed fix: 出力（アウトプット）が作られてからの経過時間を考慮すると、0.01 BTC未満の出力は、手数料率が最も低かった二週間の期間に、より頻繁に使われたのでしょうか？
+- **F28** (major, segment 143): 「2025–26年は記述的」 does not clearly convey that these years are reported descriptively only and are outside the test window.  
+  Proposed fix: 検定の対象は2016–2024年。2025–26年は記述のみ
+- **F29** (major, segment 166): 「残りのブロックの中央値」 can be read as the median of the blocks themselves. The period value is the median of the corresponding per-block fee-rate values.  
+  Proposed fix: 各期間の値は、残ったブロックそれぞれの該当パーセンタイルの手数料率を取り、その中央値とします。
+- **F30** (critical, segment 174): 「手数料率のパーセンタイルがゼロ」 can be read as referring to the zeroth percentile. The exclusion applies when the fee-rate value at a percentile is zero.  
+  Proposed fix: 価格リターンが欠けているペア、または該当するパーセンタイルでの手数料率がゼロだったペア。
+- **F31** (critical, segment 230): 「実際の二週間の期間が、それを大きく上回ったり下回ったり」 makes the periods themselves the thing compared with the target of 144 blocks per day. The chart compares each period’s daily block count with that target.  
+  Proposed fix: ビットコインのルールでは、ブロック（トランザクションのまとまり）を一日あたり144個の一定のペースで生成することを目指しています。線は、2016年から2024年までの実際の二週間ごとの一日あたりのブロック数が、その目安を大きく上回ったり、大きく下回ったりしたことを示します。
+- **F32** (critical, segment 232): 「実際の二週間の期間が、それを大きく上回ったり下回ったり」 makes the periods themselves the thing compared with the target of 144 blocks per day. The chart compares each period’s daily block count with that target.  
+  Proposed fix: ビットコインのルールでは、ブロック（トランザクションのまとまり）を一日あたり144個の一定のペースで生成することを目指しています。線は、2016年から2024年までの実際の二週間ごとの一日あたりのブロック数が、その目安を大きく上回ったり、大きく下回ったりしたことを示します。
+- **F33** (critical, segment 239): 「生成ペースが遅い期間ほど手数料率が高い」 suggests a graded relationship: the slower the period, the higher the rate. The English says the higher-rate result persisted when slower periods were compared after leaving out each year in turn.  
+  Proposed fix: 2016–2024年の各年を一年ずつ除いて推定し直した場合も、ブロックの生成ペースが遅かったときに手数料率が高いという結果は変わりませんでした。
+- **F34** (major, segment 249): 「より満杯」 is unclear Japanese, and the standalone title’s 「マイニングプールの占める割合」 neither explains what a pool is nor says what it accounts for a share of.  
+  Proposed fix: ブロックの空きが少なかった場合や、少数の大規模なマイナー集団が生成したブロックの割合が高かった場合に、ビットコインの手数料がより大きく上がったとははっきり言えませんでした
+- **F35** (major, segment 250): 「ブロックが遅い期間」 can be read as periods of individual block delays. The chart compares periods when blocks were generated at a slower pace.  
+  Proposed fix: ブロックの生成ペースが遅かった期間の手数料の上昇は、通常の上昇とどう違ったか（パーセント、2016–2024年）
+- **F36** (critical, segment 251): 「少数の大きなマイニングプールがより多くのブロックを作った」 reads as a higher absolute count, not a larger share of the blocks. 「ビットコインのペース」 also leaves the measure of slowness unclear in standalone alt text.  
+  Proposed fix: 点と、データからは絞りきれない範囲を示しています（2016年から2024年）。ビットコインでブロックの生成ペースが遅かったとき、ブロック（トランザクションのまとまり）の空きが少なかった場合や、少数の大規模なマイナー集団が生成したブロックの割合が高かった場合に、手数料がより大きく上がったとははっきり言えませんでした。
+- **F37** (critical, segment 257): 「少数の大きなマイニングプールがより多くのブロックを作った」 reads as a higher absolute count, not a larger share of the blocks. 「ビットコインのペース」 also leaves the measure of slowness unclear in standalone alt text.  
+  Proposed fix: 点と、データからは絞りきれない範囲を示しています（2016年から2024年）。ビットコインでブロックの生成ペースが遅かったとき、ブロック（トランザクションのまとまり）の空きが少なかった場合や、少数の大規模なマイナー集団が生成したブロックの割合が高かった場合に、手数料がより大きく上がったとははっきり言えませんでした。
+- **F38** (critical, segment 278): 「26 ペア」 omits what was paired. The estimate uses 26 pairs of periods, distinct from the 50 individual periods in the preceding count.  
+  Proposed fix: この二年間、ブロックの生成ペースに対する典型的な手数料の反応は、ほぼゼロで不確かなものでした（期間のペア26組。1%の変化につき約0%、おおよそ−1から+1）。
+- **F39** (critical, segment 283): 「ブロックが希少になると手数料率が上がり」 is presented as a separate categorical statement. The English keeps the entire proposed mechanism within one possible interpretation.  
+  Proposed fix: 一つの解釈は、単純な供給不足です。ブロックが少ないと手数料率が上がり、パーセントで見ると安い側で上がり幅が最も大きくなる、という見方です。

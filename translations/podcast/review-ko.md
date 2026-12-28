@@ -34,3 +34,16 @@ Only after the fixes below. The Korean description does not clearly say that the
 ## Could not verify
 
 - The linked study text was not supplied, so the intended measure behind “more or less” in segment 19 could not be verified beyond the URL’s reference to frequency.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 12 needs a clearer comparison between the cost of using new signatures and the amount in a tiny bitcoin coin. Both study links need the glossary’s English-title-plus-Korean-translation format.
+
+- **F12** (major, segment 12): “새 비트코인 서명은 작은 코인이 가진 가치보다 더 비쌀까요?” can read as a question about the price of the signatures themselves versus a coin’s market value. The English asks whether using the new signatures would cost more than the amount contained in a tiny coin.  
+  Proposed fix: Use this Korean title: “비트코인에서 새 서명 방식을 쓴다면, 그 비용이 아주 작은 코인에 담긴 금액보다 클까요?” If this is the first use of “코인” on the page, write “코인(비트코인의 개별 조각)” here.
+- **F13** (major, segment 12): The research link gives only the Korean title, “새 비트코인 서명은 작은 코인이 가진 가치보다 더 비쌀까요?” The glossary requires the exact English title followed by the Korean translation in square brackets.  
+  Proposed fix: Would new Bitcoin signatures cost more than tiny coins hold? [비트코인에서 새 서명 방식을 쓴다면, 그 비용이 아주 작은 코인에 담긴 금액보다 클까요?]
+- **F14** (major, segment 16): “Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the English title for the research link, but add the Korean translation in square brackets.  
+  Proposed fix: Do Bitcoin amounts match round dollar figures, like $50? [비트코인 금액을 미 달러로 환산하면 50달러처럼 딱 떨어지는 금액과 일치합니까?]

@@ -30,3 +30,20 @@ Only after the fixes below. The description and main finding compare the one-hou
 ## Could not verify
 
 - The English description in segment 2 is cut off after “than just before o”. Segment 8 supplies the apparent completion of the comparison, but the exact ending of the description cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The standalone description needs to make clear that it counts separate pieces of bitcoin moved, not bitcoins paid, and the body and offer need to preserve the comparison, the scope of a possible follow-up, and the promised deliverables.
+
+- **F10** (major, segment 2): In the standalone description, “지출된 비트코인 코인” can read as whole bitcoins used for payment. The English counts separate pieces of bitcoin that were moved, whether or not anyone was paid. “이는” also leaves the reader to infer that what faded was the excess over the nearby times.  
+  Proposed fix: 2015년부터 2018년까지 비트코인의 개별 조각인 코인 가운데, 도착한 지 약 한 시간(블록이 여섯 개에서 일곱 개 추가되는 시간) 뒤에 지출된(옮겨진) 코인이 그 직전이나 직후에 지출된 코인보다 많았습니다. 이 차이는 이후 대부분 사라졌습니다.
+- **F11** (major, segment 8): “2022년부터 2025년에는 이 솟아오름” does not clearly mark 2022 to 2025 as the later comparison period, and “솟아오름” can sound like a general rise over time rather than the excess at about one hour compared with the times just before and after.  
+  Proposed fix: 2022년부터 2025년까지의 기간에는 이 차이가 이미 대부분 사라진 상태였습니다.
+- **F12** (major, segment 13): “데이터를 다르게 나눈 방식으로도” suggests testing by a different data-partitioning method. “A different cut of the data” refers to the data selected for the follow-up test, not the method used to divide it.  
+  Proposed fix: 다른 기간을 대상으로 하거나 데이터를 다른 기준으로 골라서도 같은 분석을 해 보고 싶으신가요?
+- **F13** (major, segment 14): “비트코인의 공개 블록체인에 대해” makes the blockchain the topic of the analyses. The English identifies it as the data source for analyses that each address one question.  
+  Proposed fix: 비트코인의 공개 블록체인 데이터를 바탕으로 질문 하나를 다루는 분석을 해 드립니다.
+- **F14** (major, segment 14): “짧은 방법 설명” promises a brief explanation, not the short methods note listed as a deliverable alongside the data and code. The glossary term is “방법론 노트”.  
+  Proposed fix: 집중 분석은 질문 하나를 명시한 방법 하나로 다루며, 짧은 방법론 노트와 데이터, 코드를 함께 드립니다.

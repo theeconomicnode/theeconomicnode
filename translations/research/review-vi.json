@@ -43,6 +43,38 @@
    "segment": 4,
    "problem": "“Những nghiên cứu không tìm thấy gì, hoặc tìm thấy ít hơn chúng tôi dự kiến” shifts the disclosure from results to entire studies. The English says that results of this kind are also listed, not just that studies with such overall outcomes are included.",
    "fix": "Các mục mới nhất được xếp trước; những kết quả không cho thấy gì hoặc cho thấy ít hơn chúng tôi dự kiến cũng được liệt kê."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Những kết quả không tìm thấy gì, hoặc ít hơn chúng tôi dự kiến” makes the results the things doing the finding and leaves “ít hơn” without a clear verb. The point is that the list also reports results from studies that found nothing or found less than expected.",
+   "fix": "Danh sách xếp các nghiên cứu mới nhất trước và cũng liệt kê kết quả của những nghiên cứu không tìm thấy gì hoặc tìm thấy ít hơn chúng tôi dự kiến.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Không có phát hiện nào” can read as saying the research yielded no findings. The English says the methods note does not report findings.",
+   "fix": "Ghi chú phương pháp không trình bày phát hiện nào.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Không có phát hiện nào” does not say what contains no findings. The English limits that statement to the guide.",
+   "fix": "Hướng dẫn không trình bày phát hiện nào.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Cùng ngày thật và việc dấu thời gian Bitcoin của nó có trước hay sau lần chạy” obscures which dates and timestamp the ledger records. “Lần chạy” can also sound like an unspecified software run rather than the “đợt kiểm định” named elsewhere on the page.",
+   "fix": "Sổ cái giao thức công khai của chúng tôi liệt kê dấu vân tay số của giao thức cho từng nghiên cứu đã công bố, ghi các ngày thực tế của giao thức và cho biết dấu thời gian Bitcoin của giao thức được tạo trước hay sau đợt kiểm định.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -58,7 +90,8 @@
    "delta": [
     29
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a6774c44174b9519d84deac93db2c189ab1c67b93053d8f39741541d7f32d7e2",
@@ -68,7 +101,61 @@
     10,
     12
    ],
-   "reason": "Not findings reworded to It holds no findings (writing-tells fix)"
+   "reason": "Not findings reworded to It holds no findings (writing-tells fix)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "cb1e7ef8ffba",
+  "56795de3d3da",
+  "b2684c5cd71c",
+  "42f6fa6cabf4",
+  "ac587c382437",
+  "78e1f767cc31",
+  "f3277f9f3eaa",
+  "417ace406d12",
+  "1836e998e15c",
+  "c19148c8ed69",
+  "5e9b78a7aa91",
+  "b1c7250fd4b5",
+  "67adfee28421",
+  "cf09e6d471e5",
+  "deda9e7e5236",
+  "80281e96262a",
+  "07b97b0a7fee",
+  "42a76ce8d71c",
+  "f4afe404309e",
+  "903e5dac9f93",
+  "9be029ddd459",
+  "83a8cac7f0e9",
+  "d04fdaee6453",
+  "b21e301398b3",
+  "6792ef0a77cf",
+  "611fbf33af08",
+  "b4f59ece9d0f",
+  "6ebeb213d1f0",
+  "8f97f56572b0"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    10,
+    12,
+    29
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12174,
+   "tokens_out": 2112,
+   "cost_usd": 0.0227,
+   "verdict": "Only after the fixes below. Clarify which studies found nothing or less than expected, distinguish publications that do not report findings from studies with null results, and make the protocol timing disclosure clear.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5",
+    "F6"
+   ]
   }
  ]
 }

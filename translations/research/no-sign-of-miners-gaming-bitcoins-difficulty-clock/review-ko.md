@@ -46,3 +46,20 @@ Only after the fixes below. The Korean needs to distinguish the duration of a fi
 - The excerpts do not establish whether the 5.1% in segment 208 is the unadjusted end excess or the placebo-adjusted D1.
 - The linked page’s official English title and approved Korean title were not supplied separately, so the title pair in segments 213 and 286 could not be verified.
 - The omitted segments prevent verification of page-wide first-use glosses.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 104, 105, 106, 118] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The chart text should make clear that the 1.4% refers to how slowly new blocks came, the related-study entry should distinguish testing for an effect from verifying it, and the signup text should retain the promise of one email each Monday.
+
+- **F16** (major, segment 27): “블록 … 느려졌습니다” and “14일째는 … 느렸고” leave a standalone reader to infer what slowed. The 1.4% and the comparison across the 14 days both refer to the pace at which new blocks appeared.  
+  Proposed fix: 두 주 기간마다 끝날 무렵에는 비트코인 블록(지불 묶음)이 나오는 속도가 조금 느려졌습니다. 평균적으로 14일째에는 블록이 평소보다 1.4% 느리게 나왔으며, 14일 중 이날 블록이 나오는 속도가 가장 느렸습니다. 파선은 둔화 폭을 가늠하는 데만 쓰입니다.
+- **F17** (major, segment 33): “블록 … 느려졌습니다” and “14일째는 … 느렸고” leave a standalone reader to infer what slowed. The 1.4% and the comparison across the 14 days both refer to the pace at which new blocks appeared.  
+  Proposed fix: 두 주 기간마다 끝날 무렵에는 비트코인 블록(지불 묶음)이 나오는 속도가 조금 느려졌습니다. 평균적으로 14일째에는 블록이 평소보다 1.4% 느리게 나왔으며, 14일 중 이날 블록이 나오는 속도가 가장 느렸습니다. 파선은 둔화 폭을 가늠하는 데만 쓰입니다.
+- **F18** (critical, segment 106): “지연과 타임스탬프 이동을 검증합니다” reads as verifying a delay and a timestamp shift, as if they had occurred. The English says the study tested whether block production slowed and timestamps shifted at the reset.  
+  Proposed fix: 여기서는 난이도 재설정 시점에 블록 생성 둔화와 타임스탬프 이동이 있었는지를 검정했습니다.
+- **F19** (major, segment 106): “[비트코인이 느려질 때가 있었습니다. 그때 수수료도 올랐을까요?]” differs from the Korean title used for the same study in segment 289. “수수료도” also adds an ‘also’ that the English does not have.  
+  Proposed fix: [비트코인이 가끔 느려졌습니다. 그때 수수료는 올랐을까요?]
+- **F20** (major, segment 118): “매주 월요일 … 짧은 이메일을 보냅니다” gives the schedule but does not explicitly promise one email each Monday.  
+  Proposed fix: 매주 월요일, 그 주의 새로운 비트코인 연구를 담은 짧은 이메일을 한 통 보냅니다.

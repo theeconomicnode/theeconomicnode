@@ -48,3 +48,18 @@ Only after the fixes below. The translation needs to distinguish on-chain moveme
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 37, 44, 45, 55, 56] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation obscures what the study counted in segment 37 and what the proposed Bitcoin upgrade would change in segments 44 and 45.
+
+- **F19** (major, segment 37): “khóa nêu tên nhiều khóa” uses the same word for the spending condition and the cryptographic keys it lists, obscuring what was counted.  
+  Proposed fix: Từ năm 2017 đến 2025, tỷ lệ coin cỡ vừa có điều kiện khóa ghi rõ nhiều khóa mật mã cao gấp hơn bốn lần tỷ lệ tương ứng ở các coin rất nhỏ.
+- **F20** (major, segment 44): “Nâng cấp lượng tử” can sound like an upgrade that uses quantum technology, and “coin Bitcoin nhỏ quá đắt” can sound like a claim about the price of the coins rather than the fees to spend them.  
+  Proposed fix: <a href="/questions/new-signatures-small-coins/">Nếu Bitcoin được nâng cấp để ứng phó với rủi ro từ máy tính lượng tử, liệu phí có quá cao để chi tiêu các coin bitcoin nhỏ không?</a>
+- **F21** (major, segment 45): “Các chữ ký lớn hơn đang được soạn thảo” sounds as though individual signatures are being drafted. The English refers to proposed signature designs that take up more space.  
+  Proposed fix: Các phương án chữ ký có kích thước lớn hơn đang được xây dựng.
+- **F22** (major, segment 45): “mức giá phí cố định” can be read as a flat fee per transaction. The model keeps the price per unit of space fixed, so signature size still affects the fee.  
+  Proposed fix: Trong mô hình giữ cố định mức phí trên mỗi đơn vị dung lượng giao dịch, nếu dùng loại chữ ký chiếm ít dung lượng nhất thì phí chi tiêu gần một nửa số coin của Bitcoin (tất cả đều rất nhỏ) sẽ cao hơn lượng bitcoin có trong từng coin đó.
