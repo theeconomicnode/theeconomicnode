@@ -45,6 +45,12 @@ HAND = {
   'against 66 in 2014–19 and 9 in 2023–25). The article now says 2020–22 depends on how you count, and the methods section shows both measures side by side. '
   'A statement about the order in which one test was run was also corrected. The article was rewritten in shorter sentences, and chart titles, colors and notes were revised.',
   'Wording, charts and added method detail. No number, finding or conclusion changed.'),
+ ('big-bitcoin-coins-move-faster-but-the-gap-has-narrowed', 17): (
+  'Several lines said more than the figures show. A chart title said big coins were spent "as often as lately" in 2026. The study only tested that the rate was at most half its '
+  '2020–22 level, and the title now makes that comparison. The figures 54 times and 6.5 times are estimates across all eight coin sizes, and the summary now says so. A chart title gave a fall '
+  'from 44 to 17 times a year and left out the rise to 74 in between. "The smallest coins" now reads "the smallest tested", because coins under 1,000 sats were left out. One next question '
+  'dated the growth of middle-sized coins to after 2020, when most of it came earlier.',
+  'Wording, chart titles and captions. No number, test, finding or conclusion changed.'),
  ('bitcoins-six-confirmation-bunching-shrank-to-a-seventh', 1): (
   'Headline changed from "On Bitcoin, coins an hour old were spent unusually often, then far less so" to "After an hour, was bitcoin spent more often than usual?". '
   'The one-sentence finding was reworded in plainer terms. The article was rewritten in shorter sentences and a new order, and a new main chart shows the yearly values as plain bars. '
