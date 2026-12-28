@@ -1,4 +1,4 @@
-# Data for "Why Bitcoin fees weigh more on small transactions"
+# Data for Part 1 of "How big a bite do Bitcoin fees take from small amounts?"
 
 Aggregates only: totals per UTC day and size class. No addresses, transaction ids or amounts of individual transactions. CC0 1.0.
 
@@ -6,7 +6,7 @@ Aggregates only: totals per UTC day and size class. No addresses, transaction id
 
 ### econ_fees.csv
 
-The daily table the frozen analysis reads, as written by the second scan (scan script `econ_scan.py`, every block from 0 to 979,414, read from our own full node; SHA-256 of this file in study.json `provenance.data_sha256`). Period 2010-08-16 to 2026-12-09 (UTC days with a closing price). The analysis uses days up to 2026-12-08; the annual test uses 2012–2025.
+The daily table the frozen analysis reads, as written by the second scan (scan script `econ_scan.py`, every block from 0 to 979,414, read from our own full node; SHA-256 of this file in `SHA256SUMS`). Period 2010-08-16 to 2026-12-09 (UTC days with a closing price). The analysis uses days up to 2026-12-08; the annual test uses 2012–2025.
 
 A transaction is counted when it is not a coinbase transaction, has a fee field (zero fees included), falls on a day with a closing price, and has at least one output of 1,000 sats or more that is not OP_RETURN. Its value is the sum of those outputs (change included) at the day's close.
 
