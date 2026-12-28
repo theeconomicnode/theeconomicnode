@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild every published table and chart of the study "When Bitcoin fees rose, fewer coins were combined at a time".
+"""Rebuild every published table and chart of the study "Bitcoin since 2020: fewer coins combined on high-fee days".
 
     python3 -I code/rebuild.py [<output folder>]          default: outputs/
 
@@ -130,7 +130,7 @@ GREY = '#9aa3ad'   # tools/chart_palette.py GREY: shown for comparison, not the 
 BARS_T = ('Groups of coins combined into one were smaller on days with high Bitcoin fees',
           "How many coins were combined at a time, and how often, on days when Bitcoin's usual fee was double, since 2020")
 BARS_READ = ('How to read: a merge is a transaction with three or more coins in and one coin out. '
-             'Orange: coins gathered per merge. Gray: number of merges, only slightly lower.')
+             'Orange: coins gathered per merge. Gray: number of merges, about the same.')
 BARS_NOTE = 'Bitcoin, 2020 to December 13, 2026. This counts transactions, not people. Source: theeconomicnode.com'
 BAR_ERAS = (('2020_22', '2020–22'), ('2023_end', '2023–26'))
 
