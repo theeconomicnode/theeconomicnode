@@ -4,9 +4,10 @@ explorer.py: "Explore the research", the interactive map of how our studies conn
 
 Founder decisions, December 17, 2026: the design is the drill-down network (version 3 with his refinements; preview
 previews/scale-2026-12-17/network-drilldown-scale-v5.html): an overview of the big questions, then the themes of one
-question, then the studies of one theme and their links. It launches automatically at 20 published studies (founder, December 17, 2026, 19:07Z and 19:17Z: "post this page
-automatically at 20 studies"): build.py makes the page, and links it from the research register, once LAUNCH_AT studies
-are published, or for a local preview with TEN_EXPLORER_PREVIEW=1 (then marked noindex). Solid lines are called
+question, then the studies of one theme and their links. It does NOT launch by itself (founder, December 28, 2026: "we may wait for more studies to
+publish", replacing the automatic launch at 20 of December 17, 2026): build.py makes the page, and links it from the
+research register, only once LAUNCH_APPROVED is True (set it only on the founder's explicit go) and at least LAUNCH_AT
+studies are published, or for a local preview with TEN_EXPLORER_PREVIEW=1 (then marked noindex). Solid lines are called
 "Links stated in published studies", never "tested links".
 
 What the map may show (founder, December 17, 2026: "make sure every tested link has a traceable basis in a published
@@ -45,7 +46,8 @@ def registry(root):
     return {t['name']: t['question'] for t in r.get('themes', [])}, dict(r.get('studies') or {})
 
 
-LAUNCH_AT = 20
+LAUNCH_AT = 20            # earliest count at which the founder is asked; reaching it launches nothing
+LAUNCH_APPROVED = False   # True only on the founder's explicit go (December 28, 2026)
 EXTRA_LABELS = {'answers_question': 'Takes up its question', 'uses_measure': 'Uses its measure',
                 'uses_dataset': 'Uses its dataset', 'uses_finding': 'Uses its finding'}
 e = html.escape
@@ -57,8 +59,9 @@ def _study(root, slug):
 
 
 def live(n_published):
-    """Whether build.py makes the page: at LAUNCH_AT published studies, or for a local preview."""
-    return n_published >= LAUNCH_AT or os.environ.get('TEN_EXPLORER_PREVIEW') == '1'
+    """Whether build.py makes the page: once the founder has approved the launch and LAUNCH_AT is reached, or for a
+    local preview."""
+    return (LAUNCH_APPROVED and n_published >= LAUNCH_AT) or os.environ.get('TEN_EXPLORER_PREVIEW') == '1'
 
 
 CARD_TITLE = 'Explore how our research connects'
