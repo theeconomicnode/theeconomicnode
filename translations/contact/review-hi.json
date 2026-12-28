@@ -116,6 +116,46 @@
    "problem": "The link label “Work With Us” omits the Hindi page name. The glossary requires the exact English title followed by its translation in brackets; segment 17 supplies “हमारे साथ काम करें”.",
    "fix": "<a href=\"/work-with-us/\">Work With Us [हमारे साथ काम करें]</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“बिना शर्त शोध सहायता” says the support has no conditions at all. “Unrestricted research support” means there are no restrictions on how the support may be used.",
+   "fix": "ऐसी शोध सहायता के प्रस्ताव जिसके उपयोग पर कोई पाबंदी न हो, साथ ही संस्थागत वित्तपोषण और अनुदानों के प्रस्ताव।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“किसी अध्ययन के प्रकाशित होने को कभी नियंत्रित नहीं करते” does not clearly say that funders have no control over the decision whether to publish at all.",
+   "fix": "वित्तपोषक कोई प्रश्न सुझा सकते हैं, लेकिन पद्धति, निष्कर्षों या इस फ़ैसले पर उनका कभी कोई नियंत्रण नहीं होता कि कोई अध्ययन प्रकाशित होगा या नहीं।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“हमारे डेटा की ज़रूरत नहीं है” narrows “You do not need ours” to data, even though “ours” refers to both data and metrics.",
+   "fix": "तब आपको हमारे डेटा या मेट्रिक्स की ज़रूरत नहीं है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link label “Work With Us” omits the Hindi page title used in segment 17. The glossary calls for the English title followed by the translation in brackets when citing a TEN page.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [हमारे साथ काम करें]</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“पतों की पहचान या उनका पता लगाना” makes tracing addresses sound like finding out what the addresses are, rather than following links associated with them.",
+   "fix": "लोगों, कंपनियों या पतों की पहचान करना या उनसे जुड़ी कड़ियाँ खोजना।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -139,7 +179,8 @@
     14,
     21
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "8565633c52b597e46645cfa43cc6948634f7706446615a6c7404dc73e74cb7d2",
@@ -199,6 +240,26 @@
     "F10",
     "F11",
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    14,
+    18,
+    21
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12219,
+   "tokens_out": 2466,
+   "cost_usd": 0.0245,
+   "verdict": "Only after the fixes below. The translation needs to preserve the terms of research support, make clear who controls publication decisions, and distinguish identifying an address from tracing it.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
    ]
   }
  ]

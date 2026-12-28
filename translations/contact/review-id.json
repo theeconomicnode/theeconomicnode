@@ -139,6 +139,46 @@
    "problem": "“Apa yang tetap pribadi” can suggest personal information. The English refers to which material stays out of public view.",
    "fix": "aturan tentang apa yang dipublikasikan dan apa yang tetap tidak dibuka untuk umum",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Memang kuat” makes the service sound like a test of how strong a claim or measure is. “Holds up” asks whether it stands up to scrutiny.",
+   "fix": "menguji apakah klaim atau ukuran yang Anda andalkan dapat dipertanggungjawabkan",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Memberi pengarahan” can suggest giving the team instructions, and “menasihati” can sound like admonishing the organization. The English offers an informational briefing and organizational advice.",
+   "fix": "memberi penjelasan singkat kepada tim Anda atau memberikan saran kepada organisasi Anda",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link label “Work With Us” is left in English and does not match the Indonesian label “Bekerja sama dengan kami” in segment 17.",
+   "fix": "<a href=\"/work-with-us/\">Bekerja sama dengan kami</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Waktu pengerjaan” describes how long the work takes, not when the client can expect delivery.",
+   "fix": "harga dan jangka waktu penyerahan hasil",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Apa yang tetap pribadi” suggests personal matters. The English refers to research materials or results that remain private.",
+   "fix": "aturan tentang apa yang dipublikasikan dan apa yang tetap tidak dibuka untuk umum",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -165,7 +205,8 @@
     6,
     22
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "cf6b0be265856bec9e92c9bcee97574baeddba8c0d424e179e352ee3d04dd0e1",
@@ -227,6 +268,26 @@
     "F13",
     "F14",
     "F15"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    6,
+    18,
+    22
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12172,
+   "tokens_out": 1461,
+   "cost_usd": 0.0195,
+   "verdict": "Only after the fixes below. Segment 18 needs to match the Indonesian page label and describe the services, delivery times, and privacy rules more precisely.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
    ]
   }
  ]

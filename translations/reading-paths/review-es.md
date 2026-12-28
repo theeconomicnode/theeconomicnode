@@ -109,3 +109,24 @@ Publish as a labelled translation only after the fixes below. The most consequen
   Proposed fix: Keep the linked English title unchanged and replace the bracketed translation with “[A las monedas pequeñas de bitcoin se les asignó una proporción de las comisiones mucho mayor que la proporción del total de bitcoin que contenían]”.
 - **F41** (critical, segment 67): “Determinan” asks whether rewards and rules determine the outcome, which is stronger than “shape.” It also differs from segment 15, which translates the identical English question as “influyen”.  
   Proposed fix: ¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 15, 21, 24, 29, 33, 35, 42, 49, 50, 51, 56, 57, 58, 59, 60, 61, 63, 64, 65, 66, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. Segment 24 drops the study period and leaves the spending comparison ambiguous, segment 63 drops the required English title, and several summaries need clearer wording about what was measured.
+
+- **F42** (major, segment 2): In the standalone description, «¿Se gasta o se ahorra el bitcoin?» uses «gasta» without the required first-use gloss, so readers may take it to mean purchases only. «Los estudios» also omits «our».  
+  Proposed fix: ¿Es su primera visita? Empiece por una pregunta sencilla sobre dinero, como «¿Se gasta o se ahorra el bitcoin?» (aquí, «gastar» significa mover bitcoin, no necesariamente hacer un pago), y vea qué hallaron nuestros estudios y qué no pueden mostrar.
+- **F43** (major, segment 21): «Con un tamaño de escalón, y menos frecuente con uno más fino» does not make clear that the two spacings determine which amounts count as round.  
+  Proposed fix: En 2025, con una determinada separación entre los importes considerados redondos, estos fueron más frecuentes en dólares que en bitcoin; con una separación menor, fueron menos frecuentes en dólares que en bitcoin.
+- **F44** (critical, segment 24): The Spanish title omits «In 2014–25». It also says «se gastaron más», which can mean a larger amount of bitcoin was spent rather than that large coins were spent more often.  
+  Proposed fix: <span class="badge b-study">Estudio</span> <span class="muted">14 de diciembre de 2026</span>
+<a class="pt" href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero últimamente la diferencia se redujo]
+- **F45** (major, segment 33): «Un bloqueo con varias claves» does not say that the spending condition explicitly names several keys, and «algunos pueden estar ocultos» leaves unclear what may be hidden. Use «condición de gasto», as in segment 35, and make clear that the comparison is with tiny coins also spent alone.  
+  Proposed fix: En Bitcoin, en 2017–25, las monedas de tamaño medio gastadas sin otras monedas en la misma transacción mostraron una condición de gasto que especificaba varias claves con más de cuatro veces la frecuencia observada en las monedas diminutas gastadas del mismo modo; algunas condiciones de ese tipo podrían estar ocultas.
+- **F46** (major, segment 42): «Cayeron en cifras redondas […] más que en los importes vecinos» and «atrajeron un exceso mucho menor» obscure that the comparison is between how often round and nearby figures occurred, not between amounts of money.  
+  Proposed fix: De 2020 a noviembre de 2026, los importes en bitcoin equivalentes a menos de 10 000 dólares coincidieron más a menudo con cifras redondas en dólares que con cifras cercanas. En euros, yenes, libras y yuanes, la diferencia de frecuencia a favor de las cifras redondas fue mucho menor.
+- **F47** (major, segment 63): The anchor replaces the English study title with the Spanish title. Citations to the project's own pages must retain the exact English title and add the translation in square brackets.  
+  Proposed fix: <span class="badge b-study">Estudio</span> <span class="muted">26 de diciembre de 2026</span>
+<a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [¿Costarían las nuevas firmas de Bitcoin más de lo que contienen las monedas diminutas de bitcoin?]

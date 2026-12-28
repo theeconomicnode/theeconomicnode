@@ -828,6 +828,286 @@
    "problem": "“Múltiplos da menor quantia de bitcoin” pode ser entendido como múltiplos da menor unidade possível de bitcoin. O inglês se refere ao menor dos incrementos analisados.",
    "fix": "Ao usar o menor dos incrementos testados para definir os valores redondos em bitcoin, os valores redondos em bitcoin foram mais frequentes que os redondos em dólares no conjunto de todos os dias.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F109",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“Moedas minúsculas” can suggest physical size, and the title does not identify the coins themselves as pieces of bitcoin. The citation also omits the exact English title required for links to the project's own pages.",
+   "fix": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold? [Novas assinaturas do Bitcoin custariam mais do que o valor contido nas moedas de bitcoin de valor muito baixo?]</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F110",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“A taxa para movimentar cada moeda superasse o valor nela contido para quase metade” initially reads as a claim about every coin. Almost half is the share of coins for which the fee would exceed the value.",
+   "fix": "Em um modelo com um único preço fixo por unidade de espaço no bloco, a mais leve das novas assinaturas faria com que quase metade das moedas de bitcoin, todas de valor muito baixo, custasse mais para movimentar do que o valor contido em cada uma.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F111",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“A taxa para movimentar cada moeda superasse o valor nela contido para quase metade” obscures which coins the finding applies to: the modeled fee exceeds the value for almost half of the coins, not for every coin.",
+   "fix": "<b>O achado.</b> Em um modelo com um único preço fixo por unidade de espaço no bloco, a mais leve das novas assinaturas faria com que quase metade das moedas de bitcoin, todas de valor muito baixo, custasse mais para movimentar do que o valor contido em cada uma.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F112",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Preço de taxa fixo” can be read as a fixed total fee rather than a fixed price for block space. The standalone alt text also delays identifying the coins as bitcoin.",
+   "fix": "Barras para seis novos tipos de assinatura, em um modelo com preço fixo por unidade de espaço no bloco: de 46% a 67% das moedas de bitcoin teriam uma taxa de movimentação igual ou superior ao valor que contêm. Essas moedas contêm muito pouco bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F113",
+   "severity": "major",
+   "segment": 22,
+   "problem": "In “valor pequeno típico registrado no Bitcoin com o tipo de assinatura mais recente em uso,” the signature type can appear to describe how the amount was recorded. It is the signature type used in the fee comparison.",
+   "fix": "Gráfico de barras de sete tipos de assinatura. Em um modelo com um único preço fixo por unidade de espaço no bloco, para um valor baixo típico registrado no Bitcoin, a taxa corresponde a 3% desse valor com o tipo de assinatura mais recente em uso, a 23% com o ML-DSA e a 96% com o tipo mais pesado.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F114",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Um único preço de taxa fixo” can suggest that the transaction fee itself was fixed, when the model fixes the price per unit of block space and compares the resulting fees.",
+   "fix": "Em um modelo com um único preço fixo por unidade de espaço no bloco, a taxa de uma transação padrão do Bitcoin como proporção de um valor baixo típico, de cerca de US$ 11, para sete tipos de assinatura.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F115",
+   "severity": "major",
+   "segment": 56,
+   "problem": "In the standalone alt text, “gastas sozinhas” does not clearly identify coins moved without other coins in the same transaction, and “moedas minúsculas” and “de tamanho médio” can be read as physical or data sizes rather than bitcoin values.",
+   "fix": "Duas barras para cada um de três períodos. Entre as moedas de bitcoin gastas sem outras moedas na mesma transação, a proporção com uma condição de gasto que lista várias chaves foi de 5,0%, 4,1% e 0,5% para as moedas de valor muito baixo e de 21,0%, 23,7% e 11,1% para as de valor intermediário. Algumas dessas condições podem estar ocultas no último período.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F116",
+   "severity": "critical",
+   "segment": 57,
+   "problem": "“Mostraram mais de quatro vezes mais” makes the multiplier ambiguous and does not explicitly say that the comparison is how often the lock appeared.",
+   "fix": "Entre as moedas de bitcoin gastas sem outras moedas na mesma transação, as de valor muito baixo raramente apresentavam uma condição de gasto que listava várias chaves. De 2017 a 2025, essa condição apareceu nas moedas de valor intermediário com mais de quatro vezes a frequência observada nas de valor muito baixo. Um formato mais recente pode ocultar algumas dessas condições.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F117",
+   "severity": "critical",
+   "segment": 73,
+   "problem": "“O gasto no Bitcoin dava um salto” can be read as an increase in the amount of money spent. The chart tracks a jump in the number of coins moved at about that age.",
+   "fix": "Uma linha, mês a mês, de 2015 a 2026. Nos primeiros anos, o número de moedas de bitcoin gastas — isto é, movimentadas — dava um salto cerca de uma hora após a chegada dessas moedas. A linha cai ao longo do tempo e, em 2026, resta apenas uma pequena parte desse salto. Uma linha tracejada marca novembro de 2018.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F118",
+   "severity": "critical",
+   "segment": 74,
+   "problem": "“O salto no gasto no Bitcoin” can refer to the amount spent rather than the number of coins moved. “Está onde a divisão dos meses em dois níveis se ajusta melhor” also obscures that November 2018 is the split point that gives the best fit.",
+   "fix": "O salto no número de moedas de bitcoin gastas — isto é, movimentadas — cerca de uma hora após a chegada dessas moedas era muito menor em 2026 do que em 2015. A linha tracejada marca novembro de 2018, o ponto em que dividir a série mensal em dois níveis, um antes e outro depois, dá o melhor ajuste aos dados.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F119",
+   "severity": "major",
+   "segment": 95,
+   "problem": "“O yuan e o iene não superaram as suas, e a libra ficou abaixo das suas” reads as a comparison between currencies and exchange rates. The comparison is between the measured excesses and the results obtained with invented rates.",
+   "fix": "Para o yuan e o iene, o excesso medido não superou todos os resultados obtidos com as respectivas taxas de câmbio inventadas. Para a libra, o resultado ficou abaixo dos obtidos com as suas taxas inventadas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F120",
+   "severity": "critical",
+   "segment": 105,
+   "problem": "“Subtrair a mesma comparação do meio do período” can be read as subtracting something from the midpoint, rather than subtracting the deviation measured at the midpoint. “Reinicialização” also suggests a restart rather than a mining-difficulty adjustment.",
+   "fix": "O incentivo é compartilhado e se repete a cada duas semanas, mas, nos 470 períodos elegíveis desde dezembro de 2009, o ritmo dos blocos no último dia antes do reajuste da dificuldade ficou, em média, a no máximo 2% da tendência nas duas metades dos dados, após descontar o desvio em relação à tendência calculado da mesma forma para o meio do período (−0,8% em uma metade e +1,6% na outra).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F121",
+   "severity": "critical",
+   "segment": 107,
+   "problem": "“Não é possível excluir um minerador ou grupo de mineradores” can mean that miners cannot be excluded from the analysis. The limitation is that the study cannot rule out their having acted independently.",
+   "fix": "<b>O que ele não mostra.</b> O estudo não permite descartar que um minerador ou um grupo de mineradores tenha agido por conta própria. Também não permite descartar efeitos menores do que o limiar que definimos de antemão como relevante.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F122",
+   "severity": "major",
+   "segment": 109,
+   "problem": "“Os blocos do Bitcoin [...] ficaram 1,4% mais lentos” can suggest that individual blocks took longer to process. The number describes the pace at which blocks arrived.",
+   "fix": "Na média dos períodos de duas semanas que testamos, os blocos do Bitcoin (lotes de transações) chegaram a um ritmo 1,4% mais lento do que o normal no dia 14, o mais lento dos 14 dias. A linha tracejada serve apenas como referência para a magnitude.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F123",
+   "severity": "major",
+   "segment": 110,
+   "problem": "“Os blocos do Bitcoin ficaram 1,4% mais lentos” can suggest slower processing of individual blocks instead of a slower pace of block arrivals.",
+   "fix": "Em média, os blocos do Bitcoin chegaram a um ritmo 1,4% mais lento do que o normal no último dia dos períodos de duas semanas que testamos. A linha tracejada de 5% serve como referência de escala.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F124",
+   "severity": "critical",
+   "segment": 112,
+   "problem": "“Foi datado mais tarde do que o esperado” can mean that the act of dating the block happened late. The measured difference is in the time recorded on the block.",
+   "fix": "Gráfico de barras. O horário registrado no bloco que encerrava cada período de duas semanas foi, em média, posterior ao esperado: 35 segundos até 2012, 73 entre 2013 e 2017, 32 entre 2018 e 2021 e 131 entre 2022 e 2026 (anos aproximados). A linha tracejada em 600 segundos indica o desvio que seria relevante.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F125",
+   "severity": "critical",
+   "segment": 113,
+   "problem": "“Foi datado de 32 a 131 segundos mais tarde” can be read as a delay in assigning the date. The range describes how much later than expected the recorded block time was.",
+   "fix": "Cada barra representa um grupo de anos. Um bloco é um lote de transações, e o horário registrado no bloco que encerrava cada período de duas semanas foi, em média, de 32 a 131 segundos posterior ao esperado. A diferença foi pequena demais para ser relevante.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F126",
+   "severity": "major",
+   "segment": 131,
+   "problem": "“Períodos reais de duas semanas [...] bem acima e bem abaixo disso” leaves the plotted quantity implicit and can suggest that the length of the periods varied. The comparison is with the daily block count.",
+   "fix": "As regras do Bitcoin visam manter um ritmo estável de 144 blocos (lotes de transações) por dia. A linha mostra que, nos períodos de duas semanas observados de 2016 a 2024, o número de blocos por dia ficou ora bem acima, ora bem abaixo dessa meta.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F127",
+   "severity": "major",
+   "segment": 132,
+   "problem": "“Os períodos reais de duas semanas [...] ficaram bem acima e bem abaixo” does not say what exceeded or fell short of the target. It was the number of blocks per day, not the length of the periods.",
+   "fix": "As regras do Bitcoin visam manter um ritmo estável de 144 lotes de transações (blocos) por dia, mas, nos períodos de duas semanas observados de 2016 a 2024, o número de lotes por dia ficou ora bem acima, ora bem abaixo dessa meta.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F128",
+   "severity": "critical",
+   "segment": 140,
+   "problem": "“54 vezes mais vezes” makes the frequency ratio ambiguous, and “para a quantidade que elas continham” does not make clear that the two groups are compared for equal amounts of bitcoin.",
+   "fix": "Pela estimativa obtida com uma única linha ajustada aos dados dos oito tamanhos de moeda, para quantidades iguais de bitcoin, o bitcoin contido nas maiores moedas foi gasto com cerca de 54 vezes a frequência observada nas menores em 2014–19, 38 vezes em 2020–22 e 6,5 vezes em 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F129",
+   "severity": "critical",
+   "segment": 145,
+   "problem": "“54 vezes mais vezes” obscures the estimated 54-to-1 frequency ratio.",
+   "fix": "Para quantidades iguais de bitcoin, estima-se que as maiores moedas de bitcoin tenham sido gastas com 54 vezes a frequência das menores testadas em 2014–19 e com 6,5 vezes essa frequência em 2023–25. A estimativa usa os oito grupos de tamanho, não só os dois extremos.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F130",
+   "severity": "critical",
+   "segment": 147,
+   "problem": "“Gasto mais vezes por bitcoin” does not clearly identify the denominator as the quantity of bitcoin contained in the coins in each size group.",
+   "fix": "Mapa de calor com uma linha por ano de 2014 a 2025, mais uma para 2026 até 8 de dezembro, e uma coluna por tamanho de moeda de bitcoin. Tons mais escuros indicam maior frequência de gasto por unidade de bitcoin contida nas moedas. A coluna das maiores moedas (100 ou mais bitcoin) teve o tom mais escuro na maioria dos anos, com pico de 106,8 vezes em 2022.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F131",
+   "severity": "major",
+   "segment": 151,
+   "problem": "“Uma moeda é bitcoin ainda não gasto” does not explain that a coin is one separate piece of bitcoin. That distinction is necessary to understand what is counted.",
+   "fix": "Uma moeda é uma porção separada de bitcoin que ainda não foi gasta — isto é, movimentada. Na comparação entre oito tamanhos de moeda, as grandes e as pequenas foram gastas com frequências bem mais próximas em 2023–25. A contagem é de moedas, não de pessoas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F132",
+   "severity": "critical",
+   "segment": 154,
+   "problem": "“O gasto [...] subiu de 44 vezes por ano” can suggest a change in the amount spent, and “bitcoin a bitcoin” can mean one bitcoin at a time. The figures are annual spending frequencies normalized by the amount of bitcoin in the coins.",
+   "fix": "A frequência de gasto das maiores moedas de bitcoin, medida por unidade de bitcoin contida nelas, subiu de 44 vezes por ano em 2014–19 para 74 em 2020–22 e depois caiu para 17 em 2023–25. Ao fim do período, as menores moedas testadas eram gastas com mais frequência do que antes.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F133",
+   "severity": "critical",
+   "segment": 160,
+   "problem": "“Bitcoin a bitcoin” can be read as one bitcoin at a time, and “perto de 2023–25” sounds like a comparison of dates. The annual frequency is measured per unit of bitcoin and compared with the frequency in 2023–25.",
+   "fix": "Em 2026, até 8 de dezembro, as moedas de 100 ou mais bitcoin foram gastas cerca de 18 vezes por ano por unidade de bitcoin contida nelas, uma frequência próxima à de 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F134",
+   "severity": "critical",
+   "segment": 170,
+   "problem": "“Menos do bitcoin que já existia foi gasto” can be read as a smaller absolute amount. The finding concerns a smaller share of the bitcoin that already existed.",
+   "fix": "<b>O achado.</b> Em 2023–25, as moedas de bitcoin de baixo valor foram gastas com mais frequência do que moedas da mesma idade em 2013–16, enquanto foi gasta uma proporção menor do bitcoin já existente; o motivo não está estabelecido.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F135",
+   "severity": "major",
+   "segment": 176,
+   "problem": "“Moedas sem gasto há quatro anos ou mais” can be read as coins on which there was no expenditure. The four years refer to how long the coins had gone without being moved.",
+   "fix": "Gráfico de faixas em camadas, de 2012 a 2026. A proporção de todo o bitcoin existente contida em moedas que estavam havia quatro anos ou mais sem ser gastas — isto é, movimentadas — subiu de 21% em 2016 para 39% em 2025 (19% e 37% quando se retiram as moedas gastas em 2009). São moedas, não pessoas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F136",
+   "severity": "major",
+   "segment": 180,
+   "problem": "“Moedas ficando mais tempo sem gasto” can be read as money going unused for purchases. The proposed explanation concerns coins going longer without being moved.",
+   "fix": "O bitcoin gasto em um ano, como proporção do bitcoin que já existia, foi menor em 2023–25 do que em 2016–17. O fato de as moedas passarem mais tempo sem ser gastas — isto é, sem ser movimentadas — pode explicar parte da diferença. A contagem é de moedas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F137",
+   "severity": "critical",
+   "segment": 191,
+   "problem": "“Proporção anual de valores redondos em múltiplos de 1.000 sats” can suggest that the denominator is already restricted to round amounts. The reported share is the fraction of amounts that were exact multiples of 1.000 sats.",
+   "fix": "Menos do que antes: a proporção anual de valores que eram múltiplos exatos de 1.000 sats foi, em média, de 21,5% em 2015–19 e de 6,7% em 2022–26.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F138",
+   "severity": "major",
+   "segment": 196,
+   "problem": "“Valores arrumados” does not clearly mean round amounts, and “superaram o passo maior” compares values with a step instead of comparing how common round amounts were under two definitions.",
+   "fix": "Em 2025, os valores redondos em dólares foram mais comuns do que os redondos em bitcoin quando estes eram definidos como múltiplos da maior das duas quantias de referência, mas foram menos comuns quando se usou a menor. As médias anuais do título usam a quantia de referência menor.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F139",
+   "severity": "major",
+   "segment": 198,
+   "problem": "“Passos grossos” and “passos finos” do not tell a standalone reader that the percentages count amounts that are exact multiples of the specified quantities of bitcoin.",
+   "fix": "Gráfico de barras para 2025, por faixa de valor. Abaixo de US$ 100: 3,9% eram redondos em dólares, 2,0% eram múltiplos de 0,0001 bitcoin e 5,6% eram múltiplos de 0,00001 bitcoin. De US$ 100 a US$ 10.000: 3,0%, 5,8% e 8,4%, respectivamente. Acima de US$ 10.000: 0,4%, 10,9% e 12,2%, respectivamente.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F140",
+   "severity": "major",
+   "segment": 199,
+   "problem": "“O bitcoin fosse contado em seu passo mais fino” can be read as changing how bitcoin itself is counted. The exception depends on using the smaller increment to define which amounts are round in bitcoin.",
+   "fix": "Em 2025, entre os valores altos, os redondos em bitcoin foram muito mais frequentes. Os redondos em dólares só ficaram à frente entre os valores baixos, e nem nesse grupo lideraram quando se consideraram redondos em bitcoin os múltiplos da menor das duas quantias de referência.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F141",
+   "severity": "major",
+   "segment": 204,
+   "problem": "“Bitcoin contado em passos de 0,0001” makes the number sound like a unit for counting bitcoin, rather than the criterion for classifying an amount as round.",
+   "fix": "Em bitcoin, foram considerados redondos os valores que eram múltiplos de 0,0001 bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F142",
+   "severity": "critical",
+   "segment": 205,
+   "problem": "“Múltiplos da menor quantia de bitcoin” can mean multiples of the smallest possible bitcoin unit. The English refers to the smaller of the two increments tested.",
+   "fix": "Quando se consideraram redondos em bitcoin os múltiplos da menor das duas quantias de referência testadas, os valores redondos em bitcoin foram mais frequentes no conjunto de todos os dias.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F143",
+   "severity": "critical",
+   "segment": 221,
+   "problem": "“Produtos [...] de corretoras (exchanges)” identifies who supplies the products, not the type of product. The disclosure says the project does not sell the exchange or trading products it studies, regardless of who supplies them.",
+   "fix": "Não vendemos os produtos financeiros, de negociação de ativos, de custódia ou de análise que estudamos, e não temos token.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -936,7 +1216,8 @@
     104,
     134
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "5f8b62cdeb0c91419ac5e4f07e257c2a3e4198c1d741d0f7ec3b57cb155db65b",
@@ -948,7 +1229,8 @@
     24,
     28
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "edff2b74ea87703149baa173fa24fe41c4fdf18825b95beb8483aba30abad875",
@@ -1450,6 +1732,123 @@
     "F106",
     "F107",
     "F108"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19,
+    20,
+    22,
+    23,
+    30,
+    50,
+    56,
+    57,
+    64,
+    65,
+    73,
+    74,
+    81,
+    83,
+    86,
+    87,
+    90,
+    92,
+    95,
+    103,
+    105,
+    107,
+    109,
+    110,
+    112,
+    113,
+    120,
+    121,
+    122,
+    125,
+    126,
+    128,
+    129,
+    131,
+    132,
+    139,
+    140,
+    145,
+    147,
+    148,
+    151,
+    154,
+    157,
+    160,
+    167,
+    170,
+    173,
+    174,
+    176,
+    179,
+    180,
+    183,
+    190,
+    191,
+    192,
+    195,
+    196,
+    198,
+    199,
+    201,
+    202,
+    204,
+    205,
+    221
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 21078,
+   "tokens_out": 10670,
+   "cost_usd": 0.0744,
+   "verdict": "Only after the fixes below. Several translations obscure what was measured or what a number refers to, especially the spending frequencies, the comparison with the middle of a mining period, and the times recorded on blocks. Some chart captions and alt texts also need clearer wording to work on their own.",
+   "findings": [
+    "F109",
+    "F110",
+    "F111",
+    "F112",
+    "F113",
+    "F114",
+    "F115",
+    "F116",
+    "F117",
+    "F118",
+    "F119",
+    "F120",
+    "F121",
+    "F122",
+    "F123",
+    "F124",
+    "F125",
+    "F126",
+    "F127",
+    "F128",
+    "F129",
+    "F130",
+    "F131",
+    "F132",
+    "F133",
+    "F134",
+    "F135",
+    "F136",
+    "F137",
+    "F138",
+    "F139",
+    "F140",
+    "F141",
+    "F142",
+    "F143"
    ]
   }
  ]

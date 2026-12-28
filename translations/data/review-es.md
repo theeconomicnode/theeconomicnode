@@ -137,3 +137,11 @@ Only after the fixes below. The translation needs to distinguish the cost of add
   Proposed fix: y proporción de salidas cuyos importes son múltiplos de 10 000 o 1000 sats
 - **F58** (major, segment 295): «Corrección por azar» can suggest that the correction is random, rather than that it adjusts for chance matches. «Proporción neta en dólares» can also be read as a share of dollar value rather than a share of outputs with round dollar amounts.  
   Proposed fix: salidas en los tramos de referencia a una distancia del 3–5% respecto de esos niveles (cerca del doble de anchos), usadas para descontar las coincidencias debidas al azar: proporción neta de salidas con importes redondos en dólares = (usd_near − usd_bg / 2) / n
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation without changes.
+
+None.

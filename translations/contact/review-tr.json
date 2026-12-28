@@ -94,6 +94,38 @@
    "problem": "The link text “Work With Us” gives only the English page title. A Turkish reader cannot match it to the reviewed label “Bizimle çalışın”; the glossary requires the Turkish title in brackets when naming one of the site's pages.",
    "fix": "<a href=\"/work-with-us/\">Work With Us [Bizimle çalışın]</a> sayfasında",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "In “Kısıtsız araştırma desteği, kurumsal finansman ve hibe önerileri,” “önerileri” can read as applying only to grants, although the English invites proposals for all three kinds of support. “Kurumsal finansman” can also be read as corporate finance rather than funding from institutions.",
+   "fix": "Kullanımına kısıtlama getirilmeyen araştırma desteği, kurumlardan sağlanan finansman ve hibeler için öneriler.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Asla belirleyemezler” says funders cannot determine the method, findings or publication decision. The English rules out funder control, not just the power to make the final determination.",
+   "fix": "Fon sağlayanlar bir soru önerebilir; ancak yöntem, bulgular veya bir çalışmanın yayımlanıp yayımlanmayacağı hiçbir zaman fon sağlayanların kontrolünde değildir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Güvendiğiniz bir iddianın ya da ölçütün ayakta kalıp kalmadığını” substitutes trust for reliance and uses a literal metaphor that obscures what is being tested: whether the claim or measure is valid under scrutiny.",
+   "fix": "esas aldığınız bir iddianın ya da ölçütün geçerliliğini sınayabilir",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link says only “Work With Us,” omitting the required bracketed Turkish title and making the page name inconsistent with the nearby heading “Bizimle çalışın.”",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [Bizimle çalışın]</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -116,7 +148,8 @@
    "delta": [
     14
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "7f1c6eeefafbab7da53e5d24d3d5e3a533b0018e97e58ea99b39458c5298446f",
@@ -175,6 +208,24 @@
    "findings": [
     "F8",
     "F9"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    14,
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12129,
+   "tokens_out": 1798,
+   "cost_usd": 0.0211,
+   "verdict": "Only after the fixes below. Segment 14 needs to clarify which kinds of funding proposals are invited and preserve the full restriction on funder control. Segment 18 needs clearer wording for testing a claim or measure and the Turkish title alongside the English page name.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13"
    ]
   }
  ]

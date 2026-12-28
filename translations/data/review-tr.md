@@ -159,3 +159,11 @@ Only after the fixes below. The translation needs to restore the hypothetical fr
   Proposed fix: çıktının kendi değeri: sıfır değerli; 1.000 sats altı (0-2: sats cinsinden 0 ile 2 arasındaki on tabanlı büyüklük sınıfları); 1.000–9.999 sats (3); 10.000–99.999 (4); 100.000–999.999 (5, 0,01 BTC'nin altı); 0,01 BTC ve üzeri ancak 1 BTC'nin altı (6-7); 1 BTC ve üzeri (8+)
 - **F69** (major, segment 267): “$20,00 gibi dolarla mı” can sound like a question about payment in dollars. The example illustrates a dollar-denominated amount, and the question is whether the amounts appeared to have been set in dollars or in bitcoin.  
   Proposed fix: <strong>Soru.</strong> 2025'te küçük tutarlar dolar cinsinden mi belirlenmiş görünüyordu (örneğin 20,00 ABD doları), yoksa bitcoin cinsinden mi?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation. This verdict applies only to the segment reviewed.
+
+None.

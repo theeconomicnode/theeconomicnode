@@ -146,3 +146,11 @@ Only after the fixes below. The Japanese changes what two studies ask or measure
   Proposed fix: 金額が1,000 sats以上の出力（アウトプット）（OP_RETURNの出力と、コインベーストランザクションの出力を除く）のうち
 - **F62** (major, segment 299): 「同じ結果になりますか」 can ask whether the test gives exactly the same numerical result. “Tell the same story” asks whether it supports the same substantive conclusion.  
   Proposed fix: 金額に応じて判定の尺度を変え、ビットコイン建てできりのよい金額かどうかを調べても、同じ結論になりますか。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation; no critical or major fixes are needed.
+
+None.

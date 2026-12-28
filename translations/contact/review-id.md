@@ -49,3 +49,20 @@ Only after the fixes below. Segment 18 needs to distinguish the services offered
   Proposed fix: harga dan jangka waktu penyerahan hasil
 - **F15** (major, segment 18): “Apa yang tetap pribadi” can suggest personal information. The English refers to which material stays out of public view.  
   Proposed fix: aturan tentang apa yang dipublikasikan dan apa yang tetap tidak dibuka untuk umum
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 18, 22] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 needs to match the Indonesian page label and describe the services, delivery times, and privacy rules more precisely.
+
+- **F16** (major, segment 18): “Memang kuat” makes the service sound like a test of how strong a claim or measure is. “Holds up” asks whether it stands up to scrutiny.  
+  Proposed fix: menguji apakah klaim atau ukuran yang Anda andalkan dapat dipertanggungjawabkan
+- **F17** (major, segment 18): “Memberi pengarahan” can suggest giving the team instructions, and “menasihati” can sound like admonishing the organization. The English offers an informational briefing and organizational advice.  
+  Proposed fix: memberi penjelasan singkat kepada tim Anda atau memberikan saran kepada organisasi Anda
+- **F18** (major, segment 18): The link label “Work With Us” is left in English and does not match the Indonesian label “Bekerja sama dengan kami” in segment 17.  
+  Proposed fix: <a href="/work-with-us/">Bekerja sama dengan kami</a>
+- **F19** (major, segment 18): “Waktu pengerjaan” describes how long the work takes, not when the client can expect delivery.  
+  Proposed fix: harga dan jangka waktu penyerahan hasil
+- **F20** (major, segment 18): “Apa yang tetap pribadi” suggests personal matters. The English refers to research materials or results that remain private.  
+  Proposed fix: aturan tentang apa yang dipublikasikan dan apa yang tetap tidak dibuka untuk umum

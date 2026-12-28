@@ -79,6 +79,14 @@
    "problem": "The link label “Work With Us” is left entirely in English. It omits the Spanish title “Trabaje con nosotros,” which appears in the reviewed context and must accompany the English title when the page is cited.",
    "fix": "<a href=\"/work-with-us/\">Work With Us [Trabaje con nosotros]</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link label “Work With Us” omits the Spanish title “Trabaje con nosotros,” used in segment 17. The glossary requires the exact English title followed by its Spanish translation in square brackets.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [Trabaje con nosotros]</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -98,7 +106,8 @@
    "delta": [
     14
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "36ebe82db5fde722e6740d15b24b6a7dccc8c1812746ba54ef981401ed1177fc",
@@ -156,6 +165,21 @@
    "verdict": "Only after the fix below. The link to the commissioned-research page needs its Spanish title alongside the English title.",
    "findings": [
     "F7"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    14,
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12028,
+   "tokens_out": 845,
+   "cost_usd": 0.0163,
+   "verdict": "Only after the fix below. The Spanish link in segment 18 needs to identify the page using the same wording as the section heading.",
+   "findings": [
+    "F8"
    ]
   }
  ]

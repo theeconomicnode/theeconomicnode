@@ -168,3 +168,12 @@ Only after the fixes below. The Hindi needs to preserve the date and comparison 
   Proposed fix: ऐसे आउटपुट जिनकी राशि ठीक उतने sats वाली इकाई का गुणज है, लेकिन सूची की किसी बड़ी इकाई का गुणज नहीं है (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000)।
 - **F74** (major, segment 291): “सबसे बड़ी गोल बिटकॉइन इकाई” does not make clear that the output amount must be a multiple of the named unit but not of any larger unit in the list.  
   Proposed fix: ऐसे आउटपुट जिनकी राशि ठीक उतने sats वाली इकाई का गुणज है, लेकिन सूची की किसी बड़ी इकाई का गुणज नहीं है (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000)।
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The Kaggle note should make clear that the notebook recreates the study’s charts, not that it simply repeats them.
+
+- **F75** (major, segment 70): “अध्ययन के चार्ट दोहराने वाले नोटबुक के साथ” can be read as saying the notebook repeats or redisplays the existing charts. “Reproduces” means the notebook generates the charts again.  
+  Proposed fix: (अध्ययन के चार्ट फिर से बनाने वाली एक नोटबुक के साथ)

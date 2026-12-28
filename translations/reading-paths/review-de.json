@@ -226,6 +226,70 @@
    "problem": "“Bestimmen” implies that rewards and rules determine what happens, which is stronger than “shape.” The identical English question in segment 15 uses the faithful “Beeinflussen.”",
    "fix": "Beeinflussen Belohnungen und Regeln, was im Bitcoin-Netzwerk geschieht?",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 21,
+   "problem": "The placement of “bei einer Schrittgröße” makes it sound as though the step size applies only to the Bitcoin amounts. The English compares both currencies at each step size, with the result reversing at the finer one.",
+   "fix": "2025 kamen bei einem bestimmten Abstand zwischen den als rund geltenden Beträgen runde Dollarbeträge häufiger vor als runde Bitcoin-Beträge. Bei einem kleineren Abstand war es umgekehrt.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 24,
+   "problem": "“Über den genannten Zeitraum” replaces “In 2014–25” with a reference outside the German title. A reader seeing the German title on its own cannot tell which years the finding covers.",
+   "fix": "[2014–25 wurden große Bitcoin-Coins häufiger ausgegeben, zuletzt war der Unterschied aber geringer]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“seine Bündel von Transaktionen langsamer hinzufügte” can be read as taking longer to process each batch. The comparison is about how far apart new batches arrived.",
+   "fix": "Von 2016 bis 2024 lagen die Gebühren tendenziell höher, wenn im Bitcoin-Netzwerk neue Gruppen von Transaktionen in größeren Abständen hinzukamen. Bei niedrigen Gebühren war der prozentuale Anstieg am größten.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“die Blöcke langsamer kamen” leaves the comparison less clear than the approved wording “in größeren Abständen aufeinanderfolgten”: what changed from one two-week period to the next was the spacing between blocks.",
+   "fix": "wenn die Blöcke in größeren Abständen aufeinanderfolgten als im jeweils vorangegangenen Zeitraum",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“2025 war …” gives a state in 2025 but does not explicitly preserve “by 2025,” which marks the endpoint by which the earlier excess had largely faded.",
+   "fix": "bis 2025 war diese Häufung auf einen kleinen Rest zurückgegangen.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 59,
+   "problem": "“Anteil an den Gebühren” drops the explicit scope of “On Bitcoin.” In the standalone title, “Bitcoin-Coins” identifies the coins, but does not tell readers whether the fees are network fees or other charges associated with bitcoin.",
+   "fix": "[Kleine Bitcoin-Coins: ein weit größerer Anteil an den Netzwerkgebühren als am Bitcoin-Bestand]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 61,
+   "problem": "The question beginning “Entfällt auf Coins” omits “On Bitcoin.” The cutoff in Bitcoin identifies the size of the coins, not which fees the study counts.",
+   "fix": "<b>Warum sie in diesem Pfad steht:</b> Sie prüft diese Frage: Entfällt auf Coins mit weniger als 0,01 Bitcoin ein größerer Anteil an den Netzwerkgebühren als am Bitcoin-Bestand?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“der Bitcoin-Betrag in winzigen Coins” can sound like the combined amount in many coins. The comparison is with the amount in an individual coin.",
+   "fix": "[Würden neue Bitcoin-Signaturen mehr kosten, als ein winziger Bitcoin-Coin enthält?]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -277,7 +341,8 @@
    "delta": [
     24
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "57f6a2b9d94a182695a074995b478828b00e6ecf39e45ef013f918673b63896a",
@@ -540,6 +605,44 @@
     "F24",
     "F25",
     "F26"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    15,
+    21,
+    24,
+    29,
+    33,
+    42,
+    49,
+    50,
+    56,
+    57,
+    59,
+    60,
+    61,
+    63,
+    64,
+    65,
+    66,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14000,
+   "tokens_out": 5265,
+   "cost_usd": 0.0403,
+   "verdict": "Only after the fixes below. The German title for the spending study needs its own date range, and several summaries need clearer wording about what was compared, when it was measured, or which fees were counted.",
+   "findings": [
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34"
    ]
   }
  ]

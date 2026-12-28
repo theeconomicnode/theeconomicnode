@@ -110,6 +110,46 @@
    "problem": "“Thời gian giao” reads like a shipping time and does not make clear that “delivery times” refers to when the commissioned work will be delivered.",
    "fix": "giá và thời gian bàn giao kết quả",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“phản bác nghiên cứu của chúng tôi” reads as an instruction to refute the research, rather than a link for submitting a formal objection. “ý kiến phản đối” also misses the glossary term “ý kiến phản bác”.",
+   "fix": "Nếu bạn nghĩ một phát hiện là sai, hãy dùng mục <a href=\"/challenge/\">Gửi ý kiến phản bác nghiên cứu của chúng tôi</a> thay cho kênh này, để phản hồi cho ý kiến phản bác của bạn được công bố.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 12,
+   "problem": "“trang hiệu chỉnh” suggests technical adjustments or calibration rather than a page listing corrections to published work.",
+   "fix": "Các lỗi đã được xác nhận được liệt kê trên trang <a href=\"/corrections/\">đính chính</a> của chúng tôi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“một nhận định hay chỉ số” narrows “a claim or measure” to a claim or a metric. The English also covers measures that are not expressed as an index or metric.",
+   "fix": "kiểm tra xem một nhận định hay thước đo mà bạn dựa vào có đứng vững không",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“trình bày cho đội ngũ của bạn” describes an unspecified presentation and loses the sense of giving the team a concise briefing.",
+   "fix": "cung cấp thông tin tóm tắt cho đội ngũ của bạn",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link “Work With Us” gives only the English page title, omitting the required bracketed Vietnamese title. The supplied context uses “Làm việc với chúng tôi”.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [Làm việc với chúng tôi]</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -130,7 +170,8 @@
    "delta": [
     12
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "f967c941cd10e4c2d5d62278d2f699fa1436c529df00e7a70bca261833b08e6f",
@@ -191,6 +232,25 @@
     "F9",
     "F10",
     "F11"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12143,
+   "tokens_out": 1595,
+   "cost_usd": 0.0201,
+   "verdict": "Only after the fixes below. The translation should make the formal objection route and the corrections page clear, preserve the scope of the research services, and include the Vietnamese title of the linked page.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
    ]
   }
  ]

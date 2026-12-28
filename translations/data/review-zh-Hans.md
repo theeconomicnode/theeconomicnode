@@ -163,3 +163,12 @@ Only after the fixes below. The changed segments include a study title that drop
   Proposed fix: <strong>问题。</strong> 现有比特币中，被花费的部分比以前少了。那么，按币龄比较，为什么小额币被花费得更频繁？
 - **F71** (critical, segment 268): “以美元计为整数” turns “round in dollars” into an exact whole-dollar rule that the English does not specify. “扣除偶然因素” also obscures that the expected chance share is subtracted, and “份额” does not clearly identify outputs as the denominator.  
   Proposed fix: <strong>衡量的内容。</strong> 1,000 sats 或以上的交易输出（不含 OP_RETURN 输出，也不含创币（coinbase）交易的输出）；按美元计符合圆整金额判定标准的输出占比（扣除随机情况下的预期占比），以及金额为 10,000 或 1,000 sats 的倍数的输出占比
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below.
+
+- **F72** (major, segment 70): “附带可复现该研究图表的笔记本” uses “笔记本” without identifying it as a runnable code notebook. Readers unfamiliar with Kaggle could mistake it for a paper notebook or a laptop.  
+  Proposed fix: （附有一份代码笔记本，运行其中的代码会复现该研究的图表）

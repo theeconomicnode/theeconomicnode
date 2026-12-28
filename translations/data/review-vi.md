@@ -150,3 +150,11 @@ Only after the fixes below. The translation changes or obscures several measurem
   Proposed fix: &quot;Loader-corrected&quot; chỉ có nghĩa như vậy: việc đối chiếu ở cấp nút đối với các mốc ranh giới giữa các quý, các đầu ra trước đó và bản ghi đầy đủ về trạng thái dữ liệu tại thời điểm chụp (xem Validation) vẫn chưa hoàn tất.
 - **F65** (major, segment 253): “Các bậc thập phân của sats” can be read as decimal places or fractions of a sat. The codes label value bands by order of magnitude in sats.  
   Proposed fix: dưới 1.000 sats (0-2: các bậc độ lớn từ 0 đến 2 theo cơ số mười, tính bằng sats)
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation. This verdict applies only to the changed segment.
+
+None.

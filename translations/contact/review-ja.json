@@ -94,6 +94,22 @@
    "problem": "The link label “Work With Us” omits the Japanese title required for references to the site's own pages and does not match the Japanese label 「ご依頼」 used in the preceding heading.",
    "fix": "<a href=\"/work-with-us/\">Work With Us [ご依頼]</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 18,
+   "problem": "「ご利用中の主張や指標が成り立つかどうか」 loses the sense of reliance in “a claim or measure you rely on.” Also, 「指標が成り立つ」 can suggest checking whether the metric can be defined or calculated, rather than whether it stands up to scrutiny.",
+   "fix": "判断のよりどころにしている主張や指標が妥当かどうかの検証",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The English-only link label “Work With Us” does not identify the commissioned-research page clearly for Japanese readers or connect it to the reviewed heading 「ご依頼」. The glossary requires the English page title followed by its Japanese rendering in brackets.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [ご依頼]</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -117,7 +133,8 @@
     16,
     20
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a6defe2933f1992170de78ae63ad6036d6f5607d5a5c9736e4e7e4e9a0e39ba4",
@@ -176,6 +193,23 @@
    "findings": [
     "F8",
     "F9"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    16,
+    18,
+    20
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12197,
+   "tokens_out": 1263,
+   "cost_usd": 0.0185,
+   "verdict": "Only after the fixes below. Segment 18 needs to distinguish claims and measures the reader relies on from ones they merely use, and to identify the linked page in Japanese. Segments 16 and 20 have no critical or major issues.",
+   "findings": [
+    "F10",
+    "F11"
    ]
   }
  ]

@@ -152,3 +152,11 @@ Only after the fixes below. The German title in segment 187 omits the study peri
   Proposed fix: <strong>Die Frage.</strong> Was legten die kleinen Beträge im Jahr 2025 nahe: eine Preisfestsetzung in US-Dollar, etwa auf 20,00 $, oder in Bitcoin?
 - **F65** (major, segment 268): “Keine Coinbase-Outputs” can be mistaken for an exclusion of outputs associated with the Coinbase exchange; the filter excludes outputs from the block’s coinbase transaction. “Um den Zufall bereinigt” also leaves unclear that the expected chance share is deducted.  
   Proposed fix: <strong>Was gemessen wird.</strong> Transaktions-Outputs ab 1.000 sats (ohne OP_RETURN-Outputs und ohne Outputs aus Coinbase-Transaktionen); Anteil der Outputs mit rundem Dollarbetrag abzüglich des allein durch Zufall zu erwartenden Anteils; Anteil der Outputs, deren Wert ein Vielfaches von 10.000 oder 1.000 sats ist
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation.
+
+None.

@@ -43,3 +43,20 @@ Only after the fixes below. Segment 18 narrows the reassurance about using your 
   Proposed fix: यह परख सकते हैं कि जिस दावे या माप पर आप भरोसा करते हैं, वह जाँच में खरा उतरता है या नहीं
 - **F12** (major, segment 18): The link label “Work With Us” omits the Hindi page name. The glossary requires the exact English title followed by its translation in brackets; segment 17 supplies “हमारे साथ काम करें”.  
   Proposed fix: <a href="/work-with-us/">Work With Us [हमारे साथ काम करें]</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [14, 18, 21] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation needs to preserve the terms of research support, make clear who controls publication decisions, and distinguish identifying an address from tracing it.
+
+- **F13** (major, segment 14): “बिना शर्त शोध सहायता” says the support has no conditions at all. “Unrestricted research support” means there are no restrictions on how the support may be used.  
+  Proposed fix: ऐसी शोध सहायता के प्रस्ताव जिसके उपयोग पर कोई पाबंदी न हो, साथ ही संस्थागत वित्तपोषण और अनुदानों के प्रस्ताव।
+- **F14** (critical, segment 14): “किसी अध्ययन के प्रकाशित होने को कभी नियंत्रित नहीं करते” does not clearly say that funders have no control over the decision whether to publish at all.  
+  Proposed fix: वित्तपोषक कोई प्रश्न सुझा सकते हैं, लेकिन पद्धति, निष्कर्षों या इस फ़ैसले पर उनका कभी कोई नियंत्रण नहीं होता कि कोई अध्ययन प्रकाशित होगा या नहीं।
+- **F15** (major, segment 18): “हमारे डेटा की ज़रूरत नहीं है” narrows “You do not need ours” to data, even though “ours” refers to both data and metrics.  
+  Proposed fix: तब आपको हमारे डेटा या मेट्रिक्स की ज़रूरत नहीं है।
+- **F16** (major, segment 18): The link label “Work With Us” omits the Hindi page title used in segment 17. The glossary calls for the English title followed by the translation in brackets when citing a TEN page.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [हमारे साथ काम करें]</a>
+- **F17** (major, segment 21): “पतों की पहचान या उनका पता लगाना” makes tracing addresses sound like finding out what the addresses are, rather than following links associated with them.  
+  Proposed fix: लोगों, कंपनियों या पतों की पहचान करना या उनसे जुड़ी कड़ियाँ खोजना।

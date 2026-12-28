@@ -122,3 +122,11 @@ Only after the fixes below. The changed segments need corrections to a study tit
   Proposed fix: saídas de transação de 1.000 sats ou mais, que não sejam OP_RETURN nem estejam em uma transação coinbase
 - **F51** (critical, segment 295): “Cerca de duas vezes mais largas” can be read as 200% wider. The English gives a total width of about twice that of the comparison bands.  
   Proposed fix: saídas nas faixas de referência a 3–5% de distância desses níveis (com cerca do dobro da largura), usadas para descontar o que se esperaria por acaso: proporção líquida de saídas com valor próximo de um valor redondo em dólares = (usd_near − usd_bg / 2) / n
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation.
+
+None.

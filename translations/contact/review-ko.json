@@ -79,6 +79,30 @@
    "problem": "The link label “Work With Us” omits the Korean label “함께 일하기” used in segment 17. The glossary requires references to the site's own pages to retain the English title and add the translation in square brackets.",
    "fix": "<a href=\"/work-with-us/\">Work With Us [함께 일하기]</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“공개된 연구” means research made public, not necessarily published research. Segment 12 already uses “발표된 연구” for “a published study.”",
+   "fix": "발표된 연구나 해당 연구의 데이터",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“연구 후원” can be read as sponsorship or patronage, whereas “research funding” also covers grants and other forms of financial support.",
+   "fix": "연구비 지원",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link text “Work With Us” is left in English even though the same label appears as “함께 일하기” in segment 17. Korean readers may not recognize that the two labels refer to the same offering.",
+   "fix": "<a href=\"/work-with-us/\">함께 일하기</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -98,7 +122,8 @@
    "delta": [
     2
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "da78336783348f15b58bed0f733b75645fabcd8c98358adf44f5d47a33083814",
@@ -156,6 +181,23 @@
    "verdict": "Only after the fix below. The Korean text leaves the commissioned-research page label in English without the Korean wording used elsewhere on the contact page.",
    "findings": [
     "F7"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12007,
+   "tokens_out": 1004,
+   "cost_usd": 0.017,
+   "verdict": "Only after the fixes below. The description should distinguish published research from material merely made public and preserve the full scope of research funding. The link in segment 18 should use the Korean label already used on the page.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10"
    ]
   }
  ]

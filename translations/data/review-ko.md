@@ -166,3 +166,12 @@ Only after the fixes below. The Korean title in segment 187 drops the study peri
   Proposed fix: <strong>질문.</strong> 2025년의 소액은 $20.00처럼 달러 단위로 가격이 매겨진 듯했나요, 아니면 비트코인 단위로 가격이 매겨진 듯했나요?
 - **F73** (major, segment 268): “우연 보정 후” leaves the adjustment unspecified. “Net of chance” says that the expected share attributable to chance is subtracted from the observed share.  
   Proposed fix: Replace “달러로 딱 떨어지는 비중(우연 보정 후)” with “달러로 딱 떨어지는 비중에서 우연히 그렇게 될 것으로 예상되는 비중을 뺀 값”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The Korean wording should make clear that Kaggle includes a code notebook, not a laptop.
+
+- **F74** (major, segment 70): In “연구의 차트를 재현하는 노트북 포함,” the unqualified “노트북” ordinarily means a laptop to Korean general readers. The English refers to a computational notebook that reproduces the study’s charts.  
+  Proposed fix: (연구의 차트를 재현하는 코드가 담긴 노트북 포함)

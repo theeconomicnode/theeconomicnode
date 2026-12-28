@@ -558,6 +558,14 @@
    "problem": "“우연 보정 후” leaves the adjustment unspecified. “Net of chance” says that the expected share attributable to chance is subtracted from the observed share.",
    "fix": "Replace “달러로 딱 떨어지는 비중(우연 보정 후)” with “달러로 딱 떨어지는 비중에서 우연히 그렇게 될 것으로 예상되는 비중을 뺀 값”.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F74",
+   "severity": "major",
+   "segment": 70,
+   "problem": "In “연구의 차트를 재현하는 노트북 포함,” the unqualified “노트북” ordinarily means a laptop to Korean general readers. The English refers to a computational notebook that reproduces the study’s charts.",
+   "fix": "(연구의 차트를 재현하는 코드가 담긴 노트북 포함)",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -629,7 +637,8 @@
    "delta": [
     70
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6132dd2d5329565bd3b9046ce8a3d26001114c5109a7291e785b7997f2983db5",
@@ -1100,6 +1109,20 @@
     "F71",
     "F72",
     "F73"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12176,
+   "tokens_out": 397,
+   "cost_usd": 0.0142,
+   "verdict": "Only after the fix below. The Korean wording should make clear that Kaggle includes a code notebook, not a laptop.",
+   "findings": [
+    "F74"
    ]
   }
  ]

@@ -158,3 +158,11 @@ Only after the fixes below. Several passages change what was measured or make a 
   Proposed fix: <strong>Yang diukur.</strong> periode kesulitan lengkap yang masing-masing terdiri atas 2.016 blok; jumlah blok per hari; untuk masing-masing persentil ke-10, ke-50, dan ke-90 tarif biaya per blok, median nilainya di seluruh blok dalam satu periode (sats per virtual byte; persentil tarif dihitung berdasarkan bobot di dalam blok, tanpa menyertakan transaksi coinbase); perubahan logaritmik antarperiode berturut-turut
 - **F68** (critical, segment 214): “Bitcoin yang sudah ada dibelanjakan lebih sedikit” leaves open whether the first sentence is about a smaller amount or less frequent spending. The English first refers to how much existing bitcoin is spent, then asks why small coins are spent more often once their age is taken into account. “Untuk usianya” does not make that qualification clear.  
   Proposed fix: <strong>Pertanyaannya.</strong> Dari bitcoin yang sudah ada, lebih sedikit yang dibelanjakan dibandingkan sebelumnya. Lalu, mengapa koin bitcoin bernilai kecil lebih sering dibelanjakan setelah usia koin diperhitungkan?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation.
+
+None.

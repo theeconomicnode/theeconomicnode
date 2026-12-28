@@ -542,6 +542,14 @@
    "problem": "“以美元计为整数” turns “round in dollars” into an exact whole-dollar rule that the English does not specify. “扣除偶然因素” also obscures that the expected chance share is subtracted, and “份额” does not clearly identify outputs as the denominator.",
    "fix": "<strong>衡量的内容。</strong> 1,000 sats 或以上的交易输出（不含 OP_RETURN 输出，也不含创币（coinbase）交易的输出）；按美元计符合圆整金额判定标准的输出占比（扣除随机情况下的预期占比），以及金额为 10,000 或 1,000 sats 的倍数的输出占比",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F72",
+   "severity": "major",
+   "segment": 70,
+   "problem": "“附带可复现该研究图表的笔记本” uses “笔记本” without identifying it as a runnable code notebook. Readers unfamiliar with Kaggle could mistake it for a paper notebook or a laptop.",
+   "fix": "（附有一份代码笔记本，运行其中的代码会复现该研究的图表）",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -614,7 +622,8 @@
    "delta": [
     70
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "45b46d1be310a343462d07ddaa8be39428695d75f46b3c2ce7afa27494345c4f",
@@ -1041,6 +1050,20 @@
     "F69",
     "F70",
     "F71"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    70
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12164,
+   "tokens_out": 508,
+   "cost_usd": 0.0147,
+   "verdict": "Only after the fix below.",
+   "findings": [
+    "F72"
    ]
   }
  ]

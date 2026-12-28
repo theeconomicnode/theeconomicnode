@@ -65,6 +65,14 @@
    "problem": "The link text “Work With Us” omits the German label “Mit uns arbeiten” used for the same offer in segment 17. The glossary requires the English title followed by the German translation in square brackets when naming a page on the site.",
    "fix": "<a href=\"/work-with-us/\">Work With Us [Mit uns arbeiten]</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link text “Work With Us” gives only the English page title. It omits the required German title in brackets and does not match the nearby heading “Mit uns arbeiten”, making the destination less clear to German readers.",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [Mit uns arbeiten]</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -83,7 +91,8 @@
     6,
     14
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "1d651eea1cb0c009308d46b4bde8503fcf1b176ac70ea0a80f2d3a32c5cb44fc",
@@ -141,6 +150,22 @@
    "verdict": "Only after the fix below. The link to the commissioned-research page needs the German label used in the preceding heading, alongside the English page title.",
    "findings": [
     "F5"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    6,
+    14,
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12143,
+   "tokens_out": 1032,
+   "cost_usd": 0.0173,
+   "verdict": "Only after the fix below. The German link text in segment 18 needs to identify the commissioned-research page using the same wording as the section heading.",
+   "findings": [
+    "F6"
    ]
   }
  ]

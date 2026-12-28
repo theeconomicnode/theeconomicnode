@@ -41,3 +41,20 @@ Only after the fixes below. Segment 18 narrows one of the services offered, leav
   Proposed fix: <a href="/work-with-us/">Work With Us [Làm việc với chúng tôi]</a>
 - **F11** (major, segment 18): “Thời gian giao” reads like a shipping time and does not make clear that “delivery times” refers to when the commissioned work will be delivered.  
   Proposed fix: giá và thời gian bàn giao kết quả
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation should make the formal objection route and the corrections page clear, preserve the scope of the research services, and include the Vietnamese title of the linked page.
+
+- **F12** (major, segment 12): “phản bác nghiên cứu của chúng tôi” reads as an instruction to refute the research, rather than a link for submitting a formal objection. “ý kiến phản đối” also misses the glossary term “ý kiến phản bác”.  
+  Proposed fix: Nếu bạn nghĩ một phát hiện là sai, hãy dùng mục <a href="/challenge/">Gửi ý kiến phản bác nghiên cứu của chúng tôi</a> thay cho kênh này, để phản hồi cho ý kiến phản bác của bạn được công bố.
+- **F13** (major, segment 12): “trang hiệu chỉnh” suggests technical adjustments or calibration rather than a page listing corrections to published work.  
+  Proposed fix: Các lỗi đã được xác nhận được liệt kê trên trang <a href="/corrections/">đính chính</a> của chúng tôi.
+- **F14** (major, segment 18): “một nhận định hay chỉ số” narrows “a claim or measure” to a claim or a metric. The English also covers measures that are not expressed as an index or metric.  
+  Proposed fix: kiểm tra xem một nhận định hay thước đo mà bạn dựa vào có đứng vững không
+- **F15** (major, segment 18): “trình bày cho đội ngũ của bạn” describes an unspecified presentation and loses the sense of giving the team a concise briefing.  
+  Proposed fix: cung cấp thông tin tóm tắt cho đội ngũ của bạn
+- **F16** (major, segment 18): The link “Work With Us” gives only the English page title, omitting the required bracketed Vietnamese title. The supplied context uses “Làm việc với chúng tôi”.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Làm việc với chúng tôi]</a>
