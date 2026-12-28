@@ -74,7 +74,7 @@ class Explorer(unittest.TestCase):
         os.environ.pop('TEN_EXPLORER_PREVIEW', None)
         self.assertEqual(X.card(X.LAUNCH_AT - 1), '')
         c = X.card(X.LAUNCH_AT)
-        self.assertIn('Explore how our research connects', c); self.assertIn('href="/research/explore/"', c)
+        self.assertIn('Our Bitcoin research map', c); self.assertIn('href="/research/explore/"', c)
         os.environ['TEN_EXPLORER_PREVIEW'] = '1'
         try: self.assertEqual(X.card(3), c)
         finally: os.environ.pop('TEN_EXPLORER_PREVIEW')
