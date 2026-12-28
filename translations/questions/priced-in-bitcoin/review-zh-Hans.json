@@ -71,6 +71,62 @@
    "segment": 12,
    "problem": "“取整” suggests an operation performed on the data, rather than a pattern in the recorded amounts. “美元检验胜过” can read as a claim that the dollar test was methodologically better, and “两者” can be read as referring only to the two bitcoin increments rather than to the dollar and bitcoin tests.",
    "fix": "整额反映的是已记录金额中的一种规律，并不能说明任何人是用哪种货币定价的。2025 年，按美元检验时，整额现象比按较大的比特币单位检验时更明显；与按较小的比特币单位检验时相比，则并非如此。因此，无论是美元检验还是比特币检验，都不能说明任何东西是以什么货币标价的。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “以什么标价” can be read as asking what the price is rather than which currency the price is stated in.",
+   "fix": "区块链无法告诉我们，任何东西的价格是用哪种货币标出的",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“100 美元以下” can include exactly US$100, which “under $100” excludes.",
+   "fix": "低于 100 美元的金额",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“100 美元以下” can include exactly US$100, which is outside the study’s stated scope.",
+   "fix": "在低于 100 美元的金额中",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“以较大比特币步长取整的金额” describes amounts that were rounded, rather than recorded amounts that were already round at those steps. “则不然” also leaves the smaller-step comparison implicit.",
+   "fix": "按美元计为整额的金额，比按比特币计恰为较大步长整数倍的金额更常见；但与按比特币计恰为较小步长整数倍的金额相比，美元整额并不更常见。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“这不是干净的计数” is a literal rendering that obscures the limitation: the differently designed tests do not yield counts on the same basis.",
+   "fix": "这两项检验的设计不同，因此不能把结果当作同一口径下的计数来比较。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“在另一个时期……检验” can mean running the test at a different time. The English offers to test data from a different period.",
+   "fix": "想用另一个时间段的数据，或按不同条件选取的数据，来检验这个问题吗？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“只回答一个问题” can imply that the analysis will deliver an answer. “One-question analyses” limits the scope to one question without promising that it can be answered.",
+   "fix": "我们使用比特币公开区块链上的数据，每项分析只研究一个问题。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -93,7 +149,8 @@
    "delta": [
     6
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a07a61e00561b2c7eedeb0b9dc4f66eb776f8e230b46a6257376847fd7e7580f",
@@ -104,7 +161,8 @@
     6,
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "bea4e62921f41fc8f8c5541407292364dde25389894474aa4e710539e1849e4c",
@@ -115,7 +173,8 @@
     6,
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "bea4e62921f41fc8f8c5541407292364dde25389894474aa4e710539e1849e4c",
@@ -124,7 +183,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "501aa76da74792700a424ab3fc4f170249401674ed30ba6bdbf7129b172dbb33",
@@ -133,7 +193,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d523de28989f03bc539a270b4593d2ad1d12485f7b67601ebc238d8f2fd992cf",
@@ -144,7 +205,54 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "9bed3c535b20",
+  "18771c01f60e",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "452439c7b056",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "562982de641b",
+  "4ef529c93f7d",
+  "8df8f3edc4c3",
+  "645a29a2ee0b",
+  "8d9e8737b53f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "dc7d7be3fa41",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    6,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12070,
+   "tokens_out": 2708,
+   "cost_usd": 0.0256,
+   "verdict": "Only after the fixes below. The translation needs to preserve the strict cutoff below US$100, distinguish recorded round amounts from amounts rounded by the researchers, and make the comparison’s limitation clear.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

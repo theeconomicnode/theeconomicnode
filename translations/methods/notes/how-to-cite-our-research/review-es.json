@@ -99,6 +99,14 @@
    "segment": 55,
    "problem": "The bracketed title repeats «se cita o se menciona», dropping the distinction between quoting verbatim and giving a reference. It should match the corrected page title.",
    "fix": "[¿Cómo citar textualmente uno de nuestros estudios o indicar su referencia?]"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 33,
+   "problem": "«Su descarga de datos» can be read as the act of downloading or the download feature, rather than the downloadable data that the English says are saved to the Internet Archive.",
+   "fix": "Replace «su descarga de datos» with «sus datos descargables».",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -125,7 +133,82 @@
    "delta": [
     19
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "c4cd15bb50b0",
+  "722cea16bfdb",
+  "fa1f75b2845f",
+  "108c1c3ccb6d",
+  "ef8a2ded60f8",
+  "15d361ad6679",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "8f04ccd9099d",
+  "fb7316dd4cc1",
+  "d2adabcb272d",
+  "60bc954442ef",
+  "39ff4687f593",
+  "46a19a4be7c2",
+  "5e5bf5598749",
+  "9b9c84b01e8c",
+  "c96af0901174",
+  "c9fb0dc19043",
+  "a0c23898d28b",
+  "945b74bca577",
+  "d161a6de96e4",
+  "e9cbbb64abbc",
+  "990ed0c7bcfd",
+  "0bdc981088de",
+  "9a0ad84bcc41",
+  "491d3cf1fb82",
+  "82f4fdd89f34",
+  "c2892501dd86",
+  "23badadf8148",
+  "51bd8ba73392",
+  "ca5d49606815",
+  "40423beae830",
+  "e07bd06d1b5e",
+  "1859db9270c0",
+  "ebec085515c3",
+  "4b3f327afd57",
+  "c934c4ac5198",
+  "9c9aba95c567",
+  "019e1f3a1e51",
+  "12ad58fa9d1b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "271636c12797"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    19,
+    33
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12826,
+   "tokens_out": 895,
+   "cost_usd": 0.0173,
+   "verdict": "Only after the fix below. Segment 33 should make clear that the downloadable data themselves are archived.",
+   "findings": [
+    "F11"
+   ]
   }
  ]
 }

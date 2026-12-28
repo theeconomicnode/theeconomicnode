@@ -78,6 +78,38 @@
    "segment": 12,
    "problem": "“Estes dados não mostram o que um grupo fez” says what the data do not show, rather than what they cannot show. It also fails to make clear that the limitation applies to any individual group.",
    "fix": "Esses dados não permitem determinar o que fez nenhum grupo em particular."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "In “não achamos, em média, desaceleração”, “em média” can modify the act of finding. The English says that the average slowdown across the 235 periods was not large enough to matter.",
+   "fix": "O Bitcoin ajusta a dificuldade de encontrar blocos a cada duas semanas. Em 235 desses períodos, não encontramos uma desaceleração média na produção de blocos grande o bastante para ser relevante.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Análises de uma única pergunta sobre a blockchain pública do Bitcoin” makes the blockchain sound like the subject of the question rather than the source of the data used to investigate it.",
+   "fix": "Fazemos análises com dados da blockchain pública do Bitcoin, cada uma voltada a uma única pergunta.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "In “entregue com uma nota curta sobre o método, os dados e o código”, “entregue” appears to modify “método”, and the data and code can read as topics covered by the note rather than separate deliverables. The fixed term for the note is “nota metodológica”.",
+   "fix": "Uma análise focada trata de uma única pergunta e usa um único método, que é explicitado. A análise é entregue com uma breve nota metodológica, além dos dados e do código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Veja os tamanhos” does not tell readers that the link leads to different scopes of commissioned analysis; “tamanhos” reads like a reference to physical sizes.",
+   "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -100,7 +132,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "fdae80578c9733581d01b19cd7c26095ed0514fbbcc42157e6bf03bb59358692",
@@ -109,7 +142,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "9feef933478b745b5f52b0c39b4f075ba9407d31bd125e339d289a82dd5e4472",
@@ -120,7 +154,49 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d43a2d60f30c",
+  "8c9b8dc86f65",
+  "07674c4c87b2",
+  "1fb6a6a6adeb",
+  "819d490d5c13",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "325f48c9ebc5",
+  "4ef529c93f7d",
+  "7d14eb7cded7",
+  "645a29a2ee0b",
+  "4371d10b3226",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "33852dea9fa0",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11822,
+   "tokens_out": 1458,
+   "cost_usd": 0.0191,
+   "verdict": "Only after the fixes below. The description needs to make clear what was averaged, and the service text needs to distinguish the data source, the deliverables, and the available scopes.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

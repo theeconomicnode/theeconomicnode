@@ -120,6 +120,30 @@
    "segment": 13,
    "problem": "译名“较大的比特币币的锁有更多密钥吗？”没有说清“大”指币的金额。此处引用的研究标题问的是锁列出的密钥是否更多，不是这类锁是否更常见。",
    "fix": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [在比特币中，金额较大的币，其锁列出的密钥更多吗？]"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“中等大小的比特币币” is hard to parse on its own and does not make clear that “mid-sized” refers to the amount of bitcoin in each coin. “出现……的频率” also leaves it unclear whether the comparison is between shares of coins or rates of occurrence over time.",
+   "fix": "2017 至 2025 年，按每枚币所含的比特币数额分组，带有指明多个密钥的锁的币，在中等金额组中的占比是极小金额组中的四倍多。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“在另一个时期……检验” can mean running the test at a different time. The English asks about testing with data from a different period.",
+   "fix": "想换一个数据时段，或换一种数据分组方式，再做一次检验吗？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“针对比特币公开区块链” makes the blockchain itself sound like the subject of every analysis, rather than the source of data used to investigate each question.",
+   "fix": "我们使用比特币公开区块链上的数据，每项分析只针对一个问题。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -148,7 +172,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "b5fe47956652deb142363c0ea4b7cf0534de33bb4341cb2ade5ce1882af2a3f3",
@@ -157,7 +182,8 @@
    "delta": [
     6
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e5e3926247c52e57491f9b609e489e0948b0a1a4da2d5e73e136ab9ef1cfd87b",
@@ -166,7 +192,8 @@
    "delta": [
     6
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e5e3926247c52e57491f9b609e489e0948b0a1a4da2d5e73e136ab9ef1cfd87b",
@@ -175,7 +202,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "31cecdae0f81afb020e68536ca1c6607a3add017d65b3b602e10dc2a7b9fa9e1",
@@ -186,7 +214,49 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "f931be86381d",
+  "e0aa2f540ef5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "da3f3feddbef",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "6a660c689980",
+  "4ef529c93f7d",
+  "5b04be5d4196",
+  "645a29a2ee0b",
+  "4244e162a9fd",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "660151f8ff1a",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    6,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12215,
+   "tokens_out": 1713,
+   "cost_usd": 0.0208,
+   "verdict": "Only after the fixes below. The description needs to make clear that coin size means the amount of bitcoin per coin, and the offer needs to distinguish the period to be studied from when the work would take place and identify the blockchain as the data source.",
+   "findings": [
+    "F14",
+    "F15",
+    "F16"
+   ]
   }
  ]
 }

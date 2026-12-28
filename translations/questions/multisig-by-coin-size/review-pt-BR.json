@@ -92,6 +92,30 @@
    "segment": 12,
    "problem": "“Retrato datado” can imply that the picture is outdated. The English limits the picture to the period observed; it does not dismiss the finding as obsolete.",
    "fix": "É um retrato de um período específico: mostra como moedas de tamanhos diferentes estavam bloqueadas quando foram gastas."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Trava com várias chaves” can imply that several keys were required, whereas the study counted locks that listed several keys. It also switches from the page’s term “bloqueio.” The phrase “mais de quatro vezes mais que” leaves the frequency comparison implicit and makes the multiplier ambiguous.",
+   "fix": "De 2017 a 2025, bloqueios que listavam várias chaves apareceram em moedas de bitcoin de tamanho intermediário com mais de quatro vezes a frequência observada nas moedas muito pequenas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Sobre a blockchain pública do Bitcoin” makes the blockchain sound like the required topic rather than the data source. In “uma nota curta sobre o método, os dados e o código,” the data and code read as topics covered by the note, not as separate deliverables. The note should also use the glossary term “nota metodológica.”",
+   "fix": "Fazemos análises com base na blockchain pública do Bitcoin, cada uma voltada para uma única pergunta. Uma análise focada responde a uma pergunta, segue um único método explicitado e é entregue com uma nota metodológica breve, além dos dados e do código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Veja os tamanhos” does not identify what comes in different sizes. On a page about coin size, readers can mistake the link for more information about coins rather than the available scopes of commissioned work.",
+   "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -116,7 +140,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "8c0f1b3d11737ef59510aca1e018d6d0963277805d4bf1de3fdfcd7965e70a44",
@@ -125,7 +150,8 @@
    "delta": [
     2
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "93785f5909e7ee7e235903b68d36eeba1ed5ab622606df0166e9f0519f3985a0",
@@ -134,7 +160,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d97cd1da6ef55fb81d4c3954a73166638b0df3fe9cb30c0291fda561444adeba",
@@ -145,7 +172,48 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "f931be86381d",
+  "e0aa2f540ef5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "da3f3feddbef",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "6a660c689980",
+  "4ef529c93f7d",
+  "5b04be5d4196",
+  "645a29a2ee0b",
+  "4244e162a9fd",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "660151f8ff1a",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12167,
+   "tokens_out": 1956,
+   "cost_usd": 0.0219,
+   "verdict": "Only after the fixes below. The description needs to state exactly what was counted and compared, and the offer needs to make clear what the analysis includes and what the link leads to.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

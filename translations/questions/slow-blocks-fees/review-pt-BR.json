@@ -64,6 +64,46 @@
    "segment": 10,
    "problem": "“Tenham retido espaço nos blocos” pode sugerir que os mineradores reservaram espaço para uso próprio. O inglês diz que o estudo não pode descartar que eles tenham deixado de disponibilizar parte desse espaço.",
    "fix": "O estudo não pode descartar que alguns mineradores tenham deixado de disponibilizar parte do espaço nos blocos."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Não pudemos apurar por quê” can suggest that the authors could not investigate the reason, rather than that they could not settle it. The same English sentence is rendered more clearly in segment 8.",
+   "fix": "Não conseguimos esclarecer o porquê.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Testado em outro período” can refer to when the test would be run. “Tested for a different period” refers to the period covered by the data.",
+   "fix": "Quer que isso seja testado com dados de outro período ou com outro recorte dos dados?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Análises de uma única pergunta sobre a blockchain pública do Bitcoin” makes the blockchain sound like the required topic of the question. The English identifies it as the source of the data used for the analysis.",
+   "fix": "Fazemos análises com dados da blockchain pública do Bitcoin, uma pergunta por análise.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "In “um método declarado, entregue com uma nota curta sobre o método, os dados e o código”, “entregue” appears to modify the method, and the data and code read as topics of the note rather than separate deliverables. “Nota curta sobre o método” also misses the glossary term “nota metodológica”.",
+   "fix": "Uma análise focada trata de uma única pergunta, usa um único método explicitado e é entregue com uma breve nota metodológica, além dos dados e do código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Veja os tamanhos” suggests physical dimensions or leaves readers guessing what is sized. In the English, “sizes” refers to the scopes of analysis on offer.",
+   "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -84,7 +124,8 @@
    "delta": [
     2
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4d2b374e857efc1eb8f3b16f71e5787abc8d300e9671999561777cbb4a294dda",
@@ -95,7 +136,50 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "a54fb39bba4c",
+  "edd4859411c9",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "cdbdf4210484",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "d749f655fd3a",
+  "4ef529c93f7d",
+  "83d1606214ed",
+  "645a29a2ee0b",
+  "2c354c04f62f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "65b48cfa83d9",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12182,
+   "tokens_out": 1540,
+   "cost_usd": 0.0199,
+   "verdict": "Only after the fixes below. The description should use the same wording for the unresolved explanation as the body, and the offer should make clear which data can be tested, what the analysis includes, and what the linked options are.",
+   "findings": [
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

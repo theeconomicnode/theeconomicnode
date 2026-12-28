@@ -29,7 +29,16 @@
   }
  },
  "verdict": "Yes. The Spanish translation is faithful enough to publish as a labelled translation. No critical or major issues were found.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 7,
+   "problem": "«La nueva investigación sobre Bitcoin de esa semana» se lee como un solo estudio por semana. El original no limita el contenido del correo a un estudio, y el resto de la página traduce «new research» como «nuevas investigaciones».",
+   "fix": "Un correo breve cada lunes con las nuevas investigaciones sobre Bitcoin de esa semana.",
+   "delta_review": "2026-12-28"
+  }
+ ],
  "could_not_verify": [],
  "responses": {},
  "carried_over": [
@@ -42,7 +51,8 @@
     4,
     17
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c2f759adf3aef49f442c58bc43fe90475f5140b6f1667492e515557e8f15689a",
@@ -51,7 +61,51 @@
    "delta": [
     7
    ],
-   "reason": "Email promise line reworded (founder pick Dec 27)"
+   "reason": "Email promise line reworded (founder pick Dec 27)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "91b8f82c6601",
+  "2c32176905e2",
+  "cea162f76947",
+  "1304970af072",
+  "bfc1e9f926c2",
+  "d4ef87dd09f8",
+  "c09bb044d72d",
+  "9d4cfe44e528",
+  "f25a18e0e194",
+  "ccad47e12ef5",
+  "cf7214a1a178",
+  "a2e77ea9fee3",
+  "836671f57c80",
+  "5393c1fb40d9",
+  "8a98c29f4758",
+  "467cbf0ad67c",
+  "8a746cea5cbf",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "0045492f219c",
+  "8d774a5574a5"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    4,
+    7,
+    17
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11746,
+   "tokens_out": 916,
+   "cost_usd": 0.0163,
+   "verdict": "Puede publicarse como traducción identificada solo después de corregir el segmento 7.",
+   "findings": [
+    "F1"
+   ]
   }
  ]
 }

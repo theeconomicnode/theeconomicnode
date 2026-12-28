@@ -78,6 +78,30 @@
    "segment": 10,
    "problem": "“当时或现在有人等待了多久” can be read as taking for granted that someone waited. The point is that the blockchain cannot establish anyone’s waiting time in either period.",
    "fix": "所以，无论是当时还是现在，都无法从区块链记录判断任何人等了多久。"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “比特币的币……被花费的……更多” does not clearly say that individual pieces of bitcoin were counted, and “被花费” can be read as money spent on purchases. “这种情况” also leaves unclear that what mostly faded was the difference in counts.",
+   "fix": "2015 年至 2018 年，按一份份独立的比特币计数，到账约一小时（六至七个区块）后被花费（即在区块链上转移，不一定是支付）的币，比稍早或稍晚被花费的币都多。这一差异后来大体消退。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“检验这个问题” can point to the headline question of whether people waited, which the page says the blockchain cannot answer. The offer is to check whether the observed pattern also appears in a different period or a different selection of the data. “数据的另一种切分” is also narrower than the English if read as repartitioning the same data.",
+   "fix": "想换一个时期，或换一种方式选取数据，看看是否也有这种现象吗？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“只回答一个问题” can be read as a promise to answer the question. “One-question analyses” limits the scope to one question; it does not guarantee an answer.",
+   "fix": "我们利用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。每项“聚焦分析”围绕一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -100,7 +124,8 @@
    "delta": [
     6
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "bfbe0af99fdec2d065350301dcb30ad5a862867eaef59fbae1c6f2d28f2c708c",
@@ -109,7 +134,8 @@
    "delta": [
     6
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "bfbe0af99fdec2d065350301dcb30ad5a862867eaef59fbae1c6f2d28f2c708c",
@@ -118,7 +144,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "0ca4f623f64f96057a770e96d6342dae84078447c66a85b79f3d42a2b39bc793",
@@ -127,7 +154,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "44a445ff8d1ddfcba071d48f1888aafc41f20f64f7c197dc01eecfe1bcb2de30",
@@ -138,7 +166,49 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "a5dbaeee794a",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "9442d6fd3d44",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    6,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12179,
+   "tokens_out": 2755,
+   "cost_usd": 0.026,
+   "verdict": "Only after the fixes below. The description needs to distinguish the number of coins moved from the amount of bitcoin or the number of payments, and the offer should describe what can be tested without implying that the analysis will necessarily answer the question.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

@@ -17,3 +17,12 @@ Only after the fixes below. The translation should distinguish a decline in how 
 
 - Whether the main chart measures a count or a share of outputs with bitcoin-round amounts; the chart and its axis labels were not supplied.
 - The labels displayed in the live interface, the credit band, and the HTML and Markdown examples referred to in the text were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 3, 4, 5, 6, 8, 9, 10, 29, 38, 41, 44, 45, 53] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The translation assigns the six-inch print width to the credit lines rather than to the chart image.
+
+- **F3** (critical, segment 29): In “impresas a seis pulgadas de ancho”, the feminine plural “impresas” refers to the three credit lines. The English gives the print width of the whole image and describes how large the credit text appears at that width.  
+  Proposed fix: si la imagen se imprime a seis pulgadas de ancho, la letra de las líneas de crédito tiene aproximadamente el mismo tamaño que la del cuerpo de un texto.

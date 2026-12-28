@@ -57,6 +57,38 @@
    "segment": 28,
    "problem": "“Os resultados de previsões que falharam” assigns results to the predictions themselves. The English distinguishes the failed or narrower test results from the predictions published alongside them.",
    "fix": "Publicar os resultados dos testes que falharam e os resultados mais restritos, junto com as previsões testadas,"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 18,
+   "problem": "In the translated study title, “No Bitcoin, as moedas grandes” names the network but leaves “moedas” open to being read as currencies or physical coins. “Grandes” refers to how much bitcoin each coin contains.",
+   "fix": "[As moedas de bitcoin de maior valor se movem mais rápido, mas a diferença diminuiu]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“Saídas pequenas” can be read as outputs that take up little block space. The comparison is among outputs with small bitcoin amounts.",
+   "fix": "entre as saídas de baixo valor em 2025",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 34,
+   "problem": "The repeated study title again uses “moedas grandes” rather than identifying them as bitcoin coins of larger value.",
+   "fix": "[As moedas de bitcoin de maior valor se movem mais rápido, mas a diferença diminuiu]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“A primeira previsão deu o resultado oposto” makes it sound as if the prediction produced the result. The observed result was opposite to what the first prediction said.",
+   "fix": "É o estudo em que os dados mostraram o contrário do que se esperava na primeira previsão.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -83,7 +115,8 @@
     41,
     49
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6770801f0aee85783fcaa13c8f3b9fc13f44c2fb4da7e5a4d9c07de0a91f092d",
@@ -92,7 +125,88 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d5232f77bb1f",
+  "898fbd513fec",
+  "a00f4622c98c",
+  "45194e6f810b",
+  "2a3d2881e685",
+  "cbc543844782",
+  "f992e606b7b9",
+  "737fde34e565",
+  "3d3d640df04a",
+  "5dd63e714fa5",
+  "fa9d816c7a39",
+  "897426747fa7",
+  "72db42e220ef",
+  "980f97b931c6",
+  "0707c9b1bcef",
+  "17de448d15bb",
+  "1f1b2623e685",
+  "46a5cf9192f6",
+  "82f15b3665e0",
+  "88d7d8ca63c1",
+  "7a374f5ad406",
+  "f3d9f54f5271",
+  "3dedf80824ba",
+  "2bb864db0a4a",
+  "12c7f51a2a80",
+  "f74df71283d5",
+  "df56b9980b5c",
+  "815ebf929421",
+  "b86b86b55149",
+  "55968c2ab54f",
+  "9b861aad11b7",
+  "9c9aba95c567",
+  "707d4ec57238",
+  "82cc429a3492",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "9792c7d6a47d"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    18,
+    22,
+    34,
+    40,
+    41,
+    49
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13442,
+   "tokens_out": 2198,
+   "cost_usd": 0.0244,
+   "verdict": "Only after the fixes below. The review is limited to the changed segments.",
+   "findings": [
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

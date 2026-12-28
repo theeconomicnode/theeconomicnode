@@ -99,6 +99,62 @@
    "segment": 13,
    "problem": "El título entre corchetes omite «In 2014–25». Además, «pero menos en los últimos tiempos» puede significar que bajó la frecuencia de gasto de las monedas grandes en términos absolutos, cuando «less so» indica que se redujo la diferencia respecto de las pequeñas.",
    "fix": "Escrito a partir del estudio <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [En 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero la diferencia se redujo en los últimos tiempos], 14 de diciembre de 2026."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, «monedas» can suggest units of currency rather than separate pieces of bitcoin, and «se gastó» can suggest purchases rather than movements recorded on the blockchain.",
+   "fix": "Replace «monedas de 100 bitcoin o más se gastó» with «monedas de 100 bitcoin o más (cada moneda es una pieza separada de bitcoin) se gastó (es decir, se movió en la cadena de bloques, no necesariamente como pago)».",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Unas 39 veces más a menudo que» can be read as an increase of 39 times the baseline frequency. The English gives a frequency about 39 times as high as the baseline.",
+   "fix": "Replace «unas 39 veces más a menudo que el de las monedas más pequeñas» with «con una frecuencia equivalente a unas 39 veces la del bitcoin contenido en las monedas más pequeñas».",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "«En otro periodo» can refer to when the test would be done rather than the period covered by the data. «Recorte de los datos» suggests trimming the dataset rather than selecting a different slice of it.",
+   "fix": "¿Quiere que se pruebe esto para otro periodo o con otra selección de los datos?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Sobre la cadena de bloques pública de Bitcoin» makes the blockchain the topic of every analysis rather than the source of the data used to answer each question.",
+   "fix": "Hacemos análisis de una sola pregunta con datos de la cadena de bloques pública de Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Con una nota breve del método» does not clearly identify the methods note as a deliverable alongside the data and code, and it omits the glossary term «nota metodológica».",
+   "fix": "Un análisis enfocado aborda una sola pregunta con un solo método, que se indica explícitamente. Se entrega con una nota metodológica breve, los datos y el código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 15,
+   "problem": "«Vea los tamaños» sounds like an instruction to look at physical dimensions, not to compare the available scopes of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Consulte las opciones de alcance y ejemplos de preguntas</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "The bracketed translation «Las monedas grandes de bitcoin se gastaron más, pero últimamente la diferencia se redujo» omits «In 2014–25», the period that scopes the finding. «Se gastaron más» can also be read as a larger amount spent rather than a higher frequency.",
+   "fix": "Escrito a partir del estudio <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [En el periodo 2014–25, las monedas grandes de bitcoin se gastaron con más frecuencia, pero la diferencia fue menor en la parte más reciente del periodo], 14 de diciembre de 2026.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -124,7 +180,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "361a40351122461774698a2ad2b8d1c821766d40b8ea7308eb6814d822fcadf6",
@@ -133,7 +190,8 @@
    "delta": [
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d3625efc06f8ac50b88cdf68b4fa6519d8b67ee62b9bd1ffe383b51dff89321a",
@@ -142,7 +200,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ebd422221ace2ed04d62635198f9c30c0bb9c77eeedc38b7acbb8b690184f6b2",
@@ -153,7 +212,53 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "44e33a190102",
+  "61a3407bf872",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "32117a3da997",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "0301748d946d",
+  "4ef529c93f7d",
+  "5b202f0e1f86",
+  "645a29a2ee0b",
+  "7f1047c462e9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "f93d82af9e6d",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12167,
+   "tokens_out": 2790,
+   "cost_usd": 0.0261,
+   "verdict": "Only after the fixes below. The description needs an unambiguous frequency comparison and standalone explanations of the Bitcoin terms. The offer needs clearer wording about the data and service options, and the translated study title must restore the study period.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
+   ]
   }
  ]
 }

@@ -29,7 +29,24 @@
   }
  },
  "verdict": "Yes. The supplied segments are faithful enough to publish as a labelled translation. No critical or major fixes are needed.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The download instruction gives only the English label “Embed this chart,” omitting the Portuguese gloss used for the same control in segments 10 and 12. Readers who do not know English may not recognize which control opens the download options.",
+   "fix": "Embaixo de qualquer gráfico, abra <b>Embed this chart</b> [Incorporar este gráfico] para baixá-lo.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "In “impressas com seis polegadas de largura, elas,” the feminine plural makes the six-inch width refer to the three credit lines. The English gives the width of the whole printed image and compares the size of the credit text at that width with ordinary body text.",
+   "fix": "Isso gera uma imagem de 1.200 por 1.638 pixels do gráfico principal desse estudo, com as três linhas de crédito completas na parte de baixo; quando a imagem é impressa com seis polegadas de largura, as letras dessas linhas ficam com aproximadamente o mesmo tamanho que as do corpo de um texto comum.",
+   "delta_review": "2026-12-28"
+  }
+ ],
  "could_not_verify": [
   "Segment 32: The English does not specify whether the decline in bitcoin-round amounts refers to their count, share, or size. The Portuguese does not commit to any of these readings, and the chart and data were not supplied.",
   "The live interface labels, the credit band, and the code and output examples introduced in the text were not supplied for comparison."
@@ -53,7 +70,8 @@
     45,
     53
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "776187141346c5bc309dfc59905f4abd9b5eaad62fb9b3a6f7ed5801cf8d8818",
@@ -62,7 +80,8 @@
    "delta": [
     29
    ],
-   "reason": "Monday site change Dec 21: one email promise and sign-up box wording; live chart size in the charts guide"
+   "reason": "Monday site change Dec 21: one email promise and sign-up box wording; live chart size in the charts guide",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "3e02b77cfb8d59321e98b34890bb5f40314dac4acd57803ce196c5e3fae6b396",
@@ -71,7 +90,8 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "be1d43cf95ae8556a75a87d687f7b051d65feba3e19e9b3e51e2d03589a2788c",
@@ -80,7 +100,93 @@
    "delta": [
     29
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "b5318fe57b96",
+  "91ad3fa5b716",
+  "fa1f75b2845f",
+  "6fe81478b561",
+  "e1bae48f0d9e",
+  "2b358f8aa541",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "02c8c7240adf",
+  "d5e746d92baa",
+  "02074cd95d61",
+  "b93030f02208",
+  "b26aa6bd1480",
+  "e5fea29f2c68",
+  "6a1937503112",
+  "bbd289af23d2",
+  "b922e7e78302",
+  "cbf863b559ee",
+  "41571807b52d",
+  "62a4c728b5d4",
+  "c17ff06bcdac",
+  "315c013d70c4",
+  "b433e3beceaf",
+  "f573f5b01802",
+  "12f4df467f02",
+  "db0868883bdb",
+  "756d9648db3f",
+  "83405b1abb12",
+  "6ea2ba5097a0",
+  "9c9885124c44",
+  "716f9387180b",
+  "f707587dd741",
+  "dd1f6755b342",
+  "514e32129b66",
+  "c159770b1368",
+  "9c9aba95c567",
+  "0822d79d8185",
+  "c991de33e11b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "e9c3f080b3b4"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    29,
+    38,
+    41,
+    44,
+    45,
+    53
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13718,
+   "tokens_out": 1457,
+   "cost_usd": 0.021,
+   "verdict": "Only after the fixes below. The translation attaches the six-inch print width to the wrong element and leaves a chart control unexplained where the page otherwise gives its Portuguese gloss.",
+   "findings": [
+    "F1",
+    "F2"
+   ]
   }
  ]
 }

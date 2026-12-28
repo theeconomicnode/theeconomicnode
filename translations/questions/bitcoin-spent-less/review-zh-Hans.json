@@ -92,6 +92,46 @@
    "segment": 12,
    "problem": "“拥有它的时间” substitutes ownership for holding. The limitation is that the age of the coin does not measure how long anyone held it.",
    "fix": "一枚币的币龄衡量的不是任何人持有这枚币的时间。"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 1,
+   "problem": "In the standalone title, “被花费得比以前少了” can be read as less use of Bitcoin to pay for things. Here “spent” means transferred on the blockchain, whether or not a payment occurred.",
+   "fix": "如今比特币的花费（指在区块链上转移，不一定是支付）比以前少了吗？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description never names Bitcoin. “小额币” and “币龄” leave a general reader guessing what is being counted and what “same age” means, while “被花费” can be mistaken for payment.",
+   "fix": "在比特币区块链上，近来小额币（一份份金额较小的比特币）被花费（即被转移，不一定是支付）的频率，比 2013 年至 2016 年存在时间同样长的小额币略高。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The opening question repeats “被花费得比以前少了”, leading readers to frame the question in terms of payments before they reach the definition.",
+   "fix": "如今比特币的花费（指在区块链上转移，不一定是支付）比以前少了吗？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“在另一个时期……来检验” can mean conducting the test at a different time. The English asks about testing the question using data from a different period.",
+   "fix": "想用另一个时期的数据来检验这个问题，或换一种方式划分数据再检验吗？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“只回答一个问题” describes the service as delivering an answer. “One-question analyses” limits each analysis to one question without saying it will resolve that question.",
+   "fix": "我们利用比特币公开区块链上的数据开展分析，每次只研究一个问题。每项“聚焦分析”针对一个问题，采用一种明确说明的方法，交付时附上简短的方法说明、数据和代码。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -121,7 +161,8 @@
     8,
     12
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e2e6c0c98a490032e55ea674162bc87656877e8f2ba37d6b61e662e29fa2093e",
@@ -134,7 +175,8 @@
     8,
     12
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e2e6c0c98a490032e55ea674162bc87656877e8f2ba37d6b61e662e29fa2093e",
@@ -143,7 +185,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "b326a679d9fbe35fa2aa9e1ea93ca2b0860c264b5f9aaeb4b987fef6c7d55a8f",
@@ -154,7 +197,55 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "bf6156c19bac",
+  "6ec0dbd0a7f5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "e18198192c06",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "031958b3fb9e",
+  "4ef529c93f7d",
+  "c14845bdecd7",
+  "645a29a2ee0b",
+  "858012ae45c9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "0c299fd0b1f8",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    2,
+    5,
+    6,
+    8,
+    12,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12210,
+   "tokens_out": 3702,
+   "cost_usd": 0.0307,
+   "verdict": "Only after the fixes below. The title and opening question can be read as asking about purchases, the standalone description does not identify Bitcoin, and the offer changes what period would be tested and what the analysis promises to deliver.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }

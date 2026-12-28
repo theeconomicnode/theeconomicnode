@@ -78,6 +78,38 @@
    "segment": 12,
    "problem": "“Una comprobación aparte de 2025 y 2026” does not clearly identify 2025 and 2026 as the years covered by the data in the separate check.",
    "fix": "En una comprobación por separado con datos de 2025 y 2026, las comisiones fueron muy bajas y el cambio fue cercano a cero e incierto."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Se pruebe esto” can sound like trying something out rather than checking the reported pattern, and “otro recorte de los datos” can suggest cutting data out rather than examining a different selection.",
+   "fix": "¿Quiere que se compruebe si este patrón se observa en otro periodo o con otra selección de los datos?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Sobre la cadena de bloques pública de Bitcoin” presents the blockchain as the subject of the analyses rather than as their data source.",
+   "fix": "Hacemos análisis de una sola pregunta con datos de la cadena de bloques pública de Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Con una nota breve del método, los datos y el código” does not explicitly say that these materials are delivered with the analysis, and “nota breve del método” misses the fixed term “nota metodológica”.",
+   "fix": "Un análisis enfocado aborda una sola pregunta con un único método que se indica explícitamente. Se entrega con una nota metodológica breve, los datos y el código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Vea los tamaños” does not tell readers what varies in size. Here “sizes” refers to the different scopes of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Consulte las opciones de alcance y los ejemplos de preguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -100,7 +132,48 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "a54fb39bba4c",
+  "edd4859411c9",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "cdbdf4210484",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "d749f655fd3a",
+  "4ef529c93f7d",
+  "83d1606214ed",
+  "645a29a2ee0b",
+  "2c354c04f62f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "65b48cfa83d9",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11941,
+   "tokens_out": 1075,
+   "cost_usd": 0.0173,
+   "verdict": "Publish as a labelled translation only after the fixes below.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

@@ -120,6 +120,30 @@
    "segment": 55,
    "problem": "The copy-ready citation replaces the guide’s official English title with “如何引用或引述我们的一项研究？”. A citation to a TEN page must retain its exact English title and add the Chinese translation in square brackets.",
    "fix": "The Economic Node (2026). How do you quote or cite one of our studies? [如何摘引我们某项研究的原文，或注明该研究的出处？]. 指南. https://theeconomicnode.com/methods/notes/how-to-cite-our-research/"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“演示” suggests a demonstration and does not clearly cover talks or slide presentations, both of which fall under “presentation” here.",
+   "fix": "Replace “文章、报告、演示或帖子” with “文章、报告、演讲、演示文稿或帖子”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“金额按比特币计为整额的情况减少” can be read as a decline in amounts equal to a whole number of BTC. The finding is about round amounts in bitcoin terms, not specifically whole BTC.",
+   "fix": "Replace “金额按比特币计为整额的情况减少” with “以比特币计量时，金额落在整档上的情况减少”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“按美元计为整额” suggests a whole-dollar test. The English compares how often amounts are round in dollar terms with how often they fall on each of two specified sat grids; it does not specify a whole-dollar test.",
+   "fix": "该研究发现，小额输出的金额以美元计落在整档上的比例，高于金额为 10,000 sats（一个 sat 是一亿分之一比特币）整数倍的比例，但并不高于金额为 1,000 sats 整数倍的比例。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -145,7 +169,86 @@
    "delta": [
     19
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "c4cd15bb50b0",
+  "722cea16bfdb",
+  "fa1f75b2845f",
+  "108c1c3ccb6d",
+  "ef8a2ded60f8",
+  "15d361ad6679",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "8f04ccd9099d",
+  "fb7316dd4cc1",
+  "d2adabcb272d",
+  "60bc954442ef",
+  "39ff4687f593",
+  "46a19a4be7c2",
+  "5e5bf5598749",
+  "9b9c84b01e8c",
+  "c96af0901174",
+  "c9fb0dc19043",
+  "a0c23898d28b",
+  "945b74bca577",
+  "d161a6de96e4",
+  "e9cbbb64abbc",
+  "990ed0c7bcfd",
+  "0bdc981088de",
+  "9a0ad84bcc41",
+  "491d3cf1fb82",
+  "82f4fdd89f34",
+  "c2892501dd86",
+  "23badadf8148",
+  "51bd8ba73392",
+  "ca5d49606815",
+  "40423beae830",
+  "e07bd06d1b5e",
+  "1859db9270c0",
+  "ebec085515c3",
+  "4b3f327afd57",
+  "c934c4ac5198",
+  "9c9aba95c567",
+  "019e1f3a1e51",
+  "12ad58fa9d1b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "271636c12797"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    10,
+    19,
+    25,
+    35
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13496,
+   "tokens_out": 2692,
+   "cost_usd": 0.027,
+   "verdict": "Publish only after the fixes below. The wording in segments 25 and 35 can make readers mistake round amounts for whole BTC or whole US dollars, changing what the cited findings appear to measure.",
+   "findings": [
+    "F14",
+    "F15",
+    "F16"
+   ]
   }
  ]
 }

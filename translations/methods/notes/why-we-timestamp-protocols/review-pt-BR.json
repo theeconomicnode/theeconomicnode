@@ -29,7 +29,40 @@
   }
  },
  "verdict": "Yes. The translation is faithful enough to publish as a labelled translation; no critical or major fixes are required.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“dados reservados fora da exploração” can describe where or when the data were set aside without making clear that they were not used in exploration.",
+   "fix": "Alguns estudos posteriores usaram dados que haviam sido reservados e não tinham sido usados na exploração.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“conferi-los com o Bitcoin” leaves it unclear what readers check the documents against. The reference is to Bitcoin’s public record.",
+   "fix": "para que qualquer pessoa possa conferi-los com base no registro público do Bitcoin",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "“existia até aquela data posterior” reads as “existed until that later date.” The proof shows only that the protocol already existed by that date; it does not establish how long it existed.",
+   "fix": "Essa prova mostra apenas que, naquela data posterior, o protocolo já existia.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“registro público de protocolos” uses the generic term for a record or registry, losing the distinction between “ledger” here and “internal record” earlier in the segment. The glossary and segment 11 use “registro contábil” for “ledger.”",
+   "fix": "ao nosso registro contábil público de protocolos",
+   "delta_review": "2026-12-28"
+  }
+ ],
  "could_not_verify": [
   "Segment 9: The English does not specify whether “output size” means the amount of bitcoin in an output or its size in bytes. The Portuguese preserves that ambiguity.",
   "Segments 24–25: The two OpenTimestamps commands are mentioned but not included in the supplied segments, so their transcription could not be checked."
@@ -54,7 +87,8 @@
     52,
     60
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d4fdd64cbbd1c64486d364b7c5c699af0551bcff938e0e4a527fb93581ab869d",
@@ -63,7 +97,8 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "eb1177e6cad08fb46aa580b3a85c124ac7b12844510e0cd6c3a12b708341f32a",
@@ -72,7 +107,8 @@
    "delta": [
     42
    ],
-   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style"
+   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d4ac71f58ce371d0c5a854fe3a2b8a0072c4b58b6df777f963e970d85dfc4621",
@@ -82,7 +118,104 @@
     19,
     39
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "be8785269ebf",
+  "004a077b6ffa",
+  "fd7db65cc124",
+  "6236212e44e8",
+  "9f968bbbf334",
+  "119752785f6d",
+  "f992e606b7b9",
+  "737fde34e565",
+  "0a523f2e06fd",
+  "42478e94bacd",
+  "f11645df876c",
+  "6000a646cb43",
+  "28f3bee47bd1",
+  "14cf5fc856d4",
+  "31cd90404b38",
+  "bdcea1a4d5bc",
+  "4a2d9b69c5fc",
+  "45b98a588b99",
+  "7729ccec0bb8",
+  "9662a15da36c",
+  "401abade85d0",
+  "7bed0854f762",
+  "73ff84bec392",
+  "b64ca0121ef8",
+  "cd43af502a0c",
+  "b677ddcd028a",
+  "3d84c8fdd5c7",
+  "e4641644ed1d",
+  "e1b0b69d0152",
+  "8ebea4ca7613",
+  "414d9cdf8c40",
+  "6305b1f82820",
+  "6a1875167af4",
+  "de7064357bda",
+  "fdb929e97c2b",
+  "58a141a4ac28",
+  "ebcdfe143bb0",
+  "057f58c22818",
+  "7a5a7055fdbd",
+  "a5ec830f6203",
+  "2faf2a148d37",
+  "61c724f95b28",
+  "8f9b7b8e4156",
+  "7602fb126217",
+  "9b78c9888a6e",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "9c795a1d4574",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "ee94d562e7af"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    12,
+    19,
+    24,
+    38,
+    39,
+    42,
+    45,
+    51,
+    52,
+    55,
+    60
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14504,
+   "tokens_out": 3055,
+   "cost_usd": 0.0298,
+   "verdict": "Only after the fixes below. The translation needs to make clear which data were kept out of exploration, what readers can check against Bitcoin’s public record, and what a timestamp made after the run actually shows.",
+   "findings": [
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+   ]
   }
  ]
 }

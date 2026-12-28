@@ -29,7 +29,40 @@
   }
  },
  "verdict": "Yes. The Simplified Chinese translation is faithful enough to publish as a labelled translation. No critical or major translation problems were found.",
- "findings": [],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "At its first use, “被花费” is left unexplained. In ordinary Chinese this can mean money was spent on purchases, whereas the finding concerns how often bitcoin was moved, not necessarily paid to anyone.",
+   "fix": "数据显示的却是相反的情况：大额比特币比小额比特币更常被花费（这里的“花费”指转移，不一定是支付）。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "In “该研究报告了这个未成立的预测，它至今仍在页面上”, “它” can be read as the study itself. The point is that the failed prediction remains visible on the study page.",
+   "fix": "该研究报告了这个未成立的预测，读者至今仍能在研究页面上看到这项预测。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“首个预测结果恰好相反” leaves unclear what the result was opposite to and can be read as treating the prediction itself as a result. The observed result was the opposite of what the study first predicted.",
+   "fix": "这项研究检验首个预测时，得到的结果与预测恰好相反。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 49,
+   "problem": "The citation replaces the English title with “当预测错了，我们怎么做？”. Citations of The Economic Node’s own pages must retain the exact English title and add the Chinese title in square brackets.",
+   "fix": "The Economic Node (2026). What do we do when a prediction turns out wrong? [当预测错了，我们怎么做？]. 方法说明. https://theeconomicnode.com/methods/notes/what-happens-when-a-hypothesis-fails/",
+   "delta_review": "2026-12-28"
+  }
+ ],
  "could_not_verify": [
   "Segment 17: The English gives turnover rates for the smallest and largest bands, but does not clearly establish whether the trend was also measured within each band. The translation leaves the same point open."
  ],
@@ -51,7 +84,8 @@
     41,
     49
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d8a2976aa127683147d61289ed84d1fb6fb22b62cf41126365ac2cd604419d2e",
@@ -60,7 +94,88 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d5232f77bb1f",
+  "898fbd513fec",
+  "a00f4622c98c",
+  "45194e6f810b",
+  "2a3d2881e685",
+  "cbc543844782",
+  "f992e606b7b9",
+  "737fde34e565",
+  "3d3d640df04a",
+  "5dd63e714fa5",
+  "fa9d816c7a39",
+  "897426747fa7",
+  "72db42e220ef",
+  "980f97b931c6",
+  "0707c9b1bcef",
+  "17de448d15bb",
+  "1f1b2623e685",
+  "46a5cf9192f6",
+  "82f15b3665e0",
+  "88d7d8ca63c1",
+  "7a374f5ad406",
+  "f3d9f54f5271",
+  "3dedf80824ba",
+  "2bb864db0a4a",
+  "12c7f51a2a80",
+  "f74df71283d5",
+  "df56b9980b5c",
+  "815ebf929421",
+  "b86b86b55149",
+  "55968c2ab54f",
+  "9b861aad11b7",
+  "9c9aba95c567",
+  "707d4ec57238",
+  "82cc429a3492",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "9792c7d6a47d"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    18,
+    22,
+    34,
+    40,
+    41,
+    49
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13663,
+   "tokens_out": 3396,
+   "cost_usd": 0.0306,
+   "verdict": "Only after the fixes below. The translation needs to distinguish bitcoin transfers from payments, make clear what the study found and kept on the page, and restore the English title in the citation.",
+   "findings": [
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+   ]
   }
  ]
 }

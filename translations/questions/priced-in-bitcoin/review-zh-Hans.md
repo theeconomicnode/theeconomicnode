@@ -25,3 +25,24 @@ Only after the fixes below. The translation needs to preserve the distinction be
 
 - The exact ending of segment 2, including its comparison group and whether it contains the small-increment qualification, because the supplied English ends at “round fig”.
 - The exact criterion for a round dollar figure; the supplied segments do not define it.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to preserve the strict cutoff below US$100, distinguish recorded round amounts from amounts rounded by the researchers, and make the comparison’s limitation clear.
+
+- **F7** (major, segment 2): In the standalone description, “以什么标价” can be read as asking what the price is rather than which currency the price is stated in.  
+  Proposed fix: 区块链无法告诉我们，任何东西的价格是用哪种货币标出的
+- **F8** (critical, segment 2): “100 美元以下” can include exactly US$100, which “under $100” excludes.  
+  Proposed fix: 低于 100 美元的金额
+- **F9** (critical, segment 8): “100 美元以下” can include exactly US$100, which is outside the study’s stated scope.  
+  Proposed fix: 在低于 100 美元的金额中
+- **F10** (critical, segment 8): “以较大比特币步长取整的金额” describes amounts that were rounded, rather than recorded amounts that were already round at those steps. “则不然” also leaves the smaller-step comparison implicit.  
+  Proposed fix: 按美元计为整额的金额，比按比特币计恰为较大步长整数倍的金额更常见；但与按比特币计恰为较小步长整数倍的金额相比，美元整额并不更常见。
+- **F11** (critical, segment 8): “这不是干净的计数” is a literal rendering that obscures the limitation: the differently designed tests do not yield counts on the same basis.  
+  Proposed fix: 这两项检验的设计不同，因此不能把结果当作同一口径下的计数来比较。
+- **F12** (major, segment 13): “在另一个时期……检验” can mean running the test at a different time. The English offers to test data from a different period.  
+  Proposed fix: 想用另一个时间段的数据，或按不同条件选取的数据，来检验这个问题吗？
+- **F13** (major, segment 14): “只回答一个问题” can imply that the analysis will deliver an answer. “One-question analyses” limits the scope to one question without promising that it can be answered.  
+  Proposed fix: 我们使用比特币公开区块链上的数据，每项分析只研究一个问题。

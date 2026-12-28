@@ -71,6 +71,46 @@
    "segment": 10,
    "problem": "«casas de cambio» can mean physical currency-exchange offices to Latin American readers. The limitation concerns waits internal to bitcoin exchanges and other services, which the blockchain does not show.",
    "fix": "Las esperas internas de las plataformas de intercambio de bitcoin y de otros servicios no son visibles en la cadena de bloques."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Una hora» drops «about» and makes the timing sound exact, even though the parenthetical gives a range of six to seven blocks.",
+   "fix": "aproximadamente una hora (de seis a siete bloques)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«Casi todo se desvaneció» is stronger than «mostly faded» and leaves it unclear that what faded was the increase in the number of coins spent around that time.",
+   "fix": "y ese repunte se desvaneció en su mayor parte.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 13,
+   "problem": "«Otro recorte de los datos» suggests trimming or removing data, rather than testing a different selection of the data.",
+   "fix": "¿Quiere que esto se ponga a prueba en otro periodo o con otra selección de datos?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "«Con una nota breve del método, los datos y el código» does not explicitly say that these materials are delivered with the analysis. It also replaces the glossary term «nota metodológica».",
+   "fix": "Un análisis enfocado aborda una sola pregunta y especifica un solo método. Se entrega con una nota metodológica breve, los datos y el código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "«Los tamaños» leaves readers guessing what is being sized. Here «sizes» refers to the different scopes of analysis on offer.",
+   "fix": "<a href=\"/work-with-us/\">Vea las opciones de alcance y las preguntas de ejemplo</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -92,7 +132,8 @@
    "delta": [
     2
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ee664cbc032d7f2b8dd9fd09c1dbbf46aa29bef62ee7549a675b8259af53feaa",
@@ -101,7 +142,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "3c4446184183795a5eeab76d089fdf4bdf1a2554f5d5b395d647f3401ca9aac0",
@@ -110,7 +152,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "56b27ff9b4fd771692d88247dc05194bf03edf20c1ef9d39065d47592b16fd92",
@@ -121,7 +164,50 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "a5dbaeee794a",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "9442d6fd3d44",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12108,
+   "tokens_out": 1949,
+   "cost_usd": 0.0219,
+   "verdict": "Only after the fixes below. The description makes the timing sound exact and overstates how much the pattern faded; the service text also needs to clarify what can be tested, what is delivered, and what the link shows.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

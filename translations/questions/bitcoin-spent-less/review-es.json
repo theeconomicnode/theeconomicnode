@@ -78,6 +78,46 @@
    "segment": 12,
    "problem": "«Si la antigüedad explica la mayor parte no está zanjado» puede leerse como una condición. El original deja abierta la pregunta de si la antigüedad explica la mayor parte de la caída.",
    "fix": "No está zanjado si la antigüedad explica la mayor parte de la caída."
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 2,
+   "problem": "On its own, “Las monedas pequeñas se gastaron” can read as a statement about spending small-denomination currency. It does not identify the coins as pieces of bitcoin or make clear that spending here means movement, not necessarily payment.",
+   "fix": "Las monedas pequeñas de bitcoin —piezas separadas que contienen poco bitcoin— se gastaron (se movieron en la cadena de bloques, no necesariamente como pago) algo más a menudo últimamente que las monedas pequeñas de bitcoin de la misma antigüedad entre 2013 y 2016.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Un resultado ajustado” can mean a statistically adjusted result. The English qualifies the result as narrow; it does not say that an adjustment was applied.",
+   "fix": "Las monedas pequeñas se gastaron algo más a menudo entre 2023 y 2025 que las monedas pequeñas de la misma antigüedad entre 2013 y 2016, aunque por un margen estrecho.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Otro recorte de los datos” can suggest trimming or reducing the data. “A different cut” asks about testing a different selection, which need not be smaller.",
+   "fix": "¿Quiere que pongamos esto a prueba para otro periodo o con otra selección de los datos?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Con una nota breve del método, los datos y el código” leaves the delivery commitment implicit. The English explicitly says these materials are delivered with the analysis, and the glossary term for the note is “nota metodológica”.",
+   "fix": "Un análisis enfocado aborda una sola pregunta con un solo método, que se indica explícitamente. El análisis se entrega con una breve nota metodológica, los datos y el código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Vea los tamaños” does not tell a Spanish reader that the link leads to analysis options that differ in scope.",
+   "fix": "<a href=\"/work-with-us/\">Vea las opciones según el alcance del análisis y ejemplos de preguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -102,7 +142,8 @@
     2,
     8
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "04fe610113b3a4b4bf642e661e9f9052c920b98b9e9f1cf30fbe5d4483758c3a",
@@ -111,7 +152,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "2cdb2c7abce07a65be173c2a91945868df03b4cafcf1f1ef9f1a9ff19918e40d",
@@ -122,7 +164,51 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "bf6156c19bac",
+  "6ec0dbd0a7f5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "e18198192c06",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "031958b3fb9e",
+  "4ef529c93f7d",
+  "c14845bdecd7",
+  "645a29a2ee0b",
+  "858012ae45c9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "0c299fd0b1f8",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12175,
+   "tokens_out": 2690,
+   "cost_usd": 0.0256,
+   "verdict": "Only after the fixes below. The standalone description needs to identify the coins as pieces of bitcoin, the results paragraph needs to preserve the narrow margin without implying a statistical adjustment, and the offer needs clearer wording about the data selection, deliverables, and analysis options.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

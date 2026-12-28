@@ -85,6 +85,54 @@
    "segment": 12,
    "problem": "“Quanto esperar” can mean how much to expect, and “cada serviço escolhe a sua espera” does not clearly say that each service sets the length of its waiting period.",
    "fix": "Isto é sobre como ler a blockchain, não sobre quanto tempo esperar. Nenhuma regra do Bitcoin diz quando um pagamento passa a valer como definitivo: cada serviço define seu próprio tempo de espera."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“uma hora” drops “about,” making the timing sound exact.",
+   "fix": "cerca de uma hora (seis a sete blocos)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“quase tudo sumiu” says almost all of something vanished, which is stronger than “mostly faded” and leaves unclear that what faded was the difference in coin counts.",
+   "fix": "; essa diferença depois diminuiu em grande parte.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “foram gastas” can be read as purchases. The count is of coins moved on the blockchain, not necessarily used in payments.",
+   "fix": "foram gastas (ou seja, movimentadas na blockchain, não necessariamente em pagamentos)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“sobre a blockchain pública do Bitcoin” makes the blockchain the subject of the analyses; the English says the analyses use the public blockchain.",
+   "fix": "Fazemos análises de uma única pergunta com dados da blockchain pública do Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“uma nota curta sobre o método, os dados e o código” can read as a note about all three. The English lists the methods note, data, and code as separate deliverables.",
+   "fix": "Uma análise focada trata de uma única pergunta, segue um único método explicitado e é entregue com uma breve nota metodológica, além dos dados e do código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“os tamanhos” does not tell readers that the link shows the available scopes of commissioned analyses; it reads like a reference to physical sizes.",
+   "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -108,7 +156,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a08c9466f94396e9243fcafc3db75e01b662fbb86bdf8fdb078747f2bf640795",
@@ -117,7 +166,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "0b4490eddf42c85f0ef55f9d73776d1f2cdf912c685b589fc271eabdd4c2931e",
@@ -128,7 +178,51 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "a5dbaeee794a",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "9442d6fd3d44",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12095,
+   "tokens_out": 1650,
+   "cost_usd": 0.0203,
+   "verdict": "Only after the fixes below. The description loses the approximation around one hour and overstates how much the pattern faded. The service copy also needs to clarify what the analyses use, what clients receive, and what the link leads to.",
+   "findings": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
   }
  ]
 }
