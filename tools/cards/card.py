@@ -10,7 +10,9 @@ card.py: makes The Economic Node's branded image cards. Standard library only; P
   python3 tools/cards/card.py chart SPEC.json OUT.html      the same card as HTML only (no browser needed)
   python3 tools/cards/card.py --shape phone chart|discovery SPEC.json OUT.png   the phone share shape (1080x1350)
 
-Shapes: "wide" (1200x675, the default) and "phone" (1080x1350, 4:5, for feeds read on a phone; no lettering under 32px).
+Shapes: "wide" (1200x675, the default), "phone" (1080x1350, 4:5, for feeds read on a phone; no lettering under 32px) and
+"link" (1200x630, 1.91:1, a discovery card shown as a link preview: X, Facebook, LinkedIn and Bluesky show link images at
+1.91:1 and crop anything taller, founder Dec 28, 2026; bigger type, nothing in the cropped margins).
 A card never cuts text off: the sentence and caveat shrink to a floor, and if the text still does not fit, or a chart
 label runs past the edge, or lettering is under the shape's minimum, the tool stops with the reason and writes no image.
 
@@ -34,8 +36,8 @@ SERIES = PALETTE.SERIES   # fixed order, never cycled; at most four series
 
 # Shapes. "wide" is the link-preview and desktop shape. "phone" is the share shape for feeds read on a phone: 4:5, and
 # no lettering under MIN_TYPE px (about 11px once a feed shows it 360px wide). The wordmark is a mark, not lettering.
-SHAPES = {'wide': (1200, 675), 'phone': (1080, 1350)}
-MIN_TYPE = {'wide': 0, 'phone': 32}
+SHAPES = {'wide': (1200, 675), 'phone': (1080, 1350), 'link': (1200, 630)}
+MIN_TYPE = {'wide': 0, 'phone': 32, 'link': 0}
 SERIF = "'Source Serif 4','Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Liberation Serif','DejaVu Serif',serif"
 SANS = "Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,'Liberation Sans','DejaVu Sans',sans-serif"
 
@@ -308,7 +310,7 @@ def chart_card(spec):
 def discovery_card(spec):
     """One surprising number, one plain sentence, the caveat, the source (PLAYBOOK.md 7a "discovery"). The sentence
     and the caveat shrink to a floor to fit and are never cut: if they do not fit at the floor, render() refuses.
-    spec shape: "wide" (1200x675) or "phone" (1080x1350)."""
+    spec shape: "wide" (1200x675), "phone" (1080x1350) or "link" (1200x630, the link-preview shape)."""
     for f in ('number', 'sentence', 'caveat', 'title', 'url'):
         if not spec.get(f):
             sys.exit(f'discovery card needs {f}')
@@ -321,23 +323,26 @@ def discovery_card(spec):
         sys.exit(f'shape must be one of {", ".join(SHAPES)}')
     w, h = SHAPES[shape]
     phone = shape == 'phone'
+    link = shape == 'link'
     src = spec['title'] + (f', v{spec["version"]}' if spec.get('version') else '') + ' · ' + spec['url'].replace('https://', '')
     n = len(spec['number'])
-    if phone:
+    if link:   # link preview: 1200x630, type sized for a card shown about 350px wide
+        size, kind_px, sent, sent_min, cav, foot, mark = (150 if n <= 10 else 112 if n <= 16 else 92 if n <= 24 else 70), 24, 40, 30, 30, 26, 30
+    elif phone:
         size, kind_px, sent, sent_min, cav, foot, mark = (200 if n <= 8 else 150 if n <= 12 else 112 if n <= 16 else 84), 32, 52, 44, 38, 32, 34
     else:
         size, kind_px, sent, sent_min, cav, foot, mark = (150 if n <= 10 else 112 if n <= 16 else 88), 20, 34, 26, 26, 19, 24
     body = f'''
-<div style="position:absolute;left:0;top:0;right:0;height:{10 if phone else 8}px;background:{BTC_BRAND}"></div>
-<div style="position:absolute;inset:{56 if phone else 48}px 72px {40 if phone else 30}px;display:flex;flex-direction:column">
-  <div style="flex:none;font:600 {kind_px}px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])} · data discovery</div>
-  <div data-fit="number" data-axis="x" data-min="{round(size * 0.6)}" style="flex:none;margin-top:{72 if phone else 48}px;font:650 {size}px/1 {SERIF};color:{INK};letter-spacing:-0.02em;white-space:nowrap;overflow:hidden">{html.escape(spec['number'])}</div>
-  <div data-fit="text" data-min="{sent_min}" style="flex:1 1 0;min-height:0;overflow:hidden;margin-top:{44 if phone else 30}px;font-size:{sent}px">
-    <div style="font:500 1em/1.3 {SANS};color:{INK};text-wrap:balance">{esc(spec["sentence"])}</div>
-    <div class="caveat" style="margin-top:{28 if phone else 16}px;font:400 {cav / sent:.4f}em/1.35 {SANS};color:{INK2}">What it doesn't show: {esc(spec['caveat'])}</div>
+<div style="position:absolute;left:0;top:0;right:0;height:{10 if phone or link else 8}px;background:{BTC_BRAND}"></div>
+<div style="position:absolute;inset:{56 if phone else 38 if link else 48}px {64 if link else 72}px {40 if phone or link else 30}px;display:flex;flex-direction:column">
+  <div style="flex:none;font:{700 if link else 600} {kind_px}px/1 {SANS};letter-spacing:.08em;text-transform:uppercase;color:{INK2}">{html.escape(KINDS['research'])} · data discovery</div>
+  <div data-fit="number" data-axis="x" data-min="{round(size * 0.6)}" style="flex:none;margin-top:{72 if phone else 24 if link else 48}px;font:650 {size}px/1 {SERIF};color:{INK};letter-spacing:-0.02em;white-space:nowrap;overflow:hidden">{html.escape(spec['number'])}</div>
+  <div data-fit="text" data-min="{sent_min}" style="flex:1 1 0;min-height:0;overflow:hidden;margin-top:{44 if phone else 18 if link else 30}px;font-size:{sent}px">
+    <div style="font:500 1em/{1.28 if link else 1.3} {SANS};color:{INK};text-wrap:balance">{esc(spec["sentence"])}</div>
+    <div class="caveat" style="margin-top:{28 if phone else 14 if link else 16}px;font:400 {cav / sent:.4f}em/1.35 {SANS};color:{INK2}">What it doesn't show: {esc(spec['caveat'])}</div>
   </div>
   <div style="flex:none;margin-top:14px;display:flex;{'flex-direction:column;gap:14px' if phone else 'justify-content:space-between;align-items:flex-end;gap:24px'};border-top:1px solid {LINE};padding-top:14px">
-    <div data-fit="source line" data-min="{max(MIN_TYPE[shape], foot - 2)}" style="font:400 {foot}px/1.35 {SANS};color:{INK3};max-height:{round(foot * 1.35 * (3 if phone else 2)) + 2}px;overflow:hidden">{html.escape(article_link(spec["url"]))}</div>
+    <div data-fit="source line" data-min="{max(MIN_TYPE[shape], foot - 2)}" style="font:{500 if link else 400} {foot}px/1.35 {SANS};color:{INK2 if link else INK3};max-height:{round(foot * 1.35 * (3 if phone else 2)) + 2}px;overflow:hidden">{html.escape(article_link(spec["url"]))}</div>
     <div style="flex:none">{wordmark(mark)}</div>
   </div>
 </div>'''

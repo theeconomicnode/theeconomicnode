@@ -40,7 +40,8 @@ Colours come from the one shared palette, `tools/chart_palette.py` (chart design
 
 | Shape | Size | Use |
 |---|---|---|
-| `wide` (default) | 1200x675 | link previews, desktop |
+| `wide` (default) | 1200x675 | desktop post images |
+| `link` | 1200x630 | a study's discovery card as the link preview (X, Facebook, LinkedIn, Bluesky show 1.91:1 and crop taller images); standing rule, founder Dec 28, 2026: new discovery cards use it, type 40/30/26 px, existing cards stay as they are |
 | `phone` | 1080x1350 | pictures shared into feeds read on a phone; no lettering under 32px (about 11px in a feed) |
 
 ```
