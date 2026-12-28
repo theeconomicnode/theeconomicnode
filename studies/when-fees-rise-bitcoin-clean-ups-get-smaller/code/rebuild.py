@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild every published table and chart of the study "Bitcoin since 2020: fewer coins combined on high-fee days".
+"""Rebuild every published table and chart of the study "Bitcoin combined fewer coins at a time on high-fee days".
 
     python3 -I code/rebuild.py [<output folder>]          default: outputs/
 
