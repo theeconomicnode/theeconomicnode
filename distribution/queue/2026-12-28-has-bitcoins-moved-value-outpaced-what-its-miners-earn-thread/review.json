@@ -1,51 +1,59 @@
 {
  "post": "2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-thread",
- "post_sha256": "cd9b9d865b73514f21a5e591399ea0d3865e7483ea9e92e5ae4c44caa767d052",
+ "post_sha256": "a63160d3a2b44667152bc7f9ff21e29ca371275fd6df6e79675b350a856dd28b",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "e03b5c8e9cf8cec98ac55634e1424db6602ace2b10f43de159b16b287cbd0d41",
+ "source_sha256": "673257d6efaefa8cbf9ea59ab96c5d390159aa816ad62ac3af79471cf40e358f",
  "source_sent": true,
- "reviewed_with": 8,
- "cost_usd": 0.0074,
+ "reviewed_with": 1,
+ "cost_usd": 0.0255,
  "usage": {
-  "prompt_tokens": 29110,
-  "completion_tokens": 6035,
-  "total_tokens": 35145,
+  "prompt_tokens": 24863,
+  "completion_tokens": 5213,
+  "total_tokens": 30076,
   "prompt_tokens_details": {
-   "cached_tokens": 9583,
-   "cache_write_tokens": 0,
+   "cached_tokens": 0,
+   "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3531,
+   "reasoning_tokens": 4729,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The thread’s findings and limits are supported. Part 2 needs newcomer context on its own.",
+ "verdict": "The figures and substantive claims are supported. The thread parts need more context to stand alone for newcomers.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“Miners” and “transactions” are unexplained when this part is read alone.",
-   "fix": "Use: “From 2013 to 2025, the bitcoin moving for each bitcoin paid to miners, who add to Bitcoin’s public record, did not climb steadily. The 2020–24 period was above 2024–25, and that depends on very large transfers.”"
+   "problem": "“Miners” and “transactions” are not explained in this part.",
+   "fix": "Replace “miners” with “Bitcoin's record-keepers” and “very large transactions” with “very large bitcoin moves”."
   },
   {
    "id": "F2",
    "severity": "major",
    "rule": 8,
    "where": "Bluesky, Nostr and X, part 3",
-   "problem": "“Bitcoin’s miners” is unexplained when this part is read alone.",
-   "fix": "Use: “Bitcoin’s miners, who add to its public record”."
+   "problem": "“The figure” does not say how the two totals are compared. The part also gives no dated study finding and leaves “miners” unexplained.",
+   "fix": "Use: “From 2013 to 2025, the bitcoin moving for each bitcoin paid to Bitcoin's record-keepers did not climb steadily. The figure compares two recorded totals: it is not a measure of economic activity or of how hard Bitcoin is to attack.”"
+  },
+  {
+   "id": "F3",
+   "severity": "minor",
+   "rule": 0,
+   "where": "Bluesky, Nostr and X, all parts",
+   "problem": "The parts open with the study comparison rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Use the page's delivery-company comparison as the opening, then give each part's finding and limit."
   }
  ],
  "could_not_verify": [
-  "The chart image itself was not supplied, so its source line, labels and visual presentation cannot be checked from the alt text alone."
+  "For Bluesky and Nostr, the shared chart's visible source line, labels and caption cannot be checked from the supplied alt text alone."
  ],
  "responses": {}
 }
