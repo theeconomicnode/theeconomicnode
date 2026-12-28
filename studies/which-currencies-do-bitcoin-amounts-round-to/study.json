@@ -23,6 +23,20 @@
  },
  "counterargument": "The dollar's lead may partly reflect software rather than people. Many wallets (apps that hold and send bitcoin) and exchanges show balances in dollars by default, and payment services convert dollar invoices into bitcoin. So a round dollar amount may reflect the tool's default currency rather than the sender's. Large services can also produce many amounts of the same kind. Change, fee deductions, batching and exchange withdrawal rules can shift which amounts appear, in directions the data don't show.",
  "finding_type": "confirmed",
+ "preset_tests": [
+  {
+   "id": "H1",
+   "met": true
+  },
+  {
+   "id": "H2",
+   "met": true
+  },
+  {
+   "id": "H3",
+   "met": true
+  }
+ ],
  "outcome": "Confirmed: dollar-led, concentrated in small amounts",
  "unit": "transaction outputs of 1,000 sats or more (not OP_RETURN); net excess, in percentage points of eligible outputs, within ±1% (log-symmetric) of round amounts (1, 2, 2.5 or 5 times a power of ten) in a currency at the day's close and ECB rate, against a mask-aware baseline from the 3–5% bands",
  "population": "every transaction in blocks 610,000 to 979,414 outside the 1-in-100 discovery sample (1,005,929,363 in range, 995,869,608 read); numerators binned by the round amount's dollar value, denominators by each output's own dollar value",
@@ -308,7 +322,7 @@
   {
    "file": "sizes.svg",
    "figure": "chart-sizes",
-   "caption": "In Bitcoin, 2020 to November 2026, the extra at round dollar figures was 2.8 in every 100 amounts under $3,000 and close to zero from $30,000 up; 97% of the extra count was under $3,000.",
+   "caption": "From 2020 to November 2026, the extra at round dollar figures was 2.8 in every 100 Bitcoin amounts under $3,000, and close to zero from $30,000 up.",
    "alt": "Bar chart of how many more round dollar Bitcoin amounts than luck would give, per 100 amounts of each size, 2020 to November 2026: under $3,000, 2.81; $3,000 to $10,000, 1.06; $10,000 to $30,000, 1.18; $30,000 or more, 0.04."
   },
   {
@@ -517,7 +531,7 @@
    "date": "2026-12-28",
    "version": "1.2",
    "type": "correction",
-   "text": "An audit of our published wording found sentences that described the result as how common round figures are, when the study measures the extra at round figures over the amounts beside them. The finding sentence said round euro, yen, pound and yuan figures \"are far less common\"; it now says they drew far less extra. A summary line said round dollar figures \"turned up about 13 times as much as\" round euro figures; 13 is the ratio of the two extras, and the line now says so, with its size range and period. The short answer attached the 2.7 figure to the comparison between currencies; it is the dollar's extra over nearby amounts, and the sentence now says that. The key chart's caption and description said the yen and pound had \"no extra at all\"; they now say no extra was found and a small one could be missed. The key chart's title no longer says round dollar amounts \"turn up far more\". The yuan's description gives the recorded reason it is not read as a pattern (3 of its 16 invented exchange rates gave as much). A note inside the size chart said \"amounts under $10,000\" on a chart that includes larger amounts. Two chart descriptions and one chart note were corrected to give the right reason the euro's 2020 to 2022 points are not read and what the invented exchange rates show.",
+   "text": "An audit of our published wording found sentences that described the result as how common round figures are, when the study measures the extra at round figures over the amounts beside them. The finding sentence said round euro, yen, pound and yuan figures \"are far less common\"; it now says they drew far less extra. A summary line said round dollar figures \"turned up about 13 times as much as\" round euro figures; 13 is the ratio of the two extras, and the line now says so, with its size range and period. The short answer attached the 2.7 figure to the comparison between currencies; it is the dollar's extra over nearby amounts, and the sentence now says that. The key chart's caption and description said the yen and pound had \"no extra at all\"; they now say no extra was found and a small one could be missed. The key chart's title no longer says round dollar amounts \"turn up far more\", and two other chart titles now say what was compared. One methods sentence said amounts round in a national currency are \"mostly\" dollar ones; it now says most of the extra at round figures was. The yuan's description gives the recorded reason it is not read as a pattern (3 of its 16 invented exchange rates gave as much). A note inside the size chart said \"amounts under $10,000\" on a chart that includes larger amounts. Two chart descriptions and one chart note were corrected to give the right reason the euro's 2020 to 2022 points are not read and what the invented exchange rates show.",
    "why": "Error corrected.",
    "affects_conclusion": false,
    "affects": "Wording, labels and chart text only. No number, test result or conclusion changed.",
