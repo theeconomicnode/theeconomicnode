@@ -206,7 +206,7 @@ def bar_rows(r):
 
 def bars_desc(rows):
     e = [v for y, v, c in rows if c and y <= 2018]; l = [v for y, v, c in rows if c and y >= 2022]
-    return ('How far spending of coins at about one hour old stood above the number expected, minus the same figure for other nearby ages, in percentage points, by year: '
+    return ('How far spending of coins at about one hour old stood above the number expected, minus the average of the same figure for four other nearby ages, in percentage points, by year: '
             + '; '.join(f'{y} {v:+.1f}' for y, v, _ in rows) + f'. Average of the yearly values 2015 to 2018 {sum(e) / len(e):+.1f}; 2022 to 2025 {sum(l) / len(l):+.1f}.')
 
 
