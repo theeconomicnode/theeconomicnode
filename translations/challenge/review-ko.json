@@ -71,6 +71,14 @@
    "segment": 16,
    "problem": "“양에는 답하지 않습니다”는 무엇의 양인지 알 수 없어, 의견이 많이 들어오거나 목소리가 크다는 이유로 답변하지는 않는다는 대비가 흐려집니다.",
    "fix": "답변의 기준은 증거와 논증이지, 제기된 의견의 수나 목소리의 크기가 아닙니다."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“편지를 보내 주십시오” asks readers to send a letter. “Write to us” does not specify a letter or any particular format.",
+   "fix": "Replace “본인의 말로 편지를 보내 주십시오” with “본인의 말로 적어 저희에게 보내 주십시오”.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -82,7 +90,8 @@
   "F4": "rejected: \"우리가 설명을 놓쳤다고 생각하거나\" renders \"you think we missed an explanation\"; meaning preserved",
   "F5": "rejected: \"공개 답변을 하고\" renders \"get a published response\"; meaning preserved, wording preference",
   "F6": "rejected: \"양에는 답하지 않습니다\" renders \"not to volume\" right after the evidence-and-argument contrast; meaning preserved",
-  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: segment 5 no longer says 편지 (letter); now 본인의 말로 적어 보내 주십시오"
  },
  "carried_over": [
   {
@@ -92,7 +101,42 @@
    "delta": [
     5
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d1627e22710f",
+  "db3b50911b57",
+  "90546ebe6d99",
+  "3c747681579e",
+  "e0c470ce07ee",
+  "c371b52f4485",
+  "0615c14b1e08",
+  "f75364c483e0",
+  "e633814ae7cd",
+  "69abe59d1f4b",
+  "d6c38604cbfa",
+  "9180d071808a",
+  "d97d5d6004a4",
+  "5afc15bbdcb6",
+  "c01b774254f8",
+  "ead44b5e4b61"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11603,
+   "tokens_out": 322,
+   "cost_usd": 0.0132,
+   "verdict": "Only after the fix below. Segment 5 makes a general invitation to write to the team sound like a request to send a letter.",
+   "findings": [
+    "F7"
+   ]
   }
  ]
 }

@@ -85,6 +85,14 @@
    "segment": 28,
    "problem": "“उस अध्ययन पन्ने से मिलाएँ जिससे वह जुड़ता है” obscures that the AI tool provides a link to the study page and that the reader should check the claim against that page.",
    "fix": "इसलिए किसी भी अहम दावे की जाँच उस अध्ययन के पन्ने से मिलाकर करें जिसका लिंक AI टूल देता है, और असिस्टेंट का नहीं, अध्ययन का हवाला दें।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 28,
+   "problem": "“उस अध्ययन पन्ने से मिलाएँ जिससे वह जुड़ता है” can read as referring to the study page the claim is associated with. The English directs readers to the page the AI tool links to and asks them to verify the claim there.",
+   "fix": "इसलिए हर अहम दावे को उस अध्ययन के पन्ने पर जाँचें जिसका लिंक AI टूल देता है, और असिस्टेंट का नहीं, अध्ययन का हवाला दें।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -96,7 +104,8 @@
   "F6": "rejected: meaning preserved; \"उद्धरण\" is the term used for \"citation\" on the Hindi citation pages and must stay consistent; wording preference",
   "F8": "rejected: meaning preserved; \"जिससे वह जुड़ता है\" follows the English \"the study page it links to\"; wording preference",
   "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: segment 28: the check now says to verify the claim on the study page the AI tool links to, not a page the claim is merely associated with"
  },
  "carried_over": [
   {
@@ -107,7 +116,56 @@
     11,
     28
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "2b991f3b9b4b",
+  "4864a8002b6c",
+  "73238967be08",
+  "a27922328538",
+  "254b847886f2",
+  "62abb3b443e1",
+  "9dd480ff0c76",
+  "ecdac766a325",
+  "6244e63a4a70",
+  "ab73ac747a7e",
+  "1a91e66ad189",
+  "8888779d545a",
+  "1173c36aea59",
+  "22e44995d0df",
+  "2197f19bd1aa",
+  "4a4b25476a0c",
+  "5ce5be9b8ab6",
+  "0ec6319b1dff",
+  "a65c5de1ff98",
+  "5875c3d73ea3",
+  "6bd860175bdd",
+  "ca7337421aa4",
+  "bd27ea31aef6",
+  "ca9540515902",
+  "e7bbf1ee16a1",
+  "cfd71a35ed21",
+  "aa53df0f63cd",
+  "39a5c7506030",
+  "59cc9661e953"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    11,
+    28
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12642,
+   "tokens_out": 576,
+   "cost_usd": 0.0155,
+   "verdict": "Only after the fix below. Segment 28 should make clear that readers are to verify important claims on the study page linked by the AI tool.",
+   "findings": [
+    "F9"
+   ]
   }
  ]
 }

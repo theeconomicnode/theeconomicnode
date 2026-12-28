@@ -183,6 +183,30 @@
    "segment": 37,
    "problem": "“şirketlerin yayımlanmış varlıklarını” says that the assets themselves were published. The English refers to holdings whose existence or extent has been made public.",
    "fix": "Şirketlerin ellerinde bulunduğu kamuya açıklanmış varlıkları yayımlanmamış adreslerle ilişkilendirmeyiz."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Kimse bir sonuç için ödeme yapamaz” can read as a ban on paying for research that delivers a result. The policy allows paid research but does not let anyone buy a result.",
+   "fix": "<b>Kısaca:</b> Kimse bir sonucu satın alamaz.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Kendi kaynaklarıyla yürütülüyor” describes how the project is run, without explicitly disclosing that it is currently self-funded.",
+   "fix": "Proje şu anda kendi kaynaklarıyla finanse ediliyor ve kurucusunun elinde bitcoin var; bunu açıkça söylüyoruz.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Alıntılar” means “quotes,” which narrows the immediate-publication trigger. The English also covers a public citation that does not quote the result.",
+   "fix": "Müşteri bu süre dolmadan sonuca kamuya açık biçimde atıfta bulunur ya da sonucu kamuya açık biçimde kullanırsa, sonucu hemen yayımlarız.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -210,7 +234,10 @@
   "F2": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F14": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F15": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F15": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F23": "fixed: segment 5 now says 'kimse bir sonucu satın alamaz' (nobody can buy a result), which no longer reads as a ban on paid research. The reviewer's proposed fix, which cuts the paragraph to one sentence, was not used.",
+  "F24": "fixed: segment 5 now says the project is 'kendi kaynaklarıyla finanse ediliyor' (self-funded) instead of 'run on its own resources'.",
+  "F25": "fixed: segment 12 now covers quoting, citing and using the result publicly before the 6 months end ('alıntılar, ona atıfta bulunur ya da kullanırsa'), matching the English trigger; the fixed 6 months is unchanged."
  },
  "carried_over": [
   {
@@ -223,13 +250,74 @@
     26,
     27
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "3b1d1eea4bd531b75739bdb1d71fe2b9b53f80c3fc79a1b22d57b7a0388c9201",
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  }
+ ],
+ "read_segments": [
+  "47650c3e06b1",
+  "a9f8524f8569",
+  "3b43d47ccc27",
+  "8d1973c6d542",
+  "5b5c6ffa45c2",
+  "d0f6b5c71c4d",
+  "ec5762e0beb3",
+  "9abea20f0741",
+  "6637fdb36f5e",
+  "8b05c607ec63",
+  "4f3b9e04ddb2",
+  "684af710f53d",
+  "624557b99673",
+  "0930920f6ec0",
+  "51737e891689",
+  "db048b7bab8c",
+  "97c7c900f61b",
+  "0374f68e338d",
+  "f0430764eeee",
+  "03ec2a8dd635",
+  "4e08cfc6baaa",
+  "e3d2b57a8c82",
+  "821fda86f4d6",
+  "fa9d7abbda42",
+  "17fe3588f226",
+  "95453835fee0",
+  "e84b6582a082",
+  "26cf05db19ca",
+  "c63426ac3c5d",
+  "e736722738b8",
+  "73b0c53a7a9d",
+  "f16712097b85",
+  "4491da97f41b",
+  "b7f9738e4c9d",
+  "490dac91c005",
+  "d3f9c617d83f",
+  "205911799a65"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    12,
+    26,
+    27
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13044,
+   "tokens_out": 1684,
+   "cost_usd": 0.0215,
+   "verdict": "Only after the fixes below. The summary needs to distinguish paying for research from buying a result and state explicitly that the project is currently self-funded. The immediate-publication rule must also cover public citations, not just quotations.",
+   "findings": [
+    "F23",
+    "F24",
+    "F25"
+   ]
   }
  ]
 }

@@ -34,3 +34,20 @@ Only after the fixes below. The Indonesian text can mislead readers about what i
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [9, 14, 18, 24] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The changed segments need clearer wording about how guesses are counted, what the email-use restriction covers, which GitHub items are public, and whether the app signs visitors in.
+
+- **F12** (major, segment 9): “Menawarkan dua jawaban untuk ditebak” makes the two answers sound like things readers have to guess. The English says readers make their guess by choosing between two answers already provided.  
+  Proposed fix: Sebagian halaman studi mengajukan pertanyaan untuk studi berikutnya dan memberikan dua pilihan jawaban agar Anda dapat memilih salah satunya sebagai tebakan.
+- **F13** (major, segment 9): “Menghitung ketukan itu, seperti kunjungan” can be read as counting the tap as a visit rather than counting it in a similar way. The wording “pertanyaan yang mana dan salah satu dari dua jawaban yang mana” also makes it hard to tell exactly what is recorded.  
+  Proposed fix: Jika Anda mengetuk salah satu pilihan, layanan yang sama menghitung ketukan itu dengan cara serupa dengan penghitungan kunjungan. Yang dicatat hanya pertanyaan dan jawaban yang Anda pilih, tanpa informasi apa pun tentang Anda.
+- **F14** (major, segment 14): In “Kami memakainya hanya untuk mengirim”, “-nya” can point to Buttondown rather than to the subscriber’s email address. That makes the scope of the privacy restriction unclear.  
+  Proposed fix: Kami menggunakan alamat email Anda hanya untuk mengirim satu email per minggu, dan hanya pada minggu ketika ada publikasi baru.
+- **F15** (major, segment 18): “Isu yang dibuka” can mean topics raised in general. The disclosure is specifically about tickets opened on the GitHub repository.  
+  Proposed fix: Tiket (issue) yang dibuka di <a href="https://github.com/theeconomicnode/theeconomicnode">repositori GitHub</a> kami bersifat publik dan tunduk pada ketentuan GitHub.
+- **F16** (major, segment 24): “Tidak menangani proses masuk (login) pengunjung” can mean that the app leaves the login process to another service. The English says that the app does not sign visitors in.  
+  Proposed fix: Pengunjung tidak masuk ke akun (login) melalui aplikasi ini. Aplikasi ini tidak mengumpulkan, menyimpan, atau membagikan data tentang pengguna YouTube atau Google mana pun.

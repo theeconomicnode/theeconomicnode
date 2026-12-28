@@ -92,6 +92,30 @@
    "segment": 16,
    "problem": "“Không phải số lượng” leaves the reader to guess what is being counted and can sound as though numerical evidence is excluded. The proposed wording takes “volume” to mean the number of submissions.",
    "fix": "Đây không phải là mục bình luận. Chúng tôi phản hồi dựa trên bằng chứng và lập luận, chứ không dựa trên số lượng ý kiến gửi đến."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Sai sót về thực tế” can read as an error in practice rather than an error in the factual information presented.",
+   "fix": "Một sai sót về thông tin thực tế hoặc số liệu.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Mọi bài gửi” can suggest submitted articles or posts rather than all submissions, including short emails.",
+   "fix": "Chúng tôi đọc mọi nội dung được gửi đến.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Các lỗi trọng yếu nhận được một hiệu chỉnh có ghi ngày trên nghiên cứu” does not clearly say that a dated correction is posted on the study itself. It can read as an adjustment made to the study rather than a correction readers can find in both places.",
+   "fix": "Đối với các lỗi trọng yếu, chúng tôi đăng bản hiệu chỉnh có ghi ngày trên chính trang nghiên cứu và trong hồ sơ hiệu chỉnh của chúng tôi.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -106,7 +130,10 @@
   "F7": "rejected: 'phản bác chúng tôi' matches 'challenge us'; the same bold sentence goes on to cover questions and single numbers.",
   "F9": "rejected: 'không phải số lượng' = not volume, as in English; wording preference.",
   "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: segment 9 'sai sót về thực tế' -> 'sai sót về dữ kiện' so it reads as an error in facts, not in practice.",
+  "F11": "fixed: segment 15 'Mọi bài gửi' -> 'Mọi nội dung gửi đến' so short emails are covered, not only articles.",
+  "F12": "fixed: segment 15 now says a dated correction is posted on the study itself and in the corrections record."
  },
  "carried_over": [
   {
@@ -117,7 +144,45 @@
     9,
     15
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d1627e22710f",
+  "db3b50911b57",
+  "90546ebe6d99",
+  "3c747681579e",
+  "e0c470ce07ee",
+  "c371b52f4485",
+  "0615c14b1e08",
+  "f75364c483e0",
+  "e633814ae7cd",
+  "69abe59d1f4b",
+  "d6c38604cbfa",
+  "9180d071808a",
+  "d97d5d6004a4",
+  "5afc15bbdcb6",
+  "c01b774254f8",
+  "ead44b5e4b61"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    9,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12093,
+   "tokens_out": 999,
+   "cost_usd": 0.0171,
+   "verdict": "Only after the fixes below. The translation should make clear what counts as a factual error, that every submission is read, and where dated corrections appear.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

@@ -113,6 +113,14 @@
    "segment": 47,
    "problem": "“हर प्रकाशन के साथ” can mean that this guide is listed again whenever something is published. The English says it is listed alongside all the other publications.",
    "fix": "बाकी सभी प्रकाशनों के साथ <a href=\"/research/#methods-notes\">शोध रजिस्टर</a> में सूचीबद्ध"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“क्या कुछ bitcoin में आँका जाता है” can mean “is anything valued or assessed in bitcoin?” The English asks whether prices are set in bitcoin rather than in dollars.",
+   "fix": "[क्या किसी चीज़ की कीमत बिटकॉइन में तय होती है, या सभी कीमतें डॉलर में तय होती हैं?]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -130,7 +138,8 @@
   "F12": "rejected: wording preference; the translation keeps the English numbers, limits, hedges and result claims, and the finding does not change any of them. One review round per version (README).",
   "F1": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
   "F8": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
-  "F9": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review"
+  "F9": "fixed: text edited 2026-12-23; the edited segments go to the next minimal-diff review",
+  "F13": "fixed: segment 6: the bracketed title now says prices are set in bitcoin or in dollars ('कीमत ... तय होती है'), not 'आँका जाना'"
  },
  "carried_over": [
   {
@@ -142,7 +151,77 @@
     26,
     29
    ],
-   "reason": "round-1 fixes: hedges, evidence wording, number references"
+   "reason": "round-1 fixes: hedges, evidence wording, number references",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "4d16325df52a",
+  "c26f13eafaf5",
+  "fa1f75b2845f",
+  "edddc5215cbd",
+  "6f72503543f7",
+  "127e054c4617",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "c05f5319c8a9",
+  "44d5cfd8d39e",
+  "cd67ce9fc322",
+  "28b8df6ecee0",
+  "b7ff10d51b86",
+  "68d39b191207",
+  "b277f989e83b",
+  "a3a41999b868",
+  "aea438e08ae9",
+  "c2ba41baddb8",
+  "241615bcc2ac",
+  "78ff0984497a",
+  "6df627f4ed15",
+  "8925e1c42ee7",
+  "b0c03989db1d",
+  "b6ded3344c18",
+  "ab42df5fe550",
+  "7fdaf83ae9c4",
+  "58ebb0184339",
+  "960674de158d",
+  "310dee59b9bd",
+  "889ae9e9f977",
+  "17d43b9e3825",
+  "9c9aba95c567",
+  "c9c0cd4450c2",
+  "ea7961a27ad5",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "e758fae5d573"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    6,
+    26,
+    29
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13537,
+   "tokens_out": 2110,
+   "cost_usd": 0.0241,
+   "verdict": "Only after the fix below. The Hindi study title asks about valuation rather than the currency in which prices are set.",
+   "findings": [
+    "F13"
+   ]
   }
  ]
 }
