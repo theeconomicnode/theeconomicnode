@@ -20,3 +20,12 @@ Only after the fixes below. The translation needs to distinguish verification of
 ## Could not verify
 
 - The standalone command blocks introduced in segments 14 and 15 were not supplied, so their transcription and placement could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [7] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 7 should clearly distinguish the list of files and their fingerprints from the separate file containing the signature of that list.
+
+- **F5** (major, segment 7): “her dosyanın SHA-256 parmak iziyle birlikte tek bir listesi” can read as a separate list for each file rather than one list that pairs every file with its own fingerprint. The singular “dosyasını” after the two names also leaves the distinction between the list file and its signature file unclear.  
+  Proposed fix: Her çalışmanın araştırma materyalleri, her dosyayı kendi SHA-256 parmak iziyle birlikte listeleyen <code>SHA256SUMS</code> dosyasını ve bu listeyi imzalamak için kullandığımız imzayı içeren <code>SHA256SUMS.sig</code> dosyasını içerir.

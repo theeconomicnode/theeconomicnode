@@ -120,6 +120,14 @@
    "segment": 26,
    "problem": "“전문을 읽은 작업에 대한 노트” makes the written works sound like tasks. “색인과 … 노트” also presents the notes as separate from the index rather than included in it.",
    "fix": "<b>외부 연구</b>: 우리가 전문을 읽은 문헌에 대한 노트가 포함된 <a href=\"/research-index/\">비트코인 경제학 연구 색인</a>을 제공합니다."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 24,
+   "problem": "Placing “(무료로 재사용 가능, CC0)” after “모든 열” makes the notice appear to apply only to the columns. In the English, it modifies “open data,” so it covers the rows as well.",
+   "fix": "<b>데이터</b>: 각 연구의 <a href=\"/data/\">공개 데이터</a>(무료로 재사용 가능, CC0)에 포함된 모든 열을 제공하며, 행 자체도 한 번에 200개씩 제공합니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -139,7 +147,8 @@
   "F10": "rejected: \"각 숫자 뒤의 정확한 정의\" renders \"the exact definition behind each published number\"; meaning preserved",
   "F12": "rejected: \"인용\" renders \"cite\" in the list of what the page offers and the three formats follow; wording preference",
   "F13": "rejected: \"전문을 읽은 작업에 대한 노트\" renders \"notes on works we have read in full\"; wording preference",
-  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F11": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F14": "fixed: moved the CC0 notice so it follows 공개 데이터 and covers the rows as well as the columns"
  },
  "carried_over": [
   {
@@ -149,7 +158,55 @@
    "delta": [
     24
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "2b991f3b9b4b",
+  "4864a8002b6c",
+  "73238967be08",
+  "a27922328538",
+  "254b847886f2",
+  "62abb3b443e1",
+  "9dd480ff0c76",
+  "ecdac766a325",
+  "6244e63a4a70",
+  "ab73ac747a7e",
+  "1a91e66ad189",
+  "8888779d545a",
+  "1173c36aea59",
+  "22e44995d0df",
+  "2197f19bd1aa",
+  "4a4b25476a0c",
+  "5ce5be9b8ab6",
+  "0ec6319b1dff",
+  "a65c5de1ff98",
+  "5875c3d73ea3",
+  "6bd860175bdd",
+  "ca7337421aa4",
+  "bd27ea31aef6",
+  "ca9540515902",
+  "e7bbf1ee16a1",
+  "cfd71a35ed21",
+  "aa53df0f63cd",
+  "39a5c7506030",
+  "59cc9661e953"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    24
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12033,
+   "tokens_out": 487,
+   "cost_usd": 0.0145,
+   "verdict": "Only after the fix below. The translation should make clear that free reuse under CC0 applies to the open data as a whole, including the rows.",
+   "findings": [
+    "F14"
+   ]
   }
  ]
 }

@@ -34,3 +34,20 @@ Only after the fixes below. The translation can make relative frequencies sound 
 ## Could not verify
 
 - Segment 2: The English stops at “This counts,” so the population counted and any qualification in the rest of the sentence cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The most consequential issue is in segment 8: the Korean does not make clear what would have to be hidden for the estimated gap to reverse.
+
+- **F12** (major, segment 2): In this standalone description, “중간 크기 비트코인 코인” can suggest physical size rather than the amount of bitcoin, and “여러 키를 지정한 잠금” does not make clear that the keys are signing keys listed in a locking condition.  
+  Proposed fix: 2017년부터 2025년까지, 금액이 중간 정도인 비트코인 코인에서는 금액이 아주 작은 코인에서보다 여러 서명 키가 명시된 잠금 조건이 네 배 넘게 자주 나타났습니다.
+- **F13** (major, segment 8): “코인을 설명한 것이지 신중한 보유자를 설명한 것이 아닙니다” reads like a contrast between explaining coins and explaining holders. The source is drawing an evidence boundary: the observation describes the coins, not how careful their holders were.  
+  Proposed fix: 이 결과가 보여 주는 것은 코인의 특성이지 보유자의 신중함이 아닙니다.
+- **F14** (critical, segment 8): “키 하나짜리 지출마다 하나씩 가린다면” leaves “하나씩” without a clear referent and can read as hiding one key per spend. This obscures the assumption behind the reversal of the point estimate.  
+  Proposed fix: 더 최근에 나온 유형의 코인에서 키가 하나만 보이는 지출마다 여러 키를 명시한 잠금 조건이 하나씩 숨겨져 있다고 가정하면, 2023년부터 2025년까지의 격차는 점 추정치상 반대 방향으로 나타날 것입니다.
+- **F15** (major, segment 14): “비트코인의 공개 블록체인에 대해” makes the blockchain the topic of every analysis rather than the public record used for the analyses.  
+  Proposed fix: 공개 비트코인 블록체인의 데이터를 바탕으로 질문 하나를 다루는 분석을 해 드립니다.
+- **F16** (major, segment 14): “짧은 방법 설명” sounds like a brief explanation rather than the methods note listed as a deliverable, and it misses the glossary term “방법론 노트”.  
+  Proposed fix: 집중 분석은 질문 하나를 명시된 방법 하나로 다루며, 짧은 방법론 노트와 데이터, 코드를 함께 제공합니다.

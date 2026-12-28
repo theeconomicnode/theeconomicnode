@@ -32,3 +32,20 @@ Only after the fixes below. The translation needs to clarify what it means for b
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 10, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation drops the block definition from the standalone description and obscures the study’s evidentiary limit, the possible withholding of block space, and two options offered to readers.
+
+- **F11** (major, segment 2): “Bitcoin membuat lebih sedikit blok” omits “(batches of transactions).” Without that gloss, a reader seeing the description on its own may not know what a block is or what “per satuan ruang” refers to.  
+  Proposed fix: Dari 2016 sampai 2024, ketika Bitcoin menghasilkan lebih sedikit blok (kumpulan transaksi), biaya tipikal per satuan ruang dalam blok lebih tinggi. Kami tidak dapat memastikan penyebabnya.
+- **F12** (major, segment 9): “Apa yang tidak ditunjukkan” can mean what the study does not present. The heading is about what the evidence does not establish.  
+  Proposed fix: Hal yang tidak dapat disimpulkan dari studi ini
+- **F13** (major, segment 10): “Menahan ruang dalam blok” is a literal rendering that does not clearly convey the possibility that some miners left usable block space unfilled.  
+  Proposed fix: Studi ini tidak dapat mengesampingkan kemungkinan bahwa sebagian penambang menyisakan ruang dalam blok yang masih bisa digunakan untuk transaksi.
+- **F14** (major, segment 13): “Pemotongan data yang berbeda” suggests truncating the data. A “different cut of the data” means using a different selection from it.  
+  Proposed fix: Ingin hal ini diuji untuk periode yang berbeda atau dengan menggunakan bagian lain dari data?
+- **F15** (major, segment 15): “Lihat ukuran” leaves readers guessing what is being sized. “Sizes” refers to the available tiers of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Lihat pilihan paket analisis dan contoh pertanyaan</a>

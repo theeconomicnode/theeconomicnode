@@ -1,8 +1,8 @@
 {
  "page": "/about/",
  "lang": "ko",
- "translation_sha256": "baa29c5e74daccad9532ecc0a6531a15ae9f8593889f89d1e54319f0c9ebba61",
- "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "translation_sha256": "e7146964942d27eae3a474b402e60f161082504ad45e46fa2d6e6c98ab14ddd4",
+ "source_sha256": "8de959d26bbec019889fd5f8846d75e492453dbfec608ed284a1de7bdff2d915",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -99,6 +99,54 @@
    "segment": 47,
    "problem": "“잠긴 테스트 계획은 현재 운영되고 있습니다” makes the plans themselves sound as though they are being administered. The operational claim is that testing under locked plans is already running.",
    "fix": "풀 노드는 현재 가동 중이며, 데이터 스캔과 고정된 계획에 따른 테스트도 현재 진행 중입니다."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 24,
+   "problem": "The heading “검정” suggests formal statistical tests, while “Tests” refers more broadly to the tests in each study’s plan. Use the same term as “테스트 계획” in the next sentence.",
+   "fix": "<b>실행 전에 확정한 테스트.</b>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 24,
+   "problem": "In “함께 남긴 경우(타임스탬프),” the parenthesis reads as a label for the act of recording rather than for the dated proof. “함께” can also suggest that the proof was recorded at the same time as another step, whereas the English says the proof was recorded in addition.",
+   "fix": "그 계획에 대한 날짜가 명시된 증명(타임스탬프)을 비트코인의 공개 원장에도 남긴 경우, 그 증명으로 언제 기록했는지 확인할 수 있습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“검증 방법” leaves out what readers can verify. In “explain how to verify one,” “one” refers to a timestamp.",
+   "fix": "타임스탬프를 검증하는 방법은 <a href=\"/methods/\">저희의 방법</a>에서 설명합니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“공개 기록” leaves open which public records are used; “its public record” specifically means Bitcoin’s public record.",
+   "fix": "비트코인의 공개 기록과 대조해 검증하고",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“앞선 연구” limits the attribution pledge to earlier research, while “earlier work” also covers prior work the project uses that is not itself research.",
+   "fix": "사용한 데이터와 참고한 선행 작업의 출처를 밝힙니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“다른 개발사” identifies the independent reviewers’ developer as a company. The English disclosure says only that the AI systems come from a separate developer.",
+   "fix": "별도의 개발 주체가 만든 독립적인 AI 시스템이 그 작업을 검토합니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -114,7 +162,13 @@
   "F9": "rejected: 보여 준 means shown in practice, matching the English 'demonstrated'; no number, hedge or claim strength changes",
   "F3": "rejected: stale quote; the current Korean already reads \"해당 업무가 시작되기 전에\" (before the engagement), matching the English",
   "F6": "rejected: the Korean says a dated proof of the plan on the public ledger lets readers confirm the timing, as the English does; meaning preserved, wording preference",
-  "F10": "rejected: the Korean already says the full node and scans are running and tests under locked plans are in progress, as in the English; wording preference"
+  "F10": "rejected: the Korean already says the full node and scans are running and tests under locked plans are in progress, as in the English; wording preference",
+  "F11": "fixed: heading of the \"Tests fixed before the run\" paragraph changed from 검정 to 테스트, matching 테스트 계획 in the next sentence",
+  "F12": "fixed: moved the parenthesis to the proof (\"날짜가 적힌 증명(타임스탬프)\") and replaced 함께 with 도 so the sentence says the proof is recorded in addition",
+  "F13": "fixed: \"검증 방법\" now reads \"타임스탬프를 검증하는 방법\", naming what is verified",
+  "F14": "fixed: \"공개 기록\" is now \"비트코인의 공개 기록\" in the sentence \"We test what people say ... against its public record\"",
+  "F15": "fixed: \"앞선 연구\" changed to \"앞선 작업\" to cover earlier work that is not itself research",
+  "F16": "fixed: \"다른 개발사\" changed to \"별도의 개발 주체\" so it does not say the separate developer is a company"
  },
  "carried_over": [
   {
@@ -126,7 +180,96 @@
     24,
     43
    ],
-   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "baa29c5e74daccad9532ecc0a6531a15ae9f8593889f89d1e54319f0c9ebba61",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "d46af6a33684",
+  "cadbf03cb981",
+  "fe37bcec10be",
+  "7ae8a997a273",
+  "d36c3393bda0",
+  "63a2b121d9b1",
+  "f6e5565d1190",
+  "6da7d90e81f9",
+  "ad079e521a97",
+  "6af2aad4c7cb",
+  "a9b06f626e81",
+  "25122e088ce8",
+  "fb039ba84aa3",
+  "3a800f2fea8c",
+  "7325a8246031",
+  "424eff35a9ae",
+  "aeb789d4213f",
+  "79da971720a1",
+  "8db76a1181d5",
+  "3a28e42597d3",
+  "c311b1e10e5a",
+  "4b05b436f4d5",
+  "f2baa8320a5d",
+  "e17741f792b3",
+  "335a2b2e2832",
+  "8328ef46c3cc",
+  "a5a89917ddf1",
+  "0dd44a1b0399",
+  "3352bce85216",
+  "cf27f2279efb",
+  "bd3de78e811c",
+  "abfc6b2cedff",
+  "815d3e5a6422",
+  "cd6a28303a84",
+  "196238583398",
+  "9d58c93d6374",
+  "5b81ccf0af59",
+  "36c225cf7190",
+  "0da561ed3d95",
+  "77eb6f2fc41d",
+  "e7d3b5083151",
+  "0e4c5864ac1f",
+  "a8953da53f12",
+  "761d595cc59f",
+  "ff28d71a9959",
+  "7e272ce79294",
+  "7c17a858ac6c",
+  "141c837f1b3a"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13016,
+   "tokens_out": 2666,
+   "cost_usd": 0.0263,
+   "verdict": "Only after the fixes below. The Korean needs to preserve the scope of the tests, make clear what readers can verify, and avoid changing what the project says about its sources and independent AI review.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ]
   }
  ]
 }

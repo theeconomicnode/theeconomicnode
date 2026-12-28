@@ -123,3 +123,55 @@ Only after the fixes below. The Korean changes several comparisons and measureme
 
 - The English in segments 218, 220, 222, 224, 226 and 228 ends at “adds bt”. The proposed last sentence follows from the visible column names and the exclusive-band definition, but the complete source wording was not supplied.
 - The destination heading for “Validation” in segment 177 was not supplied, so its exact spelling on the Korean study page could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 5, 6, 7, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 73, 93, 129, 150, 151, 154, 155, 156, 172, 174, 178, 180, 182, 185, 187, 188, 204, 210, 211, 214, 215, 216, 222, 224, 230, 232, 234, 240, 245, 247, 253, 255, 257, 263, 267, 268, 300] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The Korean title in segment 187 drops the study period and can be read as a finding about the amount spent rather than how often coins were spent. Other fixes clarify what the datasets measure and how those measurements are calculated.
+
+- **F56** (major, segment 9): “작은 코인이 가진 가치” makes the coin the holder and can suggest the coin’s market value rather than the amount it contains.  
+  Proposed fix: Replace the bracketed title with “[비트코인에 새 서명을 쓰면 그 비용이 작은 코인에 담긴 금액보다 더 클까요?]”
+- **F57** (major, segment 10): “그 코인이 가진 가치” should refer to the amount contained in the coin, without making the coin the holder.  
+  Proposed fix: <strong>질문.</strong> 새 비트코인 서명을 쓰면 작은 코인을 트랜잭션에 추가하는 비용이 그 코인에 담긴 금액보다 커질까요?
+- **F58** (major, segment 11): After “출력 유형과 가치 구간별로 나누고,” the word “각각” can refer to the groups rather than the individual coins. The fixed fee for one additional input is applied to each coin.  
+  Proposed fix: <strong>측정 대상.</strong> 코인(아직 지출되지 않은, 즉 옮겨지지 않은 트랜잭션 출력)을 출력 유형과 금액 구간별로 나누고, 코인마다 입력 하나를 더 추가할 때의 고정 수수료를 적용해 비용을 산정합니다. 기록된 출력 금액은 형태와 금액 구간별로 나눕니다.
+- **F59** (major, segment 69): “오래된 코인” suggests that eligibility depends on how long ago a coin was created. In this migration question, “old coins” refers to existing coins being moved to the new signatures.  
+  Proposed fix: 기존 코인을 새 서명을 쓰는 방식으로 옮길 때, 코인 하나당 한 번만 드는 비용은 얼마일까요?
+- **F60** (major, segment 150): The dangling “네트워크 전체 평균이 가리는 방식으로요?” leaves it unclear what the average hides. The question is whether the average masks differences in timing across individual pools.  
+  Proposed fix: 두 주마다 이루어지는 난이도 재조정 전후에 개별 마이닝 풀이 블록 생성 시점이나 타임스탬프를 정하는 방식에, 네트워크 전체 평균으로는 드러나지 않는 차이가 있나요?
+- **F61** (major, segment 155): “백분위수는 블록 무게 기준” does not clearly identify protocol weight as the basis for calculating the fee-rate percentiles within each block. It can sound as if whole blocks are ranked by weight.  
+  Proposed fix: Replace “백분위수는 블록 무게 기준” with “백분위수는 각 블록 안에서 트랜잭션이 차지하는 가중치를 기준으로 산출”.
+- **F62** (major, segment 156): “수수료 하한” can mean a minimum total fee per transaction. The descriptive analysis concerns the lowest observed fee rate, as defined in segment 185.  
+  Proposed fix: Replace “수수료 하한” with “수수료율 하한”.
+- **F63** (major, segment 172): “연결된 마이닝 풀별 기간 블록의 허핀달 지수” can read as a separate index for each connected pool. The index measures concentration across pools using the blocks attributed to them.  
+  Proposed fix: 해당 기간의 블록을 마이닝 풀에 대응시켜 계산한 허핀달 지수: 하한(태그가 없거나 어느 마이닝 풀에도 대응되지 않은 블록은 각각 다른 채굴자가 만든 것으로 간주)과 상한(그런 블록은 모두 한 채굴자가 만든 것으로 간주)
+- **F64** (major, segment 174): “연결된 마이닝 풀별 기간 블록의 허핀달 지수” can read as a separate index for each connected pool. The index measures concentration across pools using the blocks attributed to them.  
+  Proposed fix: 해당 기간의 블록을 마이닝 풀에 대응시켜 계산한 허핀달 지수: 하한(태그가 없거나 어느 마이닝 풀에도 대응되지 않은 블록은 각각 다른 채굴자가 만든 것으로 간주)과 상한(그런 블록은 모두 한 채굴자가 만든 것으로 간주)
+- **F65** (critical, segment 187): The Korean title omits “In 2014–25.” It also says “더 많이 지출됐지만,” which can mean a greater amount was spent rather than more frequent spending, the comparison made explicit in segment 188.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25년 비트코인에서는 큰 코인이 작은 코인보다 더 자주 지출됐지만, 최근에는 그 차이가 줄었습니다]
+- **F66** (critical, segment 214): “기존 비트코인은 예전보다 덜 지출됩니다” can be read as a decline in spending frequency rather than less of the existing bitcoin being spent. “그 나이에 비해” sounds like a comparison with the coin’s age itself rather than a comparison among coins of similar age.  
+  Proposed fix: <strong>질문.</strong> 기존 비트코인 가운데 지출되는 양은 예전보다 줄었습니다. 그런데 생성 후 경과 시간이 비슷한 코인끼리 비교하면, 왜 작은 코인이 더 자주 지출되나요?
+- **F67** (major, segment 222): “존재하는 출력의 총량” can be read as just a count of outputs. The opening stock described in the dataset has both a count and a value in sats.  
+  Proposed fix: 분기(UTC). 미지출 출력의 개수와 sats 단위 가치는 분기가 시작되는 순간에 측정합니다.
+- **F68** (major, segment 224): “존재하는 출력의 총량” can be read as just a count of outputs. The opening stock described in the dataset has both a count and a value in sats.  
+  Proposed fix: 분기(UTC). 미지출 출력의 개수와 sats 단위 가치는 분기가 시작되는 순간에 측정합니다.
+- **F69** (major, segment 240): “각 시점별 총량” leaves open which totals no longer exceed scheduled issuance. The statement applies to the bitcoin in the opening stock, not to all totals in the file.  
+  Proposed fix: 이 파일에서 각 분기 초 미지출 출력에 담긴 비트코인 양은 더 이상 예정된 발행량을 넘지 않습니다.
+- **F70** (major, segment 245): “존재하는 출력의 총량” can be read as just a count of outputs. The opening stock described in the dataset has both a count and a value in sats.  
+  Proposed fix: 분기(UTC). 미지출 출력의 개수와 sats 단위 가치는 분기가 시작되는 순간에 측정합니다.
+- **F71** (major, segment 247): “존재하는 출력의 총량” can be read as just a count of outputs. The opening stock described in the dataset has both a count and a value in sats.  
+  Proposed fix: 분기(UTC). 미지출 출력의 개수와 sats 단위 가치는 분기가 시작되는 순간에 측정합니다.
+- **F72** (major, segment 267): “$20.00 같은 달러로” attaches the example to the currency itself. $20.00 is an example of a price expressed in dollars, not a kind of dollar.  
+  Proposed fix: <strong>질문.</strong> 2025년의 소액은 $20.00처럼 달러 단위로 가격이 매겨진 듯했나요, 아니면 비트코인 단위로 가격이 매겨진 듯했나요?
+- **F73** (major, segment 268): “우연 보정 후” leaves the adjustment unspecified. “Net of chance” says that the expected share attributable to chance is subtracted from the observed share.  
+  Proposed fix: Replace “달러로 딱 떨어지는 비중(우연 보정 후)” with “달러로 딱 떨어지는 비중에서 우연히 그렇게 될 것으로 예상되는 비중을 뺀 값”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The Korean wording should make clear that Kaggle includes a code notebook, not a laptop.
+
+- **F74** (major, segment 70): In “연구의 차트를 재현하는 노트북 포함,” the unqualified “노트북” ordinarily means a laptop to Korean general readers. The English refers to a computational notebook that reproduces the study’s charts.  
+  Proposed fix: (연구의 차트를 재현하는 코드가 담긴 노트북 포함)

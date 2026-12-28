@@ -32,3 +32,12 @@ A tradução só deve ser publicada como tradução identificada depois das corr
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [20] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 20 broadens the privacy promise by dropping the qualifier in “private individuals.”
+
+- **F11** (critical, segment 20): “Pessoas físicas” covers all natural persons, while the English says “private individuals.” The translation therefore makes a broader promise about whom the studies never identify.  
+  Proposed fix: Nunca identificamos particulares, empresas de capital fechado nem endereços não publicados de ninguém;

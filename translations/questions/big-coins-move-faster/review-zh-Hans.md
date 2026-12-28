@@ -34,3 +34,31 @@ Only after the fixes below. The translation misstates what the 100-bitcoin thres
 ## Could not verify
 
 - The intended ending of the English description in segment 2, which stops after “Big coins still”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description needs to make clear what the 39-fold comparison measures, and the recent-period finding needs to stay within the period studied.
+
+- **F12** (critical, segment 2): “约为最小额币的 39 倍” makes the comparison read as one between bitcoin in large coins and the smallest coins themselves. The English compares the spending frequency of the bitcoin contained in each group.  
+  Proposed fix: 约为金额最小的币中比特币被花费频率的 39 倍。
+- **F13** (major, segment 2): In the standalone description, “大额币” does not tell a general reader what counts as one coin, and “被花费” can be read as payment rather than transfer.  
+  Proposed fix: Replace “100 比特币及以上的大额币中的比特币，被花费” with “单枚含 100 比特币或以上的币（一枚币是一份独立的比特币）中的比特币，被花费（即被转移，不一定是支付）”.
+- **F14** (critical, segment 8): “近来这一差距小得多。大额币仍然动得更快” can be read as a claim about current activity rather than the recent part of the study period. “动得更快” can also sound like transfers took less time, rather than that transfers occurred more often.  
+  Proposed fix: 在研究涵盖的最近一段时间内，这一差距小得多，但大额币被转移的频率仍然更高。
+- **F15** (major, segment 14): “针对比特币公开区块链” makes the blockchain itself sound like the subject of every commissioned analysis. The English identifies it as the source used to investigate each question.  
+  Proposed fix: 我们使用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description needs to distinguish transfers from payments, the repeated definition of a coin needs to identify it as a separate piece of bitcoin, and the service description should not imply that every analysis yields an answer.
+
+- **F16** (major, segment 2): Read on its own, “大额币被花费” can sound like large denominations were used to make purchases. The description does not explain that a 币 is a separate piece of bitcoin and that 被花费 counts transfers, not necessarily payments.  
+  Proposed fix: 十二年间，按相同的比特币数额比较，单枚含有至少 100 比特币的币（即一份独立的比特币）被花费（即被转移，不一定是支付）的频率，约为检验中单枚金额最小的那组币的 39 倍。
+- **F17** (major, segment 8): “一份等待被花费的比特币” can mean an unspecified portion of bitcoin. It leaves out the distinction that a coin is one separate piece, which the same definition in segment 6 preserves with “一份独立的比特币”.  
+  Proposed fix: 这里的币是等待被花费（即被转移，不一定是支付）的一份独立的比特币。
+- **F18** (critical, segment 14): “每次只回答一个问题” says each analysis answers a question. “One-question analyses” limits the scope to one question without promising that the analysis will answer it.  
+  Proposed fix: 我们用比特币公开区块链的数据做分析，每次只研究一个问题。

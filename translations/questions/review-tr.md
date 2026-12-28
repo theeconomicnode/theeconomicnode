@@ -46,3 +46,18 @@ Only after the fixes below. The translation leaves the 100-bitcoin threshold wit
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 37, 44, 45, 55, 56] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The Turkish needs to clarify what the lock specifies, what the proposed upgrade is for, and what the fee model holds constant and compares.
+
+- **F18** (major, segment 37): “Birden çok anahtarı adlandıran bir kilit” says the lock gives names to the keys. The English says the lock specifies several keys.  
+  Proposed fix: 2017'den 2025'e kadar, birden çok anahtarın belirtildiği bir kilidin orta büyüklükteki coin'lerde görülme sıklığı, çok küçük coin'lerdekinin dört katından fazlaydı.
+- **F19** (major, segment 44): “Kuantum yükseltmesi” can read as an upgrade that uses quantum technology rather than one intended to protect Bitcoin against quantum computers. “Çok pahalı” also says spending would be very expensive without conveying that the fee could exceed the coin's value.  
+  Proposed fix: <a href="/questions/new-signatures-small-coins/">Kuantum bilgisayarlara karşı bir güncelleme yapılsa küçük Bitcoin coin'lerini harcamanın ücreti, içerdikleri bitcoin miktarını aşar mı?</a>
+- **F20** (major, segment 45): “Harcayabileceğinizi kanıtlar” can mean that the signature proves you are able to spend the coin. The English says it proves you are authorized to spend it.  
+  Proposed fix: İmza, bir coin'i harcama yetkiniz olduğunu kanıtlar.
+- **F21** (critical, segment 45): “Sabit ücret fiyatı” can be read as a fixed total fee rather than a fixed price per unit of block space. “Ücrete mal olmasına” also leaves unclear that the model compares the fee to spend each coin with the amount of bitcoin that coin contains.  
+  Proposed fix: Blokta kaplanan alan başına ücretin sabit tutulduğu bir modelde, taslak imzalardan en az yer kaplayanı kullanıldığında Bitcoin coin'lerinin neredeyse yarısında harcama için gereken ücret, ilgili coin'in içerdiği bitcoin miktarını aşar. Bu gruptaki coin'lerin hepsi çok küçüktür.

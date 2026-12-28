@@ -22,7 +22,7 @@ class BankTests(unittest.TestCase):
     def test_figure_not_on_page_is_refused(self):
         b = copy.deepcopy(self.b)
         p = next(x for x in b['post'] if x['id'] == 'size-paradox')
-        p['text'] = p['text'].replace('10.9%', '12.9%')
+        p['text'] = 'About 12.9% were round. ' + p['text']   # its own false figure, so rewording the live bank cannot break this test
         self.assertTrue(any('not on the published page: 12.9%' in e for e in self.errs(b)))
 
     def test_card_figures_checked(self):

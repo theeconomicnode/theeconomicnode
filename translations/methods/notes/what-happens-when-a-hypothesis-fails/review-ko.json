@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/what-happens-when-a-hypothesis-fails/",
  "lang": "ko",
- "translation_sha256": "6907f7100fbe62c2d238536a2a61d7e799a623bebc8db89dddcbb42b86b6b62a",
+ "translation_sha256": "45ef9426d3324d22e76034bdcb50e917564cd3eb7359778f02fb3a10cab6ec95",
  "source_sha256": "f3e777527b8cc364525c3aa8dfab36400909658efd1e0a7095782c628fb054f5",
  "round": 3,
  "reviewer": "openai",
@@ -36,13 +36,58 @@
    "segment": 17,
    "problem": "“여덟 개 구간을 비교하면, 구간의 금액이 클수록” makes this explicitly a comparison between bands. The English says turnover rose with coin size “in every one of eight size bands,” which can also describe a pattern within each band. Those are different findings.",
    "fix": "코인을 금액별로 나눈 여덟 구간 모두에서 코인 금액이 클수록 회전율이 높았습니다."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“결과를 발표합니다” can mean announcing the result without publishing it. The English commits to publishing the result either way, consistent with “발행” elsewhere on the page.",
+   "fix": "우리는 결과가 어떻게 나오든 그 결과를 연구에 실어 발행합니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“우리의 연구가 아니며” can suggest that the research belongs to someone else. The English distinguishes this explanatory page from the project's studies.",
+   "fix": "<b>이 페이지에 대해:</b> 이 페이지에서는 우리가 일하는 방식을 설명합니다. 연구를 발표하는 페이지가 아니며, 새로운 발견을 보고하지 않습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“첫 번째 동결 검정” reads like the name of a kind of test. Here “frozen” means that the procedure for the test had been fixed in advance.",
+   "fix": "검정 절차를 미리 정해 동결한 첫 검정에서는 비트코인에서도 마찬가지로 금액이 작은 코인이 금액이 큰 코인보다 더 자주 지출될 것으로 예측했습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 22,
+   "problem": "“아니면 모두 달러일까요?” leaves it unclear whether the second half of the title is still about how prices are set. The English contrasts prices set in bitcoin with prices set in dollars.",
+   "fix": "[비트코인으로 가격이 매겨진 것이 있을까요, 아니면 모든 가격이 달러로 매겨져 있을까요?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“첫 번째 예측이 반대로 나온” makes the prediction itself sound as if it came out the other way. The observed result went in the opposite direction from the first prediction.",
+   "fix": "첫 번째 예측과 반대되는 결과가 나온 연구입니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
   "Segment 17: The wording alone does not establish whether the study measured the turnover pattern within each band or across the eight bands."
  ],
  "responses": {
-  "F1": "rejected: round 3; the sentence keeps the English meaning (turnover rose with coin size in all eight bands); no numeric or factual error"
+  "F1": "rejected: round 3; the sentence keeps the English meaning (turnover rose with coin size in all eight bands); no numeric or factual error",
+  "F2": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -61,7 +106,8 @@
     41,
     49
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "1c6189d6bcb4f2641e8388a966df82476a84f16bf1932d4ebc3f15355e47330b",
@@ -70,7 +116,103 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "6907f7100fbe62c2d238536a2a61d7e799a623bebc8db89dddcbb42b86b6b62a",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    5,
+    8,
+    18,
+    22,
+    34
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "d5232f77bb1f",
+  "898fbd513fec",
+  "a00f4622c98c",
+  "45194e6f810b",
+  "2a3d2881e685",
+  "cbc543844782",
+  "f992e606b7b9",
+  "737fde34e565",
+  "3d3d640df04a",
+  "5dd63e714fa5",
+  "fa9d816c7a39",
+  "897426747fa7",
+  "72db42e220ef",
+  "980f97b931c6",
+  "0707c9b1bcef",
+  "17de448d15bb",
+  "1f1b2623e685",
+  "46a5cf9192f6",
+  "82f15b3665e0",
+  "88d7d8ca63c1",
+  "7a374f5ad406",
+  "f3d9f54f5271",
+  "3dedf80824ba",
+  "2bb864db0a4a",
+  "12c7f51a2a80",
+  "f74df71283d5",
+  "df56b9980b5c",
+  "815ebf929421",
+  "b86b86b55149",
+  "55968c2ab54f",
+  "9b861aad11b7",
+  "9c9aba95c567",
+  "707d4ec57238",
+  "82cc429a3492",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "9792c7d6a47d"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    18,
+    22,
+    34,
+    40,
+    41,
+    49
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13922,
+   "tokens_out": 4462,
+   "cost_usd": 0.0362,
+   "verdict": "Only after the fixes below. The translation needs to distinguish a prediction from the result that went against it, and to make the publication commitment, page type, and test procedure clear.",
+   "findings": [
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6"
+   ]
   }
  ]
 }

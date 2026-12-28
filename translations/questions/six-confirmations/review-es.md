@@ -24,3 +24,37 @@ Only after the fixes below. The description omits both the approximate timing an
 ## Could not verify
 
 - The exact ending of the English description in segment 2. It stops at «than just before o»; segment 8 supports «or just after» but does not verify the missing wording.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description makes the timing sound exact and overstates how much the pattern faded; the service text also needs to clarify what can be tested, what is delivered, and what the link shows.
+
+- **F7** (critical, segment 2): «Una hora» drops «about» and makes the timing sound exact, even though the parenthetical gives a range of six to seven blocks.  
+  Proposed fix: aproximadamente una hora (de seis a siete bloques)
+- **F8** (critical, segment 2): «Casi todo se desvaneció» is stronger than «mostly faded» and leaves it unclear that what faded was the increase in the number of coins spent around that time.  
+  Proposed fix: y ese repunte se desvaneció en su mayor parte.
+- **F9** (major, segment 13): «Otro recorte de los datos» suggests trimming or removing data, rather than testing a different selection of the data.  
+  Proposed fix: ¿Quiere que esto se ponga a prueba en otro periodo o con otra selección de datos?
+- **F10** (major, segment 14): «Con una nota breve del método, los datos y el código» does not explicitly say that these materials are delivered with the analysis. It also replaces the glossary term «nota metodológica».  
+  Proposed fix: Un análisis enfocado aborda una sola pregunta y especifica un solo método. Se entrega con una nota metodológica breve, los datos y el código.
+- **F11** (major, segment 15): «Los tamaños» leaves readers guessing what is being sized. Here «sizes» refers to the different scopes of analysis on offer.  
+  Proposed fix: <a href="/work-with-us/">Vea las opciones de alcance y las preguntas de ejemplo</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description drops the approximation around one hour and overstates how much of the excess disappeared. The description and the answer should also make clear that the study counted pieces of bitcoin moved on the blockchain, not purchases.
+
+- **F12** (critical, segment 2): «Una hora» omits “about” and makes the timing sound exact.  
+  Proposed fix: aproximadamente una hora (de seis a siete bloques)
+- **F13** (critical, segment 2): «Casi todo se fue» changes “most” to “almost all” and leaves unclear that what disappeared was the excess in the number of coins spent.  
+  Proposed fix: Años más tarde, la mayor parte de ese exceso había desaparecido.
+- **F14** (major, segment 2): In the standalone description, «se gastaron más monedas de bitcoin» can be read as spending whole bitcoins on purchases. The count is of separate pieces of bitcoin of any size that moved on the blockchain.  
+  Proposed fix: se gastaron —es decir, se movieron en la cadena de bloques, no necesariamente como pago— más monedas de bitcoin (piezas separadas de cualquier tamaño)
+- **F15** (major, segment 8): «Se gastaron» can imply purchases. «Esto cuenta monedas, no personas» clarifies what was counted, but not that movement on the blockchain need not be a payment.  
+  Proposed fix: se gastaron (se movieron en la cadena de bloques, no necesariamente como pago)
+- **F16** (major, segment 8): «En 2022 a 2025» is not a natural way to express the range and does not clearly convey that most of the excess was already gone by that comparison period.  
+  Proposed fix: Para el periodo de 2022 a 2025, la mayor parte de ese exceso ya había desaparecido.

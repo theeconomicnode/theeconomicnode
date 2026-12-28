@@ -35,3 +35,12 @@ Only after the fixes below. The Japanese should distinguish direct quotation fro
 
 - The linked study page was not supplied, so the exact wording displayed for “Cite this study” and any localized label for the “does not show” line could not be checked.
 - The BibTeX examples and the Python snippet and output referred to in the prose were not included in the supplied segments.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [19, 25] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 25 specifies a measure that the English does not name.
+
+- **F12** (critical, segment 25): 「ビットコインで切りのよい金額の割合の低下」 says that the proportion of round amounts declined. The English says only “the decline in bitcoin rounding”; it does not specify a proportion.  
+  Proposed fix: Replace 「ビットコインで切りのよい金額の割合の低下」 with 「ビットコイン建てで切りのよい金額が見られる傾向が弱まったこと」.

@@ -32,3 +32,22 @@ Only after the fixes below. The Korean needs to preserve the stated timing of cl
 ## Could not verify
 
 - Segment 18: The English does not unambiguously establish whether “Bitcoin and technology companies” means two categories of companies or bitcoin itself plus technology companies.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Korean needs to preserve the scope of the tests, make clear what readers can verify, and avoid changing what the project says about its sources and independent AI review.
+
+- **F11** (major, segment 24): The heading “검정” suggests formal statistical tests, while “Tests” refers more broadly to the tests in each study’s plan. Use the same term as “테스트 계획” in the next sentence.  
+  Proposed fix: <b>실행 전에 확정한 테스트.</b>
+- **F12** (major, segment 24): In “함께 남긴 경우(타임스탬프),” the parenthesis reads as a label for the act of recording rather than for the dated proof. “함께” can also suggest that the proof was recorded at the same time as another step, whereas the English says the proof was recorded in addition.  
+  Proposed fix: 그 계획에 대한 날짜가 명시된 증명(타임스탬프)을 비트코인의 공개 원장에도 남긴 경우, 그 증명으로 언제 기록했는지 확인할 수 있습니다.
+- **F13** (major, segment 24): “검증 방법” leaves out what readers can verify. In “explain how to verify one,” “one” refers to a timestamp.  
+  Proposed fix: 타임스탬프를 검증하는 방법은 <a href="/methods/">저희의 방법</a>에서 설명합니다.
+- **F14** (major, segment 37): “공개 기록” leaves open which public records are used; “its public record” specifically means Bitcoin’s public record.  
+  Proposed fix: 비트코인의 공개 기록과 대조해 검증하고
+- **F15** (major, segment 37): “앞선 연구” limits the attribution pledge to earlier research, while “earlier work” also covers prior work the project uses that is not itself research.  
+  Proposed fix: 사용한 데이터와 참고한 선행 작업의 출처를 밝힙니다.
+- **F16** (major, segment 44): “다른 개발사” identifies the independent reviewers’ developer as a company. The English disclosure says only that the AI systems come from a separate developer.  
+  Proposed fix: 별도의 개발 주체가 만든 독립적인 AI 시스템이 그 작업을 검토합니다.

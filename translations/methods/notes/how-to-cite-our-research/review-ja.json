@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "ja",
- "translation_sha256": "88b8099b30624e5ec62c59cba5c64c75804f5ca7a8e6b3e4002367e3691d800c",
+ "translation_sha256": "71bac95e142d278c260584005882c7de965fa3859c6edd83d4b29c7364ad1be1",
  "source_sha256": "c5bc46c01d4f29c0ff1311fed8a9b9fc1136487ca5e2ca460bf2a1816efd4bc0",
  "round": 1,
  "reviewer": "openai",
@@ -106,6 +106,14 @@
    "segment": 55,
    "problem": "The bracketed title 「私たちの研究は、どのように引用すればよいですか？」 repeats the loss of the distinction between directly quoting and citing. The English title should remain unchanged.",
    "fix": "The Economic Node (2026). How do you quote or cite one of our studies? [私たちの研究から直接引用したり、研究を出典として示したりするには、どうすればよいですか？]. ガイド. https://theeconomicnode.com/methods/notes/how-to-cite-our-research/"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "「ビットコインで切りのよい金額の割合の低下」 says that the proportion of round amounts declined. The English says only “the decline in bitcoin rounding”; it does not specify a proportion.",
+   "fix": "Replace 「ビットコインで切りのよい金額の割合の低下」 with 「ビットコイン建てで切りのよい金額が見られる傾向が弱まったこと」.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -121,7 +129,10 @@
   "F8": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Wording preference; the translation keeps the English meaning, numbers and hedges.",
   "F9": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Style or gloss request; the page already explains the term in the surrounding text and no number or claim changes.",
   "F10": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Style or gloss request; the page already explains the term in the surrounding text and no number or claim changes.",
-  "F11": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Wording preference; the translation keeps the English meaning, numbers and hedges."
+  "F11": "rejected: one review round only (founder, Dec 23, 2026); only findings that touch a number, limit, hedge or result claim are fixed. Wording preference; the translation keeps the English meaning, numbers and hedges.",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "rejected: the wording quoted in the finding is not in the current Japanese text (an earlier fix already changed it); the current sentence matches the English",
+  "F6": "rejected: the wording quoted in the finding is not in the current Japanese text (an earlier fix already changed it); the current sentence matches the English"
  },
  "carried_over": [
   {
@@ -131,7 +142,92 @@
    "delta": [
     19
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "88b8099b30624e5ec62c59cba5c64c75804f5ca7a8e6b3e4002367e3691d800c",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    25
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "c4cd15bb50b0",
+  "722cea16bfdb",
+  "fa1f75b2845f",
+  "108c1c3ccb6d",
+  "ef8a2ded60f8",
+  "15d361ad6679",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "8f04ccd9099d",
+  "fb7316dd4cc1",
+  "d2adabcb272d",
+  "60bc954442ef",
+  "39ff4687f593",
+  "46a19a4be7c2",
+  "5e5bf5598749",
+  "9b9c84b01e8c",
+  "c96af0901174",
+  "c9fb0dc19043",
+  "a0c23898d28b",
+  "945b74bca577",
+  "d161a6de96e4",
+  "e9cbbb64abbc",
+  "990ed0c7bcfd",
+  "0bdc981088de",
+  "9a0ad84bcc41",
+  "491d3cf1fb82",
+  "82f4fdd89f34",
+  "c2892501dd86",
+  "23badadf8148",
+  "51bd8ba73392",
+  "ca5d49606815",
+  "40423beae830",
+  "e07bd06d1b5e",
+  "1859db9270c0",
+  "ebec085515c3",
+  "4b3f327afd57",
+  "c934c4ac5198",
+  "9c9aba95c567",
+  "019e1f3a1e51",
+  "12ad58fa9d1b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "271636c12797"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    19,
+    25
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13377,
+   "tokens_out": 823,
+   "cost_usd": 0.0175,
+   "verdict": "Only after the fix below. Segment 25 specifies a measure that the English does not name.",
+   "findings": [
+    "F12"
+   ]
   }
  ]
 }

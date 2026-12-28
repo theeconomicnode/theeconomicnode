@@ -48,3 +48,28 @@ Only after the fixes below. The Hindi needs to distinguish blockchain movement f
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 37, 44, 45, 55, 56] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The changed Hindi segments need to distinguish spending rates from counts, preserve the hypothetical upgrade question, and state the modeled fee comparison and its scope clearly.
+
+- **F19** (critical, segment 17): “लगभग 39 गुना ज़्यादा बार” can be read as an added 39-fold difference or as a comparison of raw spend counts. The English says that the spending rate for the bitcoin in the larger coins was about 39 times the rate for the bitcoin in the smallest coins.  
+  Proposed fix: बारह वर्षों में, 100 बिटकॉइन या उससे ज़्यादा वाले सिक्कों में मौजूद बिटकॉइन के खर्च होने की दर, सबसे छोटे सिक्कों में मौजूद बिटकॉइन के खर्च होने की दर की लगभग 39 गुनी थी।
+- **F20** (major, segment 17): “ये बड़े सिक्के तेज़ चले” can sound like faster transfer processing, rather than the larger coins being moved sooner.  
+  Proposed fix: फिर भी ये बड़े सिक्के छोटे सिक्कों की तुलना में जल्दी आगे भेजे गए।
+- **F21** (critical, segment 37): “कई कुंजियों का नाम लेने वाला ताला” reads like a lock that speaks the names of keys, rather than a spending condition that lists them. “चार गुना से ज़्यादा बार दिखा” can also read as a comparison of raw counts instead of how often the condition was visible within each size group.  
+  Proposed fix: 2017 से 2025 तक, मध्यम आकार के सिक्कों में खर्च करने की ऐसी शर्त, जिसमें कई कुंजियाँ दर्ज थीं, बहुत छोटे सिक्कों की तुलना में चार गुने से अधिक दर पर दिखाई दी। नए प्रकार के सिक्के में ऐसी शर्त छिपी रह सकती है।
+- **F22** (major, segment 37): “यह सुरक्षा नहीं दिखाता” is opaque about the limitation: the count does not tell readers how safe the coins were.  
+  Proposed fix: इस गिनती से सिक्कों की सुरक्षा का पता नहीं चलता।
+- **F23** (critical, segment 44): “कर देगा” turns the hypothetical “would” into a future-tense question, and “सिक्कों को ... महँगा” can sound like a rise in the price of the coins rather than in the cost of spending them. “क्वांटम अपग्रेड” also leaves a standalone reader guessing what would be upgraded and why.  
+  Proposed fix: <a href="/questions/new-signatures-small-coins/">क्या क्वांटम कंप्यूटरों से बचाव के लिए Bitcoin में बदलाव करने पर उसके छोटे सिक्कों को खर्च करना बहुत महँगा पड़ता?</a>
+- **F24** (major, segment 45): “आप किसी सिक्के को खर्च कर सकते हैं” can mean that spending is technically possible. Here the signature proves authorization to spend.  
+  Proposed fix: हस्ताक्षर साबित करता है कि आपको किसी सिक्के को खर्च करने का अधिकार है।
+- **F25** (critical, segment 45): “तय शुल्क कीमत” does not identify the fixed fee rate and can be read as a fixed total fee. “लगभग आधे” loses the implication that the share was just under half, and “शुल्क को उनमें मौजूद मूल्य से ज़्यादा” does not clearly compare the cost of spending each affected coin with that coin’s own value.  
+  Proposed fix: तय शुल्क दर वाले मॉडल में, सबसे कम जगह लेने वाले प्रस्तावित हस्ताक्षर का इस्तेमाल करने पर Bitcoin के आधे से कुछ कम सिक्कों में से हर एक को खर्च करने का शुल्क उसके अपने मूल्य से ज़्यादा पड़ता है। ये सभी सिक्के बहुत छोटे हैं।
+- **F26** (major, segment 55): The standalone question uses “फेड” without identifying the institution, and “बिटकॉइन ऊपर जाएगा” leaves the outcome implicit. The question is whether rate cuts by the U.S. central bank would raise bitcoin’s price.  
+  Proposed fix: <span>क्या अमेरिकी केंद्रीय बैंक (फेड) की ब्याज दरों में कटौती से बिटकॉइन की कीमत बढ़ेगी?</span><span class="qst qst-out-of-scope">हम इसका अध्ययन नहीं करते</span>
+- **F27** (major, segment 56): “किसी तय कीमत” conveys a fixed price but drops its role as a target. The question asks whether bitcoin will reach a price set as a target.  
+  Proposed fix: <span>क्या बिटकॉइन की कीमत इस साल पहले से तय लक्ष्य तक पहुँचेगी?</span><span class="qst qst-out-of-scope">हम इसका अध्ययन नहीं करते</span>

@@ -25,3 +25,11 @@ Only after the fixes below. The standalone description obscures when the tests a
 
 - The official Hindi titles on the linked study pages were not supplied, so I could not check whether the bracketed titles match them.
 - The two OpenTimestamps commands introduced in segment 26 were not included, so I could not check whether they were preserved.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [19, 39, 42] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yes. Segments 19, 39, and 42 are faithful enough to publish as part of the labelled Hindi translation. No critical or major fixes are needed.
+
+None.

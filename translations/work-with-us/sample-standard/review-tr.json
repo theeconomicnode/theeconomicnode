@@ -1,0 +1,497 @@
+{
+ "page": "/work-with-us/sample-standard/",
+ "lang": "tr",
+ "translation_sha256": "ea8c4779e8a595748b55b4b188136c56ebb94d54ddf498d4053d18aacdbf756f",
+ "source_sha256": "c44bb54890c461c08f01402a727533ffd22d968dda1d69cc9aaf751e212a9e64",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-28",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 76509,
+ "tokens_in": 19276,
+ "tokens_out": 11189,
+ "cost_usd": 0.0752,
+ "usage": {
+  "prompt_tokens": 19276,
+  "completion_tokens": 11189,
+  "total_tokens": 30465,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6034,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation blurs the distinction between fictional client work and real published research, sometimes describes movements of Bitcoin coins as expenditures, and changes the scope of the early-publication rule. Several chart texts also need corrections so readers can tell what was counted.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Standart örnek” makes the sample itself sound standard and omits the name of the service, “Standard investigation.” “Büyük” also drops the comparison in “bigger.”",
+   "fix": "Standart inceleme örneği: daha büyük Bitcoin coin'leri ve çoklu anahtarlı kilitler"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Kanıt, yayımladığımız kendi çalışmamızdır” omits what the published study examined: the public blockchain. The standalone description loses the source of the evidence.",
+   "fix": "Standart inceleme için örnek rapor: Bir müşteri, Bitcoin coin'lerinin (bitcoin'in ayrı parçalarının) boyutlarına göre nasıl kilitlendiğini soruyor. Rapor, herkese açık Bitcoin blokzinciri üzerine yayımladığımız kendi çalışmamıza dayanıyor."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Coin’lerinin ... kilit kullanma olasılığı” makes the coins sound like the users of the locks. The question is about how the coins are locked.",
+   "fix": "Daha büyük Bitcoin coin'lerinin çoklu anahtarlı kilitlerle kilitlenme olasılığı daha mı yüksek?"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Harcandığında” appears before the gloss in segment 8, so at first use it can be read as a purchase or payment rather than a movement on the blockchain.",
+   "fix": "Bir coin'in (bitcoin'in ayrı bir parçasının) boyutuyla, harcandığında (zincir üzerinde taşındığında; bunun bir ödeme olması gerekmez) görülen kilit arasındaki ilişkiyi ve bu ilişkinin zaman içinde nasıl değiştiğini ele alan örnek müşteri raporu."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 7,
+   "problem": "“Müşteri ve çalışma kurgusaldır” says the study is fictional. The English says the client and the engagement are fictional; the research and findings are real and come from the published study.",
+   "fix": "Müşteri de bu müşteri için yürütüldüğü varsayılan iş de kurgusaldır."
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Toplam varlıkları” and “varlıklarını” can refer to a person's or institution's assets generally. The limitation is specifically about how much bitcoin owners hold and how they secure that bitcoin.",
+   "fix": "Blokzincir, coin'lerin sahiplerini veya bu sahiplerin elindeki toplam bitcoin miktarını değil, tek tek coin'leri kaydeder. Bu nedenle rapor, coin'leri harcandıkları anda (yani zincir üzerinde taşındıklarında; bunun bir ödeme olması gerekmez) ölçer. Kişilerin veya kurumların ellerindeki bitcoin'i nasıl güvence altına aldığını ölçmez."
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Örnek bir müşteri” can mean a real customer selected as an example, or an exemplary customer. This line describes a client used for illustration.",
+   "fix": "The Economic Node tarafından temsili bir müşteri için hazırlandı · Rapor tarihi 24 Aralık 2026"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Pay ... en çok ... grubunda görüldü” can be read as saying the share or the locks were seen most often in that group, rather than that the share itself was highest. “Belirgin bir artış” also leaves out that the comparison above 1 bitcoin is about a further rise.",
+   "fix": "Coin boyutu bitcoin cinsinden ölçüldüğünde, pay 1 bitcoin'in üzerinde belirgin biçimde daha fazla artmadı. Dolar değerine göre gruplandığında ise pay, hem 2020–22'de hem 2023–25'te $10.000–$100.000 grubunda en yüksekti (rakamlar 3. bölümde)."
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Tek coin’lik harcamalar” sounds like expenditures of one coin. The comparison counts coins moved on their own, whether or not the movement was a payment.",
+   "fix": "Temel karşılaştırma: Tek başına harcanan coin'lerin ne kadarında çoklu anahtarlı kilit görüldü?"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Birkaç anahtarı adlandıran” says the lock gives names to keys. The chart title should say the lock specifies several keys, without implying that all of them must be used.",
+   "fix": "Bitcoin'de üç dönemin hepsinde, birden çok anahtarın belirtildiği kilitler orta boy coin'lerde küçük coin'lere göre daha sık görüldü"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“Birkaç anahtarı adlandıran” makes the chart sound as though it counts locks that assign names to keys, not locks that specify more than one key.",
+   "fix": "Her 100 Bitcoin coin'inden kaçında birden çok anahtarın belirtildiği bir kilit vardı? Küçük ve orta boy coin'lerin karşılaştırması"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 22,
+   "problem": "In standalone alt text, “tek başına harcanan” can suggest coins used individually to pay. Unlike readers of the report body, alt-text readers do not have the gloss that explains that spending means movement.",
+   "fix": "Tek başına harcanan (zincir üzerinde tek başına taşınan) Bitcoin coin'leri içinde çoklu anahtarlı kilit görülenlerin payını gösteren çubuk grafik."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“Anahtarı adlandıran” suggests the lock assigns names to keys. The standalone caption also leaves “tek başına harcanan” open to a payment reading.",
+   "fix": "Küçük Bitcoin coin'lerinde birden çok anahtarın belirtildiği kilitler nadiren görüldü. Bu kilitler 2017'den 2025'e kadar orta boy coin'lerde daha sık görüldü. Daha yeni bir biçim 2023–25'te bazı kilitleri gizleyebilir. Grafik kişileri veya serveti değil, 17 Aralık 2025'e kadar tek başına harcanan (zincir üzerinde tek başına taşınan) coin'leri sayıyor."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Coin’lerinin ... anahtar düzenlemeleri kullanma olasılığı” makes the coins the users of key arrangements. The client is asking how the coins are locked.",
+   "fix": "“Daha büyük Bitcoin coin'lerinin daha karmaşık anahtar düzenlemeleriyle kilitlenme olasılığı daha mı yüksek ve bu durum zaman içinde nasıl değişiyor?”"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“Tek coin’lik harcamaların payı” suggests a share of one-coin expenditures, rather than a share of coins moved on their own.",
+   "fix": "Tek başına harcanan coin'ler içinde çoklu anahtarlı kilit görülenlerin payı, coin'in boyutuna göre nasıl farklılaştı ve bir dönemden diğerine nasıl değişti?"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "In “çalışmamızla okundu (22 Aralık 2026),” the date can attach to the reading of the blockchain. In the English it dates the published study.",
+   "fix": "22 Aralık 2026'da yayımladığımız çalışmada incelediğimiz herkese açık Bitcoin blokzinciri"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Tek coin’lik harcama” defines the unit as an expenditure of one coin, rather than one coin moved on its own.",
+   "fix": "Tek başına harcanan bir coin (zincir üzerinde tek başına taşınan bir coin)"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Bu harcamalardan” makes the denominator sound like expenditures. It is the coins identified in the unit-of-analysis row.",
+   "fix": "Tek başına harcanan coin'ler içinde çoklu anahtarlı (multisig) kilit görülenlerin payı"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Birkaç anahtarı adlandıran” says the lock gives keys names. This sentence defines the measured feature: a lock that specifies several keys.",
+   "fix": "“Karmaşık anahtar düzenlemeleri” ifadesiyle, birden çok anahtarın belirtildiği kilitleri kastediyoruz."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 46,
+   "problem": "“Tek coin’lik harcamaları” suggests that the scan classified one-coin expenditures, not individually moved coins.",
+   "fix": "<strong>Herkese açık blokzinciri taradık ve tek başına harcanan coin'leri sınıflandırdık</strong>: coin boyutuna, döneme ve her birinde görülen kilide göre."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Daha yeni bir biçimle (Taproot)” can read as saying the researchers used Taproot to run the test. Taproot is a format whose effect on the measurement was considered.",
+   "fix": "<strong>Sonuçları</strong> her dönemde ve başka makul ölçüm tercihleriyle sınadık: Coin boyutunu bitcoin yerine dolar cinsinden ölçtük ve çoklu anahtarlı bir kilidi gizleyebilen daha yeni bir biçimi (Taproot) hesaba kattık."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“Orta boy coin’lerde” leaves the heading without a named currency. The glossary requires headings that use “coin” to identify Bitcoin.",
+   "fix": "Orta boy Bitcoin coin'lerinde çoklu anahtarlı kilit görülme oranı daha yüksekti"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 51,
+   "problem": "“İlk testi ... tuttu” can sound like the test itself worked. The finding is that the result met the criterion of the first test in all three periods.",
+   "fix": "Çalışmanın ilk testinde aranan koşul üç dönemin her birinde sağlandı."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“Tek coin’lik harcamaların payı” makes the table appear to report expenditure shares rather than the share of individually moved coins showing this kind of lock.",
+   "fix": "Coin boyutuna ve döneme göre: Tek başına harcanan Bitcoin coin'leri içinde çoklu anahtarlı kilit görülenlerin payı"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 58,
+   "problem": "“Harcama sayısı azdır” can be read as a small number of purchases, and “rakamları az ağırlık taşır” obscures why the small sample limits the weight of the result.",
+   "fix": "100 bitcoin veya üzeri grupta tek başına harcanan coin sayısı azdır; bu nedenle bu gruba ait rakamlara fazla ağırlık verilmemelidir."
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“Çoklu anahtarlı bir harcamayı tek anahtarlı bir harcama gibi” describes apparent types of expenditure. What Taproot can conceal is the lock pattern observed when a coin moves.",
+   "fix": "Daha yeni bir coin biçimi olan Taproot, harcanan bir coin'deki çoklu anahtarlı kilidin tek anahtarlı görünmesine yol açabilir; bu nedenle 2023–25 payları alt sınırlardır."
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 63,
+   "problem": "“Tek coin’lik harcamaların payı” can misidentify the denominator as expenditures rather than coins moved on their own.",
+   "fix": "Coin'in o günkü dolar değerine göre: Tek başına harcanan Bitcoin coin'leri içinde çoklu anahtarlı kilit görülenlerin payı"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“4,2 kat daha sık” can be read as an increase over the tiny-coin rate. The three figures are ratios to that rate, not increases added to it.",
+   "fix": "Orta boy coin'lerde çoklu anahtarlı kilit görülme oranı, küçük coin'lerdeki oranın 2017–19'da 4,2 katı (%95 aralığı 3,4 ila 5,0), 2020–22'de 5,8 katı (5,2 ila 6,3) ve 2023–25'te 23,7 katıydı (20,0 ila 28,4)."
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 74,
+   "problem": "“Çalışmanın sonucuna saymadığı” and “testi karşılamak” obscure two distinct points: the study excluded this period from its result, and the observed gap was too small to meet the test criterion.",
+   "fix": "<strong>En erken dönem.</strong> Çalışmanın sonucuna dahil etmediği 2013–16 döneminde pay, orta boy coin'lerde %12,6, küçük coin'lerde %7,9'du. Aradaki fark, testin koşulunu karşılamak için çok küçüktü."
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "“Her Taproot tek anahtarlı harcama” sounds like an expenditure, and “küçük coin’ler %18,4’e ... ulaşırdı” leaves it unclear what the percentages measure. They are hypothetical shares of coins showing a multi-key lock under the stated assumption.",
+   "fix": "2023–25'te tek başına harcanan ve Taproot biçiminde tek anahtarlı görünen her coin aslında çoklu anahtarlı bir kilit gizlemiş olsaydı, çoklu anahtarlı olarak sayılacak coin'lerin payı küçük coin'lerde %18,4'e, orta boy coin'lerde %15,9'a ulaşırdı."
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 77,
+   "problem": "“Ortaya koyamadığı” frames the section as what the evidence failed to establish on this occasion. The English states what this evidence cannot establish.",
+   "fix": "4. Bu kanıtlarla ortaya konamayacak noktalar"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 78,
+   "problem": "“Bir coin bir varlık değildir” says a coin is not an asset. The limitation is that a single coin is not the same as an owner's overall holdings.",
+   "fix": "<strong>Sahiplik ve elde tutulan toplam bitcoin miktarı.</strong> Tek bir coin, bir sahibin elindeki toplam bitcoin miktarını göstermez."
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 81,
+   "problem": "“Tüm bitcoin’in payları” drops “held.” The comparison is specifically with the total amount of bitcoin held, not an unspecified total supply.",
+   "fix": "Yalnızca harcanmış coin'ler sayıldığı için bu paylar, elde tutulan toplam bitcoin miktarı üzerinden hesaplanmış paylar değildir."
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 82,
+   "problem": "“Birçoğundan biri” does not clearly say that one key out of several is sufficient. “Taproot betiğini” also translates the protocol term “script,” which the glossary leaves unchanged.",
+   "fix": "Sınıflandırıcı, birden çok anahtardan birinin yeterli olduğu kilit düzenlerini çoklu anahtarlı sayar ve bir tür Taproot script'ini tespit edemez."
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 82,
+   "problem": "“Harcama sayısı azdır” can be read as a small number of purchases rather than a small count of individually spent coins.",
+   "fix": "100 bitcoin üzerindeki grupta tek başına harcanan coin sayısı azdır; bu nedenle bu gruba ait tek tek rakamlara fazla ağırlık verilmemelidir."
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 83,
+   "problem": "“Sonraki araştırma” suggests a specific next study. The section introduces a possible direction for further research, not a scheduled follow-up.",
+   "fix": "5. İleride yapılabilecek araştırmalar"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 84,
+   "problem": "“Birçok kişi adına coin harcayan” changes the proposed research population from services that hold coins for people to services that spend coins for them. “Bir sonraki inceleme” also suggests a particular follow-up where the English proposes only a possible inquiry.",
+   "fix": "Başka bir inceleme, gözlemlenen boyut örüntüsünün ne ölçüde borsalarla ve birçok kişi adına coin'leri elinde tutan diğer hizmetlerle ilişkili olduğunu araştırabilir."
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 87,
+   "problem": "“Orta boy pay,” “küçük pay” and “aralıklar fark olmamasının üzerinde” obscure the benchmark. The test compares group shares, the intervals must lie above the no-difference value, and the 50% threshold applies to the increase in share, not to coin size.",
+   "fix": "Orta boy coin'lerin payı küçük coin'lerin payının en az iki katı olmalı, aralıkların tamamı iki pay arasında fark olmamasına karşılık gelen değerin üzerinde kalmalı ve 1 bitcoin üzerindeki hiçbir boyut grubunun payı orta boy coin'lerin payını %50 veya daha fazla aşmamalıdır."
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 88,
+   "problem": "“Harcamalar ... blokzincirden sayıldı” suggests that the scan counted expenditures. The scan counted on-chain spends, not purchases.",
+   "fix": "<strong>Dondurulmuş tarama.</strong> 1 Ocak 2013 ile 17 Aralık 2025 arasında tek başına harcanan coin'ler, herkese açık blokzincir üzerinde dondurulmuş bir taramayla sayıldı ve altı coin boyutuna ve dört döneme göre gruplandı."
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 90,
+   "problem": "“Sağlama toplamı listesi geçti, 36 satırın 36’sı” does not clearly say that every entry passed verification. “Geçti” has no stated check to refer to.",
+   "fix": "Sağlama toplamı listesindeki 36 satırın 36'sı da kontrolden geçti; sonuç dosyasının SHA-256 değeri, çalışmanın üst verisinde kayıtlı değerle eşleşiyor."
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 93,
+   "problem": "“Bildirilen sonuçlar ... yeniden çalıştırılmasıdır” equates the reported results with the act of rerunning the analysis. The English identifies which run produced the reported results.",
+   "fix": "Bildirilen sonuçlar, çalışmanın protokoldeki rastgele başlangıç değeriyle yeniden çalıştırılması sonucunda elde edildi."
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 94,
+   "problem": "“Yayımlanmaz” can imply a general policy of not publishing daily counts. The source states that these counts were not published, and “aralıklar ... yeniden çalıştırılamaz” obscures the consequence: the intervals cannot be recalculated from the package alone.",
+   "fix": "Taramanın ürettiği gün bazındaki sayımlar yayımlanmadığı için, yalnızca paketteki bilgilerle aralıklar yeniden hesaplanamaz. Kod ve bir tam düğüm kullanılarak taramanın tamamı blokzincirden yeniden yapılabilir."
+  },
+  {
+   "id": "F43",
+   "severity": "major",
+   "segment": 96,
+   "problem": "“Veri çıktıları” can mean processed results, whereas “data extracts” are portions taken from the data. “Blokzincirin nerede yanıt veremediğini” also obscures that the report identifies the questions the blockchain cannot answer.",
+   "fix": "Müşteri raporu kod, verilerden alınan kesitler ve kaynaklarla birlikte teslim edilir. Teslimata isteğe bağlı 30 dakikalık bir görüşme de dahildir. Rapor, blokzincirin hangi sorulara yanıt veremediğini belirtir."
+  },
+  {
+   "id": "F44",
+   "severity": "critical",
+   "segment": 97,
+   "problem": "In “alıntılar veya herkese açık biçimde kullanırsa,” the public-use condition applies only to use, so even a private citation appears to trigger immediate publication. The English requires either the citation or the use to be public.",
+   "fix": "Müşteri daha erken bir tarihte sonuçtan kamuya açık biçimde alıntı yapar veya sonucu başka bir şekilde kamuya açık olarak kullanırsa, sonucu hemen yayımlarız."
+  },
+  {
+   "id": "F45",
+   "severity": "major",
+   "segment": 98,
+   "problem": "“Bir çalışmanın nasıl işlediği” can send readers looking for the research method. The link promises information on available investigation sizes and how a client engagement works.",
+   "fix": "<a href=\"/work-with-us/\">İnceleme kapsamlarına ve müşteriyle çalışma sürecinin nasıl işlediğine bakın</a>."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {
+  "F1": "fixed: title now names the service and \"daha büyük\"; shortened to keep the title limit",
+  "F2": "fixed: the description now names the public blockchain",
+  "F3": "fixed: coins are the ones being locked",
+  "F4": "fixed: gloss added at first use of \"harcandığında\"",
+  "F5": "fixed: only the client and engagement are fictional",
+  "F6": "fixed: limitation now says owners' total bitcoin",
+  "F7": "fixed: illustrative client",
+  "F8": "fixed: clarified that the share itself was highest in that group",
+  "F9": "fixed: coins moved on their own, not expenditures",
+  "F10": "fixed: chart title now says the lock specifies several keys",
+  "F11": "fixed: chart title wording",
+  "F12": "fixed: gloss added in alt text",
+  "F13": "fixed: caption wording and gloss",
+  "F14": "fixed: coins are locked, not users",
+  "F15": "fixed: coins moved on their own",
+  "F16": "fixed: the date now belongs to the published study",
+  "F17": "fixed: unit is a coin moved on its own",
+  "F18": "fixed: denominator is coins",
+  "F19": "fixed: lock specifies several keys; second sentence kept",
+  "F20": "fixed: coins, not one-coin expenditures",
+  "F21": "fixed: Taproot was considered, not used",
+  "F22": "fixed: heading names Bitcoin coins",
+  "F23": "fixed: criterion met in each period",
+  "F24": "fixed: table caption wording",
+  "F25": "fixed: count is of coins",
+  "F26": "fixed: what Taproot hides is the lock pattern",
+  "F27": "fixed: caption wording",
+  "F28": "fixed: ratios, not increases",
+  "F29": "fixed: clarified the two points",
+  "F30": "fixed: what the percentages measure",
+  "F31": "fixed: section heading",
+  "F32": "fixed: a coin is not an owner's total holding",
+  "F33": "fixed: shares are not of all bitcoin held",
+  "F34": "fixed: one-of-many made explicit; script stays unchanged per glossary",
+  "F35": "fixed: count is of coins",
+  "F36": "fixed: section heading",
+  "F37": "fixed: services hold coins; no scheduled follow-up",
+  "F38": "fixed: benchmark made explicit",
+  "F39": "fixed: scan counted coins moved on chain",
+  "F40": "fixed: every line passed",
+  "F41": "fixed: results come from the rerun",
+  "F42": "fixed: not published, intervals cannot be recalculated",
+  "F43": "fixed: data extracts; which questions",
+  "F44": "fixed: public applies to both citing and using; independence line untouched",
+  "F45": "fixed: link names sizes and client engagement"
+ },
+ "read_segments": [
+  "2e3e820e033d",
+  "c6f8f98c53f2",
+  "1075c41feaa1",
+  "dc52fbff1893",
+  "b39f55e09b8f",
+  "d2d8214064d1",
+  "cf11ae66cbdc",
+  "a2c088f4381b",
+  "2998563d0cb5",
+  "75f9fe164856",
+  "223a4a12d614",
+  "a4514489d17b",
+  "138055004941",
+  "99986ad99fdd",
+  "dd0bb2db4ce2",
+  "8318ef6c7fc2",
+  "016f72a7dea1",
+  "676d210b81b4",
+  "83097d04144c",
+  "0d64a78b2c32",
+  "820c95d9efa2",
+  "5dddd29221c4",
+  "5d0db9e13187",
+  "cde30e762269",
+  "d575fd519ba3",
+  "6a8c18cdc5a0",
+  "5a09982090bc",
+  "6adc82b4b4df",
+  "c501462d30dc",
+  "4c419f050aac",
+  "2df2337a6ec7",
+  "8bc10a8788ca",
+  "2832c37c1388",
+  "8318ef6c7fc2",
+  "756e1edaaaf4",
+  "545529762e9c",
+  "41e87f33ab2d",
+  "0204f788f51b",
+  "4a8b4d1c7cbb",
+  "82faab0314a8",
+  "6db405e833a1",
+  "cb59288d49aa",
+  "dc4c03cff027",
+  "de28cbbfa491",
+  "5eb57e48a591",
+  "ddea4d5c627c",
+  "1bba92b669c8",
+  "aeaa1441e8d1",
+  "39d97db3e67b",
+  "492ced5aa69d",
+  "c9aa86848a15",
+  "275a8a08a560",
+  "279a18f72d49",
+  "bfef7744de12",
+  "c7d4ba92680c",
+  "a89c952d3702",
+  "bd77779795df",
+  "c331e6c9e16d",
+  "28d17437c7a0",
+  "6534326ff7d2",
+  "bbc16a55b4a5",
+  "b683024b58f2",
+  "4391efd6b132",
+  "f6981c878deb",
+  "c3ed528cc55b",
+  "71739e747de2",
+  "471d38c7070e",
+  "93d01c13ab10",
+  "b2296f317966",
+  "a56284ff5c1b",
+  "392ebda41758",
+  "912a9be70735",
+  "85dbfc29e07a",
+  "c8cf685d822b",
+  "8dd257fc37b4",
+  "b2e6e7c2f020",
+  "8db963e76d4c",
+  "c425cb506b23",
+  "cf70de46c474",
+  "6bffc8ec1cba",
+  "24f3677b194e",
+  "a7ca0334112c",
+  "df1b9e8aff92",
+  "e638ddf32fd4",
+  "13a07375cab4",
+  "8e669c2d7fe5",
+  "3cd341ebb8fa",
+  "b4b0bb35357e",
+  "be9d3f7e53b0",
+  "c838015995b2",
+  "5f0dd3e3140f",
+  "14a35de121d8",
+  "8b5cd6d4f6f4",
+  "f3411458481a",
+  "4ea23ef01047",
+  "a11cf9429cb4",
+  "09c14b465bc2",
+  "816bfc2578c7"
+ ]
+}

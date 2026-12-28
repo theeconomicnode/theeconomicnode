@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "pt-BR",
- "translation_sha256": "363526259988da81a7ace202a2818b4c4bcddb165c76f8a183fffb237493d7aa",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "7bea3007f20ff876440a95b6ec9aff38902b821059af451ba3d0813f81708f3e",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -78,6 +78,54 @@
    "segment": 12,
    "problem": "“Estes dados não mostram o que um grupo fez” says what the data do not show, rather than what they cannot show. It also fails to make clear that the limitation applies to any individual group.",
    "fix": "Esses dados não permitem determinar o que fez nenhum grupo em particular."
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "In “não achamos, em média, desaceleração”, “em média” can modify the act of finding. The English says that the average slowdown across the 235 periods was not large enough to matter.",
+   "fix": "O Bitcoin ajusta a dificuldade de encontrar blocos a cada duas semanas. Em 235 desses períodos, não encontramos uma desaceleração média na produção de blocos grande o bastante para ser relevante.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Análises de uma única pergunta sobre a blockchain pública do Bitcoin” makes the blockchain sound like the subject of the question rather than the source of the data used to investigate it.",
+   "fix": "Fazemos análises com dados da blockchain pública do Bitcoin, cada uma voltada a uma única pergunta.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 14,
+   "problem": "In “entregue com uma nota curta sobre o método, os dados e o código”, “entregue” appears to modify “método”, and the data and code can read as topics covered by the note rather than separate deliverables. The fixed term for the note is “nota metodológica”.",
+   "fix": "Uma análise focada trata de uma única pergunta e usa um único método, que é explicitado. A análise é entregue com uma breve nota metodológica, além dos dados e do código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Veja os tamanhos” does not tell readers that the link leads to different scopes of commissioned analysis; “tamanhos” reads like a reference to physical sizes.",
+   "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“A desaceleração média não foi grande o bastante” takes an average slowdown as given. The English reports that the study found no slowdown large enough to matter on average.",
+   "fix": "Em 235 períodos de ajuste, não encontramos uma desaceleração média grande o bastante para ser relevante.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Foi marcado com cerca de 74 segundos a mais” can be read as an extra duration rather than a later recorded time. The 74 seconds refer to how much later the block’s timestamp was than expected, not to how much longer the block took to find.",
+   "fix": "Em média, na metade testada, o carimbo de tempo do último bloco de um período indicou um horário cerca de 74 segundos mais tarde do que o esperado.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -90,7 +138,13 @@
   "F4": "rejected: \"foi marcado com cerca de 74 segundos a mais do que o esperado\" mirrors \"was stamped about 74 seconds later than expected\"; 74 and 600 seconds match.",
   "F5": "rejected: \"não consegue excluir\" keeps \"cannot rule out\" (the hedge) and \"o tamanho que definimos de antemão\" renders \"the size we set in advance\"; meaning preserved.",
   "F6": "rejected: \"olha todos os mineradores juntos\" mirrors \"looks at all miners together\" and the next clause says a group could still have changed things. Wording preference.",
-  "F7": "rejected: \"estes dados não mostram o que um grupo fez\" mirrors the English, which has \"cannot show\" in the same sentence's modal context; the limit is kept. Wording preference."
+  "F7": "rejected: \"estes dados não mostram o que um grupo fez\" mirrors the English, which has \"cannot show\" in the same sentence's modal context; the limit is kept. Wording preference.",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: segment 2 now says \"não encontramos, em média, uma desaceleração grande o bastante para importar\", so it reports that the study found none and does not take an average slowdown as given.",
+  "F13": "fixed: segment 8 now says the block's timestamp \"indicava um horário cerca de 74 segundos mais tarde do que o esperado\", a later recorded time and not a longer time to find the block."
  },
  "carried_over": [
   {
@@ -100,7 +154,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "fdae80578c9733581d01b19cd7c26095ed0514fbbcc42157e6bf03bb59358692",
@@ -109,7 +164,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "9feef933478b745b5f52b0c39b4f075ba9407d31bd125e339d289a82dd5e4472",
@@ -120,7 +176,81 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "363526259988da81a7ace202a2818b4c4bcddb165c76f8a183fffb237493d7aa",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "d43a2d60f30c",
+  "8c9b8dc86f65",
+  "07674c4c87b2",
+  "1fb6a6a6adeb",
+  "819d490d5c13",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "e9d4baaba873",
+  "4ef529c93f7d",
+  "7d14eb7cded7",
+  "645a29a2ee0b",
+  "4371d10b3226",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "33852dea9fa0",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11822,
+   "tokens_out": 1458,
+   "cost_usd": 0.0191,
+   "verdict": "Only after the fixes below. The description needs to make clear what was averaged, and the service text needs to distinguish the data source, the deliverables, and the available scopes.",
+   "findings": [
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11938,
+   "tokens_out": 1183,
+   "cost_usd": 0.0179,
+   "verdict": "Only after the fixes below. The description presupposes an average slowdown, and the body does not clearly identify the 74 seconds as a difference between the recorded and expected timestamps.",
+   "findings": [
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

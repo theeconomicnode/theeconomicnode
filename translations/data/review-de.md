@@ -109,3 +109,54 @@ Only after the fixes below. The translation obscures several comparisons and mea
 - The destination study pages were not supplied. The linked-title fixes retain the exact English link text provided here; any difference between that text and the official destination titles could not be checked.
 - The exact destination heading for “Validation” in segment 177 was not supplied.
 - The English in segment 200 does not settle whether fee conditions change when coins move or affect when coins move.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 4, 5, 6, 7, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 71, 93, 95, 126, 129, 130, 131, 150, 151, 153, 154, 155, 168, 172, 174, 178, 180, 182, 184, 185, 187, 188, 190, 210, 211, 213, 214, 226, 228, 230, 240, 249, 251, 253, 263, 266, 267, 268, 299, 300] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The German title in segment 187 omits the study period, segment 210 blurs the distinction between a bitcoin amount and a coin count, and segment 263 commits to a causal reading that the English does not unambiguously support.
+
+- **F48** (major, segment 2): “Kurse in Wirtschaft” can mean business courses rather than economics courses. “Je mit Frage, erklärten Spalten” also loses the promise that each dataset comes with its own question and an explanation of every column.  
+  Proposed fix: Kostenlose CC0-Datensätze zur Ökonomie von Bitcoin für Lehrveranstaltungen in Volkswirtschaftslehre und Statistik, jeweils mit der zugehörigen Fragestellung, einer Erläuterung zu jeder Spalte sowie Python- und R-Code.
+- **F49** (major, segment 9): The link gives only “Würden neue Bitcoin-Signaturen mehr kosten, als winzige Coins enthalten?” It drops the required English title and leaves “Coins” without identifying them as separate pieces of bitcoin.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold? [Würden neue Bitcoin-Signaturen mehr kosten, als in sehr kleinen Bitcoin-Coins (einzelnen Stücken Bitcoin) steckt?]</a>
+- **F50** (major, segment 11): “Jeweils bewertet mit einer festen Gebühr” can be read as valuing an entire output type or band, rather than assigning each coin the fixed cost of one additional input. The final “Band” no longer identifies the grouping as a value band.  
+  Proposed fix: <strong>Was gemessen wird.</strong> Coins (noch nicht ausgegebene Transaktions-Outputs) nach Output-Typ und Wertband, wobei für jeden Coin eine feste Gebühr für einen zusätzlichen Input angesetzt wird; erfasste Output-Beträge nach Form und Wertband
+- **F51** (major, segment 69): “Alte Coins auf neue Signaturen umzustellen” can suggest changing the signatures in place. The question is about transferring the coins and measuring the one-time cost per coin, not necessarily making a separate transaction for each coin.  
+  Proposed fix: Wie hoch wären die einmaligen Kosten pro Coin, wenn alte Bitcoin-Coins so übertragen würden, dass sie anschließend durch neue Signaturen gesichert wären?
+- **F52** (major, segment 71): “Kleine Coins tragen weit mehr Gebühren als Wert” reads as a comparison of absolute amounts: the fees exceed what the coins are worth. The linked study compares the share of fees assigned to small coins with their share of the value moved.  
+  Proposed fix: <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value [Auf kleine Bitcoin-Coins entfällt ein weit größerer Anteil an den Gebühren als am Gesamtwert der bewegten Bitcoin-Coins]</a>
+- **F53** (major, segment 95): “Größere Bitcoin-Coins” leaves the relevant size unclear, and “Sperren” in isolation can suggest that the coins have been frozen. The question asks whether coins of higher value are secured with more keys, not whether more keys are required to spend them.  
+  Proposed fix: <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Do bigger Bitcoin coins have locks with more keys? [Sind Bitcoin-Coins mit höherem Wert mit mehr Schlüsseln gesichert?]</a>
+- **F54** (major, segment 129): “Bitcoins Miner könnten gemeinsam bremsen” drops the object of “slow it down.” In the German title, readers are left to guess what the miners might slow down.  
+  Proposed fix: <a href="/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/">Bitcoin&#x27;s miners could slow it down together. Did they? [Die Miner könnten das Bitcoin-Netzwerk gemeinsam verlangsamen. Haben sie das getan?]</a>
+- **F55** (major, segment 150): “Legen … ihre Blöcke oder Zeitstempel … anders” does not clearly say that the question is about the timing of blocks or the setting of their timestamps. “Zurücksetzen” also suggests a return to a default rather than the recurring adjustment of mining difficulty.  
+  Proposed fix: Gehen einzelne Mining-Pools rund um die zweiwöchentliche Anpassung der Mining-Schwierigkeit beim Timing ihrer Blöcke oder beim Setzen der Zeitstempel unterschiedlich vor, ohne dass dies im Durchschnitt für das gesamte Netzwerk sichtbar wird?
+- **F56** (major, segment 155): “Perzentile über das Blockgewicht berechnet” can be read as percentiles of block weight. The percentiles are of fee rates within each block, with transactions weighted by their contribution to block weight.  
+  Proposed fix: sats je virtuellem Byte; für die Perzentile werden die Transaktionen nach ihrem Anteil am Blockgewicht gewichtet; die Coinbase-Transaktion bleibt dabei unberücksichtigt
+- **F57** (critical, segment 187): The bracketed German title omits “In 2014–25.” A reader using only the German gets the finding without its study period. In the standalone title, bare “ausgegeben” can also be mistaken for spending on purchases.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately [2014–25 wurden große Bitcoin-Coins häufiger ausgegeben (auf der Blockchain weiterbewegt) als kleine; zuletzt war der Unterschied geringer]</a>
+- **F58** (critical, segment 210): “Die Menge in Coins” can be read as the number of coins. The quantity that grew was the total bitcoin amount contained in coins in the stated value range.  
+  Proposed fix: Warum wuchs der gesamte Bitcoin-Betrag, der auf Coins im Wert von 0,001 bis 1 BTC entfiel, zwischen 2016 und 2025 so stark?
+- **F59** (major, segment 211): “Schneller bewegt” can mean the transfers themselves took less time to complete. The question is whether the smallest coins turned over faster, not whether their transactions were processed faster.  
+  Proposed fix: Hat sich der Umschlag bei den kleinsten Bitcoin-Coins nach 2022 beschleunigt, weil die Gebührenlage es zuließ, sie auszugeben, oder lag es daran, wie diese Coins erzeugt wurden?
+- **F60** (major, segment 213): In the standalone German title, “Wird Bitcoin mehr oder weniger ausgegeben” can be read as asking about purchases. Here “spent” includes movements on the blockchain that were not payments.  
+  Proposed fix: <a href="/research/small-bitcoin-coins-are-spent-more-often/">Is bitcoin spent more or less than it used to be? [Wird heute mehr oder weniger Bitcoin ausgegeben (auf der Blockchain weiterbewegt) als früher?]</a>
+- **F61** (major, segment 214): “Für ihr Alter häufiger” can sound like a comparison with what is normal for coins of that age. The point is that small coins were spent more often when age is taken into account.  
+  Proposed fix: Warum werden kleine Coins dann auch unter Berücksichtigung ihres Alters häufiger ausgegeben?
+- **F62** (critical, segment 240): “Die 2009 erfolgten Vorgänge, bei denen Outputs ausgegeben wurden” can mean that whole transactions were deducted. The correction deducts the spends, not every activity in the transactions that spent those outputs.  
+  Proposed fix: <b>Wie sich diese Datei unterscheidet:</b> Dasselbe Aggregat aus denselben Dateien mit den Daten je Klasse, jedoch nach Abzug der im Jahr 2009 ausgegebenen Outputs.
+- **F63** (critical, segment 263): “Beeinflussen die Gebührenbedingungen, wann diese Coins bewegt werden?” commits to fees affecting the timing of coin movements. The more direct reading of “do fee conditions change when they move?” asks whether fee conditions change at the time of those movements, without assigning a causal direction.  
+  Proposed fix: Welche Arten von Transaktionen geben kleine Coins öfter aus als früher, und ändert sich die Gebührenlage, wenn diese Coins bewegt werden?
+- **F64** (major, segment 267): “Sahen kleine Beträge … in Dollar bepreist aus, wie 20,00 $, oder in Bitcoin?” makes the contrast hard to parse: the dollar example interrupts the comparison, and “oder in Bitcoin” is left hanging. The question is what the amounts looked like, not how their prices were actually set.  
+  Proposed fix: <strong>Die Frage.</strong> Was legten die kleinen Beträge im Jahr 2025 nahe: eine Preisfestsetzung in US-Dollar, etwa auf 20,00 $, oder in Bitcoin?
+- **F65** (major, segment 268): “Keine Coinbase-Outputs” can be mistaken for an exclusion of outputs associated with the Coinbase exchange; the filter excludes outputs from the block’s coinbase transaction. “Um den Zufall bereinigt” also leaves unclear that the expected chance share is deducted.  
+  Proposed fix: <strong>Was gemessen wird.</strong> Transaktions-Outputs ab 1.000 sats (ohne OP_RETURN-Outputs und ohne Outputs aus Coinbase-Transaktionen); Anteil der Outputs mit rundem Dollarbetrag abzüglich des allein durch Zufall zu erwartenden Anteils; Anteil der Outputs, deren Wert ein Vielfaches von 10.000 oder 1.000 sats ist
+
+## Minimal-diff review, 2026-12-28
+
+Segments [70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 70 is faithful enough to publish as a labelled translation.
+
+None.

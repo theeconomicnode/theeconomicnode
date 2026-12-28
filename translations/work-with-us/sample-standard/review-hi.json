@@ -1,0 +1,475 @@
+{
+ "page": "/work-with-us/sample-standard/",
+ "lang": "hi",
+ "translation_sha256": "788eaa68611a99086531ffc29bb95efc4e471991d7c4ea31c4955a2491c58126",
+ "source_sha256": "c44bb54890c461c08f01402a727533ffd22d968dda1d69cc9aaf751e212a9e64",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-28",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 91373,
+ "tokens_in": 19379,
+ "tokens_out": 10957,
+ "cost_usd": 0.0742,
+ "usage": {
+  "prompt_tokens": 19379,
+  "completion_tokens": 10957,
+  "total_tokens": 30336,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6307,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The Hindi needs to distinguish the coins counted from financial expenditure, preserve the limits on what the observed locks establish, and clarify the test outcomes and sample split. The chart text also needs to make clear that the study observed which keys were listed, not which keys signed.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“मानक जाँच नमूना” is a difficult noun stack, and “बहु-कुंजी लॉक” leaves the main subject of the standalone title in technical shorthand.",
+   "fix": "मानक जाँच का नमूना: बड़े बिटकॉइन सिक्के और कई कुंजियों वाले लॉक"
+  },
+  {
+   "id": "F2",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“प्रमाण … हमारा प्रकाशित अध्ययन है” can present the published study as proof rather than as the source of the evidence.",
+   "fix": "इस रिपोर्ट में इस्तेमाल किया गया साक्ष्य सार्वजनिक ब्लॉकचेन पर किए गए हमारे अपने प्रकाशित अध्ययन से आता है।"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 3,
+   "problem": "“कमीशन शोध” does not clearly convey that a client commissioned the work; it can read as research about a commission or commission payments.",
+   "fix": "The Economic Node · ग्राहक के अनुरोध पर किया गया शोध"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 6,
+   "problem": "The gloss for “खर्च होने” relies on “चेन,” which is not explained at its first use. A new reader needs that gloss to distinguish movement on the blockchain from payment.",
+   "fix": "खर्च होने (यानी चेन या ब्लॉकचेन पर आगे भेजे जाने; ज़रूरी नहीं कि यह भुगतान हो)"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“कुल होल्डिंग” and “अपनी होल्डिंग” obscure a central scope distinction: the record shows individual coins, not each owner's total bitcoin or how those holdings are secured.",
+   "fix": "ब्लॉकचेन अलग-अलग सिक्कों को दर्ज करता है। वह यह दर्ज नहीं करता कि उनके मालिक कौन हैं या किसके पास कुल कितना बिटकॉइन है। इसलिए इस रिपोर्ट में सिक्कों को उनके खर्च होने पर मापा गया है; यह नहीं देखा गया है कि लोग या संस्थान अपने पास मौजूद बिटकॉइन को कैसे सुरक्षित रखते हैं।"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“जाँच के आकार” suggests physical dimensions rather than the available scopes of commissioned work.",
+   "fix": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">मूल अध्ययन पढ़ें</a> · <a href=\"/work-with-us/#sizes\">जाँच के दायरे के विकल्प देखें</a>"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“अकेले खर्च हुए सिक्कों में … दिखाने वालों” does not clearly identify the denominator: coins spent in transactions in which no other coin was spent.",
+   "fix": "मुख्य तुलना: जिन लेनदेनों में सिर्फ़ एक सिक्का खर्च हुआ, उनमें खर्च हुए सिक्कों में से कितने प्रतिशत पर बहु-कुंजी लॉक दिखा। बहुत छोटे सिक्के 0.01 बिटकॉइन से कम के हैं; मध्यम आकार के सिक्के 0.1 से 1 बिटकॉइन के हैं।"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“अंकों में” can read as scores or unspecified points in a table label. The gap is in percentage points.",
+   "fix": "अंतर, प्रतिशत अंकों में"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“कई कुंजियों वाला लॉक” loses “naming”: the chart title should identify the keys listed in the lock, not imply that several keys actually signed.",
+   "fix": "बिटकॉइन पर तीनों अवधियों में कई कुंजियाँ दर्ज करने वाले लॉक बहुत छोटे सिक्कों की तुलना में मध्यम आकार के सिक्कों पर अधिक बार दिखे"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“कई कुंजियों वाला लॉक था” omits that the several keys were named in the lock, which is what the chart counts.",
+   "fix": "हर 100 सिक्कों में कितनों के लॉक में कई कुंजियाँ दर्ज थीं: बहुत छोटे और मध्यम आकार के सिक्कों की तुलना"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 22,
+   "problem": "The standalone alt text opens with “अकेले खर्च हुए … बहु-कुंजी लॉक दिखाने वालों,” which leaves both the one-coin transaction restriction and the lock feature unclear without the article.",
+   "fix": "बार चार्ट दिखाता है कि जिन लेनदेनों में सिर्फ़ एक बिटकॉइन सिक्का खर्च हुआ, उनमें खर्च हुए सिक्कों में से कितने प्रतिशत पर ऐसा लॉक दिखा जिसमें कई कुंजियाँ दर्ज थीं।"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“कई कुंजियों वाला” drops that the keys were listed in the lock, and the standalone fragment “अकेले खर्च हुए सिक्के” does not clearly say that only one coin was spent per included transaction.",
+   "fix": "बहुत छोटे बिटकॉइन सिक्कों पर ऐसा लॉक कम ही दिखा जिसमें कई कुंजियाँ दर्ज थीं। मध्यम आकार के सिक्कों पर ऐसा लॉक 2017 से 2025 तक अधिक बार दिखा। 2023–25 में एक नया प्रारूप कुछ लॉक छिपा सकता है। यह सिक्कों की गिनती है, लोगों या संपत्ति की नहीं। गिनती में 17 दिसंबर 2025 तक सिर्फ़ वे सिक्के शामिल हैं जो ऐसे लेनदेनों में खर्च हुए जिनमें एक ही सिक्का खर्च हुआ।"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“अकेले खर्च हुए सिक्कों में … दिखाने वालों” leaves the transaction-level restriction implicit in the question that defines the study's scope.",
+   "fix": "जिन लेनदेनों में सिर्फ़ एक सिक्का खर्च हुआ, उनमें खर्च हुए सिक्कों में बहु-कुंजी लॉक दिखने की हिस्सेदारी सिक्के के आकार के हिसाब से कितनी अलग थी, और एक अवधि से अगली अवधि में कैसे बदली?"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“प्रमाण” can label the material as proof, whereas this heading identifies the evidence used.",
+   "fix": "साक्ष्य"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“अकेले खर्च हुआ एक सिक्का (एकल-सिक्का खर्च)” can be read as an expense of one coin. This label needs to define the unit as a coin spent in a transaction in which no other coin was spent.",
+   "fix": "ऐसे लेनदेन में खर्च हुआ एक सिक्का जिसमें कोई दूसरा सिक्का खर्च नहीं हुआ (एकल-सिक्का खर्च)"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“उन खर्चों की हिस्सेदारी” can be read as a share of expenditure rather than the proportion of the qualifying observations that showed the lock.",
+   "fix": "इन सिक्कों में से उन सिक्कों की हिस्सेदारी जिन पर बहु-कुंजी (मल्टीसिग) लॉक दिखा"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“हम ‘सुरक्षित’ को … निर्णय नहीं मानते” uses a word meaning safe for “secured,” blurring the distinction between applying a lock and judging how safe it is.",
+   "fix": "यहाँ “लॉक से सुरक्षित किए जाने” का मतलब यह नहीं है कि हमने आँका कि लॉक कितना सुरक्षित है।"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 48,
+   "problem": "“सीमाएँ” can mean limitations. The appendix reference here is to the thresholds used in the analysis.",
+   "fix": "स्कैन, तय सीमा-मान और जाँचें <a href=\"#s-appendix\">तकनीकी परिशिष्ट</a> में हैं।"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“बहु-कुंजी-लॉक की हिस्सेदारी” can be understood as a share of locks, rather than the share of coins showing that kind of lock.",
+   "fix": "मध्यम आकार के सिक्कों में बहु-कुंजी लॉक दिखने की हिस्सेदारी अधिक थी"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“पहला परीक्षण … सही निकला” says that the test itself proved correct. The finding is that the result met the first test's criterion in each period.",
+   "fix": "अध्ययन के पहले परीक्षण की कसौटी तीनों अवधियों में से हर एक में पूरी हुई।"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 58,
+   "problem": "“स्पष्ट रूप से जारी नहीं रहा” can mean that the pattern clearly stopped. The English says the evidence did not show a clear continuation.",
+   "fix": "1 बिटकॉइन से ऊपर यह पैटर्न जारी रहने का कोई स्पष्ट संकेत नहीं मिला।"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 58,
+   "problem": "“खर्च कम हैं” can mean that little was spent. The limitation is a small number of observations, not a low amount of expenditure.",
+   "fix": "100 बिटकॉइन या अधिक वाले समूह में खर्च हुए सिक्कों की संख्या कम है, इसलिए उसके आँकड़ों का वज़न कम है।"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“बहु-कुंजी खर्च को एक-कुंजी खर्च जैसा” can read as two kinds of expenditure. The point is that the lock on a spent coin can appear to list one key when it is actually a multi-key lock.",
+   "fix": "Taproot एक नया सिक्का प्रारूप है। इसमें बहु-कुंजी लॉक वाला सिक्का खर्च होने पर एक-कुंजी लॉक वाला दिख सकता है। इसलिए 2023–25 की हिस्सेदारियाँ निचली सीमाएँ हैं।"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“4.2 गुना अधिक” can be read as an increment over the tiny-coin rate. The reported figures are ratios to that rate, not increments.",
+   "fix": "2017–19 में मध्यम आकार के सिक्कों में बहु-कुंजी लॉक दिखने की दर बहुत छोटे सिक्कों की दर की 4.2 गुनी थी (95% अंतराल 3.4 से 5.0), 2020–22 में 5.8 गुनी (5.2 से 6.3) और 2023–25 में 23.7 गुनी (20.0 से 28.4)।"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 72,
+   "problem": "“इसलिए बड़ा है कि” drops “only,” which explicitly attributes the large ratio to the fall in the tiny-coin share.",
+   "fix": "2023–25 का अनुपात सिर्फ़ इसलिए बड़ा है कि बहुत छोटे सिक्कों में बहु-कुंजी लॉक दिखने की हिस्सेदारी घटकर 0.5% रह गई।"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 74,
+   "problem": "“परीक्षण पूरा करने के लिए” suggests the test could not be completed. It was the gap that was too small to meet the test criterion.",
+   "fix": "यह अंतर परीक्षण की कसौटी पर खरा उतरने के लिए बहुत छोटा था।"
+  },
+  {
+   "id": "F27",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "“बहुत छोटे सिक्के 18.4% और मध्यम आकार के सिक्के 15.9% तक पहुँचते” does not identify what the percentages measure. They are the hypothetical multi-key shares within the two groups.",
+   "fix": "अगर 2023–25 में खर्च हुए हर ऐसे Taproot सिक्के में बहु-कुंजी लॉक छिपा होता जिसका लॉक एक-कुंजी वाला दिखा, तो बहु-कुंजी लॉक वाले सिक्कों की हिस्सेदारी बहुत छोटे सिक्कों में 18.4% और मध्यम आकार के सिक्कों में 15.9% होती।"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 76,
+   "problem": "“नतीजा असली बदलाव नहीं, मापन की सीमा को दर्शा सकता है” can be read as ruling out a real change. The English offers a measurement limit as a possible explanation, without ruling out a real change.",
+   "fix": "इसलिए संभव है कि 2023–25 का नतीजा किसी वास्तविक बदलाव की जगह मापन की सीमा को दर्शाता हो।"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 77,
+   "problem": "“यह प्रमाण” can mean “this proof.” The heading concerns the limits of the available evidence, not of a proof.",
+   "fix": "4. इस साक्ष्य से क्या स्थापित नहीं किया जा सकता"
+  },
+  {
+   "id": "F30",
+   "severity": "major",
+   "segment": 78,
+   "problem": "“सिक्का होल्डिंग नहीं है” buries the main limitation in an unexplained loanword: one recorded coin does not represent an owner's holdings.",
+   "fix": "<strong>स्वामित्व और मालिक के पास मौजूद कुल बिटकॉइन।</strong> एक सिक्का किसी मालिक के पास मौजूद कुल बिटकॉइन के बराबर नहीं माना जा सकता। एक मालिक के पास कई सिक्के हो सकते हैं, और कोई एक्सचेंज या वॉलेट सेवा कई लोगों की ओर से सिक्के खर्च कर सकती है।"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 79,
+   "problem": "“पैटर्न बना सकते थे” can describe a past capability. The English offers a possible explanation for the observed pattern.",
+   "fix": "सेवाओं और वॉलेट सॉफ़्टवेयर से यह पैटर्न बन सकता है, भले ही किसी ने बड़ी राशियों के लिए ज़्यादा सख़्त लॉक न चुने हों।"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 82,
+   "problem": "“खर्च कम हैं” can mean that expenditure was low. The figures carry little weight because the group contains few observed spends.",
+   "fix": "100 बिटकॉइन से ऊपर के समूह में खर्च हुए सिक्कों की संख्या कम है, इसलिए उसके अलग-अलग आँकड़ों का वज़न कम है।"
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 82,
+   "problem": "“बाक़ी 100 में से 99” can be read as 99 drawn from a separate set of 100 remaining observations. The tests used the 99 left out of each original 100.",
+   "fix": "इसके बाद पुष्टिकारी परीक्षण हर 100 में से शेष 99 पर चलाए गए।"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 84,
+   "problem": "“ऐसा प्रमाण चाहिए” can make the requirement sound like proof. The proposed research needs evidence that can distinguish service-controlled coins from other coins.",
+   "fix": "इसके लिए ऐसा साक्ष्य चाहिए जिससे सेवाओं के नियंत्रण वाले सिक्कों को अन्य सिक्कों से अलग पहचाना जा सके। केवल ब्लॉकचेन से ऐसा साक्ष्य भरोसेमंद ढंग से नहीं मिल सकता।"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 87,
+   "problem": "“बहुत छोटी हिस्सेदारी” can mean a small share rather than the share for tiny coins. The wording also leaves unclear that the 50% comparison is between shares, not coin sizes.",
+   "fix": "मध्यम आकार के सिक्कों की हिस्सेदारी बहुत छोटे सिक्कों की हिस्सेदारी की कम से कम दोगुनी होनी चाहिए, अंतराल बराबरी दर्शाने वाले मान से पूरी तरह ऊपर होने चाहिए, और 1 बिटकॉइन से ऊपर के किसी भी आकार-समूह की हिस्सेदारी मध्यम आकार के सिक्कों की हिस्सेदारी से 50% या अधिक ऊँची नहीं होनी चाहिए।"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 88,
+   "problem": "“खर्चों को … गिना गया” can read as counting expenses. The scan counted spent coins and grouped those observations by coin size and period.",
+   "fix": "<strong>फ़्रीज़ किया गया स्कैन।</strong> 1 जनवरी 2013 से 17 दिसंबर 2025 तक खर्च हुए सिक्कों की गिनती सार्वजनिक ब्लॉकचेन के एक फ़्रीज़ किए गए स्कैन से की गई। उन्हें सिक्के के आकार के छह समूहों और चार अवधियों में बाँटा गया।"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 89,
+   "problem": "“अलग रखे गए 100 में से 99” can imply that 100 were held out and 99 of those were tested. The held-out portion was itself 99 in 100.",
+   "fix": "परीक्षण अन्वेषण के लिए इस्तेमाल न किए गए हिस्से पर चलाए गए, यानी हर 100 में से बाकी 99 पर।"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 89,
+   "problem": "“दोनों नतीजे एक समान बताए गए” can say that the two outcomes were the same. The English says they were reported in the same manner.",
+   "fix": "दोनों नतीजों को एक ही तरीके से रिपोर्ट किया गया।"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 93,
+   "problem": "“रिपोर्ट किए गए नतीजे … दोबारा चलाया गया रन हैं” equates the results with the run instead of saying that the reported results came from the rerun.",
+   "fix": "रिपोर्ट में वे नतीजे दिए गए हैं जो अध्ययन का विश्लेषण प्रोटोकॉल के अपने रैंडम सीड के साथ दोबारा चलाने पर मिले।"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 94,
+   "problem": "“अंतराल … दोबारा नहीं चलाए जा सकते” obscures the reproducibility limitation: the intervals cannot be recalculated from the package alone.",
+   "fix": "स्कैन से मिली हर दिन की गिनती प्रकाशित नहीं की गई है, इसलिए केवल इस पैकेज से अंतरालों की दोबारा गणना नहीं की जा सकती।"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 97,
+   "problem": "“कमीशन शोध” does not clearly say that the client commissioned the work, and “क्लाइंट … निश्चित फीस पर” does not state plainly that the client paid the fixed fee.",
+   "fix": "ग्राहक के अनुरोध पर सार्वजनिक रूप से उपलब्ध डेटा से किया गया शोध, जिसमें सार्वजनिक ब्लॉकचेन का डेटा भी शामिल है, रिपोर्ट सौंपने के छह महीने बाद प्रकाशित किया जाता है, चाहे नतीजा कुछ भी हो। ग्राहक का नाम कभी प्रकाशित नहीं किया जाता। यदि ग्राहक इससे पहले सार्वजनिक रूप से नतीजे का हवाला देता है या उसका उपयोग करता है, तो हम नतीजा तुरंत प्रकाशित करते हैं। भुगतान किसने किया: ग्राहक ने वह तय शुल्क दिया जिस पर काम शुरू होने से पहले लिखित सहमति हुई थी। ग्राहक क्या नहीं कर सकता था: हमारे काम करने का तरीका चुनना, हमारे निष्कर्ष बदलना या हमें उन्हें प्रकाशित करने से रोकना।"
+  },
+  {
+   "id": "F42",
+   "severity": "major",
+   "segment": 98,
+   "problem": "“आकार और काम कैसे चलता है” does not tell readers that the link explains the available investigation scopes and how a client engagement works.",
+   "fix": "यह निवेश, कानूनी, लेखा या सुरक्षा संबंधी सलाह नहीं है। <a href=\"/work-with-us/\">जाँच के दायरे के विकल्प और ग्राहक के साथ काम करने की प्रक्रिया देखें</a>।"
+  }
+ ],
+ "could_not_verify": [
+  "The linked Work With Us page was not supplied, so its exact Hindi labels for the investigation options could not be checked."
+ ],
+ "responses": {
+  "F1": "rejected: the longer title would break the 40-character title limit; \"बहु-कुंजी लॉक\" is defined in the body",
+  "F2": "fixed: साक्ष्य replaces प्रमाण for \"evidence\"",
+  "F3": "rejected: \"कमीशन शोध\" is the site-wide term for commissioned research on every Work With Us page; wording preference",
+  "F4": "rejected: the gloss is already in the sentence (\"चेन पर आगे भेजे जाने, ज़रूरी नहीं कि भुगतान\"); the English has no gloss, so more words go beyond it",
+  "F5": "rejected: meaning preserved; \"कुल होल्डिंग\" follows the English \"total holdings\" and the next section explains a coin is not a holding",
+  "F6": "rejected: \"आकार\" follows the English \"sizes\" and the Work With Us section name used on every sample page",
+  "F7": "rejected: follows the English \"single-coin spends\"; the term is defined in the page body (एकल-सिक्का खर्च); wording preference",
+  "F8": "fixed: अंतर, प्रतिशत अंकों में",
+  "F9": "fixed: कई कुंजियाँ नामित करने वाला लॉक, as in the body",
+  "F10": "fixed: लॉक में कई कुंजियाँ नामित थीं",
+  "F11": "rejected: follows the English alt text; \"अकेले खर्च हुए\" is the page-wide rendering of \"spent on their own\" and the lock is named in the same sentence",
+  "F12": "rejected: follows the English \"Coins spent on their own\"; a longer sentence is not in the source",
+  "F13": "rejected: follows the English \"single-coin spends\", defined in the body; wording preference",
+  "F14": "fixed: साक्ष्य",
+  "F15": "rejected: the label follows the English \"A coin spent on its own (a single-coin spend)\"; wording preference",
+  "F16": "rejected: follows the English \"Share of those spends\"; wording preference",
+  "F17": "rejected: meaning preserved; the Hindi follows the English \"We do not read secured as a judgement of how safe a lock is\"",
+  "F18": "fixed: तय सीमा-मान",
+  "F19": "fixed: दिखने वाले सिक्कों की हिस्सेदारी",
+  "F20": "rejected: \"सही निकला\" is the glossary term for \"held\" (GLOSSARY.md, held / did not hold); the English says the test held",
+  "F21": "fixed: जारी रहता हुआ स्पष्ट नहीं दिखा",
+  "F22": "fixed: खर्च हुए सिक्कों की संख्या कम है",
+  "F23": "rejected: meaning preserved; the Hindi follows the English \"make a multi-key spend look like a one-key spend\"",
+  "F24": "fixed: 4.2 गुना बार दिखा (a ratio, as in the English)",
+  "F25": "fixed: सिर्फ़ इसलिए, matching \"only\"",
+  "F26": "fixed: अंतर परीक्षण की कसौटी पर खरा उतरने के लिए बहुत छोटा था",
+  "F27": "fixed: the sentence now says the percentages are shares of coins with a multi-key lock",
+  "F28": "fixed: संभव है ... दर्शाता हो, keeping the hedge",
+  "F29": "fixed: इस साक्ष्य से",
+  "F30": "rejected: \"सिक्का होल्डिंग नहीं है\" follows the English \"A coin is not a holding\"; \"होल्डिंग\" is used site-wide and explained in the next sentence",
+  "F31": "fixed: बना सकते हैं, a possible explanation",
+  "F32": "fixed: खर्च हुए सिक्कों की संख्या कम है",
+  "F33": "fixed: हर 100 में से बाक़ी 99",
+  "F34": "fixed: साक्ष्य replaces प्रमाण",
+  "F35": "fixed: shares of coins named in the first and third tests",
+  "F36": "fixed: spent coins counted, grouped by size and period",
+  "F37": "fixed: held-out part is the remaining 99 in each 100",
+  "F38": "fixed: reported in the same way, not the same results",
+  "F39": "fixed: results come from the rerun with the protocol seed",
+  "F40": "fixed: intervals cannot be recalculated from the package alone",
+  "F41": "fixed: the client paid the fixed fee agreed in writing; the three restrictions stay separate",
+  "F42": "rejected: the link text follows the English \"See the sizes and how an engagement works\"; wording preference"
+ },
+ "read_segments": [
+  "2e3e820e033d",
+  "c6f8f98c53f2",
+  "1075c41feaa1",
+  "dc52fbff1893",
+  "b39f55e09b8f",
+  "d2d8214064d1",
+  "cf11ae66cbdc",
+  "a2c088f4381b",
+  "2998563d0cb5",
+  "75f9fe164856",
+  "223a4a12d614",
+  "a4514489d17b",
+  "138055004941",
+  "99986ad99fdd",
+  "dd0bb2db4ce2",
+  "8318ef6c7fc2",
+  "016f72a7dea1",
+  "676d210b81b4",
+  "83097d04144c",
+  "0d64a78b2c32",
+  "820c95d9efa2",
+  "5dddd29221c4",
+  "5d0db9e13187",
+  "cde30e762269",
+  "d575fd519ba3",
+  "6a8c18cdc5a0",
+  "5a09982090bc",
+  "6adc82b4b4df",
+  "c501462d30dc",
+  "4c419f050aac",
+  "2df2337a6ec7",
+  "8bc10a8788ca",
+  "2832c37c1388",
+  "8318ef6c7fc2",
+  "756e1edaaaf4",
+  "545529762e9c",
+  "41e87f33ab2d",
+  "0204f788f51b",
+  "4a8b4d1c7cbb",
+  "82faab0314a8",
+  "6db405e833a1",
+  "cb59288d49aa",
+  "dc4c03cff027",
+  "de28cbbfa491",
+  "5eb57e48a591",
+  "ddea4d5c627c",
+  "1bba92b669c8",
+  "aeaa1441e8d1",
+  "39d97db3e67b",
+  "492ced5aa69d",
+  "c9aa86848a15",
+  "275a8a08a560",
+  "279a18f72d49",
+  "bfef7744de12",
+  "c7d4ba92680c",
+  "a89c952d3702",
+  "bd77779795df",
+  "c331e6c9e16d",
+  "28d17437c7a0",
+  "6534326ff7d2",
+  "bbc16a55b4a5",
+  "b683024b58f2",
+  "4391efd6b132",
+  "f6981c878deb",
+  "c3ed528cc55b",
+  "71739e747de2",
+  "471d38c7070e",
+  "93d01c13ab10",
+  "b2296f317966",
+  "a56284ff5c1b",
+  "392ebda41758",
+  "912a9be70735",
+  "85dbfc29e07a",
+  "c8cf685d822b",
+  "8dd257fc37b4",
+  "b2e6e7c2f020",
+  "8db963e76d4c",
+  "c425cb506b23",
+  "cf70de46c474",
+  "6bffc8ec1cba",
+  "24f3677b194e",
+  "a7ca0334112c",
+  "df1b9e8aff92",
+  "e638ddf32fd4",
+  "13a07375cab4",
+  "8e669c2d7fe5",
+  "3cd341ebb8fa",
+  "b4b0bb35357e",
+  "be9d3f7e53b0",
+  "c838015995b2",
+  "5f0dd3e3140f",
+  "14a35de121d8",
+  "8b5cd6d4f6f4",
+  "f3411458481a",
+  "4ea23ef01047",
+  "a11cf9429cb4",
+  "09c14b465bc2",
+  "816bfc2578c7"
+ ]
+}
