@@ -94,7 +94,7 @@ EARLY, LATE = range(2015, 2020), range(2022, 2027)
 sens = [['frozen T5 (simple, small, 1,000 sats)', p3(mean(lambda y: b1(G[y, 'simple', 'small']), EARLY)),
          p3(mean(lambda y: b1(G[y, 'simple', 'small']), LATE)), ''],
         ['token denominator cap', p3(mean(lambda y: b1(G[y, 'simple', 'small']), EARLY)), p3(mean(capped, LATE)),
-         f'small simple outputs capped at the 2022 count ({CAP}), 2026 pro-rated 343/365; outputs above the cap counted as not round'],
+         f'small simple outputs capped at the 2022 count ({CAP}), 2026 pro-rated 343/365; outputs above the cap assumed not round and left out of the denominator'],
         ['all shapes except consolidation', p3(mean(pooled, EARLY)), p3(mean(pooled, LATE)), 'simple, batch and other pooled']]
 write_csv('sensitivity.csv', ['check', 'mean_pct_2015_2019', 'mean_pct_2022_2026', 'note'], sens)
 

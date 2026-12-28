@@ -173,17 +173,17 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <div id="article">
 <section class="keys" aria-label="Summary">
 <h2>The finding in one sentence</h2>
-<p><b>In 2025, small coins (under $100) often had whole-dollar amounts, but they were just as often round in bitcoin.</b></p>
+<p><b>In 2025, a round dollar amount was more common than a round bitcoin amount at one step size, and less common at a finer one.</b></p>
 </section>
 
 <section class="keys" aria-label="Key findings">
 <h2>In 30 seconds</h2>
 <ul>
-<li>Small coins in 2025 (under $100) often had tidy dollar values. That beat coarse bitcoin steps, but fine bitcoin steps did just as well.</li>
-<li>Among small coins last year, a tidy dollar value turned up about twice as often as a coarse bitcoin step. A fine bitcoin step did not trail.</li>
-<li>Dollars beat bitcoin at ten dollars' worth in 2025. Bitcoin rounded to one dollar's worth, at 5.6% of small amounts, was not beaten by dollars.</li>
-<li>Big coins went the other way. Small coins (under $100) in 2025 had tidy dollar values more than coarse bitcoin steps, but not fine ones.</li>
-<li>A hint, not proof. Small coins (under $100) in 2025 had tidy dollar values more than coarse bitcoin steps. Fine bitcoin steps matched them.</li>
+<li>Small amounts (under $100) in 2025 were often round in dollars. That beat coarse bitcoin steps, but fine bitcoin steps beat dollars.</li>
+<li>Among small amounts last year, a tidy dollar value turned up about twice as often as a coarse bitcoin step. A fine bitcoin step turned up more often than either.</li>
+<li>Dollars beat bitcoin at the coarse step in 2025. At the fine step, 5.6% of small amounts were round in bitcoin, and dollars did not beat that.</li>
+<li>Big amounts went the other way: round bitcoin figures won by a lot. Small amounts (under $100) in 2025 were round in dollars more than in coarse bitcoin steps, but not more than in fine ones.</li>
+<li>A hint, not proof. In 2025, small amounts were round in dollars more than in bitcoin's main round units.</li>
 </ul>
 <p>Below: why the answer depends on how round a bitcoin amount must be, and what a round $50 can't tell us.</p>
 </section>
@@ -192,11 +192,11 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 
 <h2>What this means for you</h2>
 <p>Seen from outside Bitcoin, the question is how a new money comes to be the unit people count in. Dollars, euros and yen are already the units for prices, wages and taxes where they are used. Bitcoin began without that history, so which unit an amount is set in was not settled in advance (background, not a result of this study). This study follows one trace of that on Bitcoin's public record, called the chain.</p>
-<p>This study can't tell you what anything is priced in. It shows how recorded amounts are written: a round $50 could be a price, a purchase of $50 of bitcoin, change or a wallet default. So if you hear that prices are now set in bitcoin, rounding can't confirm it. If you hear that nobody counts in bitcoin, rounding can't settle that either: at one-dollar steps, round-bitcoin amounts still outnumber round-dollar ones. It isn't what any shop charges.</p>
+<p>This study can't tell you what anything is priced in. It shows how recorded amounts are written: a round $50 could be a price, a purchase of $50 of bitcoin, change or a wallet default. So if you hear that prices are now set in bitcoin, rounding can't confirm it. If you hear that nobody counts in bitcoin, rounding can't settle that either: at fine steps (0.00001 bitcoin), round-bitcoin amounts still outnumber round-dollar ones. It isn't what any shop charges.</p>
 
 <figure class="fig" id="chart-time">
 <p class="ctitle">Round bitcoin amounts fell from 21.5% to 6.7% of small amounts</p>
-<p class="csub">Yearly share of small coins that fit fine bitcoin steps, plus early-years and recent-years averages</p>
+<p class="csub">How many of every 100 small amounts were round in bitcoin each year, plus early and recent averages</p>
 <div class="plot"><svg id="lineSvg" role="img" aria-label="Line chart, log scale. Round to 0.00001 bitcoin falls from 37% in 2014 to 2.5% in 2026. Round to 0.0001 bitcoin falls from 31% to 0.9%. Round in dollars stays between 1.7% and 5.1% with no clear trend. It passes the 0.0001 line in 2021–22, falls behind in 2023–24, and is ahead again in 2025 and 2026."></svg></div>
 <p class="read"><b>How to read this:</b> both orange lines, bitcoin amounts round to about $10 (solid) and about $1 (dashed), end far below where they began. In 2025 the blue line, round in dollars (3.9%), is above solid orange (2.0%) and below dashed (5.6%). The 21.5% and 6.7% are averages of yearly shares on the dashed line. 2026 is partial.</p>
 <div class="acts"><button class="cbtn" data-t="t1">Show the numbers</button><button class="cbtn" data-copy="csv1">Copy data (CSV)</button></div>
@@ -209,8 +209,8 @@ figure.fig{border:1px solid var(--line);border-radius:10px;padding:18px 18px 12p
 <p>A second surprise: over the long run, most of the change in the gap is arithmetic from round-bitcoin amounts fading. Between 2015–19 and 2022–26 (averages of yearly shares), the coarser-test share fell by about 13 percentage points while the dollar share rose by less than 1. The last step, from 2024 to 2025, involved both: dollars up 2.3 points, bitcoin down 0.7, so dollars account for about three-quarters of that step. These numbers describe the change; they don't say why either share moved.</p>
 
 <figure class="fig" id="chart-size">
-<p class="ctitle">Of large amounts, 10.9% were round in ten-dollar bitcoin steps, 0.4% in dollars</p>
-<p class="csub">Share round in dollars or in bitcoin in 2025, by amount size, with one-dollar steps at 12.2% for large amounts</p>
+<p class="ctitle">Of large amounts, 10.9% were round in coarse bitcoin steps, 0.4% in dollars</p>
+<p class="csub">Share of amounts that were round, in dollars and in bitcoin, in 2025, by size</p>
 <div class="bars" id="bars"></div>
 <p class="read"><b>How to read this:</b> in each size group, compare blue (round in dollars) with orange (round to 0.0001 bitcoin, about $10; the lighter bar, 0.00001). Dollars lead only under $100, and only against the solid orange. Part of the pattern may come from the bitcoin test: an amount below its step can't pass, and the test isn't equally strict at every size.</p>
 <div class="acts"><button class="cbtn" data-copy="csv2">Copy data (CSV)</button></div>
@@ -331,7 +331,7 @@ round in bitcoin       = outputs that are an exact multiple of 10,000 sats (or o
 <tr><td>Main test (T5)</td><td>Simple transactions, nothing removed. The period figure is the mean of the yearly shares</td><td>21.46% (2015–19)</td><td>6.71%</td></tr>
 <tr><td>A1, calendar-window exclusion</td><td>July–September 2015 removed from the early period (the 2015 flood attack)</td><td>21.46% (2015–19)</td><td>6.71%</td></tr>
 <tr><td>A1, later start</td><td>Early period starts in 2016, after the dice-gambling and spam years</td><td>18.37% (2016–19)</td><td>6.71%</td></tr>
-<tr><td>Token sensitivity (exploratory)</td><td>The count of small simple outputs in 2022–26 is capped at the 2022 level (60.0 million a year, pro-rated over 343 days for 2026), and every output above that is treated as having no bitcoin rounding. This shrinks recent denominators, so recent shares rise</td><td>21.46% (2015–19)</td><td>8.67%</td></tr>
+<tr><td>Token sensitivity (exploratory)</td><td>The count of small simple outputs in 2022–26 is capped at the 2022 level (60.0 million a year, pro-rated over 343 days for 2026), and every output above that is assumed not to be round and is left out of the denominator. This shrinks recent denominators, so recent shares rise</td><td>21.46% (2015–19)</td><td>8.67%</td></tr>
 <tr><td>All shapes (exploratory)</td><td>All shapes except consolidations pooled, in case exchanges moving to batch transactions emptied the simple group</td><td>22.08% (2015–19)</td><td>6.78%</td></tr>
 </tbody></table>
 <p>The token row assumes all growth in small outputs since 2022 carries no bitcoin rounding. It shows the result under that assumption; it isn't a bound on the real effect of token outputs. Pooling all shapes, dollars also lead at 10,000 sats in 2025 (3.66% against 2.34%) and 2026 (2.63% against 1.65%). None of these checks addresses the fixed sat step.</p>
@@ -379,7 +379,7 @@ round in bitcoin       = outputs that are an exact multiple of 10,000 sats (or o
 <h3 id="lead-by-year">The dollar lead, year by year</h3>
 <figure class="fig" id="chart-gap">
 <p class="ctitle">In 2025, more small amounts were round in dollars than in bitcoin</p>
-<p class="csub">How many more of every 100 small coins had tidy dollar values than coarse bitcoin steps, each year</p>
+<p class="csub">How many more of every 100 small amounts had tidy dollar values than coarse bitcoin steps, each year</p>
 <p class="gkey"><span><i style="background:var(--gall)"></i>All days</span><span><i style="background:var(--gcalm)"></i>Calm days</span></p>
 <div class="gap"><p class="gax"><span>← bitcoin ahead</span><span>dollars ahead →</span></p>
 <div class="grow"><b>2018</b><div class="gbars">
@@ -417,7 +417,7 @@ round in bitcoin       = outputs that are an exact multiple of 10,000 sats (or o
 <h3 id="chart-notes">Chart notes in full</h3>
 <p><b>Round bitcoin amounts fell from 21.5% to 6.7% of small amounts</b></p>
 <p class="read"><b>How to read this:</b> the solid orange line counts outputs that are an exact multiple of 10,000 sats (0.0001 BTC). The dashed orange line also counts multiples of 1,000 sats. The blue line counts outputs within 1% of a round dollar figure at that day's price, minus the ones expected there by chance. The bitcoin side in 2023 may have been affected by <dfn>inscription</dfn> outputs (small coins carrying data, such as images, written into Bitcoin), a hypothesis this data can't test. We can't separate them here. The early years include dice-gambling and spam activity. The scale stretches small numbers so all three lines stay visible.</p>
-<p><b>Of large amounts, 10.9% were round in ten-dollar bitcoin steps, 0.4% in dollars</b></p>
+<p><b>Of large amounts, 10.9% were round in coarse bitcoin steps, 0.4% in dollars</b></p>
 <p class="read"><b>How to read this:</b> each group is one size class. Blue is round in dollars. Solid orange is round to 10,000 sats, and the lighter bar also counts 1,000-sat multiples. Only under $100 do dollars beat the 10,000-sat measure. Part of this pattern may come from how the bitcoin test works: an output below the step can't pass, and the test isn't equally strict at every size (see <a href="#comparability">Can the two measures be compared?</a>).</p>
 <h3 id="interpretation">What it means, in full</h3>
 <p>An influential advocacy essay by <a href="https://nakamotoinstitute.org/mempool/the-bullish-case-for-bitcoin/">Vijay Boyapati</a> (2018), drawing on <a href="https://mises.org/library/book/origins-money">Menger</a> and <a href="https://mises.org/library/book/theory-money-and-credit">Mises</a>, argues that money matures in stages: first something people save in, then spend with, and only then price things in. That account is an idea this study can't test: rounding doesn't identify prices, the currency anyone thinks in, or a monetary stage. The most we can say is that this one measure shows no rise in round-bitcoin amounts among small on-chain outputs.</p>
@@ -436,12 +436,12 @@ round in bitcoin       = outputs that are an exact multiple of 10,000 sats (or o
 <li><b>Same chain, second reading.</b> The scan that tested our predictions re-read the same blockchain as the earlier scan that suggested them, so it isn't an independent sample. It tests predictions fixed in advance, using splits the earlier scan didn't have.</li>
 </ul>
 <h3 id="what-changed">What changed in our understanding</h3>
-<p><b>Before:</b> <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX Research</a> (2020) showed that bitcoin amounts were being written to ever finer precision, which pointed against bitcoin becoming a unit of account, and a 2024 study of address clustering assumed that people choose amounts in dollars. Neither measured rounding in dollars. Among the studies we read, none compares rounding in dollars and in bitcoin on the same outputs, by size, across the whole history.</p>
+<p><b>Before:</b> <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX Research</a> (2020) showed that bitcoin amounts were being written to ever finer precision, which pointed against bitcoin becoming a unit of account, and a 2024 study of address clustering assumed that people choose amounts in dollars. Neither measured rounding in dollars. Among the studies we read, none compares rounding in dollars and in bitcoin on the same outputs, by size, across Bitcoin's priced history (August 2010 to December 2026).</p>
 <p><b>Now:</b> we can say that among small on-chain outputs, the net round-dollar share is above the main round-bitcoin share. Over ten years, most of the arithmetic change in the gap comes from bitcoin rounding fading; the final 2024–25 step involved both shares. Neither identifies why a share moved. The fall survives excluding July–September 2015 or starting the comparison in 2016. Large outputs are round in bitcoin far more often than in dollars, but how much of that comes from the measure itself is open.</p>
 <p><b>Still unknown:</b> how much the fixed sat step drives the pattern, whether round-dollar amounts are prices or purchases, and what happens off the chain.</p>
 
 <h3>What this adds to earlier work</h3>
-<p>Among the work we read, none counts amounts that are round in dollars and round in bitcoin side by side on the same on-chain outputs, by size, across Bitcoin's whole history.</p>
+<p>Among the work we read, none counts amounts that are round in dollars and round in bitcoin side by side on the same on-chain outputs, by size, across Bitcoin's priced history (August 2010 to December 2026).</p>
 <p><b>Closest prior work.</b> <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX Research</a>, "Growth in the level of precision of Bitcoin spending" (January 27, 2020). It counted the decimal precision of about 1.28 billion non-zero outputs up to block 613,999. The share written to the full satoshi rose from about 40% in 2012 to over 70% in recent years (60.1% across all years), and whole-bitcoin amounts fell from about 10% of outputs in 2012 to about 0.6% from 2019. It traced early anomalies to coinbase rewards, dice gambling and the July 2015 flood attack, and concluded that unit-of-account status was "still somewhat of a fantasy". It suggested that payments set in fiat currency drove the extra precision, but it did not measure fiat rounding. Our fall in round-bitcoin amounts agrees with it.</p>
 <p><b>Other work we compared.</b> <a href="https://arxiv.org/abs/2403.00523">Schnoering and co-authors</a> (2024, arXiv 2403.00523), a study of address-clustering methods, start from the assumption that "users frequently think in terms of dollars": one of their rules picks out the payment in a transaction as the output that is round on a satoshi grid scaled to about $1 at that day's price. They use the idea as a tool and do not measure how often amounts are round in dollars.</p>
 <p><b>Economics of bitcoin as money.</b> <a href="https://www.nber.org/papers/w19747">Yermack</a> (2013, NBER working paper) argued from prices that bitcoin fails as a unit of account: retail prices in bitcoin needed four or more decimal places, quotes on five exchanges a few minutes apart differed by almost 7%, and bitcoin's price swung far more than major currencies (142% a year in 2013). He did not look at amounts on the chain, which is what we measure; we see no prices. <a href="https://www.nber.org/papers/w29396">Makarov and Schoar</a> (2021, NBER working paper) found that about 90% of on-chain volume is not tied to economically meaningful transactions and that about 75% of the real volume is linked to exchanges or similar intermediaries. That supports a caution this page already makes: an output is not a payment, and a dollar-round small amount may be an exchange withdrawal of a set dollar sum rather than a price.</p>
