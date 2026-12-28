@@ -48,3 +48,52 @@ Only after the fixes below. Several passages blur which outputs meet a criterion
 - Whether the required first-use glosses appear at the actual first occurrences on the page, because earlier segments were not supplied.
 - Whether the linked heading in segment 108 and the quoted chart title in segment 191 exactly match their published Korean labels.
 - Whether the bar styling described in segment 33 matches the chart, and what quantity the 5.0% in segment 291 labels in the table below; the chart and table were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 8, 11, 12, 13, 14, 15, 21, 23, 25, 31, 32, 33, 43, 74, 76, 77, 83, 100, 103, 137, 141, 152, 180, 181, 187, 188, 253, 255, 257, 262, 266, 269, 297, 298, 307] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The translation needs to make clear that the second scan’s results were not yet viewed when the predictions were fixed, that the comparisons are between frequencies rather than between currencies or step sizes, and that the long-run decline concerns the share of round-bitcoin amounts, not the size of those amounts.
+
+- **F17** (major, segment 2): In the standalone description, “두 번째 스캔의 출력을 열기 전에” uses “출력,” the glossary term for a transaction output. The English refers to opening the results produced by the second scan, not opening Bitcoin outputs.  
+  Proposed fix: 두 번째 스캔에서 나온 결과를 열어 보기 전에 미리 정해 둔 예측을 바탕으로, 2026년 12월 9일까지의 블록을 검정했습니다.
+- **F18** (major, segment 8): “한 간격 크기에서는” does not tell a standalone reader that the step is the bitcoin unit used to decide whether an amount is round.  
+  Proposed fix: <b>2025년에는 비트코인 금액이 한 가지 단위의 배수인 경우보다 달러로 딱 떨어지는 경우가 더 흔했지만, 더 작은 비트코인 단위의 배수인 경우보다는 덜 흔했습니다.</b>
+- **F19** (major, segment 11): “성긴 비트코인 간격을 앞섰지만, 촘촘한 비트코인 간격은 달러를 앞섰습니다” compares an interval with a currency. The finding compares how often amounts met each rounding definition.  
+  Proposed fix: 2025년에는 100달러 미만의 소액이 달러로 딱 떨어지는 경우가 많았습니다. 달러로 딱 떨어지는 경우는 큰 비트코인 단위의 배수인 경우보다 많았지만, 더 작은 비트코인 단위의 배수인 경우보다는 적었습니다.
+- **F20** (major, segment 12): “약 두 배 많았습니다” can be read as an excess of about twice the comparison count rather than a total frequency of about twice that count. “성긴 비트코인 간격에 맞는 경우” also leaves the rounding criterion unclear.  
+  Proposed fix: 지난해 소액 가운데 달러로 딱 떨어지는 경우는 큰 비트코인 단위의 배수인 경우의 약 두 배였습니다. 더 작은 비트코인 단위의 배수인 경우는 앞의 두 경우 중 어느 쪽보다도 많았습니다.
+- **F21** (major, segment 13): “성긴 간격에서는 달러가 비트코인을 앞섰습니다” can sound like a comparison of currency performance. It does not say that the larger step defines which amounts count as round in bitcoin.  
+  Proposed fix: 2025년에는 큰 비트코인 단위의 배수인 경우보다 달러로 딱 떨어지는 경우가 더 많았습니다. 더 작은 비트코인 단위에서는 소액의 5.6%가 그 단위의 배수였고, 달러로 딱 떨어지는 비율은 그보다 높지 않았습니다.
+- **F22** (major, segment 14): “성긴 비트코인 간격보다 … 경우가 많았지만, 촘촘한 간격보다 많지는 않았습니다” compares the frequency with the intervals themselves, not with the frequencies of amounts that met the two bitcoin criteria.  
+  Proposed fix: 큰 금액은 반대였습니다. 비트코인으로 딱 떨어지는 경우가 훨씬 많았습니다. 2025년에는 100달러 미만의 소액이 큰 비트코인 단위의 배수인 경우보다 달러로 딱 떨어지는 경우가 많았지만, 더 작은 비트코인 단위의 배수인 경우보다 많지는 않았습니다.
+- **F23** (critical, segment 15): “주요 어림 단위” implies approximation. The English compares dollar-round amounts with amounts that fall exactly on bitcoin’s main round units.  
+  Proposed fix: 단서이지 입증은 아닙니다. 2025년에는 소액이 비트코인의 주요 단위로 딱 떨어지는 경우보다 달러로 딱 떨어지는 경우가 더 많았습니다.
+- **F24** (major, segment 25): “달러로 딱 떨어지는 파란 선” makes the blue line itself round in dollars. The line represents the share of amounts that were round in dollars.  
+  Proposed fix: 2025년에 달러로 딱 떨어지는 금액의 비율을 나타내는 파란 선(3.9%)은 주황 실선(2.0%)보다 높고 주황 파선(5.6%)보다 낮습니다.
+- **F25** (major, segment 31): “성긴 비트코인 간격으로 딱 떨어졌고” leaves a standalone chart reader to guess what qualifies an amount for the 10.9% share.  
+  Proposed fix: 큰 금액 중 10.9%는 큰 비트코인 단위의 배수였고, 0.4%는 달러로 딱 떨어졌습니다
+- **F26** (major, segment 32): “달러와 비트코인으로 딱 떨어진 금액의 비율” can be read as one share of amounts that were round in both units. The chart compares two separate shares.  
+  Proposed fix: 2025년 금액 크기별 비교: 달러로 딱 떨어진 비율과 비트코인으로 딱 떨어진 비율
+- **F27** (major, segment 74): “짧은 이메일을 보냅니다” gives the Monday schedule but leaves out the explicit promise of one email each week.  
+  Proposed fix: 매주 월요일, 그 주의 새로운 비트코인 연구를 담은 짧은 이메일을 한 통 보냅니다.
+- **F28** (major, segment 83): “A2는 유형으로 등급을 매깁니다” can suggest that a type is used to assign a grade. The English says that A2’s result is assigned to a class, as distinct from a pass/fail decision.  
+  Proposed fix: 나머지(T2, T3, T5, T6, A1)는 각각 자체 규칙에 따라 통과 또는 불통과로 판정하며, A2의 결과는 유형별로 분류합니다.
+- **F29** (major, segment 141): “배치 형태” and “배치는” do not use the glossary term “일괄” and can be read as referring to the arrangement of outputs rather than to a transaction shape associated with batching.  
+  Proposed fix: 일괄 처리 형태의 트랜잭션(출력 열 개 이상)의 출력은 <a href="#evidence">방법과 전체 결과</a>에 따로 보고합니다. 일괄 처리 트랜잭션은 어느 거래소, 결제 처리업체 또는 수탁 서비스에서든 나올 수 있습니다.
+- **F30** (major, segment 187): “비트코인의 큰 간격보다” compares a frequency directly with a step size. The chart title should compare the frequency of dollar-round amounts with the frequency of amounts that are multiples of the larger bitcoin unit.  
+  Proposed fix: 2025년에는 소액이 큰 비트코인 단위의 배수인 경우보다 달러로 딱 떨어지는 경우가 더 많았습니다
+- **F31** (major, segment 188): “성긴 비트코인 간격에 맞는 금액” does not explain the bitcoin criterion to a reader seeing the chart text on its own.  
+  Proposed fix: 해마다 소액 100건 가운데, 달러로 딱 떨어진 금액은 큰 비트코인 단위의 배수인 금액보다 몇 건 더 많았는가
+- **F32** (major, segment 262): “비트코인에 가격이 있는 역사” is a literal rendering that obscures the comparison’s scope: the full period for which Bitcoin price data were available.  
+  Proposed fix: 비트코인 가격 자료가 있는 전체 기간(2010년 8월~2026년 12월)에 걸쳐
+- **F33** (major, segment 266): “10,000 sats 비율” and “1,000 sats 비율” can be read as the shares of outputs worth exactly those amounts. The two figures refer to shares of outputs whose amounts are multiples of the respective units.  
+  Proposed fix: 단순 트랜잭션의 소액 출력에서 달러로 딱 떨어지는 순비율은 2025년과 2026년 집계 기간에 모든 날을 포함했을 때도, 평온한 날만 봤을 때도 10,000 sats의 배수인 출력의 비율보다 높았습니다(평온한 날 점검은 큰 단위에만 적용했습니다). 다만 1,000 sats의 배수인 출력의 비율보다는 높지 않았습니다.
+- **F34** (critical, segment 266): “비트코인으로 딱 떨어지는 금액이 줄어든” can mean that the amounts got smaller. The English attributes most of the long-run change to such amounts becoming less common.  
+  Proposed fix: 장기적인 격차 변화는 수치상 대부분 비트코인으로 딱 떨어지는 금액의 비율이 낮아진 데서 비롯되며, 이는 <a href="https://farside.co.uk/bitcoin-transaction-output-value-precision/">BitMEX</a>가 이미 비트코인 쪽에서 관찰한 현상입니다.
+- **F35** (critical, segment 269): “비트코인으로 딱 떨어지는 금액은 줄었습니다” can say that the amounts became smaller. The result in the following sentence is a decline in their share of small recorded amounts.  
+  Proposed fix: <b>비트코인으로 딱 떨어지는 금액의 비율이 낮아졌습니다.</b>
+- **F36** (major, segment 298): “성긴 비트코인 간격으로 딱 떨어졌고” leaves a standalone chart reader to guess what qualifies an amount for the 10.9% share.  
+  Proposed fix: <b>큰 금액 중 10.9%는 큰 비트코인 단위의 배수였고, 0.4%는 달러로 딱 떨어졌습니다</b>
+- **F37** (major, segment 307): “비트코인에 가격이 있는 역사” obscures that the comparison covers the full historical period for which Bitcoin price data were available.  
+  Proposed fix: 비트코인 가격 자료가 있는 전체 기간(2010년 8월~2026년 12월)에 걸쳐

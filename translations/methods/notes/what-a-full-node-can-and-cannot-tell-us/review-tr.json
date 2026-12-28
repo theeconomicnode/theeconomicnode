@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
  "lang": "tr",
- "translation_sha256": "235ccdc12cfdfbcf458963fb7023f99306067191fdd645d1de25f117f6520b08",
+ "translation_sha256": "9d861465657b51d2b897367b89a46863beb7713652043638d59138abaebd9e19",
  "source_sha256": "ec3084461dedb33a6da03ae7b1f6706af25a2ed1a010a1519d7207d6892760e3",
  "round": 3,
  "reviewer": "openai",
@@ -43,6 +43,70 @@
    "segment": 31,
    "problem": "“Önemli olanları adlandırır” says the section gives those limits names. The English says it identifies which limits matter for the study’s result.",
    "fix": "Her çalışmanın “Neyi göstermiyor” bölümü, çalışmanın sonucu açısından hangi sınırlılıkların önemli olduğunu belirtir."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 5,
+   "problem": "The first-use gloss “bitcoin'in ayrı birer parçaları” is malformed and does not clearly define each coin as one separate piece of bitcoin.",
+   "fix": "Bu yüzden kişiler hakkında değil, coin'ler (her biri ayrı bir bitcoin parçası) ve işlemler hakkında yazarız.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Büyük coinler” can suggest major cryptocurrencies rather than separate pieces of bitcoin with larger amounts. The plural also lacks the glossary’s required apostrophe.",
+   "fix": "[Bitcoin'de yüksek tutarlı coin'ler daha hızlı hareket eder, ama aradaki fark daraldı]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Yoksa her şey dolar mı?” can read as asking whether everything is itself dollars, rather than whether everything is priced in dollars.",
+   "fix": "[Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 27,
+   "problem": "“Bir harici veri seti niteliğindedir” describes the price as having the character of an external dataset. The source directly identifies the price data as an external dataset and attributes the stated limitation to those data.",
+   "fix": "Bu fiyat verisi bir <b>harici veri setidir</b>. Çalışma bunu ve veri setinin getirdiği sınırlılığı belirtir: fiyatın çok değiştiği günlerde günlük kapanış fiyatı, dolar cinsinden yuvarlak olan bazı tutarları belirlemeye yetmez.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Yoksa her şey dolar mı?” can read as asking whether everything is itself dollars, rather than whether everything is priced in dollars.",
+   "fix": "[Bitcoin cinsinden fiyatlanan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlanıyor?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Her UTC günü, işlem yapısı ve dolar büyüklük sınıfı için bir satır” can be read as one row for each dimension separately. The table has one row per combination of UTC day, transaction shape and amount class in dollars.",
+   "fix": "Çalışmanın günlük tablosunda UTC günü, işlem yapısı ve dolar cinsinden tutar sınıfının her birleşimi için bir satır vardır.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Büyük coinler” can suggest major cryptocurrencies rather than separate pieces of bitcoin with larger amounts. The plural also lacks the glossary’s required apostrophe.",
+   "fix": "[Bitcoin'de yüksek tutarlı coin'ler daha hızlı hareket eder, ama aradaki fark daraldı]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 53,
+   "problem": "The citation gives only “Verilerimiz nereden geliyor ve neyi gösteremez?” and omits the exact English title required to identify the cited page.",
+   "fix": "The Economic Node (2026). Where does our data come from, and what can&#x27;t it show? [Verilerimiz nereden geliyor ve neyi gösteremez?]. Yöntem notu. https://theeconomicnode.com/methods/notes/what-a-full-node-can-and-cannot-tell-us/",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -51,7 +115,15 @@
  ],
  "responses": {
   "F1": "rejected: round 3, description is within limit; 'Tam düğüm' is the glossary term and the page title already names Bitcoin.",
-  "F2": "rejected: round 3, 'Önemli olanları adlandırır' is a heading-level rendering within the limit; the section body states which limits matter."
+  "F2": "rejected: round 3, 'Önemli olanları adlandırır' is a heading-level rendering within the limit; the section body states which limits matter.",
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -72,7 +144,8 @@
     45,
     53
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "bec6a27fc37260ae77c293e3143e76dde3e27ce37c4186eb03db65464b4333b3",
@@ -81,7 +154,112 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "235ccdc12cfdfbcf458963fb7023f99306067191fdd645d1de25f117f6520b08",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    5,
+    16,
+    27,
+    35,
+    38
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "b334f6221aec",
+  "b995b0fd1213",
+  "a00f4622c98c",
+  "295b865a9677",
+  "55dfddbe397e",
+  "a055c7d4d1be",
+  "f992e606b7b9",
+  "737fde34e565",
+  "a6afe4102eba",
+  "cbd816566a37",
+  "c20f8f65516e",
+  "7888c3d63dfd",
+  "e7c0e4ad79c1",
+  "89710c9be493",
+  "34e9c5531c24",
+  "4801374b40ed",
+  "aabc199f9b40",
+  "5fd106c010ac",
+  "1860761ea5d7",
+  "a1b8fc17a7b6",
+  "834ad39e4f7a",
+  "73f259cd0102",
+  "35b2654f2ac0",
+  "8f593f7f317a",
+  "5d4e8e223696",
+  "10532d10da89",
+  "7fa46894f6e1",
+  "7cea29ba5779",
+  "8f0a64e47a00",
+  "7332544a0cc3",
+  "b7eea17e20ff",
+  "4d7a78c6cbd5",
+  "a6fe82d23758",
+  "e46a65ed39fd",
+  "4d04e47407ae",
+  "9c9aba95c567",
+  "23616aa9b055",
+  "8e3e42c4b882",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "83c2e19c0665"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    16,
+    24,
+    27,
+    35,
+    38,
+    44,
+    45,
+    53
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14095,
+   "tokens_out": 4670,
+   "cost_usd": 0.0374,
+   "verdict": "Only after the fixes below. The translation needs a clear definition of a coin, unambiguous wording for the cited study titles and the daily table’s row structure, and the English title restored in the citation.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

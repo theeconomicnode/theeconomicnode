@@ -71,6 +71,54 @@
    "segment": 12,
    "problem": "After introducing “eine Gruppe”, the wording “was eine Gruppe getan hat” can be read as referring only to that hypothetical group. “What any group did” applies to groups individually, in contrast to the analysis of all miners together.",
    "fix": "Die Studie betrachtet alle Miner zusammen. Ein einzelner Miner oder eine einzelne Gruppe könnte dennoch etwas verändert haben. Was einzelne Gruppen getan haben, lässt sich aus diesen Daten nicht ablesen."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Über 235 Perioden” can be read as “more than 235 periods.” The English reports an average across exactly 235 two-week periods.",
+   "fix": "Bitcoin passt alle zwei Wochen an, wie schwer es ist, Blöcke zu finden. Im Durchschnitt über die 235 untersuchten Zweiwochenzeiträume fanden wir keine Verlangsamung, die ins Gewicht fiele.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Mit einem anderen Datenschnitt” can suggest a snapshot taken at a different cutoff date rather than a different selection from the data.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl aus den Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Auf der öffentlichen Bitcoin-Blockchain durchführen” makes the blockchain sound like where the analyses run, rather than where the data come from.",
+   "fix": "Wir führen anhand von Daten aus der öffentlichen Bitcoin-Blockchain Analysen zu jeweils einer Frage durch.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“2 bis 3 Werktage” can count Saturdays in German, whereas “2 to 3 business days” gives the turnaround in business days.",
+   "fix": "Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Arbeitstage.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "In “Umfang und endgültige Gebühr,” only the fee is explicitly final. The English says the scope agreed in writing is final too.",
+   "fix": "Der endgültige Leistungsumfang und die endgültige Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Größen” does not tell readers that the link shows the available scopes of commissioned analyses.",
+   "fix": "<a href=\"/work-with-us/\">Angebotene Leistungsumfänge und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -82,7 +130,13 @@
   "F3": "rejected: same as F1; heading follows the English; wording preference",
   "F4": "rejected: the sentence follows the English \"waiting to be spent\"; wording preference",
   "F5": "rejected: meaning preserved; the sentence keeps both items the study cannot rule out, as the English does",
-  "F6": "rejected: \"was eine Gruppe getan hat\" follows the English \"what any group did\"; meaning preserved"
+  "F6": "rejected: \"was eine Gruppe getan hat\" follows the English \"what any group did\"; meaning preserved",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -92,7 +146,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6d93da0f6bfe4341172db42c5145096ba0068973a04905f87b122d8c722c4027",
@@ -101,7 +156,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "46f4c3b5d21f1bfe8c1ed009f6508416da77f2390e6d1fc1ffde38ee8898810b",
@@ -112,7 +168,51 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d43a2d60f30c",
+  "8c9b8dc86f65",
+  "07674c4c87b2",
+  "1fb6a6a6adeb",
+  "819d490d5c13",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "325f48c9ebc5",
+  "4ef529c93f7d",
+  "7d14eb7cded7",
+  "645a29a2ee0b",
+  "4371d10b3226",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "33852dea9fa0",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11852,
+   "tokens_out": 1828,
+   "cost_usd": 0.021,
+   "verdict": "Only after the fixes below. The description must unambiguously identify the 235 periods studied, and the service copy must preserve what is analyzed, how turnaround is counted, and what is agreed in writing.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

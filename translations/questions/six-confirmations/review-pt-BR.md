@@ -28,3 +28,22 @@ Only after the fixes below. The description weakens the study’s main limitatio
 ## Could not verify
 
 - Segment 2’s English description is cut off after “than just before o”. Segment 8 supplies the full comparison, but the exact continuation of the description cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description loses the approximation around one hour and overstates how much the pattern faded. The service copy also needs to clarify what the analyses use, what clients receive, and what the link leads to.
+
+- **F9** (critical, segment 2): “uma hora” drops “about,” making the timing sound exact.  
+  Proposed fix: cerca de uma hora (seis a sete blocos)
+- **F10** (critical, segment 2): “quase tudo sumiu” says almost all of something vanished, which is stronger than “mostly faded” and leaves unclear that what faded was the difference in coin counts.  
+  Proposed fix: ; essa diferença depois diminuiu em grande parte.
+- **F11** (major, segment 2): In the standalone description, “foram gastas” can be read as purchases. The count is of coins moved on the blockchain, not necessarily used in payments.  
+  Proposed fix: foram gastas (ou seja, movimentadas na blockchain, não necessariamente em pagamentos)
+- **F12** (major, segment 14): “sobre a blockchain pública do Bitcoin” makes the blockchain the subject of the analyses; the English says the analyses use the public blockchain.  
+  Proposed fix: Fazemos análises de uma única pergunta com dados da blockchain pública do Bitcoin.
+- **F13** (major, segment 14): “uma nota curta sobre o método, os dados e o código” can read as a note about all three. The English lists the methods note, data, and code as separate deliverables.  
+  Proposed fix: Uma análise focada trata de uma única pergunta, segue um único método explicitado e é entregue com uma breve nota metodológica, além dos dados e do código.
+- **F14** (major, segment 15): “os tamanhos” does not tell readers that the link shows the available scopes of commissioned analyses; it reads like a reference to physical sizes.  
+  Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>

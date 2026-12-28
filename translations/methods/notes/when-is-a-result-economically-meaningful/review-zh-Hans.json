@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/when-is-a-result-economically-meaningful/",
  "lang": "zh-Hans",
- "translation_sha256": "56c5b8a7c260f570a1b3d5099bceb01b482bde0de2366277555d375db8c1f4d8",
+ "translation_sha256": "e998b87ef60fd881ae6f7c5ddb08a57e08177b17197248df7046633f00eaca48",
  "source_sha256": "51c7d3e2acdf9cbd46f000f98e3acc40919916f86d1bcbb650d95f033516c5a6",
  "round": 3,
  "reviewer": "openai",
@@ -57,6 +57,62 @@
    "segment": 20,
    "problem": "“100+ BTC 币” can be read as a quantity of bitcoins rather than a group defined by a minimum amount per coin. The 100 BTC cutoff applies to each coin in the group whose turnover was tested.",
    "fix": "Replace “是否会使 2020–22 年 100+ BTC 币的周转至少减半” with “是否会使 2020–22 年金额至少为 100 BTC 的币的周转至少减半”."
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 6,
+   "problem": "“差距至少要变化两倍” and “变化约为八倍” can be read as additive changes. The threshold and the measured result both compare the larger gap with the smaller gap as a ratio.",
+   "fix": "<b>例如：</b>一项研究事先规定，不同时期的差距中，较大的差距至少要达到较小差距的两倍才算数。测得的较大差距约为较小差距的八倍，所以算数。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“有意义的最小效应” is too broad here: readers could take it to mean statistically meaningful, which would blur the distinction between the two numbers. This is the same economic threshold defined as “有经济意义的最小效应” in segment 15.",
+   "fix": "有经济意义的最小效应，以及检验能检测到的最小效应。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“存放在不同大小的币中的比特币被花费得有多快” can read as bitcoin being deposited and then spent on purchases. The study measures how quickly the bitcoin contained in coins of different sizes was moved, not whether it was used for payment.",
+   "fix": "考察的是：不同金额档的币所包含的比特币被花费（即在链上转移，不一定是支付）的速度，以及这一速度在三个时期（2014–19、2020–22 和 2023–25 年）之间是否发生了变化。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "Applying “<b>2 倍</b>” to “这一比值在不同时期之间的变化” leaves it unclear whether the threshold is a twofold ratio between periods or an additive change of two times the starting value.",
+   "fix": "在这项分时期检验中，无论比较不同金额档的币的周转速度，还是比较这一周转比值在不同时期的高低，较大值都至少要达到较小值的<b>2 倍</b>，差异才有经济意义。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“按币大小划分的行为” sounds as though the behavior itself is sorted by coin size. The protocol is explaining why a smaller difference would not change how readers describe turnover across coin sizes.",
+   "fix": "方案用一行字说明了理由：如果差异更小，读者也无需改变对不同金额档的币的周转情况的描述。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 26,
+   "problem": "“大小比值约为 8 到 100 以上” can be read as a ratio of coin amounts. The figures refer to turnover ratios between coin-size groups, not the ratio of their amounts.",
+   "fix": "在探索阶段观察到的效应（不同金额档的币之间的周转比值，从约 8 倍到超过 100 倍）远远超过 2 倍",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 26,
+   "problem": "“即使检验失败” can mean that the test procedure failed. The English means that a result falling short of the threshold would itself have been informative.",
+   "fix": "因此，如果检验结果未达到门槛，这一点本身就会提供有用的信息。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -64,7 +120,14 @@
   "F1": "rejected: round 3, nuance wording; '无论统计强度如何' keeps the English wording; the context is the strength of the statistical evidence.",
   "F2": "rejected: round 3, nuance wording; '币的大小' is the site-wide term for coin size; the study context makes the BTC-amount dimension clear.",
   "F3": "rejected: round 3, nuance wording; wording follows the English 'coins of different sizes'; the BTC-holding reading is clear from context.",
-  "F4": "rejected: round 3, nuance wording; '100+ BTC 币' mirrors the English '100+ BTC coins' exactly; the English carries the same ambiguity, and the text is not a factual or number error."
+  "F4": "rejected: round 3, nuance wording; '100+ BTC 币' mirrors the English '100+ BTC coins' exactly; the English carries the same ambiguity, and the text is not a factual or number error.",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -82,7 +145,8 @@
     38,
     39
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "560ce3b8745cfa25f22d05479d6f8677a514fa9ffca5aed996aa61775d2bb535",
@@ -91,7 +155,8 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ab37a38e484aeb5e120d72a38d9af3e2f5d7e654fd22311d7fd069bec430d446",
@@ -101,7 +166,103 @@
     9,
     14
    ],
-   "reason": "English rebuilt in plainer words (PR 1030)"
+   "reason": "English rebuilt in plainer words (PR 1030)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "56c5b8a7c260f570a1b3d5099bceb01b482bde0de2366277555d375db8c1f4d8",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    6,
+    9,
+    19,
+    26
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "5d3751f256d2",
+  "5a394393e093",
+  "a00f4622c98c",
+  "bbf2720590ce",
+  "ffbc8eee22c1",
+  "729201dcf786",
+  "f992e606b7b9",
+  "737fde34e565",
+  "f2fe4a3ac0f9",
+  "ee7dcd4d2ec4",
+  "346a53581fc5",
+  "8fdb828d5284",
+  "d148aac3d218",
+  "e219ccd25876",
+  "5827999cca84",
+  "be02fd11f219",
+  "0a8a429577b8",
+  "a3505b514ec7",
+  "9d2e40148a54",
+  "7771c10ce038",
+  "9366f243ce2d",
+  "0e81ecf6816a",
+  "6d9abb2fc152",
+  "d8d42c7a68e4",
+  "03eb14c0c9f0",
+  "34af2fcf8a86",
+  "4f7f193c29ee",
+  "0028f2349148",
+  "00aad3154c94",
+  "9c9aba95c567",
+  "cb0d242af2c7",
+  "a13b6a607404",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "67e8651336f0",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "8a731ae1f579"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    6,
+    8,
+    9,
+    14,
+    17,
+    19,
+    26,
+    27,
+    32,
+    38,
+    39
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14204,
+   "tokens_out": 4068,
+   "cost_usd": 0.0345,
+   "verdict": "Only after the fixes below. The translation needs to distinguish a twofold ratio from an additive change, keep economic importance separate from statistical detectability, and make clear that the coin study measures movement on the blockchain, not necessarily payments.",
+   "findings": [
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

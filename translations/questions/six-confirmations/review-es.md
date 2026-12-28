@@ -24,3 +24,20 @@ Only after the fixes below. The description omits both the approximate timing an
 ## Could not verify
 
 - The exact ending of the English description in segment 2. It stops at «than just before o»; segment 8 supports «or just after» but does not verify the missing wording.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description makes the timing sound exact and overstates how much the pattern faded; the service text also needs to clarify what can be tested, what is delivered, and what the link shows.
+
+- **F7** (critical, segment 2): «Una hora» drops «about» and makes the timing sound exact, even though the parenthetical gives a range of six to seven blocks.  
+  Proposed fix: aproximadamente una hora (de seis a siete bloques)
+- **F8** (critical, segment 2): «Casi todo se desvaneció» is stronger than «mostly faded» and leaves it unclear that what faded was the increase in the number of coins spent around that time.  
+  Proposed fix: y ese repunte se desvaneció en su mayor parte.
+- **F9** (major, segment 13): «Otro recorte de los datos» suggests trimming or removing data, rather than testing a different selection of the data.  
+  Proposed fix: ¿Quiere que esto se ponga a prueba en otro periodo o con otra selección de datos?
+- **F10** (major, segment 14): «Con una nota breve del método, los datos y el código» does not explicitly say that these materials are delivered with the analysis. It also replaces the glossary term «nota metodológica».  
+  Proposed fix: Un análisis enfocado aborda una sola pregunta y especifica un solo método. Se entrega con una nota metodológica breve, los datos y el código.
+- **F11** (major, segment 15): «Los tamaños» leaves readers guessing what is being sized. Here «sizes» refers to the different scopes of analysis on offer.  
+  Proposed fix: <a href="/work-with-us/">Vea las opciones de alcance y las preguntas de ejemplo</a>

@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/how-to-use-our-data/",
  "lang": "zh-Hans",
- "translation_sha256": "e43587a90000753cb2f61bdb53b4a902643b07240dcc565ccd56af289cf0ac78",
+ "translation_sha256": "119be77114d4ca7d9319295c6d452ab275363a9696a63106fb56af135c4fc1a9",
  "source_sha256": "d4f546babfac159f2573b6903ad96f6b2677bb20fdfa32379952a0045a17be56",
  "round": 3,
  "reviewer": "openai",
@@ -36,13 +36,76 @@
    "segment": 22,
    "problem": "“有3.9%按美元计为整额（扣除偶然因素后）” reads as exact dollar roundness. The English uses “round in dollars (net of chance)” for the near-round measure defined in segment 19.",
    "fix": "按美元计，金额接近整额的输出在扣除偶然因素后的净份额为3.9%"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“把三列相加” tells readers to add the three columns together. The worked example requires a separate total for each column before the final calculation.",
+   "fix": "分别对三列求和，再做一次简单的计算",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“按美元计为整额” reads as exact round dollar amounts. The 3.9% is the share near round dollar amounts after correcting for chance, as the supplied calculation notes explain.",
+   "fix": "你应该得到 3.9%，即这些币中按美元计接近整额的比例（已校正偶然因素）；这就是研究报告的数值。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“对写一点代码很有把握” raises the threshold from being comfortable using a little code to being very confident about writing it.",
+   "fix": "用一点代码没问题，或者想请 AI 代劳？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“有3.9%按美元计为整额” makes the quoted finding sound as though it counts exact round dollar amounts, rather than amounts near a round dollar value after correcting for chance.",
+   "fix": "有3.9%按美元计接近整额（扣除偶然因素后）",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "critical",
+   "segment": 44,
+   "problem": "“任何分析或制作的其他内容” narrows “anything you build from it” to analyses and content. The study’s limitations also apply to other work built from the data, such as tools.",
+   "fix": "都适用于你基于这些数据开展的任何工作。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“重复使用我们研究成果” reads as using the study’s results repeatedly. The label describes a guide to putting the published research and its data to new uses.",
+   "fix": "<span class=\"badge b-guide\">指南</span> 关于如何再利用我们发布的研究及其数据的指南，而非实证发现",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 62,
+   "problem": "The citation replaces “Can you download the numbers behind a study?” with the Chinese title alone. Citations to The Economic Node’s own pages must retain the exact English title and put the translation in square brackets.",
+   "fix": "The Economic Node (2026). Can you download the numbers behind a study? [你可以下载一项研究背后的数字吗？]. 指南. https://theeconomicnode.com/methods/notes/how-to-use-our-data/",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
   "The runnable code examples are not included in the supplied segments, so their preservation could not be checked."
  ],
  "responses": {
-  "F1": "rejected: 按美元计为整额 is the site-wide glossary term for 'round in dollars'; segment 19 defines the (net of chance) measure and the sentence keeps 扣除偶然因素后; replacing the term would break consistency with the other pages and the round-3 text is not re-reviewable."
+  "F1": "rejected: 按美元计为整额 is the site-wide glossary term for 'round in dollars'; segment 19 defines the (net of chance) measure and the sentence keeps 扣除偶然因素后; replacing the term would break consistency with the other pages and the round-3 text is not re-reviewable.",
+  "F2": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -63,7 +126,8 @@
     54,
     62
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6f786fcb324bfdcdffd7f80cdd5b01d8285b19b6bc65881e654aa1f439f93193",
@@ -72,7 +136,8 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d01ab54275e0a9575335e6baefc6177e4cfc104b7a4716988d0e1c0fe1d8c94d",
@@ -81,7 +146,130 @@
    "delta": [
     13
    ],
-   "reason": "English rebuilt in plainer words (PR 1030)"
+   "reason": "English rebuilt in plainer words (PR 1030)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "e43587a90000753cb2f61bdb53b4a902643b07240dcc565ccd56af289cf0ac78",
+   "date": "2026-12-28",
+   "segments": 7,
+   "delta": [
+    6,
+    13,
+    14,
+    29,
+    44,
+    50,
+    62
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "70681ac14b08",
+  "4ce728143703",
+  "fa1f75b2845f",
+  "28d1ca9c2ef9",
+  "146b44bb1741",
+  "5ba605b16f80",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "1fcf6b746ff5",
+  "a89cfb933031",
+  "8f4a11e2ed24",
+  "28ae812aae1d",
+  "3267e508cee5",
+  "05b638d52a54",
+  "4b14246e1674",
+  "e6cf30daaaa6",
+  "50e1ee55aee4",
+  "27f353d99984",
+  "b0148cfa9cd6",
+  "a9ca1d7dd65e",
+  "d53f19f04d27",
+  "98f6eaf3269e",
+  "e0662770f0b4",
+  "3e7bee6bcd9e",
+  "327a2469a537",
+  "1bc2e94e6e39",
+  "595d3d054da9",
+  "61e0448f067d",
+  "8f73ac6a267e",
+  "898d6a885230",
+  "784643bec3be",
+  "276d73a9f2bb",
+  "5d68fe5920be",
+  "05361d643fec",
+  "e81bba436ef6",
+  "4198506d2312",
+  "3f1aa76d3fc0",
+  "d1b74f124b9e",
+  "eea2f1f7533c",
+  "7bef5017fe58",
+  "a077cbf4ce1b",
+  "49f02507c2c3",
+  "5e7ed81e14e5",
+  "bebff7d1b344",
+  "f9b14979ea19",
+  "638b1eb97a9b",
+  "35fe214c9b21",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "d8ab22d9b35f"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    16,
+    29,
+    41,
+    44,
+    47,
+    50,
+    53,
+    54,
+    62
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15207,
+   "tokens_out": 5132,
+   "cost_usd": 0.0409,
+   "verdict": "Only after the fixes below. The translation needs to distinguish amounts near a round dollar value from exact round amounts, make the spreadsheet calculation unambiguous, and preserve the scope of the data limitations.",
+   "findings": [
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8"
+   ]
   }
  ]
 }

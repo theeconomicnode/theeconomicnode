@@ -30,3 +30,14 @@ Only after the fixes below. The translation changes what the register says it pu
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [4, 8, 10, 12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation should clarify which below-expectation results are listed and how the pre-set protocol was used to test findings.
+
+- **F10** (major, segment 4): “기대보다 적게 나온 결과” can be read as meaning that fewer results came out than expected. In the English, “less than we expected” describes what the studies found, not how many results they produced.  
+  Proposed fix: 아무것도 발견하지 못했거나 발견한 바가 예상에 못 미친 결과도 함께 실려 있습니다.
+- **F11** (major, segment 8): “프로토콜에 따라 점검한” says the check followed the protocol, but does not say that the findings were tested against the criteria set in it before the run.  
+  Proposed fix: 실행 전에 확정한 프로토콜의 기준으로 검증한 독자적인 실증 발견입니다.

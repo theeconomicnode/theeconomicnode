@@ -16,3 +16,16 @@ Only after the fixes below. The Korean can be read as saying that the amounts th
 ## Could not verify
 
 - The supplied segments do not include the credit-band text after segment 16, the HTML example referenced in segments 19–20, the Python script and Markdown example referenced in segments 22–23, or the conversion command introduced in segment 25.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 3, 4, 5, 6, 8, 9, 10, 29, 38, 41, 44, 45, 53] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The guide should distinguish its publication type from the authorship of the research, identify its scope as reuse, and retain the English title in the suggested citation.
+
+- **F3** (major, segment 8): “우리의 연구가 아니며” can read as a denial that the research is ours. The English says that this guide is not itself one of our studies.  
+  Proposed fix: <b>이 페이지에 대해:</b> 우리가 발표하는 자료를 사용하는 방법을 안내합니다. 이 페이지는 우리 연구 중 하나가 아니며, 새로운 발견을 보고하지 않습니다.
+- **F4** (major, segment 41): “우리 연구를 사용하는 방법” drops “reusing.” As a standalone label, it describes a guide to using the research generally rather than to reusing published research materials.  
+  Proposed fix: <span class="badge b-guide">안내서</span> 우리 연구 자료의 재사용 안내서이며, 실증적 발견을 보고하는 글이 아닙니다.
+- **F5** (major, segment 53): The citation replaces the English title with “우리 차트를 웹사이트나 슬라이드에 사용해도 될까요?” The glossary requires the exact English title followed by the Korean translation in square brackets.  
+  Proposed fix: The Economic Node (2026). Can you use our charts on your website or in slides? [우리 차트를 웹사이트나 슬라이드에 사용해도 될까요?]. 안내서. https://theeconomicnode.com/methods/notes/embedding-our-charts/

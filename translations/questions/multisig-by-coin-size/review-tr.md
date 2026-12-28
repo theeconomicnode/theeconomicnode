@@ -30,3 +30,16 @@ Only after the fixes below. The translation needs to distinguish the locks obser
 ## Could not verify
 
 - Segment 2: The English description ends at “This counts.” The rest of that sentence, including what it says was counted, was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description should make clear that the fourfold comparison is between rates, and the link should refer to analysis options rather than physical sizes.
+
+- **F10** (critical, segment 2): “Dört kattan fazla görüldü” can be read as a comparison of raw counts. “Over four times as often” compares how frequently the lock appeared within each coin-size group.  
+  Proposed fix: 2017'den 2025'e kadar, orta tutarlı bitcoin coin'lerinde (ayrı bitcoin parçalarında) birden çok anahtarın belirtildiği bir kilide rastlanma oranı, çok düşük tutarlı coin'lerdeki oranın dört katından fazlaydı.
+- **F11** (major, segment 2): “Birden çok anahtarı adlandıran kilit” suggests that the lock gives names to the keys. The English says the lock specifies which keys they are, not that it assigns them names.  
+  Proposed fix: birden çok anahtarın belirtildiği bir kilit
+- **F12** (major, segment 15): “Boyutlara” reads as physical dimensions and does not tell the reader that the link leads to analysis options with different scopes.  
+  Proposed fix: <a href="/work-with-us/">Analiz kapsamı seçeneklerini ve örnek soruları inceleyin</a>

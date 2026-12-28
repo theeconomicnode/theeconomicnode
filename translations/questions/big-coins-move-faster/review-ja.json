@@ -99,6 +99,46 @@
    "segment": 13,
    "problem": "「[和訳]」 is a placeholder, not the required Japanese translation of the cited study title. 「から書いています」 can also sound as though the answer is still being written, rather than identifying the study it is based on.",
    "fix": "この回答は、2026年12月14日付の研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25年のビットコインでは、高額のコインのほうが頻繁に使われたが、最近はその差が縮まった] に基づいています。"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "「最小のコインの約39倍」 compares the bitcoin in large coins with the smallest coins themselves. The English compares how often the bitcoin contained in each group was spent, not how often the coins themselves were spent.",
+   "fix": "十二年間で、100ビットコイン以上のコインに含まれるビットコインは、最小のコインに含まれるビットコインの約39倍の頻度で使われました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "「確立できない」 says the study cannot establish these points. The English says only that the study does not establish them.",
+   "fix": "この研究で明らかにしていないこと",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「ビットコインの公開ブロックチェーンについて」 makes the blockchain the topic of every analysis. The English identifies it as the source of the data used to answer each question.",
+   "fix": "ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「短い方法メモ」 makes the deliverable sound like an informal memo rather than using the fixed label 「方法ノート」 for the document describing the method.",
+   "fix": "短い方法ノート、データ、コードを添えてお届けします。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "「この期間」 replaces the explicit 2014–25 study period with an unexplained reference in the Japanese title. 「より多く使われた」 can also be read as a larger amount spent rather than more frequent spending, and 「小さくなっている」 can suggest that the gap is still shrinking rather than describing the later part of the study period.",
+   "fix": "研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25年には、ビットコインの大きなコインのほうが頻繁に使われましたが、最近はその差が小さくなりました]（2026年12月14日）に基づいて書いています。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -115,7 +155,12 @@
   "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F8": "rejected: 言えません is the plain Japanese for 'does not say' (the study does not say why the gap narrowed); meaning preserved",
   "F9": "rejected: 大口の保有者が使う follows 'big holders spending'; meaning preserved",
-  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F10": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
  },
  "carried_over": [
   {
@@ -125,7 +170,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "667a8172c1d3489a1ab18337f0da2a2442f099980079bb4ad9252b1071f02ab8",
@@ -135,7 +181,8 @@
     9,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "f0e372859b59254dd6accb466f1d97f0b9763b04fb2c7f7051cbf9c9dc06d858",
@@ -145,7 +192,8 @@
     9,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "faedd23607dec7d8d45f2b30ee3a169dc88d389f2b94827547c90af101f87640",
@@ -154,7 +202,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "dc9558d9d3485f40965a35d093e145ed66f6927451a59e954e9af6e8a834b780",
@@ -165,7 +214,52 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "44e33a190102",
+  "61a3407bf872",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "32117a3da997",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "0301748d946d",
+  "4ef529c93f7d",
+  "5b202f0e1f86",
+  "645a29a2ee0b",
+  "7f1047c462e9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "f93d82af9e6d",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    9,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12369,
+   "tokens_out": 3370,
+   "cost_usd": 0.0292,
+   "verdict": "Only after the fixes below. The description changes the basis of the 39-fold comparison, the limitations heading overstates what the study cannot establish, and the translated citation title loses the study period.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+   ]
   }
  ]
 }

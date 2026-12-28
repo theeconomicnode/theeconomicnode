@@ -22,3 +22,16 @@ Only after the fixes below. The title should retain the distinction between Bitc
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 4, 5, 6, 8, 16, 24, 27, 35, 38, 44, 45, 53] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. Use the fixed term for a quantity of bitcoin in segments 6 and 38, and make sure the page explains that an output marked as spent does not necessarily represent a payment.
+
+- **F6** (major, segment 6): «Un importe de bitcoin» can read as a monetary value rather than a quantity of bitcoin. The distinction matters here: the record shows how much bitcoin moved, but not whether it was a purchase. The glossary and segment 13 use «cantidad de bitcoin» for this meaning.  
+  Proposed fix: Replace «un importe de bitcoin» with «una cantidad de bitcoin».
+- **F7** (major, segment 16): «Salidas gastadas» can sound like outputs used to make purchases. None of the supplied earlier passages explains that spending an output does not necessarily mean making a payment.  
+  Proposed fix: If the page has not already given the required gloss, use «salidas gastadas (es decir, utilizadas como entradas de otra transacción, no necesariamente para hacer un pago)» here.
+- **F8** (major, segment 38): «Cada importe de bitcoin sin gastar» can suggest a monetary value left over after purchases. The study reconstructed each unspent quantity of bitcoin; the glossary and segment 13 use «cantidad de bitcoin» for the quantity itself.  
+  Proposed fix: Replace «Reconstruyó a partir de este registro cada importe de bitcoin sin gastar» with «A partir de este registro, reconstruyó cada cantidad de bitcoin que seguía sin gastarse».

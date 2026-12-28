@@ -22,3 +22,20 @@ A tradução pode ser publicada como tradução identificada somente após as co
 ## Could not verify
 
 - Não foi possível verificar se o título em português entre colchetes no segmento 13 coincide com o título da versão traduzida do estudo citado, caso ela exista.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description should use the same wording for the unresolved explanation as the body, and the offer should make clear which data can be tested, what the analysis includes, and what the linked options are.
+
+- **F6** (major, segment 2): “Não pudemos apurar por quê” can suggest that the authors could not investigate the reason, rather than that they could not settle it. The same English sentence is rendered more clearly in segment 8.  
+  Proposed fix: Não conseguimos esclarecer o porquê.
+- **F7** (major, segment 13): “Testado em outro período” can refer to when the test would be run. “Tested for a different period” refers to the period covered by the data.  
+  Proposed fix: Quer que isso seja testado com dados de outro período ou com outro recorte dos dados?
+- **F8** (major, segment 14): “Análises de uma única pergunta sobre a blockchain pública do Bitcoin” makes the blockchain sound like the required topic of the question. The English identifies it as the source of the data used for the analysis.  
+  Proposed fix: Fazemos análises com dados da blockchain pública do Bitcoin, uma pergunta por análise.
+- **F9** (major, segment 14): In “um método declarado, entregue com uma nota curta sobre o método, os dados e o código”, “entregue” appears to modify the method, and the data and code read as topics of the note rather than separate deliverables. “Nota curta sobre o método” also misses the glossary term “nota metodológica”.  
+  Proposed fix: Uma análise focada trata de uma única pergunta, usa um único método explicitado e é entregue com uma breve nota metodológica, além dos dados e do código.
+- **F10** (major, segment 15): “Veja os tamanhos” suggests physical dimensions or leaves readers guessing what is sized. In the English, “sizes” refers to the scopes of analysis on offer.  
+  Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>
