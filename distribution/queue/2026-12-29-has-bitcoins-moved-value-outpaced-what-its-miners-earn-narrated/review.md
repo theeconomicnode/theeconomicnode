@@ -1,4 +1,4 @@
-# Outside review of 2026-12-28-has-bitcoins-moved-value-outpaced-what-its-miners-earn-narrated
+# Outside review of 2026-12-29-has-bitcoins-moved-value-outpaced-what-its-miners-earn-narrated
 
 Outside AI review against the published source and the ten editorial rules; not peer review. gpt-6.1-terra, 2026-12-28, about $0.02.
 
