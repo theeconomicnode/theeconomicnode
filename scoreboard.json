@@ -55,12 +55,13 @@
   "bitcoin-do-small-coins-pay-more-than-their-share-of-fees": {
    "freeze": "1710d3d1",
    "data": "mixed",
-   "freeze_note": "Frozen on December 17, 2026 and stamped on Bitcoin before the run. Two dated amendments added the code. Their stamps were sent before the run started. The Bitcoin block that confirms them came 27 minutes into the run, before its results were scored on December 21. The comparison was chosen after exploring a 1-in-100 sample, and the scored run read the whole history, that sample included. (Updated December 28, 2026: this note first said the dates had not yet been checked against the run record. We have now checked them.)"
+   "stamped_what": "Protocol stamped",
+   "freeze_note": "The protocol was frozen on December 17, 2026 and stamped on Bitcoin before the run. Two dated amendments added the code. Their stamps were requested before the run started. The Bitcoin block that confirms them (980,959) carries a time 27 minutes after the start. The results were scored later, on December 21. The comparison was chosen after exploring a 1-in-100 sample, and the scored run read the whole history, that sample included. (Updated December 28, 2026: this note first said the dates had not yet been checked against the run record. We have now checked them.)"
   },
   "repeated-bitcoin-amounts-keep-their-dollar-value-more-often": {
    "freeze": "3daa47b8",
    "data": "holdout",
-   "freeze_note": "Stamped on Bitcoin (block time) before the run. The tests were chosen after exploring about half of the addresses, picked by a computed code. The run used the rest, over the same years."
+   "freeze_note": "Stamped on Bitcoin (block time) before the run. Addresses were split in two by a computed code. The tests were chosen after exploring one group, and the run used the other, over the same years."
   }
  },
  "entries": [
@@ -303,22 +304,22 @@
   },
   {
    "study": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
-   "expected": "In 2024–26, when bitcoin's price swung widely (up a fifth or more, or down a sixth or more) between two amounts received by the same address, their dollar values would match more often than chance alone predicts.",
-   "rule": "Supported if the lower end of the likely range is at least 1 percentage point above chance. Contradicted if the upper end is below 0.5. Otherwise not settled.",
-   "happened": "5.77 points above chance (likely range 5.59 to 5.95).",
+   "expected": "In 2024–26, pairs of counted amounts received one after another by the same address would match in dollar value (within 2%) more often than in the study's chance baseline. Only pairs with a big price swing between them count: up a fifth or more, or down a sixth or more, by daily closing price.",
+   "rule": "Supported if the lower end of the likely range is at least 1 percentage point above the chance baseline. Contradicted if the upper end is below 0.5 points. Otherwise not settled.",
+   "happened": "5.77 points above the chance baseline (likely range 5.59 to 5.95).",
    "result": "held"
   },
   {
    "study": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
-   "expected": "Those dollar matches, above chance, would be more common in 2024–26 than in 2011–15.",
-   "rule": "Supported if the lower end of the likely range for the difference is at least 1 percentage point. Contradicted if the upper end is below 0.5. Otherwise not settled.",
+   "expected": "Those dollar matches, above the chance baseline, would be more common in 2024–26 than in 2011–15.",
+   "rule": "Supported if the lower end of the likely range for the difference is at least 1 percentage point. Contradicted if the upper end is below 0.5 points. Otherwise not settled.",
    "happened": "5.60 points higher (likely range 5.42 to 5.79).",
    "result": "held"
   },
   {
    "study": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
-   "expected": "Matches in the bitcoin amount across the same price moves, above chance, would be less common in 2024–26 than in 2011–15.",
-   "rule": "Supported if the lower end of the likely range for the fall is at least 5 percentage points. Contradicted if the upper end is below 2.5. Otherwise not settled.",
+   "expected": "In the same kind of pairs, matches in the bitcoin amount (within 0.5%), above the chance baseline, would be less common in 2024–26 than in 2011–15.",
+   "rule": "Supported if the lower end of the likely range for the fall is at least 5 percentage points. Contradicted if the upper end is below 2.5 points. Otherwise not settled.",
    "happened": "24.37 points lower (likely range 23.79 to 24.94).",
    "result": "held"
   }
@@ -380,7 +381,7 @@
   },
   {
    "study": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
-   "text": "Not entries: how outcomes differ between moderate and very large price moves, reported without a pass-or-fail rule; and three reruns with other ways of measuring chance, which gave smaller figures but the same direction and the same order of periods."
+   "text": "Not entries: the figures for all four periods and whether they rise in order (only the difference between the first and last was scored); how outcomes differ between moderate and very large price moves, reported without a pass-or-fail rule; and three reruns with other ways of measuring chance, which gave smaller figures but the same direction and the same order of periods."
   }
  ],
  "unmapped_freezes": "Frozen files in our public ledger that are not behind any entry above: cea47c8c (stamped about 19 minutes after its run began), b902c7e3 (stamped while its run was still collecting data), 160b5ef1, e38c5656, 2619bd38 (the start of its data collection was not recorded), 0ec3d18c with its code file 98fcd813 (both stamped after their run) and 8beec4d4 (a sensitivity check added after its study's main result). No scored verdict from these files appears on this page. We are checking each against its study's reported results, and we will add any scored expectation we find, with a dated note."
