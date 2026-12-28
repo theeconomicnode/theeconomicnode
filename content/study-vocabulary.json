@@ -44,7 +44,29 @@
       }
     ]
   },
-  "_allow": [
+  "when-bitcoin-blocks-come-slower-fees-rise": {
+  "avoid": [
+   {
+    "pattern": "payments?(?! and other transfers)",
+    "say": "transactions, or batches of transactions",
+    "source": "AGENTS.md precise terms; protocol line 82: fee rates are block percentiles over transactions, not what any user paid"
+   },
+   {
+    "pattern": "95% sure",
+    "say": "the range the data leave open (95%)",
+    "source": "protocol line 58 and the page's 'How to read the intervals': not a 95% chance that the true value is inside"
+   }
+  ],
+  "require": [
+   {
+    "when": "(?:cheapest|lowest|low|cheap)(?:est)? (?:Bitcoin )?(?:fees?|fee rates|end|transactions|space)\\b[^.]{0,60}\\b(?:the most|rose most|moved most|biggest rise|largest rise|rose more)|biggest rise for the (?:cheap|low)",
+    "must": "percent",
+    "say": "say in percent: in sats per unit of space the cheap end did not rise most",
+    "source": "triage Dec 28: H1b compares log slopes (percentage changes) only"
+   }
+  ]
+ },
+ "_allow": [
     "\\b(?:not|never|nor|than|isn't|aren't|rather than)\\s+(?:a\\s+|the\\s+)?payments?\\b",
     "\\bpayments?\\s+(?:is|are|was|were)\\s+not\\b",
     "\\bnot\\s+(?:people|owners|persons),?\\s+(?:or\\s+)?payments?\\b",
