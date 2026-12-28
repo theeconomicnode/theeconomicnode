@@ -83,6 +83,7 @@ def resend(a):
         elif R.rounds_done(path, lang, t): continue          # this English had its one round
         else: nums, why = R.changed_scope(path, lang, t)
         if nums == []: continue
+        if a.older and nums: nums = R.delta_numbers(path, lang, t, T.load(T.rfile(path, lang)))   # with the fixes recorded on the same page
         if not nums: whole += 1; print(f'{T.tr_path(path, lang)}: whole page ({why}); not included'); continue
         n += 1; cost += part_cost(len(nums)); print(f'{T.tr_path(path, lang)}: {len(nums)} of {len(t["segments"])} strings')
         if a.write:
