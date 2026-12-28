@@ -34,3 +34,18 @@ Only after the fixes below. The translation misstates what the 100-bitcoin thres
 ## Could not verify
 
 - The intended ending of the English description in segment 2, which stops after “Big coins still”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description needs to make clear what the 39-fold comparison measures, and the recent-period finding needs to stay within the period studied.
+
+- **F12** (critical, segment 2): “约为最小额币的 39 倍” makes the comparison read as one between bitcoin in large coins and the smallest coins themselves. The English compares the spending frequency of the bitcoin contained in each group.  
+  Proposed fix: 约为金额最小的币中比特币被花费频率的 39 倍。
+- **F13** (major, segment 2): In the standalone description, “大额币” does not tell a general reader what counts as one coin, and “被花费” can be read as payment rather than transfer.  
+  Proposed fix: Replace “100 比特币及以上的大额币中的比特币，被花费” with “单枚含 100 比特币或以上的币（一枚币是一份独立的比特币）中的比特币，被花费（即被转移，不一定是支付）”.
+- **F14** (critical, segment 8): “近来这一差距小得多。大额币仍然动得更快” can be read as a claim about current activity rather than the recent part of the study period. “动得更快” can also sound like transfers took less time, rather than that transfers occurred more often.  
+  Proposed fix: 在研究涵盖的最近一段时间内，这一差距小得多，但大额币被转移的频率仍然更高。
+- **F15** (major, segment 14): “针对比特币公开区块链” makes the blockchain itself sound like the subject of every commissioned analysis. The English identifies it as the source used to investigate each question.  
+  Proposed fix: 我们使用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。

@@ -965,12 +965,12 @@
   {
    "kind": "text",
    "en": "Fee share to held share, by coin size<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>",
-   "tr": "コインの大きさ別、手数料の割合と保有の割合の比<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
+   "tr": "コインの金額別：手数料総額に占める割合 ÷ 保有総額に占める割合<a class=\"perm\" href=\"#fee-share-to-held-share-ratio\" aria-label=\"Link to Fee share to held share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Fee share to held share, by coin size",
-   "tr": "コインの大きさ別、手数料の割合と保有の割合の比へのリンク"
+   "tr": "「コインの金額別：手数料総額に占める割合 ÷ 保有総額に占める割合」へのリンク"
   },
   {
    "kind": "text",
@@ -980,7 +980,7 @@
   {
    "kind": "text",
    "en": "If a group of coins holds 1 in every 100 bitcoin, you might expect it to account for 1 in every 100 of the fees. This number says how many times more than that it did: 100 means 100 times as many.",
-   "tr": "ある一群のコインがビットコイン100枚につき1枚を保有しているなら、手数料でも100件につき1件を占めると予想できます。この数値は、実際にそれより何倍多かったかを表します。100なら100倍です。"
+   "tr": "あるグループのコインがビットコイン全体の量の100分の1を占めるなら、手数料総額に占めるそのグループの割合も100分の1だと思うかもしれません。この数値は、手数料総額に占める実際の割合が、その予想の何倍だったかを示します。100なら100倍です。"
   },
   {
    "kind": "text",
@@ -990,7 +990,7 @@
   {
    "kind": "text",
    "en": "For each calendar year: the share of the year&#x27;s transaction fees assigned to coins under 0.01 bitcoin, divided by those coins&#x27; share of all bitcoin held. Each transaction&#x27;s fee is split across the coins it spends in proportion to their value. Held value is counted at the end of every block and averaged over the year.",
-   "tr": "暦年ごとに、その年のトランザクション手数料のうち 0.01 ビットコイン未満のコインに割り当てられた割合を、それらのコインが保有されているビットコイン全体に占める割合で割ります。各トランザクションの手数料は、そのトランザクションが使うコインに、価値に比例して配分します。保有額はすべてのブロックの終わりに数え、年間で平均します。"
+   "tr": "暦年ごとに、その年のトランザクションの手数料総額のうち、0.01 ビットコイン未満のコインに割り当てられた分の割合を求めます。それを、保有されているビットコインの総量のうち、それらのコインに含まれる量が占める割合で割ります。各トランザクションの手数料は、そこで使われた各コインの金額に比例して配分します。保有額は各ブロックの終了時点で集計し、その年の平均を取ります。"
   },
   {
    "kind": "text",
@@ -1020,7 +1020,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
-   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">ビットコインでは、少額のコインが価値よりはるかに多くの手数料を負担している</a>"
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [ビットコインでは、少額のコインに割り当てられた手数料の割合が、それらのコインが保有総額に占める割合をはるかに上回ります]"
   },
   {
    "kind": "text",
@@ -1560,17 +1560,17 @@
   {
    "kind": "text",
    "en": "Revealed multisig share, by coin size<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>",
-   "tr": "コインの大きさ別、明らかになったマルチシグの割合<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
+   "tr": "コインの金額別：単独使用で複数の鍵を指定するロック（マルチシグ）が見えた割合<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Revealed multisig share, by coin size",
-   "tr": "コインの大きさ別、明らかになったマルチシグの割合へのリンク"
+   "tr": "「コインの金額別：単独使用で複数の鍵を指定するロック（マルチシグ）が見えた割合」へのリンク"
   },
   {
    "kind": "text",
-   "en": "Spending · Registry <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">version 1</a>, December 29, 2026",
-   "tr": "使用 · レジストリ <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">バージョン 1</a>、2026年12月29日"
+   "en": "Spending · Registry <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">version 1</a>, December 22, 2026",
+   "tr": "使用 · レジストリ <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">バージョン 1</a>、2026年12月22日"
   },
   {
    "kind": "text",
@@ -1605,7 +1605,7 @@
   {
    "kind": "text",
    "en": "It reads the written lock, not how many keys signed. Taproot can hide multisig spends, most in 2023 to 2025. A coin is not a holding, and only spent coins are seen.",
-   "tr": "読み取るのは記されたロックであり、実際に何本の鍵で署名されたかではありません。Taproot はマルチシグの使用を隠すことがあり、その影響は 2023 年から 2025 年で最も大きくなります。コインは保有そのものではなく、見えるのは使われたコインだけです。"
+   "tr": "読み取るのは記録されたロックの条件であり、実際の署名に何本の鍵が使われたかではありません。Taproot によってマルチシグでの使用が見えなくなることがあり、その影響が最も大きかったのは 2023 年から 2025 年です。一つのコインは、保有者ごとの保有分とは別の単位です。観察できるのは使われたコインだけです。"
   },
   {
    "kind": "text",
@@ -1615,7 +1615,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
-   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>［ビットコインの大きなコインには、より多くの鍵が必要なロックがかかっているのでしょうか］"
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a> [金額の大きいコインでは、ロックに指定されている鍵の本数が多いのでしょうか]"
   },
   {
    "kind": "text",
@@ -1630,12 +1630,12 @@
   {
    "kind": "text",
    "en": "Round in a currency (net of chance)<a class=\"perm\" href=\"#round-in-currency-net\" aria-label=\"Link to Round in a currency (net of chance)\">#</a>",
-   "tr": "ある通貨での切りのいい金額（偶然分を除いたもの）<a class=\"perm\" href=\"#round-in-currency-net\" aria-label=\"Link to Round in a currency (net of chance)\">#</a>"
+   "tr": "ある通貨で切りのよい金額に近いコインの割合（偶然分を差し引いた値）<a class=\"perm\" href=\"#round-in-currency-net\" aria-label=\"Link to Round in a currency (net of chance)\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Round in a currency (net of chance)",
-   "tr": "ある通貨での切りのいい金額（偶然分を除いたもの）へのリンク"
+   "tr": "「ある通貨で切りのよい金額に近いコインの割合（偶然分を差し引いた値）」へのリンク"
   },
   {
    "kind": "text",
@@ -1645,7 +1645,7 @@
   {
    "kind": "text",
    "en": "Out of every 100 coins counted, how many are worth close to a round figure (like 500 or 5,000) in a given currency, after taking away the number that luck alone would give.",
-   "tr": "数えたコイン100枚のうち、ある通貨で切りのよい金額（500や5,000など）に近い価値を持つものが何枚あるかを、偶然だけで生じる数を差し引いて示します。"
+   "tr": "数えたコイン100枚あたり、ある通貨で切りのよい金額（500や5,000など）に近いコインの枚数から、偶然だけでも見込まれる枚数を差し引いた値です。"
   },
   {
    "kind": "text",
@@ -1655,7 +1655,7 @@
   {
    "kind": "text",
    "en": "For a currency and size bins: coins within 1% of a round figure (1, 2, 2.5 or 5 × 10ⁿ units) at the day&#x27;s price, minus the number we would expect by chance, as a share of all eligible coins. For currencies other than the dollar, coins near a round dollar figure or a round multiple of 0.001 bitcoin are set aside first.",
-   "tr": "通貨と大きさの区分ごとに、その日の価格で切りのいい数字（1、2、2.5、5 × 10ⁿ 単位）の 1% 以内にあるコインの数から、偶然に期待される数を引き、対象となるコイン全体に占める割合で表します。ドル以外の通貨では、切りのいいドルの金額や、0.001 ビットコインの切りのいい倍数に近いコインを、先に除いておきます。"
+   "tr": "通貨と金額帯ごとに、その日の価格で換算した金額が、切りのよい金額（1、2、2.5、5 のいずれかに 10ⁿ を掛けた通貨単位数）から 1% 以内にあるコインの数を求めます。そこから偶然だけで見込まれる数を引き、対象となるコイン全体に対する割合で表します。ドル以外の通貨では、ドル換算で切りのよい金額に近いコインや、0.001 ビットコインの切りのよい倍数に近いコインを先に除きます。"
   },
   {
    "kind": "text",
@@ -1665,7 +1665,7 @@
   {
    "kind": "text",
    "en": "<code class=\"f\">Σ over days and round points (near(±1%) − background(3–5% either side) × usable near ÷ background width) ÷ eligible outputs</code>",
-   "tr": "<code class=\"f\">Σ（日と切りのいい点について）(近傍(±1%) − 背景(両側 3–5%) × 使用可能な近傍 ÷ 背景の幅) ÷ 対象の出力</code>"
+   "tr": "<code class=\"f\">Σ over days and round points (near(±1%) − background(3–5% either side) × usable near ÷ background width) ÷ eligible outputs</code>"
   },
   {
    "kind": "text",
@@ -1675,7 +1675,7 @@
   {
    "kind": "text",
    "en": "Coins, not payments. A net excess over chance, not a count of coins we identified. Setting aside dollar look-alikes removes part of each currency&#x27;s window, which the chance estimate corrects for.",
-   "tr": "数えているのはコインであり、支払いではありません。偶然を超えた正味の超過分であり、私たちが特定したコインの数ではありません。ドルに似た金額を除くと各通貨の窓の一部が失われますが、偶然の推定がその分を補正します。"
+   "tr": "数えているのはコインであり、支払いではありません。これは偶然だけで見込まれる数を上回る分であり、当サイトが特定したコインの枚数ではありません。ドル換算で切りのよい金額に近いコインを除くと、各通貨で判定に使う金額範囲の一部が対象外になります。偶然だけで見込まれる数の推定では、その分を補正します。"
   },
   {
    "kind": "text",
@@ -1965,7 +1965,7 @@
   {
    "kind": "text",
    "en": "Share of coins costing more to add than they hold<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>",
-   "tr": "加えるコストがコインの持つ価値を上回るコインの割合<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>"
+   "tr": "トランザクションに入力として加える手数料が、コイン自体の金額を上回るコインの割合<a class=\"perm\" href=\"#share-of-coins-costing-more-than-they-hold\" aria-label=\"Link to Share of coins costing more to add than they hold\">#</a>"
   },
   {
    "kind": "attr",
@@ -1980,7 +1980,7 @@
   {
    "kind": "text",
    "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
-   "tr": "署名の種類と手数料率ごとに、その種類の入力を一つトランザクションに加える手数料（手数料率に入力の仮想サイズを掛けたもの）以下の価値しかないコインの割合です。あるブロックでの未使用出力の集合から数え、各コインは一つの固定手数料率で評価します。あわせて、それらのコインが持つビットコイン全体に対する割合と、すべてのコインをTaprootまたはそれぞれの現在の種類で評価した場合と比べて新たにその線を超えるコインの割合も示します。"
+   "tr": "署名の種類と手数料率ごとに、コインの金額が、その種類の入力を一つトランザクションに加える手数料（手数料率に入力の仮想サイズを掛けたもの）以下であるコインの割合を求めます。ある一つのブロック時点の未使用のトランザクション出力の集合から数え、各計算ではすべてのコインに同じ固定手数料率を適用します。あわせて、ビットコイン全体の量のうち、それらのコインに含まれる量の割合も示します。また、すべてのコインを Taproot として評価した場合、または各コインをそれぞれの現在の種類で評価した場合と比べ、新たにコインの金額が追加手数料以下になるコインの割合も示します。"
   },
   {
    "kind": "text",
@@ -2010,7 +2010,7 @@
   {
    "kind": "text",
    "en": "The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
-   "tr": "入力を一つ増やす限界コストであり、コインを単独で使うコストではありません。手数料は一つの固定価格です。署名サイズは草案の値で、使用時の構成は仮定です。コインは所有者ではありません。"
+   "tr": "入力を一つ増やす限界コストであり、コインを単独で使うコストではありません。手数料率は一つの固定値を使います。署名サイズは草案の値で、使用時の構成は仮定です。コインは所有者ではありません。"
   },
   {
    "kind": "text",
@@ -2020,7 +2020,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
-   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">新しいビットコインの署名は、小さなコインが持つ価値より高くつくのか？</a>"
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [ビットコインで新しい署名方式を使うと、ごく少額のコインの金額を上回る手数料がかかるのでしょうか]"
   },
   {
    "kind": "text",
@@ -2095,7 +2095,7 @@
   {
    "kind": "text",
    "en": "Six-confirmation bunching<a class=\"perm\" href=\"#six-confirmation-bunching\" aria-label=\"Link to Six-confirmation bunching\">#</a>",
-   "tr": "六承認への集中<a class=\"perm\" href=\"#six-confirmation-bunching\" aria-label=\"Link to Six-confirmation bunching\">#</a>"
+   "tr": "ビットコインの六承認前後におけるコイン使用の集中（作成から六・七ブロック後）<a class=\"perm\" href=\"#six-confirmation-bunching\" aria-label=\"Link to Six-confirmation bunching\">#</a>"
   },
   {
    "kind": "attr",
@@ -2104,8 +2104,8 @@
   },
   {
    "kind": "text",
-   "en": "Spending · Registry <a href=\"/methods/measures/#six-confirmation-bunching\">version 1</a>, December 29, 2026",
-   "tr": "使用 · レジストリ <a href=\"/methods/measures/#six-confirmation-bunching\">バージョン 1</a>、2026年12月29日"
+   "en": "Spending · Registry <a href=\"/methods/measures/#six-confirmation-bunching\">version 1</a>, December 21, 2026",
+   "tr": "使用 · レジストリ <a href=\"/methods/measures/#six-confirmation-bunching\">バージョン 1</a>、2026年12月21日"
   },
   {
    "kind": "text",
@@ -2140,7 +2140,7 @@
   {
    "kind": "text",
    "en": "Spends, not decisions. It depends on the baseline: a second baseline sits 3 to 4 points lower in 2022 to 2025. One large automated spender can create bunching, and coin value is not payment value.",
-   "tr": "数えているのは使用であり、判断ではありません。基準のとり方に左右され、別の基準では 2022 年から 2025 年にかけて 3 から 4 ポイント低くなります。大規模な自動化された使い手が一つあるだけで集中が生じることがあり、コインの価値は支払いの金額ではありません。"
+   "tr": "数えているのはコインの使用であり、誰かの判断ではありません。結果は基準の取り方に左右されます。2022 年から 2025 年の期間では、別の基準で求めた値は 3 から 4 パーセントポイント低い値でした。一者がコインを大規模に自動で使うだけでも、使用の集中が生じることがあります。コインの金額と支払いの金額は別です。"
   },
   {
    "kind": "text",
@@ -2260,7 +2260,7 @@
   {
    "kind": "text",
    "en": "<code class=\"f\">round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars</code>",
-   "tr": "<code class=\"f\">切りのいい金額 × close_usd、区分は &lt;3,000、3,000–10,000、10,000–30,000、≥30,000 ドル</code>"
+   "tr": "<code class=\"f\">round amount × close_usd, binned &lt;3,000; 3,000–10,000; 10,000–30,000; ≥30,000 dollars</code>"
   },
   {
    "kind": "text",
@@ -2634,8 +2634,8 @@
   },
   {
    "kind": "text",
-   "en": "What the cheapest tenth, the middle, or the dearest tenth of transactions paid for space in a block, for a two-week period.",
-   "tr": "二週間の期間について、トランザクションのうち最も安い十分の一、中央、最も高い十分の一が、ブロック内の領域に対して支払った料率です。"
+   "en": "What space in a Bitcoin block typically cost over two weeks, at the cheap end, the middle or the dear end.",
+   "tr": "二週間の期間に、ビットコインのブロック内のスペースを使うのに、二週間の典型的な手数料率がどれくらいだったかを、低め・中間・高めのいずれかについて示します。"
   },
   {
    "kind": "text",
@@ -2664,8 +2664,8 @@
   },
   {
    "kind": "text",
-   "en": "It shows the rates offered for space, not what any user paid in total. Percentiles count transactions, not their size.",
-   "tr": "示しているのは領域に対して提示された料率であり、利用者が合計でいくら支払ったかではありません。パーセンタイルはトランザクションの数で数えており、その大きさでは数えていません。"
+   "en": "It shows the rates offered for space, not what any user paid in total. The cheap and dear ends are cutoffs over block space, so a large transaction counts for more than a small one.",
+   "tr": "示しているのは、ブロックスペースに対して提示された手数料率であり、利用者が合計でいくら支払ったかではありません。低い方と高い方の境目は、トランザクションを手数料率の順に並べ、それぞれが占めるブロックスペースの大きさを基準に決めます。そのため、占めるスペースが大きいトランザクションほど重みが大きくなります。"
   },
   {
    "kind": "text",

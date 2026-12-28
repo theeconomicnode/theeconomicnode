@@ -27,3 +27,24 @@ Only after the fixes below. The Korean must distinguish fee allocation from actu
 
 - Segment 2: The English description ends mid-sentence at “That shows where”. The Korean omits that fragment, and the intended ending cannot be checked without the complete English.
 - Segment 8: The supplied material does not establish whether the tests were performed in advance or specified in advance.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The standalone description needs to explain what a coin is, and the text needs to make clear that the bitcoin share was averaged separately for each year. The offer also needs to preserve what is being tested and what the client receives.
+
+- **F8** (major, segment 2): In the standalone description, “0.01 비트코인 미만 코인” leaves “코인” unexplained. A reader may take it to mean a type of cryptocurrency rather than a separate piece of bitcoin whose amount is below the cutoff.  
+  Proposed fix: 2025년에 비트코인의 개별 조각인 코인 가운데 하나에 담긴 비트코인 양이 0.01 비트코인 미만인 것들에 비트코인 수수료의 약 57%가 배정되었지만, 그해 이 코인들이 비트코인 전체에서 차지한 비중은 반 퍼센트 미만이었습니다.
+- **F9** (major, segment 8): “사전에 검정한” makes the generic “tested in advance” sound like a formal statistical test, which the English does not specify.  
+  Proposed fix: Replace “사전에 검정한” with “사전에 점검한”.
+- **F10** (major, segment 8): “그 트랜잭션이 지출한 코인들” casts the transaction as the spender and can suggest a payment. The source identifies the coins moved in that transaction; it does not classify the movement as a payment.  
+  Proposed fix: Replace “각 수수료는 그 트랜잭션이 지출한 코인들에 코인 가치에 비례해 나누어졌습니다” with “각 수수료는 해당 트랜잭션에서 지출된 코인들에 각 코인의 가치에 비례해 나누어 배정되었습니다”.
+- **F11** (critical, segment 8): “매년 평균으로” can be read as an average across years. The source says that the share was averaged separately within each year and was below half a percent in each.  
+  Proposed fix: 이 코인들이 비트코인 전체에서 차지한 비중을 해마다 따로 평균 내면, 어느 해든 반 퍼센트 미만이었습니다.
+- **F12** (major, segment 13): “확인해 보고 싶으신가요?” asks whether readers want to try checking for themselves. The English asks whether they want the same question tested under a different period or cut of the data, without making them the ones who do the testing.  
+  Proposed fix: 다른 기간을 대상으로 하거나 데이터를 다른 기준으로 나누어 같은 분석을 해 드릴까요?
+- **F13** (major, segment 14): “블록체인에 대해” makes the blockchain the subject of every analysis. The English identifies the public Bitcoin blockchain as the data source.  
+  Proposed fix: 공개 비트코인 블록체인의 데이터를 바탕으로 분석마다 질문 하나를 다룹니다.
+- **F14** (major, segment 14): “짧은 방법 설명” could mean an explanation bundled into the results. The English lists a short method note as a deliverable alongside data and code; the glossary term is “방법론 노트”.  
+  Proposed fix: Replace “짧은 방법 설명” with “짧은 방법론 노트”.

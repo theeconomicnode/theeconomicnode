@@ -39,3 +39,24 @@ Only after the fixes below. The translation blurs the distinction between a lock
 
 - Segment 2: The English description ends at “This counts,” so the intended scope and translation of its last clause cannot be verified.
 - Segment 12: The supplied English does not identify which dollar currency was used.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation blurs the distinction between a lock and its keys, makes the frequency comparison less precise, and obscures both the sensitivity check and the limit on what the study establishes.
+
+- **F14** (critical, segment 2): In this standalone description, “kunci yang menyebut beberapa kunci” calls both the lock and the keys “kunci,” obscuring what was counted. “Lebih dari empat kali lebih sering” leaves the ratio ambiguous, and “koin kecil” drops the distinction between “small” and “tiny.”  
+  Proposed fix: Dari 2017 sampai 2025, proporsi koin bitcoin berukuran sedang yang tercatat memiliki aturan penguncian yang mencantumkan beberapa kunci lebih dari empat kali proporsi pada koin bitcoin berukuran sangat kecil.
+- **F15** (critical, segment 8): “Dibelanjakan sendirian” does not clearly identify coins moved without any other coin in the same transaction. “Kunci yang menyebut beberapa kunci” conflates the lock with its keys, and “lebih dari empat kali lebih sering” does not express the frequency ratio unambiguously.  
+  Proposed fix: Pada periode 2017 sampai 2025, di antara koin yang dibelanjakan tanpa koin lain dalam transaksi yang sama, proporsi koin berukuran 0,1 sampai 1 bitcoin yang tercatat memiliki aturan penguncian yang mencantumkan beberapa kunci lebih dari empat kali proporsi pada koin berukuran di bawah 0,01 bitcoin.
+- **F16** (critical, segment 8): “Menyembunyikan satu dari setiap pembelanjaan satu kunci” reads as hiding one of the spends. The hypothetical is that a lock naming several keys was hidden in every spend of the newer type that appeared to have one key. “Pembelanjaan” can also suggest a purchase rather than a coin movement.  
+  Proposed fix: Jika setiap kali koin dari jenis yang lebih baru dibelanjakan dengan hanya satu kunci yang terlihat ternyata ada aturan penguncian tersembunyi yang mencantumkan beberapa kunci,
+- **F17** (critical, segment 8): “Selisih 2023 sampai 2025” can be read as a difference between the two years rather than the gap measured over that period. “Akan berbalik sebagai estimasi titik” obscures that it is the point estimate of the gap that would change sign.  
+  Proposed fix: estimasi titik untuk selisih pada periode 2023 sampai 2025 akan berubah tanda.
+- **F18** (critical, segment 9): “Apa yang tidak ditunjukkan” means what was not shown. The English heading is about what the evidence does not establish, even though it does show a pattern.  
+  Proposed fix: Apa yang tidak dapat disimpulkan dari studi ini
+- **F19** (major, segment 13): “Pemotongan data yang berbeda” suggests truncating or deleting data rather than examining a different selection or grouping of it.  
+  Proposed fix: Ingin hal ini diuji untuk periode lain atau dengan data yang dipilah dengan cara lain?
+- **F20** (major, segment 15): “Lihat ukuran” does not say what is sized and can be mistaken for a reference to coin sizes. The link refers to the available scopes of commissioned analyses.  
+  Proposed fix: <a href="/work-with-us/">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>

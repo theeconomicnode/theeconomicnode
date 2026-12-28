@@ -37,3 +37,48 @@ Only after the fixes below. The Indonesian version omits part of the page descri
 
 - Whether the Indonesian tooltip text in segments 13–15 is applied to the rendered buttons; the HTML in segment 12 retains the English title attributes.
 - Whether the bracketed Indonesian study titles match the titles on the linked Indonesian pages, which were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 15, 21, 29, 32, 33, 34, 35, 42, 44, 49, 50, 51, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The translation needs to distinguish locks from keys, preserve the comparison between fee share and bitcoin share, and make clear that the signature-cost results are conditional, not forecasts.
+
+- **F13** (major, segment 21): “Ukuran langkah” and “langkah yang lebih halus” do not explain that the comparison changes when the spacing between the multiples treated as round amounts gets smaller.  
+  Proposed fix: Pada 2025, ketika kelipatan yang digunakan untuk menentukan angka bulat berjarak tertentu, jumlah dalam dolar AS lebih sering bulat daripada jumlah dalam bitcoin. Ketika jarak antarkelipatannya lebih kecil, jumlah dalam dolar AS lebih jarang bulat daripada jumlah dalam bitcoin.
+- **F14** (critical, segment 29): “Lebih sedikit dari bitcoin yang sudah ada” can be read as a smaller absolute amount. The finding concerns the share of the already-existing bitcoin that was spent.  
+  Proposed fix: Pada 2023–25, koin bitcoin bernilai kecil lebih sering dibelanjakan daripada koin dengan usia yang sama pada 2013–16, sementara porsi bitcoin yang sudah ada dan kemudian dibelanjakan lebih kecil; sebabnya belum jelas.
+- **F15** (major, segment 32): “Kunci dengan lebih banyak kunci” uses the same word for the lock and its keys, obscuring the title’s question.  
+  Proposed fix: [Apakah koin Bitcoin yang bernilai lebih besar memiliki pengunci dengan lebih banyak kunci?]
+- **F16** (critical, segment 33): “Dibelanjakan sendirian” does not clearly identify coins spent without other coins in the same transaction. “Kunci yang menyebut beberapa kunci” conflates the lock with its keys, and “lebih dari empat kali lebih sering” leaves the exact frequency ratio unclear.  
+  Proposed fix: Pada 2017–25 di jaringan Bitcoin, di antara koin yang dibelanjakan tanpa koin lain dalam transaksi yang sama, proporsi koin bernilai menengah yang terlihat memiliki pengunci yang mencantumkan beberapa kunci lebih dari empat kali proporsi koin bernilai sangat kecil yang terlihat memiliki pengunci seperti itu; sebagian pengunci seperti itu mungkin tersembunyi.
+- **F17** (major, segment 34): “Kunci yang menyebut beberapa kunci” conflates the locking mechanism with the keys it specifies.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Apakah koin Bitcoin yang bernilai lebih besar lebih sering memiliki pengunci yang mencantumkan beberapa kunci?
+- **F18** (major, segment 35): “Kuncinya” can mean the coin’s key rather than its lock. The limitation concerns what the lock can tell us about the coin’s safety at the time.  
+  Proposed fix: <b>Yang tidak ditunjukkannya:</b> Nilai sebuah koin tidak menunjukkan kekayaan siapa pun, dan penguncinya bukan ukuran tingkat keamanan koin tersebut saat itu.
+- **F19** (critical, segment 42): “Menarik kelebihan yang jauh lebih kecil” does not convey that the excess frequency at round figures, compared with nearby figures, was much smaller in the other currencies.  
+  Proposed fix: Dari 2020 hingga November 2026, jumlah bitcoin senilai kurang dari $10.000 lebih sering tercatat tepat pada angka bulat dalam dolar daripada pada angka lain di dekatnya; selisih frekuensi itu jauh lebih kecil untuk angka bulat dalam euro, yen, pound, dan yuan.
+- **F20** (major, segment 44): “Ini adalah jumlah” can sound as if the study reports a total. The limitation contrasts the recorded amounts with the unknown identities of those who chose them.  
+  Proposed fix: <b>Yang tidak ditunjukkannya:</b> Yang tercatat adalah jumlah bitcoin. Siapa yang memilih jumlah-jumlah itu tidak dapat kami katakan.
+- **F21** (major, segment 50): “Di ujung murah” is an opaque calque. The largest percentage increase was at the low end of the fee-rate range.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menunjukkan bahwa dari 2016 sampai 2024, tarif biaya cenderung lebih tinggi dalam periode dua minggu ketika blok ditambahkan lebih lambat daripada pada periode sebelumnya, dengan persentase kenaikan terbesar pada tarif yang rendah.
+- **F22** (critical, segment 51): “Menahan ruang” leaves the action in the limitation unclear: miners might deliberately leave some block space unused, and the totals might not reveal it.  
+  Proposed fix: <b>Yang tidak ditunjukkannya:</b> Kami tidak dapat menunjukkan bahwa tidak ada penambang yang sengaja membiarkan sebagian ruang dalam blok tidak terpakai. Jika satu kelompok penambang melakukannya, angka total ini mungkin tidak memperlihatkannya.
+- **F23** (critical, segment 56): “Setelah tiba pada empat tahun sejak 2015” attaches the four-year period to arrival rather than clearly dating the observation. “Lonjakan” can suggest a surge over calendar time, whereas the finding is an excess over the expected number of coins spent at about one hour.  
+  Proposed fix: Selama empat tahun sejak 2015, di jaringan Bitcoin lebih banyak koin dibelanjakan sekitar satu jam setelah tercatat masuk daripada yang diperkirakan; pada 2025, hanya sebagian kecil dari selisih itu yang tersisa.
+- **F24** (critical, segment 59): “Menanggung biaya jauh lebih banyak daripada nilainya” says the fees exceed the coins’ value and makes the coins bear the fees. The finding compares the share of fees assigned to small coins with their share of total bitcoin value.  
+  Proposed fix: [Di Bitcoin, porsi biaya yang dialokasikan ke koin bernilai kecil jauh lebih besar daripada porsi nilai koin tersebut dalam jumlah bitcoin secara keseluruhan]
+- **F25** (critical, segment 60): “Porsinya dari bitcoin yang dimuat” obscures the denominator of the 60-to-140-times comparison. “Lima tahun yang diuji, 2018–25” also reads as if the entire range were five years rather than containing five tested years.  
+  Proposed fix: Di jaringan Bitcoin, dalam lima tahun yang diuji dalam rentang 2018–25, porsi biaya yang dialokasikan ke koin bernilai kurang dari 0,01 bitcoin sekitar 60 hingga 140 kali porsi nilai koin-koin itu dalam total bitcoin yang dipegang.
+- **F26** (major, segment 61): “Menanggung lebih dari porsi biayanya” makes coins bear fees and leaves the benchmark for their share unstated. The question compares the assigned fee share with the coins’ share of bitcoin value.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Di Bitcoin, apakah porsi biaya yang dialokasikan ke koin bernilai kurang dari 0,01 bitcoin lebih besar daripada porsi nilai koin tersebut dalam jumlah bitcoin secara keseluruhan?
+- **F27** (critical, segment 63): “Akan lebih mahal” reads as a future outcome without an explicit condition, and “koin-koin kecil” loses “tiny.” The linked citation also replaces the required English title instead of retaining it with a bracketed translation.  
+  Proposed fix: <a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Jika tanda tangan baru digunakan di Bitcoin, apakah biayanya akan melebihi nilai koin yang sangat kecil?]
+- **F28** (critical, segment 64): “Satu harga biaya tetap” can be mistaken for a fixed total fee rather than the model’s fixed fee price. State the model condition explicitly so that “akan” introduces a calculated consequence, not a prediction.  
+  Proposed fix: Jika tarif biaya dalam model ditetapkan pada satu tingkat dan tanda tangan baru yang paling ringan digunakan, biaya untuk membelanjakan masing-masing dari hampir separuh koin Bitcoin—semuanya bernilai sangat kecil—akan melebihi nilai koin tersebut.
+- **F29** (critical, segment 65): “Akan membuat” without a stated condition makes the question sound prospective. The English asks what the cost would be if new signatures were used.  
+  Proposed fix: <b>Mengapa ada di jalur ini:</b> Studi ini menguji pertanyaan berikut: Jika tanda tangan baru digunakan di Bitcoin, apakah biaya untuk memasukkan satu koin bernilai kecil ke dalam transaksi akan melebihi nilai koin tersebut?
+- **F30** (critical, segment 66): “Apa yang akan dilakukan siapa pun” and “bagaimana biaya akan bereaksi” read as unknown future outcomes. The limitation concerns what people and fees would do under the hypothetical change; the ownership limitation is separate.  
+  Proposed fix: <b>Yang tidak ditunjukkannya:</b> siapa pemilik koin, serta apa yang akan dilakukan orang dan bagaimana biaya akan berubah jika tanda tangan baru digunakan.
+- **F31** (critical, segment 73): “Tidak dapat menyingkirkan pengaruh” can mean the study cannot eliminate smaller effects. The limitation is that the study cannot rule out their existence below the threshold set in advance.  
+  Proposed fix: Studi ini juga tidak dapat mengesampingkan kemungkinan adanya efek yang besarnya di bawah ambang yang sebelumnya kami tetapkan sebagai batas efek yang dianggap berarti.

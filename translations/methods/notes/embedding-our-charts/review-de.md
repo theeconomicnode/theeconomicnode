@@ -24,3 +24,11 @@ Only after the fixes below. The German needs to restore the reader’s website i
 - Whether the quoted control labels match the labels displayed to German-language users.
 - Whether “Was dies nicht zeigt” and the caveat quoted in segment 35 match the wording on the cited German study page.
 - Whether the decline described in segment 35 concerns a count, a share, or another measure: the English phrase “bitcoin-round amounts falling” does not specify, and the chart was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [29] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 29 is faithful enough to publish as a labelled translation.
+
+None.

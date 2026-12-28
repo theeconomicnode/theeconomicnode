@@ -32,3 +32,22 @@ Only after the fixes below. The titles need to make the comparison understandabl
 ## Could not verify
 
 - The continuation of segment 2 after “This counts,” including what is counted and whether the missing text adds a scope condition or limitation.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 9, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description must identify Bitcoin and make clear that the fourfold comparison concerns how often the locks appeared, not how many locks there were. The other fixes preserve the scope of the limitation, the meaning of the commissioned-analysis offer, and what the cited study title says about keys.
+
+- **F11** (critical, segment 2): 「ロックが、ごく少額のコインの四倍超でした」 leaves the comparison unit unstated and can be read as a comparison of counts. The English compares the proportions of coins in each size group that showed such a lock.  
+  Proposed fix: Replace 「複数の鍵を指定するロックが、ごく少額のコインの四倍超でした」 with 「複数の鍵を指定するロックが見られた割合は、ごく少額のコインの四倍を超えていました」.
+- **F12** (major, segment 2): 「中程度の大きさのコイン」 does not identify Bitcoin and can suggest the physical size of coins when the description appears on its own. The groups are defined by the amount of bitcoin in each coin.  
+  Proposed fix: Replace 「2017年から2025年、中程度の大きさのコインでは、」 with 「2017年から2025年にかけて、ビットコインでは、中くらいの金額のコインに」.
+- **F13** (critical, segment 9): 「確立できない」 states an inability to establish something. The English heading identifies what this study did not establish, without claiming that it was impossible for the study to establish it.  
+  Proposed fix: この研究で結論が出なかったこと
+- **F14** (major, segment 13): 「確かめたいですか」 can ask whether readers want to do the checking themselves. The English asks whether they want the question tested for them.  
+  Proposed fix: この問いについて、対象期間やデータの切り口を変えた検証をご希望ですか？
+- **F15** (major, segment 14): 「公開ブロックチェーンについて」 makes the blockchain the topic of every analysis rather than the data source. 「方法メモ」 also replaces the specified deliverable label 「方法ノート」 with an informal memo.  
+  Proposed fix: ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。「フォーカス分析」では、一つの問いを、明示した一つの方法で分析し、結果を短い方法ノート、データ、コードとともにお届けします。
+- **F16** (major, segment 16): 「より多くの鍵を使うロックをかけている」 makes the coins sound as if they apply locks and suggests that the keys are actually used. The English title asks how many keys the coins' locks specify, not how many are used. 「研究…から書いています」 also obscures the intended attribution.  
+  Proposed fix: この回答は、2026年12月22日付の研究 <a href="/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/">Do bigger Bitcoin coins have locks with more keys?</a> [ビットコインのコインは、金額が大きいほどロックに指定されている鍵の数も多いのでしょうか] に基づいています。

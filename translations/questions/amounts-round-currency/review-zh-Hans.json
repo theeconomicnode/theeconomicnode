@@ -1,7 +1,7 @@
 {
  "page": "/questions/amounts-round-currency/",
  "lang": "zh-Hans",
- "translation_sha256": "7923a8a51a7376f1f900b04ef11c02ff6e8e80c5df068e080c412fdccc7a63c0",
+ "translation_sha256": "1f4c13156761d2ce48ef5a299090eba7e45cfa127aea6644709b78cb78716756",
  "source_sha256": "c55907a8c7db8b5afcf7db44c26062c0ff0b31837346834fd1dfd24fa9f4999c",
  "round": 1,
  "reviewer": "openai",
@@ -92,6 +92,54 @@
    "segment": 13,
    "problem": "The bracketed study title uses 「整数美元金额」, which asks about any whole-dollar amount rather than a round dollar figure.",
    "fix": "[比特币金额与 50 美元这样的圆整美元金额相符吗？]"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“每 100 笔约多 2.7 笔” reads as a count of transactions or payments, but the English counts amounts. In this standalone description, “比附近金额所能给出的” also fails to say clearly that nearby amounts are used to estimate the expected count.",
+   "fix": "2020 年至 2026 年 11 月，在低于 10,000 美元的金额中，每 100 个金额里，按美元计为整额的比根据相近金额的出现次数估算的多约 2.7 个。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“每 100 笔约多 2.7 笔” makes the unit sound like transactions or payments rather than amounts, and “比上下相邻金额所能给出的” obscures that the comparison is with a count estimated from amounts just above and below.",
+   "fix": "2020 年至 2026 年 11 月，在低于 10,000 美元的比特币金额中，每 100 个金额里，按美元计为整额的（例如 50 美元）比根据略高和略低的金额的出现次数估算的多约 2.7 个。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“欧元、日元、英镑和人民币则少得多” can mean that there were far fewer amounts in those currencies. The English says the excess over the expected count was far smaller, not that the total count was smaller.",
+   "fix": "按欧元、日元、英镑或人民币计，整额金额多出的幅度都小得多。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“提示其中一些可能是以美元定的” adds a second hedge inside the inference. The English says the excess suggests that some amounts were set in dollars, not that it suggests they may have been.",
+   "fix": "按美元计为整额的金额偏多，这提示有些金额是由人或软件以美元设定的。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“所以不能说大多数人使用美元” shifts from what this study does not claim to a broader statement about what can be said. The English limits the statement to the study.",
+   "fix": "研究无法确定具体是哪些金额，因此并没有说大多数人使用美元。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“在另一个时期” can mean carrying out the test at another time. The English asks about testing the same question using data from another period.",
+   "fix": "想用另一个时段的数据，或换一种划分数据的方式来检验这个问题吗？",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -106,7 +154,13 @@
   "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -120,7 +174,8 @@
     12,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c1d9a794d1860e516753d211a2e8f0649bb8fa9be96e14bc3ece0152779398dc",
@@ -133,7 +188,8 @@
     12,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "30925755faac8a41a93a69cf958ca650f4c0efbf96a194d17440b91250eb2f44",
@@ -146,7 +202,8 @@
     12,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "30925755faac8a41a93a69cf958ca650f4c0efbf96a194d17440b91250eb2f44",
@@ -155,7 +212,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c669fe79458066dec30e589033c1a1c0fdb630fd2ffdb7d7e7fa6f76bf0d362a",
@@ -166,7 +224,68 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "7923a8a51a7376f1f900b04ef11c02ff6e8e80c5df068e080c412fdccc7a63c0",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    12,
+    13
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "41b77455a0fa",
+  "182736f06392",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "45654448e10c",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "277a1fd70b98",
+  "4ef529c93f7d",
+  "607ffc3a7361",
+  "645a29a2ee0b",
+  "f4c0664921d5",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "09f448fcdb80",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    6,
+    8,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12241,
+   "tokens_out": 3290,
+   "cost_usd": 0.0287,
+   "verdict": "Only after the fixes below. The translation needs to make clear that the study counts amounts, not transactions or payments, explain what the observed counts are compared with, and preserve the distinction between what the study suggests and what it does not claim.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+   ]
   }
  ]
 }

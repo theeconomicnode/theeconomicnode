@@ -20,3 +20,20 @@ Solo después de aplicar las correcciones indicadas y recuperar la frase inglesa
 ## Could not verify
 
 - El alcance exacto de la salvedad del segmento 2: el original inglés termina en «This cannot rule out is».
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Solo después de las correcciones indicadas. La descripción debe conservar el criterio de magnitud del hallazgo, y la oferta debe precisar qué datos se analizan, qué se entrega y a qué se refiere el enlace.
+
+- **F5** (critical, segment 2): «Una ralentización que importe» conserva la idea de relevancia, pero omite que el hallazgo se refiere específicamente a la magnitud de la ralentización, no a cualquier criterio por el que pudiera importar.  
+  Proposed fix: En 235 periodos no encontramos, en promedio, una ralentización lo bastante grande como para importar.
+- **F6** (major, segment 13): «En otro periodo» puede leerse como una fecha distinta para realizar la prueba, y «otro recorte de los datos» sugiere eliminar parte de los datos en vez de usar otra selección.  
+  Proposed fix: ¿Quiere que se pruebe esto para otro periodo o con otra selección de los datos?
+- **F7** (major, segment 14): «Sobre la cadena de bloques pública de Bitcoin» presenta la cadena como tema del análisis, en vez de identificarla como la fuente de los datos que se analizan.  
+  Proposed fix: Hacemos análisis de una sola pregunta con datos de la cadena de bloques pública de Bitcoin.
+- **F8** (major, segment 14): «Con una nota breve del método, los datos y el código» no dice expresamente que los tres elementos se entregan con el análisis y no usa el término fijo «nota metodológica».  
+  Proposed fix: Un análisis enfocado aborda una sola pregunta con un solo método que se especifica. Se entrega con una nota metodológica breve, los datos y el código.
+- **F9** (major, segment 15): «Vea los tamaños» no aclara que el enlace lleva a opciones de análisis que se distinguen por su alcance.  
+  Proposed fix: <a href="/work-with-us/">Consulte las opciones según el alcance del análisis y las preguntas de ejemplo</a>

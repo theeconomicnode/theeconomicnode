@@ -130,3 +130,62 @@ Publish only after the fixes below. The Korean translation sometimes obscures wh
 ## Could not verify
 
 - The referenced Korean study pages and protocols were not supplied, so their published titles, section headings, and verbatim result labels could not be checked against the quotations on this page.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [11, 193, 194, 195, 196, 198, 200, 202, 204, 206, 312, 313, 314, 315, 317, 319, 321, 323, 325, 326, 327, 328, 329, 331, 333, 335, 339, 393, 394, 395, 396, 398, 400, 402, 404, 406, 410, 419, 420, 421, 422, 424, 426, 428, 430, 432, 445, 446, 447, 448, 450, 452, 454, 458, 527, 533] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. In the changed segments, the Korean reverses a ratio, turns a share of fee value into a count of fee events, and obscures what several measures count or compare. One formula also needs to be restored verbatim.
+
+- **F60** (critical, segment 193): “수수료 비중 대비 보유 비중” puts the held share over the fee share. The English puts the fee share over the held share. The heading also needs to identify the coins as Bitcoin coins.  
+  Proposed fix: Replace only the heading before the anchor with “비트코인 코인 금액대별: 전체 비트코인 양에서 차지하는 비중 대비 수수료 비중”.
+- **F61** (critical, segment 194): The link label repeats the reversed ratio in “수수료 비중 대비 보유 비중”.  
+  Proposed fix: 링크: 비트코인 코인 금액대별: 전체 비트코인 양에서 차지하는 비중 대비 수수료 비중
+- **F62** (critical, segment 196): “수수료에서도 100건 중 1건” counts fee events instead of a share of the total fee amount. “코인 집단이 … 보유하고” also makes the coins holders rather than pieces containing a share of the bitcoin.  
+  Proposed fix: 어떤 코인 집단에 전체 비트코인 100개 중 1개에 해당하는 양이 들어 있다면, 마찬가지로 전체 수수료 금액의 100분의 1이 그 코인 집단에 배정될 것으로 예상할 수도 있습니다. 이 수치는 실제로 배정된 수수료 비중이 그 예상치의 몇 배였는지를 나타냅니다. 100이면 예상치의 100배입니다.
+- **F63** (major, segment 202): “수수료 쪽은 지출을, 보유 쪽은 그대로 놓여 있는 것을 세므로” leaves it unclear what is counted on either side and lets “지출” read as expenditure rather than on-chain movement.  
+  Proposed fix: 코인은 소유자가 아니며 수수료는 트랜잭션에 부과됩니다. 수수료 비중은 지출된 코인에 배정된 수수료를 기준으로 하고, 비트코인 비중은 지출되지 않은 코인에 들어 있는 비트코인 양을 기준으로 합니다. 따라서 이 비율은 사람별 수수료 청구액이 아닙니다.
+- **F64** (critical, segment 204): “가치보다 훨씬 많은 수수료를 떠안는다” reads as saying the fees exceed the coins’ own value, rather than that their fee share exceeds their share of bitcoin value. It also portrays coins as bearing a bill and omits the required English title.  
+  Proposed fix: <a href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a> [비트코인에서 작은 코인에 배정된 수수료 비중은 이 코인들이 전체 비트코인 양에서 차지하는 비중보다 훨씬 큽니다]
+- **F65** (major, segment 312): “공개된 다중서명 비중” does not tell a standalone reader that the measure is a share of coins whose lock was revealed to be multisig. The heading also leaves “코인” unqualified.  
+  Proposed fix: Replace only the heading before the anchor with “비트코인 코인 금액대별: 다중서명 잠금 조건이 드러난 비율”.
+- **F66** (major, segment 313): “공개된 다중서명 비중” carries the same ambiguity into the link label: it can be read as a share of disclosed signatures rather than a share of coins with a revealed multisig lock.  
+  Proposed fix: 링크: 비트코인 코인 금액대별: 다중서명 잠금 조건이 드러난 비율
+- **F67** (critical, segment 317): “코인 하나만 지출한 거래의 비율” changes the counted unit from single-coin spends to transactions. “확정해 둔” also does not explicitly say the classifier was frozen against changes.  
+  Proposed fix: Replace the first sentence with “각 기간과 코인 금액 구간에서, 코인이 단독으로 지출된 건 가운데 드러난 잠금 조건이 연구에서 동결한 분류기에 따라 다중서명(2-of-2, 2-of-3 또는 그 밖의 m-of-n 방식)으로 분류된 비율입니다.”
+- **F68** (critical, segment 321): “2023년부터 2025년 사이에 가장 많았습니다” asserts an observed maximum without saying what peaked; it can be read as a finding about the number of multisig spends. The English does not identify what “most” modifies. Also, “탭루트” violates the fixed spelling “Taproot”.  
+  Proposed fix: Keep “Taproot” unchanged and make the subject of the comparison explicit after checking it with the authors. If “most” means that hiding had the greatest effect in that period, use “Taproot에서는 다중서명 지출이 드러나지 않을 수 있으며, 그 영향이 가장 큰 시기는 2023년부터 2025년까지입니다.”
+- **F69** (major, segment 323): “키가 더 많은 잠금을 쓸까요?” frames the question as what locks the coins use, rather than what their written lock conditions specify.  
+  Proposed fix: Keep the English linked title unchanged and replace the bracketed translation with “[더 큰 비트코인 코인에는 더 많은 키가 명시된 잠금 조건이 붙을까요?]”.
+- **F70** (critical, segment 335): “달러와 비슷해 보이는 코인” does not identify the excluded coins as those near a round dollar amount. This obscures which part of the window is removed and what the chance estimate corrects for.  
+  Proposed fix: Replace the last sentence with “달러로 환산했을 때 딱 떨어지는 금액에 가까운 코인을 제외하면 각 통화의 집계 구간이 일부 줄어들며, 우연으로 기대되는 수를 추정할 때 이를 보정합니다.”
+- **F71** (major, segment 393): “추가 비용” can mean a generic extra cost, rather than the fee for adding the coin as a transaction input. The heading does not name Bitcoin, and “코인이 가진” frames the coin as a holder.  
+  Proposed fix: Replace only the heading before the anchor with “트랜잭션에 입력으로 추가하는 수수료가 자체 가치보다 큰 비트코인 코인의 비율”.
+- **F72** (major, segment 394): The link label repeats the ambiguous “추가 비용” and does not name Bitcoin or the transaction-input fee.  
+  Proposed fix: 링크: 트랜잭션에 입력으로 추가하는 수수료가 자체 가치보다 큰 비트코인 코인의 비율
+- **F73** (critical, segment 396): “새로 그 선을 넘은” can be read as coins rising above the fee threshold, whereas the measure counts coins newly meeting the condition that their value is at most the fee. “코인들이 가진 비트코인” also describes coins as holders.  
+  Proposed fix: Replace the last sentence with “전체 비트코인 양에서 이 코인에 들어 있는 비트코인이 차지하는 비율도 보여 줍니다. 또한 모든 코인에 Taproot 유형을 적용한 경우 또는 각 코인에 현재 유형을 적용한 경우와 비교해, 가치가 입력 추가 수수료 이하라는 조건을 새로 충족하는 코인의 비율도 보여 줍니다.”
+- **F74** (critical, segment 398): The duplicate definition repeats “새로 그 선을 넘은”, which leaves the direction of the threshold crossing unclear, and “코인들이 가진 비트코인”, which describes coins as holders.  
+  Proposed fix: Replace the last sentence with “전체 비트코인 양에서 이 코인에 들어 있는 비트코인이 차지하는 비율도 보여 줍니다. 또한 모든 코인에 Taproot 유형을 적용한 경우 또는 각 코인에 현재 유형을 적용한 경우와 비교해, 가치가 입력 추가 수수료 이하라는 조건을 새로 충족하는 코인의 비율도 보여 줍니다.”
+- **F75** (major, segment 400): The protected code content was translated, including “share(scheme, fee rate)” and the terms defining the numerator and denominator.  
+  Proposed fix: <code class="f">share(scheme, fee rate) = #coins with value &lt;= fee rate x input virtual size / #coins at the snapshot (coins inside a value band placed evenly on a log scale)</code>
+- **F76** (critical, segment 402): “수수료 가격은 하나로 고정했습니다” can mean the total fee was fixed. The method fixes the fee rate, while the cost of adding an input still depends on its size.  
+  Proposed fix: 수수료는 하나의 고정 수수료율을 적용해 계산합니다.
+- **F77** (major, segment 404): The citation replaces the required English title instead of retaining it and adding the Korean translation in brackets. “코인이 가진 가치” also frames the coins as holders.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [새 비트코인 서명의 비용은 아주 작은 코인 자체의 가치보다 클까요?]
+- **F78** (major, segment 410): “주요 딱 떨어지는 금액 수치는 이것을 사용합니다” can leave readers thinking that the study uses the one or two amounts, rather than this class of transactions.  
+  Proposed fix: Replace the second sentence with “딱 떨어지는 금액에 관한 주요 수치는 이런 트랜잭션을 바탕으로 계산합니다.”
+- **F79** (major, segment 419): “여섯 번 확인” sounds like six separate checks. The standalone heading does not say that these are Bitcoin block confirmations or what is bunching.  
+  Proposed fix: Replace only the heading before the anchor with “비트코인에서 블록 여섯 개로 확인되는 무렵의 코인 지출 쏠림”.
+- **F80** (major, segment 420): “여섯 번 확인 시점 쏠림” repeats the ambiguity about what is being confirmed and what is bunching.  
+  Proposed fix: 링크: 비트코인에서 블록 여섯 개로 확인되는 무렵의 코인 지출 쏠림
+- **F81** (major, segment 422): “양옆 나이 값으로 예측되는 수” sounds as if the age values themselves predict the count. The comparison uses spend counts at the block ages immediately before and after the six-to-seven-block window.  
+  Proposed fix: 코인이 만들어진 뒤 블록이 여섯 개 또는 일곱 개 지났을 때 지출된 코인의 수가, 그 구간 바로 앞뒤의 지출 건수로 예상한 수보다 얼마나 많았는지를 퍼센트포인트로 나타냅니다.
+- **F82** (critical, segment 424): “나이 다섯과 여덟” and “대조용 나이 4, 9, 10, 11” leave the unit unstated for both the comparison ages and the placebo ages. All are blocks elapsed since coin creation.  
+  Proposed fix: 연도별 또는 월별로, 코인이 생성된 뒤 블록이 여섯 개 또는 일곱 개 지났을 때의 지출 건수가 블록이 다섯 개 지났을 때와 여덟 개 지났을 때의 지출 건수로 예상한 수보다 얼마나 많은지 구합니다. 여기서 코인 생성 후 4, 9, 10, 11블록이 지난 대조 시점에 같은 방식으로 측정한 초과분을 뺍니다. 대조 시점은 지출 쏠림이 없을 것으로 예상되는 시점입니다.
+- **F83** (critical, segment 428): “두 번째 기준선은 … 3~4포인트 낮습니다” leaves the unit unspecified and can be read as a difference between the baselines themselves, rather than a difference in the estimated bunching under the alternative baseline.  
+  Proposed fix: 기준선에 따라 추정값이 달라집니다. 다른 기준선을 적용하면 2022년부터 2025년까지의 추정값은 3~4퍼센트포인트 낮습니다.
+- **F84** (major, segment 527): “블록의 공간이 싼 쪽, 가운데 또는 비싼 쪽에서” can sound as if the description concerns different locations in a block. The three positions are in the distribution of prices for block space.  
+  Proposed fix: 두 주 동안 비트코인 블록 공간을 사용하는 데 드는 비용이 낮은 편, 중간, 높은 편에서 각각 보통 얼마였는지를 나타냅니다.
+- **F85** (major, segment 533): “큰 트랜잭션” can be read as a transaction involving more money. The weighting is by the block space the transaction occupies, not by its bitcoin value.  
+  Proposed fix: Replace the last sentence with “낮은 쪽과 높은 쪽의 경곗값은 블록 공간을 기준으로 정하므로, 블록 공간을 더 많이 차지하는 트랜잭션이 더 큰 비중을 갖습니다.”
