@@ -2,13 +2,14 @@
  "id": "154",
  "slug": "when-fees-rise-bitcoin-clean-ups-get-smaller",
  "kind": "study",
- "title": "When Bitcoin fees rose, fewer coins were combined at a time",
+ "title": "Bitcoin since 2020: fewer coins combined on high-fee days",
  "version": "1.0",
  "date": "2027-01-04",
  "reader_question": "When Bitcoin fees were high, were coins combined less often, or just fewer at a time?",
  "question": "From January 2015 to December 13, 2026, how do the daily number of coin merges on Bitcoin (three or more inputs, one output) and the number of coins per merge respond to the day's fee rate, and does the share of small coins in merges fall on dear days?",
- "short_answer": "Since 2020, on days with twice Bitcoin's usual fee, transactions merging several coins (pieces of bitcoin) into one gathered about a tenth fewer on average. Whether such merges were also rarer is unsettled.",
- "finding_sentence": "Since 2020, on days when Bitcoin's usual fee was higher, transactions merging several coins (pieces of bitcoin) into one gathered fewer on average; whether they were rarer is unsettled.",
+ "short_answer": "Since 2020, on days with twice Bitcoin's usual fee, transactions merging several coins (pieces of bitcoin) into one gathered about a tenth fewer on average. Their number was about the same since 2020; for 2015 to 2019 it was too uncertain to call.",
+ "feed_summary": "Since 2020, on days when Bitcoin's usual fee was higher, transactions merging several coins (pieces of bitcoin) into one gathered fewer coins on average. The number of such transactions was about the same. The record cannot show who combined the coins, why, or whether fees caused it.",
+ "finding_sentence": "Since 2020, on days when Bitcoin's usual fee was higher, transactions merging several coins (pieces of bitcoin) into one gathered fewer coins on average; the number of such transactions was about the same.",
  "does_not_show": "Since 2020, fewer coins were combined at a time on high-fee days. We can't see who combined them, why, or whether fees caused it.",
  "why_it_matters": "Counting merges alone would miss part of the change: a count can stay flat while the number of coins merged falls.",
  "for_you": "If you hold bitcoin, your wallet may hold many small coins, and each one adds to the fee when you spend it. This study cannot tell you when to merge them: it compares days, not people. If you hold none, it is still a lesson in counting. Count the trucks at a toll booth, and you can miss that each one carries less. Picture a machine that charges for every loose coin you tip in, and charges more on some days. You could stay home, or go and tip in fewer coins. On Bitcoin since 2020, the loads were smaller on expensive days. Whether the trips were also fewer is not settled. And the record cannot say whether the same senders brought less, or different senders came.",
@@ -21,7 +22,7 @@
   "chart": "bars.svg"
  },
  "counterargument": "On Bitcoin, the merges recorded on high-fee days may come from different senders than those on cheap days. Large services may merge on a fixed schedule, while occasional, bigger merges may wait for cheap days. Then the average merge on a high-fee day would be smaller, even if no sender makes its own merges smaller.",
- "finding_type": "confirmed",
+ "finding_type": "supported (fewer coins per merge since 2020); unresolved (number of merges; share of small coins)",
  "outcome": "H1 inconclusive; H2 supported; H3 not supported",
  "unit": "UTC days; strict merges (3+ inputs, 1 non-OP_RETURN output)",
  "population": "Every non-coinbase transaction outside the 1-in-100 discovery sample, inscriptions excluded from merge classes",
@@ -122,7 +123,7 @@
    "file": "bars.svg",
    "figure": "chart-bars",
    "caption": "Since 2020, Bitcoin transactions that combine several pieces into one took in about 10% fewer pieces when the usual fee was double. There were about as many of them.",
-   "alt": "Two pairs of bars. On days with twice Bitcoin's usual fee, transactions joining pieces of bitcoin into one joined 10.2% fewer in 2020–22 and 9.3% fewer in 2023–26. The number of these transactions was only 0.4% and 1.3% lower."
+   "alt": "Two pairs of bars. On days with twice Bitcoin's usual fee, transactions joining pieces of bitcoin into one joined 10.2% fewer in 2020–22 and 9.3% fewer in 2023–26. The number of these transactions was about the same."
   },
   {
    "file": "shares.svg",
@@ -134,7 +135,7 @@
    "file": "margins.svg",
    "figure": "chart-margins",
    "caption": "Bitcoin merges since 2020 gathered about a tenth fewer coins on days with twice the usual fee. Whether merges were also fewer was too uncertain to call for earlier years.",
-   "alt": "Two sets of dots for Bitcoin transactions joining several pieces into one, when the usual fee was double. How many pieces each joined, on average: about the same in 2015–19, then about a tenth fewer since 2020. How many transactions there were: only slightly lower in all three periods.",
+   "alt": "Two sets of dots with range lines for Bitcoin transactions joining several pieces into one, when the usual fee was double. Pieces joined, on average: about a tenth fewer in 2020–22 and 2023–26; too uncertain to call in 2015–19. Number of transactions: within the range set as small in 2020–22 and 2023–26; too uncertain to call in 2015–19.",
    "page_only": true
   },
   {
@@ -149,7 +150,7 @@
   "file": "bars.svg",
   "figure": "chart-bars",
   "caption": "Since 2020, Bitcoin transactions that combine several pieces into one took in about 10% fewer pieces when the usual fee was double. There were about as many of them.",
-  "alt": "Two pairs of bars. On days with twice Bitcoin's usual fee, transactions joining pieces of bitcoin into one joined 10.2% fewer in 2020–22 and 9.3% fewer in 2023–26. The number of these transactions was only 0.4% and 1.3% lower."
+  "alt": "Two pairs of bars. On days with twice Bitcoin's usual fee, transactions joining pieces of bitcoin into one joined 10.2% fewer in 2020–22 and 9.3% fewer in 2023–26. The number of these transactions was about the same."
  },
  "measures": [
   "merge-count-fee-elasticity",
@@ -382,9 +383,9 @@
   }
  ],
  "search_title": "Bitcoin: did fewer coins get combined when fees were high?",
- "search_description": "Since 2020, on days with twice the usual fee, Bitcoin transactions merging several coins into one gathered about 10% fewer. Whether they were rarer is open.",
+ "search_description": "Since 2020, on days with twice the usual fee, Bitcoin transactions merging several coins into one gathered about 10% fewer. Their number was about the same.",
  "quote_line": {
-  "finding": "Since 2020, on days when Bitcoin's usual fee was higher, transactions merging several coins (pieces of bitcoin) into one gathered fewer on average; whether they were rarer is unsettled.",
+  "finding": "Since 2020, on days when Bitcoin's usual fee was higher, transactions merging several coins (pieces of bitcoin) into one gathered fewer coins on average; the number of such transactions was about the same.",
   "limit": "Since 2020, fewer coins were combined at a time on high-fee days. We can't see who combined them, why, or whether fees caused it."
  },
  "at_a_glance": {

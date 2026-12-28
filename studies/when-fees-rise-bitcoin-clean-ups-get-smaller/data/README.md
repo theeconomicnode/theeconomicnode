@@ -10,7 +10,7 @@
   interval, days, unit, per-doubling conversion, role); the same table as outputs/tests.csv.
 - `shares154.csv`: merge shares of transaction virtual bytes and of fees by era under the three counting rules, with
   virtual bytes per merged coin and bitcoin per strict merge; the same table as outputs/shares.csv.
-- `breakeven154.csv`: strict-merge inputs by break-even band (input value over the fee to spend it), year, within-month
+- `breakeven154.csv`: strict-merge inputs by break-even band (the estimated fee of adding the input, as a share of the input's value), year, within-month
   fee tercile and input type, with the denominator and share; the same table as outputs/breakeven.csv.
 - `RUN.json`: the run record (start and finish times, heights, end day, manifest and output hashes, validation hashes).
 - `validation.json`: the frozen validator's report (failed one label check; no outcome computed).

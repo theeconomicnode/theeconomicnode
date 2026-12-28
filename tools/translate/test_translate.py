@@ -1,6 +1,6 @@
 """Tests for the translation tools (no network). Run: python3 -m unittest tools/translate/test_translate.py -v
 All pages and reviews here are synthetic test fixtures written to a temporary folder; none is a real review."""
-import json, os, re, sys, tempfile, unittest
+import json, os, re, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 
@@ -520,12 +520,13 @@ class TestEnglishFreeze(unittest.TestCase):
         self.assertEqual(translate.frozen_pages([], {'x': [('/research/a/', 'es')]}), [])
 
 class TestEnglishWindow(unittest.TestCase):
-    """Dec 20, 2026 Monday window; lifted Dec 23, 2026 (WINDOW_DAY = None)."""
-    def test_open_any_day_since_dec_23(self):
+    """Dec 20, 2026 Monday window; lifted Dec 23, 2026; restored Dec 27, 2026 (WINDOW_DAY = 0)."""
+    def test_default_is_monday_only_since_dec_27(self):
         import datetime, zoneinfo, translate
         ny = zoneinfo.ZoneInfo('America/New_York')
+        self.assertEqual(translate.WINDOW_DAY, 0)
         self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 21, 9, tzinfo=ny)), (True, 'Monday'))
-        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (True, 'Tuesday'))
+        self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 22, 0, 5, tzinfo=ny)), (False, 'Tuesday'))
 
     def test_monday_only_when_configured(self):
         import datetime, zoneinfo, translate
@@ -537,6 +538,26 @@ class TestEnglishWindow(unittest.TestCase):
             self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 20, 23, 30, tzinfo=ny)), (False, 'Sunday'))
             self.assertEqual(translate.window_open(datetime.datetime(2026, 12, 21, 9, tzinfo=ny)), (True, 'Monday'))
         finally: translate.WINDOW_DAY = old
+
+class TestNewStudyReleaseSkipsWindow(unittest.TestCase):
+    """Dec 27, 2026: a release (new study) changes generated index pages on any day; the Monday window must not fail it."""
+    def run_git(self, cwd, *a): subprocess.run(['git', *a], cwd=cwd, check=True, capture_output=True)
+    def test_adds_new_study(self):
+        import translate
+        d = tempfile.mkdtemp(); self.run_git(d, 'init', '-q'); self.run_git(d, 'config', 'user.email', 'a@b.c'); self.run_git(d, 'config', 'user.name', 'a')
+        w = lambda p, t: (os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True), open(os.path.join(d, p), 'w').write(t))
+        w('studies.json', json.dumps({'studies': [{'slug': 'a', 'published': True}, {'slug': 'b', 'published': False}]}))
+        w('studies/a/index.html', 'x'); self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'base'); self.run_git(d, 'branch', 'base')
+        old = translate.T.ROOT; translate.T.ROOT = d
+        try:
+            self.run_git(d, 'checkout', '-qb', 'edit'); w('content/x.html', 'y'); self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'edit')
+            self.assertFalse(translate.adds_new_study('base'))                         # an English edit is not a release
+            self.run_git(d, 'checkout', '-q', 'base'); self.run_git(d, 'checkout', '-qb', 'rel1'); w('studies/c/index.html', 'z')
+            self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'rel'); self.assertTrue(translate.adds_new_study('base'))   # new study folder
+            self.run_git(d, 'checkout', '-q', 'base'); self.run_git(d, 'checkout', '-qb', 'rel2')
+            w('studies.json', json.dumps({'studies': [{'slug': 'a', 'published': True}, {'slug': 'b', 'published': True}]}))
+            self.run_git(d, 'add', '-A'); self.run_git(d, 'commit', '-qm', 'publish b'); self.assertTrue(translate.adds_new_study('base'))   # booked study goes live
+        finally: translate.T.ROOT = old
 
 class TestFlaggedScope(Base):
     """Dec 20, 2026: a round 2-3 review sends only the segments the last review flagged or that were edited since."""
@@ -663,6 +684,38 @@ class DirectReview(unittest.TestCase):
         finally:
             R.chat, R.PRICE = saved
         self.assertIn('DIRECT_STOPPED: OpenAI spend or rate limit', out.getvalue())
+
+
+class TestSettleRule(unittest.TestCase):
+    """Dec 27, 2026: the nightly batch holds a page whose English changed in the last N hours (never longer than 72 h)."""
+    def setUp(self):
+        import review as R
+        self.R = R; self.now = 1_000_000_000; self.H = 3600
+        self.saved = R.english_change_times
+    def tearDown(self): self.R.english_change_times = self.saved
+    def at(self, *hours_ago): self.R.english_change_times = lambda p, l, limit=40: [self.now - h * self.H for h in hours_ago]
+    def test_rules(self):
+        S = lambda h: self.R.settled('/p/', 'es', h, now=self.now)
+        self.at(1); self.assertFalse(S(20))                  # edited an hour ago: held
+        self.assertTrue(S(0))                                # manual urgent submit
+        self.at(21); self.assertTrue(S(20))                  # quiet for 21 hours: sent
+        self.at(); self.assertTrue(S(20))                    # no history: sent
+        self.at(2, 20, 38, 56); self.assertFalse(S(20))      # chain of edits 58 hours long: still held
+        self.at(2, 20, 38, 56, 74); self.assertTrue(S(20))   # chain over 72 hours: sent, never starved
+        self.at(2, 60); self.assertFalse(S(20))              # old edit is a separate chain
+    def test_fix_only_commits_do_not_restart(self):
+        import subprocess, json
+        R = self.R
+        def doc(en): return json.dumps({'segments': [{'en': en, 'tr': 'x'}]})
+        blobs = {'c3': doc('A'), 'c2': doc('A'), 'c1': doc('B')}   # c3 only fixes the translation; English changed at c2
+        def fake(args, **k):
+            class O: pass
+            o = O(); o.returncode = 0
+            o.stdout = 'c3 300\nc2 200\nc1 100' if args[1] == 'log' else blobs[args[2].split(':')[0]]
+            return o
+        saved = subprocess.run; subprocess.run = fake
+        try: self.assertEqual(R.english_change_times('/p/', 'es'), [200, 100])
+        finally: subprocess.run = saved
 
 
 if __name__ == '__main__':
