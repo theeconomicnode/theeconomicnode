@@ -1103,6 +1103,11 @@ def main(d):
     sa = standalone_check.check_study(d)
     sa_f = [m for l, m in sa if l == 'FAIL']; sa_w = [m for l, m in sa if l == 'WARN']
     ew = [f'{f}: "{h}" (say {w})' for f, h, w in evidence_words.scan_studies(os.path.dirname(os.path.abspath(d)) or '.') if f.startswith('studies/' + os.path.basename(os.path.abspath(d)) + '/')]
+    import calendar_words
+    cw_hits = [h for h in calendar_words.scan() if h[1] == os.path.basename(os.path.abspath(d))]
+    cw_h = [calendar_words.fmt(h) for h in cw_hits]
+    cw_f = [h for h in cw_hits if h[0] == 'FAIL']
+    out('FAIL' if cw_f else ('WARN' if cw_h else 'PASS'), 'calendar words' + (': ' + '; '.join(cw_h[:3]) if cw_h else ': every "now", "lately", "last year" names its period'))
     import claim_check
     cc_r = claim_check.check_study(d)
     out('FAIL' if any(l == 'FAIL' for l, _ in cc_r) else ('WARN' if cc_r else 'PASS'), 'claim check (finding, short answer, quote line)' + (': ' + '; '.join(m for _, m in cc_r[:4]) if cc_r else ': figures are in the study record, no unrecorded tie, review stamp current'))

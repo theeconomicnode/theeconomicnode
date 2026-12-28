@@ -4640,6 +4640,11 @@ def check():
     for h in vocabulary_check.scan_studies(ROOT):
         if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_VOCABULARY') != '0': bad.append('study vocabulary: ' + vocabulary_check.fmt(h))
         else: print('WARNING: study vocabulary: ' + vocabulary_check.fmt(h))
+    # Calendar words (founder, December 28, 2026; tools/calendar_words.py): "now", "lately", "last year" need a named period.
+    import calendar_words
+    for h in calendar_words.scan(ROOT):
+        if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_CALENDAR') != '0': bad.append('calendar word: ' + calendar_words.fmt(h))
+        else: print('WARNING: calendar word: ' + calendar_words.fmt(h))
     # Headline texts against the study's own record (founder, December 28, 2026; tools/claim_check.py): figures, tie phrases, review stamp.
     import claim_check
     for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
