@@ -357,7 +357,7 @@ def check_post(post, published=None):
     elif post.expires_after_hours == 0 and post.kind != 'test':
         E.append('only test posts may never expire')
     unknown = set(d) - {'id', 'kind', 'scheduled', 'platforms', 'source', 'expires_after_hours', 'parts', 'variants',
-                        'allow_hex', 'claims', 'labels', 'article', 'video', 'pin'}
+                        'allow_hex', 'claims', 'labels', 'article', 'video', 'pin', 'x_reply_to'}
     if unknown:
         E.append(f'unknown fields: {", ".join(sorted(unknown))}')
     labels = d.get('labels', {})
