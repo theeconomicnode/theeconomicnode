@@ -25,12 +25,12 @@
   {
    "kind": "text",
    "en": "<b>We decide the test before we look.</b> Before running a study we write down what we will measure and what result would prove us wrong. Each study says whether a proof of that plan was also recorded on Bitcoin's public record (a \"timestamp\") before the run.",
-   "tr": "<b>先定检验，再看结果。</b>开展研究之前，我们先写下要测量什么，以及什么结果会证明我们错了。每项研究都会说明，在运行之前，这份计划的证明是否也已记录在比特币的公开账本上（即“时间戳”）。"
+   "tr": "<b>先定检验，再看结果。</b>开展研究之前，我们先写下要测量什么，以及什么结果会证明我们错了。每项研究都会说明，在运行之前，是否也已把证明这份计划已经存在的凭证记录在比特币的公开账本上（即为计划加盖“时间戳”）。"
   },
   {
    "kind": "text",
    "en": "<b>Others try to break it.</b> Separate reviewers, which are AI models and not people, try to break each study. We publish their criticisms and our answers with it.",
-   "tr": "<b>由别人来设法推翻。</b>独立的审查者（是 AI 模型，不是人）会设法推翻每项研究。我们把他们的质疑和我们的回应一并公布。"
+   "tr": "<b>由其他审查者来设法推翻。</b>另外的审查者（是 AI 模型，不是人）会设法推翻每项研究。我们把他们的质疑和我们的回应一并公布。"
   },
   {
    "kind": "text",
@@ -40,7 +40,7 @@
   {
    "kind": "text",
    "en": "Want one example? <a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests before looking at the results</a>. Want to try it? <a href=\"/methods/notes/how-to-reproduce-a-study/\">Check our results yourself, on your own computer</a>.",
-   "tr": "想看一个例子？<a href=\"/methods/notes/why-we-timestamp-protocols/\">为什么我们在看结果之前先给检验加盖时间戳</a>。想自己试试？<a href=\"/methods/notes/how-to-reproduce-a-study/\">在你自己的电脑上核查我们的结果</a>。"
+   "tr": "想看一个例子？<a href=\"/methods/notes/why-we-timestamp-protocols/\">Why we timestamp our tests before looking at the results</a>［为什么我们在看结果之前先给检验加盖时间戳］。想自己试试？<a href=\"/methods/notes/how-to-reproduce-a-study/\">Check our results yourself, on your own computer</a>［在你自己的电脑上核查我们的结果］。"
   },
   {
    "kind": "text",
@@ -60,7 +60,7 @@
   {
    "kind": "text",
    "en": "<b>Write the test down before running it,</b> and record a proof of the plan on Bitcoin.",
-   "tr": "<b>先写下检验，再运行，</b>并把计划的证明记录在比特币上。"
+   "tr": "<b>先写下检验，再运行，</b>并把证明该计划已经存在的凭证记录在比特币上。"
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "<b>Lock the plan (a \"frozen protocol\").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically (a change too small to matter to anyone doesn't count as a finding), and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".\n<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed by that date, before the results. It does not show that the plan was a good one, that the data were accurate or that the conclusion is true. Where the stamp was made only after the run, the study says so.\n<br>Two disclosures: plans locked before December 11, 2026 did not state the two effect sizes in advance. Where a plan lacks them, the study states them afterwards and says so. And if the data for the run had already been explored, the study says that too. Its result is then a check fixed in advance on data we had already seen, not a confirmation on fresh data.",
-   "tr": "<b>锁定计划（即“冻结方案”）。</b>在进行确认性运行之前，我们写下检验、定义和通过/不通过的规则。我们还写下两个大小：在经济上有意义的最小效应（小到对任何人都无关紧要的变化不算发现），以及我们的检验能够检测到的最小效应。如果检验检测不到有意义的效应，无效结果会被报告为“无法判断”，绝不报告为“没有效应”。\n<br>我们的标准是在运行之前，用一个名为 OpenTimestamps 的免费工具，把计划的指纹记录在比特币上。这样任何人都可以验证该计划在那个日期、在结果出来之前就已存在。它并不表明计划是好的、数据是准确的，或结论是真的。如果时间戳是在运行之后才加盖的，研究会说明。\n<br>两项披露：2026年12月11日之前锁定的计划，没有事先写明这两个效应大小。计划缺少它们时，研究会事后补写，并说明这一点。另外，如果运行所用的数据此前已被探索过，研究也会说明。那么它的结果只是对我们已经看过的数据所做的、事先确定的检验，而不是在全新数据上的确认。"
+   "tr": "<b>锁定计划（即“冻结方案”）。</b>在进行确认性运行之前，我们写下检验、定义和通过/不通过的规则。我们还写下两个大小：在经济上有意义的最小效应（小到对任何人都无关紧要的变化不算发现），以及我们的检验能够检测到的最小效应。如果检验的灵敏度不足以检测到有意义的效应，无效结果会被报告为“无法判断”，绝不报告为“没有效应”。\n<br>我们的标准是在运行之前，用一个名为 OpenTimestamps 的免费工具，把计划的指纹记录在比特币上。这样任何人都可以验证该计划在那个日期、在结果出来之前就已存在。它并不表明计划是好的、数据是准确的，或结论是真的。如果时间戳是在运行之后才加盖的，研究会说明。\n<br>两项披露：2026年12月11日之前锁定的计划，没有事先写明这两个效应大小。计划缺少它们时，研究会事后报告这两个数值，并说明它们是事后给出的。另外，如果运行所用的数据此前已被探索过，研究也会说明。那么它的结果来自对已探索过的数据所做的、事先确定的检验，而不是用此前未探索过的数据做的确认。"
   },
   {
    "kind": "text",
@@ -150,7 +150,7 @@
   {
    "kind": "text",
    "en": "<b>Challenge by separate reviewers.</b> Each study is reviewed by an AI model from a separate developer, which checks the data, code and reasoning of the version we publish. Each study lists the reviews it received. No outside human expert has reviewed one of our studies yet. This is not peer review, and we don't call it that. Anyone can download the <a href=\"/data/\">data</a> and code and check or repeat our work. AI reviews are tough checks of the reasoning, code and wording. They are not replication, which means someone else rebuilding the result from the data.",
-   "tr": "<b>由独立审查者提出质疑。</b>每项研究都由另一家开发者的 AI 模型审查，它会检查我们所发布版本的数据、代码和推理。每项研究都会列出它收到的审查。尚无外部人类专家审查过我们的任何一项研究。这不是同行评审，我们也不这样称呼。任何人都可以下载<a href=\"/data/\">数据</a>和代码，核查或重复我们的工作。AI 审查是对推理、代码和措辞的严格检查，不是复现，复现指别人根据数据重建结果。"
+   "tr": "<b>由另外的审查者提出质疑。</b>每项研究都由另一家开发者的 AI 模型审查，它会检查我们所发布版本的数据、代码和推理。每项研究都会列出它收到的审查。尚无外部人类专家审查过我们的任何一项研究。这不是同行评审，我们也不这样称呼。任何人都可以下载<a href=\"/data/\">数据</a>和代码，核查或重复我们的工作。AI 审查是对推理、代码和措辞的严格检查，不是复现，复现指别人根据数据重建结果。"
   },
   {
    "kind": "text",
@@ -200,7 +200,7 @@
   {
    "kind": "text",
    "en": "<b>A moving coin is not necessarily a moving person.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> counts how often coins are spent. A coin can also move between one owner's own wallets, so the study reports coin movement, not people changing hands.",
-   "tr": "<b>一枚币在移动，不一定是一个人在移动。</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>［在比特币上，大额币移动得更快，但差距已经缩小］统计币被花费的频率。一枚币也可能在同一所有者自己的钱包之间移动，所以该研究报告的是币的移动，而不是人与人之间的易手。"
+   "tr": "<b>一枚币在移动，不一定是一个人在移动。</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>［在比特币上，大额币移动得更快，但差距已经缩小］统计币被花费（即被转移，不一定用于支付）的频率。一枚币也可能在同一所有者自己的钱包之间移动，所以该研究报告的是币的移动，而不是人与人之间的易手。"
   },
   {
    "kind": "text",
@@ -220,7 +220,7 @@
   {
    "kind": "text",
    "en": "Each study also says what every material claim rests on, using one of three labels:",
-   "tr": "每项研究还会用三种标签之一，说明每个重要论断依据什么："
+   "tr": "每项研究还会为每个重要论断标注以下三种标签之一，说明它依据什么："
   },
   {
    "kind": "text",
@@ -245,7 +245,7 @@
   {
    "kind": "text",
    "en": "We use outside data only when it clearly advances a question about Bitcoin's economy, never to replace Bitcoin as the subject, and only where its license allows. Each study names its source and license, what was done to the data and which claims rely on it. Public companies may be named from their own public disclosures. We never identify private individuals or private companies, and never link anyone to an address they haven't published themselves.",
-   "tr": "只有当外部数据明确推进了一个关于比特币经济的问题时，我们才会使用，绝不用它取代比特币作为研究对象，而且只在其许可允许时使用。每项研究都会注明数据来源和许可、对数据做了什么处理，以及哪些论断依赖它。上市公司可以依据其自身的公开披露被提及。我们绝不识别私人个人或私营公司，也绝不把任何人与其本人未公开的地址联系起来。"
+   "tr": "只有当外部数据明确推进了一个关于比特币经济的问题时，我们才会使用，绝不用它取代比特币作为研究对象，而且只在其许可允许时使用。每项研究都会注明数据来源和许可、对数据做了什么处理，以及哪些论断依赖它。上市公司可以依据其自身的公开披露被提及。我们绝不识别私人个人或非上市公司，也绝不把任何人与其本人未公开的地址联系起来。"
   },
   {
    "kind": "text",
@@ -295,7 +295,7 @@
   {
    "kind": "text",
    "en": "Each study has a version number and a stable web address. A study gets a <b>new version</b> whenever a finding, a published number, a chart or the interpretation changes, or when new literature bears on the interpretation. Changes to wording, presentation or links keep the version number. They are logged with their date, and the study page shows the latest as \"Last revised\".",
-   "tr": "每项研究都有版本号和稳定的网址。每当一项发现、一个已发布的数字、一张图表或解释发生变化，或新的文献影响到解释时，研究就会有一个<b>新版本</b>。措辞、呈现或链接的变化保留原版本号，并连同日期一起记录，研究页面会把最近一次显示为“最后修订”。"
+   "tr": "每项研究都有版本号和稳定的网址。每当一项发现、一个已发布的数字、一张图表或解释发生变化，或出现与该解释有关的新文献时，研究就会有一个<b>新版本</b>。措辞、呈现或链接的变化保留原版本号，并连同日期一起记录，研究页面会把最近一次显示为“最后修订”。"
   },
   {
    "kind": "text",
