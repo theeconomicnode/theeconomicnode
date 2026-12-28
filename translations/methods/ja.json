@@ -25,12 +25,12 @@
   {
    "kind": "text",
    "en": "<b>We decide the test before we look.</b> Before running a study we write down what we will measure and what result would prove us wrong. Each study says whether a proof of that plan was also recorded on Bitcoin's public record (a \"timestamp\") before the run.",
-   "tr": "<b>結果を見る前にテストを決めます。</b>研究を実行する前に、何を測るか、どんな結果が出れば私たちが間違っていたことになるかを書き出します。各研究には、その計画の証明が実行前にビットコインの公開記録にも残されたか（「タイムスタンプ」）が示されています。"
+   "tr": "<b>結果を見る前にテストを決めます。</b>研究を実行する前に、何を測るか、どんな結果が出れば私たちが間違っていたことになるかを書き出します。各研究では、計画が実行前に存在していたことを示す記録（「タイムスタンプ」）を、実行前にビットコインの公開記録にも残したかどうかを明示します。"
   },
   {
    "kind": "text",
    "en": "<b>Others try to break it.</b> Separate reviewers, which are AI models and not people, try to break each study. We publish their criticisms and our answers with it.",
-   "tr": "<b>ほかの人が崩しにかかります。</b>別のレビュアー（人ではなく AI モデル）が各研究を崩しにかかります。その批判と私たちの回答を、研究とあわせて公開します。"
+   "tr": "<b>別のレビュアーが研究の弱点を探します。</b>私たちとは別のレビュアー（人ではなく AI モデル）が各研究の弱点を探します。その批判と私たちの回答を、研究とあわせて公開します。"
   },
   {
    "kind": "text",
@@ -60,7 +60,7 @@
   {
    "kind": "text",
    "en": "<b>Write the test down before running it,</b> and record a proof of the plan on Bitcoin.",
-   "tr": "<b>実行する前にテストを書き出し、</b>計画の証明をビットコインに記録します。"
+   "tr": "<b>実行する前にテストを書き出し、</b>その時点で計画が存在していたことを示す記録をビットコインの公開記録に残します。"
   },
   {
    "kind": "text",
@@ -100,7 +100,7 @@
   {
    "kind": "text",
    "en": "The conclusion we publish is the strongest one the evidence supports. It is no weaker, to look cautious, and no stronger, to look interesting. A result also has to be more than statistically convincing. A pattern can be very unlikely to be chance and still be too small to change the economic picture. For example, a tiny difference per transaction might stay negligible even across all the activity in the study. So we ask whether a result is reliable and whether it is big enough to matter, and it must clearly improve what we understand or clearly show what we still don't.",
-   "tr": "公開する結論は、証拠が支える最も強いものです。慎重に見せるために弱くすることも、面白く見せるために強くすることもしません。結果は、統計的に説得力があるだけでは足りません。偶然である可能性が非常に低いパターンでも、経済の全体像を変えるには小さすぎることがあります。たとえば、一件あたりのごく小さな差は、研究で扱う全体の活動を合わせても無視できるままかもしれません。そこで、結果が信頼できるかどうかと、意味を持つほど大きいかどうかの両方を問います。そして結果は、私たちの理解を明らかに進めるか、まだ分かっていないことを明らかに示すものでなければなりません。"
+   "tr": "公開する結論は、証拠が支える最も強いものです。慎重に見せるために弱くすることも、面白く見せるために強くすることもしません。結果は、統計的に説得力があるだけでは足りません。偶然である可能性が非常に低いパターンでも、経済の全体像を変えるには小さすぎることがあります。たとえば、トランザクション一件あたりのごく小さな差は、研究で扱う全体の活動を合わせても無視できるままかもしれません。そこで、結果が信頼できるかどうかと、意味を持つほど大きいかどうかの両方を問います。そして結果は、私たちの理解を明らかに進めるか、まだ分かっていないことを明らかに示すものでなければなりません。"
   },
   {
    "kind": "text",
@@ -110,7 +110,7 @@
   {
    "kind": "text",
    "en": "This is our current twelve-step process. Earlier studies may have been completed under earlier standards. Each study page explains which checks it received and where it falls short of the current process.",
-   "tr": "これは現在の 十二段階のプロセスです。以前の研究は、以前の基準で完了したものがあります。各研究ページには、どの確認を受けたか、現在のプロセスに対してどこが足りないかを説明しています。"
+   "tr": "これは現在の 十二段階のプロセスです。以前の研究の中には、当時の基準で完了したものもあるかもしれません。各研究ページには、どの確認を受けたか、現在のプロセスに対してどこが足りないかを説明しています。"
   },
   {
    "kind": "text",
@@ -130,7 +130,7 @@
   {
    "kind": "text",
    "en": "<b>Lock the plan (a \"frozen protocol\").</b> We write down the tests, the definitions and the pass/fail rules before the confirming run. We also write down two sizes: the smallest effect that would matter economically (a change too small to matter to anyone doesn't count as a finding), and the smallest effect our test can detect. If the test can't detect an effect that would matter, a null result is reported as \"could not tell\", never as \"no effect\".\n<br>Our standard is to record a fingerprint of the plan on Bitcoin, using a free tool called OpenTimestamps, before the run. Anyone can then verify that the plan existed by that date, before the results. It does not show that the plan was a good one, that the data were accurate or that the conclusion is true. Where the stamp was made only after the run, the study says so.\n<br>Two disclosures: plans locked before December 11, 2026 did not state the two effect sizes in advance. Where a plan lacks them, the study states them afterwards and says so. And if the data for the run had already been explored, the study says that too. Its result is then a check fixed in advance on data we had already seen, not a confirmation on fresh data.",
-   "tr": "<b>計画を固定する（「凍結プロトコル」）。</b>確認のための実行の前に、テスト、定義、合否のルールを書き出します。あわせて二つの大きさも書き出します。経済的に意味を持つ最小の効果（誰にとっても意味のないほど小さな変化は知見に数えません）と、私たちのテストが検出できる最小の効果です。意味を持つ効果をテストが検出できない場合、ヌル（効果なし）の結果は「判断できなかった」と報告し、「効果なし」とは決して報告しません。\n<br>私たちの標準は、実行前に、OpenTimestamps という無料のツールを使って、計画のフィンガープリントをビットコインに記録することです。そうすれば誰でも、その計画が結果より前のその日までに存在したことを確かめられます。これは、計画が良いものだったこと、データが正確だったこと、結論が正しいことを示すものではありません。スタンプが実行後に付けられた場合は、研究にそう書いてあります。\n<br>二つの開示があります。2026年12月11日より前に固定した計画は、二つの効果の大きさを事前に示していませんでした。計画にそれがない場合、研究は後からそれを示し、そのことも書きます。また、実行に使うデータがすでに探索済みだった場合も、研究にそう書きます。その場合の結果は、すでに見ていたデータに対して事前に固定した確認であり、新しいデータでの確認ではありません。"
+   "tr": "<b>計画を固定する（「凍結プロトコル」）。</b>確認のための実行の前に、テスト、定義、合否のルールを書き出します。あわせて二つの大きさも書き出します。経済的に意味を持つ最小の効果（誰にとっても意味のないほど小さな変化は知見に数えません）と、私たちのテストが検出できる最小の効果です。意味を持つ効果をテストが検出できない場合、ヌル（効果なし）の結果は「判断できなかった」と報告し、「効果なし」とは決して報告しません。\n<br>私たちの標準は、実行前に、OpenTimestamps という無料のツールを使って、計画のフィンガープリントをビットコインに記録することです。そうすれば誰でも、その計画が結果より前のその日までに存在したことを確かめられます。これは、計画が良いものだったこと、データが正確だったこと、結論が正しいことを示すものではありません。タイムスタンプが実行後になって初めて付けられた場合に限り、その旨を研究に明記します。\n<br>二つの開示があります。2026年12月11日より前に固定した計画は、二つの効果の大きさを事前に示していませんでした。計画にそれがない場合、研究は後からそれを示し、そのことも書きます。また、実行に使うデータがすでに探索済みだった場合も、研究にそう書きます。その場合の結果は、すでに探索したデータに対して事前に定めたチェックの結果であり、新しいデータでの確認ではありません。"
   },
   {
    "kind": "text",
@@ -140,7 +140,7 @@
   {
    "kind": "text",
    "en": "<b>What survives.</b> We rerun each finding under the other reasonable choices we could have made: a different time window, sample, measurement, way of adding up the data, or way of handling missing data. The study says whether the finding holds, weakens or fails under each, even when that weakens the headline. This applies from our study on block supply and fees onward. Earlier studies add it at their next version.",
-   "tr": "<b>何が残るか。</b>私たちが選び得たほかの妥当な選択でも、各知見をもう一度実行します。別の期間、標本、測定、データの足し上げ方、欠測データの扱い方です。各場合に、知見が成り立つか、弱まるか、崩れるかを研究が示します。それが見出しを弱めることになってもです。これはブロック供給と手数料の研究以降に適用されます。それ以前の研究は、次のバージョンで加えます。"
+   "tr": "<b>何が残るか。</b>私たちが選び得たほかの妥当な選択のそれぞれで、各知見について分析をやり直します。別の期間、標本、測定、データの足し上げ方、欠測データの扱い方です。各場合に、知見が成り立つか、弱まるか、崩れるかを研究が示します。それが見出しを弱めることになってもです。これはブロック供給と手数料の研究以降に適用されます。それ以前の研究は、次のバージョンで加えます。"
   },
   {
    "kind": "text",
@@ -165,7 +165,7 @@
   {
    "kind": "text",
    "en": "<b>Contribution check.</b> We compare the results in full with the earlier work, and cut our statement of what the study adds down to what the results and sources support.",
-   "tr": "<b>貢献の確認。</b>結果を先行研究とすべて照らし合わせ、研究が付け加えることについての私たちの記述を、結果と出典が支える範囲まで絞ります。"
+   "tr": "<b>貢献の確認。</b>結果の全体を先行研究と照らし合わせ、研究が付け加えることについての私たちの記述を、結果と出典が支える範囲まで絞ります。"
   },
   {
    "kind": "text",
@@ -200,12 +200,12 @@
   {
    "kind": "text",
    "en": "<b>A moving coin is not necessarily a moving person.</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> counts how often coins are spent. A coin can also move between one owner's own wallets, so the study reports coin movement, not people changing hands.",
-   "tr": "<b>動いたコインは、必ずしも動いた人ではありません。</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>［ビットコインでは大きなコインほど速く動くが、差は縮まった］は、コインがどれくらいの頻度で使われるかを数えます。コインは同じ所有者のウォレット間でも動くことがあるため、この研究が報告するのはコインの動きであり、人の手に渡ることではありません。"
+   "tr": "<b>コインが動いても、所有者が変わったとは限りません。</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>［ビットコインでは大きなコインほど速く動くが、差は縮まった］は、コインがどれくらいの頻度で使われるかを数えます。コインは同じ所有者のウォレット間でも動くことがあるため、この研究が報告するのはコインの動きであり、所有者が変わったことではありません。"
   },
   {
    "kind": "text",
    "en": "<b>A pattern is not a cause.</b> <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a> reports that the two moved together from 2016 to 2024. It says it cannot rule out every other influence, so it describes a historical association, not a reason people paid more.",
-   "tr": "<b>パターンは原因ではありません。</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a>［ビットコインのブロックが遅くなると手数料が上がる］は、2016年から2024年にかけて両者が一緒に動いたと報告します。ほかの影響をすべては除けないと述べているので、記述しているのは過去の関連であり、人々がより多く支払った理由ではありません。"
+   "tr": "<b>パターンは原因ではありません。</b><a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">When bitcoin blocks come slower, fees rise</a>［ビットコインのブロックが遅くなると手数料が上がる］は、2016年から2024年にかけて、ブロックが届く間隔が長いときに手数料が高いという関連が見られたと報告します。ほかの影響をすべては除けないと述べているので、記述しているのは過去の関連であり、人々がより多く支払った理由ではありません。"
   },
   {
    "kind": "text",
@@ -215,7 +215,7 @@
   {
    "kind": "text",
    "en": "Bitcoin's public ledger records <b>outputs</b>: amounts recorded on Bitcoin's network, each locked by a condition (a script), at a moment in time. An output is not a payment, a person or a purchase. Each study says what it counts, what that can and can't show, and whether a finding is descriptive (what happened), predictive (what tends to come next) or causal (what makes it happen).",
-   "tr": "ビットコインの公開台帳に記録されるのは<b>出力（アウトプット）</b>です。ビットコインのネットワークに記録された金額で、それぞれがある条件（スクリプト）によってロックされ、ある時点にあります。出力は、支払いでも、人でも、購入でもありません。各研究は、何を数えるか、それで何が示せて何が示せないか、そして知見が記述的（何が起きたか）、予測的（次に何が起きやすいか）、因果的（何がそれを起こすか）のどれかを示します。"
+   "tr": "ビットコインの公開台帳に記録されるのは<b>出力（アウトプット）</b>です。ビットコインのネットワークに記録された金額で、それぞれがある条件（script）によってロックされています。出力は、支払いでも、人でも、購入でもありません。各研究は、何を数えるか、それで何が示せて何が示せないか、そして知見が記述的（何が起きたか）、予測的（次に何が起きやすいか）、因果的（何がそれを起こすか）のどれかを示します。"
   },
   {
    "kind": "text",
@@ -245,7 +245,7 @@
   {
    "kind": "text",
    "en": "We use outside data only when it clearly advances a question about Bitcoin's economy, never to replace Bitcoin as the subject, and only where its license allows. Each study names its source and license, what was done to the data and which claims rely on it. Public companies may be named from their own public disclosures. We never identify private individuals or private companies, and never link anyone to an address they haven't published themselves.",
-   "tr": "外部データを使うのは、ビットコインの経済についての問いを明らかに前に進める場合に限り、ビットコインを主題の座から外すためには決して使わず、ライセンスが許す場合に限ります。各研究は、出典とライセンス、データに何をしたか、どの主張がそれに依拠するかを示します。上場企業は、その企業自身の公開情報に基づいて名前を挙げることがあります。私たちは、個人や非公開の会社を特定することはなく、本人が公開していないアドレスと誰かを結び付けることもありません。"
+   "tr": "外部データを使うのは、ビットコインの経済についての問いを明らかに前に進める場合に限り、ビットコインを主題の座から外すためには決して使わず、ライセンスが許す場合に限ります。各研究は、出典とライセンス、データに何をしたか、どの主張がそれに依拠するかを示します。上場企業は、その企業自身の公開情報に基づいて名前を挙げることがあります。私たちは、個人や非公開の会社を特定することはなく、個人であれ企業であれ、自ら公表していないアドレスと誰かを結び付けることもありません。"
   },
   {
    "kind": "text",

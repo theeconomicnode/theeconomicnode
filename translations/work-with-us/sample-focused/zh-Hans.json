@@ -70,7 +70,7 @@
   {
    "kind": "text",
    "en": "On average across the network we found no sign of a slowdown or of later recorded times big enough to matter. This does not show that no miner or group ever did it.",
-   "tr": "就整个网络的平均而言，我们没有发现放慢的迹象，也没有发现大到值得在意的更晚的记录时间。这并不表明从未有任何矿工或群体这样做过。"
+   "tr": "就整个网络的平均而言，我们没有发现迹象表明放慢或更晚的记录时间大到值得在意。这并不表明从未有任何矿工或群体这样做过。"
   },
   {
    "kind": "text",
@@ -90,7 +90,7 @@
   {
    "kind": "text",
    "en": "In short: the question is whether miners slow down together just before the two-weekly reset. The incentive exists, because a slower stretch makes mining easier for every miner. In the 235 stretches we tested, the average last day ran 1.6% slower than the five days before it, after subtracting the same comparison made in the middle of the stretch, and the last block of each stretch was dated 74 seconds later than expected from the gaps on either side of it, after subtracting the same measure averaged over the stretch’s other blocks. We had set 5% and 600 seconds as the smallest effects that would matter.",
-   "tr": "简而言之：问题在于，矿工是否会在两周一次的重置之前一起放慢。动机是存在的，因为较慢的一段会让所有矿工的挖矿变得更容易。在我们检验的 235 段中，最后一天的平均速度比之前五天慢 1.6%（已减去在该段中间做的同样比较）；每段最后一个区块的记录时间，比根据其前后间隔所预期的晚 74 秒（已减去该段其他区块上同一度量的平均值）。我们事先把 5% 和 600 秒设为值得在意的最小效应。"
+   "tr": "简而言之：问题在于，矿工是否会在两周一次的重置之前一起放慢。动机是存在的，因为较慢的一段会让之后所有矿工的挖矿变得更容易。在我们检验的 235 段中，平均而言，最后一天的速度比之前五天慢 1.6%（已减去在该段中间做的同样比较）；每段最后一个区块的记录时间，平均比根据其前后间隔所预期的晚 74 秒（已减去该段其他区块上同一度量的平均值）。我们事先把 5% 和 600 秒设为值得在意的最小效应。"
   },
   {
    "kind": "attr",
@@ -155,7 +155,7 @@
   {
    "kind": "text",
    "en": "<strong>Question.</strong> Do blocks near the end of each two-week stretch show a slowdown, or later recorded times, that would make the next difficulty reset easier, and by how much? Tested as a network-wide average, not for any one miner.",
-   "tr": "<strong>问题。</strong>每个两周段末尾附近的区块，是否出现了会使下一次难度重置更容易的放慢或更晚的记录时间？如果有，是多少？按全网络平均来检验，而不是针对任何单个矿工。"
+   "tr": "<strong>问题。</strong>每个两周段末尾附近的区块，是否出现了会使下一次难度重置后的挖矿更容易的放慢或更晚的记录时间？如果有，是多少？按全网络平均来检验，而不是针对任何单个矿工。"
   },
   {
    "kind": "text",
@@ -215,7 +215,7 @@
   {
    "kind": "text",
    "en": "<strong>No push on recorded times big enough to matter.</strong> The last block of a stretch was dated 74 seconds later than expected on average (from the gaps on either side of it, net of the same measure over the stretch’s other blocks), with an interval from 18 to 132 seconds. The 600 seconds we set lies far outside it.",
-   "tr": "<strong>没有大到值得在意的对记录时间的推动。</strong>一段中最后一个区块的记录时间，平均比预期晚 74 秒（根据其前后间隔，并减去该段其他区块上同一度量），区间为 18 至 132 秒。我们设定的 600 秒远在其外。"
+   "tr": "<strong>没有大到值得在意的对记录时间的推动。</strong>一段中最后一个区块的记录时间，平均比预期晚 74 秒（根据其前后间隔，并减去该段其他区块上同一度量的平均值），区间为 18 至 132 秒。我们设定的 600 秒远在其外。"
   },
   {
    "kind": "text",
@@ -270,7 +270,7 @@
   {
    "kind": "text",
    "en": "<strong>The small shift is not a finding about intent.</strong> The tested half leans later by 74 seconds, the other half leans earlier. Mining software or pool conventions at the end of a stretch could produce a small shift without anyone moving a clock.",
-   "tr": "<strong>这一小幅偏移不是关于意图的发现。</strong>被检验的一半偏晚 74 秒，另一半偏早。一段末尾的挖矿软件或矿池惯例，可能在没有人拨动时钟的情况下产生小幅偏移。"
+   "tr": "<strong>这一小幅偏移不是关于意图的发现。</strong>被检验的一半，最后一个区块的记录时间偏晚 74 秒，另一半偏早。一段末尾的挖矿软件或矿池惯例，可能在没有人拨动时钟的情况下产生小幅偏移。"
   },
   {
    "kind": "text",
@@ -310,7 +310,7 @@
   {
    "kind": "text",
    "en": "Exact times. A block’s time can be set up to about two hours ahead of the network’s clock, and errors at the two ends of a day need not cancel.",
-   "tr": "精确的时间。区块的时间可以设置得比网络时钟最多提前约两小时，一天两端的误差不一定会相互抵消。"
+   "tr": "精确的时间。区块的时间可以设置得比网络时钟最多超前约两小时（即写得更晚），一天两端的误差不一定会相互抵消。"
   },
   {
    "kind": "text",
@@ -320,7 +320,7 @@
   {
    "kind": "text",
    "en": "A test that follows individual mining pools across the same stretches, set in advance. It needs data on which pool mined each block, which this report did not use. A pool is not a single miner, so a pattern at the level of pools would still need careful reading.",
-   "tr": "一项在事先设定的、沿相同的段追踪各个矿池的检验。它需要每个区块由哪个矿池挖出的数据，而本报告没有使用这类数据。矿池不是单个矿工，所以矿池层面的模式仍需要谨慎解读。"
+   "tr": "一项事先设定的检验，沿相同的段追踪各个矿池。它需要每个区块由哪个矿池挖出的数据，而本报告没有使用这类数据。矿池不是单个矿工，所以矿池层面的模式仍需要谨慎解读。"
   },
   {
    "kind": "text",
@@ -340,7 +340,7 @@
   {
    "kind": "text",
    "en": "It does not test the proposed attack where miners with most of the computing power misdate blocks, or whether a proposed rule change would stop it.",
-   "tr": "它没有检验所提出的这种攻击：掌握大部分算力的矿工把区块的时间写错，也没有检验某项拟议的规则变更是否能阻止它。"
+   "tr": "它没有检验所提出的这种攻击：掌握大部分算力的矿工故意把区块的时间写错，也没有检验某项拟议的规则变更是否能阻止它。"
   },
   {
    "kind": "text",
