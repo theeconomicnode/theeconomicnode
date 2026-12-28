@@ -13,6 +13,9 @@ name: Translation review
 # - English-freeze gate (founder, Dec 19, 2026, to cut cost): a pull request that edits the English of a page whose review
 #   batch is out (translations/_batch.json on any open translation pull request) fails until the hourly collection
 #   finishes. Label english-correction overrides it for a correction that cannot wait.
+# - Settle rule (founder, Dec 27, 2026, cost): the nightly run sends a page only when its translation file has not changed
+#   for 20 hours (review.py --settle-hours 20), so a page whose English is edited several times in a day is reviewed once, the
+#   night after the last edit. A manual submit sends at once (settle_hours 0) for urgent and release-day pages.
 # - Hourly: for every open pull request with a pending batch (any branch), collect the results and commit
 #   review-<lang>.json/.md to the branch. Collecting is free; batches are already paid for.
 # - Manual run (workflow_dispatch): collect only, unless the input submit is true.
@@ -38,6 +41,9 @@ on:
       max_usd:
         description: 'With direct: stop sending when this many dollars of reviews are written in the run'
         default: '60'
+      settle_hours:
+        description: 'With submit: hold pages whose English changed in the last N hours (default 0 = send now, for urgent and release-day pages; the nightly run always uses 20)'
+        default: '0'
       extra_round:
         description: 'With submit: allow one review beyond the round cap, only for pages whose critical findings were fixed (needs the founder OK)'
         type: boolean
@@ -92,6 +98,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DIRECT: ${{ github.event_name == 'workflow_dispatch' && inputs.direct }}
           MAX_USD: ${{ github.event_name == 'workflow_dispatch' && inputs.max_usd || '60' }}
+          SETTLE: ${{ (github.event_name == 'schedule' && '20') || (github.event_name == 'workflow_dispatch' && inputs.settle_hours) || '0' }}
           EXTRA: ${{ github.event_name == 'workflow_dispatch' && inputs.extra_round && '--extra-round' || '' }}
           SUBMIT: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 4 * * *') || (github.event_name == 'workflow_dispatch' && inputs.submit) }}
         run: |
@@ -115,12 +122,12 @@ jobs:
                   set -o pipefail
                   left=$(awk -v m="$MAX_USD" -v s="${SPENT:-0}" 'BEGIN{printf "%.2f", m-s}')
                   if awk -v l="$left" 'BEGIN{exit !(l<=0)}'; then echo "Direct budget used up; not sent."; else
-                  python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" $EXTRA | tee /tmp/direct.log
+                  python3 tools/translate/review.py submit --changed-since origin/main --direct --max-usd "$left" --settle-hours "$SETTLE" $EXTRA | tee /tmp/direct.log
                   fi
                   SPENT=$(awk -v s="${SPENT:-0}" '/^DIRECT_SPEND/{s+=$2} END{printf "%.2f", s}' /tmp/direct.log)
                   echo "Direct spend so far in this run: \$$SPENT of \$$MAX_USD"
                 else
-                  python3 tools/translate/review.py submit --changed-since origin/main
+                  python3 tools/translate/review.py submit --changed-since origin/main --settle-hours "$SETTLE"
                 fi
               fi
             fi
