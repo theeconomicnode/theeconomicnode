@@ -443,6 +443,14 @@ class TestChangedStringsOnly(Base):
         self.review(); self.git.clear(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
         self.assertIsNone(self.R.changed_scope('/research/t/', 'es', t)[0])
 
+    def test_answers_merged_before_the_change_are_not_sent_again(self):
+        """A finding was answered on the reviewed English and merged without `delta`; the English changes later."""
+        self.review([{'id': 'F1', 'severity': 'major', 'segment': 9}, {'id': 'F2', 'severity': 'major', 'segment': 6}]); t1 = self.copy.deepcopy(self.old); t1['segments'][8]['tr'] = 'Una gráfica'; self.git.insert(0, t1)
+        t2 = self.copy.deepcopy(t1); t2['segments'][4].update(en='A new first item', tr='Un primer elemento nuevo')
+        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t2), ([5], None))
+        self.R.write_delta_review('/research/t/', 'es', t2, self.answer(), 1, [5], english=True)
+        self.assertEqual(list(T.load(T.rfile('/research/t/', 'es'))['responses']), ['F1'])     # answered; F2 stays open
+
     def test_translation_edited_with_the_change_goes_too(self):
         self.review(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo'); t['segments'][8]['tr'] = 'Una gráfica'
         self.assertEqual(self.R.changed_scope('/research/t/', 'es', t)[0], [5, 9])
