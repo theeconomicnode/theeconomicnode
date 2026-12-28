@@ -133,16 +133,16 @@ claim = "Coin sizes don't line up like banknotes; large coins busiest; link chan
 support = "Page, 'What it means': 'Bitcoin's coin sizes don't line up that way. Large coins are the busiest, and the strength of the link changes over time. So coin size alone can't be used to tell working balances from savings'"
 
 [[post]]
-id = "construction"
+id = "same-track"
 type = "method"
 priority = "optional"
 status = "reserve"
-text = """Bitcoin in the smallest coins we tested was about 14 times as old when spent as bitcoin in the biggest, 2014 to 2025. With the same mix of transaction types, about 5 times. That is age, not how often.
-
-https://theeconomicnode.com/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/"""
-x_text = """From 2014 to 2025, bitcoin in the smallest coins we tested was about 14 times as old when spent as bitcoin in the biggest.
-
-With the same mix of transaction types for every size, it was about 5 times. That check was on age when spent, not on how often coins were spent."""
+link_part = true
+text = """To compare two runners, put them on the same track. We did that with bitcoin's coins, not people. Bitcoin in the smallest coins we tested was about 14 times as old when spent as in the biggest, 2014 to 2025. After evening out the ways coins get moved, it was about 5 times."""
 [[post.claims]]
-claim = "Same mix of transaction kinds shrinks the age gap from about 14 times to about 5, above the factor of 2 set in advance"
-support = "Page, methods: 'A separate check looked at how old coins were when spent, not how often they were spent. Giving every size the same mix of transaction kinds shrinks that age gap from about 14 times to about 5. It does not show that construction causes any of the gap in how often coins are spent. The age gap is still above the factor of 2 we set in advance as the smallest gap that matters.'"
+claim = "Same mix of transaction kinds shrinks the age gap from about 14 times to about 5"
+support = "Page, methods: 'Giving every size the same mix of transaction kinds shrinks that age gap from about 14 times to about 5.' and 'A separate check looked at how old coins were when spent, not how often they were spent.'"
+[[post.claims]]
+claim = "Average age when spent, smallest coins tested against the biggest, 2014 to 2025; coins, not people"
+support = "Page, 'Construction check': 'Measure: value-weighted mean age at spending (days) by size band, standardized to the pooled 2014–2025 mix of transaction kinds'; 'R = band b1 (1,000–9,999 sats) ÷ band b8 (100 BTC or more)'; 'Unadjusted R = 13.9'; 'Transactions, not people.'"
+
