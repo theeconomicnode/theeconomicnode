@@ -25,3 +25,18 @@ Only after the fixes below. The title and description do not clearly preserve th
 
 - Whether the chart in segment 191 distinguishes the 2023–25 dots by darkness, as “os pontos mais escuros” specifies, or by another form of visual emphasis.
 - Whether the page provides the required glosses at the first occurrences of “sats” and “coinbase”; the intervening segments were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [98, 103] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation should specify which addresses the privacy promise covers and clarify what was fitted, which coins were excluded, and what kind of evidence supports H4.
+
+- **F6** (major, segment 98): “Nunca vendemos endereços” leaves the type of address unclear. The promise concerns subscribers’ email addresses, not Bitcoin addresses.  
+  Proposed fix: Nunca vendemos endereços de e-mail.
+- **F7** (major, segment 103): “A razão ajustada do topo à base” can be read as a ratio adjusted for the transaction mix just mentioned in P009b. H2 reports the ratio between the largest and smallest size bands estimated from the fitted slope.  
+  Proposed fix: H2 a razão estimada pelo modelo entre a maior e a menor faixa de tamanho (exp(7 × a inclinação do ajuste de ln da rotatividade às faixas b1–b8))
+- **F8** (critical, segment 103): “Moedas criadas com 10.000 BTC ou mais” can imply that 10.000 BTC or more was used to create the coins. The threshold applies to the amount of each coin at creation.  
+  Proposed fix: H3 excluir da análise as moedas cujo valor na criação era de 10.000 BTC ou mais
+- **F9** (critical, segment 103): In H4, “sustentada (descritiva)” can make “descritiva” qualify the hypothesis rather than the basis for its support. The English limits the support to a descriptive comparison.  
+  Proposed fix: sustentada com base em uma comparação descritiva

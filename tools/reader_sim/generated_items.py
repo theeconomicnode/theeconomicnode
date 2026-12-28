@@ -72,7 +72,9 @@ def listings(root, add):
     for p in sorted(glob.glob(os.path.join(root, 'distribution', 'submissions', '*.toml'))):
         d = _toml(p)
         _add(items, add, f'listing:{os.path.basename(p)[:-5]}', 'listing', re.sub(r'^[-*]\s*\[[^\]]*\]\([^)]*\)\s*[–-]\s*', '', d.get('entry') or ''))
-    for name in ('llms.txt', 'llms-full.txt'):
+    # llms-full.txt is long machine-readable text (URLs, hashes, version numbers), outside the six-reader gate by the founder-side
+    # coordinator's ruling of Dec 23, 2026 (reader-runs-dec23); only the short llms.txt is read. A version bump changes its method line.
+    for name in ('llms.txt',):
         p = os.path.join(root, 'dist', name)
         if os.path.isfile(p):
             for i, para in enumerate(re.split(r'\n\s*\n', open(p, encoding='utf-8').read())[:12]):

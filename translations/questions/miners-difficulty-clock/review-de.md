@@ -24,3 +24,22 @@ Only after the fixes below. The description drops an explicit limitation whose f
 ## Could not verify
 
 - The exact scope and wording of the omitted limitation in segment 2, because the English ends at “This cannot rule out is”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description must unambiguously identify the 235 periods studied, and the service copy must preserve what is analyzed, how turnaround is counted, and what is agreed in writing.
+
+- **F7** (critical, segment 2): “Über 235 Perioden” can be read as “more than 235 periods.” The English reports an average across exactly 235 two-week periods.  
+  Proposed fix: Bitcoin passt alle zwei Wochen an, wie schwer es ist, Blöcke zu finden. Im Durchschnitt über die 235 untersuchten Zweiwochenzeiträume fanden wir keine Verlangsamung, die ins Gewicht fiele.
+- **F8** (major, segment 13): “Mit einem anderen Datenschnitt” can suggest a snapshot taken at a different cutoff date rather than a different selection from the data.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder anhand einer anderen Auswahl aus den Daten prüfen lassen?
+- **F9** (major, segment 14): “Auf der öffentlichen Bitcoin-Blockchain durchführen” makes the blockchain sound like where the analyses run, rather than where the data come from.  
+  Proposed fix: Wir führen anhand von Daten aus der öffentlichen Bitcoin-Blockchain Analysen zu jeweils einer Frage durch.
+- **F10** (critical, segment 15): “2 bis 3 Werktage” can count Saturdays in German, whereas “2 to 3 business days” gives the turnaround in business days.  
+  Proposed fix: Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Arbeitstage.
+- **F11** (major, segment 15): In “Umfang und endgültige Gebühr,” only the fee is explicitly final. The English says the scope agreed in writing is final too.  
+  Proposed fix: Der endgültige Leistungsumfang und die endgültige Gebühr werden schriftlich vereinbart.
+- **F12** (major, segment 15): “Größen” does not tell readers that the link shows the available scopes of commissioned analyses.  
+  Proposed fix: <a href="/work-with-us/">Angebotene Leistungsumfänge und Beispielfragen ansehen</a>

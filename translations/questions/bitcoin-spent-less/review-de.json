@@ -1,7 +1,7 @@
 {
  "page": "/questions/bitcoin-spent-less/",
  "lang": "de",
- "translation_sha256": "47cc66183ada297a31f4517e937c29bec9d3239431c308796074b203eb197c7c",
+ "translation_sha256": "a3fd90477abe30abdc244d99791fae54444703436181742b92be3604814b2e68",
  "source_sha256": "d74c26e174e017f006b16c1b68d1ee5c6b55996ef2aba5e2dc018ec9f06bf8df",
  "round": 1,
  "reviewer": "openai",
@@ -64,6 +64,54 @@
    "segment": 12,
    "problem": "„nicht als Hinweis auf weniger Menschen“ geht über „not as fewer people using Bitcoin“ hinaus: Es verwirft bereits die Lesart als Indiz, während das Englische die gemessene Bewegung des Bestands von einer Aussage über die Zahl der Nutzenden abgrenzt.",
    "fix": "„Lesen Sie das als Maß dafür, wie viel vom vorhandenen Bitcoin-Bestand jedes Jahr bewegt wurde, nicht als Aussage darüber, dass weniger Menschen Bitcoin nutzten.“"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, „Bitcoin-Coins wurden … ausgegeben“ can mean that coins were issued. The English refers to existing coins being moved, not necessarily used for payments.",
+   "fix": "Kleine Bitcoin-Coins wurden in jüngerer Zeit etwas häufiger ausgegeben (auf der Blockchain bewegt) als gleich alte kleine Coins im Zeitraum von 2013 bis 2016.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 13,
+   "problem": "„Mit einem anderen Datenschnitt“ can suggest using a snapshot from another date rather than selecting a different portion of the data. The English offers this as an alternative to changing the period.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder mit einer anderen Auswahl der Daten prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 14,
+   "problem": "„Auf der öffentlichen Bitcoin-Blockchain“ can make it sound as though the analyses are executed on-chain rather than carried out using public blockchain data.",
+   "fix": "Wir führen anhand von Daten aus der öffentlichen Bitcoin-Blockchain Analysen zu jeweils einer Frage durch.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "„2 bis 3 Werktage“ can include Saturdays in German, changing which days count toward the stated turnaround of 2 to 3 business days.",
+   "fix": "Eine fokussierte Analyse beginnt bei 1.000 US-Dollar und dauert in der Regel 2 bis 3 Geschäftstage.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 15,
+   "problem": "„Umfang und endgültige Gebühr“ applies „endgültig“ only to the fee, whereas the English says that the final scope is also agreed in writing.",
+   "fix": "Der endgültige Leistungsumfang und die endgültige Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 15,
+   "problem": "„Größen“ does not tell German readers that the link shows the available scopes of commissioned work.",
+   "fix": "<a href=\"/work-with-us/\">Verfügbare Leistungsumfänge und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -74,7 +122,13 @@
   "F2": "rejected: the description follows the English \"spent\"; the gloss for \"ausgegeben\" is wording preference",
   "F3": "rejected: the sentence follows the English \"waiting to be spent\"; wording preference",
   "F4": "rejected: \"knappes Ergebnis\" is the glossary rendering of narrowly (nur knapp) and follows the English \"a narrow result\"; meaning preserved",
-  "F5": "rejected: meaning preserved; the sentence separates the measured movement of supply from a statement about the number of people, as the English does"
+  "F5": "rejected: meaning preserved; the sentence separates the measured movement of supply from a statement about the number of people, as the English does",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -84,7 +138,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4e7cf7b73c88bafb7d8f026b15c8f533d5493c556510f3b04fa3f77c1f7e5c1b",
@@ -95,7 +150,64 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "47cc66183ada297a31f4517e937c29bec9d3239431c308796074b203eb197c7c",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "bf6156c19bac",
+  "6ec0dbd0a7f5",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "e18198192c06",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "031958b3fb9e",
+  "4ef529c93f7d",
+  "c14845bdecd7",
+  "645a29a2ee0b",
+  "858012ae45c9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "0c299fd0b1f8",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12140,
+   "tokens_out": 2212,
+   "cost_usd": 0.0232,
+   "verdict": "Only after the fixes below. The standalone description can be read as referring to coin issuance, and the offer text needs clearer wording for the analysis options and turnaround.",
+   "findings": [
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11"
+   ]
   }
  ]
 }

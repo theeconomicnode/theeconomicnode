@@ -50,3 +50,28 @@ Only after the fixes below. The translation changes what several results count o
 ## Could not verify
 
 - The supplied segments do not define exactly which values qualify as “round dollar figures” in segments 9 and 33.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 37, 44, 45, 55, 56] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to distinguish how often coins moved from how quickly transfers completed, make the signature and fee assumptions clear, and avoid adding a direction to the price-target question.
+
+- **F20** (major, segment 17): “这些较大的币仍然动得更快” can suggest that transfers took less time. The comparison is about how often the larger-denomination coins moved.  
+  Proposed fix: 这些较大额的币仍然更常被转移。
+- **F21** (major, segment 37): “中等大小的币” suggests physical size rather than amount, and “写明多个密钥的锁” can be read as a literal lock rather than a condition for spending the coin.  
+  Proposed fix: 2017 年至 2025 年，锁定条件列明多个密钥的币，在中等金额的币中所占的比例，是在极小额币中的四倍多。
+- **F22** (critical, segment 37): “可能会掩盖这一点” makes concealment sound like a possible occurrence. The English describes a capability: the newer kind can leave it unobservable that the lock involves several keys.  
+  Proposed fix: 在一种较新的币上，可以不显示锁定条件涉及多个密钥这一点。
+- **F23** (major, segment 37): “它不能说明安全性” can make the safety limitation sound as though it applies to the newer kind of coin rather than to what the count shows.  
+  Proposed fix: 这项统计不能说明安全性。
+- **F24** (critical, segment 44): “量子升级” does not tell a standalone reader that the upgrade is meant to protect Bitcoin against quantum computing attacks. “贵到无法花费” can imply that spending becomes impossible, whereas the question is whether the fees make it uneconomical.  
+  Proposed fix: <a href="/questions/new-signatures-small-coins/">如果比特币升级签名以抵御量子计算攻击，小额币会不会因为手续费太高而不值得花费？</a>
+- **F25** (major, segment 45): “签名证明你可以花费” can be read as proving that spending is feasible. The signature proves authorization to spend, not whether spending is practical.  
+  Proposed fix: 签名证明你有权花费一枚币。
+- **F26** (major, segment 45): “更大的签名正在起草中” sounds as though individual signatures are being drafted. What is being drafted is signature designs that require more data.  
+  Proposed fix: 数据量更大的签名方案正在拟订中。
+- **F27** (critical, segment 45): “固定手续费价格” can be understood as a fixed total fee rather than a fixed fee rate. “最轻的那一种” does not specify data size, and “全都极小” does not clearly say that all the affected coins are tiny in denomination.  
+  Proposed fix: 在手续费费率固定的模型中，若采用数据量最小的签名方案，比特币中会有近一半的币，其花费时所需的手续费会超过各自所含的金额；这些币全是极小额币。
+- **F28** (major, segment 56): “涨到某个目标价” assumes the price must rise. The English asks whether bitcoin will reach a set target without specifying the direction.  
+  Proposed fix: <span>比特币价格今年会达到设定的目标价吗？</span><span class="qst qst-out-of-scope">我们不研究这个</span>

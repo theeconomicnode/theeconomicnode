@@ -1,7 +1,7 @@
 {
  "page": "/questions/slow-blocks-fees/",
  "lang": "id",
- "translation_sha256": "9e8f755a705581b0655367ecacdab53cd624f648bcf5da9c75cfa0a2fc2e8478",
+ "translation_sha256": "3ef4eedf653e2175db78c5de16d4038ff31e2fb996aebf4c7ad7215f98bd53f3",
  "source_sha256": "8d90de8f1e0046ea633412969945cf1743a9f2cc359192084fedaef25c78b3f1",
  "round": 1,
  "reviewer": "openai",
@@ -99,6 +99,46 @@
    "segment": 13,
    "problem": "“Bitcoin kadang berjalan lambat. Apakah biayanya naik saat itu?” replaces the cited study’s English title. The glossary requires the exact English title followed by the Indonesian translation in square brackets.",
    "fix": "Ditulis berdasarkan studi <a href=\"/research/when-bitcoin-blocks-come-slower-fees-rise/\">Bitcoin sometimes ran slow. Did its fees go up when it did? [Bitcoin kadang berjalan lambat. Apakah biayanya naik saat itu?]</a>, 15 Desember 2026."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Bitcoin membuat lebih sedikit blok” omits “(batches of transactions).” Without that gloss, a reader seeing the description on its own may not know what a block is or what “per satuan ruang” refers to.",
+   "fix": "Dari 2016 sampai 2024, ketika Bitcoin menghasilkan lebih sedikit blok (kumpulan transaksi), biaya tipikal per satuan ruang dalam blok lebih tinggi. Kami tidak dapat memastikan penyebabnya.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Apa yang tidak ditunjukkan” can mean what the study does not present. The heading is about what the evidence does not establish.",
+   "fix": "Hal yang tidak dapat disimpulkan dari studi ini",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 10,
+   "problem": "“Menahan ruang dalam blok” is a literal rendering that does not clearly convey the possibility that some miners left usable block space unfilled.",
+   "fix": "Studi ini tidak dapat mengesampingkan kemungkinan bahwa sebagian penambang menyisakan ruang dalam blok yang masih bisa digunakan untuk transaksi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pemotongan data yang berbeda” suggests truncating the data. A “different cut of the data” means using a different selection from it.",
+   "fix": "Ingin hal ini diuji untuk periode yang berbeda atau dengan menggunakan bagian lain dari data?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Lihat ukuran” leaves readers guessing what is being sized. “Sizes” refers to the available tiers of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Lihat pilihan paket analisis dan contoh pertanyaan</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -112,7 +152,12 @@
   "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "rejected: the longer wording breaks the title or description length limit; the reviewed text is kept (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -125,7 +170,8 @@
     9,
     10
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "dfea11e2766afaa562bb30ce104cc9faffc4ef5b1cdd286e0b2c9b7fe65b7b79",
@@ -136,7 +182,66 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "9e8f755a705581b0655367ecacdab53cd624f648bcf5da9c75cfa0a2fc2e8478",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    9,
+    10,
+    13,
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "a54fb39bba4c",
+  "edd4859411c9",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "cdbdf4210484",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "d749f655fd3a",
+  "4ef529c93f7d",
+  "83d1606214ed",
+  "645a29a2ee0b",
+  "2c354c04f62f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "65b48cfa83d9",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    10,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12267,
+   "tokens_out": 2330,
+   "cost_usd": 0.0239,
+   "verdict": "Only after the fixes below. The translation drops the block definition from the standalone description and obscures the study’s evidentiary limit, the possible withholding of block space, and two options offered to readers.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+   ]
   }
  ]
 }

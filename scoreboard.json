@@ -1,0 +1,360 @@
+{
+ "_note": "Source of the public track-record page (/track-record/). Built only from tests written into frozen protocols before their run. tools/scoreboard.py builds content/track-record.html from this file and checks every entry against studies.json and protocol-ledger/freezes.csv. Entries are append-only: an entry's expectation, rule and freeze are never edited; an outcome is added, never substituted; a later change is added as a dated note. Study codes and protocol names stay out of the page.",
+ "entry_tests": [
+  "The expectation was written into a frozen protocol before its result was known.",
+  "It is specific enough to score.",
+  "The rule for scoring it was fixed before the run.",
+  "The study reports a result against that rule."
+ ],
+ "studies": {
+  "does-anyone-price-in-bitcoin": {
+   "freeze": "08938231",
+   "data": "explored",
+   "freeze_note": "The protocol and its amendment were stamped on Bitcoin before the second scan was opened. The same blockchain had been scanned and explored once before."
+  },
+  "which-currencies-do-bitcoin-amounts-round-to": {
+   "freeze": "5b4e2a73",
+   "data": "holdout",
+   "freeze_note": "Stamped on Bitcoin (block time) about three hours before the one confirmation run. The test was chosen after exploration; the confirmation data were kept out of it."
+  },
+  "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed": {
+   "freeze": "a90ebe23",
+   "data": "fresh",
+   "freeze_note": "The first test was stamped on Bitcoin before its data were opened."
+  },
+  "no-sign-of-miners-gaming-bitcoins-difficulty-clock": {
+   "freeze": "4826cc57",
+   "data": "holdout",
+   "freeze_note": "Stamped on Bitcoin (block time) before the confirmation half was run. The odd-numbered periods were explored and the even-numbered ones kept for the test; the two halves share their boundary timestamps."
+  },
+  "bitcoins-six-confirmation-bunching-shrank-to-a-seventh": {
+   "freeze": "6c35be6a",
+   "data": "holdout",
+   "freeze_note": "Stamped on Bitcoin (block time) before the one run. The test was chosen after exploring a small sample, and the run used data outside that sample."
+  },
+  "bitcoin-do-bigger-coins-more-often-show-multisig-locks": {
+   "freeze": "d01cbe92",
+   "data": "holdout",
+   "freeze_note": "Stamped on Bitcoin (block time) before the run. The comparisons were chosen after exploring a 1-in-100 sample, and the run covers the other 99 in 100 of the same history."
+  },
+  "would-new-bitcoin-signatures-cost-more-than-small-coins-hold": {
+   "freeze": "2d6fe40c",
+   "data": "fresh",
+   "freeze_note": "Stamped on Bitcoin before any data for this study were opened."
+  },
+  "small-bitcoin-coins-are-spent-more-often": {
+   "freeze": "0d11e5b8",
+   "data": "explored",
+   "freeze_note": "Frozen in our own record ten seconds before the first run. The Bitcoin stamp came the next day, after the run, so the order rests on our record. The bars were set after we had seen exploratory estimates."
+  },
+  "when-bitcoin-blocks-come-slower-fees-rise": {
+   "freeze": "a9c192a2",
+   "data": "explored",
+   "freeze_note": "Frozen in our own record about a minute before the run. The Bitcoin stamp came hours later, so the order rests on our record. The same years had been explored three times."
+  },
+  "bitcoin-do-small-coins-pay-more-than-their-share-of-fees": {
+   "freeze": null,
+   "data": "mixed",
+   "freeze_note": "Frozen on December 17, 2026 and extended by two dated code amendments. The freeze is attested in Bitcoin block 980,710 (December 18, 2026) and both amendments in block 980,959 (December 20, 2026), all before the one run finished on December 21. Whether they came before the run started has not yet been checked against the run record. The proofs are in the study's protocol folder; they are not yet listed in our public ledger. The comparison was chosen after exploring a 1-in-100 sample, and the scored run read the whole history, that sample included.",
+   "backing_manual": "Reported stamped on Bitcoin before the run finished (freeze: block 980,710, Dec 18, 2026; code amendments: block 980,959, Dec 20, 2026). We have not yet checked those times against the start of the scoring run.",
+   "frozen_utc": "2026-12-17",
+   "when_manual": "unverified"
+  }
+ },
+ "entries": [
+  {
+   "study": "does-anyone-price-in-bitcoin",
+   "expected": "Among small payments (under $100), amounts that are round in dollars would be more common than amounts that are round in bitcoin (such as exactly 0.0001 bitcoin), in 2025 and in 2026.",
+   "rule": "The dollar-round share is higher in both years. \"Round in dollars\" means within 1% of $1, $2, $2.50 or $5 times a power of ten, net of what chance would give.",
+   "happened": "Dollars led in both years: 3.94% against 2.04% in 2025, and 2.38% against 0.94% in 2026 (partial year).",
+   "result": "held"
+  },
+  {
+   "study": "does-anyone-price-in-bitcoin",
+   "expected": "The same lead for dollars, when round bitcoin means an exact multiple of 0.00001 bitcoin (1,000 sats).",
+   "rule": "The dollar-round share is higher in both years.",
+   "happened": "Dollars did not lead: 3.94% against 5.61% in 2025, and 2.38% against 2.51% in 2026 (partial year).",
+   "result": "missed"
+  },
+  {
+   "study": "does-anyone-price-in-bitcoin",
+   "expected": "Small payments that are an exact multiple of 0.00001 bitcoin would be less common in 2022–26 than in 2015–19.",
+   "rule": "A lower average share in the later period.",
+   "happened": "6.71% against 21.46%.",
+   "result": "held"
+  },
+  {
+   "study": "does-anyone-price-in-bitcoin",
+   "expected": "Among large payments, round bitcoin amounts would be more common than round dollar amounts.",
+   "rule": "The round-bitcoin share is higher in 2025 and 2026.",
+   "happened": "10.87% against 0.41% in 2025, and 9.92% against 0.82% in 2026 (partial year).",
+   "result": "held"
+  },
+  {
+   "study": "which-currencies-do-bitcoin-amounts-round-to",
+   "expected": "Amounts under $10,000 would show more round-dollar figures than chance alone predicts.",
+   "rule": "The excess is above zero, one-sided, at the 5% level after correcting for three tests.",
+   "happened": "2.72 percentage points above chance (likely range 2.57 to 2.88). This test repeats part of our first pricing study, so it counts as a consistency check.",
+   "result": "held"
+  },
+  {
+   "study": "which-currencies-do-bitcoin-amounts-round-to",
+   "expected": "The dollar's round-figure excess would be larger than the euro, yen, pound and yuan combined.",
+   "rule": "Dollar excess minus the other four is above zero (one-sided, 5% level, corrected for three tests).",
+   "happened": "2.48 points ahead (likely range 2.27 to 2.68).",
+   "result": "held"
+  },
+  {
+   "study": "which-currencies-do-bitcoin-amounts-round-to",
+   "expected": "The round-dollar excess would be larger in amounts under $3,000 than in amounts over $30,000.",
+   "rule": "Small-amount excess minus large-amount excess is above zero (one-sided, 5% level, corrected for three tests).",
+   "happened": "2.77 points higher in small amounts (likely range 2.59 to 2.94).",
+   "result": "held"
+  },
+  {
+   "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+   "expected": "Like banknotes, bigger coins would be spent less often than small ones.",
+   "rule": "A score of −0.8 or lower for how closely bigger size goes with more spending (−1 and +1 are perfect matches, 0 is none).",
+   "happened": "The opposite: the score was +1.00, a perfect match the other way. Across the eight size bands, turnover rose from 1.14 to 44.7 times a year.",
+   "result": "missed"
+  },
+  {
+   "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+   "expected": "Bigger coins would be spent when they were older.",
+   "rule": "A score of +0.8 or higher for how closely bigger size goes with older age at spending.",
+   "happened": "The opposite: −0.98. Bigger coins were spent after about a week, small ones after about three months.",
+   "result": "missed"
+  },
+  {
+   "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+   "freeze": "17c49697",
+   "data": "followup",
+   "freeze_note": "Frozen in our own record after we had seen the first result of this study. The Bitcoin stamp came the next day, after the run, so the order rests on our record. Written after exploratory work on the same data.",
+   "expected": "After that surprise: over 2014–2025, the biggest coins would be spent at least twice as often as the smallest.",
+   "rule": "The lower end of the likely range is at least 2, and the size-to-spending score is at least 0.7.",
+   "happened": "39 times as often (27 to 56). The size-to-spending score was 1.00, a perfect match.",
+   "result": "held"
+  },
+  {
+   "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+   "freeze": "17c49697",
+   "data": "followup",
+   "freeze_note": "Frozen in our own record after we had seen the first result of this study. The Bitcoin stamp came the next day, after the run, so the order rests on our record. Written after exploratory work on the same data.",
+   "expected": "The size gap would differ by at least a factor of two between periods.",
+   "rule": "The lower end of the range for the largest period gap is at least 2.",
+   "happened": "The largest gap between periods was 8.3 times (5.9 to 11.3).",
+   "result": "held"
+  },
+  {
+   "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+   "freeze": "17c49697",
+   "data": "followup",
+   "freeze_note": "Frozen in our own record after we had seen the first result of this study. The Bitcoin stamp came the next day, after the run, so the order rests on our record. Written after exploratory work on the same data.",
+   "expected": "Removing the very largest coins (10,000 bitcoin or more) would cut the biggest size band's 2020–22 turnover by at least half.",
+   "rule": "A cut of 50% or more even at the more cautious estimate.",
+   "happened": "The cut was at most 47%, so the expectation was not supported.",
+   "result": "missed"
+  },
+  {
+   "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+   "freeze": "17c49697",
+   "data": "fresh_followup",
+   "freeze_note": "Frozen in our own record before the run. The Bitcoin stamp came the next day, after the run, so the order rests on our record. This 2026 test used data we had not examined; its comparison with the 2020–22 level was set after the first result of this study.",
+   "expected": "In 2026 (to December 8), the biggest coins' turnover would be at most half its 2020–22 level.",
+   "rule": "A ratio of 0.5 or lower.",
+   "happened": "0.24: 18.0 a year against 74.4.",
+   "result": "held"
+  },
+  {
+   "study": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
+   "expected": "Look for miners slowing Bitcoin in the last day before each difficulty reset. The smallest effect we counted as meaningful was 5% slower than usual.",
+   "rule": "Found if the estimate is at least 5% and its range stays above zero. Ruled out if the whole range is below 5%.",
+   "happened": "1.6% slower (likely range −0.7% to +3.9%). The whole range was below the 5% threshold, so an effect that large is ruled out under our rule. This does not rule out smaller effects.",
+   "result": "missed"
+  },
+  {
+   "study": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
+   "expected": "Look for miners pushing the last block's timestamp of each period forward. The smallest effect we counted as meaningful was 10 minutes.",
+   "rule": "Found if the average shift is at least 600 seconds and its range stays above zero. Ruled out if the whole range is below 600.",
+   "happened": "74 seconds (likely range 18 to 132). The range was above zero but well below the 600-second threshold, so a shift that large is ruled out under our rule.",
+   "result": "missed"
+  },
+  {
+   "study": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
+   "expected": "In each year from 2015 to 2018, coin spending at six to seven blocks old (about an hour) would stand out above every nearby age we compared it with.",
+   "rule": "The likely range sits wholly above zero in all four years, under both ways of measuring.",
+   "happened": "It did in all four years, under both ways of measuring.",
+   "result": "held"
+  },
+  {
+   "study": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
+   "expected": "In every year from 2022 to 2025, that bunching would no longer be clearly visible.",
+   "rule": "In each year from 2022 to 2025, the likely range sits within 5 points of the normal level (percentage points of extra bunching). It fails if any year sits wholly above +5; anything else is unsettled.",
+   "happened": "It did not: 2022 was still wholly above +5 points. 2023 to 2025 fell inside the band.",
+   "result": "missed"
+  },
+  {
+   "study": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
+   "expected": "By 2022–25 the bunching would be less than a quarter of its 2015–18 size.",
+   "rule": "The upper end of the likely range is below 0.25.",
+   "happened": "0.14 of its earlier size (0.11 to 0.17), about a seventh.",
+   "result": "held"
+  },
+  {
+   "study": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
+   "expected": "The largest coins (1 bitcoin or more) would not show a stronger six-block effect than mid-size coins in 2015–18.",
+   "rule": "The frozen rule counts this as held unless the likely range for \"largest coins minus mid-size coins\" sits wholly above zero, that is, unless the largest coins showed a stronger effect.",
+   "happened": "The difference was −15.5 points (likely range −17.9 to −13.1): the largest coins showed a weaker effect. The rule only asked whether the effect was stronger, so the weaker result was not separately scored.",
+   "result": "held",
+   "label": "Held up under the frozen scoring rule"
+  },
+  {
+   "study": "bitcoin-do-bigger-coins-more-often-show-multisig-locks",
+   "expected": "Bigger coins would more often reveal multi-key locks, up to the 0.1 to 1 bitcoin size.",
+   "rule": "In an era, the 0.1–1 bitcoin share is at least twice the smallest size's share (best estimate), and the likely ranges put the difference above zero and the ratio above 1.",
+   "happened": "It held in all three eras tested: 4.2 times (2017–19), 5.8 times (2020–22) and 24 times (2023–25).",
+   "result": "held"
+  },
+  {
+   "study": "bitcoin-do-bigger-coins-more-often-show-multisig-locks",
+   "expected": "Above 0.1 to 1 bitcoin, there would be no substantial further rise.",
+   "rule": "The upper end of each larger size's range is below 1.5 times the 0.1–1 bitcoin share.",
+   "happened": "It held in all three eras.",
+   "result": "held"
+  },
+  {
+   "study": "bitcoin-do-small-coins-pay-more-than-their-share-of-fees",
+   "expected": "Coins under 0.01 bitcoin would pay a share of the year's fees at least three times as large as their share of the bitcoin held.",
+   "rule": "The ratio is 3 or more, with the lower estimate above 1.5, in at least four of five years (2018, 2020, 2022, 2024, 2025).",
+   "happened": "It held in all five years. The ratio ran from about 63 to 140.",
+   "result": "held"
+  },
+  {
+   "study": "would-new-bitcoin-signatures-cost-more-than-small-coins-hold",
+   "expected": "A heavier signature scheme (ML-DSA) would leave at least five times as many coins newly costing more to spend than they hold as the lightest scheme, at every fee rate.",
+   "rule": "A ratio of 5 or more at every fee rate tested.",
+   "happened": "The ratios were 1.9 to 2.6. The scheme mattered, but far less than we expected.",
+   "result": "missed"
+  },
+  {
+   "study": "would-new-bitcoin-signatures-cost-more-than-small-coins-hold",
+   "expected": "The fallback mode of the lightest scheme would leave at least as many coins costing more to spend than they hold as another scheme (Falcon-512), at every fee rate.",
+   "rule": "The fallback share is at least as large at every fee rate.",
+   "happened": "It was, at all four fee rates.",
+   "result": "held"
+  },
+  {
+   "study": "would-new-bitcoin-signatures-cost-more-than-small-coins-hold",
+   "expected": "At a fee rate of 5 sats per virtual byte (sat/vB, the usual unit for fee rates), the median small payment (under $100) would lose at least 1% to fees under ML-DSA and under 1% under the lightest scheme.",
+   "rule": "Both conditions at once.",
+   "happened": "Both schemes were above 1%: 23.3% and 6.3%. The line did not separate them.",
+   "result": "missed"
+  },
+  {
+   "study": "small-bitcoin-coins-are-spent-more-often",
+   "expected": "Changes in how old coins are would explain at least half of the fall in how fast bitcoin was spent between 2016–17 and 2023–25.",
+   "rule": "Supported if the lower end of the range is 0.5 or more. Not supported if the upper end is below 0.5.",
+   "happened": "First run (December 12, rougher dating of when coins were created): 0.74 (likely range 0.63 to 0.88), supported. Corrected rerun on exact quarter starts (December 13), the one counted here: 0.54 (0.39 to 0.96). Neither bar was met, so the result is not settled. The correction changed this label.",
+   "result": "unsettled"
+  },
+  {
+   "study": "small-bitcoin-coins-are-spent-more-often",
+   "expected": "With the age mix held fixed, spending speed would not have fallen materially.",
+   "rule": "No material fall if the lower end of the ratio is 0.75 or more. A material fall if the upper end is below 0.75.",
+   "happened": "First run (December 12): ratio 0.85 (0.79 to 0.92), supported. Corrected rerun (December 13), the one counted here: 0.82 (0.68 to 0.99). Neither bar was met, so the result is not settled. The correction changed this label.",
+   "result": "unsettled"
+  },
+  {
+   "study": "small-bitcoin-coins-are-spent-more-often",
+   "expected": "Small coins would be spent more often in 2023–25 than coins of the same age in 2013–16.",
+   "rule": "Two conditions, both with lower ends of the likely range at or above 0.05: (a) the extra spends a year per coin, across all sizes, compared with the same ages in 2013–16; (b) the extra for coins under 0.01 bitcoin minus the larger of the extras for the two bigger size groups. Intervals: moving blocks of two quarters, 2,000 resamples.",
+   "happened": "First run (December 12): (a) +0.14, (b) +0.29, supported. Corrected rerun (December 13), the one counted here: (a) +0.13 (likely range +0.05 to +0.21; lower end 0.052 against the 0.05 bar) and (b) +0.22 (+0.14 to +0.33). Both passed, narrowly on (a). With blocks of four quarters instead, the lower end of (a) was 0.042, below the bar. The correction did not change this label.",
+   "result": "held"
+  },
+  {
+   "study": "when-bitcoin-blocks-come-slower-fees-rise",
+   "expected": "When fewer blocks are found per day, the typical fee rate would rise.",
+   "rule": "Supported if the upper end of the range for the effect is below −0.5.",
+   "happened": "Slope −2.89 (range −3.62 to −1.82).",
+   "result": "held"
+  },
+  {
+   "study": "when-bitcoin-blocks-come-slower-fees-rise",
+   "expected": "That effect would be stronger for cheap transactions than for expensive ones.",
+   "rule": "Supported if the cheap-minus-expensive difference has an upper end below zero.",
+   "happened": "−4.10 (range −5.11 to −2.53).",
+   "result": "held"
+  },
+  {
+   "study": "when-bitcoin-blocks-come-slower-fees-rise",
+   "expected": "The effect would be stronger when blocks were fuller.",
+   "rule": "Fullness difference as a share of the main effect. Supported if the upper end of the likely range is −25% or lower. Contradicted if the lower end is above zero. \"No material difference\" if the range includes zero and its lower end is above −25%. Otherwise not settled. A minus sign means a stronger effect and a plus sign a weaker one.",
+   "happened": "−49% (likely range −144% to +14%). The upper end is above −25%, the range includes zero and the lower end is below −25%: not settled.",
+   "result": "unsettled"
+  },
+  {
+   "study": "when-bitcoin-blocks-come-slower-fees-rise",
+   "expected": "The effect would be stronger when mining was more concentrated in a few hands.",
+   "rule": "Judged separately on two ways of counting mining concentration. Both showing a material effect in the expected direction (at least 25% stronger) counts as consistent. Both showing the opposite direction or no material difference counts as not supported. Any other mix is not settled. A minus sign means a stronger effect and a plus sign a weaker one.",
+   "happened": "One count: +44% (likely range −13% to +148%), not settled. The other: +28% (+12% to +199%), the opposite direction but not shown to be material. The mix is not settled.",
+   "result": "unsettled"
+  }
+ ],
+ "excluded_kinds": [
+  "Checks that a rerun reproduces the same numbers.",
+  "Robustness checks and sensitivity tests run alongside a main test.",
+  "Tables and charts shown for description, with no rule set in advance.",
+  "Choices about how to measure, such as definitions and cut-offs."
+ ],
+ "exploratory": [],
+ "forward": [],
+ "not_scored": [
+  {
+   "study": "would-new-bitcoin-signatures-cost-more-than-small-coins-hold",
+   "text": "A fourth expectation in this study was a rule for choosing which result to headline, not a pass-or-fail test, so it is not scored."
+  }
+ ],
+ "crosswalk": [
+  {
+   "study": "does-anyone-price-in-bitcoin",
+   "text": "Not entries: a check that the second scan reproduced the first scan's counts (passed); a comparison of batch-shaped with simple payments, reported without a pass-or-fail rule; three robustness checks, two on the 1,000-sat decline and one on calm days (all passed)."
+  },
+  {
+   "study": "which-currencies-do-bitcoin-amounts-round-to",
+   "text": "Not entries: the currency-by-period and size cells, reported descriptively. Only the euro under $10,000 in 2023–26 met the floor we set for a secondary finding."
+  },
+  {
+   "study": "big-bitcoin-coins-move-faster-but-the-gap-has-narrowed",
+   "text": "Not entries: a construction check of the first entry, frozen before the period test (a robustness check, so not scored), which found the size gradient survives how transactions are counted; and a labeling error in our code, corrected in a separate file."
+  },
+  {
+   "study": "small-bitcoin-coins-are-spent-more-often",
+   "text": "Not entries: the grid of 27 alternative specifications, which feeds the rule for the first entry instead of adding entries, and a companion run that deducts some 2009 spends. The companion run changed no label. The corrected rerun described above did change the labels of the first two entries."
+  },
+  {
+   "study": "when-bitcoin-blocks-come-slower-fees-rise",
+   "text": "Not entries: sensitivity runs with other block lengths, intervals and cut-offs, reported but never used to change a label. The protocol plans a later test on 2027 data; it has not been run, and we have not yet checked whether it meets the rule for listing under \"Registered in advance\" below; it will be listed there if it does."
+  },
+  {
+   "study": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
+   "text": "Not entries: the exploration on the odd-numbered periods, and a descriptive profile of the last day of each period."
+  },
+  {
+   "study": "bitcoins-six-confirmation-bunching-shrank-to-a-seventh",
+   "text": "Not entries: a second way of measuring bunching, which is part of the verdict on the first entry (that entry passes only if both measures do), and the observation that the largest coins showed a weaker effect, which is noted under the fourth entry."
+  },
+  {
+   "study": "bitcoin-do-bigger-coins-more-often-show-multisig-locks",
+   "text": "Not entries: the 2013–16 era and every sensitivity run, which our rule left out of the outcome. A seed deviation was corrected by a rerun; no label changed."
+  },
+  {
+   "study": "bitcoin-do-small-coins-pay-more-than-their-share-of-fees",
+   "text": "Not entries: five sensitivity runs, such as splitting fees equally across inputs or dropping the highest-fee blocks. They are reported and not part of the pass rule."
+  },
+  {
+   "study": "would-new-bitcoin-signatures-cost-more-than-small-coins-hold",
+   "text": "Not entries: the headline-selection rule, and a comparison of two snapshots of the coin set (they agreed)."
+  }
+ ],
+ "unmapped_freezes": "Frozen files in our public ledger that are not behind any entry above: cea47c8c (stamped about 19 minutes after its run began), b902c7e3 (stamped while its run was still collecting data), 160b5ef1, e38c5656, 2619bd38 (the start of its data collection was not recorded) and 0ec3d18c with its code file 98fcd813 (both stamped after their run). No scored verdict from these files appears on this page. We are checking each against its study's reported results, and we will add any scored expectation we find, with a dated note."
+}

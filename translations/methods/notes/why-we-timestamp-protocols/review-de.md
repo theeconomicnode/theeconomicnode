@@ -31,3 +31,18 @@ Only after the fixes below. The search description uses unexplained project jarg
 
 - The two OpenTimestamps commands referred to in segments 26–27 were not supplied, so their code could not be compared.
 - The linked pages were not supplied, so the bracketed German study titles could not be checked against the headings on those pages.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [19, 25, 39, 42] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation needs to preserve the block-based time bound of the proof and clarify which data, records, and studies the English refers to.
+
+- **F10** (major, segment 19): “Daten, die von der Exploration zurückgehalten wurden” can read as though the exploration itself withheld the data. The English says the data were kept out of the exploratory analysis.  
+  Proposed fix: Einige spätere Studien verwendeten Daten, die für die explorative Auswertung nicht verwendet worden waren.
+- **F11** (critical, segment 25): “spätestens bei der Aufnahme dieses Blocks in die Bitcoin-Blockchain” makes the deadline the block’s admission to the blockchain. The English anchors the bound to the block itself, without specifying a separate admission event.  
+  Proposed fix: dass die Datei spätestens bei der Entstehung dieses Blocks existierte.
+- **F12** (major, segment 39): “in unserem internen Verzeichnis” suggests a directory or index. The English says the dated commit was in the project’s internal record, without specifying that kind of storage.  
+  Proposed fix: durch einen datierten Commit in unseren internen Aufzeichnungen
+- **F13** (major, segment 42): “Die Vorgabe gilt für Studien” makes the requirement sound as though it applies to studies generally. The English refers specifically to clinical trials.  
+  Proposed fix: Die Vorgabe gilt für klinische Studien, die am oder nach dem 1. Juli 2005 mit der Aufnahme von Teilnehmenden begonnen haben.

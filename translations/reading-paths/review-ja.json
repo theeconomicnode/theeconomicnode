@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "ja",
- "translation_sha256": "0a1098d4943b6e5aaa6695b0665ae3794acd9dcf85d6bbb0c98b0420ce935fd6",
- "source_sha256": "f8a284497320ac7b037680468fd877f48e9ad28729b09802b53f8096409db3d3",
+ "translation_sha256": "c0f1160d8434c59bde6a859d8b2cf1db0e7a18ae401e3841581cbaa4227f4cc2",
+ "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -183,6 +183,158 @@
    "segment": 67,
    "problem": "「価格予測は決して行いません」 reads as a project-wide pledge never to make price predictions. The English describes what subscribers receive: an email for each new study, never a price prediction.",
    "fix": "新しい研究は毎回、メールでお届けします。一つの問い、一文の答え、一つのグラフです。購読は無料で、メールに価格予測が載ることはありません。<a href=\"/feed.xml\">RSS</a>や<a href=\"/subscribe/\">その他の配信先</a>でフォローすることもできます。"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 21,
+   "problem": "「より細かい刻みでは少なくなりました」can read as a drop in the frequency of round dollar amounts. The finding is that the comparison with round bitcoin amounts reversed at the finer step size.",
+   "fix": "2025年には、ある刻み幅ではドルで切りのよい金額のほうがビットコインで切りのよい金額よりよく見られましたが、より細かい刻み幅では逆でした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "「使われた量は減りました」commits to a decline in absolute volume. The English compares how much of the bitcoin that already existed was spent in the two periods without explicitly specifying an absolute volume.",
+   "fix": "2023–25年には、ビットコインの少額のコインは、2013–16年のコインと作られてから同じだけ時間がたった時点で比べると、より頻繁に使われました。一方、すでに存在していたビットコインのうち使われた分は、2013–16年より少なかったです。その理由は確定していません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 32,
+   "problem": "「より多くの鍵が必要な」means more keys are required to open the lock. The study title concerns how many keys the lock names, not how many must be used.",
+   "fix": "Replace the bracketed translation with: ［ビットコインでは、金額の大きいコインに、より多くの鍵を指定するロックがかかっているのでしょうか］",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 33,
+   "problem": "「単独で使われた中規模のコインは、ごく小さなコインの四倍を超える頻度で」does not make clear that the comparison is between two amount groups within coins spent alone. 「一部」also leaves a standalone reader guessing what may be hidden.",
+   "fix": "ビットコインでは、2017–25年に単独で使われたコインのうち、複数の鍵を指定するロックが見つかった割合は、中程度の金額のコインで、ごく少額のコインの四倍を超えていました。そのようなロックの一部は、記録からは見えない可能性があります。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 34,
+   "problem": "「大きなコインは、…ロックがかかっていることが、より多い」does not clearly distinguish a higher proportion of coins with such locks from a larger number of coins or locks.",
+   "fix": "<b>このパスに入っている理由：</b>次の問いを検証しています。ビットコインでは、複数の鍵を指定するロックがかかっている割合は、金額の大きいコインのほうが高いのでしょうか。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 35,
+   "problem": "「コインの大きさ」can mean physical or data size. The limitation concerns the bitcoin amount in one coin, which is not a measure of anyone’s wealth.",
+   "fix": "<b>示していないこと：</b>コインの金額は誰かの資産額を示すものではなく、そのロックも、コインがどれだけ安全だったかを測るものではありません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "「上乗せ分ははるかに少数でした」does not say what was higher or what the other currencies are being compared with. Each currency’s excess is relative to nearby amounts, and that excess was much smaller than for US dollars.",
+   "fix": "2020年から2026年11月まで、10,000米ドル未満に相当するビットコインの金額を米ドルで見ると、切りのよい額のほうが、そのすぐ前後の額よりも多く見られました。ユーロ、円、ポンド、人民元でも切りのよい額とその前後の額を比べると、出現頻度の差は米ドルの場合よりはるかに小さかったです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 49,
+   "problem": "「ペースが遅いときには、手数料が高くなる傾向」reads as a tendency for fees to rise when the pace slows. The English reports that fees tended to be higher during the slower periods studied.",
+   "fix": "2016年から2024年にかけて、ビットコインにトランザクションのまとまりが追加されるペースが遅かったときは、手数料が高い傾向にありました。上昇率が最も大きかったのは、低い手数料でした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 50,
+   "problem": "「手数料率が高くなる傾向」turns higher fee-rate levels into a tendency for rates to rise. 「安い側」also leaves it unclear that the largest percentage rise was at the low end of the fee-rate distribution.",
+   "fix": "<b>このパスに入っている理由：</b>2016年から2024年までのデータでは、ブロックが追加されるペースが直前の期間より遅かった2週間には、手数料率が高い傾向にありました。上昇率が最も大きかったのは、手数料率の低い層でした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "「ブロックの容量を絞っている」suggests miners reduced block capacity itself. The limitation is that the totals cannot rule out miners deliberately leaving some available block space unused.",
+   "fix": "<b>示していないこと：</b>利用できるブロックのスペースの一部をあえて空けておくマイナーがいないとは示せません。一つのグループがそうしていたとしても、これらの合計には表れないかもしれません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 56,
+   "problem": "「到着」does not say what arrived or where, and 「その盛り上がり」can sound like a general surge in activity rather than the number of coins spent above what was expected.",
+   "fix": "2015年からの四年間、ビットコインの記録に現れてから約一時間後に使われたコインの数は、予想を上回りました。2025年までには、その予想を上回った分はわずかしか残っていませんでした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "「価値よりはるかに多くの手数料を負担している」says the fee amount exceeds the coins’ value and makes the coins bear the fees. The finding compares the share of fees assigned to those coins with the share of bitcoin they contain.",
+   "fix": "Replace the bracketed translation with: ［ビットコインでは、少額のコインに割り当てられた手数料の割合は、それらのコインに含まれるビットコインの量が全体に占める割合をはるかに上回っていました］",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "「持ち分を超える手数料を負担」can mean the fees exceed the coins’ own value, and it makes the coins the fee payers. The question concerns the share of fees assigned to the coins relative to their share of bitcoin.",
+   "fix": "<b>このパスに入っている理由：</b>次の問いを検証しています。ビットコインでは、0.01 ビットコイン未満のコインに割り当てられる手数料の割合は、それらのコインに含まれるビットコインの量が全体に占める割合より高いのでしょうか。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F36",
+   "severity": "major",
+   "segment": 63,
+   "problem": "The link replaces the required exact English title with Japanese only. 「小さなコインが持つ価値」also obscures that the comparison is with the bitcoin amount in a very small-value coin and applies if the new signatures are used.",
+   "fix": "<a class=\"pt\" href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>［ビットコインで新しい署名を使うとしたら、ごく少額のコインでは、手数料がコイン自体の金額を上回るのでしょうか］",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 64,
+   "problem": "「上回ります」states the modeled result outright rather than preserving “would.” 「手数料の価格」and「最も軽い」also leave the fixed fee price and the signature’s size unclear, while「コインの持つ価値」obscures the amount of bitcoin in the coin.",
+   "fix": "手数料の単価を一つに固定したモデルで、新しい署名のうち最もデータ量が少ないものを使うと仮定すると、ビットコインのコインの半数近くで、手数料がコイン自体の金額を上回ることになります。該当するコインはすべてごく少額です。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 65,
+   "problem": "「新しいビットコインの署名では」does not clearly state the hypothetical use of the new signatures, and「そのコインの持つ価値」can suggest a valuation rather than the bitcoin amount in the coin.",
+   "fix": "<b>このパスに入っている理由：</b>この問いを検証しています。ビットコインで新しい署名を使うとしたら、少額のコインをトランザクションに加えるコストが、そのコイン自体の金額を上回ることになるのでしょうか。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F39",
+   "severity": "critical",
+   "segment": 66,
+   "problem": "「誰が何をするか」can read as a question about identifying future actors. The limitation is that the model does not show how people would act or how fees would change under the proposed signature scenario.",
+   "fix": "<b>示していないこと：</b>新しい署名が使われた場合に、人々がどう行動するか、手数料がどう変化するかは示していません。また、コインを誰が所有しているかも示していません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 73,
+   "problem": "「一つのマイナー」can be read as one mining device. The limitation concerns an individual miner or one group acting independently.",
+   "fix": "マイナー一人またはマイナーの一グループが、ほかと協調せずに行動した可能性は排除できません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 85,
+   "problem": "「毎週月曜日に…短いメールをお送りします」gives the day but does not preserve the explicit promise of one email each Monday.",
+   "fix": "毎週月曜日に、その週の新しいビットコイン研究をまとめた短いメールを一通お送りします。ワンクリックで配信を停止できます。アドレスを販売することはありません。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -210,7 +362,26 @@
   "F19": "rejected: 操作した follows 'bend the rule'; meaning preserved",
   "F20": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F21": "rejected: repeat of F2 and F12",
-  "F22": "rejected: meaning preserved; the sentence describes the email and the site never makes price predictions"
+  "F22": "rejected: meaning preserved; the sentence describes the email and the site never makes price predictions",
+  "F23": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F24": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F25": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F26": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F27": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F28": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F29": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F30": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F31": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F32": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F33": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F34": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F35": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F36": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F37": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F38": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F39": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F40": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F41": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -222,7 +393,8 @@
     15,
     63
    ],
-   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "cc8662c2245e0ac16db28c9fe5ef402a808448df52801f956e9eafd3407a088e",
@@ -230,8 +402,6 @@
    "segments": 4,
    "delta": [
     24,
-    49,
-    66,
     71
    ],
    "reason": "fix review findings (number/hedge/claim)"
@@ -242,8 +412,6 @@
    "segments": 4,
    "delta": [
     24,
-    49,
-    66,
     71
    ],
    "reason": "fix review findings (number/hedge/claim)"
@@ -258,7 +426,8 @@
     65,
     66
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4ba7024c0e931d816b0ae3f8c644610c61a636401ec33dbbec25a32f07821387",
@@ -267,7 +436,206 @@
    "delta": [
     85
    ],
-   "reason": "Email promise line reworded (founder pick Dec 27)"
+   "reason": "Email promise line reworded (founder pick Dec 27)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "0a1098d4943b6e5aaa6695b0665ae3794acd9dcf85d6bbb0c98b0420ce935fd6",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    42,
+    85
+   ],
+   "reason": "English corrected in version 1.2 of the study (December 28, 2026 wording correction); only the changed sentences were translated again",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "9409fc48f405151a664d40d4f68483d3b989f159db714819d86772f5f72421ad",
+   "date": "2026-12-28",
+   "segments": 28,
+   "delta": [
+    12,
+    15,
+    21,
+    29,
+    32,
+    33,
+    34,
+    35,
+    42,
+    44,
+    49,
+    50,
+    51,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73,
+    85
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "7aa465b9743c",
+  "40c258d4e22c",
+  "716ec6f9e7b8",
+  "975001484c01",
+  "0bd4b4adc945",
+  "1de1622ac27f",
+  "0491e029e695",
+  "cd1644a0f023",
+  "64d4924ee118",
+  "49c40770f27e",
+  "cda0c4c5abc1",
+  "2f5a8482b779",
+  "1d4e1b6a63da",
+  "8fafee2c2be2",
+  "5b9f25130396",
+  "b0fb931952e7",
+  "81a44adc054b",
+  "2967a2266b0f",
+  "3281113efb04",
+  "5da500b8d63c",
+  "bb330c352891",
+  "a4d6f00b27df",
+  "98fd44568de8",
+  "ad6945fa4389",
+  "4cd7174362bd",
+  "2445e8a47e82",
+  "5cc5aac64d26",
+  "425db2945bdb",
+  "56edf8c34b43",
+  "1c79cb7c9750",
+  "7746f90ccd77",
+  "7acbf2463b94",
+  "a56e1c048216",
+  "dd0a8ba35c2b",
+  "624f9b87db95",
+  "255dcbc97b05",
+  "917145d57be9",
+  "5da500b8d63c",
+  "fcba9b5b204c",
+  "1f4f104a5827",
+  "f9cb045f241e",
+  "e078f4209ede",
+  "e907765a369f",
+  "366ec397651f",
+  "6a7488b461fc",
+  "b4d63be1cad9",
+  "38181b182761",
+  "2af843d6c17d",
+  "cfe270bf9fe4",
+  "16d268515c5f",
+  "a6791fb3168c",
+  "425db2945bdb",
+  "f9d4a00146b2",
+  "1f4f104a5827",
+  "304088ee12e8",
+  "f2519042f53e",
+  "fa31e72226f7",
+  "63dd68f866fa",
+  "bb472e99b2ce",
+  "2e1ea762d6c2",
+  "b5906d40bda2",
+  "33eb0f295e20",
+  "f4dc4b9f1479",
+  "1c8fecfd4f26",
+  "026fa0b322eb",
+  "30a1282e9f4c",
+  "e3c5b26d78d8",
+  "c8ecf280dd76",
+  "1ad26c9d439c",
+  "8f0d79bc5ce8",
+  "826b8584fdf2",
+  "181b12e5e751",
+  "867084179361",
+  "2af843d6c17d",
+  "839c844cff88",
+  "bdc88d022982",
+  "83fa40dbfbb2",
+  "bde280b9d4a5",
+  "b1d864361e89",
+  "abe472d6a168",
+  "966387c71ce3",
+  "fa628db4ce39",
+  "1e0dd9223a17",
+  "7e9bde49d44b",
+  "c09bb044d72d",
+  "46e265a7b8a8"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    15,
+    21,
+    29,
+    32,
+    33,
+    34,
+    35,
+    42,
+    44,
+    49,
+    50,
+    51,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15546,
+   "tokens_out": 9478,
+   "cost_usd": 0.0629,
+   "verdict": "Only after the fixes below. The translation changes several findings or limitations, notably the distinction between keys named and keys required, the comparison between fee share and bitcoin share, and the conditional result of the signature model.",
+   "findings": [
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35",
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41"
+   ]
   }
  ]
 }

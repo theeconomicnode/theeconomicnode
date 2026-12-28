@@ -113,6 +113,46 @@
    "segment": 13,
    "problem": "「[和訳]」 is a placeholder, not the required Japanese title in square brackets. The English title and link should remain unchanged.",
    "fix": "この記事は、2026年12月17日付の研究 <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they?</a> [ビットコインのマイナーは、足並みをそろえれば、ブロックが追加されるペースを落とせるかもしれません。実際にそうしたのでしょうか。] に基づいています。"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "「平均して影響が出るほどの減速」 can read as a slowdown large enough to cause an effect on average. The English averages the slowdown itself and says no slowdown large enough to matter was found. In the standalone description, 「235の期間」 and 「減速」 also leave the periods and the thing slowing down implicit.",
+   "fix": "この調整で区切られた235の期間を調べたところ、平均で見ると、ブロックの生成に無視できないほどの遅れは見つかりませんでした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「確かめたいですか？」 asks whether the reader wants to check it themselves. The English asks whether they want the question tested, introducing the analysis service.",
+   "fix": "この問いについて、別の期間やデータの別の切り口での検証をご希望ですか？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「公開ブロックチェーンについて」 makes the blockchain the topic of the analyses. The English identifies the public Bitcoin blockchain as the data source.",
+   "fix": "ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「短い方法メモ」 labels the deliverable as a memo rather than using the fixed term 「方法ノート」 for a methods note.",
+   "fix": "短い方法ノート",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "「遅らせることができました」 presents the miners’ ability to slow block production as established. The English title raises it as a possibility and then asks whether they acted on it.",
+   "fix": "[ビットコインのマイナーは、協力すればブロックの生成を遅らせられるかもしれません。実際にそうしたのでしょうか]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -131,7 +171,12 @@
   "F9": "rejected: マイナー is the term for the miner as in the English 'one miner or group acting alone'; meaning preserved",
   "F10": "rejected: データの半分では基準を上回りました follows 'above the bar in one half of the data'; meaning preserved",
   "F11": "rejected: どのグループが何をしたかは分かりません renders 'cannot show what any group did'; meaning preserved",
-  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F12": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F17": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -141,7 +186,8 @@
    "delta": [
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "afb55ed33e3313b764d36abeaa75d0db8f07e9b42c14543ed9c33ffd20b37f89",
@@ -150,7 +196,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "3170f5764265f2cc2bb7fea38dbf0d2ff529b70d4a436d15ab730a3c074b63ee",
@@ -159,7 +206,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "56a96907679eff48a92f6a0020c988fbfb17468bb04cce7c53948af7cd571b52",
@@ -170,7 +218,51 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d43a2d60f30c",
+  "8c9b8dc86f65",
+  "07674c4c87b2",
+  "1fb6a6a6adeb",
+  "819d490d5c13",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "325f48c9ebc5",
+  "4ef529c93f7d",
+  "7d14eb7cded7",
+  "645a29a2ee0b",
+  "4371d10b3226",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "33852dea9fa0",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12416,
+   "tokens_out": 2902,
+   "cost_usd": 0.0269,
+   "verdict": "Only after the fixes below. The description needs to make clear what was averaged, and the cited title must preserve the distinction between a possibility and an established ability.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17"
+   ]
   }
  ]
 }

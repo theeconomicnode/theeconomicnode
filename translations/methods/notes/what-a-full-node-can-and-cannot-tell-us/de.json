@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "Bitcoin's public record tells us how much bitcoin moved, what fee was paid, and about when. It does not tell us who moved it or why. So we write about coins and transactions, not people.",
-   "tr": "Die öffentliche Aufzeichnung von Bitcoin sagt uns, wie viel Bitcoin bewegt wurde, welche Gebühr gezahlt wurde und ungefähr wann. Sie sagt uns nicht, wer es bewegt hat oder warum. Deshalb schreiben wir über Coins und Transaktionen, nicht über Menschen."
+   "tr": "Die öffentliche Aufzeichnung von Bitcoin sagt uns, wie viel Bitcoin bewegt wurde, welche Gebühr gezahlt wurde und ungefähr wann. Sie sagt uns nicht, wer es bewegt hat oder warum. Deshalb schreiben wir über Coins (einzelne Stücke Bitcoin beliebiger Größe) und Transaktionen, nicht über Menschen."
   },
   {
    "kind": "text",
@@ -80,7 +80,7 @@
   {
    "kind": "text",
    "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
-   "tr": "Daraus lassen sich manche Größen exakt rekonstruieren. Am deutlichsten ist der Bestand an Coins: Zieht man von allen bis zu einem beliebigen Block erzeugten Outputs alle bis dahin ausgegebenen ab, erhält man die vollständige Menge der nicht ausgegebenen Coins, jeweils mit Alter und Größe. Unsere Studie <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bei Bitcoin bewegen sich große Coins schneller, aber der Abstand ist kleiner geworden] tut genau das. Noch bevor einer ihrer Tests durchgeführt wurde, prüfte die Studie, ob der rekonstruierte Bestand mit den vom Protokoll ausgegebenen Bitcoin übereinstimmte; bei Block 979.414 lag er bei 99,9996 % der ausgegebenen Bitcoin. Eine solche Prüfung ist nur möglich, weil die Aufzeichnung vollständig ist."
+   "tr": "Daraus lassen sich manche Größen exakt rekonstruieren. Am deutlichsten ist der Bestand an Coins: Zieht man von allen bis zu einem beliebigen Block erzeugten Outputs alle bis dahin ausgegebenen ab, erhält man die vollständige Menge der nicht ausgegebenen Coins, jeweils mit Alter und Größe. Unsere Studie <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [Bei Bitcoin bewegen sich große Coins schneller, aber der Abstand ist kleiner geworden] tut genau das. Noch bevor einer ihrer Tests durchgeführt wurde, prüfte die Studie, ob der rekonstruierte Bestand mit den vom Protokoll neu geschaffenen Bitcoin übereinstimmte; bei Block 979.414 entsprach er 99,9996 % der bis dahin vom Protokoll neu geschaffenen Bitcoin. Eine solche Prüfung ist nur möglich, weil die Aufzeichnung vollständig ist."
   },
   {
    "kind": "text",
@@ -120,7 +120,7 @@
   {
    "kind": "text",
    "en": "<b>Holding.</b> The age of a coin when it is spent is known exactly in blocks. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
-   "tr": "<b>Halten.</b> Das Alter eines Coins, wenn er ausgegeben wird, ist in Blöcken exakt bekannt. Wie lange jemand Bitcoin gehalten hat, ist nicht dasselbe: Ein Coin kann zwischen den eigenen Wallets verschoben werden und dabei sein Alter zurücksetzen, ohne dass jemand verkauft."
+   "tr": "<b>Halten.</b> Das Alter eines Coins, wenn er ausgegeben wird, ist in Blöcken exakt bekannt. Wie lange jemand Bitcoin gehalten hat, ist nicht dasselbe: Wenn jemand einen Coin zwischen seinen eigenen Wallets verschiebt, wird dessen Alter zurückgesetzt, ohne dass dabei jemand Bitcoin verkauft."
   },
   {
    "kind": "text",
@@ -135,7 +135,7 @@
   {
    "kind": "text",
    "en": "Some questions cannot be answered from the node at all. The chain has no prices: to know whether an amount was round in dollars, our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, values every output at a daily closing price from an outside source. That price is an <b>external dataset</b>, and the study says so, including the limits it brings: a daily close misses some dollar-round amounts on days when the price moves a lot.",
-   "tr": "Manche Fragen lassen sich allein mit dem Node gar nicht beantworten. Die Blockchain enthält keine Preise: Um zu wissen, ob ein Betrag in Dollar rund war, bewertet unsere Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Wird irgendetwas in Bitcoin bepreist, oder alles in Dollar?] jeden Output mit einem täglichen Schlusskurs aus einer externen Quelle. Dieser Preis ist ein <b>externer Datensatz</b>, und die Studie sagt das, einschließlich der Grenzen, die er mit sich bringt: Ein Tagesschlusskurs verfehlt an Tagen mit starken Preisbewegungen manche in Dollar runden Beträge."
+   "tr": "Manche Fragen lassen sich allein mit dem Node gar nicht beantworten. Die Blockchain enthält keine Preise: Um zu wissen, ob ein Betrag in Dollar rund war, bewertet unsere Studie <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Wird irgendetwas in Bitcoin bepreist, oder alles in Dollar?] jeden Output mit einem täglichen Schlusskurs aus einer externen Quelle. Dieser Preis ist ein <b>externer Datensatz</b>, und die Studie sagt das, einschließlich der Grenzen, die er mit sich bringt: An Tagen mit starken Kursbewegungen bleiben bei Verwendung des Tagesschlusskurses manche Beträge unerkannt, die in Dollar rund waren."
   },
   {
    "kind": "text",
@@ -175,7 +175,7 @@
   {
    "kind": "text",
    "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "Unsere Datenveröffentlichungen sind ausschließlich Aggregate: Zählungen und Summen pro Tag, Größenklasse oder Transaktionsform. Sie enthalten keine Adressen, keine Transaktionskennungen und keine Einzelbeträge. Die Tagestabelle von <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Wird irgendetwas in Bitcoin bepreist, oder alles in Dollar?] hat zum Beispiel eine Zeile pro UTC-Tag, Transaktionsform und Dollar-Größenklasse, und ihre <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> beschreibt jede Spalte. Jeder mit einem eigenen Full Node kann dieselben Aggregate aus denselben Blöcken nachbauen, weshalb wir Blockbereiche angeben, nicht nur Daten."
+   "tr": "Unsere Datenveröffentlichungen sind ausschließlich Aggregate: Zählungen und Summen pro Tag, Größenklasse oder Transaktionsform. Sie enthalten keine Adressen, keine Transaktionskennungen und keine Einzelbeträge. Die Tagestabelle von <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Wird irgendetwas in Bitcoin bepreist, oder alles in Dollar?] hat zum Beispiel eine Zeile pro UTC-Tag, Transaktionsform und Dollar-Größenklasse, und ihre <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> beschreibt jede Spalte. Jeder mit einem eigenen Full Node kann dieselben Aggregate aus denselben Blöcken nachbauen, weshalb wir Blockbereiche angeben, nicht nur Datumsangaben."
   },
   {
    "kind": "text",

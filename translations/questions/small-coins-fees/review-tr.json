@@ -1,7 +1,7 @@
 {
  "page": "/questions/small-coins-fees/",
  "lang": "tr",
- "translation_sha256": "78bc8f9912322918fb5d27276d19ea2fb3480358492a562176e3b39d9813e7e6",
+ "translation_sha256": "6b68042984ae51561b3823b8dfcb837709162afc2900683a801348b198bfc5b4",
  "source_sha256": "6da9214e66e3a3738ed005287edd090db47da086d510de21dd7faddadef5cc94",
  "round": 1,
  "reviewer": "openai",
@@ -113,6 +113,22 @@
    "segment": 13,
    "problem": "“Değerlerinden çok daha fazla ücret taşır” can mean that the fee amounts exceed the coins' own value. The cited title compares the coins' share of fees with their share of all bitcoin.",
    "fix": "[Bitcoin'de az bitcoin içeren coin'lerin ücretlerdeki payı, toplam bitcoin miktarındaki paylarından çok daha yüksek]"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 2,
+   "problem": "The standalone description leaves “coin'lere” unexplained. A Turkish reader could take “coin” to mean a type of cryptocurrency rather than a separate piece of bitcoin. The 0,01 bitcoin threshold applies to each piece.",
+   "fix": "2025'te Bitcoin ücretlerinin yaklaşık %57'si, her biri 0,01 bitcoin'den küçük olan coin'lere (ayrı bitcoin parçalarına) atfedildi. Oysa o yıl toplam bitcoin miktarının yüzde birinin yarısından azı bu coin'lerde bulunuyordu.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Boyutlara” suggests physical dimensions rather than the available levels of commissioned analysis.",
+   "fix": "<a href=\"/work-with-us/\">Kapsam seçeneklerine ve örnek sorulara bakın</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -131,7 +147,9 @@
   "F9": "rejected: wording preference; the sentence keeps the English contrast between fees counted at spending and bitcoin counted while coins sit",
   "F10": "rejected: wording preference; same as F9",
   "F11": "rejected: wording preference; \"tahmin değil\" renders \"not a forecast\" in the sentence about a past picture",
-  "F12": "rejected: meaning preserved; the bracketed title renders the English title wording, and the page states the share of fees against the share of bitcoin held"
+  "F12": "rejected: meaning preserved; the bracketed title renders the English title wording, and the page states the share of fees against the share of bitcoin held",
+  "F13": "rejected: the longer wording breaks the title or description length limit; the reviewed text is kept (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -141,7 +159,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "11b4bb04d1b0e9292a66437a4d3d20c96cd39c93b4ea583bf44e021bd31270fb",
@@ -152,7 +171,57 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "78bc8f9912322918fb5d27276d19ea2fb3480358492a562176e3b39d9813e7e6",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    15
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "461b23592b41",
+  "e94a773fb48e",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "3578d06692dc",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "a82db905ef49",
+  "4ef529c93f7d",
+  "309e8770eaff",
+  "645a29a2ee0b",
+  "83516693ddf7",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "6d0dd6299f08",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12301,
+   "tokens_out": 1245,
+   "cost_usd": 0.0185,
+   "verdict": "Only after the fixes below. The standalone description needs to explain what the counted coins are, and the offer link needs to name the options it leads to.",
+   "findings": [
+    "F13",
+    "F14"
+   ]
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/embedding-our-charts/",
  "lang": "ko",
- "translation_sha256": "816a445a9bb16f24ce3491c81a0e7ace426813d5a337be45cf2e1b30f292b173",
+ "translation_sha256": "c3b6557b3fbedbd46e894a8657a50b4e87ac4cb8a62e945366c3edfbdb21d45e",
  "source_sha256": "ce39d774fcb47032879fc126515cbd50657459eef9d9f4cc5b300fd7e5aae40f",
  "round": 3,
  "reviewer": "openai",
@@ -43,6 +43,30 @@
    "segment": 32,
    "problem": "“딱 떨어지는 금액이 줄어드는” can mean that the amounts became smaller. The finding is that outputs with amounts that are round in bitcoin became less common. This sentence does not specify an absolute count or a share, so the correction should not introduce either.",
    "fix": "이 연구의 주요 차트는 비트코인 단위로 표시할 때 딱 떨어지는 금액을 가진 출력이 나타나는 빈도가 낮아지는 추세를 보여 주지만,"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“우리의 연구가 아니며” can read as a denial that the research is ours. The English says that this guide is not itself one of our studies.",
+   "fix": "<b>이 페이지에 대해:</b> 우리가 발표하는 자료를 사용하는 방법을 안내합니다. 이 페이지는 우리 연구 중 하나가 아니며, 새로운 발견을 보고하지 않습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 41,
+   "problem": "“우리 연구를 사용하는 방법” drops “reusing.” As a standalone label, it describes a guide to using the research generally rather than to reusing published research materials.",
+   "fix": "<span class=\"badge b-guide\">안내서</span> 우리 연구 자료의 재사용 안내서이며, 실증적 발견을 보고하는 글이 아닙니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 53,
+   "problem": "The citation replaces the English title with “우리 차트를 웹사이트나 슬라이드에 사용해도 될까요?” The glossary requires the exact English title followed by the Korean translation in square brackets.",
+   "fix": "The Economic Node (2026). Can you use our charts on your website or in slides? [우리 차트를 웹사이트나 슬라이드에 사용해도 될까요?]. 안내서. https://theeconomicnode.com/methods/notes/embedding-our-charts/",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -50,7 +74,10 @@
  ],
  "responses": {
   "F1": "rejected: '차트 부분만 잘라 가져오거나' follows the English about cropping the chart; nuance only",
-  "F2": "rejected: '딱 떨어지는 금액이 줄어드는' mirrors the English 'bitcoin-round amounts falling' and the reviewer's own fix adds specifics the English lacks; not a critical error"
+  "F2": "rejected: '딱 떨어지는 금액이 줄어드는' mirrors the English 'bitcoin-round amounts falling' and the reviewer's own fix adds specifics the English lacks; not a critical error",
+  "F3": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -70,7 +97,8 @@
     45,
     53
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "1cb6f44ebebcf4b85c2954c974b6f30361e36e2ee74b03f11759c17ccabcbd2a",
@@ -79,7 +107,8 @@
    "delta": [
     29
    ],
-   "reason": "Monday site change Dec 21: one email promise and sign-up box wording; live chart size in the charts guide"
+   "reason": "Monday site change Dec 21: one email promise and sign-up box wording; live chart size in the charts guide",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ecc8d220a66a968aeb8f303076d82cffc8dd462e68e81401343054e9f97d321b",
@@ -88,7 +117,8 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "4eec8ef956ef85769574551d173de37f9e09d01b0be6771c29b16a9800896bd1",
@@ -97,7 +127,106 @@
    "delta": [
     29
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "816a445a9bb16f24ce3491c81a0e7ace426813d5a337be45cf2e1b30f292b173",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    8,
+    41,
+    53
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "b5318fe57b96",
+  "91ad3fa5b716",
+  "fa1f75b2845f",
+  "6fe81478b561",
+  "e1bae48f0d9e",
+  "2b358f8aa541",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "02c8c7240adf",
+  "d5e746d92baa",
+  "02074cd95d61",
+  "b93030f02208",
+  "b26aa6bd1480",
+  "e5fea29f2c68",
+  "6a1937503112",
+  "bbd289af23d2",
+  "b922e7e78302",
+  "cbf863b559ee",
+  "41571807b52d",
+  "62a4c728b5d4",
+  "c17ff06bcdac",
+  "315c013d70c4",
+  "b433e3beceaf",
+  "f573f5b01802",
+  "12f4df467f02",
+  "db0868883bdb",
+  "756d9648db3f",
+  "83405b1abb12",
+  "6ea2ba5097a0",
+  "9c9885124c44",
+  "716f9387180b",
+  "f707587dd741",
+  "dd1f6755b342",
+  "514e32129b66",
+  "c159770b1368",
+  "9c9aba95c567",
+  "0822d79d8185",
+  "c991de33e11b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "e9c3f080b3b4"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    29,
+    38,
+    41,
+    44,
+    45,
+    53
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14178,
+   "tokens_out": 1514,
+   "cost_usd": 0.0217,
+   "verdict": "Only after the fixes below. The guide should distinguish its publication type from the authorship of the research, identify its scope as reuse, and retain the English title in the suggested citation.",
+   "findings": [
+    "F3",
+    "F4",
+    "F5"
+   ]
   }
  ]
 }

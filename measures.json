@@ -137,7 +137,7 @@
     }
    ],
    "introduced_by": "does-anyone-price-in-bitcoin",
-   "coverage": "UTC days with a Kraken XBTUSD daily bar (from 2013-09); earlier days are not classified.",
+   "coverage": "UTC days with a Kraken XBTUSD daily bar (October 6, 2013 to December 8, 2026); other days are not classified.",
    "limitations": "One exchange's range; a calm day can still have a large move outside its trading.",
    "sensitivities": [],
    "alternatives": []
@@ -372,7 +372,7 @@
    ],
    "introduced_by": "when-bitcoin-blocks-come-slower-fees-rise",
    "coverage": "Every complete difficulty period from block 1 to 979,892.",
-   "limitations": "Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are over transactions, not weighted by size.",
+   "limitations": "Fee rates offered per unit of block space inside each block, not what any user paid in total; percentiles are taken over block weight, so a large transaction counts for more than a small one.",
    "sensitivities": [],
    "alternatives": []
   },
@@ -391,7 +391,7 @@
     }
    ],
    "introduced_by": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
-   "coverage": "Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "coverage": "Difficulty periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); even periods confirmatory, odd exploratory.",
    "limitations": "Computing power inferred from random block times; network-wide, so offsetting behaviour by different miners is invisible.",
    "sensitivities": [],
    "alternatives": []
@@ -411,7 +411,7 @@
     }
    ],
    "introduced_by": "no-sign-of-miners-gaming-bitcoins-difficulty-clock",
-   "coverage": "Difficulty periods 16 to 485 (blocks 32,256 to 979,776; December 30, 2009 to December 12, 2026); even periods confirmatory, odd exploratory.",
+   "coverage": "Difficulty periods 16 to 485 (blocks 32,256 to 979,775, December 30, 2009 to December 12, 2026; block 979,776 closes the last one); even periods confirmatory, odd exploratory.",
    "limitations": "Header timestamps can differ from true time by up to about two hours; network-wide average.",
    "sensitivities": [],
    "alternatives": []
@@ -423,7 +423,7 @@
    "versions": [
     {
      "version": "1",
-     "date": "2026-12-29",
+     "date": "2026-12-21",
      "definition": "For each year (or month): the excess of coin spends at ages six and seven blocks over the counts the neighbouring ages five and eight predict, E67 = (n6 + n7) / (e6 + e7) - 1 with e6 = n5^(2/3) n8^(1/3) and e7 = n5^(1/3) n8^(2/3), minus the mean of the same single-age excess at placebo ages 4, 9, 10 and 11 (W), in percentage points.",
      "sha256": "bdedb1ea8215b102f2a4be706d5d08801b61b92b3d320e7472c04a18597be37b",
      "formula": "W = 100 * [ (n6 + n7) / (n5^(2/3) n8^(1/3) + n5^(1/3) n8^(2/3)) - 1 ] - mean_{k in 4,9,10,11} 100 * [ n_k / e_k - 1 ]",
@@ -454,7 +454,7 @@
    "coverage": "Blocks 610,000 to 979,414 (2020-01-01 to 2026-11-30), outside the 1-in-100 discovery sample; days with a closing price and an ECB reference rate.",
    "limitations": "Outputs, not payments; a net excess over chance, not a count; dollar-lookalike masking removes part of each currency's window, which the expected count corrects for.",
    "sensitivities": [
-    "Weekdays only and published-rate days only leave the dollar results unchanged.",
+    "On weekdays only and on published-rate days only, the dollar excess under $10,000 is lower (2.54 and 2.53 points, against 2.72 on all days), and all three tests still pass.",
     "Unmasked estimators inflate currencies near round ratios to the dollar (euro, Swiss franc, pound)."
    ],
    "alternatives": [
@@ -490,7 +490,7 @@
    "versions": [
     {
      "version": "1",
-     "date": "2026-12-29",
+     "date": "2026-12-22",
      "definition": "For each period and coin-size band: the share of inputs of single-input (one-coin) transactions whose revealed spending script is classified as multisig (2-of-2, 2-of-3 or other m-of-n patterns) by the frozen spend classifier. Bands by the input's value in bitcoin: under 0.01, 0.01–0.1, 0.1–1, 1–10, 10–100, 100+. Count-weighted.",
      "sha256": "bc5e9fe398d8bb657c76e73bf8d6d39de8f614322ef9c5845af16cd00b8fa4c9",
      "formula": "share(b, era) = #single-input spends in band b revealing multisig / #single-input spends in band b",

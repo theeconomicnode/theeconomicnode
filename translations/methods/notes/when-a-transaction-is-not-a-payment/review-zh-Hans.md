@@ -24,3 +24,32 @@ Only after the fixes below. The translation needs to preserve the distinction be
 ## Could not verify
 
 - The table's data rows and the Python script body were not supplied, so those portions of the page could not be compared.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 2, 4, 5, 6, 8, 9, 17, 19, 27, 31, 39, 42, 43, 49, 50, 53, 58] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation generally preserves the distinction between transactions and payments, but it adds a refund implication, weakens the wording of a measurement limitation, and turns a conditional methodological consequence into an unqualified statement.
+
+- **F7** (major, segment 2): “把钱退回给发送者” suggests a refund or reversal. The English describes money going back to the sender as part of the same transaction.  
+  Proposed fix: 把钱转回发送者自己
+- **F8** (major, segment 2): “你自己的币” leaves “币” unexplained in the standalone description. A general reader may take it to mean currency rather than separate pieces of bitcoin.  
+  Proposed fix: 或只是转移你自己的币（每枚币都是一份独立的比特币）。
+- **F9** (major, segment 6): “未经拆分” adds a claim about the bitcoin’s history. “In one piece” describes how the $100 worth of bitcoin is held at the start of the example, not whether it was previously split.  
+  Proposed fix: <b>例如：</b>你持有一份价值 100 美元的比特币，并向一家商店支付 30 美元。
+- **F10** (major, segment 9): “继承了这一差距” can read as a numerical gap. The English says that every measure built from the record shares the record’s limitation: it does not directly identify payments or people.  
+  Proposed fix: 基于这份记录构建的每项指标都受同一局限约束：记录中列出的是输出和交易，并不直接表明哪些是支付、涉及哪些人。因此，在别人可能说“支付”或“人”的地方，我们的研究使用“输出”和“交易”。
+- **F11** (major, segment 17): “闪电网络（Lightning）” gives the Chinese and English names but does not explain the term for a reader encountering it here for the first time.  
+  Proposed fix: 还有一些支付根本不在链上：通过闪电网络（Lightning，一种比特币链下支付网络）或在托管账户内部完成的支付，在链上只能通过为这些支付提供资金或进行结算的交易间接看到。
+- **F12** (major, segment 19): “这些模式的组合并不是恒定的” can suggest that the set of patterns changes. The English is about changes in their relative shares.  
+  Proposed fix: 这些模式各自所占的比例并不固定。
+- **F13** (major, segment 19): “创币（coinbase）交易” can make the eligibility rule sound as if it excludes only transactions that create new bitcoin. The rule excludes outputs in the special transaction used to claim the block reward.  
+  Proposed fix: 也不属于 coinbase 交易（即区块中用于领取区块补贴和手续费的交易）
+- **F14** (critical, segment 31): “这本身就会引入一种趋势” presents the trend as a consequence without stating the condition. The English says that the changing error rates would introduce a trend if the measures used those rules.  
+  Proposed fix: 而且这些规则的错误率会随着钱包软件的变化而变化。如果采用这些规则，错误率的变化本身就会给指标引入额外的趋势。
+- **F15** (major, segment 31): “按金额是否为整额来挑选支付” can suggest choosing among known payments. The rule being rejected uses roundness to decide which output to classify as the payment.  
+  Proposed fix: 就不能用金额是否为整额来判定哪笔输出对应支付；否则规则本身就会决定结果。
+- **F16** (major, segment 31): In “数据无法把它分离出来”, “它” can refer to the immediately preceding share. The limitation concerns separating change from other outputs.  
+  Proposed fix: 而仅凭这些数据无法把找零与其他输出区分开来。
+- **F17** (major, segment 58): The citation replaces “Why isn&#x27;t every Bitcoin transaction a payment?” with the Chinese title. A citation to a The Economic Node page must retain the exact English title and add the translation in square brackets.  
+  Proposed fix: The Economic Node (2026). Why isn&#x27;t every Bitcoin transaction a payment? [为什么并非每笔比特币交易都是支付？]. 方法说明. https://theeconomicnode.com/methods/notes/when-a-transaction-is-not-a-payment/

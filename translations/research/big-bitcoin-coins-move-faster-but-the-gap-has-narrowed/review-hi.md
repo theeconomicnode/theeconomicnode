@@ -245,3 +245,11 @@ Only after the fixes below. The Hindi translation sometimes makes a change in sp
 
 - The exact Hindi headings or titles on linked pages not included in the segments.
 - Whether the rendered charts already supply subject labels, units, or period labels outside the provided text, and whether corrected wording would fit the artwork.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 98 is faithful enough to publish as a labelled translation.
+
+None.

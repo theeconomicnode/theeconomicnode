@@ -36,3 +36,16 @@ Only after the fixes below. The description drops a limitation and no longer ide
 ## Could not verify
 
 - Segment 274: “the earlier half” does not explicitly identify what makes that half earlier. The interleaved split in segment 121 supports a reading based on the order of analysis, not a simple chronological split, but the English does not explicitly say “the half explored first.”
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 104, 105, 106, 118] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. Both chart descriptions need to make clear what was 1,4 % slower, and the related-research entry needs to identify the difficulty adjustment unambiguously.
+
+- **F12** (critical, segment 27): “Blöcke … wurden … langsamer” makes the blocks themselves sound slower, and “lag Tag 14 um 1,4 % langsamer” attaches the percentage to the day rather than clearly stating that new blocks arrived 1,4 % more slowly than usual.  
+  Proposed fix: Blöcke (Bündel von Bitcoin-Zahlungen) kamen am Ende jedes Zweiwochenzeitraums etwas langsamer. An Tag 14 kamen sie im Mittel 1,4 % langsamer als üblich und damit am langsamsten von allen 14 Tagen. Die gestrichelte Linie dient nur zur Veranschaulichung der Größenordnung.
+- **F13** (critical, segment 33): “Blöcke … wurden … langsamer” makes the blocks themselves sound slower, and “lag Tag 14 um 1,4 % langsamer” attaches the percentage to the day rather than clearly stating that new blocks arrived 1,4 % more slowly than usual.  
+  Proposed fix: Blöcke (Bündel von Bitcoin-Zahlungen) kamen am Ende jedes Zweiwochenzeitraums etwas langsamer. An Tag 14 kamen sie im Mittel 1,4 % langsamer als üblich und damit am langsamsten von allen 14 Tagen. Die gestrichelte Linie dient nur zur Veranschaulichung der Größenordnung.
+- **F14** (major, segment 106): “Beim Zurücksetzen” suggests something was reset to a previous or default state and does not identify the scheduled difficulty adjustment. “Schwierigkeitsperioden” also departs from “Schwierigkeitszeitraum,” the term used for the same interval in segment 165.  
+  Proposed fix: dieselben Blöcke mit denselben zweiwöchigen Schwierigkeitszeiträumen; hier wurde geprüft, ob bei der Schwierigkeitsanpassung die Blöcke langsamer kamen und ob sich die Zeitstempel verschoben.
