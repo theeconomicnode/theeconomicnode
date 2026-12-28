@@ -90,7 +90,7 @@ Why: the 41 texts of the first answer pages took three rounds because they were 
 
 ## New studies lead with the question (founder, December 28, 2026; going forward only)
 
-Studies that open from this date lead the title with the fundamental economic question, and the test mechanism goes in the subtitle. The same question is the study's `card_question`. The question must stay honest: the study speaks to it and does not claim to settle it. It must pass the newcomer title test and the evidence-words rule, and the finding sentence keeps its strict form unchanged. Never retroactive: no published, booked or already-drafted title changes.
+Studies that open from this date lead the title with the fundamental economic question, and the test mechanism goes in the subtitle. The same question is the study's `card_question`. The question must stay honest: the study speaks to it and does not claim to settle it. It must pass the newcomer title test and the evidence-words rule, and the finding sentence keeps its strict form unchanged. Search-title limits still apply: the page title stays within the 62-character cap, and a long question gets a short `seo_title`. Confirmed by the founder ("do it"). Never retroactive: no published, booked or already-drafted title changes.
 
 ## "record" or "blockchain" in titles (read test, December 26, 2026)
 
