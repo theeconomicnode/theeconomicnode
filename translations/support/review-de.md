@@ -26,3 +26,11 @@ Only after the fixes below. The German should distinguish the Bitcoin payment op
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [11, 20] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. The two revised segments are faithful enough to publish as a labelled German translation.
+
+None.

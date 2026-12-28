@@ -18,3 +18,18 @@ Only after the fixes below. The Vietnamese needs to clarify what the one-minute 
 ## Could not verify
 
 - Segment 18: “an early-stage investor in Bitcoin and technology companies” can mean an investor in bitcoin itself and in technology companies, or an investor in Bitcoin companies and technology companies. The Vietnamese chooses the second reading; the English does not unambiguously establish which is intended.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The translation needs to clarify what the timestamp establishes, what readers can verify, and which public record the project uses to test claims.
+
+- **F4** (major, segment 5): “không phải một công ty bán bitcoin hay một sản phẩm giao dịch” can read as saying the project is neither a company that sells bitcoin nor itself a trading product. In the natural reading of the English, bitcoin and trading products are both things the company would sell.  
+  Proposed fix: Đây là một dự án nghiên cứu độc lập quy mô nhỏ, không phải công ty bán bitcoin hoặc bán sản phẩm giao dịch.
+- **F5** (critical, segment 24): “Khi chúng tôi còn ghi” can imply that the project still timestamps plans, rather than describing the cases where it takes that additional step. “bằng chứng có ghi ngày của kế hoạch đó” can also make the date sound like the plan’s own date, and “thời điểm đó” leaves unclear what the proof dates: its recording on the ledger, not the writing or locking of the plan.  
+  Proposed fix: Trong những trường hợp chúng tôi cũng ghi lên sổ cái công khai của Bitcoin một bằng chứng có ghi ngày về kế hoạch đó (một dấu thời gian), bằng chứng cho biết thời điểm nó được ghi lên sổ cái;
+- **F6** (major, segment 24): “cách thực hiện việc xác minh này” refers to an unspecified verification. The English says the methods explain how to verify an individual timestamp.  
+  Proposed fix: <a href="/methods/">Phần phương pháp của chúng tôi</a> giải thích cách xác minh một dấu thời gian như vậy.
+- **F7** (major, segment 37): “hồ sơ công khai của nó” can suggest a separate public dossier on Bitcoin’s economy. The English refers to the same public Bitcoin record called “bản ghi công khai” in segment 35.  
+  Proposed fix: dựa trên bản ghi công khai của Bitcoin

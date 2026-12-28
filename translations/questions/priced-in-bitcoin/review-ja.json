@@ -1,7 +1,7 @@
 {
  "page": "/questions/priced-in-bitcoin/",
  "lang": "ja",
- "translation_sha256": "5a370236ea78b897af19d6ca5bb380fc695926ba3444a63ca9aca31d59b092e6",
+ "translation_sha256": "1b32ff3cf3ca427173996681cba5b10bc6830a501fbb1973cb27747a9f393bb4",
  "source_sha256": "f32f140dd95befc1db9d0c53de84e50c107780ed9a6028bd3d43afeda5fd9df7",
  "round": 1,
  "reviewer": "openai",
@@ -71,6 +71,62 @@
    "segment": 13,
    "problem": "「[和訳]」 is a placeholder, not the required Japanese translation of the cited study title. Japanese readers are left without the translated title.",
    "fix": "この回答は、2026年12月10日付の研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建てで値段がついているものはありますか。それとも、すべてドル建てですか。] をもとに作成しました。"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, 「何が何建てで値付けされているか」 relies on the pricing shorthand 「何建て」 instead of naming what the blockchain cannot identify: the currency used to set a price. The second sentence also leaves implicit that the amounts supplying the hint are blockchain records.",
+   "fix": "ビットコインのブロックチェーンの記録からは、どの通貨で値段がつけられているかは分かりません。2025年に記録された金額のうち、米ドル換算で100ドル未満のものから得られるのは、弱い手がかりだけです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「小さな刻みでは多くありませんでした」 can read as saying that round amounts were uncommon with small steps. The English says that round dollar amounts did not outnumber round amounts in small bitcoin steps, not that either was uncommon.",
+   "fix": "2025年の100ドル未満の金額では、ドルで見てきりのよい金額は、ビットコインで大きな刻み幅を使ったときにきりのよい金額より多く見られましたが、ビットコインで小さな刻み幅を使ったときにきりのよい金額より多くはありませんでした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「これはきれいな比較ではありません」 turns a specific limitation about the counts into a vague caveat about the comparison. The English says the counts are not directly comparable because the tests are built differently.",
+   "fix": "二つのテストは設計が異なるため、得られた件数をそのまま比べることはできません。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 13,
+   "problem": "「確かめたいですか？」 asks whether readers want to check for themselves. In the commissioning offer, “Want this tested?” asks whether they would like the question tested for them.",
+   "fix": "この問いについて、別の期間やデータの別の切り口での検証をご希望ですか？",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「公開ブロックチェーンについて」 makes the blockchain the subject of every analysis. The English identifies the public Bitcoin blockchain as the data source for the analyses.",
+   "fix": "ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "「方法メモ」 makes the deliverable sound like an informal memo and replaces the fixed publication label 「方法ノート」.",
+   "fix": "「フォーカス分析」では、一つの問いを、明示した一つの方法で分析し、短い方法ノート、データ、コードを添えてお届けします。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 16,
+   "problem": "「研究 … から書いています」 is not an idiomatic attribution and does not clearly state that the page is based on the cited study.",
+   "fix": "このページは、2026年12月10日付の研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [ビットコイン建ての価格はあるのでしょうか、それともすべてドル建てなのでしょうか] に基づいています。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -83,7 +139,14 @@
   "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F4": "rejected: きれいな比較ではありません renders 'not a clean count' and the preceding sentence says the two tests are built differently; meaning preserved",
   "F5": "rejected: 誰がどの通貨で値段を決めたか follows 'which currency anyone used to set a price'; meaning preserved",
-  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F8": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -94,7 +157,8 @@
     8,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "2bcb319ca38780c1691622e986d2f1d06429f391990b6c5641ac490d25df1ca7",
@@ -103,7 +167,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "6440df8759f071049e5819b59b495baea7d9babd87743e457f3dfd6adcb25364",
@@ -112,7 +177,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "543cdfed64d05b73ce5d5c6362ac6a80cf28fae3a896d367b52a80005e4cf2ea",
@@ -123,7 +189,67 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "5a370236ea78b897af19d6ca5bb380fc695926ba3444a63ca9aca31d59b092e6",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    13,
+    14
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "9bed3c535b20",
+  "18771c01f60e",
+  "07674c4c87b2",
+  "578a0fbbaf9e",
+  "452439c7b056",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "562982de641b",
+  "4ef529c93f7d",
+  "8df8f3edc4c3",
+  "645a29a2ee0b",
+  "8d9e8737b53f",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "dc7d7be3fa41",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12303,
+   "tokens_out": 3093,
+   "cost_usd": 0.0278,
+   "verdict": "Only after the fixes below. The Japanese needs to state the small-step comparison unambiguously, retain the limitation about what was counted, and make the standalone description clear to readers unfamiliar with pricing terminology.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

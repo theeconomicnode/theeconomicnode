@@ -20,3 +20,18 @@ Only after the fixes below. The description omits why the reporting practices ma
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 4, 5, 6, 8, 18, 22, 34, 40, 41, 49] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The review is limited to the changed segments.
+
+- **F5** (major, segment 18): In the translated study title, “No Bitcoin, as moedas grandes” names the network but leaves “moedas” open to being read as currencies or physical coins. “Grandes” refers to how much bitcoin each coin contains.  
+  Proposed fix: [As moedas de bitcoin de maior valor se movem mais rápido, mas a diferença diminuiu]
+- **F6** (major, segment 22): “Saídas pequenas” can be read as outputs that take up little block space. The comparison is among outputs with small bitcoin amounts.  
+  Proposed fix: entre as saídas de baixo valor em 2025
+- **F7** (major, segment 34): The repeated study title again uses “moedas grandes” rather than identifying them as bitcoin coins of larger value.  
+  Proposed fix: [As moedas de bitcoin de maior valor se movem mais rápido, mas a diferença diminuiu]
+- **F8** (major, segment 34): “A primeira previsão deu o resultado oposto” makes it sound as if the prediction produced the result. The observed result was opposite to what the first prediction said.  
+  Proposed fix: É o estudo em que os dados mostraram o contrário do que se esperava na primeira previsão.

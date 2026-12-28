@@ -30,3 +30,16 @@ Only after the fixes below. Two example questions turn conditionals into definit
 ## Could not verify
 
 - The example answer referred to in segments 51–52 was not supplied, so its two sentences could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 45] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The Hindi should use a recognizable term for round numbers and preserve the distinction between questions the study leaves unresolved and questions it simply does not answer.
+
+- **F10** (major, segment 17): “गोल संख्याएँ” is a literal rendering of “round numbers” that readers may not recognize as a description of dollar amounts.  
+  Proposed fix: "इससे क्या फ़र्क पड़ता है कि डॉलर में व्यक्त करने पर राशियाँ राउंड फ़िगर हैं या नहीं?"
+- **F11** (major, segment 45): “अध्ययन किन सवालों का जवाब नहीं देता” can include any question the study does not address. “Leaves open” asks specifically what remains unresolved, as in segment 28.  
+  Proposed fix: अध्ययन किन सवालों को खुला छोड़ता है
+- **F12** (major, segment 45): “किस तरह का डेटा” asks only what kind of data would help. “What data would answer it?” also allows the answer to identify specific data that would resolve the questions.  
+  Proposed fix: और कौन-सा डेटा मिलने पर उनके जवाब मिलते?

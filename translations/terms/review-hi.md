@@ -22,3 +22,12 @@ Only after the fixes below. The Hindi needs to state explicitly who must receive
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [10, 12] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The Hindi must make clear that neither accuracy nor availability is guaranteed.
+
+- **F6** (critical, segment 12): “दोनों की गारंटी नहीं दे सकते” can mean that accuracy and availability cannot both be guaranteed, leaving open the possibility that one is. “Can't guarantee either” rules out each guarantee separately.  
+  Proposed fix: हम इन्हें सही और उपलब्ध रखने का प्रयास करते हैं, लेकिन न तो इनके सही होने की गारंटी दे सकते हैं, न इनके उपलब्ध होने की।

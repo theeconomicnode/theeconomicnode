@@ -31,3 +31,18 @@ Only after the fixes below. The title and heading should ask what share of fees 
 
 - Segment 2: The source ends after “That shows where”, so the rest of the English description could not be checked.
 - Segment 8: “Tested in advance” does not say what the testing preceded or whether the tests were performed beforehand or merely specified beforehand. The supplied text does not resolve that distinction.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation preserves the figures and qualifications, but the standalone description leaves “coin” unexplained, and the offer wording can mislead readers about who would do the analysis, what it promises, and what the link leads to.
+
+- **F10** (major, segment 2): The standalone description uses “các coin dưới 0,01 bitcoin” without explaining that a coin is a separate piece of bitcoin. A reader who sees only the description could take “coin” to mean a currency or a whole bitcoin.  
+  Proposed fix: Năm 2025, khoảng 57% tổng phí trên mạng Bitcoin được gán cho nhóm coin (những mẩu bitcoin riêng lẻ) có giá trị dưới 0,01 bitcoin, dù nhóm này chiếm chưa đến nửa phần trăm tổng lượng bitcoin trong năm đó.
+- **F11** (major, segment 13): “Bạn có muốn kiểm tra” asks whether the reader wants to do the testing, whereas “Want this tested” asks whether they want it done. “Một cách cắt dữ liệu khác” is a literal rendering that obscures the option of testing a different selection of data.  
+  Proposed fix: Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc trên một phần dữ liệu được chọn theo cách khác không?
+- **F12** (major, segment 14): “Các phân tích chỉ trả lời một câu hỏi” says each analysis answers one question. The English defines the scope—one question per analysis—without promising an answer.  
+  Proposed fix: Chúng tôi thực hiện các phân tích trên chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi. Phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ, kèm một ghi chú phương pháp ngắn, dữ liệu và mã.
+- **F13** (major, segment 15): “Xem các quy mô” does not tell Vietnamese readers what has different sizes. The link refers to the available scopes of commissioned analysis.  
+  Proposed fix: <a href="/work-with-us/">Xem các lựa chọn về quy mô phân tích và các câu hỏi mẫu</a>

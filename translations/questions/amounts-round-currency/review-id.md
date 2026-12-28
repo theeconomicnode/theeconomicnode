@@ -24,3 +24,22 @@ Only after the fixes below and verification of the missing end of the English de
 ## Could not verify
 
 - Segment 2: The English description ends mid-phrase at “Far less for eu”. The exact ending and full list of currencies cannot be verified against “Jauh lebih sedikit untuk euro, yen, pound.”
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 9, 12, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description misstates what the 2.7-per-100 difference is measured against, and several passages obscure the study’s limits or the scope of the offered analysis.
+
+- **F7** (critical, segment 2): “Di bawah 10.000 dolar AS” does not say what is below the threshold, and “2,7 lebih banyak per 100 jumlah berupa dolar bulat daripada jumlah di sekitarnya” compares the count directly with nearby amounts. The English compares the count of round-dollar figures with the count expected from nearby amounts.  
+  Proposed fix: Dari 2020 hingga November 2026, untuk setiap 100 jumlah Bitcoin dengan nilai di bawah 10.000 dolar AS, ada sekitar 2,7 lebih banyak yang berupa angka dolar AS bulat daripada yang diperkirakan berdasarkan nilai-nilai di sekitarnya.
+- **F8** (critical, segment 9): “Apa yang tidak ditunjukkan” means what the study does not show. The English asks what the study does not establish: it can show a pattern without establishing a conclusion about it.  
+  Proposed fix: Apa yang tidak dapat disimpulkan dari studi ini
+- **F9** (major, segment 12): “Kelebihan jumlah dolar AS yang bulat” can be read as a surplus of dollars. The observation is that more recorded amounts matched round-dollar figures than expected, not that there were extra dollars.  
+  Proposed fix: Jumlah yang berupa angka dolar AS bulat lebih banyak daripada yang diperkirakan. Selisih ini mengisyaratkan bahwa sebagian di antaranya ditetapkan dalam dolar AS, entah oleh seseorang atau oleh perangkat lunak.
+- **F10** (major, segment 13): “Pemotongan data yang berbeda” suggests cutting or truncating the data rather than running the test on a different subset.  
+  Proposed fix: Apakah Anda ingin hal ini diuji untuk periode lain atau pada bagian data yang berbeda?
+- **F11** (major, segment 14): “Melakukan analisis satu pertanyaan pada blockchain Bitcoin” can read as analyzing a question on the blockchain itself. The offer is to address one question per analysis using data from the public Bitcoin blockchain.  
+  Proposed fix: Kami mengkaji satu pertanyaan dalam setiap analisis dengan menggunakan data dari blockchain publik Bitcoin.
+- **F12** (major, segment 15): “Lihat ukuran” suggests physical sizes and does not tell readers that the link leads to options for the scope of an analysis.  
+  Proposed fix: <a href="/work-with-us/">Lihat pilihan cakupan analisis dan contoh pertanyaan</a>

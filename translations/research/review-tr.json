@@ -1,7 +1,7 @@
 {
  "page": "/research/",
  "lang": "tr",
- "translation_sha256": "6808772f44ac16db56d86e1bdde67ab8c308754fc00032b2a68b9be528c4649e",
+ "translation_sha256": "d5c369ad6649f01dd4ec126b421473f9806b3e69f6902ab04c97368318f9345d",
  "source_sha256": "9bdb61c4aa6ced784f999f016f8d241f5eb34a096d29777ec4b0381f63ea9d2d",
  "round": 1,
  "reviewer": "openai",
@@ -36,11 +36,29 @@
    "segment": 4,
    "problem": "“Beklediğimizden daha sınırlı bir şey saptanan” can be read as referring specifically to a finding with narrower scope. “Less than we expected” also covers, for example, an effect smaller than expected.",
    "fix": "Çalışmalar en yeniden en eskiye sıralanır; hiçbir şey saptamayan ya da beklediğimizden daha azını ortaya koyan çalışmaların sonuçları da listelenir."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Beklediğimizden daha sınırlı bir şey saptanan” implies that the thing detected was narrower in scope. “Less than we expected” also covers cases where the study detected less of what it was looking for.",
+   "fix": "Hiçbir şey saptamadığımız ya da beklediğimizden daha azını saptadığımız çalışmaların sonuçları da listelenir.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Çalıştırmadan önce mi sonra mı” leaves unclear what was run. The same phrase, “the run,” refers to the running of the tests in segments 8 and 21.",
+   "fix": "Herkese açık protokol defterimiz, yayımlanan her çalışmanın protokolünün parmak izini ve gerçek tarihlerini listeler; ayrıca protokole Bitcoin üzerinde testler yürütülmeden önce mi yoksa yürütüldükten sonra mı zaman damgası vurulduğunu belirtir.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
  "responses": {
-  "F1": "rejected: meaning preserved; \"beklediğimizden daha sınırlı bir şey\" renders \"less than we expected\" and the sentence keeps the English statement that such results are listed"
+  "F1": "rejected: meaning preserved; \"beklediğimizden daha sınırlı bir şey\" renders \"less than we expected\" and the sentence keeps the English statement that such results are listed",
+  "F2": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F3": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -50,7 +68,8 @@
    "delta": [
     29
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "f3face01f95eae898c30446f9d85139d61073c144ba23c8c12e3175bf6a60717",
@@ -60,7 +79,69 @@
     10,
     12
    ],
-   "reason": "Not findings reworded to It holds no findings (writing-tells fix)"
+   "reason": "Not findings reworded to It holds no findings (writing-tells fix)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "6808772f44ac16db56d86e1bdde67ab8c308754fc00032b2a68b9be528c4649e",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    4
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "cb1e7ef8ffba",
+  "56795de3d3da",
+  "b2684c5cd71c",
+  "42f6fa6cabf4",
+  "ac587c382437",
+  "78e1f767cc31",
+  "f3277f9f3eaa",
+  "417ace406d12",
+  "1836e998e15c",
+  "c19148c8ed69",
+  "5e9b78a7aa91",
+  "b1c7250fd4b5",
+  "67adfee28421",
+  "cf09e6d471e5",
+  "deda9e7e5236",
+  "80281e96262a",
+  "07b97b0a7fee",
+  "42a76ce8d71c",
+  "f4afe404309e",
+  "903e5dac9f93",
+  "9be029ddd459",
+  "83a8cac7f0e9",
+  "d04fdaee6453",
+  "b21e301398b3",
+  "6792ef0a77cf",
+  "611fbf33af08",
+  "b4f59ece9d0f",
+  "6ebeb213d1f0",
+  "8f97f56572b0"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    10,
+    12,
+    29
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12133,
+   "tokens_out": 1517,
+   "cost_usd": 0.0197,
+   "verdict": "Only after the fixes below. The Turkish narrows the description of which results are listed and leaves unclear what the Bitcoin timestamp is compared with.",
+   "findings": [
+    "F2",
+    "F3"
+   ]
   }
  ]
 }

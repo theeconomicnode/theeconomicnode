@@ -36,3 +36,12 @@ Only after the fixes below. The translation must make clear that the list’s si
 ## Could not verify
 
 - The command blocks introduced after segments 14 and 15 are not included, so their preservation could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Publish as a labelled translation only after the fix below.
+
+- **F13** (major, segment 15): “Nó nên báo” reads like a recommendation about what the command ought to display. The English tells readers what output to expect.  
+  Proposed fix: Thông báo dự kiến khi chạy lệnh là <code>Good "file" signature for theeconomicnode.com</code>. Sau đó so sánh từng tệp với danh sách:

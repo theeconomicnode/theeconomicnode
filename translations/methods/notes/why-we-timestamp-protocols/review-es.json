@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "es",
- "translation_sha256": "eda7efd4248fd6cb575f44bf1d035956e72737e3565fdb514b8ba9d79239cc10",
+ "translation_sha256": "9f9296392e0f8ae212bda57033e64d7d173589ec8c7dfb1d4872561fd2772190",
  "source_sha256": "4743f4d7d4c65ed2483c8a24d8af3e9db1fbd72262dceece0c4c52a892c702f8",
  "round": 2,
  "reviewer": "openai",
@@ -50,6 +50,38 @@
    "segment": 39,
    "problem": "“Registro público de protocolos” uses the same generic term as the research register for a different record. The English calls this record a “ledger,” for which the glossary specifies “registro contable”.",
    "fix": "Replace “nuestro registro público de protocolos” with “nuestro registro contable público de protocolos”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 19,
+   "problem": "«Datos reservados fuera de la exploración» can read as saying that the data were set aside outside the exploratory phase, rather than that they were kept out of the exploration. That distinction matters for the strength of the confirmation.",
+   "fix": "Algunos estudios posteriores usaron datos que se habían reservado y no se habían utilizado en la exploración.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 38,
+   "problem": "«Comprobarlos con Bitcoin» presents Bitcoin as the tool used to check the materials without making clear that its public record is what readers check them against.",
+   "fix": "de modo que cualquiera puede cotejarlos con el registro público de Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 38,
+   "problem": "«How our methods work» is descriptive link text, not a cited title. Leaving it in English and putting the Spanish outside the link leaves the link itself without a Spanish label.",
+   "fix": "Consulte <a href=\"/methods/\">cómo funcionan nuestros métodos</a> para conocer todas las etapas que sigue cada estudio.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "In «solo después de la ejecución» and «antes o después de la ejecución», the repeated definite singular can point back to the second study’s run. The disclosure is about when each protocol was timestamped relative to its own run.",
+   "fix": "Varios otros protocolos congelados desde el 10 de diciembre también recibieron su sello de tiempo solo después de su respectiva ejecución. El 13 de diciembre añadimos todos los protocolos que habíamos congelado hasta entonces a nuestro registro contable público de protocolos, con sus fechas reales y una indicación de si el sello de tiempo de cada protocolo era anterior o posterior a la ejecución correspondiente; no se cambió ninguna fecha.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -59,7 +91,11 @@
  "responses": {
   "F1": "rejected: the suggested title is 74 characters, over the 62-character title limit; the description and body say \"sello de tiempo\" / \"sellar en el tiempo\", and the glossary allows \"sellar (en el tiempo)\".",
   "F2": "rejected: \"dejamos por escrito\" pushes the description past the 160-character limit; \"escribimos ... antes de la ejecución\" reads as recording them, as the body makes explicit.",
-  "F3": "rejected: the glossary's \"registro contable\" is for Bitcoin's transaction ledger; this is our list of protocols and proofs, and \"registro público de protocolos\" is the clearer name for Spanish readers."
+  "F3": "rejected: the glossary's \"registro contable\" is for Bitcoin's transaction ledger; this is our list of protocols and proofs, and \"registro público de protocolos\" is the clearer name for Spanish readers.",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -80,7 +116,8 @@
     52,
     60
    ],
-   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)"
+   "reason": "PR 673 English edits (Dec 21 minimal-diff translation)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "c59e01ea24a20a8b983f841c001cea9a26d28c24172b54ce0748f493edda035c",
@@ -89,7 +126,8 @@
    "delta": [
     5
    ],
-   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)"
+   "reason": "Lede shortened to pass the newcomer gate (Dec 21 reads v30)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "eec8e599dac4c25f01dc081bb029abe7dad9fe15643a5abd58eb02ee83d58fc7",
@@ -98,7 +136,8 @@
    "delta": [
     42
    ],
-   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style"
+   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "95c23b000a260293c8fa7ab019aff2e90e040347a808c7db74c323c221bf2c58",
@@ -108,7 +147,116 @@
     19,
     39
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "eda7efd4248fd6cb575f44bf1d035956e72737e3565fdb514b8ba9d79239cc10",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    19,
+    38,
+    39
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "be8785269ebf",
+  "004a077b6ffa",
+  "fd7db65cc124",
+  "6236212e44e8",
+  "9f968bbbf334",
+  "119752785f6d",
+  "f992e606b7b9",
+  "737fde34e565",
+  "0a523f2e06fd",
+  "42478e94bacd",
+  "f11645df876c",
+  "6000a646cb43",
+  "28f3bee47bd1",
+  "14cf5fc856d4",
+  "31cd90404b38",
+  "bdcea1a4d5bc",
+  "4a2d9b69c5fc",
+  "45b98a588b99",
+  "7729ccec0bb8",
+  "9662a15da36c",
+  "401abade85d0",
+  "7bed0854f762",
+  "73ff84bec392",
+  "b64ca0121ef8",
+  "cd43af502a0c",
+  "b677ddcd028a",
+  "3d84c8fdd5c7",
+  "e4641644ed1d",
+  "e1b0b69d0152",
+  "8ebea4ca7613",
+  "414d9cdf8c40",
+  "6305b1f82820",
+  "6a1875167af4",
+  "de7064357bda",
+  "fdb929e97c2b",
+  "58a141a4ac28",
+  "ebcdfe143bb0",
+  "057f58c22818",
+  "7a5a7055fdbd",
+  "a5ec830f6203",
+  "2faf2a148d37",
+  "61c724f95b28",
+  "8f9b7b8e4156",
+  "7602fb126217",
+  "9b78c9888a6e",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "9c795a1d4574",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "ee94d562e7af"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    4,
+    5,
+    6,
+    8,
+    12,
+    19,
+    24,
+    38,
+    39,
+    42,
+    45,
+    51,
+    52,
+    55,
+    60
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14542,
+   "tokens_out": 3416,
+   "cost_usd": 0.0316,
+   "verdict": "Only after the fixes below. The translation needs to make clear which data stayed out of exploration, what readers can check against Bitcoin’s public record, and which run each late timestamp followed.",
+   "findings": [
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ]
   }
  ]
 }

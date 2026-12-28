@@ -41,10 +41,37 @@
         "pattern": "payments?",
         "say": "spent coins or transactions",
         "source": "protocol.md: coin value is the spent coin's value, never the payment's value"
+      },
+      {
+        "pattern": "biggest (?:single )?(?:step|drop|fall)",
+        "say": "best split into two levels",
+        "source": "code/studyf17.py timing block: November 2018 is the best two-level split; it was the fourth-largest monthly fall (triage Dec 28)"
       }
     ]
   },
-  "_allow": [
+  "when-bitcoin-blocks-come-slower-fees-rise": {
+  "avoid": [
+   {
+    "pattern": "payments?(?! and other transfers)",
+    "say": "transactions, or batches of transactions",
+    "source": "AGENTS.md precise terms; protocol line 82: fee rates are block percentiles over transactions, not what any user paid"
+   },
+   {
+    "pattern": "95% sure",
+    "say": "the range the data leave open (95%)",
+    "source": "protocol line 58 and the page's 'How to read the intervals': not a 95% chance that the true value is inside"
+   }
+  ],
+  "require": [
+   {
+    "when": "(?:cheapest|lowest|low|cheap)(?:est)? (?:Bitcoin )?(?:fees?|fee rates|end|transactions|space)\\b[^.]{0,60}\\b(?:the most|rose most|moved most|biggest rise|largest rise|rose more)|biggest rise for the (?:cheap|low)",
+    "must": "percent",
+    "say": "say in percent: in sats per unit of space the cheap end did not rise most",
+    "source": "triage Dec 28: H1b compares log slopes (percentage changes) only"
+   }
+  ]
+ },
+ "_allow": [
     "\\b(?:not|never|nor|than|isn't|aren't|rather than)\\s+(?:a\\s+|the\\s+)?payments?\\b",
     "\\bpayments?\\s+(?:is|are|was|were)\\s+not\\b",
     "\\bnot\\s+(?:people|owners|persons),?\\s+(?:or\\s+)?payments?\\b",
@@ -85,5 +112,22 @@
         "source": "triage Dec 28: the comparison holds for coins of the same age, not for all small coins"
       }
     ]
-  }
+  },
+ "no-sign-of-miners-gaming-bitcoins-difficulty-clock": {
+  "avoid": [
+   {
+    "pattern": "payments?",
+    "say": "transactions (a block is a batch of transactions)",
+    "source": "glossary.json \"Block\": A batch of transactions; the study reads block times only (triage Dec 28)"
+   }
+  ],
+  "require": [
+   {
+    "when": "\\b(?:74|131) seconds",
+    "must": "on average|average",
+    "say": "say the seconds are an average",
+    "source": "triage Dec 28: the shift was negative in 106 of the 235 tested periods"
+   }
+  ]
+ }
 }

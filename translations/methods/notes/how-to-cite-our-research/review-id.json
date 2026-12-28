@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/how-to-cite-our-research/",
  "lang": "id",
- "translation_sha256": "cb92dd666d037cffec6dacf6f7dc83aa55d38529ca69697a71dd0f65a6261e67",
+ "translation_sha256": "ef09d14719e6c20756843f7ef9b78b141d53ec2b57ce2298bcc3625d3ffd647d",
  "source_sha256": "c5bc46c01d4f29c0ff1311fed8a9b9fc1136487ca5e2ca460bf2a1816efd4bc0",
  "round": 1,
  "reviewer": "openai",
@@ -85,6 +85,22 @@
    "segment": 55,
    "problem": "The bracketed Indonesian title uses only “mengutip,” omitting the distinction between quoting and citing that the English title makes.",
    "fix": "[Bagaimana cara mengutip langsung salah satu studi kami atau mencantumkan rujukannya?]"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "“Keterangan yang sama tentang cakupan dan tingkat kepastian klaimnya” narrows “the same qualifications” to scope and certainty. The English also covers other caveats, such as conditions on how a finding can be interpreted.",
+   "fix": "versi yang sama, angka yang sama, serta batasan dan catatan kehati-hatian yang sama.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Dihargai dalam bitcoin” can mean valued in bitcoin rather than having a price set in bitcoin, and “semuanya dolar” does not clearly say that the alternative is prices set in dollars.",
+   "fix": "<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [Adakah yang harganya ditetapkan dalam bitcoin, atau semua harga ditetapkan dalam dolar?]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -98,7 +114,10 @@
   "F5": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
   "F6": "rejected: a first-use gloss is a clarity preference; the term is defined elsewhere on the page and no number, limit, hedge or result claim is affected",
   "F7": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
-  "F8": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)"
+  "F8": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F4": "fixed: applied the reviewer point"
  },
  "carried_over": [
   {
@@ -108,7 +127,93 @@
    "delta": [
     19
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "cb92dd666d037cffec6dacf6f7dc83aa55d38529ca69697a71dd0f65a6261e67",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    9
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "c4cd15bb50b0",
+  "722cea16bfdb",
+  "fa1f75b2845f",
+  "108c1c3ccb6d",
+  "ef8a2ded60f8",
+  "15d361ad6679",
+  "f992e606b7b9",
+  "a53c7be12d4a",
+  "8f04ccd9099d",
+  "fb7316dd4cc1",
+  "d2adabcb272d",
+  "60bc954442ef",
+  "39ff4687f593",
+  "46a19a4be7c2",
+  "5e5bf5598749",
+  "9b9c84b01e8c",
+  "c96af0901174",
+  "c9fb0dc19043",
+  "a0c23898d28b",
+  "945b74bca577",
+  "d161a6de96e4",
+  "e9cbbb64abbc",
+  "990ed0c7bcfd",
+  "0bdc981088de",
+  "9a0ad84bcc41",
+  "491d3cf1fb82",
+  "82f4fdd89f34",
+  "c2892501dd86",
+  "23badadf8148",
+  "51bd8ba73392",
+  "ca5d49606815",
+  "40423beae830",
+  "e07bd06d1b5e",
+  "1859db9270c0",
+  "ebec085515c3",
+  "4b3f327afd57",
+  "c934c4ac5198",
+  "9c9aba95c567",
+  "019e1f3a1e51",
+  "12ad58fa9d1b",
+  "25739e73c84d",
+  "505930d64460",
+  "988f7c0ebed8",
+  "a41f44efdace",
+  "49bc5b54e6be",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "271636c12797"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    9,
+    19
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12841,
+   "tokens_out": 1265,
+   "cost_usd": 0.0192,
+   "verdict": "Publish as a labelled translation only after the fixes below. Both are in segment 9; segment 19 needs no material changes.",
+   "findings": [
+    "F9",
+    "F10"
+   ]
   }
  ]
 }

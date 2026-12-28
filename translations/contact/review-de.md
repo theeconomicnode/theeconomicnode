@@ -20,3 +20,21 @@ Only after the fixes below. The German text misstates or obscures who funds the 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The link to the commissioned-research page needs the German label used in the preceding heading, alongside the English page title.
+
+- **F5** (major, segment 18): The link text “Work With Us” omits the German label “Mit uns arbeiten” used for the same offer in segment 17. The glossary requires the English title followed by the German translation in square brackets when naming a page on the site.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Mit uns arbeiten]</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 14, 18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The German link text in segment 18 needs to identify the commissioned-research page using the same wording as the section heading.
+
+- **F6** (major, segment 18): The link text “Work With Us” gives only the English page title. It omits the required German title in brackets and does not match the nearby heading “Mit uns arbeiten”, making the destination less clear to German readers.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Mit uns arbeiten]</a>

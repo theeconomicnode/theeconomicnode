@@ -28,3 +28,14 @@ Only after the fixes below. The translation narrows the financial-advice disclai
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 5, 8] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description should clearly identify all four resources as belonging to The Economic Node, and the reuse summary should state plainly that readers need not ask permission to reuse the data.
+
+- **F9** (major, segment 2): The trailing “von The Economic Node” can be read as modifying only the app. In the English, The Economic Node is the provider of all four resources.  
+  Proposed fix: Die Nutzungsbedingungen von The Economic Node für seine Website, seine Forschung, seine E-Mail-Updates und seine App zur Veröffentlichung auf YouTube.
+- **F10** (major, segment 5): The elliptical “und unsere Daten ohne Nachfrage” does not clearly state a separate permission to reuse the data without asking. “Nachfrage” can mean a follow-up inquiry rather than a request for permission.  
+  Proposed fix: <b>Kurz gesagt:</b> Das Lesen ist kostenlos und erfordert kein Konto. Sie dürfen unsere Texte und Diagramme wiederverwenden, wenn Sie uns als Quelle angeben. Unsere Daten dürfen Sie wiederverwenden, ohne uns um Erlaubnis zu fragen. Nichts hier ist Finanzberatung.

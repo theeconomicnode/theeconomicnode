@@ -21,3 +21,14 @@ Only after the fixes below. The opening should make clear that readers compare r
 
 - The script and terminal-output example introduced in segments 20 and 21 were not supplied, so their preservation and the output labels quoted in segment 22 could not be checked against those blocks.
 - The destination page titles for the descriptive links in segments 10 and 26 were not supplied, so it was not possible to verify whether those labels reproduce the exact page titles.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 4, 5, 6, 8, 9, 10, 34, 40, 41, 49] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 5 should make clear what readers compare, and segment 49 should retain the original English title in the citation.
+
+- **F3** (major, segment 5): “看看表格和图表是否一致” can read as checking whether the tables agree with the charts. The English means checking whether the regenerated tables and charts match the published versions.  
+  Proposed fix: 任何人都可以运行代码，核对重新生成的表格和图表是否与已发布的版本一致。
+- **F4** (major, segment 49): The citation gives only “你如何自己核对我们的数字？”, omitting the original English title. The glossary requires the exact English title followed by its translation in square brackets.  
+  Proposed fix: The Economic Node (2026). How can you check our numbers yourself? [你如何自己核对我们的数字？]. 指南. https://theeconomicnode.com/methods/notes/how-to-reproduce-a-study/

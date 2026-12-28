@@ -57,6 +57,14 @@
    "segment": 15,
    "problem": "「内容のある異議」 sounds like a general judgment about the quality of a submission rather than whether it addresses the substance of the research. 「重大な誤り」 can imply that only grave errors are corrected, whereas “material errors” are errors that have a substantive effect on the study.",
    "fix": "提出されたものはすべて読みます。研究の実質に関わる異議申し立てには、回答を公開します。研究内容に実質的な影響を及ぼす誤りがあれば、日付を付けた訂正を研究のページと訂正の記録に掲載します。"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 15,
+   "problem": "「内容のある異議」 can be read as any objection that provides some detail, whereas “substantive challenges” means submissions that raise a substantive issue. It also drops the glossary term 「異議申し立て」 used elsewhere on the page.",
+   "fix": "実質的な論点を含む異議申し立てには、回答を公開します。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -64,7 +72,8 @@
   "F1": "rejected: 説明が... meaning preserved; the description is length-limited (110) and the longer wording would break it",
   "F2": "rejected: 成功したかどうかを問わない再現 states that failed replications are accepted, as in the English; wording preference",
   "F3": "rejected: 説明が抜けている is the natural Japanese for 'missed an explanation'; meaning preserved",
-  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F4": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F5": "fixed: segment 15 now says 実質的な論点を含む異議申し立て, using the glossary term 異議申し立て"
  },
  "carried_over": [
   {
@@ -74,7 +83,42 @@
    "delta": [
     15
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d1627e22710f",
+  "db3b50911b57",
+  "90546ebe6d99",
+  "3c747681579e",
+  "e0c470ce07ee",
+  "c371b52f4485",
+  "0615c14b1e08",
+  "f75364c483e0",
+  "e633814ae7cd",
+  "69abe59d1f4b",
+  "d6c38604cbfa",
+  "9180d071808a",
+  "d97d5d6004a4",
+  "5afc15bbdcb6",
+  "c01b774254f8",
+  "ead44b5e4b61"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12069,
+   "tokens_out": 535,
+   "cost_usd": 0.0147,
+   "verdict": "Only after the fix below. The translation should make clear which submissions receive a published response.",
+   "findings": [
+    "F5"
+   ]
   }
  ]
 }

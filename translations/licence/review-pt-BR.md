@@ -22,3 +22,12 @@ Only after the fixes below. The translation makes required attribution sound opt
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [4] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+A tradução pode ser publicada como tradução identificada somente após a correção abaixo.
+
+- **F6** (major, segment 4): “Construir sobre ela” é uma tradução literal que não deixa claro que a licença permite usar a pesquisa como base para novos trabalhos.  
+  Proposed fix: Você pode copiá-la, compartilhá-la e usá-la como base para novos trabalhos, tudo de graça, até para ganhar dinheiro.

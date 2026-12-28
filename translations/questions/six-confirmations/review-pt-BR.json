@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "pt-BR",
- "translation_sha256": "fdc5ac22745bcd6e40bbcf7161b775baeb31a8acf6092ee44eec90347a054948",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "072bd47a327248fdf39344d9a355a4c8d77d94648308c04d6a3a4a70e81d08d4",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -85,6 +85,94 @@
    "segment": 12,
    "problem": "“Quanto esperar” can mean how much to expect, and “cada serviço escolhe a sua espera” does not clearly say that each service sets the length of its waiting period.",
    "fix": "Isto é sobre como ler a blockchain, não sobre quanto tempo esperar. Nenhuma regra do Bitcoin diz quando um pagamento passa a valer como definitivo: cada serviço define seu próprio tempo de espera."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“uma hora” drops “about,” making the timing sound exact.",
+   "fix": "cerca de uma hora (seis a sete blocos)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“quase tudo sumiu” says almost all of something vanished, which is stronger than “mostly faded” and leaves unclear that what faded was the difference in coin counts.",
+   "fix": "; essa diferença depois diminuiu em grande parte.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “foram gastas” can be read as purchases. The count is of coins moved on the blockchain, not necessarily used in payments.",
+   "fix": "foram gastas (ou seja, movimentadas na blockchain, não necessariamente em pagamentos)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“sobre a blockchain pública do Bitcoin” makes the blockchain the subject of the analyses; the English says the analyses use the public blockchain.",
+   "fix": "Fazemos análises de uma única pergunta com dados da blockchain pública do Bitcoin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“uma nota curta sobre o método, os dados e o código” can read as a note about all three. The English lists the methods note, data, and code as separate deliverables.",
+   "fix": "Uma análise focada trata de uma única pergunta, segue um único método explicitado e é entregue com uma breve nota metodológica, além dos dados e do código.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“os tamanhos” does not tell readers that the link shows the available scopes of commissioned analyses; it reads like a reference to physical sizes.",
+   "fix": "<a href=\"/work-with-us/\">Veja as opções de escopo e exemplos de perguntas</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Uma hora” drops “about” and makes the interval sound exact.",
+   "fix": "cerca de uma hora (seis a sete blocos)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Quase todo o extra sumiu” overstates “most” as “almost all” and can sound as though the coins themselves disappeared.",
+   "fix": "Anos depois, a maior parte dessa diferença na contagem havia desaparecido.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “moedas de bitcoin foram gastas” omits the first-use glosses. A reader could take this to mean whole bitcoins used to make purchases rather than separate pieces of bitcoin moved on the blockchain.",
+   "fix": "mais moedas de bitcoin (porções separadas de bitcoin, de qualquer tamanho) foram gastas (isto é, movidas na blockchain, não necessariamente em pagamentos)",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Desse extra havia desaparecido” does not make clear that what mostly disappeared was the difference in the number of coins spent, not the coins themselves.",
+   "fix": "Já no período de 2022 a 2025, a maior parte dessa diferença na contagem havia desaparecido.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Opções de escopo” can be read as choices about what an analysis will cover, rather than the sizes of commissioned analyses on offer. The English distinguishes those sizes from the final scope agreed in writing.",
+   "fix": "<a href=\"/work-with-us/\">Veja os portes de análise e exemplos de perguntas</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -98,7 +186,18 @@
   "F5": "rejected: repeat of F1 on the page heading.",
   "F6": "rejected: \"uma peça de bitcoin esperando para ser gasta\" mirrors the English definition; wording preference.",
   "F7": "rejected: \"o que o estudo achou\" is the site's heading for \"What the study found\"; meaning preserved.",
-  "F8": "rejected: \"quanto esperar\" renders \"how long to wait\" in context (the same sentence says \"quando um pagamento passa a valer\"), and \"cada serviço escolhe a sua espera\" mirrors \"each service picks its own wait\". Meaning preserved."
+  "F8": "rejected: \"quanto esperar\" renders \"how long to wait\" in context (the same sentence says \"quando um pagamento passa a valer\"), and \"cada serviço escolhe a sua espera\" mirrors \"each service picks its own wait\". Meaning preserved.",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F9": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F11": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F15": "fixed: segment 2 now says \"cerca de uma hora (seis a sete blocos)\", restoring \"about\".",
+  "F16": "fixed: segment 2 now says \"a maior parte sumiu\", matching the English \"most\" and no longer \"quase todo o extra\".",
+  "F17": "rejected: segment 2 is a description capped at 160 characters; the glosses asked for (a coin as a separate piece of bitcoin, spent meaning moved on the blockchain) do not fit once \"cerca de\" is restored (F15), and \"moedas de bitcoin\" already names bitcoin as the lint requires. The glosses are given in the body segment of the page.",
+  "F18": "fixed: segment 8 now says \"a maior parte dessa diferença na contagem havia desaparecido\", so it is the difference in the count that went away and not the coins.",
+  "F19": "fixed: segment 15 link now says \"Veja os tamanhos de análise e as perguntas de exemplo\", the sizes of commissioned analyses as in the English, not \"opções de escopo\"."
  },
  "carried_over": [
   {
@@ -108,7 +207,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a08c9466f94396e9243fcafc3db75e01b662fbb86bdf8fdb078747f2bf640795",
@@ -117,7 +217,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "0b4490eddf42c85f0ef55f9d73776d1f2cdf912c685b589fc271eabdd4c2931e",
@@ -128,7 +229,86 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "fdc5ac22745bcd6e40bbcf7161b775baeb31a8acf6092ee44eec90347a054948",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "27c033062ae7",
+  "272abc845b7e",
+  "07674c4c87b2",
+  "831a0d1022af",
+  "6a2108f56d92",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "959d5678517c",
+  "4ef529c93f7d",
+  "08fedda0e84e",
+  "645a29a2ee0b",
+  "07cff402b534",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "3682dc1bd0fd",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12095,
+   "tokens_out": 1650,
+   "cost_usd": 0.0203,
+   "verdict": "Only after the fixes below. The description loses the approximation around one hour and overstates how much the pattern faded. The service copy also needs to clarify what the analyses use, what clients receive, and what the link leads to.",
+   "findings": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12293,
+   "tokens_out": 2446,
+   "cost_usd": 0.0245,
+   "verdict": "Only after the fixes below. The description turns an approximate interval into an exact one and overstates how much of the difference disappeared. The wording also needs to distinguish coins moved on the blockchain from payments and a decline in the measured difference from coins disappearing.",
+   "findings": [
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19"
+   ]
   }
  ]
 }

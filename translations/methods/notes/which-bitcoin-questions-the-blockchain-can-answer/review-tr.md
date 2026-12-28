@@ -24,3 +24,30 @@ Only after the fixes below. The translation needs to preserve when the framework
 ## Could not verify
 
 - Whether “Neyi göstermiyor” in segment 30 matches the heading used on the Turkish study pages; those pages were not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [1, 4, 5, 6, 8, 30, 35, 38, 42, 55, 61, 62, 70] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The changed segments need to preserve the limits of what the record shows, make the measurement timing and statistical adjustment clear, and retain the English title in the citation.
+
+- **F7** (critical, segment 5): “Hangi ülkeden olduğunu” can mean where the person is from. The English says the record does not show the country from which the bitcoin was moved.  
+  Proposed fix: Kayıt, bitcoin'i kimin, neden ya da hangi ülkeden taşıdığını göstermez; çünkü bu bilgiler hiçbir zaman kayda geçirilmedi.
+- **F8** (major, segment 30): “Bir zincir ölçüsü onlara yanıt veriyormuş” is unclear: “zincir ölçüsü” can sound like a measurement of the chain itself, and “onlara” makes it sound as though the measurement answers limitations rather than questions.  
+  Proposed fix: Bu sınırların bazılarını gözden kaçırmak kolaydır; çünkü zincir üzerindeki bir ölçüm, kayda dayanarak yanıtlanamayan bu tür sorulara yanıt veriyormuş gibi görünür.
+- **F9** (major, segment 30): “Daha çok mu, daha az mı harcanıyor?” can be read as asking about the amount of bitcoin moved. The following clause makes clear that the study measures how often coins are spent.  
+  Proposed fix: [Bitcoin eskisine göre daha sık mı, daha seyrek mi harcanıyor?]
+- **F10** (critical, segment 35): “Her çeyreğin başında … tüm zinciri yeniden kurdu” can be read as saying that the chain was rebuilt at the start of each quarter. The quarter start is the point at which coins were counted as existing, not the date of the rebuild.  
+  Proposed fix: ardından, her çeyreğin başlangıcında mevcut olan ve en az 1.000 sats içeren her coin'i ölçmek için tüm zinciri yeniden kurdu.
+- **F11** (major, segment 35): “Çalışmanın çıkarılan veri kümesi” can suggest a dataset that was removed. The limitation is that the data extracted for the study did not contain what the size-scaled test needed.  
+  Proposed fix: Yuvarlak bitcoin tutarlarına ilişkin ve tutarın büyüklüğüne göre ölçeklenen bir test için gereken veriler, çalışma için alınan veri kesitinde yer almıyor; bu yüzden sorunun o kısmı daha sonraki bir taramaya kadar sınanmamış kalıyor.
+- **F12** (critical, segment 42): “Tesadüf düşüldükten sonra” does not say what was subtracted. The reported percentages are net of the share expected to be round by chance.  
+  Proposed fix: Küçük çıktılar içinde dolar cinsinden yuvarlak olanların payı, tesadüfen yuvarlak olması beklenen pay çıkarıldığında, 2025'in en sakin günlerinde %5,5, en oynak günlerindeyse %1,2'ydi.
+- **F13** (critical, segment 42): “Gözden kaçan tespit” suggests that a detection went unnoticed, rather than that some round amounts were not detected. “Bitcoin cinsinden yuvarlak payı” can be read as a rounded share denominated in bitcoin, rather than the share of outputs with round bitcoin amounts.  
+  Proposed fix: Bu farkın bir kısmı dolar cinsinden yuvarlak tutarların tespit edilememesinden, bir kısmı ise faaliyetlerin farklı olmasından kaynaklanır; çünkü oynak günlerde bitcoin cinsinden yuvarlak tutarlı çıktıların payı da arttı.
+- **F14** (major, segment 42): “Her saat ya da her blok için fiyatlar ayırabilir” leaves it unclear what would be separated and can be read as allocating prices. The English says finer-grained price data could separate the two effects.  
+  Proposed fix: Günlük fiyatlarla bu iki etki tam olarak ayrılamaz; saatlik ya da blok başına fiyat verileri, bu iki etkiyi birbirinden ayırmaya olanak verebilir.
+- **F15** (major, segment 55): “Daha çok mu, daha az mı harcanıyor?” can be read as asking how much bitcoin is spent. The very next sentence identifies frequency as the subject of the study.  
+  Proposed fix: [Bitcoin eskisine göre daha sık mı, daha seyrek mi harcanıyor?]
+- **F16** (major, segment 70): The citation replaces “Which Bitcoin questions can the public record answer?” with the Turkish title. Citations to The Economic Node pages must retain the exact English title and put the translation in square brackets.  
+  Proposed fix: The Economic Node (2026). Which Bitcoin questions can the public record answer? [Bitcoin'in herkese açık kaydı hangi soruları yanıtlayabilir?]. Yöntem notu. https://theeconomicnode.com/methods/notes/which-bitcoin-questions-the-blockchain-can-answer/

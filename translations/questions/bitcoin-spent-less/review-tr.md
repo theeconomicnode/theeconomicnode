@@ -24,3 +24,14 @@ Only after the fixes below. The description omits the same-age comparison and th
 ## Could not verify
 
 - Segment 2’s English ends at “was.” The omitted continuation, including any further comparison or qualification, cannot be verified.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The standalone description needs to name bitcoin and clarify what was counted, and the offer link needs to identify the service options it leads to.
+
+- **F7** (major, segment 2): “Küçük coin'ler” does not identify bitcoin in the standalone description, and “aynı yaştakilerden” leaves readers to infer that the earlier comparison group also consists of small bitcoin coins. Without a gloss, “harcandı” can be read as payment rather than movement on the blockchain.  
+  Proposed fix: Küçük tutarlı bitcoin coin'leri (ayrı bitcoin parçaları) son dönemde, 2013–2016'da aynı yaşta olan küçük coin'lere göre biraz daha sık harcandı (yani blokzincirde taşındı).
+- **F8** (major, segment 15): “Boyutlara” reads as physical dimensions rather than options for the scope of commissioned analyses.  
+  Proposed fix: <a href="/work-with-us/">Analiz kapsamı seçeneklerine ve örnek sorulara bakın</a>

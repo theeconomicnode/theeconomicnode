@@ -18,3 +18,11 @@ Only after the fixes below. The translation narrows what contributions support, 
 ## Could not verify
 
 - Whether the Lightning gloss in segment 2 is visible on the page or appears only in metadata. If it is metadata-only, the first visible use in segment 16 also needs a gloss.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 6 is faithful enough to publish as a labelled translation.
+
+None.

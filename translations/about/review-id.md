@@ -23,3 +23,16 @@ Only after the fixes below. The translation should preserve the scope of the con
 
 - Segment 18: The English can refer either to early-stage investing in Bitcoin companies and technology companies or to early investing in Bitcoin itself as well as in technology companies. The translation takes the first reading.
 - Segment 24: The exact referent of “when” in “the proof shows when” is not explicit in the English.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [5, 24, 37, 44] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The translation needs to clarify what the timestamp establishes, how the public record is used to test claims, and who provides the independent AI systems.
+
+- **F6** (critical, segment 24): “Bukti itu menunjukkan kapan rencana tersebut ada” can be read as saying that the proof dates the plan itself. The timestamp shows when the proof of the plan was recorded, not when the plan first existed.  
+  Proposed fix: bukti itu menunjukkan kapan bukti atas rencana tersebut dicatat di buku besar
+- **F7** (major, segment 37): “Menguji apa yang dikatakan orang tentang ekonomi Bitcoin terhadap catatan publiknya” obscures the role of the public record: it is the evidence used to test what people say, not the object being tested.  
+  Proposed fix: Kami menggunakan catatan publik Bitcoin untuk menguji apa yang dikatakan orang tentang ekonominya, dan kami mencantumkan sumber data serta karya terdahulu yang kami gunakan.
+- **F8** (major, segment 44): “Sistem AI independen dari pengembang yang berbeda” can mean that the systems are independent of a different developer. The English says that the independent review systems come from a separate developer.  
+  Proposed fix: sistem AI independen yang berasal dari pengembang lain meninjau pekerjaan itu
