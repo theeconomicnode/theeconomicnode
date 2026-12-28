@@ -195,7 +195,7 @@ def body(root, S, graph):
     return f'''<div class="rx">
 <p class="kicker-top muted small"><a href="/research/">Research</a> / Bitcoin research map</p>
 <h1>Bitcoin research map: how our studies connect</h1>
-<p class="lede">This Bitcoin research map shows the studies we have published, not all research on Bitcoin. Every dot is one study. Tap a dot to see what the study found and which other studies it connects to.</p>
+<p class="lede">This is our Bitcoin research map. Every dot is one of our studies. Tap a dot to see what it found, and follow the lines to the studies it connects to.</p>
 <div class="bar" hidden><ul class="key">{dots}</ul>
  <div class="find"><input type="search" id="q" placeholder="Find a study" aria-label="Find a study" autocomplete="off"><ul id="hits" hidden></ul></div>
 </div>
@@ -204,9 +204,9 @@ def body(root, S, graph):
   <ul class="key gk"><li><span class="ln"></span>One study explains the link</li><li><span class="ln dash"></span>A question we have not tested</li></ul></div>
  <aside><div id="panel" aria-live="polite"></div></aside>
 </div>
-<p class="muted small">Same color band: same topic. Solid line: one study explains how it connects to the other. Dotted line: a question about the two studies that we have not tested, not a finding. All links are also published as data in <a href="/research/relations.json">relations.json</a>: {k} explained link{"" if k == 1 else "s"} and {o} untested question{"" if o == 1 else "s"} so far.</p>
+<p>Our Bitcoin research map shows how our studies connect. Each one asks a question about money, what Bitcoin transactions cost, or what the blockchain reveals, and says what it found and what it can't tell you. Solid lines are links the studies state. Dotted lines are open questions, not findings. Studies on the same topic share a color band, which is not a link.</p>
+<p class="muted small">All links are also published as data in <a href="/research/relations.json">relations.json</a>: {k} explained link{"" if k == 1 else "s"} and {o} untested question{"" if o == 1 else "s"} so far.</p>
 <section class="rx-list" aria-labelledby="rx-h"><h2 id="rx-h">The questions on this map</h2>
-<p>Each study in our Bitcoin economics research asks one question and checks it against Bitcoin's public record. The studies are grouped here under the big question they help with. Choose one to read what we found and what we could not tell.</p>
 {_static(d)}</section>
 </div>
 <script>{{const DATA={blob};

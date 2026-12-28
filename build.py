@@ -3891,8 +3891,8 @@ def build():
     if EXPLORER.live(sum(1 for x in REG['studies'] if x.get('published'))):
         pages.append(({'title': 'Bitcoin research map', 'path': '/research/explore/', 'nav': 'research', 'wide': True,
                        'noindex': os.environ.get('TEN_EXPLORER_PREVIEW') == '1',
-                       'seo_title': 'Bitcoin research map: how our economic studies connect',
-                       'description': 'A map of our Bitcoin economics research. Follow the links between our studies of money, transactions and mining, and see what each one found.',
+                       'seo_title': 'Bitcoin Research Map: How Our Economic Studies Connect',
+                       'description': 'Explore our Bitcoin research map: how our economic studies connect, what each one found, and the open questions between them.',
                        'ld_list': EXPLORER.ld(ROOT, S, relations_graph())},
                       EXPLORER.body(ROOT, S, relations_graph())))
     # Reading paths and TEN operational definitions (founder decision, December 17, 2026; tools/reading_paths.py,
