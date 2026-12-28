@@ -138,6 +138,7 @@ For narrated videos, threads and posts. These are tips only: no check, gate, rea
 
 1. **Open on the finding or the change** (the 5-second moment), and **end on the strongest number**. No wind-down line after it.
 2. **In threads, join parts with "but" or "therefore"**, never "and then". Each post should follow from the one before it.
+2b. **In Shorts with more than one point, the same "but" or "therefore" link** (Dec 28, 2026): choose page sentences that follow from the one before; never reword one to add it. PLAYBOOK 12b has the pacing check (a visual change at least every 10 s) and the retention-overlay step.
 3. **In narrated videos, raise the question early and answer it at the end** (an open loop).
 
 4. **Keep one odd, true detail.** Pick the one specific fact from the data that a reader would repeat to a friend (a single number, date or comparison), and keep it in the text instead of a general statement.
