@@ -25,11 +25,11 @@ HAND = {
   'expectations held, a start date and one small figure were also corrected.',
   'Wording, labels and one added comparison row. No test result changed.'),
  ('bitcoin-do-small-coins-pay-more-than-their-share-of-fees', 1): (
-  'The page said that both additions to the test plan, which fixed the analysis code, were timestamped before the run. The timestamps were '
-  'requested before the run started on December 20, 2026, but the Bitcoin block that confirms them came 27 minutes after it started. That was '
-  'before any result was scored, on December 21. The page also gave December 17 as the date of the main plan\'s timestamp. The plan was frozen on '
-  'December 17 and timestamped on December 18, before the run.',
-  'The description of when three timestamps were made. No result, test, finding or conclusion changed.'),
+  'We record our test plans on Bitcoin so anyone can check their dates. The page said both later additions to this plan, which fixed the analysis '
+  'code, were on record before the run. We sent them before the run started on December 20, 2026, but the Bitcoin block that confirms them came '
+  '27 minutes after it started. That was before any result was scored, on December 21. The page also gave the wrong day for the main plan: it was '
+  'fixed on December 17 and recorded on Bitcoin on December 18, before the run.',
+  'The description of when three records were made. No result, test, finding or conclusion changed.'),
  ('small-bitcoin-coins-are-spent-more-often', 0): (
   'First published after a rebuild. An earlier draft was never published: when we rebuilt it on corrected data, '
   'two of its main results moved from supported to unresolved.', 'Changed two main results before first publication; see the study.'),
