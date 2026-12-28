@@ -1,0 +1,3 @@
+# Held Dec 28, 2026 (triage audit of published studies)
+The Short says it reads published sentences from the study, under the study's former headline ("Dollars, euros or yen: which shows up most in Bitcoin?"). The headline changed on December 21, 2026, and none of the three sentences it quotes is on the published page in that wording now (the page says "Say a friend sends you...", "Only the dollar figure would be round." and "a clue to the unit an amount may have been set in, not proof"). Not sent.
+Fix needed: rebuild the Short from the current page (new narration and video), then re-read and re-review. The scheduled time was not edited.
