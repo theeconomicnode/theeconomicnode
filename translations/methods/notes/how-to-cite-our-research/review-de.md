@@ -35,3 +35,11 @@ Only after the fixes below. The German should distinguish quoting from citing, m
 
 - Whether “Cite this study” is the exact heading shown to German readers in segments 5, 10 and 15, and whether the bracketed German study title in segments 5, 9 and 40 matches the title on the linked page.
 - The BibTeX and dataset examples introduced in segments 18 and 22, and the Python example and its output introduced in segments 28 and 29, were not included.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [9, 19, 35] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Yes. Segments 9, 19 and 35 are faithful enough to publish as a labelled translation. No critical or major fixes are needed.
+
+None.

@@ -1,0 +1,296 @@
+{
+ "page": "/work-with-us/sample-focused/",
+ "lang": "de",
+ "translation_sha256": "5d1e844930f37cb88154e6cf4972eeb8c9a964ae43c4578e5526ff194f26f877",
+ "source_sha256": "3dc961b26d6c4d79bb5a95db900607fb9a3720616701e7096d57ec53e489563a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-28",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 68014,
+ "tokens_in": 16036,
+ "tokens_out": 9379,
+ "cost_usd": 0.0629,
+ "usage": {
+  "prompt_tokens": 16036,
+  "completion_tokens": 9379,
+  "total_tokens": 25415,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6430,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation obscures what is adjusted, what the tests measure, and which work was independently reproduced. It also omits the study’s publication status from the description and narrows parts of the disclosure.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "“Miner vor dem Zurücksetzen” omits what is reset and changes “miners and the difficulty reset” to “miners before the reset.” As a standalone title, it does not identify the event.",
+   "fix": "Beispiel für eine fokussierte Analyse: Bitcoin-Miner und die Anpassung der Mining-Schwierigkeit"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Beispiel einer Fokussierten Analyse” omits that this is a sample report. “Miner … langsamer werden” leaves unclear what slows down, and “Zurücksetzen der Schwierigkeit” sounds like restoring an earlier value rather than adjusting mining difficulty.",
+   "fix": "Beispielbericht für eine fokussierte Analyse: Ein Kunde fragt, ob Bitcoin-Miner vor der Anpassung der Mining-Schwierigkeit langsamer Blöcke erzeugen und, wenn ja, um wie viel."
+  },
+  {
+   "id": "F3",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Beleg ist unsere Studie” omits that the study providing the evidence has been published.",
+   "fix": "Als Beleg dient unsere eigene veröffentlichte Studie."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Eine beauftragte Forschungsfrage” makes the question itself sound like the commissioned deliverable. The commission is to investigate the question.",
+   "fix": "Fokussierte Analyse · Beispielbericht · Ein Beispiel für eine Forschungsfrage, deren Untersuchung in Auftrag gegeben wird"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Ein anschaulicher Bericht” describes the report as vivid or clear rather than identifying it as an example. “Eine Forschungsfrage beauftragt” again makes the question itself, rather than its investigation, the object of the commission.",
+   "fix": "Ein Beispielbericht von The Economic Node für eine fokussierte Analyse. Er zeigt, was ein Kunde erhält, wenn er die Untersuchung einer Forschungsfrage in Auftrag gibt."
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Umfang … eines Auftrags” turns the offered sizes into the scope of a single engagement, so the link no longer tells readers they can compare the available sizes.",
+   "fix": "<a href=\"/work-with-us/\">Auftragsgrößen und Ablauf ansehen</a>"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Die Frage, die ein Kunde beauftragt hat” says the client commissioned the question itself, not work to answer it.",
+   "fix": "Die Forschungsfrage, deren Untersuchung ein Kunde in Auftrag gegeben hat"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“Zurücksetzen der Schwierigkeit” suggests a return to a previous or default value. “Miner als Branche … langsamer werden” also obscures that the question concerns the industry-wide pace of block production.",
+   "fix": "Für die Mining-Branche insgesamt scheint es einen Anreiz zu geben, vor der Anpassung der Mining-Schwierigkeit langsamer Blöcke zu erzeugen. Tun die Miner das, und wenn ja, um wie viel?"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Uns die Veröffentlichung untersagen” only denies the client the power to prohibit publication. The English says the client could not stop publication, whether by prohibition or otherwise.",
+   "fix": "oder unsere Veröffentlichung zu verhindern."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“Rechnungslegungsberatung” narrows the disclaimer to financial reporting. “Accounting advice” covers the broader field of accounting.",
+   "fix": "Keine Anlage-, Rechts- oder Sicherheitsberatung und keine Beratung zum Rechnungswesen."
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "In “spätere aufgezeichnete Zeiten, die groß genug wären,” the threshold appears to apply to the recorded times themselves rather than to the size of their shift. It is also unclear that the slowdown is subject to a threshold.",
+   "fix": "Im Durchschnitt über das gesamte Netzwerk fanden wir weder Anzeichen für eine Verlangsamung in relevantem Ausmaß noch für eine Verschiebung der aufgezeichneten Blockzeiten in relevantem Ausmaß nach hinten."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Zweiwöchentliches Zurücksetzen” does not identify what is adjusted, and “Miner … gemeinsam langsamer werden” does not identify what slows down.",
+   "fix": "Kurz gesagt: Die Frage ist, ob Miner kurz vor der alle zwei Wochen erfolgenden Anpassung der Mining-Schwierigkeit gemeinsam langsamer Blöcke erzeugen."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Der letzte Tag … lief … langsamer” makes the day itself run slower, and “Abzug des gleichen Vergleichs” says to subtract a comparison rather than the value obtained from it.",
+   "fix": "In den 235 untersuchten Abschnitten kamen die Blöcke am letzten Tag im Durchschnitt 1,6 % langsamer als in den fünf Tagen davor, nach Abzug des Werts aus dem entsprechenden Vergleich in der Mitte des jeweiligen Abschnitts."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 31,
+   "problem": "“Das nächste Zurücksetzen der Schwierigkeit erleichtern” reads as making the adjustment process easier. In context, the question is whether the slowdown or shift would make mining easier when the next adjustment takes effect.",
+   "fix": "<strong>Frage.</strong> Zeigen die Blöcke gegen Ende der Zweiwochenabschnitte eine Verlangsamung der Blockerzeugung oder eine Verschiebung der aufgezeichneten Zeiten nach hinten, durch die das Mining mit der nächsten Anpassung der Schwierigkeit leichter würde? Wenn ja, um wie viel? Geprüft wurde das im Durchschnitt über das gesamte Netzwerk, nicht für einzelne Miner."
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“Die öffentliche Blockchain, gelesen von unserer eigenen veröffentlichten Studie” makes the study the reader of the blockchain and obscures the source of the study’s data.",
+   "fix": "<strong>Beleg.</strong> Grundlage ist die öffentliche Blockchain, aus der wir die Daten für unsere eigene veröffentlichte Studie ausgelesen haben. Zur Studie gehören das eingefrorene Protokoll, der Code und die Daten."
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“Abstand in den letzten Block hinein” and “Abstand aus ihm heraus” do not identify the two time intervals used in the calculation. The wording leaves the endpoints of the metric unclear.",
+   "fix": "Die zweite Messgröße ist die anhand der Zeitabstände berechnete Verschiebung der aufgezeichneten Zeit des letzten Blocks in Sekunden: die Hälfte der Differenz zwischen dem Zeitabstand vom vorletzten zum letzten Block und dem Zeitabstand vom letzten zum darauffolgenden Block, abzüglich des Durchschnitts derselben Größe für die übrigen Blöcke des Abschnitts."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "“Bevor die getesteten Daten ausgeführt wurden” says that data were executed. It obscures the methodological safeguard: the tests and thresholds were fixed before the tests were run on those data.",
+   "fix": "<strong>Das eingefrorene Protokoll gelesen</strong>, in dem die Tests und die kleinsten Effekte, die ins Gewicht fallen würden, festgelegt worden waren, bevor die Tests mit den betreffenden Daten durchgeführt wurden: eine Verlangsamung um 5 % am letzten Tag oder eine Verschiebung der aufgezeichneten Zeit des letzten Blocks um 600 Sekunden."
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 38,
+   "problem": "“Geradzahlige Abschnitte” does not say what is even. The sample was selected by the assigned stretch numbers, not by the number of blocks in a stretch.",
+   "fix": "<strong>Den eingefrorenen Code erneut ausgeführt</strong>, und zwar für die getestete Hälfte, also die Abschnitte mit gerader Nummer, und die erzeugte Datei mit der veröffentlichten verglichen."
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Der letzte Tag lief 1,6 % langsamer” does not identify what slowed, and “Abzug des gleichen Vergleichs” does not identify the quantity subtracted. This is the sentence that gives the main estimate.",
+   "fix": "Am letzten Tag kamen die Blöcke 1,6 % langsamer als in den fünf Tagen davor, nach Abzug des Werts aus dem entsprechenden Vergleich in der Mitte des Abschnitts. Das Intervall reicht von −0,7 % bis +3,9 %."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 43,
+   "problem": "“Kein Druck auf die aufgezeichneten Zeiten” reads as a claim about pressure applied to timestamps. The result is about the size of a measured shift toward later recorded times, not about what caused it.",
+   "fix": "<strong>Keine Verschiebung der aufgezeichneten Zeiten nach hinten, die groß genug wäre, um ins Gewicht zu fallen.</strong>"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 52,
+   "problem": "“Die andere Hälfte wurde ausgeführt” obscures what happened before the rules were frozen: the analysis was run on the other half of the data.",
+   "fix": "Die andere Hälfte der Daten wurde ausgewertet, bevor die Regeln eingefroren wurden. Sie wird zum Vergleich gezeigt und ist kein Beleg."
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 53,
+   "problem": "“Eine Gruppe von Jahren sah am letzten Tag langsamer aus” makes the group of years itself sound slower and can suggest the last day of that year group. “Nach demselben Abzugsmaß” also obscures that the same adjusted comparison was used for both halves.",
+   "fix": "<strong>In einer Jahresgruppe schien die Blockerzeugung am letzten Tag der Abschnitte langsamer zu sein.</strong> Von 2018 bis 2021 kamen die Blöcke am letzten Tag in der getesteten Hälfte (49 Abschnitte) um 5,1 % langsamer als in den fünf Tagen davor und in der anderen Hälfte um 0,8 %, jeweils nach derselben Bereinigung."
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 54,
+   "problem": "“Die getestete Hälfte neigt um 74 Sekunden zu später, die andere Hälfte neigt zu früher” does not identify what was earlier or later. The comparison is between estimates of the shift in recorded block times.",
+   "fix": "Für die getestete Hälfte deutet der Schätzwert auf um 74 Sekunden spätere aufgezeichnete Zeiten der letzten Blöcke hin, für die andere Hälfte auf frühere."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“Für die geradzahligen Abschnitte” again leaves the basis of the selection implicit. The stretch numbers were even.",
+   "fix": "Wir haben das eingefrorene Skript mit der veröffentlichten Tabelle der Blockzeiten für die Abschnitte mit gerader Nummer erneut ausgeführt."
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 58,
+   "problem": "“Keinen unabhängigen Neuaufbau aus der Blockchain” leaves unclear what was not rebuilt. The limitation concerns independently reconstructing the analysis from the blockchain, not rebuilding the blockchain itself.",
+   "fix": "Wir haben das veröffentlichte Paket erneut ausgeführt, die Auswertung aber nicht unabhängig anhand der Blockchain von Grund auf wiederholt."
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 62,
+   "problem": "“Zwei Stunden vor der Uhr des Netzwerks” can be read as two hours earlier. The English says the block’s recorded time can be set ahead of the network clock.",
+   "fix": "Die Zeitangabe eines Blocks kann so gesetzt werden, dass sie der Netzwerkuhr um bis zu etwa zwei Stunden voraus ist."
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 64,
+   "problem": "“Sorgfältiges Lesen” sounds like advice to read the report carefully. The limitation is that a pattern observed at pool level would still require careful interpretation.",
+   "fix": "Ein Pool ist kein einzelner Miner. Ein Muster auf Ebene der Pools müsste deshalb weiterhin sorgfältig interpretiert werden."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {},
+ "read_segments": [
+  "b9978765a4c5",
+  "7a577c6929df",
+  "1075c41feaa1",
+  "d1e21844c188",
+  "da23b181fb32",
+  "5b3cc5424bb8",
+  "3f33ac8ef8c2",
+  "dfe58a27bb72",
+  "75f9fe164856",
+  "dde72adf3f1f",
+  "7e9a47629f9f",
+  "485c03ddf335",
+  "37314e39e2b1",
+  "95a2b13e6c03",
+  "523b12e3e207",
+  "2302fd4462bf",
+  "aae80cec6607",
+  "df278131ec1a",
+  "939665ee771e",
+  "7c618e9776fa",
+  "db8b7495cad4",
+  "890baf12e315",
+  "5cfa648683e3",
+  "fb266a9d162f",
+  "208163cdb754",
+  "5d35da9078e0",
+  "122d31b93389",
+  "1c8b1840c765",
+  "b761324e350c",
+  "895e32b65acd",
+  "15ee64ee77ed",
+  "87d96bf92bee",
+  "6439adcbf29a",
+  "874e30f7ae0a",
+  "cb4fbab6bf6f",
+  "4af67147bae6",
+  "1b880cf714bd",
+  "9dbf992ede8f",
+  "01507bd7be9b",
+  "eac9d1c45810",
+  "cecce1aa2bd6",
+  "cf3354295666",
+  "76cf2c0d93b9",
+  "0068fbc95aea",
+  "98cf0467c6ff",
+  "2a1ca1158b2c",
+  "00d98dc5f0a8",
+  "f8683c503443",
+  "5f82e4b62c13",
+  "8c249a7a1fcd",
+  "41cac555e9f2",
+  "115138d17b1d",
+  "d26312a08db2",
+  "84f5724deca7",
+  "fcf88d51c3f5",
+  "ce6626669f24",
+  "bdf8bae27639",
+  "6a03ef96be59",
+  "1d7f5128ece6",
+  "49e279b07c8b",
+  "311b701d3e44",
+  "b24ab2d0ce65",
+  "65c5f324e463",
+  "d399e5d763e4",
+  "6fe662ecfb66",
+  "fcffd8fb8b2a",
+  "fb4323fd1244",
+  "05dbbd64e16a",
+  "95905bef6a1f"
+ ]
+}

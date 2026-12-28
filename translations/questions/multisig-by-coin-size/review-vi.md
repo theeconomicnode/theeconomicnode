@@ -34,3 +34,26 @@ Only after the fixes below. The translation needs to distinguish locking conditi
 ## Could not verify
 
 - Segment 2: The English description ends at “This counts.” The object of the count and any qualification that follows are not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to distinguish the locks visible in the data from the signing keys they list, and preserve both the assumption and the point-estimate qualification in the 2023–2025 comparison.
+
+- **F12** (major, segment 2): In the standalone description, “có khóa nêu tên nhiều khóa” uses the same unqualified word for the lock and the signing keys. “Có” also drops the distinction between a lock being observed and a coin having one.  
+  Proposed fix: Từ năm 2017 đến năm 2025, trong số các phần bitcoin riêng lẻ (coin), tỷ lệ ghi nhận cơ chế khóa liệt kê nhiều khóa dùng để ký ở nhóm chứa lượng bitcoin vừa phải cao gấp hơn bốn lần tỷ lệ ở nhóm chứa lượng bitcoin rất nhỏ.
+- **F13** (major, segment 8): “Được chi tiêu riêng lẻ” does not make clear that no other coin was spent in the same transaction. “Có khóa chỉ định nhiều khóa” also blurs the distinction between the lock observed in the data and the signing keys it lists.  
+  Proposed fix: Trong số các coin được chi tiêu mà không kèm coin nào khác trong cùng giao dịch, tỷ lệ ghi nhận cơ chế khóa liệt kê nhiều khóa dùng để ký ở nhóm từ 0,1 đến 1 bitcoin cao gấp hơn bốn lần tỷ lệ ở nhóm dưới 0,01 bitcoin trong giai đoạn từ năm 2017 đến năm 2025.
+- **F14** (major, segment 8): “Chủ sở hữu” means owners and implies ownership where the English says holders. The glossary term is “người nắm giữ”.  
+  Proposed fix: Điều đó mô tả các coin, chứ không mô tả những người nắm giữ cẩn thận.
+- **F15** (critical, segment 8): “Đã che một khóa” reads as hiding one signing key, whereas “one” is best read in context as a lock listing several keys. “Đảo ngược như một ước lượng điểm” also fails to say that it is the point estimate of the gap that would change sign.  
+  Proposed fix: Nếu ở một loại coin mới hơn, mọi lần chi tiêu chỉ để lộ một khóa ký đều ẩn một cơ chế khóa liệt kê nhiều khóa dùng để ký, thì ước lượng điểm của chênh lệch trong giai đoạn từ năm 2023 đến năm 2025 sẽ đổi dấu.
+- **F16** (major, segment 13): “Bạn có muốn kiểm tra” sounds like an invitation for the reader to run the test rather than have it run. “Cách cắt dữ liệu” is a literal rendering that does not clearly convey selecting or grouping the data differently.  
+  Proposed fix: Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc theo một cách chọn hay phân nhóm dữ liệu khác không?
+- **F17** (major, segment 14): “Phân tích chỉ trả lời một câu hỏi” can read as a promise that the analysis will answer the question. “One-question analyses” specifies the scope, not whether the question can be resolved.  
+  Proposed fix: Chúng tôi thực hiện các phân tích trên chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích tập trung vào một câu hỏi. Phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ, kèm một ghi chú phương pháp ngắn, dữ liệu và mã.
+- **F18** (major, segment 15): “Xem các quy mô” leaves readers guessing what is being sized. In this offer, “sizes” means the available analysis packages.  
+  Proposed fix: <a href="/work-with-us/">Xem các gói phân tích và câu hỏi mẫu</a>
+- **F19** (major, segment 16): In the bracketed study title, “khóa chỉ định nhiều khóa hơn” can read as one lock specifying other locks rather than a locking mechanism listing more signing keys.  
+  Proposed fix: [Các coin bitcoin lớn hơn có cơ chế khóa liệt kê nhiều khóa dùng để ký hơn không?]
