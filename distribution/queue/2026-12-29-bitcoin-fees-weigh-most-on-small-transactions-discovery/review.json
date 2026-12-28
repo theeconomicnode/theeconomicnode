@@ -1,63 +1,47 @@
 {
  "post": "2026-12-29-bitcoin-fees-weigh-most-on-small-transactions-discovery",
- "post_sha256": "d0125956fe61020feef643a6595639975a482e6fcbc991bf16029e38bfc5ef22",
+ "post_sha256": "9909954eae080ff4d959450ace608896deabca201d7bf5bf44066aa835f49214",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
  "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
  "source_sha256": "6fd73ff38c996af527137f2c783b8696baea1ec13d434d76f4a32dac2459ce9e",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0097,
+ "reviewed_with": 1,
+ "cost_usd": 0.0604,
  "usage": {
-  "prompt_tokens": 49896,
-  "completion_tokens": 5496,
-  "total_tokens": 55392,
+  "prompt_tokens": 47487,
+  "completion_tokens": 2573,
+  "total_tokens": 50060,
   "prompt_tokens_details": {
    "cached_tokens": 0,
    "cache_write_tokens": 9583,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 3833,
+   "reasoning_tokens": 2231,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figure is supported. The separate caveat needs to stand alone, and the X finding needs a limit.",
+ "verdict": "The figure is supported. The text versions need a standalone limit in part 1 and a self-contained pointer in part 2.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 2",
-   "problem": "“What it doesn't show” and “this study” point to a finding the reader may not have seen.",
-   "fix": "Move the caveat into part 1. On Bluesky and Nostr, make part 2 only “The study, with its data and limits:” and the link; on X, remove part 2."
+   "where": "Bluesky, Nostr and X, parts 1 and 2",
+   "problem": "Part 1 puts the limit only on the card and in part 2. Read alone, part 2 opens with “What it doesn't show” and refers to “this study” without identifying the finding.",
+   "fix": "Move the existing caveat into part 1. Make part 2 a pointer to the study link on Bluesky and Nostr; delete part 2 on X."
   },
   {
    "id": "F2",
-   "severity": "major",
-   "rule": 2,
-   "where": "X, part 1",
-   "problem": "The finding appears without a limit; the qualification is in a separate part.",
-   "fix": "Add: “This counts transactions, so it cannot say whether fees drove anyone away.”"
-  },
-  {
-   "id": "F3",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin transactions” and “fees” are not explained for a newcomer.",
-   "fix": "Add in plain words: “A Bitcoin transaction records amounts. Its fee pays for room on Bitcoin's public record.”"
-  },
-  {
-   "id": "F4",
    "severity": "minor",
    "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Three in four” opens without an everyday comparison or an expectation and its turn.",
-   "fix": "Open with the study's comparison: “Think of a stamp.”"
+   "problem": "“Three in four” repeats the finding rather than opening with an everyday comparison or an expectation and its turn.",
+   "fix": "Replace “Three in four” with “Two letters of the same weight, sent at the same rate, cost the same to post.”"
   }
  ],
  "could_not_verify": [],
