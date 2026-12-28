@@ -10,7 +10,7 @@
     {
       "kind": "description",
       "en": "Are small bitcoin amounts round in dollars or in bitcoin? Blocks through December 9, 2026, tested with predictions fixed before the second scan's outputs were opened.",
-      "tr": "Số tiền bitcoin nhỏ tròn theo đô la hay bitcoin? Các khối đến ngày 9 tháng 12 năm 2026; dự đoán được chốt trước khi mở kết quả lần quét thứ hai."
+      "tr": "Số tiền bitcoin nhỏ tròn theo đô la hay bitcoin? Kiểm tra trên các khối đến ngày 9 tháng 12 năm 2026; dự đoán chốt trước khi mở kết quả lần quét thứ hai."
     },
     {
       "kind": "text",
@@ -55,12 +55,12 @@
     {
       "kind": "text",
       "en": "Small amounts (under $100) in 2025 were often round in dollars. That beat coarse bitcoin steps, but fine bitcoin steps beat dollars.",
-      "tr": "Các số tiền nhỏ (dưới 100 đô la) năm 2025 thường tròn theo đô la. Tỷ lệ đó cao hơn tỷ lệ tròn theo bước bitcoin lớn, nhưng tỷ lệ tròn theo bước bitcoin nhỏ lại cao hơn tỷ lệ tròn theo đô la."
+      "tr": "Các số tiền nhỏ (dưới 100 đô la) năm 2025 thường tròn theo đô la. Tỷ lệ tròn theo đô la cao hơn tỷ lệ số tiền là bội số của đơn vị lớn tính bằng bitcoin, nhưng thấp hơn tỷ lệ số tiền là bội số của đơn vị nhỏ hơn."
     },
     {
       "kind": "text",
       "en": "Among small amounts last year, a tidy dollar value turned up about twice as often as a coarse bitcoin step. A fine bitcoin step turned up more often than either.",
-      "tr": "Trong các số tiền nhỏ năm ngoái, giá trị đô la tròn trịa xuất hiện thường xuyên gấp khoảng hai lần so với bước bitcoin lớn. Bước bitcoin nhỏ xuất hiện thường xuyên hơn cả hai."
+      "tr": "Trong nhóm số tiền nhỏ năm ngoái, số tiền tròn theo đô la xuất hiện với tần suất khoảng gấp đôi tần suất của số tiền là bội số của đơn vị lớn tính bằng bitcoin. Số tiền là bội số của đơn vị nhỏ hơn tính bằng bitcoin xuất hiện thường xuyên hơn cả hai nhóm trên."
     },
     {
       "kind": "text",
@@ -125,7 +125,7 @@
     {
       "kind": "text",
       "en": "<b>How to read this:</b> both orange lines, bitcoin amounts round to 0.0001 bitcoin (solid) and 0.00001 bitcoin (dashed), about $10 and $1 at a $100,000 price, end far below where they began. In 2025 the blue line, round in dollars (3.9%), is above solid orange (2.0%) and below dashed (5.6%). The 21.5% and 6.7% are averages of yearly shares on the dashed line. 2026 is partial.",
-      "tr": "<b>Cách đọc:</b> cả hai đường màu cam, tức số tiền tròn đến 0,0001 bitcoin (nét liền) và 0,00001 bitcoin (nét đứt), khoảng 10 đô la và 1 đô la ở mức giá 100.000 đô la, đều kết thúc thấp hơn nhiều so với lúc bắt đầu. Năm 2025, đường màu xanh dương, tròn theo đô la (3,9%), nằm trên đường cam nét liền (2,0%) và dưới đường nét đứt (5,6%). Các con số 21,5% và 6,7% là trung bình của các tỷ lệ hằng năm trên đường nét đứt. Năm 2026 chưa đủ năm."
+      "tr": "<b>Cách đọc:</b> cả hai đường màu cam đều kết thúc ở mức thấp hơn nhiều so với lúc đầu: đường nét liền biểu thị tỷ lệ số tiền là bội số của 0,0001 bitcoin, còn đường nét đứt biểu thị tỷ lệ số tiền là bội số của 0,00001 bitcoin. Hai đơn vị này lần lượt tương đương khoảng 10 đô la và 1 đô la khi một bitcoin có giá 100.000 đô la. Năm 2025, đường màu xanh dương, biểu thị tỷ lệ tròn theo đô la (3,9%), nằm trên đường cam nét liền (2,0%) và dưới đường cam nét đứt (5,6%). Các mức 21,5% và 6,7% là trung bình của các tỷ lệ hằng năm trên đường nét đứt. Dữ liệu năm 2026 chỉ bao phủ một phần của năm."
     },
     {
       "kind": "text",
@@ -160,7 +160,7 @@
     {
       "kind": "text",
       "en": "Share of amounts that were round, in dollars and in bitcoin, in 2025, by size",
-      "tr": "Tỷ lệ số tiền tròn, theo đô la và theo bitcoin, năm 2025, theo quy mô"
+      "tr": "Tỷ lệ số tiền tròn theo đô la và tỷ lệ tròn theo bitcoin trong năm 2025, theo từng nhóm số tiền lớn hay nhỏ"
     },
     {
       "kind": "text",
@@ -415,7 +415,7 @@
     {
       "kind": "text",
       "en": "Multiple tests: six tests (T1 to T6) and two amendment checks (A1, A2). T1 is an audit gate and T4 is reported without a pass or fail; the others (T2, T3, T5, T6 and A1) each pass or fail on their own rule, A2 is graded into classes. The protocol's outcome table sets the outcome from T2, T3 and T5; A2 does not enter it. No correction for multiple tests was made; the amendment says its two checks are reported without further adjustment. The yearly shares are counts over all eligible outputs, so they carry no sampling interval; only the calm-day comparison has intervals.",
-      "tr": "Nhiều phép thử: sáu phép thử (T1 đến T6) và hai kiểm tra theo bản sửa đổi (A1, A2). T1 là cổng kiểm tra và T4 được báo cáo mà không xét đạt hay không đạt; các phép còn lại (T2, T3, T5, T6 và A1) đạt hoặc không đạt theo quy tắc riêng của mỗi phép, còn A2 được xếp vào các loại. Bảng kết quả của giao thức xác định kết quả từ T2, T3 và T5; A2 không được đưa vào bảng đó. Không hiệu chỉnh cho nhiều phép thử; bản sửa đổi nêu rằng hai kiểm tra của nó được báo cáo không có điều chỉnh thêm. Các tỷ lệ theo năm là số đếm trên mọi đầu ra đủ điều kiện, nên không kèm khoảng bất định do lấy mẫu; chỉ phép so sánh ngày ít biến động có khoảng ước lượng."
+      "tr": "Nhiều phép thử: sáu phép thử (T1 đến T6) và hai kiểm tra theo bản sửa đổi (A1, A2). T1 là cổng kiểm tra và T4 được báo cáo mà không xét đạt hay không đạt; các phép còn lại (T2, T3, T5, T6 và A1) đạt hoặc không đạt theo quy tắc riêng của mỗi phép, còn A2 được xếp vào các loại. Bảng kết quả của giao thức xác định kết quả từ T2, T3 và T5; A2 không được đưa vào bảng đó. Không hiệu chỉnh cho nhiều phép thử; bản sửa đổi nêu rằng hai kiểm tra của nó được báo cáo không có điều chỉnh thêm. Các tỷ lệ hằng năm được tính từ số đếm trên toàn bộ đầu ra đủ điều kiện, nên không kèm khoảng bất định do lấy mẫu; chỉ phép so sánh dựa trên các ngày ít biến động có khoảng ước lượng."
     },
     {
       "kind": "text",
@@ -900,7 +900,7 @@
     {
       "kind": "text",
       "en": "Calm-day crossover year, our implementation (a variant of A2, not the amendment as written; daily range within about 3%)",
-      "tr": "Năm đảo vị trí vào những ngày ít biến động, theo cách triển khai của chúng tôi (một biến thể của A2, không phải bản sửa đổi như đã viết; biên độ trong ngày không quá khoảng 3%)"
+      "tr": "Năm hai tỷ lệ đổi thứ hạng khi chỉ xét các ngày ít biến động, theo cách triển khai của chúng tôi (một biến thể của A2, không phải cách làm được nêu trong bản sửa đổi; biên độ giá trong ngày không quá khoảng 3%)"
     },
     {
       "kind": "text",
@@ -1310,7 +1310,7 @@
     {
       "kind": "text",
       "en": "Among the work we read, none counts amounts that are round in dollars and round in bitcoin side by side on the same on-chain outputs, by size, across Bitcoin's priced history (August 2010 to December 2026).",
-      "tr": "Trong các nghiên cứu chúng tôi đã đọc, không có nghiên cứu nào đếm song song các số tiền tròn theo đô la và tròn theo bitcoin trên cùng các đầu ra trên chuỗi, theo quy mô, xuyên suốt giai đoạn lịch sử có giá của Bitcoin (tháng 8 năm 2010 đến tháng 12 năm 2026)."
+      "tr": "Trong số các công trình chúng tôi đã đọc, không có công trình nào đếm song song các trường hợp tròn theo đô la và các trường hợp tròn theo bitcoin trên cùng các đầu ra trên chuỗi, theo từng nhóm số tiền, trong suốt giai đoạn có dữ liệu giá bitcoin (tháng 8 năm 2010 đến tháng 12 năm 2026)."
     },
     {
       "kind": "text",
@@ -1345,7 +1345,7 @@
     {
       "kind": "text",
       "en": "<b>Round bitcoin amounts faded:</b> among small amounts recorded on Bitcoin's network, the share that were round to 1,000 sats (a sat is a hundred-millionth of a bitcoin) averaged 21.5% in 2015–19 and 6.7% in 2022–26. In 2022–26 the share round in dollars moved between 1.7% and 5.1% a year, a little higher on average than in 2015–19. Small here means under $100, in simple transactions (those with one or two outputs). The decline holds in two checks set in advance and in one added afterwards (table in <a href=\"#decline-checks\">Methods and full results</a>).",
-      "tr": "<b>Số tiền tròn theo bitcoin ít gặp hơn:</b> trong các số tiền nhỏ được ghi lại trên mạng Bitcoin, tỷ lệ có số tiền là bội số của 1.000 sats (một sat là một phần trăm triệu của một bitcoin) trung bình là 21,5% trong 2015–19 và 6,7% trong 2022–26. Trong 2022–26, tỷ lệ tròn theo đô la dao động từ 1,7% đến 5,1% mỗi năm, trung bình cao hơn đôi chút so với 2015–19. Nhỏ ở đây nghĩa là dưới 100 đô la, trong giao dịch đơn giản (giao dịch có một hoặc hai đầu ra). Mức giảm đứng vững trong hai kiểm tra đặt từ trước và một kiểm tra thêm vào sau đó (bảng trong <a href=\"#decline-checks\">Phương pháp và kết quả đầy đủ</a>)."
+      "tr": "<b>Số tiền tròn theo bitcoin ít gặp hơn:</b> trong các số tiền nhỏ được ghi lại trên mạng Bitcoin, tỷ lệ có số tiền là bội số của 1.000 sats (một sat bằng một phần trong một trăm triệu phần bằng nhau của một bitcoin) trung bình là 21,5% trong 2015–19 và 6,7% trong 2022–26. Trong 2022–26, tỷ lệ tròn theo đô la dao động từ 1,7% đến 5,1% mỗi năm, trung bình cao hơn đôi chút so với 2015–19. Nhỏ ở đây nghĩa là dưới 100 đô la, trong giao dịch đơn giản (giao dịch có một hoặc hai đầu ra). Mức giảm đứng vững trong hai kiểm tra đặt từ trước và một kiểm tra thêm vào sau đó (bảng trong <a href=\"#decline-checks\">Phương pháp và kết quả đầy đủ</a>)."
     },
     {
       "kind": "text",
@@ -1485,12 +1485,12 @@
     {
       "kind": "text",
       "en": "<b>How to read this:</b> the solid orange line counts outputs that are an exact multiple of 10,000 sats (0.0001 BTC). The dashed orange line also counts multiples of 1,000 sats. The blue line counts outputs within 1% of a round dollar figure at that day's price, minus the ones expected there by chance. The bitcoin side in 2023 may have been affected by <dfn>inscription</dfn> outputs (small coins carrying data, such as images, written into Bitcoin), a hypothesis this data can't test. We can't separate them here. The early years may include dice-gambling and spam activity; this data does not identify it. The scale stretches small numbers so all three lines stay visible.",
-      "tr": "<b>Cách đọc:</b> đường cam nét liền đếm các đầu ra là bội số chính xác của 10.000 sats (0,0001 BTC). Đường cam nét đứt đếm thêm cả các bội số của 1.000 sats. Đường xanh dương đếm các đầu ra nằm trong 1% quanh một con số đô la tròn theo giá của ngày đó, trừ đi những đầu ra được kỳ vọng ở đó do ngẫu nhiên. Phía bitcoin trong 2023 có thể đã bị ảnh hưởng bởi các đầu ra <dfn>inscription</dfn> (các coin nhỏ mang dữ liệu, chẳng hạn hình ảnh, được ghi vào Bitcoin), một giả thuyết mà dữ liệu này không thể kiểm định. Ở đây chúng tôi không thể tách chúng ra. Những năm đầu có thể bao gồm hoạt động đánh bạc xúc xắc và spam; dữ liệu này không nhận diện được chúng. Thang đo kéo giãn các số nhỏ để cả ba đường vẫn nhìn thấy được."
+      "tr": "<b>Cách đọc:</b> đường cam nét liền đếm các đầu ra có số tiền là bội số chính xác của 10.000 sats (0,0001 BTC). Đường cam nét đứt tính cả những đầu ra có số tiền là bội số của 1.000 sats. Đường xanh dương đếm các đầu ra có giá trị quy đổi theo giá bitcoin của ngày đó lệch không quá 1% so với một mốc đô la tròn, rồi trừ số đầu ra dự kiến rơi vào khoảng đó do ngẫu nhiên. Phía bitcoin trong 2023 có thể đã bị ảnh hưởng bởi các đầu ra <dfn>inscription</dfn> (các coin nhỏ mang dữ liệu, chẳng hạn hình ảnh, được ghi vào Bitcoin), một giả thuyết mà dữ liệu này không thể kiểm định. Ở đây chúng tôi không thể tách chúng ra. Những năm đầu có thể bao gồm hoạt động đánh bạc xúc xắc và spam; dữ liệu này không nhận diện được chúng. Thang đo kéo giãn các số nhỏ để cả ba đường vẫn nhìn thấy được."
     },
     {
       "kind": "text",
       "en": "<b>Of large amounts, 10.9% were round in coarse bitcoin steps, 0.4% in dollars</b>",
-      "tr": "<b>Trong các số tiền lớn, 10,9% tròn theo bước bitcoin lớn, còn 0,4% tròn theo đô la</b>"
+      "tr": "<b>Trong nhóm số tiền lớn, 10,9% là bội số của đơn vị lớn hơn dùng để xét độ tròn theo bitcoin, còn 0,4% tròn theo đô la</b>"
     },
     {
       "kind": "text",
@@ -1535,7 +1535,7 @@
     {
       "kind": "text",
       "en": "<b>Before:</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020) showed that bitcoin amounts were being written to ever finer precision, which pointed against bitcoin becoming a unit of account, and a 2024 study of address clustering assumed that people choose amounts in dollars. Neither measured rounding in dollars. Among the studies we read, none compares rounding in dollars and in bitcoin on the same outputs, by size, across Bitcoin's priced history (August 2010 to December 2026).",
-      "tr": "<b>Trước đây:</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020) cho thấy số tiền bitcoin ngày càng được ghi với nhiều chữ số thập phân hơn, một xu hướng không ủng hộ nhận định rằng bitcoin đang trở thành đơn vị tính toán, và một nghiên cứu năm 2024 về phân cụm địa chỉ giả định rằng con người chọn số tiền bằng đô la. Cả hai đều không đo tỷ lệ số tiền tròn theo đô la. Trong số các nghiên cứu chúng tôi đã đọc, không có nghiên cứu nào so sánh tỷ lệ số tiền tròn theo đô la và theo bitcoin trên cùng các đầu ra, theo quy mô, xuyên suốt giai đoạn lịch sử có giá của Bitcoin (tháng 8 năm 2010 đến tháng 12 năm 2026)."
+      "tr": "<b>Trước đây:</b> <a href=\"https://farside.co.uk/bitcoin-transaction-output-value-precision/\">BitMEX Research</a> (2020) cho thấy các số tiền tính bằng bitcoin được ghi theo những nấc giá trị ngày càng nhỏ. Đây là một dấu hiệu đi ngược với nhận định rằng bitcoin đang trở thành đơn vị dùng để tính và biểu thị giá trị. Một nghiên cứu năm 2024 về phân cụm địa chỉ giả định rằng người ta chọn số tiền theo đơn vị đô la. Cả hai đều không đo tỷ lệ số tiền tròn theo đô la. Trong số các nghiên cứu chúng tôi đã đọc, không có nghiên cứu nào so sánh tỷ lệ số tiền tròn theo đô la và theo bitcoin trên cùng các đầu ra, theo từng nhóm số tiền, trong suốt giai đoạn có dữ liệu giá bitcoin (tháng 8 năm 2010 đến tháng 12 năm 2026)."
     },
     {
       "kind": "text",
