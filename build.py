@@ -4634,6 +4634,58 @@ def check():
         msg = f'{rel}: "{hit}" crosses the evidence boundary; say {why}'
         if os.environ.get('TEN_STRICT_EVIDENCE') != '0': bad.append(msg)
         else: print('WARNING: ' + msg)
+    # Study vocabulary (founder, December 28, 2026; tools/vocabulary_check.py, content/study-vocabulary.json): a word a study's
+    # protocol does not use must not appear in its chart titles, chart images, captions, alt text, reused texts or posts.
+    import vocabulary_check
+    for h in vocabulary_check.scan_studies(ROOT):
+        if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_VOCABULARY') != '0': bad.append('study vocabulary: ' + vocabulary_check.fmt(h))
+        else: print('WARNING: study vocabulary: ' + vocabulary_check.fmt(h))
+    # One place sets a chart's title (founder, December 28, 2026; tools/chart_title_source.py): standalone.py SPEC vs the drawn image.
+    import chart_title_source
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in chart_title_source.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: chart title source: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
+    # A review response that says "fixed" is checked by search (founder, December 28, 2026; tools/review_fix_check.py).
+    import review_fix_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in review_fix_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: review response: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
+    # Words a finding cannot travel without (founder, December 28, 2026; tools/required_words.py, content/study-vocabulary.json "require").
+    import required_words
+    for h in required_words.scan(ROOT):
+        if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_REQUIRED') != '0': bad.append('required words: ' + required_words.fmt(h))
+        else: print('WARNING: required words: ' + required_words.fmt(h))
+    # Cards come from the text they show (founder, December 28, 2026; tools/card_check.py): provenance of each card, no "/s/None" link.
+    import card_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in card_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: cards: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
+    for pth in card_check.none_links(ROOT): bad.append(f'{pth}: prints the link "/s/None" (no short address for the study yet)')
+    # Outcome labels come from the tests table (founder, December 28, 2026; tools/outcome_label_check.py).
+    import outcome_label_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in outcome_label_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: outcome label: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
+    # Calendar words (founder, December 28, 2026; tools/calendar_words.py): "now", "lately", "last year" need a named period.
+    import calendar_words
+    for h in calendar_words.scan(ROOT):
+        if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_CALENDAR') != '0': bad.append('calendar word: ' + calendar_words.fmt(h))
+        else: print('WARNING: calendar word: ' + calendar_words.fmt(h))
+    # Headline texts against the study's own record (founder, December 28, 2026; tools/claim_check.py): figures, tie phrases, review stamp.
+    import claim_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in claim_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: claim check: {msg}'
+            if lvl == 'FAIL' and os.environ.get('TEN_STRICT_CLAIMS') != '0': bad.append(m)
+            else: print('WARNING: ' + m)
     # Writing tells (founder, December 27, 2026; tools/writing_tells.py): filler, buzzwords, the "it's not X, it's Y" flip, vague
     # closers. Warn-only; TEN_STRICT_WRITING_TELLS=1 turns the FAIL-level hits (the flip, a short banned list) into failures.
     import writing_tells
