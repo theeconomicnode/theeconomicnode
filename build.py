@@ -4659,6 +4659,14 @@ def check():
     for h in required_words.scan(ROOT):
         if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_REQUIRED') != '0': bad.append('required words: ' + required_words.fmt(h))
         else: print('WARNING: required words: ' + required_words.fmt(h))
+    # Cards come from the text they show (founder, December 28, 2026; tools/card_check.py): provenance of each card, no "/s/None" link.
+    import card_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in card_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: cards: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
+    for pth in card_check.none_links(ROOT): bad.append(f'{pth}: prints the link "/s/None" (no short address for the study yet)')
     # Calendar words (founder, December 28, 2026; tools/calendar_words.py): "now", "lately", "last year" need a named period.
     import calendar_words
     for h in calendar_words.scan(ROOT):

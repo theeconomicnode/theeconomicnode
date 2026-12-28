@@ -1112,6 +1112,9 @@ def main(d):
     import required_words
     rq_hits = [h for h in required_words.scan() if h[1] == os.path.basename(os.path.abspath(d))]
     out('FAIL' if any(h[0] == 'FAIL' for h in rq_hits) else ('WARN' if rq_hits else 'PASS'), 'words the finding cannot travel without' + (': ' + '; '.join(required_words.fmt(h) for h in rq_hits[:3]) if rq_hits else ': every text that makes a listed claim carries its scope words'))
+    import card_check
+    cd_r = card_check.check_study(d)
+    out('FAIL' if any(l == 'FAIL' for l, _ in cd_r) else ('WARN' if cd_r else 'PASS'), 'cards match their sources' + (': ' + '; '.join(m for _, m in cd_r[:3]) if cd_r else ': every card was drawn from the current chart and text'))
     import calendar_words
     cw_hits = [h for h in calendar_words.scan() if h[1] == os.path.basename(os.path.abspath(d))]
     cw_h = [calendar_words.fmt(h) for h in cw_hits]
