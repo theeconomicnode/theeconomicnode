@@ -1,41 +1,43 @@
 {
  "post": "2026-12-14-big-bitcoin-coins-move-faster-but-the-gap-has-narrowed-bank-construction",
- "post_sha256": "ec6e5036b38dc81fad11a609b728b502f26b605f8e55ea3d626ca14836c53c92",
+ "post_sha256": "f4a963aae10b78db68fcb7c342cc70e602e64852326ec92e34b4970ebd945e1a",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-23",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "d777dd467175c3cf9ee71a5e5931fcc4adc1719c03a70607df6afc9abe7b106a",
+ "source_sha256": "611edf31dbdf91bfcb04dcc53245aef06c346b233051b97926e2704b4696cbc4",
  "source_sent": true,
- "reviewed_with": 1,
- "cost_usd": 0.0449,
+ "reviewed_with": 2,
+ "cost_usd": 0.0131,
  "usage": {
-  "prompt_tokens": 34999,
-  "completion_tokens": 1972,
-  "total_tokens": 36971,
+  "prompt_tokens": 36282,
+  "completion_tokens": 3218,
+  "total_tokens": 39500,
   "prompt_tokens_details": {
-   "cached_tokens": 9478,
+   "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 1798,
+   "reasoning_tokens": 2728,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The post is supported and can be published. The study also reports a smaller age gap after accounting for transaction kinds, but it remains in the same direction.",
+ "verdict": "The figures are supported, but the comparison needs clearer wording for a newcomer.",
  "findings": [
   {
    "id": "F1",
-   "severity": "note",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The reported “about 14 times” is the unadjusted age gap. Giving coin sizes the same mix of transaction kinds reduces the gap to about 5 times.",
-   "fix": "No change required."
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X part 1 and image alt text",
+   "problem": "“In similar transactions” and “Similar transactions compared” leave “transactions” unexplained and suggest a selected group. The five-times figure uses the same mix of transaction kinds for each coin size.",
+   "fix": "In the post, replace “In similar transactions” with “With the same mix of moves.” Make the same change in the card and alt text."
   }
  ],
- "could_not_verify": [],
+ "could_not_verify": [
+  "The rendered cards were not supplied, so their visual labels, source lines and correspondence with the alt text cannot be checked."
+ ],
  "responses": {}
 }
