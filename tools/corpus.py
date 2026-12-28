@@ -77,12 +77,33 @@ def study_record(root, site, reg, s):
         'themes': sj.get('themes'),
         'supersedes': sj.get('supersedes'), 'supersededBy': sj.get('superseded_by'),
         'findings': [{k: v for k, v in {'id': f['id'], 'text': f['text'], 'kind': f.get('kind'), 'status': f.get('status'),
-                      'evidence': (f.get('basis') or {}).get('evidence'), 'url': f'{url}#finding-{f["id"]}'}.items() if v}
+                      'evidence': (f.get('basis') or {}).get('evidence'), 'evidenceStatus': evidence_status(sj, f), 'url': f'{url}#finding-{f["id"]}'}.items() if v}
                      for f in sj.get('findings') or []] or None,
         'citation': f'The Economic Node ({s["date"][:4]}). {s["title"]} (version {sj.get("version") or s.get("version")}). {url}'
                     + (f' https://doi.org/{sj.get("doi") or s.get("doi")}' if (sj.get('doi') or s.get('doi')) else ''),
     }
     return {k: v for k, v in rec.items() if v not in (None, '', [], {})}
+
+
+EVIDENCE_STATUS_BY_BASIS = {'confirmatory': 'protocol-tested', 'exploratory': 'exploratory', 'interpretive': 'interpretation'}
+
+
+def evidence_status(sj, f):
+    """One derived evidence status per finding, for machines only (facts.json, the catalogue, the MCP server); no page
+    shows it (founder, December 28, 2026: "internal field only"). Values, strongest claim last in each group:
+    exploratory, interpretation, protocol-tested (the finding's basis.evidence), then, only when study.json records
+    them in `outside_checks` [{finding (optional id), kind: reproduced | replicated | challenged, resolved (challenged only)}],
+    independently-reproduced, independently-replicated or challenged. A superseded study reads corrected-or-withdrawn.
+    No outside check exists yet, so the outside values are not emitted today."""
+    if sj.get('superseded_by'):
+        return 'corrected-or-withdrawn'
+    checks = [c for c in sj.get('outside_checks') or [] if isinstance(c, dict) and c.get('finding') in (None, f.get('id'))]
+    if any(c.get('kind') == 'challenged' and not c.get('resolved') for c in checks):
+        return 'challenged'
+    for kind, label in (('replicated', 'independently-replicated'), ('reproduced', 'independently-reproduced')):
+        if any(c.get('kind') == kind for c in checks):
+            return label
+    return EVIDENCE_STATUS_BY_BASIS.get((f.get('basis') or {}).get('evidence'), 'not-recorded')
 
 
 def catalogue(root, site, reg, notes):

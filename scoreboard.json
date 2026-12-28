@@ -53,12 +53,15 @@
    "freeze_note": "Frozen in our own record about a minute before the run. The Bitcoin stamp came hours later, so the order rests on our record. The same years had been explored three times."
   },
   "bitcoin-do-small-coins-pay-more-than-their-share-of-fees": {
-   "freeze": null,
+   "freeze": "1710d3d1",
    "data": "mixed",
-   "freeze_note": "Frozen on December 17, 2026 and extended by two dated code amendments. The freeze is attested in Bitcoin block 980,710 (December 18, 2026) and both amendments in block 980,959 (December 20, 2026), all before the one run finished on December 21. Whether they came before the run started has not yet been checked against the run record. The proofs are in the study's protocol folder; they are not yet listed in our public ledger. The comparison was chosen after exploring a 1-in-100 sample, and the scored run read the whole history, that sample included.",
-   "backing_manual": "Reported stamped on Bitcoin before the run finished (freeze: block 980,710, Dec 18, 2026; code amendments: block 980,959, Dec 20, 2026). We have not yet checked those times against the start of the scoring run.",
-   "frozen_utc": "2026-12-17",
-   "when_manual": "unverified"
+   "stamped_what": "Protocol stamped",
+   "freeze_note": "The protocol was frozen on December 17, 2026 and stamped on Bitcoin before the run. Two dated code amendments followed. Their stamps were requested before the run started. The Bitcoin block that confirms them (980,959) carries a time 27 minutes after the start. The results were scored later, on December 21. The comparison was chosen after exploring a 1-in-100 sample, and the scored run read the whole history, that sample included. (Updated December 28, 2026: this note first said the dates had not yet been checked against the run record. We have now checked them.)"
+  },
+  "repeated-bitcoin-amounts-keep-their-dollar-value-more-often": {
+   "freeze": "3daa47b8",
+   "data": "holdout",
+   "freeze_note": "Stamped on Bitcoin (block time) before the run. Addresses were split into two groups by a code computed from each address's script (its locking rule). The tests were chosen after exploring one group, and the run used the other, over the same years."
   }
  },
  "entries": [
@@ -298,6 +301,27 @@
    "rule": "Judged separately on two ways of counting mining concentration. Both showing a material effect in the expected direction (at least 25% stronger) counts as consistent. Both showing the opposite direction or no material difference counts as not supported. Any other mix is not settled. A minus sign means a stronger effect and a plus sign a weaker one.",
    "happened": "One count: +44% (likely range −13% to +148%), not settled. The other: +28% (+12% to +199%), the opposite direction but not shown to be material. The mix is not settled.",
    "result": "unsettled"
+  },
+  {
+   "study": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
+   "expected": "In 2024–26, pairs of counted amounts received one after another by the same address would match in dollar value (within 2%) more often than in the study's chance baseline. Only pairs at least seven days apart with a big price swing between them count: up a fifth or more, or down a sixth or more, by daily closing price.",
+   "rule": "Supported if the lower end of the likely range is at least 1 percentage point above the chance baseline. Contradicted if the upper end is below 0.5 points. Otherwise not settled.",
+   "happened": "5.77 points above the chance baseline (likely range 5.59 to 5.95).",
+   "result": "held"
+  },
+  {
+   "study": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
+   "expected": "Those dollar matches, above the chance baseline, would be more common in 2024–26 than in 2011–15.",
+   "rule": "Supported if the lower end of the likely range for the difference is at least 1 percentage point. Contradicted if the upper end is below 0.5 points. Otherwise not settled.",
+   "happened": "5.60 points higher (likely range 5.42 to 5.79).",
+   "result": "held"
+  },
+  {
+   "study": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
+   "expected": "In the same kind of pairs, matches in the bitcoin amount (within 0.5%), above the chance baseline, would be less common in 2024–26 than in 2011–15.",
+   "rule": "Supported if the lower end of the likely range for the fall is at least 5 percentage points. Contradicted if the upper end is below 2.5 points. Otherwise not settled.",
+   "happened": "24.37 points lower (likely range 23.79 to 24.94).",
+   "result": "held"
   }
  ],
  "excluded_kinds": [
@@ -354,7 +378,11 @@
   {
    "study": "would-new-bitcoin-signatures-cost-more-than-small-coins-hold",
    "text": "Not entries: the headline-selection rule, and a comparison of two snapshots of the coin set (they agreed)."
+  },
+  {
+   "study": "repeated-bitcoin-amounts-keep-their-dollar-value-more-often",
+   "text": "Not entries: the figures for all four periods and whether they rise in order (only the difference between the first and last was scored); how outcomes differ between moderate and very large price moves, reported without a pass-or-fail rule; and three reruns with other ways of measuring chance, which gave smaller figures but the same direction and the same order of periods."
   }
  ],
- "unmapped_freezes": "Frozen files in our public ledger that are not behind any entry above: cea47c8c (stamped about 19 minutes after its run began), b902c7e3 (stamped while its run was still collecting data), 160b5ef1, e38c5656, 2619bd38 (the start of its data collection was not recorded) and 0ec3d18c with its code file 98fcd813 (both stamped after their run). No scored verdict from these files appears on this page. We are checking each against its study's reported results, and we will add any scored expectation we find, with a dated note."
+ "unmapped_freezes": "Frozen files in our public ledger that are not behind any entry above: cea47c8c (stamped about 19 minutes after its run began), b902c7e3 (stamped while its run was still collecting data), 160b5ef1, e38c5656, 2619bd38 (the start of its data collection was not recorded), 0ec3d18c with its code file 98fcd813 (both stamped after their run) and 8beec4d4 (a sensitivity check, stamped after it ran and after its study's main result). No scored verdict from these files appears on this page. We are checking each against its study's reported results, and we will add any scored expectation we find, with a dated note."
 }
