@@ -520,7 +520,9 @@ class PackageTests(unittest.TestCase):
                     self.assertEqual(q.check_post(p, {'s'})[0], [], p.id)
                 thread = [p for p in posts if p.id.endswith('thread')][0]
                 self.assertNotIn('email', thread.platforms)    # the weekly digest emails subscribers instead
-                self.assertNotIn('https://', ''.join(x['text'] for x in thread.parts('x')))
+                xp = [x['text'] for x in thread.parts('x')]       # founder, Dec 28, 2026: the link only in the last part
+                self.assertNotIn('https://', ''.join(xp[:-1])); self.assertEqual(sum('https://' in t for t in xp), 1)
+                self.assertIn('https://', xp[-1])
                 # Package manifest (founder, Dec 19, 2026): every expected asset, skipped ones with the reason
                 import check as C, tomllib
                 man = tomllib.load(open(os.path.join(root, 'queue', '2027-01-14-s-thread', 'package.toml'), 'rb'))
