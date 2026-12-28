@@ -228,3 +228,56 @@ Only after the fixes below. The translation turns several modeled outcomes into 
   Proposed fix: बिटकॉइन में गोल मूल्यों के बीच 0.0001 बिटकॉइन का अंतराल लिया गया है।
 - **F103** (critical, segment 205): “सभी दिनों में” can claim the result held on every individual day. The finding compares all days pooled with calm days pooled. “बारीक चरण” also leaves the alternative definition of round values unclear.  
   Proposed fix: 2025 में, सभी दिनों को मिलाकर देखने पर और केवल शांत दिनों को अलग से देखने पर, छोटी राशियों में बिटकॉइन की तुलना में डॉलर में गोल मूल्य वाली राशियाँ ज़्यादा आम थीं। बिटकॉइन में गोल मूल्यों के बीच छोटा अंतराल लेने पर, सभी दिनों को मिलाकर बिटकॉइन में गोल मूल्य वाली छोटी राशियाँ ज़्यादा आम थीं।
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 13, 15, 16, 17, 19, 20, 22, 23, 50, 56, 57, 64, 65, 73, 74, 81, 83, 86, 87, 90, 92, 103, 109, 110, 112, 113, 120, 128, 131, 132, 139, 140, 145, 147, 148, 154, 157, 160, 167, 173, 179, 190, 205] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The most consequential issues are wording that makes on-chain movement sound like purchases, leaves the basis of a rate or comparison unclear, or obscures what a chart measures when read on its own.
+
+- **F104** (major, segment 15): “सबसे हल्के नए हस्ताक्षर” does not tell a standalone reader what makes the signature light and can suggest weaker security. The comparison is about how much space the signature takes up.  
+  Proposed fix: Replace “अगर सबसे हल्के नए हस्ताक्षर का इस्तेमाल किया जाता” with “अगर सबसे कम जगह लेने वाले नए हस्ताक्षर का इस्तेमाल किया जाता”.
+- **F105** (major, segment 16): “सबसे हल्के नए हस्ताक्षर” can be read as the weakest signature rather than the one that takes up the least space.  
+  Proposed fix: Replace “अगर सबसे हल्के नए हस्ताक्षर का इस्तेमाल किया जाता” with “अगर सबसे कम जगह लेने वाले नए हस्ताक्षर का इस्तेमाल किया जाता”, leaving <b>निष्कर्ष।</b> unchanged.
+- **F106** (major, segment 19): “इन सिक्कों में बिटकॉइन की मात्रा बहुत कम है” can be read as saying the coins contain little bitcoin collectively. The point is that the individual coins are tiny.  
+  Proposed fix: इनमें से हर सिक्के में बिटकॉइन की मात्रा बहुत कम है।
+- **F107** (major, segment 22): “सबसे भारी प्रकार” leaves the basis of the comparison unclear in standalone alt text. It refers to the signature type that takes up the most space.  
+  Proposed fix: Replace “सबसे भारी प्रकार के लिए 96%” with “सबसे ज़्यादा जगह लेने वाले प्रकार के लिए 96%”.
+- **F108** (major, segment 56): “अकेले खर्च हुए” does not explain what was alone, and “कई कुंजियों का नाम लेने वाला लॉक” does not make clear that the lock is a condition for moving the coin, with several keys specified. The alt text needs both distinctions to be intelligible on its own.  
+  Proposed fix: हर अवधि के लिए दो पट्टियाँ हैं; कुल तीन अवधियाँ हैं। जिन बिटकॉइन सिक्कों को किसी दूसरे सिक्के के बिना लेनदेन में खर्च किया गया, उनमें कई कुंजियाँ दर्ज करने वाली खर्च की शर्त दिखने का अनुपात तीनों अवधियों में क्रमशः बहुत छोटे सिक्कों के लिए 5.0%, 4.1% और 0.5%, और मध्यम आकार के सिक्कों के लिए 21.0%, 23.7% और 11.1% था। आख़िरी अवधि में ऐसी कुछ शर्तें छिपी हो सकती हैं।
+- **F109** (major, segment 57): “अकेले खर्च हुए” and “कई कुंजियों का नाम लेने वाला लॉक” leave the transaction condition and the observed lock unclear in the standalone caption.  
+  Proposed fix: पहला वाक्य: “जिन बिटकॉइन सिक्कों को किसी दूसरे सिक्के के बिना लेनदेन में खर्च किया गया, उनमें बहुत छोटे सिक्कों पर कई कुंजियाँ दर्ज करने वाली खर्च की शर्त कम ही दिखी।” आख़िरी वाक्य: “बाद का एक प्रारूप ऐसी कुछ शर्तों को छिपा सकता है।”
+- **F110** (critical, segment 57): “चार गुना से ज़्यादा बार दिखा” can be read as a comparison of total sightings. The finding compares the proportions of coins showing the lock in the two size groups.  
+  Proposed fix: 2017 से 2025 तक, ऐसी शर्त दिखने का अनुपात मध्यम आकार के सिक्कों में बहुत छोटे सिक्कों के मुकाबले चार गुने से भी ज़्यादा था।
+- **F111** (critical, segment 73): “Bitcoin में खर्च उछलता था” reads as an increase in expenditure denominated in bitcoin. The chart shows an excess in the number of coins spent on the network at about that age.  
+  Proposed fix: शुरुआती सालों में, बिटकॉइन पर सिक्कों के आने के लगभग एक घंटे बाद अपेक्षा से ज़्यादा सिक्के खर्च हुए।
+- **F112** (critical, segment 74): “Bitcoin के खर्च में दिखने वाली उछाल” sounds like a jump in the amount of money spent. The comparison is between the excess numbers of coins spent at about one hour in 2015 and by 2026.  
+  Proposed fix: बिटकॉइन पर सिक्कों के आने के लगभग एक घंटे बाद खर्च हुए सिक्कों की संख्या में जो उछाल दिखा, वह 2015 के मुकाबले 2026 तक काफ़ी कम हो गया था।
+- **F113** (major, segment 74): “महीनों को दो स्तरों में बाँटना सबसे अच्छा बैठता है” does not make clear that November 2018 is the best-fitting dividing date, with a separate level on each side.  
+  Proposed fix: नवंबर 2018 की डैश वाली रेखा वह तारीख़ दिखाती है जहाँ महीनों को पहले और बाद के दो हिस्सों में बाँटकर, हर हिस्से के लिए अलग स्तर रखने पर, आँकड़ों से सबसे अच्छा मेल मिला।
+- **F114** (major, segment 109): “ब्लॉक … धीमे चले” can suggest that existing blocks moved more slowly, rather than that blocks were produced more slowly. “आकार का अंदाज़ा” can then be read as referring to block size rather than the magnitude of the slowdown.  
+  Proposed fix: जाँची गई दो हफ़्ते की अवधियों में औसतन, बिटकॉइन के ब्लॉक (लेनदेन के समूह) 14वें दिन सामान्य से 1.4% धीमी रफ़्तार से बने। यह 14 दिनों में सबसे धीमी रफ़्तार थी। डैश वाली रेखा सिर्फ़ यह समझने के लिए है कि रफ़्तार का अंतर कितना बड़ा था।
+- **F115** (major, segment 110): “ब्लॉक … धीमे चले” makes the 1.4% sound like the speed of the blocks themselves. The caption measures how fast new blocks were produced.  
+  Proposed fix: जाँची गई दो हफ़्ते की अवधियों के आख़िरी दिन, बिटकॉइन के ब्लॉक औसतन सामान्य से 1.4% धीमी रफ़्तार से बने। 5% पर डैश वाली रेखा सिर्फ़ तुलना का पैमाना देती है।
+- **F116** (major, segment 112): “हर दो हफ़्ते को बंद करने वाले ब्लॉक” sounds as though the block shuts something down, and “दिखाती है कि क्या मायने रखता” leaves the benchmark unclear. The chart compares the timestamp of each period’s final block with the expected time and marks the size of delay that would matter.  
+  Proposed fix: बार चार्ट। हर दो हफ़्ते की अवधि के आख़िरी ब्लॉक पर दर्ज समय औसतन अपेक्षा से बाद का था: 2012 तक 35 सेकंड, 2013 से 2017 तक 73 सेकंड, 2018 से 2021 तक 32 सेकंड और 2022 से 2026 तक 131 सेकंड। सालों की सीमाएँ अनुमानित हैं। 600 सेकंड पर डैश वाली रेखा दिखाती है कि कितनी देरी मायने रखती।
+- **F117** (major, segment 113): “हर दो हफ़्ते को बंद करने वाले” obscures that this is the last block of each period, and “मायने रखने के लिए बहुत छोटा” does not clearly name the timestamp difference as what is too small.  
+  Proposed fix: हर पट्टी सालों के एक समूह को दिखाती है। ब्लॉक लेनदेन का एक समूह है। हर दो हफ़्ते की अवधि के आख़िरी ब्लॉक पर दर्ज समय औसतन अपेक्षा से 32 से 131 सेकंड बाद का था। यह अंतर इतना कम था कि मायने नहीं रखता था।
+- **F118** (critical, segment 128): “जिनमें बिटकॉइन पर रोज़ कम ब्लॉक … बने” can say that fewer blocks were produced on every day in each period. The 124 periods were selected by the period’s daily production rate, not by a condition that had to hold on each day.  
+  Proposed fix: 2016 से 2024 तक दो हफ़्ते की ऐसी 124 अवधियाँ थीं जिनमें बिटकॉइन पर प्रतिदिन बनने वाले ब्लॉकों (लेनदेन के समूहों) की औसत संख्या कम थी। इनमें से 78 में ब्लॉक में जगह की प्रति इकाई का सामान्य शुल्क बढ़ा। जो बिंदु और दाईं ओर हैं, वे ब्लॉक बनने की और धीमी रफ़्तार वाली अवधियाँ दिखाते हैं।
+- **F119** (major, segment 131): “अवधियों में रोज़ बनने वाले ब्लॉकों की संख्या” can refer to individual daily totals within a period. The line compares the daily rate for each two-week period with the target.  
+  Proposed fix: रेखा दिखाती है कि 2016 से 2024 तक दो हफ़्ते की वास्तविक अवधियों में प्रतिदिन बनने वाले ब्लॉकों की औसत संख्या इस लक्ष्य से कभी काफ़ी ऊपर और कभी काफ़ी नीचे रही।
+- **F120** (major, segment 132): “अवधियों में रोज़ बनने वाले ब्लॉकों की संख्या” leaves unclear whether the comparison uses daily totals or the daily rate for each two-week period. It is the period rates that were well above and below the target.  
+  Proposed fix: लेकिन 2016 से 2024 तक दो हफ़्ते की वास्तविक अवधियों में प्रतिदिन बनने वाले ब्लॉकों की औसत संख्या इस लक्ष्य से कभी काफ़ी ऊपर और कभी काफ़ी नीचे रही।
+- **F121** (major, segment 140): “सभी आठ आकारों में एक रेखा खींचकर” does not convey that one line was fitted to data for all eight size groups. “रखी गई मात्रा के हिसाब से” also leaves the basis of the rate comparison vague.  
+  Proposed fix: सभी आठ आकार-समूहों के आँकड़ों पर एक ही रेखा फ़िट करके यह अनुमान लगाया गया। बिटकॉइन की बराबर मात्रा की तुलना में, सबसे बड़े सिक्कों में मौजूद बिटकॉइन के खर्च होने की दर सबसे छोटे सिक्कों के मुकाबले 2014–19 में लगभग 54 गुना, 2020–22 में 38 गुना और 2023–25 में 6.5 गुना थी।
+- **F122** (critical, segment 147): “गहरे का मतलब है रखे गए प्रति बिटकॉइन ज़्यादा बार खर्च हुआ” obscures what the color encodes, and “106.8 गुना” reads like a multiplier against another group or year. It is the peak spending frequency per bitcoin held.  
+  Proposed fix: रंगों वाला चार्ट: 2014 से 2025 तक हर साल की एक पंक्ति है, 2026 की पंक्ति में 8 दिसंबर तक के आँकड़े हैं, और हर सिक्का-आकार का एक कॉलम है। गहरा रंग बताता है कि उस आकार के सिक्कों में मौजूद बिटकॉइन की प्रति इकाई खर्च होने की दर ज़्यादा थी। ज़्यादातर सालों में सबसे गहरा रंग सबसे बड़े सिक्कों (100 या ज़्यादा बिटकॉइन) के लिए था। उनकी दर 2022 में सबसे ऊँची थी: साल में 106.8 बार।
+- **F123** (critical, segment 154): “सिक्कों का खर्च, बिटकॉइन के हिसाब से” can mean expenditure measured in bitcoin. The figures 44, 74 and 17 are annual spending frequencies normalized to the same amount of bitcoin.  
+  Proposed fix: बिटकॉइन की बराबर मात्रा पर तुलना करें तो सबसे बड़े सिक्कों के खर्च होने की दर 2014–19 में सालाना 44 बार से बढ़कर 2020–22 में 74 बार हुई, फिर 2023–25 में घटकर 17 बार रह गई।
+- **F124** (major, segment 154): “अंत तक जाँचे गए सबसे छोटे सिक्के” attaches “by the end” to when the coins were tested rather than to when they were being spent more often.  
+  Proposed fix: अवधि के अंत तक, जाँचे गए सिक्कों में सबसे छोटे सिक्के पहले से ज़्यादा बार खर्च हुए।
+- **F125** (critical, segment 157): “सिक्के … खर्च हुए बिटकॉइन का आधे से ज़्यादा हिस्सा थे” blurs the distinction between the coins and the amount of bitcoin they contained. It also leaves “खर्च हुए बिटकॉइन” open to being read as all bitcoin spent, rather than the bitcoin spent from the specified group.  
+  Proposed fix: 2020–22 में 100 या उससे ज़्यादा बिटकॉइन वाले सिक्कों से जितना बिटकॉइन खर्च हुआ, उसका आधे से ज़्यादा हिस्सा 10,000 या उससे ज़्यादा बिटकॉइन वाले सिक्कों से आया। उन सिक्कों के बनने से लेकर उनके खर्च होने तक औसतन एक दिन से कम समय लगा।
+- **F126** (major, segment 179): “रेखा चार्ट, 2012 से 2026” omits “falling.” The two figures farther on show a decrease between two periods, but the alt text no longer explicitly describes the direction of the full plotted line.  
+  Proposed fix: 2012 से 2026 तक का रेखा चार्ट, जिसमें रेखा कुल मिलाकर नीचे जाती है।

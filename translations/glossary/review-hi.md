@@ -231,3 +231,76 @@ Only after the fixes below. The translation obscures several measures’ denomin
   Proposed fix: दो सप्ताह के दौरान बिटकॉइन ब्लॉक में जगह की आम कीमत: कम, बीच और ऊँचे स्तर पर।
 - **F106** (critical, segment 533): “बड़े लेनदेन की गिनती छोटे लेनदेन से ज़्यादा होती है” can mean that more large transactions occurred or that a large transaction was counted more than once. The cutoffs give more weight to transactions that occupy more block space.  
   Proposed fix: यह ब्लॉक में जगह के लिए पेश की गई शुल्क दरें दिखाता है, न कि किसी उपयोगकर्ता ने कुल कितना चुकाया। कम और ऊँची दर की सीमाएँ ब्लॉक में ली गई जगह के आधार पर तय होती हैं, इसलिए ज़्यादा जगह लेने वाले लेनदेन का गणना में ज़्यादा भार होता है।
+
+## Minimal-diff review, 2026-12-28
+
+Segments [7, 28, 30, 43, 45, 84, 90, 93, 94, 96, 98, 100, 102, 108, 112, 115, 116, 120, 122, 127, 128, 130, 136, 138, 148, 150, 153, 154, 158, 162, 164, 196, 198, 204, 214, 222, 224, 241, 249, 261, 262, 266, 268, 278, 284, 292, 303, 309, 312, 313, 314, 321, 323, 331, 335, 343, 345, 349, 351, 357, 359, 363, 365, 373, 377, 379, 390, 393, 394, 396, 398, 402, 404, 416, 421, 422, 424, 428, 436, 438, 442, 454, 459, 462, 471, 472, 476, 480, 485, 486, 488, 490, 494, 499, 500, 504, 506, 515, 521, 529, 533, 542, 544, 548, 550, 559, 561, 563] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.08.
+
+Only after the fixes below. The Hindi omits the study period from several linked titles, changes or obscures what some measures count, and loses the fact that two research plans were locked before testing.
+
+- **F107** (critical, segment 28): “पुराने और नए सिक्कों का हिस्सा समान रखता है” can mean making the old and young groups equally large. The method holds each group's share constant across years; “नए” also suggests newly created coins rather than younger coins.  
+  Proposed fix: अलग-अलग सालों में खर्च की तुलना करने का एक निष्पक्ष तरीका। तुलना में पुराने और कम उम्र वाले सिक्कों के हिस्से हर साल एक जैसे रखे जाते हैं, ताकि पुराने सिक्के ज़्यादा होने से खर्च कम न दिखे।
+- **F108** (major, segment 30): “केवल-उम्र” is opaque, and “स्थिर-मिश्रण … वास्तविक दरें हैं” does not clearly say that the actual rates are applied to the base period's coin-age distribution.  
+  Proposed fix: हम सिक्कों को उनकी उम्र के आधार पर वर्गों में बाँटते हैं और 2013–16 को आधार अवधि मानते हैं। ‘सिर्फ़ उम्र के अनुपात में बदलाव’ वह खर्च है जो तब दिखता, जब हर वर्ग की दर 2013–16 वाली ही रहती, लेकिन अलग-अलग उम्र के सिक्कों का अनुपात बदलता। ‘स्थिर उम्र-मिश्रण’ में वास्तविक दरें 2013–16 के उम्र के अनुपातों पर लागू की जाती हैं। जो बचता है, वह अवशेष है।
+- **F109** (critical, segment 102): The Hindi title omits “In 2014–25.” “ज़्यादा खर्च हुए” can also be read as a greater amount spent, rather than a higher spending rate whose gap later narrowed.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बड़े बिटकॉइन सिक्कों के खर्च होने की दर ज़्यादा थी, लेकिन हाल के वर्षों में यह अंतर कम था]
+- **F110** (major, segment 115): The standalone heading “सिक्का (आउटपुट)” does not identify the coin as a separate piece of bitcoin.  
+  Proposed fix: बिटकॉइन का सिक्का (आउटपुट)<a class="perm" href="#coin" aria-label="Link to Coin (output)">#</a>
+- **F111** (major, segment 116): “सिक्का (आउटपुट) का लिंक” omits Bitcoin and does not identify the corrected heading.  
+  Proposed fix: बिटकॉइन का सिक्का (आउटपुट) — इस प्रविष्टि का लिंक
+- **F112** (major, segment 120): “सिक्का तब खर्च माना जाता है जब कोई लेनदेन उसे खर्च कर देता है” defines spending by repeating the same verb. It loses the operative distinction: the transaction uses up the whole output, whether or not anyone is paid.  
+  Proposed fix: तकनीकी रूप से यह लेनदेन का ऐसा आउटपुट है जो अभी खर्च नहीं हुआ है। जब कोई लेनदेन किसी सिक्के का पूरा इस्तेमाल कर लेता है, तो वह सिक्का खर्च हुआ गिना जाता है, भले ही बिटकॉइन भेजने वाले के अपने वॉलेट में जाए या चेंज के रूप में लौट आए।
+- **F113** (major, segment 127): “सिक्के का आकार वर्ग” sounds like a physical-size classification and omits Bitcoin. The heading classifies a bitcoin coin by its dollar value.  
+  Proposed fix: बिटकॉइन सिक्के का वर्ग (डॉलर में मूल्य के आधार पर)<a class="perm" href="#size-class-coin" aria-label="Link to Coin size class (dollars)">#</a>
+- **F114** (major, segment 128): “सिक्के का आकार वर्ग (डॉलर)” likewise leaves the reader to infer that the classification is of bitcoin coins by dollar value.  
+  Proposed fix: बिटकॉइन सिक्के का वर्ग (डॉलर में मूल्य के आधार पर) — इस प्रविष्टि का लिंक
+- **F115** (major, segment 148): “पृष्ठ इस श्रेणी को … पढ़ता है” is a literal calque that obscures how the study classifies the result. The named check also departs from the glossary wording.  
+  Proposed fix: उस अध्ययन में डेटा की पहले ही पड़ताल हो चुकी थी, इसलिए अध्ययन के पृष्ठ पर इस श्रेणी को पहले से खोजे गए डेटा पर पूर्व-निर्धारित जाँच माना गया है, अलग रखे गए डेटा से पुष्टि नहीं।
+- **F116** (major, segment 153): “सिक्कों की संख्या पर आधारित टर्नओवर” leaves a standalone reader to guess what kind of coins are counted. The heading needs to name Bitcoin.  
+  Proposed fix: राशि-वर्ग के अनुसार बिटकॉइन सिक्कों का टर्नओवर (सिक्कों की गिनती के आधार पर)<a class="perm" href="#count-turnover" aria-label="Link to Count turnover by size band">#</a>
+- **F117** (major, segment 154): The link label likewise leaves “सिक्कों” unqualified and does not identify the corrected heading.  
+  Proposed fix: राशि-वर्ग के अनुसार बिटकॉइन सिक्कों का टर्नओवर (सिक्कों की गिनती के आधार पर) — इस प्रविष्टि का लिंक
+- **F118** (critical, segment 158): “भाजक में यह औसत वर्षों पर भी लिया जाता है” explicitly averages only the denominator across years. The natural reading of the English is that the annual ratios are averaged. “वर्ग द्वारा … रखे गए” also makes the size band sound like a holder.  
+  Proposed fix: हर साल के लिए, उस वर्ग में खर्च हुए सिक्कों की संख्या को उस साल उस वर्ग में हर दिन मौजूद बिना खर्च हुए सिक्कों की औसत संख्या से भाग दिया जाता है। फिर इन सालाना दरों का औसत लिया जाता है।
+- **F119** (critical, segment 164): The Hindi title omits “In 2014–25” and leaves the reader to infer that the finding is about a higher spending rate and a narrowing gap.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बड़े बिटकॉइन सिक्कों के खर्च होने की दर ज़्यादा थी, लेकिन हाल के वर्षों में यह अंतर कम था]
+- **F120** (critical, segment 222): “लिखकर तय कर दी जाती है” says the plan is written and decided, but omits that it is locked before the test whose result counts.  
+  Proposed fix: परीक्षण की वह योजना जिसे उस परीक्षण को चलाने से पहले लिखकर लॉक कर दिया जाता है जिसके नतीजे गिने जाएँगे।
+- **F121** (major, segment 261): “मिलान-दर वाले तुलना-मानक” gives only a generic comparator label. It does not identify the comparators as null models derived from the currency's own rate.  
+  Proposed fix: मुद्रा की दर से बनाए गए शून्य मॉडल (प्लेसीबो मुद्राएँ)<a class="perm" href="#matched-rate-nulls" aria-label="Link to Matched-rate nulls (placebo currencies)">#</a>
+- **F122** (major, segment 262): The link label “मिलान-दर वाले तुलना-मानक” likewise loses the null-model designation.  
+  Proposed fix: मुद्रा की दर से बनाए गए शून्य मॉडल (प्लेसीबो मुद्राएँ) — इस प्रविष्टि का लिंक
+- **F123** (major, segment 266): “तुलना-मानक” loses the null-model distinction, and “कोई गोल संख्या किसी दूसरी के पास न पड़े” omits that the numbers must not be close after conversion.  
+  Proposed fix: प्रोटोकॉल से: &quot;मुद्रा की दर से बनाए गए इसके 16 शून्य मॉडल (मुद्रा की अपनी दर × ऐसे स्थिरांक जिन्हें इस तरह चुना गया कि रूपांतरण के बाद कोई गोल संख्या किसी दूसरी गोल संख्या के करीब न आए)&quot;। किसी मुद्रा में गोल राशियों की अधिकता की तुलना उसके 16 शून्य मॉडलों में से हर एक के तहत उसी माप से की जाती है।
+- **F124** (major, segment 268): “सभी 16 प्लेसीबो से बेहतर रहना” can sound like a judgment that the real currency performed better. What exceeds all 16 comparisons is the measured excess of round amounts.  
+  Proposed fix: गोल राशियों की अधिकता सभी 16 प्लेसीबो से ज़्यादा निकलना अपने आप में सांख्यिकीय सार्थकता की जाँच नहीं है, क्योंकि प्लेसीबो का व्यवहार असली मुद्रा जैसा होने की कोई गारंटी नहीं है।
+- **F125** (critical, segment 284): The Hindi title omits “In 2014–25” and does not clearly say that the gap in spending rates was smaller lately.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बड़े बिटकॉइन सिक्कों के खर्च होने की दर ज़्यादा थी, लेकिन हाल के वर्षों में यह अंतर कम था]
+- **F126** (critical, segment 303): “रन से पहले तय की गई योजना” omits that the plan, which supplies the result label, was locked before the run.  
+  Proposed fix: अध्ययन के नतीजे का लेबल, जो परीक्षण चलाने से पहले लॉक की गई योजना से लिया जाता है।
+- **F127** (critical, segment 312): “जिनके लॉक में कई कुंजियाँ दिखीं” makes visible keys the criterion. The measure counts coins whose revealed lock specifies multisig; it does not count keys seen or signatures made.  
+  Proposed fix: सिक्के की राशि के अनुसार: उन बिटकॉइन सिक्कों का हिस्सा जिनका मल्टीसिग लॉक खर्च होने पर दिखाई दिया<a class="perm" href="#revealed-multisig-share" aria-label="Link to Revealed multisig share, by coin size">#</a>
+- **F128** (major, segment 313): “सिक्के के आकार के अनुसार प्रकट मल्टीसिग हिस्सा” does not identify Bitcoin or make clear whether it is the lock or the share that was revealed.  
+  Proposed fix: सिक्के की राशि के अनुसार: उन बिटकॉइन सिक्कों का हिस्सा जिनका मल्टीसिग लॉक खर्च होने पर दिखाई दिया — इस प्रविष्टि का लिंक
+- **F129** (major, segment 321): “यह लिखा हुआ ताला पढ़ता है” obscures the distinction between the conditions written into the lock and the number of keys actually used. “मल्टीसिग खर्चों” can also be read as expenditures rather than coins being spent.  
+  Proposed fix: पहला वाक्य: “यह माप लॉक में दर्ज शर्तों को देखता है, यह नहीं कि वास्तव में कितनी कुंजियों से हस्ताक्षर किए गए।” दूसरे वाक्य में “Taproot मल्टीसिग खर्चों को छिपा सकता है” की जगह “Taproot की वजह से सिक्का खर्च होने पर उसका मल्टीसिग लॉक छिपा रह सकता है” लिखें।
+- **F130** (major, segment 396): In “शुल्क … से ज़्यादा नहीं है, जो एक ब्लॉक पर अव्ययित आउटपुट के समूह से गिना गया है,” “जो” can attach to the fee rather than the share. The unspent-output set supplies the coins being counted, not the fee.  
+  Proposed fix: हर हस्ताक्षर प्रकार और शुल्क दर के लिए हम एक ब्लॉक पर मौजूद बिना खर्च हुए आउटपुट के समूह में उन सिक्कों का हिस्सा गिनते हैं जिनका मूल्य उस प्रकार का एक इनपुट लेनदेन में जोड़ने के शुल्क से ज़्यादा नहीं है। यह शुल्क, शुल्क दर और इनपुट के वर्चुअल साइज़ का गुणनफल है। हर सिक्के का आकलन एक तय शुल्क दर पर किया जाता है।
+- **F131** (critical, segment 398): “उन सिक्कों में मौजूद कुल बिटकॉइन का हिस्सा” makes the denominator sound like the bitcoin in the selected coins, rather than all bitcoin. “इस रेखा को नए सिरे से पार करता है” also leaves unclear which coins newly meet the threshold.  
+  Proposed fix: साथ ही, हम कुल बिटकॉइन में इन सिक्कों का हिस्सा गिनते हैं, और उन सिक्कों का हिस्सा भी जिनका मूल्य इस आकलन में शुल्क के बराबर या उससे कम है, लेकिन तुलना वाले आकलन में नहीं। तुलना में हर सिक्के का आकलन Taproot मानकर या उसके अपने मौजूदा प्रकार के आधार पर किया जाता है।
+- **F132** (critical, segment 422): “सिक्कों की गिनती … कितनी ज़्यादा थी, इसे प्रतिशत अंकों में” reads as though a raw difference in coin counts is expressed in percentage points. The percentage-point unit applies to the measured excess.  
+  Proposed fix: सिक्के बनने के छह या सात ब्लॉक बाद, उससे ठीक पहले और बाद की उम्रों से लगाए गए अनुमान के मुकाबले कितने अधिक सिक्के खर्च हुए। यह अधिकता प्रतिशत अंकों में बताई जाती है।
+- **F133** (major, segment 428): “खर्च, निर्णय नहीं” can read as a contrast between expenditures and decisions. “एक बड़ा स्वचालित खर्च करने वाला गुच्छा बना सकता है” does not convey that a single large automated spender can concentrate coin spends at particular ages.  
+  Proposed fix: यह सिक्कों के खर्च होने की गिनती है, लोगों के फैसलों की नहीं। यह माप तुलना के आधार पर निर्भर है: 2022 से 2025 में दूसरे आधार पर नतीजा 3 से 4 प्रतिशत अंक कम था। बड़े पैमाने पर अपने-आप सिक्के खर्च करने वाला एक ही पक्ष किसी खास उम्र पर खर्च हुए सिक्कों की गिनती बढ़ा सकता है। सिक्के का मूल्य भुगतान का मूल्य नहीं है।
+- **F134** (critical, segment 442): The Hindi title omits “In 2014–25” and can be read as saying that larger amounts were spent, rather than that larger coins had a higher spending rate.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बड़े बिटकॉइन सिक्कों के खर्च होने की दर ज़्यादा थी, लेकिन हाल के वर्षों में यह अंतर कम था]
+- **F135** (major, segment 471): “गिनती के अनुसार खर्च दर (मौजूदा सिक्के)” can read as an expenditure rate for coins currently in existence. The standalone heading should identify the count-based rate for bitcoin coins that existed at the start.  
+  Proposed fix: पहले से मौजूद बिटकॉइन सिक्कों के खर्च होने की दर (सिक्कों की गिनती के आधार पर)<a class="perm" href="#count-spending-rate" aria-label="Link to Spending rate by count (existing coins)">#</a>
+- **F136** (major, segment 472): The link label repeats the ambiguity in “खर्च दर (मौजूदा सिक्के)” and does not name Bitcoin.  
+  Proposed fix: पहले से मौजूद बिटकॉइन सिक्कों के खर्च होने की दर (सिक्कों की गिनती के आधार पर) — इस प्रविष्टि का लिंक
+- **F137** (major, segment 485): “मूल्य के अनुसार खर्च दर (मौजूदा सिक्के)” can sound like a rate of monetary expenditure classified by price. The heading needs to distinguish this value-based measure of pre-existing bitcoin coins from the count-based measure.  
+  Proposed fix: पहले से मौजूद बिटकॉइन सिक्कों के खर्च होने की दर (उनके मूल्य के आधार पर)<a class="perm" href="#value-spending-rate" aria-label="Link to Spending rate by value (existing coins)">#</a>
+- **F138** (major, segment 486): The link label repeats the ambiguity in the value-based heading and does not name Bitcoin.  
+  Proposed fix: पहले से मौजूद बिटकॉइन सिक्कों के खर्च होने की दर (उनके मूल्य के आधार पर) — इस प्रविष्टि का लिंक
+- **F139** (critical, segment 550): The Hindi title omits “In 2014–25” and leaves the higher spending rate and the later narrowing of the gap unclear.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बड़े बिटकॉइन सिक्कों के खर्च होने की दर ज़्यादा थी, लेकिन हाल के वर्षों में यह अंतर कम था]

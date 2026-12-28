@@ -37,3 +37,18 @@ Only after the fixes below. The description needs to make clear that the finding
   Proposed fix: In the corrected first clause, replace “geldikten” with “blokzincirde kayda geçtikten” and “harcanan bitcoin coin'leri” with “harcanan (yani blokzincirde aktarılan) bitcoin coin'leri (ayrı bitcoin parçaları)”.
 - **F9** (major, segment 15): “Boyutlara” is a literal rendering of “sizes” that does not clearly refer to analysis offerings with different scopes.  
   Proposed fix: <a href="/work-with-us/">Farklı kapsamlardaki analizleri ve örnek soruları inceleyin</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description and answer must state that more coins were counted at about one hour, not that coins were spent more often or that more bitcoin was moved. The description must also make clear that most of the excess disappeared, not most of the coins.
+
+- **F10** (critical, segment 2): “daha çok harcandı” leaves it unclear whether the finding is about the number of coins, the amount of bitcoin, or spending frequency. “öncesine veya sonrasına göre” also drops “just” from both sides of the comparison.  
+  Proposed fix: 2015–2018 döneminde, kayda geçtikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan (yani aktarılan) coin'lerin (ayrı bitcoin parçalarının) sayısı, o andan hemen önce veya hemen sonra harcananların sayısından fazlaydı.
+- **F11** (major, segment 2): In the standalone description, “bitcoin coin'leri” does not explain what counts as a coin, and “harcandı” can be read as referring to purchases rather than movements recorded on the blockchain.  
+  Proposed fix: Use “harcanan (yani aktarılan) coin'lerin (ayrı bitcoin parçalarının)” in the revised first sentence.
+- **F12** (critical, segment 2): “Yıllar sonra çoğu yoktu” can mean that most of the coins were gone. The English says that most of the excess above the neighboring times was gone.  
+  Proposed fix: Yıllar sonra bu fazlalığın büyük bölümü ortadan kalkmıştı.
+- **F13** (critical, segment 8): “daha çok coin geldikten … daha sık harcandı” can be read as saying that more coins arrived and were spent more frequently. The English compares the number of coins spent at about one hour with the numbers spent immediately before or after.  
+  Proposed fix: 2015'ten 2018'e kadar, kayda geçtikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan coin'lerin sayısı, o andan hemen önce ya da hemen sonra harcananların sayısından fazlaydı.

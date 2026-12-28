@@ -52,3 +52,42 @@ Only after the fixes below. The two chart descriptions and the related-study not
   Proposed fix: 比特币用区块成批记录支付。每个两周周期临近结束时，新区块产生得略慢：平均而言，第 14 天出块比平时慢 1.4%，是 14 天中出块最慢的一天。虚线只用来提供一个幅度上的参照。
 - **F15** (major, segment 106): “检验难度重置时是否出现减慢和时间戳偏移” leaves unspecified what slowed. The study tested whether block production slowed at the reset, not whether the reset itself slowed.  
   Proposed fix: Replace “这里检验难度重置时是否出现减慢和时间戳偏移” with “本研究检验难度重置时出块是否放慢、时间戳是否偏移”。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 5, 15, 16, 27, 33, 44, 46, 48, 49, 50, 61, 72, 211, 218, 232, 269, 276] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The main publication blockers are wording that blurs recorded block times with actual block timing, turns conditional benchmarks into categorical cutoffs, or obscures what the charts and subgroup results measure.
+
+- **F16** (major, segment 2): In the standalone description, “放慢或区块时间偏晚” does not distinguish slower block production from later times written on blocks. The latter can read as another reference to actual block timing.  
+  Proposed fix: 我们检验了 2009 年至 2026 年间比特币的 235 个两周周期。平均而言，无论是出块放缓还是区块所标时间偏晚，我们都没有发现幅度大到足以产生实质影响的情况。无法排除小幅或个别的影响。
+- **F17** (critical, segment 15): “5% 才算有影响” adds an exclusivity claim: it says that only at 5% would the slowdown count. The English says that a slowdown of 5% would have mattered.  
+  Proposed fix: 如果放缓幅度达到 5%，就会被视为具有实质影响。
+- **F18** (critical, segment 16): “600 秒才算有意义” turns the stated conditional benchmark into an exclusive cutoff. The English says that the authors had said a shift of 600 seconds would matter.  
+  Proposed fix: 而我们事先说过，如果所标时间比预期晚 600 秒，就会被视为具有实质影响。
+- **F19** (major, segment 27): “比特币的区块……是 14 天中最慢的一天” makes the blocks, rather than day 14, the grammatical subject of “最慢的一天.” “对照大小” also leaves an alt-text reader unsure what the dashed line is for.  
+  Proposed fix: 在我们检验的两周周期中，比特币第 14 天的出块用时平均比平常长 1.4%（每个区块是一批交易）；这是 14 天中出块最慢的一天。虚线仅供参照，帮助读者了解差幅。
+- **F20** (major, segment 33): “比特币的区块……是 14 天中最慢的一天” makes the blocks, rather than day 14, the grammatical subject of “最慢的一天.” “对照大小” also leaves an alt-text reader unsure what the dashed line is for.  
+  Proposed fix: 在我们检验的两周周期中，比特币第 14 天的出块用时平均比平常长 1.4%（每个区块是一批交易）；这是 14 天中出块最慢的一天。虚线仅供参照，帮助读者了解差幅。
+- **F21** (major, segment 46): “重置前的放慢往往会抬高最后一天” does not say what would be higher and can sound like a statement about what usually happened. The English describes how a hypothetical slowdown would tend to affect the last day's plotted value.  
+  Proposed fix: 如果重置前出块放缓，最后一天的数据点通常会更高，不过表示趋势的直线会吸收这部分升幅中的一部分。
+- **F22** (major, segment 48): “比特币最后一个区块” can mean one final Bitcoin block. The chart averages the recorded-time deviations of the last block of each tested period.  
+  Proposed fix: 在所检验的比特币两周周期中，每个周期最后一个区块所标的时间平均略晚
+- **F23** (critical, segment 49): “区块比预期晚的平均秒数” makes the block itself late, which reads as an arrival or production delay. The chart measures how much later than expected the time written on that block was.  
+  Proposed fix: 在所检验的两周周期中，每个周期最后一个区块所标时间比预期晚的平均秒数，按年份区间分组显示
+- **F24** (major, segment 50): “虚线显示什么会有影响” is too vague for standalone alt text: it does not say that the line marks the size of the recorded-time deviation that would matter.  
+  Proposed fix: 600 秒处的虚线标出判定所标时间的偏差是否具有实质影响的门槛。
+- **F25** (major, segment 61): “虚线显示什么会有影响” is too vague for standalone alt text: it does not say that the line marks the size of the recorded-time deviation that would matter.  
+  Proposed fix: 600 秒处的虚线标出判定所标时间的偏差是否具有实质影响的门槛。
+- **F26** (major, segment 72): “附近的记录时间” can be read as nearby times at which records were made. The limitation is that the comparison uses times written on nearby blocks, not true time.  
+  Proposed fix: “比预期晚”是以邻近区块所标的时间为参照来衡量的，不是以真实时间为参照。
+- **F27** (major, segment 211): “受检那一半的最后一天平均超额为慢 5.1%” reads as though the tested half itself had one last day, and “超额为慢” obscures the measured excess. The 5.1% is an average across the last days of the 49 periods in this subgroup.  
+  Proposed fix: 在受检的那一半数据中，按 H1 指标衡量，这一时期各周期的最后一天平均偏慢 5.1%（49 个周期）。
+- **F28** (major, segment 211): “时期、探索半和最后 12 个区块的比较” can sound like a comparison between three unlike things. The English identifies three sets of comparisons and says that each is descriptive, not a robustness test.  
+  Proposed fix: 这里按时期作的比较、用那一半探索数据作的比较，以及涉及最后 12 个区块的比较，都只是描述性的，不是稳健性检验。
+- **F29** (critical, segment 218): “第一个区块的时间……上一个周期最后一个区块” leaves the proposed limit sounding like a constraint on when the blocks actually occur. The English explicitly refers to the times assigned to the blocks.  
+  Proposed fix: 若获采纳，就会限制一个周期第一个区块所标的时间最多能比上一周期最后一个区块所标的时间早多少
+- **F30** (major, segment 232): “分别显示数据的两半” says that the display shows the two halves of the data themselves. It actually shows each result's proximity to the threshold, with that threshold represented as 100%, separately for each half.  
+  Proposed fix: 以具有实质影响的门槛为 100%，分别显示两半数据中的各项结果有多接近这一门槛
+- **F31** (major, segment 269): “重置之前没有有意义的变慢” reads like a calque. In particular, “有意义的变慢” can mean that the slowdown was not meaningful in a general sense, rather than that block production did not slow enough to have a material effect.  
+  Proposed fix: 比特币难度重置前，出块没有放缓到足以产生实质影响的程度

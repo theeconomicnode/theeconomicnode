@@ -32,3 +32,20 @@ Only after the fixes below. The translation should preserve the disclosure about
 ## Could not verify
 
 - The official Indonesian title of the linked Work With Us page was not supplied. The proposed bracketed title follows the wording of segment 17.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 needs to distinguish the services offered more precisely, identify the linked page consistently, and state what the page says about delivery and privacy.
+
+- **F11** (major, segment 18): “Ukuran” can be read as physical size, and “memang kuat” asks whether the claim or measure is strong rather than whether it holds up under scrutiny.  
+  Proposed fix: menguji apakah klaim atau metrik yang Anda andalkan tahan uji
+- **F12** (major, segment 18): “Memberi pengarahan” can imply giving the team instructions, while “menasihati organisasi Anda” can sound like admonishing it. The English offers to brief the team or give the organization advice.  
+  Proposed fix: memberikan penjelasan singkat kepada tim Anda atau memberi saran kepada organisasi Anda
+- **F13** (major, segment 18): The link text “Work With Us” omits the required bracketed translation and does not connect the linked page to the Indonesian label “Bekerja sama dengan kami.”  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Bekerja sama dengan kami]</a>
+- **F14** (major, segment 18): “Waktu pengerjaan” describes how long the work takes, not when the client can expect delivery.  
+  Proposed fix: harga dan jangka waktu penyerahan hasil
+- **F15** (major, segment 18): “Apa yang tetap pribadi” can suggest personal information. The English refers to which material stays out of public view.  
+  Proposed fix: aturan tentang apa yang dipublikasikan dan apa yang tetap tidak dibuka untuk umum

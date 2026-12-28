@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "tr",
- "translation_sha256": "21d17fd1d76c0f35a73cf4b7c5a3df2e3ab49a7aac6404bddcca60a85f2b41b4",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "5d9a7f91ff20a4b6c1e7735c94737da47e9339ebe53fc588c58825d5a9d62d96",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -96,6 +96,38 @@
    "problem": "“Boyutlara” is a literal rendering of “sizes” that does not clearly refer to analysis offerings with different scopes.",
    "fix": "<a href=\"/work-with-us/\">Farklı kapsamlardaki analizleri ve örnek soruları inceleyin</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“daha çok harcandı” leaves it unclear whether the finding is about the number of coins, the amount of bitcoin, or spending frequency. “öncesine veya sonrasına göre” also drops “just” from both sides of the comparison.",
+   "fix": "2015–2018 döneminde, kayda geçtikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan (yani aktarılan) coin'lerin (ayrı bitcoin parçalarının) sayısı, o andan hemen önce veya hemen sonra harcananların sayısından fazlaydı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “bitcoin coin'leri” does not explain what counts as a coin, and “harcandı” can be read as referring to purchases rather than movements recorded on the blockchain.",
+   "fix": "Use “harcanan (yani aktarılan) coin'lerin (ayrı bitcoin parçalarının)” in the revised first sentence.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Yıllar sonra çoğu yoktu” can mean that most of the coins were gone. The English says that most of the excess above the neighboring times was gone.",
+   "fix": "Yıllar sonra bu fazlalığın büyük bölümü ortadan kalkmıştı.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“daha çok coin geldikten … daha sık harcandı” can be read as saying that more coins arrived and were spent more frequently. The English compares the number of coins spent at about one hour with the numbers spent immediately before or after.",
+   "fix": "2015'ten 2018'e kadar, kayda geçtikten yaklaşık bir saat (altı ila yedi blok) sonra harcanan coin'lerin sayısı, o andan hemen önce ya da hemen sonra harcananların sayısından fazlaydı.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -154,17 +186,30 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "21d17fd1d76c0f35a73cf4b7c5a3df2e3ab49a7aac6404bddcca60a85f2b41b4",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    2,
+    8,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -194,6 +239,25 @@
     "F7",
     "F8",
     "F9"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12326,
+   "tokens_out": 2352,
+   "cost_usd": 0.0241,
+   "verdict": "Only after the fixes below. The description and answer must state that more coins were counted at about one hour, not that coins were spent more often or that more bitcoin was moved. The description must also make clear that most of the excess disappeared, not most of the coins.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13"
    ]
   }
  ]

@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "pt-BR",
- "translation_sha256": "49e5ef706723a1137e78492437124a40993e2bd2a2d97f22e0222f3996c8d1a8",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "ba6c0711d61d107789362cfbd2a870c09a2839ed8c6a6de08c3956d0dc2296fc",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -256,6 +256,46 @@
    "problem": "“Não exclui” and “também não exclui” say only that the study does not rule those possibilities out. The English explicitly says the study cannot rule either out.",
    "fix": "<b>O que não mostra:</b> O estudo não permite descartar a ação isolada de um minerador ou de um grupo de mineradores. Também não permite descartar efeitos menores do que a magnitude que definimos de antemão como relevante.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 33,
+   "problem": "“Trava” renames the on-chain feature called “bloqueio” in the study title and question, making it less clear that the result measures that same feature.",
+   "fix": "Replace “uma trava que listava várias chaves” with “um bloqueio que listava várias chaves” and “algumas travas desse tipo podem estar ocultas” with “alguns bloqueios desse tipo podem estar ocultos”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Não é uma medida da riqueza de ninguém” makes the broader claim that a coin’s value is not a measure of wealth. The English says that the value of one coin is not itself anyone’s wealth. “Trava” also departs from “bloqueio” in the title and question.",
+   "fix": "<b>O que não mostra:</b> O valor de uma moeda não equivale à riqueza de uma pessoa, e seu bloqueio não mede quão segura ela estava.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Com frequência incomum” can mean an unusually low or high frequency. “Unusually often” asks specifically whether spending was more frequent than expected.",
+   "fix": "<b>Por que está neste roteiro:</b> Testa esta pergunta: uma hora depois de chegar, o bitcoin era gasto com frequência maior do que a esperada, e esse padrão persistiu?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 64,
+   "problem": "“A taxa para incluir cada moeda em uma transação” can read as a separate inclusion charge for each coin. The model compares what it would cost in fees to spend an existing coin with the value it contains.",
+   "fix": "Em um modelo com um único preço fixo para calcular as taxas, se fosse usada a nova assinatura que ocupa menos espaço, o custo em taxas para gastar a moeda superaria o valor nela contido para quase metade das moedas de bitcoin, todas de valor muito baixo.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F35",
+   "severity": "major",
+   "segment": 73,
+   "problem": "“Ação isolada” can mean a one-off incident. “Acting alone” is about whether a miner or group acted independently, not how often it acted.",
+   "fix": "<b>O que não mostra:</b> O estudo não permite descartar que um minerador ou um grupo de mineradores tenha agido por conta própria. Também não permite descartar efeitos menores do que a magnitude que definimos de antemão como relevante.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -377,6 +417,27 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "49e5ef706723a1137e78492437124a40993e2bd2a2d97f22e0222f3996c8d1a8",
+   "date": "2026-12-28",
+   "segments": 11,
+   "delta": [
+    33,
+    35,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    64,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -436,7 +497,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -523,6 +584,34 @@
     "F28",
     "F29",
     "F30"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    33,
+    35,
+    50,
+    51,
+    56,
+    57,
+    59,
+    60,
+    61,
+    64,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13501,
+   "tokens_out": 5227,
+   "cost_usd": 0.0396,
+   "verdict": "Only after the fixes below. The translation needs to preserve the direction of the one-hour spending question, distinguish the cost of spending a coin from a charge for including it in a transaction, and state the study limitations without changing their scope.",
+   "findings": [
+    "F31",
+    "F32",
+    "F33",
+    "F34",
+    "F35"
    ]
   }
  ]

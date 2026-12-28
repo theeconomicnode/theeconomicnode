@@ -222,3 +222,58 @@ Only after the fixes below. Several entries change what is counted or compared, 
   Proposed fix: Mức giá điển hình của không gian trong khối Bitcoin trong một giai đoạn hai tuần, xét ở mức thấp, mức giữa hoặc mức cao.
 - **F101** (major, segment 533): “Đầu rẻ và đầu đắt” and “được tính nặng hơn” obscure how the cutoffs work: each transaction contributes according to the block space it occupies, not its bitcoin value.  
   Proposed fix: Các ngưỡng giá thấp và cao được xác định theo lượng không gian khối mà các giao dịch chiếm, nên giao dịch chiếm nhiều chỗ hơn có trọng số lớn hơn trong phép tính.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 30, 43, 93, 94, 100, 102, 105, 106, 120, 164, 171, 186, 193, 194, 196, 198, 224, 232, 233, 241, 246, 247, 268, 284, 312, 313, 314, 317, 321, 329, 335, 343, 357, 371, 396, 398, 402, 421, 422, 428, 442, 454, 459, 499, 500, 504, 517, 527, 542, 544, 550] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The Vietnamese citations omit the study period, several measure definitions blur what is counted or compared, and some limitations and labels need clearer wording. The Taproot sentence also needs clarification before its Vietnamese wording can be finalized.
+
+- **F102** (major, segment 30): “Tốc độ” suggests speed rather than a spending rate. “Chỉ-theo-tuổi” also obscures that the age mix is the only thing that changes in this calculation.  
+  Proposed fix: Chúng tôi chia các coin thành các nhóm tuổi và lấy giai đoạn 2013–16 làm mốc. Mức chi tiêu khi chỉ thay đổi cơ cấu tuổi là mức chúng tôi sẽ quan sát được nếu tỷ lệ chi tiêu của từng nhóm giữ nguyên như trong giai đoạn 2013–16, còn cơ cấu tuổi thay đổi. Mức chi tiêu với cơ cấu tuổi cố định được tính bằng tỷ lệ chi tiêu thực tế của từng nhóm và cơ cấu tuổi của giai đoạn 2013–16. Phần còn lại là phần dư.
+- **F103** (major, segment 43): “Một cách tắt” reads like a way to turn something off, not a shortcut for dating coins.  
+  Proposed fix: Một cách làm tắt để xác định thời điểm tạo coin mà nghiên cứu về chi tiêu của chúng tôi ban đầu sử dụng rồi thay thế.
+- **F104** (critical, segment 102): “Trong cả giai đoạn nghiên cứu” omits 2014–25 from the Vietnamese title, and “được chi tiêu nhiều hơn” can be read as a greater amount of bitcoin rather than more frequent spending.  
+  Proposed fix: [Trong giai đoạn 2014–25, coin bitcoin có giá trị lớn được chi tiêu thường xuyên hơn coin có giá trị nhỏ, nhưng gần đây chênh lệch đã thu hẹp]
+- **F105** (major, segment 120): “Chưa tiêu” and “dùng hết nó” can make this definition sound as though the bitcoin balance is used up. The transaction uses up the output, even when the bitcoin stays with the sender.  
+  Proposed fix: Về mặt kỹ thuật, đó là một đầu ra (output) chưa chi tiêu của giao dịch. Một coin được tính là đã chi tiêu khi một giao dịch dùng đầu ra đó làm đầu vào, kể cả khi bitcoin được chuyển vào chính ví của người gửi hoặc quay lại dưới dạng tiền thừa.
+- **F106** (critical, segment 164): “Trong cả giai đoạn nghiên cứu” omits 2014–25 from the Vietnamese title, and “được chi tiêu nhiều hơn” can be read as a greater amount of bitcoin rather than more frequent spending.  
+  Proposed fix: [Trong giai đoạn 2014–25, coin bitcoin có giá trị lớn được chi tiêu thường xuyên hơn coin có giá trị nhỏ, nhưng gần đây chênh lệch đã thu hẹp]
+- **F107** (major, segment 193): “Tỷ lệ phí” can mean a fee rate. The heading names a ratio of two shares: the group's share of fees and its share of bitcoin.  
+  Proposed fix: Tỷ số giữa tỷ trọng phí và tỷ trọng bitcoin của từng nhóm coin phân theo giá trị
+- **F108** (major, segment 194): “Tỷ số giữa tỷ trọng phí quy cho từng nhóm coin và tỷ trọng bitcoin chứa trong nhóm đó, phân nhóm theo giá trị coin” does not match the visible heading. The link label should name the same section as the heading.  
+  Proposed fix: Liên kết đến mục “Tỷ số giữa tỷ trọng phí và tỷ trọng bitcoin của từng nhóm coin phân theo giá trị”
+- **F109** (major, segment 241): “Nó nhìn thấy toàn mạng” can suggest that the measure sees what individual miners do. The limitation is that it measures the network as a whole, so opposing effects can cancel out.  
+  Proposed fix: Phép đo phản ánh kết quả chung của toàn mạng. Nếu các thợ đào khác nhau làm những việc ngược nhau, tác động của họ sẽ triệt tiêu lẫn nhau.
+- **F110** (major, segment 268): “Loại tiền thật” suggests a contrast with counterfeit or illegitimate money, rather than the actual currency being studied as opposed to the placebo comparisons.  
+  Proposed fix: Việc cho kết quả cao hơn cả 16 đối chứng giả tự nó không phải là một phép kiểm định ý nghĩa thống kê, vì không có gì bảo đảm các đối chứng này hoạt động giống đồng tiền thực tế đang được xét.
+- **F111** (critical, segment 284): “Trong cả giai đoạn nghiên cứu” omits 2014–25 from the Vietnamese title, and “được chi tiêu nhiều hơn” can be read as a greater amount of bitcoin rather than more frequent spending.  
+  Proposed fix: [Trong giai đoạn 2014–25, coin bitcoin có giá trị lớn được chi tiêu thường xuyên hơn coin có giá trị nhỏ, nhưng gần đây chênh lệch đã thu hẹp]
+- **F112** (major, segment 312): “Được chi tiêu riêng lẻ” introduces a sample description not stated in the English heading and does not clearly mean a transaction that spends exactly one coin. The heading is about multisig identified from the revealed lock, grouped by coin value.  
+  Proposed fix: Tỷ lệ có điều kiện khóa được nhận diện là đa chữ ký, theo nhóm giá trị coin bitcoin
+- **F113** (major, segment 313): The link label repeats the ambiguous “coin bitcoin được chi tiêu riêng lẻ” from the heading. It should match the corrected heading.  
+  Proposed fix: Liên kết đến mục “Tỷ lệ có điều kiện khóa được nhận diện là đa chữ ký, theo nhóm giá trị coin bitcoin”
+- **F114** (major, segment 317): “Các lần chi tiêu riêng lẻ một coin” does not clearly specify transactions that spend exactly one coin. “Cần … khóa” also leaves out that the threshold is for signatures from those keys and is a property of the revealed lock, not a count of keys that actually signed.  
+  Proposed fix: Với mỗi giai đoạn và mỗi nhóm giá trị, xét các lượt chi tiêu trong đó giao dịch chỉ chi tiêu một coin. Tính tỷ lệ các lượt mà điều kiện khóa lộ ra được bộ phân loại đã cố định của nghiên cứu xếp vào loại đa chữ ký (multisig: cần chữ ký của 2 trong số 2 khóa, của 2 trong số 3 khóa, hoặc theo một mẫu khác cần chữ ký của m trong số n khóa).
+- **F115** (critical, segment 371): “Tỷ lệ … vượt quá mức sẽ có nếu chỉ do may rủi” can be read as the observed share, with the extra observation that it exceeds chance. The measure is the excess after subtracting the share expected by chance.  
+  Proposed fix: Tỷ lệ coin có giá trị tính bằng đô la gần một số tiền tròn như $20, sau khi trừ đi tỷ lệ dự kiến nếu chỉ do ngẫu nhiên.
+- **F116** (critical, segment 396): “Mức phí” does not distinguish the per-byte rate from the fee it produces. “Phần trong tổng lượng bitcoin chứa trong các coin đó” can also make the denominator the bitcoin in the qualifying coins rather than all bitcoin.  
+  Proposed fix: Với mỗi loại chữ ký và mỗi mức phí trên mỗi byte ảo, dùng tập đầu ra chưa chi tiêu tại một khối để tính tỷ lệ coin có giá trị không lớn hơn phí thêm một đầu vào thuộc loại đó vào giao dịch. Phí này bằng mức phí trên mỗi byte ảo nhân với kích thước ảo của đầu vào; chi phí đầu vào của mỗi coin được tính ở một mức phí cố định trên mỗi byte ảo. Phép đo cũng tính tỷ trọng mà các coin đó chiếm trong tổng lượng bitcoin và tỷ lệ coin mới rơi vào nhóm có giá trị không lớn hơn phí, so với trường hợp tính chi phí cho mọi coin như đối với Taproot hoặc theo loại chữ ký hiện tại của từng coin.
+- **F117** (critical, segment 398): “Mức phí” blurs the per-byte rate and the resulting fee; “mỗi coin được định giá” suggests valuing the coin rather than calculating its input cost. “Tỷ lệ trên toàn bộ bitcoin mà các coin đó chứa” obscures the denominator, and “mới vượt ngưỡng” suggests crossing above the cutoff when the qualifying condition is value at most equal to the fee.  
+  Proposed fix: Với mỗi loại chữ ký và mỗi mức phí trên mỗi byte ảo, dùng tập đầu ra chưa chi tiêu tại một khối để tính tỷ lệ coin có giá trị không lớn hơn phí thêm một đầu vào thuộc loại đó vào giao dịch. Phí này bằng mức phí trên mỗi byte ảo nhân với kích thước ảo của đầu vào; chi phí đầu vào của mỗi coin được tính ở một mức phí cố định trên mỗi byte ảo. Phép đo cũng tính tỷ trọng mà các coin đó chiếm trong tổng lượng bitcoin và tỷ lệ coin mới rơi vào nhóm có giá trị không lớn hơn phí, so với trường hợp tính chi phí cho mọi coin như đối với Taproot hoặc theo loại chữ ký hiện tại của từng coin.
+- **F118** (critical, segment 402): “Một mức phí cố định” can be read as a fixed total fee. The limitation is that the calculation uses one fixed fee rate per virtual byte.  
+  Proposed fix: một mức phí cố định trên mỗi byte ảo
+- **F119** (critical, segment 422): “Hai mốc liền kề trước và sau” introduces exactly two reference ages and says they are immediately adjacent. The English specifies ages on either side, not a fixed count of two.  
+  Proposed fix: Mức dự kiến được tính từ số coin được chi tiêu ở các độ tuổi trước và sau khoảng sáu đến bảy khối.
+- **F120** (critical, segment 428): “Cách tính thứ hai cho mức thấp hơn” can mean that the second calculation gives a lower finding. The English specifically says that the second baseline is 3 to 4 percentage points lower.  
+  Proposed fix: Kết quả phụ thuộc vào mức tham chiếu: mức tham chiếu thứ hai thấp hơn 3 đến 4 điểm phần trăm trong giai đoạn 2022 đến 2025.
+- **F121** (critical, segment 442): “Trong cả giai đoạn nghiên cứu” omits 2014–25 from the Vietnamese title, and “được chi tiêu nhiều hơn” can be read as a greater amount of bitcoin rather than more frequent spending.  
+  Proposed fix: [Trong giai đoạn 2014–25, coin bitcoin có giá trị lớn được chi tiêu thường xuyên hơn coin có giá trị nhỏ, nhưng gần đây chênh lệch đã thu hẹp]
+- **F122** (major, segment 504): “Dữ liệu không thể giải quyết” leaves the unresolved status unclear. It means that the data did not allow a conclusion because the estimated range was too wide or crossed the threshold.  
+  Proposed fix: Chưa xác định: khoảng ước lượng quá rộng hoặc cắt qua ngưỡng, nên không thể kết luận từ dữ liệu.
+- **F123** (major, segment 517): “Không cần một cơ quan trung tâm” says a central body is not needed, leaving open whether one exercises authority. The English describes order arising in the absence of central authority.  
+  Proposed fix: Trật tự hình thành mà không có một bên nắm quyền điều hành tập trung.
+- **F124** (major, segment 542): “Nhóm kích cỡ” leaves ‘size’ sounding like a physical dimension. The grouping is by the bitcoin value of each coin.  
+  Proposed fix: Lượng bitcoin được chi tiêu từ một nhóm coin phân theo giá trị trong một năm, chia cho lượng bitcoin có trong nhóm đó. Mức 10 nghĩa là lượng bitcoin được chi tiêu từ nhóm gấp mười lần lượng bitcoin trong nhóm.
+- **F125** (critical, segment 550): “Trong cả giai đoạn nghiên cứu” omits 2014–25 from the Vietnamese title, and “được chi tiêu nhiều hơn” can be read as a greater amount of bitcoin rather than more frequent spending.  
+  Proposed fix: [Trong giai đoạn 2014–25, coin bitcoin có giá trị lớn được chi tiêu thường xuyên hơn coin có giá trị nhỏ, nhưng gần đây chênh lệch đã thu hẹp]

@@ -1,9 +1,9 @@
 {
  "page": "/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/",
  "lang": "es",
- "translation_sha256": "54d2b8f39bf11551ff3750cc31c9926c36c53aed6dc47b217a9ff7d5d5471f67",
- "source_sha256": "86b6edbbdd92aae54cfdfa51929f7d9df906f332977b04db7382d2cb1511a58e",
- "round": 3,
+ "translation_sha256": "47b73c66d8537568d10e9aa078207f714858c037083c4e8ba8a3ca02da6e4d4a",
+ "source_sha256": "e050c76a0968867159d412a69599ef2a73a9bfd4bd8f84ad813cc1f71c4c4d07",
+ "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
  "date": "2026-12-23",
@@ -71,6 +71,110 @@
    "segment": 276,
    "problem": "«Simple de varias entradas» makes «simple, multi-input» unambiguously one transaction type. The English list can instead enumerate “simple” and “multi-input” separately. The distinction matters because these are the categories used to standardize the measure.",
    "fix": "Si el protocolo enumera dos categorías, use «simple de una entrada, es decir, una entrada y una o dos salidas; simple, de varias entradas, pagos por lotes, consolidación, inscripción y otras». Si el protocolo enumera una sola categoría combinada, mantenga «simple de varias entradas» y aclárelo en el original aprobado."
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 1,
+   "problem": "«Se gastan más» turns a finding about 2014–25 into a present-tense claim and can mean that a larger amount was spent, rather than that the coins were spent more often. «Brecha menor» does not say that the gap narrowed toward the end of the period.",
+   "fix": "En 2014–25, las monedas grandes de bitcoin se gastaron más a menudo que las pequeñas, pero la diferencia se redujo en los últimos años del periodo",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "«¿Se gastan más a menudo las monedas grandes de bitcoin?» omits «than small ones». On its own, the description does not say what the large coins are being compared with.",
+   "fix": "¿Se gastan las monedas grandes de bitcoin más a menudo que las pequeñas? Sí, de 2014 a 2025. Pero nuestra estimación de la diferencia bajó de 54 veces en 2014–19 a 6.5 veces en 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "«Con la misma cantidad de bitcoin» can be read as a condition of the comparison—that the groups contained equal amounts. «Bitcoin for bitcoin» means that the rate for each group is measured relative to the amount of bitcoin it contained.",
+   "fix": "En relación con la cantidad de bitcoin contenida en las monedas de cada grupo, la frecuencia con que se gastaron las más grandes fue 39 veces la de las más pequeñas que estudiamos.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "«Se gastaron unas 18 veces al año, bitcoin por bitcoin» can be read as saying that each coin was spent about 18 times a year. The figure compares the amount spent with the amount contained in the large coins. «Estuvieron más quietas» also leaves the measure implicit.",
+   "fix": "Las monedas grandes de bitcoin también se gastaron con menos frecuencia en 2026. Hasta el 8 de diciembre, la cantidad gastada equivalió, a ritmo anual, a unas 18 veces la cantidad de bitcoin contenida en esas monedas, un ritmo cercano al de 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 73,
+   "problem": "«La cantidad guardada» can suggest that people deliberately set bitcoin aside. The question is about the measured quantity of bitcoin contained in coins of those sizes, not why people chose to save it.",
+   "fix": "¿Por qué creció tanto entre 2016 y 2025 la cantidad de bitcoin contenida en monedas de 0.001 a 1 BTC?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 272,
+   "problem": "«Por la cantidad que tenían» can sound like a reason rather than the denominator of the comparison. «54 veces más a menudo» also leaves room for an additive reading, whereas «54 times as often» gives the ratio directly.",
+   "fix": "A partir de una sola línea trazada con los datos de los ocho tamaños, estimamos que, en relación con la cantidad de bitcoin contenida en las monedas de cada franja, la frecuencia con que se gastaron las más grandes fue unas 54 veces la de las más pequeñas en 2014–19, 38 veces en 2020–22 y 6.5 veces en 2023–25.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 319,
+   "problem": "«La dirección se mantuvo» and «las más quietas» leave the annual ranking implicit. The result is that the smallest coins tested ranked lowest in spending frequency in each year.",
+   "fix": "El patrón se mantuvo todos los años: de 2014 a 2025, las monedas más pequeñas que estudiamos fueron las que se gastaron con menor frecuencia en cada año.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 319,
+   "problem": "«Devuelve un cambio grande» does not clearly identify a large amount returned as change, rather than a large change to the transaction.",
+   "fix": "Cuando una transacción envía un importe grande y devuelve otro importe grande como cambio",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 319,
+   "problem": "In «pueden crearse monedas grandes que luego se gastan rápidamente», the indicative «se gastan» can make rapid spending sound like a regular consequence. The English presents both creation and rapid subsequent spending as possible.",
+   "fix": "es posible que se creen monedas grandes y que se gasten poco después",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 319,
+   "problem": "«Los envíos simples de una sola moneda» drops the superlative in «the simplest one-coin sends», broadening the subset to which the 0.78 estimate applies.",
+   "fix": "En 2023–25, entre los envíos más simples de una sola moneda, las monedas pequeñas ya no eran las de mayor edad al gastarse (una única estimación, 0.78).",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 322,
+   "problem": "In the standalone alt text, «se gastó más a menudo por bitcoin contenido» leaves unclear what is being measured and what it is divided by. «Las monedas [...] fueron las más oscuras» attributes the shading to the coins rather than to the chart cells.",
+   "fix": "Mapa de calor de la frecuencia con que se gastaron las monedas de bitcoin. Hay una fila por año de 2014 a 2025, más una para 2026 hasta el 8 de diciembre, y una columna por tamaño de moneda. Cuanto más oscura es una casilla, más alta fue la frecuencia de gasto en relación con la cantidad de bitcoin contenida en las monedas de ese tamaño. La franja de las monedas más grandes (100 bitcoin o más) tuvo las casillas más oscuras en la mayoría de los años. Alcanzó su máximo en 2022: se gastó el equivalente a 106.8 veces la cantidad de bitcoin contenida en esas monedas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 332,
+   "problem": "In the standalone alt text, «se gastó más a menudo por bitcoin contenido» leaves unclear what is being measured and what it is divided by. «Las monedas [...] fueron las más oscuras» attributes the shading to the coins rather than to the chart cells.",
+   "fix": "Mapa de calor de la frecuencia con que se gastaron las monedas de bitcoin. Hay una fila por año de 2014 a 2025, más una para 2026 hasta el 8 de diciembre, y una columna por tamaño de moneda. Cuanto más oscura es una casilla, más alta fue la frecuencia de gasto en relación con la cantidad de bitcoin contenida en las monedas de ese tamaño. La franja de las monedas más grandes (100 bitcoin o más) tuvo las casillas más oscuras en la mayoría de los años. Alcanzó su máximo en 2022: se gastó el equivalente a 106.8 veces la cantidad de bitcoin contenida en esas monedas.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 422,
+   "problem": "«Los pasos de la escala son multiplicativos, no aditivos» adds technical terminology to a standalone caption where the English explains the scale with an ordinary verb.",
+   "fix": "En la escala, cada paso multiplica el valor anterior: 1, 3, 10, 30, 100.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -114,12 +218,39 @@
    ],
    "reason": "Email promise line reworded (founder pick Dec 27)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "54d2b8f39bf11551ff3750cc31c9926c36c53aed6dc47b217a9ff7d5d5471f67",
+   "date": "2026-12-28",
+   "segments": 17,
+   "delta": [
+    1,
+    2,
+    3,
+    4,
+    14,
+    15,
+    16,
+    43,
+    73,
+    142,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383,
+    422
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "a903ae05afe3",
-  "20b55f528b21",
-  "fdb0aa374ad1",
+  "a20d6723b6b5",
+  "358f122bdd96",
   "b752118d83a5",
   "a46f9c1ef148",
   "fb07267fe73a",
@@ -130,9 +261,9 @@
   "c8ec457c2de7",
   "5578c509e7bd",
   "6c6175fcd338",
-  "c3d73fe770fa",
-  "4b54e0d64bc3",
-  "075ea5d6f4de",
+  "6ddeb9493379",
+  "8ca09717a4cc",
+  "c66e7c4c9992",
   "fe9dafc0c633",
   "82b7c27ae33b",
   "44cbb243f91c",
@@ -159,13 +290,13 @@
   "c7e7655123f9",
   "fb270ee38cc9",
   "d9c695e152f6",
-  "df7b7ae3eec1",
+  "d55d69f1d09b",
   "aaabaf9f9a93",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "18e7f0cfdee1",
   "b8590059ca83",
-  "3c84e3d91800",
+  "7d9aacec2127",
   "8873b0907097",
   "0dfb659ae3c0",
   "35eca1aac6f7",
@@ -189,7 +320,7 @@
   "3be5bc0f1668",
   "a43f494fb5d5",
   "7659f351980a",
-  "3b326071e4ba",
+  "574beae21866",
   "c18c10408496",
   "7e9c0772a3bb",
   "a6cf9a027829",
@@ -388,7 +519,7 @@
   "52a965f26313",
   "1801afe1585d",
   "a095d9d29186",
-  "6cec76b412b3",
+  "c0c03314df09",
   "db8f3502642a",
   "5fbaf6b37175",
   "a837d2280aa7",
@@ -435,10 +566,10 @@
   "437e4c6bf5a6",
   "6492d00133a9",
   "d7f7e404ffe0",
-  "9434d00db015",
+  "f12406443e6a",
   "f4d002134185",
   "bef13f662ca7",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -448,7 +579,7 @@
   "a047905efebd",
   "a047905efebd",
   "1b6e1480e102",
-  "890c5bacdf73",
+  "b1334ad9f04e",
   "a047905efebd",
   "a047905efebd",
   "a047905efebd",
@@ -499,7 +630,7 @@
   "3657e1accb31",
   "e48d7af33f8f",
   "b35f26319738",
-  "ddc1dbe42634",
+  "e34cc2041350",
   "751ad51a9b6e",
   "c9812d3a2187",
   "1801afe1585d",
@@ -618,6 +749,48 @@
    "cost_usd": 0.0125,
    "verdict": "Yes. Segment 98 is faithful enough to publish as a labelled translation.",
    "findings": []
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    1,
+    2,
+    3,
+    4,
+    14,
+    15,
+    16,
+    43,
+    73,
+    142,
+    272,
+    319,
+    322,
+    332,
+    353,
+    383,
+    422
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14933,
+   "tokens_out": 6200,
+   "cost_usd": 0.0459,
+   "verdict": "Only after the fixes below. The translation changes the title’s historical claim, drops the comparison from the description, and leaves several key ratios open to being read as counts of how often individual coins were spent.",
+   "findings": [
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19"
+   ]
   }
  ]
 }

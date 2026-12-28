@@ -24,3 +24,12 @@ Only after the fixes below. The translation needs to clarify which data readers 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Only after the fix below. The Korean text leaves the commissioned-research page label in English without the Korean wording used elsewhere on the contact page.
+
+- **F7** (major, segment 18): The link label “Work With Us” omits the Korean label “함께 일하기” used in segment 17. The glossary requires references to the site's own pages to retain the English title and add the translation in square brackets.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [함께 일하기]</a>

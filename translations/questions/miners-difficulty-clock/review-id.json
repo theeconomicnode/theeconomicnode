@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "id",
- "translation_sha256": "b26c66c6a7f30cb98e6a8eb5adfd19a4f9287cb8187b752f34c0d1896b0dc3b6",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "643a2d1c8e6303ac2ccd5a4bd919112a89c9cdbd43cbb8f7000ae006e200bf95",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -156,6 +156,54 @@
    "problem": "The link gives only “Penambang Bitcoin bisa bersama-sama memperlambat Bitcoin. Apakah mereka melakukannya?” A citation to the project's own study must retain the exact English title and append the Indonesian title in square brackets.",
    "fix": "Ditulis berdasarkan studi <a href=\"/research/no-sign-of-miners-gaming-bitcoins-difficulty-clock/\">Bitcoin&#x27;s miners could slow it down together. Did they? [Penambang Bitcoin bisa bersama-sama memperlambat Bitcoin. Apakah mereka melakukannya?]</a>, 17 Desember 2026.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In “kesulitan menemukan blok tiap dua minggu,” the two-week interval can be read as how often blocks are found rather than how often Bitcoin adjusts the difficulty.",
+   "fix": "Setiap dua minggu, Bitcoin menyesuaikan tingkat kesulitan untuk menemukan blok.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Rata-rata dari 235 periode” leaves a standalone reader to guess what was averaged and drops the English attribution “we found.” The finding is about the size of the average slowdown, not an average of the periods themselves.",
+   "fix": "Dalam analisis atas 235 periode penyesuaian itu, kami tidak menemukan perlambatan rata-rata yang cukup besar untuk dianggap berarti.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 8,
+   "problem": "In “seberapa sulit blok ditemukan setiap dua minggu,” the two-week interval can describe when blocks are found rather than when difficulty is adjusted.",
+   "fix": "Setiap dua minggu, Bitcoin menyesuaikan tingkat kesulitan untuk menemukan blok.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Pada separuh data yang diuji” can mean half of the data that underwent testing. The English refers to the half of the full dataset that was used for the test.",
+   "fix": "pada paruh data yang digunakan untuk pengujian",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Blok terakhir suatu periode dicap sekitar 74 detik lebih lambat” can mean the act of stamping the block happened later. The 74 seconds refer to how much later the recorded timestamp was than expected.",
+   "fix": "cap waktu pada blok terakhir suatu periode menunjukkan waktu sekitar 74 detik lebih akhir daripada yang diperkirakan",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Pengelompokan data yang berbeda” specifically suggests regrouping the data. “A different cut of the data” also allows testing a differently selected subset.",
+   "fix": "Apakah Anda ingin pengujian ini dilakukan untuk periode lain atau pada bagian data yang dipilih dengan kriteria lain?",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -224,6 +272,23 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "b26c66c6a7f30cb98e6a8eb5adfd19a4f9287cb8187b752f34c0d1896b0dc3b6",
+   "date": "2026-12-28",
+   "segments": 7,
+   "delta": [
+    2,
+    8,
+    9,
+    10,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -234,7 +299,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -271,6 +336,31 @@
     "F15",
     "F16",
     "F17"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    10,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12389,
+   "tokens_out": 2231,
+   "cost_usd": 0.0235,
+   "verdict": "Only after the fixes below. The standalone description needs to make clear what happens every two weeks and what was averaged. The body also needs to distinguish the recorded block time from the act of stamping the block and identify which half of the data was tested.",
+   "findings": [
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23"
    ]
   }
  ]

@@ -26,3 +26,18 @@ Only after the fixes below. The translation blurs which data readers can ask abo
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 narrows one of the services offered, leaves the team briefing and delivery timeline unclear, and does not give the linked page’s Vietnamese title.
+
+- **F8** (major, segment 18): “Một nhận định hay chỉ số” narrows “a claim or measure” to a claim or a numerical indicator. The offer also covers other ways of measuring something.  
+  Proposed fix: kiểm tra xem một nhận định hoặc thước đo mà bạn dựa vào có đứng vững hay không
+- **F9** (major, segment 18): “Trình bày cho đội ngũ của bạn” offers an unspecified presentation rather than a briefing that gives the team the key information.  
+  Proposed fix: trình bày ngắn gọn những thông tin cần thiết cho đội ngũ của bạn
+- **F10** (major, segment 18): The link label “Work With Us” is English-only. It omits the Vietnamese title already used in segment 17, so Vietnamese readers may not recognize the destination as the page for commissioning research.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [Làm việc với chúng tôi]</a>
+- **F11** (major, segment 18): “Thời gian giao” reads like a shipping time and does not make clear that “delivery times” refers to when the commissioned work will be delivered.  
+  Proposed fix: giá và thời gian bàn giao kết quả

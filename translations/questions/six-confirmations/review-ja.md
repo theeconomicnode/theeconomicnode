@@ -52,3 +52,20 @@ Only after the fixes below. The standalone description needs to make clear what 
   Proposed fix: 短い方法ノート、データ、コードを添えてお届けします。
 - **F16** (major, segment 16): 「研究…から書いています」 reads as an ongoing act of writing rather than a source credit for the finished page.  
   Proposed fix: このページは、研究 <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/">After an hour, was bitcoin spent more often than usual?</a> [一時間後、ビットコインは通常より頻繁に使われたのでしょうか]（2026年12月21日）に基づいて作成しました。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 9, 13, 14, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description and answer should distinguish recorded coin movements from receipts or payments and make clear what diminished in the later period. The source credit also needs repair.
+
+- **F17** (major, segment 2): In this standalone description, 「届いてから…使われたコイン」 can be read as money someone received and spent on a purchase. Naming Bitcoin earlier in the sentence does not explain that the study counts separate pieces of bitcoin whose movement is recorded.  
+  Proposed fix: 2015年から2018年には、ビットコインの個別の断片（コイン）のうち、ブロックチェーンに新たに記録されてから約一時間後（六〜七ブロック後）に使われた（ブロックチェーン上で移動した）ものの数は、その直前や直後に使われたものの数を上回っていました。
+- **F18** (major, segment 2): 「その余分の大部分がなくなっていました」 leaves it unclear whether coins disappeared or the difference between the counts shrank. The English refers to the difference.  
+  Proposed fix: 数年後には、その数の差の大部分がなくなっていました。
+- **F19** (major, segment 8): 「届いてから…使われた」 can suggest receipt followed by a purchase. The finding measures time between events recorded on the blockchain, not whether anyone received a payment or bought something.  
+  Proposed fix: 2015年から2018年には、ブロックチェーンに新たに記録されてから約一時間後（六〜七ブロック後）に使われた（ブロックチェーン上で移動した）コインの数は、その直前や直後に使われたコインの数を上回っていました。
+- **F20** (major, segment 8): 「その余分の大部分がなくなっていました」 does not clearly identify what diminished in 2022–2025: the difference between the coin counts, not the coins themselves.  
+  Proposed fix: 2022年から2025年には、その数の差の大部分がなくなっていました。
+- **F21** (major, segment 16): 「作成しましたから書いています」 adds a broken causal phrase rather than simply stating that the page was written from the cited study.  
+  Proposed fix: このページは、研究 <a href="/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/">After an hour, was bitcoin spent more often than usual?</a> [一時間後、ビットコインは通常より頻繁に使われたのでしょうか]（2026年12月21日）に基づいて作成しました。

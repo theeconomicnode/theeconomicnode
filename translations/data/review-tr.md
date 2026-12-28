@@ -110,3 +110,52 @@ Only after the fixes below. The Turkish version obscures the main fee-share comp
 - The final clause in segments 218, 220, 222, 224, 226 and 228 is truncated in both languages after “bt”. The complete English source is needed to verify the missing column reference and finish the Turkish sentences.
 - Segment 200 does not establish whether the second question is about coincident changes in fee conditions or about their effect on when coins move.
 - The referenced heading for “Validation” in segment 177 is not supplied, so the exact match of “Doğrulama” to the published Turkish heading could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 93, 96, 126, 132, 150, 154, 155, 172, 174, 187, 188, 206, 208, 210, 214, 215, 226, 228, 230, 249, 251, 253, 263, 267] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The translation needs to restore the hypothetical framing of the signature-cost questions, clarify what several measurements count or compare, and restore the missing study period in the translated title.
+
+- **F49** (critical, segment 9): “Mal olur mu?” does not mark the hypothetical as explicitly as “Would … cost,” and “içerdiğinden” leaves the comparison amount implicit. The citation also replaces the English title rather than retaining it with a bracketed translation, and the translated title does not identify the coins as bitcoin coins.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Yeni Bitcoin imzaları kullanılsa, bunların maliyeti çok küçük bitcoin coin'lerinin içerdiği tutarı aşar mıydı?]
+- **F50** (critical, segment 10): “Daha pahalı hale getirir mi?” reads as a general question about what the signatures do, rather than what would happen if they were used. The comparison is specifically between the cost of adding the coin to a transaction and the amount the coin contains.  
+  Proposed fix: <strong>Soru.</strong> Yeni Bitcoin imzaları kullanılsa, küçük bir bitcoin coin'ini bir işleme eklemenin maliyeti o coin'in içerdiği tutarı aşar mıydı?
+- **F51** (major, segment 11): “Her biri … sabit bir ücretle fiyatlanır” can be read as pricing the coins themselves. The fixed fee is the cost assigned to adding one more transaction input.  
+  Proposed fix: <strong>Ölçülen.</strong> Çıktı türüne ve değer bandına göre coin'ler (harcanmamış işlem çıktıları); her coin için, işleme bir girdi daha eklemenin maliyeti olarak sabit bir ücret kullanılır. Ayrıca, biçime ve değer bandına göre kayıtlı çıktı tutarları ölçülür.
+- **F52** (major, segment 69): “Coin'leri yeni imzalara taşımak” makes the signatures themselves sound like a destination. The question is about the one-time cost per coin of moving old coins to use the new signatures.  
+  Proposed fix: Eski bitcoin coin'leri yeni imza düzenine geçirilse, coin başına tek seferlik maliyet ne olurdu?
+- **F53** (major, segment 93): “Küçük coin'lere atfedilen ücret payı” can mean fees attributed to small coins as their source. The English asks about the share of fees allocated to small coins in the calculation.  
+  Proposed fix: Yeni çıkarılıp madencilere verilen bitcoin miktarı azalmaya devam ettikçe, ücretlerin hesaplamada küçük bitcoin coin'lerine ayrılan payı artar mı, azalır mı?
+- **F54** (major, segment 96): “Bir kilide daha sık mı sahiptir?” can suggest how often a coin acquires or has the lock over time. The comparison is whether this type of lock is more common among coins of greater value.  
+  Proposed fix: <strong>Soru.</strong> Değeri daha yüksek bitcoin coin'lerinde birden çok anahtarı belirten kilitler daha mı yaygın?
+- **F55** (major, segment 126): “Multisig kilitleri” leaves the type of lock unexplained in a Turkish reader question. “Çoklu imza” conveys what “multisig” denotes.  
+  Proposed fix: Kamuoyunda geniş yer bulan bir Bitcoin hırsızlığının ya da cüzdandaki bir açığın ardından, belirli bir büyüklükteki bitcoin coin'lerinden daha fazlası çoklu imza kilitlerine taşınır mı ve bu değişiklik sürer mi?
+- **F56** (major, segment 150): “Zaman damgalarının zamanlamasını … ayarlar” suggests choosing when to apply a timestamp. It does not clearly distinguish the time of block production from the time recorded in the block's timestamp.  
+  Proposed fix: İki haftada bir yapılan sıfırlama dolaylarında madencilik havuzları arasında, blokların üretildiği zamanlar veya blokların zaman damgalarında belirtilen saatler bakımından ağ genelindeki ortalamanın gizlediği farklar var mı?
+- **F57** (critical, segment 155): “10., 50. ve 90. yüzdelik ücret oranı” can be read as percentage fee rates. The numbers identify three percentiles of each block's fee rates, with a separate period median for each. “Sanal bayt başına sat” also changes the fixed unit name “sats.”  
+  Proposed fix: her blok için hesaplanan 10., 50. ve 90. ücret oranı yüzdeliklerinin her biri için dönem medyanı (ücret oranı sanal bayt başına sats cinsindendir; yüzdelikler blok ağırlığına göre hesaplanır ve coinbase işlemi dışarıda bırakılır)
+- **F58** (major, segment 155): “Ardışık dönemlerin log değişimleri” does not clearly say that the changes are logarithmic or that they are measured between consecutive periods.  
+  Proposed fix: ardışık dönemler arasındaki logaritmik değişimler
+- **F59** (major, segment 172): “Eşlenen madencilik havuzuna göre” can suggest that the index is based on one pool. “Her blok ayrı bir madenci” also reads as equating a block with a miner rather than assigning it to a miner for the bound.  
+  Proposed fix: dönemin bloklarının eşleştirildikleri madencilik havuzlarına göre dağılımının Herfindahl endeksi: alt sınır (etiketsiz veya eşleştirilememiş blokların her biri ayrı bir madenciye ait sayılır) ve üst sınır (bu blokların tümü aynı madenciye ait sayılır)
+- **F60** (major, segment 174): “Eşlenen madencilik havuzuna göre” can suggest that the index is based on one pool. “Her blok ayrı bir madenci” also reads as equating a block with a miner rather than assigning it to a miner for the bound.  
+  Proposed fix: dönemin bloklarının eşleştirildikleri madencilik havuzlarına göre dağılımının Herfindahl endeksi: alt sınır (etiketsiz veya eşleştirilememiş blokların her biri ayrı bir madenciye ait sayılır) ve üst sınır (bu blokların tümü aynı madenciye ait sayılır)
+- **F61** (critical, segment 187): The bracketed Turkish title omits “In 2014–25,” so a reader relying on the translation does not get the period to which the finding applies.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25'te büyük bitcoin coin'leri daha sık harcandı, ancak son dönemde fark daraldı]
+- **F62** (major, segment 206): “Bir harcama, tükettiği çıktının bandına atanır” can sound like a purchase classification. The unit assigned to the value band is the use of an individual output as a transaction input.  
+  Proposed fix: o gün harcanan ve oluşturuldukları andaki değerleri ilgili banda giren çıktılar ve bunların değerleri (bir çıktının işlem girdisi olarak kullanılması, o çıktının değer bandına atanır)
+- **F63** (major, segment 208): “Bir harcama, tükettiği çıktının bandına atanır” can sound like a purchase classification. The unit assigned to the value band is the use of an individual output as a transaction input.  
+  Proposed fix: o gün harcanan ve oluşturuldukları andaki değerleri ilgili banda giren çıktılar ve bunların değerleri (bir çıktının işlem girdisi olarak kullanılması, o çıktının değer bandına atanır)
+- **F64** (major, segment 210): “Coin'lerde tutulan miktar” can suggest an amount people chose to hold. The question refers to the aggregate amount of bitcoin contained in coins in the stated range.  
+  Proposed fix: 0,001 ile 1 BTC aralığındaki coin'lerde bulunan bitcoin miktarı 2016 ile 2025 arasında neden bu kadar arttı?
+- **F65** (critical, segment 214): “Var olan bitcoin eskisinden daha az harcanıyor” can mean it is spent less often. The English first describes how much existing bitcoin is spent, then contrasts that with how often small coins are spent once their age is taken into account.  
+  Proposed fix: <strong>Soru.</strong> Mevcut bitcoin'in eskisine göre daha azı harcanıyor. Öyleyse küçük bitcoin coin'leri, yaşları hesaba katıldığında neden daha sık harcanıyor?
+- **F66** (critical, segment 215): “0,01 ile 1 BTC'nin altı” does not clearly state that the middle class includes 0.01 BTC and excludes 1 BTC. “1.000 sat” and “(sat)” also replace the fixed unit name “sats.”  
+  Proposed fix: <strong>Ölçülen.</strong> her takvim çeyreğinin başında mevcut olan ve değeri en az 1.000 sats olan işlem çıktıları; değer (sats) ve çıktı sayısına göre ayrı ayrı ağırlıklandırılan yıllık harcama hızı; çıktıların oluşturulmasından bu yana geçen süreye göre yaş bantları; büyüklük sınıfları: 0,01 BTC'nin altı, 0,01 BTC ve üzeri ancak 1 BTC'nin altı, 1 BTC ve üzeri
+- **F67** (critical, segment 230): “0,01 ile 1 BTC'nin altı” leaves the lower boundary of classes 6–7 unclear. The source includes 0.01 BTC and excludes 1 BTC. The unit “sats” is also rendered as “sat.”  
+  Proposed fix: çıktının kendi değeri: sıfır değerli; 1.000 sats altı (0-2: sats cinsinden 0 ile 2 arasındaki on tabanlı büyüklük sınıfları); 1.000–9.999 sats (3); 10.000–99.999 (4); 100.000–999.999 (5, 0,01 BTC'nin altı); 0,01 BTC ve üzeri ancak 1 BTC'nin altı (6-7); 1 BTC ve üzeri (8+)
+- **F68** (critical, segment 253): “0,01 ile 1 BTC'nin altı” leaves the lower boundary of classes 6–7 unclear. The source includes 0.01 BTC and excludes 1 BTC. The unit “sats” is also rendered as “sat.”  
+  Proposed fix: çıktının kendi değeri: sıfır değerli; 1.000 sats altı (0-2: sats cinsinden 0 ile 2 arasındaki on tabanlı büyüklük sınıfları); 1.000–9.999 sats (3); 10.000–99.999 (4); 100.000–999.999 (5, 0,01 BTC'nin altı); 0,01 BTC ve üzeri ancak 1 BTC'nin altı (6-7); 1 BTC ve üzeri (8+)
+- **F69** (major, segment 267): “$20,00 gibi dolarla mı” can sound like a question about payment in dollars. The example illustrates a dollar-denominated amount, and the question is whether the amounts appeared to have been set in dollars or in bitcoin.  
+  Proposed fix: <strong>Soru.</strong> 2025'te küçük tutarlar dolar cinsinden mi belirlenmiş görünüyordu (örneğin 20,00 ABD doları), yoksa bitcoin cinsinden mi?

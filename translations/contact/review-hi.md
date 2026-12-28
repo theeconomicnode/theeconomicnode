@@ -30,3 +30,16 @@ Only after the fixes below. The Hindi needs to state more clearly what readers c
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 narrows the reassurance about using your own data or metrics, makes the offer to test a claim or measure ambiguous, and leaves the linked page name untranslated.
+
+- **F10** (major, segment 18): “हमारे डेटा की ज़रूरत नहीं है” covers only the project's data. In the English, “ours” refers to both data and metrics.  
+  Proposed fix: तब आपको हमारे डेटा या मेट्रिक्स की ज़रूरत नहीं है।
+- **F11** (major, segment 18): “वह टिकता है या नहीं” can be read as asking whether a claim persists or a measure stays stable. “Holds up” here means withstands scrutiny.  
+  Proposed fix: यह परख सकते हैं कि जिस दावे या माप पर आप भरोसा करते हैं, वह जाँच में खरा उतरता है या नहीं
+- **F12** (major, segment 18): The link label “Work With Us” omits the Hindi page name. The glossary requires the exact English title followed by its translation in brackets; segment 17 supplies “हमारे साथ काम करें”.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [हमारे साथ काम करें]</a>

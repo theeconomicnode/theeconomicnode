@@ -1,8 +1,8 @@
 {
  "page": "/about/",
  "lang": "pt-BR",
- "translation_sha256": "ce0b8f9652e1ef11082c2dc2d080fe20011df9f934d0c7a724304aefb3313b9e",
- "source_sha256": "e0c7e9d8b92293fdcbecbb3307fc73c2704e7d06b99a6fc0bebd3f7650f4e414",
+ "translation_sha256": "64778459c63abea91e36b418deae3d7a866d94ac19eff988e63ad25449594c46",
+ "source_sha256": "8de959d26bbec019889fd5f8846d75e492453dbfec608ed284a1de7bdff2d915",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -57,6 +57,46 @@
    "segment": 47,
    "problem": "“Os planos de teste travados estão funcionando hoje” can make the plans sound blocked while also suggesting they have been shown to work. The English says the plans are locked and currently in use, not that their effectiveness has been demonstrated.",
    "fix": "Hoje, o nó completo está em operação, as varreduras de dados são executadas e os planos de teste já fixados estão em uso."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 5,
+   "problem": "In “não uma empresa que vende bitcoin nem um produto de trading,” the last phrase can read as a separate description of what the project is not, rather than as a second thing the company would sell.",
+   "fix": "If both items are objects of “selling,” use: “É um pequeno projeto de pesquisa independente, não uma empresa que vende bitcoin ou que vende um produto voltado à negociação no mercado.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 24,
+   "problem": "“O plano de testes [...] é escrito e travado” can suggest that the plan is stalled or blocked, rather than that it is closed to changes before the run.",
+   "fix": "“O plano de testes de cada estudo é registrado por escrito e fechado para alterações antes da execução que confirma o resultado. Depois, o plano é publicado com o estudo.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Testamos [...] contra o seu registro público” can suggest opposition to the record instead of using it as evidence to check what people say.",
+   "fix": "“Usamos o registro público do Bitcoin para testar o que se diz sobre sua economia”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F8",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Damos crédito aos dados e aos trabalhos anteriores” can mean that the project trusts them, rather than that it credits the sources it uses.",
+   "fix": "“e damos os devidos créditos às fontes dos dados e aos trabalhos anteriores que usamos.”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Aprovada por humanos” can imply multiple human approvers. “Human-approved” does not specify a number, and the accompanying disclosure identifies the founder as the person who approves every publication.",
+   "fix": "<b>Condução por IA, aprovação humana</b>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -78,7 +118,95 @@
     24,
     43
    ],
-   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study"
+   "reason": "About: founder is also the editor; not a company selling bitcoin or trading product; timestamp record lists plan behind each published study",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "ce0b8f9652e1ef11082c2dc2d080fe20011df9f934d0c7a724304aefb3313b9e",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "d46af6a33684",
+  "cadbf03cb981",
+  "fe37bcec10be",
+  "7ae8a997a273",
+  "d36c3393bda0",
+  "63a2b121d9b1",
+  "f6e5565d1190",
+  "6da7d90e81f9",
+  "ad079e521a97",
+  "6af2aad4c7cb",
+  "a9b06f626e81",
+  "25122e088ce8",
+  "fb039ba84aa3",
+  "3a800f2fea8c",
+  "7325a8246031",
+  "424eff35a9ae",
+  "aeb789d4213f",
+  "79da971720a1",
+  "8db76a1181d5",
+  "3a28e42597d3",
+  "c311b1e10e5a",
+  "4b05b436f4d5",
+  "f2baa8320a5d",
+  "e17741f792b3",
+  "335a2b2e2832",
+  "8328ef46c3cc",
+  "a5a89917ddf1",
+  "0dd44a1b0399",
+  "3352bce85216",
+  "cf27f2279efb",
+  "bd3de78e811c",
+  "abfc6b2cedff",
+  "815d3e5a6422",
+  "cd6a28303a84",
+  "196238583398",
+  "9d58c93d6374",
+  "5b81ccf0af59",
+  "36c225cf7190",
+  "0da561ed3d95",
+  "77eb6f2fc41d",
+  "e7d3b5083151",
+  "0e4c5864ac1f",
+  "a8953da53f12",
+  "761d595cc59f",
+  "ff28d71a9959",
+  "7e272ce79294",
+  "7c17a858ac6c",
+  "141c837f1b3a"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    5,
+    24,
+    37,
+    44
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12830,
+   "tokens_out": 2970,
+   "cost_usd": 0.0277,
+   "verdict": "Only after the fixes below. The translation needs to clarify what the project does not sell, how test plans are locked, how the public record is used to test claims, how sources are credited, and who approves publication.",
+   "findings": [
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9"
+   ]
   }
  ]
 }

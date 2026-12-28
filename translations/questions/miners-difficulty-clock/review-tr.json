@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "tr",
- "translation_sha256": "4bdbfadd22f4cbdce9ef075895d1f5df1c05c401572d77fcea3d8df3bc91d555",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "4ecc86a0dbfa6953a7a92f055a22faa8a9183c28265ebce8d4c49ab2342831cf",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -101,6 +101,14 @@
    "problem": "“Boyutlara” suggests physical dimensions and does not tell readers that the link lists options for the scope of a commissioned analysis.",
    "fix": "<a href=\"/work-with-us/\">Analiz kapsamı seçeneklerine ve örnek sorulara bakın</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“Beklenenden yaklaşık 74 saniye geç damgalandı” omits the glossary term “zaman damgası” and can be read as saying the act of stamping happened 74 seconds late. The comparison is between the recorded timestamp and the expected time.",
+   "fix": "Test edilen yarıda, dönemlerin son bloklarına vurulan zaman damgaları, ortalama olarak beklenenden yaklaşık 74 saniye daha geç bir zamanı gösteriyordu.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -150,6 +158,18 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "4bdbfadd22f4cbdce9ef075895d1f5df1c05c401572d77fcea3d8df3bc91d555",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    8,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -160,7 +180,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -188,6 +208,21 @@
    "findings": [
     "F9",
     "F10"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    8,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11964,
+   "tokens_out": 1394,
+   "cost_usd": 0.0189,
+   "verdict": "Publish as a labelled translation only after the fix below. The 74-second figure should clearly refer to the time recorded in the block timestamp.",
+   "findings": [
+    "F11"
    ]
   }
  ]

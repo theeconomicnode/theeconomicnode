@@ -26,3 +26,14 @@ Only after the fixes below. The translation narrows who can contact The Economic
 ## Could not verify
 
 - Whether 「ご依頼について」 in segment 18 matches the Japanese title of the linked Work With Us page; that page was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [18] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 18 should preserve the distinction between using a claim or metric and relying on it, and the link to the commissioned-research page should include its Japanese label.
+
+- **F8** (major, segment 18): 「ご利用中の主張や指標が成り立つかどうか」 reduces “a claim or measure you rely on” to something currently in use. It also makes the test sound like a check of whether the metric itself holds true, rather than whether it is sound.  
+  Proposed fix: 根拠としている主張や指標が妥当かどうかの検証
+- **F9** (major, segment 18): The link label “Work With Us” omits the Japanese title required for references to the site's own pages and does not match the Japanese label 「ご依頼」 used in the preceding heading.  
+  Proposed fix: <a href="/work-with-us/">Work With Us [ご依頼]</a>

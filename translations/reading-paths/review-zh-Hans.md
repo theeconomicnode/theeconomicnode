@@ -106,3 +106,28 @@ Only after the fixes below. The translation changes several comparisons and limi
   Proposed fix: 奖励和规则会影响比特币系统中发生的事情吗？
 - **F43** (critical, segment 73): “小于我们预先设定的重要程度” compares effects with a level of importance. The limitation is about effects whose magnitude falls below the threshold set in advance for what would matter.  
   Proposed fix: <b>本研究未显示的：</b>本研究无法排除某一位矿工或某一组矿工单独行动的情况。我们事先定下了影响要达到多大才算重要；本研究也无法排除幅度低于这一门槛的影响。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 29, 33, 35, 42, 50, 57, 59, 60, 61, 64, 67, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to preserve which period and unit the findings refer to, distinguish what the records show from what may exist, and keep the final question from overstating the role of rewards and rules.
+
+- **F44** (critical, segment 29): “当时” can point to 2013–16, the period just mentioned, rather than 2023–25. “被花费的部分更少” can also be read as a smaller absolute quantity rather than a smaller share of the bitcoin that already existed.  
+  Proposed fix: 2023–25 年，小额币被花费的频率高于 2013–16 年存在时间相同的币；但与较早时期相比，已有比特币中被花费的比例更低。原因尚未弄清。
+- **F45** (critical, segment 33): “带有列出多个密钥的锁的比例” states how often the coins had such a lock, but the finding is about how often the record showed one. The distinction matters because some locks may not be visible.  
+  Proposed fix: 2017–25 年，研究统计了比特币上单独被花费的币中，记录显示其锁定脚本列有多个密钥的比例。金额中等的币的这一比例是金额极小的币的四倍多；有些这样的锁定脚本可能无法从记录中看出来。
+- **F46** (major, segment 35): “它的锁” switches from the study’s “锁定脚本” to a generic lock, making it unclear which security feature the limitation concerns.  
+  Proposed fix: <b>它没有说明的：</b>一枚币所含的比特币数额不代表任何人的财富，它的锁定脚本也不是衡量这枚币当时有多安全的指标。
+- **F47** (major, segment 42): “按美元计时” and “按欧元、日元、英镑和人民币计时” can read as references to timing. Bare “整额” can also be mistaken for any whole-unit amount rather than the round figures compared with nearby amounts.  
+  Proposed fix: 2020 年至 2026 年 11 月，价值低于 10,000 美元的比特币金额折算成美元后，落在整十、整百等整额上的频次高于落在相邻金额上的频次；折算成欧元、日元、英镑或人民币后，整额和相邻金额之间的这一频次差距则小得多。
+- **F48** (major, segment 57): “到账” implies that funds were credited to someone’s account. The English asks how soon bitcoin moved after it appeared on the chain, without identifying an account or a recipient.  
+  Proposed fix: <b>为什么列入此路径：</b>它检验这样一个问题：比特币在链上出现一小时后，被花费的频率是否异常偏高？这种现象是否持续了下去？
+- **F49** (critical, segment 60): “所含比特币不足 0.01” leaves the threshold’s unit implicit. The English explicitly measures the amount in each coin in bitcoin.  
+  Proposed fix: 在比特币上，2018–25 年间接受检验的五个年份中，分摊到金额不足 0.01 比特币的币上的手续费份额，约为这些币所占比特币份额的 60 至 140 倍。
+- **F50** (critical, segment 61): “所含比特币不足 0.01” again leaves the unit implicit. The question sets a threshold of 0.01 bitcoin per coin, not a threshold on the number of coins.  
+  Proposed fix: <b>为什么列入此路径：</b>它检验这样一个问题：在比特币上，分摊到金额不足 0.01 比特币的币上的手续费份额，是否高于这些币所占的比特币份额？
+- **F51** (major, segment 64): “币所需的手续费” does not say what incurs the fee and can read as a cost of holding the coins. The modeled cost is the fee to spend them.  
+  Proposed fix: 在按同一固定单价计算手续费的模型中，若采用占用区块空间最少的新签名，比特币上近一半的币被花费时，所需的手续费会超过各枚币所含的比特币数额；这些币的金额都极小。
+- **F52** (critical, segment 67): “决定了” asks whether rewards and rules determine what happens, a stronger and more settled causal claim than the English question about whether they shape what happens. The identical question in segment 15 already uses “影响”.  
+  Proposed fix: 奖励和规则会影响比特币系统中发生的事情吗？

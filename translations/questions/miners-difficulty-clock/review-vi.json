@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "vi",
- "translation_sha256": "bb94c4d9c3927653f75dc0ab03a9cd273732a68c8279190b40ec5245a4de2bd0",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "4f57109bd039471cf2d8df38c18327e73625f3ba28113d986a6d1a4a33ee3999",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -103,6 +103,54 @@
    "problem": "“Xem các quy mô” is a literal rendering that leaves it unclear what the reader can compare. Here “sizes” refers to the available scopes of analysis.",
    "fix": "<a href=\"/work-with-us/\">Xem các lựa chọn về quy mô phân tích và các câu hỏi mẫu</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Khối cuối cùng của một chu kỳ được đóng dấu muộn hơn dự kiến” can mean that the act of stamping happened later. The 74-second difference concerns the recorded timestamp, not when the stamping actually took place.",
+   "fix": "Tính trung bình, trong nửa dữ liệu được kiểm tra, dấu thời gian của khối cuối cùng trong một chu kỳ muộn hơn dự kiến khoảng 74 giây.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“Con số này không đo sai số đồng hồ” attaches the limitation to a number and can point to the immediately preceding 600-second threshold. The English says that the measurement itself does not measure clock error.",
+   "fix": "Phép đo này không phải là phép đo sai số đồng hồ.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“Bạn có muốn kiểm tra điều này” asks whether the reader wants to run the test. The English asks whether the reader wants the test done, as part of an offer to do that work.",
+   "fix": "Bạn có muốn chúng tôi kiểm tra điều này với dữ liệu của một giai đoạn khác hoặc với một phần dữ liệu được chọn theo cách khác không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Các phân tích chỉ trả lời một câu hỏi” says the analyses deliver an answer. “One-question analyses” defines their scope without promising that they will answer the question.",
+   "fix": "Chúng tôi thực hiện các phân tích dựa trên dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích xem xét một câu hỏi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“Một ghi chú ngắn về phương pháp, dữ liệu và mã” can be read as a single note about all three. The English lists three separate deliverables: a short methods note, the data, and the code.",
+   "fix": "Phân tích tập trung xem xét một câu hỏi bằng một phương pháp được nêu rõ. Sản phẩm bàn giao gồm một ghi chú phương pháp ngắn, kèm theo dữ liệu và mã.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Các lựa chọn về phạm vi” points readers to scope options rather than the available sizes of commissioned analyses. The English distinguishes those sizes from the final scope negotiated in writing.",
+   "fix": "<a href=\"/work-with-us/\">Xem các gói phân tích theo quy mô và câu hỏi mẫu</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -162,6 +210,21 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "bb94c4d9c3927653f75dc0ab03a9cd273732a68c8279190b40ec5245a4de2bd0",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -172,7 +235,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -202,6 +265,29 @@
     "F8",
     "F9",
     "F10"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12091,
+   "tokens_out": 2704,
+   "cost_usd": 0.0256,
+   "verdict": "Publish as a labelled translation only after the fixes below. The translation needs to distinguish recorded timestamps from when blocks were stamped, preserve the clock-error limitation, and state clearly what the commissioned analysis offers.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
    ]
   }
  ]

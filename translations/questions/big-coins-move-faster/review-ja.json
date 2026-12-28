@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "ja",
- "translation_sha256": "882d2c5f19466510489c71477a21e82d2eae3be7235074e1bbac6e26ee494615",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "d5d84de545bb64deab82e91c52b420d8dffbb0b23245f21a8895d0363d2c3653",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -139,6 +139,62 @@
    "problem": "「この期間」 replaces the explicit 2014–25 study period with an unexplained reference in the Japanese title. 「より多く使われた」 can also be read as a larger amount spent rather than more frequent spending, and 「小さくなっている」 can suggest that the gap is still shrinking rather than describing the later part of the study period.",
    "fix": "研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25年には、ビットコインの大きなコインのほうが頻繁に使われましたが、最近はその差が小さくなりました]（2026年12月14日）に基づいて書いています。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In this standalone description, 「コイン」 can be read as a whole bitcoin and 「使われました」 as use for payment. The result counts movements of separate pieces of bitcoin, not necessarily payments.",
+   "fix": "Use 「100ビットコイン以上のコイン（ビットコインのひとまとまり）」 and 「使われました（ここでいう『使う』は移動を指し、支払いとは限りません）」.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 2,
+   "problem": "「同じ量のビットコインあたりで」 does not clearly say that the two groups are compared at the same total amount of bitcoin, not at the same amount per coin.",
+   "fix": "Replace 「十二年間で、100ビットコイン以上のコインは、同じ量のビットコインあたりで、」 with 「十二年間の記録を、ビットコインの総量をそろえて比べると、100ビットコイン以上のコインは、」 and retain the coin gloss from the preceding fix.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「使われるのを待っているビットコインの一つの断片」 reads like a fragment broken off something. The definition is of a separate piece of bitcoin that has not yet been spent.",
+   "fix": "ここでいうコインは、まだ使われていないビットコインのひとまとまりです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 8,
+   "problem": "「同じ量のビットコインあたりで」 leaves it unclear that the amount is the total bitcoin in each group, not the amount per coin.",
+   "fix": "十二年間の記録を、ビットコインの総量をそろえて比べると、大きなコイン（100ビットコイン以上）は、調べた中で最も少額のコインの約39倍の頻度で使われました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "「2023〜25年にはずっと小さくなりました」 says the gap became smaller in those years. The English says that the gap observed in those years was much smaller, without dating the narrowing itself.",
+   "fix": "2023–25年の差はずっと小さいものでした。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "critical",
+   "segment": 9,
+   "problem": "「明らかにしていないこと」 can mean things the study did not explain or disclose. The heading is about conclusions the evidence does not establish.",
+   "fix": "この研究からは結論づけられないこと",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "The bracketed Japanese title omits 「2014–25」, the period covered by the finding. The dates appear in the English link text but must also appear in the translation.",
+   "fix": "Replace only the bracketed title with [2014–25年には、ビットコインの大きなコインのほうが頻繁に使われましたが、最近はその差が小さくなりました].",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -216,17 +272,32 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "882d2c5f19466510489c71477a21e82d2eae3be7235074e1bbac6e26ee494615",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    9,
+    14,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -259,6 +330,30 @@
     "F13",
     "F14",
     "F15"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    9,
+    14,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12306,
+   "tokens_out": 2788,
+   "cost_usd": 0.0262,
+   "verdict": "Only after the fixes below. The description needs to make clear what was counted and how the comparison was made. The body should distinguish a smaller gap observed in 2023–25 from a narrowing that occurred during those years, and the translated citation title must restore the study period.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22"
    ]
   }
  ]

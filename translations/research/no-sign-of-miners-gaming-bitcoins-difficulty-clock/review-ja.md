@@ -51,3 +51,44 @@ Only after the fixes below. The two chart texts need to preserve the scope of th
   Proposed fix: 同じブロックと同じ二週間の難易度期間を使い、ここでは難易度がリセットされる時点でブロックの生成ペースが落ちたかどうかと、タイムスタンプにずれがあったかどうかを検定しました。
 - **F15** (major, segment 118): 「毎週月曜日に…短いメールをお送りします」 retains the schedule but omits the explicit promise of one email each Monday.  
   Proposed fix: 毎週月曜日に、その週の新しいビットコイン研究をお知らせする短いメールを一通お送りします。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 15, 16, 27, 33, 44, 46, 48, 49, 50, 61, 72, 118, 211, 218, 232, 284] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The translation needs to distinguish the pace of block generation from the times recorded on blocks, preserve the status of the thresholds, and make clear that the 49 periods belong to one subgroup rather than the entire tested half.
+
+- **F16** (major, segment 2): In the standalone description, 「減速やブロックの日時の遅れ」 does not distinguish slower block generation from later times written on blocks. 「個別の効果」 can also mean separately identified effects rather than effects confined to isolated cases.  
+  Proposed fix: ビットコインの二週間ごとの期間のうち、2009-2026 年の 235 期間を調べました。ブロック生成の減速も、ブロックに記録された時刻の遅れも、平均で意味を持つほど大きなものは見つかりませんでした。小さな効果や、限られたケースでの効果は否定できません。
+- **F17** (major, segment 15): 「期間の中ほどでの同じ比較で調整」 says the adjustment used an identical comparison. The English specifies a mid-period check but does not say it was the same comparison.  
+  Proposed fix: （期間の中ほどで行ったチェックに基づいて調整）
+- **F18** (critical, segment 16): 「意味を持つとしたのは 600 秒です」 gives the threshold but does not make clear that the authors had already stated it before reporting the observed 74 seconds.  
+  Proposed fix: 一方、600 秒の遅れなら意味を持つと、あらかじめ述べていました。
+- **F19** (major, segment 27): In 「ブロック（トランザクションのまとまり）は、14日目に通常より1.4%遅く、14日間で最も遅い日でした」, the blocks are grammatically the subject of 「日でした」. The standalone alt text also leaves the reader to guess whether 1.4% refers to the pace or to blocks arriving late.  
+  Proposed fix: 調べた二週間の期間の平均では、ビットコインのブロック（トランザクションのまとまり）が生成されるペースは、14日目に通常より1.4%遅く、14日間で最も遅いペースでした。破線は差の大きさの目安にすぎません。
+- **F20** (major, segment 33): In 「ブロック（トランザクションのまとまり）は、14日目に通常より1.4%遅く、14日間で最も遅い日でした」, the blocks are grammatically the subject of 「日でした」. The standalone alt text also leaves the reader to guess whether 1.4% refers to the pace or to blocks arriving late.  
+  Proposed fix: 調べた二週間の期間の平均では、ビットコインのブロック（トランザクションのまとまり）が生成されるペースは、14日目に通常より1.4%遅く、14日間で最も遅いペースでした。破線は差の大きさの目安にすぎません。
+- **F21** (major, segment 44): 「最終日がわずかに遅い」 can read as the last day itself occurring later. The finding is that block generation was slightly slower on that day.  
+  Proposed fix: 意外だったのは、最終日のブロック生成ペースがわずかに遅かっただけだということです
+- **F22** (major, segment 46): 「最終日が上がりやすくなります」 says the day itself rises, rather than its plotted value. 「最終日は 14 日間で最も遅い日」 then leaves the measured pace implicit again.  
+  Proposed fix: リセット前にブロック生成のペースが落ちれば、最終日の値は高くなりがちですが、そうした上昇分の一部は傾向を示す直線に織り込まれます。この直線を基準にすると、検定した期間では、14 日間のうち最終日のブロック生成ペースが最も遅かったものの、差はわずかでした。最終日は +1.4%、1 日目は +1.2% でした。
+- **F23** (major, segment 48): The standalone title 「最後のブロックの日時は平均してわずかに遅れていました」 can be read as a finding that the blocks were generated late. It concerns the times recorded on the blocks.  
+  Proposed fix: 調べた二週間の期間では、ビットコインの最終ブロックに記録された時刻は、平均して予想よりわずかに後でした
+- **F24** (major, segment 49): 「ブロックの日時が予想より遅れた秒数」 does not say that the seconds measure how much later the recorded time was, not how late the block arrived.  
+  Proposed fix: 各二週間の最後のブロックに記録された時刻が予想より何秒後だったかを、年の範囲ごとに平均した値（調べた期間のみ）
+- **F25** (major, segment 50): 「ブロックの日時は、平均して予想より遅くなっていました」 can be read on its own as a delay in block generation. The bars measure the difference between the time recorded on each final block and the expected time.  
+  Proposed fix: 棒グラフ。各二週間を締めくくるブロックに記録された時刻は、平均して予想より後でした。
+- **F26** (critical, segment 50): 「影響が出る大きさ」 makes the 600-second line sound like an established threshold for an actual effect. The English identifies the size that would count as meaningful.  
+  Proposed fix: 600秒の位置にある破線は、記録時刻のずれを意味のある大きさとみなす基準を示しています。
+- **F27** (major, segment 61): 「ブロックの日時は、平均して予想より遅くなっていました」 can be read on its own as a delay in block generation. The bars measure the difference between the time recorded on each final block and the expected time.  
+  Proposed fix: 棒グラフ。各二週間を締めくくるブロックに記録された時刻は、平均して予想より後でした。
+- **F28** (critical, segment 61): 「影響が出る大きさ」 makes the 600-second line sound like an established threshold for an actual effect. The English identifies the size that would count as meaningful.  
+  Proposed fix: 600秒の位置にある破線は、記録時刻のずれを意味のある大きさとみなす基準を示しています。
+- **F29** (critical, segment 211): 「検定に使った半分のデータ（49 期間）」 attaches the count of 49 periods to the entire tested half. It is the count for the 2018–2021 subgroup within that half.  
+  Proposed fix: 検定に使った半分のデータのうち、この時代に該当する 49 期間では、H1 の指標で測った最終日のブロック生成ペースは、平均して予想より 5.1% 遅くなっていました。
+- **F30** (major, segment 211): 「探索の半分」 can mean half of the exploration, not the half of the data used for exploration. That obscures which comparison is descriptive rather than a robustness test.  
+  Proposed fix: ここで示した時代別の比較、探索に使った半分のデータでの比較、最後の 12 ブロックを対象とした比較は、いずれも記述的なもので、頑健性の検定ではありません。
+- **F31** (major, segment 218): 「マイニングの空白をモデル化し」 makes the gaps themselves the object of Kim and Seo's model. The English says they modeled miners who delay starting, and separately reports what they found in the block data.  
+  Proposed fix: <a href="https://arxiv.org/abs/2606.03153">Kim と Seo</a>は、マイニングの開始を遅らせるマイナーの行動をモデル化し（開始までの空白を「マイニングの空白」と呼びます）、2022 年と 2023 年のビットコインのブロック時刻を調べましたが、戦略的な空白は見つかりませんでした。
+- **F32** (major, segment 232): 「データの両方の半分」 can read as half of each of two datasets. The chart shows results separately for the two halves of one dataset.  
+  Proposed fix: 意味を持つ大きさを 100% として、各結果がその水準にどれだけ近かったかを、データを二分したそれぞれについて示します。

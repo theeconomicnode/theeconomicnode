@@ -39,3 +39,12 @@ Only after the fixes below. The description should make clear what slowed down a
   Proposed fix: Bitcoin, blokların bulunma zorluğunu iki haftada bir ayarlar. 235 dönemin ortalamasına baktığımızda, blokların bulunmasında önem taşıyacak büyüklükte bir yavaşlama saptamadık.
 - **F10** (major, segment 15): “Boyutlara” suggests physical dimensions and does not tell readers that the link lists options for the scope of a commissioned analysis.  
   Proposed fix: <a href="/work-with-us/">Analiz kapsamı seçeneklerine ve örnek sorulara bakın</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [8, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publish as a labelled translation only after the fix below. The 74-second figure should clearly refer to the time recorded in the block timestamp.
+
+- **F11** (major, segment 8): “Beklenenden yaklaşık 74 saniye geç damgalandı” omits the glossary term “zaman damgası” and can be read as saying the act of stamping happened 74 seconds late. The comparison is between the recorded timestamp and the expected time.  
+  Proposed fix: Test edilen yarıda, dönemlerin son bloklarına vurulan zaman damgaları, ortalama olarak beklenenden yaklaşık 74 saniye daha geç bir zamanı gösteriyordu.

@@ -109,3 +109,62 @@ Only after the fixes below. Several Hindi passages change what was measured, whi
 
 - The English in segments 218, 220, 222, 224, 226 and 228 ends at “adds bt”. The rest of the 1,000-sats definition cannot be checked from the supplied text.
 - The target heading for “Validation” in segment 177 was not supplied, so the exact wording of that cross-reference could not be checked.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 126, 130, 150, 154, 155, 162, 166, 176, 178, 180, 182, 185, 187, 188, 190, 204, 206, 208, 210, 214, 216, 230, 240, 253, 266, 267, 268, 281, 283, 285, 287, 289, 291] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The Hindi needs to preserve the date and comparison in the large-coin finding, make several measurement definitions unambiguous, and correct wording that obscures what the research questions ask.
+
+- **F49** (major, segment 9): The link replaces the English title instead of retaining it and appending the Hindi in brackets. It also renders “tiny coins” as “छोटे सिक्के,” losing the distinction from “small coin” in segment 10.  
+  Proposed fix: <a href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [क्या बिटकॉइन के नए हस्ताक्षरों की लागत बहुत छोटे बिटकॉइन सिक्कों में मौजूद मूल्य से ज़्यादा होती?]
+- **F50** (major, segment 11): “अव्ययित ट्रांज़ैक्शन आउटपुट” uses a non-glossary term for transaction and does not explain a coin as a separate piece of bitcoin. In the second measurement, “आकार और वर्ग” makes “shape” sound like another size category rather than a separate classification by form.  
+  Proposed fix: <strong>क्या मापा गया।</strong> सिक्के (बिटकॉइन के अलग-अलग हिस्से, यहाँ वे लेनदेन आउटपुट जो अब तक खर्च नहीं हुए), आउटपुट के प्रकार और मूल्य वर्ग के हिसाब से; हर सिक्के की लागत एक अतिरिक्त इनपुट के लिए तय शुल्क पर आँकी गई। दर्ज आउटपुट राशियाँ, उनके स्वरूप और मूल्य वर्ग के हिसाब से।
+- **F51** (major, segment 68): “लेनदेन बड़े हस्ताक्षर लेकर चलें” and “शुल्क और लेनदेन बनाने का तरीका कैसे प्रतिक्रिया देते” are literal calques that obscure the question about how fees and transaction construction would change under the stated condition.  
+  Proposed fix: अगर लेनदेन में बड़े हस्ताक्षर होते, तो शुल्क और लेनदेन बनाने के तरीके में क्या बदलाव आता?
+- **F52** (major, segment 69): “सिक्कों को नए हस्ताक्षरों में ले जाने” reads as moving coins into the signatures themselves. The question is about the one-time cost, for each coin, of moving it so that it is secured under the new signatures.  
+  Proposed fix: पुराने सिक्कों को नए हस्ताक्षरों के तहत लाने के लिए उन्हें स्थानांतरित करने में हर सिक्के पर एक बार कितना खर्च आता?
+- **F53** (major, segment 126): “किसी दिए आकार” can be read as physical size rather than the amount of bitcoin in a coin, and “मल्टीसिग लॉक” leaves the standalone question dependent on unexplained jargon.  
+  Proposed fix: बिटकॉइन की किसी बहुचर्चित चोरी या वॉलेट की किसी बहुचर्चित खामी के बाद, क्या बिटकॉइन की किसी तय मात्रा वाले ज़्यादा सिक्के ऐसे लॉक में भेजे जाते हैं जिन्हें खोलने के लिए एक से ज़्यादा हस्ताक्षर चाहिए, और क्या यह बदलाव बना रहता है?
+- **F54** (major, segment 130): “जितना होना चाहिए उससे बाद के समय” compares a quantity with a later time. The English compares the time recorded on a block with the time that should have been recorded.  
+  Proposed fix: <strong>प्रश्न।</strong> क्या दो हफ़्ते की अवधि खत्म होने के करीब बने ब्लॉकों में उस समय से बाद का समय दर्ज होता है जो दर्ज होना चाहिए?
+- **F55** (major, segment 150): “अपने ब्लॉक या टाइमस्टैम्प का समय अलग तरह से रखते हैं” blurs two distinct possibilities: choosing when to produce a block and choosing what timestamp to record on it.  
+  Proposed fix: क्या हर दो हफ़्ते पर होने वाले रीसेट के आसपास अलग-अलग माइनिंग पूल अपने ब्लॉक बनाने का समय या उन पर दर्ज टाइमस्टैम्प अलग ढंग से तय करते हैं, ऐसे तरीकों से जो पूरे नेटवर्क के औसत में नहीं दिखते?
+- **F56** (major, segment 155): “प्रतिशतक ब्लॉक वेट पर लिए गए” can be read as percentiles of block weight. The percentiles are of fee rates, with weight as the basis for calculating them within each block.  
+  Proposed fix: शुल्क दर sats प्रति वर्चुअल बाइट में है; हर ब्लॉक के भीतर उसके भार के आधार पर शुल्क दर के प्रतिशतक निकाले गए, कॉइनबेस लेनदेन को छोड़कर
+- **F57** (major, segment 166): “टाइमस्टैम्प के बीच के दिनों की अवधि” can be read as counting the intervening calendar days. The denominator is the elapsed time between the two timestamps, expressed in days.  
+  Proposed fix: प्रति दिन ब्लॉक: 2,015 अंतराल ÷ पहले और आख़िरी ब्लॉक के टाइमस्टैम्प के बीच की अवधि (दिनों में)
+- **F58** (major, segment 185): “न्यूनतम सीमा” can suggest a prescribed fee floor, and “उससे ऊपर के लेनदेन” does not clearly say that the transactions are above the floor in fee rate. The floor is the lowest observed rate.  
+  Proposed fix: जब शुल्क दर देखी गई सबसे कम दर पर होती है, तो ब्लॉक की कितनी जगह खाली रह जाती है, और उससे ऊँची शुल्क दर वाले लेनदेन क्या पेश करते हैं?
+- **F59** (critical, segment 187): The Hindi title drops “2014–25” and does not identify the coins as bitcoin. “ज़्यादा खर्च हुए” can mean a larger amount was spent rather than more frequent spending, and “हाल में उतना नहीं” does not clearly say that the difference between large and small coins narrowed.  
+  Proposed fix: <a href="/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बड़े बिटकॉइन सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए, लेकिन हाल के वर्षों में यह अंतर कम था]
+- **F60** (major, segment 206): “वर्ग में बने थे” does not clearly say that the outputs belonged to the value band when created. “जिसे वह इस्तेमाल करता है” also makes the spend the user of the output and loses the meaning of “uses up.”  
+  Proposed fix: उस दिन खर्च हुए वे आउटपुट जो बनते समय इस मूल्य वर्ग में थे (हर खर्च उसी आउटपुट के मूल्य वर्ग में गिना जाता है जो उस लेनदेन में इस्तेमाल होकर समाप्त हो जाता है), और उनका मूल्य
+- **F61** (major, segment 208): “वर्ग में बने थे” does not clearly say that the outputs belonged to the value band when created. “जिसे वह इस्तेमाल करता है” also makes the spend the user of the output and loses the meaning of “uses up.”  
+  Proposed fix: उस दिन खर्च हुए वे आउटपुट जो बनते समय इस मूल्य वर्ग में थे (हर खर्च उसी आउटपुट के मूल्य वर्ग में गिना जाता है जो उस लेनदेन में इस्तेमाल होकर समाप्त हो जाता है), और उनका मूल्य
+- **F62** (major, segment 210): “सिक्कों में रखी मात्रा” suggests someone stored bitcoin in these coins. The question concerns how much bitcoin the coins in that size range contained, without implying a holding decision.  
+  Proposed fix: 2016 और 2025 के बीच 0.001 से 1 BTC के सिक्कों में शामिल बिटकॉइन की कुल मात्रा इतनी क्यों बढ़ी?
+- **F63** (major, segment 216): “2020–22 की रिपोर्ट” can refer to a separate report. The English says that results for 2020–22 are reported.  
+  Proposed fix: 2020–22 के नतीजे दिए गए हैं; 2026 में 11 दिसंबर तक के आँकड़े वर्णनात्मक हैं
+- **F64** (major, segment 230): “sats के दस की घात वाले वर्ग” can be read as classes containing only exact powers of ten rather than ranges defined by powers of ten. “0.01 से 1 BTC से कम” also leaves the lower and upper bounds awkwardly attached.  
+  Proposed fix: आउटपुट का अपना मूल्य: शून्य मूल्य; 1,000 sats से कम (0-2: sats में दस की घातों के आधार पर बने वर्ग 0 से 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, 0.01 BTC से कम); कम से कम 0.01 BTC, लेकिन 1 BTC से कम (6-7); 1 BTC या ज़्यादा (8+)
+- **F65** (major, segment 240): “आउटपुट खर्च होने की घटनाएँ घटा दी गई हैं” can suggest that only a count of events was subtracted. The correction deducts the contribution of the 2009 spends from the aggregate.  
+  Proposed fix: वही समग्र आँकड़ा, जो उन्हीं बिन-स्तर की फ़ाइलों से बना है, लेकिन उसमें से 2009 में खर्च हुए आउटपुट का योगदान घटा दिया गया है।
+- **F66** (major, segment 253): “sats के दस की घात वाले वर्ग” can be read as classes containing only exact powers of ten rather than ranges defined by powers of ten. “0.01 से 1 BTC से कम” also leaves the lower and upper bounds awkwardly attached.  
+  Proposed fix: आउटपुट का अपना मूल्य: शून्य मूल्य; 1,000 sats से कम (0-2: sats में दस की घातों के आधार पर बने वर्ग 0 से 2); 1,000–9,999 sats (3); 10,000–99,999 (4); 100,000–999,999 (5, 0.01 BTC से कम); कम से कम 0.01 BTC, लेकिन 1 BTC से कम (6-7); 1 BTC या ज़्यादा (8+)
+- **F67** (major, segment 267): “20.00 डॉलर जैसी डॉलर कीमतों में तय लगीं” is a calque that obscures the role of 20.00 dollars as an example of what an amount apparently set in dollars would look like.  
+  Proposed fix: <strong>प्रश्न।</strong> क्या 2025 में छोटी राशियाँ डॉलर में तय की हुई लगती थीं (मिसाल के लिए, 20.00 डॉलर), या बिटकॉइन में?
+- **F68** (major, segment 268): “ट्रांज़ैक्शन आउटपुट” departs from the glossary. “संयोग घटाकर” does not identify what is subtracted: the share expected by chance. “10,000 या 1,000 sats के गुणज वाला हिस्सा” can read as one combined share rather than the two shares defined separately in the column descriptions.  
+  Proposed fix: <strong>क्या मापा गया।</strong> 1,000 sats या उससे ज़्यादा के लेनदेन आउटपुट (OP_RETURN और कॉइनबेस आउटपुट को छोड़कर); डॉलर में राउंड राशि वाले आउटपुट का अनुपात, उसमें से संयोग से अपेक्षित अनुपात घटाने के बाद; और अलग-अलग, 10,000 sats और 1,000 sats के गुणज वाली राशियों के अनुपात।
+- **F69** (major, segment 281): “सबसे बड़ी गोल बिटकॉइन इकाई” does not make clear that the output amount must be a multiple of the named unit but not of any larger unit in the list.  
+  Proposed fix: ऐसे आउटपुट जिनकी राशि ठीक उतने sats वाली इकाई का गुणज है, लेकिन सूची की किसी बड़ी इकाई का गुणज नहीं है (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000)।
+- **F70** (major, segment 283): “सबसे बड़ी गोल बिटकॉइन इकाई” does not make clear that the output amount must be a multiple of the named unit but not of any larger unit in the list.  
+  Proposed fix: ऐसे आउटपुट जिनकी राशि ठीक उतने sats वाली इकाई का गुणज है, लेकिन सूची की किसी बड़ी इकाई का गुणज नहीं है (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000)।
+- **F71** (major, segment 285): “सबसे बड़ी गोल बिटकॉइन इकाई” does not make clear that the output amount must be a multiple of the named unit but not of any larger unit in the list.  
+  Proposed fix: ऐसे आउटपुट जिनकी राशि ठीक उतने sats वाली इकाई का गुणज है, लेकिन सूची की किसी बड़ी इकाई का गुणज नहीं है (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000)।
+- **F72** (major, segment 287): “सबसे बड़ी गोल बिटकॉइन इकाई” does not make clear that the output amount must be a multiple of the named unit but not of any larger unit in the list.  
+  Proposed fix: ऐसे आउटपुट जिनकी राशि ठीक उतने sats वाली इकाई का गुणज है, लेकिन सूची की किसी बड़ी इकाई का गुणज नहीं है (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000)।
+- **F73** (major, segment 289): “सबसे बड़ी गोल बिटकॉइन इकाई” does not make clear that the output amount must be a multiple of the named unit but not of any larger unit in the list.  
+  Proposed fix: ऐसे आउटपुट जिनकी राशि ठीक उतने sats वाली इकाई का गुणज है, लेकिन सूची की किसी बड़ी इकाई का गुणज नहीं है (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000)।
+- **F74** (major, segment 291): “सबसे बड़ी गोल बिटकॉइन इकाई” does not make clear that the output amount must be a multiple of the named unit but not of any larger unit in the list.  
+  Proposed fix: ऐसे आउटपुट जिनकी राशि ठीक उतने sats वाली इकाई का गुणज है, लेकिन सूची की किसी बड़ी इकाई का गुणज नहीं है (1,000; 10,000; 100,000; 1,000,000; 10,000,000; 100,000,000)।

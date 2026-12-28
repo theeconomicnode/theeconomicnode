@@ -1,8 +1,8 @@
 {
  "page": "/questions/miners-difficulty-clock/",
  "lang": "hi",
- "translation_sha256": "27cc9cb17a6d9aa9a149e1b1cab3bb5b3547a85eefbd4306b61f5d94484c88f9",
- "source_sha256": "7898904f75b7b7246cd2da875fe2e574d8baf6dbdde1858c2b9cbd052b4c27d3",
+ "translation_sha256": "ad755b3912a7b5b1947f3d5f1a4d43eb05d707c9dd8a15fb2e36970f42dd3783",
+ "source_sha256": "8831898a6643aa336c9908844b0c5753f6862f515c905d2d81c974afed1771cd",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -149,6 +149,38 @@
    "problem": "“आकार और उदाहरण प्रश्न” does not tell readers that “sizes” refers to the different levels of analysis they can commission; “आकार” on its own can suggest physical size.",
    "fix": "<a href=\"/work-with-us/\">विश्लेषण के अलग-अलग स्तर और प्रश्नों के उदाहरण देखें</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“लगभग 74 सेकंड देर से स्टैम्प हुआ” reads as a delay in the act of stamping the block, rather than a difference between the recorded and expected times. It also drops the glossary term “टाइमस्टैम्प”.",
+   "fix": "डेटा के जाँचे गए आधे हिस्से में, हर अवधि के आख़िरी ब्लॉक पर दर्ज टाइमस्टैम्प अपेक्षित समय से औसतन लगभग 74 सेकंड आगे था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“घड़ी की गड़बड़ी” suggests a clock malfunction. The limitation is that the study does not measure how far the clock time was off.",
+   "fix": "इससे यह नहीं मापा जाता कि घड़ी का समय सही समय से कितना अलग था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 10,
+   "problem": "The standalone repetition “खारिज नहीं कर सकता।” has no object and obscures which possibilities the study cannot rule out. There is no second statement in the English.",
+   "fix": "Delete the standalone “खारिज नहीं कर सकता।” after “छोटा रहा हो।”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“लिखित में तय किए जाते हैं” says the final scope and fee are set in writing but does not say that both parties agree to them.",
+   "fix": "अंतिम दायरा और शुल्क लिखित सहमति से तय होते हैं।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -216,6 +248,21 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "27cc9cb17a6d9aa9a149e1b1cab3bb5b3547a85eefbd4306b61f5d94484c88f9",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    10,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -226,7 +273,7 @@
   "819d490d5c13",
   "1da8b349f3de",
   "e82f698f67e5",
-  "325f48c9ebc5",
+  "e9d4baaba873",
   "4ef529c93f7d",
   "7d14eb7cded7",
   "645a29a2ee0b",
@@ -262,6 +309,27 @@
     "F14",
     "F15",
     "F16"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    10,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12467,
+   "tokens_out": 2787,
+   "cost_usd": 0.0264,
+   "verdict": "Only after the fixes below. The Hindi should distinguish the time recorded on a block from when it was stamped, preserve the limitation about clock error, remove the repeated fragment, and make clear that the final scope and fee are agreed in writing.",
+   "findings": [
+    "F17",
+    "F18",
+    "F19",
+    "F20"
    ]
   }
  ]

@@ -1,8 +1,8 @@
 {
  "page": "/contact/",
  "lang": "id",
- "translation_sha256": "5c16059a180d0d034dee14f4694df0138e4f37553c2e72d7a8892aacd5b68069",
- "source_sha256": "7666014d0e7431479832e8cba4ccb052286fb6dda517d65d107ba0424327ac5b",
+ "translation_sha256": "8735487e73ca0dc3dfd6d0704075e6b37862e509c78c81c4dfa3c9f64c5f06ab",
+ "source_sha256": "64cb42e43dd3d7681a32f406c5304b815f1f339d933bf22a1fded2eee3559ac0",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -99,6 +99,46 @@
    "segment": 22,
    "problem": "“Dukungan untuk produk, token, atau perusahaan” can mean practical assistance, which could suggest that the organization does not advise companies despite the offer in segment 18. “Endorsements” means expressions of approval or support.",
    "fix": "Ulasan atau pernyataan dukungan terhadap produk, token, atau perusahaan."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Ukuran” can be read as physical size, and “memang kuat” asks whether the claim or measure is strong rather than whether it holds up under scrutiny.",
+   "fix": "menguji apakah klaim atau metrik yang Anda andalkan tahan uji",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Memberi pengarahan” can imply giving the team instructions, while “menasihati organisasi Anda” can sound like admonishing it. The English offers to brief the team or give the organization advice.",
+   "fix": "memberikan penjelasan singkat kepada tim Anda atau memberi saran kepada organisasi Anda",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 18,
+   "problem": "The link text “Work With Us” omits the required bracketed translation and does not connect the linked page to the Indonesian label “Bekerja sama dengan kami.”",
+   "fix": "<a href=\"/work-with-us/\">Work With Us [Bekerja sama dengan kami]</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Waktu pengerjaan” describes how long the work takes, not when the client can expect delivery.",
+   "fix": "harga dan jangka waktu penyerahan hasil",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 18,
+   "problem": "“Apa yang tetap pribadi” can suggest personal information. The English refers to which material stays out of public view.",
+   "fix": "aturan tentang apa yang dipublikasikan dan apa yang tetap tidak dibuka untuk umum",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -123,7 +163,6 @@
    "segments": 3,
    "delta": [
     6,
-    18,
     22
    ],
    "reason": "fix review findings (number/hedge/claim)"
@@ -133,6 +172,62 @@
    "date": "2026-12-26",
    "segments": 1,
    "reason": "English changed only in spelling, link addresses or spacing"
+  },
+  {
+   "from_translation_sha256": "5c16059a180d0d034dee14f4694df0138e4f37553c2e72d7a8892aacd5b68069",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    18
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "95eb85c938da",
+  "4c131037410c",
+  "58e3e673d298",
+  "7dd3ca96f2b7",
+  "237399d4d0b0",
+  "698c634b88f2",
+  "3f8362d418b7",
+  "9516c95d43e7",
+  "af02c7c98864",
+  "ab76ac241297",
+  "c22fd774c7ec",
+  "ac6ddae3ceab",
+  "651db0de434b",
+  "bd87327fa960",
+  "1494dcf2e48e",
+  "85b8894266d0",
+  "d62b7da08e69",
+  "fafee3736250",
+  "4db59586754a",
+  "99a4cc9e0ddd",
+  "013359b63eaf",
+  "8c1ca0d2a40d",
+  "b55d49489119"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    18
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 11843,
+   "tokens_out": 1263,
+   "cost_usd": 0.0182,
+   "verdict": "Only after the fixes below. Segment 18 needs to distinguish the services offered more precisely, identify the linked page consistently, and state what the page says about delivery and privacy.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+   ]
   }
  ]
 }

@@ -48,3 +48,36 @@ Only after the fixes below. The chart descriptions need to make clear what was 1
   Proposed fix: As estimativas são médias calculadas sobre os períodos; os intervalos de 95% foram obtidos pelo método percentil do bootstrap, reamostrando os períodos (10.000 reamostragens, semente 19).
 - **F13** (critical, segment 124): “Efeito de magnitude relevante descartado” turns the result label “ruled out” into a broader claim about meaningful effects. The English gives a classification for each test against its stated threshold, and applies that classification only conditionally to the exploration results.  
   Proposed fix: Resultados (confirmação): H1 D1 = 0,0155 (intervalo de 95% −0,0074 a 0,0386), 1,6% mais lento, classificação: “descartado”; H2 D2 = 74 s (18 a 132 s), classificação: “descartado”. Exploração: H1 −0,0080, H2 −48 s; ambos receberiam a classificação “descartado”.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 15, 16, 27, 33, 44, 46, 48, 49, 50, 61, 72, 101, 124, 176, 211, 232] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The description needs to name Bitcoin and preserve both the qualification on the average finding and the uncertainty about small or isolated effects. The chart text also needs to distinguish the pace at which blocks arrived from the times recorded on them.
+
+- **F14** (major, segment 2): “Em 235 períodos de duas semanas, 2009-2026” omits Bitcoin, so the standalone description does not identify whose two-week periods were studied.  
+  Proposed fix: Em 235 períodos de duas semanas do Bitcoin, de 2009 a 2026,
+- **F15** (critical, segment 2): In “não achamos em média desaceleração nem datas tardias que importem,” the relevance qualification can be read as applying only to the second finding, leaving a claim of no slowdown at all. “Datas tardias” also omits that the measurement concerns times recorded on blocks.  
+  Proposed fix: não encontramos, em média, uma desaceleração relevante na chegada dos blocos nem um deslocamento relevante dos horários registrados nos blocos para mais tarde.
+- **F16** (critical, segment 2): “Efeitos pequenos ou isolados são possíveis” states that such effects are possible rather than saying the evidence cannot rule them out.  
+  Proposed fix: Não podemos descartar efeitos pequenos ou isolados.
+- **F17** (major, segment 27): “Os blocos do Bitcoin [...] ficaram 1,4% mais lentos” can be read on its own as saying that individual blocks took longer to process, rather than that blocks arrived at a slower pace.  
+  Proposed fix: Na média dos períodos de duas semanas que testamos, os blocos do Bitcoin (lotes de transações) chegaram 1,4% mais devagar que de costume no dia 14, o mais lento dos 14 dias. A linha tracejada só dá uma noção da escala.
+- **F18** (major, segment 33): “Os blocos do Bitcoin [...] ficaram 1,4% mais lentos” can be read on its own as saying that individual blocks took longer to process, rather than that blocks arrived at a slower pace.  
+  Proposed fix: Na média dos períodos de duas semanas que testamos, os blocos do Bitcoin (lotes de transações) chegaram 1,4% mais devagar que de costume no dia 14, o mais lento dos 14 dias. A linha tracejada só dá uma noção da escala.
+- **F19** (major, segment 48): “Foi datado um pouco tarde” can mean that the act of assigning the date happened late. The chart concerns how late the time recorded on the block was relative to the expected time.  
+  Proposed fix: Nos períodos de duas semanas testados, o horário registrado no último bloco do Bitcoin foi, em média, um pouco mais tarde do que o esperado
+- **F20** (major, segment 49): “Segundos a mais do que o esperado no bloco” sounds like extra elapsed time for the block. The quantity plotted is how many seconds later its recorded time was than expected.  
+  Proposed fix: Atraso médio, em segundos, do horário registrado em relação ao esperado no bloco que encerra cada período de duas semanas, por grupo de anos, nos períodos que testamos
+- **F21** (major, segment 50): “O bloco [...] foi datado mais tarde” can make the values sound like delays in assigning a date, rather than differences between the recorded and expected times.  
+  Proposed fix: Gráfico de barras. O horário registrado no bloco que encerra cada período de duas semanas foi, em média, mais tarde do que o esperado: 35 segundos até 2012, 73 de 2013 a 2017, 32 de 2018 a 2021 e 131 de 2022 a 2026 (anos aproximados). Uma linha tracejada em 600 segundos mostra o que importaria.
+- **F22** (major, segment 61): “O bloco [...] foi datado mais tarde” can make the values sound like delays in assigning a date, rather than differences between the recorded and expected times.  
+  Proposed fix: Gráfico de barras. O horário registrado no bloco que encerra cada período de duas semanas foi, em média, mais tarde do que o esperado: 35 segundos até 2012, 73 de 2013 a 2017, 32 de 2018 a 2021 e 131 de 2022 a 2026 (anos aproximados). Uma linha tracejada em 600 segundos mostra o que importaria.
+- **F23** (major, segment 101): “Medimos os tempos médios dos blocos” reads as a measurement of average intervals between blocks alone. The English refers more broadly to network-wide timing, including shifts in the times recorded on blocks.  
+  Proposed fix: Nos períodos testados, medimos, na média da rede como um todo, o ritmo de chegada dos blocos e o deslocamento dos horários registrados. Não encontramos nenhum deslocamento médio de magnitude relevante.
+- **F24** (critical, segment 124): “Não houve restrição física de acesso aos dados desses períodos” recasts a study-design disclosure as a statement about access restrictions. The disclosure is that the even-period data were not physically set aside, although no even-period results were computed before the freeze.  
+  Proposed fix: nenhum resultado dos períodos pares foi calculado antes do congelamento, mas os dados desses períodos não foram mantidos fisicamente à parte.
+- **F25** (critical, segment 211): “As eras são cortadas nas alturas [...] pelo primeiro bloco de cada período” makes it sound as if the first block sets the cutoffs. The cutoffs are fixed block heights; each period’s first block determines which group it belongs to.  
+  Proposed fix: as eras são delimitadas pelas alturas de bloco 225.000, 500.000 e 700.000; cada período é agrupado pela altura de seu primeiro bloco, de modo que esta era vai do bloco 501.984 ao 701.567
+- **F26** (critical, segment 211): “Indicou uma desaceleração de 5,1%” can be read as evidence that the pace declined by 5.1% over time. The English reports a descriptive comparison: the last day was 5.1% slower on the H1 measure in that subgroup.  
+  Proposed fix: o excesso médio do último dia na metade testada correspondeu, pela medida H1, a um ritmo 5,1% mais lento (49 períodos).

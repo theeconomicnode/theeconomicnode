@@ -52,3 +52,18 @@ Only after the fixes below. The translation needs to distinguish a slowdown from
   Proposed fix: और उसके साथ एक छोटा पद्धति नोट, डेटा और कोड दिया जाता है।
 - **F16** (major, segment 15): “आकार और उदाहरण प्रश्न” does not tell readers that “sizes” refers to the different levels of analysis they can commission; “आकार” on its own can suggest physical size.  
   Proposed fix: <a href="/work-with-us/">विश्लेषण के अलग-अलग स्तर और प्रश्नों के उदाहरण देखें</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 10, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The Hindi should distinguish the time recorded on a block from when it was stamped, preserve the limitation about clock error, remove the repeated fragment, and make clear that the final scope and fee are agreed in writing.
+
+- **F17** (critical, segment 8): “लगभग 74 सेकंड देर से स्टैम्प हुआ” reads as a delay in the act of stamping the block, rather than a difference between the recorded and expected times. It also drops the glossary term “टाइमस्टैम्प”.  
+  Proposed fix: डेटा के जाँचे गए आधे हिस्से में, हर अवधि के आख़िरी ब्लॉक पर दर्ज टाइमस्टैम्प अपेक्षित समय से औसतन लगभग 74 सेकंड आगे था।
+- **F18** (critical, segment 8): “घड़ी की गड़बड़ी” suggests a clock malfunction. The limitation is that the study does not measure how far the clock time was off.  
+  Proposed fix: इससे यह नहीं मापा जाता कि घड़ी का समय सही समय से कितना अलग था।
+- **F19** (major, segment 10): The standalone repetition “खारिज नहीं कर सकता।” has no object and obscures which possibilities the study cannot rule out. There is no second statement in the English.  
+  Proposed fix: Delete the standalone “खारिज नहीं कर सकता।” after “छोटा रहा हो।”
+- **F20** (major, segment 15): “लिखित में तय किए जाते हैं” says the final scope and fee are set in writing but does not say that both parties agree to them.  
+  Proposed fix: अंतिम दायरा और शुल्क लिखित सहमति से तय होते हैं।

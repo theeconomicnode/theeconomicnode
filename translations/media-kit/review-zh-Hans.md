@@ -241,3 +241,42 @@ Only after the fixes below. Several translations obscure what the charts compare
   Proposed fix: 2018 年至 2026 年 12 月 8 日的逐年柱状图。柱高于零，表示按美元计为整额的金额比按比特币计为整额的更常见。2025 年和 2026 年的柱高于零；如果只看价格波动较小的日子，2020 年至 2022 年的柱也高于零。按比特币计，以 0.0001 比特币的整数倍为整额。
 - **F110** (critical, segment 205): “无论是在所有日子还是在平静的日子” can be read as a day-by-day claim. The finding compares two groups: all days pooled and calm days pooled. The finer bitcoin unit reverses the result for the all-days group.  
   Proposed fix: 2025 年，无论把所有日子合在一起看，还是只看价格波动较小的日子，按美元计为整额的小额金额都比按比特币计为整额的多。若改用更小的比特币金额单位，把它的整数倍算作整额，则在所有日子合计时，按比特币计为整额的小额金额更多。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13, 17, 19, 20, 22, 23, 50, 56, 57, 64, 65, 73, 74, 81, 86, 92, 95, 103, 109, 110, 112, 113, 120, 126, 128, 129, 131, 132, 139, 140, 145, 147, 148, 154, 157, 160, 167, 170, 173, 179, 190, 196, 198, 205] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The changed segments need to distinguish coin counts, bitcoin amounts and spending frequencies, and several standalone chart texts need to name what is measured more clearly.
+
+- **F111** (major, segment 19): “手续费费率固定” switches terminology for the same “fixed fee price” used in segment 16. In standalone alt text, “费率” can be read as a percentage of the coin’s value rather than the fee per unit of block space.  
+  Proposed fix: 柱状图比较六种新签名类型。在每单位区块空间的手续费固定的模型中，按签名类型不同，有 46% 至 67% 的币在转移时所需的手续费会等于或超过各自所含的比特币数额。这些币所含的比特币很少。
+- **F112** (major, segment 20): “图中所示比例的币” drops “Bitcoin’s,” leaving the standalone caption without its subject. “手续费费率固定” also leaves unclear what the fixed fee is charged per unit of.  
+  Proposed fix: 在每单位区块空间的手续费固定的情况下，图中所示比例的比特币链上币在转移时所需的手续费会超过各自所含的比特币数额。各柱比较不同的新签名类型。
+- **F113** (major, segment 22): “单一固定手续费费率” does not tell a standalone reader what is held fixed. It can be confused with the three percentages that follow, which are fees as shares of the recorded amount, not fees per unit of block space.  
+  Proposed fix: 七种签名类型的柱状图。在每单位区块空间采用同一固定手续费的模型中，手续费占一笔典型的小额记录金额的比例分别为：目前使用的最新签名类型为 3%，ML-DSA 为 23%，占用区块空间最多的签名类型为 96%。
+- **F114** (major, segment 23): “单一固定手续费费率” can be read as a fixed percentage of the approximately $11 amount. The model holds the fee per unit of block space fixed, and the chart measures the fee as a share of that amount.  
+  Proposed fix: 在每单位区块空间采用同一固定手续费的模型中，图表比较七种签名类型下，一笔标准比特币交易的手续费占典型小额金额（约 11 美元）的比例。
+- **F115** (major, segment 56): “比特币币” is malformed, and “出现指明多个密钥的锁” does not clearly tell a standalone reader that the chart counts coins whose recorded locking condition lists several keys.  
+  Proposed fix: 三个时期各有两根柱。在比特币上单独被花费的币中，记录里可见列出多个密钥的锁定条件的比例，极小额币分别为 5.0%、4.1% 和 0.5%，中等金额的币分别为 21.0%、23.7% 和 11.1%。最后一个时期可能有一些锁定条件未显示在记录中。
+- **F116** (critical, segment 57): “中等大小的币出现的频率是其四倍多” makes the fourfold comparison about how often mid-sized coins appeared, rather than how often their records showed a lock listing several keys.  
+  Proposed fix: 2017 年至 2025 年，在比特币上单独被花费的币中，极小额币的记录很少显示列出多个密钥的锁定条件；中等金额的币显示这类条件的频率是极小额币的四倍多。较新的格式可能会隐藏其中一些锁定条件。
+- **F117** (major, segment 73): “币到账” implies credit to an account, and “比特币的花费” can read as monetary expenditure. The English describes recorded activity on Bitcoin, without establishing that anyone received a payment.  
+  Proposed fix: 一条折线，逐月显示 2015 年至 2026 年的数据。早些年，币在比特币链上出现约一小时后，被花费的情况明显增多。折线随时间下降，到 2026 年，这一增幅只剩下一小部分。虚线标出 2018 年 11 月。
+- **F118** (major, segment 74): “币到账……比特币花费” suggests account credits and expenditure rather than activity recorded on Bitcoin. “把各月分成两个水平” also obscures that the date divides the monthly data into two stretches, each fitted at its own level.  
+  Proposed fix: 在比特币链上，币出现约一小时后被花费的情况曾明显增多；到 2026 年，这一增幅比 2015 年小得多。虚线标出 2018 年 11 月：以这时为界将逐月数据分成前后两段，各用一个水平来拟合，效果最好。
+- **F119** (major, segment 109): “区块……比平常慢” leaves a standalone reader to guess what was slower. The 1.4% refers to how quickly blocks were produced, not how quickly their transactions were processed.  
+  Proposed fix: 在所检验的两周周期中取平均，比特币区块（成批的交易）在第 14 天产生得比平常慢 1.4%，这一天是 14 天中区块产生最慢的一天。虚线只用于帮助判断幅度。
+- **F120** (major, segment 110): “比特币的区块比平常慢” does not identify block production as what slowed, so the standalone caption can be read as a statement about how slowly transactions were processed.  
+  Proposed fix: 在所检验的两周周期的最后一天，比特币产生区块的速度平均比平常慢 1.4%。标在 5% 处的虚线用作幅度参照。
+- **F121** (major, segment 112): “虚线显示什么会有影响” leaves the purpose of the reference line unclear and suggests an unspecified effect. The line shows how large a timestamp difference would matter.  
+  Proposed fix: 600 秒处的虚线标出多大的时间偏差才有实际意义。
+- **F122** (critical, segment 147): “106.8 倍” makes the 2022 peak a multiple of an unspecified benchmark. In this heatmap, it is a spending frequency normalized by the amount of bitcoin held, not a comparison with another size group. “每种币的大小一列” can also be read as referring to different currencies.  
+  Proposed fix: 热力图：2014 年至 2025 年每年一行，另有一行显示 2026 年截至 12 月 8 日的数据；每列对应一档币的金额。颜色越深，表示按所含比特币数额计算，被花费的频率越高。单枚含至少 100 比特币的币在大多数年份颜色最深，2022 年达到峰值，折合每年 106.8 次。
+- **F123** (critical, segment 148): “被花费得较少” and “被花费得较多” can mean that less or more bitcoin was spent. The English reports changes in spending frequency, not in the amount spent.  
+  Proposed fix: 2014 年至 2025 年的 12 年中，有 8 年是单枚含至少 100 比特币的币被花费得最频繁。从 2020 年起，中等金额的币被花费的频率变低；2023–25 年，所考察的最低金额组的币被花费的频率变高。
+- **F124** (critical, segment 157): “10,000 比特币及以上的币占 2020–22 年所花费比特币的一半以上” can be read as a share of all bitcoin spent in those years. The denominator is only the amount spent from coins containing at least 100 bitcoin, and the numerator is an amount of bitcoin, not a count of coins.  
+  Proposed fix: 2020–22 年，单枚含至少 100 比特币的币被花费时涉及的比特币数额，有一半以上来自单枚含至少 10,000 比特币的币。后者平均在创建后不到一天就被花费。
+- **F125** (critical, segment 170): “被花费的份额更小” reads as a smaller fraction of distinct existing bitcoin being moved. The measure compares the amount spent with the amount already in existence and can count the same bitcoin more than once.  
+  Proposed fix: <b>发现。</b>2023–25 年，小额币被花费的频率高于 2013–16 年币龄相同的币，但以当时已存在的比特币数额为基准，花费量较低；原因尚未弄清。
+- **F126** (critical, segment 179): “可能是下降的部分原因” casts older coins as a possible cause of the decline. “May explain part” leaves open whether they simply account for part of the measured decline without causing it.  
+  Proposed fix: 币龄较长的币可能解释部分降幅。

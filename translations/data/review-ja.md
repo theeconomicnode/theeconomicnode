@@ -99,3 +99,50 @@ Only after the fixes below. Six linked study titles lack the required Japanese r
 - Segment 177: The localized heading referred to by “Validation” was not supplied. Verify that 「検証」 matches the actual heading exactly.
 - Segments 218, 220, 222, 224, 226, and 228: The English ends mid-sentence at “adds bt,” and the Japanese is likewise cut off. The proposed fixes address the first sentence only; the final sentence cannot be verified until the complete English is supplied.
 - Segment 200: “Do fee conditions change when they move?” can ask whether fee conditions affect when the coins move or whether fee conditions themselves change at the time of movement. The Japanese takes the first reading; the intended reading cannot be verified from the supplied text.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 9, 10, 11, 12, 13, 19, 21, 25, 27, 31, 33, 35, 39, 41, 45, 47, 49, 53, 55, 65, 68, 69, 71, 72, 73, 95, 96, 97, 127, 129, 130, 150, 153, 154, 155, 156, 166, 178, 180, 182, 184, 185, 187, 188, 189, 190, 204, 210, 211, 213, 214, 215, 216, 230, 240, 253, 266, 267, 268, 281, 283, 285, 287, 289, 291, 295, 297, 299] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The Japanese changes what two studies ask or measure, makes an output-value threshold read as a transaction-value threshold in three places, and omits the study period from one translated title.
+
+- **F43** (major, segment 6): 「Bitcoin Core が自前のコンピューター上で」 leaves it unclear whose computer is used. The English explicitly says the project checks and stores the record on its own computer.  
+  Proposed fix: 数値の出発点は、無料のオープンソースソフトウェアである<a href="https://bitcoincore.org/">Bitcoin Core</a>が、私たち自身のコンピューター上で検証・保存している公開記録です。
+- **F44** (major, segment 9): 「署名は、少額のコインに含まれる量より高くつく」 compares signatures with an unspecified quantity. The standalone title needs to make clear that it compares the cost of using the signatures with the value in a tiny coin.  
+  Proposed fix: [ビットコインで新しい署名を使う費用は、ごく少額のコイン（ビットコインのひとまとまり）に含まれる金額を上回るのでしょうか]
+- **F45** (major, segment 11): 「それぞれ」 can refer to the groups rather than the individual coins being costed, and 「形状」 reads as physical shape rather than a classification of the recorded outputs.  
+  Proposed fix: <strong>測定するもの。</strong> コイン（未使用のトランザクションの出力（アウトプット））を出力の種類と金額帯ごとに分け、コインごとに、入力（インプット）を一つ追加するための固定手数料を当てはめます。記録された出力の金額は、構成パターンと金額帯ごとに集計します。
+- **F46** (major, segment 69): 「古いコインを新しい署名へ移す」 reads as though a signature were the destination of the transfer. The question concerns the one-time cost of moving each coin so that it can be spent using the new signatures.  
+  Proposed fix: 古いコインを、新しい署名で使える出力に移すには、一度限りの費用として、コイン一枚あたりいくらかかるのでしょうか。
+- **F47** (major, segment 71): 「金額の割合」 leaves the denominator unclear in the standalone title. The finding compares the share of total fees assigned to small coins with their share of total coin value, not the fees on each coin with its face value.  
+  Proposed fix: [ビットコインでは、少額のコインに割り当てられる手数料の割合が、少額のコインの金額が全体に占める割合を大きく上回ります]
+- **F48** (major, segment 95): 「複数の鍵を指定するロックを持つことが多い」 asks how often larger coins have locks that name several keys. The English title asks whether their locks name more keys. The frequency question belongs to segment 96.  
+  Proposed fix: [ビットコインでは、金額の大きいコインほど、ロックに指定される鍵の数が多いのでしょうか]
+- **F49** (major, segment 97): 「入力が一つのトランザクションの入力」 can be parsed without the one-input restriction, and the sentence ends before stating what is grouped. The sample consists only of inputs from transactions with exactly one input.  
+  Proposed fix: <strong>測定するもの。</strong> 入力が一つだけのトランザクションを対象に、その入力（コイン一枚の使用）をコインの金額帯と期間ごとに集計します。
+- **F50** (major, segment 127): 「マルチシグのロック」 leaves the standalone question dependent on unexplained jargon, and 「コインの金額ごとのパターン」 does not make clear that the pattern concerns the use of those locks.  
+  Proposed fix: ビットコインで複数の鍵を指定するロックの使われ方に見られる金額別の傾向は、どの程度、取引所や、多くの人のためにコインを預かる他のサービスに由来するのでしょうか。
+- **F51** (major, segment 150): 「個々のマイニングプールが」 has no governing verb, and 「タイムスタンプの時刻」 obscures the distinction between when a pool creates a block and what time it records in the block.  
+  Proposed fix: 二週間ごとのリセットの前後で、個々のマイニングプールがブロックを作るタイミングや、タイムスタンプに設定する時刻には、ネットワーク全体の平均では見えない違いがありますか。
+- **F52** (major, segment 155): 「完全な2,016ブロックの難易度期間」 can attach 「完全な」 to the blocks rather than to the difficulty periods being included.  
+  Proposed fix: 2,016ブロックがすべてそろった難易度期間
+- **F53** (critical, segment 166): 「2,015の間隔」 can mean an interval whose length is 2,015. The numerator is the count of intervals between blocks.  
+  Proposed fix: 一日あたりのブロック数：ブロック間の間隔の数（2,015） ÷ 最初のブロックと最後のブロックのタイムスタンプの差（日数）
+- **F54** (critical, segment 187): The Japanese title omits the study period 「2014–25」. It appears only in the retained English, so the Japanese finding does not carry its own time scope.  
+  Proposed fix: [2014–25年、ビットコインでは金額の大きいコインのほうが頻繁に使われましたが、最近はその差が縮まりました]
+- **F55** (major, segment 188): 「大きなコイン」「小さなコイン」 can be read as physical size. The comparison is between bitcoin coins of different monetary values, and the glossary specifies 「少額のコイン」 for small coins.  
+  Proposed fix: <strong>問い。</strong> ビットコインでは、金額の大きいコインのほうが少額のコインより頻繁に使われましたか。その差は続きましたか。
+- **F56** (critical, segment 189): 「1,000 sats以上のトランザクションの出力」 reads as outputs of transactions worth at least 1,000 sats. The threshold applies to each output's own value.  
+  Proposed fix: 金額が1,000 sats以上の出力（アウトプット）を、satsで表した金額帯（b1 1,000–9,999 … b8 100 BTC以上）ごとに集計します。
+- **F57** (major, segment 210): 「コインに保有される量」 uses a term for holding by people. The question is about how much bitcoin these coins contain in aggregate, not about anyone's holdings.  
+  Proposed fix: 金額が0.001 BTCから1 BTCまでのコインに含まれるビットコインの総量は、なぜ2016年から2025年の間にこれほど増えたのですか。
+- **F58** (critical, segment 213): 「使われるビットコインの量は、以前より増えた」 explicitly asks whether the absolute quantity spent rose. The English title leaves the measure unstated, and the study description measures turnover relative to existing bitcoin.  
+  Proposed fix: [ビットコインは以前より多く使われているのでしょうか。それとも、以前ほど使われていないのでしょうか]
+- **F59** (critical, segment 214): 「使われる量は以前より減っています」 states a decline in the absolute quantity spent. In the context of the turnover measure, the finding is that a smaller share of existing bitcoin is spent. 「その年齢のわりに」 also obscures that age means time since the coin was created.  
+  Proposed fix: <strong>問い。</strong> すでに存在するビットコインのうち、使われる割合は以前より低くなっています。それなのに、なぜ少額のコインは、作られてからの経過期間を考慮しても、より頻繁に使われるのでしょうか。
+- **F60** (critical, segment 215): 「1,000 sats以上のトランザクションの出力」 attaches the eligibility threshold to the transaction rather than to each output present at the start of the quarter.  
+  Proposed fix: 各暦四半期の初めに存在していた、金額が1,000 sats以上の出力（アウトプット）。
+- **F61** (critical, segment 268): 「1,000 sats以上のトランザクションの出力」 can make the threshold read as a minimum transaction value. Both shares are measured among eligible outputs, each worth at least 1,000 sats.  
+  Proposed fix: 金額が1,000 sats以上の出力（アウトプット）（OP_RETURNの出力と、コインベーストランザクションの出力を除く）のうち
+- **F62** (major, segment 299): 「同じ結果になりますか」 can ask whether the test gives exactly the same numerical result. “Tell the same story” asks whether it supports the same substantive conclusion.  
+  Proposed fix: 金額に応じて判定の尺度を変え、ビットコイン建てできりのよい金額かどうかを調べても、同じ結論になりますか。

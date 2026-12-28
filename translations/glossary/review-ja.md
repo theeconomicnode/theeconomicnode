@@ -215,3 +215,90 @@ Only after the fixes below. Several segments change what the measures count or c
   Proposed fix: ビットコインのブロック内のスペースを使うのに、二週間の典型的な手数料率がどれくらいだったかを、低め・中間・高めのいずれかについて示します。
 - **F98** (critical, segment 533): 「ブロックスペース上の境界値」 reads as a boundary at a position in a block. The cutoffs are based on how much block space transactions occupy, so larger transactions receive more weight.  
   Proposed fix: 示しているのは、ブロックスペースに対して提示された手数料率であり、利用者が合計でいくら支払ったかではありません。低い方と高い方の境目は、トランザクションを手数料率の順に並べ、それぞれが占めるブロックスペースの大きさを基準に決めます。そのため、占めるスペースが大きいトランザクションほど重みが大きくなります。
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 28, 30, 43, 45, 100, 102, 105, 106, 108, 110, 115, 116, 118, 120, 127, 128, 136, 146, 148, 156, 158, 164, 177, 186, 188, 193, 194, 196, 198, 204, 207, 208, 212, 222, 228, 243, 249, 257, 261, 262, 266, 273, 274, 276, 284, 296, 305, 312, 313, 314, 321, 323, 326, 327, 329, 331, 333, 335, 357, 373, 393, 394, 396, 398, 402, 404, 419, 421, 428, 442, 452, 468, 471, 472, 474, 485, 486, 488, 502, 517, 527, 529, 533, 542, 544, 550] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.08.
+
+Only after the fixes below. The translated study titles repeatedly omit the study period or specify a different subject from the one indicated by the link. Several glossary entries also change how a measure is calculated, what is counted, or what the evidence can establish.
+
+- **F99** (major, segment 43): 「当サイトの使用に関する研究」 reads as a study of how this website is used, rather than the site's study of coin spending.  
+  Proposed fix: コインの作成時期を割り当てる簡便な方法です。当サイトではコインの使用に関する研究で当初この方法を使い、その後、別の方法に置き換えました。
+- **F100** (critical, segment 102): The Japanese title beginning 「金額の大きい」 omits 「2014–25」, the period of the finding. Keeping the dates in the English link does not supply them in the Japanese title.  
+  Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].
+- **F101** (major, segment 105): 「穏やかな日のチェック」 sounds like a check on days with calm weather or conditions generally, rather than a check restricted to days when Bitcoin's price was steady.  
+  Proposed fix: Replace the heading text before the anchor with 「区分 C1（ビットコインの価格が安定していた日だけで行うチェック）」.
+- **F102** (major, segment 106): 「穏やかな日のチェック」 does not identify the price condition in the link label.  
+  Proposed fix: 区分 C1（ビットコインの価格が安定していた日だけで行うチェック）へのリンク
+- **F103** (major, segment 110): 「穏やかな日」 obscures the price-based restriction used to confirm the crossover year and define the classes.  
+  Proposed fix: Replace 「穏やかな日で確認された」 with 「ビットコインの価格が安定していた日だけで確認された」, 「穏やかな日だけで集計したとき」 with 「価格が安定していた日だけで集計したとき」, and 「穏やかな日では」 in C2 and C3 with 「価格が安定していた日だけで見ると」.
+- **F104** (major, segment 136): 「区分が入れ替わる」 suggests that categories swap places. The English says an individual coin near a cutoff can move from one category to another.  
+  Proposed fix: 日々の終値を使うため、市場の動きが活発な日には、境界に近いコインが別の区分に移ることがあります。
+- **F105** (critical, segment 146): 「きりのよさを 10,000 sats 以上の単位で数えた」 does not clearly state what the threshold applies to. It is the increment used to classify coin amounts as round, not the unit in which the count is reported.  
+  Proposed fix: Replace the first two sentences of the quoted consequence with 「ドルの優位は、ビットコイン建てで 10,000 sats 以上の刻み幅を使い、その整数倍に当たる金額をきりのよい金額として数えた場合に限り、成り立ちます。1,000 sats 刻みで数えた結果は、見出しのそばに示します。」
+- **F106** (critical, segment 148): 「取っておいたデータでの確認」 does not say that the held-out data had not yet been used. That distinction is the reason the result is treated as a check on already explored data, not as held-out confirmation.  
+  Proposed fix: その研究ではデータをすでに探索していたため、研究ページでは、この区分を、まだ使っていないデータを取っておいて行う確認ではなく、すでに探索したデータに対する事前に定めたチェックとして扱います。
+- **F107** (critical, segment 158): 「さらに全年で平均した値で割ります」 explicitly averages the denominator across years before division. The ordinary reading of the English is to compute a ratio for each year and then average those ratios.  
+  Proposed fix: 年ごとに、その年に使い切られたコインの個数を、その金額帯にある未使用コインの日ごとの個数の年平均で割ります。その比率を各年について平均します。
+- **F108** (critical, segment 164): The Japanese title beginning 「金額の大きい」 omits the finding's 2014–25 period.  
+  Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].
+- **F109** (major, segment 177): 「ブロックの追加を遅らせる」 resolves the ambiguous “it” as block addition, whereas the link points to the timing of Bitcoin's mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F110** (major, segment 193): The heading says 「コイン」 without identifying Bitcoin, and 「保有総額」 leaves a reader encountering it alone to guess whose holdings make up the denominator. The denominator is the group's share of all bitcoin.  
+  Proposed fix: Replace the heading text before the anchor with 「ビットコイン：コインの金額帯別に見た、手数料総額に占める割合 ÷ ビットコイン全体の量に占める割合」.
+- **F111** (major, segment 194): The link label repeats the heading's unspecified 「保有総額」 and does not name Bitcoin.  
+  Proposed fix: 「ビットコイン：コインの金額帯別に見た、手数料総額に占める割合 ÷ ビットコイン全体の量に占める割合」へのリンク
+- **F112** (major, segment 222): 「結果として採用する検定」 makes the test itself sound like a result selected for adoption. The English refers to the test that will determine the result.  
+  Proposed fix: 検定の計画です。結果の判定に使う検定を実行する前に、計画を書き留めて固定します。
+- **F113** (major, segment 228): 「ブロックの追加を遅らせる」 resolves “it” as block addition, whereas the link points to the timing of the mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F114** (major, segment 243): 「ブロックの追加を遅らせる」 resolves “it” as block addition, whereas the link points to the timing of the mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F115** (major, segment 257): 「ブロックの追加を遅らせる」 resolves “it” as block addition, whereas the link points to the timing of the mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F116** (major, segment 261): 「ヌル（プラシーボ通貨）」 does not tell a Japanese general reader that these are constructed comparison currencies, not null results or actual currencies.  
+  Proposed fix: Replace the heading text before the anchor with 「為替レートをもとにした比較基準（対照用の架空の通貨）」.
+- **F117** (major, segment 262): The standalone link label 「ヌル（プラシーボ通貨）」 does not identify the constructed comparison currencies.  
+  Proposed fix: 「為替レートをもとにした比較基準（対照用の架空の通貨）」へのリンク
+- **F118** (major, segment 266): 「為替レート連動ヌル」 and 「16 個のヌル」 leave it unclear whether the 16 items are comparison cases or statistical results. The protocol computes the same measure under each comparison case.  
+  Proposed fix: Replace 「16 個の為替レート連動ヌル」 with 「為替レートをもとにした 16 個の比較基準」 and 「16 個のヌルそれぞれでの同じ指標」 with 「16 個の比較基準それぞれで求めた同じ指標」.
+- **F119** (critical, segment 284): The Japanese title beginning 「金額の大きい」 omits the finding's 2014–25 period.  
+  Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].
+- **F120** (major, segment 296): 「ブロックの追加を遅らせる」 resolves “it” as block addition, whereas the link points to the timing of the mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F121** (critical, segment 312): 「単独使用で」 adds a restriction to coins used alone that is not in the English heading. The heading also fails to identify the coins as Bitcoin coins.  
+  Proposed fix: Replace the heading text before the anchor with 「ビットコイン：コインの金額帯ごとに、複数の鍵を指定するロック（マルチシグ）が読み取れた割合」.
+- **F122** (critical, segment 313): The link label repeats the unsupported 「単独使用で」 restriction and omits Bitcoin.  
+  Proposed fix: 「ビットコイン：コインの金額帯ごとに、複数の鍵を指定するロック（マルチシグ）が読み取れた割合」へのリンク
+- **F123** (critical, segment 321): 「その影響が最も大きかった」 asserts that 2023–2025 had the greatest effect. The elliptical “most in 2023 to 2025” does not specify that comparison and may instead refer to a majority of multisig spends.  
+  Proposed fix: Clarify what “most” modifies before publication. If it means most multisig spends in those years were hidden, use 「Taproot では、マルチシグで使われても、そのことが見えない場合があります。2023 年から 2025 年には、マルチシグでの使用の大半が見えませんでした。」 If the period is being singled out without a majority claim, use 「Taproot によってマルチシグでの使用が見えなくなることがあり、特に 2023 年から 2025 年に当てはまりました。」
+- **F124** (major, segment 323): 「金額の大きいコインでは」 drops Bitcoin from the Japanese study title, so the question does not identify which coins it covers when read on its own.  
+  Proposed fix: Replace the bracketed translation with [ビットコインでは、金額の大きいコインほど、ロックに指定されている鍵の本数が多いのでしょうか].
+- **F125** (major, segment 326): The expanded heading refers to 「コイン」 without naming Bitcoin. A reader can mistake this for a measure of coins from the currency named in 「ある通貨」.  
+  Proposed fix: Replace the heading text before the anchor with 「ビットコイン：ある通貨で切りのよい金額に近いコインの割合（偶然分を差し引いた値）」.
+- **F126** (major, segment 327): The link label leaves it unclear that the units being counted are Bitcoin coins, while the currency is the one used to value them.  
+  Proposed fix: 「ビットコイン：ある通貨で切りのよい金額に近いコインの割合（偶然分を差し引いた値）」へのリンク
+- **F127** (major, segment 393): 「入力として加える手数料」 can be read as a fee added as an input. The coin is added as the input; the fee is the cost of doing so. The heading also does not name Bitcoin.  
+  Proposed fix: Replace the heading text before the anchor with 「ビットコイン：トランザクションに入力として加えるための手数料が、そのコインの金額を上回るコインの割合」.
+- **F128** (major, segment 394): 「加えるコストがコインの持つ価値を上回る」 does not say what the coin is being added to, uses 「持つ」 for what the coin contains, and does not match the heading it labels.  
+  Proposed fix: 「ビットコイン：トランザクションに入力として加えるための手数料が、そのコインの金額を上回るコインの割合」へのリンク
+- **F129** (critical, segment 398): 「各コインは一つの固定手数料率で評価します」 allows a different fixed rate for each coin. The calculation applies the same fixed fee rate to all coins in each comparison, as made explicit in segment 396.  
+  Proposed fix: あるブロック時点の未使用出力の集合から数え、各計算ではすべてのコインに同じ固定手数料率を適用します。
+- **F130** (critical, segment 398): 「それらのコインが持つビットコイン全体に対する割合」 can make the bitcoin in those coins sound like the denominator. Those coins supply the numerator; all bitcoin supplies the denominator.  
+  Proposed fix: あわせて、そのようなコインに含まれるビットコインの量が、ビットコイン全体の量に占める割合も示します。
+- **F131** (critical, segment 398): 「新たにその線を超える」 can be read as coin value rising above the fee, or as a strict inequality. The measure counts coins whose value newly falls at or below the added fee.  
+  Proposed fix: また、すべてのコインを Taproot として評価した場合、または各コインをそれぞれの現在の種類で評価した場合と比べ、新たにコインの金額が追加手数料以下になるコインの割合も示します。
+- **F132** (critical, segment 419): 「作成から六・七ブロック後」 adds an exact two-block window and equates it with the confirmation count. The English heading gives neither that window nor that conversion.  
+  Proposed fix: Replace the heading text before the anchor with 「ビットコイン：承認が六回に達する前後のコイン使用の集中」.
+- **F133** (critical, segment 442): The Japanese title beginning 「金額の大きい」 omits the finding's 2014–25 period.  
+  Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].
+- **F134** (major, segment 468): 「ブロックの追加を遅らせる」 resolves “it” as block addition, whereas the link points to the timing of the mining-difficulty adjustment.  
+  Proposed fix: Replace the bracketed translation with [ビットコインのマイナーが協力すれば、採掘の難易度が調整される時期を遅らせることは可能でした。実際にそうしたのでしょうか。].
+- **F135** (major, segment 474): 「大きさにかかわらず」 leaves “size” open to a physical or data-size reading. The contrast with the value-weighted rate is that the amount of bitcoin in a coin does not affect its weight in this count.  
+  Proposed fix: 各コインに含まれるビットコインの量にかかわらず、どのコインも同じ重みで一つと数えます。
+- **F136** (major, segment 517): 「貯蓄、使用、価格設定」 uses the glossary's term for observed coin movement in a list of human economic behaviors. Here “spending” is a behavior the ledger may shed light on, not the movement being measured.  
+  Proposed fix: 「台帳上のコイン、金額、タイミングから、人々の貯蓄やお金の使い方、価格設定について何が分かるか。」
+- **F137** (major, segment 517): 「中央の権威なしに」 can read as an absence of prestige or legitimacy at the center. “Without a central authority” means no central body directs the system.  
+  Proposed fix: 「中央で統制する機関がなくても生まれる秩序。」
+- **F138** (critical, segment 550): The Japanese title beginning 「金額の大きい」 omits the finding's 2014–25 period.  
+  Proposed fix: Replace the bracketed translation with [2014–25 年、ビットコインでは金額の大きいコインのほうが使用率が高かったものの、最近はその差が縮まりました].

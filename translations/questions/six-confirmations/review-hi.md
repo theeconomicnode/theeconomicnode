@@ -45,3 +45,22 @@ Only after the fixes below. The standalone description needs to make clear what 
   Proposed fix: हम सार्वजनिक Bitcoin ब्लॉकचेन के डेटा का विश्लेषण करते हैं, हर विश्लेषण में एक ही प्रश्न पर।
 - **F13** (major, segment 15): “आकार” reads as physical size and does not tell the reader that the link lists commissioned analyses of different scopes.  
   Proposed fix: <a href="/work-with-us/">विश्लेषण के अलग-अलग दायरे और प्रश्नों के उदाहरण देखें</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description needs a clear comparison and a plain explanation of what was counted, the body needs to identify 2022–2025 as the later observation period, and the offer needs to preserve the study scope and the requirement for written agreement.
+
+- **F14** (critical, segment 2): “आने के लगभग एक घंटे (छह से सात ब्लॉक) बाद ठीक पहले या बाद से ज़्यादा” leaves it unclear what “ठीक पहले या बाद” refers to. The comparison is with coins spent at times immediately before or after the roughly one-hour mark, not before or after arrival.  
+  Proposed fix: Replace “2015 से 2018 में, आने के लगभग एक घंटे (छह से सात ब्लॉक) बाद ठीक पहले या बाद से ज़्यादा” with “2015 से 2018 के दौरान, आने के लगभग एक घंटे (छह से सात ब्लॉक) बाद, उससे ठीक पहले या ठीक बाद की तुलना में, ज़्यादा”.
+- **F15** (major, segment 2): In the standalone description, “बिटकॉइन सिक्के खर्च हुए” can be read as whole bitcoins used for payments. The study counted separate pieces of bitcoin that moved on the blockchain, whether or not a payment occurred.  
+  Proposed fix: बिटकॉइन के सिक्के (बिटकॉइन के अलग-अलग टुकड़े) खर्च हुए (यानी ब्लॉकचेन पर आगे भेजे गए, ज़रूरी नहीं कि उनसे भुगतान किया गया हो)
+- **F16** (major, segment 8): “सिक्के खर्च हुए” can read as a count of coins used for purchases. The body needs the glossary distinction between movement and payment.  
+  Proposed fix: सिक्के खर्च हुए (यानी ब्लॉकचेन पर आगे भेजे गए, ज़रूरी नहीं कि उनसे भुगतान किया गया हो)
+- **F17** (critical, segment 8): “2022 से 2025 तक” can make 2025 sound like a deadline for the decline. The English identifies 2022–2025 as the later observation period, in which most of the earlier excess was already gone.  
+  Proposed fix: 2022 से 2025 की अवधि में उस बढ़त का अधिकांश हिस्सा खत्म हो चुका था।
+- **F18** (major, segment 14): “एक प्रश्न को … जाँचता है” reads as testing the question itself, rather than defining the offer as an analysis of one question using one stated method. “पद्धति पर एक छोटा नोट” also replaces the fixed name of the deliverable, “पद्धति नोट”.  
+  Proposed fix: केंद्रित विश्लेषण में एक प्रश्न लिया जाता है और उसे परखने के लिए इस्तेमाल की जाने वाली एक पद्धति बताई जाती है। इसके साथ एक छोटा पद्धति नोट, डेटा और कोड दिया जाता है।
+- **F19** (major, segment 15): “अंतिम दायरा और शुल्क लिखित में तय किए जाते हैं” says the scope and fee are set in writing but does not make clear that both sides agree to them.  
+  Proposed fix: अंतिम दायरे और शुल्क पर लिखित रूप से सहमति होती है।

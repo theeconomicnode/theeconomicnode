@@ -49,3 +49,28 @@ Only after the fixes below. Both chart descriptions need to make clear what was 
   Proposed fix: Blöcke (Bündel von Bitcoin-Zahlungen) kamen am Ende jedes Zweiwochenzeitraums etwas langsamer. An Tag 14 kamen sie im Mittel 1,4 % langsamer als üblich und damit am langsamsten von allen 14 Tagen. Die gestrichelte Linie dient nur zur Veranschaulichung der Größenordnung.
 - **F14** (major, segment 106): “Beim Zurücksetzen” suggests something was reset to a previous or default state and does not identify the scheduled difficulty adjustment. “Schwierigkeitsperioden” also departs from “Schwierigkeitszeitraum,” the term used for the same interval in segment 165.  
   Proposed fix: dieselben Blöcke mit denselben zweiwöchigen Schwierigkeitszeiträumen; hier wurde geprüft, ob bei der Schwierigkeitsanpassung die Blöcke langsamer kamen und ob sich die Zeitstempel verschoben.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 15, 16, 24, 27, 33, 44, 46, 48, 49, 50, 61, 72, 106, 124, 176, 211, 231, 232, 269, 276, 287] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The search description drops Bitcoin and changes how the findings and their limitation are stated. Several chart texts also obscure what was measured or what it was compared with.
+
+- **F15** (major, segment 2): “In 235 Zwei-Wochen-Zeiträumen” drops “of Bitcoin’s.” The description no longer names its subject when read on its own.  
+  Proposed fix: In 235 Zweiwochenzeiträumen von Bitcoin (2009–2026)
+- **F16** (critical, segment 2): In “weder relevante Verlangsamung noch späte Blockzeiten,” “relevante” qualifies only the slowdown. The second half can be read as saying there was no lateness at all. “Blockzeiten” can also mean the intervals between blocks rather than the times recorded on them.  
+  Proposed fix: fanden wir im Mittel weder eine Verlangsamung noch eine Verschiebung der Zeitstempel von Blöcken hin zu späteren Zeiten in einem Ausmaß, das ins Gewicht fiele.
+- **F17** (critical, segment 2): “Kleine oder einzelne Effekte sind möglich” asserts that such effects are possible rather than preserving the limitation that the study cannot rule them out.  
+  Proposed fix: Kleine oder vereinzelte Effekte lassen sich nicht ausschließen.
+- **F18** (major, segment 27): “liefen Bitcoins Blöcke” makes it sound as though the blocks themselves ran, rather than arrived more slowly. The dangling “dem langsamsten der 14 Tage” also obscures that day 14 was the slowest day.  
+  Proposed fix: In den von uns getesteten Zweiwochenzeiträumen kamen die Bitcoin-Blöcke (Bündel von Transaktionen) an Tag 14 im Mittel um 1,4 % langsamer als üblich. Das war der langsamste der 14 Tage. Die gestrichelte Linie dient nur zur Einordnung der Größenordnung.
+- **F19** (major, segment 33): “liefen Bitcoins Blöcke” makes it sound as though the blocks themselves ran, rather than arrived more slowly. The dangling “dem langsamsten der 14 Tage” also obscures that day 14 was the slowest day.  
+  Proposed fix: In den von uns getesteten Zweiwochenzeiträumen kamen die Bitcoin-Blöcke (Bündel von Transaktionen) an Tag 14 im Mittel um 1,4 % langsamer als üblich. Das war der langsamste der 14 Tage. Die gestrichelte Linie dient nur zur Einordnung der Größenordnung.
+- **F20** (critical, segment 48): “etwas zu spät datiert” implies that the timestamps were later than they should have been. The finding is that they were slightly later than expected on average, not that they violated a timing requirement.  
+  Proposed fix: In den getesteten Zweiwochenzeiträumen war der jeweils letzte Block von Bitcoin im Mittel etwas später datiert als erwartet
+- **F21** (major, segment 124): “keine gemessene Uhränderung” sounds like a change to a clock itself and obscures the distinction between the proxy and a direct measurement of a change in clock time.  
+  Proposed fix: S ist ein indirektes Maß in Sekunden, keine direkte Messung einer Änderung der Uhrzeit:
+- **F22** (critical, segment 231): “spätere Zeitstempel blieben jeweils weit unter dem … Wert” compares the timestamps themselves with a threshold. It is the size of the shift toward later recorded times that fell short, and each of the two measures had its own threshold.  
+  Proposed fix: Bitcoin: Verlangsamung und Verschiebung der Zeitstempel hin zu späteren Zeiten blieben jeweils weit unter der dafür festgelegten Schwelle
+- **F23** (major, segment 276): “Gerade durch alle vierzehn Tage” and “die Gerade, die diesen Punkt einschließt” can make readers think the line passes through the plotted points. The line is fitted using all fourteen daily values, including the final point; that distinction explains why the line absorbs part of the last day’s rise.  
+  Proposed fix: At both occurrences, replace “Gerade durch alle vierzehn Tage” with “an die Werte aller vierzehn Tage angepasste Gerade,” inflected for the sentence. Replace “auch wenn die Gerade, die diesen Punkt einschließt, einen Teil des Anstiegs aufnimmt” with “auch wenn dieser Punkt in die Anpassung der Geraden eingeht und die Gerade dadurch einen Teil des Anstiegs aufnimmt.”

@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "zh-Hans",
- "translation_sha256": "1e9a0240846256ea12fd2f172447ab1ae0039841c81a0f3467b5cd505f22a59a",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "9631dd1751d37c440d4ba04e8ead42ff7800155f381a3bbab1d88119e842b1a0",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -138,6 +138,30 @@
    "problem": "“针对比特币公开区块链” makes the blockchain itself sound like the subject of every commissioned analysis. The English identifies it as the source used to investigate each question.",
    "fix": "我们使用比特币公开区块链上的数据开展分析，每项分析只研究一个问题。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 2,
+   "problem": "Read on its own, “大额币被花费” can sound like large denominations were used to make purchases. The description does not explain that a 币 is a separate piece of bitcoin and that 被花费 counts transfers, not necessarily payments.",
+   "fix": "十二年间，按相同的比特币数额比较，单枚含有至少 100 比特币的币（即一份独立的比特币）被花费（即被转移，不一定是支付）的频率，约为检验中单枚金额最小的那组币的 39 倍。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“一份等待被花费的比特币” can mean an unspecified portion of bitcoin. It leaves out the distinction that a coin is one separate piece, which the same definition in segment 6 preserves with “一份独立的比特币”.",
+   "fix": "这里的币是等待被花费（即被转移，不一定是支付）的一份独立的比特币。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“每次只回答一个问题” says each analysis answers a question. “One-question analyses” limits the scope to one question without promising that the analysis will answer it.",
+   "fix": "我们用比特币公开区块链的数据做分析，每次只研究一个问题。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -216,17 +240,30 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "1e9a0240846256ea12fd2f172447ab1ae0039841c81a0f3467b5cd505f22a59a",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    2,
+    8,
+    14
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -258,6 +295,24 @@
     "F13",
     "F14",
     "F15"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    14
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12281,
+   "tokens_out": 1598,
+   "cost_usd": 0.0203,
+   "verdict": "Only after the fixes below. The standalone description needs to distinguish transfers from payments, the repeated definition of a coin needs to identify it as a separate piece of bitcoin, and the service description should not imply that every analysis yields an answer.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18"
    ]
   }
  ]

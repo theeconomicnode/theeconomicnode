@@ -1,8 +1,8 @@
 {
  "page": "/questions/big-coins-move-faster/",
  "lang": "hi",
- "translation_sha256": "1524a18cd308e25f975e22fb1274eba2468d48d79fd4139ab0cac61eaac68787",
- "source_sha256": "2ef49ae827d52bfda5cc2bdd1d4f79a84e088302f54971de9dce0772ef0ec006",
+ "translation_sha256": "f7786d8147224566104b74f79d69f4dad9e2500be7bf952382ff7a302d734d5f",
+ "source_sha256": "f82399e93a0f574f119af659fb9307986e72dd9ef688cf94da470bcf37a7fb43",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -124,6 +124,38 @@
    "problem": "The bracketed Hindi title omits “In 2014–25,” the period to which the finding applies. The date after the title is the publication date, not the study period.",
    "fix": "यह उत्तर <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, पर हाल में यह अंतर कम हुआ] (14 दिसंबर 2026) पर आधारित है।",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "In the standalone description, “खर्च हुए” can be read as payments rather than recorded movements. “बराबर मात्रा के लिए” does not say that the comparison uses equal total amounts of bitcoin, and “39 गुना ज़्यादा बार” leaves the ratio less explicit than “39 times as often.”",
+   "fix": "बारह वर्षों में, बिटकॉइन की बराबर कुल मात्रा की तुलना करने पर, 100 बिटकॉइन या उससे ज़्यादा वाले सिक्कों (बिटकॉइन के अलग-अलग टुकड़ों) के खर्च होने की दर जाँचे गए सबसे छोटे सिक्कों की दर की लगभग 39 गुनी थी। यहाँ खर्च होने का मतलब है चेन (ब्लॉकचेन) पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“जो खर्च होने का इंतज़ार करता है” makes the coin sound like it actively waits, and “खर्च हुए” lacks the required explanation that a move need not be a payment. “उतने ही बिटकॉइन के लिए” leaves the basis of the comparison unclear, and “39 गुना ज़्यादा बार” does not express the ratio as directly as the English.",
+   "fix": "यहाँ सिक्का बिटकॉइन का एक अलग टुकड़ा है जो अभी खर्च नहीं हुआ है। खर्च होने का मतलब है चेन (ब्लॉकचेन) पर आगे भेजा जाना, ज़रूरी नहीं कि भुगतान हो। बारह वर्षों में, बिटकॉइन की बराबर कुल मात्रा की तुलना करने पर, बड़े सिक्कों (100 बिटकॉइन या ज़्यादा) के खर्च होने की दर जाँचे गए सबसे छोटे सिक्कों की दर की लगभग 39 गुनी थी।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“बड़े सिक्के तेज़ चले” can sound as if transactions carrying larger coins traveled faster, rather than that larger coins were moved sooner.",
+   "fix": "फिर भी बड़े सिक्के छोटे सिक्कों से जल्दी खर्च हुए।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "The bracketed Hindi title omits “In 2014–25.” The dates remain in the English link text, but the Hindi title does not give the study period or anchor “हाल में” to its later years.",
+   "fix": "[2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, लेकिन इस अवधि के अंतिम वर्षों में अंतर कम था]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -188,17 +220,31 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "1524a18cd308e25f975e22fb1274eba2468d48d79fd4139ab0cac61eaac68787",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    2,
+    8,
+    15,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "44e33a190102",
-  "61a3407bf872",
+  "b60d708508d0",
   "07674c4c87b2",
   "ebaad0ace6cc",
   "32117a3da997",
   "1da8b349f3de",
   "e82f698f67e5",
-  "0301748d946d",
+  "80be1357d6d9",
   "4ef529c93f7d",
   "5b202f0e1f86",
   "645a29a2ee0b",
@@ -231,6 +277,26 @@
     "F11",
     "F12",
     "F13"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12402,
+   "tokens_out": 2933,
+   "cost_usd": 0.0271,
+   "verdict": "Only after the fixes below. The description and study summary need to distinguish coins being moved from payments and make the equal-amount comparison explicit. The translated study title also needs its date range.",
+   "findings": [
+    "F14",
+    "F15",
+    "F16",
+    "F17"
    ]
   }
  ]

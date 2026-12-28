@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "vi",
- "translation_sha256": "51cd09409e4764e9868c50c1d920f6246a6023125930371c248739b07f28c0f0",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "010c838d32ca4fa4486ccc159898ef36b8cdd445dce7603fe27cff3a40f1cf3c",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -291,6 +291,62 @@
    "problem": "“Mọi người sẽ làm gì” shifts from any individual’s hypothetical response to what people generally will do. “Phí sẽ phản ứng ra sao” likewise leaves the fee response in the future rather than tying it to the hypothetical change.",
    "fix": "<b>Điều nghiên cứu không cho thấy:</b> ai sở hữu các coin, hay nếu Bitcoin áp dụng loại chữ ký mới thì bất kỳ ai sẽ làm gì hoặc phí sẽ thay đổi ra sao.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F36",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Không hiện rõ trong dữ liệu” suggests that some locks are visible but unclear. “Some may be hidden” allows for locks that the data do not reveal at all.",
+   "fix": "Replace “có thể có những cơ chế khóa như vậy không hiện rõ trong dữ liệu” with “dữ liệu có thể không cho thấy một số cơ chế khóa như vậy”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F37",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“Không phải là thước đo tài sản” says coin size cannot serve as a measure of wealth; the English says that the size of a single coin is not the same as anyone’s wealth. “Mức độ an toàn của nó” also leaves out the past reference in “how safe it was.”",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> Lượng bitcoin trong một coin không đồng nghĩa với tổng tài sản của bất kỳ ai, và không thể dùng cơ chế khóa để đo xem coin đó đã an toàn đến mức nào.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“Một giờ sau khi đến” leaves the reader to guess where the bitcoin arrived and can suggest receipt by a person. The preceding changed segment uses “xuất hiện trên Bitcoin” for the same event.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Bitcoin có từng được chi tiêu với tần suất cao bất thường vào thời điểm một giờ sau khi xuất hiện trên Bitcoin không, và hiện tượng đó có kéo dài không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 59,
+   "problem": "“Tỷ trọng của chúng trong toàn bộ bitcoin” makes the headline explicitly about a share of the entire bitcoin supply. The English compares the coins’ share of fees with their share of value without specifying the entire supply.",
+   "fix": "Replace only the bracketed translation with “[Trên Bitcoin, tỷ trọng phí gán cho các coin chứa ít bitcoin cao hơn nhiều so với tỷ trọng của nhóm này tính theo lượng bitcoin]”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "critical",
+   "segment": 60,
+   "problem": "“Trong toàn bộ bitcoin” makes the denominator for the 60-to-140-times comparison the entire bitcoin supply. The source refers to the group’s share of bitcoin held and does not specify the entire supply.",
+   "fix": "Trên Bitcoin, trong năm năm được kiểm tra thuộc giai đoạn 2018–25, tỷ trọng phí gán cho các coin dưới 0,01 bitcoin gấp khoảng 60 đến 140 lần tỷ trọng của nhóm này tính theo lượng bitcoin chứa trong các coin.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "major",
+   "segment": 61,
+   "problem": "“Trong toàn bộ bitcoin” turns the question about whether the coins bear more than their share of fees into a test explicitly benchmarked against the entire bitcoin supply.",
+   "fix": "<b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Trên Bitcoin, tỷ trọng phí gán cho các coin dưới 0,01 bitcoin có lớn hơn tỷ trọng của nhóm này tính theo lượng bitcoin không?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 66,
+   "problem": "“Nếu Bitcoin áp dụng loại chữ ký mới” narrows the behavioral and fee limitations to network-wide adoption, which the English does not stipulate. “Phí sẽ thay đổi ra sao” also suggests that fees would necessarily change, rather than leaving their response open.",
+   "fix": "<b>Điều nghiên cứu không cho thấy:</b> ai sở hữu các coin; trong tình huống giả định đó, nghiên cứu cũng không cho thấy người ta sẽ làm gì hay mức phí sẽ phản ứng ra sao.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -428,6 +484,30 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "51cd09409e4764e9868c50c1d920f6246a6023125930371c248739b07f28c0f0",
+   "date": "2026-12-28",
+   "segments": 14,
+   "delta": [
+    29,
+    32,
+    33,
+    34,
+    35,
+    50,
+    56,
+    57,
+    59,
+    60,
+    61,
+    64,
+    65,
+    66
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -487,7 +567,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -574,6 +654,39 @@
     "F33",
     "F34",
     "F35"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    29,
+    32,
+    33,
+    34,
+    35,
+    50,
+    56,
+    57,
+    59,
+    60,
+    61,
+    64,
+    65,
+    66
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14216,
+   "tokens_out": 6300,
+   "cost_usd": 0.0457,
+   "verdict": "Only after the fixes below. The changed segments blur several study limitations, specify a broader comparison base than the English does, and leave one research question unclear in Vietnamese.",
+   "findings": [
+    "F36",
+    "F37",
+    "F38",
+    "F39",
+    "F40",
+    "F41",
+    "F42"
    ]
   }
  ]

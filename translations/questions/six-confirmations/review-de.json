@@ -1,8 +1,8 @@
 {
  "page": "/questions/six-confirmations/",
  "lang": "de",
- "translation_sha256": "c329f8f08535bd3ac91b38de0dc0cf30b02408786b411cb33a9099459718a315",
- "source_sha256": "87dbfaae76c651fe7c87069f8e76188e9bf80a49f3b4911fdecea2ce7dcb8965",
+ "translation_sha256": "82fda66da56870dabef60ae399ea5bc0676122935b41ce1e9e32915383394521",
+ "source_sha256": "1cc568135c606465e07d91377707a6fe4f3a6ecd4a91b8e3218b652cf27a2759",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -120,6 +120,70 @@
    "problem": "“Größen” on its own does not tell German readers what varies in size: the scope of the analysis offered.",
    "fix": "<a href=\"/work-with-us/\">Leistungsumfänge und Beispielfragen ansehen</a>",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“nach einer Stunde (sechs bis sieben Blöcke)” drops both “about” and “after arriving.” It gives an exact hour without saying when the clock starts.",
+   "fix": "Replace “nach einer Stunde (sechs bis sieben Blöcke)” with “etwa eine Stunde (sechs bis sieben Blöcke) nach ihrem Eingang auf der Bitcoin-Blockchain”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“Jahre später war das meiste weg” can mean that most of the coins were gone. The English says that most of the excess over the counts just before and after the one-hour mark was gone.",
+   "fix": "Jahre später war der größte Teil dieses Unterschieds verschwunden.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “Bitcoin-Coins ausgegeben” lacks the required glosses. A reader could take the count to mean whole bitcoins and “ausgegeben” to mean purchases.",
+   "fix": "Replace “Bitcoin-Coins ausgegeben” with “Bitcoin-Coins (einzelne Stücke Bitcoin) ausgegeben (weiterbewegt, nicht unbedingt als Zahlung)”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“das meiste dieses Mehr” obscures what had largely disappeared: the difference between the coin count around one hour and the counts just before and after.",
+   "fix": "Im Zeitraum 2022 bis 2025 war der größte Teil dieses Unterschieds bereits verschwunden.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“mit einer anderen Aufteilung der Daten” suggests dividing the same data into different groups. “A different cut of the data” also allows testing a different selection of the data.",
+   "fix": "Möchten Sie das für einen anderen Zeitraum oder anhand eines anders abgegrenzten Datenausschnitts prüfen lassen?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 15,
+   "problem": "“2 bis 3 Werktage” can include Saturdays in German and thus changes how readers may count the stated business-day turnaround.",
+   "fix": "Replace “2 bis 3 Werktage” with “2 bis 3 Geschäftstage”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Umfang und endgültige Gebühr” marks only the fee as final. The English says the final scope as well as the final fee is agreed in writing.",
+   "fix": "Der endgültige Umfang und die endgültige Gebühr werden schriftlich vereinbart.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“Umfang der Angebote” suggests what the offer covers in general, rather than the different sizes of commissioned work available.",
+   "fix": "<a href=\"/work-with-us/\">Angebotsstufen und Beispielfragen ansehen</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -171,17 +235,32 @@
    ],
    "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
    "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "c329f8f08535bd3ac91b38de0dc0cf30b02408786b411cb33a9099459718a315",
+   "date": "2026-12-28",
+   "segments": 5,
+   "delta": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
   "27c033062ae7",
-  "a5dbaeee794a",
+  "272abc845b7e",
   "07674c4c87b2",
   "831a0d1022af",
   "6a2108f56d92",
   "1da8b349f3de",
   "e82f698f67e5",
-  "9442d6fd3d44",
+  "959d5678517c",
   "4ef529c93f7d",
   "08fedda0e84e",
   "645a29a2ee0b",
@@ -214,6 +293,31 @@
     "F10",
     "F11",
     "F12"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12301,
+   "tokens_out": 3003,
+   "cost_usd": 0.0273,
+   "verdict": "Only after the fixes below. The description needs to restore the approximate timing and its starting point, and make clear that it was the excess count—not the coins—that mostly disappeared. The offer text also needs to preserve what can be tested, how the turnaround is measured, and what is agreed in writing.",
+   "findings": [
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20"
    ]
   }
  ]

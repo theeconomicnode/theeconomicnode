@@ -245,3 +245,72 @@ Publish only after the fixes below. The Turkish changes several eligibility rule
 
 - The cited studies’ Turkish pages were not provided, so the proposed bracketed titles could not be checked against the titles used on those pages.
 - In segment 239, “most in 2023–25” could mean that Taproot hid most multisig spends in that period, or that its masking effect was most pronounced then. The supplied text does not resolve which claim is intended.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [6, 19, 20, 23, 33, 34, 44, 45, 53, 54, 55, 56, 64, 65, 70, 72, 73, 80, 142, 143, 147, 153, 154, 157, 158, 159, 164, 165, 181, 184, 185, 188, 192, 196, 201, 217, 221, 222, 230, 231, 232, 233, 234, 239, 261, 272, 278, 279] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Only after the fixes below. The Turkish text drops the study period from several cited titles, obscures some measurement units and denominators, and changes the scope or strength of several claims.
+
+- **F117** (major, segment 19): “Yoksa her şey dolar mı?” leaves the pricing comparison implicit in a way that reads as “is everything dollars?” in Turkish. The question is whether everything is priced in dollars.  
+  Proposed fix: [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlandırılıyor?]
+- **F118** (major, segment 20): “Yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.  
+  Proposed fix: [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlandırılıyor?]
+- **F119** (major, segment 33): “Yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.  
+  Proposed fix: [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlandırılıyor?]
+- **F120** (major, segment 34): “Yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.  
+  Proposed fix: [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlandırılıyor?]
+- **F121** (major, segment 44): “Yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.  
+  Proposed fix: [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlandırılıyor?]
+- **F122** (major, segment 45): “Yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.  
+  Proposed fix: [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlandırılıyor?]
+- **F123** (major, segment 53): “İşlemlerin tamamı” reads as “all transactions.” “Whole transactions” identifies the unit being classified: each transaction as a whole.  
+  Proposed fix: size-class-transaction-usd (her işlem bir bütün olarak)
+- **F124** (major, segment 54): “Yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.  
+  Proposed fix: [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlandırılıyor?]
+- **F125** (major, segment 55): “İşlemlerin tamamına değil” can mean that the bands are not applied to all transactions. The contrast is between classifying an individual output and classifying a transaction as a whole.  
+  Proposed fix: size-class-transaction-usd ile aynı dolar cinsinden tutar aralıkları kullanılır; ancak her işlem bir bütün olarak değil, her çıktı ayrı ayrı sınıflandırılır.
+- **F126** (major, segment 56): “Yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.  
+  Proposed fix: [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlandırılıyor?]
+- **F127** (major, segment 65): “İşlemlerin tamamına uygulanır” suggests that the bands are applied to all transactions. The English says that each transaction is classified as a whole rather than output by output.  
+  Proposed fix: size-class-output-usd ile aynı dolar cinsinden tutar aralıkları kullanılır; ancak çıktılar ayrı ayrı değil, her işlem bir bütün olarak sınıflandırılır.
+- **F128** (major, segment 70): “Kraken XBTUSD günlük çubuğu” does not clearly identify the daily price record that determines whether a UTC day is covered.  
+  Proposed fix: <b>Kapsam:</b> Kraken XBTUSD için günlük fiyat özeti bulunan UTC günleri (6 Ekim 2013'ten 8 Aralık 2026'ya); diğer günler sınıflandırılmaz.
+- **F129** (major, segment 72): “Yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.  
+  Proposed fix: [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlandırılıyor?]
+- **F130** (major, segment 73): “Yoksa her şey dolar mı?” does not clearly ask whether everything is priced in dollars.  
+  Proposed fix: [Bitcoin cinsinden fiyatlandırılan bir şey var mı, yoksa her şey dolar cinsinden mi fiyatlandırılıyor?]
+- **F131** (major, segment 80): “Tam dolara kırpma” does not make clear that the fractional part is discarded, rather than rounded to the nearest dollar.  
+  Proposed fix: dolar tutarlarının kesirli kısmını atmak oranı biraz yükseltir.
+- **F132** (critical, segment 142): The Turkish title in brackets omits “In 2014–25,” leaving the finding and its recent narrowing without the study period.  
+  Proposed fix: [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak dönemin sonlarına doğru fark azaldı]
+- **F133** (critical, segment 143): The Turkish title in brackets omits “In 2014–25,” leaving the finding and its recent narrowing without the study period.  
+  Proposed fix: [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak dönemin sonlarına doğru fark azaldı]
+- **F134** (major, segment 147): “Yılda harcanan çıktılar” names the outputs but not the count used as the numerator. The string of modifiers in “yıllık ortalama günlük ... sayısının ortalaması” also obscures which average is calculated first.  
+  Proposed fix: <b>Formül:</b> (yılda harcanan çıktı sayısı) ÷ ilgili tutar aralığındaki harcanmamış çıktılar için her yıl ayrı ayrı hesaplanan günlük ortalama çıktı sayılarının ortalaması
+- **F135** (critical, segment 153): The Turkish title in brackets omits “In 2014–25,” leaving the finding and its recent narrowing without the study period.  
+  Proposed fix: [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak dönemin sonlarına doğru fark azaldı]
+- **F136** (critical, segment 154): The Turkish title in brackets omits “In 2014–25,” leaving the finding and its recent narrowing without the study period.  
+  Proposed fix: [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak dönemin sonlarına doğru fark azaldı]
+- **F137** (critical, segment 157): In “her çıktı eşit ağırlıklı, günde 144 bloğa bölünür,” the nearest subject of “bölünür” is each output. The calculation divides the equally weighted mean block-height difference by a rate of 144 blocks per day.  
+  Proposed fix: Bir dönemde harcanan her çıktı için, çıktının harcandığı bloğun yüksekliğinden oluşturulduğu bloğun yüksekliği çıkarılır. Her çıktıya eşit ağırlık verilerek hesaplanan bu farkların ortalaması, 144 blok/gün değerine bölünür.
+- **F138** (critical, segment 164): The Turkish title in brackets omits “In 2014–25,” leaving the finding and its recent narrowing without the study period.  
+  Proposed fix: [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak dönemin sonlarına doğru fark azaldı]
+- **F139** (critical, segment 165): The Turkish title in brackets omits “In 2014–25,” leaving the finding and its recent narrowing without the study period.  
+  Proposed fix: [2014–25 döneminde yüksek tutarlı bitcoin coin'leri daha sık harcandı, ancak dönemin sonlarına doğru fark azaldı]
+- **F140** (major, segment 181): “Daha fazla sayılır” can read as counting a large transaction multiple times. The English says that it carries more weight in the percentile calculation.  
+  Proposed fix: yüzdelik dilimler blok ağırlığı üzerinden hesaplanır, bu yüzden büyük bir işlem küçük bir işleme göre hesaplamada daha fazla ağırlık taşır.
+- **F141** (critical, segment 217): “Dolar fazlalığı” sounds like a surplus of dollars rather than an excess share of amounts that are round in dollars. “Puan” leaves the unit unclear, and “günlerle ve ... günleriyle” obscures that 2.54 and 2.53 refer to two separate restrictions, in that order.  
+  Proposed fix: 10.000 $ altındaki tutarların dolar cinsinden yuvarlak olma payının beklenenin ne kadar üzerinde olduğu, yalnızca hafta içi günler veya yalnızca yayımlanmış kur verisi bulunan günler alındığında daha düşüktür: tüm günlerde 2,72 yüzde puan olan fark, bu iki durumda sırasıyla 2,54 ve 2,53 yüzde puandır. Her iki durumda da üç testin de geçme ölçütü karşılanır.
+- **F142** (major, segment 233): “Ortaya çıkan çoklu imza payı” can sound like an emerging share of signatures. The measure is the share of spent coins whose multisignature condition is revealed. The heading also says “coin” without naming bitcoin.  
+  Proposed fix: Bitcoin coin'lerinin tutarına göre, harcanan coin'ler içinde çoklu imza koşulu açığa çıkanların payı
+- **F143** (critical, segment 234): “Harcamaların payı” can be read as a share of expenditure or of money spent. The unit is a share by count of spends, not by value.  
+  Proposed fix: <code>revealed-multisig-share-by-coin-size</code> · sürüm 1, 22 Aralık 2026 · harcanan coin'lerin sayısı üzerinden pay
+- **F144** (critical, segment 239): “En çok 2023–25'te” makes “most” a comparison between periods: “most often in 2023–25.” The likely reading is that the limitation can affect a majority of multisig spends within 2023–25. “Çoklu imza harcamaları” also risks suggesting purchases rather than coins moved under a multisignature condition.  
+  Proposed fix: Taproot, harcanan coin'lerin çoklu imza koşuluna bağlı olduğunu gizleyebilir (2023–25'te çoklu imza koşuluyla harcanan coin'lerin çoğunda);
+- **F145** (major, segment 272): “Girdi boyutları doğrudan sayıldı” can mean that the sizes themselves were counted. The English says that the input sizes were used as they were.  
+  Proposed fix: girdi boyutları hesaplamada olduğu gibi kullanıldı (Değişiklik 1)
+- **F146** (critical, segment 278): “Fazlaya mı mal olur?” leaves the hypothetical condition unstated, making this read as a general question about costs. “Değerinden” also leaves open whether the comparison is to a fiat valuation rather than to the bitcoin contained in the coins.  
+  Proposed fix: [Yeni Bitcoin imzaları kullanılsaydı, maliyetleri çok küçük tutarlı coin'lerde bulunan bitcoin miktarını aşar mıydı?]
+- **F147** (critical, segment 279): “Fazlaya mı mal olur?” leaves the hypothetical condition unstated. “Değerinden” does not identify the bitcoin contained in the coins as the amount being compared with the cost.  
+  Proposed fix: [Yeni Bitcoin imzaları kullanılsaydı, maliyetleri çok küçük tutarlı coin'lerde bulunan bitcoin miktarını aşar mıydı?]

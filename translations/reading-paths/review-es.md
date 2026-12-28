@@ -94,3 +94,18 @@ Only after the fixes below. The translation overstates the role of rewards and r
   Proposed fix: ¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?
 - **F37** (major, segment 73): “Efectos menores que el tamaño que decidimos de antemano que importaría” leaves it unclear what “tamaño” refers to. The threshold is the magnitude of an effect judged meaningful in advance.  
   Proposed fix: Tampoco puede descartar efectos de una magnitud inferior a la que fijamos de antemano como relevante.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 33, 35, 50, 51, 56, 57, 58, 59, 60, 61, 64, 67, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Publish as a labelled translation only after the fixes below. The most consequential changes concern what the study counted in segment 33 and the strength of the claim in segment 67.
+
+- **F38** (critical, segment 33): “Un bloqueo con varias claves” does not preserve the measured feature: the visible lock explicitly named several keys, rather than merely involving them. “Gastadas por separado” also leaves unclear that each coin was spent without other coins in the same transaction.  
+  Proposed fix: En 2017–25, entre las monedas de bitcoin gastadas sin otras monedas en la misma transacción, las de tamaño medio mostraron un bloqueo que nombra varias claves con una frecuencia que superó el cuádruple de la observada en las diminutas; algunos de esos bloqueos pueden estar ocultos.
+- **F39** (major, segment 35): “Su condición de gasto” switches away from “bloqueo,” obscuring that the safety limitation concerns the same feature the study measured.  
+  Proposed fix: Replace “su condición de gasto” with “su bloqueo”.
+- **F40** (major, segment 59): In the standalone title, “monedas pequeñas” does not identify them as pieces of bitcoin, and “valor total” leaves the comparison unclear: it is with the share of the total bitcoin those coins contained.  
+  Proposed fix: Keep the linked English title unchanged and replace the bracketed translation with “[A las monedas pequeñas de bitcoin se les asignó una proporción de las comisiones mucho mayor que la proporción del total de bitcoin que contenían]”.
+- **F41** (critical, segment 67): “Determinan” asks whether rewards and rules determine the outcome, which is stronger than “shape.” It also differs from segment 15, which translates the identical English question as “influyen”.  
+  Proposed fix: ¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?

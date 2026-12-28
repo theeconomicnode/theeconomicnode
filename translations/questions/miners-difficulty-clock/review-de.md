@@ -43,3 +43,22 @@ Only after the fixes below. The description must unambiguously identify the 235 
   Proposed fix: Der endgültige Leistungsumfang und die endgültige Gebühr werden schriftlich vereinbart.
 - **F12** (major, segment 15): “Größen” does not tell readers that the link shows the available scopes of commissioned analyses.  
   Proposed fix: <a href="/work-with-us/">Angebotene Leistungsumfänge und Beispielfragen ansehen</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The German leaves the period count and the clock-error limitation open to misreading, narrows the kind of data selection offered, and changes details of the turnaround and written agreement.
+
+- **F13** (critical, segment 8): “Über 235 Perioden” can be read as “more than 235 periods.” The English says the network-wide average covered exactly 235 periods.  
+  Proposed fix: Im netzweiten Durchschnitt der 235 Perioden zeigte sich keine Verlangsamung, die ins Gewicht fiele.
+- **F14** (major, segment 8): “Das misst keinen Uhrenfehler” can sound like a statement that no clock malfunction was detected. The English states a limitation: the analysis does not measure how accurate the clocks were.  
+  Proposed fix: Damit wird nicht gemessen, wie genau die Uhren gingen.
+- **F15** (major, segment 13): “mit einer anderen Aufteilung der Daten” suggests dividing the data into groups differently. “A different cut of the data” also allows testing a different selection without repartitioning the data.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder anhand eines anderen Datenausschnitts prüfen lassen?
+- **F16** (critical, segment 15): “2 bis 3 Werktage” can count Saturdays in German, changing the unit of the quoted turnaround from business days.  
+  Proposed fix: 2 bis 3 Geschäftstage
+- **F17** (major, segment 15): “Umfang und endgültige Gebühr” applies “endgültige” only to the fee and loses the explicit qualification that the scope agreed in writing is final.  
+  Proposed fix: Der endgültige Umfang und die Gebühr werden schriftlich vereinbart.
+- **F18** (major, segment 15): “Umfang der Angebote” refers generally to what the offers cover. “See the sizes” directs readers to the different sizes of commissioned analysis they can choose from.  
+  Proposed fix: <a href="/work-with-us/">Angebotsstufen und Beispielfragen ansehen</a>

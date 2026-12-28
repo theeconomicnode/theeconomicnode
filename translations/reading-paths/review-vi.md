@@ -89,3 +89,24 @@ Only after the fixes below. Several passages change what was measured, what the 
   Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Nếu dùng loại chữ ký mới trên Bitcoin, phí để đưa một coin chứa ít bitcoin vào giao dịch có cao hơn lượng bitcoin trong coin đó không?
 - **F35** (critical, segment 66): “Mọi người sẽ làm gì” shifts from any individual’s hypothetical response to what people generally will do. “Phí sẽ phản ứng ra sao” likewise leaves the fee response in the future rather than tying it to the hypothetical change.  
   Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> ai sở hữu các coin, hay nếu Bitcoin áp dụng loại chữ ký mới thì bất kỳ ai sẽ làm gì hoặc phí sẽ thay đổi ra sao.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [29, 32, 33, 34, 35, 50, 56, 57, 59, 60, 61, 64, 65, 66] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. The changed segments blur several study limitations, specify a broader comparison base than the English does, and leave one research question unclear in Vietnamese.
+
+- **F36** (critical, segment 33): “Không hiện rõ trong dữ liệu” suggests that some locks are visible but unclear. “Some may be hidden” allows for locks that the data do not reveal at all.  
+  Proposed fix: Replace “có thể có những cơ chế khóa như vậy không hiện rõ trong dữ liệu” with “dữ liệu có thể không cho thấy một số cơ chế khóa như vậy”.
+- **F37** (critical, segment 35): “Không phải là thước đo tài sản” says coin size cannot serve as a measure of wealth; the English says that the size of a single coin is not the same as anyone’s wealth. “Mức độ an toàn của nó” also leaves out the past reference in “how safe it was.”  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> Lượng bitcoin trong một coin không đồng nghĩa với tổng tài sản của bất kỳ ai, và không thể dùng cơ chế khóa để đo xem coin đó đã an toàn đến mức nào.
+- **F38** (major, segment 57): “Một giờ sau khi đến” leaves the reader to guess where the bitcoin arrived and can suggest receipt by a person. The preceding changed segment uses “xuất hiện trên Bitcoin” for the same event.  
+  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Bitcoin có từng được chi tiêu với tần suất cao bất thường vào thời điểm một giờ sau khi xuất hiện trên Bitcoin không, và hiện tượng đó có kéo dài không?
+- **F39** (major, segment 59): “Tỷ trọng của chúng trong toàn bộ bitcoin” makes the headline explicitly about a share of the entire bitcoin supply. The English compares the coins’ share of fees with their share of value without specifying the entire supply.  
+  Proposed fix: Replace only the bracketed translation with “[Trên Bitcoin, tỷ trọng phí gán cho các coin chứa ít bitcoin cao hơn nhiều so với tỷ trọng của nhóm này tính theo lượng bitcoin]”.
+- **F40** (critical, segment 60): “Trong toàn bộ bitcoin” makes the denominator for the 60-to-140-times comparison the entire bitcoin supply. The source refers to the group’s share of bitcoin held and does not specify the entire supply.  
+  Proposed fix: Trên Bitcoin, trong năm năm được kiểm tra thuộc giai đoạn 2018–25, tỷ trọng phí gán cho các coin dưới 0,01 bitcoin gấp khoảng 60 đến 140 lần tỷ trọng của nhóm này tính theo lượng bitcoin chứa trong các coin.
+- **F41** (major, segment 61): “Trong toàn bộ bitcoin” turns the question about whether the coins bear more than their share of fees into a test explicitly benchmarked against the entire bitcoin supply.  
+  Proposed fix: <b>Vì sao nghiên cứu này nằm trong lộ trình:</b> Nghiên cứu kiểm tra câu hỏi này: Trên Bitcoin, tỷ trọng phí gán cho các coin dưới 0,01 bitcoin có lớn hơn tỷ trọng của nhóm này tính theo lượng bitcoin không?
+- **F42** (critical, segment 66): “Nếu Bitcoin áp dụng loại chữ ký mới” narrows the behavioral and fee limitations to network-wide adoption, which the English does not stipulate. “Phí sẽ thay đổi ra sao” also suggests that fees would necessarily change, rather than leaving their response open.  
+  Proposed fix: <b>Điều nghiên cứu không cho thấy:</b> ai sở hữu các coin; trong tình huống giả định đó, nghiên cứu cũng không cho thấy người ta sẽ làm gì hay mức phí sẽ phản ứng ra sao.

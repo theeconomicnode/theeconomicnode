@@ -68,3 +68,16 @@ Only after the fixes below. Several changed segments obscure what was measured o
   Proposed fix: In einem Modell mit einem einzigen festen Gebührensatz würden mit der neuen Signatur, die am wenigsten Platz im Block benötigt, bei fast der Hälfte der Bitcoin-Coins die Gebühren den jeweiligen Bitcoin-Betrag übersteigen. Alle betroffenen Coins sind sehr klein.
 - **F23** (critical, segment 67): “Bestimmen” asks whether rewards and rules determine what happens, a stronger claim than the influence conveyed by “shape.”  
   Proposed fix: Beeinflussen Belohnungen und Regeln, was im Bitcoin-Netzwerk geschieht?
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 33, 42, 50, 56, 57, 59, 60, 61, 63, 64, 67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The German should preserve the timing of the decline, make clear that the signature cost is compared with the amount in each coin, and avoid implying that rewards and rules determine what happens on Bitcoin.
+
+- **F24** (critical, segment 56): “2025 war” places the observation in 2025, but “by 2025” marks the point by which the excess had already shrunk.  
+  Proposed fix: Bis 2025 war von diesem Überschuss nur noch ein kleiner Teil übrig.
+- **F25** (major, segment 63): “der Bitcoin-Betrag in winzigen Coins” can read as the combined amount in all tiny coins. The question compares the cost with the amount in each coin.  
+  Proposed fix: [Würden neue Bitcoin-Signaturen mehr kosten als der Betrag in einem einzelnen winzigen Bitcoin-Coin?]
+- **F26** (critical, segment 67): “Bestimmen” implies that rewards and rules determine what happens, which is stronger than “shape.” The identical English question in segment 15 uses the faithful “Beeinflussen.”  
+  Proposed fix: Beeinflussen Belohnungen und Regeln, was im Bitcoin-Netzwerk geschieht?

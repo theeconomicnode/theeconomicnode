@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "ja",
- "translation_sha256": "c0f1160d8434c59bde6a859d8b2cf1db0e7a18ae401e3841581cbaa4227f4cc2",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "497cde3c1ffef3a9582329f1bc5f7067d3bf334b295ec964485b3ce145acca71",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -335,6 +335,78 @@
    "problem": "「毎週月曜日に…短いメールをお送りします」gives the day but does not preserve the explicit promise of one email each Monday.",
    "fix": "毎週月曜日に、その週の新しいビットコイン研究をまとめた短いメールを一通お送りします。ワンクリックで配信を停止できます。アドレスを販売することはありません。",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F42",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "「2013〜16年のコイン」 can mean coins created in 2013–16. The English uses 2013–16 as the period in which spending was observed, comparing coins at the same age.",
+   "fix": "ビットコインでは、コインが作られてからの経過時間をそろえて比べると、2023–25年の少額のコインは、2013–16年に観察されたコインより頻繁に使われました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F43",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "「使われた分は減りました」 can read as a decline in the absolute amount spent. The comparison is with the stock of bitcoin that already existed.",
+   "fix": "一方、すでに存在していたビットコインのうち、使われた割合は低くなりました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F44",
+   "severity": "major",
+   "segment": 32,
+   "problem": "In the standalone title, 「より多くの鍵を指定するロック」 does not make clear that the lock sets the conditions for using the coin. A reader should not have to know Bitcoin's locking terminology to understand the question.",
+   "fix": "［ビットコインでは、金額の大きいコインのほうが、使うための条件に記されている鍵の数が多いのでしょうか］",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F45",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "「出現頻度の差」 gives an undirected gap. The English compares the excess at round figures over nearby figures, not just how far apart the frequencies were.",
+   "fix": "同じ範囲で比べると、切りのよい額の出現頻度がそのすぐ前後の額を上回る度合いは、ユーロ、円、ポンド、人民元では米ドルの場合よりはるかに小さかったです。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F46",
+   "severity": "major",
+   "segment": 49,
+   "problem": "「ビットコインにトランザクションのまとまりが追加される」 reads as though batches are added to the currency. The standalone summary needs to make clear that Bitcoin records transactions in batches and that the pace of recording is what varied.",
+   "fix": "2016年から2024年にかけて、ビットコインでトランザクションがひとまとまりずつ記録されるペースが遅かったときは、手数料が高い傾向にありました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F47",
+   "severity": "major",
+   "segment": 56,
+   "problem": "「ビットコインの記録に現れてから約一時間後に使われた」 puts the arrival on Bitcoin's record but leaves the later use unspecified. The English also locates the measured spending on Bitcoin.",
+   "fix": "2015年からの四年間、ビットコインでは、記録に現れてから約一時間後に使われた（記録上で移動した）コインの数が予想を上回りました。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F48",
+   "severity": "major",
+   "segment": 57,
+   "problem": "「届いてから」 can imply receipt by a person, and 「いつになく」 can suggest a comparison with other calendar periods. The question is whether spending at the one-hour mark after bitcoin appeared in the record was unusually frequent, and whether that pattern persisted.",
+   "fix": "<b>このパスに入っている理由：</b>次の問いを検証しています。ビットコインでは、記録に現れてから一時間後に使われる頻度が通常より高かったのでしょうか。その傾向は続いたのでしょうか。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F49",
+   "severity": "critical",
+   "segment": 64,
+   "problem": "「コインの半数近く」 omits what the fraction is of: Bitcoin's coins, not an unspecified set of coins.",
+   "fix": "ビットコインの全コインのうち半数近くで、手数料がコイン自体の金額を上回ることになります。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F50",
+   "severity": "critical",
+   "segment": 73,
+   "problem": "「マイナー一人」 narrows the limitation to an individual person. The English does not rule out a single miner acting independently, whether that miner is a person or an organization.",
+   "fix": "<b>示していないこと：</b>単独のマイナーがほかと協調せずに行動した可能性も、マイナーの一グループがほかと協調せずに行動した可能性も排除できません。また、意味があるとあらかじめ定めた大きさより小さい影響も、除外できません。",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -487,6 +559,32 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "c0f1160d8434c59bde6a859d8b2cf1db0e7a18ae401e3841581cbaa4227f4cc2",
+   "date": "2026-12-28",
+   "segments": 16,
+   "delta": [
+    21,
+    29,
+    32,
+    34,
+    35,
+    42,
+    49,
+    50,
+    51,
+    56,
+    57,
+    59,
+    61,
+    64,
+    66,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -546,7 +644,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -635,6 +733,43 @@
     "F39",
     "F40",
     "F41"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    21,
+    29,
+    32,
+    34,
+    35,
+    42,
+    49,
+    50,
+    51,
+    56,
+    57,
+    59,
+    61,
+    64,
+    66,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 14755,
+   "tokens_out": 5731,
+   "cost_usd": 0.0434,
+   "verdict": "Only after the fixes below. The changed segments need corrections to the comparison periods, the scope of the on-chain measurements, and the wording of two findings and a limitation.",
+   "findings": [
+    "F42",
+    "F43",
+    "F44",
+    "F45",
+    "F46",
+    "F47",
+    "F48",
+    "F49",
+    "F50"
    ]
   }
  ]

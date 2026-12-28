@@ -90,3 +90,26 @@ Only after the fixes below. The translation needs to preserve the difference bet
   Proposed fix: 보상과 규칙은 비트코인에서 일어나는 일에 영향을 미칠까요?
 - **F34** (major, segment 85): “주소” can mean a mailing address or a Bitcoin address. The newsletter’s disclosure concerns email addresses.  
   Proposed fix: 이메일 주소를 판매하는 일은 절대 없습니다.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 29, 33, 34, 35, 42, 49, 51, 56, 57, 58, 59, 60, 61, 64, 66, 67] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to clarify the comparison periods and the starting point for the one-hour measurement, preserve the direction of the currency comparison, and keep the limitations and research questions at the same strength as the English.
+
+- **F35** (critical, segment 29): “2013~16년에 생성 후 같은 시간이 지난 코인” can read as coins created in 2013–16. That is the earlier comparison period for spending frequency, not a restriction on when the coins were created.  
+  Proposed fix: 2023–25년에 작은 비트코인 코인(비트코인의 개별 조각)이 지출된 빈도는 2013–16년 당시 생성 후 경과 시간이 같았던 코인의 지출 빈도보다 높았습니다.
+- **F36** (critical, segment 42): “주변 금액과의 빈도 차이가 훨씬 작았습니다” says the frequency difference was smaller without specifying its direction. The English compares how much more often round amounts appeared than nearby amounts.  
+  Proposed fix: 유로, 엔, 파운드, 위안으로 환산했을 때는 딱 떨어지는 금액이 주변 금액보다 더 자주 나타나는 정도가 훨씬 작았습니다.
+- **F37** (major, segment 51): “채굴자가 한 명도” uses a counter for individual people and can read as limiting the caveat to individual miners. The English does not rule out withholding by either individuals or groups.  
+  Proposed fix: 채굴자가 블록 공간을 일부러 비워 두는 일이 전혀 없음을 보여 줄 수는 없습니다.
+- **F38** (critical, segment 56): “기록에 처음 나타난 지” adds a first-ever appearance condition and can make the one-hour interval sound as if it starts at original issuance. The English times it from the coin’s arrival.  
+  Proposed fix: 2015년부터 네 해 동안 비트코인 기록에 들어온 지 약 한 시간 뒤에 지출된 코인의 수는 예상보다 많았습니다.
+- **F39** (major, segment 57): “비트코인은 도착하고” reads like a literal delivery to a recipient. The question concerns an arrival in the Bitcoin record, not whether somebody received a payment.  
+  Proposed fix: <b>이 경로에 있는 이유:</b> 다음 질문을 검증합니다. 비트코인은 기록에 들어온 지 한 시간 뒤에 유난히 자주 지출되었을까요? 그리고 그 현상은 계속되었을까요?
+- **F40** (critical, segment 58): “기다린 적이 있는지” and “더 짧게 기다리는지를” say the finding cannot determine whether either proposition is true. The English specifically says the finding cannot show that anyone did wait an hour or that anyone now waits less.  
+  Proposed fix: <b>보여 주지 않는 것:</b> 비트코인의 기록에는 사람이 아니라 코인이 나타나므로, 이 발견으로는 누군가 한 시간을 기다린 적이 있다거나 사람들이 지금은 더 짧게 기다린다는 것을 보여 줄 수 없습니다.
+- **F41** (critical, segment 66): “새 서명을 쓴다면” limits the behavior caveat to what people would do after assuming they use the new signature. The English does not make that assumption; the model cannot show what anyone would do, including whether they would use it.  
+  Proposed fix: <b>보여 주지 않는 것:</b> 사람들이 어떻게 행동할지, 코인의 소유자가 누구인지, 또는 수수료가 어떻게 달라질지는 보여 주지 않습니다.
+- **F42** (major, segment 67): “좌우하는가” asks whether rewards and rules determine what happens, which is stronger than asking whether they shape it. This is the same English question as in segment 15.  
+  Proposed fix: 보상과 규칙은 비트코인에서 일어나는 일에 영향을 미칠까요?

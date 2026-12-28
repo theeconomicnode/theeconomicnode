@@ -1,8 +1,8 @@
 {
  "page": "/glossary/",
  "lang": "zh-Hans",
- "translation_sha256": "b778bd9e61db9c9368b732bf492733eec94b6a9f198ede784d884be39a2c1010",
- "source_sha256": "f1f2ebb2cd4baafb973b3b557e7691e00a8920ebd1c73b36ff131b0d0d40f8c0",
+ "translation_sha256": "697981715284edf81dd030c0c8bf66ee3858d9b6a7990806395785ce11dbe36a",
+ "source_sha256": "443f740c2ce88122dbe2c4b154c557ed13e11165f30bc0458457764c1ebdadec",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -697,6 +697,182 @@
    "problem": "“这些年间” drops the 2014–25 period, and “大额的币” does not identify Bitcoin in the Chinese title.",
    "fix": "Replace the bracketed translation with “[2014–25 年间，比特币中金额较大的币更常被花费（即在链上转移），但近来差距缩小了]”.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F86",
+   "severity": "major",
+   "segment": 102,
+   "problem": "“在此期间” leaves the Chinese title without a time period of its own. The English title names 2014–25.",
+   "fix": "[2014–25 年间，比特币中金额较大的币更常被花费（即在链上转移），但近来差距缩小了]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F87",
+   "severity": "major",
+   "segment": 110,
+   "problem": "“方案修订稿” makes the amendment sound like a draft. The quoted rule also says “在平静日得到确认”, which can sound like the confirmation happened on those days rather than that it used the “价格平稳日” data defined immediately afterward.",
+   "fix": "将“出自方案修订稿”改为“出自方案修订”，将引文改为“可以说明交叉年份，并注明该年份已用价格平稳日的数据确认”。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F88",
+   "severity": "major",
+   "segment": 164,
+   "problem": "“这些年间” omits 2014–25, “大额的币” does not identify Bitcoin, and “被花费得更多” can mean a larger amount was spent rather than that larger coins were spent more often.",
+   "fix": "[2014–25 年间，比特币中金额较大的币更常被花费，但近来差距缩小了]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F89",
+   "severity": "major",
+   "segment": 198,
+   "problem": "“以……除以……” makes the order of division harder to parse. After “全部比特币存量”, the bare “存量” can also be read as saying that only the total, not the amount in the specified group, is measured at each block and averaged.",
+   "fix": "对每个日历年：用该年交易手续费中分摊给金额低于 0.01 比特币的币的比例，除以这些币所含比特币占全部比特币存量的比例。每笔交易的手续费在该交易花费的各枚币之间，按各枚币所含的比特币数额分摊。每个区块结束时统计该组币所含的比特币数额和全部比特币存量，再分别取全年平均值。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F90",
+   "severity": "critical",
+   "segment": 224,
+   "problem": "“留下方案的时间戳，以表明” omits that the public record contains proof tied to the plan, and describes showing prior existence as a purpose rather than what that evidence establishes.",
+   "fix": "在可能的情况下，我们还会在比特币的公开记录中留下该方案的存在证明（即时间戳），表明方案最迟在所标日期已经存在。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F91",
+   "severity": "critical",
+   "segment": 228,
+   "problem": "“可能会联手” suggests miners might do it, rather than saying they could do it. “让它变慢” also leaves the Chinese title unclear about what would slow.",
+   "fix": "[比特币矿工当时可以联手放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F92",
+   "severity": "critical",
+   "segment": 243,
+   "problem": "“可能会联手让它变慢” turns past capability into possible behavior and leaves what would slow unclear.",
+   "fix": "[比特币矿工当时可以联手放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F93",
+   "severity": "critical",
+   "segment": 257,
+   "problem": "“可能会联手让它变慢” turns past capability into possible behavior and leaves what would slow unclear.",
+   "fix": "[比特币矿工当时可以联手放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F94",
+   "severity": "major",
+   "segment": 264,
+   "problem": "“按完全相同的幅度涨跌” can imply equal absolute changes. The comparison uses a scaled copy of the real exchange rate, so the changes match in proportion, not necessarily in absolute size.",
+   "fix": "每一种虚构货币都与对应的真实货币同步涨跌，涨跌比例完全相同。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F95",
+   "severity": "major",
+   "segment": 284,
+   "problem": "“这些年间，大额的币被花费得更多” drops the dates and Bitcoin from the translated title, and can be read as a claim about the amount spent rather than how often the coins were spent.",
+   "fix": "[2014–25 年间，比特币中金额较大的币更常被花费，但近来差距缩小了]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F96",
+   "severity": "critical",
+   "segment": 296,
+   "problem": "“可能会联手让它变慢” turns past capability into possible behavior and leaves what would slow unclear.",
+   "fix": "[比特币矿工当时可以联手放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F97",
+   "severity": "major",
+   "segment": 312,
+   "problem": "“按币的大小划分的多重签名揭示份额” does not clearly say what the share is of; it can read as the share of multisignature locks that are revealed. “币的大小” also leaves the grouping variable unclear, and the heading does not name Bitcoin.",
+   "fix": "Replace only the heading before the anchor with: 比特币：各金额档中，花费时显露多重签名锁定条件的币占已花费币的比例",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F98",
+   "severity": "major",
+   "segment": 313,
+   "problem": "“链接到‘按币所含比特币数额分组：显露多重签名锁定条件的花费占比’” does not reproduce the visible heading it names. The accessible link label should identify the same heading.",
+   "fix": "链接到“比特币：各金额档中，花费时显露多重签名锁定条件的币占已花费币的比例”",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F99",
+   "severity": "critical",
+   "segment": 321,
+   "problem": "“2023 至 2025 年间最为明显” says the hiding was most apparent then, rather than preserving the source’s qualification about where most of the hiding falls. “某个持有者的持仓” also makes the limitation sound specific to an individual’s market position.",
+   "fix": "Taproot 可以隐藏多重签名花费，这主要涉及 2023 至 2025 年间的花费。一枚币不等于一笔持有量，而且只能看到已被花费的币。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F100",
+   "severity": "critical",
+   "segment": 331,
+   "problem": "“1、2、2.5 或 5 × 10ⁿ 个单位” can be read as applying the multiplier only to 5. The wording “币，减去……数量，再除以……币” also leaves the units of the calculation implicit: both the numerator and denominator use coin counts.",
+   "fix": "针对某种货币，按币的金额分组：按当日价格换算，统计金额与整额［（1、2、2.5 或 5）× 10ⁿ 个货币单位］相差不超过 1% 的币的枚数，减去预计由偶然因素产生的枚数，再除以符合条件的币的总枚数。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F101",
+   "severity": "major",
+   "segment": 396,
+   "problem": "“加入一个该类型输入所需手续费” drops the reference to adding the input to a transaction, which locates the measured cost.",
+   "fix": "将“币值不高于加入一个该类型输入所需手续费”改为“所含比特币数额不高于向一笔交易加入一个该类型的输入所需的手续费”。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F102",
+   "severity": "critical",
+   "segment": 398,
+   "problem": "“每枚币都按同一固定手续费率定价” and “把所有币都按 Taproot 或各自当前类型定价” make it sound as though the fee rate and signature type determine the coins’ value. They determine the input cost. “新越过这条线” also leaves the direction of the comparison unclear.",
+   "fix": "对每种签名类型和手续费率，按某一区块的未花费输出集合统计：币所含的比特币数额不高于向一笔交易加入一个该类型输入所需手续费的币的占比。这笔手续费等于手续费率乘以输入的虚拟大小；每枚币的输入成本都按同一固定手续费率计算。另统计这些币所含的比特币占全部比特币的比例，以及相对于两种基准分别新满足上述条件的币的占比：一种基准按 Taproot 计算所有币的输入成本，另一种按各枚币当前的类型计算。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F103",
+   "severity": "critical",
+   "segment": 424,
+   "problem": "“花费次数” can be read as a count of spending events or transactions. The measure counts individual coins spent at each age; one transaction can spend several coins.",
+   "fix": "对每一年或每个月，先统计创建后相隔六个或七个区块时被花费的币的枚数，减去根据相隔五个和八个区块时被花费的币的枚数推算出的预期枚数；再减去在相隔 4、9、10 和 11 个区块时用同样方法测得的超额。这些对照间隔是预期不会出现集中花费的间隔。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F104",
+   "severity": "major",
+   "segment": 442,
+   "problem": "“这些年间，大额的币被花费得更多” drops the dates and Bitcoin from the translated title, and can be read as a claim about the amount spent rather than how often the coins were spent.",
+   "fix": "[2014–25 年间，比特币中金额较大的币更常被花费，但近来差距缩小了]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F105",
+   "severity": "critical",
+   "segment": 468,
+   "problem": "“可能会联手让它变慢” turns past capability into possible behavior and leaves what would slow unclear.",
+   "fix": "[比特币矿工当时可以联手放慢出块速度。他们这么做了吗？]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F106",
+   "severity": "major",
+   "segment": 533,
+   "problem": "“低费率和高费率的分界点” can be read as one boundary dividing low from high rates. The source refers to separate cutoffs at the low and high ends, both weighted by block space.",
+   "fix": "费率分布的低端和高端各有一个按占用的区块空间划定的界点，因此占用区块空间较多的交易权重更大。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F107",
+   "severity": "major",
+   "segment": 550,
+   "problem": "“这些年间，大额的币被花费得更多” drops the dates and Bitcoin from the translated title, and can be read as a claim about the amount spent rather than how often the coins were spent.",
+   "fix": "[2014–25 年间，比特币中金额较大的币更常被花费，但近来差距缩小了]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -1120,6 +1296,59 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "b778bd9e61db9c9368b732bf492733eec94b6a9f198ede784d884be39a2c1010",
+   "date": "2026-12-28",
+   "segments": 43,
+   "delta": [
+    43,
+    102,
+    110,
+    144,
+    146,
+    156,
+    164,
+    177,
+    196,
+    198,
+    202,
+    204,
+    224,
+    228,
+    235,
+    243,
+    257,
+    264,
+    266,
+    284,
+    296,
+    312,
+    313,
+    314,
+    321,
+    329,
+    331,
+    335,
+    343,
+    357,
+    371,
+    396,
+    398,
+    402,
+    421,
+    422,
+    424,
+    442,
+    448,
+    468,
+    533,
+    542,
+    550
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -1436,7 +1665,7 @@
   "05f1d458f9ff",
   "085c1abf5ed5",
   "14aab18371ed",
-  "69b6ed3cbe20",
+  "bcdee80463a2",
   "ff50b687e042",
   "a29a14ad7ef1",
   "cda9dcbd6cc1",
@@ -1543,7 +1772,7 @@
   "53e68df2899b",
   "ec4331c56952",
   "fa9213d81a73",
-  "69b6ed3cbe20",
+  "4b3e90e69467",
   "2f91cddba45f",
   "a29a14ad7ef1",
   "e5a29c324456",
@@ -1970,6 +2199,83 @@
     "F83",
     "F84",
     "F85"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    43,
+    102,
+    110,
+    144,
+    146,
+    156,
+    164,
+    177,
+    196,
+    198,
+    202,
+    204,
+    224,
+    228,
+    235,
+    243,
+    257,
+    264,
+    266,
+    284,
+    296,
+    312,
+    313,
+    314,
+    321,
+    329,
+    331,
+    335,
+    343,
+    357,
+    371,
+    396,
+    398,
+    402,
+    421,
+    422,
+    424,
+    442,
+    448,
+    468,
+    533,
+    542,
+    550
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 17185,
+   "tokens_out": 7863,
+   "cost_usd": 0.0565,
+   "verdict": "Only after the fixes below. Several translated study titles lose their time period or change what the study asked, and several glossary entries could mislead readers about what was counted, compared, or confirmed.",
+   "findings": [
+    "F86",
+    "F87",
+    "F88",
+    "F89",
+    "F90",
+    "F91",
+    "F92",
+    "F93",
+    "F94",
+    "F95",
+    "F96",
+    "F97",
+    "F98",
+    "F99",
+    "F100",
+    "F101",
+    "F102",
+    "F103",
+    "F104",
+    "F105",
+    "F106",
+    "F107"
    ]
   }
  ]

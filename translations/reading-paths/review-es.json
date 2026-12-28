@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "es",
- "translation_sha256": "9b815346c7c66bcf1f8db77c396a0cf9f164304115f95a51ff9dff96fc8a872d",
- "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
+ "translation_sha256": "df66c4cd9c94a6401772a8dd645f0cca677bfaec9f879e40feb1974ae9d5a439",
+ "source_sha256": "ecd778aa5df15a2541c538e78fe3d61c8a4feb7d61fe2f0f2d405c57d6f27a36",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -307,6 +307,38 @@
    "problem": "“Efectos menores que el tamaño que decidimos de antemano que importaría” leaves it unclear what “tamaño” refers to. The threshold is the magnitude of an effect judged meaningful in advance.",
    "fix": "Tampoco puede descartar efectos de una magnitud inferior a la que fijamos de antemano como relevante.",
    "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F38",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“Un bloqueo con varias claves” does not preserve the measured feature: the visible lock explicitly named several keys, rather than merely involving them. “Gastadas por separado” also leaves unclear that each coin was spent without other coins in the same transaction.",
+   "fix": "En 2017–25, entre las monedas de bitcoin gastadas sin otras monedas en la misma transacción, las de tamaño medio mostraron un bloqueo que nombra varias claves con una frecuencia que superó el cuádruple de la observada en las diminutas; algunos de esos bloqueos pueden estar ocultos.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F39",
+   "severity": "major",
+   "segment": 35,
+   "problem": "“Su condición de gasto” switches away from “bloqueo,” obscuring that the safety limitation concerns the same feature the study measured.",
+   "fix": "Replace “su condición de gasto” with “su bloqueo”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F40",
+   "severity": "major",
+   "segment": 59,
+   "problem": "In the standalone title, “monedas pequeñas” does not identify them as pieces of bitcoin, and “valor total” leaves the comparison unclear: it is with the share of the total bitcoin those coins contained.",
+   "fix": "Keep the linked English title unchanged and replace the bracketed translation with “[A las monedas pequeñas de bitcoin se les asignó una proporción de las comisiones mucho mayor que la proporción del total de bitcoin que contenían]”.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F41",
+   "severity": "critical",
+   "segment": 67,
+   "problem": "“Determinan” asks whether rewards and rules determine the outcome, which is stronger than “shape.” It also differs from segment 15, which translates the identical English question as “influyen”.",
+   "fix": "¿Las recompensas y las reglas influyen en lo que ocurre en Bitcoin?",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -446,6 +478,30 @@
    "reason": "English changed; only the changed strings were reviewed",
    "delta_reviewed": "2026-12-28",
    "english": true
+  },
+  {
+   "from_translation_sha256": "9b815346c7c66bcf1f8db77c396a0cf9f164304115f95a51ff9dff96fc8a872d",
+   "date": "2026-12-28",
+   "segments": 14,
+   "delta": [
+    15,
+    33,
+    35,
+    50,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    67,
+    73
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   }
  ],
  "read_segments": [
@@ -505,7 +561,7 @@
   "1f4f104a5827",
   "304088ee12e8",
   "f2519042f53e",
-  "fa31e72226f7",
+  "6d9e88d9d4f7",
   "63dd68f866fa",
   "bb472e99b2ce",
   "2e1ea762d6c2",
@@ -594,6 +650,36 @@
     "F35",
     "F36",
     "F37"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "segments": [
+    15,
+    33,
+    35,
+    50,
+    51,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    64,
+    67,
+    73
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13611,
+   "tokens_out": 3047,
+   "cost_usd": 0.0288,
+   "verdict": "Publish as a labelled translation only after the fixes below. The most consequential changes concern what the study counted in segment 33 and the strength of the claim in segment 67.",
+   "findings": [
+    "F38",
+    "F39",
+    "F40",
+    "F41"
    ]
   }
  ]

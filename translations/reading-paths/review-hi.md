@@ -100,3 +100,20 @@ Only after the fixes below. The changed Hindi text strengthens some claims, turn
   Proposed fix: क्या इनाम और नियम इस बात पर असर डालते हैं कि बिटकॉइन पर क्या होता है?
 - **F40** (major, segment 73): “उस आकार से छोटे हैं जिसे हमने पहले से तय किया था कि वह मायने रखता” obscures the limitation: the study cannot rule out effects below the size set in advance as meaningful.  
   Proposed fix: <b>यह क्या नहीं दिखाता:</b> यह किसी एक माइनर या माइनरों के किसी एक समूह के अकेले काम करने की संभावना को खारिज नहीं कर सकता। हमने पहले से तय किया था कि मायने रखने के लिए कोई प्रभाव कितना बड़ा होना चाहिए। यह उससे छोटे प्रभावों की संभावना को भी खारिज नहीं कर सकता।
+
+## Minimal-diff review, 2026-12-28
+
+Segments [15, 33, 34, 35, 42, 50, 51, 56, 57, 59, 60, 61, 63, 64, 65, 66, 67, 73] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.04.
+
+Only after the fixes below. The translation needs to preserve the difference between rates and counts, observed dollar values and recorded denominations, and influence and determination.
+
+- **F41** (critical, segment 33): “चार गुना से ज़्यादा बार दिखा” can be read as a comparison of raw counts. The English compares how often the lock appeared within each coin-size group.  
+  Proposed fix: 2017–25 में बिटकॉइन पर जिन लेनदेनों में एक ही सिक्का खर्च हुआ, उनमें कई चाबियाँ दर्ज करने वाला ताला दिखने की दर मध्यम राशि वाले सिक्कों के लिए बहुत कम राशि वाले सिक्कों की दर के चार गुने से ज़्यादा थी। ऐसे कुछ ताले छिपे हो सकते हैं।
+- **F42** (major, segment 42): “डॉलर में … दर्ज हुईं” can suggest that Bitcoin amounts were recorded in dollars. The finding is about how often their dollar equivalents matched round figures rather than nearby values.  
+  Proposed fix: 2020 से नवंबर 2026 तक, $10,000 से कम मूल्य वाली बिटकॉइन राशियों का डॉलर में मूल्य आस-पास की डॉलर राशियों की तुलना में गोल डॉलर राशियों से ज़्यादा बार मेल खाता था। यूरो, येन, पाउंड और युआन में आस-पास की राशियों के मुकाबले गोल राशियों की यह बढ़त कहीं कम थी।
+- **F43** (major, segment 57): “बिटकॉइन आने के एक घंटे बाद” can mean one hour after Bitcoin itself appeared or launched. The question is about the time elapsed after an amount of bitcoin arrived. “क्या यह बना रहा” should refer clearly to the spending pattern.  
+  Proposed fix: <b>यह इस रास्ते में क्यों है:</b> यह इस सवाल को परखता है: क्या बिटकॉइन की राशियाँ लेनदेन के रिकॉर्ड में दर्ज होने के एक घंटे बाद असामान्य रूप से ज़्यादा बार खर्च होती थीं, और क्या यह रुझान बना रहा?
+- **F44** (critical, segment 60): “कुल बिटकॉइन में” can be read as referring to the entire bitcoin supply. The English gives the denominator as the amount of bitcoin held.  
+  Proposed fix: बिटकॉइन पर 2018–25 के बीच जाँचे गए पाँच वर्षों में, कुल शुल्क में से 0.01 बिटकॉइन से कम राशि वाले सिक्कों को आवंटित हिस्सा, सिक्कों में मौजूद बिटकॉइन की कुल मात्रा में उन सिक्कों के हिस्से का लगभग 60 से 140 गुना था।
+- **F45** (critical, segment 67): “तय करते हैं” means “determine,” which is stronger than “shape.” Segment 15 translates the identical English question without making that stronger claim.  
+  Proposed fix: क्या इनाम और नियम इस बात पर असर डालते हैं कि बिटकॉइन पर क्या होता है?

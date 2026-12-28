@@ -189,3 +189,60 @@ Only after the fixes below. In the changed segments, the Korean reverses a ratio
   Proposed fix: 두 주 동안 비트코인 블록 공간을 사용하는 데 드는 비용이 낮은 편, 중간, 높은 편에서 각각 보통 얼마였는지를 나타냅니다.
 - **F85** (major, segment 533): “큰 트랜잭션” can be read as a transaction involving more money. The weighting is by the block space the transaction occupies, not by its bitcoin value.  
   Proposed fix: Replace the last sentence with “낮은 쪽과 높은 쪽의 경곗값은 블록 공간을 기준으로 정하므로, 블록 공간을 더 많이 차지하는 트랜잭션이 더 큰 비중을 갖습니다.”
+
+## Minimal-diff review, 2026-12-28
+
+Segments [43, 47, 69, 84, 100, 102, 108, 110, 118, 120, 144, 156, 164, 168, 169, 173, 177, 193, 194, 196, 204, 222, 224, 228, 237, 243, 251, 257, 284, 292, 296, 303, 312, 313, 314, 317, 321, 335, 396, 398, 402, 410, 412, 420, 421, 424, 428, 442, 459, 468, 499, 500, 504, 506, 529, 542, 544, 550] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.07.
+
+Only after the fixes below. The Korean translations of the cited titles omit a study period or leave the activity being slowed too vague. Several definitions also change the scope of a confirmation, the meaning of a coin, or the direction of a measurement threshold.
+
+- **F86** (major, segment 43): “생성 시점을 부여하기 위해” says the method assigns coins a creation time. “Dating coins” means estimating when they date from. “우리 지출 연구” can also read as a study of expenditure rather than of coins being spent.  
+  Proposed fix: 코인의 생성 시점을 가늠하는 간편한 방법입니다. 코인 지출을 다룬 우리 연구에서 처음 사용했다가 다른 방법으로 대체했습니다.
+- **F87** (critical, segment 102): The Korean title omits “In 2014–25.” “더 많이 지출되었지만” can also be read as a greater amount of bitcoin spent, rather than a higher spending rate for larger coins.  
+  Proposed fix: Replace only the bracketed title with [2014–25년에 비트코인 금액이 큰 코인이 작은 코인보다 더 높은 비율로 지출되었지만, 최근에는 그 차이가 줄었습니다].
+- **F88** (critical, segment 110): “잔잔한 날에도 확인된” means confirmed on calm days as well, implying confirmation outside that subset that the quoted rule does not state.  
+  Proposed fix: Replace the quoted rule with “가격이 안정적이었던 날의 데이터에서 확인된 교차 연도를 명시할 수 있다”.
+- **F89** (major, segment 110): “잔잔한 날” obscures the sample condition. It means days when bitcoin’s price was steady, as in segment 108, not quiet days by some other measure.  
+  Proposed fix: In the definitions of Y_calm, C2 and C3, use “비트코인 가격이 안정적이었던 날만 보면” in place of “잔잔한 날에” or “잔잔한 날만 보면”.
+- **F90** (major, segment 118): “비트코인 한 조각의 금액” defines a coin as the value of a piece of bitcoin, rather than as the distinct piece of bitcoin itself.  
+  Proposed fix: Replace the first sentence with “트랜잭션이 만들어 내는 비트코인 한 조각으로, 그 자체가 하나의 금액입니다.”
+- **F91** (critical, segment 144): “사실로 확인되었으므로” turns the plain statement that part of the prediction turned out to be right into a formal-sounding confirmation. “더 적게 주장합니다” can suggest fewer claims rather than a narrower claim.  
+  Proposed fix: 우리 첫 연구에 나온 결과 라벨입니다. 예측한 내용이 일부만 맞았기 때문에 연구가 주장하는 범위도 더 좁습니다.
+- **F92** (critical, segment 164): The Korean title omits “In 2014–25” and leaves “더 많이” open to a reading about the total amount spent.  
+  Proposed fix: Replace only the bracketed title with [2014–25년에 비트코인 금액이 큰 코인이 작은 코인보다 더 높은 비율로 지출되었지만, 최근에는 그 차이가 줄었습니다].
+- **F93** (major, segment 177): “비트코인의 속도” can mean the speed of Bitcoin generally, including transaction processing. The cited study concerns how fast blocks are produced.  
+  Proposed fix: Replace only the bracketed title with [비트코인 채굴자들이 함께 블록 생성 속도를 늦출 수도 있었습니다. 실제로 그랬을까요?]
+- **F94** (critical, segment 196): “전체 비트코인 100개 중 1개” can be read as one whole bitcoin out of a total of 100. The example is about one hundredth of the total amount of bitcoin, not a count of individual coins.  
+  Proposed fix: Replace the first sentence with “어떤 코인 집단이 전체 비트코인 양의 100분의 1을 차지한다면, 전체 수수료 금액에서도 그 집단에 배정되는 비중이 100분의 1일 것으로 예상할 수도 있습니다.”
+- **F95** (major, segment 222): “결과로 인정되는 테스트” reads as a test that is itself accepted as a result. The English means the test whose outcome will count.  
+  Proposed fix: 연구 결과에 쓰일 테스트를 실행하기 전에 문서로 작성해 고정해 둔 계획입니다.
+- **F96** (major, segment 228): “비트코인의 속도” does not identify the pace of block production and can be read as the speed of Bitcoin transactions generally.  
+  Proposed fix: Replace only the bracketed title with [비트코인 채굴자들이 함께 블록 생성 속도를 늦출 수도 있었습니다. 실제로 그랬을까요?]
+- **F97** (major, segment 237): “마지막 날까지” adds a last-day reference to the first subtraction. The English defines the target by the last 144 blocks, not by a calendar day.  
+  Proposed fix: Replace the first sentence with “마지막 144개 블록에 걸린 시간의 자연로그에서, 그 앞 닷새의 값으로 그은 직선을 마지막 144개 블록 구간에 적용해 얻은 값을 뺍니다.”
+- **F98** (major, segment 243): “비트코인의 속도” is broader than the pace of block production and leaves the reader guessing what miners could slow down.  
+  Proposed fix: Replace only the bracketed title with [비트코인 채굴자들이 함께 블록 생성 속도를 늦출 수도 있었습니다. 실제로 그랬을까요?]
+- **F99** (major, segment 257): “비트코인의 속도” can be read as network or transaction speed rather than the pace of block production.  
+  Proposed fix: Replace only the bracketed title with [비트코인 채굴자들이 함께 블록 생성 속도를 늦출 수도 있었습니다. 실제로 그랬을까요?]
+- **F100** (critical, segment 284): The Korean title omits “In 2014–25” and leaves “더 많이” open to a reading about the total amount spent.  
+  Proposed fix: Replace only the bracketed title with [2014–25년에 비트코인 금액이 큰 코인이 작은 코인보다 더 높은 비율로 지출되었지만, 최근에는 그 차이가 줄었습니다].
+- **F101** (major, segment 296): “비트코인의 속도” can be read as network or transaction speed rather than the pace of block production.  
+  Proposed fix: Replace only the bracketed title with [비트코인 채굴자들이 함께 블록 생성 속도를 늦출 수도 있었습니다. 실제로 그랬을까요?]
+- **F102** (major, segment 312): The heading “코인 크기별 공개된 다중서명 비중” does not name Bitcoin, leaves “크기” ambiguous, and can suggest that multisignatures were published rather than that the spending conditions revealed a multisignature lock. It also differs from the clearer linked label in segment 313.  
+  Proposed fix: Replace the heading text before the anchor with “비트코인 코인 금액대별: 다중서명 잠금 조건이 드러난 비율”.
+- **F103** (critical, segment 321): “그 영향이 가장 큰 시기” asserts a comparison of the size of an unspecified impact. The English ties 2023 to 2025 to multisignature spends being hidden, not to a separately measured impact.  
+  Proposed fix: Replace the Taproot sentence with “Taproot에서는 다중서명 지출이 드러나지 않을 수 있으며, 이런 누락이 가장 많이 일어날 수 있는 시기는 2023년부터 2025년까지입니다.”
+- **F104** (major, segment 335): “코인을 센 것입니다” presents the result as a count of coins. The English distinguishes the unit of observation from the result, which is an estimated excess over chance, not a count of individually identified coins.  
+  Proposed fix: Replace the first two sentences with “관측 단위는 지불이 아니라 코인입니다. 우연으로 예상되는 수를 뺀 순초과분이지, 개별적으로 식별한 코인의 수가 아닙니다.”
+- **F105** (critical, segment 398): “새로 그 선을 넘은” can mean that the coin’s value rose above the fee. The line introduced earlier is the opposite condition: coin value at or below the fee for adding the input.  
+  Proposed fix: Replace the final comparison with “또한 모든 코인에 Taproot 유형을 적용한 경우 또는 각 코인에 현재 유형을 적용한 경우와 비교해, 가치가 입력 추가 수수료 이하라는 조건을 새로 충족하는 코인의 비율도 보여 줍니다.”
+- **F106** (major, segment 398): “이 코인들이 가진 비트코인” makes coins sound like owners and departs from the wording in segment 396 for the same amount.  
+  Proposed fix: Use “전체 비트코인 양에서 이 코인에 들어 있는 비트코인이 차지하는 비율도 보여 줍니다.”
+- **F107** (major, segment 420): “블록 여섯 개로 확인되는” leaves it unclear what is confirmed and can be read as six blocks elapsing, rather than the transaction that created the coin reaching six confirmations.  
+  Proposed fix: 링크: 비트코인에서 코인을 만든 트랜잭션의 확인 횟수가 여섯 번이 될 무렵의 코인 지출 쏠림
+- **F108** (critical, segment 442): The Korean title omits “In 2014–25” and leaves “더 많이” open to a reading about the total amount spent.  
+  Proposed fix: Replace only the bracketed title with [2014–25년에 비트코인 금액이 큰 코인이 작은 코인보다 더 높은 비율로 지출되었지만, 최근에는 그 차이가 줄었습니다].
+- **F109** (major, segment 468): “비트코인의 속도” can be read as network or transaction speed rather than the pace of block production.  
+  Proposed fix: Replace only the bracketed title with [비트코인 채굴자들이 함께 블록 생성 속도를 늦출 수도 있었습니다. 실제로 그랬을까요?]
+- **F110** (critical, segment 550): The Korean title omits “In 2014–25” and leaves “더 많이” open to a reading about the total amount spent.  
+  Proposed fix: Replace only the bracketed title with [2014–25년에 비트코인 금액이 큰 코인이 작은 코인보다 더 높은 비율로 지출되었지만, 최근에는 그 차이가 줄었습니다].

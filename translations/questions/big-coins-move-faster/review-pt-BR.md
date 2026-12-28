@@ -43,3 +43,20 @@ Only after the fixes below. The description needs to state the frequency ratio u
   Proposed fix: Uma análise focada trata de uma única pergunta, segue um método explicitado e é entregue com uma breve nota metodológica, os dados e o código.
 - **F12** (major, segment 15): “Veja os tamanhos” does not tell Brazilian readers what is being sized. The link is to options for the scope of the commissioned work.  
   Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publicável como tradução identificada somente após as correções abaixo. A descrição e o texto precisam expressar sem ambiguidade a razão entre as frequências e deixar claro que uma moeda gasta foi movida, não necessariamente usada em um pagamento.
+
+- **F13** (critical, segment 2): “cerca de 39 vezes mais vezes do que as menores estudadas” não expressa com clareza a razão entre as frequências. O inglês diz que a frequência foi cerca de 39 vezes a das menores moedas testadas.  
+  Proposed fix: com cerca de 39 vezes a frequência observada nas menores moedas testadas
+- **F14** (critical, segment 2): “para quantidades iguais” não identifica o que foi igualado. Na descrição isolada, o leitor pode entender que se comparou o mesmo número de moedas, e não a mesma quantidade de bitcoin.  
+  Proposed fix: para a mesma quantidade de bitcoin
+- **F15** (major, segment 2): Na descrição isolada, “foram gastas” pode ser entendido como uso em compras ou pagamentos. A contagem inclui movimentos que não são pagamentos.  
+  Proposed fix: foram gastas (isto é, movidas, não necessariamente em um pagamento)
+- **F16** (major, segment 8): “uma peça de bitcoin esperando para ser gasta” pode sugerir uma moeda física e não esclarece que “gasta” significa movida, mesmo sem pagamento.  
+  Proposed fix: Aqui, uma moeda é uma porção separada de bitcoin que ainda não foi gasta. Neste contexto, “gasta” quer dizer movida, não necessariamente em um pagamento.
+- **F17** (critical, segment 8): “cerca de 39 vezes mais vezes do que as menores moedas estudadas” deixa ambíguo se 39 é a razão entre as frequências ou um acréscimo. No inglês, é a razão.  
+  Proposed fix: com cerca de 39 vezes a frequência observada nas menores moedas testadas

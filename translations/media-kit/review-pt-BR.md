@@ -199,3 +199,48 @@ Only after the fixes below. The revisions need to clarify what the fee model com
   Proposed fix: No gráfico, os valores redondos em bitcoin são os múltiplos de 0,0001 bitcoin.
 - **F89** (critical, segment 205): “Em todos os dias” reads as a finding for every individual day rather than for all days taken together. “No passo mais fino do bitcoin” also leaves the alternate definition of a round amount unexplained.  
   Proposed fix: Em 2025, entre os valores pequenos, os redondos em dólares foram mais frequentes do que os redondos em bitcoin tanto no conjunto de todos os dias quanto no subconjunto dos dias calmos. Quando se usaram múltiplos da menor quantia de bitcoin para definir quais valores eram redondos em bitcoin, os redondos em bitcoin foram mais frequentes no conjunto de todos os dias.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [13, 15, 16, 20, 22, 50, 56, 57, 64, 65, 73, 74, 81, 83, 86, 103, 109, 110, 112, 113, 120, 139, 140, 145, 147, 148, 154, 157, 160, 167, 173, 179, 183, 190, 192, 195, 201, 205] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.06.
+
+Publicar como tradução identificada somente após as correções abaixo. Os principais problemas são a explicitação de um denominador que o inglês não identifica, a ambiguidade nas razões de frequência e a falta de clareza sobre o que foi medido em algumas legendas e descrições de gráficos.
+
+- **F90** (major, segment 22): Em “um valor pequeno típico registrado no Bitcoin com o tipo de assinatura mais recente em uso”, o tipo de assinatura parece qualificar o registro do valor. O gráfico compara a taxa de cada tipo de assinatura em relação ao mesmo valor de referência.  
+  Proposed fix: Gráfico de barras de sete tipos de assinatura. Em um modelo com um único preço fixo por unidade de espaço no bloco, a taxa como proporção de um valor pequeno típico registrado no Bitcoin é de 3% com o tipo de assinatura mais recente em uso, de 23% com o ML-DSA e de 96% com o tipo mais pesado.
+- **F91** (major, segment 56): “Um bloqueio que nomeia várias chaves” sugere que o bloqueio dá nomes às chaves. O inglês diz que o bloqueio especifica quais são as chaves.  
+  Proposed fix: Substituir “um bloqueio que nomeia várias chaves” por “um bloqueio que especificava várias chaves”.
+- **F92** (major, segment 57): “Um bloqueio que nomeia várias chaves” sugere que o bloqueio dá nomes às chaves, em vez de especificá-las.  
+  Proposed fix: Substituir “um bloqueio que nomeia várias chaves” por “um bloqueio que especificava várias chaves”.
+- **F93** (critical, segment 57): “Mostraram mais de quatro vezes mais” não explicita que a comparação é entre frequências e deixa ambígua a diferença entre mais de quatro vezes a frequência e um acréscimo de mais de quatro vezes a frequência.  
+  Proposed fix: De 2017 a 2025, esse tipo de bloqueio apareceu nas moedas de tamanho médio com mais de quatro vezes a frequência observada nas minúsculas.
+- **F94** (major, segment 73): “O gasto no Bitcoin dava um salto” pode ser entendido como um aumento no valor gasto em compras. A medida é a quantidade de moedas movimentadas cerca de uma hora após a chegada.  
+  Proposed fix: Nos primeiros anos, havia um salto no número de moedas gastas no Bitcoin (isto é, movimentadas, não necessariamente em pagamentos) cerca de uma hora depois de chegarem.
+- **F95** (major, segment 74): “O salto no gasto no Bitcoin” pode ser lido como um aumento no valor gasto em compras, em vez de um aumento no número de moedas movimentadas.  
+  Proposed fix: O salto no número de moedas gastas no Bitcoin (isto é, movimentadas, não necessariamente em pagamentos) cerca de uma hora depois de chegarem era muito menor em 2026 do que em 2015.
+- **F96** (major, segment 74): “A divisão dos meses em dois níveis” não deixa claro o que se divide nem o que a linha marca: novembro de 2018 é o ponto de corte que dá o melhor ajuste quando se usa um nível para os meses de cada lado.  
+  Proposed fix: A linha tracejada marca novembro de 2018, o ponto de corte que dá o melhor ajuste ao usar um nível para os meses anteriores e outro para os posteriores.
+- **F97** (critical, segment 86): “A cada 100 valores em bitcoin” identifica o conjunto de valores em bitcoin como denominador. O inglês dá a diferença em relação aos valores próximos, mas não explicita a que conjunto se refere “every 100”.  
+  Proposed fix: Em comparação com os valores próximos, os valores redondos em dólares tiveram um excesso de 2,57 em cada 100.
+- **F98** (major, segment 109): “Os blocos do Bitcoin [...] ficaram 1,4% mais lentos” pode sugerir que o processamento de cada bloco ficou mais lento. O dado se refere ao ritmo de chegada dos blocos.  
+  Proposed fix: Na média dos períodos de duas semanas que testamos, os blocos do Bitcoin (lotes de transações) chegaram a um ritmo 1,4% mais lento que o normal no dia 14, o mais lento dos 14 dias.
+- **F99** (major, segment 110): “Os blocos do Bitcoin ficaram 1,4% mais lentos” não deixa claro que o que desacelerou foi o ritmo de chegada dos blocos, não o processamento de cada bloco.  
+  Proposed fix: Em média, os blocos do Bitcoin chegaram a um ritmo 1,4% mais lento que o normal no último dia dos períodos de duas semanas que testamos.
+- **F100** (major, segment 112): “Foi datado mais tarde” pode indicar que o ato de datar o bloco ocorreu depois do esperado. Os segundos se referem à diferença entre o horário registrado no bloco e o horário esperado.  
+  Proposed fix: O bloco que encerra cada período de duas semanas trazia um horário posterior ao esperado, em média: 35 segundos até 2012, 73 de 2013 a 2017, 32 de 2018 a 2021 e 131 de 2022 a 2026 (anos aproximados).
+- **F101** (major, segment 113): “Foi datado de 32 a 131 segundos mais tarde” pode indicar quando o bloco foi datado, e não quanto o horário registrado no bloco diferia do esperado.  
+  Proposed fix: Um bloco é um lote de transações, e o bloco que encerra cada período de duas semanas trazia um horário de 32 a 131 segundos posterior ao esperado, em média. A diferença era pequena demais para ser relevante.
+- **F102** (critical, segment 140): “54 vezes mais vezes” deixa ambíguo se 54 é a razão entre as frequências ou o acréscimo em relação à frequência de referência. “Para a quantidade que elas continham” também não explicita que a comparação leva em conta a quantidade de bitcoin em cada grupo.  
+  Proposed fix: Com uma única linha traçada a partir dos dados dos oito tamanhos, estima-se que, para quantidades iguais de bitcoin, a frequência com que o bitcoin das maiores moedas foi gasto foi cerca de 54 vezes a do bitcoin das menores em 2014–19, 38 vezes em 2020–22 e 6,5 vezes em 2023–25.
+- **F103** (critical, segment 145): “54 vezes mais vezes” deixa ambíguo se 54 é a razão entre as frequências ou um acréscimo sobre a frequência das menores moedas. O inglês dá a razão.  
+  Proposed fix: Para quantidades iguais de bitcoin, estima-se que, em 2014–19, a frequência com que as maiores moedas de bitcoin foram gastas foi 54 vezes a das menores estudadas; em 2023–25, foi 6,5 vezes a das menores. A estimativa usa os oito grupos de tamanho, não só os dois extremos.
+- **F104** (major, segment 147): “Mais escuro significa gasto mais vezes por bitcoin” não identifica com clareza o denominador, e “pico de 106,8 vezes” pode ser lido como uma contagem por moeda. A frequência é medida por unidade de bitcoin contida nas moedas.  
+  Proposed fix: Quanto mais escura a célula, maior a frequência com que as moedas foram gastas por unidade de bitcoin nelas contido. A coluna das maiores moedas (100 ou mais bitcoin) foi a mais escura na maioria dos anos, com um pico de 106,8 vezes por unidade de bitcoin em 2022.
+- **F105** (critical, segment 154): “Bitcoin a bitcoin” pode sugerir que as moedas foram gastas uma unidade de bitcoin por vez. Os valores de 44, 74 e 17 são frequências anuais medidas por unidade de bitcoin contida nas moedas.  
+  Proposed fix: A frequência com que as maiores moedas de bitcoin foram gastas, por unidade de bitcoin nelas contido, subiu de 44 vezes por ano em 2014–19 para 74 em 2020–22 e depois caiu para 17 em 2023–25. Ao fim do período, as menores moedas estudadas eram gastas com mais frequência.
+- **F106** (critical, segment 160): “Bitcoin a bitcoin” não identifica o denominador da frequência anual de 18 vezes. Além disso, “perto de 2023–25” parece indicar proximidade no tempo, quando o inglês compara as frequências.  
+  Proposed fix: Em 2026, até 8 de dezembro, as moedas de 100 ou mais bitcoin foram gastas cerca de 18 vezes por ano por unidade de bitcoin nelas contido, uma frequência próxima da observada em 2023–25.
+- **F107** (major, segment 192): Em “e menos comuns quando eram definidos”, o sujeito omitido pode ser lido como “valores redondos em dólares”. Nos dois casos, apenas o critério para os valores redondos em bitcoin muda.  
+  Proposed fix: <b>O achado.</b> Em 2025, valores redondos em dólares foram mais comuns do que valores redondos em bitcoin quando o critério para bitcoin usava múltiplos de uma quantia maior, e menos comuns quando esse critério usava múltiplos de uma quantia menor.
+- **F108** (major, segment 205): “Múltiplos da menor quantia de bitcoin” pode ser entendido como múltiplos da menor unidade possível de bitcoin. O inglês se refere ao menor dos incrementos analisados.  
+  Proposed fix: Ao usar o menor dos incrementos testados para definir os valores redondos em bitcoin, os valores redondos em bitcoin foram mais frequentes que os redondos em dólares no conjunto de todos os dias.

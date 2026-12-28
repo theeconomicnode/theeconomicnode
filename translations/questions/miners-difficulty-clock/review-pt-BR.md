@@ -41,3 +41,14 @@ Only after the fixes below. The description needs to make clear what was average
   Proposed fix: Uma análise focada trata de uma única pergunta e usa um único método, que é explicitado. A análise é entregue com uma breve nota metodológica, além dos dados e do código.
 - **F11** (major, segment 15): “Veja os tamanhos” does not tell readers that the link leads to different scopes of commissioned analysis; “tamanhos” reads like a reference to physical sizes.  
   Proposed fix: <a href="/work-with-us/">Veja as opções de escopo e exemplos de perguntas</a>
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The description presupposes an average slowdown, and the body does not clearly identify the 74 seconds as a difference between the recorded and expected timestamps.
+
+- **F12** (critical, segment 2): “A desaceleração média não foi grande o bastante” takes an average slowdown as given. The English reports that the study found no slowdown large enough to matter on average.  
+  Proposed fix: Em 235 períodos de ajuste, não encontramos uma desaceleração média grande o bastante para ser relevante.
+- **F13** (critical, segment 8): “Foi marcado com cerca de 74 segundos a mais” can be read as an extra duration rather than a later recorded time. The 74 seconds refer to how much later the block’s timestamp was than expected, not to how much longer the block took to find.  
+  Proposed fix: Em média, na metade testada, o carimbo de tempo do último bloco de um período indicou um horário cerca de 74 segundos mais tarde do que o esperado.
