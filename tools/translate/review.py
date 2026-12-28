@@ -117,10 +117,17 @@ def old_translation(path, lang, want, by=T.tr_hash):
     history, or None. by=source_sha finds the newest version with that English instead."""
     f = os.path.relpath(T.tfile(path, lang), T.ROOT)
     log = subprocess.run(['git', 'log', '--format=%H', '-n', '60', '--', f], cwd=T.ROOT, capture_output=True, text=True)
-    for c in log.stdout.split():
-        s = subprocess.run(['git', 'show', f'{c}:{f}'], cwd=T.ROOT, capture_output=True, text=True)
-        if s.returncode: continue
-        try: old = json.loads(s.stdout)
+    if not log.stdout.strip(): return None
+    data = subprocess.run(['git', 'cat-file', '--batch'], cwd=T.ROOT, capture_output=True,      # one process for all versions
+                          input=''.join(f'{c}:{f}\n' for c in log.stdout.split()).encode()).stdout
+    i, seen = 0, set()
+    while i < len(data):
+        j = data.index(b'\n', i); head = data[i:j].split(); i = j + 1
+        if head[-1] == b'missing' or len(head) != 3: continue
+        body = data[i:i + int(head[2])]; i += int(head[2]) + 1
+        if head[0] in seen: continue
+        seen.add(head[0])
+        try: old = json.loads(body)
         except ValueError: continue
         if by(old) == want: return old
     return None
@@ -177,6 +184,26 @@ def changed_scope(path, lang, t):
             read = [C.key(s) for i, s in enumerate(before['segments'], 1) if i not in late[0]['delta']]
         else: return None, 'the reviewed text is not in git'
     return C.scope(t['segments'], read, before and before['segments'])
+
+def never_read(path, lang, t, r):
+    """Numbers of the strings whose English no review has read, on a page whose record was moved by hand before its
+    minimal-diff review was sent (`translate.py delta` before Dec 28, 2026). None when that cannot be told."""
+    read = r.get('read_segments')
+    if not read:
+        full = text_at(path, lang, t, _pending_english(r))
+        if not full: return None
+        read = [C.key(s) for s in full['segments']]
+    return [i for i, s in enumerate(t['segments'], 1) if C.key(s) not in set(read)]
+
+def delta_numbers(path, lang, t, r):
+    """What a minimal-diff review sends: every string that differs from the last text the reviewer read, in its English or its
+    translation, found by content. Entries recorded the old way may carry wrong numbers, so those are used only when that text
+    is not in git."""
+    late = [e for e in r.get('carried_over') or [] if e.get('delta') and not e.get('delta_reviewed')]
+    full = text_at(path, lang, t, _pending_english(r)) if late else None
+    if not full: return sorted({n for e in late for n in e['delta']})
+    seen = {(C.key(s), C._tr(s)) for s in full['segments']}
+    return [i for i, s in enumerate(t['segments'], 1) if (C.key(s), C._tr(s)) not in seen]
 
 def write_review(path, lang, t, res, brief_sha, size, scope=None):
     rnd = rounds_done(path, lang, t) + 1
@@ -309,9 +336,15 @@ def write_delta_review(path, lang, t, res, size, nums, english=False):
                                                  'delta_reviewed': day, 'english': True, **({'numbers_kept': True} if kept else {})})
         r.update(translation_sha256=T.tr_hash(t), source_sha256=source_sha(t), round=1, read_segments=[C.key(s) for s in t['segments']])
     msg = res['choices'][0]['message']['content']; u = res.get('usage', {})
+    bad = False
     try: out = json.loads(msg)
-    except ValueError: out = {'verdict': 'Reviewer did not return JSON; treated as blocking.', 'findings': [
+    except ValueError: bad = True; out = {'verdict': 'Reviewer did not return JSON; treated as blocking.', 'findings': [
         {'severity': 'critical', 'segment': 0, 'problem': 'unparseable review output', 'fix': 'rerun the review'}]}
+    full = None if english or bad else delta_numbers(path, lang, t, r)
+    if full is not None and set(full) <= set(nums):   # all that was waiting has now been read
+        for e in r.get('carried_over') or []:
+            if e.get('delta') and not e.get('delta_reviewed'): e['delta_reviewed'] = dt.date.today().isoformat()
+        r['read_segments'] = [C.key(s) for s in t['segments']]
     n0 = len(r.get('findings') or []); today = dt.date.today().isoformat()
     new = [{'id': f'F{n0 + i}', 'severity': str(x.get('severity', 'major')).lower(), 'segment': x.get('segment'), 'problem': x.get('problem', ''),
             'fix': x.get('fix', ''), 'delta_review': today} for i, x in enumerate(out.get('findings') or [], 1)]
@@ -321,7 +354,7 @@ def write_delta_review(path, lang, t, res, size, nums, english=False):
                                               'tokens_out': u.get('completion_tokens'), 'cost_usd': round(cost, 4), 'verdict': out.get('verdict', ''),
                                               'findings': [x['id'] for x in new]})
     for e in r.get('carried_over') or []:
-        if e.get('delta') and not e.get('delta_reviewed') and set(e['delta']) <= set(nums): e['delta_reviewed'] = today
+        if not bad and e.get('delta') and not e.get('delta_reviewed') and set(e['delta']) <= set(nums): e['delta_reviewed'] = today
     with open(f, 'w', encoding='utf-8') as fh: fh.write(json.dumps(r, ensure_ascii=False, indent=1) + '\n')
     md = ['', f'## Minimal-diff review, {today}', '', f'Segments {nums} only; the rest of the page keeps the review above. {MODEL} (OpenAI), about ${cost:.2f}.', '',
           out.get('verdict', ''), '']
@@ -377,12 +410,11 @@ def submit(a, key):
             print(f'Held for a later night (English changed in the last {settle:g} hours): {T.tr_path(path, lang)} (minimal-diff review)'); continue
         if done >= MAX_ROUNDS and not a.extra_round:
             print(f'Not sent: {T.tr_path(path, lang)} has had {done} minimal-diff reviews (limit {MAX_ROUNDS}); decline the findings with reasons.'); continue
-        # older entries were numbered on the text of their day: add every string whose English was never read, by its content
-        t = T.load(T.tfile(path, lang)); r = T.load(T.rfile(path, lang)); full = text_at(path, lang, t, _pending_english(r))
-        if full:
-            seen = {C.key(s) for s in full['segments']}
-            nums = sorted(set(nums) | {i for i, s in enumerate(t['segments'], 1) if C.key(s) not in seen})
-        user, t, rows = bundle_delta(path, doc, lang, nums)
+        t = T.load(T.tfile(path, lang)); nums = delta_numbers(path, lang, t, T.load(T.rfile(path, lang)))
+        if [C.key(s) for s in t['segments']] != [C.key(s) for s in T.extract(doc)]:
+            print(f'Not sent: {T.tr_path(path, lang)} does not list the current page; run translate.py prepare'); continue
+        if not nums: continue
+        user, t, rows = bundle_delta(path, doc, lang, nums, context=C.context(t['segments'], nums, glossary))
         if not rows: continue
         size = len(user.encode()) + len(system.encode()); cid = f'r{len(items)}'
         lines.append(request_line(cid, system, user))

@@ -62,10 +62,25 @@ Two outside AI reviews (OpenAI) read the rebuilt page. They checked its text aga
 
 Before release we compared every public sentence of this study with its frozen protocol and result tables. No result changed. The changes below narrow or correct wording, and one figure was added.
 
-- **The finding's unit.** Corrected: each figure is the space of a transaction divided by its equal coins, compared with one simple transaction. The earlier sentence could be read as the space of a whole transaction. The finding, summary, share card, chart titles and captions now say "for each equal coin".
+- **The finding's unit.** Corrected: each figure is a design's total space in a year divided by its total equal coins, compared with the average simple transaction of the same year, then averaged over the design's tested years, weighted by its transactions. The earlier sentence could be read as the space of a whole transaction. The finding, summary, share card, chart titles and captions now say "for each equal coin".
 - **The years.** Corrected: each design was tested in its own years (Whirlpool-like 2019 to 2024, JoinMarket-like 2019 to 2026, Wasabi-2-like 2022 to 2026). Sentences that gave 2019 to 2026 for all three now say "in the years tested".
-- **Transactions that look like data storage.** Added: our rule flagged about a third of the JoinMarket-like transactions in the headline figure, and about 60% of those in 2024. Without the flagged ones the JoinMarket-like figure is about 1.43 instead of 1.34, and the order of the three designs is the same. This check was not set in advance, has no interval, and is labeled that way on the page. The figure comes from the published result file, not from a new run.
-- **The rule changes that alter a result.** Added to the robustness list: the 2024 share comparison is inconclusive under the main rules, but would pass its test if any repeated value counted (ratio 4.27) or if two input types were required (8.94). The wallet-type test would pass under the two-input-type rule (77%).
+- **Transactions that look like data storage.** Added: our rule flagged about a third of the JoinMarket-like transactions in the headline figure, and about 60% of those in 2024. With the flagged ones left out of that one group, its figure is about 1.43 instead of 1.34, still between the other two, which were not filtered. This check was not set in advance, has no interval, and is labeled that way on the page. The figure comes from the published result file, not from a new run.
+- **The rule changes that alter a result.** Added to the robustness list: the 2024 share comparison is inconclusive under the main rules, but would pass its test if any repeated value counted (ratio 4.27) or if two input types were required (8.94). The input-script test (H4, mostly Taproot inputs) would pass under the two-input-type rule (77%).
 - **The 2024 comparison.** Corrected: the short version now says that this comparison leaves out transactions that probably store data.
 - **Shapes, not software.** Corrected: remaining wording that could suggest we counted people's use of named software now names transaction shapes.
 - **Dates.** Corrected: the two outside reviews of the second round ran on December 21, 2026; the page and file names had December 22.
+
+## Outside methods review of these changes (outside-methods-openai-2026-12-28-r3.md)
+
+An outside AI review (OpenAI) read only the changed texts, with the result tables. It found no critical problem. It recomputed the three headline figures, the flagged shares and the 1.43, and they match.
+
+- **1, outcome labels.** Applied: study.json now gives each preset test its result (supported or inconclusive), and the robustness notes say that the frozen inconclusive result does not carry over under the changed rule. The word "fails" in that list means that a result did not hold under the change.
+- **2, the added 1.43 figure.** Applied: the page, study.json and the section above say that only the JoinMarket-like group was filtered. The arithmetic description of the main measure is corrected above.
+- **3, alternative rules.** Applied in part: the notes give both intervals, and H4 is named by its input scripts. The figures and exact rules were already published, in the page's table of classification changes and in results_strict.json; the reviewer did not have them.
+- **4, the 2024 comparison.** Kept: the bullet states the direction, the exclusion and that a doubling is undecided. The interval, the main rule and both exclusions are in the article and Layer 2.
+- **5, one-sentence texts.** Kept: they say "for each equal coin", "privacy-style designs" and "years tested". The sorting by shape, the most common amount and the separate years are stated on the page and in the chart notes.
+- **6, yearly chart texts.** Kept: the title says "in every year compared", and the chart marks untested years, the 2022 to 2024 overlap and the partial 2026.
+- **7, allocation B.** Applied: the open question no longer calls a shape costly; it says it takes the most space per equal output.
+- **8, benchmark and fees.** Kept: the page defines the ordinary payment as a group picked by shape, not a verified payment, and reports the aggregate fee figures separately.
+- **9, our wording checks.** Applied: the rules now catch decimals, both word orders and "-like rounds", and were tried on correct and incorrect sentences.
+- **10, records.** Applied: the run records confirm the December 21 dates, and the note on related studies now says only that no directly comparable measure exists.
