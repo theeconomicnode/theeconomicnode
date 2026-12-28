@@ -22,3 +22,5 @@ Output format:
 - A short list of what you could not verify from the materials provided.
 
 Be specific and concise. Do not praise. Do not rewrite the article.
+
+If you receive a diff bundle instead of whole files (a correction or edit to an already-reviewed study): review only the changed text and the figures it depends on. Each hunk shows the text before (lines starting with -) and after (lines starting with +). Say whether each change is true against the figures given, whether it changes any claim, and whether it introduces a new overclaim. Do not review unchanged text; say "not in the diff" for anything you cannot judge from it.
