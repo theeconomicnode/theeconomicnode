@@ -29,3 +29,12 @@ Only after the fixes below. The title should distinguish quoting from citing, th
 
 - The exact heading displayed for “Cite this study” on the Korean study page is not supplied, so the references in segments 5, 10, and 15 could not be checked against it.
 - The BibTeX and dataset entries, Python example, and sample output introduced in segments 18, 22, and 28–29 are not included in the supplied material.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [19, 25, 35] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. Segment 19 should make clear that a citation to an older version will not silently point to the newer version’s data.
+
+- **F9** (major, segment 19): “예전 인용이 조용히 새 숫자를 가리키는” is a literal rendering that obscures the point. After the sentence lists the numbers in the citation key, “새 숫자” can be read as new digits in that key rather than updated figures in the study. “조용히” means that the change would go unnoticed, not that it would be quiet.  
+  Proposed fix: 이후 버전에는 다른 키가 부여되므로, 이전 버전을 가리키던 인용이 아무 표시 없이 새 버전의 수치를 가리키는 일은 없습니다.

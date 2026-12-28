@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "de",
- "translation_sha256": "17cfe0e6897f956a39b3817c852f920a06c9a04d993cff9a6f3bda3c2ae534d8",
+ "translation_sha256": "b99b31bec30ab04d477d028a84b74efd13e476ac5fac2fccdbf54f1e44d4add5",
  "source_sha256": "4743f4d7d4c65ed2483c8a24d8af3e9db1fbd72262dceece0c4c52a892c702f8",
  "round": 1,
  "reviewer": "openai",
@@ -92,6 +92,38 @@
    "segment": 45,
    "problem": "In “dem Nachweis veröffentlicht wurde, wann dieser Plan existierte,” the final clause is separated from “Nachweis” and can be misread as referring to when the study was published. The proof concerns when the plan existed.",
    "fix": "Bei dieser Studie veröffentlichten wir erstmals zusammen mit der Studie auch ihren Plan und den Nachweis dafür, wann der Plan bereits vorlag."
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 19,
+   "problem": "“Daten, die von der Exploration zurückgehalten wurden” can read as though the exploration itself withheld the data. The English says the data were kept out of the exploratory analysis.",
+   "fix": "Einige spätere Studien verwendeten Daten, die für die explorative Auswertung nicht verwendet worden waren.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 25,
+   "problem": "“spätestens bei der Aufnahme dieses Blocks in die Bitcoin-Blockchain” makes the deadline the block’s admission to the blockchain. The English anchors the bound to the block itself, without specifying a separate admission event.",
+   "fix": "dass die Datei spätestens bei der Entstehung dieses Blocks existierte.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“in unserem internen Verzeichnis” suggests a directory or index. The English says the dated commit was in the project’s internal record, without specifying that kind of storage.",
+   "fix": "durch einen datierten Commit in unseren internen Aufzeichnungen",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Die Vorgabe gilt für Studien” makes the requirement sound as though it applies to studies generally. The English refers specifically to clinical trials.",
+   "fix": "Die Vorgabe gilt für klinische Studien, die am oder nach dem 1. Juli 2005 mit der Aufnahme von Teilnehmenden begonnen haben.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -107,7 +139,11 @@
   "F7": "rejected: wording preference; no number, limit, hedge or result claim",
   "F9": "rejected: wording preference; no number, limit, hedge or result claim",
   "F3": "rejected: already says \"spätestens bei der Aufnahme dieses Blocks\"; meaning preserved",
-  "F8": "rejected: translation already says \"Hauptbuch\" and \"tatsächlichen Datumsangaben\" (real dates); meaning preserved"
+  "F8": "rejected: translation already says \"Hauptbuch\" and \"tatsächlichen Datumsangaben\" (real dates); meaning preserved",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -117,7 +153,8 @@
    "delta": [
     42
    ],
-   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style"
+   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "8134e9ad867cc21e6f20f4012f3d822c2550125e04d1ea288e583a47ebc3cd20",
@@ -127,7 +164,105 @@
     19,
     39
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "17cfe0e6897f956a39b3817c852f920a06c9a04d993cff9a6f3bda3c2ae534d8",
+   "date": "2026-12-28",
+   "segments": 4,
+   "delta": [
+    19,
+    25,
+    39,
+    42
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "be8785269ebf",
+  "004a077b6ffa",
+  "fd7db65cc124",
+  "6236212e44e8",
+  "9f968bbbf334",
+  "119752785f6d",
+  "f992e606b7b9",
+  "737fde34e565",
+  "0a523f2e06fd",
+  "42478e94bacd",
+  "f11645df876c",
+  "6000a646cb43",
+  "28f3bee47bd1",
+  "14cf5fc856d4",
+  "31cd90404b38",
+  "bdcea1a4d5bc",
+  "4a2d9b69c5fc",
+  "45b98a588b99",
+  "7729ccec0bb8",
+  "9662a15da36c",
+  "401abade85d0",
+  "7bed0854f762",
+  "73ff84bec392",
+  "b64ca0121ef8",
+  "cd43af502a0c",
+  "b677ddcd028a",
+  "3d84c8fdd5c7",
+  "e4641644ed1d",
+  "e1b0b69d0152",
+  "8ebea4ca7613",
+  "414d9cdf8c40",
+  "6305b1f82820",
+  "6a1875167af4",
+  "de7064357bda",
+  "fdb929e97c2b",
+  "58a141a4ac28",
+  "ebcdfe143bb0",
+  "057f58c22818",
+  "7a5a7055fdbd",
+  "a5ec830f6203",
+  "2faf2a148d37",
+  "61c724f95b28",
+  "8f9b7b8e4156",
+  "7602fb126217",
+  "9b78c9888a6e",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "9c795a1d4574",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "ee94d562e7af"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    19,
+    25,
+    39,
+    42
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13270,
+   "tokens_out": 1726,
+   "cost_usd": 0.0219,
+   "verdict": "Only after the fixes below. The translation needs to preserve the block-based time bound of the proof and clarify which data, records, and studies the English refers to.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

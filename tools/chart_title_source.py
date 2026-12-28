@@ -27,9 +27,10 @@ def spec_of(path):
     try: tree = ast.parse(open(path, encoding='utf-8').read())
     except (OSError, SyntaxError): return {}
     for n in tree.body:
-        if isinstance(n, ast.Assign) and any(getattr(t, 'id', '') == 'SPEC' for t in n.targets):
+        targets = n.targets if isinstance(n, ast.Assign) else [n.target] if isinstance(n, ast.AnnAssign) and n.value else []
+        if any(getattr(t, 'id', '') == 'SPEC' for t in targets):
             try: spec = ast.literal_eval(n.value)
-            except ValueError: return {}
+            except (ValueError, TypeError, SyntaxError, MemoryError, RecursionError): return {}
             out = {}
             for k, v in spec.items():
                 if isinstance(v, (tuple, list)) and len(v) >= 2: out[k] = (v[0], v[1])
@@ -42,8 +43,12 @@ def check_study(d):
     try: sj = json.load(open(os.path.join(d, 'study.json'), encoding='utf-8'))
     except Exception: return []
     lvl = 'FAIL' if str(sj.get('date') or '') >= FROM else 'WARN'
-    spec = spec_of(os.path.join(d, 'code', 'standalone.py'))
+    spec_path = os.path.join(d, 'code', 'standalone.py')
+    spec = spec_of(spec_path)
     out = []
+    if os.path.exists(spec_path) and not spec:
+        # an unreadable SPEC used to pass silently, so no title was ever compared
+        out.append((lvl, 'code/standalone.py has no SPEC this check can read (it must be a plain literal dict of file: (title, subtitle, ...)); the drawn titles were not compared'))
     others = ''
     for p in glob.glob(os.path.join(d, 'code', '*.py')):
         if os.path.basename(p) != 'standalone.py': others += open(p, encoding='utf-8', errors='ignore').read()

@@ -1,0 +1,345 @@
+{
+ "page": "/work-with-us/sample-focused/",
+ "lang": "vi",
+ "translation_sha256": "680209ef9b6a6743d8ed13fdb67b499172bc9ab73f68fd159f19fa8ab85af26f",
+ "source_sha256": "3dc961b26d6c4d79bb5a95db900607fb9a3720616701e7096d57ec53e489563a",
+ "round": 1,
+ "reviewer": "openai",
+ "model": "gpt-6.2-sol",
+ "date": "2026-12-28",
+ "brief_sha256": "e75e1374642855ca39a42cee5209b67f2e2e6dcb9414552bb24bd576c3c69637",
+ "bytes_sent": 69201,
+ "tokens_in": 16286,
+ "tokens_out": 10367,
+ "cost_usd": 0.0681,
+ "usage": {
+  "prompt_tokens": 16286,
+  "completion_tokens": 10367,
+  "total_tokens": 26653,
+  "prompt_tokens_details": {
+   "cached_tokens": 10943,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5855,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Only after the fixes below. The translation needs to distinguish more clearly between when a block was created and the time recorded inside it, preserve the conditional wording, and make clear that the preset thresholds are about practical importance, not statistical significance.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "segment": 1,
+   "problem": "On its own, “lần đặt lại độ khó” leaves a Vietnamese reader guessing what is being reset and what kind of mining the title refers to.",
+   "fix": "Mẫu phân tích tập trung: Thợ đào Bitcoin và lần điều chỉnh lại độ khó đào"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "segment": 2,
+   "problem": "“Khách hàng hỏi thợ đào có chậm lại” can read as the client asking the miners directly. “Lần đặt lại độ khó” is opaque on its own, and “nghiên cứu của chúng tôi” omits that the study was published.",
+   "fix": "Báo cáo mẫu của gói phân tích tập trung: Khách hàng hỏi liệu các thợ đào Bitcoin có giảm tốc độ đào trước khi độ khó đào được điều chỉnh lại hay không và, nếu có, giảm bao nhiêu. Bằng chứng lấy từ nghiên cứu đã công bố của chính chúng tôi."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Một câu hỏi nghiên cứu được đặt hàng” makes the question itself sound like the item being purchased; the client commissions research to answer it.",
+   "fix": "Phân tích tập trung · Báo cáo mẫu · Ví dụ về câu hỏi khách hàng đặt ra khi yêu cầu thực hiện nghiên cứu"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 5,
+   "problem": "“Đặt hàng một câu hỏi nghiên cứu” makes the question rather than the research sound like the purchase. “Hợp đồng” narrows the fictional engagement to a contract, and the link text “các quy mô và cách một hợp đồng vận hành” obscures that the link explains the service sizes and how commissioning works.",
+   "fix": "Một báo cáo mẫu của gói phân tích tập trung do The Economic Node thực hiện. Báo cáo cho thấy khách hàng nhận được gì khi đặt hàng nghiên cứu để trả lời một câu hỏi. Khách hàng và việc đặt hàng đều là giả định; nghiên cứu làm cơ sở cho báo cáo và các phát hiện của nghiên cứu đó đều có thật. <a href=\"/work-with-us/\">Xem các gói công việc theo quy mô và quy trình đặt hàng nghiên cứu</a>."
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 6,
+   "problem": "“Câu hỏi khách hàng đã đặt hàng” again says that the client ordered a question rather than work to answer it.",
+   "fix": "Câu hỏi của khách hàng khi đặt hàng nghiên cứu"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 7,
+   "problem": "“Thợ đào, với tư cách một ngành” is a literal construction that obscures the collective perspective: the apparent incentive applies to miners considered as an industry.",
+   "fix": "Xét chung cả ngành, các thợ đào dường như có động cơ giảm tốc độ đào trước khi độ khó đào được điều chỉnh lại. Họ có làm vậy không, và nếu có thì chậm đi bao nhiêu?"
+  },
+  {
+   "id": "F7",
+   "severity": "major",
+   "segment": 9,
+   "problem": "“Một khách hàng minh họa” does not clearly identify the client as fictional; it can suggest a real client whose case is being used as an example.",
+   "fix": "The Economic Node soạn cho một khách hàng giả định · Ngày báo cáo: ngày 24 tháng 12 năm 2026"
+  },
+  {
+   "id": "F8",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "In “trích dẫn hoặc dùng kết quả công khai sớm hơn,” “công khai” can qualify only use, or even describe the result. The immediate-publication condition is an earlier public citation or public use.",
+   "fix": "Nếu khách hàng công khai trích dẫn hoặc công khai sử dụng kết quả trước thời hạn đó, chúng tôi sẽ công bố ngay."
+  },
+  {
+   "id": "F9",
+   "severity": "critical",
+   "segment": 13,
+   "problem": "“Có ý nghĩa tính trung bình” can read as statistical significance or attach “on average” to what counts as meaningful, rather than to the network slowdown.",
+   "fix": "<strong>Tính trung bình, không có mức giảm tốc nào đủ lớn để đáng kể về mặt thực tế.</strong>"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 14,
+   "problem": "“Thời gian ghi muộn hơn” can mean the act of recording happened later. The result concerns later time values written into blocks. “Có ý nghĩa” also risks making the practical threshold sound like a significance test.",
+   "fix": "Tính trung bình trên toàn mạng lưới, chúng tôi không thấy dấu hiệu chậm lại hay dấu hiệu mốc thời gian ghi trong khối lệch về sau ở mức đủ lớn để đáng kể về mặt thực tế. Điều này không cho thấy chưa từng có thợ đào hay nhóm nào làm vậy."
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 17,
+   "problem": "“Thời gian khối” can mean the time between blocks rather than the recorded times in the published table. “Một lần đọc chuỗi độc lập” is also an opaque description of the verification that was not performed.",
+   "fix": "Các mốc thời gian ghi trong khối trả lời câu hỏi ở cấp toàn mạng lưới. Chúng không thể cho thấy bất kỳ thợ đào hay nhóm cụ thể nào đã làm gì. Khi chạy lại mã đã đóng băng trên các mốc thời gian đã công bố, chúng tôi thu được tệp khớp từng byte với tệp kết quả đã công bố. Trong báo cáo này, chúng tôi không đọc dữ liệu trực tiếp từ chuỗi khối để kiểm chứng độc lập."
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 18,
+   "problem": "“Ngày cuối trung bình chạy chậm hơn” obscures that 1,6% measures the average slowdown in block production. “Khối cuối ... được ghi muộn hơn” can make 74 seconds a delay in recording the block, while “khoảng cách” does not say that the neighboring gaps are time intervals. “Có ý nghĩa” can misstate the role of the preset thresholds.",
+   "fix": "Trong 235 giai đoạn chúng tôi kiểm tra, nhịp tạo khối trong ngày cuối trung bình chậm hơn 1,6% so với năm ngày liền trước, sau khi trừ kết quả của phép so sánh tương ứng ở giữa giai đoạn. Mốc thời gian ghi trong khối cuối mỗi giai đoạn trung bình muộn hơn 74 giây so với mức dự kiến từ khoảng thời gian giữa khối đó và từng khối liền kề trước và sau, sau khi trừ giá trị trung bình của cùng thước đo ở các khối khác trong giai đoạn. Chúng tôi đã đặt trước 5% và 600 giây làm hai mức tác động nhỏ nhất được coi là đáng kể về mặt thực tế."
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 19,
+   "problem": "In standalone alt text, “Nhịp ngày cuối” does not tell the reader what slowed, and “Thời gian ghi của khối cuối” can be read as when the block was recorded rather than the time written into it.",
+   "fix": "Hai kết quả so với các ngưỡng đặt trước. Nhịp tạo khối Bitcoin trong ngày cuối: chậm hơn 1,6%, với khoảng từ −0,7% đến +3,9%, so với ngưỡng 5%. Mốc thời gian ghi trong khối cuối: muộn hơn 74 giây, với khoảng từ 18 đến 132 giây, so với ngưỡng 600 giây."
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 20,
+   "problem": "“Nhịp ngày cuối” leaves the measured quantity unclear in a chart heading: it is the pace of Bitcoin block production, not the pace of the day.",
+   "fix": "Nhịp tạo khối Bitcoin trong ngày cuối so với năm ngày liền trước"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 23,
+   "problem": "“Độ dịch thời gian ghi” is opaque in a chart heading and can suggest a delay in recording the block, not a shift in the time value written into it.",
+   "fix": "Mức lệch của mốc thời gian ghi trong khối Bitcoin cuối kỳ"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Tác động nhỏ nhất có ý nghĩa” can make the dashed line look like a statistical-significance cutoff. It marks the smallest effect deemed important in advance.",
+   "fix": "Chấm: giá trị ước tính. Thanh: khoảng ước lượng. Đường nét đứt: mức tác động nhỏ nhất được coi là đáng kể về mặt thực tế, đặt trước. Các giá trị trung bình trên toàn mạng lưới."
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 31,
+   "problem": "“Làm cho” drops the conditional force of “would make,” and “thời gian ghi muộn hơn” can suggest later recording rather than a later time value inside a block.",
+   "fix": "<strong>Câu hỏi.</strong> Các khối gần cuối mỗi giai đoạn hai tuần có cho thấy nhịp tạo khối chậm lại hoặc mốc thời gian ghi trong khối muộn hơn, ở mức mà nếu xảy ra thì sẽ làm giảm độ khó đào ở lần điều chỉnh tiếp theo, hay không? Nếu có, mức chênh lệch là bao nhiêu? Phép kiểm tra xét trung bình toàn mạng lưới, không xét riêng bất kỳ thợ đào nào."
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 34,
+   "problem": "“Khoảng cách vào khối cuối và khoảng cách ra khỏi nó” does not identify the two gaps as elapsed times. “Thời gian ghi” can also misidentify the quantity being shifted.",
+   "fix": "<strong>Thước đo.</strong> Nhịp tạo khối trong ngày cuối (một ngày được tính là 144 khối) so với xu hướng của năm ngày liền trước, sau khi trừ kết quả của phép so sánh tương ứng ở giữa giai đoạn; và mức lệch, tính bằng giây, của mốc thời gian ghi trong khối cuối: lấy một nửa hiệu giữa khoảng thời gian từ khối liền trước đến khối cuối và khoảng thời gian từ khối cuối đến khối liền sau, rồi trừ giá trị trung bình của cùng đại lượng ở các khối khác trong giai đoạn."
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 36,
+   "problem": "“Trước khi dữ liệu được kiểm tra được chạy” obscures that the tests and thresholds were fixed before the analysis ran. “Có ý nghĩa” suggests statistical significance, and “600 giây ở thời gian ghi” does not clearly identify a shift in the recorded value.",
+   "fix": "<strong>Đọc giao thức đã đóng băng</strong>, trong đó ấn định các phép kiểm tra và mức tác động nhỏ nhất được coi là đáng kể về mặt thực tế trước khi chạy các phép kiểm tra trên dữ liệu: nhịp tạo khối chậm hơn 5% vào ngày cuối, hoặc mốc thời gian ghi trong khối cuối lệch 600 giây."
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Thời gian tiêu đề khối” is a calque that does not clearly identify the time values stored in block headers, one of the two inputs to the tests.",
+   "fix": "Gói này chứa chiều cao khối và mốc thời gian ghi trong phần đầu mỗi khối, là hai cột duy nhất được dùng trong các phép kiểm tra; cả hai đều được lấy từ nút mạng của chúng tôi."
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 39,
+   "problem": "“Nửa được khám phá trước” can mean the half that was discovered first. The distinction is that this half of the data was analyzed during exploration.",
+   "fix": "<strong>Xem những gì các mức trung bình có thể che giấu</strong>: số liệu theo từng nhóm năm và nửa dữ liệu đã được phân tích thăm dò trước."
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 42,
+   "problem": "“Có ý nghĩa” can turn a finding about practical importance into one about statistical significance. “Ngày cuối chạy chậm hơn” also leaves unclear what was 1,6% slower.",
+   "fix": "<strong>Không có mức giảm tốc nào đủ lớn để đáng kể về mặt thực tế.</strong> Nhịp tạo khối trong ngày cuối chậm hơn 1,6% so với năm ngày liền trước, sau khi trừ kết quả của phép so sánh tương ứng ở giữa giai đoạn, với khoảng từ −0,7% đến +3,9%. Mức 5% chúng tôi đặt trước nằm ngoài khoảng đó."
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 43,
+   "problem": "“Khối cuối ... được ghi muộn hơn” can make 74 seconds a delay in recording the last block rather than a shift in the value written into it. “Khoảng cách” obscures the time gaps, and “có ý nghĩa” can be mistaken for statistical significance.",
+   "fix": "<strong>Mốc thời gian ghi trong khối không lệch ở mức đủ lớn để đáng kể về mặt thực tế.</strong> Tính trung bình, mốc thời gian ghi trong khối cuối mỗi giai đoạn muộn hơn dự kiến 74 giây. Mức dự kiến được tính từ khoảng thời gian giữa khối cuối và từng khối liền kề trước và sau, rồi trừ giá trị trung bình của cùng thước đo ở các khối khác trong giai đoạn. Khoảng ước lượng cho mức lệch là từ 18 đến 132 giây. Mức 600 giây chúng tôi đặt ra nằm xa ngoài khoảng đó."
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Độ dịch thời gian ghi” again makes the chart’s subject unclear. “Theo năm” can also suggest separate annual estimates, although the chart shows groups of years.",
+   "fix": "Mức lệch của mốc thời gian ghi trong khối Bitcoin cuối mỗi kỳ hai tuần, theo nhóm năm (giây)"
+  },
+  {
+   "id": "F25",
+   "severity": "major",
+   "segment": 47,
+   "problem": "“Khám phá trước” makes the label sound like the data were found first, instead of identifying the half already used for exploratory analysis.",
+   "fix": "Nửa dữ liệu còn lại (đã phân tích thăm dò trước)"
+  },
+  {
+   "id": "F26",
+   "severity": "major",
+   "segment": 53,
+   "problem": "“Một nhóm năm trông chậm hơn” makes the years themselves sound slower, and “con số không có khoảng” obscures the limitation that no interval was calculated for the subgroup estimate.",
+   "fix": "<strong>Trong một nhóm năm, nhịp tạo khối ngày cuối có vẻ chậm hơn.</strong> Từ năm 2018 đến năm 2021, theo cùng thước đo đã trừ phần chênh lệch tương ứng ở giữa kỳ, nhịp tạo khối vào ngày cuối chậm hơn 5,1% trong nửa dữ liệu được kiểm tra (49 giai đoạn) và 0,8% trong nửa còn lại. Chúng tôi không kiểm tra riêng nhóm năm đó, nên con số này không có khoảng ước lượng đi kèm và không phải là một phát hiện. Mức chậm hơn chỉ vượt ngưỡng 5% trong nửa dữ liệu được kiểm tra và chỉ ở một nhóm năm."
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 56,
+   "problem": "“Bảng thời gian khối” could refer to a table of intervals between blocks rather than the published table of the time values written into blocks.",
+   "fix": "Chúng tôi chạy lại tập lệnh đã đóng băng trên bảng đã công bố chứa các mốc thời gian ghi trong khối, chỉ dùng dữ liệu của những giai đoạn được đánh số chẵn."
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 57,
+   "problem": "“Mức chúng tôi đặt là có ý nghĩa” can misread the “loại trừ” outcome as a significance decision. The tests ruled out effects as large as the preset practical thresholds, not all effects.",
+   "fix": "Cả hai phép kiểm tra đều cho kết quả “loại trừ”: tác động nhỏ hơn ngưỡng mà chúng tôi đặt ra để xác định mức nào là đáng kể về mặt thực tế."
+  },
+  {
+   "id": "F29",
+   "severity": "critical",
+   "segment": 58,
+   "problem": "“Không phải một lần dựng lại độc lập từ chuỗi” makes the limitation sound like a description of the published package rather than a statement about what the reviewers did not do.",
+   "fix": "Chúng tôi chạy lại gói đã công bố chứ không dựng lại kết quả một cách độc lập từ dữ liệu trên chuỗi khối."
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 62,
+   "problem": "“Đặt trước đồng hồ” can mean presetting the clock or placing something in front of it. The limit is on how far ahead of the network clock the recorded time value can be.",
+   "fix": "Thời gian chính xác. Mốc thời gian ghi trong một khối có thể chỉ giờ muộn hơn giờ mà đồng hồ của mạng lưới chỉ, với độ chênh tối đa khoảng hai giờ. Sai số ở đầu và cuối một ngày không nhất thiết triệt tiêu nhau."
+  },
+  {
+   "id": "F31",
+   "severity": "critical",
+   "segment": 63,
+   "problem": "“Sẽ kiểm tra thêm” turns a heading about a possible follow-up test into a future statement.",
+   "fix": "7. Cách kiểm tra thêm"
+  },
+  {
+   "id": "F32",
+   "severity": "major",
+   "segment": 64,
+   "problem": "“Một mô hình ở cấp pool” reads as a model constructed at pool level, not a pattern observed in pool-level data. “Pool đào” also leaves the unit of analysis unexplained.",
+   "fix": "Một phép kiểm tra được xác định trước, theo dõi từng nhóm đào (mining pool) qua cùng các giai đoạn. Phép kiểm tra này cần dữ liệu về nhóm nào đã đào từng khối; báo cáo này không dùng dữ liệu đó. Một nhóm đào không phải là một thợ đào riêng lẻ, nên nếu quan sát thấy một khuynh hướng ở cấp nhóm thì vẫn cần diễn giải thận trọng."
+  },
+  {
+   "id": "F33",
+   "severity": "critical",
+   "segment": 68,
+   "problem": "“Ghi sai ngày” narrows the stated limitation to incorrect calendar dates rather than incorrect recorded times. The final clause also leaves the hypothetical application of the proposed rule change implicit.",
+   "fix": "Thay “ghi sai ngày các khối” bằng “ghi sai mốc thời gian trong các khối” và thay “hay liệu một thay đổi quy tắc được đề xuất có ngăn được nó không” bằng “hay liệu thay đổi quy tắc được đề xuất, nếu áp dụng, có ngăn được cuộc tấn công đó hay không”."
+  },
+  {
+   "id": "F34",
+   "severity": "critical",
+   "segment": 69,
+   "problem": "“Không hứa rằng điều gì đó là an toàn hay đúng” can sound like a disclaimer about some unspecified item. The English disclaims any assurance of safety or correctness.",
+   "fix": "Báo cáo không bảo đảm bất cứ điều gì là an toàn hay chính xác."
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {},
+ "read_segments": [
+  "b9978765a4c5",
+  "7a577c6929df",
+  "1075c41feaa1",
+  "d1e21844c188",
+  "da23b181fb32",
+  "5b3cc5424bb8",
+  "3f33ac8ef8c2",
+  "dfe58a27bb72",
+  "75f9fe164856",
+  "dde72adf3f1f",
+  "7e9a47629f9f",
+  "485c03ddf335",
+  "37314e39e2b1",
+  "95a2b13e6c03",
+  "523b12e3e207",
+  "2302fd4462bf",
+  "aae80cec6607",
+  "df278131ec1a",
+  "939665ee771e",
+  "7c618e9776fa",
+  "db8b7495cad4",
+  "890baf12e315",
+  "5cfa648683e3",
+  "fb266a9d162f",
+  "208163cdb754",
+  "5d35da9078e0",
+  "122d31b93389",
+  "1c8b1840c765",
+  "b761324e350c",
+  "895e32b65acd",
+  "15ee64ee77ed",
+  "87d96bf92bee",
+  "6439adcbf29a",
+  "874e30f7ae0a",
+  "cb4fbab6bf6f",
+  "4af67147bae6",
+  "1b880cf714bd",
+  "9dbf992ede8f",
+  "01507bd7be9b",
+  "eac9d1c45810",
+  "cecce1aa2bd6",
+  "cf3354295666",
+  "76cf2c0d93b9",
+  "0068fbc95aea",
+  "98cf0467c6ff",
+  "2a1ca1158b2c",
+  "00d98dc5f0a8",
+  "f8683c503443",
+  "5f82e4b62c13",
+  "8c249a7a1fcd",
+  "41cac555e9f2",
+  "115138d17b1d",
+  "d26312a08db2",
+  "84f5724deca7",
+  "fcf88d51c3f5",
+  "ce6626669f24",
+  "bdf8bae27639",
+  "6a03ef96be59",
+  "1d7f5128ece6",
+  "49e279b07c8b",
+  "311b701d3e44",
+  "b24ab2d0ce65",
+  "65c5f324e463",
+  "d399e5d763e4",
+  "6fe662ecfb66",
+  "fcffd8fb8b2a",
+  "fb4323fd1244",
+  "05dbbd64e16a",
+  "95905bef6a1f"
+ ]
+}

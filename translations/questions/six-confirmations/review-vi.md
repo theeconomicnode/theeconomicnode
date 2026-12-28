@@ -26,3 +26,24 @@ Only after the fixes below and verification of the complete English description.
 ## Could not verify
 
 - The English description in segment 2 is cut off at “than just before o”. Verify the exact comparison ending and whether the translation’s final sentence, “Đếm coin, không đếm người,” has an English counterpart in the full description. If it does not, remove it.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 8, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description loses the starting point for the one-hour comparison, the body obscures the later period, and the offer changes who would do the testing and leaves the deliverables ambiguous.
+
+- **F8** (critical, segment 2): “Sau khoảng một giờ” omits “after arriving,” so the description no longer says when the hour starts or what “ngay trước hoặc sau” is relative to. “Phần lớn đã mờ đi” also fails to name what faded: the excess in the number of coins, not the coins themselves.  
+  Proposed fix: Trong giai đoạn 2015–2018, số coin (mẩu bitcoin riêng lẻ) được chi tiêu (tức là được di chuyển, không nhất thiết để thanh toán) vào khoảng một giờ (sáu đến bảy khối) sau khi được ghi nhận trên chuỗi khối Bitcoin cao hơn so với ngay trước hoặc ngay sau mốc đó. Về sau, phần lớn mức chênh lệch này đã không còn.
+- **F9** (major, segment 2): In the standalone description, “coin bitcoin được chi tiêu” leaves “coin” unexplained and can make readers think the study counted purchases rather than pieces of bitcoin moved on the blockchain.  
+  Proposed fix: Use “coin (mẩu bitcoin riêng lẻ) được chi tiêu (tức là được di chuyển, không nhất thiết để thanh toán)”, as in the full correction above.
+- **F10** (critical, segment 8): “Đến 2022 đến 2025” does not clearly identify 2022–2025 as the later period. “Mức tăng đó” also reads as an increase over time rather than the excess at about one hour compared with nearby times.  
+  Proposed fix: Đến giai đoạn 2022–2025, phần lớn mức chênh lệch đó đã không còn.
+- **F11** (major, segment 13): “Bạn có muốn kiểm tra điều này” asks whether the reader wants to run the test, rather than whether they want it tested. “Cách cắt dữ liệu” is a literal rendering that does not clearly convey a different way of selecting or grouping the data.  
+  Proposed fix: Bạn có muốn chúng tôi kiểm tra điều này cho một giai đoạn khác hoặc với cách chọn hay phân nhóm dữ liệu khác không?
+- **F12** (major, segment 14): “Các phân tích chỉ trả lời một câu hỏi trên chuỗi khối” suggests that each analysis delivers an answer and can attach “trên chuỗi khối” to the question. The English specifies one question per analysis and identifies the public Bitcoin blockchain as the data source.  
+  Proposed fix: Chúng tôi thực hiện các phân tích dựa trên dữ liệu từ chuỗi khối (blockchain) Bitcoin công khai, mỗi phân tích xem xét một câu hỏi.
+- **F13** (major, segment 14): “Kèm một ghi chú ngắn về phương pháp, dữ liệu và mã” can mean a single note about all three. The English promises three separate deliverables: a short methods note, the data, and the code.  
+  Proposed fix: Phân tích tập trung gồm một câu hỏi và một phương pháp được nêu rõ. Khi bàn giao bản phân tích, chúng tôi gửi kèm một ghi chú phương pháp ngắn, đồng thời cung cấp dữ liệu và mã.
+- **F14** (major, segment 15): “Xem các quy mô” leaves the reader guessing what is sized. In this offer, “the sizes” refers to the available analysis packages.  
+  Proposed fix: <a href="/work-with-us/">Xem các gói phân tích và câu hỏi mẫu</a>

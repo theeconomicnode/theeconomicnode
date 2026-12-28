@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "tr",
- "translation_sha256": "c6502f347ee7baeffec4250edf232abb42f323de73ab49d2a86f531ed8e62a55",
- "source_sha256": "d56a0c8256bdd685a1f26c4c0827147f7ecabf999756dcaa8f5495a598bf74fd",
+ "translation_sha256": "8d36b4a6b2b1da45e519b57604e2b84c01ed806ae319cf7a0a894419c97937b1",
+ "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -92,6 +92,30 @@
    "segment": 19,
    "problem": "Read on its own, “Bitcoin eskisine göre daha çok mu, daha az mı harcanıyor?” can be understood as a question about purchases. The title needs to make clear that “harcanıyor” means on-chain movement here.",
    "fix": "[Bitcoin eskisine göre daha çok mu, daha az mı harcanıyor (yani blokzincir üzerinde aktarılıyor)?]"
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 12,
+   "problem": "“Daha pahalıya mal olur mu?” can read as a general question about cost rather than the hypothetical comparison in “Would … cost more than …?” The phrase “küçücük coin'lerin içerdiğinden” also leaves the quantity being compared implicit.",
+   "fix": "Bitcoin'de yeni imzalar kullanılsaydı, bunların maliyeti çok düşük tutarlı coin'lerde (ayrı bitcoin parçalarında) bulunan bitcoin miktarını aşar mıydı?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 12,
+   "problem": "The study link gives only the Turkish title. References to the project's own pages must keep the exact English title followed by the Turkish translation in square brackets, as the other episode links do.",
+   "fix": "Set the link text to: Would new Bitcoin signatures cost more than tiny coins hold? [Bitcoin'de yeni imzalar kullanılsaydı, bunların maliyeti çok düşük tutarlı coin'lerde (ayrı bitcoin parçalarında) bulunan bitcoin miktarını aşar mıydı?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Elli dolar” spells out the example written as “$50” in the source. The numeral appears in the retained English title but must also appear in the standalone Turkish title.",
+   "fix": "Replace the bracketed translation with [Bitcoin tutarları, 50 ABD doları gibi yuvarlak dolar tutarlarına denk geliyor mu?]",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -106,7 +130,10 @@
   "F7": "rejected: meaning preserved; \"Bitcoin bazen yavaşladı\" mirrors the English \"Bitcoin sometimes ran slow\" in the title gloss",
   "F9": "rejected: wording preference; the gloss renders the English title question and the study page explains what spent means",
   "F6": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F10": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F11": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F12": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -134,11 +161,75 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    12,
     13,
     14
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  },
+  {
+   "from_translation_sha256": "c6502f347ee7baeffec4250edf232abb42f323de73ab49d2a86f531ed8e62a55",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    12,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  },
+  {
+   "from_translation_sha256": "90217d47a538ef89fd965e29a21f411a874b6fc6640388da0e040ad8d9ff9803",
+   "date": "2026-12-28",
+   "segments": 1,
+   "delta": [
+    12
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "f3f610fc6cfb",
+  "71b59e3a7808",
+  "e0f2eab22a7e",
+  "c2968ba44874",
+  "e2828688cfe0",
+  "7c521ac899b7",
+  "dcf3132c777e",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "4abadb74e68d",
+  "c7f8d7d0ccee",
+  "683bfa03a5d3",
+  "1a6bf22d6871",
+  "7bc425abef94",
+  "2f39c1f66688",
+  "f095375268d8",
+  "34e230aa84a1",
+  "6570dd491d42",
+  "09348170bdc0",
+  "fa55dd53956c",
+  "ca75518d3f1b"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13317,
+   "tokens_out": 1424,
+   "cost_usd": 0.0204,
+   "verdict": "Only after the fixes below. Segment 12 needs to preserve the hypothetical question and the required English-title citation format. Segment 16 needs to retain the numeral in the Turkish title itself.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

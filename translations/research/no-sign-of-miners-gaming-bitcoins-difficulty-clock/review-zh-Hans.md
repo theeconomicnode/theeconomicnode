@@ -39,3 +39,16 @@ Only after the fixes below. The translation needs to preserve what the percentag
 
 - The exact benchmark intended by “behind” in segment 48 is not stated in that segment’s English.
 - Page-wide first-use glosses cannot be verified from the follow-up excerpts.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 104, 105, 106, 118] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. The two chart descriptions and the related-study note should specify that the slowdown concerns how quickly new Bitcoin blocks were produced.
+
+- **F13** (major, segment 27): “区块（比特币的支付批次）……略有放慢” can read as a slowdown in processing payments. Read on its own, the description does not make clear that the 1.4% refers to how quickly new blocks were produced.  
+  Proposed fix: 比特币用区块成批记录支付。每个两周周期临近结束时，新区块产生得略慢：平均而言，第 14 天出块比平时慢 1.4%，是 14 天中出块最慢的一天。虚线只用来提供一个幅度上的参照。
+- **F14** (major, segment 33): “区块（比特币的支付批次）……略有放慢” can read as a slowdown in processing payments. Read on its own, the description does not make clear that the 1.4% refers to how quickly new blocks were produced.  
+  Proposed fix: 比特币用区块成批记录支付。每个两周周期临近结束时，新区块产生得略慢：平均而言，第 14 天出块比平时慢 1.4%，是 14 天中出块最慢的一天。虚线只用来提供一个幅度上的参照。
+- **F15** (major, segment 106): “检验难度重置时是否出现减慢和时间戳偏移” leaves unspecified what slowed. The study tested whether block production slowed at the reset, not whether the reset itself slowed.  
+  Proposed fix: Replace “这里检验难度重置时是否出现减慢和时间戳偏移” with “本研究检验难度重置时出块是否放慢、时间戳是否偏移”。

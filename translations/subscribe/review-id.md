@@ -16,3 +16,12 @@ Only after the fixes below. The translation needs to make clear that each study 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 4, 7, 17] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fix below. The podcast description should make clear that the AI-generated voice reads each study’s own published text.
+
+- **F3** (major, segment 17): In “suara buatan AI dari teks yang diterbitkan,” the phrase “dari teks yang diterbitkan” can read as describing how the voice was generated. The English instead identifies what is read aloud: each study’s own published text.  
+  Proposed fix: Teks yang diterbitkan untuk setiap studi dibacakan dengan suara yang dihasilkan AI. <a href="/podcast/">Tentang podcast</a>.

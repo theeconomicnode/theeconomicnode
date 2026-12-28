@@ -970,7 +970,7 @@
   {
    "kind": "attr",
    "en": "Link to Fee share to held share, by coin size",
-   "tr": "Tautan ke Porsi biaya terhadap porsi yang dimuat, menurut ukuran koin"
+   "tr": "Tautan ke Rasio porsi biaya terhadap porsi dari seluruh bitcoin, menurut ukuran koin"
   },
   {
    "kind": "text",
@@ -980,7 +980,7 @@
   {
    "kind": "text",
    "en": "If a group of coins holds 1 in every 100 bitcoin, you might expect it to account for 1 in every 100 of the fees. This number says how many times more than that it did: 100 means 100 times as many.",
-   "tr": "Jika suatu kelompok koin memegang 1 dari setiap 100 bitcoin, Anda mungkin mengharapkannya menyumbang 1 dari setiap 100 biaya. Angka ini menunjukkan berapa kali lipat lebih banyak dari itu yang sebenarnya terjadi: 100 berarti 100 kali lipat."
+   "tr": "Jika suatu kelompok koin memuat 1 dari setiap 100 bitcoin, Anda mungkin memperkirakan bahwa 1 dari setiap 100 bagian total biaya juga akan dialokasikan ke kelompok itu. Angka ini menunjukkan berapa kali lipat porsi biaya yang dialokasikan dibandingkan dengan perkiraan itu: 100 berarti porsi biaya tersebut 100 kali lipat dari perkiraan."
   },
   {
    "kind": "text",
@@ -990,7 +990,7 @@
   {
    "kind": "text",
    "en": "For each calendar year: the share of the year&#x27;s transaction fees assigned to coins under 0.01 bitcoin, divided by those coins&#x27; share of all bitcoin held. Each transaction&#x27;s fee is split across the coins it spends in proportion to their value. Held value is counted at the end of every block and averaged over the year.",
-   "tr": "Untuk setiap tahun kalender: porsi biaya transaksi tahun itu yang dialokasikan ke koin di bawah 0,01 bitcoin, dibagi porsi koin-koin tersebut dari seluruh bitcoin yang dimuat. Biaya setiap transaksi dibagi ke koin-koin yang dibelanjakannya sebanding dengan nilainya. Nilai yang dimuat dihitung pada akhir setiap blok dan dirata-ratakan sepanjang tahun."
+   "tr": "Untuk setiap tahun kalender: porsi biaya transaksi tahun itu yang dialokasikan ke koin bernilai di bawah 0,01 bitcoin, dibagi dengan porsi koin tersebut dari total nilai bitcoin dalam koin yang belum dibelanjakan. Biaya setiap transaksi dialokasikan ke koin yang dibelanjakan dalam transaksi itu, sebanding dengan nilai masing-masing koin. Nilai bitcoin dalam koin yang belum dibelanjakan dihitung pada akhir setiap blok dan dirata-ratakan sepanjang tahun."
   },
   {
    "kind": "text",
@@ -1010,7 +1010,7 @@
   {
    "kind": "text",
    "en": "A coin is not an owner and a fee belongs to a transaction. The fee side counts spending and the holding side counts sitting, so the ratio is not a fee bill per person.",
-   "tr": "Koin bukan pemilik, dan biaya melekat pada transaksi. Sisi biaya menghitung pembelanjaan dan sisi yang dimuat menghitung koin yang diam, sehingga rasio ini bukan tagihan biaya per orang."
+   "tr": "Koin bukan pemilik, dan biaya melekat pada transaksi. Sisi biaya menghitung pemindahan koin, sedangkan sisi nilai menghitung bitcoin dalam koin yang belum dibelanjakan. Jadi, rasio ini bukan tagihan biaya per orang."
   },
   {
    "kind": "text",
@@ -1020,7 +1020,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a>",
-   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">Di Bitcoin, koin kecil menanggung biaya jauh lebih banyak daripada nilainya</a>"
+   "tr": "<a href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value [Di Bitcoin, porsi biaya yang dialokasikan ke koin kecil jauh melebihi porsi koin tersebut dari seluruh bitcoin]</a>"
   },
   {
    "kind": "text",
@@ -1565,12 +1565,12 @@
   {
    "kind": "attr",
    "en": "Link to Revealed multisig share, by coin size",
-   "tr": "Tautan ke Porsi multisig yang terungkap, menurut ukuran koin"
+   "tr": "Tautan ke Porsi koin bitcoin dengan aturan penguncian yang terungkap sebagai multisig, menurut ukuran koin"
   },
   {
    "kind": "text",
-   "en": "Spending · Registry <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">version 1</a>, December 29, 2026",
-   "tr": "Pengeluaran · Registri <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">versi 1</a>, 29 Desember 2026"
+   "en": "Spending · Registry <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">version 1</a>, December 22, 2026",
+   "tr": "Pengeluaran · Registri <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">versi 1</a>, 22 Desember 2026"
   },
   {
    "kind": "text",
@@ -1585,7 +1585,7 @@
   {
    "kind": "text",
    "en": "For each period and size band: the share of single-coin spends whose revealed lock is classified as multisig (2-of-2, 2-of-3 or another m-of-n pattern) by the study&#x27;s frozen classifier. Bands by the coin&#x27;s value in bitcoin: under 0.01, 0.01 to 0.1, 0.1 to 1, 1 to 10, 10 to 100, and 100 or more. Each spend counts once.",
-   "tr": "Untuk setiap periode dan rentang ukuran: porsi pembelanjaan satu koin yang kuncinya, setelah terungkap, digolongkan sebagai multisig (2-dari-2, 2-dari-3, atau pola m-dari-n lain) oleh pengklasifikasi beku milik studi. Rentang menurut nilai koin dalam bitcoin: di bawah 0,01, 0,01 hingga 0,1, 0,1 hingga 1, 1 hingga 10, 10 hingga 100, dan 100 atau lebih. Setiap pembelanjaan dihitung satu kali."
+   "tr": "Untuk setiap periode dan rentang ukuran: dari semua koin yang dibelanjakan sebagai satu-satunya input dalam transaksi, dihitung porsi koin yang aturan pengunciannya, setelah terungkap, digolongkan sebagai multisig (2-dari-2, 2-dari-3, atau pola m-dari-n lain) oleh pengklasifikasi studi yang telah dibekukan. Rentang berdasarkan nilai koin dalam bitcoin: di bawah 0,01, 0,01 hingga 0,1, 0,1 hingga 1, 1 hingga 10, 10 hingga 100, dan 100 atau lebih. Setiap pemindahan tersebut dihitung satu kali."
   },
   {
    "kind": "text",
@@ -1605,7 +1605,7 @@
   {
    "kind": "text",
    "en": "It reads the written lock, not how many keys signed. Taproot can hide multisig spends, most in 2023 to 2025. A coin is not a holding, and only spent coins are seen.",
-   "tr": "Ini membaca kunci yang tertulis, bukan berapa kunci yang menandatangani. Taproot dapat menyembunyikan pembelanjaan multisig, terutama pada 2023 hingga 2025. Koin bukan kepemilikan, dan hanya koin yang dibelanjakan yang terlihat."
+   "tr": "Ukuran ini membaca aturan penguncian yang tertulis, bukan menghitung berapa kunci yang digunakan untuk menandatangani transaksi. Taproot dapat menyembunyikan pembelanjaan multisig, terutama pada 2023 hingga 2025. Satu koin tidak sama dengan saldo bitcoin yang dimiliki, dan hanya koin yang sudah dibelanjakan yang terlihat."
   },
   {
    "kind": "text",
@@ -1615,7 +1615,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys?</a>",
-   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Apakah koin Bitcoin yang lebih besar memiliki kunci dengan lebih banyak kunci?</a>"
+   "tr": "<a href=\"/research/bitcoin-do-bigger-coins-more-often-show-multisig-locks/\">Do bigger Bitcoin coins have locks with more keys? [Apakah koin bitcoin yang lebih besar memiliki aturan penguncian yang mencantumkan lebih banyak kunci?]</a>"
   },
   {
    "kind": "text",
@@ -1675,7 +1675,7 @@
   {
    "kind": "text",
    "en": "Coins, not payments. A net excess over chance, not a count of coins we identified. Setting aside dollar look-alikes removes part of each currency&#x27;s window, which the chance estimate corrects for.",
-   "tr": "Yang dihitung adalah koin, bukan pembayaran. Ini kelebihan bersih di atas kebetulan, bukan hitungan koin yang kami identifikasi. Menyisihkan angka yang menyerupai dolar menghilangkan sebagian jendela tiap mata uang, yang dikoreksi oleh taksiran kebetulan."
+   "tr": "Yang dihitung adalah koin, bukan pembayaran. Hasilnya adalah selisih bersih di atas jumlah yang diperkirakan muncul secara kebetulan, bukan jumlah koin tertentu yang kami identifikasi. Menyisihkan koin yang nilainya mendekati angka bulat dalam dolar AS menghilangkan sebagian rentang nilai di sekitar angka bulat untuk tiap mata uang; taksiran jumlah yang muncul secara kebetulan memperhitungkan bagian rentang yang dihilangkan itu."
   },
   {
    "kind": "text",
@@ -1970,7 +1970,7 @@
   {
    "kind": "attr",
    "en": "Link to Share of coins costing more to add than they hold",
-   "tr": "Tautan ke Bagian koin yang lebih mahal ditambahkan daripada nilai yang dikandungnya"
+   "tr": "Tautan ke Porsi koin bitcoin yang biaya penambahannya ke transaksi melebihi nilainya"
   },
   {
    "kind": "text",
@@ -1980,7 +1980,7 @@
   {
    "kind": "text",
    "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
-   "tr": "Untuk setiap jenis tanda tangan dan tarif biaya: bagian koin yang nilainya paling banyak sama dengan biaya menambahkan satu input jenis itu ke transaksi (tarif biaya dikali ukuran virtual input), dihitung dari kumpulan output yang belum dibelanjakan pada satu blok, dengan setiap koin dihargai pada satu tarif biaya tetap; juga bagian dari seluruh bitcoin yang dikandung koin-koin itu, dan bagian yang baru melewati batas itu dibandingkan dengan jika setiap koin dihargai sebagai Taproot atau menurut jenisnya sendiri saat ini."
+   "tr": "Untuk setiap jenis tanda tangan dan tarif biaya: porsi koin yang nilainya tidak melebihi biaya penambahan satu input jenis itu ke transaksi (tarif biaya dikalikan ukuran virtual input). Porsi itu dihitung dari kumpulan output yang belum dibelanjakan pada satu blok, dengan biaya untuk setiap koin dihitung menggunakan satu tarif biaya tetap. Dihitung pula porsi dari seluruh bitcoin yang termuat dalam koin-koin itu, serta porsi koin yang baru memenuhi syarat nilai tidak melebihi biaya, dibandingkan dengan skenario ketika biaya untuk setiap koin dihitung seolah-olah koin itu berjenis Taproot atau berdasarkan jenisnya sendiri saat ini."
   },
   {
    "kind": "text",
@@ -2010,7 +2010,7 @@
   {
    "kind": "text",
    "en": "The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
-   "tr": "Biaya marginal satu input tambahan, bukan biaya membelanjakan sebuah koin sendirian; satu harga biaya tetap; ukuran tanda tangan masih draf dan tata letak pembelanjaan diasumsikan; koin bukan pemilik."
+   "tr": "Biaya marginal untuk menambahkan satu input, bukan biaya membelanjakan satu koin sebagai satu-satunya input dalam transaksi; satu tarif biaya tetap; ukuran tanda tangan berdasarkan draf dan susunan transaksi yang diasumsikan; koin bukan pemilik."
   },
   {
    "kind": "text",
@@ -2020,7 +2020,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a>",
-   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Apakah tanda tangan Bitcoin baru akan lebih mahal daripada isi koin-koin kecil?</a>"
+   "tr": "<a href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold? [Jika tanda tangan baru digunakan di Bitcoin, apakah biayanya akan melebihi nilai koin yang sangat kecil?]</a>"
   },
   {
    "kind": "text",
@@ -2104,13 +2104,13 @@
   },
   {
    "kind": "text",
-   "en": "Spending · Registry <a href=\"/methods/measures/#six-confirmation-bunching\">version 1</a>, December 29, 2026",
-   "tr": "Pengeluaran · Registri <a href=\"/methods/measures/#six-confirmation-bunching\">versi 1</a>, 29 Desember 2026"
+   "en": "Spending · Registry <a href=\"/methods/measures/#six-confirmation-bunching\">version 1</a>, December 21, 2026",
+   "tr": "Pengeluaran · Registri <a href=\"/methods/measures/#six-confirmation-bunching\">versi 1</a>, 21 Desember 2026"
   },
   {
    "kind": "text",
    "en": "How many more coins were spent six or seven blocks after they were created than the ages on either side predict, in percentage points.",
-   "tr": "Berapa banyak koin tambahan yang dibelanjakan enam atau tujuh blok setelah dibuat, dibandingkan dengan yang diperkirakan dari usia di kedua sisinya, dalam poin persentase."
+   "tr": "Dalam poin persentase, seberapa besar kelebihan jumlah koin yang dibelanjakan enam atau tujuh blok setelah dibuat dibandingkan dengan perkiraan berdasarkan jumlah koin yang dibelanjakan tepat sebelum dan sesudah rentang usia tersebut?"
   },
   {
    "kind": "text",
@@ -2140,7 +2140,7 @@
   {
    "kind": "text",
    "en": "Spends, not decisions. It depends on the baseline: a second baseline sits 3 to 4 points lower in 2022 to 2025. One large automated spender can create bunching, and coin value is not payment value.",
-   "tr": "Yang dihitung adalah pembelanjaan, bukan keputusan. Hasilnya bergantung pada garis dasar: garis dasar kedua berada 3 hingga 4 poin lebih rendah pada 2022 hingga 2025. Satu pembelanja otomatis berukuran besar dapat menciptakan penumpukan, dan nilai koin bukan nilai pembayaran."
+   "tr": "Yang dihitung adalah pemindahan koin, bukan keputusan. Hasilnya bergantung pada acuan pembanding: dengan acuan kedua, hasilnya 3 hingga 4 poin persentase lebih rendah pada 2022 hingga 2025. Satu sistem otomatis yang memindahkan banyak koin dapat membuat pemindahan terkonsentrasi pada usia tertentu, dan nilai koin bukan nilai pembayaran."
   },
   {
    "kind": "text",
@@ -2150,7 +2150,7 @@
   {
    "kind": "text",
    "en": "<a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual?</a>",
-   "tr": "<a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">Setelah satu jam, apakah bitcoin lebih sering dibelanjakan daripada biasanya?</a>"
+   "tr": "<a href=\"/research/bitcoins-six-confirmation-bunching-shrank-to-a-seventh/\">After an hour, was bitcoin spent more often than usual? [Setelah satu jam, apakah bitcoin lebih sering dibelanjakan daripada biasanya?]</a>"
   },
   {
    "kind": "text",
@@ -2665,7 +2665,7 @@
   {
    "kind": "text",
    "en": "It shows the rates offered for space, not what any user paid in total. The cheap and dear ends are cutoffs over block space, so a large transaction counts for more than a small one.",
-   "tr": "Ini menunjukkan tarif yang ditawarkan untuk ruang, bukan total yang dibayar pengguna mana pun. Ujung murah dan ujung mahal adalah batas yang dihitung atas ruang blok, sehingga transaksi besar berbobot lebih banyak daripada transaksi kecil."
+   "tr": "Yang ditampilkan adalah tarif yang ditawarkan untuk ruang blok, bukan total biaya yang dibayar oleh pengguna mana pun. Batas tarif rendah dan tinggi ditentukan dengan memperhitungkan ruang blok yang ditempati setiap transaksi, sehingga transaksi besar mendapat bobot lebih besar daripada transaksi kecil."
   },
   {
    "kind": "text",

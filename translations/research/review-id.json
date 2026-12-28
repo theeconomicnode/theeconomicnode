@@ -1,7 +1,7 @@
 {
  "page": "/research/",
  "lang": "id",
- "translation_sha256": "13fcbb7d7d295a4b991d6cdfaa2b298c6e6917472f8fd737385dfaff029a7871",
+ "translation_sha256": "d34280a889121dbe1c2d8d679740f7f17bd3f01be13fa8c0928d6c60df19c09d",
  "source_sha256": "9bdb61c4aa6ced784f999f016f8d241f5eb34a096d29777ec4b0381f63ea9d2d",
  "round": 1,
  "reviewer": "openai",
@@ -50,13 +50,49 @@
    "segment": 26,
    "problem": "“Diperiksa terhadap sumber publik” does not clearly convey that the content of the methods notes is checked against public sources; it can be read as saying the sources themselves are examined.",
    "fix": "Replace “diperiksa terhadap sumber publik dan disetujui sebelum dirilis” with “isinya diperiksa dengan membandingkannya dengan sumber publik, lalu catatan tersebut disetujui sebelum dirilis”."
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "segment": 4,
+   "problem": "In “menguji apa yang dikatakan orang tentang ekonomi Bitcoin terhadap catatan publiknya,” the placement of “terhadap catatan publiknya” obscures that Bitcoin’s public record is the evidence used to test the claims.",
+   "fix": "Kami menggunakan catatan publik Bitcoin untuk menguji pernyataan orang tentang ekonomi Bitcoin",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "segment": 4,
+   "problem": "“Menemukan lebih sedikit daripada yang kami duga” suggests a smaller count of findings. The English says more generally that the studies found less than expected.",
+   "fix": "Studi terbaru dicantumkan terlebih dahulu. Hasil studi yang tidak menemukan apa pun atau yang temuannya lebih terbatas daripada yang kami perkirakan juga dicantumkan.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F6",
+   "severity": "major",
+   "segment": 29,
+   "problem": "“Buku besar protokol publik kami” can read as a ledger of public protocols. The English says that the ledger itself is public.",
+   "fix": "Dalam buku besar kami yang terbuka untuk umum, kami mencantumkan sidik jari protokol setiap studi yang diterbitkan",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F7",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“Cap waktu Bitcoin-nya terbit sebelum atau sesudah penjalanan” suggests that the ledger records when the timestamp was published rather than when it was created. “Penjalanan” also leaves the event unclear; segments 8 and 21 use “pengujian dijalankan” for the run.",
+   "fix": "dan keterangan apakah cap waktu Bitcoin untuk protokol tersebut dibuat sebelum atau sesudah pengujian dijalankan.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
  "responses": {
   "F1": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
   "F2": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
-  "F3": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)"
+  "F3": "rejected: wording or style preference; the translation follows GLOSSARY.md and does not alter a number, limit, hedge or result claim (one review round, founder rule Dec 23, 2026)",
+  "F4": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F5": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F6": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F7": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -66,7 +102,8 @@
    "delta": [
     29
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "0702d7ecfff3a4c97abcdad270b904ea77888a430efb81593b4e87085e199ad4",
@@ -76,7 +113,72 @@
     10,
     12
    ],
-   "reason": "Not findings reworded to It holds no findings (writing-tells fix)"
+   "reason": "Not findings reworded to It holds no findings (writing-tells fix)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "13fcbb7d7d295a4b991d6cdfaa2b298c6e6917472f8fd737385dfaff029a7871",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    4,
+    29
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "cb1e7ef8ffba",
+  "56795de3d3da",
+  "b2684c5cd71c",
+  "42f6fa6cabf4",
+  "ac587c382437",
+  "78e1f767cc31",
+  "f3277f9f3eaa",
+  "417ace406d12",
+  "1836e998e15c",
+  "c19148c8ed69",
+  "5e9b78a7aa91",
+  "b1c7250fd4b5",
+  "67adfee28421",
+  "cf09e6d471e5",
+  "deda9e7e5236",
+  "80281e96262a",
+  "07b97b0a7fee",
+  "42a76ce8d71c",
+  "f4afe404309e",
+  "903e5dac9f93",
+  "9be029ddd459",
+  "83a8cac7f0e9",
+  "d04fdaee6453",
+  "b21e301398b3",
+  "6792ef0a77cf",
+  "611fbf33af08",
+  "b4f59ece9d0f",
+  "6ebeb213d1f0",
+  "8f97f56572b0"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    4,
+    10,
+    12,
+    29
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12089,
+   "tokens_out": 2382,
+   "cost_usd": 0.024,
+   "verdict": "Only after the fixes below. The translation should make clear how the public record is used to test claims, which results are listed, and what timing the public protocol ledger records.",
+   "findings": [
+    "F4",
+    "F5",
+    "F6",
+    "F7"
+   ]
   }
  ]
 }

@@ -970,7 +970,7 @@
   {
    "kind": "attr",
    "en": "Link to Fee share to held share, by coin size",
-   "tr": "Liên kết đến Tỷ lệ phí so với tỷ trọng bitcoin chứa trong coin, theo kích cỡ coin"
+   "tr": "Liên kết đến mục “Tỷ số giữa tỷ trọng phí quy cho từng nhóm coin và tỷ trọng bitcoin chứa trong nhóm đó, phân nhóm theo giá trị coin”"
   },
   {
    "kind": "text",
@@ -980,7 +980,7 @@
   {
    "kind": "text",
    "en": "If a group of coins holds 1 in every 100 bitcoin, you might expect it to account for 1 in every 100 of the fees. This number says how many times more than that it did: 100 means 100 times as many.",
-   "tr": "Nếu một nhóm đồng coin nắm giữ 1 trong mỗi 100 bitcoin, bạn có thể kỳ vọng nhóm đó chiếm 1 trong mỗi 100 khoản phí. Con số này cho biết thực tế nhiều gấp bao nhiêu lần so với mức đó: 100 nghĩa là gấp 100 lần."
+   "tr": "Nếu cứ 100 bitcoin thì có 1 bitcoin nằm trong một nhóm coin, bạn có thể kỳ vọng cứ 100 phần tổng phí thì có 1 phần được quy cho nhóm đó. Con số này cho biết phần phí thực tế gấp bao nhiêu lần mức kỳ vọng đó: 100 nghĩa là gấp 100 lần."
   },
   {
    "kind": "text",
@@ -990,7 +990,7 @@
   {
    "kind": "text",
    "en": "For each calendar year: the share of the year&#x27;s transaction fees assigned to coins under 0.01 bitcoin, divided by those coins&#x27; share of all bitcoin held. Each transaction&#x27;s fee is split across the coins it spends in proportion to their value. Held value is counted at the end of every block and averaged over the year.",
-   "tr": "Với mỗi năm dương lịch: phần phí giao dịch của năm được gán cho các coin dưới 0,01 bitcoin, chia cho phần mà các coin đó chiếm trong toàn bộ bitcoin. Phí của mỗi giao dịch được chia cho các coin mà giao dịch chi tiêu, theo tỷ lệ với giá trị của chúng. Giá trị chứa trong coin được tính vào cuối mỗi khối và lấy trung bình trong năm."
+   "tr": "Với mỗi năm dương lịch: lấy tỷ trọng phí giao dịch trong năm được phân bổ cho các coin có giá trị dưới 0,01 bitcoin, chia cho tỷ trọng của các coin đó trong tổng lượng bitcoin nằm trong các coin chưa chi tiêu. Phí của mỗi giao dịch được phân bổ cho các coin được chi tiêu trong giao dịch đó, theo tỷ lệ giá trị của từng coin. Giá trị bitcoin nằm trong các coin chưa chi tiêu được tính vào cuối mỗi khối rồi lấy trung bình trong năm."
   },
   {
    "kind": "text",
@@ -1560,17 +1560,17 @@
   {
    "kind": "text",
    "en": "Revealed multisig share, by coin size<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>",
-   "tr": "Tỷ lệ multisig được lộ ra theo kích cỡ coin<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
+   "tr": "Trong số coin bitcoin được chi tiêu riêng lẻ, tỷ lệ có điều kiện khóa hiện rõ là đa chữ ký, theo nhóm giá trị<a class=\"perm\" href=\"#revealed-multisig-share\" aria-label=\"Link to Revealed multisig share, by coin size\">#</a>"
   },
   {
    "kind": "attr",
    "en": "Link to Revealed multisig share, by coin size",
-   "tr": "Liên kết đến Tỷ lệ multisig được lộ ra theo kích cỡ coin"
+   "tr": "Liên kết đến mục “Trong số coin bitcoin được chi tiêu riêng lẻ, tỷ lệ có điều kiện khóa hiện rõ là đa chữ ký, theo nhóm giá trị”"
   },
   {
    "kind": "text",
-   "en": "Spending · Registry <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">version 1</a>, December 29, 2026",
-   "tr": "Chi tiêu · Sổ đăng ký <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">phiên bản 1</a>, ngày 29 tháng 12 năm 2026"
+   "en": "Spending · Registry <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">version 1</a>, December 22, 2026",
+   "tr": "Chi tiêu · Sổ đăng ký <a href=\"/methods/measures/#revealed-multisig-share-by-coin-size\">phiên bản 1</a>, ngày 22 tháng 12 năm 2026"
   },
   {
    "kind": "text",
@@ -1585,7 +1585,7 @@
   {
    "kind": "text",
    "en": "For each period and size band: the share of single-coin spends whose revealed lock is classified as multisig (2-of-2, 2-of-3 or another m-of-n pattern) by the study&#x27;s frozen classifier. Bands by the coin&#x27;s value in bitcoin: under 0.01, 0.01 to 0.1, 0.1 to 1, 1 to 10, 10 to 100, and 100 or more. Each spend counts once.",
-   "tr": "Với mỗi giai đoạn và mỗi dải kích cỡ: tỷ lệ các lần chi tiêu một coin có khóa được lộ ra mà bộ phân loại đã đóng băng của nghiên cứu xếp là multisig (2-của-2, 2-của-3 hoặc mẫu m-của-n khác). Các dải theo giá trị của coin tính bằng bitcoin: dưới 0,01, từ 0,01 đến 0,1, từ 0,1 đến 1, từ 1 đến 10, từ 10 đến 100, và từ 100 trở lên. Mỗi lần chi tiêu được tính một lần."
+   "tr": "Với mỗi giai đoạn và mỗi nhóm giá trị, xét tất cả các lần chi tiêu riêng lẻ một coin. Tính tỷ lệ số lần có điều kiện khóa hiện rõ và được bộ phân loại đã đóng băng của nghiên cứu xếp vào loại đa chữ ký (multisig: cần 2 trong số 2 khóa, 2 trong số 3 khóa, hoặc một mẫu khác cần m trong số n khóa). Các dải theo giá trị của coin tính bằng bitcoin: dưới 0,01, từ 0,01 đến 0,1, từ 0,1 đến 1, từ 1 đến 10, từ 10 đến 100, và từ 100 trở lên. Mỗi lần chi tiêu được tính một lần."
   },
   {
    "kind": "text",
@@ -1605,7 +1605,7 @@
   {
    "kind": "text",
    "en": "It reads the written lock, not how many keys signed. Taproot can hide multisig spends, most in 2023 to 2025. A coin is not a holding, and only spent coins are seen.",
-   "tr": "Phép đo đọc khóa được ghi, không đọc số khóa đã ký. Taproot có thể che các lần chi tiêu multisig, nhiều nhất trong giai đoạn 2023 đến 2025. Một coin không phải là phần bitcoin của một người, và chỉ thấy được các coin đã được chi tiêu."
+   "tr": "Phép đo đọc điều kiện khóa được ghi lại, chứ không đếm số khóa dùng để ký. Taproot có thể che các lần chi tiêu multisig, nhiều nhất trong giai đoạn 2023 đến 2025. Một coin không đại diện cho lượng bitcoin mà một người nắm giữ, và phép đo chỉ quan sát được các coin đã được chi tiêu."
   },
   {
    "kind": "text",
@@ -1645,7 +1645,7 @@
   {
    "kind": "text",
    "en": "Out of every 100 coins counted, how many are worth close to a round figure (like 500 or 5,000) in a given currency, after taking away the number that luck alone would give.",
-   "tr": "Trong mỗi 100 đồng coin được đếm, có bao nhiêu đồng có giá trị gần với một số tiền tròn (như 500 hoặc 5.000) theo một loại tiền tệ nhất định, sau khi trừ đi số lượng mà riêng may rủi cũng tạo ra."
+   "tr": "Cứ 100 coin được tính, có bao nhiêu coin có giá trị gần một số tiền tròn (chẳng hạn 500 hoặc 5.000) tính theo một đơn vị tiền tệ nhất định, sau khi trừ đi số coin dự kiến có giá trị như vậy chỉ do ngẫu nhiên?"
   },
   {
    "kind": "text",
@@ -1675,7 +1675,7 @@
   {
    "kind": "text",
    "en": "Coins, not payments. A net excess over chance, not a count of coins we identified. Setting aside dollar look-alikes removes part of each currency&#x27;s window, which the chance estimate corrects for.",
-   "tr": "Đây là các coin, không phải các khoản thanh toán. Đó là phần vượt ròng so với ngẫu nhiên, không phải số coin mà chúng tôi đã nhận diện được. Việc loại các con số giống đô la làm mất một phần cửa sổ của mỗi đơn vị tiền tệ, và ước lượng ngẫu nhiên đã hiệu chỉnh phần này."
+   "tr": "Đây là các coin, không phải các khoản thanh toán. Đó là phần vượt ròng so với ngẫu nhiên, không phải số coin mà chúng tôi đã nhận diện được. Việc loại ra các coin có giá trị gần một số tiền tròn tính bằng đô la làm mất một phần khoảng giá trị được xét cho từng đơn vị tiền tệ. Ước lượng số coin dự kiến do ngẫu nhiên đã tính đến phần bị loại này."
   },
   {
    "kind": "text",
@@ -1980,7 +1980,7 @@
   {
    "kind": "text",
    "en": "For each signature type and fee rate: the share of coins whose value is at most the fee for adding one input of that type to a transaction (fee rate times input virtual size), counted from the unspent-output set at one block, with each coin priced at one fixed fee rate; also the share of all bitcoin those coins hold, and the share newly past that line compared with every coin priced as Taproot or at its own current type.",
-   "tr": "Với mỗi loại chữ ký và mức phí: tỷ lệ coin có giá trị tối đa bằng khoản phí để thêm một đầu vào loại đó vào giao dịch (mức phí nhân với kích thước ảo của đầu vào), đếm từ tập đầu ra chưa chi tiêu tại một khối, mỗi coin được định giá theo một mức phí cố định; cùng tỷ lệ trên toàn bộ bitcoin mà các coin đó chứa, và tỷ lệ mới vượt ngưỡng đó so với khi mọi coin được định giá như Taproot hoặc theo loại hiện tại của chính nó."
+   "tr": "Với mỗi loại chữ ký và mức phí: từ tập đầu ra chưa chi tiêu tại một khối, tính tỷ lệ coin có giá trị không lớn hơn phí thêm một đầu vào thuộc loại chữ ký đó vào giao dịch (mức phí nhân với kích thước ảo của đầu vào). Chi phí thêm mỗi coin làm đầu vào được tính theo một mức phí cố định. Phép đo cũng tính phần trong tổng lượng bitcoin chứa trong các coin đó và tỷ lệ coin mới rơi vào diện giá trị không lớn hơn phí so với trường hợp tính chi phí cho mọi coin theo loại Taproot hoặc theo loại chữ ký hiện tại của từng coin."
   },
   {
    "kind": "text",
@@ -2010,7 +2010,7 @@
   {
    "kind": "text",
    "en": "The marginal input cost of one more input, not the cost of spending a coin alone; one fixed fee price; draft signature sizes and an assumed spend layout; a coin is not an owner.",
-   "tr": "Chi phí biên của việc thêm một đầu vào nữa, không phải chi phí chi tiêu một coin riêng lẻ; một mức giá phí cố định; kích thước chữ ký là bản nháp và cách chi tiêu là giả định; một coin không phải là một chủ sở hữu."
+   "tr": "Chi phí biên của việc thêm một đầu vào nữa, không phải chi phí chi tiêu một coin riêng lẻ; một mức phí cố định; kích thước chữ ký theo thông số dự thảo và cấu trúc giả định của giao dịch dùng để chi tiêu coin; một coin không phải là một chủ sở hữu."
   },
   {
    "kind": "text",
@@ -2104,13 +2104,13 @@
   },
   {
    "kind": "text",
-   "en": "Spending · Registry <a href=\"/methods/measures/#six-confirmation-bunching\">version 1</a>, December 29, 2026",
-   "tr": "Chi tiêu · Sổ đăng ký <a href=\"/methods/measures/#six-confirmation-bunching\">phiên bản 1</a>, ngày 29 tháng 12 năm 2026"
+   "en": "Spending · Registry <a href=\"/methods/measures/#six-confirmation-bunching\">version 1</a>, December 21, 2026",
+   "tr": "Chi tiêu · Sổ đăng ký <a href=\"/methods/measures/#six-confirmation-bunching\">phiên bản 1</a>, ngày 21 tháng 12 năm 2026"
   },
   {
    "kind": "text",
    "en": "How many more coins were spent six or seven blocks after they were created than the ages on either side predict, in percentage points.",
-   "tr": "Số coin được chi tiêu ở sáu hoặc bảy khối sau khi được tạo ra nhiều hơn bao nhiêu so với mức mà các độ tuổi hai bên dự đoán, tính bằng điểm phần trăm."
+   "tr": "Số coin được chi tiêu sau sáu hoặc bảy khối kể từ khi được tạo ra vượt mức dự kiến bao nhiêu, tính bằng điểm phần trăm. Mức dự kiến được tính từ số coin được chi tiêu ở hai mốc liền kề trước và sau."
   },
   {
    "kind": "text",
@@ -2140,7 +2140,7 @@
   {
    "kind": "text",
    "en": "Spends, not decisions. It depends on the baseline: a second baseline sits 3 to 4 points lower in 2022 to 2025. One large automated spender can create bunching, and coin value is not payment value.",
-   "tr": "Đây là các lần chi tiêu, không phải các quyết định. Kết quả phụ thuộc vào đường cơ sở: một đường cơ sở thứ hai thấp hơn 3 đến 4 điểm trong giai đoạn 2022 đến 2025. Một bên chi tiêu tự động lớn có thể tạo ra sự dồn cụm, và giá trị của coin không phải là giá trị của khoản thanh toán."
+   "tr": "Đây là các lượt chi tiêu coin, không phải các quyết định. Kết quả phụ thuộc vào mức tham chiếu: cách tính thứ hai cho mức thấp hơn 3 đến 4 điểm phần trăm trong giai đoạn 2022 đến 2025. Một bên có hoạt động chi tiêu tự động ở quy mô lớn có thể tạo ra sự tập trung như vậy, và giá trị coin không phải là giá trị khoản thanh toán."
   },
   {
    "kind": "text",
@@ -2270,7 +2270,7 @@
   {
    "kind": "text",
    "en": "The counted round amount and each output&#x27;s own value differ by up to 1%, so the two sides of a ratio are not identical.",
-   "tr": "Số tiền tròn được đếm và giá trị của chính từng output chênh nhau tới 1%, nên hai vế của một tỷ lệ không giống nhau."
+   "tr": "Số tiền tròn được tính và giá trị của chính từng đầu ra chênh nhau không quá 1%, nên hai vế của tỷ số không giống nhau."
   },
   {
    "kind": "text",
@@ -2635,7 +2635,7 @@
   {
    "kind": "text",
    "en": "What space in a Bitcoin block typically cost over two weeks, at the cheap end, the middle or the dear end.",
-   "tr": "Giá thường gặp của không gian trong một khối Bitcoin trong khoảng hai tuần, ở đầu rẻ, ở giữa hoặc ở đầu đắt."
+   "tr": "Mức giá điển hình của không gian trong khối Bitcoin trong một giai đoạn hai tuần, xét ở mức thấp, mức giữa hoặc mức cao."
   },
   {
    "kind": "text",

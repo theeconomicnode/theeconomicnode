@@ -44,3 +44,24 @@ Only after the fixes below. Several passages change or obscure what the studies 
 ## Could not verify
 
 Nothing listed.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [17, 37, 44, 45, 55, 56] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The frequency comparisons need to be unambiguous, the lock must be distinguished from the keys it lists, and the quantum-upgrade question and fee-model answer need to preserve the English framing.
+
+- **F17** (critical, segment 17): “Sekitar 39 kali lebih sering daripada” can be read as an increase over the comparison group rather than a ratio. The English says the spending frequency was about 39 times as high, not that the excess was 39 times the comparison frequency.  
+  Proposed fix: Selama dua belas tahun, frekuensi bitcoin dibelanjakan dari koin yang berisi 100 bitcoin atau lebih adalah sekitar 39 kali frekuensinya dari koin terkecil.
+- **F18** (critical, segment 37): “Kunci yang menyebut beberapa kunci” turns the lock into a key. The measured feature was a lock that listed several keys. “Lebih dari empat kali lebih sering” also leaves the comparison open to being read as an excess rather than a frequency ratio.  
+  Proposed fix: Dari 2017 sampai 2025, frekuensi ditemukannya aturan penguncian yang mencantumkan beberapa kunci pada koin bernilai menengah lebih dari empat kali frekuensinya pada koin bernilai sangat kecil.
+- **F19** (major, segment 44): “Peningkatan kuantum” can sound like an advance in quantum computing rather than an upgrade to Bitcoin. The standalone question does not make clear what would be upgraded.  
+  Proposed fix: Replace “peningkatan kuantum” with “pembaruan Bitcoin untuk menghadapi risiko dari komputer kuantum”.
+- **F20** (critical, segment 44): “Apakah … akan membuat” reads as a question about what a future upgrade will do. The English asks what would happen if Bitcoin were upgraded.  
+  Proposed fix: <a href="/questions/new-signatures-small-coins/">Jika Bitcoin diperbarui untuk menghadapi risiko dari komputer kuantum, apakah koinnya yang bernilai kecil akan menjadi terlalu mahal untuk dibelanjakan?</a>
+- **F21** (major, segment 45): “Tanda tangan” on its own can suggest a handwritten signature. The standalone answer refers to a digital signature that authorizes spending a Bitcoin coin.  
+  Proposed fix: Tanda tangan digital membuktikan bahwa Anda boleh membelanjakan sebuah koin Bitcoin.
+- **F22** (critical, segment 45): “Harga biaya tetap” obscures what the model holds constant: the fee rate, not the total fee to spend each coin.  
+  Proposed fix: Replace “Dalam sebuah model dengan harga biaya tetap” with “Dalam model dengan tarif biaya transaksi yang tetap”.
+- **F23** (major, segment 45): “Yang paling ringan membuat … memakan biaya” leaves both the signature being compared and the action incurring the fee implicit. The result is about the fee to spend each affected coin using the smallest signature, not a cost of holding the coins.  
+  Proposed fix: Dalam model dengan tarif biaya transaksi yang tetap, jika tanda tangan berukuran paling kecil digunakan, biaya untuk membelanjakan hampir separuh dari semua koin Bitcoin akan melebihi nilai masing-masing koin tersebut. Semua koin yang terkena dampak ini bernilai sangat kecil.

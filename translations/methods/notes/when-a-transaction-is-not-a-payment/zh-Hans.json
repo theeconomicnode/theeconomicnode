@@ -10,7 +10,7 @@
   {
    "kind": "description",
    "en": "Why amounts on Bitcoin&#x27;s public record are not payments: one transaction can pay many people, send money back to its sender, or just move your own coins.",
-   "tr": "为什么比特币公开记录上的金额不等于支付：一笔交易可以向许多人付款、把钱退回给发送者，或只是转移你自己的币。"
+   "tr": "为什么比特币公开记录上的金额不等于支付：一笔交易可以向许多人付款、把钱转回发送者自己，或只是转移你自己的币（每枚币都是一份独立的比特币）。"
   },
   {
    "kind": "text",
@@ -30,7 +30,7 @@
   {
    "kind": "text",
    "en": "<b>For example:</b> you hold bitcoin worth $100 in one piece and pay a shop $30. The record shows two new amounts: $30 to the shop and about $70 back to you. Nothing on the record says which of the two was the payment.",
-   "tr": "<b>例如：</b>你持有价值 100 美元、未经拆分的一份比特币，向一家商店支付 30 美元。记录上会出现两笔新的金额：付给商店的 30 美元，和回到你手中的约 70 美元。记录上没有任何内容说明这两笔中哪一笔是付款。"
+   "tr": "<b>例如：</b>你持有一份价值 100 美元的比特币，并向一家商店支付 30 美元。记录上会出现两笔新的金额：付给商店的 30 美元，和回到你手中的约 70 美元。记录上没有任何内容说明这两笔中哪一笔是付款。"
   },
   {
    "kind": "attr",
@@ -45,7 +45,7 @@
   {
    "kind": "text",
    "en": "Bitcoin's record lists transactions and the separate amounts they create, which we call outputs or coins. It does not list payments. One payment can create two outputs, one transaction can pay a hundred people, and many transactions pay nobody at all. Every measure built from this record inherits the gap, so our studies say \"outputs\" and \"transactions\" where others might say \"payments\" or \"people\". This note explains why, using the published data of our study <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>.",
-   "tr": "比特币的记录列出的是交易，以及这些交易产生的各个单独金额，我们称之为输出或币。它并不列出支付。一次支付可以产生两个输出，一笔交易可以向一百个人付款，还有许多交易根本没有付款给任何人。所有基于这一记录构建的指标都继承了这一差距，因此在别人可能说“支付”或“人”的地方，我们的研究说“输出”和“交易”。本说明借助我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]公布的数据解释其原因。"
+   "tr": "比特币的记录列出的是交易，以及这些交易产生的各个单独金额，我们称之为输出或币。它并不列出支付。一次支付可以产生两个输出，一笔交易可以向一百个人付款，还有许多交易根本没有付款给任何人。基于这份记录构建的每项指标都受同一局限约束：记录中列出的是输出和交易，并不直接表明哪些是支付、涉及哪些人。因此，在别人可能说“支付”或“人”的地方，我们的研究使用“输出”和“交易”。本说明借助我们的研究 <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]公布的数据解释其原因。"
   },
   {
    "kind": "text",
@@ -85,7 +85,7 @@
   {
    "kind": "text",
    "en": "And some payments are not on chain at all: payments over Lightning or inside custodial accounts are visible only through the transactions that fund or settle them.",
-   "tr": "还有一些支付根本不在链上：通过闪电网络（Lightning）或在托管账户内部完成的支付，只能通过为其注资或结算的交易看到。"
+   "tr": "还有一些支付根本不在链上：通过闪电网络（Lightning，一种比特币链下支付网络）或在托管账户内部完成的支付，在链上只能通过为这些支付提供资金或进行结算的交易间接看到。"
   },
   {
    "kind": "text",
@@ -95,7 +95,7 @@
   {
    "kind": "text",
    "en": "The mix of these patterns is not constant. The round-amounts study's daily table classifies every eligible output (1,000 sats or more, not a data-carrier output, not in a coinbase transaction) by the shape of its transaction: <b>simple</b> (one or two outputs, not a consolidation), <b>batch</b> (ten or more outputs), <b>consolidation</b> (one output from three or more inputs) and <b>other</b>. Summing that published table by year:",
-   "tr": "这些模式的组合并不是恒定的。整额研究的每日表格按交易形态对每个合格输出（1,000 sats 或以上，不是数据承载输出，也不在创币（coinbase）交易中）进行分类：<b>简单</b>（一个或两个输出，且不是合并）、<b>批量</b>（十个或以上输出）、<b>合并</b>（由三个或以上输入产生一个输出）和<b>其他</b>。按年份汇总这张已发布的表格："
+   "tr": "这些模式各自所占的比例并不固定。整额研究的每日表格按交易形态对每个合格输出（1,000 sats 或以上，不是数据承载输出，也不属于 coinbase 交易（即区块中用于领取区块补贴和手续费的交易）进行分类：<b>简单</b>（一个或两个输出，且不是合并）、<b>批量</b>（十个或以上输出）、<b>合并</b>（由三个或以上输入产生一个输出）和<b>其他</b>。按年份汇总这张已发布的表格："
   },
   {
    "kind": "text",
@@ -155,7 +155,7 @@
   {
    "kind": "text",
    "en": "We don't use such guesses in our measures, for two reasons. First, they are guesses: modern wallets work to defeat them, and their error rates change over time as wallet software changes, which would introduce a trend of its own. Second, some of them assume the answer. A study asking whether amounts are round in bitcoin or in dollars cannot use a rule that picks the payment by its roundness; the rule would decide the result. So the study counts every output, change included, and says plainly that change can shift either the dollar share or the bitcoin share and that the data cannot separate it.",
-   "tr": "我们的指标不使用这类猜测，原因有二。第一，它们只是猜测：现代钱包会设法让这些规则失效，而且随着钱包软件的变化，它们的错误率也会随时间改变，这本身就会引入一种趋势。第二，其中一些规则预设了答案。一项研究如果要问金额是按比特币计为整额还是按美元计为整额，就不能使用按金额是否为整额来挑选支付的规则；否则规则本身就会决定结果。因此，该研究计入所有输出（包括找零），并明确说明找零既可能改变按美元计为整额的输出份额，也可能改变按比特币计为整额的输出份额，而数据无法把它分离出来。"
+   "tr": "我们的指标不使用这类猜测，原因有二。第一，它们只是猜测：现代钱包会设法让这些规则失效，而且这些规则的错误率会随着钱包软件的变化而变化。如果采用这些规则，错误率的变化本身就会给指标引入额外的趋势。第二，其中一些规则预设了答案。一项研究如果要问金额是按比特币计为整额还是按美元计为整额，就不能用金额是否为整额来判定哪笔输出对应支付；否则规则本身就会决定结果。因此，该研究计入所有输出（包括找零），并明确说明找零既可能改变按美元计为整额的输出份额，也可能改变按比特币计为整额的输出份额，而仅凭这些数据无法把找零与其他输出区分开来。"
   },
   {
    "kind": "text",

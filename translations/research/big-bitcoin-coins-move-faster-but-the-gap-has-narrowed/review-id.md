@@ -223,3 +223,11 @@ Only after the fixes below. The Indonesian translation needs corrections to the 
 - Which chart notes are reused separately and where first-use glosses appear in the rendered page and chart embeds.
 - Whether “outputs” in segment 450 is a literal directory name or a section label.
 - What “its batch” in segment 456 refers to; the supplied English does not identify the batch.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. Segment 98 is faithful enough to publish as a labelled translation without changes.
+
+None.
