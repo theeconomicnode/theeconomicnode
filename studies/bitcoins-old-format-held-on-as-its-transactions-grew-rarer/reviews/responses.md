@@ -39,9 +39,22 @@ Verdict: "only in narrower form". We agree, and the page now states the narrower
 Before publication we compared every reader-facing text with the study's own tables and protocol. No number, table or test changed. The research outcome is unchanged: H1 supported, H2 contradicted, H3 supported.
 
 - **Release-week chart title.** The chart title claimed that the 2020 update moved nothing. The test compares four weeks with the eight before, so the title now says only that there was no jump in June 2020. The limits section says that a gradual change would not show as a step.
-- **Counts in chart titles.** Two chart titles gave weekly counts without saying that they cover only transactions whose change we could tell apart. The titles and subtitles now say so.
+- **Counts in chart titles.** Two chart titles gave weekly counts without saying that they cover only transactions whose change we could tell apart. The line under each title now says so, and the yearly chart's title does too.
 - **Share of transactions, not of money.** Several subtitles and captions described the measured share as a share of leftover money. It counts each transaction once, whatever its amount, and the texts now say that.
 - **One ratio per chart.** The yearly chart's title gave 9 in 10 where the tested figure for all years together is 19 in 20. It now gives the tested figure. The main chart's title gives the same ratio.
 - **Other kinds, not newer kinds.** The measured share covers every other kind of address, including kinds older than SegWit. The caption, the alt text and the "In 30 seconds" point now say so.
-- **Research outcome label.** The label is now "confirmed, narrower than first stated", because one of the three tests set in advance (H2) was not met. The outcome line named it from the start.
+- **Research outcome label.** The label is now "confirmed, narrower than first stated". It is our editorial summary, not a category defined in the protocol. Of the three tests that carry a decision (H1, H2, H3), H2 was contradicted. H4 was set in advance as reported only. The outcome line named it from the start.
 - **Periods.** The ratio chart names the years it compares, and chart notes say which periods were not tested.
+
+## Outside review of the wording changes (outside-methods-openai-2026-12-28.md)
+
+Verdict: "only in narrower form", with no critical finding. The review read only the changes. The title, the finding sentence and the short answer were not changed.
+
+- **1. Outcome label (major).** Applied: the note above now says that the label is editorial, keeps "contradicted" for H2 and separates the three decision tests from H4, which is reported only.
+- **2. Share charts (major).** Partly applied: four remaining sentences in the methods section now say "share of transactions". The subset is named in the note under the main chart and in the title and subtitle of the yearly chart. The yearly chart draws the combined share as a band, so its title describes something the chart shows. The end date of 2026 is given below each chart.
+- **3. Count charts (major).** Answered: the line under each title, which travels with the image, says that only transactions whose change we could tell apart are counted. The yearly chart labels its years on the axis.
+- **4. Posts and the ratio chart (major).** Applied: the page now says that the three old-style counts overlap. The announcement's "about an eighth" is true for all transactions that split into two amounts (0.130) and for those whose change we could tell apart (0.126).
+- **5. Release week (major).** Answered: the finding, the short answer and the text beside the chart give the four-week comparison and say that a slow shift could be missed. The software's default is linked to its release notes.
+- **6. "Cheaper kinds" (minor).** Answered: the answer explains why (they take less room to spend). The fee section states the kind compared and the assumptions.
+- **7. Broken end of the comparison file (major).** This was a fault in the file sent to the reviewer, not in the study. The study file is valid and passes its checks, and the posts were checked with their links.
+- **8. Record of changes (minor).** Applied: the notes above on chart titles are corrected. One table header changed; no table cell did.
