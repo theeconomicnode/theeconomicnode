@@ -363,7 +363,9 @@ def short_url(study_dir):
     """theeconomicnode.com/s/<code>: the short address (a redirect page built by build.py short_links()) of the study;
     letters only, never an internal study number (tools/shortlink.py, founder Dec 16, 2026)."""
     import shortlink
-    return SITE_HOST + f'/s/{shortlink.code(os.path.basename(os.path.normpath(study_dir)))}'
+    code = shortlink.code(os.path.basename(os.path.normpath(study_dir)))
+    if not code: sys.exit(f'{study_dir}: no short address yet (the study is not in studies.json); a card would print /s/None. Register it first.')
+    return SITE_HOST + f'/s/{code}'
 
 
 def link_strip(study_dir):
