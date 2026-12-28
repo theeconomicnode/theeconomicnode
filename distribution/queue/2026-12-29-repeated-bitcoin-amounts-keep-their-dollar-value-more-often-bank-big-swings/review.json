@@ -1,59 +1,59 @@
 {
  "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-big-swings",
- "post_sha256": "530d8413a70680742cd8a3a4244df0eefc342d4d3af92430cfafbcac5b880714",
+ "post_sha256": "7cbceec19c5daa52063d005141db66c9c2da7ba918de4e2f06d39c92a00d2251",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "fcfecb4b0a159040955db4f7aba376a538848a40869cfcb785d1ecd44d8fddee",
+ "source_sha256": "c88e81032107753a41c4affb3dc1c526ccd56c55628a35f5ba5373f83719d413",
  "source_sent": true,
  "reviewed_with": 4,
- "cost_usd": 0.0075,
+ "cost_usd": 0.0091,
  "usage": {
-  "prompt_tokens": 29416,
-  "completion_tokens": 6186,
-  "total_tokens": 35602,
+  "prompt_tokens": 30228,
+  "completion_tokens": 8561,
+  "total_tokens": 38789,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5120,
+   "reasoning_tokens": 7101,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The comparison is supported, but each version needs a limit sentence.",
+ "verdict": "Hold for the price-fall comparison. The post also needs a limit in its text and a clearer comparison in the image alt.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The posts report that “dollar matches were more common” after smaller swings but do not say what the comparison cannot show.",
-   "fix": "Add “The record shows amounts, not why.” On X, replace “You might expect the reverse” with that sentence."
+   "severity": "critical",
+   "rule": 1,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“20–30% price swings” includes falls of 20–30%, but the study compared falls of about 17–23% with halving-or-larger falls. It does not report the comparison for the fall range stated in the post.",
+   "fix": "Replace the finding with: “In 2024–26, such dollar matches were more common after 20–30% price rises than after the price doubled.”"
   },
   {
    "id": "F2",
-   "severity": "note",
-   "rule": 10,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The comparison after the price halved rests on only 62 pairs.",
-   "fix": "No change required; the study gives the count."
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "The post gives no sentence about what the comparison does not show.",
+   "fix": "Add: “The record shows what the next amount was, never why.” On X, replace “You might expect the reverse.”"
   },
   {
    "id": "F3",
-   "severity": "note",
-   "rule": 2,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "The example does not say that the study used addresses reused often.",
-   "fix": "No change required."
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X image alt",
+   "problem": "“After the price halved, about 24 more” does not name the comparison for the fall. The preceding comparison names a price rise.",
+   "fix": "Say: “After the price halved, about 24 more than after smaller falls, from only 62 pairs.”"
   }
  ],
  "could_not_verify": [
-  "The images themselves are not supplied, so their visible source lines and chart labels cannot be checked."
+  "The visible chart's labels, caption and source line: only its alt text was supplied."
  ],
  "responses": {}
 }
