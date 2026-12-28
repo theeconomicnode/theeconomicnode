@@ -23,10 +23,10 @@ x_text = """Measured by bitcoin spent yearly from all those coins, small and lar
 Coins, not people."""
 [[announcement.claims]]
 claim = "Existing coins spent less often than before; coins under 0.01 BTC about one extra spend a year per five or six coins in 2023-25 vs same-age coins in 2013-16; bigger coins not"
-support = "Page, 'In 30 seconds': 'Small coins are spent more often: in 2023–25, coins from 1,000 sats to under 0.01 BTC were spent more often than coins of the same age were in 2013–16: about one extra spend a year for every five or six coins (+0.18 a year per coin, range +0.10 to +0.28). Bigger coins showed no clear change.' Page: 'existing coins are spent less often than they used to be'"
+support = "Page, Methods: 'In 2023–25, coins under 0.01 BTC were spent more often than coins of the same age were in 2013–16. That is about one extra spend a year for every five or six coins (+0.18 a year per coin, with a range of +0.10 to +0.28' and page: 'existing coins were spent less often than they used to be'"
 [[announcement.claims]]
 claim = "Older coins explain about 54% of the slowdown; range 39-96% too wide to settle; coins not people; age is not holding time"
-support = "Page, 'In 30 seconds': 'Older coins alone would explain about half of the slowdown (54%), but the uncertainty runs from 39% to 96%.' and 'Coins, not people: a coin's age is not how long anyone held bitcoin, and moves between one owner's own wallets count as spending.'"
+support = "Page: 'Older coins alone would explain about half of the fall, though it could be anywhere from two fifths to nearly all.' and 'A coin's age is not a holding period.' Tests table: 0.54 (0.39–0.96)"
 
 [[post]]
 id = "older-coins"
@@ -34,15 +34,15 @@ type = "secondary-finding"
 priority = "essential"
 status = "initial"
 chart = "mix.svg"
-text = """Coins got older: of coins of 1,000 sats+ at each quarter's start, those 4+ years old held 21% of the value in 2016, 39% in 2025. Old coins rarely move, so a smaller share is spent yearly even at 2013–16 rates by age.
+text = """Coins got older: of coins of 1,000 sats+ at each quarter's start, those 4+ years old held about 21% of the value in 2016, 39% in 2025 (19% and 37% without coins spent in 2009). Old coins rarely move.
 
 https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"""
 x_text = """On Bitcoin, coins got older.
 
-Of coins of 1,000 sats or more existing at each quarter's start, those 4+ years old held about 21% of the value in 2016 and 39% in 2025. Old coins rarely move, so a smaller share is spent each year even if each age keeps its 2013–16 rate."""
+Of coins of 1,000 sats or more existing at each quarter's start, those 4+ years old held about 21% of the value in 2016 and 39% in 2025 (19% and 37% once the coins spent in 2009 are removed). Old coins rarely move."""
 [[post.claims]]
-claim = "Of coins of 1,000 sats or more existing at each quarter start, those 4+ years old held about 21% of the value in 2016 and 39% in 2025; older coins means less movement even at unchanged spending by age"
-support = "Page: 'Over the same years the coins got older: coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025.' and 'New coins tend to be spent quickly; old coins rarely move. So when less bitcoin moves, there are two possible reasons. Coins of each age may be spent less often than before. Or the coins may simply have got older, and older coins are spent less.'"
+claim = "Of coins of 1,000 sats or more existing at each quarter start, those 4+ years old held about 21% of the value in 2016 and 39% in 2025 (19% and 37% once the coins spent in 2009 are removed); old coins rarely move"
+support = "Page: 'Coins four or more years old held about 21% of the bitcoin in existing coins in 2016 and 39% in 2025 (19% and 37% once the coins spent in 2009 are removed).' and 'New coins tend to be spent quickly; old coins rarely move.'"
 
 [[post]]
 id = "moving-less"
@@ -96,15 +96,11 @@ id = "same-age-spending"
 type = "secondary-finding"
 priority = "optional"
 status = "reserve"
-text = """Comparing coins of the same age on Bitcoin, spending is about 18% lower than in 2016–17 (range 1% to 32% lower), so we cannot tell whether it reached the 25% fall we set in advance as large enough to matter.
-
-https://theeconomicnode.com/research/small-bitcoin-coins-are-spent-more-often/"""
-x_text = """Comparing coins of the same age on Bitcoin, spending is about 18% lower than in 2016–17 (range 1% to 32% lower).
-
-We cannot tell whether it reached the 25% fall we set in advance as large enough to matter."""
+link_part = true
+text = """Bitcoin's coins got older, and old coins are rarely spent. So you'd expect less spending. But even after allowing for that, spending was still about 18% lower in 2023–25 than in 2016–17. How big that fall really is isn't settled. This counts coins, not people."""
 [[post.claims]]
-claim = "Same-age spending about 18% lower than 2016-17 (1-32% lower); cannot tell if it reached the 25% bar"
-support = "Page, 'In 30 seconds': 'Comparing coins of the same age, spending is about 18% lower than in 2016–17 (range 1% to 32% lower), so we cannot tell whether it reached the 25% fall we set in advance as large enough to matter.'"
+claim = "Spending of already existing bitcoin, with the age mix held as in 2013-16, about 18% lower in 2023-25 than in 2016-17 (range 1% to 32%); size unresolved; coins, not people"
+support = "Page, Methods: 'fixed-mix velocity about 18% lower, interval spanning the 25% threshold' and the tests table, H2: '0.82 (0.68–0.99)', 'unresolved'. Page: 'Older coins alone would explain about half of the fall, though it could be anywhere from two fifths to nearly all.'"
 
 [[post]]
 id = "next-question"
