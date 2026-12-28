@@ -1,0 +1,209 @@
+{
+ "common": {
+  "checks": [
+   {
+    "check": "all parts present",
+    "pass": true,
+    "detail": "323 of 323"
+   },
+   {
+    "check": "parts contiguous, START..END exactly once",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "excluded discovery-sample share 0.90-1.10%",
+    "pass": true,
+    "detail": "1.000%"
+   },
+   {
+    "check": "excluded share 0.80-1.20% in every year",
+    "pass": true,
+    "detail": "{}"
+   },
+   {
+    "check": "blocks counted = heights",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "transactions: ours + sample = node (getblockstats txs - coinbase)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "block weight = node (getblock weight)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "fees: 95-100% of node totalfee (sample pays the rest)",
+    "pass": true,
+    "detail": "[0.991, 0.9898, 0.9905, 0.99, 0.9901]"
+   }
+  ],
+  "reconciliation": [
+   {
+    "b0": 336000,
+    "h1": 337999,
+    "heights": 2000,
+    "node_txs": 1029311,
+    "node_fees": 17681388366,
+    "node_weight": 2319871548,
+    "our_blocks": 2000,
+    "our_txs": 1029311,
+    "our_n_tx": 1019061,
+    "our_fees": 17522944128,
+    "our_weight": 2319871548
+   },
+   {
+    "b0": 588000,
+    "h1": 589999,
+    "heights": 2000,
+    "node_txs": 4328847,
+    "node_fees": 63123080928,
+    "node_weight": 6764589311,
+    "our_blocks": 2000,
+    "our_txs": 4328847,
+    "our_n_tx": 4285441,
+    "our_fees": 62477020845,
+    "our_weight": 6764589311
+   },
+   {
+    "b0": 728000,
+    "h1": 729999,
+    "heights": 2000,
+    "node_txs": 3514515,
+    "node_fees": 14463913818,
+    "node_weight": 6123124608,
+    "our_blocks": 2000,
+    "our_txs": 3514515,
+    "our_n_tx": 3479226,
+    "our_fees": 14326393790,
+    "our_weight": 6123124608
+   },
+   {
+    "b0": 888000,
+    "h1": 889999,
+    "heights": 2000,
+    "node_txs": 5711811,
+    "node_fees": 8758732082,
+    "node_weight": 7966758961,
+    "our_blocks": 2000,
+    "our_txs": 5711811,
+    "our_n_tx": 5654819,
+    "our_fees": 8670762299,
+    "our_weight": 7966758961
+   },
+   {
+    "b0": 980000,
+    "h1": 980170,
+    "heights": 171,
+    "node_txs": 787192,
+    "node_fees": 255646658,
+    "node_weight": 670490585,
+    "our_blocks": 171,
+    "our_txs": 787192,
+    "our_n_tx": 779256,
+    "our_fees": 253127721,
+    "our_weight": 670490585
+   }
+  ],
+  "pass": true
+ },
+ "p154": {
+  "checks": [
+   {
+    "check": "every day has >= 1 block",
+    "pass": true,
+    "detail": "0 missing"
+   },
+   {
+    "check": "known labels (classes, input bins, value bands, R bands)",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "merges <= non-inscription transactions (every day)",
+    "pass": true,
+    "detail": "0 days"
+   },
+   {
+    "check": "strict merges in input bins = strict merges in classes",
+    "pass": true,
+    "detail": "0 days"
+   },
+   {
+    "check": "value-band inputs = strict-merge inputs",
+    "pass": true,
+    "detail": "0 days"
+   },
+   {
+    "check": "fee histogram <= non-inscription transactions",
+    "pass": true,
+    "detail": "0 days"
+   }
+  ],
+  "pass": true
+ },
+ "p022": {
+  "checks": [
+   {
+    "check": "shape keys well formed",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "bins z or 0-1600",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "every day has payment-shape counts",
+    "pass": true,
+    "detail": "0 missing"
+   },
+   {
+    "check": "payment shapes <= non-inscription transactions",
+    "pass": true,
+    "detail": "0 days"
+   },
+   {
+    "check": "output-type table equals OP_RETURN-excluded shapes per day and bin",
+    "pass": true,
+    "detail": "0 days"
+   },
+   {
+    "check": "Kraken price covers every day",
+    "pass": true,
+    "detail": "0 missing"
+   },
+   {
+    "check": "CPI covers 2015-01 to end month minus 2",
+    "pass": true,
+    "detail": "0 missing"
+   }
+  ],
+  "pass": true
+ },
+ "pf17": {
+  "checks": [
+   {
+    "check": "ages 0-24 only",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "known value bands",
+    "pass": true,
+    "detail": ""
+   },
+   {
+    "check": "every month 2015-01..end month has spends at ages 0-24",
+    "pass": true,
+    "detail": "0 missing"
+   }
+  ],
+  "pass": true
+ }
+}
