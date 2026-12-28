@@ -181,7 +181,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <ul>
 <li><b>The change stayed old-style:</b> <dfn>old-style addresses</dfn> are Bitcoin's original kind and start with a 1. Of 20 whose change we could tell apart, about 19 sent it back to old-style addresses.</li>
 <li><b>Far fewer such transactions:</b> among those whose change we could tell apart, about 69,400 a week in 2019–20 and about 8,800 in 2023–25.</li>
-<li><b>No jump when a wallet switched:</b> in June 2020, a popular wallet program began sending its own leftovers to newer addresses. Leftovers from old-style addresses did not jump.</li>
+<li><b>No jump when a wallet switched:</b> in June 2020, a well-known wallet program began sending its own leftovers to newer addresses. We saw no jump in where old-style addresses sent theirs.</li>
 <li><b>What it doesn't show:</b> who made these transactions, or why. Fewer transactions does not mean fewer users. We could tell the change apart in at most one in ten.</li>
 </ul>
 <p>Below: both halves as charts, the software switch, and why a few machines could explain it all.</p>
@@ -194,8 +194,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The wider question is how an old way of doing things ends once a cheaper one exists. Think of cash. A shop may see fewer cash purchases every year. Yet almost every one that remains still gets its change in coins and notes. Unlike cash, though, Bitcoin software can give change a new format within the same transaction. An old standard can show up far less often even while it remains the norm in the transactions that still use it. That is the pattern here. The record cannot split the fall. Some of it may be switching to the newer kind. Some may be activity that simply stopped.</p>
 
 <figure class="fig" id="chart-share">
-<p class="ctitle">Old-style Bitcoin addresses sent 94.7% of leftover change back to that style</p>
-<p class="csub">Share of leftover money sent back to an old-style address, 2019–20 and 2023–26, by year</p>
+<p class="ctitle">Old-style Bitcoin transactions sent change to old-style addresses 19 in 20 times</p>
+<p class="csub">Share of transactions that sent their change back to an old-style address, 2019–20 and 2023–26, by year</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 254" width="600" height="254" role="img">
 <line x1="48" x2="584" y1="220.0" y2="220.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <text x="42" y="224.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
@@ -259,15 +259,15 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </svg>
 </div>
 <p class="read"><b>How to read this:</b> bars show, by year, the share of transactions whose change went back to old-style addresses, each counted once whatever its amount, among the 6 to 10% whose change could be inferred. The gray bar puts all six years together: about 19 in 20; busier early years count most. 2021 and 2022 were not tested. 2026 runs to November 29.</p>
-<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>Share of change sent back to an old-style address</th><th>Transactions whose change could be told apart</th></tr></thead><tbody><tr><td>2019</td><td>95.6%</td><td>3,931,718</td></tr><tr><td>2020</td><td>95.2%</td><td>3,212,601</td></tr><tr><td>2023</td><td>92.8%</td><td>628,986</td></tr><tr><td>2024</td><td>90.5%</td><td>397,557</td></tr><tr><td>2025</td><td>91.3%</td><td>341,617</td></tr><tr><td>2026 (to November 29)</td><td>89.1%</td><td>189,096</td></tr><tr><td>All six years together</td><td>94.7%</td><td>8,701,575</td></tr></tbody></table></div></details>
+<details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Year</th><th>Share that sent their change back to an old-style address</th><th>Transactions whose change could be told apart</th></tr></thead><tbody><tr><td>2019</td><td>95.6%</td><td>3,931,718</td></tr><tr><td>2020</td><td>95.2%</td><td>3,212,601</td></tr><tr><td>2023</td><td>92.8%</td><td>628,986</td></tr><tr><td>2024</td><td>90.5%</td><td>397,557</td></tr><tr><td>2025</td><td>91.3%</td><td>341,617</td></tr><tr><td>2026 (to November 29)</td><td>89.1%</td><td>189,096</td></tr><tr><td>All six years together</td><td>94.7%</td><td>8,701,575</td></tr></tbody></table></div></details>
 <p class="src">Source: <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#data">The Economic Node</a>. Transactions, not people.</p>
 </figure>
 
 <p>The other half of the finding is how many of these transactions there were. In 2019 to 2020 we identified, on average, about 69,400 Bitcoin transactions a week from old-style addresses (the original kind) with change we could tell apart. In 2023 to 2025 the average was about 8,800, about an eighth as many. This count compares 2019–20 with 2023–25; the share above combines 2019–20 with 2023–26.</p>
 
 <figure class="fig" id="chart-count">
-<p class="ctitle">Bitcoin's original address style fell from 69,400 to 8,800 transactions a week</p>
-<p class="csub">Average transactions a week, in each of the two periods we studied</p>
+<p class="ctitle">Far fewer Bitcoin transactions came from old-style addresses by 2023–25</p>
+<p class="csub">Average number a week, counting only transactions where we could tell which amount was the change handed back</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 254" width="600" height="254" role="img">
 <line x1="62" x2="584" y1="220.0" y2="220.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <text x="56" y="224.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0</text>
@@ -303,12 +303,12 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 </figure>
 
 <h2>The surprising part: a well-known program changed its default, and no jump showed</h2>
-<p>A wallet, the program that builds a person's transactions, usually picks where the change goes. So a change in well-known software looked like one way the numbers could move. In June 2020 <a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core</a>, a well-known program, began sending its own change to the newer kind of address. In the four weeks from the release week, compared with the eight before, transactions from old-style addresses (the original kind), taken together, showed no detectable jump away from the old style. The share of their change going to newer kinds even slipped a little.</p>
+<p>A wallet, the program that builds a person's transactions, usually picks where the change goes. So a change in well-known software looked like one way the numbers could move. In June 2020 <a href="https://bitcoincore.org/en/releases/0.20.0/">Bitcoin Core</a>, a well-known program, began sending its own change to the newer kind of address. In the four weeks from the release week, compared with the eight before, transactions from old-style addresses (the original kind), taken together, showed no detectable jump away from the old style. The share sending it to another kind even slipped a little.</p>
 <p>That does not mean software settings never matter. Bitcoin Core is one program among many, and a slow shift could be missed by this four-week comparison.</p>
 
 <figure class="fig" id="chart-weekly">
-<p class="ctitle">A 2020 wallet update did not move where old-style addresses sent leftover change</p>
-<p class="csub">Weekly share of leftover money from old-style addresses that went to a newer kind, 2019–20</p>
+<p class="ctitle">Old-style Bitcoin transactions made no jump to other address kinds in June 2020</p>
+<p class="csub">Weekly share of old-style Bitcoin transactions that sent the leftover to another kind of address, 2019–20</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="600" height="280" role="img">
 <rect x="386.5" y="40" width="43.0" height="200" fill="currentColor" fill-opacity="0.10"/>
 <rect x="429.5" y="40" width="21.5" height="200" fill="currentColor" fill-opacity="0.24"/>
@@ -348,7 +348,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <text x="318.5" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" fill="currentColor">Jul 2020</text>
 </svg>
 </div>
-<p class="read"><b>How to read this:</b> the line is the share of change going to any other kind of address, week by week. The dashed line on the right marks June 2020, when Bitcoin Core switched. The line does not jump after it. Single weeks bounce around, so we compared the four weeks from the release week with the eight weeks before.</p>
+<p class="read"><b>How to read this:</b> the line is the share of transactions whose change went to any other kind of address, week by week. The dashed line on the right marks June 2020, when Bitcoin Core switched. The line does not jump after it. Single weeks bounce around, so we compared the four weeks from the release week with the eight weeks before.</p>
 <details class="tbl-d"><summary>Show the numbers</summary><div class="tbl"><table><thead><tr><th>Comparison</th><th>Rise in non-legacy share, four weeks against the eight before (percentage points)</th><th>Ordinary windows rising at least as much as the event (0.20.0; 0.19.0 in its own row)</th></tr></thead><tbody><tr><td>Bitcoin Core 0.20.0, release in early June 2020 (the test)</td><td>−0.15</td><td>74% of 46</td></tr><tr><td>46 ordinary windows in 2019 to 2020: median / largest</td><td>+0.27 / +1.90</td><td></td></tr><tr><td>Separate (non-overlapping) windows, 2019 to 2020, for reference</td><td>largest +1.27</td><td>83% of 6</td></tr><tr><td>Separate windows, 2023 to 2026, for reference</td><td>largest +4.72</td><td>53% of 17</td></tr><tr><td>Bitcoin Core 0.19.0, frozen comparison week 2019-W48 (the release fell in W47), for reference</td><td>−0.01</td><td>67% of 46</td></tr></tbody></table></div></details>
 <p class="src">Source: <a href="/research/bitcoins-old-format-held-on-as-its-transactions-grew-rarer/materials/#data">The Economic Node</a>.</p>
 </figure>
@@ -377,7 +377,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <!-- /next-questions --></div>
 
 <h2>Questions</h2>
-<div class="qa"><h3>What are old-style addresses?</h3><p>Bitcoin's original kind of address, which starts with a 1. The title calls it the old format. Newer kinds arrived from 2017. Bitcoin held at them takes less room to spend, so it costs less in fees. Old-style addresses still work, and nobody is forced to switch.</p></div>
+<div class="qa"><h3>What are old-style addresses?</h3><p>Bitcoin's original kind of address, which starts with a 1. The title calls it the old format. Cheaper kinds arrived from 2017. Bitcoin held at them takes less room to spend, so it costs less in fees. Old-style addresses still work, and nobody is forced to switch.</p></div>
 <div class="qa"><h3>Are old-style addresses unsafe?</h3><p>This study does not assess security, and nothing in it is a verdict on old-style addresses. It measures which kinds of address were used and what the fee difference would have been under one assumed comparison.</p></div>
 <div class="qa"><h3>Why only transactions with one round amount?</h3><p>Bitcoin's public record does not say which amount is the change. When exactly one of the two amounts is a round number of bitcoin, the other is a reasonable guess for the change, though not a certainty. In other transactions we cannot tell reliably, so we leave them out of the share. The count of all such transactions, change spotted or not, fell by about as much. The 19 in 20 itself covers only transactions with spotted change.</p></div>
 <div class="qa"><h3>Will these numbers change?</h3><p>The results, through November 29, 2026, are fixed. A later rerun with newer blocks would be reported separately as a dated update, and a changed result would be a new version, with this one kept.</p></div>
@@ -437,8 +437,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>We tested two periods, 2019 to 2020 and 2023 to November 2026, and kept 2016 to September 2017 as a comparison from before and just after SegWit arrived. What would count as "held on" or "faded" was fixed in advance: the protocol was frozen, and its manifest timestamped, before the confirmation outcomes were computed; the details are in <a href="#evidence">Methods and full results</a>.</p>
 
 <figure class="fig" id="chart-annual">
-<p class="ctitle">Old-style Bitcoin addresses sent leftover to a same-kind address 9 in 10 times</p>
-<p class="csub">Share of leftover change sent back to the old address format, by year</p>
+<p class="ctitle">Among the ones we could check, 19 in 20 old-style Bitcoin transactions returned change to old-style addresses</p>
+<p class="csub">Share of transactions whose change went back to the old address format, by year, only change we could tell apart</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 288" width="600" height="288" role="img">
 <line x1="44" x2="584" y1="248.0" y2="248.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <text x="38" y="252.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0%</text>
@@ -559,8 +559,8 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 <p>The second observation is separate from the first: how many of these transactions there were. In 2019 to 2020 we identified, on average, about 69,400 such transactions a week. In 2023 to 2025 the average was about 8,800, about an eighth as many. That is well past the quarter we had set in advance as a large fall.</p>
 
 <figure class="fig" id="chart-population">
-<p class="ctitle">Bitcoin's first address type fell from 77,000 to 6,600 transactions a week</p>
-<p class="csub">Thousands of transactions a week, average for each year</p>
+<p class="ctitle">Among the ones we could check, old-style Bitcoin transactions fell from 77,000 to 6,600 weekly</p>
+<p class="csub">Thousands of transactions a week by year, counting only those where we could tell which part was change</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 266" width="600" height="266" role="img">
 <line x1="44" x2="588" y1="226.0" y2="226.0" stroke="currentColor" stroke-opacity="0.6" stroke-width="1"/>
 <text x="38" y="230.0" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">0k</text>
@@ -642,7 +642,7 @@ details.tbl-d .tbl,.tbl.on{display:block;overflow-x:auto}
 
 <figure class="fig" id="chart-ratios">
 <p class="ctitle">Bitcoin transactions fell from old-style addresses and rose from a newer kind</p>
-<p class="csub">Weekly transactions in recent years compared with 2019–20, by kind of address</p>
+<p class="csub">Transactions a week in 2023–25 compared with 2019–20, by kind of address</p>
 <div class="chart"><svg class="wide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 234" width="600" height="234" role="img">
 <line x1="92.5" x2="92.5" y1="10" y2="194" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
 <text x="92.5" y="212" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="currentColor">×0.1</text>

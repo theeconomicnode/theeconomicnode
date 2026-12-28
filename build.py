@@ -32,10 +32,10 @@ FONTS = ('/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/inter-latin-wg
 # explanation is never mistaken for an empirical finding. The research register lists both.
 CATS = {
     'study': ('Study', 'Original empirical findings, tested against a protocol fixed before the run.'),
-    'methods-note': ('Methods note', 'How the research is done: tools, procedures and their limits. Not findings.'),
+    'methods-note': ('Methods note', 'How the research is done: tools, procedures and their limits. It holds no findings.'),
     # Guides to reusing our research (founder, Dec 18, 2026): a third label. In page headers they stay "kind": "methods-note"
     # with "series": "use" (addresses, markup and checks unchanged); note_kind() turns that into 'guide' for every label.
-    'guide': ('Guide', 'How to use what we publish: cite, reuse, embed, reproduce. Not findings.'),
+    'guide': ('Guide', 'How to use what we publish: cite, reuse, embed, reproduce. It holds no findings.'),
 }
 
 def note_kind(meta):
@@ -63,6 +63,7 @@ import questions as QUESTIONS  # noqa: E402
 import usdates as USD  # noqa: E402
 import glossary as GLOSSARY  # noqa: E402
 import corrections_plain as CORR_PLAIN  # noqa: E402
+import claim_box as CLAIM_BOX  # noqa: E402
 EPISODES = []  # filled by build()
 
 NOTES = []  # methods notes (content pages with "kind": "methods-note"), newest first; filled by build()
@@ -254,6 +255,8 @@ def footer():
             items = items.replace('<li><a href="/releases/">', '<!--en-only--><li><a href="/glossary/">Glossary</a></li>'
                                   '<!--/en-only--><li><a href="/releases/">', 1)
         if head == 'About':
+            # Research track record (founder, Dec 27, 2026): quiet footer link beside Independence, English-only like Work With Us.
+            items = items.replace('<li><a href="/contact/">', '<!--en-only--><li><a href="/track-record/">Research track record</a></li><!--/en-only--><li><a href="/contact/">', 1)
             # Work With Us (founder, Dec 22, 2026; label renamed Dec 23, the address moved to /work-with-us/ on Dec 26): footer link only, English-only so the footers of
             # translated pages, and their reviews, stay as they are.
             items = items.replace('<li><a href="/media-kit/">', '<!--en-only--><li><a href="/work-with-us/">Work With Us</a></li><!--/en-only--><li><a href="/media-kit/">', 1)
@@ -2069,6 +2072,7 @@ def register_body():
     out = ['<h1>Research</h1>',
            '<p class="lede">We test what people say about Bitcoin\'s economy against its public record, and we credit the data and earlier work we use. Each study asks one plain question about money and answers it from that record. '
            'Pick whichever interests you; none needs the others. Newest first, and results that found nothing, or less than we expected, are listed too.</p>',
+           '<!--en-only--><p class="muted"><a href="/track-record/">See how our research expectations turned out.</a></p><!--/en-only-->',
            '<!--en-only--><p>Start with a question in our <a href="/reading-paths/">reading paths</a>, or look up a term in '
            'the <a href="/glossary/">glossary</a>. Earlier research by others on these questions, with full credit and plain notes: the '
            '<a href="/research-index/">Bitcoin economics research index</a>.</p><!--/en-only-->',
@@ -3172,7 +3176,7 @@ def finish_study_pages():
                         new = re.sub(r'(<h3 id="revisions">.*?</p>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
                     else:
                         new = re.sub(r'(<details class="layer" id="materials">.*?</summary>)', lambda m: m.group(1) + block, new, count=1, flags=re.S)
-                new = add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj)
+                new = CLAIM_BOX.add(add_check_claim(add_who_answers(add_layer_citation(add_label_key(add_method_notes(add_glance(compact_top(new, s['slug']), s, sj), sj)), s), s, sj), s, sj), S, s['slug'])
                 new = regroup_layers(layer_contents(new), s)
             if new != doc: open(f, 'w', encoding='utf-8').write(new)
 
@@ -4559,6 +4563,16 @@ def check():
     # The funding and interests sentence on study pages is the one already live on About (founder, Dec 20, 2026).
     if (d := disclosure()) and d not in html.unescape(open(os.path.join(ROOT, 'content', 'about.html'), encoding='utf-8').read()):
         bad.append('site.json study_disclosure.text is no longer on the About page word for word: change both together')
+    # "Check a claim" box (tools/claim_box.py): every listed study has a valid claims file for its current version,
+    # and counting is never on while the box is off.
+    _on, _cnt, _studies = CLAIM_BOX.settings(S)
+    if (S.get('claim_box') or {}).get('counts') and not _on: bad.append('site.json claim_box.counts is on while claim_box.enabled is off')
+    for _slug in _studies:
+        _d = CLAIM_BOX.load(_slug)
+        if not _d: bad.append(f'claim_box study {_slug}: no content/claim-box/{_slug}.json'); continue
+        bad += [f'claim-box/{_slug}: {p}' for p in CLAIM_BOX.validate(_d)]
+        _v = str(study_json(_slug).get('version'))
+        if _on and str(_d.get('version')) != _v: bad.append(f'claim-box/{_slug}: claims are for version {_d.get("version")}, the study is {_v}; re-read them')
     # Every published study links from its methods layer to the notes that explain its method (founder, Dec 20, 2026).
     for st in REG['studies']:
         pf = os.path.join(DIST, 'research', st['slug'], 'index.html')
@@ -4620,6 +4634,71 @@ def check():
         msg = f'{rel}: "{hit}" crosses the evidence boundary; say {why}'
         if os.environ.get('TEN_STRICT_EVIDENCE') != '0': bad.append(msg)
         else: print('WARNING: ' + msg)
+    # Study vocabulary (founder, December 28, 2026; tools/vocabulary_check.py, content/study-vocabulary.json): a word a study's
+    # protocol does not use must not appear in its chart titles, chart images, captions, alt text, reused texts or posts.
+    import vocabulary_check
+    for h in vocabulary_check.scan_studies(ROOT):
+        if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_VOCABULARY') != '0': bad.append('study vocabulary: ' + vocabulary_check.fmt(h))
+        else: print('WARNING: study vocabulary: ' + vocabulary_check.fmt(h))
+    # One place sets a chart's title (founder, December 28, 2026; tools/chart_title_source.py): standalone.py SPEC vs the drawn image.
+    import chart_title_source
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in chart_title_source.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: chart title source: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
+    # A review response that says "fixed" is checked by search (founder, December 28, 2026; tools/review_fix_check.py).
+    import review_fix_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in review_fix_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: review response: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
+    # Words a finding cannot travel without (founder, December 28, 2026; tools/required_words.py, content/study-vocabulary.json "require").
+    import required_words
+    for h in required_words.scan(ROOT):
+        if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_REQUIRED') != '0': bad.append('required words: ' + required_words.fmt(h))
+        else: print('WARNING: required words: ' + required_words.fmt(h))
+    # Cards come from the text they show (founder, December 28, 2026; tools/card_check.py): provenance of each card, no "/s/None" link.
+    import card_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in card_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: cards: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
+    for pth in card_check.none_links(ROOT): bad.append(f'{pth}: prints the link "/s/None" (no short address for the study yet)')
+    # Outcome labels come from the tests table (founder, December 28, 2026; tools/outcome_label_check.py).
+    import outcome_label_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in outcome_label_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: outcome label: {msg}'
+            if lvl == 'FAIL': bad.append(m)
+            else: print('WARNING: ' + m)
+    # Calendar words (founder, December 28, 2026; tools/calendar_words.py): "now", "lately", "last year" need a named period.
+    import calendar_words
+    for h in calendar_words.scan(ROOT):
+        if h[0] == 'FAIL' and os.environ.get('TEN_STRICT_CALENDAR') != '0': bad.append('calendar word: ' + calendar_words.fmt(h))
+        else: print('WARNING: calendar word: ' + calendar_words.fmt(h))
+    # Headline texts against the study's own record (founder, December 28, 2026; tools/claim_check.py): figures, tie phrases, review stamp.
+    import claim_check
+    for sd in sorted(glob.glob(os.path.join(ROOT, 'studies', '*', 'study.json'))):
+        for lvl, msg in claim_check.check_study(os.path.dirname(sd)):
+            m = f'{os.path.basename(os.path.dirname(sd))}: claim check: {msg}'
+            if lvl == 'FAIL' and os.environ.get('TEN_STRICT_CLAIMS') != '0': bad.append(m)
+            else: print('WARNING: ' + m)
+    # Writing tells (founder, December 27, 2026; tools/writing_tells.py): filler, buzzwords, the "it's not X, it's Y" flip, vague
+    # closers. Warn-only; TEN_STRICT_WRITING_TELLS=1 turns the FAIL-level hits (the flip, a short banned list) into failures.
+    import writing_tells
+    try: wt = writing_tells.scan_all(DIST)
+    except Exception as e:
+        print(f'WARNING: writing-tell scan failed: {e}'); wt = {}
+    wt_fail = [(k, h) for k, hs in wt.items() for h in hs if h[0] == 'FAIL']
+    for k, (lvl, rule, ctx, why) in wt_fail:
+        m = f'{k}: writing tell [{rule}] "{ctx}": {why}'
+        if os.environ.get('TEN_STRICT_WRITING_TELLS') == '1': bad.append(m)
+        else: print('WARNING: ' + m)
+    print(f'Writing tells: {sum(len(hs) for hs in wt.values())} hits in {len(wt)} texts ({len(wt_fail)} FAIL-level); '
+          'list them with python3 tools/writing_tells.py --all')
     # Standalone ("cold reader") check of each study's reused texts (distribution/WRITING-STANDARD.md).
     import standalone_check
     sys.path.insert(0, os.path.join(ROOT, 'tools', 'reader_sim'))
