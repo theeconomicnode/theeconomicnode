@@ -1,0 +1,73 @@
+{
+ "post": "2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-discovery",
+ "post_sha256": "34673f2f88ef464b3365ec9da10749b5f6a83300f0e755cb9aadfbf3850f101b",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-24",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "c7085020cd27499095fa39020be3b5a7b1895a5309b1fc3963c18c91fed92864",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0217,
+ "usage": {
+  "prompt_tokens": 22508,
+  "completion_tokens": 4160,
+  "total_tokens": 26668,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 9478,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3555,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "No critical findings. The posts need clearer opening context and the limit in the first part.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, part 1",
+   "problem": "The opening, “60 to 140 times,” requires the reader to continue before knowing what the number compares.",
+   "fix": "Replace the opening with “A small slice of value, a big slice of fees.”"
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky, Nostr and X, parts 1 and 2",
+   "problem": "The limit appears only in part 2. On its own, “What it doesn't show” also points back to the missing first part.",
+   "fix": "Add “This does not show who paid” to part 1. Leave only the study link in part 2 on Bluesky and Nostr; remove part 2 on X."
+  },
+  {
+   "id": "F3",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 and image card; X, part 1",
+   "problem": "“Coins under 0.01 bitcoin” uses a bitcoin amount without context for a newcomer who does not know bitcoin as a unit.",
+   "fix": "Replace “coins under 0.01 bitcoin” with “small coins.”"
+  },
+  {
+   "id": "F4",
+   "severity": "major",
+   "rule": 8,
+   "where": "Bluesky and Nostr, part 1 and image card; X, part 1",
+   "problem": "“Fees” is not explained for a newcomer.",
+   "fix": "Replace the first “fees” in the finding sentence with “charges for recording transactions.”"
+  },
+  {
+   "id": "F5",
+   "severity": "major",
+   "rule": 2,
+   "where": "Bluesky and Nostr, part 1 and image card; X, part 1",
+   "problem": "“Fees assigned to coins” does not explain that the study split each transaction's fee by value; the size of the reported ratio depends on that allocation.",
+   "fix": "Replace “fees assigned” with “fees split by value and assigned.”"
+  }
+ ],
+ "could_not_verify": [],
+ "responses": {}
+}

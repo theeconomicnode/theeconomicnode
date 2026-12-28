@@ -1,0 +1,51 @@
+{
+ "post": "2026-12-24-bitcoin-do-small-coins-pay-more-than-their-share-of-fees-short-limits",
+ "post_sha256": "f1751258f7fc8bb8f9d822237137b748a65db72fae5a14e345a595fda122d2c5",
+ "reviewer": "openai",
+ "model": "gpt-6.1-terra",
+ "date": "2026-12-25",
+ "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
+ "source_sha256": "7f585e4b887a12bac6efef5af876a17acc40a1bdf4c25fcabf0958e9725b6de1",
+ "source_sent": true,
+ "reviewed_with": 1,
+ "cost_usd": 0.0173,
+ "usage": {
+  "prompt_tokens": 22444,
+  "completion_tokens": 2422,
+  "total_tokens": 24866,
+  "prompt_tokens_details": {
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2048,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "verdict": "Hold publication: the video title can be read as denying the study’s finding. The description also needs the finding to stand alone.",
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "critical",
+   "rule": 1,
+   "where": "YouTube video title",
+   "problem": "“What this study does not establish: On Bitcoin, small coins carry far more fees than value” reads as saying the study did not establish the finding that it reports.",
+   "fix": "On Bitcoin in 2018 to 2025, small coins carried a far bigger slice of fees than of value."
+  },
+  {
+   "id": "F2",
+   "severity": "major",
+   "rule": 8,
+   "where": "YouTube part 1",
+   "problem": "“What this study can't tell us” points to an unnamed study, and the description gives its limits without saying what it found. “Splitting by value (or equally)” also lacks the context needed to follow the comparison.",
+   "fix": "Replace the opening and limit paragraphs with: “On Bitcoin in 2025, small coins carried a far bigger slice of fees than of value. Coins are not owners, so this does not show who paid.”"
+  }
+ ],
+ "could_not_verify": [
+  "The supplied text does not include the video or a complete transcript, so its narration, subtitles, duration and end card cannot be checked."
+ ],
+ "responses": {}
+}
