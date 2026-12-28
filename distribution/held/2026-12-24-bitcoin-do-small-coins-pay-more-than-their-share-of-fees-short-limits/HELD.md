@@ -1,0 +1,3 @@
+# Held Dec 28, 2026 (outside review of the F113 limits Short)
+The outside review found a critical: the title "What this study does not establish: On Bitcoin, small coins carry far more fees than value" reads as saying the study did not establish its own finding. The description also gives the limits without saying what the study found.
+Fix needed: title "On Bitcoin in 2025, small coins carried a far bigger slice of fees than of value" (check the year against the page) and an opening line that states the finding and "Coins are not owners, so this does not show who paid." Then re-read (newcomer gate) and re-review. Due Jan 2, 15:00Z; the scheduled time was not edited.
