@@ -27,6 +27,20 @@
  },
  "counterargument": "The strongest objection is that nothing about amounts changed: perhaps the kinds of addresses changed. Newer addresses might belong more often to services that convert at the dollar price, while older ones held bitcoin amounts. If so, the rise would come from differences between addresses, not from amounts following the dollar.",
  "finding_type": "confirmed",
+ "preset_tests": [
+  {
+   "id": "H1",
+   "met": true
+  },
+  {
+   "id": "H2",
+   "met": true
+  },
+  {
+   "id": "H3",
+   "met": true
+  }
+ ],
  "outcome": "Confirmed: H1, H2 and H3 supported",
  "unit": "recurring receiving-script output series (4 to 500 counted outputs at least seven days apart); move pairs of consecutive counted outputs with a daily-close BTC/USD rise of 20% or more or fall of a sixth (16.67%) or more; excess over a stratified permutation baseline, in percentage points of move pairs",
  "population": "Receiving scripts whose plain SHA-256 has an odd first byte (the held-out half), outputs above 1,000 sats, coinbase excluded, blocks 1 to 980,300",
@@ -53,6 +67,15 @@
   "attested_block": 980333
  },
  "reviews": [
+  {
+   "reviewer": "Outside AI review, methods, round r2",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-28",
+   "brief_sha256": null,
+   "cost_usd": 0.0611,
+   "file": "reviews/outside-methods-openai-2026-12-28-r2.md",
+   "finding_sha256": "1937b170936ab7c65129f0e3ed59045f43cea9cc5495496fadcea319dddc42ba"
+  },
   {
    "reviewer": "outside methods review (OpenAI)",
    "model": "gpt-6.2-sol",
