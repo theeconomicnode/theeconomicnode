@@ -156,14 +156,18 @@ def _pending_english(r):
 def text_at(path, lang, t, want):
     return t if T.tr_hash(t) == want else old_translation(path, lang, want)
 
+def recorded_text(path, lang, t, r):
+    """The text a review record is tied to. A squash merge can drop that file from git; the newest version with the same
+    English then stands in for it."""
+    return text_at(path, lang, t, r['translation_sha256']) or old_translation(path, lang, r['source_sha256'], source_sha)
+
 def changed_scope(path, lang, t):
     """Founder, Dec 28, 2026: (segment numbers, None) when only the changed strings of this translation need the review, or
     (None, reason) when the whole page does (changed.py). Only for new English on a page that has been reviewed before."""
     r = T.load(T.rfile(path, lang))
     if not r or not r.get('source_sha256'): return None, 'never reviewed'
     if r['source_sha256'] == source_sha(t): return None, 'the English has not changed'
-    # a squash merge can drop the reviewed file itself; the newest version of the same English then stands in for it
-    before = text_at(path, lang, t, r['translation_sha256']) or old_translation(path, lang, r['source_sha256'], source_sha)
+    before = recorded_text(path, lang, t, r)
     read = r.get('read_segments')
     if not read:
         late = [e for e in r.get('carried_over') or [] if e.get('delta') and not e.get('delta_reviewed')]
@@ -297,11 +301,12 @@ def write_delta_review(path, lang, t, res, size, nums, english=False):
     this is the one round of that English version."""
     f = T.rfile(path, lang); r = T.load(f)
     if english:
-        day = dt.date.today().isoformat(); before = text_at(path, lang, t, r['translation_sha256'])
-        C.apply(r, t['segments'], nums, before and before['segments'], day)
+        try: json.loads(res['choices'][0]['message']['content'])
+        except (ValueError, TypeError): return None     # nothing was reviewed: the record stays on the old text and the strings go again
+        day = dt.date.today().isoformat(); kept = C.apply(r, t['segments'], nums, recorded_text(path, lang, t, r)['segments'], day)
         r.setdefault('carried_over', []).append({'from_translation_sha256': r['translation_sha256'], 'date': day, 'segments': len(nums),
                                                  'delta': nums, 'reason': 'English changed; only the changed strings were reviewed',
-                                                 'delta_reviewed': day, 'numbers_kept': True})
+                                                 'delta_reviewed': day, 'english': True, **({'numbers_kept': True} if kept else {})})
         r.update(translation_sha256=T.tr_hash(t), source_sha256=source_sha(t), round=1, read_segments=[C.key(s) for s in t['segments']])
     msg = res['choices'][0]['message']['content']; u = res.get('usage', {})
     try: out = json.loads(msg)
@@ -348,7 +353,9 @@ def submit(a, key):
         if scope: user = bundle_delta(path, doc, lang, scope, followup=True)[0]
         nums = why = None
         if not done and not getattr(a, 'full_round', False):
-            nums, why = changed_scope(path, lang, t)
+            # the numbers count the strings of the file, so the file must list the page as it is now
+            same = [C.key(s) for s in t['segments']] == [C.key(s) for s in T.extract(doc)]
+            nums, why = changed_scope(path, lang, t) if same else (None, 'the file does not list the current page; run translate.py prepare')
             if nums: user = bundle_delta(path, doc, lang, nums, context=C.context(t['segments'], nums, glossary))[0]
         size = len(user.encode()) + len(system.encode())
         if done >= MAX_ROUNDS and not a.extra_round:
@@ -452,6 +459,9 @@ def apply_results(items, results, brief_sha):
             print(f'Translation changed since it was sent: {T.tr_path(it["page"], it["lang"])}; its new text will be reviewed next.'); continue
         if it.get('delta'):
             new = write_delta_review(it['page'], it['lang'], t, res['response']['body'], it['bytes'], it['delta'], it.get('english', False))
+            if new is None:
+                u = res['response']['body'].get('usage', {}); spent += u.get('prompt_tokens', 0) / 1e6 * PRICE[0] + u.get('completion_tokens', 0) / 1e6 * PRICE[1]
+                print(f'The reviewer returned no JSON for {T.tr_path(it["page"], it["lang"])}; its changed strings go again in the next batch.'); continue
             spent += (T.load(T.rfile(it['page'], it['lang']))['delta_reviews'][-1].get('cost_usd') or 0)
             print(f'Minimal-diff review of {T.tr_path(it["page"], it["lang"])}: {len(new)} findings, '
                   f'{sum(1 for x in new if x["severity"] in T.BLOCK_SEVERITIES)} critical or major'); continue

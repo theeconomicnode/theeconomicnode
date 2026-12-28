@@ -398,7 +398,7 @@ class TestChangedStringsOnly(Base):
         self.assertTrue(r['responses']['F1'].startswith('fixed: '))
         self.assertEqual(self.R.rounds_done('/research/t/', 'es', t), 1)       # the one round of this English
         self.assertEqual(r['read_segments'], [self.C.key(s) for s in t['segments']])
-        self.assertEqual(T.delta_pending(r), ([], 1))
+        self.assertEqual(T.delta_pending(r), ([], 0))                          # fixes to its findings can still be reviewed once
 
     def test_a_new_finding_blocks_and_kept_findings_are_renumbered(self):
         self.review([{'id': 'F1', 'severity': 'major', 'segment': 6, 'problem': 'p'}])
@@ -423,8 +423,6 @@ class TestChangedStringsOnly(Base):
     def test_reviewed_text_lost_sends_the_whole_page(self):
         self.review(); self.git.clear(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo')
         self.assertIsNone(self.R.changed_scope('/research/t/', 'es', t)[0])
-        self.review(read_segments=[self.C.key(s) for s in self.old['segments']])       # the record itself knows what was read
-        self.assertEqual(self.R.changed_scope('/research/t/', 'es', t)[0], [5])
 
     def test_translation_edited_with_the_change_goes_too(self):
         self.review(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo'); t['segments'][8]['tr'] = 'Una gráfica'
@@ -443,6 +441,32 @@ class TestChangedStringsOnly(Base):
         self.assertIn('split', self.scope(self.segs(a, b, *rest), self.segs(a + ' ' + b, *rest))[1])
         self.assertEqual(self.scope(self.segs(a, *rest), self.segs(a, b, *rest))[0], [2])          # an added paragraph is clean
         self.assertEqual(self.scope(self.segs(a, b, *rest), self.segs(a, rest[0], *rest[1:])), (None, 'no changed string found'))   # only a removal
+
+    def test_unreadable_answer_leaves_the_record_alone(self):
+        self.review(); t = self.change(5, 'A new first item', 'Un primer elemento nuevo'); was = T.load(T.rfile('/research/t/', 'es'))
+        bad = {'choices': [{'message': {'content': '{"verdict": "cut o'}}], 'usage': {}}
+        self.assertIsNone(self.R.write_delta_review('/research/t/', 'es', t, bad, 1, [5], english=True))
+        self.assertEqual(T.load(T.rfile('/research/t/', 'es')), was)
+
+    def test_finding_on_a_moved_label_stays_open(self):
+        old = self.segs('Fees rise', *[f'Filler sentence number {w} stays as it is.' for w in ('one', 'two', 'three')], 'Last text')
+        new = self.copy.deepcopy(old[1:4] + old[:1] + old[4:]); new[4]['en'] = 'Changed text'
+        r = {'findings': [{'id': 'F1', 'severity': 'major', 'segment': 1}]}
+        self.assertTrue(self.C.apply(r, new, self.scope(old, new)[0], old, 'today'))
+        self.assertEqual((r['findings'][0]['segment'], r['responses']), (4, {}))
+
+    def test_finding_on_a_corrected_translation_is_closed(self):
+        old = self.segs('a one', 'b two', 'c three', 'd four'); new = self.copy.deepcopy(old)
+        new[0]['en'] = 'e five'; new[2]['tr'] = 'corrected'
+        nums = self.scope(old, new)[0]; self.assertEqual(nums, [1, 3])
+        r = {'findings': [{'id': 'F1', 'severity': 'major', 'segment': 3, 'delta_review': 'x'}, {'id': 'F2', 'severity': 'major', 'segment': 2}]}
+        self.C.apply(r, new, nums, old, 'today')
+        self.assertEqual(list(r['responses']), ['F1'])
+
+    def test_records_moved_by_hand_keep_their_findings(self):
+        old = self.segs('a one', 'b two', 'c three', 'd four'); new = self.copy.deepcopy(old); new[0]['en'] = 'e five'
+        r = {'findings': [{'id': 'F1', 'severity': 'major', 'segment': 1}], 'carried_over': [{'delta': [2], 'reason': 'old way'}]}
+        self.assertFalse(self.C.apply(r, new, [1], old, 'today')); self.assertEqual(r['responses'], {})
 
     def test_most_of_the_page_goes_whole(self):
         old = self.segs('a one', 'b two', 'c three'); new = self.segs('d one', 'e two', 'c three')
@@ -473,6 +497,14 @@ class TestChangedStringsOnly(Base):
         self.assertEqual(T.status('/research/t/', page, 'es')[0], 'unreviewed')      # sent is not reviewed
         review.collect(A, 'k')
         self.assertEqual(T.status('/research/t/', page, 'es')[0], 'ready')
+
+    def test_a_file_behind_its_page_goes_whole(self):
+        self.review(); self.change(9, 'A changed chart', 'Un gráfico cambiado')
+        page = PAGE.replace('alt="A chart"', 'alt="A changed chart"').replace('<h1>Test page</h1>\n', '')     # a string left the page, no prepare
+        review, sent = TestReviewCostRules.stub(self); review.pending = lambda build_first=True: [('/research/t/', page, 'es')]
+        class A: dry_run = False; extra_round = False; changed_since = None
+        review.submit(A, 'k')
+        self.assertNotIn('delta', T.load(review.STATE)['items'][0])
 
 class TestFixedFindingsClose(Base):
     """Founder, Dec 20, 2026: a `fixed:` response closes a finding only after the minimal-diff review has come back."""

@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import translation as T
 
 MAX_SHARE = 0.6      # above this share of the page a partial review saves little and loses the page's context
-LONG = 5             # words: a moved or split string shorter than this is a label, reviewed as changed rather than as a sign of a rewrite
+LONG = 5             # words: a string shorter than this is a label; moving it does not change what it says, so it is no sign of a rewrite
 REPEAT = 4           # words: the shortest text that counts as "the same words" inside another string
 CONTEXT_MAX = 12     # context strings per review
 CONTEXT_CHARS = 5000
@@ -44,15 +44,13 @@ def _inside(part, whole):
     return sum(m.size for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks()) / len(a) if a else 0
 
 def unclean(old, new, old_keys, new_keys):
-    """Why the English edit is not a clean set of changed, added and removed strings (then the whole page is reviewed), or
-    None. old may be None when only the keys of the reviewed text are known, not its words."""
+    """Why the English edit is not a clean set of changed, added and removed strings (then the whole page is reviewed), or None."""
     hs, _ = hunks(old_keys, new_keys)
     gone = {old_keys[i] for i1, i2, _, _ in hs for i in range(i1, i2)}
     for i1, i2, j1, j2 in hs:
         for j in range(j1, j2):
             if new_keys[j] in gone and len(words(new[j]['en'])) >= LONG: return f'string {j + 1} was moved'
         if i2 - i1 == j2 - j1 or i1 == i2 or j1 == j2: continue
-        if old is None: return f'strings {j1 + 1} to {j2} were rewritten and the earlier English is not in git'
         few, many = (old[i1:i2], new[j1:j2]) if i2 - i1 < j2 - j1 else (new[j1:j2], old[i1:i2])
         many = [m['en'] for m in many if len(words(m['en'])) >= LONG]
         if any(sum(_inside(m, f['en']) >= 0.7 for m in many) > 1 for f in few):
@@ -61,14 +59,14 @@ def unclean(old, new, old_keys, new_keys):
 
 def scope(new, read, before):
     """(sorted 1-based numbers to review, None) or (None, reason). new: the current segments (kind, en, tr). read: the
-    English keys the reviewer has read, in page order. before: the segments of the last recorded text, or None."""
-    if not read: return None, 'no earlier review text'
-    nk = [key(s) for s in new]
-    ok = [key(s) for s in before] if before else list(read)
+    English keys the reviewer has read. before: the segments of the last recorded text. Translation edits made before that
+    text on unchanged English are not sent: one review round per English version (founder, Dec 23, 2026)."""
+    if not read or not before: return None, 'the reviewed text is not in git'
+    nk, ok = [key(s) for s in new], [key(s) for s in before]
     why = unclean(before, new, ok, nk)
     if why: return None, why
-    seen = set(read); pairs = {(k, _tr(s)) for k, s in zip(ok, before)} if before else None
-    nums = {i for i, (k, s) in enumerate(zip(nk, new), 1) if k not in seen or (pairs is not None and (k, _tr(s)) not in pairs)}
+    seen = set(read); pairs = {(k, _tr(s)) for k, s in zip(ok, before)}
+    nums = {i for i, (k, s) in enumerate(zip(nk, new), 1) if k not in seen or (k, _tr(s)) not in pairs}
     if not nums: return None, 'no changed string found'
     # strings that repeat a changed string word for word must move together with it
     changed = [_phrase(new[i - 1]['en']) for i in nums]
@@ -110,27 +108,33 @@ def context(new, nums, glossary):
 
 def apply(r, new, nums, before, today):
     """Move a review record to the new text once its changed strings have been reviewed. Findings on kept strings get their
-    new numbers; a finding on a string whose English was replaced is answered, because the replacement has just been
-    reviewed; an older minimal-diff entry is closed when all its strings were. Returns {old number: new number}."""
+    new numbers; a finding on a string whose English was replaced, or whose translation was edited, is answered, because the
+    new text has just been reviewed; an older minimal-diff entry is closed when all its strings were. Returns True when the
+    finding numbers are right for the new text."""
     nk = [key(s) for s in new]
-    ok = [key(s) for s in before] if before else r.get('read_segments')
-    if not ok: return {}
+    ok = [key(s) for s in before]
     # finding numbers are trusted only when every earlier move of this record kept them right (`numbers_kept`); a record moved
     # the old way may be off by a few, so its findings stay exactly as they are
     exact = all(e.get('numbers_kept') for e in r.get('carried_over') or [])
     _, same = hunks(ok, nk)
+    free = {}   # a label that moved keeps its text: follow it to its new place
+    for j in sorted(set(range(len(nk))) - set(same.values())): free.setdefault(nk[j], []).append(j)
+    for i, k in enumerate(ok):
+        if i not in same and free.get(k): same[i] = free[k].pop(0)
     to = {i + 1: j + 1 for i, j in same.items()}
     resp = r.setdefault('responses', {})
     if exact:
         for f in r.get('findings') or []:
             try: n = int(f.get('segment'))
             except (TypeError, ValueError): continue
+            if not 0 < n <= len(ok): continue
+            answer = (f'fixed: the English of this string was replaced; its new translation was reviewed {today}' if n not in to else
+                      f'fixed: the translation was edited; the new text was reviewed {today}' if to[n] in nums and _tr(before[n - 1]) != _tr(new[to[n] - 1]) else '')
             if n in to: f['segment'] = to[n]
-            elif 0 < n <= len(ok) and not re.match(r'(rejected|limitation|fixed):\s*\S', resp.get(f.get('id'), '')):
-                resp[f['id']] = f'fixed: the English of this string was replaced; its new translation was reviewed {today}'
+            if answer and not re.match(r'(rejected|limitation|fixed):\s*\S', resp.get(f.get('id'), '')): resp[f['id']] = answer
     for e in r.get('carried_over') or []:
         if e.get('delta') and not e.get('delta_reviewed'):
             left = sorted({to[n] for n in e['delta'] if n in to} - set(nums))
             if left: e['delta'] = left
             else: e['delta_reviewed'] = today
-    return to
+    return exact

@@ -82,6 +82,8 @@ def resend(a):
         n += 1; cost += part_cost(len(nums)); print(f'{T.tr_path(path, lang)}: {len(nums)} of {len(t["segments"])} strings')
         if a.write:
             f = T.tfile(path, lang); s = open(f, encoding='utf-8').read()
+            m = subprocess.run(['git', 'show', f'origin/main:{os.path.relpath(f, T.ROOT)}'], cwd=T.ROOT, capture_output=True, text=True)
+            if m.returncode or m.stdout != s: continue      # this branch already carries the file
             with open(f, 'w', encoding='utf-8') as fh: fh.write(s[:-1] if s.endswith('\n') else s + '\n')   # same content; the branch now carries the file
     print(f'{n} translation(s) with changed strings to review, about ${cost:.2f} at batch prices' + (f'; {whole} need a whole-page review' if whole else '') + '.')
 

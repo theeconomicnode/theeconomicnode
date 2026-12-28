@@ -514,7 +514,7 @@ def carry_review(path, lang, old, new, carried, trs, unused):
     if unused: why.append(f'{len(unused)} segment(s) now kept in English (revision log, dates)')
     r.setdefault('carried_over', []).append({'from_translation_sha256': r['translation_sha256'],
                                              'date': __import__('datetime').date.today().isoformat(),
-                                             'segments': len(carried) + len(unused),
+                                             'segments': len(carried) + len(unused), **({} if unused else {'numbers_kept': True}),
                                              'reason': '; '.join(why)})
     r['translation_sha256'] = tr_hash(new)
     r['source_sha256'] = sha(json.dumps([s['en'] for s in new['segments']], ensure_ascii=False))
@@ -556,7 +556,9 @@ def delta_pending(r):
     """1-based segment numbers waiting for a minimal-diff review, and how many delta reviews this review already had."""
     ent = (r or {}).get('carried_over') or []
     todo = sorted({n for e in ent if e.get('delta') and not e.get('delta_reviewed') for n in e['delta']})
-    done = sum(1 for e in ent if e.get('delta_reviewed'))
+    # the review of changed English is that English version's one round, so reviews of fixes are counted from there
+    last = max((i for i, e in enumerate(ent) if e.get('english')), default=-1)
+    done = sum(1 for e in ent[last + 1:] if e.get('delta_reviewed'))
     return todo, done
 
 # ---------- mechanical checks ----------
