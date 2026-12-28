@@ -3,8 +3,8 @@
 
     python3 -I code/rebuild.py [<output folder>]          default: outputs/
 
-Reads only files in data/: results159.json (the frozen analysis output, December 17, 2026), results159-amended.json
-(Amendment 1, December 22, 2026) and own-type-baseline-all-schemes.json (derived after the outside reviews, not frozen).
+Reads only files in data/: results159.json (the frozen analysis output, December 17, 2026) and
+own-type-baseline-all-schemes.json (derived after the outside reviews, not frozen).
 Writes three CSV tables and two charts:
   coins.svg, coins.csv       share of coins that would cost at least what they hold, by signature type (5 sat/vB)
   payments.svg, payments.csv modeled fee of a standard transaction as a share of the middle recorded amount under $100
@@ -17,21 +17,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', 'data')
 FONT = 'font-family="Inter, system-ui, sans-serif"'
 SRC = 'Source: The Economic Node, from its own Bitcoin node.'
-SCHEMES = [('taproot', 'Current type (Taproot)'), ('shrincs_stateful_548B', 'Lightest new: SHRINCS, first signature'),
+SCHEMES = [('taproot', 'Taproot, the newest type in use'), ('shrincs_stateful_548B', 'Lightest new: SHRINCS, first signature'),
            ('falcon512', 'Mid-size: Falcon-512'), ('mldsa44', 'Large: ML-DSA-44'), ('shrincs_stateless_5777B', 'Large: SHRINCS, fallback'),
            ('slhdsa128s', 'Very large: SLH-DSA-128s'), ('slhdsa128f', 'Largest: SLH-DSA-128f')]
-C1_T = ("Model: nearly half or more of Bitcoin's coins would cost more than they hold",
-        'Coins that would cost more in fees than they hold, by signature type, at a fixed fee price')
+C1_T = ("At one fee price, 46% or more of coins would cost more in fees than they hold",
+        "Share of Bitcoin's coins that would cost more in fees than they hold, by new signature type")
 C1_CAP = "At a fixed fee price, this share of Bitcoin's coins would cost more in fees than they hold. The bars compare new signature types."
 C1_ALT = ('Bars for six new signature types, in a model at a fixed fee price: from 46% to 67% of coins would cost at least as much in fees as they hold. '
           'The coins hold very little bitcoin.')
-C1_N = ('One fixed fee price; coins on December 10, 2026. The grey bar is today, each coin at its own current type. '
+C1_N = ('Model with the fee price fixed at 5 sats per unit of size; coins on December 10, 2026. The grey bar is each coin at its own current type. '
         'This counts coins, not people. ' + SRC)
 C2_T = ('In a model, a bigger signature takes far more of a small Bitcoin amount', 'Modeled fee as a share of a small Bitcoin amount, by signature type')
 C2_CAP = "In a model with one fixed fee price, a standard Bitcoin transaction's fee as a share of a typical small amount, about $11, for seven signature types."
-C2_ALT = ('Bar chart of seven signature types. In a model, the fee on a typical small recorded amount is 3% with the current type, '
-          '23% with ML-DSA and 96% with the heaviest.')
-C2_N = ('Middle recorded amount under $100: about $10.82. A modeled fee, not an observed one; recorded amounts include change. '
+C2_ALT = "Bar chart of seven signature types. In a model with one fixed fee price, the fee on a typical small recorded amount is 3% with the newest type in use, 23% with ML-DSA and 96% with the heaviest."
+C2_N = ('Fee price fixed at 5 sats per unit of size. Middle recorded amount under $100: about $10.82. A modeled fee, not an observed one; recorded amounts include change. '
         'This counts recorded amounts, not people or purchases. ' + SRC)
 TH = dict(bg='#ffffff', ink='#1f2328', muted='#59636e', grid='#d0d7de', orange='#c2571a', grey='#9aa3ad')
 
