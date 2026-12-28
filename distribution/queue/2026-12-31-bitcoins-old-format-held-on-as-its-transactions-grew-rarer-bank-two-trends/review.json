@@ -1,43 +1,51 @@
 {
  "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-bank-two-trends",
- "post_sha256": "ed6d527f28118c56d8e4f8df8d6daf156161e77a6baa5d781772e723be239a6f",
+ "post_sha256": "e4762bf3b4e6c2a43648934535cf0e4f88afbd6c9625b2a1621d7aedc8d08ad1",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
+ "source_sha256": "02002ee0ba915d046e6b916a63e82beb7b9e215587715d6a8bdc5c7089f9d9b3",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0122,
+ "reviewed_with": 5,
+ "cost_usd": 0.0063,
  "usage": {
-  "prompt_tokens": 29559,
-  "completion_tokens": 8774,
-  "total_tokens": 38333,
+  "prompt_tokens": 30213,
+  "completion_tokens": 6586,
+  "total_tokens": 36799,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7241,
+   "reasoning_tokens": 5445,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Warning: the comparisons are supported, but the post leaves Bitcoin transactions unexplained.",
+ "verdict": "The two trends and the limit on interpreting them are supported. The openings could better follow the house voice.",
  "findings": [
   {
    "id": "F1",
-   "severity": "major",
-   "rule": 8,
+   "severity": "minor",
+   "rule": 0,
    "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“Bitcoin transactions” is used without explaining what a transaction does.",
-   "fix": "Replace the post text with: “A Bitcoin transaction moves bitcoin. From 2019–20 to 2023–25, weekly transactions from the oldest kind of address fell to an eighth; those counted from a newer kind grew fourfold. We cannot tell if any switched.”"
+   "problem": "The posts open with the statistical comparison rather than an everyday comparison or an expectation and its turn.",
+   "fix": "Open with: “A shop may see fewer cash purchases every year.” Then give the two Bitcoin trends and the existing limit."
+  },
+  {
+   "id": "F2",
+   "severity": "note",
+   "rule": 5,
+   "where": "Bluesky, Nostr and X, part 1 image alt",
+   "problem": "The chart counts transactions whose change could be told apart; the post describes all transactions splitting into two amounts. The source supports about the same fall for both.",
+   "fix": "No change required."
   }
  ],
  "could_not_verify": [
-  "The chart image itself was not supplied, so its source line, labels and caption cannot be checked."
+  "The chart images were not supplied, so their displayed source, units, dates and captions cannot be checked."
  ],
  "responses": {}
 }

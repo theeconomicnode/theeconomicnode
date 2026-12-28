@@ -1,51 +1,43 @@
 {
  "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-narrated",
- "post_sha256": "1cf139538b067f2c43ff83b31d593b42e098a9d8deac9939cf522d1b6601dee5",
+ "post_sha256": "56829574b1f609f1f392932cec4ae72af2f1cd2984590379158ba04c084985f3",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
+ "source_sha256": "02002ee0ba915d046e6b916a63e82beb7b9e215587715d6a8bdc5c7089f9d9b3",
  "source_sent": true,
- "reviewed_with": 2,
- "cost_usd": 0.015,
+ "reviewed_with": 5,
+ "cost_usd": 0.0063,
  "usage": {
-  "prompt_tokens": 28168,
-  "completion_tokens": 6361,
-  "total_tokens": 34529,
+  "prompt_tokens": 30213,
+  "completion_tokens": 6586,
+  "total_tokens": 36799,
   "prompt_tokens_details": {
-   "cached_tokens": 0,
-   "cache_write_tokens": 9583,
+   "cached_tokens": 9583,
+   "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 5620,
+   "reasoning_tokens": 5445,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "No critical findings. The description and title need more context for a reader seeing them alone.",
+ "verdict": "The description follows the study, but its period needs to make sense to a reader without the page.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "youtube part 1",
-   "problem": "“In the years we tested” does not tell a standalone reader when the 19-in-20 finding applies.",
-   "fix": "Replace the finding sentence with: “In 2020, 95.2% of transactions from old-style addresses (the original kind) sent their change back to one.”"
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "video title",
-   "problem": "“Bitcoin's old format” does not tell a cold reader that the title concerns an address style.",
-   "fix": "“Summary, read aloud: Where did transactions from Bitcoin's original address style send change?”"
+   "where": "YouTube description",
+   "problem": "“In the years we tested” does not tell a standalone reader when the finding applies.",
+   "fix": "Replace it with “in six years since 2019.”"
   }
  ],
  "could_not_verify": [
-  "The actual narration, subtitles and chart labels were not supplied, so their fidelity to the page cannot be checked from the alt text alone."
+  "The video and audio were not supplied, so the narration, subtitles, cards, chart presentation and duration cannot be checked."
  ],
  "responses": {}
 }

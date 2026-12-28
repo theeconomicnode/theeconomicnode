@@ -1,43 +1,43 @@
 {
  "post": "2026-12-31-bitcoins-old-format-held-on-as-its-transactions-grew-rarer-short-finding",
- "post_sha256": "902ad57bec16547306c96efa3df5d62eefc638ec18ebe237cd3ad1a328044a90",
+ "post_sha256": "f6dae4e0b1b667e2e9a665383913a588aa6b7fd8dbf8cfa5c9e46a5046b3fc07",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "29eb03db46ea856c12a89a3e16129636774e5fbf071479aa8538dbad005bad45",
+ "source_sha256": "02002ee0ba915d046e6b916a63e82beb7b9e215587715d6a8bdc5c7089f9d9b3",
  "source_sent": true,
- "reviewed_with": 6,
- "cost_usd": 0.0122,
+ "reviewed_with": 5,
+ "cost_usd": 0.0063,
  "usage": {
-  "prompt_tokens": 29559,
-  "completion_tokens": 8774,
-  "total_tokens": 38333,
+  "prompt_tokens": 30213,
+  "completion_tokens": 6586,
+  "total_tokens": 36799,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 7241,
+   "reasoning_tokens": 5445,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "Warning: the finding is supported, but its time reference points outside the description.",
+ "verdict": "The description follows the study, but its period needs to make sense to a reader without the page.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "YouTube, part 1",
-   "problem": "“In the years we tested” leaves the reader unable to tell which years are meant.",
-   "fix": "Cut “in the years we tested”."
+   "where": "YouTube description",
+   "problem": "“In the years we tested” does not tell a standalone reader when the finding applies.",
+   "fix": "Replace it with “in six years since 2019.”"
   }
  ],
  "could_not_verify": [
-  "The narrated audio, subtitles and rendered chart were not supplied."
+  "The video and audio were not supplied, so the narration, subtitles, chart presentation, end card and duration cannot be checked."
  ],
  "responses": {}
 }
