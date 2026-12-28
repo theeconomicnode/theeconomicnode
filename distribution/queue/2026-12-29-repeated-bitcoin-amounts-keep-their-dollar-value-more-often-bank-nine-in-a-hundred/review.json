@@ -1,51 +1,43 @@
 {
  "post": "2026-12-29-repeated-bitcoin-amounts-keep-their-dollar-value-more-often-bank-nine-in-a-hundred",
- "post_sha256": "52b2252e4d5f32e5c1517b6e38243fbf7115716719c0247c3f103bf96e218573",
+ "post_sha256": "416a4e4c6d87528aa080b0b44eb744adc06bbc2928e97a36c8ed9ab3d3437d63",
  "reviewer": "openai",
  "model": "gpt-6.1-terra",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "brief_sha256": "e02dec5785d49d3e528586ec49ecbae7445c593ad49cff5260f5e7678603fbbc",
- "source_sha256": "fcfecb4b0a159040955db4f7aba376a538848a40869cfcb785d1ecd44d8fddee",
+ "source_sha256": "315eabf116d09b389fca42935bde87fdc180ca7381eb5b5ff31c018030ce85c3",
  "source_sent": true,
- "reviewed_with": 4,
- "cost_usd": 0.0144,
+ "reviewed_with": 6,
+ "cost_usd": 0.0048,
  "usage": {
-  "prompt_tokens": 30045,
-  "completion_tokens": 5548,
-  "total_tokens": 35593,
+  "prompt_tokens": 32140,
+  "completion_tokens": 4980,
+  "total_tokens": 37120,
   "prompt_tokens_details": {
    "cached_tokens": 9583,
    "cache_write_tokens": 0,
    "audio_tokens": 0
   },
   "completion_tokens_details": {
-   "reasoning_tokens": 4053,
+   "reasoning_tokens": 3072,
    "audio_tokens": 0,
    "accepted_prediction_tokens": 0,
    "rejected_prediction_tokens": 0
   }
  },
- "verdict": "The figure and limit are supported. The opening and chart alt text need plainer wording.",
+ "verdict": "The figures and limit are supported. The first part should explain what an address is for a newcomer.",
  "findings": [
   {
    "id": "F1",
    "severity": "major",
    "rule": 8,
-   "where": "Bluesky, Nostr and X, part 1",
-   "problem": "“An address” is not explained for a reader unfamiliar with Bitcoin.",
-   "fix": "Use “a Bitcoin address, the code that bitcoin is sent to” at first mention."
-  },
-  {
-   "id": "F2",
-   "severity": "major",
-   "rule": 8,
-   "where": "Bluesky and Nostr, part 1 image alt",
-   "problem": "“Per 100 pairs, more than luck alone would give” relies on a comparison a newcomer must work out.",
-   "fix": "Replace the numerical and dashed-line sentences with: “Repeated amounts to one Bitcoin address kept their dollar value through big price swings more often over time, from 2011–15 to 2024–26.”"
+   "where": "Bluesky, Nostr and X part 1",
+   "problem": "“An address used again and again” leaves the Bitcoin term “address” unexplained.",
+   "fix": "Replace “an address” with “a Bitcoin address, the code that bitcoin is sent to,”."
   }
  ],
  "could_not_verify": [
-  "Whether the chart image itself retains its source and labels; only its alt text was supplied."
+  "The supplied alt text does not show whether the chart image itself retains its source line, labels and caption."
  ],
  "responses": {}
 }
