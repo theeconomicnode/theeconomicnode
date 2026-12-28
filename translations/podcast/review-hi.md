@@ -32,3 +32,18 @@ Only after the fixes below. The standalone Hindi description does not clearly sa
 ## Could not verify
 
 - The linked study pages were not supplied, so I could not verify whether the English link labels match the exact destination-page titles or whether those pages already have approved Hindi titles.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Only after the fixes below. Segment 12 turns a hypothetical cost comparison into a question about the future, and segment 16 leaves the episode title untranslated.
+
+- **F11** (critical, segment 12): “महँगे पड़ेंगे” asks what will happen. “Would … cost more” asks about a hypothetical cost, not a future outcome.  
+  Proposed fix: Replace “महँगे पड़ेंगे?” with “महँगे पड़ते?”
+- **F12** (major, segment 12): “छोटे सिक्कों” can suggest physically small coins and does not convey the very low bitcoin value meant by “tiny coins.”  
+  Proposed fix: Replace “छोटे सिक्कों” with “बहुत कम राशि वाले बिटकॉइन सिक्कों”. If this is the first use of “सिक्का” on the page, gloss it as “बिटकॉइन का एक अलग हिस्सा”.
+- **F13** (major, segment 12): The link label “क्या नए Bitcoin हस्ताक्षर छोटे सिक्कों में मौजूद मूल्य से ज़्यादा महँगे पड़ेंगे?” omits the linked study’s English title. The glossary requires the exact English title followed by the Hindi title in square brackets.  
+  Proposed fix: Use this link text, keeping the tag and URL unchanged: Would new Bitcoin signatures cost more than tiny coins hold? [क्या बिटकॉइन के नए हस्ताक्षरों की लागत बहुत कम राशि वाले बिटकॉइन सिक्कों में मौजूद मूल्य से ज़्यादा होती?]
+- **F14** (major, segment 16): “Do Bitcoin amounts match round dollar figures, like $50?” appears only in English. Keep the English study title, but add the Hindi translation so the title stands on its own for Hindi readers.  
+  Proposed fix: Use this link text, keeping the tag and URL unchanged: Do Bitcoin amounts match round dollar figures, like $50? [क्या डॉलर में देखने पर बिटकॉइन की राशियाँ $50 जैसी गोल रकमों से मेल खाती हैं?]

@@ -22,3 +22,24 @@ Only after the fixes below. The German description weakens a limitation of the b
 ## Could not verify
 
 - The exact ending of the English description in segment 2: it stops at „than just before o“. Segment 8 supports „or just after“, but the complete description was not supplied.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.02.
+
+Publish as a labelled translation only after the fixes below. The description loses both the starting point and the approximation for the one-hour interval, and the service copy changes what is agreed in writing and how the turnaround is counted.
+
+- **F6** (critical, segment 2): “nach einer Stunde” omits both “about” and “after arriving,” making the interval sound exact and leaving its starting point unstated.  
+  Proposed fix: 2015 bis 2018 wurden etwa eine Stunde (sechs bis sieben Blöcke) nach ihrem Eintreffen mehr Bitcoin-Coins ausgegeben als kurz davor oder kurz danach
+- **F7** (major, segment 2): “das verblasste größtenteils” does not clearly tell a standalone reader what faded: the concentration of coins spent around the one-hour mark.  
+  Proposed fix: Diese Häufung ging später größtenteils zurück.
+- **F8** (major, segment 13): “mit einem anderen Datenschnitt” can be read as using a snapshot from a different date, rather than examining a different slice of the data. The English distinguishes this option from changing the period.  
+  Proposed fix: Möchten Sie das für einen anderen Zeitraum oder anhand eines anderen Ausschnitts der Daten prüfen lassen?
+- **F9** (major, segment 14): “auf der öffentlichen Bitcoin-Blockchain durch” can imply that the analyses are executed on the blockchain, rather than using its public records as data.  
+  Proposed fix: Wir untersuchen jeweils eine Frage anhand von Daten aus der öffentlichen Bitcoin-Blockchain.
+- **F10** (critical, segment 15): “2 bis 3 Werktage” can include Saturdays in German, whereas “2 to 3 business days” ordinarily excludes them. This changes how readers may count the stated turnaround.  
+  Proposed fix: 2 bis 3 Arbeitstage
+- **F11** (major, segment 15): “Umfang und endgültige Gebühr” applies “endgültig” only to the fee, omitting that the scope agreed in writing is also final.  
+  Proposed fix: Der endgültige Leistungsumfang und die endgültige Gebühr werden schriftlich vereinbart.
+- **F12** (major, segment 15): “Größen” on its own does not tell German readers what varies in size: the scope of the analysis offered.  
+  Proposed fix: <a href="/work-with-us/">Leistungsumfänge und Beispielfragen ansehen</a>

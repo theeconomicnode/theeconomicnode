@@ -85,6 +85,70 @@
    "segment": 10,
    "problem": "“डेटा के एक हिस्से में” leaves the size of the portion unspecified, whereas the English says the 2018–2021 stretch ran above the threshold in one half of the data.",
    "fix": "2018 से 2021 के दौर में डेटा के दो बराबर हिस्सों में से एक में नतीजा तय सीमा से ऊपर था। उस दौर की अलग से जाँच नहीं की गई।"
+  },
+  {
+   "id": "F9",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “धीमापन” describes general slowness rather than a slowdown in how quickly blocks were found.",
+   "fix": "Bitcoin हर दो हफ़्ते में ब्लॉक खोजने की कठिनाई समायोजित करता है। 235 अवधियों में हमें औसतन ब्लॉक मिलने की रफ़्तार में मायने रखने लायक कमी नहीं दिखी।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F10",
+   "severity": "major",
+   "segment": 8,
+   "problem": "“मायने रखने लायक धीमापन” describes a level of slowness rather than a decrease in the rate at which blocks were found.",
+   "fix": "235 अवधियों में पूरे नेटवर्क का औसत देखने पर ब्लॉक मिलने की रफ़्तार में मायने रखने लायक कमी नहीं दिखी।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“74 सेकंड देर से स्टैम्प हुआ” can mean that the act of stamping happened late. The finding concerns the time recorded on the block, not when the stamp was applied.",
+   "fix": "डेटा के जाँचे गए आधे हिस्से में, हर अवधि के आख़िरी ब्लॉक पर लगा टाइमस्टैम्प अपेक्षित समय से लगभग 74 सेकंड बाद का था। यह उस 600 सेकंड की सीमा से काफ़ी कम था जिसे हमने मायने रखने वाली देरी के लिए तय किया था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 8,
+   "problem": "“घड़ी की गड़बड़ी” can mean a clock malfunction. The limitation is that the result does not measure how far the clock time was off, whether or not the clock malfunctioned.",
+   "fix": "यह इस बात का माप नहीं है कि घड़ी का समय सही समय से कितना अलग था।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 10,
+   "problem": "“किसी अकेले माइनर या समूह की कार्रवाई” can attach “अकेले” to the miner alone, making the limitation sound as though it covers any group action. In English, “acting alone” applies to either one miner or one group.",
+   "fix": "अध्ययन इस संभावना को खारिज नहीं कर सकता कि किसी एक माइनर या किसी एक समूह ने बाकी माइनरों से स्वतंत्र रूप से कार्रवाई की हो, या कि असर पहले से तय सीमा से छोटा रहा हो।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "major",
+   "segment": 13,
+   "problem": "“डेटा को किसी और तरह बाँटकर” narrows “a different cut of the data” to a different way of dividing the data. The English also covers selecting a different subset.",
+   "fix": "क्या आप चाहेंगे कि इसे किसी दूसरी अवधि के लिए या किसी और तरीके से चुने गए डेटा पर परखा जाए?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 14,
+   "problem": "“पद्धति पर एक छोटा नोट” describes a generic note instead of using the fixed name “पद्धति नोट” for the methods document included in the deliverables.",
+   "fix": "और उसके साथ एक छोटा पद्धति नोट, डेटा और कोड दिया जाता है।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“आकार और उदाहरण प्रश्न” does not tell readers that “sizes” refers to the different levels of analysis they can commission; “आकार” on its own can suggest physical size.",
+   "fix": "<a href=\"/work-with-us/\">विश्लेषण के अलग-अलग स्तर और प्रश्नों के उदाहरण देखें</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -99,7 +163,12 @@
   "F6": "rejected: meaning preserved; \"देर से स्टैम्प हुआ\" renders \"was stamped later than expected\" with 74 and 600 seconds unchanged",
   "F7": "rejected: meaning preserved; \"अकेले माइनर या समूह की कार्रवाई\" renders \"one miner or group acting alone\"; hedge and limit unchanged",
   "F5": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F9": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F14": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F15": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F16": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -110,7 +179,8 @@
     8,
     10
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "ca35c372026f723d88c6d79c41f39e3529f3ec7aabe87458a69f7663ebcefa7a",
@@ -119,7 +189,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "a93c4539959daa9358b73a7d4e4ab543daa4ed82672fa9cc5171ce5b3ada2a60",
@@ -128,7 +199,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1216: complete-sentence description"
+   "reason": "English fix PR 1216: complete-sentence description",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "618600cc2a260d82a6e0f333d1155e34acbb52d7155262bc16109642d5c290a1",
@@ -139,7 +211,55 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "d43a2d60f30c",
+  "8c9b8dc86f65",
+  "07674c4c87b2",
+  "1fb6a6a6adeb",
+  "819d490d5c13",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "325f48c9ebc5",
+  "4ef529c93f7d",
+  "7d14eb7cded7",
+  "645a29a2ee0b",
+  "4371d10b3226",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "33852dea9fa0",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    8,
+    10,
+    13,
+    14,
+    15
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12342,
+   "tokens_out": 2821,
+   "cost_usd": 0.0264,
+   "verdict": "Only after the fixes below. The translation needs to distinguish a slowdown from general slowness, make clear that the 74-second finding concerns the time recorded on the blocks, and preserve the scope of the study’s limitation about miners acting independently.",
+   "findings": [
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16"
+   ]
   }
  ]
 }

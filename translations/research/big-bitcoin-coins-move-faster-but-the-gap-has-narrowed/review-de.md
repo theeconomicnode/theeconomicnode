@@ -34,3 +34,11 @@ Only after the fixes below. The title can be read as reporting a decline in larg
 ## Could not verify
 
 - Segment 319: The supplied text does not define “one-coin sends,” so it is not possible to verify that “mit nur einem Coin als Input” identifies the intended transaction subset.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [98] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.01.
+
+Yes. The revised segment is faithful enough to publish as a labelled translation.
+
+None.

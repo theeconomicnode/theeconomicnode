@@ -134,6 +134,54 @@
    "segment": 50,
    "problem": "“Steigt der Bitcoin-Preis, und …” can ask about a current price rise and joins the two questions with “and.” The English asks about a future rise and uses “or.”",
    "fix": "<span>Wird der Bitcoin-Preis steigen, oder ist Bitcoin eine gute Geldanlage?</span><span class=\"qst qst-out-of-scope\">Das untersuchen wir nicht</span>"
+  },
+  {
+   "id": "F16",
+   "severity": "major",
+   "segment": 37,
+   "problem": "“Eine Sperre, die mehrere Schlüssel nennt” can sound as though the coins were blocked. The study counted visible conditions for spending that listed several keys.",
+   "fix": "Von 2017 bis 2025 war bei mittelgroßen Bitcoin-Coins mehr als viermal so häufig wie bei winzigen Coins eine Bedingung für das Ausgeben zu sehen, in der mehrere Schlüssel angegeben waren.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "critical",
+   "segment": 37,
+   "problem": "“Es zeigt nicht, wie sicher die Coins sind” narrows the limitation to the degree of safety. The English says the count does not show safety at all.",
+   "fix": "Aus dieser Zählung lässt sich nichts über die Sicherheit der Coins ableiten.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "major",
+   "segment": 44,
+   "problem": "“Quantenupgrade” is opaque in a standalone question and can suggest that Bitcoin would adopt quantum technology. In context, the upgrade is meant to protect against attacks using quantum computers.",
+   "fix": "<a href=\"/questions/new-signatures-small-coins/\">Würde eine Umstellung zum Schutz vor Angriffen mit Quantencomputern das Ausgeben kleiner Bitcoin-Coins zu teuer machen?</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "“Mit festem Gebührenpreis” can imply a flat fee. The model holds the fee rate fixed, not the total fee for spending a coin.",
+   "fix": "In einem Modell mit festem Gebührensatz",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "In “die leichteste … fast die Hälfte der Bitcoin-Coins, alle winzig, mehr an Gebühren kostet, als sie enthält,” “die leichteste” does not make clear that the draft takes up the least space, and the singular “sie” can refer to the entire half. The comparison is between each affected coin’s spending fee and the amount it contains; only the coins in that group are all tiny.",
+   "fix": "führt der Entwurf mit dem geringsten Platzbedarf dazu, dass bei fast der Hälfte aller Bitcoin-Coins – durchweg Coins mit sehr kleinen Beträgen – die Gebühren für das Ausgeben höher sind als der jeweils im Coin enthaltene Bitcoin-Betrag.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 55,
+   "problem": "“Lassen Fed-Zinssenkungen den Bitcoin steigen?” can read as a question about what Fed rate cuts generally do, rather than the forward-looking question in the English.",
+   "fix": "<span>Werden Zinssenkungen der US-Notenbank Fed den Bitcoin-Kurs nach oben treiben?</span><span class=\"qst qst-out-of-scope\">Das untersuchen wir nicht</span>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -163,7 +211,8 @@
     17,
     37
    ],
-   "reason": "Reworded big-coins and multisig cards (PR 1194)"
+   "reason": "Reworded big-coins and multisig cards (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "5a4a8226e5d848c7234b098e33c750a545065439c37f89839e27781bc8fc1e79",
@@ -171,10 +220,8 @@
    "segments": 6,
    "delta": [
     8,
-    17,
     25,
     29,
-    37,
     50
    ],
    "reason": "fix review findings (number/hedge/claim)"
@@ -196,7 +243,24 @@
    "delta": [
     44
    ],
-   "reason": "quantum wording PR 1303"
+   "reason": "quantum wording PR 1303",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "5da3f19d69b0ec01213a9605dee50bcd3d3e54df86e7c21da2cf97b0ca657bf3",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    17,
+    37,
+    44,
+    45,
+    55,
+    56
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
   },
   {
    "from_translation_sha256": "5da3f19d69b0ec01213a9605dee50bcd3d3e54df86e7c21da2cf97b0ca657bf3",
@@ -206,6 +270,90 @@
     37
    ],
    "reason": "Triage audit Dec 28, 2026: scope words added to one sentence (spent alone / on average)"
+  }
+ ],
+ "read_segments": [
+  "bf5383024fa2",
+  "fc6b005566e5",
+  "7e9c0772a3bb",
+  "d0dddbf54ecb",
+  "a552e7aefb4a",
+  "a5c77b07cbbb",
+  "578a0fbbaf9e",
+  "642539aa494b",
+  "017855c40e05",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "ecd9ad8281d1",
+  "aa9eb0a370a6",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "57f4d81d1afa",
+  "f83bcbaab664",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "a5cea14c450b",
+  "46212ccc4061",
+  "f31cea5e3087",
+  "1fb6a6a6adeb",
+  "1a23339ba32e",
+  "1cbb27fcb1e6",
+  "f31cea5e3087",
+  "831a0d1022af",
+  "68eec1d4ab20",
+  "3928c12223c2",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "8d10de217f5c",
+  "e7394a30d0a3",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "f0b7e89475d8",
+  "7a1790232625",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "9c57f3c85d8a",
+  "2fe71ec9f32f",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "34199f52a06f",
+  "207d214ac7b5",
+  "f31cea5e3087",
+  "bde280b9d4a5",
+  "7460832d1366",
+  "7d2f5d3eefcb",
+  "18696ffa333e",
+  "015e474fc09d",
+  "334d5f1cb0d2",
+  "9c01e1dee799",
+  "a7b208c28bf4",
+  "71ac2de89e53",
+  "2a80e87370bd"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    17,
+    37,
+    44,
+    45,
+    55,
+    56
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12548,
+   "tokens_out": 3829,
+   "cost_usd": 0.0317,
+   "verdict": "Only after the fixes below. The translation needs to preserve the security limitation, make the fee model and its per-coin comparison unambiguous, and clarify two standalone questions.",
+   "findings": [
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21"
+   ]
   }
  ]
 }
