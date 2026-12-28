@@ -95,7 +95,7 @@ SPEC = {
                  'Share of amounts under $100 in 2025 that are round, by how far the price moved that day',
                  'One- or two-amount transactions, not people. Calm: price moved under 2% (tables use 3%). Ten-dollar steps: 0.0001 bitcoin. Prices: Kraken. Source: The Economic Node.',
                  [('Bitcoin, to 10,000 sats', 'To 0.0001 bitcoin')]),
-    'gap.svg': ('In 2025, small payments were round in dollars more often than round in bitcoin',
+    'gap.svg': ('In 2025, more small amounts were round in dollars than in bitcoin',
                 'How many more of every 100 small coins had tidy dollar values than coarse bitcoin steps, each year',
                 '*2026 partial, both bars to December 8. Ten-dollar steps: 0.0001 bitcoin; at one-dollar steps bitcoin led on all days in 2025. Source: The Economic Node; Kraken.',
                 []),
