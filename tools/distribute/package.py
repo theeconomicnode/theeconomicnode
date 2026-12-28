@@ -55,8 +55,8 @@ RESULT = {'confirmed': 'Confirmed', 'confirmed-narrower': 'Confirmed, narrower t
 
 
 # One label per video format (founder, December 26, 2026, decision card "Add a short format label": two videos of one
-# study with the same title looked like the same video posted twice on YouTube and TikTok). The limits Short keeps its
-# own heading as its label. check.py same_video_title blocks two videos with one title on a platform.
+# study with the same title looked like the same video posted twice on YouTube and TikTok). The limits Short's label is
+# its heading (shorts.py ANGLES). check.py same_video_title blocks two videos with one title on a platform.
 # A narrated video that reads only the top of the page (every one so far) must not say "full study".
 VIDEO_LABELS = {'finding': 'The finding', 'video': 'In charts', 'narrated': 'Full study, read aloud',
                 'narrated-top': 'Summary, read aloud'}
@@ -363,7 +363,9 @@ def short_url(study_dir):
     """theeconomicnode.com/s/<code>: the short address (a redirect page built by build.py short_links()) of the study;
     letters only, never an internal study number (tools/shortlink.py, founder Dec 16, 2026)."""
     import shortlink
-    return SITE_HOST + f'/s/{shortlink.code(os.path.basename(os.path.normpath(study_dir)))}'
+    code = shortlink.code(os.path.basename(os.path.normpath(study_dir)))
+    if not code: sys.exit(f'{study_dir}: no short address yet (the study is not in studies.json); a card would print /s/None. Register it first.')
+    return SITE_HOST + f'/s/{code}'
 
 
 def link_strip(study_dir):

@@ -25,7 +25,7 @@
   {
    "kind": "text",
    "en": "Bitcoin's public record tells us how much bitcoin moved, what fee was paid, and about when. It does not tell us who moved it or why. So we write about coins and transactions, not people.",
-   "tr": "比特币的公开记录告诉我们有多少比特币发生了转移、支付了多少手续费，以及大约在何时。它不告诉我们是谁转移的，也不告诉我们原因。所以我们写的是币（一枚单独的比特币）和交易，而不是人。"
+   "tr": "比特币的公开记录告诉我们有多少比特币发生了转移、支付了多少手续费，以及大约在何时。它不告诉我们是谁转移的，也不告诉我们原因。所以我们写的是币（单独记录的一份比特币，数额可大可小）和交易，而不是人。"
   },
   {
    "kind": "text",
@@ -80,7 +80,7 @@
   {
    "kind": "text",
    "en": "From these, some quantities can be rebuilt exactly. The clearest is the stock of coins: every output ever created, minus every output ever spent, gives the full set of unspent coins at any block, with the age and size of each. Our study <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a>, does exactly this. Before any of its tests ran, it checked that the rebuilt stock matched the bitcoin issued by the protocol, and at block 979,414 it came to 99.9996% of the bitcoin issued. A check like this is possible only because the record is complete.",
-   "tr": "由此，有些数量可以被精确重建。最清楚的是币的存量：所有曾经创建的输出，减去所有曾经花费的输出，就得到截至任一区块的全部未花费币，以及每枚未花费币的币龄和金额。我们的研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [在比特币上，大额币周转更快，但差距已缩小] 正是这样做的。在运行任何检验之前，该研究先核实重建的存量与协议发行的比特币相符；在区块高度 979,414，重建的存量相当于协议已发行比特币的 99.9996%。只有记录完整，这样的核对才有可能。"
+   "tr": "由此，有些数量可以被精确重建。最清楚的是币的存量：所有曾经创建的输出，减去所有曾经花费的输出，就得到截至任一区块的全部未花费币，以及每枚未花费币的币龄和金额。我们的研究 <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [在比特币上，大额币周转更快，但差距已缩小] 正是这样做的。在运行任何检验之前，该研究先将重建的比特币存量与协议发行的比特币总量作了核对；在区块高度 979,414，前者相当于后者的 99.9996%。只有记录完整，这样的核对才有可能。"
   },
   {
    "kind": "text",
@@ -120,7 +120,7 @@
   {
    "kind": "text",
    "en": "<b>Holding.</b> The age of a coin when it is spent is known exactly in blocks. How long someone held bitcoin is not the same thing: a coin can be moved between one's own wallets, resetting its age, without anyone selling.",
-   "tr": "<b>持有。</b>一枚币被花费时的币龄，按区块计是精确已知的。某人持有比特币多长时间则是另一回事：一枚币可以在自己的钱包之间转移，币龄随之归零，而没有任何人卖出。"
+   "tr": "<b>持有。</b>一枚币被花费时的币龄，按区块计是精确已知的。某人持有比特币多长时间则是另一回事：同一个人可以把一枚币从自己的一个钱包转到自己的另一个钱包。即使没有任何人卖出比特币，这样的转移也会使这枚币的币龄归零。"
   },
   {
    "kind": "text",
@@ -175,7 +175,7 @@
   {
    "kind": "text",
    "en": "Our data releases are aggregates only: counts and sums per day, size class or transaction shape. They contain no addresses, no transaction identifiers and no individual amounts. The daily table of <a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a>, for example, has one row per UTC day, transaction shape and dollar size class, and its <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> describes every column. Anyone with their own full node can rebuild the same aggregates from the same blocks, which is why we give block ranges, not just dates.",
-   "tr": "我们发布的数据只有汇总：按日、按大小类别或按交易形态统计的计数和总和。其中不含地址、交易标识符，也不含任何单笔金额。例如，<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]的每日表格中，每个 UTC 日期、交易形态和美元金额档各占一行，其 <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> 说明了每一列。任何拥有自己全节点的人，都可以从相同的区块重建相同的汇总，这就是我们给出区块范围而不只是日期的原因。"
+   "tr": "我们发布的数据只有汇总：按日、按大小类别或按交易形态统计的计数和总和。其中不含地址、交易标识符，也不含任何未经汇总的单项金额。例如，<a href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars?</a> [有什么是用比特币定价的，还是全部以美元定价？]的每日表格中，UTC 日期、交易形态和美元金额档的每一种组合对应一行，其 <a href=\"/data/does-anyone-price-in-bitcoin/v1/README.md\">README</a> 说明了每一列。任何拥有自己全节点的人，都可以从相同的区块重建相同的汇总，这就是我们给出区块范围而不只是日期的原因。"
   },
   {
    "kind": "text",
@@ -190,7 +190,7 @@
   {
    "kind": "text",
    "en": "<b>Read this next:</b> <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> It rebuilt every unspent amount of bitcoin from this record, and says what the record could not tell it.",
-   "tr": "<b>接下来请读：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [在比特币上，大额币周转更快，但差距已缩小]它根据这份记录重建了每一笔未花费的比特币金额，并说明这份记录没能告诉它什么。"
+   "tr": "<b>接下来请读：</b><a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">On Bitcoin, big coins move faster, but the gap has narrowed</a> [在比特币上，大额币周转更快，但差距已缩小]该研究根据比特币的公开记录，逐一重建了各份未花费比特币的数额，并说明了这份记录无法提供哪些信息。"
   },
   {
    "kind": "text",

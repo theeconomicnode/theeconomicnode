@@ -1,8 +1,8 @@
 {
  "page": "/podcast/",
  "lang": "ja",
- "translation_sha256": "f1b85f83cbaf1e6e8865ead6e7950e46aefc056a4b880796ae7526160691a498",
- "source_sha256": "d56a0c8256bdd685a1f26c4c0827147f7ecabf999756dcaa8f5495a598bf74fd",
+ "translation_sha256": "9ca88d7942b313d6d18735c5a14f4a9ad4f6c76ede1342bf26a8a91c961db69d",
+ "source_sha256": "088b74fb2d772d384c429ca9284ef01650f44432269fe11a7d96980d07351368",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -99,6 +99,22 @@
    "segment": 20,
    "problem": "“Is anything priced in bitcoin, or is it all dollars?” is left in English without the required bracketed Japanese title. The Japanese title needs to make clear that the question is about how prices are set, not what people pay with.",
    "fix": "<a class=\"pt\" href=\"/research/does-anyone-price-in-bitcoin/\">Is anything priced in bitcoin, or is it all dollars? [ビットコインを基準に価格が決まっているものはありますか？ それとも、すべて米ドルを基準に価格が決まっていますか？]</a>"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 12,
+   "problem": "「小さなコインが持つ価値」 can suggest physically small coins and their worth, rather than the amount of bitcoin they contain. Use the glossary’s 「少額のコイン」 and make the comparison explicit. The link to the study should also retain its exact English title before the bracketed translation.",
+   "fix": "<a class=\"pt\" href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold? [ビットコインで新しい署名方式を使うと、その費用はごく少額のコインに含まれるビットコインの金額を上回るのでしょうか？]</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 16,
+   "problem": "“Do Bitcoin amounts match round dollar figures, like $50?” is left entirely in English. Keep the original title, but add a Japanese translation that makes clear that 50 is an example of a round US-dollar amount.",
+   "fix": "<a class=\"pt\" href=\"/research/which-currencies-do-bitcoin-amounts-round-to/\">Do Bitcoin amounts match round dollar figures, like $50? [ビットコインの金額は、米ドルに換算すると、50ドルのようなきりのよい金額と一致しますか？]</a>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [],
@@ -112,7 +128,9 @@
   "F7": "rejected: the study title is kept in English as a link title; a missing bracketed gloss does not change a number, hedge or result claim, and the study page carries the translated title (one-round policy, Dec 23, 2026)",
   "F8": "rejected: the study title is kept in English as a link title; a missing bracketed gloss does not change a number, hedge or result claim, and the study page carries the translated title (one-round policy, Dec 23, 2026)",
   "F9": "rejected: the study title is kept in English as a link title; a missing bracketed gloss does not change a number, hedge or result claim, and the study page carries the translated title (one-round policy, Dec 23, 2026)",
-  "F10": "rejected: the study title is kept in English as a link title; a missing bracketed gloss does not change a number, hedge or result claim, and the study page carries the translated title (one-round policy, Dec 23, 2026)"
+  "F10": "rejected: the study title is kept in English as a link title; a missing bracketed gloss does not change a number, hedge or result claim, and the study page carries the translated title (one-round policy, Dec 23, 2026)",
+  "F11": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)",
+  "F12": "rejected: checked against the English; the change touches wording or a gloss only, no number, limit, hedge or result claim (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -120,11 +138,64 @@
    "date": "2026-12-26",
    "segments": 3,
    "delta": [
-    12,
     13,
     14
    ],
    "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+  },
+  {
+   "from_translation_sha256": "f1b85f83cbaf1e6e8865ead6e7950e46aefc056a4b880796ae7526160691a498",
+   "date": "2026-12-28",
+   "segments": 2,
+   "delta": [
+    12,
+    16
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "f3f610fc6cfb",
+  "71b59e3a7808",
+  "e0f2eab22a7e",
+  "c2968ba44874",
+  "e2828688cfe0",
+  "7c521ac899b7",
+  "dcf3132c777e",
+  "0f2eb0b4713d",
+  "f624310ba4c5",
+  "fff63b9dfab5",
+  "4abadb74e68d",
+  "c7f8d7d0ccee",
+  "683bfa03a5d3",
+  "1a6bf22d6871",
+  "7bc425abef94",
+  "2f39c1f66688",
+  "f095375268d8",
+  "34e230aa84a1",
+  "6570dd491d42",
+  "09348170bdc0",
+  "fa55dd53956c",
+  "ca75518d3f1b"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13269,
+   "tokens_out": 1540,
+   "cost_usd": 0.021,
+   "verdict": "Only after the fixes below. Segment 12 needs to make clear that the comparison is with the amount of bitcoin in very low-value coins, and segment 16 needs a Japanese title alongside the English.",
+   "findings": [
+    "F11",
+    "F12"
+   ]
   }
  ]
 }

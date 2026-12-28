@@ -76,3 +76,58 @@ Only after the fixes below. The Japanese needs to preserve the distinction betwe
 - The official Japanese title of the linked study in segments 101 and 105 was not supplied. The fixes give a translation of the quoted English title, not a verified match to the linked page’s title.
 - The supplied segments do not show a heading matching the chart title quoted in segment 234, so I could not verify the exact Japanese wording of the title it points to.
 - The rendered charts were not supplied. I could not verify the visual placement of labels or whether the scale described in segments 270, 278, and 286 changes by a factor of ten at each gridline, as the Japanese says.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 3, 6, 9, 12, 13, 15, 23, 24, 25, 26, 30, 31, 38, 41, 46, 47, 49, 54, 65, 113, 124, 132, 145, 160, 182, 199, 201, 203, 206, 214, 231, 234, 239, 240, 241, 247, 269, 299, 300] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.08.
+
+Only after the fixes below. Several standalone chart texts obscure what is being compared or counted, and a few methods passages blur the distinction between the specified test and an alternative calculation.
+
+- **F32** (major, segment 2): In the standalone description, 「古いコイン」 is not clearly tied to pieces of bitcoin or to how long they went unused. It can read as a reference to an older kind of coin.  
+  Proposed fix: すでに存在していたビットコインのうち、使われた量が減ったのは、長く使われていなかったコインが理由なのでしょうか。理由は確定していません。2023–25年には、少額のビットコインのコインは、2013–16年の同じ年齢のコインより頻繁に使われました。
+- **F33** (major, segment 13): 「100につきほぼ100」 does not clearly identify the denominator as the amount of bitcoin that already existed, rather than the amount spent or a count of coins.  
+  Proposed fix: 年間に使われた量は、すでに存在していたビットコイン100につき、2016–17年にはほぼ100、2023–25年には約63でした（一部は複数回使われました）。
+- **F34** (critical, segment 15): 「未確定のままです」 implies that the result remains unsettled even under the specified calculation. The English distinguishes the result that just cleared the threshold from the unsettled result under a different way of calculating the interval.  
+  Proposed fix: 定めた基準をぎりぎり超えましたが、別の方法で区間を求めた場合は、結果は確定しません。
+- **F35** (major, segment 23): 「かつて同じ年齢だったコイン」 attaches “once” to being the same age rather than to the earlier spending frequency. The chart compares spending frequencies at matched ages.  
+  Proposed fix: ビットコインの少額のコインは、過去の同じ年齢のコインより頻繁に使われました
+- **F36** (major, segment 24): 「一つの大きさのコイン」 suggests one exact coin size. Each line represents a range of bitcoin amounts, such as under 0.01 BTC.  
+  Proposed fix: 各線は、コインを金額で分けた一つのグループを示します
+- **F37** (major, segment 25): 「コインは…ゼロを上回り」「より大きなコインは…最も高くなり」 make the coins themselves sound like the plotted values. This obscures that +0.18 is a difference in annual uses per coin, not a bitcoin amount.  
+  Proposed fix: 2014年から2026年までの折れ線グラフです。ビットコインのコインを金額で分け、コイン一枚当たりの年間使用回数が、2013–16年の同じ年齢のコインより何回多かったかを示します。0.01ビットコイン未満のグループでは、この差は2018年以降プラスで、2023–25年には年に約+0.18回でした。それより金額の大きいグループでは、差は2017年に最も大きく、2022年以降はゼロに近いか、ゼロを下回っています。
+- **F38** (major, segment 30): 「コインは…ゼロを上回り」「より大きなコインは…最も高くなり」 make the coins themselves sound like the plotted values. This obscures that +0.18 is a difference in annual uses per coin, not a bitcoin amount.  
+  Proposed fix: 2014年から2026年までの折れ線グラフです。ビットコインのコインを金額で分け、コイン一枚当たりの年間使用回数が、2013–16年の同じ年齢のコインより何回多かったかを示します。0.01ビットコイン未満のグループでは、この差は2018年以降プラスで、2023–25年には年に約+0.18回でした。それより金額の大きいグループでは、差は2017年に最も大きく、2022年以降はゼロに近いか、ゼロを下回っています。
+- **F39** (major, segment 46): 「少なくではなく」 is malformed and does not clearly express the explicit contrast: the spending frequency was higher, not lower.  
+  Proposed fix: それでも、2023–25年の少額のコインが使われた頻度は、2013–16年の同じ年齢のコインより低いのではなく、むしろ高くなっていました。
+- **F40** (major, segment 49): 「折れ線グラフ、2012年から2026年、下がっています」 does not say what is falling, and 「古いコインが一部を説明する」 leaves the object of the explanation unclear in standalone alt text.  
+  Proposed fix: 2012年から2026年までの折れ線グラフで、すでに存在していたビットコインの量に対し、年間に使われた量が低下したことを示しています。すでに存在していたビットコイン100につき、使われた量は2016–17年には約99、2023–25年には約63でした（一部は複数回使われました）。長く使われていなかったコインで、この低下の一部を説明できるかもしれません。
+- **F41** (major, segment 54): 「折れ線グラフ、2012年から2026年、下がっています」 does not say what is falling, and 「古いコインが一部を説明する」 leaves the object of the explanation unclear in standalone alt text.  
+  Proposed fix: 2012年から2026年までの折れ線グラフで、すでに存在していたビットコインの量に対し、年間に使われた量が低下したことを示しています。すでに存在していたビットコイン100につき、使われた量は2016–17年には約99、2023–25年には約63でした（一部は複数回使われました）。長く使われていなかったコインで、この低下の一部を説明できるかもしれません。
+- **F42** (major, segment 124): 「凍結した二四半期のブロック」 can mean that the particular blocks drawn were fixed. What was frozen was the rule specifying the block length, not the random draws.  
+  Proposed fix: 条件 (a) の下限は、四半期一つ分のブロックでは 0.063、凍結した規則どおり四半期二つ分のブロックを使うと 0.052 です。四半期四つ分のブロックを使う場合は 0.042 となり、判定は未解決となります。
+- **F43** (critical, segment 145): 「ストックと使われた分を合算して」 reads as adding stock and spends together. The English says to pool each across the base quarters.  
+  Proposed fix: 基準ハザードと基準構成は、基準期間の全四半期について、ストックと使われた分をそれぞれ合計して求めます。
+- **F44** (major, segment 182): The switch from 「下見版」 to 「プレビュー版」 makes the revision history sound as if it refers to two versions. Both refer to the same unpublished version 1, whose text and output were retained.  
+  Proposed fix: バージョン 1 は、最初の実行（区間の開始点による近似）に基づくプレビュー版です。公開されることはなく、その本文と実行結果は資料に残しています。
+- **F45** (major, segment 199): 「より少なくではなく」 is malformed and leaves “less” open to being read as a smaller amount, rather than a lower frequency.  
+  Proposed fix: 2023–25年に少額のコインが使われた頻度は、2013–16年の同じ年齢のコインより低いのではなく、むしろ高くなっていました。
+- **F46** (major, segment 201): 「残差のうち高いほうを年 +0.22 上回り」 introduces an unexplained technical term and leaves the unit of +0.22 implicit. It is an annual difference in uses per coin, relative to what coin age alone would predict.  
+  Proposed fix: （コイン一枚当たりの年間使用回数と、年齢だけから予測される回数との差を比べると、少額のコインは、ほかの二つの金額帯のうちこの差が大きいほうを年に +0.22 回上回りました。この上回り幅の範囲は +0.14 から +0.33 でした）
+- **F47** (major, segment 201): 「四四半期ずつをひとまとまり」 gives the block length but leaves out that the quarters are consecutive. That is what “runs of four quarters” specifies for the alternative calculation.  
+  Proposed fix: 区間の計算に、連続する二つの四半期ではなく、連続する四つの四半期を一組として使っていたら、下限は 0.042 となり、結果は未解決になっていたでしょう。
+- **F48** (major, segment 206): 「これはコインであり、人ではありません」 leaves 「これ」 pointing at the chart or the percentage, rather than making clear that the underlying observations concern coins, not people.  
+  Proposed fix: ここで集計しているのはコインであり、人ではありません。
+- **F49** (major, segment 214): 「これはコインであり、人ではありません」 leaves 「これ」 pointing at the chart or the percentage, rather than making clear that the underlying observations concern coins, not people.  
+  Proposed fix: ここで集計しているのはコインであり、人ではありません。
+- **F50** (major, segment 239): In the standalone title, 「使われたビットコインの減少」 can sound like a loss of bitcoin that had already been spent. The finding concerns a decline in the amount spent.  
+  Proposed fix: コインが使われない期間が長くなったことで、使われたビットコインの量の減少のうち37%から60%を説明できるかもしれません
+- **F51** (major, segment 240): 「使われたビットコインの減少」 does not clearly identify the drop as one in the amount spent. In this standalone subtitle, 「古いコイン」 also leaves unclear what the three groupings measure.  
+  Proposed fix: 使われたビットコインの量の減少のうち、長く使われていなかったコインで説明できる可能性がある割合（使われていなかった期間による三通りのグループ分け）
+- **F52** (major, segment 269): 「コインが使われていなかった期間の長さ別、三つの期間」 can make the three observation periods sound like three bins for time since spending. The English presents these as separate dimensions.  
+  Proposed fix: 一年間に使われたビットコインの割合を、コインが使われていなかった期間の長さ別に、三つの観測期間で比較
+- **F53** (major, segment 299): 「かつて同じ年齢だったコイン」 attaches “once” to being the same age, rather than to the earlier spending frequency.  
+  Proposed fix: <b>ビットコインの少額のコインは、過去の同じ年齢のコインより頻繁に使われました。</b>
+- **F54** (major, segment 299): 「コインの大きさ一つ」 suggests that each line represents one exact amount, rather than an amount band.  
+  Proposed fix: 各線は、コインを金額で分けた一つのグループに対応します。
+- **F55** (major, segment 300): 「各年齢での使われ方は変わりうる」 can mean that the manner or purpose of use varies. The second comparison holds the age mix fixed and lets the spending rate at each age vary.  
+  Proposed fix: 薄い灰色の線は、2013–16年のコインの年齢構成を固定し、年齢ごとの使用率だけが変わるとした場合の値を示します。

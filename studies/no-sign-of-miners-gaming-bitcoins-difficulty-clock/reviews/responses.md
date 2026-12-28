@@ -56,3 +56,20 @@ Two further outside AI reviews of the revised page (methods; editorial). Nothing
 - Editorial 7: the missing metadata fields were absent only from the reviewer's extract; they exist in study.json and are updated.
 - Methods 1 (second half) and 3 (editing the frozen run record), and any request to re-run, re-split or add a buffered holdout: these change the signed protocol or code, so they are listed as design changes for a later version.
 
+
+## Outside review of version 1.2 (December 28, 2026)
+
+A wording correction, so the reviewer (outside AI review, OpenAI) was sent the changed texts and a short context note, not the package (file `outside-review-v1.2-diffs-2026-12-28.md`). No critical finding, twelve major, seven minor. The numbers below are the reviewer's.
+
+**Changed**
+- 7, 16, 18 (major), sample of the 1.6%: the "In 30 seconds" line says "in the periods we tested"; the correction note and the changelog say the 1.6% and the 2% come from the tested half.
+- 8 (major), ranking of day 14: the article now says the last day was the slowest of the 14 when measured against the trend line, in the tested periods.
+- 10 (major), chart of the two results: its subtitle said "in 235 tested periods" while the chart shows both halves. It now says so.
+- 17, 19 (minor), "no number changed": the notes now say no result, test, finding or conclusion changed, because one block range did.
+
+**Kept**
+- 1, 6, 15 (major), feed text, search text and question page: each gives the 235 periods, which are the tested ones, and says the result is an average that was too small to matter. The two measures are defined in the article. The suggested wordings use terms such as "adjusted last-day slowdown" that a new reader does not know.
+- 2, 3, 13, "1.4% slower than usual": the chart's own note defines "usual" as a straight line through all 14 days, and the title, caption and description stand with it.
+- 4, 5 (major), chart by group of years: the subtitle above the bars says "in the periods we tested", and the note says the groups are approximate and descriptive.
+- 9, 11, 12 (minor), labels and chart note: "later than expected" and the range are explained in the same note; the bar labels follow the thresholds fixed in the protocol.
+- 14 (minor), "every two weeks": the article gives the 2,016 blocks.

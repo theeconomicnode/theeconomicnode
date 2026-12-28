@@ -37,3 +37,20 @@ Only after the fixes below. The Japanese needs to distinguish gaming the adjustm
 
 - Segment 2: what the description was intended to say the study cannot rule out, because the English is truncated.
 - Segment 13: whether the cited study already has an approved Japanese title. The proposed wording reads “it” as the pace at which Bitcoin blocks were added, based on the supplied page.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [2, 13, 14, 15, 16] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The description needs to make clear what was averaged, and the cited title must preserve the distinction between a possibility and an established ability.
+
+- **F13** (critical, segment 2): 「平均して影響が出るほどの減速」 can read as a slowdown large enough to cause an effect on average. The English averages the slowdown itself and says no slowdown large enough to matter was found. In the standalone description, 「235の期間」 and 「減速」 also leave the periods and the thing slowing down implicit.  
+  Proposed fix: この調整で区切られた235の期間を調べたところ、平均で見ると、ブロックの生成に無視できないほどの遅れは見つかりませんでした。
+- **F14** (major, segment 13): 「確かめたいですか？」 asks whether the reader wants to check it themselves. The English asks whether they want the question tested, introducing the analysis service.  
+  Proposed fix: この問いについて、別の期間やデータの別の切り口での検証をご希望ですか？
+- **F15** (major, segment 14): 「公開ブロックチェーンについて」 makes the blockchain the topic of the analyses. The English identifies the public Bitcoin blockchain as the data source.  
+  Proposed fix: ビットコインの公開ブロックチェーンのデータを使い、一つの問いに絞った分析を行っています。
+- **F16** (major, segment 14): 「短い方法メモ」 labels the deliverable as a memo rather than using the fixed term 「方法ノート」 for a methods note.  
+  Proposed fix: 短い方法ノート
+- **F17** (critical, segment 16): 「遅らせることができました」 presents the miners’ ability to slow block production as established. The English title raises it as a possibility and then asks whether they acted on it.  
+  Proposed fix: [ビットコインのマイナーは、協力すればブロックの生成を遅らせられるかもしれません。実際にそうしたのでしょうか]

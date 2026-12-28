@@ -92,6 +92,38 @@
    "segment": 13,
    "problem": "The bracketed translation “बड़े सिक्के ज़्यादा खर्च हुए, पर हाल में कम” omits the 2014–25 period and leaves out Bitcoin from the translated title. It also suggests that large coins were spent less in absolute terms lately, whereas the comparison with small coins narrowed.",
    "fix": "Leave the English link unchanged and replace the bracketed translation with “[2014–25 में बिटकॉइन के बड़े सिक्के छोटे सिक्कों से ज़्यादा बार खर्च हुए, लेकिन हाल में यह अंतर कम था]”."
+  },
+  {
+   "id": "F10",
+   "severity": "critical",
+   "segment": 2,
+   "problem": "“सिक्कों का बिटकॉइन सबसे छोटे सिक्कों से” compares bitcoin in the larger coins with the smallest coins themselves. The 39-fold figure compares how often the bitcoin in each group was spent, not how many coins were spent.",
+   "fix": "बारह वर्षों में, 100 बिटकॉइन या उससे ज़्यादा वाले सिक्कों में मौजूद बिटकॉइन के खर्च होने की दर सबसे छोटे सिक्कों में मौजूद बिटकॉइन के खर्च होने की दर के मुकाबले लगभग 39 गुनी थी।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F11",
+   "severity": "major",
+   "segment": 2,
+   "problem": "In the standalone description, “खर्च हुआ” can be read as spending on purchases. The required gloss is missing: the study counts bitcoin moved on the blockchain, whether or not the move was a payment.",
+   "fix": "After the comparison, add: यहाँ ‘खर्च होने’ का मतलब है ब्लॉकचेन पर आगे भेजा जाना, ज़रूरी नहीं कि किसी को भुगतान किया गया हो।",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“आकार” reads as physical size and does not tell readers that the link shows the available scopes of commissioned work.",
+   "fix": "<a href=\"/work-with-us/\">काम के अलग-अलग दायरे और प्रश्नों के उदाहरण देखें</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "critical",
+   "segment": 16,
+   "problem": "The bracketed Hindi title omits “In 2014–25,” the period to which the finding applies. The date after the title is the publication date, not the study period.",
+   "fix": "यह उत्तर <a href=\"/research/big-bitcoin-coins-move-faster-but-the-gap-has-narrowed/\">In 2014–25, big coins were spent more, but less so lately</a> [2014–25 में बिटकॉइन के बड़े सिक्के ज़्यादा बार खर्च हुए, पर हाल में यह अंतर कम हुआ] (14 दिसंबर 2026) पर आधारित है।",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -106,7 +138,11 @@
   "F6": "rejected: meaning preserved; \"उतने ही बिटकॉइन के लिए\" renders \"for the same amount of bitcoin\" and \"तेज़ चले\" renders \"moved faster\", with 39 and twelve years unchanged",
   "F7": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
   "F8": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
-  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F9": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F10": "rejected: superseded, this string has changed since this review; the changed text gets its own review",
+  "F11": "rejected: superseded, this string has changed since this review; the changed text gets its own review"
  },
  "carried_over": [
   {
@@ -116,7 +152,8 @@
    "delta": [
     2
    ],
-   "reason": "Reworded card text (PR 1194)"
+   "reason": "Reworded card text (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "e05384ce4de5d9b5f39f2bdd055d13d8ef3c9b72970f9a12f014a4191e63b6e7",
@@ -127,7 +164,8 @@
     12,
     13
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "063a4a4b9da2cafe08d81224faff4d86e20c80632474684ba0389c02cc0d912d",
@@ -136,7 +174,8 @@
    "delta": [
     2
    ],
-   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version"
+   "reason": "English fix PR 1214: whole-sentence description, chart size, citation version",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "85c8a71171c31c835c40c40b14c6b0f22fffabd7789e04fc76616cb132a231c2",
@@ -147,7 +186,52 @@
     14,
     15
    ],
-   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)"
+   "reason": "Offer block added to every answer page (founder, Dec 26, 2026)",
+   "delta_reviewed": "2026-12-28"
+  }
+ ],
+ "read_segments": [
+  "44e33a190102",
+  "61a3407bf872",
+  "07674c4c87b2",
+  "ebaad0ace6cc",
+  "32117a3da997",
+  "1da8b349f3de",
+  "e82f698f67e5",
+  "0301748d946d",
+  "4ef529c93f7d",
+  "5b202f0e1f86",
+  "645a29a2ee0b",
+  "7f1047c462e9",
+  "414e86adaf84",
+  "a85488752617",
+  "28d739355c0e",
+  "f93d82af9e6d",
+  "323bc2656b31"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    2,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12321,
+   "tokens_out": 3505,
+   "cost_usd": 0.0298,
+   "verdict": "Only after the fixes below. The description must make clear that the 39-fold comparison is between two amounts of bitcoin, and the Hindi study title must retain the period covered by the finding.",
+   "findings": [
+    "F10",
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

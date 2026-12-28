@@ -35,3 +35,36 @@ Publish as a labelled translation only after the fixes below. The German drops o
 
 - Whether the localized strings in segments 13–15 are inserted into the button title attributes in segment 12 on the rendered German page.
 - Whether the cited titles and their bracketed German translations match the titles on the linked study pages.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [12, 15, 21, 29, 32, 33, 34, 35, 42, 44, 49, 50, 51, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 73, 85] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.05.
+
+Only after the fixes below. Several changed segments obscure what was measured or compared, and the wording about rules overstates their possible influence.
+
+- **F12** (critical, segment 15): “Bestimmen” asks whether rewards and rules determine what happens. “Shape” asks whether they influence it.  
+  Proposed fix: Beeinflussen Belohnungen und Regeln, was im Bitcoin-Netzwerk geschieht?
+- **F13** (major, segment 21): Read on its own, “bei einer Schrittgröße und seltener bei einer feineren” does not tell a general reader that the steps are the distances between amounts counted as round.  
+  Proposed fix: 2025 kamen runde US-Dollar-Beträge bei größeren Abständen zwischen den als rund gezählten Werten häufiger vor als runde Bitcoin-Beträge; bei kleineren Abständen war es umgekehrt.
+- **F14** (critical, segment 33): “Eine Sperre mit mehreren Schlüsseln” describes how the lock works, not what the study could see: a lock that explicitly names several keys. “Einige” can also be read as referring to the tiny coins rather than the locks.  
+  Proposed fix: Bei Bitcoin zeigten einzeln ausgegebene Coins mittlerer Größe in den Jahren 2017–25 mehr als viermal so oft wie winzige Coins eine Sperre, die mehrere Schlüssel ausdrücklich aufführte. Manche solcher Sperren könnten verborgen sein.
+- **F15** (major, segment 42): “Der Überschuss” can sound like a surplus of money. The comparison is about how much more often round figures occurred than nearby amounts, not how much money there was.  
+  Proposed fix: Von 2020 bis November 2026 kamen bei Bitcoin-Beträgen unter 10.000 US-Dollar runde US-Dollar-Werte häufiger vor als benachbarte Werte. Bei runden Werten in Euro, Yen, Pfund und Yuan war dieser Häufigkeitsunterschied weit geringer.
+- **F16** (major, segment 50): “Am günstigen Ende” is a literal rendering that does not clearly identify which values rose most in percentage terms: the low fee rates.  
+  Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie zeigt, dass die Gebührensätze von 2016 bis 2024 in zweiwöchigen Zeiträumen tendenziell höher lagen, wenn die Blöcke langsamer kamen als im jeweils vorangegangenen Zeitraum. Bei niedrigen Gebührensätzen war der prozentuale Anstieg am größten.
+- **F17** (critical, segment 56): “Anstieg” suggests an increase over time rather than an excess over the expected number of coins. “Bis 2025 war … übrig” can also be read as a state lasting until 2025, rather than as the result observed by 2025.  
+  Proposed fix: Bei Bitcoin wurden in den vier Jahren ab 2015 etwa eine Stunde nach ihrem Eintreffen mehr Coins ausgegeben als erwartet; 2025 war von dieser Häufung nur noch ein kleiner Teil übrig.
+- **F18** (critical, segment 59): “Tragen … weit mehr Gebühren als Wert” can mean that the fees exceed what the coins are worth. The finding compares the share of fees with the share of the Bitcoin stock. The linked study title also omits the required English original.  
+  Proposed fix: <span class="badge b-study">Studie</span> <span class="muted">24. Dezember 2026</span>
+<a class="pt" href="/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/">On Bitcoin, small coins carry far more fees than value</a> [Kleine Bitcoin-Coins: ein weit größerer Anteil an den Gebühren als am Bitcoin-Bestand]
+- **F19** (critical, segment 60): “In fünf geprüften Jahren 2018–25” can read as if 2018–25 were itself the five-year period. The study tested five years within that wider range.  
+  Proposed fix: Bei Bitcoin war in fünf untersuchten Jahren im Zeitraum 2018–25 der Anteil der Gebühren, der Coins mit weniger als 0,01 Bitcoin zugeordnet wurde, etwa 60- bis 140-mal so groß wie der Anteil dieser Coins am Bitcoin-Bestand.
+- **F20** (major, segment 61): “Mehr als ihr Anteil an den Gebühren” asks whether the coins’ share of the fees exceeds that same share. The benchmark is their share of the Bitcoin stock.  
+  Proposed fix: <b>Warum sie in diesem Pfad steht:</b> Sie prüft diese Frage: Entfällt auf Coins mit weniger als 0,01 Bitcoin ein größerer Anteil an den Gebühren als am Bitcoin-Bestand?
+- **F21** (major, segment 63): The link gives only “Würden neue Bitcoin-Signaturen …” and omits the exact English title required when citing one of the project’s own pages.  
+  Proposed fix: <span class="badge b-study">Studie</span> <span class="muted">26. Dezember 2026</span>
+<a class="pt" href="/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/">Would new Bitcoin signatures cost more than tiny coins hold?</a> [Würden neue Bitcoin-Signaturen mehr kosten als der Bitcoin-Betrag in winzigen Coins?]
+- **F22** (major, segment 64): “Gebührenpreis” can suggest a flat total fee rather than a fixed fee rate, and “leichteste” can mean easiest rather than the signature that takes up the least space. Both matter to understanding the model on its own.  
+  Proposed fix: In einem Modell mit einem einzigen festen Gebührensatz würden mit der neuen Signatur, die am wenigsten Platz im Block benötigt, bei fast der Hälfte der Bitcoin-Coins die Gebühren den jeweiligen Bitcoin-Betrag übersteigen. Alle betroffenen Coins sind sehr klein.
+- **F23** (critical, segment 67): “Bestimmen” asks whether rewards and rules determine what happens, a stronger claim than the influence conveyed by “shape.”  
+  Proposed fix: Beeinflussen Belohnungen und Regeln, was im Bitcoin-Netzwerk geschieht?

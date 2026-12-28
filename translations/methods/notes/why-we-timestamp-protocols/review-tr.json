@@ -1,7 +1,7 @@
 {
  "page": "/methods/notes/why-we-timestamp-protocols/",
  "lang": "tr",
- "translation_sha256": "34f0277b63f69951efcca2b24150f4af62c4c4dbccfb6c26bb67661ff68abf75",
+ "translation_sha256": "630f0ddca607c12296940f57711e9aeb4e1809837c33bfc5fa0ee294f21df92b",
  "source_sha256": "4743f4d7d4c65ed2483c8a24d8af3e9db1fbd72262dceece0c4c52a892c702f8",
  "round": 1,
  "reviewer": "openai",
@@ -99,6 +99,30 @@
    "segment": 60,
    "problem": "The suggested citation substitutes “Sonuçları görmeden önce testlerimizi neden sabitliyoruz?” for the original publication title. The citation must retain the exact English title and give the Turkish title in square brackets.",
    "fix": "The Economic Node (2026). Why do we fix our tests before we see the results? [Sonuçları görmeden önce testlerimizi neden sabitliyoruz?]. Yöntem notu. https://theeconomicnode.com/methods/notes/why-we-timestamp-protocols/"
+  },
+  {
+   "id": "F11",
+   "severity": "critical",
+   "segment": 19,
+   "problem": "“Daha önce keşif amacıyla kullandığımız” says the data had been used for an exploratory purpose, rather than explicitly saying they had already been examined. That prior examination is why the confirming run counts as a pre-specified check, not a held-out confirmation. “Bu da onu” also leaves unclear what is being classified.",
+   "fix": "İlk çalışmalarımızda doğrulama çalıştırmasında, keşif aşamasında daha önce incelediğimiz veriler kullanıldı. Bu nedenle bu çalıştırma, ayrılmış verilerle doğrulama değil, daha önce incelenmiş veriler üzerinde önceden belirlenmiş bir kontroldü.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F12",
+   "severity": "critical",
+   "segment": 39,
+   "problem": "In “O güne kadar dondurduğumuz tüm protokolleri 13 Aralık'ta,” the phrase “O güne kadar” can point back to December 10, the date in the preceding sentence. The English says the ledger included every protocol frozen by December 13.",
+   "fix": "13 Aralık'ta, o tarihe kadar dondurduğumuz tüm protokolleri, gerçek tarihleriyle ve her birine zaman damgasının çalıştırmadan önce mi sonra mı vurulduğu bilgisiyle birlikte herkese açık protokol defterimize ekledik; hiçbir tarih değiştirilmedi.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“Deneyler” can mean experiments generally. Here “trials” refers specifically to the clinical trials discussed in the citation and called “klinik deneyler” earlier on the page.",
+   "fix": "Bu şart, 1 Temmuz 2005'te veya sonrasında katılımcı kaydına başlayan klinik deneyler için geçerlidir.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -114,7 +138,10 @@
   "F8": "rejected: wording preference; \"çalıştırma\" renders \"the run\" as in the English disclosure and the ten seconds figure is unchanged",
   "F9": "rejected: meaning preserved; same as F6",
   "F10": "rejected: wording preference; citation title kept in Turkish, not a number, hedge or result claim, one-round policy Dec 23 2026",
-  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review"
+  "F3": "fixed: text edited 2026-12-25; the edited segments go to the next minimal-diff review",
+  "F11": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F12": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)",
+  "F13": "fixed: text edited 2026-12-28 to answer this finding; no second round (one review round, founder Dec 23, 2026)"
  },
  "carried_over": [
   {
@@ -124,7 +151,8 @@
    "delta": [
     42
    ],
-   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style"
+   "reason": "English dates written month first (founder, Dec 23, 2026); translations keep their own date style",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "1d88793aa8c744ae78217c2505ade61879f15859078a04444d73d1e44f284f2e",
@@ -134,7 +162,8 @@
     19,
     39
    ],
-   "reason": "English edits from PR 1106"
+   "reason": "English edits from PR 1106",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "b016ce96fff025ddce0f4b7ad4fe3d190ca929aec1a83380d3912fcb56e2e2a1",
@@ -143,7 +172,103 @@
    "delta": [
     11
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "34f0277b63f69951efcca2b24150f4af62c4c4dbccfb6c26bb67661ff68abf75",
+   "date": "2026-12-28",
+   "segments": 3,
+   "delta": [
+    19,
+    39,
+    42
+   ],
+   "reason": "fixes for the Dec 28, 2026 review findings (one review round)",
+   "numbers_kept": true
+  }
+ ],
+ "read_segments": [
+  "be8785269ebf",
+  "004a077b6ffa",
+  "fd7db65cc124",
+  "6236212e44e8",
+  "9f968bbbf334",
+  "119752785f6d",
+  "f992e606b7b9",
+  "737fde34e565",
+  "0a523f2e06fd",
+  "42478e94bacd",
+  "f11645df876c",
+  "6000a646cb43",
+  "28f3bee47bd1",
+  "14cf5fc856d4",
+  "31cd90404b38",
+  "bdcea1a4d5bc",
+  "4a2d9b69c5fc",
+  "45b98a588b99",
+  "7729ccec0bb8",
+  "9662a15da36c",
+  "401abade85d0",
+  "7bed0854f762",
+  "73ff84bec392",
+  "b64ca0121ef8",
+  "cd43af502a0c",
+  "b677ddcd028a",
+  "3d84c8fdd5c7",
+  "e4641644ed1d",
+  "e1b0b69d0152",
+  "8ebea4ca7613",
+  "414d9cdf8c40",
+  "6305b1f82820",
+  "6a1875167af4",
+  "de7064357bda",
+  "fdb929e97c2b",
+  "58a141a4ac28",
+  "ebcdfe143bb0",
+  "057f58c22818",
+  "7a5a7055fdbd",
+  "a5ec830f6203",
+  "2faf2a148d37",
+  "61c724f95b28",
+  "8f9b7b8e4156",
+  "7602fb126217",
+  "9b78c9888a6e",
+  "25739e73c84d",
+  "505930d64460",
+  "53a1e482274b",
+  "a41f44efdace",
+  "9c795a1d4574",
+  "0f2022f826a9",
+  "3fe246c3681c",
+  "07d076e4d9d0",
+  "f15dcf786b31",
+  "10029522fe9d",
+  "720882ce0fdf",
+  "b8c0c6c7b2ee",
+  "3c49bea73c01",
+  "27df603a8dc7",
+  "ee94d562e7af"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    11,
+    19,
+    39,
+    42
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 13604,
+   "tokens_out": 1954,
+   "cost_usd": 0.0234,
+   "verdict": "Only after the fixes below. The translation should make clear that the first studies reused data already examined during exploration, anchor the public ledger cutoff to December 13, and identify the trials in the reference as clinical trials.",
+   "findings": [
+    "F11",
+    "F12",
+    "F13"
+   ]
   }
  ]
 }

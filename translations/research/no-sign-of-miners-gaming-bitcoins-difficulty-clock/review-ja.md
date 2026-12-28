@@ -36,3 +36,18 @@ Only after the fixes below. The title strengthens a possibility into a statement
 ## Could not verify
 
 - Page-wide first-use glosses and whether result labels match labels in the charts or omitted segments.
+
+## Minimal-diff review, 2026-12-28
+
+Segments [27, 33, 104, 105, 106, 118] only; the rest of the page keeps the review above. gpt-6.2-sol (OpenAI), about $0.03.
+
+Only after the fixes below. The two chart texts need to preserve the scope of the slowdown and make clear what slowed. The related-research entry needs to name what was tested, and the subscription text needs to retain the one-email-per-week commitment.
+
+- **F12** (critical, segment 27): 「二週間の期間の終わりに」 omits “each,” so the chart text can read as referring to one two-week period. 「ブロック…は…遅くなりました」 also leaves a standalone reader to guess whether the blocks were produced less frequently or arrived late.  
+  Proposed fix: 二週間の各期間の終わりには、ブロック（ビットコインの支払いのまとまり）の生成ペースがわずかに落ちました。平均すると、14 日目の生成ペースは通常より 1.4% 遅く、14 日間で最も遅くなりました。破線は減速の大きさの目安を示すだけです。
+- **F13** (critical, segment 33): 「二週間の期間の終わりに」 omits “each,” so the chart text can read as referring to one two-week period. 「ブロック…は…遅くなりました」 also leaves a standalone reader to guess whether the blocks were produced less frequently or arrived late.  
+  Proposed fix: 二週間の各期間の終わりには、ブロック（ビットコインの支払いのまとまり）の生成ペースがわずかに落ちました。平均すると、14 日目の生成ペースは通常より 1.4% 遅く、14 日間で最も遅くなりました。破線は減速の大きさの目安を示すだけです。
+- **F14** (major, segment 106): 「遅れ…を調べます」 can mean looking for late blocks rather than testing whether the pace of block production fell. 「難度期間」 also departs from the fixed term 「難易度期間」.  
+  Proposed fix: 同じブロックと同じ二週間の難易度期間を使い、ここでは難易度がリセットされる時点でブロックの生成ペースが落ちたかどうかと、タイムスタンプにずれがあったかどうかを検定しました。
+- **F15** (major, segment 118): 「毎週月曜日に…短いメールをお送りします」 retains the schedule but omits the explicit promise of one email each Monday.  
+  Proposed fix: 毎週月曜日に、その週の新しいビットコイン研究をお知らせする短いメールを一通お送りします。
