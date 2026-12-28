@@ -1,8 +1,8 @@
 {
  "page": "/reading-paths/",
  "lang": "ko",
- "translation_sha256": "34e2802b44b7df7d8aa5fac7b5d44a72ac01d577c3654e4012d2d91de81c481c",
- "source_sha256": "2b80fd4c9229f88527517a4318b85967f5a16a74bdcbf18359e181f7ced95cf1",
+ "translation_sha256": "6cb3a04150bf34fb0a0d73b26d16a9be43091e30ace1176b78bc769cf90e14fb",
+ "source_sha256": "3f2f9867a3255bd79480167c500ccb2b4a71876171b94e7f8db2a86236346682",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -106,6 +106,190 @@
    "segment": 55,
    "problem": "“블록 시간” can be read as the same thing as “블록에 적힌 시간.” The English distinguishes the intervals between blocks from the times recorded on the blocks.",
    "fix": "비트코인의 두 주 단위 기간 235개를 대상으로 네트워크 전체 평균을 살펴본 결과, 블록이 나오는 간격과 블록에 기록된 시각 어느 쪽에서도 의미 있다고 볼 만큼 큰 패턴은 나타나지 않았습니다."
+  },
+  {
+   "id": "F12",
+   "severity": "major",
+   "segment": 15,
+   "problem": "“좌우하는가” asks whether rewards and rules determine what happens, rather than whether they influence it.",
+   "fix": "보상과 규칙은 비트코인에서 일어나는 일에 영향을 미칠까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F13",
+   "severity": "major",
+   "segment": 21,
+   "problem": "“한 간격 크기에서는” is an opaque calque in a standalone summary. It does not make clear that the intervals are the steps used to identify round amounts.",
+   "fix": "2025년에 딱 떨어지는 금액을 일정한 간격으로 정해 비교해 보니, 한 간격에서는 달러로 딱 떨어지는 금액이 비트코인으로 딱 떨어지는 금액보다 더 흔했고, 그보다 좁은 간격에서는 덜 흔했습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F14",
+   "severity": "critical",
+   "segment": 29,
+   "problem": "“지출된 양은 더 적었습니다” commits to a smaller absolute amount, while the English leaves open whether “less of the bitcoin that already existed” refers to an amount or a share. In the standalone summary, “작은 코인” should also be identified as pieces of bitcoin, and “지출” should not be read as payment.",
+   "fix": "2023–25년에는 작은 비트코인 코인(비트코인의 개별 조각)이 2013–16년에 생성 후 같은 시간이 지난 코인보다 더 자주 지출되었습니다. 여기서 지출은 코인이 옮겨졌다는 뜻으로, 반드시 지불을 뜻하지는 않습니다. 반면 이미 존재하던 비트코인은 2013–16년보다 덜 지출되었습니다. 그 이유는 확정되지 않았습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F15",
+   "severity": "major",
+   "segment": 32,
+   "problem": "“더 큰 비트코인 코인일수록 … 잠금을 쓸까요?” suggests a size-by-size progression and makes the coins users of locks. The title asks whether bigger coins have locks with more keys.",
+   "fix": "[더 큰 비트코인 코인에는 더 많은 키가 명시된 잠금 조건이 붙어 있을까요?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F16",
+   "severity": "critical",
+   "segment": 33,
+   "problem": "“단독으로 지출된 중간 크기 코인은 아주 작은 코인보다” can put the spent-alone restriction on the mid-sized group only, changing the denominator of the fourfold comparison. “일부는” can then read as referring to coins rather than to the locks that may be hidden.",
+   "fix": "2017–25년에 비트코인에서 단독으로 지출된 코인을 비교하면, 여러 개의 키를 명시한 잠금 조건이 관찰된 비율은 중간 크기 코인에서 아주 작은 코인의 네 배를 넘었습니다. 이런 잠금 조건 중 일부는 보이지 않을 수 있습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F17",
+   "severity": "major",
+   "segment": 34,
+   "problem": "“더 큰 … 코인일수록 … 잠금을 더 자주 쓸까요?” turns the prevalence of a lock type into how often coins use a lock, and suggests a graded relationship across sizes.",
+   "fix": "더 큰 비트코인 코인에는 여러 개의 키를 명시한 잠금 조건이 더 흔할까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F18",
+   "severity": "critical",
+   "segment": 35,
+   "problem": "“코인의 크기는 누군가의 재산이 아니며” can read as a statement about whether a coin is someone’s property. The limitation is that the amount in one coin does not tell us how wealthy anyone is.",
+   "fix": "<b>보여 주지 않는 것:</b> 코인 하나에 담긴 금액은 어느 누구의 재산 규모도 나타내지 않으며, 그 코인의 잠금 조건은 그 코인이 얼마나 안전했는지를 나타내는 지표가 아닙니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F19",
+   "severity": "major",
+   "segment": 42,
+   "problem": "“바로 옆의 값” is unclear on its own, and “초과분” can be read as surplus money. The comparison is between how often round figures and nearby amounts appeared, not between amounts of money above a threshold.",
+   "fix": "2020년부터 2026년 11월까지 10,000달러 미만의 비트코인 금액은 달러로 환산했을 때 딱 떨어지는 금액에서 그에 가까운 금액보다 더 자주 나타났습니다. 유로, 엔, 파운드, 위안으로 딱 떨어지는 금액에서는 주변 금액과의 빈도 차이가 훨씬 작았습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F20",
+   "severity": "major",
+   "segment": 49,
+   "problem": "“트랜잭션 묶음을 더 느리게 추가했을 때” can suggest that adding each batch took longer rather than that batches were added less often. “비율로 가장 크게” also leaves it unclear that the comparison is by percentage increase.",
+   "fix": "2016년부터 2024년까지 비트코인에 트랜잭션 묶음이 더 뜸하게 추가됐을 때는 수수료가 더 높은 경향이 있었고, 낮은 수수료의 상승률이 가장 컸습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F21",
+   "severity": "major",
+   "segment": 50,
+   "problem": "“블록이 … 느리게 나온 두 주 기간” obscures that the comparison is between successive two-week periods. “비율로는 싼 쪽” does not clearly identify the low end of the fee-rate range or say that the increase is measured in percentage terms.",
+   "fix": "<b>이 경로에 있는 이유:</b> 2016년부터 2024년까지 2주 단위로 비교했을 때, 블록이 직전 기간보다 더 뜸하게 나온 기간에는 수수료율이 더 높은 경향이 있었고, 수수료율이 낮은 쪽에서 상승률이 가장 컸음을 보여 줍니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F22",
+   "severity": "critical",
+   "segment": 51,
+   "problem": "“공간을 내놓지 않고 쥐고 있지 않다고는” makes the scope of the negation unclear and sounds like holding physical space. The limitation is that the study cannot rule out miners deliberately leaving block space unused.",
+   "fix": "<b>보여 주지 않는 것:</b> 일부러 블록 공간을 비워 둔 채굴자가 한 명도 없다는 것을 보여 줄 수는 없습니다. 한 집단이 그렇게 했다면 이 합계에는 드러나지 않았을 수 있습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "critical",
+   "segment": 56,
+   "problem": "“예상보다 많이 지출되었고” can mean that a larger amount of bitcoin was spent; the English counts coins. “아주 작은 부분” also strengthens “a small part.”",
+   "fix": "2015년부터 네 해 동안 비트코인에서 기록에 처음 나타난 지 약 한 시간 뒤에 지출된 코인의 수는 예상보다 많았습니다. 2025년에 이르러서는 당시 예상치를 웃돌던 폭이 조금만 남았습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 57,
+   "problem": "“6번의 확인” can read as six separate checks by a person or service. The number refers to Bitcoin confirmations counted in blocks.",
+   "fix": "<b>이 경로에 있는 이유:</b> 다음 질문을 검증합니다. 비트코인 트랜잭션이 확정되려면 지금도 그 트랜잭션이 포함된 블록부터 세어 블록 6개가 필요할까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 58,
+   "problem": "“누군가가 한 시간을 기다렸는지” does not explicitly retain “anyone ever waited”: the finding cannot show that even one person ever waited an hour. “이 결과” also replaces the glossary term for “this finding.”",
+   "fix": "<b>보여 주지 않는 것:</b> 비트코인의 기록에는 사람이 아니라 코인이 나타나므로, 이 발견은 누구라도 한 시간을 기다린 적이 있는지, 또는 지금은 사람들이 더 짧게 기다리는지를 보여 주지 못합니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 59,
+   "problem": "“가치보다 훨씬 많은 수수료를 떠안는다” says the fees exceed the value of the coins and implies that coins bear those fees. The finding compares two shares: the share of fees assigned to small coins and their share of bitcoin. The link text also replaces the required English title.",
+   "fix": "<span class=\"badge b-study\">연구</span> <span class=\"muted\">2026년 12월 24일</span>\n<a class=\"pt\" href=\"/research/bitcoin-do-small-coins-pay-more-than-their-share-of-fees/\">On Bitcoin, small coins carry far more fees than value</a> [비트코인에서 작은 코인에 배정된 수수료 비중은 그 코인이 전체 비트코인에서 차지하는 비중보다 훨씬 큽니다]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 60,
+   "problem": "“검증한 다섯 개 연도” makes the years sound like what was verified, rather than the five years selected for testing. “그 코인들이 보유한” makes coins holders of bitcoin instead of identifying the share of bitcoin contained in them.",
+   "fix": "2018–25년 중 분석 대상인 다섯 해를 보면, 비트코인에서 0.01비트코인 미만의 코인에 배정된 수수료 비중은 그 코인에 담긴 비트코인이 전체에서 차지하는 비중의 약 60배에서 140배였습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "critical",
+   "segment": 61,
+   "problem": "“자기 비중보다 더 많은 수수료를 떠안을까요?” does not say what the comparison share is and asks who bears the fees rather than how much of the fee total is assigned to those coins.",
+   "fix": "비트코인에서 0.01비트코인 미만의 코인에 배정되는 수수료 비중은 그 코인에 담긴 비트코인이 전체에서 차지하는 비중보다 클까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 63,
+   "problem": "The link text replaces the required English title. The translated title also reduces “tiny” to “작은” and uses “코인이 가진 가치” rather than referring to the amount contained in the coins.",
+   "fix": "<span class=\"badge b-study\">연구</span> <span class=\"muted\">2026년 12월 26일</span>\n<a class=\"pt\" href=\"/research/would-new-bitcoin-signatures-cost-more-than-small-coins-hold/\">Would new Bitcoin signatures cost more than tiny coins hold?</a> [새 비트코인 서명을 쓰면 아주 작은 코인에 담긴 금액보다 비용이 더 클까요?]",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F30",
+   "severity": "critical",
+   "segment": 64,
+   "problem": "“쓰면 … 듭니다” states the consequence as definite instead of presenting it as what would happen under the model’s assumptions. “수수료 가격” can also sound like a fixed total fee, and “가장 가벼운” leaves the basis for comparing signatures unclear.",
+   "fix": "수수료 단가를 하나로 고정한 모델에 따르면, 크기가 가장 작은 새 서명을 쓴다고 가정할 때 비트코인 코인 중 거의 절반은 그 안에 담긴 금액보다 더 많은 수수료가 들 것입니다. 여기에 해당하는 코인은 모두 아주 작습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F31",
+   "severity": "major",
+   "segment": 65,
+   "problem": "“그 코인이 가진 가치” sounds like value owned by the coin or its market value. The comparison is with the bitcoin amount contained in that coin.",
+   "fix": "새 비트코인 서명을 쓴다면, 작은 코인을 트랜잭션에 추가하는 데 드는 비용이 그 코인에 담긴 금액보다 더 클까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F32",
+   "severity": "critical",
+   "segment": 66,
+   "problem": "“누가 무엇을 할지” shifts hypothetical behavior toward a forecast of who will do what, and “코인을 누가 가졌는지” can refer to past possession rather than ownership. The behavior and fee response are both conditional on using the new signatures.",
+   "fix": "<b>보여 주지 않는 것:</b> 새 서명을 쓴다면 사람들이 어떻게 행동할지, 코인의 소유자가 누구인지, 또는 새 서명을 쓸 경우 수수료가 어떻게 달라질지는 보여 주지 않습니다.",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F33",
+   "severity": "major",
+   "segment": 67,
+   "problem": "“좌우하는가” asks whether rewards and rules determine what happens, a stronger question than whether they influence it.",
+   "fix": "보상과 규칙은 비트코인에서 일어나는 일에 영향을 미칠까요?",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F34",
+   "severity": "major",
+   "segment": 85,
+   "problem": "“주소” can mean a mailing address or a Bitcoin address. The newsletter’s disclosure concerns email addresses.",
+   "fix": "이메일 주소를 판매하는 일은 절대 없습니다.",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -135,7 +319,8 @@
     15,
     63
    ],
-   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?"
+   "reason": "Topic heading reworded: Do rewards and rules shape what happens on Bitcoin?",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "2f0f8fec2ed3f65f6c8d4f8e3e765cb47dcd389e69e5e336f9b3865439a8890b",
@@ -145,7 +330,8 @@
     21,
     49
    ],
-   "reason": "fix review findings (number/hedge/claim)"
+   "reason": "fix review findings (number/hedge/claim)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "d0a096b6d2d9fac3710a63f4cdf8e41f6072b69a00f7fdde4ccbae8f31966266",
@@ -157,7 +343,8 @@
     65,
     66
    ],
-   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated"
+   "reason": "new study published Dec 26, 2026 (would-new-bitcoin-signatures): generated list updated",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "57a0b4ee05d5798c887a25ba2d3b71e762d8a02ddfc583088910b338c0b2f4f9",
@@ -166,7 +353,8 @@
    "delta": [
     85
    ],
-   "reason": "Email promise line reworded (founder pick Dec 27)"
+   "reason": "Email promise line reworded (founder pick Dec 27)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "85031f7b01a959c5a3c6c4d7a9b9e59d6c1bc2f07e43e220cfe3283cf03dae9c",
@@ -176,7 +364,199 @@
     42,
     85
    ],
-   "reason": "English corrected in version 1.2 of the study (December 28, 2026 wording correction); only the changed sentences were translated again"
+   "reason": "English corrected in version 1.2 of the study (December 28, 2026 wording correction); only the changed sentences were translated again",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "34e2802b44b7df7d8aa5fac7b5d44a72ac01d577c3654e4012d2d91de81c481c",
+   "date": "2026-12-28",
+   "segments": 28,
+   "delta": [
+    12,
+    15,
+    21,
+    29,
+    32,
+    33,
+    34,
+    35,
+    42,
+    44,
+    49,
+    50,
+    51,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73,
+    85
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "7aa465b9743c",
+  "40c258d4e22c",
+  "716ec6f9e7b8",
+  "975001484c01",
+  "0bd4b4adc945",
+  "1de1622ac27f",
+  "0491e029e695",
+  "cd1644a0f023",
+  "64d4924ee118",
+  "49c40770f27e",
+  "cda0c4c5abc1",
+  "2f5a8482b779",
+  "1d4e1b6a63da",
+  "8fafee2c2be2",
+  "5b9f25130396",
+  "b0fb931952e7",
+  "81a44adc054b",
+  "2967a2266b0f",
+  "3281113efb04",
+  "5da500b8d63c",
+  "bb330c352891",
+  "a4d6f00b27df",
+  "98fd44568de8",
+  "ad6945fa4389",
+  "4cd7174362bd",
+  "2445e8a47e82",
+  "5cc5aac64d26",
+  "425db2945bdb",
+  "56edf8c34b43",
+  "1c79cb7c9750",
+  "7746f90ccd77",
+  "7acbf2463b94",
+  "a56e1c048216",
+  "dd0a8ba35c2b",
+  "624f9b87db95",
+  "255dcbc97b05",
+  "917145d57be9",
+  "5da500b8d63c",
+  "fcba9b5b204c",
+  "1f4f104a5827",
+  "f9cb045f241e",
+  "e078f4209ede",
+  "e907765a369f",
+  "366ec397651f",
+  "6a7488b461fc",
+  "b4d63be1cad9",
+  "38181b182761",
+  "2af843d6c17d",
+  "cfe270bf9fe4",
+  "16d268515c5f",
+  "a6791fb3168c",
+  "425db2945bdb",
+  "f9d4a00146b2",
+  "1f4f104a5827",
+  "304088ee12e8",
+  "f2519042f53e",
+  "fa31e72226f7",
+  "63dd68f866fa",
+  "bb472e99b2ce",
+  "2e1ea762d6c2",
+  "b5906d40bda2",
+  "33eb0f295e20",
+  "f4dc4b9f1479",
+  "1c8fecfd4f26",
+  "026fa0b322eb",
+  "30a1282e9f4c",
+  "e3c5b26d78d8",
+  "c8ecf280dd76",
+  "1ad26c9d439c",
+  "8f0d79bc5ce8",
+  "826b8584fdf2",
+  "181b12e5e751",
+  "867084179361",
+  "2af843d6c17d",
+  "839c844cff88",
+  "bdc88d022982",
+  "83fa40dbfbb2",
+  "bde280b9d4a5",
+  "b1d864361e89",
+  "abe472d6a168",
+  "966387c71ce3",
+  "fa628db4ce39",
+  "1e0dd9223a17",
+  "7e9bde49d44b",
+  "c09bb044d72d",
+  "46e265a7b8a8"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    12,
+    15,
+    21,
+    29,
+    32,
+    33,
+    34,
+    35,
+    42,
+    44,
+    49,
+    50,
+    51,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    73,
+    85
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 15248,
+   "tokens_out": 9409,
+   "cost_usd": 0.0623,
+   "verdict": "Only after the fixes below. The translation needs to preserve the difference between coin counts and bitcoin amounts, between fees assigned to coins and fees borne by people, and between a modeled result and an observed one.",
+   "findings": [
+    "F12",
+    "F13",
+    "F14",
+    "F15",
+    "F16",
+    "F17",
+    "F18",
+    "F19",
+    "F20",
+    "F21",
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29",
+    "F30",
+    "F31",
+    "F32",
+    "F33",
+    "F34"
+   ]
   }
  ]
 }

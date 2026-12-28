@@ -1,8 +1,8 @@
 {
  "page": "/questions/",
  "lang": "ja",
- "translation_sha256": "6004ac2734e441579e25c2ad162b05c1b95b63f527ba65c4e48c6ca897acae27",
- "source_sha256": "e4f889cfd6332b1499dd172f0a4cdff93b8867a47bf2ff5ffa71a82657d40328",
+ "translation_sha256": "ee0b370369e04e88605a89340680316c2b8b1eb0aca864006331878ee7b209c6",
+ "source_sha256": "04668aec8c4b7ce88f94465d7a294b14e0337d8ebe3cd72e21f9cdd05de3cb0f",
  "round": 1,
  "reviewer": "openai",
  "model": "gpt-6.2-sol",
@@ -176,6 +176,70 @@
    "segment": 50,
    "problem": "「当サイトは扱いません」 says the site does not cover the topic. The English specifically says that the project does not study it.",
    "fix": "<span>ビットコインの価格は上がりますか。あるいは、ビットコインは良い投資先ですか。</span><span class=\"qst qst-out-of-scope\">研究対象外です</span>"
+  },
+  {
+   "id": "F22",
+   "severity": "major",
+   "segment": 37,
+   "problem": "「中程度の大きさのコイン」 can be read as referring to the coin’s data size. The English compares coins by the amount of bitcoin they contain, as the translation already makes clear for the other group with 「ごく少額のコイン」.",
+   "fix": "中程度の金額のコイン",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F23",
+   "severity": "major",
+   "segment": 44,
+   "problem": "「高すぎて使えなくなりますか」 does not say what would cost too much and can suggest that the coins would become technically unusable. The question is whether the fees to spend them would be too high.",
+   "fix": "<a href=\"/questions/new-signatures-small-coins/\">量子コンピューターに備えてビットコインをアップグレードすると、少額のコインを使うための手数料が高くなりすぎますか。</a>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F24",
+   "severity": "major",
+   "segment": 45,
+   "problem": "「より大きな署名が検討されています」 says larger signatures are being considered. The English says drafts are already being prepared.",
+   "fix": "データ量がより大きい署名の案が作成されています。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F25",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "「手数料の価格を固定した」 can be read as fixing the total fee. The model fixes the fee rate; the fee can still vary with signature size.",
+   "fix": "手数料率（データ量当たりの手数料）を固定したモデルでは",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F26",
+   "severity": "critical",
+   "segment": 45,
+   "problem": "「手数料がそのコインの持つ価値を上回ります」 can make the comparison sound like one against market value. The English compares the fee needed to spend each coin with the amount of bitcoin it contains. Nearly half refers to the number of coins.",
+   "fix": "データ量が最も小さい署名を使うと、ビットコインのコインの半数近く（いずれもごく少額）で、使うための手数料がそのコインに含まれるビットコインの量を上回ります。",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F27",
+   "severity": "major",
+   "segment": 55,
+   "problem": "「FRBの利下げでビットコインは上がりますか」 leaves a standalone reader to identify the institution from an unexplained acronym and infer that 「上がる」 refers to the price.",
+   "fix": "<span>米国の中央銀行による利下げで、ビットコインの価格は上がりますか。</span>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F28",
+   "severity": "major",
+   "segment": 55,
+   "problem": "「当サイトは扱いません」 says the site does not cover the topic. The English says the question is outside the project’s research scope.",
+   "fix": "<span class=\"qst qst-out-of-scope\">この問いは研究対象外です</span>",
+   "delta_review": "2026-12-28"
+  },
+  {
+   "id": "F29",
+   "severity": "major",
+   "segment": 56,
+   "problem": "「当サイトは扱いません」 says the site does not cover the topic. The English says the question is outside the project’s research scope.",
+   "fix": "<span class=\"qst qst-out-of-scope\">この問いは研究対象外です</span>",
+   "delta_review": "2026-12-28"
   }
  ],
  "could_not_verify": [
@@ -213,7 +277,8 @@
     17,
     37
    ],
-   "reason": "Reworded big-coins and multisig cards (PR 1194)"
+   "reason": "Reworded big-coins and multisig cards (PR 1194)",
+   "delta_reviewed": "2026-12-28"
   },
   {
    "from_translation_sha256": "f013d1030517f8f15f9e905a21ed51ef3df98cf49893a45f1147b0cc5f93e1f7",
@@ -224,8 +289,7 @@
     9,
     13,
     21,
-    25,
-    45
+    25
    ],
    "reason": "fix review findings (number/hedge/claim)"
   },
@@ -246,7 +310,110 @@
    "delta": [
     44
    ],
-   "reason": "quantum wording PR 1303"
+   "reason": "quantum wording PR 1303",
+   "delta_reviewed": "2026-12-28"
+  },
+  {
+   "from_translation_sha256": "6004ac2734e441579e25c2ad162b05c1b95b63f527ba65c4e48c6ca897acae27",
+   "date": "2026-12-28",
+   "segments": 6,
+   "delta": [
+    17,
+    37,
+    44,
+    45,
+    55,
+    56
+   ],
+   "reason": "English changed; only the changed strings were reviewed",
+   "delta_reviewed": "2026-12-28",
+   "english": true
+  }
+ ],
+ "read_segments": [
+  "bf5383024fa2",
+  "fc6b005566e5",
+  "7e9c0772a3bb",
+  "d0dddbf54ecb",
+  "a552e7aefb4a",
+  "a5c77b07cbbb",
+  "578a0fbbaf9e",
+  "642539aa494b",
+  "017855c40e05",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "ecd9ad8281d1",
+  "aa9eb0a370a6",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "57f4d81d1afa",
+  "f83bcbaab664",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "a5cea14c450b",
+  "46212ccc4061",
+  "f31cea5e3087",
+  "1fb6a6a6adeb",
+  "1a23339ba32e",
+  "1cbb27fcb1e6",
+  "f31cea5e3087",
+  "831a0d1022af",
+  "68eec1d4ab20",
+  "3928c12223c2",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "8d10de217f5c",
+  "e7394a30d0a3",
+  "f31cea5e3087",
+  "578a0fbbaf9e",
+  "f0b7e89475d8",
+  "7a1790232625",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "9c57f3c85d8a",
+  "2fe71ec9f32f",
+  "f31cea5e3087",
+  "ebaad0ace6cc",
+  "34199f52a06f",
+  "207d214ac7b5",
+  "f31cea5e3087",
+  "bde280b9d4a5",
+  "7460832d1366",
+  "7d2f5d3eefcb",
+  "18696ffa333e",
+  "015e474fc09d",
+  "334d5f1cb0d2",
+  "9c01e1dee799",
+  "a7b208c28bf4",
+  "71ac2de89e53",
+  "2a80e87370bd"
+ ],
+ "delta_reviews": [
+  {
+   "date": "2026-12-28",
+   "segments": [
+    17,
+    37,
+    44,
+    45,
+    55,
+    56
+   ],
+   "model": "gpt-6.2-sol",
+   "tokens_in": 12861,
+   "tokens_out": 4636,
+   "cost_usd": 0.036,
+   "verdict": "Only after the fixes below. The fee-model summary needs to distinguish the fee rate from the total fee and the bitcoin contained in each coin from its market value. The questions and scope labels also need clarification.",
+   "findings": [
+    "F22",
+    "F23",
+    "F24",
+    "F25",
+    "F26",
+    "F27",
+    "F28",
+    "F29"
+   ]
   }
  ]
 }
