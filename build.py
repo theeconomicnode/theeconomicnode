@@ -3782,6 +3782,14 @@ def short_links():
     numeric links used before Dec 16, 2026 keep redirecting."""
     pages = [(short_path(s['slug']), s) for s in REG['studies'] if s.get('published')]
     pages += [(f'/s/{n}/', s) for n, slug in SHORT.LEGACY.items() for s in REG['studies'] if s['slug'] == slug and s.get('published')]
+    # Since Dec 28, 2026 (founder) the printed address has no "/s/": theeconomicnode.com/<code>. Both forms redirect, so every
+    # earlier link keeps working. A code that is also a real page or folder fails the build rather than print a dead link.
+    root = []
+    for path, s in list(pages):
+        if path.startswith('/s/') and not path[3:-1].isdigit():
+            if os.path.exists(os.path.join(DIST, path[3:].strip('/'))): sys.exit(f'short code "{path[3:-1]}" collides with a page or folder of the site; set "short" in studies.json')
+            root.append((path[2:], s))
+    pages += root
     for path, s in pages:
         to = f'{S["base_url"]}/research/{s["slug"]}/'; e = html.escape(to)
         dest = os.path.join(DIST, path.strip('/'), 'index.html')

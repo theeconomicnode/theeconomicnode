@@ -917,7 +917,7 @@ def short_links(text, platform):
         code = shortlink.code(mm.group(1))
         if not code:
             return m.group(0)
-        short = SITE.split('://', 1)[1] + '/s/' + code
+        short = SITE.split('://', 1)[1] + '/' + code   # no "/s/" since Dec 28, 2026; both still redirect
         return short + (' (link in bio)' if platform == 'instagram' else '')
     return URL_RE.sub(sub, text)
 AI_VOICE_NOTE = 'Narrated by an AI-generated voice from the published text.'

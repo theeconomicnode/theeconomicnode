@@ -349,7 +349,9 @@ def discovery_card(st, entry, url, ed, d, out_dir):
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'cards'))
     import card as C
     spec = {'number': d['number'], 'sentence': d['sentence'], 'caveat': caveat(st, ed), 'title': entry['title'],
-            'version': st.get('version'), 'url': url, 'shape': 'link'}   # 1200x630: shown as the link preview, no crop (Dec 28, 2026)
+            'version': st.get('version'), 'url': url, 'shape': 'link'}
+    if st.get('card_question') and st.get('card_takeaway'):   # variant D (founder Dec 28, 2026); either missing = the standard 1200x630 card
+        spec['hook'], spec['takeaway'] = st['card_question'], st['card_takeaway']
     doc, size, alt = C.discovery_card(spec)
     os.makedirs(out_dir, exist_ok=True)
     C.render(doc, size, os.path.join(out_dir, 'discovery.png'))
@@ -365,7 +367,7 @@ def short_url(study_dir):
     import shortlink
     code = shortlink.code(os.path.basename(os.path.normpath(study_dir)))
     if not code: sys.exit(f'{study_dir}: no short address yet (the study is not in studies.json); a card would print /s/None. Register it first.')
-    return SITE_HOST + f'/s/{code}'
+    return SITE_HOST + f'/{code}'   # no "/s/" since Dec 28, 2026
 
 
 def link_strip(study_dir):
